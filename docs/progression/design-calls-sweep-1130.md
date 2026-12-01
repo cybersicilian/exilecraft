@@ -887,3 +887,25 @@ Defaults taken (no card), under README rule 1's many-roads exception; reasons in
    place of the cut wayfinder and the vanilla compass; the pillager outpost's offering is a dark oak log, not an
    emerald (rule 8); the arcane library's (a cut structure) stays off. The wayfinder it hands back is kept, with its
    own recipe off. The item shares its name with the Wayfinder townsperson; left as Ars names it.
+
+## Roads to the Moon (#1132)
+The Moon has three roads (`moon-roads.md`, `problems.json` problem `moon`). The first landing stays the rocket's set
+piece, and the other two need something placed on the Moon first. These are the defaults:
+
+1. **The rocket's lens is move, not tech.** A rocket is a vehicle, its matrix pillar is `move`, and the End void's
+   airship road is filed under move. Spatial IO is the tech road.
+2. **The portal's anchor is a vanilla lodestone, bound with a lodestone compass** onto an Iron's portal frame. The
+   binding works for any lodestone in another dimension, so the portal tests a condition (a lodestone at the bound
+   spot), not the Moon. Build: #1291.
+3. **A crossing costs 100 R from the traveller's own Resonance pool** (the Iron's mana bar), not from piped Liquid
+   Resonance. The cost belongs to whoever crosses, and the rhythm is to wait for the bar to refill. Only players cross,
+   with their inventory and what they wear. With no lodestone the frame stays dark and nothing is spent. 100 R is a
+   balance number to tune in play.
+4. **The third road is AE2 spatial IO** (ship yourself in a cell over a quantum ring). It is stock AE2 at Act 9, so
+   nothing new is needed. It is the bulk road: a whole sealed room, at spatial IO's power cost. The Moon base stays
+   loaded with an Outpost Deed, because AE2's spatial anchor is cut. Nobody has checked it on the Moon in play yet.
+5. **The quantum ring is the Moon base's supply line, not a player road.** It is listed in the register's notes.
+6. **Declined:** a Starfall wreck's relaunchable pod (new content, and the rocket's verb again) and a climb on
+   Cosmonautics' jetpack (one lava bucket of fuel, and it would take the first landing from the rocket). Cosmonautics
+   moves any entity past Y 20,000 (`allowed_transfer: all`), so a later piece that can make the climb counts without
+   a special case.

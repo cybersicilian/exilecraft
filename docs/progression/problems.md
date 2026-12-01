@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-17 problems, 72 roads: 36 built, 3 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
+17 problems, 73 roads: 37 built, 3 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -23,7 +23,7 @@ not the answers: anything that meets a problem's test solves it.
 | 8 | dragon | fight, magic, tech (3/3) | 2 of 3 |  |
 | 8 | end-void | alchemy, build, gear, magic, move (5/3) | 4 of 5 |  |
 | 8 | radiation | alchemy, build, knowledge (3/3) | 1 of 3 |  |
-| 9 | moon | magic, tech (2/3) | 1 of 2 | #1132 |
+| 9 | moon | magic, move, tech (3/3) | 2 of 3 |  |
 | 9 | vacuum | build, gear, tech (3/3) | 0 of 3 |  |
 | 9 | war-engines | fight, summon, tech (3/3) | 0 of 3 |  |
 | 10 | reach-gates | build, husbandry, knowledge, magic, tech (5/3) | 0 of 12 |  |
@@ -209,12 +209,15 @@ Work beside a fission reactor.
 
 Reach the Moon.
 
-**Test:** standing in the Moon dimension
+**Test:** standing in the Moon dimension; Cosmonautics moves any entity past Y 20,000 into deep space and any that falls into the Moon's sphere onto it (allowed_transfer: all), so anything that makes the climb counts (moon-roads.md)
+
+_The first landing stays the rocket's; roads 2 and 3 need something placed on the Moon first (#1132). Supply, not a player road: an AE2 quantum ring links a Moon base's network home, so goods move without the player. Declined: a Starfall wreck's relaunchable pod (new content, and the rocket's verb again) and a jetpack climb (one lava bucket of fuel; would take the first landing from the rocket). Road 3 is stock AE2, unchecked on the Moon in play. Defaults in design-calls-sweep-1130.md._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | launch a rocket | A crewed rocket with a titanium-alloy hull. | `rocketnautics:rockets` | ● built |
-| magic | bind a portal | After a landing, an Iron's portal frame bound to a lodestone carried up by rocket. | `irons_spellbooks:portals` | ○ designed #1132 |
+| move | launch a rocket | A crewed rocket with a titanium-alloy hull; the only road before anyone has landed. | `rocketnautics:rockets` | ● built |
+| magic | bind a portal and step through | After a landing, an Iron's portal frame bound by lodestone compass to a lodestone carried up by rocket; 100 R from your own pool per crossing, players and what they carry only, dark without the anchor. | `irons_spellbooks:portals` | ○ designed #1291 |
+| tech | ship yourself as cargo | After a landing, stand in an AE2 spatial pylon frame: the room and you go into a cell, over a quantum ring to the Moon network, and a matching Moon-side spatial IO port sets you down (the Moon base kept loaded by an Outpost Deed). | `ae2:spatial`, `exile_commons:keeping` | ● built |
 
 ## Act 9: vacuum
 
