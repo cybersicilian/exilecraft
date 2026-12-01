@@ -27,8 +27,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * The world side of locks (#1431): sneak-use a lock to fit it; a lock that keeps you out rattles and won't open; a
  * lockpick on it starts the pick ({@link LockPicking}); a player's lock can only be broken by its team, which gets the
- * lock back; breaking a shut town lock is a {@link CrimeKind#BREAK_IN}; and stepping through a picked door is a
- * {@link CrimeKind#TRESPASS}.
+ * lock back; breaking into a building locked against you, or breaking what someone else owns, is a crime
+ * ({@link BuildingBreaks}); and stepping through a picked door is a {@link CrimeKind#TRESPASS}.
  *
  * <p>Known gaps: locks aren't synced, so a client briefly predicts a locked door swinging before the server shuts it;
  * hoppers and pipes still reach a locked container.
@@ -51,6 +51,7 @@ final class LockEvents {
             UUID id = e.getEntity().getUUID();
             WATCHES.remove(id);
             LockPicking.forget(id);
+            BuildingBreaks.forget(id);
             Locks.forget(id);
         });
     }
@@ -103,10 +104,8 @@ final class LockEvents {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = e.getPos();
         Optional<LockRecord> lock = Locks.at(level, pos);
-        if (lock.isEmpty()) return;
-        LockRecord l = lock.get();
-        if (l.player()) {
-            if (!Locks.keyHolder(level, l, p) && !p.isCreative()) {
+        if (lock.isPresent() && lock.get().player()) {
+            if (!Locks.keyHolder(level, lock.get(), p) && !p.isCreative()) {
                 e.setCanceled(true);
                 level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 0.8f, 0.7f);
                 return;
@@ -114,8 +113,8 @@ final class LockEvents {
             Locks.remove(level, pos).ifPresent(r -> Block.popResource(level, pos, new ItemStack(LockItems.lock(r.tier()))));
             return;
         }
-        if (Locks.keepsOut(level, pos, l, p)) LockPicking.report(level, pos, p, CrimeKind.BREAK_IN, l.owner());
-        Locks.remove(level, pos);
+        BuildingBreaks.broken(level, pos, p, lock);
+        if (lock.isPresent()) Locks.remove(level, pos);
     }
 
     /** Watches a picker who just opened a door for stepping through it. */

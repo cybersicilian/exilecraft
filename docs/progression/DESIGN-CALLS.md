@@ -4532,5 +4532,12 @@ Ian asked for lockpicking in its own session (realms § R10, epic #1418). Calls 
    brass and steel (`exile/act_xp/lockpicking.json`).
 6. **Crimes.** An opened owned lock reports `LOCKPICK` with `Sight` witnesses within 24 blocks; stepping through a picked
    door (to its far side, or where the law says the owner's room is) reports `TRESPASS` once.
-7. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
+7. **Breaking buildings is a crime** (Ian, 2026-12-01: "Breaking a building with a locked door you don't have access
+   to is a crime (breaking a building in general is a crime in a town, etc.)"). Breaking a wall, floor, roof or
+   furnishing of a building whose locked door keeps you out reports `BREAK_IN` against the lock's owner (the house
+   `HouseScan` finds behind the door, scanned once while whole); breaking any other block the law says someone else
+   owns (`CrimeAccess.ownerOf`, so a town's buildings once the law answers for them) reports `VANDALISM`. One report
+   per breaker, victim and kind per minute (break-in) or ten seconds (vandalism), so a wall is one crime. A player's
+   own locked door still can't be broken by a stranger, but their walls can: that is the break-in, and the law decides.
+8. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
    `CrimeAccess.ownerOf` (the law's answer) or `Locks.fitTownLock` (the law fits them); noted on #1427.

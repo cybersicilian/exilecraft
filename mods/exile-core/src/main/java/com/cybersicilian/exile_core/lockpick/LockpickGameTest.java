@@ -40,7 +40,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Locks and picks in the world (#1431): an owned door keeps strangers out and lets its owner and their team in; a
  * player's lock is never picked; a stranger picks a town lock with the minigame's rules, the door opens, and a pick
  * someone saw is reported with them as witness, then the trespass through the door; and the pick's difficulty follows
- * the lock's tier and the picker's Lockpicking.
+ * the lock's tier and the picker's Lockpicking; and breaking into a locked building is a break-in, breaking a town's
+ * block vandalism.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -195,6 +196,55 @@ public final class LockpickGameTest {
             helper.succeed();
         } finally {
             MockPlayers.leave(p);
+        }
+    }
+
+    @GameTest(template = "room7")
+    public static void breakingIntoALockedBuildingOrATownsBlockIsACrime(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // A stone hut, x 1-5, z 1-5, floor y 1 and roof y 4, with an oak door in its north wall at (3, 2, 1).
+        for (int x = 0; x <= 6; x++) for (int y = 1; y <= 5; y++) for (int z = 0; z <= 6; z++) {
+            boolean shell = x >= 1 && x <= 5 && z >= 1 && z <= 5 && y <= 4
+                    && (x == 1 || x == 5 || z == 1 || z == 5 || y == 1 || y == 4);
+            helper.setBlock(new BlockPos(x, y, z), shell ? Blocks.STONE : Blocks.AIR);
+        }
+        BlockPos door = new BlockPos(3, 2, 1);
+        helper.setBlock(door, Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        helper.setBlock(door.above(), Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        UUID townsperson = UUID.randomUUID(), settlement = UUID.randomUUID();
+        Locks.fit(level, helper.absolutePos(door), new LockRecord(townsperson, LockTier.IRON, false, false, 7));
+        BlockPos townBlock = helper.absolutePos(new BlockPos(6, 1, 6));
+        BlockPos nobodys = helper.absolutePos(new BlockPos(0, 1, 6));
+        helper.setBlock(new BlockPos(6, 1, 6), Blocks.STONE);
+        helper.setBlock(new BlockPos(0, 1, 6), Blocks.STONE);
+        ServerPlayer breaker = at(helper, "lk_breaker", new BlockPos(3, 2, 0));
+        CrimeAccess was = ExileServices.crimes();
+        List<Crime> crimes = new CopyOnWriteArrayList<>();
+        ExileServices.installCrimes(new CrimeAccess() {
+            public void report(ServerLevel l, BlockPos pos, Crime crime, List<UUID> witnesses) {
+                if (crime.offender().equals(breaker.getUUID())) crimes.add(crime);
+                was.report(l, pos, crime, witnesses);
+            }
+
+            public Optional<UUID> ownerOf(ServerLevel l, BlockPos pos) {
+                return pos.equals(townBlock) ? Optional.of(settlement) : was.ownerOf(l, pos);
+            }
+        });
+        try {
+            helper.assertTrue(breaker.gameMode.destroyBlock(helper.absolutePos(new BlockPos(1, 2, 3))), "the wall breaks");
+            helper.assertTrue(crimes.size() == 1 && crimes.get(0).kind() == CrimeKind.BREAK_IN
+                    && crimes.get(0).victim().equals(Optional.of(townsperson)), "breaking into a locked house is a break-in: " + crimes);
+            breaker.gameMode.destroyBlock(helper.absolutePos(new BlockPos(1, 3, 3)));
+            helper.assertTrue(crimes.size() == 1, "tearing down more of the wall is the same break-in");
+            helper.assertTrue(breaker.gameMode.destroyBlock(townBlock), "the town's block breaks");
+            helper.assertTrue(crimes.size() == 2 && crimes.get(1).kind() == CrimeKind.VANDALISM
+                    && crimes.get(1).victim().equals(Optional.of(settlement)), "breaking a town's block is vandalism: " + crimes);
+            helper.assertTrue(breaker.gameMode.destroyBlock(nobodys), "nobody's block breaks");
+            helper.assertTrue(crimes.size() == 2, "and breaking nobody's block is no crime");
+            helper.succeed();
+        } finally {
+            ExileServices.installCrimes(was);
+            MockPlayers.leave(breaker);
         }
     }
 }
