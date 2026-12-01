@@ -108,6 +108,13 @@ public final class Prefabs {
             ModifiableArmorMaterial material = ModifiableArmorMaterial.create(set.id(),
                     SoundEvents.ARMOR_EQUIP_IRON.value());
             for (Piece piece : set.pieces()) {
+                // The material already made <set>_<slot> definitions; a piece of that name uses its slot's, and
+                // making it again throws "Duplicate tool definition".
+                if (piece.name().equals(set.name() + "_" + piece.type().getName())) {
+                    ITEMS_MADE.add(ITEMS.register(piece.name(), () -> new ModifiableArmorItem(material, piece.type(),
+                            new Item.Properties().stacksTo(1))));
+                    continue;
+                }
                 ToolDefinition definition = ToolDefinition.create(ExileTinkers.id(piece.name()));
                 ITEMS_MADE.add(ITEMS.register(piece.name(), () -> new ModifiableArmorItem(material, piece.type(),
                         new Item.Properties().stacksTo(1), definition)));
