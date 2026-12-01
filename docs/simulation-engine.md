@@ -53,7 +53,8 @@ biomass burner and tier unlocks (about 7,900 lines).
    *Built 2026-11-30 (#1144; `mods/manifold/FORK.md`, "Adapters"; tests written, not yet run):* one mechanism for
    every mod, through capabilities only, no per-mod code and no Create API.
    - **Loaded, counted, never polled.** The engine counts what really crosses its own edges as it happens: items in
-     and out of a container's item handler, FE in and out of a grid interface. Each flow is a moving mean over the
+     and out of a container's item handler, fluid in mB in and out of its tank (#1272), FE in and out of a grid
+     interface. Each flow is a moving mean over the
      last minute; a watch shorter than a minute uses what it saw.
    - **Unloaded, replayed.** When an edge's chunk stops running block entities (a border chunk counts as stopped:
      it is loaded but runs no machines), its rates freeze into a record, saved with the network. The foreign mod's
@@ -61,13 +62,19 @@ biomass burner and tier unlocks (about 7,900 lines).
      once the mod runs at none of them, the line is one adapted component on the measured clock that takes from the
      engine what it was measured taking and gives back what it was measured giving, input-limited (half the inputs,
      half the outputs), drawing or supplying its measured FE through the grid interface's store, which now stays on
-     the grid unloaded. It stops when its inputs run dry. When the chunk runs again the mod takes over and the record
+     the grid unloaded, and its measured fluid through the container's tank, which likewise stays with the network. It stops when its inputs run dry. When the chunk runs again the mod takes over and the record
      refreshes at the next unload (a visit under 5 seconds keeps the old record).
-   - **What replays.** A line must give the engine something, and items only in exchange for something (items or
-     FE): a sink, or a hopper emptying a chest into a container, does not replay (no duplication). An FE generator
-     behind a grid interface does.
+   - **What replays.** A line must give the engine something, and matter (items or fluid) only in exchange for
+     something (items, fluid or FE): a sink, a hopper emptying a chest into a container, or a pump filling a tank from
+     a water source, does not replay (no duplication). An FE generator behind a grid interface does, and so does a
+     fluid-fed line (water from the tank into a Create mixer, its product into a container).
+   - **The fluid edge (#1272).** The container also exposes `Capabilities.FluidHandler.BLOCK`: one tank of one fluid,
+     16,000 mB, 250 mB a tick each way (a burst of 20 ticks), fluids with components refused, as items with components
+     are. The engine itself moves no fluid; the tank is where foreign lines and the adapters meet. A line whose water
+     comes straight from a foreign pump on a source block (never crossing the tank) takes nothing from the engine, so
+     it does not replay; route its water through the tank, or power the pump from the grid interface.
    - **Limits.** Grouping by distance can merge two lines (they then share one input limit) or split a long one
-     (each half fails the rule above, so it stops rather than duplicates). Fluids have no engine edge yet. Create
+     (each half fails the rule above, so it stops rather than duplicates). Create
      stress, RPM and contraptions are not simulated. The foreign line's own pollution is unknown, so an adapted line
      emits none; the engine's components still emit theirs.
 6. **Pollution through Exile Core.** Every component's pollution per minute goes into Exile Core's air model
@@ -126,7 +133,7 @@ Built 2026-11-30 (#1143). Ian's worry was cost: tech mods are not built to run u
 - **`/manifold stats`** (operators): live and measured counts, engine and measured-clock ms per tick (mean and max over
   the last 100 ticks), measured steps done and deferred, dilation, and the largest backlog.
 - **Adapted lines (#1144)** are components on the same clock and budget. Counting costs one map lookup per real
-  crossing at an edge (never a poll); whether a foreign mod runs is asked once a step per edge; grouping is pairwise
+  crossing at an edge (items, mB or FE; never a poll); a replay step allocates nothing; whether a foreign mod runs is asked once a step per edge; grouping is pairwise
   over the edges other mods use, only when that set changes. `AdapterTest` asks 100 adapted lines to fit the 2 ms
   budget with nothing dropped (written, not yet run). `/manifold stats` counts adapted lines and how many replay.
 

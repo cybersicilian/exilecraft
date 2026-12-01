@@ -34,9 +34,11 @@ GameTest classes:
 a chunk border, and the machine's output reaches a consumer; no chunk gets loaded) and `gametest/EdgeGameTests` (FE
 into the grid interface powers a machine; items put into a container through its item handler ride a lane to a
 consumer) and `gametest/AdapterGameTests` (a Create press line keeps producing at its loaded rate with Create's
-blocks gone; needs `-PwithCreate`, else it passes as skipped). The pollution bridge's GameTest is exile-compat's
+blocks gone; needs `-PwithCreate`, else it passes as skipped; and a fluid-fed line, a capability-only stand-in mixer
+drawing water from one container's tank into clay in another, keeps its rate unloaded and stops when the water runs
+out, #1272). The pollution bridge's GameTest is exile-compat's
 (`ManifoldAirGameTest`, `-PwithManifold`). The adapter tests (JUnit and GameTest) were written and compiled on
-2026-11-30 but not yet run (Ian paused test runs that day).
+2026-11-30 but not yet run (Ian paused test runs that day); so were the fluid edge's (#1272).
 
 ## What the port changed
 
@@ -154,16 +156,26 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   exile-compat installs the sink into Exile Core's air (`exile-compat/.../manifold/ManifoldAir`).
 - **Adapters (#1144)**, package `adapter`. Other mods' machines join through the edges above, with no per-mod code
   and no Create API (capabilities only):
-  - *Counting, loaded.* `ContainerItemHandler` and `GridEnergyBuffer` report every real (non-simulated) crossing to an
-    `EdgeFlows` listener; `ForeignLines` keeps a `ForeignEdge` per edge a foreign machine has used, with a
-    `rules/RateMeter` per flow (item or FE, in or out): a moving mean over the last minute in one-second buckets.
-    Nothing polls a foreign machine.
+  - *Counting, loaded.* `ContainerItemHandler`, `ContainerTank` and `GridEnergyBuffer` report every real
+    (non-simulated) crossing to an `EdgeFlows` listener, with its `Flow.Kind` (item, fluid in mB, energy in FE; the
+    kind keeps an item and a fluid sharing an id apart); `ForeignLines` keeps a `ForeignEdge` per edge a foreign
+    machine has used, with a `rules/RateMeter` per flow (kind, resource, in or out): a moving mean over the last
+    minute in one-second buckets. Nothing polls a foreign machine.
+  - *The fluid edge (#1272).* The container also exposes `Capabilities.FluidHandler.BLOCK` through
+    `container/ContainerTank`: one fluid, 16,000 mB, 250 mB a tick each way from a `TransferBudget` (a burst of 20),
+    fluids with components refused. Like the FE store, the tank belongs to the network (`ForeignLines.fluidTank`), so
+    it keeps its fluid while the container is unloaded and an adapted line can draw from or fill it; it is saved under
+    `adapters.tanks` (only tanks holding fluid), and dropped when the container is broken. Why the container and not a
+    sibling tank block: a fluid-fed line (a mixer) usually turns fluid into items, so one block is its whole edge;
+    the container's own model (item slots, its lane output, `Persisted`) is untouched, since the engine moves no
+    fluid itself.
   - *Freezing.* Once a step (and when chunks change) each edge asks whether block entities run at it
     (`ServerLevel.shouldTickBlocksAt`, not `hasChunk`: a border chunk is loaded but runs no machines). When they stop,
     the meters freeze into the edge's record (rates per tick); when they run again the meters start afresh, and the
     next stop replaces the record unless that watch was under 5 seconds (`ForeignEdge.MIN_OBSERVED_TICKS`). A watch
     shorter than a minute uses what it saw. Records are saved with the network (`AdapterData`, optional
-    `adapters` key; older saves load without it); a save also keeps a running edge's meters if they have 5 seconds.
+    `adapters` key; older saves load without it; a rate saved before the fluid edge has no `kind` and loads as an
+    item, or energy for `manifold:fe`); a save also keeps a running edge's meters if they have 5 seconds.
   - *Grouping.* Edges in one dimension within `adapterLineRadius` blocks (default 8, on every axis) of each other,
     chained, serve one line (`rules/EdgeGrouping`). Zero clicks. Failure modes: a line whose edges sit further apart
     splits into a half that only takes (a sink: not replayed) and a half whose items come from nothing (not
@@ -172,14 +184,17 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
     chest beside a line becomes part of it (its items vanish while replayed, as they would have left loaded).
   - *Replay.* Each group is an `AdaptedLine` (a `Steppable` on the factory clock, anchored on its edges, after the
     engine's components, in its first edge's phase). While the mod runs at any of its edges it does nothing; once it
-    runs at none, `rules/LineReplay` replays the records against the edges' containers (`Container.countOf/take/
-    roomFor/put`) and FE stores: input-limited (half the inputs, half the outputs; a full output backs it up), item
-    fractions carried between steps, FE exact. A line replays only if it gives the engine something and, when that
-    is items, takes something (items or FE): a hopper emptying a chest into a container would otherwise replay
+    runs at none, `rules/LineReplay` replays the records against the edges' stores through `adapter/EdgeStore`
+    (implemented by `Container`, `ContainerTank` and `GridEnergyBuffer`; `ForeignLines.storeAt` picks one by kind):
+    input-limited (half the inputs, half the outputs; a full output backs it up), fractions of matter (items, mB)
+    carried between steps, FE exact; a step allocates nothing. A line replays only if it gives the engine something
+    and, when that is matter (items or fluid, `Flow.Kind.matter`), takes something (items, fluid or FE): a hopper
+    emptying a chest into a container, or a pump filling the tank from a water source, would otherwise replay
     forever. A line giving only FE (a generator behind a grid interface) replays.
   - *Not simulated.* Create kinetics, stress and contraptions; the foreign block entities themselves (never loaded,
     never called). A record never refreshed (the line broken while loaded, then the chunk left within 5 seconds)
-    replays until its inputs run dry. Fluids have no engine edge yet, so a fluid-fed line does not adapt.
+    replays until its inputs run dry. A fluid source with no engine input (a pump on a water source feeding a mixer
+    directly) does not replay, as item sources with none (drills, cobble generators) do not.
   - *Pollution.* The foreign line's own pollution is unknown, so an adapted line emits nothing extra; the engine's
     own components keep emitting theirs.
   - `/manifold stats` adds a line: adapted lines, foreign edges, how many are replaying. `ForeignLines.simulateUnload`
