@@ -126,7 +126,7 @@ createdieselgenerators,createdieselgenerators:asphalt_*,"Asphalt block, slab, st
 createdieselgenerators,createdieselgenerators:chemical_*,"Chemical Sprayer, Chemical Turret",item,-,Cut: a weapon and a turret (gear rule),,,,cut,datapack,Tinkers and Create Big Cannons (gear and vehicles families),
 createdieselgenerators,createdieselgenerators:kelp_handle,Kelp Handle,item,-,Cut with the sprayer,,,,cut,datapack,Tinkers (gear family),
 createdieselgenerators,createdieselgenerators:entity_filter,Entity Filter,item,-,Cut with the turret,,,,cut,datapack,Create Big Cannons (vehicles family),
-createdieselgenerators,createdieselgenerators:lighter*,Lighter,item,-,Cut: a second fire starter,,,,cut,datapack,minecraft:flint_and_steel,
+createdieselgenerators,createdieselgenerators:lighter*,Lighter,item,-,Cut: a second fire starter,,,,cut,datapack,tconstruct:flint_and_brick,
 createdieselgenerators,createdieselgenerators:hammer,Hammer,item,-,Cut: hand sheets are the forge's hand tier,,,,cut,datapack,"exile:forge (hand tier), create:mechanical_press",
 createdieselgenerators,createdieselgenerators:wire_cutters*,Wire Cutters,item,-,Cut: wires are rolled,,,,cut,datapack,createaddition:rolling_mill,
 createdieselgenerators,createdieselgenerators:mold*,Molds,item,-,Cut: compression molding repeats vanilla and Create recipes,,,,cut,datapack,create:mechanical_press,

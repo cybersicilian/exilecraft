@@ -49,7 +49,6 @@ quark,quark:*_furnace,Variant furnaces,block,0,Same gate as the vanilla furnace 
 quark,quark:polished_*,Polished stones,block,0,The stone at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:chiseled_*,Chiseled bricks,block,0,The bricks at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:*_pillar,Pillars,block,0,The stone at the masonry table,exile:masonry_table,construction,1,keep,none,,
-quark,quark:carved_mud_bricks,Carved mud bricks,block,0,Mud bricks at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:mud_*,Mud lattice and pillar,block,0,Mud bricks at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:sturdy_stone,Sturdy stone,block,0,Cobblestone at the masonry table,exile:masonry_table,construction,1,keep,none,,Blast-resistant cobble
 quark,quark:midori_*,Midori blocks,block,0,Moss paste at the masonry table,exile:masonry_table,construction,1,keep,none,,
@@ -285,7 +284,6 @@ supplementaries,supplementaries:planter*,Planters,block,0,"Dirt, bricks and bone
 supplementaries,supplementaries:flower_box,Flower box,block,0,Dirt and wooden slabs,exile:carpentry_bench,construction,1,keep,none,,
 supplementaries,supplementaries:fire_pit,Fire pit,block,0,Copper and coal,exile:forge,smithing,1,keep,none,,A Fire-heat source (Act 0)
 supplementaries,supplementaries:urn,Urn,block,0,Found in caves; crafted from terracotta,,,,loot,datapack,,"Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)"
-supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Iron and a candle at the forge,exile:forge,smithing,5,keep,none,,
 supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:*sconce*,Sconces,block,0,An iron nugget and a torch at the forge,exile:forge,smithing,1,keep,none,,
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,

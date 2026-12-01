@@ -48,7 +48,7 @@ tconstruct,structure:tconstruct:end_slime_island,Ender slime island,structure,8,
 tconstruct,tconstruct:*frame,Item frames,item,1,By metal,exile:workbench,construction,5,keep,,,
 tconstruct,tconstruct:*_platform,Platforms,block,1,By metal,exile:workbench,construction,5,keep,,,
 tconstruct,tconstruct:pattern,Pattern,item,0,Sticks at the workbench,exile:workbench,smithing,1,keep,,,
-tconstruct,tconstruct:crafting_station,Crafting Station,block,-,A second crafting table,,,,cut,datapack,minecraft:crafting_table,wave 3: one crafting table; the crafting-table leggings modifier takes a crafting table
+tconstruct,tconstruct:crafting_station,Crafting Station,block,-,A second crafting table,,,,cut,datapack,exile_core:oak_crafting_stump,wave 3: one crafting table; the crafting-table leggings modifier takes a crafting table
 tconstruct,tconstruct:part_builder,Part Builder,block,1,"Patterns and planks; removed at Act 0 (first parts are knapped, whittled and cast), back at Act 1 (Ian, 2026-11-29, #156)",exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:tinker_station,Tinker Station,block,0,Patterns and planks; assembles every tool,exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:tinkers_chest,Tinkers' Chest,block,0,Wood,exile:workbench,construction,1,keep,,,
@@ -355,7 +355,7 @@ tconstruct,tconstruct:knightmetal_*,Knightmetal storage (Tinkers copy),item,5,Tw
 tconstruct,tconstruct:knightmetal_shard,Knightmetal Shard,item,8,Ender geode (End): late knightmetal beside Twilight's Act 5 ingot,,,,keep,,,
 tconstruct,tconstruct:knightmetal_cluster,Knightmetal Cluster,block,8,Ender geode (End); melts to molten knightmetal,,,,keep,,,wave2: twilight (f) accepted as late knightmetal
 tconstruct,tconstruct:knightslime_*,Knightslime storage,item,-,Knightslime is not on the Materials tab,,,,cut,datapack,tconstruct:queens_slime_ingot,
-tconstruct,tconstruct:soulsteel_*,Soulsteel storage,item,-,Not on the Materials tab,,,,cut,datapack,tconstruct:steel_ingot,
+tconstruct,tconstruct:soulsteel_*,Soulsteel storage,item,-,Not on the Materials tab,,,,cut,datapack,alloyed:steel_ingot,
 tconstruct,tconstruct:cheese_*,Cheese ingot and block,item,-,Cheese material is cut,,,,cut,datapack,food family's cheese,
 tconstruct,tconstruct:nahuatl*,Nahuatl,block,-,Nahuatl is cut (materials.md),,,,cut,datapack,#c:obsidians,
 tconstruct,tconstruct:venombone,Venombone,item,-,Venombone material is cut,,,,cut,,minecraft:bone,

@@ -69,9 +69,6 @@ complicated_bees,complicated_bees:propolis,Propolis,item,2,Pressing silky and st
 complicated_bees,complicated_bees:royal_jelly,Royal jelly,item,2,Pressing royal combs,,,,keep,none,,Restorative reagent (alchemy)
 complicated_bees,complicated_bees:pollen,Pollen,item,2,Bees,,,,keep,none,,
 complicated_bees,complicated_bees:silk_wisp,Silk wisp,item,2,Pressing propolis,,,,keep,none,,"Three make string: a farmed fibre, not an ore"
-complicated_bees,complicated_bees:woven_mesh,Woven mesh,item,2,Nine silk wisps,exile:loom,tailoring,10,keep,none,,Now only for the silky upgrade (apiarist armor cut)
-complicated_bees,complicated_bees:pearl_shard,Pearl shard,item,8,Mysterious combs from End bees,,,,keep,none,,"Four make an ender pearl: an infinite source, fine from Act 8"
-complicated_bees,recipe:complicated_bees:shard_to_pearl,Shards to ender pearl,recipe,8,End bees,,,,keep,none,,
 complicated_bees,recipe:complicated_bees:string_from_silk,Silk to string,recipe,2,Crafting,,,,keep,none,,
 complicated_bees,recipe:complicated_bees:droplet_to_bottle,Droplets to honey bottle,recipe,2,Crafting,,,,keep,none,,
 complicated_bees,recipe:complicated_bees:pressing/*,Comb pressing,recipe,2,Create mechanical press,create:mechanical_press,farming,10,recipe,datapack,,"New: one create:pressing recipe per non-ore comb, same chances as the old centrifuge"
@@ -125,13 +122,10 @@ complicated_bees,complicated_bees:apiarist_guide,Apiarist's guide,item,-,Patchou
 complicated_bees,loot:complicated_bees:grant_book_on_first,First-join guide book,loot,-,Advancement reward,,,,cut,datapack,The Ledger,
 complicated_bees,complicated_bees:honeyed_*,Honeyed wood decor,block,2,No recipe in the jar,,,,hide,datapack,,"Honeyed wood has no log, tree or furniture set and the jar ships no recipes for these: can't be completed (rule 5)"
 complicated_bees,complicated_bees:honeyed_planks,Honeyed planks,block,2,Planks and honey,,,,keep,none,,Crafting intermediate for mellarium panels and the sorter
-complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a stick,,,,keep,none,,
-complicated_bees,complicated_bees:honeyed_frame,Honeyed frame,item,2,Honeyed sticks,,farming,10,keep,none,,
 complicated_bees,complicated_bees:honeyed_upgrade,Honeyed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:*wax*,Wax decor,block,2,Beeswax; stonecutter forms,exile:masonry_table,construction,10,keep,none,,"Decor family: block, smooth, bricks, chiseled, with slabs, stairs and walls"
 complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,The one wax
 complicated_bees,complicated_bees:waxed_stick,Waxed stick,item,2,Beeswax and a stick,,,,keep,none,,
-complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,farming,10,keep,none,,
 complicated_bees,complicated_bees:waxed_upgrade,Waxed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:gyrofuge_panel,Gyrofuge panel,item,-,Smithing a mellarium panel,,,,cut,datapack,create:mechanical_press,Its recipe sits at minecraft:gyrofuge_panel (vanilla family asked to remove it)
 complicated_bees,mechanic:species/wild,"Wild species (forest, plains, desert, jungle, rocky)",mechanic,0,Wild nests,,farming,1,keep,none,,

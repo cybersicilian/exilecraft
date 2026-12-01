@@ -110,7 +110,8 @@ easter-egg items.
   imbuement recipes moving to `botania:mana_infusion` live in your folder.
 - **Gear:** carry these verbs as Tinkers modifiers if wanted: terra shatterer's area mining, terra truncator's tree
   felling, the elementium pixie-on-hit, the crystal bow's no-ammo shot, manaweave's mana discount (a number, probably not).
-- **Vanilla:** `minecraft:emerald` is cut, so the Orechid's emerald outputs are off. Botania's Loonium structure configs
+- **Vanilla:** `minecraft:emerald` is a gem only, mined in mountains at Act 2 (rule 8, 2026-11-29); the Orechid's emerald
+  outputs stay off, since an ore from stone is an ore generator (rule 5). Botania's Loonium structure configs
   live in `data/minecraft/config/loonium/` (your namespace): nothing needs changing there now.
 - **Fuel table owner:** Botania's data map gives the blazing mesh 24000 ticks (nine blaze rods give 21600) and wooden walls
   300. Fold them into the one fuel table or override them.
