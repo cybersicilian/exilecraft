@@ -13,7 +13,7 @@
 		biome_whitelist = ["minecraft:snowy_plains", "minecraft:ice_spikes", "terralith:wintry_lowlands", "terralith:snowy_shield", "terralith:ice_marsh"]
 
 [mobs.umvuthi]
-	# The Sun's Blessing is bought with coins, not gold blocks (rule 8: trades are coins). Gold coin = Act 5.
+	# The Sun's Blessing is bought with coins, not gold blocks (rule 8: trades are coins), priced by worth.
 	trade_which_item = "exile_commons:gold_coin"
 	trade_how_many = 7
 

@@ -23,10 +23,6 @@ class EconomyTest {
         assertEquals("0c", Coins.format(0));
         assertEquals(1_000_000, Coins.DIAMOND);
         assertEquals(123_456_789L, Coins.total(Coins.split(123_456_789L)));
-        assertEquals(Coins.Kind.COPPER, Coins.topCoinForAct(1));
-        assertEquals(Coins.Kind.SILVER, Coins.topCoinForAct(2));
-        assertEquals(Coins.Kind.GOLD, Coins.topCoinForAct(7));
-        assertEquals(Coins.Kind.DIAMOND, Coins.topCoinForAct(8));
     }
 
     @Test

@@ -15,19 +15,12 @@
           "type": "minecraft:item"
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 9.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 300,
+            "max": 900
+          },
           "weight": 5
         },
         {

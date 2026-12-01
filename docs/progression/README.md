@@ -60,19 +60,19 @@ single rows wherever an item has its own place on the ladder.
 An act ends on its boss (Ian, 2026-11-30): the kill is the act tab's last required node, and the boss's drop opens
 the next act, so "Opens with" is the previous act's boss drop. Each boss's summoner takes its own act's materials.
 
-| Act | Name | Age | Opens with | Materials | Coin | Default skill level |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | Copper | 1 |
-| 1 | The Tolling Ring | Brass Age | The wheel turns (Act 0's capstone: the first water wheel and millstone) | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | Copper | 5 |
-| 2 | Splinter Matriarch | Silver Age | Bellbronze and the Tuned Core (the Tolling Ring's drop) | Shardglass, lead, silver, rose gold, electrum | Silver | 10 |
-| 3 | Mossback Engine | Electric Age | the Splinter Core (the Splinter Matriarch's drop) | Verdigris, bronze, Resonium (refined), amethyst bronze | Silver | 15 |
-| 4 | Foundry Keeper | Steel Age | the Gearwork Heart (the Mossback Engine's drop) | Nether metals, steel, Scorchsteel, obsidian, blaze heat | Silver | 22 |
-| 5 | Overworld bosses | Alloy Age | Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop) | cobalt, Nether alloys, netherite, manyullyn, hepatizon | Gold | 30 |
-| 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | Gold | 38 |
-| 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
-| 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | Platinum | 55 |
-| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | Platinum | 65 |
-| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
+| Act | Name | Age | Opens with | Materials | Default skill level |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | 1 |
+| 1 | The Tolling Ring | Brass Age | The wheel turns (Act 0's capstone: the first water wheel and millstone) | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | 5 |
+| 2 | Splinter Matriarch | Silver Age | Bellbronze and the Tuned Core (the Tolling Ring's drop) | Shardglass, lead, silver, rose gold, electrum | 10 |
+| 3 | Mossback Engine | Electric Age | the Splinter Core (the Splinter Matriarch's drop) | Verdigris, bronze, Resonium (refined), amethyst bronze | 15 |
+| 4 | Foundry Keeper | Steel Age | the Gearwork Heart (the Mossback Engine's drop) | Nether metals, steel, Scorchsteel, obsidian, blaze heat | 22 |
+| 5 | Overworld bosses | Alloy Age | Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop) | cobalt, Nether alloys, netherite, manyullyn, hepatizon | 30 |
+| 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | 38 |
+| 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | 46 |
+| 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | 55 |
+| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | 65 |
+| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | 75 |
 
 Power is a ladder of three grids: Create rotation from Act 0, electricity (Crafts and Additions, the energy wires) from
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
@@ -97,6 +97,13 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 
 ## Rules every family follows
 
+- **Coins are one money, not an act's tier** (Ian, 2026-12-01: "coins should not be directly tied to the act"; #1500).
+  Copper, silver, gold and the diamond chip are four sizes of one amount (100 of one make the next; the purse holds it
+  in copper). No coin belongs to an act, opens anything or prices anything as "the act's coin": a payment is a worth,
+  and the coins it comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value
+  in copper, paid as the fewest coins; `tools/progression/coin_worth.py` converts a coin item entry, and regeneration
+  runs it), mob drops split their copper the same way, and fees name one coin for every act. How much a source pays
+  may still grow with its danger (a deeper ring's chest, a later boss), never which coin it pays.
 - **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
 1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
    same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's

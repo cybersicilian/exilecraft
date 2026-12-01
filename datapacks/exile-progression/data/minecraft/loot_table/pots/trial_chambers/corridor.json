@@ -7,19 +7,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          },
           "weight": 125
         },
         {
@@ -87,15 +80,8 @@
           ]
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": 3,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": 300,
           "weight": 5
         },
         {
@@ -125,19 +111,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          },
           "weight": 125
         },
         {
@@ -207,15 +186,8 @@
           ]
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": 3,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": 300,
           "weight": 5
         },
         {
@@ -245,19 +217,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          },
           "weight": 125
         },
         {
@@ -326,15 +291,8 @@
           "weight": 5
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": 3,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": 300,
           "weight": 5
         },
         {
@@ -364,19 +322,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          },
           "weight": 125
         },
         {
@@ -444,15 +395,8 @@
           "weight": 5
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": 3,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": 300,
           "weight": 5
         },
         {
@@ -482,19 +426,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          },
           "weight": 125
         },
         {
@@ -563,15 +500,8 @@
           "weight": 5
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": 3,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": 300,
           "weight": 5
         },
         {

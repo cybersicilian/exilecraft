@@ -86,7 +86,7 @@ Implants and augments write stats, never skill levels.
 
 **Legendary skills.** At 99, you can make a skill Legendary, as in Skyrim. It drops back to 15, gives its perks back as drafts (one per two perks, rounded up), and keeps a gold star in the Ledger. It levels again from there, so it feeds character XP again and leaves room to try another build.
 
-**Resets.** A town Scribe resets one constellation for coin in your act's coin. Attributes and feats are permanent.
+**Resets.** A town Scribe resets one constellation for a fee in coin. Attributes and feats are permanent.
 
 ### Flat bonuses from skill level
 

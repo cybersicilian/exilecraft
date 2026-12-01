@@ -53,16 +53,10 @@
           "weight": 4
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
+          "type": "exile_commons:coins",
+          "value": 10,
           "quality": 1,
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -88,18 +82,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 12.0
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 4,
+            "max": 12
+          }
         }
       ]
     }

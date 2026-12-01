@@ -8,15 +8,9 @@
           "weight": 1
         },
         {
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 10,
+          "weight": 2
         },
         {
           "name": "alexsmobs:mimicream",

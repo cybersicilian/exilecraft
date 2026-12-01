@@ -4752,3 +4752,27 @@ with defaults:
    water or climb more than 3 blocks off the planned line.
 4. **Plank bridges where a road must cross water**: spruce planks at the water's surface, three wide. Via Romana
    counts planks as road, so the road stays charted across. Macaw's Bridges stays a player's choice.
+
+## Coins are one money, not an act's tier (#1500; 2026-12-01)
+
+Ian, 1 Dec: "coins should not be directly tied to the act." Copper, silver, gold and the diamond chip were each "the
+act's coin" (copper 0-1, silver 2-4, gold 5-7, diamond chips 8+): a Coin column in the act table, loot that paid the
+act's coin, combination fees in the act's coin, ledger rows that put silver at Act 2 and gold at 5. The purse already
+held one amount and converted the coins on its own, so the tie said which coin, not how much. Applied (README rule
+"Coins are one money, not an act's tier"):
+
+1. **Loot pays a worth.** `exile_commons:coins` (Exile Commons' `CoinLoot`) is a loot entry with a `value` in copper
+   that pays the fewest coins, the way mob drops already split their copper. `tools/progression/coin_worth.py` turned
+   all 9,063 coin item entries in 1,096 tables into it at the same amount (a boss's "40-60 silver" is now
+   4,000-6,000 copper, so a few copper come with the silver). `fixup_datapack.py` and `structure_loot.py` run it and
+   `regen.sh --check` checks it, so no generator brings an act coin back. Coin piles' own block tables stay item drops.
+2. **Amounts may still grow with danger.** A deeper ring's chest and a later boss pay more, and an emerald in a
+   table still pays the coin it used to (one copper at Act 0, one gold at Act 5): only which coin it lands as follows
+   the amount now. Default kept so no table's money changed. The other road, an emerald in loot worth what a merchant
+   pays for one (100 copper, `exile/merchant_coins/vanilla.json`) at every act, is Ian's to pick.
+3. **One combining fee.** Every accessory combination costs a silver coin plus its tier part (brass, electrum, bronze,
+   Scorchsteel, echo shard, platinum); the part carries the act. Before: a copper coin at Act 1 up to a diamond chip
+   at Act 8.
+4. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
+   encyclopedia, progression map) lose their Coin column, `Coins.topCoinForAct` is gone (nothing called it), and the
+   shop's pacing reason no longer leans on "silver coinage". Dated calls above that name an act's coin are history.
