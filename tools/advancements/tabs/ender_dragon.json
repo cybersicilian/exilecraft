@@ -6,8 +6,13 @@
   "description": "A star over the beacon, rockets bound for the rocks in the sky, and at the end of everything a dragon circling an island.",
   "icon": "minecraft:dragon_egg",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
+  "gaps": {
+    "magic": "The ender school, the Ender Source Jar and the archmage's book all need the End, so the step is Act 9's: above_the_sky/ender_jar.",
+    "required": "14: the shipyard takes titanium, an Act 9 metal in today's ledger, and lead lining (#938) has no item to key a node on."
+  },
   "nodes": {
     "nether_star": {
+      "pillar": "fight",
       "frame": "goal",
       "icon": "minecraft:nether_star",
       "title": "The Star",
@@ -20,6 +25,7 @@
       ]
     },
     "beacon": {
+      "pillar": "survive",
       "parent": "nether_star",
       "frame": "goal",
       "icon": "minecraft:beacon",
@@ -34,6 +40,7 @@
       ]
     },
     "geiger": {
+      "pillar": "survive",
       "after": [
         "nether_star"
       ],
@@ -48,6 +55,7 @@
       ]
     },
     "essence_seeds": {
+      "pillar": "settle",
       "parent": "nether_star",
       "frame": "goal",
       "icon": "mysticalagriculture:infusion_altar",
@@ -62,6 +70,7 @@
       ]
     },
     "network": {
+      "pillar": "store",
       "parent": "nether_star",
       "frame": "goal",
       "icon": "ae2:certus_quartz_crystal",
@@ -84,6 +93,7 @@
       ]
     },
     "storage_bus": {
+      "pillar": "store",
       "parent": "network",
       "icon": "ae2:storage_bus",
       "title": "Every store, one index",
@@ -96,6 +106,7 @@
       ]
     },
     "autocraft": {
+      "pillar": "store",
       "parent": "network",
       "frame": "goal",
       "icon": "ae2:molecular_assembler",
@@ -115,6 +126,7 @@
       ]
     },
     "requester": {
+      "pillar": "store",
       "parent": "autocraft",
       "icon": "merequester:requester",
       "title": "Kept in stock",
@@ -128,6 +140,7 @@
       ]
     },
     "bulk_cell": {
+      "pillar": "store",
       "parent": "network",
       "icon": "megacells:bulk_item_cell",
       "title": "One thing, without end",
@@ -140,6 +153,7 @@
       ]
     },
     "cannon_interface": {
+      "pillar": "build",
       "parent": "network",
       "icon": "schematicenergistics:cannon_interface",
       "title": "Printed from the network",
@@ -153,6 +167,7 @@
       ]
     },
     "eyes": {
+      "pillar": "explore",
       "after": [
         "nether_star"
       ],
@@ -168,6 +183,7 @@
       ]
     },
     "stronghold": {
+      "pillar": "explore",
       "parent": "eyes",
       "icon": "minecraft:mossy_stone_bricks",
       "title": "The stronghold",
@@ -193,6 +209,7 @@
       ]
     },
     "the_end": {
+      "pillar": "explore",
       "parent": "stronghold",
       "frame": "goal",
       "icon": "minecraft:end_stone",
@@ -206,6 +223,7 @@
       ]
     },
     "shipyard": {
+      "pillar": "explore",
       "frame": "goal",
       "required": false,
       "icon": "celestech:rocket_shipyard",
@@ -227,6 +245,7 @@
       ]
     },
     "reactor": {
+      "pillar": "power",
       "after": [
         "exile_frontier:wither/current"
       ],
@@ -244,6 +263,7 @@
       ]
     },
     "airship": {
+      "pillar": "move",
       "after": [
         "exile_frontier:foundry_keeper/balloon"
       ],
@@ -260,6 +280,7 @@
       ]
     },
     "apostle": {
+      "pillar": "fight",
       "after": [
         "nether_star"
       ],
@@ -277,6 +298,7 @@
       ]
     },
     "deep_drill": {
+      "pillar": "make",
       "after": [
         "nether_star"
       ],
@@ -293,6 +315,7 @@
       ]
     },
     "battery": {
+      "pillar": "power",
       "after": [
         "nether_star"
       ],
@@ -308,6 +331,7 @@
       ]
     },
     "dragon_falls": {
+      "pillar": "fight",
       "parent": "the_end",
       "frame": "challenge",
       "icon": "minecraft:dragon_egg",

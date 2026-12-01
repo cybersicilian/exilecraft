@@ -8,6 +8,7 @@
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "nodes": {
     "gearwork_heart": {
+      "pillar": "fight",
       "frame": "goal",
       "exists": [
         "exile_frontier:gearwork_heart"
@@ -23,6 +24,7 @@
       ]
     },
     "sealed_door": {
+      "pillar": "explore",
       "hidden": true,
       "icon": "exile_frontier:descent_gate",
       "title": "The sealed stair",
@@ -42,6 +44,7 @@
       ]
     },
     "steel": {
+      "pillar": "make",
       "after": [
         "gearwork_heart"
       ],
@@ -57,6 +60,7 @@
       ]
     },
     "packager": {
+      "pillar": "store",
       "icon": "create:packager",
       "title": "Boxed and labelled",
       "description": "Carrying everything loose is the slow way. A packager boxes what it's fed, with an address on the label.",
@@ -76,6 +80,7 @@
       ]
     },
     "frogport": {
+      "pillar": "store",
       "icon": "create:package_frogport",
       "title": "Parcel post",
       "description": "Boxed things could be sent along a chain and caught at the other end, by something that snaps them out of the air.",
@@ -89,6 +94,7 @@
       "parent": "packager"
     },
     "pylons": {
+      "pillar": "power",
       "after": [
         "exile_frontier:first_spark/spark"
       ],
@@ -109,6 +115,7 @@
       ]
     },
     "balloon": {
+      "pillar": "move",
       "required": false,
       "icon": "aeronautics:adjustable_burner",
       "title": "Hot air",
@@ -130,6 +137,7 @@
       ]
     },
     "obsidian": {
+      "pillar": "make",
       "parent": "steel",
       "frame": "goal",
       "icon": "minecraft:obsidian",
@@ -144,6 +152,7 @@
       ]
     },
     "blast_proof": {
+      "pillar": "build",
       "parent": "obsidian",
       "icon": "exile_core:hardened_conduit_facade",
       "title": "Walls that stand",
@@ -156,6 +165,7 @@
       ]
     },
     "undergarden": {
+      "pillar": "explore",
       "parent": "steel",
       "frame": "goal",
       "icon": "undergarden:catalyst",
@@ -169,6 +179,7 @@
       ]
     },
     "under_table": {
+      "pillar": "survive",
       "parent": "undergarden",
       "icon": "undergarden:gloomgourd_pie",
       "title": "What grows below",
@@ -182,6 +193,7 @@
       ]
     },
     "froststeel": {
+      "pillar": "fight",
       "parent": "undergarden",
       "frame": "goal",
       "icon": "undergarden:froststeel_ingot",
@@ -195,6 +207,7 @@
       ]
     },
     "stoneborn": {
+      "pillar": "settle",
       "parent": "undergarden",
       "required": false,
       "icon": "undergarden:regalium_crystal",
@@ -208,6 +221,7 @@
       ]
     },
     "stock_ticker": {
+      "pillar": "store",
       "parent": "frogport",
       "required": false,
       "icon": "create:stock_ticker",
@@ -222,6 +236,7 @@
       ]
     },
     "turtle": {
+      "pillar": "build",
       "after": [
         "gearwork_heart"
       ],
@@ -237,6 +252,7 @@
       ]
     },
     "hover_pack": {
+      "pillar": "move",
       "after": [
         "gearwork_heart"
       ],
@@ -251,6 +267,7 @@
       ]
     },
     "apparatus": {
+      "pillar": "magic",
       "after": [
         "gearwork_heart"
       ],
@@ -267,6 +284,7 @@
       ]
     },
     "manasteel": {
+      "pillar": "make",
       "parent": "apparatus",
       "required": false,
       "icon": "botania:manasteel_ingot",
@@ -280,6 +298,7 @@
       ]
     },
     "wroughtnaut": {
+      "pillar": "fight",
       "frame": "challenge",
       "required": false,
       "hidden": true,
@@ -294,6 +313,7 @@
       ]
     },
     "keeper": {
+      "pillar": "fight",
       "parent": "sealed_door",
       "frame": "challenge",
       "icon": "exile_frontier:keepers_crucible",

@@ -8,6 +8,7 @@
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
   "nodes": {
     "splinter_core": {
+      "pillar": "fight",
       "frame": "goal",
       "exists": [
         "exile_frontier:splinter_core"
@@ -23,6 +24,7 @@
       ]
     },
     "spark": {
+      "pillar": "power",
       "after": [
         "splinter_core"
       ],
@@ -46,6 +48,7 @@
       ]
     },
     "wiring": {
+      "pillar": "power",
       "parent": "spark",
       "icon": "exile_core:red_wire",
       "title": "Coloured wires",
@@ -59,6 +62,7 @@
       ]
     },
     "diesel": {
+      "pillar": "power",
       "parent": "spark",
       "required": false,
       "icon": "createdieselgenerators:burner",
@@ -77,6 +81,7 @@
       ]
     },
     "bronze": {
+      "pillar": "fight",
       "parent": "spark",
       "frame": "goal",
       "required": true,
@@ -91,6 +96,7 @@
       ]
     },
     "facade": {
+      "pillar": "build",
       "parent": "spark",
       "required": true,
       "icon": "exile_core:conduit_facade",
@@ -104,6 +110,7 @@
       ]
     },
     "computer": {
+      "pillar": "make",
       "parent": "spark",
       "required": true,
       "icon": "computercraft:computer_normal",
@@ -123,6 +130,7 @@
       ]
     },
     "drawers": {
+      "pillar": "store",
       "after": [
         "splinter_core"
       ],
@@ -138,6 +146,7 @@
       ]
     },
     "drawer_controller": {
+      "pillar": "store",
       "parent": "drawers",
       "frame": "goal",
       "icon": "storagedrawers:controller",
@@ -152,6 +161,7 @@
       ]
     },
     "overhead": {
+      "pillar": "power",
       "parent": "wiring",
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Between buildings",
@@ -170,6 +180,7 @@
       ]
     },
     "wheels": {
+      "pillar": "move",
       "parent": "spark",
       "required": true,
       "icon": "simulated:steering_wheel",
@@ -189,6 +200,7 @@
       ]
     },
     "cannon": {
+      "pillar": "fight",
       "parent": "bronze",
       "required": false,
       "icon": "createbigcannons:solid_shot",
@@ -207,6 +219,7 @@
       ]
     },
     "magnet": {
+      "pillar": "make",
       "parent": "wheels",
       "required": false,
       "icon": "alexscaves:scarlet_magnet",
@@ -220,6 +233,7 @@
       ]
     },
     "frozen_sea": {
+      "pillar": "explore",
       "parent": "wheels",
       "required": false,
       "hidden": true,
@@ -234,6 +248,7 @@
       ]
     },
     "cumulonimbus": {
+      "pillar": "fight",
       "frame": "goal",
       "required": false,
       "icon": "minecraft:wind_charge",
@@ -247,6 +262,7 @@
       ]
     },
     "brood_mother": {
+      "pillar": "fight",
       "required": false,
       "hidden": true,
       "icon": "minecraft:cobweb",
@@ -260,6 +276,7 @@
       ]
     },
     "machine_kitchen": {
+      "pillar": "survive",
       "after": [
         "splinter_core"
       ],
@@ -281,6 +298,7 @@
       ]
     },
     "mellarium": {
+      "pillar": "settle",
       "parent": "machine_kitchen",
       "required": false,
       "icon": "complicated_bees:comb",
@@ -295,6 +313,7 @@
       ]
     },
     "novice": {
+      "pillar": "magic",
       "after": [
         "splinter_core"
       ],
@@ -311,6 +330,7 @@
       ]
     },
     "resonance": {
+      "pillar": "magic",
       "parent": "novice",
       "required": false,
       "icon": "exile_core:resonance_cell",
@@ -324,6 +344,7 @@
       ]
     },
     "vault": {
+      "pillar": "store",
       "parent": "drawers",
       "icon": "create:item_vault",
       "title": "Room for everything",
@@ -337,6 +358,7 @@
       ]
     },
     "jungle_temple": {
+      "pillar": "explore",
       "required": false,
       "hidden": true,
       "icon": "minecraft:mossy_cobblestone",
@@ -363,6 +385,7 @@
       ]
     },
     "magnetic": {
+      "pillar": "explore",
       "parent": "magnet",
       "required": false,
       "hidden": true,
@@ -377,6 +400,7 @@
       ]
     },
     "monument": {
+      "pillar": "fight",
       "after": [
         "splinter_core"
       ],
@@ -393,6 +417,7 @@
       ]
     },
     "mossback": {
+      "pillar": "fight",
       "after": [
         "splinter_core",
         "spark",

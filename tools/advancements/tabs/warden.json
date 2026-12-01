@@ -6,8 +6,12 @@
   "description": "The deep city is silent, and what it kept in its stone is mine to dig.",
   "icon": "minecraft:sculk_shrieker",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
+  "gaps": {
+    "store": "The ladder's cell is the advanced backpack upgrades, cut on 2026-12-01 (#1369); nothing else new is stored at Act 6."
+  },
   "nodes": {
     "cinderite": {
+      "pillar": "fight",
       "frame": "goal",
       "icon": "exile_frontier:cinderite_ingot",
       "title": "Cinderite",
@@ -20,6 +24,7 @@
       ]
     },
     "gimbal": {
+      "pillar": "fight",
       "frame": "goal",
       "icon": "exile_frontier:orrery_gimbal",
       "title": "The Orrery's gimbal",
@@ -32,6 +37,7 @@
       ]
     },
     "deep_dark": {
+      "pillar": "explore",
       "after": [
         "cinderite",
         "gimbal"
@@ -47,6 +53,7 @@
       ]
     },
     "echo_shards": {
+      "pillar": "explore",
       "parent": "deep_dark",
       "frame": "goal",
       "icon": "minecraft:echo_shard",
@@ -60,6 +67,7 @@
       ]
     },
     "soundproof": {
+      "pillar": "build",
       "parent": "deep_dark",
       "icon": "deeperdarker:soundproof_glass",
       "title": "Building silent",
@@ -72,6 +80,7 @@
       ]
     },
     "eldritch": {
+      "pillar": "magic",
       "parent": "echo_shards",
       "frame": "goal",
       "icon": "irons_spellbooks:eldritch_manuscript",
@@ -85,6 +94,7 @@
       ]
     },
     "echo_shelf": {
+      "pillar": "magic",
       "parent": "echo_shards",
       "icon": "apothic_enchanting:echoing_deepshelf",
       "title": "Shelves that listen",
@@ -97,6 +107,7 @@
       ]
     },
     "sculk_radar": {
+      "pillar": "power",
       "parent": "deep_dark",
       "required": false,
       "icon": "create_things_and_misc:vibration_mechanism",
@@ -111,6 +122,7 @@
       ]
     },
     "aether": {
+      "pillar": "explore",
       "parent": "gimbal",
       "frame": "goal",
       "icon": "minecraft:glowstone",
@@ -124,6 +136,7 @@
       ]
     },
     "aether_dungeons": {
+      "pillar": "fight",
       "parent": "aether",
       "frame": "challenge",
       "required": false,
@@ -138,6 +151,7 @@
       ]
     },
     "valkyrie_queen": {
+      "pillar": "fight",
       "frame": "challenge",
       "required": false,
       "icon": "aether:angelic_stone",
@@ -152,6 +166,7 @@
       "parent": "aether_dungeons"
     },
     "icestone_room": {
+      "pillar": "survive",
       "parent": "aether",
       "icon": "aether:icestone",
       "title": "A cold room",
@@ -165,6 +180,7 @@
       ]
     },
     "ambrosium": {
+      "pillar": "power",
       "parent": "aether",
       "icon": "aether:ambrosium_torch",
       "title": "The only flame",
@@ -177,6 +193,7 @@
       ]
     },
     "skyroot": {
+      "pillar": "build",
       "parent": "aether",
       "icon": "aether:skyroot_planks",
       "title": "Building in the sky",
@@ -190,6 +207,7 @@
       ]
     },
     "zanite": {
+      "pillar": "fight",
       "parent": "aether",
       "frame": "goal",
       "icon": "aether:zanite_gemstone",
@@ -203,6 +221,7 @@
       ]
     },
     "gravitite": {
+      "pillar": "fight",
       "parent": "zanite",
       "required": false,
       "icon": "aether:enchanted_gravitite",
@@ -216,6 +235,7 @@
       ]
     },
     "moa": {
+      "pillar": "move",
       "parent": "aether",
       "required": false,
       "icon": "aether:incubator",
@@ -242,6 +262,7 @@
       ]
     },
     "core_sample": {
+      "pillar": "make",
       "parent": "cinderite",
       "icon": "immersiveengineering:coresample",
       "title": "A core of the ground",
@@ -254,6 +275,7 @@
       ]
     },
     "excavator": {
+      "pillar": "make",
       "parent": "core_sample",
       "frame": "goal",
       "icon": "immersiveengineering:bucket_wheel",
@@ -267,6 +289,7 @@
       ]
     },
     "warden_falls": {
+      "pillar": "fight",
       "parent": "deep_dark",
       "frame": "challenge",
       "icon": "minecraft:sculk_shrieker",

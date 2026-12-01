@@ -35,7 +35,7 @@ subsystems bring that act (from the matrix, `matrix/`) until the act has 15 requ
 | Ender Dragon | 8 | 20 | 14 | 8 / 6 | Magic (its cell needs the End: Act 9); Make, Power and Move are optional |
 | Above the Sky | 9 | 23 | 16 | 13 / 8 | none (Settle is optional) |
 | The Hollow Star | 10 | 9 | 9 | 9 / 9 | everything but Fight and Power: the Reach ids do not exist yet |
-| Trades (12 tabs) | - | 2-7 each, 59 in all | all | 58 | most trades stop by Act 3 (#1409, #1411) |
+| Trades (12 tabs) | - | 2-8 each, 60 in all | all | 58 | most trades stop by Act 3 (#1409, #1411) |
 
 Acts 2-7 and 9 turn on 15 or more required nodes; Act 8 on 14 and Act 10 on 9 (why, and what would close them:
 [acts-8-10.md](acts-8-10.md)). The maps are [acts-1-3.md](acts-1-3.md), [acts-4-7.md](acts-4-7.md) and
@@ -136,7 +136,11 @@ That is roughly 130 trade nodes instead of 58, nearly all optional to the acts (
 2. **Act tabs 2-7** (medium, one lane, #1407): the table above, Acts 2-3 raised to 15, ids checked against the ledger.
 3. **Act tabs 8-10** (medium, one lane, #1408): mostly `exists`-keyed; Act 10 waits on the Reach item ids.
 4. **Trade tabs** (medium, #1409 for the twelve, #1411 for the nine new; two lanes: food-and-fields, magic-and-critters).
-5. **Pillar-coverage check** in `gen.py` (small, #1410): an act tab missing a node for a built or wired ladder cell fails.
+5. **Pillar-coverage check** in `gen.py` (small, #1410, done 2026-12-01): an act tab missing a node for a built or
+   wired ladder cell, or with fewer than 15 required nodes, fails unless its `gaps` says why; nodes carry a `pillar`.
+   Four trade nodes moved to the act their step opens at the same time: Fields' `seed_crop` (Act 8, the star),
+   Critters' `moa` (Act 6, the Aether's lock), Kitchen's `far_cuisine` (Act 5, the Descent; its End dishes are the
+   new `end_cuisine`, Act 9) and Alchemy's `cauldron` (Act 0, the clay cauldron; `flask` keeps Act 1).
 6. **Boot check** at the next boot (#1251): the new required nodes fire.
 
 At most four lanes at once (the fan-out cap).

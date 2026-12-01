@@ -8,6 +8,7 @@
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
   "nodes": {
     "bellbronze": {
+      "pillar": "fight",
       "frame": "goal",
       "icon": "exile_frontier:bellbronze_ingot",
       "title": "Bellbronze",
@@ -24,6 +25,7 @@
       ]
     },
     "precision": {
+      "pillar": "power",
       "parent": "bellbronze",
       "required": true,
       "icon": "create:precision_mechanism",
@@ -37,6 +39,7 @@
       ]
     },
     "steam": {
+      "pillar": "power",
       "after": [
         "bellbronze",
         "precision"
@@ -67,6 +70,7 @@
       "parent": "precision"
     },
     "arm": {
+      "pillar": "store",
       "parent": "steam",
       "required": true,
       "icon": "create:mechanical_arm",
@@ -81,6 +85,7 @@
       ]
     },
     "ejector": {
+      "pillar": "store",
       "parent": "arm",
       "icon": "create:weighted_ejector",
       "title": "Across the gap",
@@ -94,6 +99,7 @@
       ]
     },
     "battery": {
+      "pillar": "power",
       "parent": "steam",
       "icon": "create_connected:kinetic_battery",
       "title": "Turning, saved",
@@ -107,6 +113,7 @@
       ]
     },
     "grey_metals": {
+      "pillar": "make",
       "after": [
         "bellbronze"
       ],
@@ -126,6 +133,7 @@
       "parent": "bellbronze"
     },
     "cupel": {
+      "pillar": "make",
       "parent": "grey_metals",
       "required": false,
       "icon": "exile_core:cupel_hearth",
@@ -140,6 +148,7 @@
       ]
     },
     "printer": {
+      "pillar": "build",
       "parent": "grey_metals",
       "required": false,
       "icon": "chiselsandbits:chiseled_printer",
@@ -154,6 +163,7 @@
       ]
     },
     "deep_map": {
+      "pillar": "explore",
       "after": [
         "bellbronze"
       ],
@@ -174,6 +184,7 @@
       ]
     },
     "cave_biomes": {
+      "pillar": "explore",
       "hidden": true,
       "required": false,
       "icon": "alexscaves:amber_curiosity",
@@ -192,6 +203,7 @@
       "parent": "deep_map"
     },
     "flight": {
+      "pillar": "move",
       "parent": "deep_map",
       "required": false,
       "icon": "alexscaves:subterranodon_egg",
@@ -218,6 +230,7 @@
       ]
     },
     "heart_of_the_sea": {
+      "pillar": "explore",
       "after": [
         "bellbronze"
       ],
@@ -238,6 +251,7 @@
       ]
     },
     "ancient_guardian": {
+      "pillar": "fight",
       "frame": "goal",
       "required": false,
       "icon": "legendary_monsters:eye_of_many_ribs",
@@ -251,6 +265,7 @@
       ]
     },
     "raid": {
+      "pillar": "fight",
       "after": [
         "bellbronze"
       ],
@@ -272,6 +287,7 @@
       "any": true
     },
     "graft": {
+      "pillar": "settle",
       "required": false,
       "icon": "exile_core:peach_seed",
       "title": "A tree that comes true",
@@ -284,6 +300,7 @@
       ]
     },
     "gravebell": {
+      "pillar": "magic",
       "hidden": true,
       "required": false,
       "icon": "exile_core:gravebell_bloom",
@@ -297,6 +314,7 @@
       ]
     },
     "feast": {
+      "pillar": "survive",
       "after": [
         "bellbronze"
       ],
@@ -314,6 +332,7 @@
       ]
     },
     "deed": {
+      "pillar": "settle",
       "parent": "feast",
       "required": false,
       "icon": "exile_commons:outpost_deed",
@@ -327,6 +346,7 @@
       ]
     },
     "quicksilver": {
+      "pillar": "magic",
       "parent": "grey_metals",
       "required": true,
       "icon": "chemlib:mercury",
@@ -340,6 +360,7 @@
       ]
     },
     "tome": {
+      "pillar": "magic",
       "parent": "quicksilver",
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "Pages to keep",
@@ -352,6 +373,7 @@
       ]
     },
     "ward_ring": {
+      "pillar": "magic",
       "parent": "tome",
       "icon": "irons_spellbooks:frostward_ring",
       "title": "A ward on the finger",
@@ -364,6 +386,7 @@
       ]
     },
     "islands": {
+      "pillar": "explore",
       "required": false,
       "hidden": true,
       "icon": "minecraft:sand",
@@ -396,6 +419,7 @@
       ]
     },
     "mage_tower": {
+      "pillar": "explore",
       "required": false,
       "hidden": true,
       "icon": "irons_spellbooks:scroll",
@@ -428,6 +452,7 @@
       ]
     },
     "crossbow": {
+      "pillar": "fight",
       "after": [
         "bellbronze"
       ],
@@ -442,6 +467,7 @@
       ]
     },
     "matriarch": {
+      "pillar": "fight",
       "parent": "steam",
       "after": [
         "bellbronze",

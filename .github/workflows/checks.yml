@@ -46,6 +46,8 @@ jobs:
           fi
       - name: Every pillar has a verb at every act, every material a job (tier ladder)
         run: python3 tools/progression/check_ladder.py --check
+      - name: Advancement tabs are current, and every act tab moves every pillar its ladder builds (#1410)
+        run: python3 tools/advancements/gen.py --check
       - name: Every later-tier problem has several orthogonal roads (problem register)
         run: python3 tools/progression/check_problems.py --check
       - name: Every gem is a mineral with its own verb, and gems.md is current (gem roster, #1517)

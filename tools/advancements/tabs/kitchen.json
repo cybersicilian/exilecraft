@@ -116,16 +116,32 @@
     "far_cuisine": {
       "parent": "feast",
       "after": [
-        "exile_frontier:foundry_keeper/root"
+        "exile_frontier:slag_regent/root"
       ],
       "icon": "farmersdelight:nether_salad",
       "title": "Far cuisine",
-      "description": "The fungus down there is edible, if you're brave. So, they say, is the fruit at the end of the world.",
+      "description": "The fungus down there is edible, if you're brave. So are the roots in the soul soil, and a kitchen knows what to do with both.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "eat",
-          "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle|garnished:chorus_cookie|garnished:chorus_bowl"
+          "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle"
+        }
+      ]
+    },
+    "end_cuisine": {
+      "parent": "far_cuisine",
+      "after": [
+        "exile_frontier:above_the_sky/root"
+      ],
+      "icon": "garnished:chorus_cookie",
+      "title": "The fruit at the end of the world",
+      "description": "The purple fruit out on the far islands is sour and strange, and nobody eats it raw twice. Baked into a cookie or cooked down in a bowl, it's a dish.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "garnished:chorus_cookie|garnished:chorus_bowl"
         }
       ]
     }

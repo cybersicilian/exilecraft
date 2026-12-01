@@ -6,8 +6,12 @@
   "description": "Its gimbal still turns. With it, I could stay in the air.",
   "icon": "exile_frontier:kindled_crucible",
   "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
+  "gaps": {
+    "settle": "Rail-linked towns are wired (#29): Commons reports no link to the player, so the only evidence is the two stations `rails` already reads. The Commons tab's rail_town records it."
+  },
   "nodes": {
     "scorchsteel": {
+      "pillar": "fight",
       "frame": "goal",
       "icon": "exile_frontier:scorchsteel_ingot",
       "title": "Scorchsteel",
@@ -24,6 +28,7 @@
       ]
     },
     "nether": {
+      "pillar": "explore",
       "frame": "goal",
       "icon": "minecraft:obsidian",
       "title": "Into the Nether",
@@ -39,6 +44,7 @@
       ]
     },
     "foundry": {
+      "pillar": "make",
       "parent": "nether",
       "frame": "goal",
       "icon": "tconstruct:foundry_controller",
@@ -53,6 +59,7 @@
       ]
     },
     "fortress": {
+      "pillar": "explore",
       "parent": "nether",
       "required": false,
       "icon": "minecraft:nether_bricks",
@@ -82,6 +89,7 @@
       ]
     },
     "twilight": {
+      "pillar": "explore",
       "frame": "goal",
       "required": false,
       "icon": "twilightforest:twilight_oak_sapling",
@@ -98,6 +106,7 @@
       ]
     },
     "naga": {
+      "pillar": "fight",
       "parent": "twilight",
       "frame": "challenge",
       "hidden": true,
@@ -113,6 +122,7 @@
       ]
     },
     "rails": {
+      "pillar": "move",
       "icon": "create:track_station",
       "title": "Running a line",
       "description": "Carts get stuck and roads are slow. Track between two stations, and a train that knows its stops, would bring the ore home without me.",
@@ -131,6 +141,7 @@
       ]
     },
     "dead_king": {
+      "pillar": "fight",
       "frame": "challenge",
       "hidden": true,
       "required": false,
@@ -145,6 +156,7 @@
       ]
     },
     "far_cuisine": {
+      "pillar": "survive",
       "parent": "nether",
       "icon": "farmersdelight:nether_salad",
       "title": "Eating the Nether",
@@ -158,6 +170,7 @@
       ]
     },
     "blazing": {
+      "pillar": "power",
       "parent": "nether",
       "frame": "goal",
       "icon": "create:blaze_cake",
@@ -171,6 +184,7 @@
       ]
     },
     "fireproof": {
+      "pillar": "build",
       "parent": "nether",
       "icon": "minecraft:crimson_planks",
       "title": "Wood that won't burn",
@@ -184,6 +198,7 @@
       ]
     },
     "apprentice": {
+      "pillar": "magic",
       "parent": "nether",
       "frame": "goal",
       "icon": "ars_nouveau:apprentice_spell_book",
@@ -197,6 +212,7 @@
       ]
     },
     "cobalt": {
+      "pillar": "fight",
       "parent": "foundry",
       "frame": "goal",
       "icon": "tconstruct:cobalt_ingot",
@@ -210,6 +226,7 @@
       ]
     },
     "manyullyn": {
+      "pillar": "fight",
       "parent": "cobalt",
       "required": false,
       "icon": "tconstruct:manyullyn_ingot",
@@ -223,6 +240,7 @@
       ]
     },
     "netherite": {
+      "pillar": "make",
       "parent": "foundry",
       "frame": "goal",
       "icon": "minecraft:netherite_ingot",
@@ -236,6 +254,7 @@
       ]
     },
     "timetable": {
+      "pillar": "store",
       "parent": "rails",
       "icon": "create:schedule",
       "title": "On a timetable",
@@ -248,6 +267,7 @@
       ]
     },
     "servant": {
+      "pillar": "magic",
       "after": [
         "scorchsteel"
       ],
@@ -263,6 +283,7 @@
       ]
     },
     "forgotten_guardian": {
+      "pillar": "fight",
       "frame": "challenge",
       "required": false,
       "hidden": true,
@@ -277,6 +298,7 @@
       ]
     },
     "kindled": {
+      "pillar": "fight",
       "after": [
         "nether"
       ],
@@ -291,6 +313,7 @@
       ]
     },
     "regent": {
+      "pillar": "fight",
       "frame": "challenge",
       "icon": "exile_frontier:kindled_crucible",
       "title": "The Slag Regent",
@@ -318,6 +341,7 @@
       ]
     },
     "lens": {
+      "pillar": "fight",
       "after": [
         "nether"
       ],
@@ -332,6 +356,7 @@
       ]
     },
     "orrery": {
+      "pillar": "fight",
       "frame": "challenge",
       "icon": "exile_frontier:storm_lens",
       "title": "The Gale Orrery",
@@ -359,6 +384,7 @@
       ]
     },
     "storm_night": {
+      "pillar": "survive",
       "parent": "orrery",
       "required": false,
       "icon": "minecraft:lightning_rod",

@@ -28,8 +28,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/fire",
-          "exile_frontier:tolling_ring/root"
+          "exile_core:landfall/fire"
         ],
         "any": false
       }

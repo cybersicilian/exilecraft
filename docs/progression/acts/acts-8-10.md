@@ -19,14 +19,14 @@ Act 8 is one short of fifteen and Act 10 is unchanged; both are explained under 
 
 | Pillar | Act 8 Ender Dragon | Act 9 Above the Sky | Act 10 The Hollow Star |
 | --- | --- | --- | --- |
-| Survive | **beacon, geiger** | **space_suit**, hermetic_seal | none (#1076) |
+| Survive | **beacon, geiger** | **space_suit**, implant, hermetic_seal | none (#1076) |
 | Settle | **essence_seeds** (the infusion altar) | ward_torch | none (#1074) |
 | Build | **cannon_interface** | **factory_building** | none (#1076) |
 | Make | deep_drill | **titanium_alloy** | none (#52) |
 | Power | reactor, battery | **star_radar**, nebula_condenser | **stellar_cannon** |
 | Store | **network, storage_bus, autocraft, requester, bulk_cell** | **ender_chest, shulker, spatial**, quantum_ring | none (#1077) |
 | Move | airship | **rocket** | none (#1081) |
-| Magic | none (see below) | **ender_jar**, implant | none (#558) |
+| Magic | none (see below) | **ender_jar** | none (#558) |
 | Fight | **nether_star, dragon_falls**, apostle *(hidden)* | **dragons_breath**, **siege_loom, cannon_walker, drill_abbot** *(exists)*, enderite, void_worm | **the three cores, escapement, crucible_wyrm, arc_tyrant, prism_choir, hollow_star** *(exists)* |
 | Explore | **eyes, stronghold, the_end**, shipyard | **outer_end, orbit, moon** | none (#1081) |
 
@@ -88,6 +88,13 @@ When the Reaches are built, each Reach adds five required nodes to the tab (twen
 | Its exotic alloyed | `have` the alloy (spring steel, charged copper, starlit crystal) | #52, item rows |
 | Its resident rescued | a hint or item from the rescue | #1074 (residents are town flags today) |
 | Its focus made | `have` the focus | #736, #558 |
+
+## What the check holds
+
+`gen.py` refuses a tab that has no node for a pillar its ladder cell builds, or fewer than fifteen required nodes,
+unless the tab's `gaps` says why (the rule is in [acts-4-7.md](acts-4-7.md)). Here that is Act 8's Magic and its
+fourteen required, and Act 10's nine. Act 10's pillars are all designed, so the check asks for none of them yet; the
+day a Reach cell is marked built or wired, it asks for that pillar's node.
 
 ## Not done here
 

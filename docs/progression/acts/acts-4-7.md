@@ -52,6 +52,13 @@ its `after` lists every other required node of the tab.
 
 ### Pillars without a node, and why
 
+`gen.py` checks this table (#1410). Every node of an act tab names its `pillar`, and a tab must have a node in every
+pillar whose ladder cell is built or wired at its act, and fifteen required nodes. A tab that falls short says why in
+its `gaps` (`{"settle": "why"}`, or `"required"` for the count), and a gap that stops being true fails the check too,
+so the list below cannot go stale. The gaps the tabs carry today are Settle in Act 5, Store in Act 6, and Survive and
+Settle in Act 7. A cell that is only designed asks for nothing yet (Act 6's Settle and Survive, Act 7's Fight), and
+an optional node counts (Act 6's Move).
+
 - **Settle, Acts 5-7.** Act 5's cell is rail-linked towns, wired (#29): Commons has the train link, but nothing reports
   it to a player, so the Commons tab's `rail_town` (two stations placed) is all a criterion can read, and that is the
   same evidence as `rails`. Act 6's is the Delver (#1074), designed: residents are kept as town flags, with no item or
