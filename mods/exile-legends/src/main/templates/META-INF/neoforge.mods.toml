@@ -49,3 +49,6 @@ the Founding Record, and the Calling.
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+[[mixins]]
+    config="exile_legends.mixins.json"
