@@ -12,14 +12,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
-import net.minecraft.core.Holder;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.border.WorldBorder;
@@ -29,22 +25,26 @@ import net.minecraft.world.level.levelgen.RandomState;
 /**
  * Samples a level as it generates, on a square grid of {@code step} blocks round (0, 0): the surface biome (asked of
  * the level's own biome source at the land's height, as chunk generation asks it, so ungenerated land reads the same
- * as generated land), the land or sea-floor height (TerrainHeight, the generator's column without its aquifer), the ring and the named region (from Geography, where the level is
- * ring-laid). The Boundary Seas past the land's circle are sampled but belong to no ring or region; a column past the
- * sea's wrapping square or the world border is {@link #VOID}. Off the server thread, on a few
- * low-priority threads of its own; inputs are taken on the server thread by the caller.
+ * as generated land), the land or sea-floor height (TerrainHeight, the generator's column without its aquifer), the
+ * ring and the named region (from Geography, where the level is ring-laid). Under a ceiling (the Nether, the
+ * Undergarden, the Core) the height is the floor of the highest open space, {@link #SOLID} where the column is rock
+ * all the way down, and the biome is read there. The Boundary Seas past the land's circle are sampled but belong to no
+ * ring or region; a column past the sea's wrapping square or the world border is {@link #VOID}. Inputs are taken on the
+ * server thread by the caller; the work runs on the map's pool.
  */
 public final class WorldMapSampler {
     public static final int VOID = 0xFFFF;
+    /** The height of a column that is solid from roof to floor. */
+    public static final short SOLID = Short.MIN_VALUE;
 
-    /** What the sampler reads. geography and rings are null outside a ring-laid level. */
+    /** What the sampler reads. geography is null outside a ring-laid level. */
     public record Source(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights, WorldBorder border,
                          boolean ceiling, @Nullable Geography geography) {
     }
 
     /** Row-major grids of size x size samples; sample (i, j) stands at x = origin + i * step, z = origin + j * step. */
     public record Result(int step, int origin, int size, short[] biome, short[] height, byte[] ring, short[] region,
-                         List<Holder<Biome>> biomes, List<Region> regions, long millis) {
+                         List<Region> regions, long millis) {
     }
 
     private final Source src;
@@ -52,17 +52,17 @@ public final class WorldMapSampler {
     private final int radius;
     private final int size;
     private final TerrainHeight land;
-    private final Map<Holder<Biome>, Integer> biomeIndex = new ConcurrentHashMap<>();
-    private final List<Holder<Biome>> biomes = Collections.synchronizedList(new ArrayList<>());
+    private final WorldMapBiomes biomes;
     private final Map<Region.Key, Integer> regionIndex = new ConcurrentHashMap<>();
     private final List<Region.Key> keys = Collections.synchronizedList(new ArrayList<>());
 
-    public WorldMapSampler(Source src, int step, int radius) {
+    public WorldMapSampler(Source src, int step, int radius, WorldMapBiomes biomes) {
         this.src = src;
         this.step = step;
         this.radius = radius - Math.floorMod(radius, step);
         this.size = 2 * this.radius / step + 1;
         this.land = new TerrainHeight(src.generator(), src.random(), src.heights());
+        this.biomes = biomes;
     }
 
     public int size() {
@@ -70,71 +70,55 @@ public final class WorldMapSampler {
     }
 
     /** Samples every column, then names every region met; progress gets a line now and then. */
-    public Result run(int threads, Consumer<String> progress) throws Exception {
+    public Result run(ExecutorService pool, String what, Consumer<String> progress) throws Exception {
         long t0 = System.currentTimeMillis();
         int n = size * size;
         short[] biome = new short[n];
         short[] height = new short[n];
         byte[] ring = new byte[n];
         short[] region = new short[n];
-        ExecutorService pool = Executors.newFixedThreadPool(threads, r -> {
-            Thread t = new Thread(r, "Exile-WorldMap");
-            t.setDaemon(true);
-            t.setPriority(Thread.MIN_PRIORITY);
-            return t;
-        });
-        try {
-            AtomicInteger rows = new AtomicInteger();
-            List<Future<?>> jobs = new ArrayList<>();
-            for (int j = 0; j < size; j++) {
-                int row = j;
-                jobs.add(pool.submit(() -> {
-                    sampleRow(row, biome, height, ring, region);
-                    int done = rows.incrementAndGet();
-                    if (done % Math.max(1, size / 10) == 0) {
-                        progress.accept("World map: " + 100 * done / size + "% of the columns sampled");
-                    }
-                }));
-            }
-            for (Future<?> f : jobs) {
-                f.get();
-            }
-            List<Region> named = nameRegions(pool, progress);
-            return new Result(step, -radius, size, biome, height, ring, region, List.copyOf(biomes), named,
-                    System.currentTimeMillis() - t0);
-        } finally {
-            pool.shutdownNow();
-        }
+        WorldMapJobs.rows(pool, size, j -> sampleRow(j, biome, height, ring, region), what, progress);
+        List<Region> named = nameRegions(pool, progress);
+        return new Result(step, -radius, size, biome, height, ring, region, named, System.currentTimeMillis() - t0);
     }
 
     private void sampleRow(int j, short[] biome, short[] height, byte[] ring, short[] region) {
         BiomeSource source = src.generator().getBiomeSource();
         Climate.Sampler climate = src.random().sampler();
         BoundarySea sea = source instanceof RingBiomeSource r ? r.sea() : BoundarySea.NONE;
-        TerrainHeight land = this.land;
+        int seaLevel = src.generator().getSeaLevel();
         Cells cells = src.geography() == null ? null : src.geography().regions().cells();
         int z = -radius + j * step;
         for (int i = 0; i < size; i++) {
             int x = -radius + i * step;
             int k = j * size + i;
-            if (!src.border().isWithinBounds(x + 0.5, z + 0.5)
-                    || sea.on() && (Math.abs(x) > sea.half() || Math.abs(z) > sea.half())) {
+            ring[k] = (byte) 0xFF;
+            region[k] = (short) VOID;
+            if (!onMap(src, sea, x, z)) {
                 biome[k] = (short) VOID;
-                region[k] = (short) VOID;
-                ring[k] = (byte) 0xFF;
                 continue;
             }
-            int y = src.ceiling() ? src.generator().getSeaLevel() : land.at(x, z);
-            height[k] = (short) y;
-            biome[k] = (short) indexOf(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, climate));
+            int y;
+            if (src.ceiling()) {
+                int floor = land.floor(x, z);
+                height[k] = floor == TerrainHeight.SOLID ? SOLID : (short) floor;
+                y = floor == TerrainHeight.SOLID ? seaLevel : floor;
+            } else {
+                y = land.at(x, z);
+                height[k] = (short) y;
+            }
+            biome[k] = (short) biomes.indexOf(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, climate));
             if (cells != null && !sea.sea(x, z)) {
                 ring[k] = (byte) cells.ringOf(cells.cellAt(x, z));
                 region[k] = (short) indexOf(src.geography().regions().keyAt(x, z));
-            } else {
-                ring[k] = (byte) 0xFF;
-                region[k] = (short) VOID;
             }
         }
+    }
+
+    /** Whether (x, z) is on the map: inside the world border and the Boundary Seas' wrapping square. */
+    static boolean onMap(Source src, BoundarySea sea, int x, int z) {
+        return src.border().isWithinBounds(x + 0.5, z + 0.5)
+                && !(sea.on() && (Math.abs(x) > sea.half() || Math.abs(z) > sea.half()));
     }
 
     /** Builds every region the grid met (name, kind, peak), in key order. */
@@ -154,19 +138,6 @@ public final class WorldMapSampler {
             out.add(f.get());
         }
         return out;
-    }
-
-    private int indexOf(Holder<Biome> b) {
-        Integer i = biomeIndex.get(b);
-        if (i != null) {
-            return i;
-        }
-        synchronized (biomes) {
-            return biomeIndex.computeIfAbsent(b, x -> {
-                biomes.add(x);
-                return biomes.size() - 1;
-            });
-        }
     }
 
     private int indexOf(Region.Key key) {

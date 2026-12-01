@@ -1,24 +1,34 @@
 package com.cybersicilian.exile_wilderness.world.worldmap;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
+import com.cybersicilian.exile_wilderness.world.globe.GlobeLayers;
 import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.cybersicilian.exile_wilderness.world.places.TerrainHeight;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 import java.util.stream.IntStream;
+import javax.annotation.Nullable;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -30,7 +40,10 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /exile_wilderness worldmap [step] [radius]: samples the level you stand in as it generates (biomes, height, rings
  * and named regions, ungenerated land included) and writes a web map, one page that opens from disk, to
  * {@code <world>/exile_worldmap/<dimension>.html} beside its data ({@code .json}). The step defaults to 16 blocks; the
- * radius to the Boundary Seas' wrapping edge, or half the world border (at most 10,000) where there is no sea. The whole overworld disc takes a few minutes, off the server thread.
+ * radius to the Boundary Seas' wrapping edge, or half the world border (at most 10,000) where there is no sea. In the
+ * overworld it also maps the globe (docs/worldmap.md): the underground at true scale (cells of 8 blocks on a grid of
+ * twice the step), the Undergarden, the Nether and the Core as the layers below, and the forecast structure sites and
+ * the founded towns. Off the server thread, a few minutes for the whole disc.
  */
 public final class WorldMapCommand {
     private static final AtomicBoolean RUNNING = new AtomicBoolean();
@@ -50,6 +63,18 @@ public final class WorldMapCommand {
                                                 IntegerArgumentType.getInteger(ctx, "radius")))))));
     }
 
+    /** A layer of the globe under the crust (docs/globe.md), outermost first. */
+    private record Shell(String name, ResourceKey<Level> dimension) {
+    }
+
+    private static final List<Shell> SHELLS = List.of(new Shell("Mantle", GlobeLayers.UNDERGARDEN),
+            new Shell("Outer core", Level.NETHER), new Shell("Inner core", GlobeLayers.CORE));
+
+    /** A lower layer's inputs, taken on the server thread. */
+    private record Lower(Shell shell, WorldMapSampler sampler, double scale, int disc, int seaLevel, int minY, int maxY,
+                         boolean ceiling) {
+    }
+
     private static int export(CommandSourceStack src, int step, int radiusArg) {
         if (!RUNNING.compareAndSet(false, true)) {
             src.sendFailure(Component.literal("A world map is already being made."));
@@ -62,25 +87,71 @@ public final class WorldMapCommand {
         // The land's radius; with the Boundary Seas the map runs on to the square where the sea wraps.
         int border = sea.on() ? sea.radius() : (int) Math.min(10_000, level.getWorldBorder().getSize() / 2);
         int radius = radiusArg > 0 ? radiusArg : sea.on() ? sea.half() : border;
-        WorldMapSampler.Source source = new WorldMapSampler.Source(level.getChunkSource().getGenerator(),
-                level.getChunkSource().randomState(), LevelHeightAccessor.create(level.getMinBuildHeight(), level.getHeight()),
-                level.getWorldBorder(), level.dimensionType().hasCeiling(), Places.of(level));
-        WorldMapSampler sampler = new WorldMapSampler(source, step, radius);
+        WorldMapBiomes biomes = new WorldMapBiomes();
+        WorldMapSampler.Source source = source(level, Places.of(level));
+        WorldMapSampler sampler = new WorldMapSampler(source, step, radius, biomes);
+        // The overworld carries the globe: its underground, the layers below, and the sites on it.
+        boolean globe = level.dimension() == Level.OVERWORLD;
+        WorldMapVolume volume = globe ? new WorldMapVolume(source, 2 * step, radius, 8, 32, biomes) : null;
+        WorldMapPlaces places = globe ? new WorldMapPlaces(level.getChunkSource().getGeneratorState(), source, radius) : null;
+        List<RegionTowns.Founded> towns = globe ? RegionTowns.founded(server).stream()
+                .filter(t -> t.dimension().equals(level.dimension().location().toString())).toList() : List.of();
+        List<Lower> lower = new ArrayList<>();
+        for (Shell shell : globe ? SHELLS : List.<Shell>of()) {
+            ServerLevel l = server.getLevel(shell.dimension());
+            if (l == null) {
+                continue;
+            }
+            int disc = (int) Math.min(border, l.getWorldBorder().getSize() / 2);
+            if (shell.dimension() == GlobeLayers.CORE && disc >= border) {
+                disc = (int) GlobeLayers.CORE_RADIUS;
+            }
+            // About as many samples across as the crust's, so each layer reads as sharply on its smaller sphere.
+            int layerStep = Math.max(1, Math.round(disc * (float) step / radius));
+            lower.add(new Lower(shell, new WorldMapSampler(source(l, null), layerStep, disc, biomes),
+                    1 / l.dimensionType().coordinateScale(), disc, l.getSeaLevel(), l.getMinBuildHeight(),
+                    l.getMaxBuildHeight(), l.dimensionType().hasCeiling()));
+        }
         String dim = level.dimension().location().toString();
         String name = dim.replace(':', '_').replace('/', '_');
         Path dir = server.getWorldPath(LevelResource.ROOT).resolve("exile_worldmap");
         long seed = level.getSeed();
+        int seaLevel = level.getSeaLevel();
+        int minY = level.getMinBuildHeight();
+        int maxY = level.getMaxBuildHeight();
         // All but two cores: the map is an operator's tool run on a quiet server (pause pregeneration first).
         int threads = Math.max(2, Math.min(16, Runtime.getRuntime().availableProcessors() - 2));
         say(src, "Making the world map of " + dim + ": " + sampler.size() + " by " + sampler.size() + " samples, "
-                + step + " blocks apart, on " + threads + " threads...");
+                + step + " blocks apart" + (globe ? ", with its underground, " + lower.size() + " layers below and its sites" : "")
+                + ", on " + threads + " threads...");
+        Consumer<String> progress = line -> server.execute(() -> say(src, line));
         CompletableFuture.supplyAsync(() -> {
+            long t0 = System.currentTimeMillis();
+            ExecutorService pool = WorldMapJobs.pool(threads);
             try {
-                WorldMapSampler.Result r = sampler.run(threads, line -> server.execute(() -> say(src, line)));
-                return WorldMapPage.write(WorldMapPage.json(r, dim, seed, level.getSeaLevel(), border,
-                        rings == null ? null : rings.layout(), sea), dir, name);
+                WorldMapSampler.Result top = sampler.run(pool, "surface", progress);
+                WorldMapVolume.Result under = volume == null ? null : volume.run(pool, progress);
+                List<WorldMapPage.Layer> layers = new ArrayList<>();
+                for (Lower l : lower) {
+                    WorldMapSampler.Result r = l.sampler().run(pool, l.shell().name().toLowerCase(Locale.ROOT), progress);
+                    layers.add(new WorldMapPage.Layer(l.shell().name(), l.shell().dimension().location().toString(),
+                            l.scale(), l.disc(), l.seaLevel(), l.minY(), l.maxY(), l.ceiling(), r));
+                }
+                WorldMapPlaces.Result sites = places == null ? null : places.run(pool, towns, progress);
+                if (sites != null) {
+                    int n = sites.at().length / 3;
+                    progress.accept("World map: " + n + " sites forecast, " + sites.kinds().size() + " kinds, "
+                            + sites.towns().size() + " towns" + (sites.skipped().isEmpty() ? "" : "; left out "
+                            + sites.skipped()));
+                }
+                progress.accept("World map: writing");
+                return WorldMapPage.write(WorldMapPage.json(new WorldMapPage.Top(top, dim, seed, seaLevel, minY, maxY,
+                        border, rings == null ? null : rings.layout(), sea), layers, biomes.all(), under, sites,
+                        System.currentTimeMillis() - t0), dir, name);
             } catch (Exception e) {
                 throw new IllegalStateException(e);
+            } finally {
+                pool.shutdownNow();
             }
         }).whenComplete((page, error) -> server.execute(() -> {
             RUNNING.set(false);
@@ -95,6 +166,12 @@ public final class WorldMapCommand {
                             .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, page.toAbsolutePath().toString()))), true);
         }));
         return 1;
+    }
+
+    private static WorldMapSampler.Source source(ServerLevel level, @Nullable Geography geography) {
+        return new WorldMapSampler.Source(level.getChunkSource().getGenerator(), level.getChunkSource().randomState(),
+                LevelHeightAccessor.create(level.getMinBuildHeight(), level.getHeight()), level.getWorldBorder(),
+                level.dimensionType().hasCeiling(), geography);
     }
 
     /**

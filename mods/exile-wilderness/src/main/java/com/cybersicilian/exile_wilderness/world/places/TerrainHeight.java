@@ -1,21 +1,12 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
-import java.util.Arrays;
 import javax.annotation.Nullable;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Aquifer;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
-import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.blending.Blender;
 
 /**
  * The land's height at a column, where solid ground starts: what {@code getBaseHeight(OCEAN_FLOOR_WG)} answers, for
@@ -37,8 +28,8 @@ public final class TerrainHeight {
         this.generator = generator;
         this.random = random;
         this.heights = heights;
-        if (generator instanceof NoiseBasedChunkGenerator noise) {
-            NoiseGeneratorSettings s = noise.generatorSettings().value();
+        NoiseGeneratorSettings s = NoiseColumn.settings(generator);
+        if (s != null) {
             this.bare = new NoiseGeneratorSettings(s.noiseSettings(), s.defaultBlock(), s.defaultFluid(), s.noiseRouter(),
                     s.surfaceRule(), s.spawnTarget(), s.seaLevel(), s.disableMobGeneration(), false, false,
                     s.useLegacyRandomSource());
@@ -50,78 +41,40 @@ public final class TerrainHeight {
         }
     }
 
+    /** Answer of {@link #floor} for a column solid from roof to bottom. */
+    public static final int SOLID = Integer.MIN_VALUE;
+
     /** The y just above the top solid block of the column at (x, z), or the world's floor if none. */
     public int at(int x, int z) {
         if (bare == null) {
             return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
         }
-        NoiseSettings ns = bare.noiseSettings().clampToHeightAccessor(heights);
-        int cellHeight = ns.getCellHeight();
-        int cellWidth = ns.getCellWidth();
-        int cellMinY = Mth.floorDiv(ns.minY(), cellHeight);
-        int cellsY = Mth.floorDiv(ns.height(), cellHeight);
-        if (cellsY <= 0) {
-            return heights.getMinBuildHeight();
-        }
-        double fx = (double) Math.floorMod(x, cellWidth) / cellWidth;
-        double fz = (double) Math.floorMod(z, cellWidth) / cellWidth;
-        Column column = new Column(random, Math.floorDiv(x, cellWidth) * cellWidth,
-                Math.floorDiv(z, cellWidth) * cellWidth, ns, bare, fluids);
-        column.initializeForFirstCellX();
-        column.advanceCellX(0);
-        try {
-            for (int cy = cellsY - 1; cy >= 0; cy--) {
-                column.selectCellYZ(cy, 0);
-                for (int dy = cellHeight - 1; dy >= 0; dy--) {
-                    int y = (cellMinY + cy) * cellHeight + dy;
-                    column.updateForY(y, (double) dy / cellHeight);
-                    column.updateForX(x, fx);
-                    column.updateForZ(z, fz);
-                    BlockState state = column.state();
-                    if (Heightmap.Types.OCEAN_FLOOR_WG.isOpaque().test(state == null ? bare.defaultBlock() : state)) {
-                        return y + 1;
-                    }
-                }
-            }
-            return heights.getMinBuildHeight();
-        } finally {
-            column.stopInterpolation();
-        }
+        return scan(x, z, false);
     }
 
-    /** No structure reshapes the terrain, as in the generator's own column scan (its marker isn't visible here). */
-    private static final DensityFunctions.BeardifierOrMarker NO_STRUCTURES = new DensityFunctions.BeardifierOrMarker() {
-        @Override
-        public double compute(DensityFunction.FunctionContext context) {
-            return 0;
+    /**
+     * Under a ceiling (the Nether, the Undergarden): going down through the roof to the first open block, then on to
+     * the first solid one, the floor of the highest open space; the y just above it. {@link #SOLID} for a column solid
+     * all the way down, the world's floor when the open space reaches it.
+     */
+    public int floor(int x, int z) {
+        if (bare == null) {
+            return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
         }
+        return scan(x, z, true);
+    }
 
-        @Override
-        public void fillArray(double[] values, DensityFunction.ContextProvider provider) {
-            Arrays.fill(values, 0);
+    private int scan(int x, int z, boolean belowRoof) {
+        boolean open = !belowRoof;
+        try (NoiseColumn column = new NoiseColumn(random, bare, fluids, heights, x, z)) {
+            for (int y = column.maxY(); y >= column.minY(); y--) {
+                boolean solid = Heightmap.Types.OCEAN_FLOOR_WG.isOpaque().test(column.at(y));
+                if (solid && open) {
+                    return y + 1;
+                }
+                open |= !solid;
+            }
         }
-
-        @Override
-        public double minValue() {
-            return 0;
-        }
-
-        @Override
-        public double maxValue() {
-            return 0;
-        }
-    };
-
-    /** One cell-wide noise column, as the generator's own column scan builds it; null state means solid. */
-    private static final class Column extends NoiseChunk {
-        Column(RandomState random, int x, int z, NoiseSettings ns, NoiseGeneratorSettings settings,
-               Aquifer.FluidPicker fluids) {
-            super(1, random, x, z, ns, NO_STRUCTURES, settings, fluids, Blender.empty());
-        }
-
-        @Nullable
-        BlockState state() {
-            return getInterpolatedState();
-        }
+        return open ? heights.getMinBuildHeight() : SOLID;
     }
 }
