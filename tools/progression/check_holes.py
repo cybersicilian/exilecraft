@@ -23,6 +23,8 @@ import world
 
 FLUID_KEYS = {"fluid", "fluids", "base_fluid", "fluid_ingredient", "fluid_input", "input_fluid", "fluid_output",
               "output_fluid", "fluid_result"}
+# keys that name something other than items: a structure or structure tag (Ars Additions' locate recipes)
+NOT_ITEM_KEYS = {"neoforge:conditions", "conditions", "type", "structure"}
 
 
 def main(argv):
@@ -58,7 +60,7 @@ def main(argv):
                 if not fluid and isinstance(v, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", v):
                     (out_ids if key in ("result", "results", "output", "outputs") else in_ids).append((v, "item"))
             for k, v in o.items():
-                if k in ("neoforge:conditions", "conditions", "type"):
+                if k in NOT_ITEM_KEYS:
                     continue
                 scan(v, rid, out_ids, in_ids, k if k in ("result", "results", "output", "outputs", "key", "ingredients", "ingredient") else key,
                      fluid or k in FLUID_KEYS)
@@ -78,7 +80,7 @@ def main(argv):
         if fam_only and fam != fam_only:
             continue
         outs, ins = [], []
-        scan(j, rid, outs, ins)
+        scan({k: v for k, v in j.items() if k != "id"}, rid, outs, ins)  # a recipe's own top-level id names no item
         for o, _ in outs:
             if o in cut:
                 problems[fam].append(f"cut-made {rid} -> {o} (cut by {cut[o]})")

@@ -3104,8 +3104,8 @@ solving that problem for players, and ideally facilitate emergent and creative g
    (Act 5, rites beside the drill and harvester) and slime from snail mucus (Act 1, kept snails beside slime hunting).
    The rest stay cut, nearly all being one verb in another mod's skin; each group's reason is in
    [rule1-review.md](rule1-review.md). Defaults taken: one road per lens and job among the candidates (rule 1 still holds
-   among them), and Acts 0 to 3 restore nothing that is only a second recipe. The Wixie and Ars Additions' locate ritual
-   are open in #1155.
+   among them), and Acts 0 to 3 restore nothing that is only a second recipe. The Wixie (Act 4, brewing off) and Ars
+   Additions' locate ritual (Act 5) came back in #1155 ([design-calls-sweep-1130.md](design-calls-sweep-1130.md)).
 
 
 ## Content with no purpose (purpose audit, 30 Nov 2026)

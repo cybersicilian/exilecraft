@@ -41,7 +41,6 @@
     "ars_additions:polished_sourcestone_magelight_lantern",
     "ars_additions:powdered_snow_walk_charm",
     "ars_additions:ritual_chunk_loading",
-    "ars_additions:ritual_locate_structure",
     "ars_additions:sonic_boom_protection_charm",
     "ars_additions:soul_magelight_lantern",
     "ars_additions:source_spawner",
@@ -56,7 +55,6 @@
     "ars_additions:warp_index",
     "ars_additions:warp_nexus",
     "ars_additions:water_breathing_charm",
-    "ars_additions:wayfinder",
     "ars_additions:wither_protection_charm",
     "ars_additions:xp_jar"
   ],
@@ -70,6 +68,21 @@
     "ars_additions:crafting/trapdoors/polished_sourcestone_trapdoor",
     "ars_additions:crafting/trapdoors/sourcestone_trapdoor",
     "ars_additions:crafting/walls/polished_sourcestone_wall",
-    "ars_additions:crafting/walls/sourcestone_wall"
+    "ars_additions:crafting/walls/sourcestone_wall",
+    "ars_additions:ritual/ritual_locate_structure",
+    "ars_additions:locate_structure/ancient_city",
+    "ars_additions:locate_structure/bastion",
+    "ars_additions:locate_structure/desert_temple",
+    "ars_additions:locate_structure/end_city",
+    "ars_additions:locate_structure/fortress",
+    "ars_additions:locate_structure/igloo",
+    "ars_additions:locate_structure/jungle_temple",
+    "ars_additions:locate_structure/monument",
+    "ars_additions:locate_structure/pillager_outpost",
+    "ars_additions:locate_structure/stronghold",
+    "ars_additions:locate_structure/trail_ruins",
+    "ars_additions:locate_structure/trial_chamber",
+    "ars_additions:locate_structure/wilden_den",
+    "ars_additions:locate_structure/woodland_mansion"
   ]
 }

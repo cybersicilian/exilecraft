@@ -4146,10 +4146,6 @@
       "required": false
     },
     {
-      "id": "ars_additions:ritual_locate_structure",
-      "required": false
-    },
-    {
       "id": "ars_additions:sonic_boom_protection_charm",
       "required": false
     },
@@ -4203,10 +4199,6 @@
     },
     {
       "id": "ars_additions:water_breathing_charm",
-      "required": false
-    },
-    {
-      "id": "ars_additions:wayfinder",
       "required": false
     },
     {
@@ -5006,19 +4998,7 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:wixie_cauldron",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:wixie_charm",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:wixie_hat",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:wixie_shards",
       "required": false
     },
     {

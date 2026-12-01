@@ -873,3 +873,17 @@ Defaults taken for `chemistry-early.md` section 4 (items 1 and 2); Ian to confir
    back (net half a unit east): it moves the marker past nodes without carrying the brew far.
 6. **Arsenic keeps its poisonous potato** until its Act 5 ore lands, as the issue says. Herb and critter stand-ins
    stay for #58.
+
+## The Wixie and the locate ritual come back as roads (#1155)
+
+Defaults taken (no card), under README rule 1's many-roads exception; reasons in [rule1-review.md](rule1-review.md):
+1. **The Wixie, Act 4, brewing off.** Ars 5.13.5 has no config key for the Wixie cauldron's potion mode, so Exile
+   Core's `WixieNoBrewMixin` (compat, applied only with Ars) returns no recipe for a potion; the Wixie still crafts.
+   Its source is Ars' own: dispel a witch below half health (Dispel glyph) for shards, the charm at the apparatus with
+   a sapling, gold and a crafting stump (Ars' emerald and brewing stand dropped). The hat and thread stay cut. The
+   Wixie's Enchanting Apparatus (Ars Additions) keeps its Act 4 row and now has a source. GameTest written, not run:
+   `exile_core:wixiegametest.wixiecraftsbutneverbrews`.
+2. **Ars Additions' Ritual of Locate Structure, Act 5.** The tablet takes an amethyst shard and the brass compass in
+   place of the cut wayfinder and the vanilla compass; the pillager outpost's offering is a dark oak log, not an
+   emerald (rule 8); the arcane library's (a cut structure) stays off. The wayfinder it hands back is kept, with its
+   own recipe off. The item shares its name with the Wayfinder townsperson; left as Ars names it.

@@ -195,8 +195,9 @@ OFF = [
     # workers and familiars cut
     # the Starbuncle came back as a road (#1137): its charm, the charm reset and the filter scrolls stay on
     "clear_starbuncle_shard", "starbuncle_shades", "starbuncle_plush",
-    "starbuncle_painting", "whirlisprig_charm", "clear_whirlisprig_charm", "wixie_charm", "clear_wixie_charm", "wixie_hat",
-    "dispel_entity/wixie_shard", "dispel_entity/blaze_powder", "alakarkinos_charm", "clear_alakarkinos_charm",
+    # the Wixie came back too (#1155): its charm, the charm reset and the witch's shards stay on; Exile Core stops it brewing
+    "starbuncle_painting", "whirlisprig_charm", "clear_whirlisprig_charm", "wixie_hat",
+    "dispel_entity/blaze_powder", "alakarkinos_charm", "clear_alakarkinos_charm",
     "clear_bookwyrm_charm", "storage_lectern", "repository", "repository_controller",
     "blue_sbed", "green_sbed", "orange_sbed", "purple_sbed", "red_sbed", "yellow_sbed",
     "alakarkinos/desert_pyramid", "alakarkinos/desert_well", "alakarkinos/ocean_ruins_cold", "alakarkinos/ocean_ruins_warm",
@@ -249,6 +250,12 @@ REWRITE = {
     "starbuncle_charm_from_source": {"type": "ars_nouveau:enchanting_apparatus", "keepNbtOfReagent": False,
                                      "pedestalItems": [T("c:ingots/gold")] * 4, "reagent": T("c:gems/source"),
                                      "result": {"count": 1, "id": f"{AN}:starbuncle_charm"}, "sourceCost": 0},
+    # #1155: the Wixie's charm without the emerald (rule 8) and the brewing stand (cut): it crafts, it doesn't brew
+    # (Exile Core's WixieNoBrewMixin). Gold is gilding, as on the Starbuncle's charm; the crafting table is cut (#170), so
+    # its pedestal takes a crafting stump.
+    "wixie_charm": {"type": "ars_nouveau:enchanting_apparatus", "keepNbtOfReagent": False,
+                    "pedestalItems": [T("minecraft:saplings"), T("c:ingots/gold"), T("exile_core:crafting_stumps")],
+                    "reagent": I(f"{AN}:wixie_shards"), "result": {"count": 1, "id": f"{AN}:wixie_charm"}, "sourceCost": 0},
     # Act 3: the book, the scribe's table and the Source jar all need a source gem (Resonium in the pool)
     "novice_spell_book": shapeless([I("minecraft:book"), T("c:gems/source"), T("c:gems/source"), T("c:ingots/bronze"), T("c:ingots/bronze")],
                                    f"{AN}:novice_spell_book"),

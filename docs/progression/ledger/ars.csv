@@ -202,8 +202,8 @@ ars_nouveau,ars_nouveau:starbuncle_charm,Starbuncle Charm,item,4,Apparatus: a so
 ars_nouveau,mob:ars_nouveau:starbuncle,Starbuncle,mob,4,Placed from its charm,,,,keep,none,,"Worker restored (README § Principles, #1137). Natural spawns stay off (biome modifier none): the charm is the gate"
 ars_nouveau,ars_nouveau:whirlisprig_charm,Whirlisprig Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Worker cut (magic-roots Workers)
 ars_nouveau,mob:ars_nouveau:whirlisprig,Whirlisprig,mob,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Natural spawns off (biome modifier none)
-ars_nouveau,ars_nouveau:wixie_charm,Wixie Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,Worker cut (magic-roots Workers)
-ars_nouveau,mob:ars_nouveau:wixie,Wixie,mob,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,Worker cut
+ars_nouveau,ars_nouveau:wixie_charm,Wixie Charm,item,4,"Apparatus: wixie shards, a sapling, gold and a crafting stump (new recipe: the emerald and brewing stand dropped)",ars_nouveau:enchanting_apparatus,arcana,22,recipe,datapack,,"Restored as a road (README § Principles, #1155). Verb: bind a creature to a cauldron that crafts the item on a signalled pedestal from the containers around it; Create's mechanical crafter is a grid you build and feed. It never brews (Exile Core WixieNoBrewMixin): effects are flasks (#63). Gold is gilding (#404)"
+ars_nouveau,mob:ars_nouveau:wixie,Wixie,mob,4,Placed from its charm on a cauldron,,,,keep,none,,"Worker restored (README § Principles, #1155). Crafts, never brews: asked for a potion, its cauldron finds no recipe (Exile Core WixieNoBrewMixin)"
 ars_nouveau,ars_nouveau:bookwyrm_charm,Bookwyrm Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,ae2 and storage drawers,Worker cut (magic-roots Workers)
 ars_nouveau,mob:ars_nouveau:bookwyrm,Bookwyrm,mob,-,Not offered: see replaced_by,,,,cut,datapack,ae2 and storage drawers,Worker cut
 ars_nouveau,ars_nouveau:alakarkinos_charm,Alakarkinos Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,Worker cut (magic-roots Workers); archaeology loot from sand would mint coins
@@ -216,9 +216,9 @@ ars_nouveau,ars_nouveau:starby_gift,Starby Gift,item,-,Not offered: see replaced
 ars_nouveau,mob:ars_nouveau:gift_starby,Gift Starbuncle,mob,-,Not offered: see replaced_by,,,,cut,datapack,create logistics,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:whirlisprig_shards,Whirlisprig Shards,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:whirlisprig_flower,Whirlisprig Flower,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:wixie_shards,Wixie Shards,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:wixie_shards,Wixie Shards,item,4,Dispel a witch below half health (the Dispel glyph),,,,keep,none,,Make the Wixie's charm at the apparatus (#1155)
 ars_nouveau,ars_nouveau:wixie_hat,Wixie Hat,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic),"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:wixie_cauldron,Wixie Cauldron,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:wixie_cauldron,Wixie Cauldron,item,4,A wixie charm used on a cauldron,,,,keep,none,,"The Wixie's home: crafts from linked containers; brewing is off (#1155)"
 ars_nouveau,ars_nouveau:bookwyrm_lectern,Bookwyrm Lectern,item,-,Not offered: see replaced_by,,,,cut,datapack,ae2,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:storage_lectern,Storage Lectern,item,-,Not offered: see replaced_by,,,,cut,datapack,"ae2 (item networks, Act 7) and storage drawers","Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:repository,Repository,item,-,Not offered: see replaced_by,,,,cut,datapack,storagedrawers and Create vaults,"Belongs to a cut worker, familiar or network"
@@ -337,7 +337,7 @@ ars_nouveau,mob:ars_nouveau:flourishing_weald_walker,Flourishing Weald Walker,mo
 ars_nouveau,mob:ars_nouveau:vexing_weald_walker,Vexing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,"verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell"
 ars_nouveau,mob:ars_nouveau:lily,Lily,mob,5,Ars' pet critter,,,,keep,none,,
 ars_nouveau,mob:ars_nouveau:nook,Nook,mob,5,Ars' pet critter,,,,keep,none,,
-ars_nouveau,loot:ars_nouveau:dispel_witch,Dispelled witch,loot,-,Not offered: see replaced_by,,,,cut,datapack,nothing (the Wixie is cut),Its dispel recipe is off
+ars_nouveau,loot:ars_nouveau:dispel_witch,Dispelled witch,loot,3,Dispel a witch below half health,,,,keep,none,,Gives wixie shards for the Wixie's charm (#1155)
 ars_nouveau,recipe:ars_nouveau:dispel_entity/blaze_powder,Dispel a burning blaze,recipe,-,Not offered: see replaced_by,,,,cut,datapack,killing blazes,Mob drops without a kill before Act 7
 ars_nouveau,recipe:ars_nouveau:manipulation_essence_to_*,Essence stone and soil cycling,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Botania's alchemy catalyst,Repeats the alchemy catalyst
 ars_nouveau,recipe:ars_nouveau:manipulation_essence_to_*_sapling,Archwood sapling cycling,recipe,3,Manipulation essence,,,,keep,none,,
@@ -498,7 +498,9 @@ ars_additions,ars_additions:polished_sourcestone_trapdoor,Polished Sourcestone T
 ars_additions,ars_additions:polished_sourcestone_wall,Polished Sourcestone Wall,item,3,Sourcestone or smooth sourcestone in the grid,exile:masonry_table,construction,15,keep,none,,"Keep: the wall, button, door and trapdoor Ars' sourcestone family lacks (rule 3)"
 ars_additions,ars_additions:powdered_snow_walk_charm,Charm of Snowstride,item,-,Cut,,,,cut,datapack,the accessory pool (docs/accessories.md),rule 1: a second accessory line of flat buffs
 ars_additions,ars_additions:ritual_chunk_loading,Arcane Permanence,item,-,Cut,,,,cut,datapack,exile_commons:keeping (Outpost Deeds),the pack's one chunk loader is paid upkeep
-ars_additions,ars_additions:ritual_locate_structure,Locate Structure,item,-,Cut,,,,cut,datapack,exile:survey_desk maps,Exploration's maps find places
+ars_additions,ars_additions:ritual_locate_structure,Locate Structure,item,5,"Tablet: purple archwood, a brass compass, a source gem and an amethyst shard (new recipe: the cut wayfinder dropped)",ars_nouveau:ritual_brazier,arcana,30,recipe,datapack,,"Restored as a road (README § Principles, #1155). Verb: offer a token of a place at the brazier (sandstone for a desert temple, nether brick for a fortress) and the rite hands back a wayfinder bound to the nearest one; the survey desk's maps are drawn by travelling. The one magic road to a place (rule1-review.md)"
+ars_additions,recipe:ars_additions:locate_structure/pillager_outpost,Locate a pillager outpost,recipe,5,A dark oak log offered at the rite (was an emerald),ars_nouveau:ritual_brazier,,,recipe,datapack,,"No emerald as a reagent (rule 8); outposts are built of dark oak (#1155)"
+ars_additions,recipe:ars_additions:locate_structure/arcane_library,Locate an arcane library,recipe,-,Cut,,,,cut,datapack,nothing (its structure is cut),The arcane library never generates (structure set at frequency 0)
 ars_additions,ars_additions:sonic_boom_protection_charm,Charm of Resonant Shield,item,-,Cut,,,,cut,datapack,the accessory pool (docs/accessories.md),rule 1: a second accessory line of flat buffs
 ars_additions,ars_additions:soul_magelight_lantern,Soul Magelight Lantern,item,-,Cut,,,,cut,datapack,ars_nouveau sourcestone and archwood sets; mcwlights lamps; supplementaries chains,decor beside Ars' own sourcestone set and the pack's lamp and chain mods: not one of the three pieces
 ars_additions,ars_additions:source_spawner,Source Spawner,item,-,Cut,,,,cut,datapack,the world's own spawning,rule 5: a mob spawner in a box
@@ -517,39 +519,39 @@ ars_additions,ars_additions:void_protection_charm,Charm of Void's Salvation,item
 ars_additions,ars_additions:warp_index,Warp Index,item,-,Cut,,,,cut,datapack,ae2 wireless terminals (ae2wtlib),AE2 owns remote access to storage
 ars_additions,ars_additions:warp_nexus,Warp Nexus,item,-,Cut,,,,cut,datapack,"the travel rule (#29): roads, rails and flight",no teleport or recall (#29)
 ars_additions,ars_additions:water_breathing_charm,Charm of Ocean's Breath,item,-,Cut,,,,cut,datapack,the accessory pool (docs/accessories.md),rule 1: a second accessory line of flat buffs
-ars_additions,ars_additions:wayfinder,Wayfinder,item,-,Cut,,,,cut,datapack,exile:survey_desk maps,a structure compass; Exploration's maps find places
-ars_additions,ars_additions:wayfinder/wayfinder_00,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_01,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_02,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_03,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_04,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_05,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_06,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_07,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_08,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_09,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_10,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_11,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_12,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_13,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_14,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_15,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_16,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_17,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_18,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_19,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_20,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_21,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_22,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_23,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_24,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_25,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_26,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_27,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_28,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_29,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_30,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_31,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
-ars_additions,ars_additions:wayfinder/wayfinder_blank,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of a cut item
+ars_additions,ars_additions:wayfinder,Wayfinder,item,5,Given by the Locate Structure rite (its own recipe stays off),ars_nouveau:ritual_brazier,,,keep,none,,"verb: a needle bound to the located structure, showing its distance (#1155)"
+ars_additions,ars_additions:wayfinder/wayfinder_00,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_01,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_02,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_03,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_04,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_05,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_06,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_07,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_08,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_09,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_10,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_11,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_12,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_13,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_14,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_15,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_16,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_17,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_18,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_19,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_20,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_21,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_22,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_23,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_24,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_25,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_26,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_27,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_28,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_29,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_30,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_31,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:wayfinder/wayfinder_blank,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
 ars_additions,ars_additions:wither_protection_charm,Charm of Decay's End,item,-,Cut,,,,cut,datapack,the accessory pool (docs/accessories.md),rule 1: a second accessory line of flat buffs
 ars_additions,ars_additions:xp_jar,Jar of Miner's Wisdom,item,-,Cut,,,,cut,datapack,Resonance (Liquid Resonance),rule 8: no vanilla XP

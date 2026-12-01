@@ -258,8 +258,11 @@
     },
     {
       "id": "ars_additions:ritual_locate_structure",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:ritual_brazier"
     },
     {
       "id": "ars_additions:sonic_boom_protection_charm",
@@ -365,8 +368,9 @@
     },
     {
       "id": "ars_additions:wayfinder",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "station": "ars_nouveau:ritual_brazier"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_00",
@@ -3767,13 +3771,16 @@
     },
     {
       "id": "ars_nouveau:wixie_cauldron",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep"
     },
     {
       "id": "ars_nouveau:wixie_charm",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 22,
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "ars_nouveau:wixie_hat",
@@ -3782,8 +3789,8 @@
     },
     {
       "id": "ars_nouveau:wixie_shards",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep"
     },
     {
       "id": "ars_nouveau:wololo",

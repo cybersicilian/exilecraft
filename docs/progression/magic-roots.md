@@ -90,7 +90,9 @@ Summoning belongs to Iron's summons and our constructs.
   reversed the old "only if no machine does its job yet"), but one worker per job. Ars' amethyst golem stays at Act 3,
   the Starbuncle at Act 4 (its charm made at the apparatus; it carries items where Create builds belts) and the Drygmy
   at Act 7 (mob drops without a kill counts as infinite). The Whirlisprig stays cut (the Agricarnation is the magic
-  road to growing crops); the Wixie and the Bookwyrm are settled in #1155 and `rule1-review.md`. Botania's functional
+  road to growing crops). The Wixie is back at Act 4 (#1155): it crafts from the containers round its cauldron where
+  Create builds a mechanical crafter, and never brews (Exile Core switches its potion mode off). The Bookwyrm stays cut
+  (`rule1-review.md`). Botania's functional
   flowers stay where each has a job of its own; the rest are cut.
 - **Accessories** go in the trinket slots. Each one is a verb and does not repeat another mod's verb. Accessories that
   only add a number are cut. Flight (the Flügel Tiara) waits for Act 9.
