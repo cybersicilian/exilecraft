@@ -238,12 +238,12 @@ R(T + "magic_map_focus", 4, "hook", kind="item", station="exile:survey_desk", sk
 R(T + "maze_map", 5, "hook", kind="item", rep=HOOKMAP, notes="Shows the Labyrinth; becomes a Ledger map layer")
 R(T + "filled_maze_map", 5, "hook", kind="item", rep=HOOKMAP)
 R(T + "maze_map_focus", 5, "hook", kind="item", rep=HOOKMAP, notes="Minotaur drop")
-R(T + "ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50)", notes="Maze map plus diamond, gold and iron blocks")
-R(T + "filled_ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50)")
+R(T + "ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50; #961)", notes="Maze map plus diamond, gold and iron blocks")
+R(T + "filled_ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50; #961)")
 R(T + "ore_meter*", 4, "hook", kind="item", rep="Resonance theodolite (Exploration 50, Exile Core #19)", notes="Counts ores around you; the survey tools take the job. Hollow hill loot")
 for t in ("travellers_belt", "travellers_boots", "travellers_gloves", "travellers_goggles", "travellers_vest", "travellers_wings"):
     R(T + t, 5, "hook", gate="Tanned leather at the loom", kind="item", station="exile:loom", skill="tailoring", level=30,
-      rep="magic accessories (magic.md), draughts and Tailoring perks",
+      rep="magic accessories (magic.md), draughts and Tailoring perks (#961)",
       notes="Curios accessories with TF modifiers (double jump, glide, step-up, water walk, night vision...). Overlap draughts, Tailoring perks and magic accessories: design call. XP-bottle auto-repair modifiers removed")
 
 # ------------------------------------------------------------ gear (rule 6)
@@ -322,7 +322,7 @@ R("mechanic:twilightforest:legacy_ores", 4, "worldgen", kind="mechanic", gate="W
 R("mechanic:twilightforest:hollow_hill_ores", 4, "worldgen", kind="mechanic",
   notes="Ore stalactites in hollow hills kept (finite structure treasure, ores of Acts 0-4); diamond and emerald stalactites removed from large hills", nm="Hollow hill stalactites")
 R("mechanic:twilightforest:oreberries", "-", "cut", kind="mechanic", rep="datapacks/exile-ores", notes="Oreberry placed features removed by biome modifier remove_tf_ores", nm="Oreberry bushes")
-R("mechanic:twilightforest:traveller_modifiers", 5, "hook", kind="mechanic", rep="magic accessories (magic.md)", notes="travellers_gear_modifier recipes kept except auto_repair (XP bottle, rule 8)", nm="Traveller's gear modifiers")
+R("mechanic:twilightforest:traveller_modifiers", 5, "hook", kind="mechanic", rep="magic accessories (magic.md; #961)", notes="travellers_gear_modifier recipes kept except auto_repair (XP bottle, rule 8)", nm="Traveller's gear modifiers")
 R("mechanic:twilightforest:tree_felling", 4, "keep", kind="mechanic", gate="Any axe",
   notes="Recorded exception (nature, wave 2): no Dynamic Trees addon exists for TF on 1.21.1, so TF trees fell block by block. TF wood is still finite: saplings come from loot and leaves, the dimension does not regrow", nm="TF trees are not dynamic")
 for vw in ("acacia_log", "birch_log", "cherry_log", "crimson_stem", "dark_oak_log", "jungle_log", "mangrove_log", "oak_log", "spruce_log", "warped_stem"):

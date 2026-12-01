@@ -396,7 +396,7 @@ supplementaries,supplementaries:sconce_lever,Sconce lever,block,-,Cut,,,,cut,con
 supplementaries,mob:supplementaries:plunderer,Plunderer,mob,-,Cut with the cannon and galleons,,,,cut,config,Exile Frontier raiders (pollution-drawn),
 supplementaries,mob:supplementaries:red_merchant,Red merchant,mob,-,Cut: emerald trader selling bombs,,,,cut,config,Exile Commons traders and shop counters (#26),
 supplementaries,structure:supplementaries:galleon,Galleon,structure,-,Cut with the cannon,,,,cut,config,bosses family structures,
-supplementaries,structure:supplementaries:road_sign,Road signs,structure,-,Cut: not generated (config),,,,cut,config,Exile Commons roads and links (#29),road_signs enabled = false in supplementaries-common.toml. Players still craft way signs
+supplementaries,structure:supplementaries:road_sign,Road signs,structure,-,Cut: not generated (config),,,,cut,config,Via Romana signposts on charted roads (#1462),road_signs enabled = false in supplementaries-common.toml. Players still craft way signs
 supplementaries,mechanic:supplementaries_cave_urns,Urns in caves,mechanic,0,Caves,,,,loot,datapack,,Placement kept; loot rewritten
 supplementaries,loot:supplementaries:loot/urn_loot/*,Urn loot,loot,0,Cave urns,,,,loot,datapack,,"Uncommon, rare and epic rewritten: copper coins for emeralds, no gear, diamonds, lapis, raw gold or bombs"
 supplementaries,mechanic:supplementaries_wild_flax,Wild flax,mechanic,0,Worldgen patches,,,,keep,none,,"Kept: a fibre plant, not an ore"

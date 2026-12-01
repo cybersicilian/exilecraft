@@ -75,7 +75,7 @@ r(ISS, "mechanic:wandering_trader_trades", "Wandering trader scroll and ink trad
 r(ISS, "mechanic:spell_griefing", "Spells break terrain", "mechanic", "-", "removed", "cut", mech="config",
   rep="Grounding band accessory (Magic tab)", notes="spellGriefing = false")
 r(ISS, "mechanic:ice_spider_patrols", "Ice spider patrols in snowfall", "mechanic", 2, "snowy biomes (Act 2 ring)", "keep", mech="none")
-r(ISS, "mechanic:spell_entities", "Spell projectiles and summons (summoned_* entities)", "mechanic", 1, "the spell that makes them", "keep", mech="none",
+r(ISS, "mechanic:irons_spellbooks:spell_entities", "Spell projectiles and summons (summoned_* entities)", "mechanic", 1, "the spell that makes them", "keep", mech="none",
   notes="Summoned vex/zombie/skeleton/polar bear/steed are spells, not constructs; Summoning XP for constructs only")
 r(ISS, "config:irons_spellbooks_spell_config", "Per-spell config", "config", 1, "-", "hook", mech="config",
   rep="Per-spell school/min_rarity/enabled data under data/irons_spellbooks/irons_spellbooks_spell_config once the spell id list is dumped",
@@ -317,8 +317,8 @@ for p in ["alchemical_trade_route", "ancient_battleground_map", "antiquated_comp
 # ======================================================================= spawn eggs and mobs
 r(ISS, i("*_spawn_egg"), "Iron's spawn eggs", "item", 0, "creative", "hide", mech="datapack", notes="creative only")
 MOBS = [
-    ("dead_king", "The Dead King", "boss", 5, "Catacombs throne room (overworld hills, forests, taiga, plains; spacing 72); re-summoned with the phylactery", "blood"),
-    ("fire_boss", "Echo of Tyros, First Flamebearer", "boss", 5, "Citadel in the Nether (bastion biomes), called with the Cinderous Soulcaller", "fire"),
+    # The Dead King and the Echo of Tyros are bosses: their one row each is in bosses.csv (level band, drops, the rung),
+    # with this family's loot note folded in (two families' rows for one id disagreed on its change, #1403).
     ("citadel_keeper", "Ancient Knight", "mob", 5, "Citadel (Nether)", "fire"),
     ("cursed_armor_stand", "Cursed Armor Stand", "mob", 5, "Citadel", "fire"),
     ("necromancer", "Necromancer", "mob", 5, "Catacombs only (natural overworld spawns switched off)", "blood"),

@@ -386,7 +386,7 @@ for it,nm,rep in [('redstone_illuminator','Redstone illuminator','wiring (#22); 
 R(s,'mob:supplementaries:plunderer','Plunderer','mob','-','Cut with the cannon and galleons',change='cut',mech='config',rep='Exile Frontier raiders (pollution-drawn)')
 R(s,'mob:supplementaries:red_merchant','Red merchant','mob','-','Cut: emerald trader selling bombs',change='cut',mech='config',rep='Exile Commons traders and shop counters (#26)')
 R(s,'structure:supplementaries:galleon','Galleon','structure','-','Cut with the cannon',change='cut',mech='config',rep='bosses family structures')
-R(s,'structure:supplementaries:road_sign','Road signs','structure','-','Cut: not generated (config)',change='cut',mech='config',rep='Exile Commons roads and links (#29)',notes='road_signs enabled = false in supplementaries-common.toml. Players still craft way signs')
+R(s,'structure:supplementaries:road_sign','Road signs','structure','-','Cut: not generated (config)',change='cut',mech='config',rep='Via Romana signposts on charted roads (#1462)',notes='road_signs enabled = false in supplementaries-common.toml. Players still craft way signs')
 R(s,'mechanic:supplementaries_cave_urns','Urns in caves','mechanic',0,'Caves',change='loot',mech='datapack',notes='Placement kept; loot rewritten')
 R(s,'loot:supplementaries:loot/urn_loot/*','Urn loot','loot',0,'Cave urns',change='loot',mech='datapack',notes='Uncommon, rare and epic rewritten: copper coins for emeralds, no gear, diamonds, lapis, raw gold or bombs')
 R(s,'mechanic:supplementaries_wild_flax','Wild flax','mechanic',0,'Worldgen patches',notes='Kept: a fibre plant, not an ore')

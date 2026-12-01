@@ -44,14 +44,14 @@ alexsmobs,alexsmobs:centipede_leggings,Cave Centipede Leggings,item,-,"Gear rule
 alexsmobs,alexsmobs:emu_leggings,Outback Leggings,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
 alexsmobs,alexsmobs:flying_fish_boots,Flying Fish Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
 alexsmobs,alexsmobs:roadrunner_boots,Roadrunner Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
-alexsmobs,alexsmobs:moose_headgear,Antler Headdress,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Antlers as a hat
+alexsmobs,alexsmobs:moose_headgear,Antler Headdress,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Antlers as a hat"
 alexsmobs,alexsmobs:tarantula_hawk_elytra*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers; wings come from the Gale Orrery",,,,cut,datapack,exile_frontier Gale Orrery wings,
-alexsmobs,alexsmobs:fedora,Fedora,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
-alexsmobs,alexsmobs:sombrero,Sombrero,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
+alexsmobs,alexsmobs:fedora,Fedora,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
+alexsmobs,alexsmobs:sombrero,Sombrero,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
 alexsmobs,alexsmobs:sombrero_upside_down,,item,0,Not an item: a model variant,,,,hide,datapack,,
-alexsmobs,alexsmobs:novelty_hat,Novelty Hat,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
-alexsmobs,alexsmobs:frontier_cap,Frontiersman's Cap,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
-alexsmobs,alexsmobs:unsettling_kimono,Unsettling Kimono,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Robe
+alexsmobs,alexsmobs:novelty_hat,Novelty Hat,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
+alexsmobs,alexsmobs:frontier_cap,Frontiersman's Cap,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
+alexsmobs,alexsmobs:unsettling_kimono,Unsettling Kimono,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Robe"
 alexsmobs,alexsmobs:shield_of_the_deep*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers shields,
 alexsmobs,alexsmobs:skelewag_sword*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers swords,
 alexsmobs,alexsmobs:tendon_whip*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
@@ -89,14 +89,14 @@ naturalist,naturalist:rat,Rat,item,0,Only the capture net made it,,,,hide,datapa
 naturalist,naturalist:scorpion,Scorpion,item,0,Only the capture net made it,,,,hide,datapack,a jar,
 naturalist,naturalist:silverfish,Silverfish,item,0,Only the capture net made it,,,,hide,datapack,a jar,
 naturalist,naturalist:snail,Snail,item,0,Only the capture net made it,,,,hide,datapack,a jar,
-friendsandfoes,friendsandfoes:wildfire_crown,Wildfire Crown,item,5,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Trophy of the Wildfire mid-boss: crafted from the fragments it drops
+friendsandfoes,friendsandfoes:wildfire_crown,Wildfire Crown,item,5,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Trophy of the Wildfire mid-boss: crafted from the fragments it drops"
 friendsandfoes,friendsandfoes:wildfire_crown_*_trim,,item,0,Not an item: a trim model variant,,,,hide,datapack,,
 friendsandfoes,friendsandfoes:totem_of_freezing,Totem of Freezing,item,2,The Iceologer drops it,,,,keep,none,,Charm: one verb (freezes attackers when you'd die)
 friendsandfoes,friendsandfoes:totem_of_illusion,Totem of Illusion,item,2,The Illusioner drops it,,,,keep,none,,Charm: one verb (decoys when you'd die)
 enderzoology,enderzoology:hunting_bow*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers bows,
 endermanoverhaul,endermanoverhaul:corrupted_blade,Corrupted Blade,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers swords,
 endermanoverhaul,endermanoverhaul:corrupted_shield*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers shields,
-endermanoverhaul,endermanoverhaul:*_hood,,item,2,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,"For looks only, so it does not calm endermen (a carved pumpkin does)"
+endermanoverhaul,endermanoverhaul:*_hood,,item,2,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); For looks only, so it does not calm endermen (a carved pumpkin does)"
 endermanoverhaul,endermanoverhaul:ancient_pearl,Ancient Pearl,item,-,Summoning is Iron's Spells' job,,,,cut,datapack,nothing: the verb leaves the pack,
 endermanoverhaul,endermanoverhaul:crimson_pearl,Crimson Pearl,item,-,Stat-only pearl (material roles rule),,,,cut,datapack,minecraft:ender_pearl,
 endermanoverhaul,endermanoverhaul:warped_pearl,Warped Pearl,item,-,Stat-only pearl (material roles rule),,,,cut,datapack,minecraft:ender_pearl,
@@ -377,7 +377,6 @@ crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
 crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,spawn:snail,Spawn's snail stays (#657)
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
-wildernature,mob:wildernature:turkey,Turkey,mob,0,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
 wildernature,wildernature:turkey_*,Turkey meat and egg,item,0,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)
 wildernature,wildernature:cooked_turkey_meat,Cooked turkey meat,item,0,No raw meat to cook,,,,hide,datapack,hybrid_birds:turkey,With its raw meat (#657)
 hybrid_birds,mob:hybrid_birds:goose,Goose,mob,0,"Spawns: rivers, taiga",,,,keep,none,,"Livestock: goose, eggs, feathers (down for bedding)"

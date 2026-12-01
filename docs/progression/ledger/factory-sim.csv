@@ -184,7 +184,7 @@ minetorio,minetorio:nuclear_fuel,Nuclear Fuel,item,-,Not offered: see replaced_b
 minetorio,minetorio:nuclear_reactor,Nuclear Reactor,block,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,minetorio:offshore_pump,Offshore Pump,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:oil_refinery,Oil Refinery,block,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
-minetorio,mob:minetorio:overmind,Overmind,boss,8,Leads attack groups from evolution 80% (Act 8); level band 65-75,,,,hook,core-hook,,a boss of the biter wars; its rung and core are the bosses family's
+minetorio,mob:minetorio:overmind,Overmind,boss,8,Leads attack groups from evolution 80% (Act 8); level band 65-75,,,,hook,core-hook,,a boss of the biter wars; its rung and core are the bosses family's; #1528
 minetorio,minetorio:overmind_ganglion,Overmind Ganglion,item,8,"The Overmind, leading the biter dimension's attacks",,,,hide,datapack,,"Hidden until the bosses family gives it a job: the Overmind always leaves one (in MineTorio's code, which a data pack can't stop), and nothing in the pack takes it. Its rung or core is owed by the bosses family"
 minetorio,minetorio:overmind_spawn_egg,Overmind Spawn Egg,item,8,Creative only,,,,hide,datapack,,
 minetorio,minetorio:personal_laser_defense_equipment,Personal Laser Defense,item,-,Not offered: see replaced_by,,,,cut,datapack,"Tinkers gear, prefabs and CelesTech implants (gear family, rule 6); flight waits for Act 9",
@@ -212,7 +212,7 @@ minetorio,minetorio:productivity_module_3,Productivity Module 3,item,-,Not offer
 minetorio,minetorio:programmable_speaker,Programmable Speaker,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,plays an alert on a signal
 minetorio,minetorio:pump,Pump,block,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
 minetorio,minetorio:pumpjack,Pumpjack,block,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
-minetorio,mob:minetorio:queen,Queen,boss,7,"The biter dimension (Act 7), through the dimension gate; level band 55-65",,,,hook,core-hook,,a boss of the biter wars; its rung and core are the bosses family's
+minetorio,mob:minetorio:queen,Queen,boss,7,"The biter dimension (Act 7), through the dimension gate; level band 55-65",,,,hook,core-hook,,a boss of the biter wars; its rung and core are the bosses family's; #1528
 minetorio,mob:minetorio:queen_barb,Queen's Barb,mob,7,A projectile of its biters,,,,keep,none,,"verb: projectile, not a mob: the barb the Queen fires, which lodges and bursts; projectile"
 minetorio,minetorio:queen_heart,Queen's Heart,item,7,"The Queen, roaming the biter dimension",,,,hide,datapack,,"Hidden until the bosses family gives it a job: the Queen always leaves one (in MineTorio's code, which a data pack can't stop), and nothing in the pack takes it. Its rung or core is owed by the bosses family"
 minetorio,minetorio:queen_spawn_egg,Queen Spawn Egg,item,7,Creative only,,,,hide,datapack,,
