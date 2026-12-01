@@ -5,9 +5,9 @@ import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockFillerRegistry;
 import io.github.stainlessstasis.manifold.network.clientbound.ChainStateSyncPacket;
+import io.github.stainlessstasis.manifold.util.Cues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -41,14 +41,14 @@ public class PowerLinkItem extends Item {
 
         BlockPos resolvedBlockPos = resolveLinkTarget(serverLevel, context.getClickedPos());
         if (resolvedBlockPos == null) {
-            player.displayClientMessage(Component.literal("That block can't be connected to the power grid"), true);
+            Cues.no(player, context.getClickedPos());
             return InteractionResult.FAIL;
         }
         GlobalPos resolvedGlobalPos = GlobalPos.of(serverLevel.dimension(), resolvedBlockPos);
 
         if (player.isCrouching()) {
             setChainStart(serverPlayer, null);
-            player.displayClientMessage(Component.literal("Cable chain reset"), true);
+            Cues.released(player);
             return InteractionResult.SUCCESS;
         }
 
@@ -56,28 +56,27 @@ public class PowerLinkItem extends Item {
         GlobalPos chainStartPos = chainStartByPlayer.get(player.getUUID());
 
         if (chainStartPos == null) {
-            Component rejection = validateChainStart(serverLevel, resolvedGlobalPos);
-            if (rejection != null) {
-                player.displayClientMessage(rejection, true);
+            if (!canStartChain(serverLevel, resolvedGlobalPos)) {
+                Cues.no(player, resolvedBlockPos);
                 return InteractionResult.FAIL;
             }
 
             powerGrid.addNode(resolvedGlobalPos);
             setChainStart(serverPlayer, resolvedGlobalPos);
-            player.displayClientMessage(Component.literal(
-                    "Cable chain started at " + resolvedBlockPos.toShortString()), true);
+            Cues.mark(player, resolvedBlockPos);
+            Cues.stepped(player, 0);
             return InteractionResult.SUCCESS;
         }
 
         if (chainStartPos.equals(resolvedGlobalPos)) {
-            player.displayClientMessage(Component.literal("That's already the current cable endpoint"), true);
+            Cues.mark(player, resolvedBlockPos);
             return InteractionResult.SUCCESS;
         }
 
         ItemStack heldStack = context.getItemInHand();
-        Component rejection = validateLink(serverLevel, chainStartPos, resolvedGlobalPos, heldStack);
-        if (rejection != null) {
-            player.displayClientMessage(rejection, true);
+        if (!canLink(serverLevel, chainStartPos, resolvedGlobalPos, heldStack)) {
+            Cues.no(player, resolvedBlockPos);
+            Cues.mark(player, chainStartPos.pos()); // where the cable would come from
             return InteractionResult.FAIL;
         }
 
@@ -86,8 +85,7 @@ public class PowerLinkItem extends Item {
                 player.getName().getString(), serverLevel.getGameTime(),
                 chainStartPos, resolvedGlobalPos, context.getClickedPos());
         if (!powerGrid.addEdge(chainStartPos, resolvedGlobalPos)) {
-            player.displayClientMessage(Component.literal(
-                    "One end of that connection is already at its cable limit"), true);
+            Cues.no(player, resolvedBlockPos);
             return InteractionResult.FAIL;
         }
 
@@ -96,10 +94,8 @@ public class PowerLinkItem extends Item {
         }
         setChainStart(serverPlayer, resolvedGlobalPos);
 
-        player.displayClientMessage(Component.literal(
-                (alreadyConnected ? "Already linked " : "Linked ")
-                        + chainStartPos.pos().toShortString() + " -> " + resolvedBlockPos.toShortString()
-                        + " (sneak-click to start a new cable)"), true);
+        if (alreadyConnected) Cues.mark(player, resolvedBlockPos);
+        else Cues.done(serverLevel, resolvedBlockPos);
         return InteractionResult.SUCCESS;
     }
 
@@ -109,12 +105,14 @@ public class PowerLinkItem extends Item {
         return mbControllerPos != null ? mbControllerPos : clickedPos;
     }
 
-    protected @Nullable Component validateChainStart(ServerLevel level, GlobalPos pos) {
-        return null;
+    /** Whether a cable may start here; a refusal is a knock at the block (diegetic feedback, docs/feedback.md). */
+    protected boolean canStartChain(ServerLevel level, GlobalPos pos) {
+        return true;
     }
 
-    protected @Nullable Component validateLink(ServerLevel level, GlobalPos fromPos, GlobalPos toPos, ItemStack heldStack) {
-        return null;
+    /** Whether a cable may run between these; a refusal knocks at the target and marks the chain's start. */
+    protected boolean canLink(ServerLevel level, GlobalPos fromPos, GlobalPos toPos, ItemStack heldStack) {
+        return true;
     }
 
     protected void onLinkCreated(UseOnContext context, GlobalPos fromPos, GlobalPos toPos) {}

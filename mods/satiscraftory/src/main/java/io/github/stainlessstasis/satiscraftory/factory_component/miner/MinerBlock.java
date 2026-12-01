@@ -5,13 +5,13 @@ import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlo
 import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
 import io.github.stainlessstasis.manifold.multiblock.Multiblock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockShape;
-import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.registry.block.MultiblockUnfilledSets;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
-import io.github.stainlessstasis.manifold.util.MessageUtil;
+import io.github.stainlessstasis.manifold.util.Cues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -31,7 +31,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 
 public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> {
     public static final MultiblockShape MULTIBLOCK_SHAPE = new MultiblockShape(3, 7, 8, new BlockPos(1, 0, 0), MultiblockUnfilledSets.MINER);
@@ -49,8 +48,9 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
     }
 
     /**
-     * A miner goes on ground worth mining (#1271): its scanner reads the column under the drill, and lean ground or a
-     * column another miner already reads is refused with the count, so the player moves on rather than guesses.
+     * A miner goes on ground worth mining (#1271): its scanner reads the column under the drill. Lean ground is refused
+     * with a knock where it would stand; ground another miner reads, with the knock and a puff at that miner. No words
+     * (docs/feedback.md): the miner's panel shows what the ground holds once it stands.
      */
     @Override
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
@@ -58,44 +58,40 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
         if (state == null) return null;
         Level level = context.getLevel();
         BlockPos drill = MinerBlockEntity.drillHead(context.getClickedPos(), state.getValue(BlockStateProperties.HORIZONTAL_FACING));
-        GroundScan.Result scan = GroundScan.scan(level, drill);
-        if (!scan.minable()) {
-            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".miner.too_lean", scan.mostOre(), OreRichness.MIN_ORE);
+        Player player = level.isClientSide() ? null : context.getPlayer();
+        if (!GroundScan.scan(level, drill).minable()) {
+            if (player != null) Cues.no(player, context.getClickedPos());
             return null;
         }
-        if (minerReadingNear(level, drill)) {
-            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".miner.ground_taken");
+        BlockPos other = minerReadingNear(level, drill);
+        if (other != null) {
+            if (player != null) {
+                Cues.no(player, context.getClickedPos());
+                Cues.mark(player, other);
+            }
             return null;
         }
         return state;
     }
 
-    /** Tells the placer what the scan found and what it is worth (scanned as the miner loaded). */
+    /**
+     * Placed: the chime, and a brass dial over the miner filled to its pace's share of the cap, the mined ore in its
+     * face (scanned as the miner loaded).
+     */
     @Override
     public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
                             @Nullable LivingEntity placer, @NotNull ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!(level instanceof ServerLevel) || !(placer instanceof Player player)) return;
-        if (level.getBlockEntity(pos) instanceof MinerBlockEntity miner) player.displayClientMessage(oreLine(miner), true);
+        if (!(level.getBlockEntity(pos) instanceof MinerBlockEntity miner)) return;
+        Cues.done(level, pos);
+        ResourceLocation ore = miner.getOreBlockId();
+        ItemStack face = ore == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.BLOCK.get(ore).asItem());
+        Cues.glance(player, pos, "FILL", OreRichness.rateShare(miner.getOreCount()), face);
     }
 
-    /**
-     * The miner's pick, for the actionbar: "{@code <ore>: N ore, R/min (i of n)}", and a hint to switch when the
-     * ground offers more than one kind; lean ground gives the too-lean line.
-     */
-    static Component oreLine(MinerBlockEntity miner) {
-        String kind = miner.getOreKind();
-        int ore = miner.getOreCount();
-        if (kind == null) return Component.translatable(Satiscraftory.MODID + ".miner.too_lean", ore, OreRichness.MIN_ORE);
-        List<String> offered = miner.offered();
-        Component line = Component.translatable(Satiscraftory.MODID + ".miner.ore_choice", kind, ore,
-                Math.round(OreRichness.itemsPerMinute(ore)), offered.indexOf(kind) + 1, offered.size());
-        return offered.size() < 2 ? line
-                : line.copy().append(Component.translatable(Satiscraftory.MODID + ".miner.switch_hint"));
-    }
-
-    /** Whether a loaded miner's column overlaps the one centred on {@code drill}: one miner to a patch of ground. */
-    private static boolean minerReadingNear(Level level, BlockPos drill) {
+    /** A loaded miner whose column overlaps the one centred on {@code drill}, or null: one miner to a patch of ground. */
+    private static @Nullable BlockPos minerReadingNear(Level level, BlockPos drill) {
         int reach = 2 * GroundScan.RADIUS + 1;
         for (int cx = SectionPos.blockToSectionCoord(drill.getX() - reach - 8); cx <= SectionPos.blockToSectionCoord(drill.getX() + reach + 8); cx++) {
             for (int cz = SectionPos.blockToSectionCoord(drill.getZ() - reach - 8); cz <= SectionPos.blockToSectionCoord(drill.getZ() + reach + 8); cz++) {
@@ -103,11 +99,11 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     if (!(be instanceof MinerBlockEntity other)) continue;
                     BlockPos head = other.drillHead();
-                    if (Math.abs(head.getX() - drill.getX()) < reach && Math.abs(head.getZ() - drill.getZ()) < reach) return true;
+                    if (Math.abs(head.getX() - drill.getX()) < reach && Math.abs(head.getZ() - drill.getZ()) < reach) return other.getBlockPos();
                 }
             }
         }
-        return false;
+        return null;
     }
 
     @Override
@@ -133,13 +129,7 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
             return InteractionResult.PASS;
         }
 
-        // Player picks the ore (#1271): sneak-use (an empty hand, so the block is used) moves to the next kind found.
-        if (player.isSecondaryUseActive() && level instanceof ServerLevel serverLevel) {
-            minerBE.cycleOre(serverLevel);
-            player.displayClientMessage(oreLine(minerBE), true);
-            return InteractionResult.CONSUME;
-        }
-
+        // The ore is picked on the panel (#1271): its sample windows and selector knob (MinerScreen).
         MenuDataProvider.open(player, minerBE); // 1.21.1 port: extra menu data goes through the opener
         return InteractionResult.CONSUME;
     }

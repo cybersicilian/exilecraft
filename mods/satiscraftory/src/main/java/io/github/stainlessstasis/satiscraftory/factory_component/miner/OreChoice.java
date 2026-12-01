@@ -8,8 +8,9 @@ import java.util.Map;
 
 /**
  * Which ore a miner mines (pure rules, no Minecraft types). Ian, 2026-11-30: "Player picks the ore". The scan offers
- * every kind under the drill with at least {@link OreRichness#MIN_ORE} blocks, commonest first; the player cycles
- * through them, and a miner nobody has set (or whose pick the ground no longer offers) mines the commonest.
+ * every kind under the drill with at least {@link OreRichness#MIN_ORE} blocks, commonest first; the player picks one
+ * on the miner's panel (a sample window, or the selector knob that turns to the next), and a miner nobody has set
+ * (or whose pick the ground no longer offers) mines the commonest.
  */
 public final class OreChoice {
     private OreChoice() {}
@@ -20,6 +21,20 @@ public final class OreChoice {
                 .filter(e -> OreRichness.minable(e.getValue()))
                 .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
                         .thenComparing(Map.Entry.comparingByKey()))
+                .map(Map.Entry::getKey)
+                .toList();
+    }
+
+    /**
+     * Every kind under the drill, commonest first (ties by name), at most {@code limit}: the sample windows on the
+     * miner's panel, the offered kinds first and the lean ones after them as dusty windows.
+     */
+    public static List<String> ranked(Map<String, Integer> counts, int limit) {
+        return counts.entrySet().stream()
+                .filter(e -> e.getValue() > 0)
+                .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
+                        .thenComparing(Map.Entry.comparingByKey()))
+                .limit(limit)
                 .map(Map.Entry::getKey)
                 .toList();
     }

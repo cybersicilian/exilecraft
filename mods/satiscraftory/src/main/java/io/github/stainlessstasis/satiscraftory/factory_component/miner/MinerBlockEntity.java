@@ -11,6 +11,7 @@ import io.github.stainlessstasis.manifold.util.FactorySounds;
 import io.github.stainlessstasis.manifold.util.TickDebouncer;
 import io.github.stainlessstasis.satiscraftory.menu.miner.MinerContainerData;
 import io.github.stainlessstasis.satiscraftory.menu.miner.MinerMenu;
+import io.github.stainlessstasis.satiscraftory.menu.miner.OreSample;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,13 +50,16 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_X;
-import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y;
 
 public class MinerBlockEntity extends ProducerBlockEntity
         implements MultiblockControllerAccess, CableAnchorProvider, AnimationPhaseTransition,
         MenuDataProvider {
-    private static final int SLOT_X = (int) (PLAYER_INV_X * 1.5);
-    private static final int SLOT_Y = PLAYER_INV_Y / 2 - 10;
+    /** The output slot and the player's inventory on the miner's brass panel (MinerScreen draws round them). */
+    public static final int SLOT_X = 12;
+    public static final int SLOT_Y = 14;
+    public static final int INV_Y = 112;
+    /** Sample windows on the panel: the richest kinds under the drill. */
+    public static final int MAX_SAMPLES = 6;
     private static final int BUFFER_FULL_THRESHOLD_TICKS = 100;
     /** A loaded miner reads its ground again this often (a day), so ground a player has dug out counts. */
     private static final int RESCAN_INTERVAL_TICKS = 24000;
@@ -150,12 +154,26 @@ public class MinerBlockEntity extends ProducerBlockEntity
         syncToClients();
     }
 
-    /** Switches to the next kind the ground offers (sneak-use); returns the kind now mined, null if none. */
-    public @Nullable String cycleOre(ServerLevel level) {
-        chosenKind = OreChoice.next(offered(), getOreKind());
+    /**
+     * The player picks a kind on the panel (a sample window or the selector knob, #1271). Only a kind the ground
+     * offers can be picked; returns whether it was.
+     */
+    public boolean chooseOre(ServerLevel level, String kind) {
+        if (!offered().contains(kind)) return false;
+        chosenKind = kind;
         setChanged();
         applyScan(level);
-        return chosenKind;
+        return true;
+    }
+
+    /** The panel's sample windows: the richest kinds under the drill, commonest first, lean ones after. */
+    public List<OreSample> samples() {
+        if (scan == null) return List.of();
+        Map<String, Integer> counts = new TreeMap<>();
+        scan.veins().forEach((kind, vein) -> counts.put(kind, vein.ore()));
+        return OreChoice.ranked(counts, MAX_SAMPLES).stream()
+                .map(kind -> new OreSample(kind, scan.veins().get(kind).block(), counts.get(kind)))
+                .toList();
     }
 
     /** The kinds worth mining here, commonest first. */
@@ -270,18 +288,22 @@ public class MinerBlockEntity extends ProducerBlockEntity
         buf.writeVarInt(SLOT_X);
         buf.writeVarInt(SLOT_Y);
         buf.writeVarInt(PLAYER_INV_X);
-        buf.writeVarInt(PLAYER_INV_Y);
+        buf.writeVarInt(INV_Y);
+        OreSample.LIST_CODEC.encode(buf, samples());
     }
 
     @Override
     public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         Producer producer = getFactoryComponent();
+        List<OreSample> samples = samples();
+        List<String> kinds = samples.stream().map(OreSample::kind).toList();
         return new MinerMenu(
                 containerId, playerInventory, producer, getPowerDemand(),
-                SLOT_X, SLOT_Y, PLAYER_INV_X, PLAYER_INV_Y,
+                SLOT_X, SLOT_Y, PLAYER_INV_X, INV_Y,
                 ContainerLevelAccess.create(serverLevel, getBlockPos()),
-                new MinerContainerData(producer, serverLevel::getGameTime)
+                new MinerContainerData(producer, serverLevel::getGameTime, () -> kinds.indexOf(getOreKind())),
+                samples, kind -> chooseOre(serverLevel, kind)
         );
     }
 

@@ -6,8 +6,7 @@ import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlock;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlockEntity;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltLaneRouter;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
-import io.github.stainlessstasis.manifold.util.MessageUtil;
-import io.github.stainlessstasis.satiscraftory.Satiscraftory;
+import io.github.stainlessstasis.manifold.util.Cues;
 import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneBuildMode;
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneBuildModeManager;
@@ -18,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -30,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
@@ -94,7 +93,8 @@ public class BuildGunItem extends Item {
         LaneMarker.clear(player);
 
         if (!route.feasible() || route.length() > LaneManager.MAX_LANE_LENGTH) {
-            MessageUtil.warnPlayer(player, Satiscraftory.MODID + ".build_gun.lane_invalid");
+            Cues.no(player, clickedPos);
+            Cues.mark(player, markedPos.pos());
             return InteractionResult.FAIL;
         }
 
@@ -103,7 +103,7 @@ public class BuildGunItem extends Item {
 
         for (BlockPos pos : positions) {
             if (!BeltLaneRouter.canOccupy(level, pos)) {
-                MessageUtil.warnPlayer(player, Satiscraftory.MODID + ".build_gun.lane_invalid");
+                Cues.no(player, pos); // the knock where the lane is blocked
                 return InteractionResult.FAIL;
             }
         }
@@ -119,7 +119,7 @@ public class BuildGunItem extends Item {
             laneCost = LaneCosts.computeLaneCost(baseCost, route.length());
 
             if (!player.isCreative() && !hasRequiredItems(player, laneCost)) {
-                MessageUtil.warnPlayer(player, Satiscraftory.MODID + ".build_gun.missing_materials", Component.translatable(selected.getDescriptionId()));
+                Cues.want(player, clickedPos, missing(player, laneCost));
                 return InteractionResult.FAIL;
             }
 
@@ -179,7 +179,7 @@ public class BuildGunItem extends Item {
                 : List.of();
 
         if (!inputs.isEmpty() && !hasRequiredItems(player, inputs)) {
-            MessageUtil.warnPlayer(player, Satiscraftory.MODID+".build_gun.missing_materials", Component.translatable(selected.getDescriptionId()));
+            Cues.want(player, context.getClickedPos(), missing(player, inputs));
             return InteractionResult.FAIL;
         }
 
@@ -224,6 +224,15 @@ public class BuildGunItem extends Item {
             }
         }
         return true;
+    }
+
+    /** The inputs the player is short of, as stacks of what is still needed (the ghosts of a want cue). */
+    public static ItemStack[] missing(Player player, List<CostInput> inputs) {
+        Inventory inventory = player.getInventory();
+        return inputs.stream()
+                .filter(input -> countHeld(inventory, input) < input.amount() && input.displayItem() != Items.AIR)
+                .map(input -> new ItemStack(input.displayItem(), input.amount() - countHeld(inventory, input)))
+                .toArray(ItemStack[]::new);
     }
 
     public static void consumeRequiredItems(Player player, BuildingCost cost) {

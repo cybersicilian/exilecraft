@@ -1,6 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.building;
 
-import io.github.stainlessstasis.manifold.util.MessageUtil;
+import io.github.stainlessstasis.manifold.util.Cues;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.building.demolition.DemolitionResolver;
 import io.github.stainlessstasis.satiscraftory.building.demolition.DemolitionSelectionManager;
@@ -56,7 +56,7 @@ public final class BuildGunEvents {
 
         boolean applied = DemolitionSelectionManager.toggle(player, target.canonicalPos());
         if (!applied) {
-            MessageUtil.warnPlayer(player, Satiscraftory.MODID+".build_gun.selection_full", DemolitionSelectionManager.MAX_SELECTION);
+            Cues.no(player, event.getPos()); // the selection is full
         }
     }
 
