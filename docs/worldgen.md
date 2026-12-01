@@ -785,6 +785,52 @@ filled map is the survey map (#239). The plan and what's left is #520.
 
 **Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
 
+## World updates: new worldgen in old land
+
+The group's server pregenerates the disc's heart (Exile Core `SpawnPregen`), so every chunk there exists before a
+release adds an ore, a plant, a structure or a biome. A **world update** carries that release's worldgen into land
+generated before it (#1563; rules in `libs/exile-rules` `world/WorldUpdateLedger`, Minecraft side in Exile Core
+`world/update/`).
+
+- Every chunk is stamped with the newest update's epoch when it starts generating, and marked **settled** once it
+  ticks (a player had it in view, or a ticket kept it loaded) or something builds in it with no player near (town
+  roads call `WorldUpdates.settle`; anything else that builds remotely must too).
+- A chunk stamped older than its dimension's newest update is stale. A stale chunk that was never settled and never
+  inhabited is dropped as it is read, with the creatures saved with it, and **generates afresh**: new biomes,
+  structures and features all arrive. Chunky and structure checks see it as missing too, so the next server start
+  reruns the pregen and regenerates that land ahead of players. Players never see land they once saw change.
+- Any other stale chunk keeps its blocks and has the update's **placed features replayed** into it as it loads (a few
+  chunks a tick, once its neighbours are loaded), only in biomes whose biome modifiers carry the feature.
+- Chunks generated before stamping existed (worlds made before #1563) only ever get replays, never regeneration,
+  because their use was never recorded.
+
+What an update cannot do in settled land: add structures or biomes, or change terrain (those arrive in unused and new
+land only, so a new structure can be cut off where unused land meets used land), or remove anything already placed.
+A light-giving ore replayed into stone keeps the old block light until the chunk relights. Chunky's pregen holds
+chunks at plain full status, which doesn't tick, so pregenerated land stays unused; never set Chunky's
+`chunky.tickingLoadDuration` property, or every pregenerated chunk ticks once and counts as used.
+
+**Writing one.** When a release changes worldgen, add a file under `data/<namespace>/exile/world_updates/`, epoch one
+higher than the newest (Exile Core's are in `mods/exile-core/src/main/resources/data/exile_core/exile/world_updates/`):
+
+```json
+{
+  "epoch": 1,
+  "note": "Tin ore joins the Act 1 table (#1234)",
+  "dimensions": ["minecraft:overworld"],
+  "replay": [
+    "exile_ores:tin",
+    { "feature": "exile_core:geothermal_vent_deep_dark", "max_inhabited_ticks": 6000 }
+  ]
+}
+```
+
+`dimensions` defaults to the Overworld. `replay` lists the new placed features (the ones the release's biome
+modifiers add); leave it out if the update only needs unused land regenerated. Ores need no limit, since they only
+replace stone. A feature that could land in a base (a vent, a boulder, a tree) takes `max_inhabited_ticks`: it is
+replayed only where players spent at most that long (6,000 ticks is five minutes). Never renumber or delete a
+shipped update; epochs only grow. The ledger is read once as the server starts.
+
 ## How we look at it
 
 `mods/exile-lens` is a dev-only client mod (not in the pack). With the worldgen stack on its runtime classpath,
