@@ -1,0 +1,6 @@
+{
+  "_comment": "Pillars pass, arms lane (#1403, 2026-12-01). remove: the assembler recipe of Oritech's ion thruster, merged into Create Propulsion's (rule 1: a plain part whose one live recipe, the accelerator's linear motor, now takes the ship's thruster through ingredient_swaps/pillars_arms.json).",
+  "remove": [
+    "oritech:assembler/ionthruster"
+  ]
+}

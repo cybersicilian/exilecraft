@@ -1,15 +1,6 @@
 {
-  "_comment": "Goety's overworld woods as Dynamic Trees (#812). Pine and windswept generate (#goety:has_pine_tree and has_windswept_tree: hills and mountains); marsh and rotten only grow from saplings, so they get species to keep their saplings dynamic. Goety's haunted tree is a leafless sapling-only tree and the chorus woods are the End's: neither is here. Pine from Dynamic Trees' spruce, windswept from its acacia, marsh and rotten from its oak.",
+  "_comment": "Goety's overworld woods as Dynamic Trees (#812). Windswept generates (#goety:has_windswept_tree: hills and mountains); marsh and rotten only grow from saplings, so they get species to keep their saplings dynamic. Goety's pine is merged into Meadow's (Ian, 1 Dec 2026, #1403): it has no species here, and hills and mountains grow meadow_pine in its place (world_gen/default.json). Goety's haunted tree is a leafless sapling-only tree and the chorus woods are the End's: neither is here. Windswept from Dynamic Trees' acacia, marsh and rotten from its oak.",
   "families": {
-    "goety_pine": {
-      "mod": "goety",
-      "log": "goety:pine_log",
-      "stripped_log": "goety:stripped_pine_log",
-      "name": "Pine",
-      "extra": {
-        "max_branch_radius": 16
-      }
-    },
     "windswept": {
       "mod": "goety",
       "log": "goety:windswept_log",
@@ -30,13 +21,6 @@
     }
   },
   "leaves": {
-    "goety_pine": {
-      "primitive": "goety:pine_leaves",
-      "extra": {
-        "cell_kit": "dynamictrees:conifer",
-        "smother": 3
-      }
-    },
     "windswept": {
       "primitive": "goety:windswept_leaves",
       "extra": {
@@ -52,32 +36,6 @@
     }
   },
   "species": {
-    "goety_pine": {
-      "family": "goety_pine",
-      "leaves": "goety_pine",
-      "sapling": "goety:pine_sapling",
-      "name": "Pine",
-      "seed_name": "Pine Cone",
-      "extra": {
-        "tapering": 0.25,
-        "signal_energy": 16.0,
-        "up_probability": 3,
-        "lowest_branch_height": 3,
-        "growth_rate": 0.9,
-        "growth_logic_kit": "dynamictrees:conifer",
-        "preferred_climate": "cold",
-        "climate_tolerance": 0.5,
-        "acceptable_soils": [
-          "dirt_like"
-        ],
-        "world_gen_acceptable_soils": [
-          "snow_like"
-        ],
-        "features": [
-          "conifer_topper"
-        ]
-      }
-    },
     "windswept": {
       "family": "windswept", "jo_codes": "dynamictrees:acacia",
       "leaves": "windswept",

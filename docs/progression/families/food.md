@@ -473,3 +473,8 @@ EMI; the dark cherry cabinet crafts from cherry planks.
 
 Open: `CheeseFormWorkMixin` and `CheeseFormTakeMixin` still pay Cooking XP at Meadow's cut cheese form, and nothing pays
 it at the cask; `docs/kitchen-by-hand.md` still names the form as the cheese station.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **Cultural Delights' salt block is the pack's one salt block.** Hexalia's (nine salt packed, no other job) is
+  merged into it (magic.md).

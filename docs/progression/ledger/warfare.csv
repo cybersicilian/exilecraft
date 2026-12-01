@@ -13,7 +13,7 @@ superbwarfare,superbwarfare:annihilator_blueprint,Annihilator Energy Cannon Blue
 superbwarfare,superbwarfare:ap_bullet,AP Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:ap_head,Armor Piercing Warhead,item,4,steel,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,tungsten rod swapped for steel
 superbwarfare,superbwarfare:aqua_bullet,Aqua Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
-superbwarfare,superbwarfare:armor_plate,Armor Plate,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:armor_plate,Armor Plate,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: used while wearing chest armour: loads a bulletproof insert into the chestpiece (15 points at the default armour level, shown on the HUD), which soaks incoming damage until it is spent; vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:artillery_indicator,Artillery Indicator,item,4,a spyglass and a monitor,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,marks where the mortars fall
 superbwarfare,superbwarfare:awm,AWM,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:awm_blueprint,AWM Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"

@@ -221,7 +221,9 @@ r("cocoon_of_caprice", "Cocoon of Caprice", "block", "-", "", "cut", rep="Breedi
 r("teru_teru_bozu", "Teru Teru Bozu", "block", 3, "manaweave cloth, sunflower", "keep", notes="Clears rain; Serene Seasons still sets the season")
 r("cacophonium_block", "Cacophonium Block", "block", 3, "a cacophonium on a note block", "keep")
 r("eye_of_the_ancients", "Eye of the Ancients", "block", 4, "manasteel, livingrock, ender eye", "keep", notes="Counts animals nearby: a husbandry readout")
-r("tiny_potato", "Tiny Potato", "block", 3, "a potato in a mana pool", "keep", station=POOL)
+r("tiny_potato", "Tiny Potato", "block", 1, "a potato and a stoneling's heart of diamond (Act 1), or a potato in a mana pool (Act 3)", "keep",
+  station="exile:workbench", notes="The pack's one tiny potato (#1403, rule 1): Quark's is merged into it, and Quark's heart recipe "
+  "(quark:oddities/crafting/tiny_potato_heart) makes this one, so it is first reached at Act 1")
 r("gaia_head", "Gaia Head", "block", 8, "Gaia Guardian drop", "keep")
 r("gaiahead", "Gaia head (legacy id)", "block", 8, "-", "hide", notes="Name-only legacy id in the lang file")
 r("gaia_wall_head", "Gaia Head (wall)", "block", 8, "Gaia Guardian drop", "keep", mech="none")

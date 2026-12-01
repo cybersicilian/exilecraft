@@ -20,3 +20,12 @@ the data pack files by `tools/progression/generators/warfare/warfare_gen.py SBW_
 - **Config**: `pack/config/superbwarfare-server.toml` (no block damage, no fuel burner, no chunk loading, no gun mobs).
 
 Open: the perks as vise modifiers (#609); the pack-run check and tower balance (#610, boot test deferred to #632).
+
+## Pillars pass (2026-12-01, #1403)
+
+- **Armor plate:** not a dead end. Used while wearing chest armour it loads a bulletproof insert into the chestpiece
+  (15 points on any chestpiece at the default level, since the mod's own vests are cut) that soaks incoming damage;
+  its row says so. The tow bar had its verb.
+- **Same name, different thing:** the container (an emplacement or vehicle packed to place), drone, monitor (it
+  reads its drone's distance and makes a mortar an aimed one), mortar and propeller (a part of the helicopters, the
+  speedboat and the drones) each share a name with another mod's item and nothing else.

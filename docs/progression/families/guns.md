@@ -28,3 +28,8 @@ bayonet attachment needed `minecraft:iron_sword` (cut by gear): it now takes two
 mechanical components (`data/irons_artifice/recipe/bayonet_attachment_modifier.json`). **For the guns generator:**
 `guns_gen.py` clears `data/irons_artifice/` and rewrites `ledger/guns.csv` rows, so fold these nine rows and the
 bayonet recipe into it before it next runs.
+
+## Pillars pass (2026-12-01, #1403)
+
+- **Steam Engine:** Create: Gunsmithing's is a gun attachment, the Engine slot of the gatling, blazegun and nailgun,
+  built round Create's steam engine. It has its own row and verb; only the name is shared.

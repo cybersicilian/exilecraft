@@ -354,3 +354,34 @@ Requests (wave 3):
     `create:potion` and potion id `tconstruct:_levitation` read as items.
   - The other 4 are the lines explained in Wave 3.
 - Integration (wave 3b): the entity-melting overrides that poured create:potion are removed, so Tinkers' originals (tag c:potion with Tinkers' potion data) are back. The override kept Tinkers' 'nbt' field on a Create fluid, which would have given empty or broken potions. Revisit when the potion merge is tested in game. Remove them from wave3b.py.
+
+## Pillars pass (2026-12-01, #1403)
+
+Look-alikes and dead ends in the Move and Fight pillars, read from the jars. Nothing was booted.
+
+- **Grappling hooks: two, both kept, and a call for Ian.** ParCool's hook (this family) and Critters and Companions'
+  (fauna) are the same job at root, a hooked line to swing and haul on. Neither is spare: Core gates ParCool's
+  `grapple` action at Agility 60 and pays 10 Agility XP for it (`ParCoolGate`, `act_xp/parcool.json`, hook 10), and
+  scales the Critters hook's reach by Agility from level 1 (`GrappleReachMixin`, #824). ParCool's does more (steer,
+  haul in, pay out, wrap corners, let go with a boost); the Critters hook throws, holds and pulls. Both rows now carry
+  their verb. Merging either way needs a Core change and takes away something a player would notice, so it was not
+  applied.
+- **Dragon scale: Mystical Agradditions' merged into Tinkers'** (nature's row). Tinkers' drops when an explosion
+  hurts the dragon (`drop_dragon_Scales`, on by default); the other dropped eight on its death and fed one recipe, the
+  dragon egg crux, which now takes Tinkers' scale by ingredient swap.
+- **Found: the wing membrane's dragon-scale copy cannot be crafted.** `tconstruct:tools/building/elytra_copying`
+  (Exile Tinkers' override, #936) is an item part recipe on the material `tconstruct:dragon_scale`, and the only
+  recipe that makes a dragon scale count as that material, `tconstruct:tools/materials/dragon_scale`, is removed in
+  `recipe_rules/progression/tconstruct.json`. `ItemPartRecipe.matches` needs that material recipe. Not fixed here.
+- **Infused dragon's breath: one thing in two states, kept** (checked again). Apothic's bottle and Create: Enchantment
+  Industry's fluid convert at 250 mB a bottle; the bottle's row has its verb.
+- **Soup and stew fluids: kept, and they do not meet.** Tinkers' casts take `#c:beetroot_soup`, `#c:mushroom_stew`
+  and `#c:rabbit_stew`, which hold only Tinkers' fluids; Delightful Creators' soups are in no `c:` tag, and its spout
+  recipes name its own fluid. The two also disagree on a bowl: 250 mB at the casting table, 333 mB at the spout and in
+  Core's beverages table. Tinkers' rabbit stew fluid has no source at all. Sharing the tags is the fix, but only with
+  the bowl made one size, or draining a bowl (333) and casting it (250) makes food from nothing.
+- **Same name, different thing:** the excavator (Tinkers' tool digs three by three; IE's is the multiblock that
+  works a mineral vein) and ichor (Tinkers' ichor slime; Species' youth-potion base).
+- **Clear item frame:** not a dead end, a placed frame that turns invisible while it holds an item; its row says so.
+- `immersiveengineering:molten_uranium` is not a thing: only a stray line in IE's own lang file. IE registers no such
+  fluid, block or item, so it needs no row. Tinkers' molten uranium is the pack's.

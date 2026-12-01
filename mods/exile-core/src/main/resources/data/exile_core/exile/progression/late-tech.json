@@ -3900,7 +3900,7 @@
     {
       "id": "oritech:ion_thruster",
       "act": 8,
-      "change": "gate",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },

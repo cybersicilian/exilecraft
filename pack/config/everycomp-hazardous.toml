@@ -13,6 +13,9 @@
 		# unload.py begin (generated from the ledger, #1105)
 		# Wood types whose planks the ledger cuts, merges, or hides for a named replacement
 		"crabbersdelight:palm",
+		"goety:compacted_pine",
+		"goety:pine",
+		"goety:thatched_pine",
 		"twilightforest:mangrove",
 		"vinery:dark_cherry",
 		# unload.py end

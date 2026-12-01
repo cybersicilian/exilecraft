@@ -151,8 +151,8 @@ quark,quark:torch_arrow,Torch arrow,item,0,An arrow and a torch,exile:workbench,
 quark,quark:slime_in_a_bucket*,Slime in a bucket,item,0,Catch a small slime,,,,keep,none,,Shows slime chunks: a small world touch
 quark,quark:shiny_slime_in_a_bucket*,Shiny slime in a bucket,item,0,Catch a shiny slime,,,,keep,none,,
 quark,quark:music_disc_*,Ambient music discs,item,0,Spiders and creepers drop them (Ambient Discs); End city loot (Endermosh),,,,keep,none,,Decor and loot only
-quark,quark:tiny_potato,Tiny potato,block,1,A potato and a heart of diamond,exile:workbench,,,keep,none,,Decor (trophy). The diamond-and-emerald recipe only loads with stonelings off
-quark,quark:diamond_heart,Heart of diamond,item,1,Dropped by stonelings,,,,keep,none,,Crafts the tiny potato (the pickarang recipe is off)
+quark,quark:tiny_potato,Tiny potato,block,1,Merged into botania:tiny_potato,,,,merge,datapack,botania:tiny_potato,"#1403, rule 1: one tiny potato, Botania's. The same pet block twice: Quark's module names botania as its anti-overlap (TinyPotatoModule, read from the 4.1-489 jar) and stands down beside it, so its recipes never loaded in this pack. The heart recipe now makes Botania's, and a placed one drops it"
+quark,quark:diamond_heart,Heart of diamond,item,1,Dropped by stonelings,,,,keep,none,,"Crafts the tiny potato with a potato (recipe:quark:oddities/crafting/tiny_potato_heart, which makes Botania's since #1403; the pickarang recipe is off)"
 quark,quark:monster_box,Monster box,block,1,Found in deep caves (y -50 to 0); spawns a wave and drops loot,,,,loot,datapack,,"Loot: no diamonds, golden apples, gear, horse armor, raw gold or enchanted books"
 quark,quark:soul_bead,Soul bead,item,4,Dropped by wraiths (soul sand valley),,,,keep,none,,No recipe in 4.1; Exile Core alchemy ingredient: key to the Soulsight draught (hostile creatures glow through walls; gravewater map; #972)
 quark,quark:crab_leg,Crab leg,item,0,Crabs on beaches,,,,keep,none,,Food row in foods/quark.json (raw_fish group); food family to add it to the dish table
@@ -206,7 +206,7 @@ quark,quark:carrot_crate,Quark carrot crate,block,-,Cut: one crate per crop,,,,c
 quark,quark:beetroot_crate,Quark beetroot crate,block,-,Cut: one crate per crop,,,,cut,config,farmersdelight:beetroot_crate,
 quark,quark:iron_ladder,Quark iron ladder,block,-,Cut: one iron ladder,,,,cut,config,twilightforest:iron_ladder,Twilight's is made in the overworld from iron bars and nuggets (Act 1)
 quark,recipe:quark:tweaks/crafting/utility/misc/dispenser_bow,Dispenser from a bow,recipe,-,Removed: uses a vanilla bow,,,,cut,datapack,the vanilla dispenser recipe,
-quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,"quark:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays)",
+quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,"botania:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays and makes it)",
 quark,mob:quark:crab,Crab,mob,0,Beaches,,,,keep,none,,Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)
 quark,mob:quark:shiba,Shiba,mob,0,Mountains; tamed with bones,,,,keep,none,,Pet: fetches items
 quark,mob:quark:stoneling,Stoneling,mob,1,Caves below y 0,,,,loot,datapack,,"Carry loot: no diamonds, emeralds (copper coins instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop"
