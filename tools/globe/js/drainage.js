@@ -257,8 +257,9 @@ function oneOutlet(N, parent, order, popped, basin, flooded) {
     }
     let out = s;
     for (let q = 0; q < qt; q++) if (rank[queue[q]] < rank[out]) out = queue[q];
-    // the way out keeps its parents; the pool runs to the outlet
-    for (let p = parent[out]; p >= 0 && basin[p] === basin[out] && !flooded(p) && !keep[p]; p = parent[p]) keep[p] = 1;
+    // the way out keeps its parents all the way to the next pool or the sea (stopping at the basin's edge let a way
+    // that steps out and back in loop, #1579); the pool runs to the outlet
+    for (let p = parent[out]; p >= 0 && !flooded(p) && !keep[p]; p = parent[p]) keep[p] = 1;
     for (let q = 0; q < qt; q++) pool[queue[q]] = -1;
     let h = 0;
     let t = 0;
