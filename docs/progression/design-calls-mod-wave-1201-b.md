@@ -39,7 +39,9 @@ exploring lenses without adding a system.
 4. **In-world checks** ([#1460](https://github.com/cybersicilian/exilecraft/issues/1460)): the partial config loads,
    the flocks show over Frontier forests, fps cost within budget, Iris and Flerovium render it.
 
-## Goety: Awaken: not added (Forge 1.20.1 only), port candidate
+## Goety: Awaken: cut (Ian, 2026-12-01: "ditch Goety: Awaken")
+
+No port; [#1461](https://github.com/cybersicilian/exilecraft/issues/1461) closed as not planned. The notes below are kept as the record of why it could not load.
 
 Modrinth `goety-awaken` (LGPL-2.1-only, kloati) has only Forge 1.20.1 builds (latest 26.11.1, 10 Nov 2026), and its
 `mods.toml` asks for Goety `[2.5.60.0,)`, the 1.20.1 line. The pack pins Goety 3.2.3 on NeoForge 1.21.1, so it cannot
@@ -74,4 +76,4 @@ Under "Look, sound and feel (client only)":
 
 Under "No NeoForge 1.21.1 build found":
 
-| Goety: Awaken | Forge 1.20.1 only (Modrinth, through 26.11.1), needs Goety 2.5.x; LGPL-2.1 | Port candidate (Ian, 2026-12-01): its fit is sketched in `design-calls-mod-wave-1201-b.md`; the port waits for Ian's word, #1461 |
+| Goety: Awaken | Forge 1.20.1 only (Modrinth, through 26.11.1), needs Goety 2.5.x; LGPL-2.1 | Cut, no port (Ian, 2026-12-01: "ditch Goety: Awaken"; #1461 closed) |
