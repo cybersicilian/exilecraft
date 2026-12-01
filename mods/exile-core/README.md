@@ -270,7 +270,7 @@ per wood (`CraftingRegistry.WOODS`; assets and data from `tools/gen_crafting_stu
 world, not in a menu: its 3x3 grid is inlaid on its top (`StumpRenderer`), starting with the 2x2.
 
 - Use an owned cell with an item to lay one on it (sneak: the whole stack); with an empty hand to take it back.
-- Sneak-use a bare cell to inlay it with coins (ring 3: 3 of `#exile_core:coins/copper`); it must touch an owned
+- Sneak-use a bare cell to inlay it with coins (ring 3: 3 of `#exile_core:coins/garnet`); it must touch an owned
   cell (`CraftGrid` in `libs/exile-rules`). The cells stay on the item when the stump is broken (`exile_core:craft_cells`).
 - Use a side to work the recipe on the grid (sneak with an empty hand: as many as the grid allows); the result floats
   over the grid while it matches. Every craft trains the station's skill (Construction) through `ExileXp`.

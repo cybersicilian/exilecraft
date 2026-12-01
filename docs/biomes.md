@@ -193,6 +193,14 @@ chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole 
 within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
 "microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
 
+**Names** (#1038, 2026-12-01). Every microbiome but the deadfalls is a named place. Its configured feature carries
+`site` (its kind), and as it generates it records itself on the chunk at its centre (`LandformSite`, a chunk attachment
+that survives into the finished chunk and the save). Walking onto one finds it like a river or a peak: the arrival
+bell, a record in `exile_wilderness:places` (`site/<kind>`), Exploration XP (kind `site`, a fortieth of a region), the
+location tag, the Ledger's Places and your maps. Its name is drawn from the seed in its region's voice, a third of the
+time on the region's stem: "Hazelwynd Tor", "Bramley Tarn", "the Harrow Reeks" (forms per kind in `voices.json`; a
+kind without forms stays unnamed). Only chunks generated after this landed carry sites.
+
 **Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
 erratic's boulders set a rockhounding specimen of their own stone (#315) in a notch on top now and then, granite a
 quartz point or beryl, andesite and deepslate pyrite, diorite quartz, tuff a geode nodule (#788). A deadfall has a

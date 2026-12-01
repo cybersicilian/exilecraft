@@ -19,8 +19,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
- * The Coin Cannon: shoots money. Each shot fires one coin, from a coin stack in the off hand when there is one else the smallest coin the purse holds. The metal sets the damage,
- * and the coin is spent, so the cannon is a sink that pulls the price level down as it is used.
+ * The Coin Cannon: shoots money. Each shot fires one bead, from a bead stack in the off hand when there is one else the smallest bead the purse holds. The gem sets the damage,
+ * and the bead is spent, so the cannon is a sink that pulls the price level down as it is used.
  */
 public class CoinCannonItem extends Item {
     static final int COOLDOWN_TICKS = 5;
@@ -31,12 +31,12 @@ public class CoinCannonItem extends Item {
         super(properties);
     }
 
-    /** Damage of a coin of this metal: copper is a pebble, a diamond chip a cannonball. */
+    /** Damage of a bead of this gem: a garnet is a pebble, a diamond a cannonball. */
     public static float damage(Coins.Kind kind) {
         return switch (kind) {
-            case COPPER -> 3.0F;
-            case SILVER -> 6.0F;
-            case GOLD -> 10.0F;
+            case GARNET -> 3.0F;
+            case TOPAZ -> 6.0F;
+            case SAPPHIRE -> 10.0F;
             case DIAMOND -> 16.0F;
         };
     }

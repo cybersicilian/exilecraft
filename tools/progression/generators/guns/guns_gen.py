@@ -192,7 +192,7 @@ def irons(z, rows):
         "type": "minecraft:crafting_shapeless", "category": "misc",
         "ingredients": [{"item": "irons_artifice:blackpowder"}], "result": {"count": 1, "id": "minecraft:gunpowder"}})
     loot = {"irons_artifice:blackpowder": {"name": "minecraft:gunpowder"},
-            "minecraft:emerald": {"name": "exile_commons:copper_coin"}}
+            "minecraft:emerald": {"name": "exile_commons:garnet_bead"}}
     for path, body in jar_json(z, "data/irons_artifice/loot_table/entities/").items():
         write_json(os.path.join(out, "loot_table/entities", path), swap(body, loot))
     for i, (name, why) in IRONS_HIDDEN.items():

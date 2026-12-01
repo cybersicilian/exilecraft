@@ -19,12 +19,16 @@ public enum CrimeKind {
     BREAK_IN(3),
     /** Carrying or selling a good the holding bans. */
     SMUGGLING(2),
-    /** Breaking or burning what someone owns. */
+    /** Breaking what someone owns. */
     VANDALISM(3),
     /** Hurting a townsperson or a lawful traveller. */
     ASSAULT(4),
     /** Killing one. */
-    MURDER(5);
+    MURDER(5),
+    /** Setting what someone owns alight; graver than breaking it (#1501). A death in the fire is MURDER as well. */
+    ARSON(4),
+    /** Forged papers, and tolls and tithes dodged (#1501: Forgery, Tax Evasion). */
+    FRAUD(2);
 
     private final int severity;
 

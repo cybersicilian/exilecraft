@@ -1,0 +1,187 @@
+package com.cybersicilian.exile.rules.realm;
+
+import com.cybersicilian.exile.rules.realm.calc.Dice;
+import com.cybersicilian.exile.rules.realm.history.Genesis;
+import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.people.Culture;
+import com.cybersicilian.exile.rules.realm.people.RankNames;
+import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
+import com.cybersicilian.exile.rules.realm.people.TraitTag;
+import com.cybersicilian.exile.rules.realm.world.Land;
+import com.cybersicilian.exile.rules.realm.world.WorldView;
+
+import java.util.*;
+
+/**
+ * A small irregular region map and the four landed peoples plus Starwatch, as test data. Lands are seeded points
+ * joined to their 2 to 4 nearest (so sizes and degrees vary), with a culture's heartland by position: the Hollowed
+ * dominion in the east, the Artificers north-west, the Gleaning south-west, Settlers between.
+ */
+public final class RealmFixture {
+    public static final CultureId SETTLER = new CultureId("settler");
+    public static final CultureId HOLLOWED = new CultureId("hollowed");
+    public static final CultureId ARTIFICER = new CultureId("artificer");
+    public static final CultureId GLEANING = new CultureId("gleaning");
+    public static final CultureId STARWATCH = new CultureId("starwatch");
+    private static final String[] KINDS = {"plain", "forest", "marsh", "ridge", "coast"};
+
+    private RealmFixture() {
+    }
+
+    public record Setup(List<Land> lands, TurnConfig config, RealmState genesis, WorldView world) {
+    }
+
+    public static Setup setup(long seed, int landCount) {
+        double[][] pts = points(seed, landCount);
+        List<Land> lands = lands(seed, pts);
+        TurnConfig c = config(seed);
+        RealmState g = Genesis.build(lands, founders(pts), c);
+        return new Setup(lands, c, g, Genesis.world(lands, g, c));
+    }
+
+    static double[][] points(long seed, int n) {
+        double[][] p = new double[n][2];
+        for (int i = 0; i < n; i++) {
+            p[i][0] = Dice.roll(seed, i, 1, 0, 0);
+            p[i][1] = Dice.roll(seed, i, 1, 0, 1);
+        }
+        return p;
+    }
+
+    static List<Land> lands(long seed, double[][] p) {
+        int n = p.length;
+        List<Set<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new TreeSet<>());
+        for (int i = 0; i < n; i++) {
+            int k = 2 + Dice.pick(seed, i, 2, 0, 0, 3);
+            Integer[] order = new Integer[n];
+            for (int j = 0; j < n; j++) order[j] = j;
+            final int fi = i;
+            Arrays.sort(order, Comparator.comparingDouble(j -> d2(p[fi], p[j])));
+            for (int j = 1; j <= k && j < n; j++) {
+                adj.get(i).add(order[j]);
+                adj.get(order[j]).add(i);
+            }
+        }
+        connect(p, adj);
+        List<Land> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            String kind = KINDS[Dice.pick(seed, i, 3, 0, 0, KINDS.length)];
+            int cap = 12 + Dice.pick(seed, i, 3, 0, 1, 44);
+            int sites = 1 + Dice.pick(seed, i, 3, 0, 2, 2);
+            List<Land.SiteSlot> slots = new ArrayList<>();
+            for (int s = 0; s < sites; s++) slots.add(new Land.SiteSlot(s, kind));
+            int ring = (int) (Math.sqrt(d2(p[i], new double[]{0.5, 0.5})) * 6);
+            out.add(new Land(new LandId(i), "region_" + i, ring, kind, cap,
+                    adj.get(i).stream().map(LandId::new).toList(), slots));
+        }
+        return out;
+    }
+
+    /** Joins components through their closest pair until the graph is connected. */
+    private static void connect(double[][] p, List<Set<Integer>> adj) {
+        while (true) {
+            int[] comp = new int[p.length];
+            Arrays.fill(comp, -1);
+            ArrayDeque<Integer> q = new ArrayDeque<>(List.of(0));
+            comp[0] = 0;
+            while (!q.isEmpty()) for (int v : adj.get(q.poll())) if (comp[v] < 0) { comp[v] = 0; q.add(v); }
+            int bi = -1, bj = -1;
+            double best = Double.MAX_VALUE;
+            for (int i = 0; i < p.length; i++) for (int j = 0; j < p.length; j++) {
+                if (comp[i] == 0 && comp[j] < 0 && d2(p[i], p[j]) < best) { best = d2(p[i], p[j]); bi = i; bj = j; }
+            }
+            if (bi < 0) return;
+            adj.get(bi).add(bj);
+            adj.get(bj).add(bi);
+        }
+    }
+
+    private static double d2(double[] a, double[] b) {
+        return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]);
+    }
+
+    /** Twelve landed founding houses on spread-out seats, plus the Starwatch order. */
+    static List<Genesis.Founder> founders(double[][] p) {
+        List<Genesis.Founder> out = new ArrayList<>();
+        List<Integer> seats = new ArrayList<>();
+        Integer[] order = new Integer[p.length];
+        for (int i = 0; i < p.length; i++) order[i] = i;
+        Arrays.sort(order, Comparator.comparingDouble(i -> p[i][0] * 0.7 + p[i][1] * 0.3));
+        double spacing = 0.18;
+        while (seats.size() < 12 && spacing > 0.01) {
+            double min = spacing * spacing;
+            for (int i : order) {
+                if (seats.size() >= 12) break;
+                double[] at = p[i];
+                if (seats.stream().allMatch(s -> d2(p[s], at) > min) && !seats.contains(i)) seats.add(i);
+            }
+            spacing *= 0.8;
+        }
+        for (int s : seats) out.add(new Genesis.Founder(peopleAt(p[s]), new LandId(s)));
+        out.add(new Genesis.Founder(STARWATCH, LandId.NONE));
+        return out;
+    }
+
+    private static CultureId peopleAt(double[] xy) {
+        if (xy[0] > 0.72) return HOLLOWED;
+        if (xy[0] < 0.3) return xy[1] < 0.5 ? ARTIFICER : GLEANING;
+        return SETTLER;
+    }
+
+    public static TurnConfig config(long seed) {
+        SortedMap<CultureId, Culture> m = new TreeMap<>();
+        Set<CultureId> friendly = Set.of(SETTLER, ARTIFICER, GLEANING);
+        m.put(SETTLER, new Culture(SETTLER, SuccessionLaw.ELDEST_CHILD, 100, 150, 15, 1300, false, false, 60, 2, 24,
+                180, 4, true, new TreeSet<>(friendly), new TreeSet<>(Set.of(HOLLOWED)), List.of("plain", "forest"),
+                weights(3, 2, 3, 2, 2, 2, 3, 1, 2, 2),
+                names("Steading", "March", "Crownland", "Steward", "Marcher", "Crown",
+                        List.of("Ashlen", "Brannoc", "Cerrow", "Dovane", "Elsk", "Faerith", "Gorran", "Hesk", "Ilvy",
+                                "Jorund", "Kestra", "Lowan", "Merrit", "Nysse", "Orrin", "Pell", "Rosk", "Tamsin"),
+                        List.of("Emberfall", "Ashgrove", "Coldwater", "Stonereach", "Wrenhollow", "Greymantle",
+                                "Duskmere", "Larkspire", "Thornwick", "Saltmere")),
+                List.of("#c:ingots/iron", "#c:ingots/silver", "#c:gems/amethyst")));
+        m.put(HOLLOWED, new Culture(HOLLOWED, SuccessionLaw.APPOINTED, 300, 220, -10, 1000, true, true, 80, 1, 20,
+                140, 3, true, new TreeSet<>(Set.of(HOLLOWED)), new TreeSet<>(Set.of(SETTLER)), List.of("ridge", "marsh"),
+                weights(3, 0, 4, 1, 4, 0, 0, 4, 1, 3),
+                names("Hollow", "Dominion", "Pale Throne", "Warden", "Voice", "Pale One",
+                        List.of("Vesh", "Karrow", "Ullith", "Morn", "Sisk", "Thane", "Oru", "Ghast"),
+                        List.of("the Ashen Choir", "the Quiet Ring", "the Unlit", "the Hollow Bell")),
+                List.of("#c:ingots/lead", "#c:gems/obsidian")));
+        m.put(ARTIFICER, faction(ARTIFICER, SuccessionLaw.ELECTIVE, friendly, List.of("ridge", "coast"),
+                names("Works", "Guildhold", "Grand Works", "Foreman", "Guildmaster", "Archwright",
+                        List.of("Cogsworth", "Brassa", "Tinne", "Rivet", "Gimble", "Solder"),
+                        List.of("Gearhouse", "Brasswell", "Copperline", "Lanternwright")),
+                List.of("#c:ingots/copper", "#c:ingots/brass")));
+        m.put(GLEANING, faction(GLEANING, SuccessionLaw.ELDEST_KIN, friendly, List.of("marsh", "forest"),
+                names("Glean", "Reach", "Great Reach", "Gleaner", "Reachwarden", "Harvest-Queen",
+                        List.of("Reed", "Barley", "Wick", "Sorrel", "Tansy", "Hollin"),
+                        List.of("Sheafbright", "Mosswater", "Bramblefoot", "Rushlight")),
+                List.of("#c:gems/amber", "#c:ingots/gold")));
+        m.put(STARWATCH, new Culture(STARWATCH, SuccessionLaw.LANDLESS, 0, 0, 45, 0, false, false, 40, 3, 0, 0, 0,
+                false, new TreeSet<>(Set.of(STARWATCH)), new TreeSet<>(), List.of(), weights(0, 1, 0, 2, 0, 2, 3, 0, 3, 1),
+                names("-", "-", "-", "-", "-", "-", List.of("Vigil", "Astra", "Lumen", "Orrery", "Sextant"),
+                        List.of("the Starwatch")), List.of("#c:gems/quartz")));
+        return new TurnConfig(RealmVersion.CURRENT, seed, m, Tuning.DEFAULTS);
+    }
+
+    private static Culture faction(CultureId id, SuccessionLaw law, Set<CultureId> friendly, List<String> prefers,
+                                   RankNames names, List<String> materials) {
+        return new Culture(id, law, 150, 120, 20, 600, false, false, 160, 2, 16, 160, 3, true,
+                new TreeSet<>(friendly), new TreeSet<>(), prefers, weights(2, 2, 2, 3, 1, 2, 3, 1, 2, 3), names,
+                materials);
+    }
+
+    private static SortedMap<TraitTag, Integer> weights(int... w) {
+        SortedMap<TraitTag, Integer> m = new TreeMap<>();
+        for (int i = 0; i < w.length; i++) if (w[i] > 0) m.put(TraitTag.values()[i], w[i]);
+        return m;
+    }
+
+    private static RankNames names(String b, String d, String k, String br, String dr, String kr, List<String> given,
+                                   List<String> houses) {
+        return new RankNames(b, d, k, br, dr, kr, given, houses);
+    }
+}

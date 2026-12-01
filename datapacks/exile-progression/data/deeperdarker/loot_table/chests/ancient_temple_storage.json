@@ -135,19 +135,13 @@
           "weight": 7
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 400
+          },
+          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -176,18 +170,12 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 25,
-                "max": 70
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 25,
+            "max": 70
+          }
         }
       ],
       "name": "exile_coins"
@@ -196,18 +184,12 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 400
+          }
         }
       ],
       "name": "exile_coins",
@@ -222,14 +204,8 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 10000
         }
       ],
       "name": "exile_coins",

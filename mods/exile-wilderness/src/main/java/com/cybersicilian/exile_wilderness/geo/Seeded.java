@@ -34,6 +34,25 @@ public final class Seeded {
         return (int) Math.floorMod(h, (long) n);
     }
 
+    /** Smooth value noise in [0, 1) at (x, z), in lattice units: one seeded value per integer point, eased between. */
+    public static double noise(long seed, double x, double z, int salt) {
+        int x0 = (int) Math.floor(x);
+        int z0 = (int) Math.floor(z);
+        double tx = ease(x - x0);
+        double tz = ease(z - z0);
+        double a = lerp(unit(hash(seed, x0, z0, salt)), unit(hash(seed, x0 + 1, z0, salt)), tx);
+        double b = lerp(unit(hash(seed, x0, z0 + 1, salt)), unit(hash(seed, x0 + 1, z0 + 1, salt)), tx);
+        return lerp(a, b, tz);
+    }
+
+    private static double ease(double t) {
+        return t * t * (3 - 2 * t);
+    }
+
+    private static double lerp(double a, double b, double t) {
+        return a + (b - a) * t;
+    }
+
     public static long pack(int x, int z) {
         return ((long) x << 32) | (z & 0xFFFFFFFFL);
     }

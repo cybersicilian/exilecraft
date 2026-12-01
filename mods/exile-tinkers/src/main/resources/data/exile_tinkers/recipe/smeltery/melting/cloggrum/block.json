@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/cloggrum"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:storage_blocks/cloggrum"
+  },
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_cloggrum"
+  },
+  "temperature": 850,
+  "time": 185
+}

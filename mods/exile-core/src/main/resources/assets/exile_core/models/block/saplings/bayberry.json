@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fruitsdelight:block/bayberry_leaves",
-    "log": "bloomingnature:block/chestnut_log_side"
+    "log": "exile_wilderness:block/bayberry_log"
   }
 }

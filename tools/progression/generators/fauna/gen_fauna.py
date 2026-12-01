@@ -356,7 +356,7 @@ def coins_for(e):
           for f in e.get("functions", [])]
     if not any(f.get("function", "").endswith("set_count") for f in fs):
         fs.insert(0, {"function": "minecraft:set_count", "count": 10})
-    return dict(e, name="exile_commons:copper_coin", functions=fs)
+    return dict(e, name="exile_commons:garnet_bead", functions=fs)
 
 
 def strip_loot(o, gone):

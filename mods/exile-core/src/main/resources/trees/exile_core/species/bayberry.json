@@ -1,6 +1,6 @@
 {
   "only_if_loaded": "fruitsdelight",
-  "family": "exile_core:chestnut",
+  "family": "exile_core:bayberry",
   "leaves_properties": "exile_core:bayberry",
   "generate_seed": true,
   "generate_sapling": true,

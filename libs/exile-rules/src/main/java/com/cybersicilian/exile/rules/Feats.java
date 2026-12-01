@@ -15,7 +15,7 @@ public final class Feats {
     /** One feat of the list. {@code id} is the snake_case of its name, e.g. "second_wind". */
     public record Feat(String id, String name, String text) {}
 
-    /** Feats room has opened for by a character level: one at 10, 20, 30... with no last one (the level has no cap). */
+    /** Feats room has opened for by a character level: one at 10, 20, 30... up to 990 (the level caps at 999). */
     public static int earned(int characterLevel) { return Math.max(0, characterLevel) / LEVELS_PER_FEAT; }
 
     /** Whether a draft may deal feats: the character has room for more than it has taken. */

@@ -68,6 +68,7 @@
         "exile_core:pyrite_cube"
       ]
     },
-    "specimen_chance": 0.03
+    "specimen_chance": 0.03,
+    "site": "erratic"
   }
 }

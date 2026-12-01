@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:hawthorn_log",
+    "exile_wilderness:stripped_hawthorn_log",
+    "exile_wilderness:hawthorn_wood",
+    "exile_wilderness:stripped_hawthorn_wood"
+  ]
+}

@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "exile_core:almond_seed",
+              "name": "exile_core:wild_peach_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

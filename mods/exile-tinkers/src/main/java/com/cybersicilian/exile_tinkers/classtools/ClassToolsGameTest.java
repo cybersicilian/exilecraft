@@ -1,0 +1,121 @@
+package com.cybersicilian.exile_tinkers.classtools;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.CombatEvents;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.modifier.FightVerbsGameTest;
+import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * The class tool types (#542): each builds from its parts and is born with its verb; the whip trains Summoning and the
+ * blunt pair Warrior; a mace hit dents an armoured foe; a whip crack turns your wolf on the foe; a horn call rallies and
+ * trains Performance.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class ClassToolsGameTest {
+    private static final ModifierId THROWING = new ModifierId("tconstruct", "throwing");
+    private static final ModifierId LOYAL = new ModifierId("tconstruct", "loyal");
+    private static final ModifierId BLOCKING = new ModifierId("tconstruct", "blocking");
+
+    /** A tool's born trait and its parts' materials, in its definition's order. */
+    private record Spec(ModifierId trait, List<String> materials) {}
+
+    private static final Map<String, Spec> TOOLS = Map.of(
+            "sling", new Spec(TinkersModifiers.SLINGING, List.of("tconstruct:string", "tconstruct:leather")),
+            "quarterstaff", new Spec(BLOCKING, List.of("tconstruct:iron", "tconstruct:iron", "tconstruct:wood")),
+            "mace", new Spec(TinkersModifiers.DENTING, List.of("tconstruct:iron", "tconstruct:wood")),
+            "throwing_knife", new Spec(THROWING, List.of("tconstruct:iron", "tconstruct:leather")),
+            "chakram", new Spec(LOYAL, List.of("tconstruct:iron", "tconstruct:iron", "tconstruct:leather")),
+            "whip", new Spec(TinkersModifiers.MARKING, List.of("tconstruct:string", "tconstruct:wood", "tconstruct:iron")),
+            "brass_horn", new Spec(TinkersModifiers.CALL, List.of("tconstruct:copper", "tconstruct:iron")),
+            "lute", new Spec(TinkersModifiers.SONG, List.of("tconstruct:wood", "tconstruct:string")));
+
+    private ClassToolsGameTest() {
+    }
+
+    static ItemStack tool(GameTestHelper helper, String name) {
+        return FightVerbsGameTest.build(helper, ExileTinkers.MODID + ":" + name,
+                TOOLS.get(name).materials().toArray(String[]::new));
+    }
+
+    @GameTest(template = "empty")
+    public static void eachClassToolIsBornWithItsVerb(GameTestHelper helper) {
+        TOOLS.forEach((name, spec) -> {
+            ItemStack built = tool(helper, name);
+            helper.assertFalse(built.isEmpty(), name + " builds from its parts");
+            helper.assertTrue(ToolStack.from(built).getModifierLevel(spec.trait()) >= 1, name + " is born with " + spec.trait());
+        });
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void eachClassToolTrainsItsSkill(GameTestHelper helper) {
+        helper.assertTrue(CombatEvents.classOf(tool(helper, "whip")) == Skill.SUMMONING, "a whip trains Summoning");
+        helper.assertTrue(CombatEvents.classOf(tool(helper, "mace")) == Skill.WARRIOR, "a mace trains Warrior");
+        helper.assertTrue("blunt".equals(CombatEvents.meleeKind(tool(helper, "quarterstaff"))), "a quarterstaff is blunt");
+        helper.assertTrue("sharp".equals(CombatEvents.meleeKind(tool(helper, "throwing_knife"))), "a throwing knife is a blade");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aMaceHitDentsArmour(GameTestHelper helper) {
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, new Vec3(2.5, 1, 1.5), "mace_test");
+        ItemStack mace = tool(helper, "mace");
+        player.setItemInHand(InteractionHand.MAIN_HAND, mace);
+        int before = zombie.getArmorValue();
+        ToolAttackUtil.attackEntity(ToolStack.from(mace), player, InteractionHand.MAIN_HAND, zombie, ToolAttackUtil.NO_COOLDOWN, false);
+        MobEffectInstance dent = zombie.getEffect(ClassTools.dented());
+        helper.assertTrue(before <= 0 || dent != null, "an armoured zombie is dented");
+        helper.assertTrue(before <= 0 || zombie.getArmorValue() < before, "and has less armour");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aWhipCrackSetsYourWolfOnTheFoe(GameTestHelper helper) {
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(3, 1, 3));
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, new Vec3(2.5, 1, 1.5), "whip_test");
+        wolf.tame(player);
+        int turned = MarkingModifier.mark(player, zombie);
+        helper.assertTrue(turned == 1 && wolf.getTarget() == zombie, "the wolf turns on the marked zombie");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aHornCallRalliesAndTrainsPerformance(GameTestHelper helper) {
+        TestPlayers.TestPlayer bard = TestPlayers.spawn(helper, new Vec3(1.5, 1, 1.5), "horn_test");
+        TestPlayers.TestPlayer friend = TestPlayers.spawn(helper, new Vec3(4.5, 1, 4.5), "horn_friend");
+        double before = ExileXp.of(bard).xp(Skill.PERFORMANCE);
+        int heard = Earshot.play(bard, CallModifier.RANGE, MobEffects.DAMAGE_BOOST, CallModifier.RALLY_TICKS, 3.0);
+        helper.assertTrue(heard == 2, "the bard and the friend hear the call");
+        helper.assertTrue(friend.hasEffect(MobEffects.DAMAGE_BOOST), "the friend is rallied");
+        helper.assertTrue(ExileXp.of(bard).xp(Skill.PERFORMANCE) > before, "the call trains Performance");
+        TestPlayers.remove(friend);
+        TestPlayers.remove(bard);
+        helper.succeed();
+    }
+}

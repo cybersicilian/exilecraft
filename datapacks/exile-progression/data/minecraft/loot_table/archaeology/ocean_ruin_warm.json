@@ -30,15 +30,9 @@
           "expand": true
         },
         {
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "name": "minecraft:wheat",
@@ -98,15 +92,9 @@
           "expand": true
         },
         {
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "name": "minecraft:wheat",
@@ -165,15 +153,9 @@
           "type": "minecraft:item"
         },
         {
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "name": "minecraft:wheat",

@@ -1,0 +1,22 @@
+{
+  "output": "exile_tinkers:thornbow",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:bow_limb",
+    "tconstruct:bow_limb",
+    "tconstruct:bow_grip",
+    "tconstruct:bowstring"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:earth_node"
+    },
+    {
+      "item": "hexalia:rabbage"
+    },
+    {
+      "item": "hexalia:witchweed"
+    }
+  ]
+}

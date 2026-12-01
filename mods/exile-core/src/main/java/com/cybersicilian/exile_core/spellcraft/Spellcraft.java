@@ -66,6 +66,7 @@ public final class Spellcraft {
         if (mods.isLoaded("neovitae")) com.cybersicilian.exile_core.compat.vitae.SigilConcentration.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             com.cybersicilian.exile_core.spellcraft.client.ComponentTooltip.init();
+            com.cybersicilian.exile_core.spellcraft.client.LogicCardFace.init(modBus);
         }
     }
 

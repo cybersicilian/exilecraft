@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/titanium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:ingots/titanium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_titanium"
+  },
+  "temperature": 1000,
+  "time": 66
+}

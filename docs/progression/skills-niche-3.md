@@ -221,7 +221,7 @@ is false by default and the pack keeps it.
   you carry gold.
 - **Branch, Gold Rush:** 15 Shiny (drop a gold nugget and piglins gather round it) · 30 Bulk Deal (trade a stack of gold
   at once) · 50 Hoglin Calm (piglins you've traded with keep their hoglins off you) · 70 Brute Respect (piglin brutes
-  let you pass if you've traded with their bastion) · 90 Gold Standard (piglins take your act's coin as well as gold).
+  let you pass if you've traded with their bastion) · 90 Gold Standard (piglins take coins as well as gold).
 - **Bonus:** +30% barter returns; gold armour wears 30% slower.
 
 ## Collision check

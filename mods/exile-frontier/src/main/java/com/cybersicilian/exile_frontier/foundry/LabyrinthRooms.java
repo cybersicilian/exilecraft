@@ -1,0 +1,529 @@
+package com.cybersicilian.exile_frontier.foundry;
+
+import com.cybersicilian.exile_frontier.foundry.FoundryLabyrinth.Kind;
+import com.cybersicilian.exile_frontier.foundry.FoundryLabyrinth.Room;
+import com.cybersicilian.exile_frontier.foundry.FoundryLabyrinth.Theme;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.function.IntFunction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.PointedDripstoneBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.DripstoneThickness;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.storage.loot.LootTable;
+
+/**
+ * Dresses each labyrinth room by its kind once the maze is cut. The prison layer at the top has its own kinds:
+ * cell blocks whose prisoners never left, ossuaries of the crew's bones, the order's archive stacks, and the
+ * warders' room. There a lamp hangs only where the warders kept one; candles light the rest, or nothing does.
+ */
+final class LabyrinthRooms {
+    private final FoundryBuilder b;
+    private final ServerLevel level;
+    private final IntFunction<FoundryBuilder.Style> styleFor;
+    private final IntFunction<Theme> themeFor;
+    private final ResourceKey<LootTable> loot;
+
+    LabyrinthRooms(FoundryLabyrinth maze) {
+        this.b = maze.b;
+        this.level = maze.level;
+        this.styleFor = maze.styleFor;
+        this.themeFor = maze.themeFor;
+        this.loot = maze.loot;
+    }
+
+    /** Dresses one room; returns {gate, mechanist} for the Descent chamber, else null. */
+    BlockPos[] dress(Room r) {
+        BlockPos[] points = null;
+        if (r.kind == Kind.DESCENT) {
+            clearClutter(r);
+        }
+        Direction cellSide = r.kind == Kind.CELLS ? cellSide(r) : null;
+        if (r.kind == Kind.CELLS && cellSide == null) {
+            r.kind = Kind.OSSUARY; // no wall without a way in along it: the room holds bones instead
+        }
+        if (cellSide != null) {
+            cells(r, cellSide); // before the pillars, which would stand in its rows
+        }
+        pillars(r);
+        switch (r.kind) {
+            case PLAIN -> plain(r);
+            case LOOT -> loot(r, loot);
+            case LAVA -> lava(r);
+            case WEBS -> webs(r);
+            case COLLAPSE -> collapse(r);
+            case THEMED -> themed(r);
+            case VAULT -> vault(r);
+            case ENTRY -> entryHall(r);
+            case DESCENT -> points = descentChamber(r);
+            case CELLS -> {
+            }
+            case OSSUARY -> ossuary(r);
+            case STACKS -> stacks(r);
+        }
+        if (lamp(r) && air(r.cx, r.f + r.h, r.cz)) {
+            b.set(r.cx, r.f + r.h, r.cz, FoundryBuilder.hanging(styleFor.apply(r.node.k()).hangingLight()));
+        }
+        return points;
+    }
+
+    private boolean prison(Room r) {
+        return themeFor.apply(r.node.k()) == Theme.PRISON;
+    }
+
+    /** Whether a lamp hangs in the middle of the room. */
+    private boolean lamp(Room r) {
+        return switch (r.kind) {
+            case WEBS, COLLAPSE, ENTRY, DESCENT, OSSUARY, STACKS -> false;
+            case PLAIN, LOOT -> !prison(r);
+            default -> true;
+        };
+    }
+
+    private boolean air(int x, int y, int z) {
+        return level.getBlockState(new BlockPos(x, y, z)).isAir();
+    }
+
+    private void pillars(Room r) {
+        if (r.kind == Kind.DESCENT) {
+            return;
+        }
+        FoundryBuilder.Style style = styleFor.apply(r.node.k());
+        Block trim = FoundryPalette.copperTrim(style.depth());
+        for (int[] p : new int[][]{{-r.hx, -r.hz}, {r.hx, -r.hz}, {-r.hx, r.hz}, {r.hx, r.hz}}) {
+            int x = r.cx + p[0], z = r.cz + p[1];
+            if (!level.getBlockState(new BlockPos(x, r.f + 1, z)).isAir()) {
+                continue;
+            }
+            b.set(x, r.f + 1, z, style.base());
+            for (int y = r.f + 2; y < r.f + r.h; y++) {
+                b.set(x, y, z, FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+            }
+            b.set(x, r.f + r.h, z, trim);
+        }
+    }
+
+    private void plain(Room r) {
+        int f = r.f;
+        if (prison(r) && b.chance(r.cx, f + 3, r.cz, 2)) {
+            FoundryDecor.remains(b, r.cx - r.hx + 1, f + 1, r.cz - r.hz + 1);
+        }
+        if (b.chance(r.cx, f, r.cz, 2)) {
+            b.set(r.cx - r.hx + 1, f + 1, r.cz + r.hz - 1, Blocks.BARREL);
+        }
+        if (b.chance(r.cx, f + 1, r.cz, 2)) {
+            b.set(r.cx + r.hx - 1, f + 1, r.cz - r.hz + 1, Blocks.COBWEB);
+        }
+        if (b.chance(r.cx, f + 2, r.cz, 3)) {
+            b.set(r.cx + r.hx - 1, f + 1, r.cz + r.hz - 1, Blocks.DECORATED_POT);
+        }
+    }
+
+    private void loot(Room r, ResourceKey<LootTable> table) {
+        int f = r.f;
+        int z = r.cz - r.hz + 1;
+        b.chest(r.cx, f + 1, z, table);
+        b.set(r.cx - 1, f + 1, z, FoundryBuilder.candles(2));
+        b.set(r.cx + 1, f + 1, z, Blocks.BARREL);
+        b.set(r.cx - r.hx + 1, f + 1, r.cz + r.hz - 1, Blocks.DECORATED_POT);
+    }
+
+    /** The air gaps in a room's walls: where passages (or a crossing gallery) come in. */
+    private List<int[]> openings(Room r) {
+        List<int[]> out = new ArrayList<>();
+        for (int x = r.cx - r.hx - 1; x <= r.cx + r.hx + 1; x++) {
+            for (int z = r.cz - r.hz - 1; z <= r.cz + r.hz + 1; z++) {
+                if (r.inside(x, z)) {
+                    continue;
+                }
+                for (int y = r.f + 1; y <= r.f + r.h; y++) {
+                    if (level.getBlockState(new BlockPos(x, y, z)).isAir()) {
+                        out.add(new int[]{x, y, z});
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Lava across the floor, with a one-wide bridge from each way in to the middle. */
+    private void lava(Room r) {
+        int f = r.f;
+        Set<Long> bridge = new HashSet<>();
+        bridge.add(BlockPos.asLong(r.cx, 0, r.cz));
+        for (int[] o : openings(r)) {
+            int x = Math.max(r.cx - r.hx, Math.min(r.cx + r.hx, o[0]));
+            int z = Math.max(r.cz - r.hz, Math.min(r.cz + r.hz, o[2]));
+            while (x != r.cx) {
+                bridge.add(BlockPos.asLong(x, 0, z));
+                x += Integer.signum(r.cx - x);
+            }
+            while (z != r.cz) {
+                bridge.add(BlockPos.asLong(x, 0, z));
+                z += Integer.signum(r.cz - z);
+            }
+        }
+        for (int x = r.cx - r.hx + 1; x <= r.cx + r.hx - 1; x++) {
+            for (int z = r.cz - r.hz + 1; z <= r.cz + r.hz - 1; z++) {
+                if (bridge.contains(BlockPos.asLong(x, 0, z))) {
+                    b.set(x, f, z, FrontierRegistries.FORGE_STONE.get());
+                } else if (level.getBlockState(new BlockPos(x, f + 1, z)).isAir()) {
+                    b.set(x, f, z, Blocks.LAVA);
+                }
+            }
+        }
+    }
+
+    private void webs(Room r) {
+        for (int x = r.cx - r.hx + 1; x <= r.cx + r.hx - 1; x++) {
+            for (int z = r.cz - r.hz + 1; z <= r.cz + r.hz - 1; z++) {
+                for (int y = r.f + 1; y <= r.f + 3; y++) {
+                    if (b.chance(x, y, z, 3) && level.getBlockState(new BlockPos(x, y, z)).isAir()) {
+                        b.set(x, y, z, Blocks.COBWEB);
+                    }
+                }
+            }
+        }
+    }
+
+    /** A collapsed room: rubble heaps and stalactites that drop on whoever walks under them. */
+    private void collapse(Room r) {
+        int f = r.f;
+        for (int x = r.cx - r.hx + 1; x <= r.cx + r.hx - 1; x++) {
+            for (int z = r.cz - r.hz + 1; z <= r.cz + r.hz - 1; z++) {
+                if (b.chance(x, f, z, 4)) {
+                    b.mix(x, f + 1, z, FoundryPalette.RUBBLE);
+                    if (b.chance(x, f + 1, z, 2)) {
+                        b.mix(x, f + 2, z, FoundryPalette.RUBBLE);
+                    }
+                } else if (b.chance(x, f + r.h, z, 5)
+                        && !level.getBlockState(new BlockPos(x, f + r.h + 1, z)).isAir()) {
+                    b.set(x, f + r.h, z, Blocks.POINTED_DRIPSTONE.defaultBlockState()
+                            .setValue(PointedDripstoneBlock.TIP_DIRECTION, Direction.DOWN)
+                            .setValue(PointedDripstoneBlock.THICKNESS, DripstoneThickness.TIP));
+                }
+            }
+        }
+    }
+
+    private void themed(Room r) {
+        int f = r.f, cx = r.cx, cz = r.cz;
+        int ex = r.hx - 1, ez = r.hz - 1;
+        FoundryBuilder.Style style = styleFor.apply(r.node.k());
+        switch (themeFor.apply(r.node.k())) {
+            case PRISON -> { // the warders' room: a table with a candle and a stool, a barrel, chains on the wall
+                b.set(cx + ex, f + 1, cz - ez, Blocks.DARK_OAK_FENCE);
+                b.set(cx + ex, f + 2, cz - ez, Blocks.DARK_OAK_SLAB.defaultBlockState()
+                        .setValue(SlabBlock.TYPE, SlabType.TOP));
+                FoundryDecor.candleCluster(b, cx + ex, f + 3, cz - ez);
+                b.set(cx + ex - 1, f + 1, cz - ez, FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS, Direction.WEST, false));
+                b.set(cx - ex, f + 1, cz - ez, Blocks.BARREL);
+                FoundryDecor.chainDown(b, cx - ex, f + r.h + 1, cz + ez, 2, null);
+                FoundryDecor.chainDown(b, cx + ex, f + r.h + 1, cz + ez, 2, null);
+                FoundryDecor.skull(b, cx - ex, f + 1, cz + ez);
+            }
+            case FORGE -> {
+                b.set(cx - ex, f + 1, cz - ez, Blocks.LAVA_CAULDRON);
+                b.set(cx + ex, f + 1, cz - ez, Blocks.ANVIL);
+                b.set(cx - ex, f + 1, cz + ez, Blocks.BLAST_FURNACE);
+                b.set(cx + ex, f + 1, cz + ez, Blocks.WATER_CAULDRON);
+            }
+            case DEEP -> {
+                for (int[] p : new int[][]{{-ex, -ez}, {ex, -ez}, {-ex, ez}, {ex, ez}}) {
+                    b.set(cx + p[0], f, cz + p[1], Blocks.AMETHYST_BLOCK);
+                    b.set(cx + p[0], f + 1, cz + p[1], Blocks.AMETHYST_CLUSTER);
+                }
+                b.set(cx, f + 1, cz, Blocks.SOUL_CAMPFIRE);
+            }
+        }
+    }
+
+    /**
+     * A dead-end vault: two good chests behind Cast Lock bars across its way in. If anything else turned out
+     * to cut into it, it stays an open loot room instead, so a lock never blocks a through route.
+     */
+    private void vault(Room r) {
+        List<int[]> gaps = openings(r);
+        Set<Long> columns = new HashSet<>();
+        gaps.forEach(g -> columns.add(BlockPos.asLong(g[0], 0, g[2])));
+        if (columns.size() > 3) {
+            r.kind = Kind.LOOT;
+            loot(r, loot);
+            return;
+        }
+        int f = r.f;
+        b.chest(r.cx - 1, f + 1, r.cz, FoundryLabyrinth.VAULT_LOOT);
+        b.chest(r.cx + 1, f + 1, r.cz, FoundryLabyrinth.VAULT_LOOT);
+        b.set(r.cx, f + 1, r.cz, Blocks.GILDED_BLACKSTONE);
+        for (int[] g : gaps) {
+            level.setBlock(new BlockPos(g[0], g[1], g[2]), FrontierRegistries.CAST_LOCK.get().defaultBlockState(),
+                    Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** Takes out anything an overlapping neighbour's dressing left inside a room. */
+    private void clearClutter(Room r) {
+        for (int x = r.cx - r.hx; x <= r.cx + r.hx; x++) {
+            for (int z = r.cz - r.hz; z <= r.cz + r.hz; z++) {
+                for (int y = r.f + 1; y <= r.f + r.h; y++) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    if (!level.getBlockState(p).isAir() && !level.getBlockState(p).is(Blocks.LADDER)) {
+                        b.set(x, y, z, Blocks.AIR);
+                    }
+                }
+            }
+        }
+    }
+
+    /** The room under the main stair: the way in, lit cold, with corner braziers. */
+    private void entryHall(Room r) {
+        FoundryBuilder.Style style = styleFor.apply(0);
+        Block trim = FoundryPalette.copperTrim(style.depth());
+        int f = r.f;
+        for (int x = r.cx - r.hx; x <= r.cx + r.hx; x++) {
+            for (int z = r.cz - r.hz; z <= r.cz + r.hz; z++) {
+                int ring = (int) Math.round(Math.sqrt((x - r.cx) * (x - r.cx) + (z - r.cz) * (z - r.cz)));
+                if (ring == 5) {
+                    b.set(x, f, z, trim);
+                }
+            }
+        }
+        for (int[] p : new int[][]{{-1, -1}, {1, -1}, {-1, 1}, {1, 1}}) {
+            int x = r.cx + p[0] * (r.hx - 1), z = r.cz + p[1] * (r.hz - 1);
+            b.set(x, f + 1, z, FrontierRegistries.CHISELED_FORGE_STONE.get());
+            b.set(x, f + 2, z, Blocks.SOUL_CAMPFIRE);
+            b.set(r.cx + p[0] * 4, f + r.h, r.cz + p[1] * 4, FoundryBuilder.hanging(Blocks.SOUL_LANTERN));
+            FoundryDecor.skull(b, x - p[0], f + 1, z);
+            b.set(x, f + r.h - 1, z, Blocks.COBWEB);
+        }
+        // Bare chains where the Keeper hung its prisoners on the way down.
+        for (int[] p : new int[][]{{0, -1}, {0, 1}, {-1, 0}, {1, 0}}) {
+            FoundryDecor.chainDown(b, r.cx + p[0] * (r.hx - 2), f + r.h + 1, r.cz + p[1] * (r.hz - 2), 3, null);
+        }
+    }
+
+    /**
+     * The Descent: a Resonance chamber, cold blue light, the Mechanist's cell and the gate on its dais.
+     * Returns {gate, mechanist}.
+     */
+    private BlockPos[] descentChamber(Room r) {
+        FoundryBuilder.Style style = styleFor.apply(r.node.k());
+        int f = r.f, cx = r.cx, cz = r.cz;
+        Block grate = FoundryPalette.copperGrate(style.depth());
+        Block trim = FoundryPalette.copperTrim(style.depth());
+        // Pilasters every four blocks and glowing vents between them, where the walls are still whole.
+        for (int t = -r.hx; t <= r.hx; t += 2) {
+            for (int[] p : new int[][]{{t, -r.hz - 1, 0, -1}, {t, r.hz + 1, 0, 1}, {-r.hx - 1, t, -1, 0},
+                    {r.hx + 1, t, 1, 0}}) {
+                int x = cx + p[0], z = cz + p[1];
+                if (!level.getBlockState(new BlockPos(x, f + 3, z)).isAir() && Math.floorMod(t, 4) == 2) {
+                    b.set(x, f + 3, z, grate);
+                    b.set(x + p[2], f + 3, z + p[3], Blocks.SEA_LANTERN);
+                }
+            }
+        }
+        for (int[] p : new int[][]{{-r.hx, -r.hz}, {r.hx, -r.hz}, {-r.hx, r.hz}, {r.hx, r.hz}}) {
+            for (int y = f + 1; y <= f + r.h; y++) {
+                b.set(cx + p[0], y, cz + p[1], y == f + r.h ? trim : FrontierRegistries.FORGE_STONE.get());
+            }
+        }
+        // The Mechanist's cell on the west wall, with her workbench.
+        for (int z = cz - 2; z <= cz + 2; z++) {
+            for (int dy = 1; dy <= 3; dy++) {
+                b.set(cx - 4, f + dy, z, Blocks.IRON_BARS);
+            }
+        }
+        b.set(cx - 6, f + 1, cz - 2, Blocks.SMITHING_TABLE);
+        b.set(cx - 6, f + 1, cz + 2, Blocks.BARREL);
+        b.set(cx - 6, f + 2, cz + 2, FoundryBuilder.candles(1));
+        b.chest(cx + 3, f + 1, cz - 5, FoundryBuilder.LOWER_LOOT);
+        b.chest(cx + 3, f + 1, cz + 5, FoundryBuilder.LOWER_LOOT);
+        // Amethyst growing in the corners: Starfall residue.
+        for (int[] p : new int[][]{{-6, -6}, {6, -6}, {-6, 6}, {6, 6}}) {
+            b.set(cx + p[0], f, cz + p[1], Blocks.AMETHYST_BLOCK);
+            b.set(cx + p[0], f + 1, cz + p[1], Blocks.AMETHYST_CLUSTER);
+        }
+        // The gate on a dais of crying obsidian, flanked by soul-fire braziers, under a ring of soul lanterns.
+        for (int x = cx + 3; x <= cx + 6; x++) {
+            for (int z = cz - 2; z <= cz + 2; z++) {
+                b.set(x, f, z, Math.abs(z - cz) == 2 || x == cx + 3 ? FrontierRegistries.FORGE_BRICKS.get()
+                        : Blocks.CRYING_OBSIDIAN);
+            }
+        }
+        for (int z : new int[]{cz - 2, cz + 2}) {
+            b.set(cx + 5, f + 1, z, Blocks.POLISHED_BLACKSTONE_WALL);
+            b.set(cx + 5, f + 2, z, Blocks.SOUL_CAMPFIRE);
+        }
+        b.set(cx + 6, f + 3, cz, Blocks.END_ROD);
+        for (int[] p : new int[][]{{0, -4}, {0, 4}, {-2, 0}, {2, 0}}) {
+            b.set(cx + p[0], f + r.h, cz + p[1], FoundryBuilder.hanging(Blocks.SOUL_LANTERN));
+        }
+        BlockPos gate = new BlockPos(cx + 5, f + 1, cz);
+        level.setBlock(gate, FrontierRegistries.DESCENT_GATE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        return new BlockPos[]{gate, new BlockPos(cx - 5, f + 1, cz)};
+    }
+
+    // ---- the prison layer's kinds ---------------------------------------------------------------------------
+
+    /**
+     * A cell block: a row of cells three wide behind iron bars along one wall, with whoever was in them. The side
+     * is one with no way in along it ({@link #cellSide}), so the bars never close a route.
+     */
+    private void cells(Room r, Direction side) {
+        Direction along = side.getClockWise();
+        int depth = side.getAxis() == Direction.Axis.Z ? r.hz : r.hx;
+        int half = side.getAxis() == Direction.Axis.Z ? r.hx : r.hz;
+        int f = r.f;
+        int door = b.roll(r.cx, f, r.cz, 2 * half + 1) - half;
+        for (int t = -half; t <= half; t++) {
+            boolean divider = Math.floorMod(t + half, 4) == 0;
+            for (int d = 0; d <= 2; d++) {
+                int x = r.cx + side.getStepX() * (depth - d) + along.getStepX() * t;
+                int z = r.cz + side.getStepZ() * (depth - d) + along.getStepZ() * t;
+                for (int y = f + 1; y <= f + 3; y++) {
+                    if (divider) {
+                        b.set(x, y, z, d == 2 ? FrontierRegistries.FOUNDRY_PILLAR.get().defaultBlockState()
+                                .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y)
+                                : FrontierRegistries.POLISHED_FOUNDRY_STONE.get().defaultBlockState());
+                    } else if (d == 2) {
+                        b.set(x, y, z, t == door && y < f + 3 ? Blocks.AIR : Blocks.IRON_BARS);
+                    }
+                }
+                b.set(x, f + 4, z, d == 2 ? FrontierRegistries.CUT_FOUNDRY_STONE.get()
+                        : FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+                if (!divider && d == 0) {
+                    switch (b.roll(x, f, z, 5)) {
+                        case 0, 1 -> FoundryDecor.remains(b, x, f + 1, z);
+                        case 2 -> FoundryDecor.chainDown(b, x, f + 4, z, 2, null);
+                        case 3 -> b.set(x, f + 1, z, Blocks.CAULDRON);
+                        default -> {
+                        }
+                    }
+                } else if (!divider && d == 1 && b.chance(x, f + 3, z, 3)) {
+                    b.set(x, f + 3, z, Blocks.COBWEB);
+                }
+            }
+        }
+    }
+
+    /** A wall of the room with no opening along it or into the three rows in front of it, tried in a hashed order. */
+    private Direction cellSide(Room r) {
+        Direction[] sides = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        int start = b.roll(r.cx, r.f + 1, r.cz, 4);
+        for (int n = 0; n < 4; n++) {
+            Direction side = sides[(start + n) % 4];
+            if (cellsFit(r, side)) {
+                return side;
+            }
+        }
+        return null;
+    }
+
+    private boolean cellsFit(Room r, Direction side) {
+        Direction along = side.getClockWise();
+        int depth = side.getAxis() == Direction.Axis.Z ? r.hz : r.hx;
+        int half = side.getAxis() == Direction.Axis.Z ? r.hx : r.hz;
+        for (int y = r.f + 1; y <= r.f + 4; y++) {
+            for (int t = -half - 1; t <= half + 1; t++) {
+                for (int d = -1; d <= 2; d++) {
+                    int x = r.cx + side.getStepX() * (depth - d) + along.getStepX() * t;
+                    int z = r.cz + side.getStepZ() * (depth - d) + along.getStepZ() * t;
+                    boolean wall = d == -1 || Math.abs(t) == half + 1;
+                    if (wall == air(x, y, z) && (wall || y <= r.f + 3)) {
+                        return false; // a way in through the wall, or something already in the cells' rows
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * An ossuary: the crew's bones laid in the walls with skulls looking out and candle stubs between them, and a
+     * heap in the middle under a skull. Only a wall with stone behind it takes bones, so no niche opens a way
+     * through.
+     */
+    private void ossuary(Room r) {
+        int f = r.f;
+        int x0 = r.cx - r.hx - 1, x1 = r.cx + r.hx + 1, z0 = r.cz - r.hz - 1, z1 = r.cz + r.hz + 1;
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                boolean ringX = x == x0 || x == x1, ringZ = z == z0 || z == z1;
+                if (ringX == ringZ) {
+                    continue; // inside, or a corner
+                }
+                Direction in = ringX ? (x == x0 ? Direction.EAST : Direction.WEST)
+                        : (z == z0 ? Direction.SOUTH : Direction.NORTH);
+                for (int y = f + 2; y <= Math.min(f + 3, f + r.h - 1); y++) {
+                    if (air(x, y, z) || !air(x + in.getStepX(), y, z + in.getStepZ())
+                            || air(x - in.getStepX(), y, z - in.getStepZ())) {
+                        continue;
+                    }
+                    int pick = b.roll(x, y, z, 10);
+                    if (pick < 4) {
+                        FoundryDecor.bones(b, x, y, z, in.getClockWise().getAxis());
+                    } else if (pick < 6) {
+                        FoundryDecor.wallSkull(b, x, y, z, in);
+                    } else if (pick < 7 && y == f + 2) {
+                        FoundryDecor.candleCluster(b, x, y, z);
+                    }
+                }
+            }
+        }
+        if (air(r.cx, f + 1, r.cz) && air(r.cx, f + 2, r.cz)) {
+            FoundryDecor.bones(b, r.cx, f + 1, r.cz, Direction.Axis.Y);
+            FoundryDecor.skull(b, r.cx, f + 2, r.cz);
+        }
+        for (int[] p : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            int x = r.cx + p[0], z = r.cz + p[1];
+            if (b.chance(x, f + 1, z, 2) && air(x, f + 1, z)) {
+                FoundryDecor.candleCluster(b, x, f + 1, z);
+            }
+        }
+        if (air(r.cx + r.hx, f + r.h, r.cz - r.hz + 1)) {
+            b.set(r.cx + r.hx, f + r.h, r.cz - r.hz + 1, Blocks.COBWEB);
+        }
+    }
+
+    /**
+     * Archive stacks: rows of shelves across the room with a walk down the middle and round the edge, candles on
+     * the tops, and a lectern by the wall. A shelf only goes where the whole column is open floor.
+     */
+    private void stacks(Room r) {
+        int f = r.f;
+        for (int dz = -r.hz + 2; dz <= r.hz - 2; dz += 2) {
+            for (int dx = -r.hx + 1; dx <= r.hx - 1; dx++) {
+                int x = r.cx + dx, z = r.cz + dz;
+                if (dx == 0 || air(x, f, z) || !air(x, f + 1, z) || !air(x, f + 2, z) || !air(x, f + 3, z)) {
+                    continue;
+                }
+                for (int y = f + 1; y <= f + 3; y++) {
+                    b.set(x, y, z, b.chance(x, y, z, 3) ? Blocks.CHISELED_BOOKSHELF : Blocks.BOOKSHELF);
+                }
+                if (r.h >= 5 && b.chance(x, f + 4, z, 4)) {
+                    FoundryDecor.candleCluster(b, x, f + 4, z);
+                }
+            }
+        }
+        int lz = r.cz - r.hz; // a lectern at the end of the middle walk, against a whole wall
+        if (air(r.cx, f + 1, lz) && !air(r.cx, f + 1, lz - 1) && !air(r.cx, f + 2, lz - 1)) {
+            b.set(r.cx, f + 1, lz, Blocks.LECTERN.defaultBlockState()
+                    .setValue(LecternBlock.FACING, Direction.SOUTH));
+            FoundryDecor.candleCluster(b, r.cx + 1, f + 1, lz);
+        }
+        if (air(r.cx + r.hx, f + r.h, r.cz + r.hz)) {
+            b.set(r.cx + r.hx, f + r.h, r.cz + r.hz, Blocks.COBWEB);
+        }
+    }
+}

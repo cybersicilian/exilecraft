@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_pressure_plate"
+    "exile_wilderness:redwood_pressure_plate",
+    "exile_wilderness:pear_pressure_plate",
+    "exile_wilderness:peach_pressure_plate",
+    "exile_wilderness:hawthorn_pressure_plate",
+    "exile_wilderness:lychee_pressure_plate",
+    "exile_wilderness:mango_pressure_plate",
+    "exile_wilderness:mangosteen_pressure_plate",
+    "exile_wilderness:durian_pressure_plate",
+    "exile_wilderness:bayberry_pressure_plate",
+    "exile_wilderness:fig_pressure_plate"
   ]
 }

@@ -2,6 +2,20 @@
   "family": "magic",
   "about": "Iron's Spells is the pack's one combat-magic engine (schools open by act, scrolls written at the Arcana bench); Create: Enchantment Industry is Liquid Resonance and the Create machines that automate Apothic Enchanting and Apotheosis. Ars, Botania and Neo Vitae take Iron's schools as their reagent gates (magic-roots.md).",
   "mods": {
+    "hexalia": {
+      "name": "Hexalia (herbcraft)",
+      "subsystems": {
+        "herbcraft": {"name": "Herbcraft", "pillar": "make", "act": 0,
+          "role": "Folk magic from wild herbs: ground at the mortar, burnt in pairs at the censer, offered at the ritual table. Its herbs are Alchemy ingredients; its brews are Alchemy brews.",
+          "leaf": "Ends in the Alchemy bench and the ritual table's plants",
+          "takes": [
+            {"from": "exile_core:alchemy", "via": "part", "what": "herbs walk the map; Hexalia's effects are brews"},
+            {"from": "exile_core:chemists_bench", "via": "part", "what": "element nodes take the lab's sulfur, sea salt, saltpeter, quicklime"},
+            {"from": "butterflies:silk", "via": "part", "what": "silk for the cobweb and the silk idol"},
+            {"from": "exile_tinkers:assembly", "via": "part", "what": "Hexalia's gear: twenty Tinkers prefabs built from its nodes, herbs and silk (the athame bleeds resin and carves the ritual brazier)"}
+          ]}
+      }
+    },
     "farmers_spell": {
       "name": "Farmer's Spell 'n Spell Book",
       "subsystems": {

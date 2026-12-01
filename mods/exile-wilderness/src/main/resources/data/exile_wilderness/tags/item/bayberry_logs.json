@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:bayberry_log",
+    "exile_wilderness:stripped_bayberry_log",
+    "exile_wilderness:bayberry_wood",
+    "exile_wilderness:stripped_bayberry_wood"
+  ]
+}

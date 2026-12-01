@@ -37,6 +37,17 @@
         "settlement_wood": ["%sley", "%shurst", "%sden"],
         "settlement_marsh": ["%sholm", "%sey", "%s Fen"],
         "settlement": ["%sby", "%sham", "%sthorpe", "%sstead", "%swick", "%ston"],
+        "cinder_cone": ["%s Cinder", "the %s Cone", "%s Knoll"],
+        "crater_lake": ["%s Tarn", "the %s Eye", "%s Crater"],
+        "kettle_pond": ["%s Kettle", "%s Pond", "%s Pool"],
+        "dry_basin": ["%s Pan", "the %s Flat", "%s Hollow"],
+        "warm_spring": ["%s Bath", "the %s Wells", "%s Warmwell"],
+        "spring_head": ["%s Spring", "%s Well", "%s Head"],
+        "sinkhole": ["%s Pot", "%s Swallow", "%s Gill"],
+        "tor": ["%s Tor", "the %s Tor", "%s Crag"],
+        "erratic": ["the %s Stone", "%s Rock", "the %s Boulder"],
+        "salt_lick": ["%s Lick", "the %s Salts", "%s Saltings"],
+        "fumarole_field": ["the %s Reeks", "%s Smoke", "the %s Steams"],
         "person": ["{given} {place}"]
       }
     },
@@ -67,6 +78,11 @@
         "river": ["the %s", "the River %s"],
         "lake": ["Lake %s", "the Mirror of %s"],
         "peak": ["Mount %s", "%s Spire", "the Watch of %s"],
+        "cinder_cone": ["the Ember of %s", "%s Cone"],
+        "crater_lake": ["the Eye of %s", "Lake %s"],
+        "warm_spring": ["the Baths of %s", "%s Spring"],
+        "tor": ["the Stones of %s", "%s Tor"],
+        "fumarole_field": ["the Breath of %s", "the %s Vents"],
         "person": ["{given} {place}"]
       }
     },
@@ -97,6 +113,11 @@
         "river": ["the %s", "the %s Channel"],
         "lake": ["Lake %s", "the %s Basin"],
         "peak": ["Mount %s", "%s Point", "the %s Summit"],
+        "cinder_cone": ["the %s Cone", "%s Vent"],
+        "crater_lake": ["the %s Caldera", "Lake %s"],
+        "dry_basin": ["the %s Playa", "the %s Pan"],
+        "sinkhole": ["the %s Shaft", "%s Sink"],
+        "fumarole_field": ["the %s Vents", "the %s Fumaroles"],
         "person": ["{given} {place}"]
       }
     },

@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_trapdoor"
+    "exile_wilderness:redwood_trapdoor",
+    "exile_wilderness:pear_trapdoor",
+    "exile_wilderness:peach_trapdoor",
+    "exile_wilderness:hawthorn_trapdoor",
+    "exile_wilderness:lychee_trapdoor",
+    "exile_wilderness:mango_trapdoor",
+    "exile_wilderness:mangosteen_trapdoor",
+    "exile_wilderness:durian_trapdoor",
+    "exile_wilderness:bayberry_trapdoor",
+    "exile_wilderness:fig_trapdoor"
   ]
 }

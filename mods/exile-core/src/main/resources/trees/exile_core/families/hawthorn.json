@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:wild_hawthorn",
+  "common_leaves": "exile_core:hawberry",
+  "primitive_log": "exile_wilderness:hawthorn_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Hawthorn Tree"
+  },
+  "primitive_stripped_log": "exile_wilderness:stripped_hawthorn_log"
+}

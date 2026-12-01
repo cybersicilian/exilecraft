@@ -52,6 +52,7 @@
         "Name": "minecraft:dead_bush"
       }
     },
-    "dressing_chance": 0.15
+    "dressing_chance": 0.15,
+    "site": "dry_basin"
   }
 }

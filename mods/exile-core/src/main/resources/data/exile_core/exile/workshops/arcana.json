@@ -1,0 +1,10 @@
+{
+  "_note": "The Arcana study (#1185, docs/workshops.md; DESIGN-CALLS 'The Arcana bench is the study's table'): Arcana's room around the Arcana bench, a 3x3 grid station (exile/stations/arcana_bench.json) that owns magic's grid recipes. The room is what touches the bench, or touches a block that does, by the tags workshop/arcana/*: the bench (bench, grid), the writing desks (desk: Iron's inscription table and scroll forge, Ars' scribe's table), the lectern, candles (light), bookshelves (counters) and shared chests and barrels (storage). Its help, as the carpenter's shop's: at the bench, the recipe rack reads every shelf of the study. No workshop recipes, no heat: nothing new is required.",
+  "skill": "arcana",
+  "skills": [
+    "arcana"
+  ],
+  "heat": false,
+  "max_blocks": 48,
+  "grid_hub": "bench"
+}

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/forgotten_metal"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:storage_blocks/forgotten_metal"
+  },
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_forgotten_metal"
+  },
+  "temperature": 950,
+  "time": 194
+}

@@ -1,6 +1,6 @@
 {
   "family": "vehicles",
-  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Create: Transcontinental lays old railway lines across the world from the start, and Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Simulated, Offroad and Aeronautics build physics vehicles on Sable from Act 3, airships at Act 8; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3.",
+  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Via Romana's roads join places from Act 1 (players chart them; towns build and chart theirs), and Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Simulated, Offroad and Aeronautics build physics vehicles on Sable from Act 3, airships at Act 8; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3.",
   "mods": {
     "createpropulsion": {
       "name": "Create Propulsion: Simulated",
@@ -380,18 +380,6 @@
           ]}
       }
     },
-    "createtranscontinental": {
-      "name": "Create: Transcontinental",
-      "subsystems": {
-        "network": {"name": "Old railway lines laid by world generation", "pillar": "explore", "act": 0,
-          "role": "The world comes with railway lines: Create track snaking between nodes about 512 blocks apart, over viaducts and through tunnels, walkable from the start and ridden once trains open (Act 5).",
-          "leaf": "Travel: lines to ride from Act 5; their track breaks into finite salvage.",
-          "takes": [
-            {"from": "minecraft:terrain", "via": "place", "what": "laid across the Overworld's terrain (Terralith and Tectonic)"},
-            {"from": "create:trains", "via": "host", "what": "its lines are Create track, so a Create train runs on them"}
-          ]}
-      }
-    },
     "aero_player_tilt": {
       "name": "Aeronautics Player Tilt",
       "subsystems": {
@@ -418,6 +406,7 @@
     }
   },
   "excluded": {
+    "createtranscontinental": "Cut 2026-12-01 (Ian: get rid of the infinite railway): roads (Via Romana) are the world's travel network; players lay railways with Create.",
     "railwaysuntold": "Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees.",
     "createornithopterglider": "Cut (Ian, 2026-11-29: \"Paraglider early, cut glider\"): Paragliders is the one glider.",
     "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items.",

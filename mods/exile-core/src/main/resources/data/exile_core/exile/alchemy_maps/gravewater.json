@@ -124,6 +124,15 @@
       "z": -2.0,
       "radius": 1.5,
       "xp": 21
+    },
+    {
+      "id": "witchlight_curse",
+      "kind": "draught",
+      "x": -0.85,
+      "y": 0.0,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 21
     }
   ],
   "curdles": [

@@ -58,6 +58,7 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.register(DailyTick.class);
         com.cybersicilian.exile_commons.world.ResidentBodies.init(NeoForge.EVENT_BUS); // specialists in other mods' bodies (#1281)
         com.cybersicilian.exile_commons.world.TrophyWard.init();
+        com.cybersicilian.exile_commons.pickpocket.PickpocketGrudge.init();   // a caught pickpocket is grudged (#1430)
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
         // Core's coin turret fires our coins as Coin Cannon shots (#505).

@@ -46,6 +46,7 @@
       "state": {
         "Name": "minecraft:magma_block"
       }
-    }
+    },
+    "site": "cinder_cone"
   }
 }

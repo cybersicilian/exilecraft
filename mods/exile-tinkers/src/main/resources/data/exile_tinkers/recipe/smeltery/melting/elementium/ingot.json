@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/elementium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:ingots/elementium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_elementium"
+  },
+  "temperature": 900,
+  "time": 63
+}

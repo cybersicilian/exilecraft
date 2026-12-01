@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/terrasteel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/terrasteel"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_terrasteel"
+  },
+  "temperature": 1000,
+  "time": 22
+}

@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "exile_core:aspen_seed",
+              "name": "exile_core:wild_pear_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

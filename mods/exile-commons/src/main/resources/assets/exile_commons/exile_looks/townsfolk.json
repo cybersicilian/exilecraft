@@ -466,6 +466,62 @@
         "male": 1
       }
     ],
+    "woodcutter": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/woodcutter.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/woodcutter_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "gardener": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/gardener.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/gardener_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "hunter": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/hunter.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/hunter_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "salter": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/salter.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/salter_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "dyer": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/dyer.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/dyer_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "glassblower": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/glassblower.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/glassblower_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "brewer": [
+      {
+        "texture": "exile_commons:textures/entity/folk/outfit/brewer.png",
+        "slim": "exile_commons:textures/entity/folk/outfit/brewer_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
     "guard": [
       {
         "texture": "exile_commons:textures/entity/folk/outfit/guard.png",

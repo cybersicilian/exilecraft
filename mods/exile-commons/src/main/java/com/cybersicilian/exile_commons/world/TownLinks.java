@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.Route;
+import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayList;
@@ -51,10 +52,14 @@ public final class TownLinks {
                 }
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
-                Transport.trade(link, a.settlement.market, a.settlement.people.size(),
-                        b.settlement.market, b.settlement.people.size(), DailyTick.goods);
+                // no realm tolls roads yet; the toll law (docs/realms.md R2) passes its Terms here
+                TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.Terms.FREE);
             }
         }
+    }
+
+    private static TownTrade.Stall stall(SettlementData.Town t) {
+        return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
     }
 
     private static int builders(SettlementData.Town t) {
@@ -76,6 +81,7 @@ public final class TownLinks {
             if (l.route != null) c.putIntArray("route", l.route.flat());
             if (!l.paved.isEmpty()) c.putLongArray("paved", l.paved.toLongArray());
             if (l.charted) c.putBoolean("charted", true);
+            if (l.owed != 0) c.putLong("owed", l.owed);
             list.add(c);
         }
         return list;
@@ -94,6 +100,7 @@ public final class TownLinks {
                 l.paved.or(java.util.BitSet.valueOf(c.getLongArray("paved")));
                 l.charted = c.getBoolean("charted");
             }
+            l.owed = c.getLong("owed");
             into.put(key(l.a, l.b), l);
         }
     }

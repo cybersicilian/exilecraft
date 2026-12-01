@@ -15,10 +15,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A pile of coins set down on a block: the placed form of a coin, taken over from Create Deco's coin stacks so the
- * pack has one coin per metal (Ian, 2026-11-29). Each layer is one coin, up to eight. Using a coin on a block sets
- * one down; using it on a pile of the same metal adds a layer (sneak: as many as fit). Breaking it gives the coins
- * back, which go into the purse when picked up.
+ * A pile of money beads set down on a block: the placed form of a bead, taken over from Create Deco's coin stacks so
+ * the pack has one pile per kind (Ian, 2026-11-29). Each layer is one bead, up to eight. Using a bead on a block sets
+ * one down; using it on a pile of the same gem adds a layer (sneak: as many as fit). Breaking it gives the beads
+ * back, which go into the purse when picked up. A pile glows softly, more as it grows (Ian, 2026-12-01: money as
+ * gems, "thinking like Stormlight Archive"): light 2 for one bead up to 6 for eight, below a torch's 14.
  */
 public class CoinPileBlock extends Block {
     public static final int MAX = 8;
@@ -30,6 +31,11 @@ public class CoinPileBlock extends Block {
     }
 
     public final Coins.Kind kind;
+
+    /** The pile's light: 2 for one bead, up to 6 for a full pile. */
+    public static int light(BlockState state) {
+        return 2 + state.getValue(COINS) / 2;
+    }
 
     public CoinPileBlock(Coins.Kind kind, Properties properties) {
         super(properties);

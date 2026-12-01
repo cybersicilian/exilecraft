@@ -40,6 +40,10 @@ Status key:
 - "(C*n* applied)": the call's default was applied on 2026-11-30 (#404); Ian can overrule it in `DESIGN-CALLS.md`
   § materials, calls 9-18.
 
+Gems (Ian, 2026-12-01): every socket gem is a mineral, and its socket bonus is its verb, one per gem, unique across the
+79 in [gems.json](gems.json) (checked by `tools/progression/check_gems.py`). Only minerals with a job beyond sockets
+have a row here.
+
 | Material | Act | Signature role | Where | Status |
 | --- | --- | --- | --- | --- |
 | Wood, each species | 0 | Handles. A species' density sets its trait | gear | ok |
@@ -72,14 +76,14 @@ Status key:
 | Rose gold | 2 | Luck on drops: Tinkers' Luck is its trait; the Luck modifier is made with silver (#1083) | gear | ok (C4 applied) |
 | Electrum | 2 | Carries Resonance: contacts in Resonance parts. The fuses left it for copper (C6) | magic | ok (C6 applied) |
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
-| Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks) | machine, gear | ok |
+| Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); grows faster under AE2's growth accelerator from Act 7 (#1527) | machine, gear | ok |
 | Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
 | Bronze | 3 | Never corrodes: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net) | gear, machine | ok (C2 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
-| Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes | magic | ok (its Luck modifier is re-cut in silver, C4 and #1083) |
+| Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes; synthetic ultramarine from Act 7 (#1527) | magic | ok (its Luck modifier is re-cut in silver, C4 and #1083) |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
@@ -122,8 +126,11 @@ Status key:
 | Sculk bone (Deeper and Darker) | 6 | Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark | gear | ok (#347) |
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
 | Reinforced echo shard (Deeper and Darker) | 6 | None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed | - | cut for resonarium's Sonic Ward (#347) |
-| Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient | machine | ok (C9 applied) |
-| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
+| Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7 | machine | ok (C9 applied) |
+| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds ([gemstones.md](../gemstones.md)). Grown by flux from beryl and chromium from Act 8 (#1527). Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
+| Ruby (red corundum) | 2 | The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8 (#1527). Also the Warlord socket gem | machine, gear | ok (Ian, 2026-12-01) |
+| Sapphire (blue corundum) | 2 | The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem | machine, gear | ok (Ian, 2026-12-01) |
+| Corundum, the other seven colours | 2 | Socket gems only, one verb each (padparadscha, yellow, green, indigo, violet, white and black star sapphire, [gems.md](gems.md)); the crystal blocks, panes and lamps are decor | gear, world | ok (Ian, 2026-12-01) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
 | Certus quartz | 7 | Stores Resonance charge | magic | ok |
 | Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
@@ -137,10 +144,11 @@ Status key:
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
 | Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
+| Osmium | 8 | Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | - | open: needs its verb |
 | Uranium | 8 | Fission fuel | world | ok |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
 | Lithium | 5-9 | The light cell: the advanced battery (portable power) | machine | ok (C6 applied) |
-| Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 | machine | ok |
+| Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 (its molten fluid, kept at Act 9 since #1494, casts ingots only, not parts) | machine | ok |
 | Tungsten | 9 | Carbide: drill bits. Drill carbide is its form (Superb Warfare's cemented carbide) | machine | ok (C8 applied) |
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
@@ -152,7 +160,7 @@ Status key:
 | Ender slime | 8 | Enderdodging: a hit you take may be dodged by blinking away (Tinkers' own; Enderite's Displace moves you to the foe) | gear | ok (C9 applied) |
 | Manasteel, terrasteel, elementium (Botania) | 4-6 | Mana's metals inside Botania's chain; as Exile Tinkers materials (#766) manasteel's wear is paid from carried mana (Manaborne), a full terrasteel swing sends the Terra Blade's beam (Terra Beam), elementium raises the pixie chance (Pixie Kin) | magic, gear | ok |
 | Invar (CelesTech) | 9 | Merged into steel: the security console takes steel (C10j) | none | resolved (C10j) |
-| Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8) | magic | ok |
+| Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8); grown by melt and press from Act 7 (#1527) | magic | ok |
 | Cursed metal (Goety) | 5 | Binds a servant: cursed cages, bars and golem cores | magic | ok |
 | Dark alloy, pale steel (Goety) | 5-6 | None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding | none | merged into cursed metal (default, 2026-11-30; data landed, #1083) |
 

@@ -1057,7 +1057,8 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
 2. **Grafting is the way to a fruit tree.** A fruit tree drops its rootstock's seed, never its own (a grafted tree
    doesn't come true from seed). The tree's own seed is grafted at the workbench: the scion (the tree's leaves, taken
-   with shears or Silk Touch), the Dynamic Trees seed of its rootstock (a pack wood, item 8; was oak, birch, spruce or jungle)
+   with shears or Silk Touch), the Dynamic Trees seed of its rootstock (its own wood's wild stock or its kin's wood, item 8; was oak, birch,
+   spruce or jungle)
    and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
    Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
 3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
@@ -1083,15 +1084,17 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
 7. **Create Cafe's teas come back** for durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple. Their
    fruit tags (`c:fruits/<fruit>`, `c:foods/<fruit>`) now hold Fruits Delight's fruit. Its blueberries join
    `c:foods/blueberry` beside Twilight Forest's and Create Stats'.
-8. **Ian, 1 Dec 2026: fruit trees synergize with other trunks; no vanilla trunks.** Each fruit tree is a species of a
-   pack wood's family and grafts on that wood's seed: botanical kin where the pack has one (peach on almond and mango on
-   cashew, both on Garnished's nut trunk; orange on lemon; persimmon on ebony, one genus; durian on baobab, one family;
-   bayberry on chestnut, one order), else a wood of its climate (pear on aspen, lychee on cinnamon, mangosteen on rubber,
-   fig on avocado, hawberry on alpine birch, kiwi on maple). It drops its rootstock's seed, so every orchard keeps a
-   second mod's tree in use. Fish of Thieves' island mango grows on the nut trunk like the grafted mango, and the Twilight
-   Forest's red and brown canopy mushrooms on the mushgloom's stem, not vanilla's mushroom stem. All the fruit trees
-   take the orchard shape (Dynamic Trees' apple oak codes). `dt_woods/fruitsdelight.json`, the graft recipes and
-   `fit_fruits_delight.py`'s TREES agree.
+8. **Ian, 1 Dec 2026: fruit trees synergize with other trunks; no vanilla trunks; and "make a new wood for each of
+   them where necessary" (#1458).** A fruit tree grows on its rootstock's wood and is grafted on its rootstock's seed.
+   Where the pack has the fruit's own genus, that wood is the stock: orange on lemon, persimmon on ebony. Kiwi, a vine
+   with no timber, stays on maple. Every other fruit has its own Exile Wilderness wood, a whole family like the
+   redwood's (log to chest boat, crate, crafting stump, Every Compat's sets): pear, peach, hawthorn (the hawberry),
+   lychee, mango, mangosteen, durian, bayberry and fig. Each wood's Dynamic Trees family grows a wild stock ("Wild
+   Pear": the fruit's leaves, no fruit) from its own seed; the fruit tree drops that seed, so a wild fruit tree gives
+   both the scion and the stock, and an orchard is also a woodlot. Fish of Thieves' island mango grows on mango wood.
+   The Twilight Forest's red and brown canopy mushrooms grow on the mushgloom's stem, not vanilla's. All the fruit trees
+   take the orchard shape (Dynamic Trees' apple oak codes). Woods: `tools/wood/gen_woods.py` (WoodSet in Exile
+   Wilderness); trees: `dt_woods/fruit_woods.json`; grafts: `fit_fruits_delight.py`'s TREES and the graft recipes.
 8. **Orchardist branch** (`perk-trees-30.md`): Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft. Windbreak
    is cut (no storm strips fruit), and so is Heritage Tree (grafting already grows true).
 9. **Picking trains Farming; grafting is a Farming craft** (#696). Fruit picked from leaves and ripe bushes pays Farming
@@ -4661,3 +4664,221 @@ Flay Mind is villager-mind grinding. It is also only an alpha (`0.12.0-devel-pre
    tag), invertible; only cards that play are paid for; Repeat caps at 5 and pays each time; each logic card is +1
    circle. A deck you wrote that branches or repeats trains Programming as well as Channeling (skills may be
    asymmetric). A sentry with logic cards is the "spell circle"; no new block.
+## Lockpicking (#1431; 2026-12-01)
+
+Ian asked for lockpicking in its own session (realms § R10, epic #1418). Calls made with defaults:
+
+1. **Locks are chunk records, not block variants.** A lock on any door, trapdoor, fence gate or container is a record
+   on its chunk (`exile_core:locks` attachment), keyed by the door's lower half, so every wood and every modded
+   container takes one alike (consistency is mandatory). No lock is drawn on the block yet.
+2. **Three locks, one verb each, from metals whose role fits** (material-roles.md): iron, a warded lock (three pins,
+   never oversets); brass, a tumbler lock, its precision mechanism (five tight pins that can overset); steel, a
+   tempered lock with spool pins that give a false set and wear picks twice as fast. Recipes by `#c:` tag: a shackle of
+   the metal's nuggets over its ingot. The lockpick is two iron nuggets on a wooden rod and lasts 24 pin drops.
+3. **The pick is a pin-tumbler cross-section, played on the server.** One pin binds at a time; a lift that doesn't bind
+   springs back, the binding pin rises a notch and clicks home; running out of tension (the wrench bends) or an
+   overset drops every pin and wears the pick. The same lock always has the same pins (its seed), so practice pays.
+   No progress bar: the wrench's bend and the sounds are the readout.
+4. **A player's lock is never picked.** Only the owner and their scoreboard team get in, and only they can break it
+   (they get the lock back). Townsfolk locks (no player owner) shut from dusk (13000) to dawn (23000) and can be picked;
+   breaking a shut one reports `BREAK_IN`.
+5. **Lockpicking is a niche skill** (none of the 76 fit: Trapfinding is traps, Pickpocketing is pockets). Bonuses:
+   Steady Hand (+60% tension at 99) and Light Touch (-80% oversets). Unlocks: Bent Wire 20 (a broken pick leaves a
+   nugget), Spool Sense 45 (a false set grinds), Careful Hands 70 (half wear), Locksmith 99 (a picked lock stays open
+   until dawn). Nodes: Quiet Pick, Deft Wrench, Second Wind, Feather Touch, Slip Through. XP per opened lock, more for
+   brass and steel (`exile/act_xp/lockpicking.json`).
+6. **Crimes.** An opened owned lock reports `LOCKPICK` with `Sight` witnesses within 24 blocks; stepping through a picked
+   door (to its far side, or where the law says the owner's room is) reports `TRESPASS` once.
+7. **Breaking buildings is a crime** (Ian, 2026-12-01: "Breaking a building with a locked door you don't have access
+   to is a crime (breaking a building in general is a crime in a town, etc.)"). Breaking a wall, floor, roof or
+   furnishing of a building whose locked door keeps you out reports `BREAK_IN` against the lock's owner (the house
+   `HouseScan` finds behind the door, scanned once while whole); breaking any other block the law says someone else
+   owns (`CrimeAccess.ownerOf`, so a town's buildings once the law answers for them) reports `VANDALISM`. One report
+   per breaker, victim and kind per minute (break-in) or ten seconds (vandalism), so a wall is one crime. A player's
+   own locked door still can't be broken by a stranger, but their walls can: that is the break-in, and the law decides.
+8. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
+   `CrimeAccess.ownerOf` (the law's answer) or `Locks.fitTownLock` (the law fits them); noted on #1427.
+## Pickpocketing (#1430; 2026-12-01)
+
+Calls made with defaults while building the mechanic (Core `pickpocket/`, `PickpocketRules`):
+
+1. **Bystanders roll too.** Everyone `Sight.witnesses` lists rolls the same catch odds as the mark; a catch by a
+   bystander alone lets the lift through but is reported. Players never count as witnesses (co-op).
+2. **Every noticed lift is reported**, hostiles' included; the law (#1427) decides which victims count. A plant takes
+   nothing, so it is never reported, only grudged when the mark catches it.
+3. **Grudges come from the mark only**, scaled by `grudge_caught`; Innocent Face waives the grudge and the report once
+   a day.
+4. **Pockets are finite**: four, filled from `<ns>:pickpocket/<entity>` loot tables and topped up a day after the last
+   fill. Townsfolk carry a few copper coins among their things (coins enter from loot, rule 7); a boss's single
+   Master Thief pocket is one roll of its own drops and never refills.
+5. **Bump** lifts from any side at half the time; **Shadow** is ten seconds following a townsperson at 4-16 blocks,
+   then a minute unseen by them; **Reverse Pickpocket** plants `#exile_core:pickpocket/bombs` (TNT) lit, riding the foe.
+## Town trade with empty treasuries: the tab (#1422; 2026-12-01)
+
+Every town starts with no coins (`SettlementData.found`), and coins only reach a town from players. Priced trade on
+links (`economy.trade.TownTrade`) would then leave towns no player has spent in unable to feed each other, which the
+old free surplus transfer (`Transport.trade`, removed) used to do. Coins can't be made (rule 8), so a founding purse
+would need a coin source that doesn't exist yet.
+
+1. **Food and staples go on the tab.** When the buyer can't pay a unit's price in coin and the good is food or a
+   staple (`TownTrade.onCredit`), it still moves at the same price; the debt is written on the link
+   (`Transport.Link.owed`, saved with the links) instead of coins moving. Other goods are for coin only.
+2. **The debtor pays first.** Before each day's trade, the town that owes pays what its treasury can toward the tab,
+   coin from its treasury to the creditor's. No coins are made, and a seller only ever spares stock above its own
+   target, so the tab never starves the town that extends it.
+3. **No ceiling yet.** A town that stays short runs up its tab for as long as it lacks coins. The realms layer
+   (docs/realms.md R2 law, claims) may later read a large tab as a grievance or a claim; that is its call, not trade's.
+4. **Emeralds are never a good.** The gems commodity lists gem subtags one by one (diamond, amethyst, lapis, quartz,
+   ruby, sapphire) and leaves out `c:gems/emerald`; emerald ore is no source of the gems staple; and
+   `EconomyData.commodityFor` refuses emeralds whatever tag a pack adds them to.
+5. **Regional staples are rules only for now.** `RegionalStaples` (cheap staples from land, goods a town can't make)
+   is not yet called in game; wiring it in (land sampling, daily gather, `canMake` on production) is #1459.
+
+## No infinite railway; town roads meander (#1463; 2026-12-01)
+
+Ian: "Let's get rid of the infinite railway too, and let's also have roads meander around the terrain." Calls made
+with defaults:
+
+1. **Create: Transcontinental is cut** (reverses "Ship and rail mods (30 Nov 2026)" call 1). World generation no
+   longer lays Create track between nodes across the world. Roads are the world's travel network (Via Romana, #1462);
+   players lay their own railways with Create at Act 5. Its ledger row is a cut, its loot table and loot base are
+   gone, and it moves to the matrix's excluded list. Worlds generated with it keep the track already placed.
+2. **Town roads are planned on the terrain** (`town/RoutePlanner`): A* over 8-block cells, where a climb costs the
+   square of its rise (roads take valleys and go round hills) and a water cell costs about 50 blocks of road (roads
+   skirt lakes and cross rivers where they are narrow). The planner reads the terrain generator's base heights off the
+   server thread, so planning loads no chunks; player builds aren't seen, and paving skips what it can't pave.
+3. **They meander on flat land too**: the planned line swings sideways in long bends (about 160 blocks per bend, at
+   most 18 blocks or 5% of the road's length), fading to nothing at each town. A bend shrinks where it would reach
+   water or climb more than 3 blocks off the planned line.
+4. **Plank bridges where a road must cross water**: spruce planks at the water's surface, three wide. Via Romana
+   counts planks as road, so the road stays charted across. Macaw's Bridges stays a player's choice.
+
+## Coins are one money, not an act's tier (#1500; 2026-12-01)
+
+Ian, 1 Dec: "coins should not be directly tied to the act." Copper, silver, gold and the diamond chip were each "the
+act's coin" (copper 0-1, silver 2-4, gold 5-7, diamond chips 8+): a Coin column in the act table, loot that paid the
+act's coin, combination fees in the act's coin, ledger rows that put silver at Act 2 and gold at 5. The purse already
+held one amount and converted the coins on its own, so the tie said which coin, not how much. Applied (README rule
+"Coins are one money, not an act's tier"):
+
+1. **Loot pays a worth.** `exile_commons:coins` (Exile Commons' `CoinLoot`) is a loot entry with a `value` in copper
+   that pays the fewest coins, the way mob drops already split their copper. `tools/progression/coin_worth.py` turned
+   all 9,063 coin item entries in 1,096 tables into it at the same amount (a boss's "40-60 silver" is now
+   4,000-6,000 copper, so a few copper come with the silver). `fixup_datapack.py` and `structure_loot.py` run it and
+   `regen.sh --check` checks it, so no generator brings an act coin back. Coin piles' own block tables stay item drops.
+2. **Amounts may still grow with danger.** A deeper ring's chest and a later boss pay more.
+3. **An emerald in loot is 100 copper everywhere** (Ian, same day: "100 copper everywhere"), what a merchant pays for
+   one (`exile/merchant_coins/vanilla.json`; a block is 900). It had paid its act's coin (one copper at Act 0, one gold
+   at Act 5) or a family's own rate (ten copper, a gold coin). About 1,100 coin entries in about 290 tables that
+   started as an emerald were repriced (found by lining each table up with the mod's original in the content index,
+   and structure tables checked against a `structure_loot.py` rebuild, which merges ring groups that now pay the same,
+   and its saved bases repriced too); 9 raw emeralds
+   still left in loot (Terralith's barracks and fortified treasure, Furniture's trash bag, the Foundry vault, Terramity's
+   catacombs) and six tables with no override (Terralith's igloo and mage extras, Beach Party's seashells, Lili's
+   Lucky Lures' net, Wildernature's squirrel gifts, Deeper Darker's ancient vase) now pay coins. `coin_worth.py`
+   turns any emerald in a loot table into coins at this rate (not a block's own drops: an ore drops its emerald), and
+   the shared loot rules (`gen_loot.py`, `vanilla_loot.py`) use it. Apothic Enchanting's Boon of the Earth drops stay
+   as mined emeralds.
+4. **One combining fee.** Every accessory combination costs a silver coin plus its tier part (brass, electrum, bronze,
+   Scorchsteel, echo shard, platinum); the part carries the act. Before: a copper coin at Act 1 up to a diamond chip
+   at Act 8.
+5. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
+   encyclopedia, progression map) lose their Coin column, `Coins.topCoinForAct` is gone (nothing called it), and the
+   shop's pacing reason no longer leans on "silver coinage". Dated calls above that name an act's coin are history.
+
+## The Arcana bench is the study's table (#1185, #1499; 2026-12-01)
+
+Ian, offered three shapes for the Arcana bench (the station 91 ledger rows name, with no block behind it): "Study
+table". Calls made with defaults:
+
+1. **A 3x3 grid station that is the study's hub.** Its recipes are real crafting grids (Botania's spreader and pool,
+   Apothic's tomes, Ars' books and charms, Neo Vitae's, Iron's rings and tables), so the bench is a grid station
+   (`StationKind.ARCANA_BENCH`, not general: it never takes oversized recipes) rather than a workshop table with batch
+   appliances. It owns them by recipe id in `exile/stations/arcana_bench.json`, which
+   `tools/progression/station_recipes.py exile:arcana_bench` fills from the ledger's `station` column: 71 grid recipes
+   for 63 rows. The other 28 rows are made by altars, rituals, the apparatus or a casting basin and keep those.
+2. **Act 1, on the stump:** a book, a candle, three planks and two logs. Iron's inscription table and scroll forge
+   (Act 1) are its earliest recipes. It trains Arcana per ingredient (1.0, as the engineering bench).
+3. **The study is a room, the carpenter's shop's way.** Candles, the lectern, bookshelves, the writing desks (Iron's
+   inscription table and scroll forge, Ars' scribe's table) and shared chests join by the tags `workshop/arcana/*`;
+   the room's help is that the bench's rack reads every shelf in it. The rule is now general (`crafting/StationRooms`,
+   a workshop file's `grid_hub`): the carpenter's shop uses it too. Nothing in the room is required.
+4. **Later phases:** the bench's worktop writes logic-card tests and edits decks (#1499), then unravelling (#1028);
+   the study's candlelight and moon conditions (#1185) wait on recipes that want them.
+
+## No spawn guides; the Wake Hall's library keeps them (2026-12-01)
+
+Ian, 1 Dec: "Get rid of ALL guidebooks I spawn with please. In the cryochamber; there should be an antechamber called
+the "library" that has book piles with all the books (at least 4 copies of each)", then "let's make sure all books are
+placeable_books". Calls made with defaults:
+
+1. **Nothing is handed out on spawn.** Exile Core's Survivalist's Guide starter kit is gone (the kit mechanism stays,
+   with no kits) and Alex's Mobs' Animal Dictionary is off (`pack/config/amc.json`, `giveBookOnStartup: false`).
+2. **The library is the Wake Hall's antechamber**, in front of the south door: the crypt's skull portal is its inner
+   door, and the backs of the two south pods stand in its north end. Bookcases on three walls, two shelves, 44 pile
+   spots; each shelved book is one upright Supplementaries pile of four copies, so "at least four" is exactly four.
+   Order: the Survivalist's Guide, the Bug Collector's Bible, then the mods' guides (Tinkers' five and encyclopedia,
+   Alex's, Wilder Nature, the fish guides, Lexica Botania, Ars' notebook, Neo Vitae, IE, AE2, MineTorio, Alex's Caves,
+   Aether, ParCool, then ten Patchouli books). The list is data (`exile/library/*.json`), written by
+   `tools/guides/gen_library.py`; the spare shelf space is the players'. New worlds only: an old hall isn't rebuilt,
+   since the library would carve through whatever stands in front of its door.
+3. **Every book is placeable** (59 Supplementaries book types: guides, records, tomes, grimoires, Iron's spell books),
+   each with a fixed cover colour and no enchanting power. The pack's own and the mods' books set down only on a
+   sneak-use, so a plain use still opens them (`compat/books/SneakPlacedBooks`, the way Supplementaries treats vanilla's
+   written books). **Ars Nouveau's spell books are left out**: they cast on every use, sneaking too, so a sneak-cast at
+   the floor would drop the book instead.
+4. Rule 4's "guide books are hidden" still holds for recipes, loot and EMI; the library is where they turn up.
+
+## Money is four gem beads (#1523; 2026-12-01)
+
+Ian: "Let's have four currency tiers, each represented by gems rather than metal coins (thinking like Stormlight
+archive)." Calls made with defaults:
+
+1. **The four gems and their worths.** Garnet (1), topaz (100 garnets), sapphire (100 topaz), diamond (100
+   sapphires): `exile_commons:garnet_bead`, `topaz_bead`, `sapphire_bead`, `diamond_bead`. They take the copper,
+   silver and gold coins' and the diamond chip's places at the same worths, so no price, wage, fee or loot amount
+   changes. Diamond stays on top (Ian picked the diamond chip, 2026-11-29); the rest climb from a common gem to a
+   precious one, and each reads by colour (wine red, amber, blue, the pack's calm diamond). Emerald stays out (rule 8).
+   The Stormlight Archive's own words (spheres, chips, marks, broams) and its gem order are not used.
+2. **A gem sealed in a glass bead**, not a bare stone: the money is its own item, so a garnet mined or cut for a
+   socket (the gem roster, #683-#685) is never money, as copper ore was never a coin (rule: coins can't be made). Art
+   in `tools/textures/coins.py`: a cut gem in a pale glass shell with a glint; piles are heaped beads. New palette
+   ramps `garnet`, `topaz`, `sapphire` (`tools/textures/palette.json`), from the gem roster's colours.
+3. **Bead piles glow** (the Stormlight nod): light 2 for one bead up to 6 for a full pile of eight
+   (`CoinPileBlock.light`), below a torch. Piles and placing sound like small amethyst, not chain. Other way, if Ian
+   wants it plainer: no light.
+4. **Old saves keep their money.** Registry aliases turn `copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`
+   and `platinum_coin` (and their piles) into the beads of the same worth.
+5. **The code keeps the old words.** Money is still "coins" in code and data (`Coins`, `CoinItem`, `CoinPileBlock`,
+   the `exile_commons:coins` loot entry, `#exile_core:coins/<garnet|topaz|sapphire|diamond>`), and amounts are still
+   counted in the smallest piece under the name `copper` (fields, data, the loot entry's value), so no data schema
+   or other branch breaks. Player text says beads: the Bead Cannon and Bead Turret, the purse's short text "1s 20t 5g"
+   (sapphire, topaz, garnet; "d" diamond), Numismatics' denominations read Garnet, Ten Garnets, Topaz, Ten Topaz,
+   Sapphire, Ten Sapphires.
+6. Dated calls above that price things in copper, silver or gold coins or diamond chips mean the bead of the same
+   worth: copper is garnet, silver topaz, gold sapphire, the diamond chip the diamond bead.
+
+## Place names show up, and the land's small places are named (#1038; 2026-12-01)
+
+Ian: "Geographical locations should also have names; not just buildings, etc., and they aren't showing up either."
+The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
+them unless they carried a vanilla compass. Calls:
+
+1. **The brass compass shows the compass bar.** `exile_wilderness:shows_compass_bar` took only `#minecraft:compasses`,
+   so the pack's own Act 1 compass (`exile_core:brass_compass`) showed no bar and no location tag. It now takes
+   `#exile_core:survey/compass` too, so any compass that counts for the survey counts here. The rule stays Ian's
+   (2026-11-29): words on the HUD only on the compass bar, only while a compass is carried; no title card (#247).
+   **Ian, 2026-12-01, asked whether a new place's name should show briefly on arrival without a compass: "Keep
+   compass-only".** Without a compass a find is the bell and the Ledger's quill mark; don't propose an arrival card.
+2. **The Ledger's Places lists the land beside the buildings.** It read only the landmark record (landmarks, villages);
+   it now reads `exile_wilderness:places` too, one log newest first, each place's kind ("Fells", "River", "Tor") and,
+   in its tooltip, the region it lies in. A new region or river notes the Ledger like a new landmark. Kept one log
+   rather than a second page: fewer clicks, and the log is when you found things.
+3. **Landforms are named places** (#1038). Every microbiome but the deadfalls (a fallen log is not a place) records its
+   site on its chunk as it generates and is found by walking onto it, like a peak: the bell, the record, the tag, the
+   Ledger, the map. Names in the region's voice, a third on the region's stem ("Hazelwynd Tor") so the land reads as
+   one place, else their own ("Bramley Tarn"). Settler forms for all eleven kinds; Starwatch and Artificer have their
+   own for the few where their voice differs (the Eye of X, the X Caldera) and borrow the rest.
+4. **A site is worth a fortieth of a region** in Exploration XP (weight 0.1 against 4; about 20 per km² estimated
+   from rarities), so the many small places add up to about an eighth of the budget without crowding out the rest.
+5. Only chunks generated from now on carry sites; nothing is back-filled into existing worlds.

@@ -1,11 +1,20 @@
 {
   "beaver": "Castor fiber",
+  "bison": "Bison bison",
   "boar": "Sus scrofa silvestris",
   "cassowary": "Casuarius casuarius",
+  "deer": "Odocoileus virginianus",
   "dog": "Canis familiaris",
+  "elephant": "Loxodonta africana",
+  "giraffe": "Giraffa camelopardalis",
+  "hedgehog": "Erinaceus europaeus",
+  "hippo": "Hippopotamus amphibius",
+  "lion": "Panthera leo",
   "minisheep": "Ovis aries nana",
+  "raccoon": "Procyon lotor",
   "scorpion": "Buthus occitanus",
   "squirrel": "Sciurus vulgaris",
   "swift_fox": "Vulpes velox",
-  "termite": "Macrotermes bellicosus"
+  "termite": "Macrotermes bellicosus",
+  "turkey": "Meleagris gallopavo"
 }

@@ -1,0 +1,79 @@
+{
+  "skill": "lying",
+  "area": "odd",
+  "discovered": "New skill: Lying. You were never here.",
+  "trained_by": "a lie believed: a guard who stops you over a mark, or an owner who accuses you, takes your denial, and a merchant takes your word that a marked good is yours.",
+  "stations": "None",
+  "root": {
+    "name": "Lying",
+    "text": "Free: names Lying as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "lying.chance_lie_believed",
+      "at99": 0.3,
+      "text": "chance a lie is believed"
+    },
+    {
+      "stat": "lying.mark_lie_fails",
+      "at99": 0.3,
+      "text": "less mark when a lie fails"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Poker Face: see how sure a guard is it was you"
+    },
+    {
+      "level": 45,
+      "text": "Alibi: a groupmate or a friendly townsperson vouches for you and halves a witness's certainty"
+    },
+    {
+      "level": 70,
+      "text": "Wrong Guy: a witness who saw you from far off or in the dark names \"a stranger\" instead"
+    },
+    {
+      "level": 99,
+      "text": "Straight Face: once a day, a lie works however sure they were"
+    }
+  ],
+  "branches": [
+    {
+      "id": "silver_tongue",
+      "name": "Silver Tongue",
+      "nodes": [
+        {
+          "id": "wasn_t_me",
+          "name": "Wasn't Me",
+          "text": "blame a nearby mob for a broken window or a missing item",
+          "level": 15
+        },
+        {
+          "id": "tall_tale",
+          "name": "Tall Tale",
+          "text": "a townsperson you spin a story to spreads it, and the guards go looking in the wrong place",
+          "level": 30
+        },
+        {
+          "id": "lost_my_way",
+          "name": "Lost My Way",
+          "text": "a guard who finds you trespassing walks you out instead of in",
+          "level": 50
+        },
+        {
+          "id": "seeds_of_doubt",
+          "name": "Seeds of Doubt",
+          "text": "each witness's report counts for less",
+          "level": 70
+        },
+        {
+          "id": "word_of_honour",
+          "name": "Word of Honour",
+          "text": "before a hall's court, your word outweighs one witness",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

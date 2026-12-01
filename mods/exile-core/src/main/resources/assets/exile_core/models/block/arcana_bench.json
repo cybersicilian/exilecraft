@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/grid_bench",
+  "textures": {
+    "top": "minecraft:block/dark_oak_planks",
+    "side": "minecraft:block/stripped_dark_oak_log",
+    "leg": "minecraft:block/dark_oak_log"
+  }
+}

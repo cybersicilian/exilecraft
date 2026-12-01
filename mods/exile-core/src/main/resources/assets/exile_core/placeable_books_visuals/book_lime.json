@@ -1,0 +1,13 @@
+{
+  "variants": [
+    {
+      "models": [
+        {
+          "model": "supplementaries:special_models/block/books/book_lime",
+          "color": "lime",
+          "neighbor_hue_shift": 0.2
+        }
+      ]
+    }
+  ]
+}

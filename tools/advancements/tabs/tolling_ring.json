@@ -461,7 +461,7 @@
     "market": {
       "parent": "stove",
       "required": true,
-      "icon": "exile_commons:copper_coin",
+      "icon": "exile_commons:garnet_bead",
       "title": "Market day",
       "description": "A town has stalls, and people at them who want what I have. A fair trade is worth more than a long walk.",
       "criteria": [

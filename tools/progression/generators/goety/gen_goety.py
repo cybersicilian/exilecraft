@@ -31,8 +31,8 @@ LEDGER = os.path.join(ROOT, "docs/progression/ledger/goety.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LEVEL = {3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55}
 NS = "goety"
-GOLD = "exile_commons:gold_coin"
-SILVER = "exile_commons:silver_coin"
+GOLD = "exile_commons:sapphire_bead"
+SILVER = "exile_commons:topaz_bead"
 TINKERS = "Tinkers + Apotheosis (gear family)"
 ACCESSORY = "Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)"
 SPELLS = "Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)"
@@ -342,7 +342,7 @@ def ledger_rows(d, cuts, crafted):
             rows.append(cut(i, name_of(d, i), kind, rep, why))
     for m, (act, gate, kind) in sorted(BOSSES.items()):
         rows.append(row(f"mob:{NS}:{m}", name_of(d, f"{NS}:{m}"), kind, act, gate, change="loot", mech="datapack",
-                        notes="drops: no gear; coins by act; first-kill core is the bosses family's (#566)"))
+                        notes="drops: no gear; coins by worth; first-kill core is the bosses family's (#566)"))
     rows.append(row(f"mob:{NS}:*_servant", "Servants", "mob", 5, NECRO, ALTAR, "summoning", 30, change="retag", mech="datapack",
                     notes="#exile_command:commandable, so the Command Post orders them too"))
     rows.append(row(f"mob:{NS}:*", "Goety's hostile mobs", "mob", 5, "In their structures only: natural spawns off",

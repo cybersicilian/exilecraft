@@ -1,0 +1,79 @@
+{
+  "skill": "fencing",
+  "area": "odd",
+  "discovered": "New skill: Fencing. Not the one with swords.",
+  "trained_by": "selling marked (stolen) goods to a fence (the fence's sale, more for value).",
+  "stations": "None",
+  "root": {
+    "name": "Fencing",
+    "text": "Free: names Fencing as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "fencing.fence_s_cut",
+      "at99": 0.3,
+      "text": "less fence's cut"
+    },
+    {
+      "stat": "fencing.price_marked_goods",
+      "at99": 0.2,
+      "text": "price for marked goods"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Regular: a fence's cut drops by half. He still robs you, just less"
+    },
+    {
+      "level": 45,
+      "text": "Wash: a fence scrubs an item's owner mark for a fee, so honest shops take it"
+    },
+    {
+      "level": 70,
+      "text": "Shopping List: name a good, and a fence has it (stolen) within a week"
+    },
+    {
+      "level": 99,
+      "text": "Front: a shop you own (Property) works as a fence for your group"
+    }
+  ],
+  "branches": [
+    {
+      "id": "black_market",
+      "name": "Black Market",
+      "nodes": [
+        {
+          "id": "know_a_guy",
+          "name": "Know a Guy",
+          "text": "in a town with no fence, the tavern keeper points you to the nearest",
+          "level": 15
+        },
+        {
+          "id": "far_from_home",
+          "name": "Far from Home",
+          "text": "marked goods sell for more the farther from where they were taken",
+          "level": 30
+        },
+        {
+          "id": "no_questions",
+          "name": "No Questions",
+          "text": "fences buy stolen artifacts and boss trophies",
+          "level": 50
+        },
+        {
+          "id": "back_room",
+          "name": "Back Room",
+          "text": "a fence hides you in its back room; guards hunting you walk past",
+          "level": 70
+        },
+        {
+          "id": "made",
+          "name": "Made",
+          "text": "every fence in a realm gives you its best price and first look at its stock",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

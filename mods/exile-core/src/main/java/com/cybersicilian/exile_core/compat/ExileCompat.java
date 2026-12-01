@@ -23,6 +23,8 @@ public final class ExileCompat {
     public static final String CURIOS = "curios";
     public static final String SOPHISTICATED_BACKPACKS = "sophisticatedbackpacks";
     public static final String CARRY_ON = "carryon";
+    /** Supplementaries: every book sets down as a book pile, the pack's own books on a sneak-use (compat/books). */
+    public static final String SUPPLEMENTARIES = "supplementaries";
     /** Weather, Storms &amp; Tornadoes: the weather engine behind Core's {@code Sky} (compat/weather2). */
     public static final String WEATHER2 = "weather2";
     /** Serene Seasons: the season, for the weather rules (compat/sereneseasons). */
@@ -78,6 +80,7 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
+        if (mods.isLoaded(SUPPLEMENTARIES)) com.cybersicilian.exile_core.compat.books.SneakPlacedBooks.init(game);   // every book a pile, guides on a sneak
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
         if (mods.isLoaded("complicated_bees")) {

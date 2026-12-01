@@ -263,8 +263,8 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:emerald",
+          "type": "exile_commons:coins",
+          "value": 100,
           "weight": 3
         },
         {

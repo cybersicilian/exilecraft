@@ -1,84 +1,214 @@
 package com.cybersicilian.exile_wilderness.geo;
 
 import com.cybersicilian.exile_wilderness.geo.RegionKind.Sample;
+import com.cybersicilian.exile_wilderness.geo.RegionSites.Site;
+import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The region lattice: a coarse jittered grid of sites laid over the map's cells. Each cell joins the site nearest
- * its centre, within its own ring, so a region is a clump of whole cells (its edge is where the biomes change) and
- * never crosses a ring border. A region's terrain is read from a grid of probes over its cells.
+ * The regions of a map: each site claims the land it can reach most cheaply over the terrain (RegionGrowth), so
+ * claims spread across plains and along valleys and stop at rivers, shores and steep rises. Sites stand at seeded,
+ * uneven spacing (RegionSites), so regions run from sliver valleys and single-cell islands to broad plains. A cell
+ * joins whichever site claims its centre and splits by ring, so a region is a clump of whole cells (its edge is
+ * where the biomes change) and never crosses a ring border; RegionClaims keeps each clump in one piece, handing a
+ * stray piece to the neighbour it touches. A region's terrain is read from probes over its own cells.
  */
 public final class Regions {
+    /** Ground for callers with no terrain: open and level everywhere, so growth is plain weighted distance. */
+    private static final Terrain LEVEL = new Terrain() {
+        @Override
+        public Ground ground(int x, int z) {
+            return Ground.OPEN;
+        }
+
+        @Override
+        public int height(int x, int z) {
+            return 64;
+        }
+
+        @Override
+        public int seaLevel() {
+            return 63;
+        }
+    };
+    private static final int KEY_CACHE = 200_000;
+    /** Tries at jittering a site onto dry ground before it stays where it fell. */
+    private static final int DRY_TRIES = 4;
+
     private final long seed;
     private final Cells cells;
     private final int size;
     private final int grid;
+    private final RegionSites sites;
+    private final RegionGrowth growth;
+    private final Map<Long, Region.Key> keys = new ConcurrentHashMap<>();
+    private final Map<Long, Site> settled = new ConcurrentHashMap<>();
+    private final Map<Long, Site> owners = new ConcurrentHashMap<>();
+    private final RegionClaims claims;
 
-    /** size: blocks between region sites (about a kilometre); grid: probes per side over a site's reach. */
+    /** As below, on level open ground: sites still stand unevenly, but claims ignore the terrain. */
     public Regions(long seed, Cells cells, int size, int grid) {
+        this(seed, cells, LEVEL, size, grid);
+    }
+
+    /**
+     * size: the mean spacing of region sites in blocks (about a kilometre; sites stand from half to one and a half
+     * of it apart); grid: probes per side over a size-wide patch; terrain: what claims grow over.
+     */
+    public Regions(long seed, Cells cells, Terrain terrain, int size, int grid) {
         this.seed = seed;
         this.cells = cells;
         this.size = size;
         this.grid = Math.max(3, grid);
+        this.sites = new RegionSites(seed, size);
+        this.growth = new RegionGrowth(seed, terrain, Math.max(16, size / 10), size * 5 / 2);
+        this.claims = new RegionClaims(cells, growth, this::owner);
     }
 
     public Cells cells() {
         return cells;
     }
 
+    /** The mean spacing of region sites in blocks. */
     public int size() {
         return size;
     }
 
+    /** The region key at a column if it is already worked out, else null: never reads the terrain. */
+    public Region.Key known(int x, int z) {
+        return keys.get(spread(cells.cellAt(x, z)));
+    }
+
+    /**
+     * The region key at a column. The first answer in a stretch of country reads the terrain round every site that
+     * could claim it, which takes a while on a real world: off the main thread, use Geography.keyNow.
+     */
     public Region.Key keyAt(int x, int z) {
         long cell = cells.cellAt(x, z);
-        double[] c = cells.centre(cell);
-        int bx = Math.floorDiv((int) Math.floor(c[0]), size);
-        int bz = Math.floorDiv((int) Math.floor(c[1]), size);
-        int best = 0;
-        int bestZ = 0;
-        double bestD = Double.MAX_VALUE;
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                double[] s = site(bx + dx, bz + dz);
-                double d = (s[0] - c[0]) * (s[0] - c[0]) + (s[1] - c[1]) * (s[1] - c[1]);
-                if (d < bestD) {
-                    bestD = d;
-                    best = bx + dx;
-                    bestZ = bz + dz;
-                }
+        long ck = spread(cell);
+        Region.Key k = keys.get(ck);
+        if (k == null) {
+            double[] c = cells.centre(cell);
+            int ring = cells.ringOf(cell);
+            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
+            k = new Region.Key(s.sx(), s.sz(), ring);
+            if (keys.size() > KEY_CACHE) {
+                keys.clear();
+            }
+            keys.put(ck, k);
+        }
+        return k;
+    }
+
+    /** A packed cell as a map key whose hash spreads (see RegionGrowth.spread). */
+    private static long spread(long cell) {
+        return cell * 0x9E3779B97F4A7C15L;
+    }
+
+    /** The site that claims a tile most cheaply; ties go to the lower slot, so the answer never depends on order. */
+    private Site owner(int tx, int tz) {
+        long key = RegionGrowth.spread(tx, tz);
+        Site s = owners.get(key);
+        if (s == null) {
+            s = cheapest(tx, tz);
+            if (owners.size() > KEY_CACHE) {
+                owners.clear();
+            }
+            owners.put(key, s);
+        }
+        return s;
+    }
+
+    private Site cheapest(int tx, int tz) {
+        double cx = (tx + 0.5) * growth.tile();
+        double cz = (tz + 0.5) * growth.tile();
+        List<Site> near = new ArrayList<>(sites.near(cx, cz, growth.reach() + growth.tile(), this::settledSite));
+        near.sort(Comparator.<Site>comparingDouble(s -> growth.bound(s, tx, tz))
+                .thenComparingInt(Site::sx).thenComparingInt(Site::sz));
+        Site best = null;
+        double bestCost = Double.POSITIVE_INFINITY;
+        for (Site s : near) {
+            if (growth.bound(s, tx, tz) > bestCost) {
+                break; // no farther site can do better than the straight line
+            }
+            double c = growth.cost(s, tx, tz);
+            if (c < bestCost || (c == bestCost && best != null && before(s, best))) {
+                best = s;
+                bestCost = c;
             }
         }
-        return new Region.Key(best, bestZ, cells.ringOf(cell));
+        if (best == null) { // past every reach (never on a sound layout): the nearest site by weighted distance
+            List<Site> wide = sites.near(cx, cz, growth.reach() * 2.0, this::settledSite);
+            best = wide.stream().min(Comparator.<Site>comparingDouble(s -> growth.bound(s, tx, tz))
+                    .thenComparingInt(Site::sx).thenComparingInt(Site::sz)).orElseThrow();
+        }
+        return best;
     }
 
-    public double[] site(int sx, int sz) {
-        return new double[] {
-                (sx + 0.15 + 0.7 * Seeded.unit(Seeded.hash(seed, sx, sz, 101))) * size,
-                (sz + 0.15 + 0.7 * Seeded.unit(Seeded.hash(seed, sx, sz, 102))) * size};
+    private static boolean before(Site a, Site b) {
+        return a.sx() != b.sx() ? a.sx() < b.sx() : a.sz() < b.sz();
     }
 
-    /** The region's probes: a grid over its site's reach, keeping the points that fall in it (finer if none do). */
-    public List<Sample> samples(Region.Key key, Terrain terrain) {
-        List<Sample> out = probe(key, terrain, grid);
-        return out.isEmpty() ? probe(key, terrain, grid * 2 + 1) : out;
-    }
-
-    private List<Sample> probe(Region.Key key, Terrain terrain, int n) {
-        double[] s = site(key.sx(), key.sz());
-        List<Sample> out = new ArrayList<>();
-        double step = 2.0 * size / (n - 1);
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                int x = (int) Math.round(s[0] - size + i * step);
-                int z = (int) Math.round(s[1] - size + j * step);
-                if (keyAt(x, z).equals(key)) {
-                    out.add(new Sample(x, z, terrain.height(x, z), terrain.ground(x, z)));
-                }
+    /**
+     * The slot's site, stepped onto dry ground when a later jitter lands there: so no region starts astride a river,
+     * and land in the slot (a coast, an island) gets the site before the sea does. A slot all water keeps a sea site.
+     */
+    private Site settledSite(int sx, int sz) {
+        long key = RegionGrowth.spread(sx, sz);
+        Site s = settled.get(key);
+        if (s == null) {
+            s = sites.at(sx, sz, 0);
+            for (int t = 1; t < DRY_TRIES && growth.water((int) s.x(), (int) s.z()); t++) {
+                s = sites.at(sx, sz, t);
             }
+            if (growth.water((int) s.x(), (int) s.z())) {
+                s = sites.at(sx, sz, 0);
+            }
+            settled.putIfAbsent(key, s);
+        }
+        return s;
+    }
+
+    /** The site of a region's slot in blocks: {x, z}. */
+    public double[] site(int sx, int sz) {
+        Site s = settledSite(sx, sz);
+        return new double[] {s.x(), s.z()};
+    }
+
+    /**
+     * The region's probes: points of its home cells (RegionClaims) about as far apart as the old kilometre lattice's
+     * grid, or closer for a small region until there are grid of them, or all of them. Reads only its own land.
+     */
+    public List<Sample> samples(Region.Key key, Terrain terrain) {
+        Site site = settledSite(key.sx(), key.sz());
+        List<Long> points = claims.points(site, key.ring());
+        int stride = Math.max(1, (int) Math.round(2.0 * size / (grid - 1) / claims.pitch()));
+        List<Long> picked = pick(points, stride);
+        while (picked.size() < grid && stride > 1) {
+            stride = Math.max(1, stride / 2);
+            picked = pick(points, stride);
+        }
+        List<Sample> out = new ArrayList<>();
+        for (long p : picked) {
+            int x = claims.block(Seeded.unpackX(p));
+            int z = claims.block(Seeded.unpackZ(p));
+            out.add(new Sample(x, z, terrain.height(x, z), terrain.ground(x, z)));
+        }
+        if (out.isEmpty()) { // a region of cells too small to hold a lattice point: its site alone
+            int x = (int) site.x();
+            int z = (int) site.z();
+            out.add(new Sample(x, z, terrain.height(x, z), terrain.ground(x, z)));
         }
         return out;
+    }
+
+    private static List<Long> pick(List<Long> points, int stride) {
+        return points.stream().filter(p -> Math.floorMod(Seeded.unpackX(p), stride) == 0
+                && Math.floorMod(Seeded.unpackZ(p), stride) == 0).toList();
     }
 
     /** Builds a region: its kind from its terrain, its name in its ring's voice, and its highest point if high. */
@@ -104,9 +234,19 @@ public final class Regions {
                 top = s;
             }
         }
-        double[] site = site(key.sx(), key.sz());
-        int cx = n == 0 ? (int) site[0] : (int) (sx / n);
-        int cz = n == 0 ? (int) site[1] : (int) (sz / n);
+        // The probe nearest the middle of its land, so the label point always lies in the region (a crescent's
+        // centroid falls outside it).
+        double mx = n == 0 ? samples.get(0).x() : (double) sx / n;
+        double mz = n == 0 ? samples.get(0).z() : (double) sz / n;
+        Sample mid = null;
+        for (Sample s : samples) {
+            boolean counts = n == 0 || !s.ground().water() || kind == RegionKind.SEA;
+            if (counts && (mid == null || Math.hypot(s.x() - mx, s.z() - mz) < Math.hypot(mid.x() - mx, mid.z() - mz))) {
+                mid = s;
+            }
+        }
+        int cx = mid.x();
+        int cz = mid.z();
         Region.Peak peak = null;
         if (top != null && (kind.high() || top.height() >= terrain.seaLevel() + 70)) {
             peak = climb(key, terrain, top, voices, voice, stem, Seeded.mix(h, 3));

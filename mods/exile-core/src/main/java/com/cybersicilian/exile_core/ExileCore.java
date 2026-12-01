@@ -69,6 +69,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
+        com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
@@ -79,6 +80,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
+        com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
@@ -154,6 +157,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.event.NicheTicks());
         game.register(new com.cybersicilian.exile_core.event.NicheMakes());
         game.register(new com.cybersicilian.exile_core.event.NicheMods());
+        game.register(new com.cybersicilian.exile_core.event.CrimeActs());   // Looting, Plundering, Grave Robbing, Arson (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);

@@ -441,5 +441,23 @@ for p, n in (("pamphlet", "Pamphlet"), ("test_completion", "Test Completion")):
     r("patchouli", f"patchouli:{p}", n, "item", 0, "Dev or test item a jar ships; never offered", "hide", mech="datapack",
       notes="Purpose audit group 4 (#1135): no source, no use")
 
+def _guests(own):
+    """Rows other tools upsert into magic.csv under mods this generator does not write (Hexalia's wave script,
+    _waves/fit_wave_1201_c_hexalia.py, #1497): kept after its own rows, byte for byte, so the generator stays the
+    source of its mods' rows without dropping theirs (#1403)."""
+    import csv, os
+    if not os.path.exists(OUT):
+        return ""
+    keep = []
+    for line in open(OUT, newline="", encoding="utf-8").read().splitlines(keepends=True)[1:]:
+        try:
+            mod = next(csv.reader([line.rstrip("\r\n")]))[0]
+        except (csv.Error, StopIteration, IndexError):
+            continue
+        if mod not in own:
+            keep.append(line)
+    return "".join(keep)
+
+
 if __name__ == "__main__":
-    _sys.exit(emit(OUT, render(COLS, rows), f"magic_ledger.py ({len(rows)} rows)"))
+    _sys.exit(emit(OUT, render(COLS, rows) + _guests({r["mod"] for r in rows}), f"magic_ledger.py ({len(rows)} rows)"))

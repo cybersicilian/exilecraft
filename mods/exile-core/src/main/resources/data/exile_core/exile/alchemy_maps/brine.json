@@ -106,6 +106,15 @@
       "z": -2.5,
       "radius": 1.5,
       "xp": 30
+    },
+    {
+      "id": "siren_draught",
+      "kind": "draught",
+      "x": -4.5,
+      "y": 6.75,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 12
     }
   ],
   "curdles": [

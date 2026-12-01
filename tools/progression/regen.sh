@@ -41,6 +41,7 @@ if [ "$CHECK" = 1 ]; then
   tools/progression/generators/check_folded.sh --index "$IDX" || status=1   # #1292, #1293
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
+  python3 tools/progression/coin_worth.py --check || status=1   # coins by worth, never by act
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
   python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1

@@ -19,17 +19,17 @@
   "drops": [
     {
       "wave": 1,
-      "item": "exile_commons:silver_coin",
+      "item": "exile_commons:topaz_bead",
       "count": 1
     },
     {
       "wave": 6,
-      "item": "exile_commons:silver_coin",
+      "item": "exile_commons:topaz_bead",
       "count": 4
     },
     {
       "wave": 11,
-      "item": "exile_commons:gold_coin",
+      "item": "exile_commons:sapphire_bead",
       "count": 1
     }
   ],

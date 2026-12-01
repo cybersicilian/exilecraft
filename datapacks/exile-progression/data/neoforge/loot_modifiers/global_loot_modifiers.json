@@ -52,6 +52,11 @@
     "paraglider:exile/frontier_structures",
     "paraglider:exile/mowzies_structures",
     "paraglider:exile/act_bosses",
-    "paraglider:exile/twilight_bosses"
+    "paraglider:exile/twilight_bosses",
+    "dropthemeat:exile/butchery/fowl",
+    "dropthemeat:exile/butchery/game",
+    "dropthemeat:exile/butchery/predator",
+    "dropthemeat:exile/butchery/reptile",
+    "dropthemeat:exile/butchery/small_game"
   ]
 }

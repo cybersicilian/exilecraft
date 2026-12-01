@@ -1,0 +1,79 @@
+{
+  "skill": "rustling",
+  "area": "odd",
+  "discovered": "New skill: Rustling. The cow came willingly.",
+  "trained_by": "leading an owned animal (a town pen's livestock, a lord's horse, a stable's mount) off its owner's land on a lead (checked once, when you cross the settlement's bounds with it). Reports THEFT if seen.",
+  "stations": "None",
+  "root": {
+    "name": "Rustling",
+    "text": "Free: names Rustling as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "rustling.speed_leading_animals",
+      "at99": 0.3,
+      "text": "speed leading animals"
+    },
+    {
+      "stat": "rustling.noise_them",
+      "at99": 0.3,
+      "text": "less noise from them"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Sweet Talk: an owned animal follows you with no lead while you hold its food"
+    },
+    {
+      "level": 45,
+      "text": "Rebrand: shear, dye or re-collar a rustled animal and it loses its owner's mark"
+    },
+    {
+      "level": 70,
+      "text": "Stampede: spook a pen and its animals scatter, the town busy rounding them up while you take one"
+    },
+    {
+      "level": 99,
+      "text": "Cattle Drive: drive a herd of up to ten as one on a lead"
+    }
+  ],
+  "branches": [
+    {
+      "id": "drover",
+      "name": "Drover",
+      "nodes": [
+        {
+          "id": "quiet_gate",
+          "name": "Quiet Gate",
+          "text": "a pen gate you open and shut makes no sound",
+          "level": 15
+        },
+        {
+          "id": "hush",
+          "name": "Hush",
+          "text": "an animal on your lead makes no noise",
+          "level": 30
+        },
+        {
+          "id": "hide_in_the_herd",
+          "name": "Hide in the Herd",
+          "text": "crouched among animals, you're unseen",
+          "level": 50
+        },
+        {
+          "id": "horse_thief",
+          "name": "Horse Thief",
+          "text": "pull a raider off its horse and ride away on it",
+          "level": 70
+        },
+        {
+          "id": "long_rope",
+          "name": "Long Rope",
+          "text": "lead five animals at once",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -14,8 +14,8 @@ import java.util.UUID;
  * spot to a town for a daily fee and a resident keeper. Unpaid or unkept means unloaded. One server-wide cap.
  */
 public final class ChunkKeeping {
-    public static final long TOWN_FEE_PER_CHUNK = 20 * Coins.COPPER;
-    public static final long OUTPOST_FEE_PER_CHUNK = 2 * Coins.SILVER;
+    public static final long TOWN_FEE_PER_CHUNK = 20 * Coins.GARNET;
+    public static final long OUTPOST_FEE_PER_CHUNK = 2 * Coins.TOPAZ;
     /** Share of each fee destroyed, to keep the coin supply bounded; the rest goes to the keeping town. */
     public static final double SINK_SHARE = 0.5;
     /** Days of missed upkeep before the chunks unload (the first missed day only warns). */

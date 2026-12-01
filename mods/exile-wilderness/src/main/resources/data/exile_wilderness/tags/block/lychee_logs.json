@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:lychee_log",
+    "exile_wilderness:stripped_lychee_log",
+    "exile_wilderness:lychee_wood",
+    "exile_wilderness:stripped_lychee_wood"
+  ]
+}

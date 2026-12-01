@@ -44,7 +44,7 @@ Bosses: Naga 26, Lich 30, Minoshroom 32, Hydra 36, Knight Phantoms 36, Alpha Yet
   smelting and blasting recipes, rope, the carminite reactor, and eight XP-bottle auto-repair traveller's gear modifiers. Rewritten:
   `material/raw_ironwood` (to `#c:raw_materials/iron`) and `mason_jar` (to `#c:glass_blocks/colorless`).
 - **Loot (41 tables).** Every vanilla and TF tool, weapon and armor piece is gone, and so are XP bottles, potions, brewing stands,
-  charms, uncrafting tables, ore magnets and ender chests. Emeralds became coins (silver at Act 4, gold from Act 5), and diamonds in
+  charms, uncrafting tables, ore magnets and ender chests. Emeralds became coins at 100 copper an emerald, and diamonds in
   Act 4-5 tables became coins too. Knight Phantoms drop 1-2 armor shard clusters each instead of gear. Giants drop giant cobblestone or obsidian, and the
   mazebreaker jackpot gives a steeleaf block. Helmet crabs lose their armor shards, so knightmetal stays in the stronghold.
 
