@@ -19,13 +19,16 @@ public enum Sickness {
     RESONANCE_SICKNESS(Source.RESONANCE, Cure.TOWN_HEALER, false, true, true, false),
     /** A dose from fission without shielding (Oritech's reactor, #875). Cured by its own brew, the iodine draught
      *  (Alchemy, #1037), not a town healer. Slows healing, drains stamina, turns the stomach. */
-    RADIATION_SICKNESS(Source.RADIATION, Cure.IODINE_DRAUGHT, true, true, false, true);
+    RADIATION_SICKNESS(Source.RADIATION, Cure.IODINE_DRAUGHT, true, true, false, true),
+    /** The Deep's pressure (#1170): long under deep water, worse in the dark. Cured by sleeping in a sealed room
+     *  (homes; the diving bell's recompression), not by any brew. Slows you and drains stamina. */
+    PRESSURE_SICKNESS(Source.DEPTH, Cure.SEALED_ROOM_BED, false, true, true, false);
 
     /** Where a sickness comes from. */
-    public enum Source { MEALS, POLLUTION, WOUNDS, RESONANCE, RADIATION }
+    public enum Source { MEALS, POLLUTION, WOUNDS, RESONANCE, RADIATION, DEPTH }
 
     /** What cures it; every sickness has a cure from a different system than its source. */
-    public enum Cure { RESTORATIVE_FLASK, GOOD_HOME_BED, MEDICINAL_DISH, TOWN_HEALER, IODINE_DRAUGHT }
+    public enum Cure { RESTORATIVE_FLASK, GOOD_HOME_BED, MEDICINAL_DISH, TOWN_HEALER, IODINE_DRAUGHT, SEALED_ROOM_BED }
 
     public final Source source;
     public final Cure cure;

@@ -200,6 +200,10 @@ class BodyTest {
         assertTrue(s.cure(Sickness.Cure.RESTORATIVE_FLASK).isEmpty(), "a flask does not cure lungs");
         assertEquals(EnumSet.of(Sickness.LUNG_SICKNESS), s.cure(Sickness.Cure.GOOD_HOME_BED));
 
+        s.sicken(Sickness.PRESSURE_SICKNESS, CFG);
+        assertTrue(s.cure(Sickness.Cure.GOOD_HOME_BED).isEmpty(), "a good home's bed is not what the bends want");
+        assertEquals(EnumSet.of(Sickness.PRESSURE_SICKNESS), s.cure(Sickness.Cure.SEALED_ROOM_BED), "#1170");
+
         assertTrue(s.sicken(Sickness.FOOD_POISONING, CFG));
         assertFalse(s.sicken(Sickness.FOOD_POISONING, CFG));
         assertEquals(EnumSet.of(Sickness.FOOD_POISONING), s.tick(CFG.sicknessSeconds()));
@@ -233,6 +237,7 @@ class BodyTest {
             case MEDICINAL_DISH -> "MEALS";
             case TOWN_HEALER -> "SETTLEMENTS";
             case IODINE_DRAUGHT -> "ALCHEMY";
+            case SEALED_ROOM_BED -> "HOMES";
         };
     }
 }

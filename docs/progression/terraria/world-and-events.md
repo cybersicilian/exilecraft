@@ -170,7 +170,12 @@ our names and the Starfall story.
    replaced Create's backtank, `ledger/create-core.csv:309`), tech (the kept AC submarine), build (a sealed room
    underwater holds air: the Act 9 sealed-room rule arriving early as a diving bell), alchemy (a breath draught), magic,
    knowledge (a sounding chart). *Hook:* the order sank its resonators where water deadens a ring, hiding them from the
-   Hollow Star: the first hint of the Warden's lesson. **M**. Add a `problems.json` row.
+   Hollow Star: the first hint of the Warden's lesson. **M**. Add a `problems.json` row. *Landed (#1170, call 2
+   default (a)):* two `area` sources in Core's `exile/exposure/core.json` (the Deep, and the dark Deep at light 7 or
+   less), biome tag `#exile_core:exposure/the_deep` (deep oceans, the Abyssal Chasm): from 24 blocks below sea level
+   with water over the head, one band more every 10, each squeezing 2 air ticks a second and dosing a new pressure
+   sickness (cured by sleeping in a sealed room). Air at the head (a sealed room, a diving bell) and the AC submarine
+   keep it off; Respiration and water breathing answer the breath. Tank of air and sounding chart: #1299.
 2. **Containing the Dissonance.** Act 2, the Settling, faster at Act 8. *Verb:* the sour ground creeps by contact;
    you decide where it stops. *Condition:* contact (soil and stone touching; air gaps, running water and bellbronze
    edging don't carry it). *Lenses:* tech (Harmonizer), build (trench, edging), husbandry (chime lilies hold ground),

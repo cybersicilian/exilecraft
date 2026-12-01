@@ -1055,3 +1055,31 @@ Defaults taken for docs/mob-uses-and-factions.md § 4's friendly resident; Ian t
    rather than the commandable tag, so no post can order it and wild cranes stay wild.
 6. **The kobold warrens send no envoy here**: their resident is the delver (#1283), which can now be an envoy with a
    node job once that job exists.
+
+## The Deep: breath, pressure and light by depth (#1170)
+
+Call 2 of `terraria/world-and-events.md` § 3 took its recommended option (a), a depth hazard at Act 5 with a
+sealed-room diving bell (Ian also kept the issue on the Terraria audit cards, #1183). Defaults taken; Ian to confirm.
+
+1. **Two data rows on the `area` trigger, no hazard code.** `exile/exposure/core.json`: the Deep, and the dark Deep
+   (light 7 or less at the head). Both stack, so the dark doubles both the squeeze and the dose. The trigger grew a
+   depth band (`min_depth` below sea level, `band` blocks per further band), `underwater` (water over the head),
+   `breath` (air ticks squeezed a band each second) and `sealed_vehicles` (an entity-type tag whose riders it never
+   reaches), all in `Area`/`AreaExposure`.
+2. **The numbers.** First band at 24 blocks below sea level (the Drowned Resonator's floor), one more every 10, so the
+   Abyssal Chasm's floor is about ten bands. Each band squeezes 2 air ticks a second (300 air lasts 13.6 s in the
+   first band, 7.5 s at the chasm floor, 5 s there in the dark) and doses 0.0005 a second (about 33 minutes to onset
+   in the first band, 3.3 minutes at the chasm floor, 1.7 in the dark).
+3. **Pressure sickness is a sixth sickness.** It slows and drains stamina; it comes from DEPTH and is cured by
+   sleeping in any sealed room (a new cure, `SEALED_ROOM_BED`, homes): recompression in the diving bell, or at home.
+   Every sickness keeps its own cure. No brew cures or wards it.
+4. **Water over the head is the test, so air holds it off.** A sealed room, a diving bell's pocket or any air at the
+   head stops both rows; `room` isn't needed, and a flooded room is no shelter.
+5. **Breath roads.** Respiration (any oxygen bonus, so the Tinkers helmet modifier) cuts the squeeze as vanilla cuts
+   drowning; water breathing (the kelp and diver's draughts) makes it moot, since the squeeze never pushes the bar
+   below empty and drowning stays vanilla's. Neither stops the pressure dose.
+6. **The submarine seals.** `#exile_core:sealed_vehicles` holds `alexscaves:submarine` (optional); its riders are out
+   of reach of both rows.
+7. **Depth is the gate, not the ring.** Core can't see Wilderness's rings, so a deep ocean in the Wake doses too, but
+   its floor reaches only the first band. A ring floor would need a ring test in Core.
+8. **Left for #1299.** The tank-of-air gear road and the sounding chart (knowledge) stay designed.

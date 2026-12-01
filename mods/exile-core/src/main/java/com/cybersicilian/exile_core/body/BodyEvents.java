@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.body.Treatments;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.Holder;
@@ -80,6 +81,9 @@ public final class BodyEvents {
                 if (healed > 0) ExileBody.backend.heal(player, BodyPart.TORSO, (float) healed);
             }
             if (Treatments.goodHome(home, ExileBody.cfg())) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
+            if (RoomClimates.inRoom(level, player.blockPosition()) != null) {
+                ExileBody.cure(player, Sickness.Cure.SEALED_ROOM_BED);  // the bends sleep off in any sealed room (#1170)
+            }
         }
     }
 
