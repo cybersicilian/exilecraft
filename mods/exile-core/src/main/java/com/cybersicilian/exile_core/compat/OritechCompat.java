@@ -8,9 +8,9 @@ import net.neoforged.bus.api.IEventBus;
  * addons and reactor and accelerator parts pays their builder ({@code machine_xp/oritech.json}); nickel, uranium and
  * platinum ores train Mining ({@code skill_xp/oritech.json}). Machines running on their own train nothing.
  *
- * <p>TODO(first runs): the fork is ours, so it needs no mixin. Its {@code MachineBlockEntity} should call
- * {@link MachineBuilding#firstRun} with the recipe id when it finishes a recipe, against Exile Core as a compileOnly
- * dependency of the fork. That change lives in mods/oritech, not here. See docs/wiring.md.
+ * <p>First runs (#81): {@code MachineBlockEntity.craftItem} reports to {@link MachineRuns} through
+ * {@code mixin/compat/oritech/OritechFirstRunMixin}, beside the echo-core mixins already on that class, so the fork
+ * keeps building without Exile Core.
  */
 final class OritechCompat {
     private OritechCompat() {}
@@ -26,6 +26,6 @@ final class OritechCompat {
         } catch (ClassNotFoundException absent) {
             // another Oritech build: no slot on its machines
         }
-        // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
+        // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
     }
 }
