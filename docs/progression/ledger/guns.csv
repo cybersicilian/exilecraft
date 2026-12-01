@@ -51,8 +51,8 @@ irons_artifice,irons_artifice:bullet_box,Bullet Box,item,1,gold and bullets,,,,k
 irons_artifice,irons_artifice:simple_mechanical_components,Simple Mechanical Components,item,1,brass (Act 1),exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:mechanical_components,Mechanical Components,item,3,"brass and a scarlet neodymium latch (Act 3, #1083)",exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:clockwork_components,Clockwork Components,item,4,steel (Act 4),exile:workbench,,,recipe,datapack,,
-irons_artifice,irons_artifice:cowboy_hat,Cowboy Hat,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its reload-on-kill verb becomes a Tinkers armor modifier later
-irons_artifice,irons_artifice:tricorne,Tricorne,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its first-shot verb becomes a Tinkers armor modifier later
+irons_artifice,irons_artifice:cowboy_hat,Cowboy Hat,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its reload-on-kill verb is the Bandolier helmet modifier (exile_tinkers:bandolier; #494)
+irons_artifice,irons_artifice:tricorne,Tricorne,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its first-shot verb is the Opening Shot helmet modifier (exile_tinkers:opening_shot; #494)
 irons_artifice,mechanic:modifier_menu,The gun modifier menu (G),mechanic,-,none,,,,cut,core-hook,exile_tinkers:gunsmith_vise,packet refused server-side (mixin); key unbound
 irons_artifice,mob:irons_artifice:illificer,Illificer,mob,2,raids and patrols,,,,loot,datapack,,emeralds drop as copper coins; the Hollowed Muster's gunner from its second wave (#494)
 irons_artifice,mob:irons_artifice:drowned_pirate,Drowned Pirate,mob,1,oceans,,,,loot,datapack,,emeralds drop as copper coins

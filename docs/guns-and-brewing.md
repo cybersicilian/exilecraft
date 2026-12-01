@@ -35,7 +35,7 @@ recipe for a gun stays.
 Cut, each with what does its job: CGS flintlock and revolver (Iron's flintlock and revolvers), CGS shotgun and its
 drum, pump and barrels (Iron's blunderbuss; scatter is its job), CGS pneumatic hammer and its heads (the Tinkers
 warhammer), Iron's cowboy hat and tricorne (gear rule: armor is Tinkers; their reload-on-kill and first-shot verbs
-become Tinkers armor modifiers later), NTGL's workbench and example guns.
+are the Tinkers helmet modifiers Bandolier and Opening Shot, `modifier/GunHats`, #494), NTGL's workbench and example guns.
 
 Materials both mods bring are merged into the pack's: CGS lead, steel, sulfur, niter, guano and charcoal dust into the
 pack's `#c:` metals and ChemLib compounds, their ores and worldgen off; CGS's gunpowder recipe off (chemistry's black

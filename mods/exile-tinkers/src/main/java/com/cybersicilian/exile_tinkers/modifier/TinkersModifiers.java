@@ -82,6 +82,8 @@ public final class TinkersModifiers {
         event.registerExpected(SonicWard.SONIC_WARD);
         event.registerExpected(LeadLining.LEAD_LINED);
         event.registerExpected(FurLining.FUR_LINED);
+        event.registerExpected(GunHats.BANDOLIER);
+        event.registerExpected(GunHats.OPENING_SHOT);
         event.registerExpected(Conduction.LIGHTNING_ROD);
         RARITIES.forEach(event::registerExpected);
     }

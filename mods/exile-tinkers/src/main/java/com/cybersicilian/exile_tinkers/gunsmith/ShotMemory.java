@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_tinkers.gunsmith;
 
 import com.cybersicilian.exile.rules.gunsmithing.GunForm;
+import com.cybersicilian.exile_tinkers.modifier.GunHats;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import javax.annotation.Nullable;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.entity.LivingEntity;
@@ -87,8 +91,22 @@ public final class ShotMemory {
      * and offer a per-shot hook for only some stats (NTGL, #727).
      */
     public static Map<GunForm.Stat, GunForm.Change> beyondBuild(LivingEntity shooter, ItemStack gun, int roundsLeft) {
-        GunBuild build = gun.get(Gunsmith.GUN_BUILD.get());
-        return build == null ? Map.of() : GunForm.beyondIdle(build.effects(), shot(shooter, roundsLeft));
+        List<GunForm.Effect> effects = effects(shooter, gun.get(Gunsmith.GUN_BUILD.get()));
+        return effects.isEmpty() ? Map.of() : GunForm.beyondIdle(effects, shot(shooter, roundsLeft));
+    }
+
+    /**
+     * Every effect on this shot: the gun's forms (none without a build) and what the shooter's armour adds
+     * ({@link GunHats#worn}). Worn effects never hold at {@link GunForm.Shot#IDLE}, so they are never baked in.
+     */
+    public static List<GunForm.Effect> effects(LivingEntity shooter, @Nullable GunBuild build) {
+        List<GunForm.Effect> worn = GunHats.worn(shooter);
+        if (build == null || worn.isEmpty()) {
+            return build == null ? worn : build.effects();
+        }
+        List<GunForm.Effect> all = new ArrayList<>(build.effects());
+        all.addAll(worn);
+        return all;
     }
 
     private static void trim(Memory m, long now) {

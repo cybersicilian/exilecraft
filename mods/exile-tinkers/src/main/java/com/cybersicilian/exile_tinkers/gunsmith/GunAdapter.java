@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.gunsmith;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -17,5 +18,13 @@ public interface GunAdapter {
      * not.
      */
     default void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
+    }
+
+    /**
+     * Fills the gun's magazine at once, free, cancelling a reload under way (the Bandolier's kill, #494). Returns
+     * whether any round went in; a mod without a magazine to fill returns false.
+     */
+    default boolean refill(LivingEntity shooter, ItemStack gun) {
+        return false;
     }
 }

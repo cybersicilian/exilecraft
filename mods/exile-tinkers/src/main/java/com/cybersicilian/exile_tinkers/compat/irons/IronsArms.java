@@ -19,6 +19,8 @@ import io.redspace.irons_artifice.data.ValueModifier;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
+import io.redspace.irons_artifice.item.MagazineContents;
+import io.redspace.irons_artifice.item.ReloadState;
 import io.redspace.irons_artifice.menu.GunContainer;
 import io.redspace.irons_artifice.modifier.ModifierItem;
 import net.minecraft.server.level.ServerPlayer;
@@ -63,18 +65,40 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     static void onCompose(ComposeShotEvent event) {
         ShotProfile shot = event.getShotProfile();
         GunBuild build = shot.itemStack().get(Gunsmith.GUN_BUILD.get());
-        if (build == null) {
+        if (build != null) {
+            GunStats.Scale s = build.scale();
+            scale(shot, ShotComponents.DAMAGE, s.damage());
+            scale(shot, ShotComponents.BULLET_SPEED, s.bulletSpeed());
+            scale(shot, ShotComponents.SPREAD, s.spread());
+            scale(shot, ShotComponents.FIRE_RATE, s.fireRate());
+            scale(shot, ShotComponents.RELOAD_SPEED_MULTIPLIER, 1 / s.reload());
+            scale(shot, ShotComponents.CAMERA_RECOIL_MULTIPLIER, s.recoil());
+        }
+        java.util.List<GunForm.Effect> effects = ShotMemory.effects(event.getEntity(), build);
+        if (effects.isEmpty()) {
             return;
         }
-        GunStats.Scale s = build.scale();
-        scale(shot, ShotComponents.DAMAGE, s.damage());
-        scale(shot, ShotComponents.BULLET_SPEED, s.bulletSpeed());
-        scale(shot, ShotComponents.SPREAD, s.spread());
-        scale(shot, ShotComponents.FIRE_RATE, s.fireRate());
-        scale(shot, ShotComponents.RELOAD_SPEED_MULTIPLIER, 1 / s.reload());
-        scale(shot, ShotComponents.CAMERA_RECOIL_MULTIPLIER, s.recoil());
         GunForm.Shot now = ShotMemory.shot(event.getEntity(), shot.magazineContents().count());
-        GunForm.changes(build.effects(), now).forEach((stat, change) -> apply(shot, stat, change));
+        GunForm.changes(effects, now).forEach((stat, change) -> apply(shot, stat, change));
+    }
+
+    /** Iron's own cowboy-hat reload: the magazine full at once, a reload under way cancelled (#494). */
+    @Override
+    public boolean refill(LivingEntity shooter, ItemStack gun) {
+        GunItem item = (GunItem) gun.getItem();
+        if (!MagazineContents.has(gun)) {
+            return false;
+        }
+        MagazineContents mag = MagazineContents.get(gun);
+        if (mag.isFull(item.magazineCapacity())) {
+            return false;
+        }
+        MagazineContents.set(gun, mag.with(item.magazineCapacity()));
+        if (GunItem.isReloading(gun)) {
+            ReloadState.remove(gun);
+            GunplayManager.cancelGunAnimation(shooter, gun);
+        }
+        return true;
     }
 
     /** One form stat onto Iron's shot component for it. */

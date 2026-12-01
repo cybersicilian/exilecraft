@@ -127,6 +127,17 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         return gun.getItem() instanceof WeaponItem;
     }
 
+    /** The Bandolier's kill (#494): NTGL's magazine set to its full count. */
+    @Override
+    public boolean refill(LivingEntity shooter, ItemStack gun) {
+        WeaponData data = new WeaponData(gun, shooter);
+        if (WeaponStateHelper.isAmmoIgnored(data) || WeaponStateHelper.isMaxAmmo(data)) {
+            return false;
+        }
+        WeaponStateHelper.setMaxAmmo(data);
+        return true;
+    }
+
     @Override
     public void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
         // NTGL takes its numbers once, here: only the forms' always-on multipliers reach it (docs/gun-forms.md)

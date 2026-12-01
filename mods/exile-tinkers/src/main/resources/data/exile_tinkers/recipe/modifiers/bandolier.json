@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    { "tag": "c:leathers" },
+    { "tag": "c:ingots/brass" },
+    { "tag": "c:leathers" }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "exile_tinkers:bandolier",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/helmets"
+  }
+}
