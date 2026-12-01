@@ -1,0 +1,178 @@
+package com.cybersicilian.exile.rules.realm.step;
+
+import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
+import com.cybersicilian.exile.rules.realm.model.*;
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.people.Culture;
+import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
+import com.cybersicilian.exile.rules.realm.people.TraitTag;
+
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+/**
+ * Step 5: each title whose holder died passes by the dead holder's people's law (see {@link Heirs}). Passed-over kin
+ * keep a claim; an ambitious claimant strong enough contests with a war. A title with no heir goes to the liege, or
+ * a reeve's family takes the seat; a higher title with no heir dissolves. A house with nobody left ends.
+ */
+final class Succession {
+    private Succession() {
+    }
+
+    static void run(Ctx x) {
+        Index ix = x.ix;
+        Set<Integer> done = new HashSet<>();
+        Set<HouseId> busy = new HashSet<>();
+        Set<Integer> gone = new HashSet<>();
+        for (Holding h : ix.s.holdings()) {
+            if (h.holder().isEmpty() || done.contains(h.id().v())) continue;
+            Person d = ix.person(h.holder().get());
+            if (d != null && d.alive()) continue;
+            if (d != null && ix.cultureOf(d.house()).law() == SuccessionLaw.PARTITION) {
+                partition(x, d, done, busy, gone);
+                continue;
+            }
+            done.add(h.id().v());
+            Optional<Heirs.Pick> pick = d == null ? Optional.empty() : Heirs.pick(ix, h, d);
+            if (pick.isPresent()) succeed(x, h, d, pick.get(), isPrimary(ix, h, d), busy);
+            else vacant(x, h, d, gone);
+        }
+        endHouses(x);
+    }
+
+    private static boolean isPrimary(Index ix, Holding h, Person d) {
+        return ix.heldBy(d.id()).stream().min(Comparator.comparing(Holding::rank).reversed()
+                .thenComparing(Holding::id)).map(p -> p.id().equals(h.id())).orElse(false);
+    }
+
+    private static void partition(Ctx x, Person d, Set<Integer> done, Set<HouseId> busy,
+                                  Set<Integer> gone) {
+        Index ix = x.ix;
+        List<Holding> held = ix.heldBy(d.id()).stream().sorted(Comparator.comparing(Holding::rank).reversed()
+                .thenComparing(Holding::id)).toList();
+        List<Person> kids = Heirs.eligible(ix, ix.children(d.id()));
+        held.forEach(h -> done.add(h.id().v()));
+        if (kids.isEmpty()) {
+            for (Holding h : held) {
+                Optional<Heirs.Pick> pick = Heirs.pick(ix, h, d);
+                if (pick.isPresent()) succeed(x, h, d, pick.get(), h == held.get(0), busy);
+                else vacant(x, h, d, gone);
+            }
+            return;
+        }
+        Holding primary = held.get(0);
+        succeed(x, primary, d, new Heirs.Pick(kids.get(0), true, false), true, busy);
+        for (int i = 1; i < held.size(); i++) {
+            Holding h = held.get(i);
+            Person heir = kids.size() == 1 ? kids.get(0) : kids.get(1 + (i - 1) % (kids.size() - 1));
+            boolean demesne = h.liege().map(ix::holding).flatMap(Holding::holder).map(p -> p.equals(d.id()))
+                    .orElse(true);
+            if (heir != kids.get(0) && demesne && h.rank().compareTo(primary.rank()) < 0) {
+                int rate = Tithe.rateFor(ix, primary, ix.culture(h.culture()));
+                x.emit(new TitleSplit(x.head(Ctx.sal(40, h.rank()), ix.seat(h), heir.id().v(), h.id().v()),
+                        h.id(), heir.id(), primary.id(), 10, rate));
+            } else {
+                succeed(x, h, d, new Heirs.Pick(heir, true, false), false, busy);
+            }
+        }
+    }
+
+    private static void succeed(Ctx x, Holding h, Person d, Heirs.Pick pick, boolean primary, Set<HouseId> busy) {
+        Index ix = x.ix;
+        Person heir = pick.heir();
+        LandId seat = ix.seat(h);
+        HeirSucceeded ev = x.emit(new HeirSucceeded(x.head(Ctx.sal(35, h.rank()), seat, heir.id().v(), d.id().v(),
+                h.id().v()), h.id(), Optional.of(d.id()), d.house(), heir.id(), heir.house(), pick.law() ? 100 : 40,
+                pick.viaMarriage(), primary));
+        if (!heir.house().equals(d.house()) && ix.members(d.house()).stream().anyMatch(ix::adult)) {
+            x.claim(d.house(), h.id(), Claim.Kind.BLOOD, 2, ev.cause());
+        }
+        contest(x, h, heir, ev, busy);
+    }
+
+    private static void contest(Ctx x, Holding h, Person heir, HeirSucceeded ev, Set<HouseId> busy) {
+        Index ix = x.ix;
+        long backing = ix.power(ix.top(h));
+        HouseId best = null;
+        long bestPower = -1;
+        for (Claim c : ix.s.claims()) {
+            if (!c.on().equals(h.id()) || c.house().equals(heir.house()) || busy.contains(c.house())) continue;
+            Optional<Person> ruler = ix.ruler(c.house());
+            Optional<Holding> realm = ix.realm(c.house());
+            if (ruler.isEmpty() || realm.isEmpty() || !ruler.get().has(TraitTag.AMBITIOUS)) continue;
+            if (x.player(c.house()) || x.rel().warOf(c.house()).isPresent()) continue;
+            if (x.rel().allied(c.house(), heir.house())) continue;
+            long p = ix.power(realm.get());
+            if (p * 10 >= backing * 8 && p > bestPower) {
+                best = c.house();
+                bestPower = p;
+            }
+        }
+        if (best == null) return;
+        busy.add(best);
+        busy.add(heir.house());
+        LandId seat = ix.seat(h);
+        Contested con = x.emit(new Contested(x.head(Ctx.sal(50, h.rank()), seat, List.of(ev.cause()), best.v(),
+                heir.id().v(), h.id().v()), h.id(), best, heir.id()));
+        x.grudge(best, heir.house(), Grudge.Tag.DISPUTED_HEIR, 40, ix.ruler(best).map(Person::id), con.cause(), seat);
+        Wars.declare(x, best, heir.house(), h, War.Casus.CONTEST, con.cause());
+    }
+
+    private static void vacant(Ctx x, Holding h, Person d, Set<Integer> gone) {
+        Index ix = x.ix;
+        LandId seat = ix.seat(h);
+        Optional<Holding> liege = h.liege().map(ix::holding);
+        Optional<PersonId> liegeHolder = liege.flatMap(Holding::holder)
+                .filter(p -> ix.person(p) != null && ix.person(p).alive());
+        long dead = d == null ? -1 : d.id().v();
+        if (liegeHolder.isPresent()) {
+            x.emit(new HoldingChangedHands(x.head(Ctx.sal(40, h.rank()), seat, dead, h.id().v()), h.id(),
+                    liegeHolder, h.liege(), 0, h.titheRatePermille(), 60, Why.LIEGE_TOOK));
+        } else if (h.rank() == Rank.BARONY) {
+            Culture cu = ix.culture(h.culture());
+            House house = new House(new HouseId(x.newId()), cu.id(), "house." + cu.names().houses()
+                    .get(x.pick(h.id().v(), 3, Math.max(1, cu.names().houses().size()))),
+                    Double.doubleToLongBits(x.roll(h.id().v(), 4)), false, x.turn, 0);
+            Person.Sex sex = x.roll(h.id().v(), 5) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
+            Person founder = new Person(new PersonId(x.newId()), house.id(),
+                    x.turn - x.t.adultTurns() - x.pick(h.id().v(), 6, 40), 0, sex, Optional.empty(), Optional.empty(),
+                    Optional.empty(), EnumSet.of(Vitals.rolled(x, cu, h.id().v())), List.of(), Optional.empty());
+            x.emit(new HouseRaised(x.head(40, seat, house.id().v(), founder.id().v()), house, founder));
+            x.emit(new HoldingChangedHands(x.head(Ctx.sal(40, h.rank()), seat, founder.id().v(), h.id().v()),
+                    h.id(), Optional.of(founder.id()), h.liege().filter(l -> !gone.contains(l.v())), h.opinion(),
+                    h.titheRatePermille(), 40, Why.ESCHEAT));
+        } else {
+            gone.add(h.id().v());
+            x.emit(new Dissolved(x.head(Ctx.sal(50, h.rank()), seat, h.id().v()), h.id()));
+        }
+        if (d != null) {
+            d.spouse().map(ix::person).filter(s -> !s.house().equals(d.house()))
+                    .filter(s -> ix.house(s.house()).living())
+                    .ifPresent(s -> x.claim(s.house(), h.id(), Claim.Kind.MARRIAGE, 1, x.events()
+                            .get(x.events().size() - 1).cause()));
+        }
+    }
+
+    private static void endHouses(Ctx x) {
+        Index ix = x.ix;
+        Set<Integer> raised = new HashSet<>();
+        for (var e : x.events()) if (e instanceof HouseRaised r) raised.add(r.house().id().v());
+        for (House h : ix.s.houses()) {
+            if (!h.living() || h.player() || raised.contains(h.id().v()) || !ix.members(h.id()).isEmpty()) continue;
+            LandId home = Vitals.home(ix, h.id());
+            HouseEnded end = x.emit(new HouseEnded(x.head(45, home, h.id().v()), h.id()));
+            for (Artifact a : ix.s.artifacts()) {
+                if (!a.holder().equals(Optional.of(h.id()))) continue;
+                x.emit(new ArtifactMoved(x.head(40, home, List.of(end.cause()), a.id().v()), a.id(),
+                        Optional.empty(), home.equals(LandId.NONE) ? Optional.empty() : Optional.of(home)));
+            }
+        }
+    }
+}

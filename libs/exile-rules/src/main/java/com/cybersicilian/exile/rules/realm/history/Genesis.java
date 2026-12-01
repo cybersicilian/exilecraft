@@ -1,0 +1,105 @@
+package com.cybersicilian.exile.rules.realm.history;
+
+import com.cybersicilian.exile.rules.realm.RealmVersion;
+import com.cybersicilian.exile.rules.realm.TurnConfig;
+import com.cybersicilian.exile.rules.realm.calc.Dice;
+import com.cybersicilian.exile.rules.realm.calc.Geo;
+import com.cybersicilian.exile.rules.realm.model.*;
+import com.cybersicilian.exile.rules.realm.model.Ids.*;
+import com.cybersicilian.exile.rules.realm.people.Culture;
+import com.cybersicilian.exile.rules.realm.people.TraitTag;
+import com.cybersicilian.exile.rules.realm.world.Land;
+import com.cybersicilian.exile.rules.realm.world.TieView;
+import com.cybersicilian.exile.rules.realm.world.TownView;
+import com.cybersicilian.exile.rules.realm.world.WorldView;
+
+import java.util.*;
+
+/**
+ * The first page of history: the fixed de jure map, then founding houses, each a ruling couple with a few children
+ * holding one barony (landless peoples get a small order and no land), and the towns on their seats.
+ */
+public final class Genesis {
+    private static final int STEP = 97;
+
+    private Genesis() {
+    }
+
+    /** A founding house: its people and its seat. Landless peoples ignore the seat. */
+    public record Founder(CultureId culture, LandId seat) {
+    }
+
+    public static RealmState build(List<Land> lands, List<Founder> founders, TurnConfig c) {
+        long seed = c.seed();
+        int[] next = {1};
+        DeJure dj = DeJureMap.build(lands, seed, next);
+        List<Holding> holdings = new ArrayList<>();
+        List<House> houses = new ArrayList<>();
+        List<Person> people = new ArrayList<>();
+        for (Founder f : founders) {
+            Culture cu = c.culture(f.culture());
+            HouseId hid = new HouseId(next[0]++);
+            List<String> names = cu.names().houses();
+            String key = "house." + names.get(Dice.pick(seed, 0, STEP, hid.v(), 1, Math.max(1, names.size())));
+            houses.add(new House(hid, cu.id(), key, Dice.hash(seed, hid.v(), 0, STEP), false, 0, 0));
+            if (!cu.landed()) {
+                for (int i = 0; i < 3; i++) people.add(person(next, hid, -100 - 8 * i, i % 2 == 0, cu, seed));
+                continue;
+            }
+            int age = 100 + Dice.pick(seed, 0, STEP, hid.v(), 2, 80);
+            Person ruler = person(next, hid, -age, Dice.roll(seed, 0, STEP, hid.v(), 3) < 0.5, cu, seed);
+            Person spouse = person(next, hid, -age + 8, ruler.sex() == Person.Sex.FEMALE, cu, seed);
+            ruler = ruler.married(spouse.id());
+            spouse = spouse.married(ruler.id());
+            people.add(ruler);
+            people.add(spouse);
+            Person mother = ruler.sex() == Person.Sex.FEMALE ? ruler : spouse;
+            Person father = mother == ruler ? spouse : ruler;
+            int kids = 1 + Dice.pick(seed, 0, STEP, hid.v(), 4, 3);
+            for (int k = 0; k < kids; k++) {
+                Person child = person(next, hid, -Math.max(4, age - 80 - 12 * k), Dice.roll(seed, k, STEP, hid.v(), 5) < 0.5,
+                        cu, seed);
+                people.add(new Person(child.id(), hid, child.bornTurn(), 0, child.sex(), Optional.of(mother.id()),
+                        Optional.of(father.id()), Optional.empty(), child.traits(), List.of(), Optional.empty()));
+            }
+            holdings.add(new Holding(new HoldingId(next[0]++), Rank.BARONY, List.of(f.seat()), Optional.empty(),
+                    Optional.of(ruler.id()), cu.id(), 0, 0, 0, 100, false, 0));
+        }
+        return new RealmState(RealmVersion.CURRENT, 0, next[0], holdings, houses, people, List.of(), List.of(),
+                List.of(), List.of(), List.of(), List.of(), List.of(), dj).checkSorted();
+    }
+
+    private static Person person(int[] next, HouseId house, int born, boolean female, Culture cu, long seed) {
+        PersonId id = new PersonId(next[0]++);
+        Set<TraitTag> traits = EnumSet.noneOf(TraitTag.class);
+        int total = cu.rulerTraitWeights().values().stream().mapToInt(Integer::intValue).sum();
+        for (int salt = 0; salt < 2 && total > 0; salt++) {
+            int r = Dice.pick(seed, 0, STEP, id.v(), 10 + salt, total);
+            for (var e : cu.rulerTraitWeights().entrySet()) {
+                r -= e.getValue();
+                if (r < 0) {
+                    traits.add(e.getKey());
+                    break;
+                }
+            }
+        }
+        return new Person(id, house, born, 0, female ? Person.Sex.FEMALE : Person.Sex.MALE, Optional.empty(),
+                Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
+    }
+
+    /** The world at genesis: a town on each held seat at half its land's capacity, and seeded ties. */
+    public static WorldView world(List<Land> lands, RealmState s, TurnConfig c) {
+        Geo geo = Geo.of(lands);
+        List<TownView> towns = new ArrayList<>();
+        int id = 1;
+        for (Holding h : s.holdings()) {
+            for (LandId l : h.lands()) {
+                int pop = Math.max(4, geo.land(l).capacity() / 2);
+                towns.add(SyntheticTowns.town(new TownId(id++), l, pop, 2_000L * pop, 950, false, false));
+            }
+        }
+        WorldView w = new WorldView(lands, towns, List.of(), List.of(), List.of(), List.of());
+        List<TieView> ties = SyntheticTowns.ties(w, s, towns, c, geo, c.seed(), -1);
+        return w.withTowns(towns, ties);
+    }
+}
