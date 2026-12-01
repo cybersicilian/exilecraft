@@ -49,7 +49,7 @@
   "foliage": ["1d3319", "2a4722", "3a5d2c", "4d7437", "638b45", "7ba257"],
   "rope": ["3b301a", "5b4b2a", "7f6a3d", "9c8550", "b9a062", "d6c083"],
   "biomass": ["252a11", "363d18", "4a5220", "5e6829", "757f35", "8c9542"],
-  "pear_bark": ["241a15", "33261e", "433228", "533f33", "634c3e", "735a4a", "856a58"],
+  "pear_bark": ["1f1c1a", "2d2926", "3c3632", "4b443e", "5a524a", "6a6157", "7b7166"],
   "pear_wood": ["6b4639", "845a4a", "9a6d5a", "ac7e6a", "bb8f79", "c9a089", "d6b29b"],
   "peach_bark": ["26100f", "381816", "4a201d", "5c2924", "6e332c", "803e35", "934b40"],
   "peach_wood": ["45201a", "5e2c22", "76392b", "8b4635", "9e5440", "b0634c", "c07459"],
@@ -67,7 +67,7 @@
   "bayberry_bark": ["4a4845", "5e5b57", "726f6a", "86827c", "99958e", "aba7a0", "bdb9b2"],
   "bayberry_wood": ["76603c", "917a4d", "a8905e", "bba36f", "cbb47f", "d9c390", "e5d1a2"],
   "fig_bark": ["55585a", "6b6e70", "828587", "989b9b", "adb0af", "c0c2c0", "d2d3d0"],
-  "fig_wood": ["8c7e64", "a59779", "b9ab8c", "c9bc9e", "d6cbae", "e1d8bd", "ebe4cc"],
+  "fig_wood": ["8f7454", "a68a66", "b99d78", "c8ad88", "d5bc98", "e0caa8", "e9d8b9"],
   "hawthorn_bark": ["1f1e1b", "2e2c28", "3e3a35", "4f4a43", "605a51", "726b60", "857d71"],
   "hawthorn_wood": ["85695a", "9e8170", "b29583", "c2a795", "cfb7a6", "dbc6b6", "e6d4c5"],
   "pear_wood_tone": {"stops": ["6b4639", "845a4a", "9a6d5a", "ac7e6a", "bb8f79", "c9a089", "d6b29b"], "key": "bb8f79"},
@@ -77,7 +77,7 @@
   "mangosteen_wood_tone": {"stops": ["26100f", "341614", "431c19", "52231e", "602a23", "6e3229", "7d3b30"], "key": "602a23"},
   "durian_wood_tone": {"stops": ["6e4c40", "87604f", "9d7260", "b08370", "c09381", "cea392", "dbb3a3"], "key": "c09381"},
   "bayberry_wood_tone": {"stops": ["76603c", "917a4d", "a8905e", "bba36f", "cbb47f", "d9c390", "e5d1a2"], "key": "cbb47f"},
-  "fig_wood_tone": {"stops": ["8c7e64", "a59779", "b9ab8c", "c9bc9e", "d6cbae", "e1d8bd", "ebe4cc"], "key": "d6cbae"},
+  "fig_wood_tone": {"stops": ["8f7454", "a68a66", "b99d78", "c8ad88", "d5bc98", "e0caa8", "e9d8b9"], "key": "d5bc98"},
   "hawthorn_wood_tone": {"stops": ["85695a", "9e8170", "b29583", "c2a795", "cfb7a6", "dbc6b6", "e6d4c5"], "key": "cfb7a6"}
  },
  "elsewhere": [

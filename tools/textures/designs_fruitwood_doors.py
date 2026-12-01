@@ -1,10 +1,10 @@
 """Door and trapdoor joinery for the fruit woods (designs_fruitwoods.py draws them).
 
-Each wood has its own motif, taken from the tree or the trade around it, not the redwood's panes in new colours.
-Art is 16 px wide; a door is 32 rows (top half then bottom half), a trapdoor 16. Letters are pieces of wood (each
-bevelled as its own piece, grain along its long side), '.' is open, 'c' a carved groove, 'h' hinge, 'k' knob or
-boss, 'i' studs and bars (metal). Some motifs are hand-drawn ASCII; the geometric ones (braces, chevrons,
-lozenges, arches, saltires) are computed by `paint` so their diagonals stay true.
+Plain joinery a carpenter would make, one build per wood, the way vanilla's doors differ (oak's four lights, spruce's
+boards, birch's grid): frame-and-panel, ledged boards, studded boards, horizontal boards, a braced lower half. No
+emblems cut into the wood. Art is 16 px wide; a door is 32 rows (top half then bottom half), a trapdoor 16. Letters
+are pieces of wood (each bevelled as its own piece, grain along its long side), '.' is open, 'c' a sunk panel's
+groove, 'h' hinge, 'k' knob, 'i' studs, straps and bars (metal).
 """
 from __future__ import annotations
 
@@ -39,86 +39,77 @@ def frame(x: int, y: int, rows: int, hinges=(), knob=(), rails=()) -> str | None
     return None
 
 
-# ---------------------------------------------------------------- pear: a luthier's door (f-holes, purfling, rosette)
+def box(x: int, y: int, x0: int, y0: int, w: int, h: int) -> bool:
+    return x0 <= x < x0 + w and y0 <= y < y0 + h
 
-PEAR_DOOR = [
-    "TTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTT",
-    "hLPPPPPPPPPPPPRR",
-    "hLPPP..PP..PPPRR",
-    "LLPPP.PPPP.PPPRR",
-    "LLPPP.PPPP.PPPRR",
-    "LLPP...PP...PPRR",
-    "LLPPP.PPPP.PPPRR",
-    "LLPPP.PPPP.PPPRR",
-    "LLPP..PPPP..PPRR",
-    "LLPPPPPPPPPPPPRR",
-    "LLPPPPPPPPPPPPRR",
-    "MMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMM",
-    "LLQQQQQQQQQQQQRR",
-    "LLQcccccccccQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQckkRR",
-    "LLQcQQQQQQQckkRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcQQQQQQQcQQRR",
-    "LLQcccccccccQQRR",
-    "LLQQQQQQQQQQQQRR",
-    "hLQQQQQQQQQQQQRR",
-    "hLQQQQQQQQQQQQRR",
-    "BBBBBBBBBBBBBBBB",
-    "BBBBBBBBBBBBBBBB",
-]
-PEAR_TRAP = [
-    "TTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTT",
-    "LLPPPPPPPPPPPPRR",
-    "LLPPPPccccPPPPRR",
-    "LLPPPcPPPPcPPPRR",
-    "LLPPcPP..PPcPPRR",
-    "LLPPcP....PcPPRR",
-    "LLPPcP....PcPPRR",
-    "LLPPcP....PcPPRR",
-    "LLPPcP....PcPPRR",
-    "LLPPcPP..PPcPPRR",
-    "LLPPPcPPPPcPPPRR",
-    "LLPPPPccccPPPPRR",
-    "LLPPPPPPPPPPPPRR",
-    "BBBBBBBBBBBBBBBB",
-    "BBBBBBBBBBBBBBBB",
-]
 
-# ---------------------------------------------------------------- peach: a blossom cut-out, twin panels, sap/heart slats
+def outline(x: int, y: int, x0: int, y0: int, w: int, h: int) -> bool:
+    return box(x, y, x0, y0, w, h) and not box(x, y, x0 + 1, y0 + 1, w - 2, h - 2)
 
-_BLOSSOM = ["PPP..PPP", "PP....PP", "P.P..P.P", "...kk...", "...kk...", "P.P..P.P", "PP....PP", "PPP..PPP"]
-PEACH_DOOR = (
-    ["TTTTTTTTTTTTTTTT"] * 2
-    + ["hLPPPPPPPPPPPPRR", "hLPP" + _BLOSSOM[0] + "PPRR"]
-    + ["LLPP" + b + "PPRR" for b in _BLOSSOM[1:]]
-    + ["LLPPPPPPPPPPPPRR"]
-    + ["MMMMMMMMMMMMMMMM"] * 2
-    + ["LLAAAAAVVBBBBBRR"] * 4
-    + ["LLAAAAAVVBBBkkRR"] * 2
-    + ["LLAAAAAVVBBBBBRR"] * 4
-    + ["hLAAAAAVVBBBBBRR"] * 2
-    + ["LLAAAAAVVBBBBBRR"] * 4
-    + ["DDDDDDDDDDDDDDDD"] * 2
-)
-PEACH_TRAP = (
-    ["TTTTTTTTTTTTTTTT"] * 2
-    + ["LLaaaaaaaaaaaaRR"] * 2 + ["LL............RR"]
-    + ["LLbbbbbbbbbbbbRR"] * 2 + ["LL............RR"]
-    + ["LLddddddddddddRR"] * 2 + ["LL............RR"]
-    + ["LLeeeeeeeeeeeeRR"] * 2 + ["LL............RR"]
-    + ["BBBBBBBBBBBBBBBB"] * 2
-)
-PEACH_SAP = "ad"  # pieces cut from the pale sapwood
+
+def _saltire(x, y, x0, y0, w, h) -> str | None:
+    u, v = (x - x0) / (w - 1), (y - y0) / (h - 1)
+    if abs(u - v) * (w - 1) < 1.1:
+        return "x"
+    if abs(u + v - 1) * (w - 1) < 1.1:
+        return "y"
+    return None
+
+
+BOARDS = "abdefgjlnopq"  # piece letters for runs of boards (h, i, k and c are taken)
+
+
+# ---------------------------------------------------------------- pear: frame and panel, four lights over a sunk panel
+
+def _pear_door(x, y):
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(18, 19), rails=(14,))
+    if f:
+        return f
+    if y < 14:
+        return "." if any(box(x, y, x0, y0, 3, 3) for x0 in (4, 9) for y0 in (4, 9)) else "P"
+    return "c" if outline(x, y, 4, 18, 8, 10) else "Q"
+
+
+def _pear_trap(x, y):
+    f = frame(x, y, 16)
+    if f:
+        return f
+    if box(x, y, 6, 3, 4, 2) or box(x, y, 6, 11, 4, 2):
+        return "."
+    return _saltire(x, y, 2, 2, 12, 12) or "P"
+
+
+# ---------------------------------------------------------------- peach: sap and heart boards on ledges, a transom light
+
+def _peach_door(x, y):
+    if x == 0 and y in (10, 11, 24, 25):
+        return "h"
+    if y in (17, 18) and x in (12, 13):
+        return "k"
+    if y in (10, 11):
+        return "M"
+    if y in (24, 25):
+        return "N"
+    if outline(x, y, 2, 2, 12, 7) or (x in (7, 8) and 2 <= y < 9):
+        return "m"
+    if box(x, y, 3, 3, 10, 5):
+        return "."
+    return "abde"[x // 4]
+
+
+def _peach_trap(x, y):
+    if y in (2, 3):
+        return "M"
+    if y in (12, 13):
+        return "N"
+    if outline(x, y, 2, 5, 12, 5) or (x in (7, 8) and 5 <= y < 10):
+        return "m"
+    if box(x, y, 3, 6, 10, 3):
+        return "."
+    return "abde"[x // 4]
+
+
+PEACH_SAP = "bd"  # every other board cut from the pale sapwood
 
 
 # ---------------------------------------------------------------- lychee: ledged and braced boards, a ringed peephole
@@ -146,176 +137,146 @@ def _ledged(rows: int, ledges: tuple[int, int], hinge_rows, peep: tuple[int, int
     return paint(rows, at)
 
 
-LYCHEE_DOOR = _ledged(32, (3, 27), (3, 28), (7, 8), knob=(17, 18))
-LYCHEE_TRAP = _ledged(16, (1, 13), (1, 14), None)
-
-
-# ---------------------------------------------------------------- mango: herringbone boards under a three-light transom
-
-def _chevron(x: int, y: int) -> str:
-    k = ((x + y) if x < 8 else (15 - x + y)) // 3
-    return ("ab" if x < 8 else "cd")[k % 2]
-
+# ---------------------------------------------------------------- mango: two tall lights over two sunk panels
 
 def _mango_door(x, y):
-    f = frame(x, y, 32, hinges=(3, 4, 26, 27), knob=(17, 18), rails=(5,))
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(18, 19), rails=(14,))
     if f:
         return f
-    if y < 5:
-        return "m" if x in (6, 9) else "."
-    return _chevron(x, y)
+    if y < 14:
+        return "." if box(x, y, 4, 3, 3, 9) or box(x, y, 9, 3, 3, 9) else "P"
+    return "c" if outline(x, y, 3, 17, 4, 11) or outline(x, y, 9, 17, 4, 11) else "Q"
 
 
-MANGO_DOOR = paint(32, _mango_door)
-MANGO_TRAP = paint(16, lambda x, y: frame(x, y, 16) or _chevron(x, y))
+def _mango_trap(x, y):
+    return frame(x, y, 16) or ("." if box(x, y, 4, 3, 3, 10) or box(x, y, 9, 3, 3, 10) else "P")
 
 
-# ---------------------------------------------------------------- mangosteen: heavy studded planks, barred grille, straps
+# ---------------------------------------------------------------- mangosteen: narrow studded boards, a barred grille
 
-_BOARDS = "AAABBBCCCCDDDEEE"
+def _grille(x, y, y0, h) -> str | None:
+    if box(x, y, 5, y0, 7, h):
+        return "." if (x - 5) % 2 == 0 else "i"
+    return None
 
 
 def _mangosteen_door(x, y):
-    if y in (6, 25) and x < 10:
+    if x == 0 and y in (3, 4, 27, 28):
         return "h"
-    if y in (18, 19) and x in (11, 12):
+    if y in (18, 19) and x in (12, 13):
         return "k"
-    if y in (2, 15, 21, 29) and x in (1, 4, 7, 11, 14):
+    if y in (4, 16, 27) and x % 3 == 1:
         return "i"
-    if 8 <= y <= 13 and 4 <= x <= 11:
-        if y in (8, 13) or x in (4, 11):
-            return "W"
-        return "i" if x in (6, 9) else "."
-    return _BOARDS[x]
+    return _grille(x, y, 7, 4) or BOARDS[x // 2]
 
 
 def _mangosteen_trap(x, y):
-    if y in (3, 12):
-        return "h"
-    if y in (7, 8) and x in (4, 11):
+    if y in (2, 13) and x % 3 == 1:
         return "i"
-    return _BOARDS[x]
+    return _grille(x, y, 6, 4) or BOARDS[x // 2]
 
 
-MANGOSTEEN_DOOR = paint(32, _mangosteen_door)
-MANGOSTEEN_TRAP = paint(16, _mangosteen_trap)
-
-
-# ---------------------------------------------------------------- durian: a lozenge window, a raised diamond, four spikes
+# ---------------------------------------------------------------- durian: framed horizontal boards under three lights
 
 def _durian_door(x, y):
-    f = frame(x, y, 32, hinges=(2, 3, 26, 27), knob=(18, 19), rails=(12,))
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(18, 19))
     if f:
         return f
-    if y < 12:
-        return "." if abs(x - 7.5) + abs(y - 6.5) <= 4 else "P"
-    return "D" if abs(x - 7.5) + abs(y - 21.5) <= 5 else "Q"
+    if any(box(x, y, x0, 4, 2, 3) for x0 in (3, 7, 11)):
+        return "."
+    return BOARDS[(y - 2) // 3 % len(BOARDS)]
 
 
 def _durian_trap(x, y):
     f = frame(x, y, 16)
     if f:
         return f
-    near = min(abs(x - cx) + abs(y - cy) for cx in (4.5, 10.5) for cy in (4.5, 10.5))
-    return "." if near <= 2 else "P"
+    if any(box(x, y, x0, 7, 2, 2) for x0 in (3, 7, 11)):
+        return "."
+    return BOARDS[(y - 2) // 3]
 
 
-DURIAN_DOOR = paint(32, _durian_door)
-DURIAN_TRAP = paint(16, _durian_trap)
+# ---------------------------------------------------------------- bayberry: six small lights over one sunk panel
 
-
-# ---------------------------------------------------------------- bayberry: a fretwork lattice window (Chinese joinery)
-
-_FRET_DOOR = ["............", ".mmmmmmmmmm.", ".m........m.", ".m.mmmmmm.m.", "mm.m....m.mm",
-              ".mmm....mmm.", "mm.m....m.mm", ".m.mmmmmm.m.", ".m........m.", ".mmmmmmmmmm."]
-_FRET_TRAP = ["............", ".mmmmmmmmmm.", ".m...mm...m.", ".m.mmmmmm.m.", ".m.m....m.m.", "mmmm.mm.mmmm",
-              "mmmm.mm.mmmm", ".m.m....m.m.", ".m.mmmmmm.m.", ".m...mm...m.", ".mmmmmmmmmm.", "............"]
+def _six(x, y, y0s) -> bool:
+    return any(box(x, y, x0, y0, 2, 3) for x0 in (3, 7, 11) for y0 in y0s)
 
 
 def _bayberry_door(x, y):
-    f = frame(x, y, 32, hinges=(2, 3, 26, 27), knob=(18, 19), rails=(12, 22))
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(19, 20), rails=(16,))
     if f:
         return f
-    if y < 12:
-        return _FRET_DOOR[y - 2][x - 2]
-    return "Q" if y < 22 else "S"
+    if y < 16:
+        return "." if _six(x, y, (4, 9)) else "P"
+    return "c" if outline(x, y, 3, 19, 10, 9) else "Q"
 
 
-BAYBERRY_DOOR = paint(32, _bayberry_door)
-BAYBERRY_TRAP = paint(16, lambda x, y: frame(x, y, 16) or _FRET_TRAP[y - 2][x - 2])
+def _bayberry_trap(x, y):
+    return frame(x, y, 16) or ("." if _six(x, y, (3, 9)) else "P")
 
 
-# ---------------------------------------------------------------- fig: a round-arched light with a keystone, a blind arch
-
-def _arch(x: float, y: float, cx: float, spring: float, half: float, sill: float) -> bool:
-    if y >= spring:
-        return abs(x - cx) <= half and y <= sill
-    return (x - cx) ** 2 + (y - spring) ** 2 <= (half + 0.6) ** 2
-
+# ---------------------------------------------------------------- fig: cottage boards, strap hinges, one framed light
 
 def _fig_door(x, y):
-    f = frame(x, y, 32, hinges=(3, 4, 25, 26), knob=(17, 18), rails=(12,))
-    if f:
-        return f
-    if y < 12:
-        if y < 4 and x in (7, 8):
-            return "K"
-        return "." if _arch(x, y, 7.5, 6.5, 2.5, 10) else "P"
-    outer, inner = _arch(x, y, 7.5, 19.5, 3.5, 27), _arch(x, y, 7.5, 19.5, 2.5, 26)
-    return "c" if outer and not inner else "Q"
+    if y < 2:
+        return "T"
+    if y >= 30:
+        return "B"
+    if y in (5, 25) and x < 7:
+        return "i"
+    if y in (17, 18) and x in (12, 13):
+        return "k"
+    if outline(x, y, 5, 7, 6, 6):
+        return "m"
+    if box(x, y, 6, 8, 4, 4):
+        return "."
+    return BOARDS[x // 3]
 
 
 def _fig_trap(x, y):
+    if y in (3, 12) and x < 7:
+        return "i"
+    if outline(x, y, 5, 5, 6, 6):
+        return "m"
+    if box(x, y, 6, 6, 4, 4):
+        return "."
+    return BOARDS[x // 3]
+
+
+# ---------------------------------------------------------------- hawthorn: a wide light over a braced lower half
+
+def _hawthorn_door(x, y):
+    f = frame(x, y, 32, hinges=(3, 4, 27, 28), knob=(18, 19), rails=(14,))
+    if f:
+        return f
+    if y < 14:
+        if x in (7, 8) and 3 <= y < 12:
+            return "m"
+        return "." if box(x, y, 3, 3, 10, 9) else "P"
+    return _saltire(x, y, 2, 16, 12, 14) or "abde"[(x - 2) // 3]
+
+
+def _hawthorn_trap(x, y):
     f = frame(x, y, 16)
     if f:
         return f
-    if x not in (4, 5, 7, 8, 10, 11) or not 4 <= y <= 11:
-        return "P"
-    return "c" if y in (4, 11) else "."  # three slots, their round ends carved
-
-
-FIG_DOOR = paint(32, _fig_door)
-FIG_TRAP = paint(16, _fig_trap)
-
-
-# ---------------------------------------------------------------- hawthorn: a saltire over the light, battened hedge boards
-
-def _saltire(x, y, x0, y0, w, h) -> str | None:
-    u, v = (x - x0) / (w - 1), (y - y0) / (h - 1)
-    if abs(u - v) * (w - 1) < 1.1:
-        return "x"
-    if abs(u + v - 1) * (w - 1) < 1.1:
-        return "y"
-    return None
-
-
-def _hawthorn_door(x, y):
-    if y in (26, 27) and x < 6 or (y == 26 and x == 6):
-        return "h"
-    f = frame(x, y, 32, hinges=(3, 4), knob=(17, 18), rails=(12, 21))
-    if f:
-        return f
-    if y < 12:
-        return _saltire(x, y, 2, 2, 12, 10) or "."
-    return "abcd"[(x - 2) // 3]
-
-
-HAWTHORN_DOOR = paint(32, _hawthorn_door)
-HAWTHORN_TRAP = paint(16, lambda x, y: frame(x, y, 16) or _saltire(x, y, 2, 2, 12, 12) or ".")
+    if box(x, y, 3, 7, 2, 2) or box(x, y, 11, 7, 2, 2):
+        return "."
+    return _saltire(x, y, 2, 2, 12, 12) or "abde"[(x - 2) // 3]
 
 
 # ---------------------------------------------------------------- the table
 
 DOORS: dict[str, tuple[Art, Art, str]] = {  # wood -> (door, trapdoor, pieces cut from the sapwood)
-    "pear": (PEAR_DOOR, PEAR_TRAP, ""),
-    "peach": (PEACH_DOOR, PEACH_TRAP, PEACH_SAP),
-    "lychee": (LYCHEE_DOOR, LYCHEE_TRAP, ""),
-    "mango": (MANGO_DOOR, MANGO_TRAP, ""),
-    "mangosteen": (MANGOSTEEN_DOOR, MANGOSTEEN_TRAP, ""),
-    "durian": (DURIAN_DOOR, DURIAN_TRAP, ""),
-    "bayberry": (BAYBERRY_DOOR, BAYBERRY_TRAP, ""),
-    "fig": (FIG_DOOR, FIG_TRAP, ""),
-    "hawthorn": (HAWTHORN_DOOR, HAWTHORN_TRAP, ""),
+    "pear": (paint(32, _pear_door), paint(16, _pear_trap), ""),
+    "peach": (paint(32, _peach_door), paint(16, _peach_trap), PEACH_SAP),
+    "lychee": (_ledged(32, (3, 27), (3, 28), (7, 8), knob=(17, 18)), _ledged(16, (1, 13), (1, 14), None), ""),
+    "mango": (paint(32, _mango_door), paint(16, _mango_trap), ""),
+    "mangosteen": (paint(32, _mangosteen_door), paint(16, _mangosteen_trap), ""),
+    "durian": (paint(32, _durian_door), paint(16, _durian_trap), ""),
+    "bayberry": (paint(32, _bayberry_door), paint(16, _bayberry_trap), ""),
+    "fig": (paint(32, _fig_door), paint(16, _fig_trap), ""),
+    "hawthorn": (paint(32, _hawthorn_door), paint(16, _hawthorn_trap), ""),
 }
 
 for _w, (_d, _t, _s) in DOORS.items():

@@ -97,6 +97,13 @@ def build() -> dict[str, str]:
     return out
 
 
+def same(old: str, new: str, rel: str) -> bool:
+    """Equal text, or for JSON equal data: another tool may write the shared lang file's escapes differently."""
+    if old == new:
+        return True
+    return rel.endswith(".json") and json.loads(old) == json.loads(new)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -104,7 +111,7 @@ def main() -> None:
     stale = []
     for rel, text in sorted(build().items()):
         full = os.path.join(RES, rel)
-        if os.path.exists(full) and open(full).read() == text:
+        if os.path.exists(full) and same(open(full).read(), text, rel):
             continue
         stale.append(rel)
         if not a.check:
