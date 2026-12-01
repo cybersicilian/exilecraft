@@ -30,6 +30,18 @@ class ScalingTest {
     }
 
     @Test
+    void healthCeilingCoversScaledBossesThatVanillaWouldClamp() {
+        double regent = 1400;
+        double orreryForFour = 480 * Scaling.partyHealthFactor(4, cfg);
+        assertTrue(regent > Scaling.VANILLA_MAX_HEALTH && orreryForFour > Scaling.VANILLA_MAX_HEALTH);
+        // A whole server in one fight, on the biggest base health, under an invasion leader's x3: still inside.
+        double worst = regent * 3 * Scaling.partyHealthFactor(32, cfg);
+        assertTrue(worst < Scaling.MAX_HEALTH_CEILING, "ceiling " + Scaling.MAX_HEALTH_CEILING + " under " + worst);
+        // Health is a float: the ceiling must be a value a float holds exactly.
+        assertEquals(Scaling.MAX_HEALTH_CEILING, (double) (float) Scaling.MAX_HEALTH_CEILING);
+    }
+
+    @Test
     void partyFactorIsOneSoloAndGrowsPerPlayer() {
         assertEquals(1.0, Scaling.partyHealthFactor(0, cfg), 1e-9);
         assertEquals(1.0, Scaling.partyHealthFactor(1, cfg), 1e-9);

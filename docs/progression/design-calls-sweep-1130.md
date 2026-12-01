@@ -1474,3 +1474,13 @@ from Villager Recruits"). Numbers are in `exile-rules` `command/Volley` and `com
 3. **Lye gets its own ramp** (`palette.json` `lye`): tea-brown with an olive cast, darker than wood.
 4. **The retort's shape grows to cover its receiver** (box 1-15 by 0-12, any facing), since the receiver sits beside
    the bulb.
+
+## Max health ceiling raised to a million (#1020)
+Vanilla clamps `generic.max_health` at 1024, and nothing in the pack lifted it: Apothic Attributes 2.11.0 has no
+attribute-range mixin or config, and AttributeFix is not in the pack. So the Slag Regent fought at 1024 instead of 1400,
+and party scaling flattened every boss past 1024 (the Gale Orrery for four, 1560; invasion leaders at x3). Exile Core now
+raises the ceiling at mod construction to `Scaling.MAX_HEALTH_CEILING`, 1,000,000 (AttributeFix's value, which
+third-party bosses are tuned against), through a `RangedAttribute` accessor (`HealthCeiling`); it only ever raises it.
+Bosses keep their designed health rather than being rebalanced under 1024. Everything in our mods that reads max health
+takes a ratio or scales with it; Commons' coin drops (about a copper per two health) now follow a boss's real
+health past 1024 too.

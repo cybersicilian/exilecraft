@@ -75,6 +75,7 @@
     "elytra.ArmorSlotElytraMixin",
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
+    "RangedAttributeAccess",
     "FishingHookAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
