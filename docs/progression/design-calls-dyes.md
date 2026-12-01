@@ -58,3 +58,9 @@ below took the sensible default (rule 10); Ian can overturn any of them.
 16. **One pot is brush, roller and sprayer.** Use paints a block, sneak-use paints the nine in the clicked face, a pot
     in the off hand paints what you place, and soap scrapes it off. Why: fewer clicks, and three tools would be three
     items for one verb. Breaking a block loses its paint (it drops plain).
+17. **Paint passes the every-block test, so it is built.** The spike ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554))
+    tinted, lit and hid placed blocks in all four draw paths (vanilla mesher, Sodium, block entity renderers, Flywheel
+    instances), hooking where quads are written, so no mod's own model is replaced. What stays plain is not a placed
+    block: blocks while they move (the build carries paint through pistons, contraptions and falling, #1555), parts a
+    block entity draws outside its buffer, overlays and wire spans. Flywheel's path was compiled and read, not run (this
+    Mac's OpenGL 4.1 has no Flywheel backend).
