@@ -44,26 +44,29 @@ already dropping a hide (Naturalist's, the kangaroo's) can join the tag later; t
 ## 2. A drop into a system we have
 
 Each is one drop, an existing item where the mod has one (checked against the jar before its loot table is written), feeding the alchemy roster (as group 1 of the
-[purpose map](progression/purpose-map.md) does), Tinkers or the kitchen.
+[purpose map](progression/purpose-map.md) does), Tinkers or the kitchen. Built in #1237: every drop is an item the pack already uses, so none of the four planned new items
+was made; where the mod's code already drops it or the mob is a mount, the row says so (`verb:`) instead.
 
 | Mob | Drop | Feeds |
 | --- | --- | --- |
-| `alexsmobs:hammerhead_shark` | `alexsmobs:shark_tooth` (an orphan in group 1) | bleed reagent; the tooth's source |
-| `alexsmobs:cachalot_whale` | ambergris (Alex's Mobs' own item) | alchemy: a fixative that lengthens a brew |
-| `alexsmobs:alligator_snapping_turtle` | snapper scute (new) | Tinkers armour: Shell (blocks a hit from behind) |
+| `alexsmobs:hammerhead_shark` | `alexsmobs:shark_tooth`, shed in code as it bites | Tinkers Serrated (bleed) |
+| `alexsmobs:cachalot_whale` | ambergris and its tooth (Alex's Mobs' code) | the echolocator |
+| `alexsmobs:alligator_snapping_turtle` | `alexsmobs:spiked_scute`, sheared (Alex's Mobs' code) | Tinkers armour: Thorns |
 | `alexsmobs:dropbear` | `alexsmobs:dropbear_claw` (already, flagged) | ambush reagent (group 1) |
-| `alexsmobs:spectre`, `alexsmobs:endergrade` | spectre membrane (Alex's Mobs' own) | alchemy: slow fall, phasing |
+| `alexsmobs:spectre` | phantom membrane | alchemy: slow fall, levity |
+| `alexsmobs:endergrade` | none: a mount (saddle, chorus on a stick) | riding in the End |
 | `friendsandfoes:crab`, `friendsandfoes:barnacle`, `friendsandfoes:penguin` | their claw, tooth and feather (already) | crab claw: reach reagent; barnacle tooth: Tinkers Barbed; feather: fletching |
-| `mobs_of_mythology:basilisk` | basilisk eye (new) | alchemy: petrify (slowness, armour up) |
+| `mobs_of_mythology:basilisk` | none: a mount (a chested horse in its code) | riding and carrying |
 | `deeperdarker:sludge`, `deeperdarker:stalker` | resonarium, soul crystal (already) | Tinkers' sonic ward and Soulbound (#347) |
-| `eternalnether:warped_enderman` | warped ender pearl (already) | the Gleaning's drop with ender kin (below) |
+| `eternalnether:warped_enderman` | ender pearl (its warped pearl merged into it) | the Gleaning's drop with ender kin (below) |
 | `mowziesmobs:naga` | naga fang (already) | venom (#1133) |
-| `species:cliff_hanger`, `species:leaf_hanger` | hanger silk (new, one item) | cordage: a strong binding (Tinkers) |
-| `species:droul` | droul ichor | alchemy: lifesteal, with the mammutilation's ichor |
-| `irons_spellbooks:catacombs_zombie`, `irons_spellbooks:dead_king_soul` | grave dust (new, one item) | Goety and blood-school inks |
-| `twilightforest:rising_zombie`, `twilightforest:adherent` | Twilight's own drops (rotten flesh, the adherent's ink) | the Twilight kit |
-| `aquamirae:tortured_soul` | a soul fragment (Aquamirae's own) | Aquamirae's frozen kit |
-| `goety:haunted_armor`, `aether:aerwhale`, `legendary_monsters:fractured` | to choose (#1237) | moved here from § 3: the jars showed no job (the haunted armor is a hostile crypt guard, not a summon; only an Aether developer can ride the aerwhale; the fractured has no boss bar or loot) |
+| `species:cliff_hanger`, `species:leaf_hanger` | `species:coil` (Species' code) | Tinkers Grapple |
+| `species:droul` | mosquito blood (`alexsmobs:blood_sac`) | alchemy: the leech flask (lifesteal) |
+| `irons_spellbooks:catacombs_zombie` | `goety:grave_dust` | Goety's foci |
+| `irons_spellbooks:dead_king_soul` | none: not a living mob (the Dead King's death effect) | the Dead King's tables pay |
+| `twilightforest:rising_zombie`, `twilightforest:adherent` | rotten flesh (the zombie's table), ink sacs | the kitchen; alchemy's ink |
+| `aquamirae:tortured_soul` | a soul bead (Aquamirae has no soul fragment) | alchemy: Soulsight |
+| `goety:haunted_armor`, `legendary_monsters:fractured`, `aether:aerwhale` | Goety's ectoplasm; ambergris for the aerwhale | Goety's apparatus; the echolocator |
 
 ## 3. A job only code shows: mark its row
 
@@ -136,7 +139,7 @@ loot is the chest it sits in), and the non-mobs the audit should skip (`create_a
 | Piece | Where | Issue |
 | --- | --- | --- |
 | Pelt: item, component, loot modifier, rug block from egg colours, tag, furniture row | Exile Core `hunt/` | [#1236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1236) |
-| Drops in § 2: loot tables and alchemy roster rows, the four new items | data, Exile Core | [#1237](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1237) |
+| Drops in § 2: loot tables and `verb:` rows, existing items only | data | [#1237](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1237) |
 | `verb:` rows and tags in § 3 | ledger, Core tags | [#1238](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1238) |
 | Faction standing per town (start, wants, thresholds), the resident at friendly, enlisting at allied with wants as upkeep; the factions in § 4 as data | Exile Legends, Commons, Exile Command | [#1239](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1239) |
 | The Drowned Muster | Legends roster | [#1240](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1240) |

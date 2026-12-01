@@ -481,3 +481,25 @@ Ian declined the question card, so the recommended defaults stand. Each is rever
    warband in `trained_by` and its level-1 unlock (#1050, through `TRAINED` and `UNLOCK_EDITS`, which now applies to
    Summoning too), and Engineering's Dual Patterns icon, Create's mechanical crafter (#959, in `legacy21/_icons.json`).
    The Fleetmaster drop (#1154) was already in the inputs.
+
+## Mob drops into existing systems (#1237)
+
+Each mob left in § 2 of [mob-uses-and-factions.md](../mob-uses-and-factions.md) (19 still listed by `check_purpose.py`)
+was checked in its jar first. No new item was needed: every drop is one the pack already uses. Defaults taken:
+
+1. **The mod's code already gives it a job, so no second drop** (`verb:` only): the hammerhead sheds shark teeth as it
+   bites (Serrated); the cachalot drops ambergris and its tooth in code (the echolocator); the alligator snapping
+   turtle is sheared for spiked scutes (Tinkers Thorns); the hangers drop a coil when killed (Tinkers Grapple); the
+   endergrade is a mount (saddle, chorus on a stick); and **the basilisk is a mount** too (a chested horse in Mobs of
+   Mythology's code), so the planned basilisk eye isn't made. The snapper scute and hanger silk weren't needed either.
+2. **New loot tables in `datapacks/exile-progression`**, each one existing item with its use: spectre, phantom
+   membrane (slow fall, levity); droul, mosquito blood (`alexsmobs:blood_sac`, the leech flask's lifesteal, standing in
+   for "droul ichor"); catacombs zombie, Goety's grave dust (the planned grave dust already exists); adherent, ink sacs;
+   tortured soul, a soul bead (Soulsight; Aquamirae has no soul fragment); haunted armor and the fractured, Goety's
+   ectoplasm; aerwhale, ambergris (a whale, like the cachalot).
+3. **The warped enderman drops ender pearls,** and the warped ender pearl is merged into the pearl (as the purpose map
+   said), so the item has no second, use-less copy.
+4. **The Dead King soul isn't a mob:** it is a plain Entity the Dead King leaves as he dies, so it can't drop. Its
+   row says so; the Dead King's tables pay.
+5. **The audit follows tables that roll other tables** (`purpose_passes.Ctx.table_items`): Twilight's rising zombie
+   rolls the zombie's table, so its rotten flesh counts.

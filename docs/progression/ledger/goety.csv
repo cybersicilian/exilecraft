@@ -479,3 +479,4 @@ goety,mob:goety:skeletal_warg,Skeletal Warg,mob,5,Summoned: Goety's necromancy (
 goety,mob:goety:inferno,Inferno,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,"verb: summon: the Apostle's fire minion, and the Blaze spell's"
 goety,mob:goety:tormentor,Tormentor,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Envioker's minion
 goety,mob:goety:irk,Irk,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Vizier's minion
+goety,mob:goety:haunted_armor,Haunted Armor,mob,5,Goety's crypts: their NBT pieces and spawners (natural spawns off),,,,loot,datapack,,"verb: drops Goety's ectoplasm (#1237): the spirit in the armour; a hostile crypt guard, not a summon"

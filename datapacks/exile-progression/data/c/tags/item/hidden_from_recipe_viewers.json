@@ -22566,6 +22566,10 @@
       "required": false
     },
     {
+      "id": "eternalnether:warped_ender_pearl",
+      "required": false
+    },
+    {
       "id": "eternalnether:warped_enderman_spawn_egg",
       "required": false
     },

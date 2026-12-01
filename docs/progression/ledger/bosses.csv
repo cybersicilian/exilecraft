@@ -473,7 +473,7 @@ legendary_monsters,mob:legendary_monsters:haunted_knight,Haunted Knight,miniboss
 legendary_monsters,mob:legendary_monsters:haunted_guard,Haunted Guard,miniboss,7,Collapsed Kingdom (duo with the Haunted Knight); level band 55-65,,,,loot,datapack,,"drops: nickel, gold coins"
 legendary_monsters,mob:legendary_monsters:beheaded_knight,Beheaded Knight,miniboss,7,Collapsed Kingdom; level band 55-65,,,,loot,datapack,,"drops: Somber Key blade, nickel, gold coins"
 legendary_monsters,mob:legendary_monsters:resurrected_knight,Resurrected Knight,miniboss,7,Collapsed Kingdom; level band 55-65,,,,loot,datapack,,"drops: Somber Key ring, nickel, gold coins"
-legendary_monsters,mob:legendary_monsters:fractured,Fractured,mob,7,Collapsed Kingdom; level band 55-65,,,,keep,none,,drops: mod's table
+legendary_monsters,mob:legendary_monsters:fractured,Fractured,mob,7,Collapsed Kingdom; level band 55-65,,,,loot,datapack,,verb: drops Goety's ectoplasm (#1237): a soul with no body; drops: ectoplasm
 legendary_monsters,mob:legendary_monsters:fractured_apostle,Fractured Apostle,mob,7,Collapsed Kingdom; level band 55-65,,,,keep,none,,drops: book and paper (mod's table)
 legendary_monsters,mob:legendary_monsters:endersent,Chorusent,miniboss,8,"Ancient Tower Remains, the End; Eye of Chorus; level band 65-75",,,,loot,datapack,,"drops: platinum, chorus fruit, diamond chips"
 legendary_monsters,mob:legendary_monsters:chorusling,Chorusling,mob,8,the End (biome modifier); level band 65-75,,,,loot,datapack,,drops: infected chorus fruit

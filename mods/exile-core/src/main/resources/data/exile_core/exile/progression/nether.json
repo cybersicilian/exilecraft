@@ -97,7 +97,7 @@
     {
       "id": "eternalnether:warped_ender_pearl",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "eternalnether:warped_enderman_spawn_egg",

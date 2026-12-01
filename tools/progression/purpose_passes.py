@@ -73,8 +73,17 @@ class Ctx:
         """A drop or chest item that does something: kept, and not flagged by the item pass."""
         return i in self.w.items and live(self.w.last.get(i)) and i not in self.flags
 
-    def table_items(self, tid):
-        return {m for m in world.ID.findall(json.dumps(self.tables.get(tid, {}))) if m in self.w.items}
+    def table_items(self, tid, seen=None):
+        """Items a table can drop, following the tables it rolls (Twilight's rising zombie rolls the zombie's, #1237)."""
+        seen = seen if seen is not None else set()
+        seen.add(tid)
+        out = set()
+        for m in world.ID.findall(json.dumps(self.tables.get(tid, {}))):
+            if m in self.w.items:
+                out.add(m)
+            elif m in self.tables and m not in seen:
+                out |= self.table_items(m, seen)
+        return out
 
 
 def tokens(name):

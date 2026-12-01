@@ -484,7 +484,7 @@ aether,aether:golden_gummy_swet,Golden Gummy Swet,item,5,The Aether: the glowsto
 aether,aether:candy_cane,Candy Cane,item,5,The Aether: the glowstone portal carries only players who have killed the Gale Orrery (Exile Core dimension lock),,,,keep,none,,Core food table
 aether,aether:gingerbread_man,Gingerbread Man,item,5,The Aether: the glowstone portal carries only players who have killed the Gale Orrery (Exile Core dimension lock),,,,keep,none,,Core food table
 aether,mob:aether:aerbunny,Aerbunny,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:aerwhale,Aerwhale,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
+aether,mob:aether:aerwhale,Aerwhale,mob,5,The Aether; level band 36-45,,,,loot,datapack,,"verb: drops ambergris (#1237), half the echolocator with the cachalot's tooth; drops: no gear"
 aether,mob:aether:flying_cow,Flying Cow,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
 aether,mob:aether:phyg,Phyg,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
 aether,mob:aether:sheepuff,Sheepuff,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
