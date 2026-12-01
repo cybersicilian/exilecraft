@@ -28,7 +28,7 @@
     },
     {
       "id": "exile_frontier:cracked_tuning_fork",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "station": "exile:crafting_stump"
     },
