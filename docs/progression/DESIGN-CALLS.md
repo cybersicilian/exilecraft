@@ -3710,3 +3710,23 @@ Ian: "dynamic trees EVERYWHERE", the Twilight Forest, the Aether, the Undergarde
    Otherside biomes too, counts trunk-provider giants as trees, and follows inline placed features to their configured
    trees (it had missed the Aether's skyroot that way). Playtest points (TF structures, the dark forest canopy,
    densities): #1308.
+
+## Foxfire Hollows: the glowing mushroom caves (2026-11-30)
+
+Ian: "a glowing mushroom biome a la Terraria". On his card: a deep cave biome; "this should be the replacement for
+Mycelium Islands. Mooshrooms should be Spore Cows etc."; and all four verbs offered (Alchemy reagent, living light,
+glowing critter, spore hazard). Built in Exile Wilderness (`docs/biomes.md`, "Foxfire Hollows").
+
+1. **Where.** A cave biome from about y 0 down under mild, fairly wet inland ground, overlaid on vanilla's points in
+   our TerraBlender region. Caves pass the rings, so depth and deepslate are the gate (as Alex's Caves).
+2. **Mushroom fields retired.** The ring data gained `retired`: a retired biome is swapped for its climate stand-in in
+   every ring. Mushroom fields left the Outlands' land and guaranteed lists; nothing gated on them but the mooshroom,
+   which now lives in the hollows. The hollows carry `c:is_mushroom`, so mushroom-keyed content follows.
+3. **One verb each.** Foxfire: a light that grows (spreads in the dark, huge caps from bone meal), and an Alchemy
+   road east to the light and sight brews; it is not in `c:mushrooms`, so it never stands in for a food mushroom.
+   Spore Cow: renewable foxfire (shearing). Glowworm: the jar critter and the best-luck Tide bait (luck 3). Spore air:
+   lung sickness below y -24 (respirators, clearbreath), the hollows' teeth; no new sickness.
+4. **Lean.** One block family (foxfire, its cap); stems are vanilla mushroom stems, floors vanilla mycelium, the cow
+   vanilla's mooshroom renamed and retextured (two mixins put foxfire on its back and in its shear drops).
+5. **Untested.** Compiled only; Ian boots. The climate box (how common the hollows are) and underground Spore Cow
+   spawning are the things to watch.
