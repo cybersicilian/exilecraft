@@ -13,6 +13,7 @@
     "coconut_palm": {
       "primitive": "fishofthieves:coconut_fronds",
       "type": "dynamictrees:palm",
+      "frond": "exile_core:block/coconut_palm_frond",
       "extra": {
         "cell_kit": "dynamictrees:palm",
         "smother": 4,

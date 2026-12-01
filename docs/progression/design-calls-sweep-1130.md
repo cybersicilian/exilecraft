@@ -1987,3 +1987,15 @@ The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.j
    or a breach opened by a rite or a boss.
 6. **The porcelain shard is an alchemy ingredient**, as its family's other drops are: the shell of a thing that hunts
    by sight walks a brew south (two legs, 3 map units) toward the veil draught, which hides you from sight.
+
+## Palm fronds (#1313)
+
+1. **Each palm has its own frond sprite**, drawn for Dynamic Trees' palm UV (rows 0-3 one frond from trunk to tip,
+   rows 4-15 the crown's tuft; `tools/textures/designs_palms.py`, family `palm_fronds`): Beachparty's palm lush and
+   drooping with a pale midrib; Fish of Thieves' coconut palm lower and heavier, straw rachis, old leaflets
+   yellowing; Spawn's date palm stiff, upright and spined, in greys because Spawn tints date leaves with the grass
+   colour and Dynamic Trees passes that tint to the fronds; Blooming Nature's fan palm a petiole and a pleated fan.
+   The coconut palm no longer borrows Fish of Thieves' top-down frond sprite, whose layout doesn't fit the UV.
+2. **Ramps from the palette**: foliage (beach and coconut), rope (coconut rachis), biomass (fan), the grey leaves
+   ramp (date). The sapling and the leaves block keep each mod's own leaves texture.
+

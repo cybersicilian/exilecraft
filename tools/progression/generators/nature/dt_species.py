@@ -26,7 +26,8 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  branches' table, rolled once a tree: amber, resin); extra.generate_surface_root writes the root's model
   leaves.<id>:   primitive, type?, model? (the primitive's model when its first blockstate variant is not the plain
                  leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin);
-                 type dynamictrees:palm writes the frond blockstate and models (fronds drawn from the leaves texture)
+                 type dynamictrees:palm writes the frond blockstate and models, their sprite frond? (default the
+                 leaves texture; ours are drawn by tools/textures/designs_palms.py for the fronds' UV, #1313)
   species.<id>:  family (ours, or another pack's such as "dynamictrees:oak"; then log? names its log, default
                  minecraft:<name>_log), leaves (ours, or a full id such as dynamictrees:bare), sapling?, name, seed_name?,
                  fruit? (a fruits entry the species hangs from its leaves), season? (spring, summer, autumn or winter:
@@ -279,7 +280,7 @@ def build(woods, jars):
         leaf_models[lid] = (model, jars.leaves_texture(model, l["primitive"]))
         model = model or l["primitive"].replace(":", ":block/", 1)
         if l.get("type") == "dynamictrees:palm":
-            out.update(palm_leaves(lid, model, leaf_models[lid][1], jars.log_textures(log_of[lid])[0]))
+            out.update(palm_leaves(lid, model, l.get("frond") or leaf_models[lid][1], jars.log_textures(log_of[lid])[0]))
         elif not l.get("type"):   # other special leaves bring their own state and models through "files"
             put(f"assets/{NS}/blockstates/{lid}_leaves.json", {"variants": {"": {"model": model}}})
         tags["block/leaves"].append(f"{NS}:{lid}_leaves")

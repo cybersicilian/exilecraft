@@ -1,6 +1,6 @@
 {
   "loader": "dynamictrees:large_palm_fronds",
   "textures": {
-    "frond": "fishofthieves:block/coconut_fronds_middle"
+    "frond": "exile_core:block/coconut_palm_frond"
   }
 }

@@ -13,6 +13,7 @@
     "date_palm": {
       "primitive": "spawn:date_leaves",
       "type": "dynamictrees:palm",
+      "frond": "exile_core:block/date_palm_frond",
       "extra": {
         "cell_kit": "dynamictrees:palm",
         "smother": 4,

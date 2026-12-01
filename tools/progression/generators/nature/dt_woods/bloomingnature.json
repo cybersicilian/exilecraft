@@ -22,7 +22,7 @@
     "chestnut": { "primitive": "bloomingnature:chestnut_leaves", "_comment": "The one chestnut tree (rule 1, #812): it bears Garnished's chestnuts.", "drops": [{"type": "minecraft:item", "name": "garnished:ungarnished_chestnut", "conditions": [{"condition": "minecraft:inverted", "term": {"condition": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}}}, {"condition": "minecraft:random_chance", "chance": 0.25}], "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}, {"function": "minecraft:explosion_decay"}]}] },
     "cypress": { "primitive": "bloomingnature:cypress_leaves", "extra": { "cell_kit": "dynamictrees:conifer", "smother": 3 } },
     "ebony": { "primitive": "bloomingnature:ebony_leaves", "extra": { "light_requirement": 12 } },
-    "fan_palm": { "primitive": "bloomingnature:fan_palm_leaves", "type": "dynamictrees:palm",
+    "fan_palm": { "primitive": "bloomingnature:fan_palm_leaves", "type": "dynamictrees:palm", "frond": "exile_core:block/fan_palm_frond",
       "extra": { "cell_kit": "dynamictrees:palm", "smother": 4, "connect_any_radius": true } },
     "fir": { "primitive": "bloomingnature:fir_leaves", "extra": { "cell_kit": "dynamictrees:conifer", "smother": 3 } },
     "larch": { "primitive": "bloomingnature:larch_leaves", "extra": { "cell_kit": "dynamictrees:conifer", "smother": 3 } },

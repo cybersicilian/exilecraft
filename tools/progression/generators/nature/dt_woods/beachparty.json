@@ -13,6 +13,7 @@
     "palm": {
       "primitive": "beachparty:palm_leaves",
       "type": "dynamictrees:palm",
+      "frond": "exile_core:block/palm_frond",
       "extra": {
         "cell_kit": "dynamictrees:palm",
         "smother": 4,

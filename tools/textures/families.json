@@ -45,7 +45,10 @@
   "parchment": ["3a2a1c", "5e4a32", "8a7352", "ac966e", "b9a47c", "d6c49a", "eedfb8"],
   "ink": ["140c07", "1e120a", "2b1c12"],
   "brass": ["3e2c10", "5a4119", "7a5a22", "99752f", "b8913e", "d2ae5c", "e8cc80"],
-  "copper": ["3d1d0e", "6b3418", "8e4a22", "a95c2b", "c87538", "e39a5a", "f8c79a"]
+  "copper": ["3d1d0e", "6b3418", "8e4a22", "a95c2b", "c87538", "e39a5a", "f8c79a"],
+  "foliage": ["1d3319", "2a4722", "3a5d2c", "4d7437", "638b45", "7ba257"],
+  "rope": ["3b301a", "5b4b2a", "7f6a3d", "9c8550", "b9a062", "d6c083"],
+  "biomass": ["252a11", "363d18", "4a5220", "5e6829", "757f35", "8c9542"]
  },
  "elsewhere": [
   {"glob": "mods/exile-commons/*/textures/block/*_pile_*.png", "by": "tools/textures/coins.py (coin piles, #225)"},
@@ -175,6 +178,12 @@
    {"out": "block/command_post_apron", "draw": "command_post_apron", "compare": "block/oak_planks"},
    {"out": "block/command_post_leg", "draw": "command_post_leg", "compare": "block/oak_log"},
    {"out": "block/command_post_brass", "draw": "command_post_brass", "compare": "block/copper_block"}
+  ]},
+  {"name": "palm_fronds", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "leaves", "_doc": "The Dynamic Trees palms' frond sprites (#1313; designs_palms.py): rows 0-3 one frond, rows 4-15 the crown's tuft. Named by tools/progression/generators/nature/dt_woods/*.json leaves.<id>.frond.", "members": [
+   {"out": "block/palm_frond", "draw": "palm_frond", "compare": "block/jungle_leaves"},
+   {"out": "block/coconut_palm_frond", "draw": "coconut_palm_frond", "compare": "block/jungle_leaves"},
+   {"out": "block/date_palm_frond", "draw": "date_palm_frond", "compare": "block/acacia_leaves"},
+   {"out": "block/fan_palm_frond", "draw": "fan_palm_frond", "compare": "block/acacia_leaves"}
   ]}
  ]
 }

@@ -1,6 +1,6 @@
 {
   "loader": "dynamictrees:large_palm_fronds",
   "textures": {
-    "frond": "spawn:block/date_leaves"
+    "frond": "exile_core:block/date_palm_frond"
   }
 }
