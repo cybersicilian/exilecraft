@@ -182,7 +182,11 @@ our names and the Starfall story.
    *Condition:* score held across waves. *Lenses:* fight, summon (sentries), tech (turrets), build (killing ground),
    people (the Command Post), magic. *Hook:* the order called stars down with bells (story spine 1); ringing one at night
    still calls. On the invasion framework: `when: summoned`, waves past the file's last repeat with a step up, drops by
-   wave. Distinct from Aequus's Demon Siege (left out, Part 8) because it upgrades nothing. **M**.
+   wave. Distinct from Aequus's Demon Siege (left out, Part 8) because it upgrades nothing. **M**. *Landed (#1171):*
+   `legends/invasions/long_toll.json`, roster 17 in [invasions-and-defense.md](../../invasions-and-defense.md), with
+   default (a) taken for call 3: the summon is a sound level (bell sounds within five seconds at a town at night adding
+   up to 4.5: a netherite or bronze bell alone, or three village bells), the fifth wave climbs 15% a wave to the
+   fifteenth, a second toll or first light makes the wave on the field the last, and coin pays by wave.
 4. **Starfall nights.** Act 1, the Wake and Settling, after the Tolling Ring. *Verb:* watch the sky; a shard falls, and
    you race to its crater before it cools and before others reach it. *Condition:* the crater is hot for a day (Core
    heat). *Lenses:* move (get there), gear (heat), people (the survey post's bearing), knowledge (the Weatherwise-style

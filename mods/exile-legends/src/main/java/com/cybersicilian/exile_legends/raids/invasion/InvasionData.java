@@ -46,6 +46,8 @@ public final class InvasionData extends SavedData {
         public final long startDay;
         public final double firstAngle;
         public int wavesSent;
+        /** A summoned night's last wave (#1171): set to {@link #wavesSent} when its last toll rings or dawn comes; -1 till then. */
+        public int stopAt = -1;
         public int lastWavePoints;
         public long lastWaveTick;
         public int sentPoints;
@@ -129,6 +131,7 @@ public final class InvasionData extends SavedData {
             c.putInt("sent", a.sentPoints);
             c.putInt("killed", a.killedPoints);
             c.putInt("hits", a.targetHits);
+            c.putInt("stopAt", a.stopAt);
             ListTag members = new ListTag();
             a.alive.forEach((u, m) -> {
                 CompoundTag mt = new CompoundTag();
@@ -173,6 +176,7 @@ public final class InvasionData extends SavedData {
                 a.sentPoints = c.getInt("sent");
                 a.killedPoints = c.getInt("killed");
                 a.targetHits = c.getInt("hits");
+                a.stopAt = c.contains("stopAt") ? c.getInt("stopAt") : -1;
                 for (Tag t : c.getList("alive", Tag.TAG_COMPOUND)) {
                     CompoundTag mt = (CompoundTag) t;
                     a.alive.put(mt.getUUID("u"), new Member(mt.getInt("p"), mt.getInt("w"), mt.getBoolean("b"),

@@ -968,3 +968,25 @@ Defaults taken for `terraria/world-and-events.md` thin spots 5 to 8; Ian to conf
    rain over the Dissonance, wait (#13).
 6. **The Sour Moon waits on the Dissonance** rather than retiring the blood moon early: with no Dissonance mobs it
    would only be a recoloured blood moon, and the blood moon stays until the boot test (`pack/ROSTER.md`).
+
+## The Long Toll, a summoned climbing night (#1171)
+
+Defaults taken for `terraria/world-and-events.md` thin spot 3 (call 3 left at its recommended (a)); Ian to confirm.
+
+1. **The summon is a sound level, not one bell.** A summoned invasion (`"when": "summoned"`) is never heralded or
+   rolled; it comes when the `summon` sounds heard at one town at night (or within 48 blocks of its centre) add up
+   to its `volume` within five seconds, counting the loudest from each place, so one bell rung again is still one
+   bell. The Long Toll listens for the bell sound (`minecraft:block.bell.use`, also played by Eternal Nether's
+   netherite bell at 4.5) and Alloyed's bronze bell (5), at 4.5: the netherite bell alone, a bronze
+   bell, or three village bells rung together call it; one alarm bell (2) never does. No new great-bell block.
+2. **It ends where the players say.** Rung loud again while it climbs, the wave on the field is the last; first light
+   does the same. It is won as any invasion is (half the points sent killed, the field cleared); the second dawn
+   still loses it.
+3. **The climb.** Past the file's fifth wave the fifth comes again 15% bigger each time (rounded, never smaller),
+   up to the fifteenth (two and a half times the fifth); players watching still scale every group as for any
+   invasion.
+4. **Who comes:** the Hollowed and their casters (pillagers, vindicators as breachers, illificers, a witch, Iron's
+   archevoker, cultists, an evoker, a ravager and a necromancer at the fifth). No leader yet.
+5. **It pays in coin by wave**, since its answer is the whole defence, not one piece: a silver coin per invader,
+   four more from the sixth wave, a gold coin from the eleventh (coins come from mob drops, README). After the
+   Warden (`killed/minecraft:warden`, Act 6); after one ends it can't be rung again for three days.

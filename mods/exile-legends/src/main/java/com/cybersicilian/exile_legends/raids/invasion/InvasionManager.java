@@ -86,8 +86,19 @@ public final class InvasionManager {
         }
     }
 
+    /** Whether its unlock flag is set: Frontier's {@code boss/} or Commons' {@code killed/} (none: always). */
+    static boolean unlocked(MinecraftServer server, InvasionDefinition def) {
+        return def.unlock().isEmpty() || FoundryData.get(server).hasFlag(def.unlock())
+                || SettlementData.get(server).hasFlag(def.unlock());
+    }
+
+    /** Whether its cooldown since it last ended is over. */
+    static boolean rested(InvasionData data, InvasionDefinition def, long day) {
+        Long ended = data.lastEnded.get(def.id());
+        return ended == null || day >= ended + def.cooldownDays();
+    }
+
     private static void roll(MinecraftServer server, InvasionData data, long day) {
-        FoundryData flags = FoundryData.get(server);
         List<SettlementData.Town> watched = new ArrayList<>();
         for (SettlementData.Town t : SettlementData.get(server).towns()) {
             ServerLevel level = RaidManager.level(server, t.dimension);
@@ -95,10 +106,7 @@ public final class InvasionManager {
         }
         if (watched.isEmpty()) return;
         for (InvasionDefinition def : InvasionDefinitions.INSTANCE.all()) {
-            if (!def.unlock().isEmpty() && !flags.hasFlag(def.unlock())
-                    && !SettlementData.get(server).hasFlag(def.unlock())) continue; // Frontier's boss/ or Commons' killed/
-            Long ended = data.lastEnded.get(def.id());
-            if (ended != null && day < ended + def.cooldownDays()) continue;
+            if (!unlocked(server, def) || !rested(data, def, day)) continue;
             if (!InvasionPlan.heralds(def.when(), day) || RNG.nextDouble() >= def.chance()) continue;
             List<SettlementData.Town> fit = watched.stream()
                     .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def)
@@ -208,8 +216,11 @@ public final class InvasionManager {
             end(server, data, InvasionPlan.Step.LOST, day);
             return;
         }
+        // A summoned night climbs till dawn at most (#1171): the wave on the field at first light is its last.
+        if (def.get().when() == InvasionDefinition.When.SUMMONED && a.stopAt < 0 && !level.isNight()) a.stopAt = a.wavesSent;
         long now = level.getGameTime();
-        InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, def.get().waves().size(), a.fieldPoints(),
+        int last = InvasionPlan.lastWave(def.get().waveCount(), a.stopAt);
+        InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, last, a.fieldPoints(),
                 a.lastWavePoints, now - a.lastWaveTick, a.alive.size(), a.killedPoints, a.sentPoints, day, a.startDay);
         switch (step) {
             case NEXT_WAVE -> sendWave(level, a, def.get(), center, now);
@@ -232,8 +243,8 @@ public final class InvasionManager {
         InvasionLeader.tick(level, a, l.get(), watchers(level, new BlockPos(a.centerX, a.centerY, a.centerZ)));
     }
 
-    private static void sendWave(ServerLevel level, InvasionData.Active a, InvasionDefinition def, BlockPos center,
-                                 long now) {
+    /** Sends the next wave (package-private for the Long Toll's GameTest, #1171). */
+    static void sendWave(ServerLevel level, InvasionData.Active a, InvasionDefinition def, BlockPos center, long now) {
         int w = a.wavesSent;
         double angle = InvasionPlan.side(w, a.firstAngle);
         Optional<BlockPos> at = InvasionSpawner.muster(level, center, angle, def.fromWater());
@@ -243,9 +254,10 @@ public final class InvasionManager {
         if (at.isEmpty()) return;
         int players = Math.max(1, watchers(level, center).size());
         // Landers come ashore each at its own point along the shore (#1172); with no shore, at the muster.
-        boolean landers = def.waves().get(w).groups().stream().anyMatch(g -> g.role() == InvasionDefinition.Role.LANDER);
+        InvasionDefinition.Wave wave = def.wave(w);
+        boolean landers = wave.groups().stream().anyMatch(g -> g.role() == InvasionDefinition.Role.LANDER);
         List<BlockPos> shore = landers ? InvasionSpawner.landings(level, center) : List.of();
-        for (InvasionDefinition.Group g : def.waves().get(w).groups()) {
+        for (InvasionDefinition.Group g : wave.groups()) {
             for (int i = 0; i < InvasionPlan.count(g.count(), players); i++) {
                 boolean ashore = g.role() == InvasionDefinition.Role.LANDER && !shore.isEmpty();
                 Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);
@@ -317,9 +329,9 @@ public final class InvasionManager {
             barRun = a.runId;
         }
         // Like Terraria's, the bar fills with kills: what was sent plus what the waves still to come are worth.
-        int planned = a.sentPoints;
-        for (int w = a.wavesSent; w < def.waves().size(); w++) planned += def.wavePoints(w);
-        bar.setName(Component.translatable("exile_legends.invasion.bar", def.name(), a.wavesSent, def.waves().size()));
+        int planned = a.sentPoints, last = InvasionPlan.lastWave(def.waveCount(), a.stopAt);
+        for (int w = a.wavesSent; w < last; w++) planned += def.wavePoints(w);
+        bar.setName(Component.translatable("exile_legends.invasion.bar", def.name(), a.wavesSent, last));
         bar.setProgress(Math.min(1F, (float) a.killedPoints / Math.max(1, planned)));
         List<ServerPlayer> near = watchers(level, center);
         for (ServerPlayer p : List.copyOf(bar.getPlayers())) if (!near.contains(p)) bar.removePlayer(p);
@@ -362,7 +374,8 @@ public final class InvasionManager {
             data.active.killedPoints += m.points;
             data.setDirty();
             Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(data.active.id);
-            def.flatMap(InvasionDefinition::drop).ifPresent(d -> drop(event, d));
+            // Its drops, and on a climbing night those its wave has reached: the deeper wave pays more (#1171).
+            def.ifPresent(d -> d.dropsFor(m.wave).forEach(x -> drop(event, x)));
             if (InvasionLeader.leader(event.getEntity())) def.ifPresent(d -> leaderFell(level, data.active, d, event));
         }
     }

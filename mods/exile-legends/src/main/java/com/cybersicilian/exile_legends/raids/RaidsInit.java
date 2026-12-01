@@ -84,6 +84,9 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onDeath);
         game.addListener(InvasionManager::onJoin);
         game.addListener(InvasionManager::onStopping);
+        // The Long Toll: a loud enough toll at a town at night calls a summoned invasion, and ends its climb (#1171).
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onSound);
+        game.addListener(com.cybersicilian.exile_legends.raids.invasion.InvasionToll::onStopping);
         // Leaders as barred minibosses: grace from big hits, and a stack-fed leader's half damage (#1166).
         game.addListener(InvasionLeader::onIncomingDamage);
         game.addListener(InvasionLeader::onDamage);
