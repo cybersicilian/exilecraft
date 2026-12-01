@@ -127,6 +127,11 @@ dependencies {
         localRuntime 'maven.modrinth:abridged:5Tdb8ziQ'
         // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
         localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
+        // Wilderness requires Exile Core (its name engine names landmark founders, #1541): from this composite,
+        // unless -PlensMods brings Core's own built jar (two copies would clash).
+        if (!(project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
+            localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
+        }
     }
     // More of our mods, opt in from their last builds: -PlensMods=exile-core[,exile-frontier] (run their `jar` first).
     // Tours that judge a mod's look in the world (tours/doors.json needs exile-core) name it here.

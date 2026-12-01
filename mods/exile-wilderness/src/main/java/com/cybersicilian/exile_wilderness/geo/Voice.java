@@ -8,13 +8,14 @@ import java.util.Map;
  * One culture's way of naming: word recipes (a stem is a few slots of parts, each slot taken with its chance) and
  * forms per feature ("the %sbourne" for a Settler river, "Mount %s" for a Starwatch peak). Everything is drawn from a
  * hash, so a feature's name is a pure function of its key. No Minecraft types; the tables are data (voices.json).
+ * Voices name the land and the landmarks; people are named by Exile Core's name engine (docs/naming.md).
  */
 public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<String>> forms) {
     /** One slot of a word: a list of parts, taken with the given chance (1 = always). */
     public record Slot(List<String> parts, double chance) {
     }
 
-    /** A word from the named recipe ("stem", "place", "given"), drawn from h; a voice without the recipe uses its stem. */
+    /** A word from the named recipe ("stem", "place"), drawn from h; a voice without the recipe uses its stem. */
     public String word(String recipe, long h) {
         List<Slot> slots = words.get(recipe);
         if ((slots == null || slots.isEmpty()) && !"stem".equals(recipe)) {
@@ -47,30 +48,6 @@ public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<S
             throw new IllegalArgumentException("Voice " + id + " has no form for " + feature);
         }
         return apply(list.get(Seeded.index(Seeded.mix(h, 77), list.size())), stem);
-    }
-
-    /**
-     * One of the feature's forms with each {recipe} token filled by a word of that recipe, each drawn apart: a
-     * person is "{given} {place}" for a Settler, "{given} the {epithet}" for the Hollowed.
-     */
-    public String compose(String feature, long h) {
-        List<String> list = forms.get(feature);
-        if (list == null || list.isEmpty()) {
-            throw new IllegalArgumentException("Voice " + id + " has no form for " + feature);
-        }
-        String p = list.get(Seeded.index(Seeded.mix(h, 77), list.size()));
-        StringBuilder out = new StringBuilder();
-        int i = 0;
-        for (int salt = 101; ; salt++) {
-            int open = p.indexOf('{', i);
-            int close = open < 0 ? -1 : p.indexOf('}', open);
-            if (close < 0) {
-                out.append(p.substring(i));
-                return collapse(out.toString());
-            }
-            out.append(p, i, open).append(word(p.substring(open + 1, close), Seeded.mix(h, salt)));
-            i = close + 1;
-        }
     }
 
     /** Puts a stem into a pattern at %s; a part glued to the stem ("%sford") is joined with the seam tidied. */
