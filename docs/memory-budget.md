@@ -111,6 +111,15 @@ with that in mind, or run them over pregenerated land.
   on `Block`, `BlockState`, `ItemStack` or `ResourceLocation` methods that is gigabytes a minute, and G1 then runs
   full collections. Exile Compat replaces or cancels such mixins (`CompatPatch`, MixinSquared) and uses
   `@ModifyReturnValue`, which allocates nothing. A JFR `allocation-by-site` view names the culprit.
+- **One recipe-viewer index (#1263).** EMI is the recipe viewer; JEI is only a plugin source for it (DESIGN-CALLS
+  #338). JEI's own GUI is off beside EMI (Exile Compat `JEI_GUI_OFF`, `jei.EmiOnlyJei`, through JEI's own
+  `IJeiFeatures.disableJeiGui`), so JEI builds no ingredient list, search index (`IngredientFilter`, its
+  `ListElement`/`IngredientListElement` entries and prefix trees), overlay or bookmarks. JEI's library half still runs:
+  EMI's JEMI reads the JEI plugins' recipes, categories and non-item ingredients from it, so JEI's registered-ingredient
+  index (one `NormalizedTypedItem` per item, about 56,000) stays. Saving: not measured yet. To measure, in a client
+  in a world after join, `jcmd <pid> GC.class_histogram | grep -E 'mezz.jei|ItemEmiStack'` with and without the patch
+  (without: drop the `JEI_GUI_OFF` entry, or remove `exile_compat`'s `jei/EmiOnlyJei` class); the `mezz.jei.gui`
+  rows should be gone and the log should say "JEI GUI is being disabled by exile_compat:emi_only".
 - A mod that pushes the live set above about 6 GB (75% of the cap) needs a measurement and a decision before it
   goes in; the boot test's GC log is the first place to see it.
 

@@ -571,3 +571,12 @@ Default calls (sweep lane, not Ian's), for Ian's "once you discover one, you sho
    nearest fresh pot of its base within 4 blocks; "Write a card" costs one paper from the pack (free in creative).
 5. **Memory lives on the player's alchemy attachment** (`AlchemyData`, copied on death), so it survives relog and
    death; it is per player, and a card is how a recipe is shared.
+
+## One recipe-viewer index: JEI's GUI off beside EMI (#1263)
+
+Default call (sweep lane mem30, not Ian's): JEI stays in the pack as EMI's plugin source (#338) but starts no GUI of
+its own. Exile Compat's `jei/EmiOnlyJei` calls JEI's `IJeiFeatures.disableJeiGui()` when EMI is loaded, the switch JEI
+offers for exactly this, so no JEI ingredient list, search index, overlay or bookmarks are built. EMI's JEMI still reads
+recipes, categories and ingredients from JEI's library half, which keeps one small registered-ingredient index of its
+own. Not taken: dropping JEI (about 30 JEI-only mods' recipes would leave EMI) or a mixin into JEI's startup (the API
+switch does the same). Undo: drop the `JEI_GUI_OFF` entry. Measuring the saving is left to Ian (docs/memory-budget.md).

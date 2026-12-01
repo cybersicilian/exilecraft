@@ -86,6 +86,11 @@ public enum CompatPatch {
      */
     ELECTRICITY_NO_TEXTURE_SAMPLER("BlockTextureSamplerMixin", null, Mods.ADVANCED_ELECTRICITY),
     /**
+     * JEI builds no GUI of its own beside EMI: no ingredient list, search index or overlay, only the library EMI reads
+     * its plugins from ({@code jei.EmiOnlyJei}, #1263). No mixin: JEI's own {@code IJeiFeatures.disableJeiGui}.
+     */
+    JEI_GUI_OFF(Set.of(), Set.of(), Mods.JEI, Mods.EMI),
+    /**
      * Blocks and items the ledger cuts in a kept mod are never registered, for each mod listed as enabled in
      * {@code config/exile_compat/unload.json} ({@code unload.CutIds}, #1106). Needs no other mod.
      */
@@ -145,6 +150,8 @@ public enum CompatPatch {
         public static final String IRIS = "iris";
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
+        public static final String JEI = "jei";
+        public static final String EMI = "emi";
 
         private Mods() {
         }
