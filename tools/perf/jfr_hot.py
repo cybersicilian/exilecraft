@@ -10,6 +10,8 @@ openjdk@21) and prints, for samples of that thread inside the time window:
   - owners: the share of samples whose stack passes through each code owner (inclusive), where an owner is a package
     prefix (minecraft, sodium, create, exile_core, ...); a sample counts once per owner;
   - self: the methods most often on top of the stack.
+`--within PREFIX` (a package or class prefix, e.g. com.bokmcdok.butterflies) adds, for the samples passing through it,
+that code's methods by inclusive share and its entry points (its outermost method, with the caller that reached it).
 Times are wall-clock HH:MM:SS as `jfr print` shows them (the recording's own clock).
 Record with: -XX:StartFlightRecording=filename=perf.jfr,settings=profile,dumponexit=true
 """
@@ -91,8 +93,10 @@ def main():
     ap.add_argument("--before", default="99:99:99")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--depth", type=int, default=96)
+    ap.add_argument("--within", default="", help="class prefix whose methods and entry points to list")
     a = ap.parse_args()
     owners, selfm = collections.Counter(), collections.Counter()
+    within, entries = collections.Counter(), collections.Counter()
     n = 0
     threads = RENDER if a.thread == "render" else {a.thread}
     for t, stack in samples(a.jfr, threads, a.depth):
@@ -103,6 +107,13 @@ def main():
             owners[o] += 1
         c, m = stack[0]
         selfm[f"{c}.{m}"] += 1
+        hits = [i for i, (c, _) in enumerate(stack) if a.within and c.startswith(a.within)]
+        if hits:
+            for meth in {f"{stack[i][0]}.{stack[i][1]}" for i in hits}:
+                within[meth] += 1
+            out = hits[-1]  # stacks are top first, so the last hit is the outermost frame
+            caller = f"{stack[out + 1][0]}.{stack[out + 1][1]}" if out + 1 < len(stack) else "?"
+            entries[f"{stack[out][0]}.{stack[out][1]}  <-  {caller}"] += 1
     if not n:
         sys.exit(f"no samples for thread {a.thread!r} in {a.after}..{a.before}")
     print(f"{n} samples of {a.thread!r} between {a.after or 'start'} and {a.before}")
@@ -112,6 +123,13 @@ def main():
     print("\nself (top of stack)")
     for m, c in selfm.most_common(a.top):
         print(f"  {100 * c / n:5.1f}%  {m}")
+    if a.within:
+        print(f"\nwithin {a.within} (inclusive)")
+        for m, c in within.most_common(a.top):
+            print(f"  {100 * c / n:5.1f}%  {m}")
+        print(f"\nentry into {a.within}  <-  caller")
+        for m, c in entries.most_common(a.top):
+            print(f"  {100 * c / n:5.1f}%  {m}")
 
 
 if __name__ == "__main__":

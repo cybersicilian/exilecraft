@@ -2,6 +2,8 @@ package com.cybersicilian.exile.rules.keys;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
@@ -12,6 +14,8 @@ import java.util.regex.Pattern;
  */
 public record IdPattern(List<String> globs, List<String> tags) {
     public static final IdPattern ANY = new IdPattern(List.of("*"), List.of());
+    /** Compiled globs, shared: contextual keys test every binding's patterns each tick (#205), so each compiles once. */
+    private static final Map<String, Pattern> COMPILED = new ConcurrentHashMap<>();
 
     public IdPattern {
         globs = List.copyOf(globs);
@@ -66,6 +70,10 @@ public record IdPattern(List<String> globs, List<String> tags) {
     }
 
     private static Pattern glob(String g) {
+        return COMPILED.computeIfAbsent(g, IdPattern::compile);
+    }
+
+    private static Pattern compile(String g) {
         StringBuilder re = new StringBuilder();
         for (String part : g.split("\\*", -1)) {
             if (!re.isEmpty()) re.append(".*");
