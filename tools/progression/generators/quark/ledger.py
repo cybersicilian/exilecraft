@@ -23,8 +23,9 @@ R(q,'quark:*_vertical_slab','Vertical slabs','block',0,'Same as the slab it is c
 R(q,'quark:vertical_*_planks','Vertical planks','block',0,'Planks at the carpentry bench',CB,'construction')
 R(q,'quark:*_bookshelf','Variant bookshelves','block',0,'Planks and books at the carpentry bench',CB,'construction',notes='Room furniture (furniture/quark.json, shelf, study). Not in #c:bookshelves or #minecraft:enchantment_power_provider yet: requested')
 R(q,'quark:*_ladder','Variant ladders','block',0,'Sticks of the wood at the carpentry bench',CB,'construction')
-R(q,'quark:*_post','Wooden posts','block',0,'Logs at the carpentry bench',CB,'construction')
-R(q,'quark:stripped_*_post','Stripped posts','block',0,'Stripped logs at the carpentry bench',CB,'construction')
+R(q,'quark:*_post','Wooden posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',
+  notes="Ian, 1 Dec (#1360): 4,374 block states each, 122,472 for the set. Wooden Posts module off and never registered (Exile Compat QUARK_POSTS_OUT); Hearth and Timber's beams are the wooden post")
+R(q,'quark:stripped_*_post','Stripped posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',notes='With the wooden posts (#1360)')
 R(q,'quark:*_hedge','Hedges','block',0,'Leaves and a log at the workbench',WB,'construction')
 R(q,'quark:*_leaf_carpet','Leaf carpets','block','-','Cut',change='cut',mech='config',rep='immersive_weathering:*_leaf_pile',
   notes="Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off")
@@ -49,7 +50,6 @@ R(q,'quark:*_furnace','Variant furnaces','block',0,'Same gate as the vanilla fur
 R(q,'quark:polished_*','Polished stones','block',0,'The stone at the masonry table',MT,'construction')
 R(q,'quark:chiseled_*','Chiseled bricks','block',0,'The bricks at the masonry table',MT,'construction')
 R(q,'quark:*_pillar','Pillars','block',0,'The stone at the masonry table',MT,'construction')
-R(q,'quark:carved_mud_bricks','Carved mud bricks','block',0,'Mud bricks at the masonry table',MT,'construction')
 R(q,'quark:mud_*','Mud lattice and pillar','block',0,'Mud bricks at the masonry table',MT,'construction')
 R(q,'quark:sturdy_stone','Sturdy stone','block',0,'Cobblestone at the masonry table',MT,'construction',notes='Blast-resistant cobble')
 R(q,'quark:midori_*','Midori blocks','block',0,'Moss paste at the masonry table',MT,'construction')
@@ -284,7 +284,6 @@ R(s,'supplementaries:planter*','Planters','block',0,'Dirt, bricks and bone meal'
 R(s,'supplementaries:flower_box','Flower box','block',0,'Dirt and wooden slabs',CB,'construction')
 R(s,'supplementaries:fire_pit','Fire pit','block',0,'Copper and coal',FG,'smithing',notes='A Fire-heat source (Act 0)')
 R(s,'supplementaries:urn','Urn','block',0,'Found in caves; crafted from terracotta',change='loot',mech='datapack',notes='Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)')
-R(s,'supplementaries:candle_holder*','Candle holders','block',1,'Iron and a candle at the forge',FG,'smithing')
 R(s,'supplementaries:candelabra','Candelabra','block',2,'Gold and candles',FG,'smithing',change='hide',
   notes='No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)')
 R(s,'supplementaries:*sconce*','Sconces','block',0,'An iron nugget and a torch at the forge',FG,'smithing')
@@ -426,6 +425,8 @@ for c in ('white','orange','magenta','light_blue','yellow','lime','pink','gray',
 R(q,'mechanic:quark_double_door_opening','Double door opening','mechanic','-','Off',change='cut',mech='config',rep='Double Doors (double-doors)',
   notes="Rule 1: Double Doors opens pairs of doors, gates and trapdoors, Macaw's included")
 R(s,'supplementaries:bunting','Buntings','block',0,'Flax or wool at the loom',LM,'tailoring',notes='verb: placed: hung on ropes (code)')
+R(q,'quark:*_furnace','Variant furnaces','block','-','Cut: see replaced_by',change='cut',mech='datapack',rep='exile_core:kiln_hatch',
+  notes='Rule 3: the vanilla furnace is cut for the kiln hatch (#410) and #exile_core:retired_furnaces keeps these cold, so a crafted one never lit; their recipes go too (content pass 2026-11-30)')
 
 if __name__ == '__main__':
-    sys.exit(emit(OUT, render(COLS, rows), f'quark/ledger.py ({len(rows)} rows)'))
+    sys.exit(emit(OUT, render(COLS, rows, '\n'), f'quark/ledger.py ({len(rows)} rows)'))

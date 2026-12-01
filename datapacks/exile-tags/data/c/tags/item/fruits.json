@@ -30,6 +30,10 @@
       "required": false
     },
     {
+      "id": "#c:fruits/mango",
+      "required": false
+    },
+    {
       "id": "#c:fruits/orange",
       "required": false
     },

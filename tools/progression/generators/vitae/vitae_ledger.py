@@ -326,7 +326,7 @@ r(n("blood_battery"), "Blood Battery", "block", 0, "no recipe (creative)", "hide
 r(n("test_energy_block"), "Test energy block", "block", 0, "debug", "hide", mech="none")
 
 # ============================================================ decor, book
-r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone, platinum)", "keep",
+r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", "keep",
   station="exile:masonry_table", notes="Decor now that the incense altar is cut")
 r(n("guide_book"), "Scriptura Vitae (guide book)", "item", 0, "book + redstone", "keep", station="exile:workbench", mech="none",
   notes="Guide books stay until the Ledger (#45); its ritual, Spiritus and flask chapters describe cut content (hook below)")

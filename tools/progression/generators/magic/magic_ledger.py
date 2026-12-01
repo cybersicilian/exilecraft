@@ -264,6 +264,11 @@ for p, n, a in [("chronicle", "The Chronicle", 2), ("ruined_book", "Ruined Book"
     r(ISS, i(p), n, "item", a, "loot (chronicle: gold + electrum)", "hook" if p != "chronicle" else "recipe",
       mech="core-hook" if p != "chronicle" else "datapack", rep="Ledger lore pages (#45)" if p != "chronicle" else "",
       notes="Lore book: logged in the Ledger")
+# Exile Core's own lore book rides in this family's file (the row was added to the CSV by hand, #45)
+r("exile_core", "exile_core:lore_book", "Lore Book", "item", 0,
+  "Structure loot (survey posts, cold camps, elder redwood cellars and the rest)", "keep", mech="none",
+  notes="verb: tells and teaches: data-pack journals, letters, field notes and treatises (exile/books); read once, kept "
+        "in the Ledger's library; a treatise raises its skill (#45)")
 for p, n, a in [("dead_king_phylactery", "Dead King Phylactery", 5), ("dead_king_phylactery_shard", "Phylactery Shard", 5),
                 ("bone_key", "Bone Key", 5), ("decrepit_key", "Decrepit Key", 5), ("cinderous_soulcaller", "Cinderous Soulcaller", 5)]:
     r(ISS, i(p), n, "item", a, "Act 5 boss loot or summon", "keep", mech="none", notes="Boss summons and vault keys")

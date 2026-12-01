@@ -8723,7 +8723,17 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:canopy_brown_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:canopy_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_red_mushroom_sapling",
       "act": 0,
       "change": "keep"
     },
@@ -8929,6 +8939,11 @@
       "act": 2,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:dead_canopy_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:durian_fruit",
@@ -9578,6 +9593,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:mature_redwood_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:meadow_pine_branch",
       "act": 0,
       "change": "hide"
@@ -9931,6 +9951,26 @@
       "act": 1,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:redwood_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:redwood_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:redwood_root",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:redwood_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:rooty_aether_dirt",
@@ -10393,6 +10433,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_redwood_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_rotten_branch",
       "act": 0,
       "change": "hide"
@@ -10818,6 +10863,11 @@
     },
     {
       "id": "exile_wilderness:latex",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:log_strap",
       "act": 0,
       "change": "keep"
     },

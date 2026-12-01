@@ -23710,6 +23710,14 @@
       "required": false
     },
     {
+      "id": "exile_core:redwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:redwood_root",
+      "required": false
+    },
+    {
       "id": "exile_core:resonance_cell_charged",
       "required": false
     },
@@ -23867,6 +23875,10 @@
     },
     {
       "id": "exile_core:stripped_red_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_redwood_branch",
       "required": false
     },
     {
