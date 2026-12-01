@@ -250,11 +250,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 - **2026-11-30 20:12 MST** · local-agent-mode-eng-journal · `h-150f2a` — Act 0 node map (docs/progression/acts/act-0-landfall.md) wired into the Landfall tab: the act ends on the capstone Copper sings (crafting the Cracked Tuning Fork, challenge frame), Act 1's first node is the fork's strike (new hint exile_frontier:fork_struck),… **Next:** At #1251's boot: a fresh world reaches act 1 only after Copper sings; the challenge toast and bell; the Peddler sells amethyst; a cold camp chest holds one shard; striking the fork earns Bells at nig… **Issues:** opened #1321; closed #1321.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-01 04:04 MST** · claude-code · `h-8736ed` — Landed the sweep/signals109 worktree, a parallel take on #1355 (a wiring signal stops AE2's molecular assembler) that main had already fixed in f7996c5e. **Next:** Ian runs the AE2 GameTest when the hold lifts: `./gradlew :exile-core:runGameTestServer -PwithAe2` (assemblerStopsOnASignal).
 - **2026-12-01 03:58 MST** · codex-mcp-client · `h-4be7c6` — Recovered diegetic Satiscraftory panels and Manifold cues; merged main and built and tested both mods. **Next:** After the game-slot hold is lifted, check miner and scanner panels and cues in the client under #1225 and #1271.
 - **2026-12-01 01:36 MST** · codex-mcp-client · `h-562361` — Resolved the origin/main merge, preserving the blood moon and main's eight additional Landfall milestones and regenerating advancement data (#907). **Next:** Runtime verification remains under #907 when the game-slot hold is lifted.
 - **2026-12-01 01:31 MST** · codex-mcp-client · `h-52ae6f` — Recovered progression event milestones and food salting, merged main and synchronized generated advancement data (#907). **Next:** Verify salting and event milestones in game under #907 once Ian lifts the game-slot hold.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 20:46 MST** · local-agent-mode-eng-journal · `h-8b1b20` — Merged every finished branch onto main: only claude/progression-systems' Ordeals commit (#907) was missing (18c890d9, compiled, pushed). **Next:** Ian boots fg27-test-all.
 <!-- /composite:deltas -->
 
