@@ -20,6 +20,10 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
 - **The tree** (L, or the Ledger's bookmark): one tab per act reached, one per trade begun. A tab appears when its root
   is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects).
+- **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
+  speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
+  on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,
+  2026-11-30). `tools/advancements/grounds.py` draws them (`--check` too); a new tab adds its hue there.
 - **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
   `after` was not yet earned completes the moment it is. Criteria are sticky.
 - **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax
@@ -55,7 +59,7 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 {
   "tab": "landfall", "mod": "exile_core", "act": 0,
   "title": "Landfall", "description": "Washed up with nothing.",
-  "icon": "minecraft:flint", "background": "minecraft:textures/block/sand.png",
+  "icon": "minecraft:flint", "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "opens": [ { "kind": "hint", "trigger": "exile_frontier:wake" } ],
   "nodes": {
     "clay": {

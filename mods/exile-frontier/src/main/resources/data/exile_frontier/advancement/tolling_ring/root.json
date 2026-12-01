@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.tolling_ring.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/amethyst_block.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false

@@ -5,7 +5,7 @@
   "title": "The Tolling Ring",
   "description": "The bells are quiet. Bellbronze holds a note, and a tuned core hums when I hold it.",
   "icon": "exile_frontier:bell_shard",
-  "background": "minecraft:textures/block/amethyst_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
   "nodes": {
     "night_bells": {
       "after": [

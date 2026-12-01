@@ -5,7 +5,7 @@
   "title": "The Ender Dragon",
   "description": "The Dragon is dead and the outer islands are open. The world is harder for it.",
   "icon": "minecraft:dragon_egg",
-  "background": "minecraft:textures/block/end_stone.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "nodes": {
     "eyes": {
       "after": [

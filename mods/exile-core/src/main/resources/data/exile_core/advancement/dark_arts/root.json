@@ -20,7 +20,7 @@
       "translate": "exile_core.adv.dark_arts.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/nether_wart_block.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/dark_arts.png",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false

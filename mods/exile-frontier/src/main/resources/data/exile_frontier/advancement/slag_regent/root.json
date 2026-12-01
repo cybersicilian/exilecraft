@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.slag_regent.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/basalt_side.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false

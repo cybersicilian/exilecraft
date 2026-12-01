@@ -4,7 +4,7 @@
   "title": "Glyphcraft",
   "description": "Source pooled in jars, glyphs scribed in a book. Spells built piece by piece.",
   "icon": "ars_nouveau:source_gem",
-  "background": "minecraft:textures/block/purpur_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/glyphcraft.png",
   "opens": [
     {
       "kind": "have",

@@ -5,7 +5,7 @@
   "title": "Landfall",
   "description": "Fire, an edge, a pot that holds water, a place to put things down. Enough to stay.",
   "icon": "minecraft:flint",
-  "background": "minecraft:textures/block/sand.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "nodes": {
     "awake": {
       "icon": "exile_frontier:cryopod",

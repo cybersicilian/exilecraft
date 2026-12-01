@@ -5,7 +5,7 @@
   "title": "Above the Sky",
   "description": "I have stood above the sky and on the Moon, and I know where the stars come from.",
   "icon": "minecraft:firework_rocket",
-  "background": "minecraft:textures/block/obsidian.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
   "nodes": {
     "rocket": {
       "after": [

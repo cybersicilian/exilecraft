@@ -5,7 +5,7 @@
   "title": "The Wither",
   "description": "A star from the Nether over a beacon, and a network that knows where everything is.",
   "icon": "minecraft:wither_skeleton_skull",
-  "background": "minecraft:textures/block/soul_sand.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
   "nodes": {
     "three_skulls": {
       "after": [

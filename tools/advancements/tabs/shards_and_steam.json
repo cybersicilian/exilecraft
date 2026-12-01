@@ -5,7 +5,7 @@
   "title": "Shards and Steam",
   "description": "Steam turns the shafts now, and the grey metals have their uses. The deep water lets me breathe.",
   "icon": "minecraft:amethyst_cluster",
-  "background": "minecraft:textures/block/copper_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
   "nodes": {
     "steam": {
       "after": [

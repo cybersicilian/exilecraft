@@ -5,7 +5,7 @@
   "title": "The Warden",
   "description": "The deep city is silent, and what it kept in its stone is mine to dig.",
   "icon": "minecraft:sculk_shrieker",
-  "background": "minecraft:textures/block/deepslate_tiles.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
   "nodes": {
     "deep_dark": {
       "after": [

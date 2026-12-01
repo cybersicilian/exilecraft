@@ -3561,6 +3561,10 @@ progression system." Guide: [advancements.md](advancements.md).
    residents, invasions #422) are left out until it lands. `ender_dragon/eyes` checks standing in a stronghold
    (vanilla's `follow_ender_eye` is stripped). An advancement the server doesn't know (its mod missing) never blocks
    an `after` or an act's opening, as a missing lead never blocked.
+- **Tab grounds are ours, one family.** Ian, 30 Nov 2026: the advancement composition was "hideous color pairing"
+   (vanilla block textures as tab backgrounds: honeycomb, redstone, purpur, prismarine, amethyst, bookshelf). Every tab
+   now has a generated 16x16 ground at one lightness and low saturation (acts L 0.20 S 0.16 speckled stone, trades
+   L 0.24 S 0.20 grained hide); the hue alone marks the tab. Palette in `tools/advancements/grounds.py`.
 
 ## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 

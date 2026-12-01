@@ -4,7 +4,7 @@
   "title": "Botany",
   "description": "Flowers that hum. Petals, pools of light and metal grown in mana.",
   "icon": "botania:white_mystical_flower",
-  "background": "minecraft:textures/block/moss_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/botany.png",
   "opens": [
     {
       "kind": "hint",
