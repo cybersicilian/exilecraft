@@ -70,6 +70,9 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.EdgeWind::onPlayerTick);
+        // The Boundary Seas past the land's circle, and sailing over the square's edge to the opposite one (2026-12-01).
+        com.cybersicilian.exile_wilderness.world.sea.SeaContinents.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.sea.SeaWrap::onPlayerTick);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);

@@ -13,6 +13,8 @@ public final class WildBiomes {
     public static final ResourceKey<Biome> HAZEL_COPPICE = key("hazel_coppice");
     /** A deep cave biome lit by foxfire, home of the Spore Cow and the glowworm; it replaced mushroom fields. */
     public static final ResourceKey<Biome> FOXFIRE_HOLLOWS = key("foxfire_hollows");
+    /** The open sea past the land's circle, out to where the world wraps (world/sea/BoundarySea). */
+    public static final ResourceKey<Biome> BOUNDARY_SEA = key("boundary_sea");
 
     private static ResourceKey<Biome> key(String name) {
         return ResourceKey.create(Registries.BIOME, ExileWilderness.id(name));

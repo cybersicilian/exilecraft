@@ -18,6 +18,13 @@ import java.util.concurrent.ConcurrentHashMap;
  * stray piece to the neighbour it touches. A region's terrain is read from probes over its own cells.
  */
 public final class Regions {
+    /**
+     * The Boundary Seas (Ian, 2026-12-01): every cell past the land's circle is one region, one name, wherever you
+     * cross into it. Its key sits off the site lattice.
+     */
+    public static final Region.Key BOUNDARY_SEAS = new Region.Key(Integer.MIN_VALUE, Integer.MIN_VALUE, -1);
+    static final String BOUNDARY_SEAS_NAME = "the Boundary Seas";
+
     /** Ground for callers with no terrain: open and level everywhere, so growth is plain weighted distance. */
     private static final Terrain LEVEL = new Terrain() {
         @Override
@@ -93,9 +100,13 @@ public final class Regions {
         Region.Key k = keys.get(ck);
         if (k == null) {
             double[] c = cells.centre(cell);
-            int ring = cells.ringOf(cell);
-            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
-            k = new Region.Key(s.sx(), s.sz(), ring);
+            if (cells.boundarySea(c[0], c[1])) {
+                k = BOUNDARY_SEAS;
+            } else {
+                int ring = cells.ringOf(cell);
+                Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
+                k = new Region.Key(s.sx(), s.sz(), ring);
+            }
             if (keys.size() > KEY_CACHE) {
                 keys.clear();
             }
@@ -184,6 +195,13 @@ public final class Regions {
      * grid, or closer for a small region until there are grid of them, or all of them. Reads only its own land.
      */
     public List<Sample> samples(Region.Key key, Terrain terrain) {
+        if (key.equals(BOUNDARY_SEAS)) {
+            List<Sample> out = new ArrayList<>();
+            for (int[] p : cells.boundaryProbes()) {
+                out.add(new Sample(p[0], p[1], terrain.height(p[0], p[1]), terrain.ground(p[0], p[1])));
+            }
+            return out;
+        }
         Site site = settledSite(key.sx(), key.sz());
         List<Long> points = claims.points(site, key.ring());
         int stride = Math.max(1, (int) Math.round(2.0 * size / (grid - 1) / claims.pitch()));
@@ -213,6 +231,12 @@ public final class Regions {
 
     /** Builds a region: its kind from its terrain, its name in its ring's voice, and its highest point if high. */
     public Region build(Region.Key key, Terrain terrain, Voices voices) {
+        if (key.equals(BOUNDARY_SEAS)) {
+            int[][] probes = cells.boundaryProbes();
+            int[] at = probes.length == 0 ? new int[] {0, 0} : probes[0];
+            Voice voice = voices.forRing(cells.ringName(cells.ringCount()), seed);
+            return new Region(key, RegionKind.SEA, voice.id(), "Boundary", BOUNDARY_SEAS_NAME, at[0], at[1], null);
+        }
         List<Sample> samples = samples(key, terrain);
         RegionKind kind = RegionKind.classify(samples, terrain.seaLevel());
         long h = Seeded.hash(seed, key.sx(), key.sz(), 0x4E61 + key.ring() * 131);

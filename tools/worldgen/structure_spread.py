@@ -3,7 +3,7 @@
 
     python3 tools/worldgen/structure_spread.py [--mods DIR] [--check]
 
-Every world is a finite disc: the overworld 10,000 blocks round (0, 0) with void beyond, each other dimension a disc
+Every world is a finite disc: the overworld's land 10,000 blocks round (0, 0) with the Boundary Seas beyond, each other dimension a disc
 of its own (DISCS below). Mods tuned their minecraft:random_spread spacing for endless worlds, so a sparse set can get
 one copy or none in the area it may stand in. This reads every structure_set the pack ships (the jars in --mods,
 default pack-run/server/mods of the main checkout, with Minecraft's and NeoForge's own data), with the repo's files
