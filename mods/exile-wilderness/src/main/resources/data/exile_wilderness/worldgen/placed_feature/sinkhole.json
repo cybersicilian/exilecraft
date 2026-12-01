@@ -6,6 +6,9 @@
       "chance": 150
     },
     {
+      "type": "exile_wilderness:globe_density"
+    },
+    {
       "type": "minecraft:in_square"
     },
     {
