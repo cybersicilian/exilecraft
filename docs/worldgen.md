@@ -664,7 +664,7 @@ more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing
 Ian (2026-11-29): "In the world gen, I'd like geography to have generated names and regions, just to make it feel
 alive, and have villages, landmarks, etc., key off of terrain and the names. Rivers should have names, etc." (#485)
 
-The land itself is named: regions, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
+The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
 from the seed alone, so nothing is saved and every player sees the same map.
 
 - **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
@@ -695,6 +695,37 @@ from the seed alone, so nothing is saved and every player sees the same map.
   kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
   Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
+  - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
+    `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
+    Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
+    **strait** ("the Wether Sound", "the Kyle of Ash", "the Strait of Oris", "Fretum Corant"); land on eleven or more
+    bearings opening one way is a **bay** ("Kettle Bay", "the Marl Firth", "the Gulf of Ys", "Sinus Velex"); land on
+    three or fewer is the open **deeps** ("the Crow Main", "the Deeps of Thal", "Oceanus Brax"); the rest stay a
+    **sea** ("Rush Water", "the Hollin Flow", "the Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
+    2026-12-01 export of seed 7345393490440590965 the 210 sea regions read as 147 seas, 30 straits, 26 bays and 7
+    deeps. The kinds are `RegionKind` BAY, STRAIT and DEEPS beside SEA (`kind.water()`), so discovery, maps and the
+    Ledger treat them as seas.
+  - *Neighbours don't share a stem.* That export also had "the Sea of Serwen" three times and 29 other names twice.
+    A region keeps its first stem unless an earlier region (a lower site slot within two, in its ring or either next
+    to it) drew the same first; then it draws again (`Regions.stem`). It stays a pure function of the key; names
+    far apart can still repeat.
+- **Islands and lands** (Ian, 2026-12-01: "landmasses as well need their distinct names too"). A landmass is one
+  connected run of dry ground; only the sea parts it, so rivers and shores don't cut an island in two
+  (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid
+  misses, on an 8-block one, and takes its name from its smallest sample, so it has one name wherever you land.
+  Its size class names it in its ring's voice (`landmass.sizes` in `overworld.json`, forms in `voices.json`):
+  - a **skerry** under 0.05 km2 ("Ash Skerry", "the Tooth of Lumis", "Scopulus Vex");
+  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "the Pearl of Selion", "Insula Corus Minor");
+  - an **isle** under 3 ("the Isle of Brack", "Otter Isle", "Insula Cororum");
+  - an **island** under 15 ("Caeris", "Seraeth", "Insula Velara");
+  - a **land** past that ("Terra Braxent", "the Cinder Mainland", "Greywetherland").
+
+  The 2026-12-01 export had land on 30% of the disc: 3 lands (43, 21 and 15 km2), 5 islands, 15 isles, 47 islets
+  and some hundreds of skerries; the biggest trace is about 10,000 samples. `Geography.landAt`, `landNow` (never
+  waits) and `landWithin` answer it. Landing on an islet or bigger for the first time is a discovery (`land/isle`
+  and so on, `discovery_xp` kind `land`); maps letter land that covers a hundredth of the map or more
+  (`Label.LAND`); `{land}` is a landmark-title token ("The Observatory on the Isle of Stan"); and
+  `/exile_wilderness places` lists the land round you.
 - **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from
   its smallest sample, so it keeps one name ("the Crowlingbrook", "the Ysilara") from source to sea, wherever you
   meet it. A lake is a small run of still water that closes (a run bigger than the cap is open sea, which the coast
@@ -760,15 +791,16 @@ from the seed alone, so nothing is saved and every player sees the same map.
 
 **How it's built.**
 - The core is plain Java in `mods/exile-wilderness/.../geo/`, with no Minecraft types, and has JUnit tests
-  (`./gradlew :exile-wilderness:test`): `Voice` and `Voices`, `Regions` and `RegionKind`, `Flood` and `WaterIndex`, and
-  `Geography`.
+  (`./gradlew :exile-wilderness:test`): `Voice` and `Voices`, `Regions` and `RegionKind`, `SeaShape`, `Flood`,
+  `WaterIndex` and `LandIndex`, and `Geography`.
 - It reads the world through two interfaces: `Cells` (the ring layout's cells, which `RingLayout` implements) and
   `Terrain` (ground and height). `world/places/LevelTerrain` reads those from the chunk generator, so names work on
   land that hasn't generated, from any thread.
 - The data is `data/exile_wilderness/geography/`:
   - `voices.json` holds each culture's stems and forms per feature. A voice without a form borrows the Settler one.
   - `overworld.json` holds the region size and probe grid, the trace caps, which voices name each ring (by weight),
-    and `landmark_titles` (tokens `{region}`, `{on}`, `{peak}`, `{river}`, `{stem}`, `{name}`).
+    `landmark_titles` (tokens `{region}`, `{on}`, `{peak}`, `{river}`, `{land}`, `{stem}`, `{name}`), `sea_shape`
+    and `landmass`.
 - The core lives in Exile Wilderness rather than `libs/exile-rules`. Putting it in the rules library would make
   Wilderness need Exile Core, and the Exile Lens runtime doesn't load Core. It has no Minecraft types, so it can move
   to `libs/exile-rules` when Wilderness takes Core as a dependency.
