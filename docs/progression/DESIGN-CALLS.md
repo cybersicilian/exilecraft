@@ -4589,8 +4589,9 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
 2. **Acts by monster (default).** Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8 (the End). Each anchor is
    held to its ring, and each band follows the act table. They are side hunts beside the boss ladder: none drops an
    act-opening core.
-3. **Two dodges (default).** The roll is the everyday move; Adrenaline's dash stays the boss-only burst. If Ian wants
-   one dodge, merge them under #1474.
+3. **One dodge (Ian, 2026-12-01: "I also want a single dodge").** Monster Expansion's roll is the pack's one dodge,
+   on one key. Adrenaline keeps its meter but loses its own dash: a full meter makes the next roll a longer,
+   invulnerable burst. Rolling trains Dodging (#1474).
 4. **Gear becomes prefabs; the Foundry goes with them.** Every monster weapon and armor set has a verb, so none is cut.
    They stay live (hook) until #1470. Vanilla-tier maces and spears are cut now.
 5. **Damage types for Tinkers** (`weapon_data/exilecraft_tinkers.json`). The mattock and kama count as SLASHING,
@@ -4598,3 +4599,7 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
 6. **Pet gear is not rule 6.** Kobeko armor, including the iron, gold, diamond and netherite sets, stays as pet
    gear, gated by its metal's act.
 7. **Kill coins by act** (silver, gold, platinum), and only for player kills, as the bosses pay.
+8. **Each monster spawns once per anchor (upstream).** An anchor spawns its monster when its chunk generates, and the
+   monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
+   ring fit, so there are several of each species across the world. Repeat hunts will come from bounties: upstream's
+   slay quests already spawn a fresh target, and #1472 turns them into bounties.

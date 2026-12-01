@@ -51,7 +51,8 @@ Monster Hunter-style large monsters, plus the systems for fighting them:
 - **The guidebook is hidden** (rule 4). Monstereology pages go to the Ledger bestiary, and the hunt quests become
   bounties (#1472).
 - **Organs** are prefab cores now, and Alchemy reagents later (#1473).
-- **The roll** stays beside Adrenaline's boss-only burst dodge. Making it train Dodging is #1474.
+- **The roll is the pack's one dodge** (Ian). Adrenaline's dash folds into it: a full meter makes the next roll an invulnerable burst. It trains Dodging (#1474).
+- **Each anchor spawns its monster once**, persistently. Repeat hunts come from bounties (#1472).
 
 ## Open
 
