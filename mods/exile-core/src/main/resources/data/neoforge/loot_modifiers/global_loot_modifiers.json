@@ -2,6 +2,7 @@
   "replace": false,
   "entries": [
     "exile_core:keep_state",
-    "exile_core:specimens"
+    "exile_core:specimens",
+    "exile_core:pelts"
   ]
 }

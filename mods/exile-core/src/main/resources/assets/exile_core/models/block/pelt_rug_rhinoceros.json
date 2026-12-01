@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/pelt_rug_template",
+  "textures": {
+    "fur": "exile_core:block/pelt_rug_rhinoceros"
+  }
+}

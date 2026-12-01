@@ -25,8 +25,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -64,6 +66,11 @@ public final class HuntTrophies {
 
     /** Species that never earn a trophy: bosses (their trophies are their own) and anything a pack lists. */
     public static final TagKey<EntityType<?>> NO_TROPHY = TagKey.create(Registries.ENTITY_TYPE, id("hunt/no_trophy"));
+    /**
+     * Trophy blocks that never ward (#1236): a pelt rug is a trophy to the furniture table and the museum, but the ward
+     * stays the 50th kill's.
+     */
+    public static final TagKey<Block> NO_WARD = TagKey.create(Registries.BLOCK, id("hunt/no_ward"));
     /** The hunt banner's charge: a beast's skull over crossed spears (data/exile_core/banner_pattern/hunt_trophy.json). */
     public static final ResourceKey<BannerPattern> PATTERN = ResourceKey.create(Registries.BANNER_PATTERN, id("hunt_trophy"));
     /** The furniture-table row every mounted trophy scores as (data/exile_core/exile/furniture/hunt.json). */
@@ -79,6 +86,7 @@ public final class HuntTrophies {
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.register(new HuntEvents());
+        com.cybersicilian.exile_core.hunt.pelt.Pelts.init(modBus);
     }
 
     /** Whether kills of this species count toward trophies: creatures and monsters, never bosses or players. */
@@ -92,6 +100,11 @@ public final class HuntTrophies {
 
     public static Optional<ResourceLocation> species(@Nullable BlockEntity be) {
         return be == null ? Optional.empty() : Optional.ofNullable(be.components().get(TROPHY.get()));
+    }
+
+    /** Whether a trophy in this block keeps its species from spawning in town (most do; see {@link #NO_WARD}). */
+    public static boolean wards(BlockState state) {
+        return !state.is(NO_WARD);
     }
 
     /** The species of the trophy mounted at {@code pos}, if a trophy hangs there. */

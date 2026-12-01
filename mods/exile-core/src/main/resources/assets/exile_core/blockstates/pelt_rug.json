@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,pattern=tinted": {
+      "model": "exile_core:block/pelt_rug_tinted"
+    },
+    "facing=north,pattern=tiger": {
+      "model": "exile_core:block/pelt_rug_tiger"
+    },
+    "facing=north,pattern=snow_leopard": {
+      "model": "exile_core:block/pelt_rug_snow_leopard"
+    },
+    "facing=north,pattern=gorilla": {
+      "model": "exile_core:block/pelt_rug_gorilla"
+    },
+    "facing=north,pattern=elephant": {
+      "model": "exile_core:block/pelt_rug_elephant"
+    },
+    "facing=north,pattern=rhinoceros": {
+      "model": "exile_core:block/pelt_rug_rhinoceros"
+    },
+    "facing=east,pattern=tinted": {
+      "model": "exile_core:block/pelt_rug_tinted",
+      "y": 90
+    },
+    "facing=east,pattern=tiger": {
+      "model": "exile_core:block/pelt_rug_tiger",
+      "y": 90
+    },
+    "facing=east,pattern=snow_leopard": {
+      "model": "exile_core:block/pelt_rug_snow_leopard",
+      "y": 90
+    },
+    "facing=east,pattern=gorilla": {
+      "model": "exile_core:block/pelt_rug_gorilla",
+      "y": 90
+    },
+    "facing=east,pattern=elephant": {
+      "model": "exile_core:block/pelt_rug_elephant",
+      "y": 90
+    },
+    "facing=east,pattern=rhinoceros": {
+      "model": "exile_core:block/pelt_rug_rhinoceros",
+      "y": 90
+    },
+    "facing=south,pattern=tinted": {
+      "model": "exile_core:block/pelt_rug_tinted",
+      "y": 180
+    },
+    "facing=south,pattern=tiger": {
+      "model": "exile_core:block/pelt_rug_tiger",
+      "y": 180
+    },
+    "facing=south,pattern=snow_leopard": {
+      "model": "exile_core:block/pelt_rug_snow_leopard",
+      "y": 180
+    },
+    "facing=south,pattern=gorilla": {
+      "model": "exile_core:block/pelt_rug_gorilla",
+      "y": 180
+    },
+    "facing=south,pattern=elephant": {
+      "model": "exile_core:block/pelt_rug_elephant",
+      "y": 180
+    },
+    "facing=south,pattern=rhinoceros": {
+      "model": "exile_core:block/pelt_rug_rhinoceros",
+      "y": 180
+    },
+    "facing=west,pattern=tinted": {
+      "model": "exile_core:block/pelt_rug_tinted",
+      "y": 270
+    },
+    "facing=west,pattern=tiger": {
+      "model": "exile_core:block/pelt_rug_tiger",
+      "y": 270
+    },
+    "facing=west,pattern=snow_leopard": {
+      "model": "exile_core:block/pelt_rug_snow_leopard",
+      "y": 270
+    },
+    "facing=west,pattern=gorilla": {
+      "model": "exile_core:block/pelt_rug_gorilla",
+      "y": 270
+    },
+    "facing=west,pattern=elephant": {
+      "model": "exile_core:block/pelt_rug_elephant",
+      "y": 270
+    },
+    "facing=west,pattern=rhinoceros": {
+      "model": "exile_core:block/pelt_rug_rhinoceros",
+      "y": 270
+    }
+  }
+}

@@ -35,6 +35,16 @@ public final class HuntBanners {
         return stack;
     }
 
+    /**
+     * A species' spawn-egg colour, 0xAARRGGBB: {@code layer} 0 the background, 1 the spots; grey and black for a species
+     * with no egg. Pelts and rugs are tinted with it, as the banner's dyes are picked from it.
+     */
+    public static int eggColour(EntityType<?> type, int layer) {
+        SpawnEggItem egg = SpawnEggItem.byId(type);
+        int rgb = egg != null ? egg.getColor(layer) : layer == 0 ? NO_EGG_FIELD : NO_EGG_CHARGE;
+        return 0xFF000000 | rgb;
+    }
+
     /** The dye nearest an RGB colour, never the one with id {@code skip} (so the charge stands out from the field). */
     static DyeColor dye(int rgb, int skip) {
         DyeColor[] dyes = DyeColor.values();

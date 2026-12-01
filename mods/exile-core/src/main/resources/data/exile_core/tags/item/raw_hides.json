@@ -1,6 +1,7 @@
 {
   "values": [
     "exile_core:raw_hide",
+    "exile_core:pelt",
     {
       "id": "naturalist:hide",
       "required": false

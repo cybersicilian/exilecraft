@@ -18,6 +18,7 @@
     "CampfireStageMixin",
     "DryingRackWeatherMixin",
     "DryingRackTakeMixin",
+    "DryingRackKeepsMixin",
     "KegFermentingMixin",
     "StillwingAvoidMixin",
     "TreeStopGrowthMixin",

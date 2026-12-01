@@ -97,15 +97,16 @@ public final class TrophyWard {
     public static Optional<SettlementData.Town> mount(ServerLevel level, BlockPos pos, @Nullable ServerPlayer by) {
         Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, pos);
         if (species.isEmpty()) return Optional.empty();
+        boolean wards = HuntTrophies.wards(level.getBlockState(pos)); // a pelt rug only exhibits (#1236)
         SettlementData data = SettlementData.get(level.getServer());
         Optional<SettlementData.Town> town = data.townAt(level, pos);
         town.ifPresent(t -> {
-            t.settlement.ward.mount(species.get().toString(), pos(pos));
+            if (wards) t.settlement.ward.mount(species.get().toString(), pos(pos));
             // One room scan, on hanging only: a trophy hung in a museum is also a donation (#756).
             if (RoomsAt.typeNear(level, pos).orElse(null) == RoomType.MUSEUM) t.settlement.exhibit(species.get().toString());
             changed(data);
         });
-        if (by != null) {
+        if (by != null && wards) {
             if (town.isPresent()) Cue.done(level, pos);
             else Cue.no(by, pos); // The trophy is mounted, but wards no town here.
         }
@@ -125,7 +126,7 @@ public final class TrophyWard {
                 for (BlockPos p : List.copyOf(level.getChunk(cx, cz).getBlockEntities().keySet())) {
                     if (!TownGround.inColumn(c.getX(), c.getZ(), p.getX(), p.getZ())) continue;
                     Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, p);
-                    if (species.isEmpty()) continue;
+                    if (species.isEmpty() || !HuntTrophies.wards(level.getBlockState(p))) continue;
                     town.settlement.ward.mount(species.get().toString(), pos(p));
                     n++;
                 }

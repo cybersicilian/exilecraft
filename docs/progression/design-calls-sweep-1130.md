@@ -660,3 +660,27 @@ Defaults taken from the early-chemistry calls (docs/progression/chemistry-early.
 **One kick per network per day** (24,000 ticks), a default. Without a cooldown, kicking a network every minute kept an
 overstressed setup turning forever, which undoes Create's stress budget. The cooldown is kept per network id and isn't
 saved, the same as the kicks themselves. Rebuilding a network gives it a new id, which is the price of not saving it.
+
+## Pelts and pelt rugs (#1236)
+
+Default calls (sweep lane, not Ian's), building Ian's pelt call (DESIGN-CALLS § "Mob uses and factions", item 4):
+
+1. **A pelt drops only to a player's kill, on a coin flip; every kill from Hunting 99.** The doc says the tag drops
+   a pelt and that the 99 unlock "now means a pelt from every kill", so below 99 it is one kill in two
+   (`PeltRules.BASE_CHANCE`). A mob killed by anything but a player (wolves, a turret, fall damage) drops none; nor
+   does shearing or brushing one. The 99 unlock now reads "every kill of a pelted beast gives its pelt".
+2. **Salting is its own step on the stump:** one pelt and one salt (`#c:dusts/salt`) make a salted pelt
+   (`exile_core:pelt_salting`, a two-cell recipe that keeps the species). Only a salted pelt dries into a rug (12000
+   ticks, a little longer than leather); a bare pelt on the rack stays a pelt. The rack's fixed result takes the
+   pelt's species through `mixin/DryingRackKeepsMixin`. A pelt (salted or not) is still a raw hide and tans.
+3. **A rug is a hunt trophy in every way but the ward.** It carries `exile_core:trophy`, so it scores on the
+   furniture table's hunt row, is a museum donation when laid in a museum, and its first laying per species pays
+   Hunting's mount XP. It does not ward its species from town (`#exile_core:hunt/no_ward`): the ward stays the 50th
+   kill's verb, and a one-kill rug would otherwise make the banner pointless for 22 species.
+4. **Naturalist's tiger joins the tag and shares the tiger rug.** Alex's tiger no longer spawns (cut as Naturalist's
+   duplicate), so without it the tiger rug, one of Ian's big five, could not be had. The tag is otherwise the doc's
+   21.
+5. **The rug is one block with a `pattern` state** (the tinted rug and the big five's five), laid flat like a carpet,
+   head away from whoever lays it. Art: `tools/textures/pelts.py` (the tinted rug and pelt in spawn-egg layers; the
+   big five drawn on their own: the tiger's stripes, the snow leopard's rosettes, the gorilla's silver saddle, the
+   elephant's ears, trunk and tusks, the rhino's horn and folds). Three fur ramps added to `palette.json`.

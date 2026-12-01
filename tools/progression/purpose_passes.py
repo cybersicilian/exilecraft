@@ -14,7 +14,7 @@ detail (what the audit saw). Passes read only the Ctx, so another checker can re
 
 A ledger row whose notes start with `verb:` names a verified job (check_purpose.verb_of); every pass skips it.
 """
-import fnmatch, json, re
+import fnmatch, glob, json, os, re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from types import SimpleNamespace
@@ -189,9 +189,26 @@ SUMMON = re.compile(r"(servant|minion|summon|familiar|bound_|loyal_|ally|compani
 NOT_A_JOB = {"bestiary"}
 
 
+# Drops a global loot modifier (code, so no loot table shows it) gives every member of one of our entity tags:
+# tag -> item. Pelts (#1236): hunt/pelt/PeltModifier drops exile_core:pelt from #exile_core:pelted.
+TAG_DROPS = {"exile_core:pelted": "exile_core:pelt"}
+
+
+def tag_drops():
+    """Entity id -> the items TAG_DROPS gives it, read from our mods' entity_type tags."""
+    out, root = defaultdict(set), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
+    for tag, item in TAG_DROPS.items():
+        ns, path = tag.split(":", 1)
+        for f in glob.glob(os.path.join(root, f"mods/*/src/main/resources/data/{ns}/tags/entity_type/{path}.json")):
+            for v in json.load(open(f)).get("values", []):
+                out[v if isinstance(v, str) else v.get("id", "")].add(item)
+    return out
+
+
 def mobs(c):
     """Live mobs with no useful drop and no job but a bestiary page (see NOT_A_JOB)."""
     led = Prefixed(c.rows, "mob:")
+    by_tag = tag_drops()
     ents = (c.w.idx or {}).get("entities", set())
     spawn_in = defaultdict(set)
     for sid, j in c.structures.items():
@@ -210,7 +227,7 @@ def mobs(c):
         row = led.row(e)
         if not is_mob or not live(row) or NOT_MOB.search(name) or SUMMON.search(name):
             continue
-        drops = c.table_items(table) | {i for t in c.tables if t.startswith(table + "/") for i in c.table_items(t)}
+        drops = c.table_items(table) | {i for t in c.tables if t.startswith(table + "/") for i in c.table_items(t)} | by_tag.get(e, set())
         useful = sorted(i for i in drops if c.useful(i))
         jobs = mob_jobs(c, e, row)
         if useful or jobs.keys() - NOT_A_JOB:
