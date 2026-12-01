@@ -15,7 +15,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
 | Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; two rosters, the Hollowed Muster (#421 playtest) and Smog Night (MineTorio's biters, #1146) |
-| Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air and the act of the players near it; MineTorio's biters are the polluter band | Legends `raids/RaidForce`, `legends/raid_forces/*.json` | Built (#1146); in-game unverified |
+| Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
 | Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); residents and recruits follow (#1281, #1282) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
@@ -162,7 +162,13 @@ bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber r
 Without MineTorio the file is left out and bands are as before. A force's optional `lair` (a `core` block on a
 patch of `ground`, #1277) is what an escaped leader's lair is built from: an escaped biter leader founds a MineTorio
 biter spawner on coarse dirt, a real nest to clear; with no `lair`, or a core that isn't registered, it's the
-raiders' camp. A town that hangs a force's war banner gets no more
+raiders' camp. A force's optional `biomes` (ids or `#tags`, #1284) draws it only to a town with one of them
+near it, on the surface or up to 48 blocks under it; its optional `snare` is a block each member lays once, at its
+feet, within 32 blocks of its target. **The kobolds** (`kobolds.json`, Mobs of Mythology) come to towns by a swamp
+or a cave (`#c:is_swamp`, `#c:is_cave`): kobolds from Act 1, warriors from 2, all melee, and each lays a snare
+(`exile_legends:snare`) that holds the first player or townsperson who walks into it for 3 seconds and is spent;
+monsters step over it, it drops nothing and rots after a day. A smoky town by a swamp still draws the biters (the
+higher line wins), and a town friendly with the kobold warrens draws neither their bands nor their snares. A town that hangs a force's war banner gets no more
 bands from that force (below).
 
 ## What invasions leave behind

@@ -103370,6 +103370,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_legends:snare",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_legends:wet_stone",
       "act": 0,
       "change": "keep"

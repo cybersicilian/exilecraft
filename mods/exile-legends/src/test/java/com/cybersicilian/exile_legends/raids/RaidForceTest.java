@@ -61,6 +61,21 @@ class RaidForceTest {
     }
 
     @Test
+    void koboldsComeFromSwampsAndCavesAndLaySnares() throws java.io.IOException {
+        RaidForce k = RaidForce.parse("exile_legends:kobolds", JsonParser.parseString(Files.readString(
+                Path.of("src/main/resources/data/exile_legends/legends/raid_forces/kobolds.json"))).getAsJsonObject());
+        assertEquals(List.of("#c:is_swamp", "#c:is_cave"), k.biomes());
+        assertEquals(Optional.of("exile_legends:snare"), k.snare());
+        assertFalse(k.draws(0, 0), "no kobolds before Act 1");
+        assertEquals(Optional.of("mobs_of_mythology:kobold"), k.leader(1));
+        assertEquals(Optional.of("mobs_of_mythology:kobold_warrior"), k.leader(2));
+        assertEquals("exile_legends:biters", RaidForce.choose(List.of(k, biters()), 0.5, 3).orElseThrow().id(), "smoke wins");
+        assertEquals("exile_legends:kobolds", RaidForce.choose(List.of(k, biters()), 0, 3).orElseThrow().id());
+        assertEquals(List.of(), biters().biomes(), "a force without biomes comes anywhere");
+        assertEquals(Optional.empty(), biters().snare());
+    }
+
+    @Test
     void theHighestLineAForceClearsWins() {
         String low = "{\"min_pollution\": 0.1, \"leader\": [{\"entity\": \"a:l\"}], \"roles\": {\"melee\": [{\"entity\": \"a:m\"}]}}";
         String high = low.replace("0.1", "0.6");

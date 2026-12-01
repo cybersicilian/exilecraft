@@ -1,5 +1,5 @@
 {
-  "_comment": "Mobs of Mythology's kobold warrens (\u00a7 4). Start wary. Wants: raw ore and shiny things. Their nightly band force (swamps and caves, snares) is a follow-up.",
+  "_comment": "Mobs of Mythology's kobold warrens (\u00a7 4). Start wary. Wants: raw ore and shiny things. Their nightly band force (raid_forces/kobolds.json: swamps and caves, snares, #1284) spares a friendly town.",
   "name": "The Kobold Warrens",
   "requires": [
     "mobs_of_mythology"
@@ -14,6 +14,8 @@
     "#c:gems"
   ],
   "locked": false,
-  "forces": [],
+  "forces": [
+    "exile_legends:kobolds"
+  ],
   "invasions": []
 }

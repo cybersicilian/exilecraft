@@ -29,9 +29,13 @@ import java.util.Random;
  * loader, {@code RaidsInit.Forces}). An optional {@code "lair": {"core": "minetorio:biter_spawner", "ground":
  * "minecraft:coarse_dirt"}} is what an escaped leader's lair is built from (#1277): the core block at its middle on a
  * patch of the ground block; without it, or when the core isn't registered, the lair is the human raiders' camp.
+ * An optional {@code "biomes": ["#c:is_swamp", "minecraft:lush_caves"]} (ids or {@code #tags}) draws the force only to
+ * a town with one of them near it, on the surface or below ({@link ForceHabits#near}); an optional {@code "snare":
+ * "exile_legends:snare"} is a block each member lays once as it closes on the town (#1284, {@link ForceHabits}).
  */
 public record RaidForce(String id, String name, List<String> requires, double minPollution, RaidTarget target,
-                        List<Member> leader, Map<RaidDirector.Role, List<Member>> roles, Optional<Lair> lair) {
+                        List<Member> leader, Map<RaidDirector.Role, List<Member>> roles, Optional<Lair> lair,
+                        List<String> biomes, Optional<String> snare) {
     /** An entity id and the act it joins the force at. */
     public record Member(String entity, int act) {
     }
@@ -87,8 +91,11 @@ public record RaidForce(String id, String name, List<String> requires, double mi
             if (!l.has("core")) throw new IllegalArgumentException(id + ": a lair needs a core block");
             lair = Optional.of(new Lair(l.get("core").getAsString(), l.has("ground") ? l.get("ground").getAsString() : ""));
         }
+        List<String> biomes = new ArrayList<>();
+        if (o.has("biomes")) o.getAsJsonArray("biomes").forEach(e -> biomes.add(e.getAsString()));
+        Optional<String> snare = o.has("snare") ? Optional.of(o.get("snare").getAsString()) : Optional.empty();
         return new RaidForce(id, name, List.copyOf(requires), line, target, members(id, o.getAsJsonArray("leader")),
-                Map.copyOf(roles), lair);
+                Map.copyOf(roles), lair, List.copyOf(biomes), snare);
     }
 
     private static List<Member> members(String id, JsonArray a) {

@@ -42,6 +42,7 @@ class FactionTest {
         assertTrue(f.get("umvuthana").start() < -25, "the Umvuthana start hostile");
         assertEquals("mowziesmobs:umvuthi", f.get("umvuthana").liftedBy());
         assertTrue(f.get("hollowed").invasions().contains("exile_legends:hollowed_muster"));
+        assertTrue(f.get("kobolds").forces().contains("exile_legends:kobolds"), "a friendly town is spared the kobold bands");
     }
 
     @Test

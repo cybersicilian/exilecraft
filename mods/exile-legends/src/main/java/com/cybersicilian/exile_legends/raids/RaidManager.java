@@ -182,9 +182,7 @@ public final class RaidManager {
             leader = new RaidLeader(UUID.randomUUID(),
                     RaidDirector.name(RaidsInit.Names.INSTANCE.firsts(), RaidsInit.Names.INSTANCE.seconds(), RNG), s.id, s.name);
             leader.raidsLed = 1;
-            leader.force = RaidForce.choose(RaidsInit.Forces.INSTANCE.all().stream()
-                            .filter(f -> !FactionHooks.spares(server, s.id, f.id())).toList(), threat.pollution(), act)
-                    .map(RaidForce::id).orElse("");
+            leader.force = ForceHabits.choose(server, level, town, threat.pollution(), act).map(RaidForce::id).orElse("");
             returning = false;
             data.leaders.put(leader.id, leader);
         }
@@ -421,7 +419,7 @@ public final class RaidManager {
         return true;
     }
 
-    private static Optional<Block> block(String id) {
+    static Optional<Block> block(String id) {
         ResourceLocation rl = id.isEmpty() ? null : ResourceLocation.tryParse(id);
         return rl == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(rl);
     }

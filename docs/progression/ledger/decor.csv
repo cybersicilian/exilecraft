@@ -2099,6 +2099,7 @@ exile_legends,exile_legends:betrothal_ring,Betrothal Ring,item,2,A gold ingot an
 exile_legends,exile_legends:raider_trophy,Raider Trophy,item,1,Dropped by raid leaders,,,,keep,none,,"verb: given by code: the raid's trophy; A beaten raid's proof, hung in town (#682)"
 exile_legends,exile_legends:wet_stone,Wet Stone,block,0,"World generation, y 8 to 56",,,,keep,none,,"Damp stone around seeps (gen_ores row, only with Exile Legends) (#682)"
 exile_legends,exile_legends:seep,Seep,block,0,World generation,,,,keep,none,,Water that floods a tunnel dug into it (#177) (#682)
+exile_legends,exile_legends:snare,Snare,block,1,Laid by kobold raid bands on their march (world only),,,,keep,none,,"verb: hold: the first player or townsperson to walk into it is held fast for 3 s and it is spent; drops nothing, rots after a day (#1284)"
 exile_legends,exile_legends:rat_spawn_egg,Rat Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 alpinewhispers,alpinewhispers:fairy_lights,Fairy Lights,block,4,Not offered: dustydecorations:fairy_lights does this job,,,,hide,datapack,dustydecorations:fairy_lights,#looks: one string of fairy lights; recipes off
 beachparty,beachparty:thatch,Thatch,block,0,Not offered: quark:thatch does this job,,,,hide,datapack,quark:thatch,#looks: one thatch: Quark's; recipes off

@@ -21,6 +21,11 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -31,6 +36,7 @@ import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
 /** The raider who got away (Living world tab, idea 6). {@link #init} is the one line ExileLegends calls. */
 public final class RaidsInit {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileLegends.MOD_ID);
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileLegends.MOD_ID);
     static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileLegends.MOD_ID);
 
@@ -41,6 +47,11 @@ public final class RaidsInit {
     public static final DeferredItem<RaiderTrophyItem> RAIDER_TROPHY = ITEMS.registerItem("raider_trophy",
             RaiderTrophyItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant());
 
+    /** A band's snare (#1284): world-only, no item, drops nothing. */
+    public static final DeferredBlock<SnareBlock> SNARE = BLOCKS.registerBlock("snare", SnareBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).instabreak().sound(SoundType.WOOL).noCollission()
+                    .noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY));
+
     private RaidsInit() {
     }
 
@@ -48,6 +59,7 @@ public final class RaidsInit {
         RaidDirector.addSource(ThreatPressure.POLLUTION);
         RaidDirector.addSource(ThreatPressure.EVOLUTION);
         ITEMS.register(modBus);
+        BLOCKS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(RAIDER_TROPHY.get());
@@ -60,6 +72,7 @@ public final class RaidsInit {
         com.cybersicilian.exile_legends.factions.FactionHooks.register(game);
         game.addListener((RegisterCommandsEvent e) -> RaidManager.registerCommand(e.getDispatcher()));
         game.addListener(RaidManager::onServerTick);
+        game.addListener(ForceHabits::onServerTick);
         game.addListener(RaidManager::onDeath);
         game.addListener(RaidManager::onIncomingDamage);
         game.addListener(RaidManager::onJoin);

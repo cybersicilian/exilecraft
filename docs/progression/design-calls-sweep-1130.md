@@ -699,3 +699,20 @@ Defaults taken from the early-chemistry calls (docs/progression/chemistry-early.
    warded mobs get malus -1 for it). A mob knocked onto it is not pushed back.
 4. **Upkeep.** Rain on the line clears it at a random tick (about a minute of rain per block); flowing water washes it
    away; breaking it gives nothing back. One Warding XP per line sprinkled.
+
+## Kobold bands and snares (#1284)
+Defaults for the kobold warrens' nightly band (`legends/raid_forces/kobolds.json`):
+
+1. **Swamps and caves draw them**: `#c:is_swamp` or `#c:is_cave` within 48 blocks of the town's centre, on the
+   surface or up to 48 blocks under it (cave biomes lie under the surface). Wary towns draw them too; only friendly
+   and allied towns are spared, the same line as every faction's bands.
+2. **Smoke wins over swamp**: a town that clears the biters' line (0.1 air) still draws the biters. The higher line is
+   the more particular force, as before.
+3. **Kobolds from Act 1, warriors from 2** (their ledger acts), all melee: the other roles send melee kobolds.
+4. **One snare per kobold**, laid at its feet once it is within 32 blocks of the town's centre and not fighting. The
+   snare is a new world-only block, `exile_legends:snare` (no trap block in the pack fit: the rat trap catches rats,
+   and Structure traps, #1197, are turrets). It reuses vanilla's tripwire and stripped spruce textures, so it has no
+   new art.
+5. **A snare holds, it doesn't hurt**: the first player (not creative) or townsperson to walk in gets Slowness VII for
+   3 seconds (no walking), and the snare is spent. Monsters step over it. It drops nothing, breaks with one hit and
+   rots after a day, so a night's snares don't pile up round the town.
