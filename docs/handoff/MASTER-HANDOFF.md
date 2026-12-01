@@ -3,7 +3,7 @@
 One page for all of the night's chats. `HANDOFF.md` stays the entry point and links here. The paste-ready prompt for
 the next agent is [MASTER-PROMPT.md](MASTER-PROMPT.md).
 
-**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the repository, folder and journal project keep the name exilecraft for now. Every SHA
+**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the GitHub repository is now `cybersicilian/exilecraft`; the local folder and journal project keep the name friendsgiving-mc-27 for now. Every SHA
 the night's chats reported (about 40) was checked with `git merge-base --is-ancestor` and is on `origin/main`.
 
 ## Ian's goals tonight
@@ -59,7 +59,8 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 | Exilecraft rebrand | Landed: rebrand `0935df88`, animated logo `85d5e5f9`; `h-36ab07` | **Ian:** check the title and loading screens (APNG logo), and decide whether to rename the repository, folder and journal project too. |
 | Launcher version update and testing | No changes; installed the test profile from `9433130e` | Nothing. |
 | Map view design feedback | Landed: the atlas opens as a stitched map book (#520), the typewriter slot and Create Aeronautics: Curios Compat cut (`3eadee26`, `2d0c6f43`); `h-502c9d` | #1330 client check; #520 still needs cartography-table merging and drawing by skill. |
-| Alchemy map, Glowing mushroom biome | Started after the survey | Handoff replies pending. |
+| Alchemy map | Republished the private Exile Alchemy Map artifact; no repo changes | [#1334](https://github.com/cybersicilian/exilecraft/issues/1334): put the map's build script in `tools/alchemy-map/` (default yes: the handoff policy wants everything rebuildable from the repo). |
+| Glowing mushroom biome | Started after the survey | Handoff reply pending. |
 | Game performance profiling and auto-detect | Stopped mid-loop; found #1297 | The keep-list fix for #1297 sits uncommitted in `fg27-build/fps-tour` (CutIds `keep`, unload.py, a partly bisected `enabled` list). Resume: boot until pruning loads, then restore `enabled`. |
 | Progression system rework | Stopped mid-task; seven triggers landed (#907) | Ordeals `03ec5ee3` unmerged on `claude/progression-systems`, plus 22 uncommitted files (salting, tree nodes) in `fg27-build/progression-systems`. #907 open. |
 | Modpack progression cleanup | Cut-id filter landed (`aa4daead`, `186df285`, `b724798d`) | Its "enable all 120" caused #1297 (see above). |
@@ -107,7 +108,7 @@ the 30 Nov landings. Check before resuming one.
 5. What "Pangeo" is.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
-8. The Act 0 chat's question: what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
+8. The Act 0 chat's question (it may be answered already: f8d53120 "Landfall is a proper node sequence in game" is in flight): what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
 9. Rename the repository, folder and journal project to Exilecraft, or keep exilecraft.
 10. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
    keep list and the unbooted landings all wait on it.
