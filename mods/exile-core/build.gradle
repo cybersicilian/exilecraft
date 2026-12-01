@@ -208,6 +208,13 @@ dependencies {
     // The Twilight Forest 4.8.3345 (CurseForge 227639/7797302), as pack/mods/the-twilight-forest.pw.toml: in the dev run only
     // with -PwithTwilight (runs ApothecaryGameTest's drying rack case, #1184, and PeltGameTest's rug). Reached by name.
     if (project.hasProperty('withTwilight')) localRuntime 'curse.maven:the-twilight-forest-227639:7797302'
+    // Chipped 4.0.2 with Resourceful Lib 3.0.12 and Athena 4.0.6, as pack/mods/chipped.pw.toml and its two libraries: in
+    // the dev run only with -PwithChipped (runs CarpenterShopGameTest's carpenter's table cases, #1187). Reached by tag.
+    if (project.hasProperty('withChipped')) {
+        localRuntime 'maven.modrinth:BAscRYKm:eqVowbGc'
+        localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
+        localRuntime 'maven.modrinth:b1ZV3DIJ:dJgL278E'
+    }
     // The Tide fork (mods/tide, its own Gradle build; FORK.md) and Cloth Config 15.0.140, in the dev run only with
     // -PwithTide (runs FishReleaseGameTest, #817); -PwithTide=<jar> takes a built jar from elsewhere.
     if (project.hasProperty('withTide')) {

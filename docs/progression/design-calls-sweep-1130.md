@@ -1536,3 +1536,26 @@ open).
    *Cryacantha matutina*, gravebell *Campanula sepulcralis*, cinderbloom *Cinerianthus lavicola* (the Nether's
    Pyrophytaceae). Ledger rows in `nature.csv`, farming 1, at the design doc's acts (sunwort 0; nightlace, flickerroot,
    rainleaf, frostspine 1; gravebell 2; cinderbloom 4).
+
+## The carpenter's shop (#1187; lane rooms77)
+Construction's room around Chipped's carpenter's table (docs/workshops.md § Workshops today). Defaults taken without a card:
+
+1. **Chipped's carpenter's table is the hub; there is no carpenter's table of Core's.** As the apothecary: the room is
+   scanned from any block (`CarpenterShop.room`), so it needs no new block, ledger row or claimed recipes. The domain
+   file `exile/workshops/carpenter.json` holds only the skill (Construction) and the 48-block cap.
+2. **Who joins, by tag** (`exile_core:workshop/carpenter/*`): `bench` (`chipped:carpenters_table`), `grid` (every
+   crafting stump and the workbench, where furniture is made today), `storage` (the shared `workshop/storage` list).
+   Let's Do Meadow's woodcutter stays cut (a wood stonecutter: Chipped's benches do it). No sawhorse, lathe or glue pot:
+   each would be a new block and a new requirement, which the guard forbids; they are Ian's to add later.
+3. **The one verb: the shop's shelves feed the grid.** At a stump or workbench whose room has a carpenter's table, the
+   recipe rack also reads every shelf of the room, however far along the wall, besides the storage in the station's
+   reach (`RecipeRack.sources`; each container once). The Cooking for Blockheads rule, for the furniture maker who
+   needs planks, slabs, wool and dye from a wall of chests.
+4. **No recipes move.** Furniture stays assigned where it is (the stump by default, the workbench by ring); the stump
+   keeps `minecraft:planks` (the Act 0 guard). The rack and the stations are unchanged outside a shop.
+5. **Construction is paid as before:** the stump and workbench pay Construction per ingredient (`exile/stations`). The
+   shop adds no XP of its own (lean: one verb per room).
+6. **No ledger row; baseline untouched.** `check_workshops.py` counts workshop recipes only, and the shop has none.
+7. **Tests** (`CarpenterShopGameTest`, not run: agent test runs are on hold): the room joins by tag around the table;
+   in a shop, the stump lays sticks out from a barrel past its reach, and without the table it can't. The table cases
+   need Chipped: run with `-PwithChipped` (new flag: Chipped, Resourceful Lib, Athena).
