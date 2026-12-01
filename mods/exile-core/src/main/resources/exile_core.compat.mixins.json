@@ -44,6 +44,7 @@
     "create.ProcessingOutputMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
+    "oritech.OilSpringSeepMixin",
     "irons.PortalFrameCrossingMixin"
   ],
   "client": [
