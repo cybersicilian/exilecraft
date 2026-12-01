@@ -1359,3 +1359,15 @@ Villager Recruits", calls 3 and 4); Ian to confirm.
    crate (only); out of a squad, or with no crate, from the stores as before. This replaces call 5 of "Faction
    recruits (#1282)" above once squads exist.
 9. **Without Commons** each dimension is one town for squads, as posts then act everywhere.
+
+## State on the block: wire sockets and Overclock marks (#1301, #1303)
+Sensible defaults, open to Ian on review:
+
+1. **A socket's plates point the energy's way.** Each is two or three 1 px plates stepped like an arrowhead: insert is
+   narrow at the block and wide behind (pointing in), extract wide at the block and narrow behind (pointing out), both a
+   bead (narrow, wide, narrow). Shown only while the wrench or goggles reveal wires, as before.
+2. **The plate's metal names the mode too**: brass both ways (as before), copper giving energy in, steel taking it out.
+   Same riveted design, drawn from `palette.json`'s copper and steel ramps.
+3. **An overclocked machine shows only while it turns.** A spark every other second or so under the limit; a shower of
+   sparks and a wisp of smoke past it; nothing while it stands still. Sent once a second to players within 24 blocks
+   (Diagnose's tick), from the marks the server already keeps; the gesture and the one-mark rule (#1274) are unchanged.

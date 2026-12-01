@@ -3,9 +3,12 @@ package com.cybersicilian.exile_core.wiring;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.gametest.Arena;
+import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -98,6 +101,31 @@ public final class WireGameTest {
                 h.assertValueEqual(0, sources.get(c).getEnergyStored(), c + " source");
             }
         });
+    }
+
+    /** A side's mode reaches the look the client draws, so the socket plate shows it at rest (#1301). */
+    @GameTest(template = "empty")
+    public static void aSocketShowsItsSidesMode(GameTestHelper h) {
+        BlockPos battery = M.north();
+        TestBatteries.put(h.absolutePos(battery), 1_000, 0);
+        h.setBlock(battery, Blocks.LODESTONE);
+        WireBundleBlockEntity m = tile(h, M, WireColour.RED, WireColour.BLUE);
+        m.relink();
+        h.assertTrue(m.look().toBlock(WireColour.RED, Direction.NORTH), "red is not wired to the battery");
+        Set<String> shapes = new HashSet<>();
+        for (WireMode mode : List.of(WireMode.BOTH, WireMode.INSERT, WireMode.EXTRACT)) {
+            m.setMode(WireColour.RED, Direction.NORTH, mode);
+            h.assertValueEqual(mode, m.look().socket(WireColour.RED, Direction.NORTH), "red's socket mode");
+            h.assertValueEqual(WireMode.BOTH, m.look().socket(WireColour.BLUE, Direction.NORTH), "blue's socket took red's mode");
+            List<String> plates = WireGeometry.parts(m.look()).stream()
+                    .filter(p -> p.socket() == mode && p.colour() == WireColour.RED).map(p -> Arrays.toString(p.box().at())).toList();
+            h.assertFalse(plates.isEmpty(), mode + " socket draws no plate");
+            shapes.add(String.join(";", plates));
+        }
+        h.assertValueEqual(3, shapes.size(), "socket shapes that differ by mode");
+        m.setMode(WireColour.RED, Direction.NORTH, WireMode.OFF);
+        h.assertFalse(m.look().toBlock(WireColour.RED, Direction.NORTH), "an off side still shows a socket");
+        h.succeed();
     }
 
     @GameTest(template = "empty")

@@ -6,7 +6,8 @@
 The wire tile's model (mods/exile-core/.../wiring/client/WireBundleModel) maps each strand face with vanilla's default
 UVs, the texture projected onto the block face, so a 3 px strand shows a 3 px window of its 16x16 texture wherever it
 runs. The strand textures are therefore all-over patterns: the colour's insulation with a spiral wrap climbing one
-column per row. The socket, where an arm meets a block, is riveted brass in 4 px cells. Item art: a coil of each
+column per row. The socket, where an arm meets a block, is riveted metal in 4 px cells, its metal by the side's mode
+(#1301): brass both ways, copper giving energy in, steel taking it out. Item art: a coil of each
 colour, the binder composite (a clump of gravel, sand and clay) and the fired binder, and the four facades (a binder
 panel; glass in the transparent ones; obsidian rims on the hardened ones). Shades follow pixel_style's rules (a handful
 per material, light from the top left, no gradients, no dithering). Writes into
@@ -30,6 +31,8 @@ RAMPS = {
 }
 SHEATH = ["141416", "232326", "323236", "45454a", "5a5a60"]
 BRASS = ["3e2b10", "6e5020", "9c742c", "c39a46", "e0c072"]
+COPPER = ["3d1d0e", "6b3418", "8e4a22", "c87538", "e39a5a"]   # palette.json copper
+STEEL = ["1f2228", "30343c", "454b55", "7d8592", "a3abb6"]    # palette.json steel
 BINDER = ["4a4038", "6b5e52", "8a7b6c", "a89887", "c4b6a4"]
 FIRED = ["5a2e1c", "84452a", "a85f3a", "c77d52", "dea078"]
 OBSIDIAN = ["0c0814", "1a1226", "2a1e3c", "3d2c56", "5a4478"]
@@ -55,15 +58,15 @@ def strand(colour: str) -> Image.Image:
     return im
 
 
-def socket() -> Image.Image:
+def socket(ramp: list[str]) -> Image.Image:
     im, px = canvas()
     for y in range(16):
         for x in range(16):
             cx, cy = x % 4, y % 4
             shade = 0 if cx == 3 or cy == 3 else 4 if cx == 0 or cy == 0 else 3
-            px[x, y] = rgb(BRASS[shade])
+            px[x, y] = rgb(ramp[shade])
             if cx == 1 and cy == 1:
-                px[x, y] = rgb(BRASS[1])
+                px[x, y] = rgb(ramp[1])
     return im
 
 
@@ -126,7 +129,9 @@ def facade(transparent: bool, hardened: bool) -> Image.Image:
 
 def textures() -> dict[str, Image.Image]:
     out = {f"block/wire/{c}.png": strand(c) for c in RAMPS}
-    out["block/wire/socket.png"] = socket()
+    out["block/wire/socket.png"] = socket(BRASS)
+    out["block/wire/socket_insert.png"] = socket(COPPER)
+    out["block/wire/socket_extract.png"] = socket(STEEL)
     out.update({f"item/{c}_wire.png": coil(c) for c in RAMPS})
     out["item/conduit_binder_composite.png"] = lump(BINDER, ["c4b6a4", "3a3632", "b08c5a"])
     out["item/conduit_binder.png"] = lump(FIRED, None)

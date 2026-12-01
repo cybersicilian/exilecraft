@@ -20,7 +20,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * of its core toward a side, turns that colour's mode there: toward a block both, insert, extract, off; toward
  * another wire on and off. Sneak-clicking takes the facade off first, then the strand you aim at; the last strand
  * takes the tile with it. Runs before the block and the wrench's own use, so Create's wrench never rotates a wire.
- * A mode is told by its click and sparks at the socket ({@link #modeCue}), never by text (docs/feedback.md).
+ * A mode is told by its click and sparks at the socket ({@link #modeCue}), never by text (docs/feedback.md), and at rest
+ * by the socket itself while wires show: its plates point the energy's way, in brass, copper or steel ({@link WireGeometry#socket}).
  */
 final class WireWrench {
     private WireWrench() {}
