@@ -43,6 +43,9 @@ Run through the game slot (`-I tools/game-slot/game-slot.init.gradle`). An issue
 | #1219 3D brew map | d58810c8 | | `AlchemyDepthGameTest` (5: `reagentsWalkOnlyVertically`, `everyNodeSitsAtItsReagentsDepthWithinItsMap`, `everyNodeCanStillBeBrewed`, `anOldRememberedRecipeIsReSolvedOnLogin`, `aLoneReagentRisesOverTheCentre`), `ChemistryReagentsGameTest.elementSaltsAlsoRiseOrSink`; screenshots of a raised node, a sunk node and an overlap |
 | #1029 turnabout | 3d408202 | | `AlchemyVerbsGameTest.turnaboutReadiesARestingBreeder` (coax waits on #1310) |
 | #1048 volley, shield wall | 97956279 | | `RtsGameTest.volleyRainsOnAnEmptySpot`, `shieldWallBlocksAnArrow`, `volleyRefusedOffTheTownsLand` |
+| #1020 health ceiling | 2bb7f23a | | `HealthCeilingGameTest.regentAndScaledOrreryPassVanillaCeiling`; in a boot, `/attribute <regent> minecraft:generic.max_health get` prints 1400 |
+| #1189 lab block art | 73e22220 | | look in a client: the retort's beak slopes down into the receiver; the checklist is on the issue (contact sheet `docs/art/chemists-lab.png`) |
+| #1310 keystone herbs | a8a0e42c | | `KeystoneHerbGameTest.herbsBloomOnlyOnTheirMoment`, `coaxOpensAHerbWhateverTheHour` |
 | also | | | `RememberedBrewsGameTest` (4), `CooksTableWorkGameTest.aTownspersonCooksFromCrateToCrate`, `AlchemyBaseFillGameTest`, `StumpWoodsGameTest`, `SkillsGameTest` |
 
 Looks in game: the rod holder's tilt and the legend map icon (#1152, #1153); the grottol mix, Goety's Delight
@@ -60,6 +63,10 @@ feasts and Tide's Fishing 46 lock (#1134); AE2 spatial IO and an Outpost Deed on
 - #1296 Terra Curio: keep its 94 stat-only accessories cut, or bring some back as prefabs (you once asked for 150+ Terraria accessories)? Builder accessories: keep or cut? Trail&Tales' curd block as a second cheese? Ironwood: cut, or gate at Act 7?
 
 - #1219 call 1 (reagents walk only vertically, the default): the six fantasy reagents no longer carry a brew 18 units out to their far regions, so herbs must steer there (7-10 additions); and quicklime, magnetite and mercury no longer move across the plan, so #1122's fog patches for calcium, iron and mercury clear only the already-clear centre. Keep it, or keep reagents' outward legs and add the vertical one (one function, `roster_path` in gen_alchemy.py)?
+
+- #1186: is the smithy a room of its own, Tinkers-side appliances, or dropped (Tinkers owns smithing)?
+- #1185: should the Arcana study's shelves fill a glyph when Ars's scribe's table already pulls makings from within 6 blocks?
+- #1310: where gravebell grows until the Dissonance exists (`#c:is_spooky` stands in); rainleaf opens in deserts during rain weather; a coaxed flower stays open until picked.
 
 ## Defaults to confirm or change
 
@@ -87,3 +94,4 @@ feasts and Tide's Fishing 46 lock (#1134); AE2 spatial IO and an Outpost Deed on
 - #1301, #1303: copper-in, steel-out, brass-both sockets; a stopped overclocked machine shows nothing.
 - #1029: turnabout readies a resting breeder (no animal sexes exist); keep, cut or rewrite?
 - #1048: wall shields wear like a player's; the wall only blocks; facing snaps to the compass; ranks behind keep their stance; F and B only in the README, not on screen.
+- #1020: the max-health ceiling is 1,000,000 (AttributeFix's), so boss coin drops grow with real health past 1024.
