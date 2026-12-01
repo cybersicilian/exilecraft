@@ -10,13 +10,13 @@
     "red_maple": { "primitive": "autumnity:red_maple_leaves" }
   },
   "species": {
-    "maple": { "family": "maple", "leaves": "maple", "sapling": "autumnity:maple_sapling", "name": "Maple", "seed_name": "Maple Samara",
+    "maple": { "family": "maple", "jo_codes": "dtterralith:maple", "leaves": "maple", "sapling": "autumnity:maple_sapling", "name": "Maple", "seed_name": "Maple Samara",
       "extra": { "tapering": 0.3, "signal_energy": 14.0, "up_probability": 2, "lowest_branch_height": 3, "growth_rate": 0.8, "preferred_climate": "temperate", "climate_tolerance": 0.5, "pods": [ "exile_core:maple_sap_tap" ], "features": [ { "name": "pod", "properties": { "pod": "exile_core:maple_sap_tap", "fruiting_radius": 3, "blocks_per_pod": 6 } }, "bee_nest" ] } },
-    "yellow_maple": { "family": "maple", "leaves": "yellow_maple", "sapling": "autumnity:yellow_maple_sapling", "name": "Yellow Maple", "seed_name": "Yellow Maple Samara",
+    "yellow_maple": { "family": "maple", "jo_codes": "dtterralith:maple", "leaves": "yellow_maple", "sapling": "autumnity:yellow_maple_sapling", "name": "Yellow Maple", "seed_name": "Yellow Maple Samara",
       "extra": { "tapering": 0.3, "signal_energy": 14.0, "up_probability": 2, "lowest_branch_height": 3, "growth_rate": 0.8, "preferred_climate": "temperate", "climate_tolerance": 0.5, "pods": [ "exile_core:maple_sap_tap" ], "features": [ { "name": "pod", "properties": { "pod": "exile_core:maple_sap_tap", "fruiting_radius": 3, "blocks_per_pod": 6 } } ] } },
-    "orange_maple": { "family": "maple", "leaves": "orange_maple", "sapling": "autumnity:orange_maple_sapling", "name": "Orange Maple", "seed_name": "Orange Maple Samara",
+    "orange_maple": { "family": "maple", "jo_codes": "dtterralith:maple", "leaves": "orange_maple", "sapling": "autumnity:orange_maple_sapling", "name": "Orange Maple", "seed_name": "Orange Maple Samara",
       "extra": { "tapering": 0.3, "signal_energy": 14.0, "up_probability": 2, "lowest_branch_height": 3, "growth_rate": 0.8, "preferred_climate": "temperate", "climate_tolerance": 0.5, "pods": [ "exile_core:maple_sap_tap" ], "features": [ { "name": "pod", "properties": { "pod": "exile_core:maple_sap_tap", "fruiting_radius": 3, "blocks_per_pod": 6 } } ] } },
-    "red_maple": { "family": "maple", "leaves": "red_maple", "sapling": "autumnity:red_maple_sapling", "name": "Red Maple", "seed_name": "Red Maple Samara",
+    "red_maple": { "family": "maple", "jo_codes": "dtterralith:maple", "leaves": "red_maple", "sapling": "autumnity:red_maple_sapling", "name": "Red Maple", "seed_name": "Red Maple Samara",
       "extra": { "tapering": 0.3, "signal_energy": 14.0, "up_probability": 2, "lowest_branch_height": 3, "growth_rate": 0.8, "preferred_climate": "temperate", "climate_tolerance": 0.5, "pods": [ "exile_core:maple_sap_tap" ], "features": [ { "name": "pod", "properties": { "pod": "exile_core:maple_sap_tap", "fruiting_radius": 3, "blocks_per_pod": 6 } } ] } }
   },
   "pods": {

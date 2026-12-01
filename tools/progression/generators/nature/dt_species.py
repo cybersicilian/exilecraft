@@ -37,8 +37,10 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  when the fruit sets, as a Serene Seasons offset), seed_drop? (an item id its leaves and voluntary
                  drops give instead of its own seed, or false for none: a grafted tree doesn't come true from seed),
                  sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), jo_codes? (a species whose
-                 JoCodes, read from the pack run's jars, this one grows from in world generation: Dynamic Trees
-                 generates nothing for a species without codes; roots codes, lines starting *, are left out), extra?.
+                 JoCodes, read from the pack run's jars, this one grows from in world generation, or a list of
+                 "radius:code" lines; Dynamic Trees generates nothing for a species without codes, so a species
+                 without the field takes its shape's default donor (default_jo_codes, #1370); roots codes, lines
+                 starting *, are left out), extra?.
                  Every species gets a seed and sapling (Dynamic Trees gives them only to a family's common species)
                  unless extra turns generate_seed off. A mushroom names cap (ours, or a full id such as
                  dynamictreesplus:red_mushroom) instead of leaves: it is a dynamictreesplus:mushroom species, its
@@ -79,6 +81,36 @@ STICKS = {"type": "minecraft:item", "name": "minecraft:stick", "conditions": [
 WART = "dynamictrees:wart"
 SEASON = {"spring": -1.0, "summer": 0.0, "autumn": 1.0, "winter": 2.0}   # Dynamic Trees fruits peaks mid-summer (1.5)
 FRUIT_SIZES = [(2, 1, 0), (3, 3, 0), (5, 5, 0), (5, 5, 1)]   # width, height, stem per age: dynamictrees:apple's
+
+# JoCodes (#1370): Dynamic Trees' Species.generate places nothing for a species without codes, and codes are branch
+# shapes only (the species' own wood and leaves fill them). A species without jo_codes takes the default donor of its
+# shape: its type, else its growth logic kit, else the Dynamic Trees family it borrows, else oak. Small trees (signal
+# energy 10 or less) take the small donor of their shape, bushes (2 or less) the undergrowth. No jar ships palm codes
+# (Dynamic Trees has the palm type but no palm species), so palms get plain trunks, radius + 4..6 blocks tall, whose
+# top end the palm crown grows from. JoCode packs two moves a character, high bits first: J is up, up; P is up, end.
+SHAPE_OF_TYPE = {"dynamictrees:palm": "palm", "dynamictrees:swamp": "swamp", "dynamictrees:nether_fungus": "fungus"}
+SHAPE_OF_KIT = {"dynamictrees:conifer": "spruce", "dynamictrees:jungle": "jungle", "dynamictrees:dark_oak": "dark_oak",
+                "dynamictrees:palm": "palm"}
+DONOR = {"oak": "dynamictrees:oak", "birch": "dynamictrees:birch", "spruce": "dynamictrees:spruce",
+         "jungle": "dynamictrees:jungle", "acacia": "dynamictrees:acacia", "dark_oak": "dynamictrees:dark_oak",
+         "cherry": "dynamictrees:cherry", "mangrove": "dynamictrees:mangrove", "swamp": "dynamictrees:swamp_oak",
+         "fungus": "dynamictrees:crimson",
+         "palm": [f"{r}:" + "J" * (h // 2) + "P" * (h % 2) for r in range(8, 1, -1) for h in (r + 4, r + 5, r + 6)]}
+SMALL = {"oak": "dynamictrees:apple_oak", "jungle": "dynamictrees:cocoa", "spruce": "dtterralith:sparse_spruce"}
+UNDERGROWTH = {"jungle": "dynamictrees:jungle_undergrowth"}
+
+
+def default_jo_codes(s):
+    """The donor a species without jo_codes grows from in world generation: its shape's (see DONOR)."""
+    e, fam = s.get("extra", {}), s["family"]
+    kit = e.get("growth_logic_kit")
+    kit = kit.get("name") if isinstance(kit, dict) else kit
+    borrowed = fam.split(":")[1] if fam.startswith("dynamictrees:") else None
+    shape = SHAPE_OF_TYPE.get(e.get("type")) or SHAPE_OF_KIT.get(kit) or (borrowed if borrowed in DONOR else "oak")
+    energy = e.get("signal_energy", 12.0)
+    if energy <= 2:
+        return UNDERGROWTH.get(shape, "dynamictrees:oak_undergrowth")
+    return SMALL.get(shape, DONOR[shape]) if energy <= 10 else DONOR[shape]
 
 
 def pool(*entries, conditions=None):
@@ -135,10 +167,13 @@ class Jars:
             for n in z.namelist():
                 if (n.startswith("assets/") and n.endswith(".json")) or (n.startswith("trees/") and n.endswith(".txt")):
                     self.files.setdefault(n, (z, n))
-        self.missing = []
+        self.missing, self.no_codes = [], []
 
     def jo_codes(self, species):
-        """A species' JoCodes from the jars (trees/<ns>/jo_codes/<path>.txt), without roots codes; None when absent."""
+        """A species' JoCodes from the jars (trees/<ns>/jo_codes/<path>.txt), without roots codes; None when absent.
+        A list is codes as they are ("radius:code" lines)."""
+        if isinstance(species, list):
+            return "".join(line + "\n" for line in species)
         ns, path = species.split(":", 1)
         hit = self.files.get(f"trees/{ns}/jo_codes/{path}.txt")
         if not hit:
@@ -402,9 +437,11 @@ def build(woods, jars):
         if s.get("season"):
             sp["seasonal_offsets"] = {"fruiting": {"temperate": SEASON[s["season"]], "cold": SEASON[s["season"]]}}
         put(f"trees/{NS}/species/{sid}.json", sp)
-        codes = s.get("jo_codes") and jars.jo_codes(s["jo_codes"])
+        codes = jars.jo_codes(s.get("jo_codes") or default_jo_codes(s))
         if codes:
             put(f"trees/{NS}/jo_codes/{sid}.txt", codes)
+        elif not os.path.exists(os.path.join(RES, f"trees/{NS}/jo_codes/{sid}.txt")):
+            jars.no_codes.append(sid)   # no donor in the pack run and none committed: it would never generate
         if not sp["generate_seed"]:
             continue
         bark = fams[s["family"]].get("bark") if ours else None
@@ -513,8 +550,10 @@ def main():
             open(full, "w").write(text)
     if jars.missing:
         print("no blockstate in the pack run for:", ", ".join(sorted(set(jars.missing))), file=sys.stderr)
+    if jars.no_codes:   # #1370: a species without JoCodes never grows in world generation
+        print("species without JoCodes:", ", ".join(sorted(jars.no_codes)), file=sys.stderr)
     print(f"{len(out)} files, {len(stale)} {'stale' if a.check else 'written'}")
-    sys.exit(1 if a.check and stale else 0)
+    sys.exit(1 if a.check and (stale or jars.no_codes) else 0)
 
 
 if __name__ == "__main__":

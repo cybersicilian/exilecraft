@@ -3731,6 +3731,18 @@ Ian: "dynamic trees EVERYWHERE", the Twilight Forest, the Aether, the Undergarde
    2-6, the static odds); seeping ink and the veil's drapes, decoration with no use, no longer generate.
 7. **Found on the way:** none of Exile Core's earlier species shipped JoCodes, so Dynamic Trees' world generation
    grew none of them (#1370). `dt_species.py` now takes `jo_codes` per species.
+8. **Every species has JoCodes, from the nearest-shaped donor** (#1370; 2026-12-01). Codes are branch shapes only;
+   the species' own wood and leaves fill them. A species without `jo_codes` takes its shape's default
+   (`default_jo_codes`): by type (swamp: swamp oak; fungus: crimson; palm: below), else growth kit (conifer: spruce;
+   jungle: jungle; dark oak: dark oak), else the Dynamic Trees family it borrows, else oak. Small trees (signal energy
+   10 or less: the orchard fruit and nut trees) take small donors: apple oak, cocoa (jungle) or Terralith's sparse
+   spruce; bushes (2 or less) the oak undergrowth. Overrides where a better donor exists: aspen, alpine birch,
+   canopy and dead canopy from tall birch (tall, high crown); baobab, Goety's windswept and wigglewood from acacia;
+   cypress from Terralith's northern spruce (tall, narrow); the maples from Terralith's maple; smogstem from birch;
+   giant canopy from mega jungle; giant twilight oak from Quark's ancient tree (broad, huge); Twilight mangrove from
+   mangrove. No jar ships palm codes (Dynamic Trees has the palm type but no palm species), so the four palms grow
+   plain trunks of radius + 4 to 6 blocks under their crowns. `dt_species.py --check` fails when a species has no
+   codes. Shapes and heights are a playtest point (rule 10).
 ## MineTorio's bot network and base defence return (2026-11-30)
 
 Ian kept MineTorio, narrowed: "keep the biter raids and nests, especially played up for horror, and parts of the

@@ -31,11 +31,11 @@
     "grongle": { "primitive": "undergarden:grongle_leaves", "extra": { "light_requirement": 0, "cell_kit": "dynamictrees:dark_oak", "smother": 3 } }
   },
   "species": {
-    "smogstem": { "family": "smogstem", "leaves": "smogstem", "sapling": "undergarden:smogstem_sapling", "name": "Smogstem", "seed_name": "Smogstem Seed",
+    "smogstem": { "family": "smogstem", "jo_codes": "dynamictrees:birch", "leaves": "smogstem", "sapling": "undergarden:smogstem_sapling", "name": "Smogstem", "seed_name": "Smogstem Seed",
       "extra": { "tapering": 0.25, "signal_energy": 16.0, "up_probability": 5, "lowest_branch_height": 6, "growth_rate": 0.8, "climate_tolerance": 1.0 } },
     "smogstem_bush": { "family": "smogstem", "leaves": "smogstem", "name": "Smogstem Bush", "seed_name": "Smogstem Bush Seed",
       "extra": { "up_probability": 0, "lowest_branch_height": 0, "signal_energy": 1.2, "soil_longevity": 1, "climate_tolerance": 1.0 } },
-    "wigglewood": { "family": "wigglewood", "leaves": "wigglewood", "sapling": "undergarden:wigglewood_sapling", "name": "Wigglewood", "seed_name": "Wigglewood Seed",
+    "wigglewood": { "family": "wigglewood", "jo_codes": "dynamictrees:acacia", "leaves": "wigglewood", "sapling": "undergarden:wigglewood_sapling", "name": "Wigglewood", "seed_name": "Wigglewood Seed",
       "extra": { "tapering": 0.15, "signal_energy": 12.0, "up_probability": 0, "lowest_branch_height": 3, "growth_rate": 0.7, "climate_tolerance": 1.0 } },
     "grongle": { "family": "grongle", "leaves": "grongle", "sapling": "undergarden:grongle_sapling", "name": "Grongle", "seed_name": "Grongle Seed",
       "extra": { "tapering": 0.3, "signal_energy": 18.0, "up_probability": 4, "lowest_branch_height": 6, "growth_rate": 0.8, "soil_longevity": 14, "max_branch_radius": 24,
