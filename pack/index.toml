@@ -85,6 +85,10 @@ file = "config/apothic_spawners.cfg"
 hash = "89c7d8a0931ba344eefb4f464d2910bcf79e8a13cdc1323cb96d649b28076687"
 
 [[files]]
+file = "config/appleskin-client.toml"
+hash = "74460eed2dc33a2eebad8f8ac2ffbe6996bdcffe356348a4f60cc59ef8eaef6d"
+
+[[files]]
 file = "config/ars_nouveau-common.toml"
 hash = "637a03a2d5521d1f9d82a9933df352303c9b8b60d6496ffc6df42b1b2a72ed50"
 
@@ -1309,11 +1313,6 @@ metafile = true
 [[files]]
 file = "mods/create-train-perspective.pw.toml"
 hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
-metafile = true
-
-[[files]]
-file = "mods/create-transcontinental.pw.toml"
-hash = "607ae25240feec6fe72c583f11d23879a24573dada59c31cb8202f8fc678c9b6"
 metafile = true
 
 [[files]]

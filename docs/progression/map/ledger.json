@@ -22461,7 +22461,7 @@
 ["vehicles","aeroworks:gyroscope","Gyroscope","item",4,"Engineering 22; runs on rotation","keep","engineering","22","exile:workbench",""],
 ["vehicles","aeroworks:mechanical_servo","Mechanical Servo","item",4,"Engineering 22","keep","engineering","22","exile:workbench",""],
 ["vehicles","aeroworks:stepper_servo","Stepper Servo","item",4,"Engineering 22","keep","engineering","22","exile:workbench",""],
-["vehicles","mechanic:createtranscontinental:network","Old railway lines","mechanic",0,"Laid by world generation: Create track between nodes about 512 blocks apart, with viaducts and tunnels","keep","","","",""],
+["vehicles","mechanic:createtranscontinental:network","Old railway lines","mechanic",null,"Cut","cut","","","","mechanic:via_romana:roads"],
 ["vehicles","mechanic:aero_player_tilt:tilt","Bodies tilt with a ship's deck","mechanic",3,"Standing on any moving Sable vehicle","keep","","","",""],
 ["vehicles","createpropulsion:solid_fuel_thruster","Solid Fuel Thruster","item",4,"Engineering 22; Create sheets and a chute","keep","engineering","22","exile:workbench",""],
 ["vehicles","createpropulsion:copycat_wing","Copycat Wing","item",4,"Engineering 22; zinc at the stonecutter","keep","engineering","22","exile:workbench",""],

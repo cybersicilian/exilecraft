@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.Route;
+import com.cybersicilian.exile_commons.town.RoutePlanner;
 import com.cybersicilian.exile_commons.town.Transport;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,8 +22,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Town roads in the world (Ian, 1 Dec 2026: Via Romana is the road system, towns build onto it and traders walk it).
- * Every link gets a {@link Route}; as {@link Transport} lays a road, this paves the route three blocks wide in the
- * chunks that are loaded (gaps fill when their chunks next load); a finished road is charted on the {@link #network}
+ * Every link gets a {@link Route} that bends round hills and lakes and wanders like a walked road
+ * ({@link RoutePlanner}, planned once off the server thread from the world's terrain generator, so no chunk loads);
+ * as {@link Transport} lays a road, this paves the route three blocks wide in the chunks that are loaded (gaps fill
+ * when their chunks next load), with plank bridges over water; a finished road is charted on the {@link #network}
  * with a signpost at each town; and a road a player charted between two towns makes their link a road at once.
  * Runs from {@link DailyTick} once a minute and after each day.
  */
@@ -35,6 +38,11 @@ public final class RoadWorks {
     static final int PAVE_BUDGET = 64;
     /** The road surface: Macaw's cobblestone paving (stone, which the builders pay for), or a dirt path without it. */
     static final ResourceLocation SURFACE = ResourceLocation.parse("mcwpaths:cobblestone_square_paving");
+    /** A bridge deck where the road crosses water: Via Romana counts planks as road. */
+    static final BlockState DECK = Blocks.SPRUCE_PLANKS.defaultBlockState();
+    /** Routes being planned, by link; picked up on a later pass. */
+    private static final java.util.Map<String, java.util.concurrent.CompletableFuture<Route>> PLANNING =
+            new java.util.concurrent.ConcurrentHashMap<>();
 
     private RoadWorks() {
     }
@@ -54,9 +62,7 @@ public final class RoadWorks {
 
     private static int tend(ServerLevel level, Transport.Link link, SettlementData.Town a, SettlementData.Town b,
                             int budget) {
-        if (link.route == null) {
-            link.route = Route.straight(a.center.getX(), a.center.getZ(), b.center.getX(), b.center.getZ());
-        }
+        if (link.route == null && !plan(level, link, a, b)) return 0;
         if (!link.charted && link.built.ordinal() <= Transport.Kind.ROAD.ordinal()) {
             network.chartedBetween(level, a.center, b.center, REACH).ifPresent(r -> Transport.charted(link, r));
         }
@@ -65,6 +71,41 @@ public final class RoadWorks {
             chart(level, link, a, b);
         }
         return paved;
+    }
+
+    /**
+     * Starts or collects the link's route plan. True once {@link Transport.Link#route} is set. The planner reads the
+     * terrain generator's base heights (thread-safe noise, no chunks), so it ignores player builds; paving skips what
+     * it can't pave.
+     */
+    private static boolean plan(ServerLevel level, Transport.Link link, SettlementData.Town a, SettlementData.Town b) {
+        String key = link.a + "|" + link.b;
+        java.util.concurrent.CompletableFuture<Route> job = PLANNING.get(key);
+        if (job == null) {
+            var gen = level.getChunkSource().getGenerator();
+            var noise = level.getChunkSource().randomState();
+            RoutePlanner.Terrain ground = new RoutePlanner.Terrain() {
+                @Override
+                public int height(int x, int z) {
+                    return gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, noise);
+                }
+
+                @Override
+                public boolean water(int x, int z) {
+                    return gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, noise) > height(x, z);
+                }
+            };
+            long seed = level.getSeed() ^ key.hashCode();
+            int ax = a.center.getX(), az = a.center.getZ(), bx = b.center.getX(), bz = b.center.getZ();
+            PLANNING.put(key, java.util.concurrent.CompletableFuture.supplyAsync(
+                    () -> RoutePlanner.plan(ax, az, bx, bz, ground, seed), net.minecraft.Util.backgroundExecutor())
+                    .exceptionally(e -> Route.straight(ax, az, bx, bz)));
+            return false;
+        }
+        if (!job.isDone()) return false;
+        PLANNING.remove(key);
+        link.route = job.join();
+        return true;
     }
 
     /** Index past the last route point the road should reach today: all of it once built, else as far as laid. */
@@ -88,7 +129,7 @@ public final class RoadWorks {
         return done;
     }
 
-    /** Three blocks wide from one route point to the next, on the ground, over soil, sand and gravel only. */
+    /** Three blocks wide from one route point to the next: paving over soil, sand and gravel, a deck over water. */
     private static void paveSegment(ServerLevel level, int ax, int az, int bx, int bz) {
         BlockState road = surface();
         int steps = Math.max(1, Math.max(Math.abs(bx - ax), Math.abs(bz - az)));
@@ -98,7 +139,12 @@ public final class RoadWorks {
             for (int w = -1; w <= 1; w++) {
                 int px = alongX ? x : x + w, pz = alongX ? z + w : z;
                 BlockPos ground = new BlockPos(px, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px, pz) - 1, pz);
-                if (!paveable(level.getBlockState(ground))) continue;
+                BlockState top = level.getBlockState(ground);
+                if (top.is(Blocks.WATER)) {
+                    level.setBlock(ground, DECK, Block.UPDATE_ALL); // a bridge at the water's surface
+                    continue;
+                }
+                if (!paveable(top)) continue;
                 BlockPos above = ground.above();
                 BlockState over = level.getBlockState(above);
                 if (!over.isAir() && !over.canBeReplaced()) continue;

@@ -1,8 +1,8 @@
 {
  "summary": {
-  "tables": 1102,
+  "tables": 1101,
   "by_place": {
-   "overworld": 863,
+   "overworld": 862,
    "the Aether": 59,
    "the End": 44,
    "the Nether": 86,
@@ -10,7 +10,7 @@
    "the Twilight Forest": 44
   },
   "hand_made_bases": 74,
-  "graded_by_ring": 807
+  "graded_by_ring": 806
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -3435,37 +3435,6 @@
    "changes": [
     "enchanted book->book",
     "gear minecraft:fishing_rod"
-   ]
-  },
-  "createtranscontinental:chests/permanent_way": {
-   "from": "CreateTranscontinental-neoforge-1.0.0+1.21.1.jar",
-   "base": "saved base",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    0,
-    1,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "late create:controls",
-    "late create:goggles",
-    "late create:iron_sheet",
-    "late create:metal_girder",
-    "late create:railway_casing",
-    "late create:schedule",
-    "late create:steam_whistle",
-    "late create:track",
-    "late create:track_observer",
-    "late create:track_signal",
-    "late create:track_station",
-    "late create:train_door",
-    "late create:train_trapdoor",
-    "late minecraft:iron_nugget",
-    "late minecraft:lantern"
    ]
   },
   "deeperdarker:chests/ancient_temple_apex": {
