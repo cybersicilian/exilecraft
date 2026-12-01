@@ -2729,6 +2729,13 @@ written at every server start) names the cost per mod. Defaults applied; each is
     Undo: drop the enum entry.
 16. **Contextual keys compile each glob once** (`IdPattern`): the per-tick key arbitration compiled a regex per glob
     per binding, 1.6% of the render thread; the compiled patterns are now shared.
+17. **EMI builds each tag's stacks once** (Exile Compat `EMI_SHARED_TAG_STACKS`, #1358): every recipe ingredient that
+    resolved to a tag got its own fresh copy of the tag's stacks, 6.26 million `ItemEmiStack`s (300 MB) in world. One
+    list per tag is shared; EMI's damaged-tool remainders and world-interaction catalysts mark copies of their own.
+    Undo: drop the enum entry.
+18. **Launch flags for the heap** (#1358): `-XX:+UseStringDeduplication` and `-XX:SoftRefLRUPolicyMSPerMB=100` beside
+    the code-cache flag, in the boot and client launch scripts and in `pack/README.md` for players. G1 then shares equal
+    strings and drops soft caches unused for a minute or two on a full heap, instead of half an hour. Never `-Xmx`.
 
 ## Ship and rail mods (30 Nov 2026)
 

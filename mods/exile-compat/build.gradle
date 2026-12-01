@@ -117,6 +117,9 @@ dependencies {
     // JEI 19.76.1.484 (project u6dRKJwZ, version Eynzc0hl; MIT), the file pack/mods/jei.pw.toml pins: only compiled
     // against, for its plugin API (jei.EmiOnlyJei turns JEI's own GUI off beside EMI, #1263).
     compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // EMI 1.1.24 (project fRiHVvU7, version 5sIPA1To; MIT), the file pack/mods/emi.pw.toml pins: only compiled against,
+    // for the shared tag stacks (emi.SharedTagStacks, mixin/emi, #1358).
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
     // Create: Advanced Electricity 1.0.10 (CurseForge project 1743391, file 9482843: the file
     // pack/mods/create-advanced-electricity-addon.pw.toml pins), only compiled against: its camera's lazy texture
     // sampling (electricity.CameraTextures, mixin/electricity, #1265).
