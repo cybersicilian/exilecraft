@@ -136,7 +136,9 @@ def main():
            else x for x in jvm]
     game = [fill(x) for x in flatten(van["arguments"]["game"]) + flatten(neo["arguments"]["game"])]
     extra = a.extra[1:] if a.extra[:1] == ["--"] else a.extra
-    cmd = [a.java, f"-Xmx{a.xmx}"] + jvm + [neo["mainClass"]] + game + extra
+    # 240 MB (the default) fills in this pack, and a full code cache forces a GC every few seconds and drops compiled
+    # code (#1332).
+    cmd = [a.java, f"-Xmx{a.xmx}", "-XX:ReservedCodeCacheSize=512m"] + jvm + [neo["mainClass"]] + game + extra
     print("\n".join(cmd))
 
 
