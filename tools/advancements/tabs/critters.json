@@ -102,7 +102,7 @@
     "moa": {
       "parent": "companion",
       "after": [
-        "exile_frontier:slag_regent/root"
+        "exile_frontier:warden/root"
       ],
       "frame": "goal",
       "icon": "aether:incubator",

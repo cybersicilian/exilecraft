@@ -6,6 +6,14 @@
     {
       "id": "culturaldelights:oven",
       "required": false
+    },
+    {
+      "id": "farm_and_charm:stove",
+      "required": false
+    },
+    {
+      "id": "#candlelight:stoves",
+      "required": false
     }
   ]
 }

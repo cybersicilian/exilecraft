@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_frontier:warden/aether",
+  "display": {
+    "icon": {
+      "id": "aether:zanite_gemstone"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.zanite"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.zanite.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "aether:zanite_gemstone",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

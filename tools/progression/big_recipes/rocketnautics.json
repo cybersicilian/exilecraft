@@ -17,10 +17,10 @@
     "T": "rocketnautics:titanium_casing",
     "Q": "celestech:quantum_circuit",
     "R": "#c:storage_blocks/redstone",
-    "I": "#c:plates/titanium",
+    "I": "#c:plates/iron",
     "B": "#c:storage_blocks/iron"
    },
-   "why": "Nickel magnets (nickel's role) and a quantum circuit round the titanium casing (6x3, Act 9)."
+   "why": "Nickel magnets (nickel's role) and a quantum circuit round the titanium casing, on an iron base (iron's role: housings) (6x3, Act 9)."
   },
   {
    "item": "rocketnautics:titanium_nozzle",

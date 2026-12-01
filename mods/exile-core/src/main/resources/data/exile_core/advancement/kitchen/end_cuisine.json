@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "garnished"
+    }
+  ],
+  "parent": "exile_core:kitchen/far_cuisine",
+  "display": {
+    "icon": {
+      "id": "garnished:chorus_cookie"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.end_cuisine"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.end_cuisine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "garnished:chorus_cookie|garnished:chorus_bowl",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

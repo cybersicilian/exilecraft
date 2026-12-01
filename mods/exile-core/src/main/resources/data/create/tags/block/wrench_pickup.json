@@ -154,10 +154,6 @@
       "required": false
     },
     {
-      "id": "celestech:resonant_pulverizer",
-      "required": false
-    },
-    {
       "id": "celestech:rocket_shipyard",
       "required": false
     },

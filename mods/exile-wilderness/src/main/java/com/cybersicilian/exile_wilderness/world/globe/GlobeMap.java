@@ -26,6 +26,26 @@ public final class GlobeMap {
         return new double[] {-x * k, -z * k};
     }
 
+    /** How far the south pole (the rim) lies from the north pole on a sphere of this radius: half a great circle. */
+    public static double poleDistance(double sphereRadius) {
+        return Math.PI * sphereRadius;
+    }
+
+    /**
+     * Over the south pole: a point {@code d} past the rim ({@code pole + d} out) is {@code d} short of it on the
+     * opposite bearing, so a course straight out through the rim comes straight back in toward the centre. Heading
+     * on the map is unchanged: outward on one bearing is inward on the opposite one. Inside the rim a point is
+     * itself; one more than a whole pole-distance past it lands on the centre.
+     */
+    public static double[] overPole(double x, double z, double pole) {
+        double r = Math.hypot(x, z);
+        if (r <= pole) {
+            return new double[] {x, z};
+        }
+        double k = Math.max(0, 2 * pole - r) / r;
+        return new double[] {-x * k, -z * k};
+    }
+
     /**
      * The yaw after the half turn about the east-west axis that a crossing through the centre makes: going down and
      * coming up turns a player over, so north and south swap and east and west stay (the turn

@@ -10,25 +10,36 @@ Status: **planned**, epic #1570. Ian's calls are in § Calls; everything else is
 
 ## The layers
 
-The land's disc (10,000 round the Foundry, `docs/worldgen.md`) reads as a sphere map with the Foundry at the north
-pole, measured as true distance from it. Every layer below is a smaller sphere round the same centre, mapped the same
-way, so a dimension's portal scale is the ratio of its sphere to the crust's. The scales the pack already uses for the
+The overworld is a sphere of radius **3,189** (Ian, 2026-12-01: "a sphere with radius 3,189, not a circle with
+radius 10,000"; half the Earth's, a block to 2 km), drawn as its azimuthal-equidistant map round the Foundry, the
+north pole: a point's distance from the Foundry is its true distance from the pole, and the rim at pi x 3,189 =
+**10,019** is the south pole. A great circle is 20,037 blocks. Every layer below is a smaller sphere round the same
+centre, mapped the same way, so a dimension's portal scale is the ratio of its sphere to the crust's, and every
+layer's disc is its pole distance (`sphere_radius` in `rings/overworld.json`; `BoundarySea.pole()`). The scales the pack already uses for the
 Undergarden and the Nether are exactly the ones nested shells would give.
 
 | Layer | Dimension | Scale | Disc radius | Sphere radius (fiction) | Acts |
 |---|---|---|---|---|---|
-| Crust | overworld | 1:1 | 10,000 (land) | 3,183 | 0 to 9 |
-| Mantle | the Undergarden | 1:4 | 2,500 | 796 | 4 (catacombs 5) |
-| Outer core | the Nether | 1:8 | 1,250 | 398 | 4 to 5 |
-| Inner core | **the Core** (new) | 1:16 | 625 | 199 | 10 |
+| Crust | overworld | 1:1 | 10,019 (land to 9,763, then the Boundary Seas) | 3,189 | 0 to 9 |
+| Mantle | the Undergarden | 1:4 | 2,505 | 797 | 4 (catacombs 5) |
+| Outer core | the Nether | 1:8 | 1,252 | 399 | 4 to 5 |
+| Inner core | **the Core** (new) | 1:16 | 626 | 199 | 10 |
 
 Earth's order fits: a liquid outer core (the Nether's lava seas) round a solid inner core. The acts don't change.
 The Undergarden was already Act 4 and the Nether Acts 4 to 5, so putting the Undergarden first moves no ledger rows.
 
-**Topology.** The Boundary Seas wrap the overworld like a Civilization map: sail east and come back from the west on
-the same line. That makes the overworld a torus, not a sphere, and that's fine for play. The globe lives in the
-polar axis and the scales. The lower layers are plain discs with the edge wind and no wrap: wrapping a disc's rim to
-its opposite side turns it into a projective plane, and everything that crosses comes back mirrored.
+**Topology.** The overworld wraps as the sphere does, over the south pole (Ian, 2026-12-01; it replaced the square
+torus the Boundary Seas first had). Sail past the rim on any bearing and you come back in on the opposite bearing,
+as far short of the rim as you went past it, still moving the same way on the map, which now heads toward the
+Foundry: due south down one meridian, over the pole, due north up the other (`GlobeMap.overPole`, `SeaWrap`). Sail
+straight out from the Foundry and you come home from the far side after one great circle, 20,037 blocks. Circling
+the Foundry never wraps: that's sailing a parallel. The rim is a single point on the sphere but a circle on the map,
+so the crossing is a seam: two ships crossing side by side change sides, as two ships sailing south on neighbouring
+meridians do at a real pole. It lies in the middle of the Boundary Seas, open water with nothing on it to show the
+seam. The map stretches east-west distances as it goes out (1.57 times at the equator, 5,009 out; much more near
+the south pole), which a flat world can't avoid; distances out from the Foundry are true. The lower layers are
+plain discs with the edge wind and no wrap (default f): their rims are solid rock, where a tunnel dug over the seam
+would come out beside the wrong rock.
 
 ## The poles
 
@@ -41,12 +52,12 @@ The only ways between the overworld and the underground are the two poles.
 - **South: the Rising.** The Foundry sits at the centre, so its antipode is the whole rim of the disc. A sphere's
   south pole is one point, but on the map it is the full circle. The south pole is set **due south** (+z) on
   every layer's rim:
-  - In the overworld at (0, 10,000), where the land's circle is always sea and the Boundary Seas are narrowest. The
-    Rising stands there as a sea stack.
-  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,484), Nether (0, 1,234),
-    Core (0, 609).
+  - In the overworld at (0, 10,000), in the Boundary Seas 19 blocks short of the pole. The Rising stands there as
+    a sea stack.
+  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
+    Core (0, 610).
 
-  Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,500 blocks of
+  Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
   Undergarden and come up in the Outlands. The only thing stopping them is danger.
   - *Default:* the stack's hatch opens from below first. Once someone has come up through it, it works both ways.
     That keeps the Foundry Keeper as the only first way down.
@@ -76,7 +87,7 @@ The only ways between the overworld and the underground are the two poles.
 - **Up.** A player who breaks the top block of a seamed roof from below climbs to twice their x and z, into a
   hollow just over the floor band of the layer above.
 - **Through the centre.** Falling through the Core's floor lands at the antipode in the Core (`GlobeMap.antipode`,
-  radius 625), above the floor, with yaw turned to 180 - yaw.
+  radius 626, `GlobeLayers.coreRadius`), above the floor, with yaw turned to 180 - yaw.
 - **Arrivals.** Each arrival is a 3x3x3 hollow walled in that layer's rock (depthrock, blackstone, stone), with a
   lantern in one corner. A second crossing to the same spot finds the lantern and reuses the hollow, so it never
   carves through what a player built. The player digs out from there. Nothing lands in lava or over a drop.
@@ -87,7 +98,7 @@ The only ways between the overworld and the underground are the two poles.
 ## Through the centre
 
 The Core's floor faces the very centre. A hole dug through it at distance c on a bearing opens onto the underside of
-the floor on the opposite side, at **625 - c on the bearing + 180°**. The player goes down, turns over, and comes up
+the floor on the opposite side, at **626 - c on the bearing + 180°**. The player goes down, turns over, and comes up
 (`SeeThroughPortals.Turn.FLIP`: the half turn about the east-west axis, which keeps the player unmirrored). This map
 is its own inverse. It sends the centre column to the south pole (the Rising's Core mouth), so the polar axis runs
 on from the Foundry:
@@ -98,12 +109,12 @@ the overworld's south pole.
 From anywhere else, crossing the centre comes out in the Core's far half. From there a player climbs the roofs at
 twice the coordinates each time, back to the Undergarden, and leaves by either pole.
 
-In the overworld's own terms, the antipode of a point at distance r on a bearing is 10,000 - r on the opposite
-bearing. The Wake (0 to 1,200) sits opposite the outer Outlands (8,800 to 10,000).
+In the overworld's own terms, the antipode of a point at distance r on a bearing is 10,019 - r on the opposite
+bearing. The Wake (0 to 1,200) sits opposite the Boundary Seas and the outer Outlands (8,819 to 10,019).
 
 ## The Core
 
-A small dimension for the endgame (Act 10). This plan gives it a disc of 625, a roof the Nether's floor opens onto,
+A small dimension for the endgame (Act 10). This plan gives it a disc of 626 (1:16 of the pole's 10,019), a roof the Nether's floor opens onto,
 and a floor at the very centre. The endgame content gets its own plan.
 
 Built (#1575): `exile_wilderness:core`, which is 192 high (-64 to 127), always dark, ultrawarm and without beds. It
@@ -158,14 +169,14 @@ Ian's, 2026-12-01:
    the overworld and the underground.
 3. **The Rising's mouths** (card): at every layer's rim, not only from the Core. Recommended was "only from the
    Core", which would have kept the Outlands out of reach from the Undergarden; Ian chose access, gated by danger.
-4. **The Core's size** (card): 1:16, radius 625.
+4. **The Core's size** (card): 1:16, radius 625 (626 once the overworld became a sphere of 3,189).
 5. **See-through portals:** our own constrained mod (Exile Portals), for the globe, realm portals and ziggurats.
    Immersive Portals stays out (#1228).
 
 Defaults applied:
 
-- a. The south pole is due south (+z) on every rim.
-- b. The overworld's south pole is a sea stack in the Boundary Seas at (0, 10,000).
+- a. The south pole is due south (+z) on every rim (for the Rising; a ship crosses the overworld's pole anywhere).
+- b. The Rising is a sea stack in the Boundary Seas at (0, 10,000), 19 blocks short of the pole.
 - c. The overworld hatch opens from below first.
 - d. Seams open anywhere a floor is dug through, with the scales above. Seam rock takes an Act 4 pick in the
   Undergarden and an endgame pick in the Nether.

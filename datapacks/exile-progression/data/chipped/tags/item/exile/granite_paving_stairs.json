@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:granite_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_paver_stairs",
+      "required": false
+    }
+  ]
+}

@@ -23,9 +23,19 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:where",
+      "trigger": "minecraft:location",
       "conditions": {
-        "dimension": "rocketnautics:space"
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "rocketnautics:deep_space"
+              }
+            }
+          }
+        ]
       }
     },
     "after": {

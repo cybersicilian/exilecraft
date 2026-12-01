@@ -91,6 +91,8 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `notes` | Hint ids written into the Ledger's Notes when earned. |
 | `flags` | Old Lead flags other systems ask for (`Progress.knows(player, "fire")`). New readers name the advancement. |
 | `exists` | Items that must be registered for the node to load (`neoforge:item_exists`): a node for content not built yet, such as an unbuilt boss's kill keyed on its core. Until then it is dropped, and a dropped `required` or `after` node counts as met, so it never blocks the act chain. Its children must carry the same `exists`; hang other nodes from it by `after`. |
+| `pillar` | Act tabs: required on every node, one of the ten pillars. Source only (never written to the generated files); the coverage check reads it. A trade node may carry one. |
+| `gaps` (tab) | `{"<pillar>" or "required": "why"}`: why an act tab has no node for a pillar whose ladder cell is built or wired that act, or fewer than 15 required nodes. An entry that no longer holds, or has no reason, fails the check. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
 | `icon` | Required on every node; the item the tree and toast draw. |
 
@@ -136,6 +138,10 @@ condition, so a missing mod drops the node instead of failing the load.
 - Op commands: vanilla's `/advancement grant|revoke`.
 
 ## Checks
+
+Coverage (`gen.py`, on write and `--check`, #1410): every act tab has a node in each pillar its act's ladder cell
+(`docs/progression/ladder/*.json`) marks built or wired, and 15 required nodes, or says why in its `gaps`. Marking a
+ladder cell built or wired therefore asks its act's tab for a node.
 
 `python3 tools/advancements/gen.py --check` (stale output, unknown parents or `after`, missing icons, lang), and
 `python3 tools/advancements/check_ids.py` (every item, mob and dimension a criterion names has a live ledger row or is

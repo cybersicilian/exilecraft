@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/undergarden",
+  "display": {
+    "icon": {
+      "id": "undergarden:gloomgourd_pie"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.under_table"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.under_table.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "eat",
+        "match": "undergarden:roasted_underbeans|undergarden:gloomgourd_pie|undergarden:dweller_steak|undergarden:cooked_gwibling|undergarden:bloody_stew|undergarden:inky_stew|undergarden:indigo_stew|undergarden:veiled_stew",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

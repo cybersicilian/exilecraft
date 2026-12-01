@@ -66,6 +66,46 @@
       "required": false
     },
     {
+      "id": "mcwpaths:diorite_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave",
+      "required": false
+    },
+    {
       "id": "stoneworks:chiseled_diorite",
       "required": false
     },

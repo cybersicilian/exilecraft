@@ -94,23 +94,6 @@
    "why": "Two cells: platinum electrodes (platinum's role) across a plastic membrane, water piped in (6x3, Act 8)."
   },
   {
-   "item": "celestech:resonant_pulverizer",
-   "id": "celestech:mesa/triturador",
-   "pattern": [
-    "HP  PH",
-    "GWUUWG",
-    "HHHHHH"
-   ],
-   "key": {
-    "H": "#c:ingots/steel",
-    "P": "create:mechanical_piston",
-    "G": "minecraft:grindstone",
-    "W": "#c:plates/steel",
-    "U": "oritech:superconductor"
-   },
-   "why": "Twin pistons drive steel crushing plates on a steel frame, fed by superconductors (6x3, Act 8 by the superconductor; #1083)."
-  },
-  {
    "item": "celestech:structure_loader",
    "id": "celestech:mesa/nucleo_cargador_estructuras",
    "pattern": [
@@ -139,12 +122,12 @@
    "key": {
     "K": "minecraft:coal_block",
     "F": "tfmg:fireproof_bricks",
-    "H": "#c:ingots/platinum",
+    "H": "#c:ingots/graphite",
     "S": "oritech:superconductor",
     "A": "exile_core:blast_furnace",
     "R": "#c:dusts/redstone"
    },
-   "why": "Platinum arc electrodes (platinum's role: plasma arc) fed by a superconductor, fireproof lining (6x3, Act 9)."
+   "why": "Graphite arc electrodes (graphite's role: contacts that wear) fed by a superconductor, fireproof lining (6x3, Act 9)."
   },
   {
    "item": "celestech:security_console",

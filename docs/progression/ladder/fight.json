@@ -56,7 +56,22 @@
         "legendary_monsters:side_bosses"
       ],
       "status": "built",
-      "notes": "The Splinter Matriarch's fight is #13. The Divine prefab set (born with Aegis) is the first prefab (#1007). The crossbow, Legendary Monsters' side bosses and gun-wielding illagers open here too."
+      "notes": "The Splinter Matriarch's fight is #13. The Divine prefab set (born with Aegis) is the first prefab (#1007). The crossbow, Legendary Monsters' side bosses and gun-wielding illagers open here too.",
+      "also": [
+        {
+          "verb": "Set a stone for its colour: each of corundum's other seven colours is a socket gem with one verb of its own.",
+          "materials": [
+            "corundum"
+          ],
+          "gate": "a corundum find, cut on the lapidary wheel",
+          "by": [
+            "apotheosis:gems"
+          ],
+          "status": "wired",
+          "issue": "#1517",
+          "notes": "The roster and each gem's verb are in gems.md."
+        }
+      ]
     },
     "3": {
       "verb": "Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight.",
@@ -101,7 +116,8 @@
         "manasteel",
         "ironwood",
         "steeleaf",
-        "obsidian"
+        "obsidian",
+        "ichor slime"
       ],
       "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
       "by": [
@@ -109,10 +125,11 @@
         "tconstruct:foundry",
         "tconstruct:modifiers",
         "twilightforest:materials",
-        "undergarden:metals"
+        "undergarden:metals",
+        "tconstruct:slime_islands"
       ],
       "status": "built",
-      "notes": "Ironwood's and steeleaf's verbs are the material-roles settlement (#404). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act.",
+      "notes": "Ironwood's and steeleaf's verbs are the material-roles settlement (#404). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act. Ichor slime, from the blood slime island on the Nether ceiling, is Tinkers' own: Godspeed, and arrowheads that Rebound and Bounce (C3).",
       "also": [
         {
           "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
@@ -156,7 +173,20 @@
         "createbigcannons:artillery"
       ],
       "status": "built",
-      "notes": "Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404, Tinkers' own traits). Fiery sets alight, queen's slime and cinderslime regrow overslime, skyroot gives the lightest handles, nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543."
+      "notes": "Manyullyn's Insatiable and hepatizon's Recurrent are the C1 and C2 settlement (#404, Tinkers' own traits). Fiery sets alight, queen's slime and cinderslime regrow overslime, skyroot gives the lightest handles, nethersteel casts cannon barrels. Trophy parts (Slag maw, Gale limb) are #543.",
+      "also": [
+        {
+          "verb": "Keep the proof: pyrium, found only in the Echo of Tyros's citadel vault and his drops, is cast into his statue and the disc \"Flame Still Burns\". It makes no gear.",
+          "materials": [
+            "pyrium"
+          ],
+          "gate": "the Echo of Tyros (the Citadel, Nether)",
+          "by": [
+            "irons_spellbooks:bosses"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "6": {
       "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier.",

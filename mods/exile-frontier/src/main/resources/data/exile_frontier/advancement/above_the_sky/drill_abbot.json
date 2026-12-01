@@ -37,10 +37,19 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:above_the_sky/dragons_breath",
+          "exile_frontier:above_the_sky/outer_end",
+          "exile_frontier:above_the_sky/ender_chest",
+          "exile_frontier:above_the_sky/shulker",
+          "exile_frontier:above_the_sky/ender_jar",
+          "exile_frontier:above_the_sky/titanium_alloy",
+          "exile_frontier:above_the_sky/rocket",
           "exile_frontier:above_the_sky/orbit",
           "exile_frontier:above_the_sky/moon",
           "exile_frontier:above_the_sky/star_radar",
-          "exile_frontier:above_the_sky/spatial"
+          "exile_frontier:above_the_sky/spatial",
+          "exile_frontier:above_the_sky/space_suit",
+          "exile_frontier:above_the_sky/factory_building"
         ],
         "any": false
       }

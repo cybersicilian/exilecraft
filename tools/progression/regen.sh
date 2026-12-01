@@ -47,6 +47,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --check || status=1
+  python3 tools/progression/packwiz_hash.py --check || status=1   # unload.py rewrites a pack file (#1403)
   python3 tools/progression/check_holes.py --index "$IDX" --check || status=1   # no recipe hole (#1403)
   python3 tools/progression/check_foods.py --index "$IDX" --species > /dev/null || { echo "check_foods.py --species fails: a food row or a flora species under two systems" >&2; status=1; }
   exit $status
@@ -60,6 +61,7 @@ python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write
 python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --write  # #1105
+python3 tools/progression/packwiz_hash.py --write   # unload.py rewrote a pack file: keep packwiz's hashes in step
 python3 tools/progression/build.py --index "$IDX" --check --verify
 python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN"
 echo "regenerated; review with git diff, then run python3 datapacks/tools/check_datapacks.py"

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/foundry",
+  "display": {
+    "icon": {
+      "id": "tconstruct:cobalt_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.cobalt"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.cobalt.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:cobalt_ingot",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

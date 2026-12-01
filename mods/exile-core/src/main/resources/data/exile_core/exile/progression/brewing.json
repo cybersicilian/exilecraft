@@ -32,10 +32,10 @@
     },
     {
       "id": "brewinandchewin:cheesy_pasta",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -56,10 +56,10 @@
     },
     {
       "id": "brewinandchewin:creamy_onion_soup",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -96,19 +96,13 @@
     },
     {
       "id": "brewinandchewin:flaxen_cheese_wedge",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "brewinandchewin:keg"
+      "act": 2,
+      "change": "merge"
     },
     {
       "id": "brewinandchewin:flaxen_cheese_wheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "brewinandchewin:keg"
+      "act": 2,
+      "change": "merge"
     },
     {
       "id": "brewinandchewin:glittering_grenadine",
@@ -133,10 +127,10 @@
     },
     {
       "id": "brewinandchewin:ham_and_cheese_sandwich",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -223,34 +217,34 @@
     },
     {
       "id": "brewinandchewin:pizza",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "brewinandchewin:pizza_slice",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "brewinandchewin:quiche",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "brewinandchewin:quiche_slice",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -343,11 +337,8 @@
     },
     {
       "id": "brewinandchewin:unripe_flaxen_cheese_wheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "brewinandchewin:keg"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "brewinandchewin:unripe_scarlet_cheese_wheel",
@@ -359,10 +350,10 @@
     },
     {
       "id": "brewinandchewin:vegetable_omelet",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {

@@ -37,8 +37,8 @@ Status key:
 - **C*n*:** it collides with another material; see call *n*.
 - **open:** it has no verb yet; see the call named.
 - **resolved:** the material folded into another (merged or cut); it has no role of its own.
-- "(C*n* applied)": the call's default was applied on 2026-11-30 (#404); Ian can overrule it in `DESIGN-CALLS.md`
-  § materials, calls 9-18.
+- "(C*n* applied)": the call's default was applied on 2026-11-30 (#404), or for C12-C18 on 2026-12-01 (#1386); Ian
+  can overrule it in `DESIGN-CALLS.md` § materials.
 
 Gems (Ian, 2026-12-01): every socket gem is a mineral, and its socket bonus is its verb, one per gem, unique across the
 79 in [gems.json](gems.json) (checked by `tools/progression/check_gems.py`). Only minerals with a job beyond sockets
@@ -65,12 +65,12 @@ have a row here.
 | Sulfur, saltpeter | 1 | Gunpowder; sulfur also makes the acids | alchemy | ok |
 | Brass | 1 | Create's precision tier: fittings and mechanisms | machine | ok |
 | Zinc | 1 | Brass's other half: no brass without it; Create's zinc parts and decor | machine | ok |
-| Tin | 1 | Solder: the join in the processing unit, computers' plates and the tin can; bronze's other half | machine | ok (C10g applied) |
+| Tin | 1 | Solder and plating: the join in the processing unit, computers' plates and the tin can; bronze's other half. Tin keeps rust off only as a coat on another metal, never as a part of its own (C16) | machine | ok (C10g, C16 applied) |
 | Redstone | 1 | Carries signals, never power: every logic wire, comparator and contraption link | machine | ok |
 | Starglass | 1 | The first star material: cut whole on the Arcana bench into Act 1 focus shards; holds Resonium only Act 3 can refine out | magic | ok |
 | Bellbronze | 1 | Its hits ring and strike nearby enemies (Tolling) | gear | ok |
 | Earth and sky slime, slimesteel | 0-1 | Overslime, each slime its own way: earth Overgrowth (grows it), sky Skyfall, slimesteel Overcast (holds more) | gear | ok (C3 applied) |
-| Lead | 2 | Mass (Tinkers' Heavy). Seals: the lead sheath on energy wire, the lead-acid battery, lead lining against radiation | gear, world | ok (C1 applied) |
+| Lead | 2 | Mass (Tinkers' Heavy), and what stands still: counterweights, the lead sheath on energy wire, lead lining against radiation, and the lead-acid battery, storage that stays where it is built (C15) | gear, world | ok (C1, C15 applied) |
 | Silver | 2 | Bane of the undead; enchanting shelves; the Luck modifier (luck books become it, #1083) | gear | ok (its coin role is gone: coins can't be made) |
 | Gold | 2 | Piglin barter; the noble half of rose gold and electrum | world | ok |
 | Rose gold | 2 | Luck on drops: Tinkers' Luck is its trait; the Luck modifier is made with silver (#1083) | gear | ok (C4 applied) |
@@ -78,12 +78,12 @@ have a row here.
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7) | machine, gear | ok |
 | Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
-| Bronze | 3 | Never corrodes: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net) | gear, machine | ok (C2 applied) |
+| Bronze | 3 | Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can) | gear, machine | ok (C2, C16 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
-| Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes; synthetic ultramarine from Act 7 (#1527) | magic | ok (its Luck modifier is re-cut in silver, C4 and #1083) |
+| Lapis | 3 | Ultramarine: the blue pigment of ink (rare ink, scribing); synthetic ultramarine from Act 7 (#1527). Glaze is cobalt's (C12) | magic | ok (C12 applied; its Luck modifier is re-cut in silver, C4 and #1083) |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
@@ -99,14 +99,17 @@ have a row here.
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
-| Cobalt | 5 | Light, fast heads | gear | ok |
+| Cobalt | 5 | Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12) | gear, world | ok (C12 applied) |
 | Cinderite | 5 | Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337) | gear | ok |
+| Pyrium (Iron's Spellbooks) | 5 | The trophy metal: proof of the Echo of Tyros, found only in his citadel's vault and drops, cast into his statue and the disc "Flame Still Burns". No gear, no crop, no nugget or block (DESIGN-CALLS, the mithril and pyrium call, #545); it melts and casts as ingots only | world | ok (#1386); the gear ledger's `mod_metals` hook still names it as a future Tinkers material, which would need a trait |
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
 | Hepatizon | 5 | Recurrent: a hit taken raises its protection for a while (armor); Momentum on tools (Tinkers' own) | gear | ok (C2 applied) |
 | Netherite | 5 | The upgrade on a thing you already have: only the Tinkers netherite modifier, never a head or armor | gear | ok (C7 applied) |
 | Queen's slime, cinderslime | 5 | Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime) | gear | ok (C3 applied) |
+| Ichor slime | 4 | Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling | gear | ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01) |
 | Knightmetal (Twilight) | 5 | Valiant: more damage to armored targets; Stalwart armor (confirmed in Tinkers 3.12) | gear | ok |
 | Fiery (Twilight) | 5 | Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers | gear | ok (C5 applied) |
+| Carminite (Twilight) | 6 | Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, redstone and a ghast tear, in the Dark Tower | machine, gear | ok (#1386) |
 | Zanite (Aether) | 5 | Cling: a zanite tool used on a block while falling bites in and stops the fall, a piton (exile_tinkers:zanite, #633). Was Plunge, which is the warhammer's Smash | gear | ok |
 | Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
@@ -126,7 +129,7 @@ have a row here.
 | Sculk bone (Deeper and Darker) | 6 | Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark | gear | ok (#347) |
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
 | Reinforced echo shard (Deeper and Darker) | 6 | None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed | - | cut for resonarium's Sonic Ward (#347) |
-| Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7 | machine | ok (C9 applied) |
+| Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7. Bits are tungsten's (C14) | machine | ok (C9, C14 applied; the Bedrock Extractor's bit is C14's open move) |
 | Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds ([gemstones.md](../gemstones.md)). Grown by flux from beryl and chromium from Act 7 (#1527). Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Ruby (red corundum) | 2 | The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 7, doped with chromium oxide from nickel ore (#1527). Also the Warlord socket gem | machine, gear | ok (Ian, 2026-12-01) |
 | Sapphire (blue corundum) | 2 | The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem | machine, gear | ok (Ian, 2026-12-01) |
@@ -142,20 +145,23 @@ have a row here.
 | Silicon | 7 | Logic: processors | machine | ok |
 | Plastic | 7 | Rigid housings and insulation | machine | ok |
 | Rubber | 3 | Seals, belts, tires: latex tapped from rubber trees (#7) becomes the tires of the first built vehicles | machine | ok |
-| Graphite | 1 | Electrical contacts: the brushes in Crafts & Additions' alternator and electric motor (#429); pantograph contacts | machine | ok (C6 a) |
+| Graphite | 1 | Contacts that wear: the brushes in Crafts & Additions' alternator and electric motor (#429), pantograph strips, arc electrodes (the foundry, the plasma arc furnace) | machine | ok (C6 a, C13 applied) |
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
-| Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
+| Platinum | 8 | Catalysts: the surface a reaction runs on and is not used up (electrolyzer cells, condensers, the atomic forge), and so the one metal a body tolerates (implants). Contacts that wear are graphite's (C13) | machine, alchemy | ok (C13 applied; its coin role is gone) |
 | Osmium | 8 | Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | - | open: needs its verb |
 | Uranium | 8 | Fission fuel | world | ok |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
-| Lithium | 5-9 | The light cell: the advanced battery (portable power) | machine | ok (C6 applied) |
+| Overcharged crystal (Oritech) | 8 | The overcharge: more charge than a cell holds, in one crystal, spent whole to force a change (two make Prometheum at the atomic forge; one seeds a budding amethyst in the assembler; two crown the Ultimate addon). Collided from fluix and energite dust, or built from an advanced battery, amethyst and superconductor | machine | C18: 18 tier I implants and the Bedrock Extractor take it as Act 8's gate |
+| Lithium | 5-9 | The light cell, power that is carried or worn: the advanced battery, the vehicles' battery pack, the holotablet, the robots (C15) | machine | ok (C6, C15 applied) |
 | Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 (its molten fluid, kept at Act 9 since #1494, casts ingots only, not parts) | machine | ok |
-| Tungsten | 9 | Carbide: drill bits. Drill carbide is its form (Superb Warfare's cemented carbide) | machine | ok (C8 applied) |
+| Tungsten | 9 | Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide). No recipe takes it yet (C14) | machine | ok (C8, C14 applied) |
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |
 | Prometheum | 9 | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | machine | ok (C7 applied) |
 | Titanium, iridium, helium | 9 | Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores | machine | ok (C9 applied) |
+| Starlight crystal (CelesTech) | 9 | Stardust's richest source: one collided with charged certus gives four stardust for the condenser (stellar slag gives one and presolar grain two: three finds of one job, so they have no rows). A space find, never made | machine | C18: 20 tier II and III implants take it as Act 9's gate |
+| Pulsing crystal (CelesTech) | 9 | The pulse of a variable star: the condenser's seed for the Cepheid variable's nebula core, and nothing else. A space find, never made | machine | ok (#1386) |
 | Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10 | A stored strike; Starfire heat without fuel (Pyrrhium coils: a ring of them in a furnace shell gives Blazing or Starfire with an empty fuel input, `#exile_core:coils/*`, #448); energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
 | Enderitium (Legendary Monsters) | 8 | None: a stat tier of End tools | - | cut for platinum (2026-11-29): ore feature off, recipes off, drops become platinum (bosses family) |
 | Enderite (outer-End ore) | 8 | Displace: a melee lunge ends behind the target; an arrow pulls the target to you | gear | ok (#541) |
@@ -173,46 +179,51 @@ still be iron, because that is iron's role. What decides the act gate is the par
 
 The "today" column comes from a scan of the 3,484 recipes we ship (2026-11-30, after the #404 moves): the data pack plus
 our mods' own recipes, not the base mods'. Counts are the times a recipe names the material's `#c:` tag or canonical
-item, from `tools/progression/material_uses.py`. The out-of-role moves (#1083) are done (2026-12-01).
+item, from `tools/progression/material_uses.py`. The out-of-role moves (#1083) are done (2026-12-01). Rows touched by #1386
+carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts every form, molten recipes included).
 
 | Material | Ingredient for | Not for | Today |
 | --- | --- | --- | --- |
-| Iron | Frames, housings, containers, doors, hardware: everyday infrastructure | Anything that carries power, or a tier gate | 378, the default filler; now also the drawers' and backpacks' hardware (C10e, C10i) |
-| Steel | Parts under load or pressure: bearings, pistons, pylons, drill heads, shells, pressure vessels, rails | Housings that iron can do | 125; took the track, railway casing, borehead bearing, rockcutting wheel and security console (C10f, C10j) |
+| Iron | Frames, housings, containers, doors, hardware: everyday infrastructure | Anything that carries power, or a tier gate | 378, the default filler; now also the drawers' and backpacks' hardware (C10e, C10i), the apid library, Mystical Agriculture's machine frame and the magnetic stabilizer's base (C17) |
+| Steel | Parts under load or pressure: bearings, pistons, pylons, drill stems, shells, pressure vessels, rails | Housings that iron can do; bits (tungsten's) | 147 (2026-12-01); took the track, railway casing, borehead bearing, rockcutting wheel and security console (C10f, C10j); left Mystical Agriculture's altar, pedestal, accelerator, can and frame and Ars' apparatus (C17) |
 | Cast iron | Heavy cast bodies: engine blocks, cannon blanks and mounts, big pipes, stoves and cookware | Electrical parts | 18: stove, cooking pot, skillet, diesel engines, cannon mounts and carriage (C10h) |
-| Copper | Whatever carries power or heat: wire, coils, switches, lamps, heat pipes, fuses | Structure | 135; every fuse now, and the transformer's windings (C10a) |
-| Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis, fuse contacts | | 7: the pencil, the alternator's and motor's brushes (#429), the 63-250 A fuse contacts |
-| Brass | Precision mechanisms: gears, gauges, instruments, keys, sensors, Create logistics, storage tiers | Electrical ratings | 117; left the fuses, took the mine entrance key, physics assembler, diamond backpack and storage upgrade II |
-| Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 8, all wet parts: hydroregulator, rain shield, fishing net, bulk fermenter, hydraulic press, refinery, the bio generator's digester and Oritech's fluid addon. The gates moved (C10b, #1083) |
+| Copper | Whatever carries power or heat: wire, coils, switches, lamps, heat pipes, fuses | Structure | 165 (2026-12-01); every fuse now, and the transformer's windings (C10a); left the Act 0 workbench, the carpenter's and mason's tables and the saddle (C17) |
+| Graphite | Contacts that wear: pantograph strips, brushes, arc electrodes, fuse contacts | Catalysts and anything a bath or a body must not eat (platinum's, C13) | 11 (2026-12-01): the pencil, the alternator's and motor's brushes (#429), the 63-250 A fuse contacts, the foundry's arc electrodes and now the plasma arc furnace's (C13) |
+| Brass | Precision mechanisms: gears, gauges, instruments, keys, sensors, Create logistics, storage tiers | Electrical ratings | 137 (2026-12-01); left the fuses, took the mine entrance key, physics assembler, diamond backpack and storage upgrade II, and from gold the weighted ejector's launch plate and the stock ticker (C17) |
+| Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 8, all wet parts: hydroregulator, rain shield, fishing net, bulk fermenter, hydraulic press, refinery, the bio generator's digester and Oritech's fluid addon; now also Mystical Agriculture's watering can (C17). The gates moved (C10b, #1083) |
 | Tin | Solder and plating: circuit boards, the processing unit, tin cans | | 5: bronze, computers' plates, the processing unit's solder (C10g) |
 | Zinc | Brass's other half; Create's own decor | | 24, right |
-| Lead | Seals, weights, shielding, lead-acid batteries, cable sheaths | | 23: the lead-acid basic battery, energy wire sheaths, lead lining, bullets, the reactor controller (C10g) |
-| Silver | Mirrors and wards: optics (microscope, scopes), warding rings, undead bane | Tier gates | 35, right; the iron spell book left it (C10c); the eyes of air and sandstorm sight their bosses through it (#1083) |
-| Gold | Gilding and inscription: enchanting, scribing, spell books, sigils | Electrical parts, catalysts | 62; every spell book, the enchanting table, golem charm and Gaia pylon (C10b-d); left fuse_32a and the transformer |
+| Lead | Weights, shielding, cable sheaths, and batteries that stand still (lead-acid) | Cells that are carried or worn (lithium's, C15) | 28 (2026-12-01): the lead-acid basic battery, energy wire sheaths, lead lining, bullets, the reactor controller (C10g), the ejector's counterweights and now the steam engine's governor weights (C17); the vehicles' battery pack left for lithium (C15) |
+| Silver | Mirrors and wards: optics (microscope, scopes), warding rings, undead bane | Tier gates | 55 (2026-12-01); the iron spell book left it (C10c); the eyes of air and sandstorm sight their bosses through it (#1083), and now the End's three (C17); the apid library left it for iron; the apiary still takes it as Act 2's gate (C17) |
+| Gold | Gilding and inscription: enchanting, scribing, spell books, sigils | Electrical parts, catalysts, machine plate | 87 (2026-12-01); every spell book, the enchanting table, golem charm and Gaia pylon (C10b-d), Mystical Agriculture's altar and pedestal (C17); left fuse_32a and the transformer, and Create's steam engine, weighted ejector and stock ticker (C17) |
 | Electrum | Anything that moves Resonance | Ordinary electrical parts | 4: the resonance cell and theodolite, Iron's chronicle and portal frame. The eyes of air and sandstorm took silver, its electrical parts copper, lead or graphite (#1083) |
 | Rose gold | Luck charms | | 0 |
-| Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 27; left storage (C10e) |
-| Cobalt | Cobalt blue (inks, glazes) and light heat-proof parts (burners, braziers) | Rails, tier gates | 9; left rails, the wrought iron bar and spell books (C10c, C10f) |
-| Platinum | Catalysts and body-safe electrodes: electrolyzers, condensers, plasma arc, implants, neural visor | Tier gates | 8: catalysts and implants, the atomic forge and shrinker's catalysts, the laser receiver's electrodes. The gates moved (#1083): big grids to steel and superconductors, flux gate to uranium, chip bank to iron, holotablet to lithium, belt Mk2 to rubber, bolted grist to chorus, obsidian path to bloodstone |
-| Resonium | Resonance itself: where magic and machines meet; compacting | Plain storage | 29; drawers take iron, only compacting drawers and upgrades keep it (C10i) |
+| Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 37 (2026-12-01); left storage (C10e) and the End's eyes (C17). Whether the magnets are its or neodymium's is Ian's call (below) |
+| Cobalt | Cobalt blue glaze (ceramics, stained glass) and light heat-proof parts (burners, braziers) | Inks (lapis's, C12), rails, tier gates | 20 (2026-12-01): the ritual brazier, kindled crucible, storm lens, the Ara Vitae's base, cinderite and the defender capsule; left rails, the wrought iron bar and spell books (C10c, C10f) and epic ink (C12); the Eye of Soul still takes it as Act 5's gate (C17) |
+| Platinum | Catalysts, and the inert metal a body tolerates: electrolyzers, condensers, the atomic forge, implants, neural visor | Tier gates; contacts that wear (graphite's, C13) | 19 (2026-12-01): catalysts and implants, the atomic forge and shrinker's catalysts, and the laser receiver's electrodes, which are neither (C13, open). The plasma arc furnace's electrodes left for graphite (C13). The gates moved (#1083): big grids to steel and superconductors, flux gate to uranium, chip bank to iron, holotablet to lithium, belt Mk2 to rubber, bolted grist to chorus, obsidian path to bloodstone |
+| Resonium | Resonance itself: where magic and machines meet; compacting | Plain storage | 29; drawers take iron, only compacting drawers and upgrades keep it (C10i); now also Mystical Agriculture's growth accelerator (C17) |
 | Certus quartz | Stored Resonance: rituals, charging | | 15, right |
 | Prometheum | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | | 17 (C7, C10d, C10e) |
-| Diamond | Precise cuts: silk touch, quarry bits, gem cutting, scrying lenses | | 5, right |
+| Diamond | Precise cuts: silk touch, gem cutting, scrying lenses | Bits (tungsten's, C14), tier gates | 12 (2026-12-01); left the quarry addon, five Goety foci, the lava crystal and the star fertilizer (C14, C17). The Bedrock Extractor's bit is C14's open move; the focus of block shaping, Goety's budding amethyst and the beacon still take it as a gate (C17) |
 | Plastic | Insulation and housings for electronics and engines | | 7, right |
 | Rubber | Seals, belts, tires | | 4: tires, the lane belt Mk2 (#1083) |
 | Silicon | Logic: processors | | |
 | Fluix | ME and data only (C6) | Power parts | 8; its battery recipe is removed and Oritech's power parts take energite |
 | Energite | Power cores: generators, flux gates, the solar array, battery cores (C6) | ME | 7 |
-| Lithium | Light cells: the advanced battery (C6), the holotablet | | 2 |
+| Lithium | Cells that are carried or worn: the advanced battery (C6), the holotablet, the vehicles' battery pack (C15) | Storage that stands still (lead's) | 13 (2026-12-01): those, MineTorio's two robots and the spidertron |
 | Obsidian | Blast-proof parts | | 2 |
 | Netherite | The upgrade on a thing you already have | | 2 (bulk cell, sightshelf) |
+| Tungsten | Bits: whatever bites rock (carbide) | | 0: no recipe yet; the Bedrock Extractor is C14's open move |
+| Titanium | What takes rocket exhaust: nozzles | Hull plates, tier gates | 1: the titanium nozzle. The magnetic stabilizer keeps its own titanium casing; its two loose plates went to iron (C17) |
+| Aluminium | Light airframes and rocket hulls: what flies | | 3: the spidertron, its remote and the sputnik; the flight tiara and focus are C17's open move |
 
 ## Collisions
 
 Each call gives the options and a recommendation. **Every recommendation was applied as the default on 2026-11-30**
 (#404; README rules 10 and 11), with the departures noted; Ian can overrule any of them in `DESIGN-CALLS.md`
 § materials, calls 9-18. Trait changes on Tinkers' own materials are overrides in `mods/exile-tinkers/src/main/resources/data/tconstruct/tinkering/materials/`. What is left is #1083 (data)
-and #934 (the materials Tinkers still lacks).
+and #934 (the materials Tinkers still lacks). C12 to C18 came from the content-rules audit of 2026-12-01 (#1386) and were
+applied the same day; the four calls it left to Ian are listed after them.
 
 **C1. Three heavy metals: lead, cast iron and manyullyn.**
 - Options:
@@ -322,7 +333,8 @@ Engine bronze is an aluminium bronze.
     because Ian gave the Heavy prefab set Immovable on 2026-11-30 (DESIGN-CALLS, gear 10).
   - Diamond: precise cuts (the abrasive and cutting edge) and adamant's ingredient.
   - Mercury: quicksilver is the quick finish at the Alchemy bench
-    (`mods/exile-core/.../exile/alchemy_finishes/mercury.json`); it needs a source (#1083).
+    (`mods/exile-core/.../exile/alchemy_finishes/mercury.json`). Its source landed with #1083: cinnabar from crushed
+    redstone ore, roasted in the retort (DESIGN-CALLS materials call 17 is resolved).
   - Ender slime keeps Tinkers' Enderdodging: you blink away from a hit. Enderite's Displace moves you to the foe.
   - Titanium takes rocket exhaust (Rocketnautics' nozzle); iridium alloy contains stellar matter (CelesTech's
     containment cells, tier 4 tanks and pipes); helium is what the condenser packs into star cores.
@@ -405,6 +417,126 @@ swaps a material for the one whose role fits, and keeps the recipe's act by gati
 **C11. Two seals: beeswax and golden amber.** Both make the Alchemy bench's sealed finish, and spoilage's SEALED
 storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second source of one job; (b) amber is cut
 (hidden, and golden oak drops nothing when stripped). **Settled: (a)**, Ian, 2026-11-29 (DESIGN-CALLS, aether 3).
+
+**C12. Two blue pigments: lapis and cobalt.**
+- Options:
+  - (a) Lapis keeps ink (rare ink, scribing). Cobalt keeps glaze (ceramics, stained glass) and its light heat-proof
+    parts. Epic ink leaves cobalt.
+  - (b) The inks stay a metal ladder (silver, lapis, cobalt, certus), and cobalt keeps the ink above rare.
+- Recommend (a).
+- **Applied (default, 2026-12-01, #1386):** (a). Epic ink is rare ink and a blood vial in the superheated mixer
+  (`irons_spellbooks/recipe/mixing/epic_ink.json`). The blue stays the ultramarine in the rare ink beneath it. Its
+  Act 5 now comes from the blood school's own reagent (the Ara Vitae fills a vial from a bottle), so the apprentice
+  spell book, which needs epic ink at Act 5, keeps its act. Cobalt's glaze has no recipe yet: nothing in the pack
+  glazes ceramics or stains glass with a named pigment, so that half of the role is recorded, not used.
+
+**C13. Two electrode metals: graphite and platinum.**
+- Options:
+  - (a) Graphite is the contact that wears: brushes, pantograph strips, arc electrodes, fuse contacts. Platinum is
+    the catalyst: the surface a reaction runs on without being used up, and for the same reason what a body
+    tolerates.
+  - (b) Merge the electrode role into one of them.
+- Recommend (a): one is spent, the other never is.
+- **Applied (default, 2026-12-01, #1386):** (a), in both tables. One recipe followed: the plasma arc furnace's arc
+  electrodes are graphite (`big_recipes/celestech.json`). Left: the laser receiver's four platinum "electrodes" are
+  neither a catalyst nor a wearing contact; they are its Act 8 gate (late-tech's recipe).
+
+**C14. Two bits: diamond and tungsten.**
+- Options:
+  - (a) Tungsten owns every bit that bites rock. Diamond keeps precise cuts: gem cutting, silk touch, scrying lenses.
+  - (b) Diamond tips the bits before Act 9 and carbide the ones after: the same part by act, which is the collision.
+- Recommend (a).
+- **Applied (default, 2026-12-01, #1386), in part:** (a) in both tables. The Enderic Laser's quarry addon gave up its
+  diamond for a laser mirror: a laser quarry has no bit, and a motor sweeping a mirror is what aims it (Act 7,
+  unchanged). **Not moved:** Oritech's Bedrock Extractor (`oritech:deep_drill_block`, Act 8) still ends in a diamond.
+  Tungsten is Act 9 (hangar loot), so a carbide bit takes the extractor and its bedrock nodes from Act 8 to Act 9,
+  after Ore Excavation's endless veins. That is a pacing call, left to Ian: a tungsten bit at Act 9, or a diamond
+  on the one bit that comes before carbide.
+
+**C15. Two battery metals: lead and lithium.** They differed only in capacity.
+- Options:
+  - (a) Lead is storage that stands still: the lead-acid basic battery, the modular accumulator, the high-voltage
+    battery. Lithium is power that is carried or worn: the advanced battery, vehicle packs, the holotablet, robots.
+  - (b) One battery metal, and the other loses the role.
+- Recommend (a).
+- **Applied (default, 2026-12-01, #1386):** (a). Superb Warfare's small battery pack, a vehicle's part, takes four
+  lithium ingots at the assembling table (Act 5, where lithium first comes out of brine). Its second recipe packed
+  four Act 3 hand batteries into the pack with no cell metal at all, and is removed
+  (`recipe_rules/collapse_materials.json`).
+
+**C16. Two metals that keep rust off: tin and bronze.** #982's corrosion trait (not built yet) lists both as resisting.
+- Options:
+  - (a) Tin is plating: it protects only as a coat on another metal (tinplate, the tin can), so tin in a tool's
+    makeup gives nothing by itself. Bronze resists in its own right (Weatherproof, and the wet parts).
+  - (b) Both resist as makeup, and the pair differ by a number.
+- Recommend (a).
+- **Applied (default, 2026-12-01, #1386):** (a), in the table. No recipe changes: nothing is tin-plated yet. #982
+  should read tin as a plating when it is built.
+
+**C17. More ingredients picked for their act (the #1386 list).** The same fault as C10, in recipes we wrote later
+or kept from the mods' defaults. Each move keeps the recipe's act on another ingredient that belongs there.
+- **Moved (2026-12-01):**
+  - Locator eyes of the End (chorus, shulker, annihilation): nickel to silver, the optics metal, as #1083 did for
+    air and sandstorm. Their End token (chorus fruit, end stone) already put them at the End's act.
+  - Mystical Agriculture: the infusion altar and pedestal are gilded (gold), the growth accelerator takes Resonium
+    dust, the watering can is bronze, the machine frame iron. The Nether Star, star grit, fine grist and fluix hold
+    Act 7.
+  - Ars' enchanting apparatus: gold and sourcestone round a manasteel core. Mana's metal sits at the heart of the
+    station Botania's chain is assembled on, and holds its Act 4.
+  - The apid library: iron for silver. Propolis and wax, both bee products, hold Act 2.
+  - Create: the steam engine's gold plate is two lead governor weights (Act 2 holds), the weighted ejector's launch
+    plate is brass over its lead counterweights, the stock ticker's gold is brass (the stock link holds Act 4).
+  - Goety's foci on the apparatus each take the Ars essence of what they cast, for the diamond: water for blizzard
+    and frost nova, water and conjuration for frostborn, abjuration for banish, manipulation for telekinesis (which
+    sat an act before its diamond). Neo Vitae's lava crystal takes fire essence and the star fertilizer earth
+    essence.
+  - Act 0: the workbench is lashed with cordage, the carpenter's table takes two flints (the first edge), the
+    mason's table two cobblestones (the first hammers), the saddle a stick for its tree. Copper carries power; it
+    is not structure.
+  - The magnetic stabilizer's two loose titanium plates are iron: the quantum circuit and its own titanium casing
+    hold Act 9.
+- **Left, because no ingredient of the right role is live at the recipe's act:**
+  - Eyes of moss and magma (scarlet neodymium, Act 3), frost (steel, Act 4), bones (Scorchsteel, Act 4) and soul
+    (cobalt, Act 5). Silver and the biome's token would drop each to Act 2 or 4: jungle, snow and magma items are
+    Act 0-1 and soul sand is Act 4. They need a token per ring, or a ruling that the ring is the gate.
+  - The Flügel Tiara and Goety's flight focus (Prometheum, Act 9). Elementium or gaia with feathers puts free
+    flight at Act 8. The Act 9 metal whose role is flight is aluminium.
+  - MineTorio's dimension gate (nickel, Act 7). Non-locality is Prometheum's, which is Act 9, and the gate opens
+    the biter dimension at Act 7. Its nickel is written as field coils, which is nickel's role.
+  - The apiary (silver, Act 2). Its own Act 2 part is the Shardglass window or the Royal Comb, and neither has an
+    item yet (DESIGN-CALLS, nature 3).
+  - Satiscraftory's Mk3 lane belt is cut in the same pass (rule 2: a speed tier), so its titanium went with it.
+  - Still gated by a material out of role, not on the list: the focus of block shaping, Goety's budding amethyst and
+    the beacon (diamond); uncommon ink, the beacon and conduit (silver); the laser receiver (platinum); the Ara
+    Vitae and defender capsule (cobalt, arguable as heat-proof and light parts).
+
+**C18. Two crystals that gate implants: overcharged crystal and starlight crystal.** Both rows are new. Each has one
+use of its own (the overcharge spent at the atomic forge; stardust), and each is also the stock part of a tier of
+implants: 18 tier I recipes take an overcharged crystal, 20 tier II and III recipes a starlight crystal. In those 38
+the two differ only by tier, so they fail the swap test there, and the Bedrock Extractor takes an overcharged crystal
+as an Act 8 part beside its duratium.
+- Options:
+  - (a) One of them is the implant's charge in every tier. Overcharged crystal fits (it holds charge); tier II and
+    III then keep their act on the star parts they already take (technetium rods), and starlight crystal keeps
+    stardust alone.
+  - (b) Leave both as tier parts and record implants as a ladder.
+- Recommend (a). Not applied: implants are also where duratium is the gate, which is one of Ian's calls below.
+
+**Ian's calls (asked 2026-12-01, #1386).** Four collisions are his to settle; nothing was changed for them.
+- **Nickel and neodymium, both magnets.** Nickel is an ingredient of 27 things we ship recipes for: Oritech's
+  magnetic coil (and through it every motor), the AE2 charger and inscriber, CelesTech's magnetic rolling mill, nine
+  tier I implants, the two extruders, Manifold's four parts, the dimension gate, the pulverizer, the magnetic
+  stabilizer, the vent cap, the pantograph and tensioner, the freeze base, energite. Neodymium is in seven: the
+  alternator and electric motor (their poles), Alex's Caves' magnetic activator, Iron's Artifice's mechanical
+  components, the eyes of moss and magma, a stew.
+- **Ars' source gem and certus, both hold Resonance.** The source gem (Act 3) is in 31 recipes, all Ars' and its
+  add-ons'.
+  Certus (Act 7) is in 29, six of them Ars rituals and three more Ars items, with legendary ink, Neo Vitae's four,
+  Mystical Agriculture's two and the stardust collisions.
+- **Rose gold and silver, both Luck.** Rose gold's Tinkers trait is Luck and it is an ingredient in nothing. The
+  Luck modifier's three recipes take silver.
+- **Duratium's verb.** "Late machine frames" covers the condenser, atomic forge, accelerator controller and
+  unstable container; the Bedrock Extractor and 21 tier I implants take it as Act 8's gate.
 
 ## Keeping it true
 

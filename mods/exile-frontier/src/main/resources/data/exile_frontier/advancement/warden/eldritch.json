@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "parent": "exile_frontier:warden/echo_shards",
+  "display": {
+    "icon": {
+      "id": "irons_spellbooks:eldritch_manuscript"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.eldritch"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.eldritch.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "irons_spellbooks:eldritch_manuscript",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

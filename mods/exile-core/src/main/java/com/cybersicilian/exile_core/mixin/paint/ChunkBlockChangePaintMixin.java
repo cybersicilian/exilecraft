@@ -1,0 +1,26 @@
+package com.cybersicilian.exile_core.mixin.paint;
+
+import com.cybersicilian.exile_core.paint.Paints;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+/**
+ * Paint leaves a block that becomes another block (#1555): every change of a placed block goes through
+ * {@code LevelChunk.setBlockState}, and the section write there hands back the state it replaced. Breaking, replacing,
+ * explosions, fluids, pistons and contraptions all pass here; {@link Paints#blockChanged} keeps paint through a state
+ * change and a piston's move. Server only; a chunk with no paint costs one attachment lookup.
+ */
+@Mixin(LevelChunk.class)
+abstract class ChunkBlockChangePaintMixin {
+    @ModifyExpressionValue(method = "setBlockState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/"
+            + "LevelChunkSection;setBlockState(IIILnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/state/BlockState;"))
+    private BlockState exile$unpaint(BlockState was, @Local(argsOnly = true) BlockPos pos, @Local(argsOnly = true) BlockState now) {
+        if (was != now) Paints.blockChanged((LevelChunk) (Object) this, pos, was, now);
+        return was;
+    }
+}

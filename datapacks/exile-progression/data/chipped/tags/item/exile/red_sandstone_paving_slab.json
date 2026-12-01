@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:red_sandstone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_paver_slab",
+      "required": false
+    }
+  ]
+}

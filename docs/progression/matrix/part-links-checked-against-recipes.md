@@ -37,8 +37,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `brewinandchewin:keg` | `farmersdelight:crops` | crops and mushrooms as ingredients | 12 recipes, e.g. `#c:crops/tomato`, `#c:foods/cabbage`, `#c:foods/onion` |
 | OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 1 recipes, e.g. `create:brass_hand` |
 | OK | `celestech:implants` | `chemlib:elements` | iridium plates in the upper implant tables | `celestech:mesa/mesa_implantes_4` (Act 9 into Act 9) |
-| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 97 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
-| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 97 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 98 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 98 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
 | OK | `celestech:refining` | `create:kinetics` | a mechanical piston in the rolling mill and the resonant pulverizer | `celestech:mesa/compresor` (Act 0 into Act 8) |
 | OK | `celestech:refining` | `rocketnautics:titanium_ore` | raw titanium crushes to ilmenite dust (weave) | `celestech:crushing/raw_titanium` (Act 8 into Act 8) |
 | OK | `celestech:refining` | `tfmg:industry` | fireproof bricks line the plasma arc furnace (weave) | `celestech:mesa/horno_arco` (Act 1 into Act 9) |
@@ -47,7 +47,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `cgs:heavy_guns` | `create:processing` | precision mechanisms and pressed sheets | 22 recipes, e.g. `#c:nuggets/copper`, `#c:plates/brass`, `#c:plates/copper` |
 | OK | `chemlib:elements` | `expandeddelight:salt` | rock salt cut into sodium chloride on the cutting board | 2 recipes, e.g. `expandeddelight:salt_rock` |
 | OK | `clay:warband` | `irons_spellbooks:scribing` | common ink writes the word on the clay | 13 recipes, e.g. `irons_spellbooks:common_ink` |
-| OK | `complicated_bees:apiary` | `chemlib:elements` | silver (stand-in for the Royal Comb) | 4 recipes, e.g. `#c:ingots/silver` |
+| OK | `complicated_bees:apiary` | `chemlib:elements` | silver (stand-in for the Royal Comb) | 3 recipes, e.g. `#c:ingots/silver` |
 | OK | `complicated_bees:apiary` | `create:processing` | brass for the analyzer | 5 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `#c:plates/copper` |
 | OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 3 recipes, e.g. `#c:ingots/steel`, `#c:plates/bronze`, `#c:plates/steel` |
 | OK | `computercraft:colour` | `create:processing` | a precision mechanism | 18 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
@@ -108,7 +108,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `createhorsepower:horse_crank` | `create:kinetics` | a cogwheel in the crank | `createhorsepower:horse_crank` (Act 0 into Act 1) |
 | OK | `createpropulsion:cockpit` | `simulated:sensors` | an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters | 10 recipes, e.g. `simulated:gyroscopic_mechanism`, `simulated:optical_sensor`, `simulated:redstone_accumulator` |
 | OK | `createrailwaysnavigator:navigator` | `create:trains` | railway casing, display board, precision mechanism | 5 recipes, e.g. `#c:ingots/zinc`, `#c:plates/copper`, `#c:plates/iron` |
-| OK | `culturaldelights:kitchen` | `brewinandchewin:keg` | the keg's cheese wedges in crackers, chips and wraps | 4 recipes, e.g. `#culturaldelights:cheese_wedges` |
+| OK | `culturaldelights:kitchen` | `expandeddelight:pantry` | the cask's cheese in crackers, chips and wraps (one cheese maker, #1384) | 3 recipes, e.g. `#c:dusts/cinnamon` |
 | OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 4 recipes, e.g. `#c:plates/iron`, `create:andesite_casing`, `create:shaft` |
 | OK | `delightfulcreators:kitchen` | `farmersdelight:kitchen` | the dishes and intermediates it automates | 110 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/cabbage` |
 | OK | `dndecor:containers` | `create:logistics` | a Create item vault (Act 3) | 172 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |

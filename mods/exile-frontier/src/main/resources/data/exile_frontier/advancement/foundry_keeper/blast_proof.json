@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/obsidian",
+  "display": {
+    "icon": {
+      "id": "exile_core:hardened_conduit_facade"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.blast_proof"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.blast_proof.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:hardened_conduit_facade",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -23,9 +23,17 @@
           "exile_frontier:ender_dragon/root",
           "exile_frontier:ender_dragon/nether_star",
           "exile_frontier:ender_dragon/beacon",
+          "exile_frontier:ender_dragon/geiger",
+          "exile_frontier:ender_dragon/essence_seeds",
           "exile_frontier:ender_dragon/network",
+          "exile_frontier:ender_dragon/storage_bus",
+          "exile_frontier:ender_dragon/autocraft",
+          "exile_frontier:ender_dragon/requester",
+          "exile_frontier:ender_dragon/bulk_cell",
+          "exile_frontier:ender_dragon/cannon_interface",
           "exile_frontier:ender_dragon/eyes",
-          "exile_frontier:ender_dragon/shipyard",
+          "exile_frontier:ender_dragon/stronghold",
+          "exile_frontier:ender_dragon/the_end",
           "exile_frontier:ender_dragon/dragon_falls"
         ],
         "any": false

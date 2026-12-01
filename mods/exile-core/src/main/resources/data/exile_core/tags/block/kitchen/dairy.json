@@ -2,7 +2,23 @@
   "replace": false,
   "values": [
     {
-      "id": "meadow:cheese_form",
+      "id": "expandeddelight:cask",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:milk_cask",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:goat_milk_cask",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cheese_cask",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:goat_cheese_cask",
       "required": false
     }
   ]

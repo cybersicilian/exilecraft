@@ -106,8 +106,8 @@ botania,botania:mana_pool_minecart,Minecart with Mana Pool,item,3,a mana pool an
 botania,botania:mana_pump,Mana Pump,block,4,"livingrock, manasteel",,,,keep,datapack,,Fills and empties a pool minecart
 botania,botania:*mana_spreader,Mana spreaders (and wool-covered ones),block,3,"livingwood, copper, petal, Resonium (Act 3)",exile:arcana_bench,arcana,15,recipe,datapack,,The one wireless Resonance carrier
 botania,botania:*pulse_mana_spreader,Pulse Mana Spreader,block,3,a mana spreader and redstone,,arcana,15,keep,datapack,,
-botania,botania:*elven_mana_spreader,Elven Mana Spreader,block,6,dreamwood and elementium,,arcana,38,keep,datapack,,
-botania,botania:*gaia_mana_spreader,Gaia Mana Spreader,block,8,"an elven spreader, dragonstone, gaia spirit",,arcana,55,keep,datapack,,
+botania,botania:*elven_mana_spreader,Elven Mana Spreader,block,6,dreamwood and elementium,,arcana,38,keep,datapack,,"verb: the mana spreader's Act 6 grade: more mana a burst, faster and farther; Ian, 2026-12-01, by card: spreader tiers stay"
+botania,botania:*gaia_mana_spreader,Gaia Mana Spreader,block,8,"an elven spreader, dragonstone, gaia spirit",,arcana,55,keep,datapack,,"verb: the mana spreader's Act 8 grade, past the Gaia Guardian; Ian, 2026-12-01, by card: spreader tiers stay"
 botania,botania:spreader_turntable,Spreader Turntable,block,3,livingwood and a sticky piston,,,,keep,datapack,,
 botania,botania:mana_detector,Mana Detector,block,3,"livingrock, redstone, target",,,,keep,datapack,,
 botania,botania:mana_void,Mana Void,block,4,livingrock and obsidian (Act 4),,,,keep,datapack,,

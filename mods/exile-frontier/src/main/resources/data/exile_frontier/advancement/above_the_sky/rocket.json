@@ -5,7 +5,7 @@
       "modid": "rocketnautics"
     }
   ],
-  "parent": "exile_frontier:above_the_sky/root",
+  "parent": "exile_frontier:above_the_sky/titanium_alloy",
   "display": {
     "icon": {
       "id": "rocketnautics:rocket_thruster"
@@ -29,23 +29,11 @@
         "match": "rocketnautics:rocket_thruster",
         "count": 1
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:ender_dragon/shipyard"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

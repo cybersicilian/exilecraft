@@ -14,7 +14,7 @@
       "tag": "minecraft:logs"
     },
     "C": {
-      "tag": "c:ingots/copper"
+      "tag": "exile_core:cordage"
     }
   },
   "result": {

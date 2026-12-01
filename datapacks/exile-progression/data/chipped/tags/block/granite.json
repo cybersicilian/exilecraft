@@ -66,6 +66,46 @@
       "required": false
     },
     {
+      "id": "mcwpaths:granite_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_windmill_weave",
+      "required": false
+    },
+    {
       "id": "stoneworks:chiseled_granite",
       "required": false
     },

@@ -333,7 +333,7 @@
             {"from": "farm_and_charm:crops", "via": "material", "what": "corn and its kernels (#c:crops/corn); butter (#c:butter) from its kitchen"},
             {"from": "chemlib:elements", "via": "material", "what": "salt (#c:dusts/salt)"},
             {"from": "create:food", "via": "material", "what": "wheat dough (#c:foods/dough/wheat) in crackers and wafers"},
-            {"from": "brewinandchewin:keg", "via": "part", "what": "the keg's cheese wedges in crackers, chips and wraps"},
+            {"from": "expandeddelight:pantry", "via": "part", "what": "the cask's cheese in crackers, chips and wraps (one cheese maker, #1384)", "optional": true},
             {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon)"}
           ]},
         "drinks": {"name": "Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles", "pillar": "survive", "act": 1,

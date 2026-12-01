@@ -79,7 +79,6 @@ complicated_bees,complicated_bees:ambrosia,Ambrosia,item,3,"Honey, pollen and ro
 complicated_bees,complicated_bees:apiary,Apiary,block,2,"Planks, Shardglass (glass panes until c:gems/shardglass has an item), silver and a comb; the Royal Comb from the Thrummother when Frontier lands",exile:carpentry_bench,farming,10,recipe,datapack,,Breeding opens at Act 2 (design). Frames show through a Shardglass window (R9 tag)
 complicated_bees,mechanic:apiary_royal_comb_gate,Apiary opened by the Royal Comb,mechanic,2,"The Thrummother, Waxen Hollow",,,,hook,core-hook,Exile Frontier's Royal Comb drop (#54),Until Frontier ships it the silver recipe gates the apiary
 complicated_bees,complicated_bees:frame,Frame,item,2,Sticks and string,,farming,10,keep,none,,
-complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Royal jelly,,farming,15,keep,none,,
 complicated_bees,complicated_bees:restrictive_frame,Restrictive frame,item,2,Chain,,farming,15,keep,none,,
 complicated_bees,complicated_bees:cold_frame,Icy frame,item,2,Blue ice,,farming,15,keep,none,,Climate frame: shifts the hive's temperature
 complicated_bees,complicated_bees:dry_frame,Dry frame,item,2,Sand,,farming,15,keep,none,,
@@ -88,7 +87,6 @@ complicated_bees,complicated_bees:hot_frame,Hot frame,item,4,Nether brick and ma
 complicated_bees,complicated_bees:twisting_frame,Twisting frame,item,4,Soul sand,,farming,22,keep,none,,
 complicated_bees,complicated_bees:deadly_frame,Deadly frame,item,4,"Obsidian, crying obsidian, a skull",,farming,22,keep,none,,
 complicated_bees,complicated_bees:basic_upgrade,Basic upgrade,item,2,Propolis and planks,,farming,10,keep,none,,"Each upgrade must be a verb in the fork (where or how bees work), not only a rate"
-complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:royal_upgrade,Royal upgrade,item,3,"Basic upgrade, royal jelly",,farming,15,keep,none,,
 complicated_bees,complicated_bees:twisted_upgrade,Twisted upgrade,item,4,"Shroomlight, soul fire base",,farming,22,keep,none,,
 complicated_bees,complicated_bees:withered_upgrade,Withered upgrade,item,7,A Nether Star,,farming,46,keep,none,,
@@ -96,7 +94,7 @@ complicated_bees,complicated_bees:endenic_upgrade,Endenic upgrade,item,8,"Dragon
 complicated_bees,complicated_bees:analyzer,Analyzer,item,-,"Brass, glass, redstone",,,,cut,datapack,"exile_genomics:breeders_loupe (genes on the tooltip and a full reading, no honey cost; #804)","The loupe reads Complicated Bees' genes (BeeGenes); #complicated_bees:analyzer_fuel is emptied"
 complicated_bees,complicated_bees:meter,Meter,item,-,"Iron, glass, redstone",,,,cut,datapack,"The Ledger's climate readout (Home spread: where you stand, with the bee bands; #807)","One climate source: Core's room and outdoor reading, which bees already feel (#751)"
 complicated_bees,complicated_bees:microscope,Microscope,block,2,"Silver, brass, glass",,farming,10,hook,core-hook,The Ledger's Breeding page (#54): mutations learned once both parents are seen,Research grants +20% to a mutation; fits 'bad luck has a floor'
-complicated_bees,complicated_bees:apid_library,Apid Library,block,2,"Silver, glass, propolis, wax",,farming,10,hook,core-hook,The Ledger's Breeding page (#54),Species and mutation book in a block
+complicated_bees,complicated_bees:apid_library,Apid Library,block,2,"Iron, glass, propolis, wax",,farming,10,hook,core-hook,The Ledger's Breeding page (#54),Species and mutation book in a block
 complicated_bees,complicated_bees:autolyzer,Autolyzer,block,-,Bronze and an analyzer,,,,cut,datapack,"exile_genomics:breeders_loupe (#804): no analysis step to automate",
 complicated_bees,complicated_bees:bee_sorter,Bee Sorter,block,3,"Brass, a mellarium panel (Act 3), propolis, honeyed planks (#1083)",exile:workbench,engineering,15,recipe,datapack,,Sorts bees by gene: nothing in Create filters by allele
 complicated_bees,complicated_bees:bee_staff,Bee Staff,item,4,"Blaze rods, royal jelly",,farming,22,keep,none,,Function unverified in the jar; if it is a weapon the gear family cuts it (rule 6)
@@ -475,11 +473,11 @@ mysticalagriculture,mysticalagriculture:prosperity_shard,Star grit,item,7,"Star 
 mysticalagriculture,mysticalagriculture:prosperity_block,Block of star grit,block,7,Nine star grit,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:prosperity_seed_base,Seed blank,item,7,Star grit around wheat seeds,,farming,46,keep,none,,"verb: the centre of every resource seed's infusion at the Infusion Altar (recipes built in code, #1134)"
 mysticalagriculture,mysticalagriculture:inferium_seeds,Coarse grist seeds,item,7,Star grit and bone meal around wheat seeds,,farming,46,recipe,datapack,,
-mysticalagriculture,mysticalagriculture:infusion_altar,Infusion altar,block,7,"A Nether Star, steel and obsidian",,farming,46,recipe,datapack,,
-mysticalagriculture,mysticalagriculture:infusion_pedestal,Infusion pedestal,block,7,"Star grit, steel and obsidian",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:infusion_altar,Infusion altar,block,7,"A Nether Star, gold and obsidian",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:infusion_pedestal,Infusion pedestal,block,7,"Star grit, gold and obsidian",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:wand,Altar striker,item,7,"Coarse grist, a stick and stone",,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:*_agglomeratio,"Compounds (nature, dye, coral, honey...)",item,7,Grist of the crops they name,,farming,46,keep,none,,"verb: the four-of-a-kind ring of its own crop's seed infusion at the Infusion Altar (Mystical Agriculture builds those recipes in code, #1134)"
-mysticalagriculture,mysticalagriculture:watering_can,Watering can,item,7,"Steel, a bowl and star grit",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:watering_can,Watering can,item,7,"Bronze, a bowl and star grit",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:fertilized_essence,Fertile grist,item,7,Dropped by ripe resource crops,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:mystical_fertilizer,Star fertilizer,item,7,Sifted grist; Farming 50,,farming,50,recipe,datapack,,The sifted grist verb
 mysticalagriculture,mysticalagriculture:inferium_growth_accelerator,Growth accelerator,block,7,Fine grist; Farming 54,,farming,54,recipe,datapack,,The fine grist verb

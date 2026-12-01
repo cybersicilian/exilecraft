@@ -10,6 +10,11 @@ and removes generated files the sources no longer produce. Never edit the genera
 
     python3 tools/advancements/gen.py           # write
     python3 tools/advancements/gen.py --check   # write nothing; exit 1 listing what would change, or on a problem
+
+Either way it stops on a problem in the sources, and one of those is pillar coverage (#1410): every node of an act tab
+names its `pillar`, an act tab has a node in every pillar whose ladder cell (docs/progression/ladder/<pillar>.json) is
+built or wired at that act, and it has 15 required nodes. A tab that falls short says why in `gaps`
+({"<pillar>" or "required": "why"}); a gap that no longer holds is a problem too. Both fields stay in the sources.
 """
 import argparse
 import glob
@@ -22,7 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TABS = os.path.join(ROOT, "tools", "advancements", "tabs")
 MODULES = {"exile_core": "mods/exile-core", "exile_frontier": "mods/exile-frontier",
            "exile_commons": "mods/exile-commons"}
+LADDER = os.path.join(ROOT, "docs", "progression", "ladder")
 FRAMES = ("task", "goal", "challenge")
+PILLARS = ("survive", "settle", "build", "make", "power", "store", "move", "magic", "fight", "explore")
+REQUIRED_PER_ACT = 15   # Ian, 2026-12-01 (docs/progression/acts/granular-plan.md)
 OPEN_NAMESPACES = {"minecraft", "c"}
 NODE_ID = re.compile(r"[a-z0-9_.-]+")
 # kind -> (trigger written, fields a source criterion must carry)
@@ -118,6 +126,8 @@ def validate(tabs, problems):
                     problems.append(f"{where}: missing {key}")
             if n.get("frame", "task") not in FRAMES:
                 problems.append(f"{where}: frame {n['frame']!r}")
+            if n.get("pillar") not in PILLARS and ("act" in t or "pillar" in n):
+                problems.append(f"{where}: pillar {n.get('pillar')!r} is not one of {', '.join(PILLARS)}")
             if "parent" in n and n["parent"] not in nodes:
                 problems.append(f"{where}: unknown parent {n['parent']}")
             elif set(nodes.get(n.get("parent"), {}).get("exists", [])) - set(n.get("exists", [])):
@@ -145,6 +155,32 @@ def validate(tabs, problems):
                 seen.add(cur)
                 cur = nodes[cur]["parent"]
     return known
+
+
+def coverage(tabs, problems):
+    """Act tabs against the ladder (#1410): a node in every pillar the act builds, and enough required nodes."""
+    try:
+        ladder = {p: json.load(open(os.path.join(LADDER, p + ".json"), encoding="utf-8"))["acts"] for p in PILLARS}
+    except (OSError, ValueError, KeyError) as e:
+        problems.append(f"the ladder ({LADDER}): {e}")
+        return
+    for t in tabs:
+        if "act" not in t:
+            continue
+        f, act, gaps = t["_file"], str(t["act"]), t.get("gaps", {})
+        has = {n.get("pillar") for n in t.get("nodes", {}).values()}
+        short = {p: f"no node for {p} (its ladder cell is {ladder[p][act]['status']} at Act {act})" for p in PILLARS
+                 if ladder[p].get(act, {}).get("status") in ("built", "wired") and p not in has}
+        if len(required(t)) < REQUIRED_PER_ACT:
+            short["required"] = f"{len(required(t))} required nodes, fewer than {REQUIRED_PER_ACT}"
+        for g, why in gaps.items():
+            if g not in short:
+                problems.append(f"{f}: gap {g!r} no longer holds; remove it")
+            elif not (isinstance(why, str) and why.strip()):
+                problems.append(f"{f}: gap {g!r} must say why")
+        for g in short:
+            if g not in gaps:
+                problems.append(f"{f}: {short[g]}; add one or say why in `gaps`")
 
 
 def check_criterion(where, c, problems):
@@ -360,6 +396,7 @@ def main():
     problems = []
     tabs = load_sources(problems)
     validate(tabs, problems)
+    coverage(tabs, problems)
     files, lang = generate(tabs, problems) if not problems else ({}, {})
     for p in problems:
         print("problem:", p)

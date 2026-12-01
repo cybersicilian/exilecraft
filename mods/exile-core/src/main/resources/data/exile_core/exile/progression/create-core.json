@@ -8010,10 +8010,10 @@
     },
     {
       "id": "create_things_and_misc:brass_speaker",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
+      "level": 38,
       "station": "exile:engineering_bench"
     },
     {
@@ -15382,18 +15382,18 @@
     },
     {
       "id": "petrolsparts:andesite_encased_assemblage",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_bevel_cogwheel",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -15430,10 +15430,10 @@
     },
     {
       "id": "petrolsparts:assemblage",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -15531,18 +15531,18 @@
     },
     {
       "id": "petrolsparts:brass_encased_assemblage",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:brass_encased_bevel_cogwheel",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {

@@ -5346,7 +5346,15 @@
       "required": false
     },
     {
+      "id": "bakery:dough",
+      "required": false
+    },
+    {
       "id": "bakery:pancake",
+      "required": false
+    },
+    {
+      "id": "bakery:small_cooking_pot",
       "required": false
     },
     {
@@ -5675,6 +5683,10 @@
     },
     {
       "id": "bloomingnature:bloomingnature_wall_banner",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stove",
       "required": false
     },
     {
@@ -7274,6 +7286,14 @@
       "required": false
     },
     {
+      "id": "brewinandchewin:flaxen_cheese_wedge",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:flaxen_cheese_wheel",
+      "required": false
+    },
+    {
       "id": "brewinandchewin:glittering_grenadine_model",
       "required": false
     },
@@ -7283,6 +7303,10 @@
     },
     {
       "id": "brewinandchewin:kombucha",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:unripe_flaxen_cheese_wheel",
       "required": false
     },
     {
@@ -8494,6 +8518,14 @@
       "required": false
     },
     {
+      "id": "candlelight:cooking_pan",
+      "required": false
+    },
+    {
+      "id": "candlelight:cooking_pot",
+      "required": false
+    },
+    {
       "id": "cccbridge:redrouter_block",
       "required": false
     },
@@ -8507,6 +8539,10 @@
     },
     {
       "id": "celestech:advanced_kinetic_transducer",
+      "required": false
+    },
+    {
+      "id": "celestech:auto_loading_chip_1",
       "required": false
     },
     {
@@ -8690,6 +8726,14 @@
       "required": false
     },
     {
+      "id": "celestech:reach_chip_1",
+      "required": false
+    },
+    {
+      "id": "celestech:resonant_pulverizer",
+      "required": false
+    },
+    {
       "id": "celestech:security_chip",
       "required": false
     },
@@ -8711,6 +8755,10 @@
     },
     {
       "id": "celestech:solar_panel",
+      "required": false
+    },
+    {
+      "id": "celestech:solar_tracker_chip",
       "required": false
     },
     {
@@ -8747,6 +8795,18 @@
     },
     {
       "id": "celestech:thermoelectric_generator",
+      "required": false
+    },
+    {
+      "id": "celestech:throughput_chip_1",
+      "required": false
+    },
+    {
+      "id": "celestech:throughput_chip_2",
+      "required": false
+    },
+    {
+      "id": "celestech:throughput_chip_3",
       "required": false
     },
     {
@@ -12515,6 +12575,10 @@
     },
     {
       "id": "chipped:small_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_stone_bricks",
       "required": false
     },
     {
@@ -16718,6 +16782,14 @@
       "required": false
     },
     {
+      "id": "createdeco:industrial_iron_coin",
+      "required": false
+    },
+    {
+      "id": "createdeco:industrial_iron_coinstack",
+      "required": false
+    },
+    {
       "id": "createdeco:industrial_iron_ingot",
       "required": false
     },
@@ -18119,14 +18191,6 @@
     },
     {
       "id": "createframed:rose_package",
-      "required": false
-    },
-    {
-      "id": "createframed:rose_quartz_window",
-      "required": false
-    },
-    {
-      "id": "createframed:rose_quartz_window_pane",
       "required": false
     },
     {
@@ -23206,6 +23270,10 @@
       "required": false
     },
     {
+      "id": "dustydecorations:life_preserver",
+      "required": false
+    },
+    {
       "id": "dustydecorations:nautilus_golem_spawn_egg",
       "required": false
     },
@@ -23271,6 +23339,38 @@
     },
     {
       "id": "dustydecorations:smooth_seastone_wall",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_cobblestone",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_cobblestone_slab",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_cobblestone_stairs",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_cobblestone_wall",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_stone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_stone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowy_stone_bricks",
       "required": false
     },
     {
@@ -24162,11 +24262,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:egress_stone",
+      "required": false
+    },
+    {
       "id": "exile_frontier:foundry_keeper_spawn_egg",
       "required": false
     },
     {
       "id": "exile_frontier:gale_orrery_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:glyph_tile",
       "required": false
     },
     {
@@ -24190,6 +24298,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:sinking_sand",
+      "required": false
+    },
+    {
       "id": "exile_frontier:slag_regent_spawn_egg",
       "required": false
     },
@@ -24199,6 +24311,18 @@
     },
     {
       "id": "exile_frontier:tolling_ring_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:trial_plate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ziggurat_seal",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ziggurat_ward",
       "required": false
     },
     {
@@ -28595,6 +28719,10 @@
     },
     {
       "id": "herbalbrews:witch_hat",
+      "required": false
+    },
+    {
+      "id": "hexalia:ancient_seed",
       "required": false
     },
     {
@@ -36491,558 +36619,6 @@
     },
     {
       "id": "mcwlights:wall_lantern",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:andesite_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:blackstone_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:deepslate_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:diorite_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:granite_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:red_sandstone_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_basket_weave_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_clover_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_diamond_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_dumble_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_honeycomb_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_square_paving",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:sandstone_windmill_weave_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_crystal_floor",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_crystal_floor_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_crystal_floor_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_flagstone",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_flagstone_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_flagstone_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_running_bond",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_running_bond_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_running_bond_stairs",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_windmill_weave",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_windmill_weave_slab",
-      "required": false
-    },
-    {
-      "id": "mcwpaths:stone_windmill_weave_stairs",
       "required": false
     },
     {
@@ -46410,6 +45986,14 @@
       "required": false
     },
     {
+      "id": "oritech:crop_filter_addon",
+      "required": false
+    },
+    {
+      "id": "oritech:destroyer_block",
+      "required": false
+    },
+    {
       "id": "oritech:diamond_paint",
       "required": false
     },
@@ -46471,6 +46055,10 @@
     },
     {
       "id": "oritech:exo_leggings",
+      "required": false
+    },
+    {
+      "id": "oritech:fertilizer_block",
       "required": false
     },
     {
@@ -46626,6 +46214,10 @@
       "required": false
     },
     {
+      "id": "oritech:machine_frame_block",
+      "required": false
+    },
+    {
       "id": "oritech:machine_plating",
       "required": false
     },
@@ -46663,6 +46255,10 @@
     },
     {
       "id": "oritech:pipe_booster_block",
+      "required": false
+    },
+    {
+      "id": "oritech:placer_block",
       "required": false
     },
     {
@@ -47198,7 +46794,27 @@
       "required": false
     },
     {
+      "id": "petrolsparts:andesite_encased_assemblage",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:andesite_encased_bevel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:assemblage",
+      "required": false
+    },
+    {
       "id": "petrolsparts:brass_depot",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:brass_encased_assemblage",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:brass_encased_bevel_cogwheel",
       "required": false
     },
     {
@@ -47254,6 +46870,14 @@
       "required": false
     },
     {
+      "id": "quark:ancient_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:ancient_post",
+      "required": false
+    },
+    {
       "id": "quark:ancient_tome",
       "required": false
     },
@@ -47263,6 +46887,14 @@
     },
     {
       "id": "quark:azalea_chest",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_post",
       "required": false
     },
     {
@@ -47315,6 +46947,14 @@
     },
     {
       "id": "quark:blossom_chest",
+      "required": false
+    },
+    {
+      "id": "quark:blossom_post",
+      "required": false
+    },
+    {
+      "id": "quark:blue_blossom_leaf_carpet",
       "required": false
     },
     {
@@ -47390,6 +47030,10 @@
       "required": false
     },
     {
+      "id": "quark:crimson_post",
+      "required": false
+    },
+    {
       "id": "quark:cyan_framed_glass",
       "required": false
     },
@@ -47458,6 +47102,10 @@
       "required": false
     },
     {
+      "id": "quark:flowering_azalea_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:forgotten_hat",
       "required": false
     },
@@ -47523,6 +47171,10 @@
     },
     {
       "id": "quark:jungle_post",
+      "required": false
+    },
+    {
+      "id": "quark:lavender_blossom_leaf_carpet",
       "required": false
     },
     {
@@ -47726,6 +47378,10 @@
       "required": false
     },
     {
+      "id": "quark:orange_blossom_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:orange_framed_glass",
       "required": false
     },
@@ -47810,6 +47466,10 @@
       "required": false
     },
     {
+      "id": "quark:red_blossom_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:red_framed_glass",
       "required": false
     },
@@ -47866,6 +47526,14 @@
       "required": false
     },
     {
+      "id": "quark:stripped_ancient_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_azalea_post",
+      "required": false
+    },
+    {
       "id": "quark:stripped_bamboo_post",
       "required": false
     },
@@ -47874,7 +47542,15 @@
       "required": false
     },
     {
+      "id": "quark:stripped_blossom_post",
+      "required": false
+    },
+    {
       "id": "quark:stripped_cherry_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_crimson_post",
       "required": false
     },
     {
@@ -47895,6 +47571,10 @@
     },
     {
       "id": "quark:stripped_spruce_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_warped_post",
       "required": false
     },
     {
@@ -48118,6 +47798,10 @@
       "required": false
     },
     {
+      "id": "quark:warped_post",
+      "required": false
+    },
+    {
       "id": "quark:weather_sensor",
       "required": false
     },
@@ -48131,6 +47815,10 @@
     },
     {
       "id": "quark:wraith_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "quark:yellow_blossom_leaf_carpet",
       "required": false
     },
     {
@@ -51454,6 +51142,14 @@
       "required": false
     },
     {
+      "id": "stoneworks:cracked_end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_prismarine_bricks",
+      "required": false
+    },
+    {
       "id": "stoneworks:deepslate_pillar",
       "required": false
     },
@@ -51567,6 +51263,10 @@
     },
     {
       "id": "stoneworks:prismarine_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_brick_wall",
       "required": false
     },
     {
@@ -53554,6 +53254,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:coin_red_sand_cast",
+      "required": false
+    },
+    {
       "id": "tconstruct:coin_sand_cast",
       "required": false
     },
@@ -54595,6 +54299,18 @@
     },
     {
       "id": "terramity:mossy_dungeon_bricks",
+      "required": false
+    },
+    {
+      "id": "terramity:stone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "terramity:stone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "terramity:stone_tiles",
       "required": false
     },
     {

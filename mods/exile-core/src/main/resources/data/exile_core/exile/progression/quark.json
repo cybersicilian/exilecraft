@@ -816,11 +816,8 @@
     },
     {
       "id": "quark:ancient_leaf_carpet",
-      "act": 1,
-      "change": "keep",
-      "skill": "logging",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:ancient_leaves",
@@ -872,11 +869,8 @@
     },
     {
       "id": "quark:ancient_post",
-      "act": 1,
-      "change": "keep",
-      "skill": "logging",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:ancient_pressure_plate",
@@ -1118,11 +1112,8 @@
     },
     {
       "id": "quark:azalea_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:azalea_log",
@@ -1166,11 +1157,8 @@
     },
     {
       "id": "quark:azalea_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:azalea_pressure_plate",
@@ -1666,11 +1654,8 @@
     },
     {
       "id": "quark:blossom_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:blossom_pressure_plate",
@@ -1730,11 +1715,8 @@
     },
     {
       "id": "quark:blue_blossom_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:blue_blossom_leaves",
@@ -2466,11 +2448,8 @@
     },
     {
       "id": "quark:crimson_post",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:crimson_vertical_slab",
@@ -3106,11 +3085,8 @@
     },
     {
       "id": "quark:flowering_azalea_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:forgotten_hat",
@@ -3879,11 +3855,8 @@
     },
     {
       "id": "quark:lavender_blossom_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:lavender_blossom_leaves",
@@ -4861,11 +4834,8 @@
     },
     {
       "id": "quark:orange_blossom_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:orange_blossom_leaves",
@@ -6080,11 +6050,8 @@
     },
     {
       "id": "quark:red_blossom_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:red_blossom_leaves",
@@ -6868,11 +6835,8 @@
     },
     {
       "id": "quark:stripped_ancient_post",
-      "act": 1,
-      "change": "keep",
-      "skill": "logging",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_ancient_wood",
@@ -6892,11 +6856,8 @@
     },
     {
       "id": "quark:stripped_azalea_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_azalea_wood",
@@ -6926,11 +6887,8 @@
     },
     {
       "id": "quark:stripped_blossom_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_blossom_wood",
@@ -6947,11 +6905,8 @@
     },
     {
       "id": "quark:stripped_crimson_post",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_dark_oak_post",
@@ -6980,11 +6935,8 @@
     },
     {
       "id": "quark:stripped_warped_post",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:sturdy_stone",
@@ -7546,11 +7498,8 @@
     },
     {
       "id": "quark:warped_post",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:warped_vertical_slab",
@@ -7817,11 +7766,8 @@
     },
     {
       "id": "quark:yellow_blossom_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:yellow_blossom_leaves",

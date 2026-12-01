@@ -41,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:slag_regent/root"
+          "exile_frontier:warden/root"
         ],
         "any": false
       }

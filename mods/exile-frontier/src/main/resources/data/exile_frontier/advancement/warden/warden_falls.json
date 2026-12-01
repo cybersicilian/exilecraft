@@ -22,11 +22,36 @@
         "match": "minecraft:warden",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/cinderite",
+          "exile_frontier:warden/gimbal",
+          "exile_frontier:warden/deep_dark",
+          "exile_frontier:warden/echo_shards",
+          "exile_frontier:warden/soundproof",
+          "exile_frontier:warden/eldritch",
+          "exile_frontier:warden/echo_shelf",
+          "exile_frontier:warden/aether",
+          "exile_frontier:warden/icestone_room",
+          "exile_frontier:warden/ambrosium",
+          "exile_frontier:warden/skyroot",
+          "exile_frontier:warden/zanite",
+          "exile_frontier:warden/core_sample",
+          "exile_frontier:warden/excavator"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

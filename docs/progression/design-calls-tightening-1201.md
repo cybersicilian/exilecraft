@@ -147,3 +147,135 @@ role later; dye was the smallest true use.
   radiation gets its gear road (lead lining, built), the Dragon a summon road, the war engines a build road, vacuum
   an alchemy road. The Twilight's zone locks and the Otherside's portal are boss locks (rule 12), not open problems.
 - **14 alchemy ingredients had no name** and showed raw keys at the cauldron; named, and the check covers every file.
+
+# Second pass: collapse what repeats (phase 2, same day)
+
+Five lanes: kitchen (#1384), power (#1385), materials (#1386), decor, and the act tabs (#1376, #1407, #1408, #1410).
+Rules 1, 2, 3 and 11. Every default below was applied; calls marked **Ian** are the ones a player would notice.
+Nothing was booted.
+
+## One kitchen (#1384)
+
+What each station does was read from its jar, which changed the job the issue described.
+
+31. **One pot and one pan.** Candlelight's pot and pan had no recipe type of their own and nothing left to cook: cut
+    for Farmer's Delight's pot and skillet.
+32. **Ian: Bakery's Jam Pot is cut**; its five jams cook in the pot and are served in Bakery's jar. Its in-world
+    consistency step ("a perfect jam") goes; Core's cook's grade stands in. Alternative: keep it with that verb.
+33. **Candlelight's eleven stoves are looks of Farm and Charm's stove** (same block entity), made at a Chipped bench,
+    all Act 1. The basalt, quartz, red nether brick and End stoves no longer need their stone. Alternative: keep their
+    recipes as material-gated variants.
+34. **Reversed by Ian (answers below): Cultural Delights' oven was cut for Farm and Charm's stove.** The stove has three slots, so five bakes lose an
+    ingredient or a repeat (butterscotch pie, chips with cheese, two muffins, rustic loaf) and sausages and mash became
+    a pot dish. Alternative: keep the oven as the kitchen's six-slot oven.
+35. **One kettle, and the teapot stays**: the copper kettle is a look of Herbal Brews' kettle; Kaleidoscope's teapot
+    keeps the verb "tea by the cup" (seven teas only it makes). Alternative: move those teas to the kettle.
+36. **One cheese maker: Expanded Delight's cask** (DESIGN-CALLS food item 4). Brewin' and Chewin's flaxen wheel and
+    wedge merge into the cask's; scarlet cheese still ferments in the keg, now from a cask wheel. **Cheese opens at
+    Act 2** with the cask, so pizza, quiche and four more dishes are Act 2. Alternative: pace the cask to Act 1. (Call
+    12 above said the pack's cheese was the wedges; it is the cask's, and `#c:cheese` reaches both.)
+
+## Late-tech and power tiers (#1385)
+
+37. **Reversed by Ian (answers below): stat tiers were merged.** CelesTech chip levels II and III of seven types merge into level I (a board takes one chip
+    of a type, so a level is a bigger number on the same slot); Satiscraftory's belt Mk2 and Mk3 merge into the lane
+    belt (more throughput is more lanes); Botania's elven and Gaia spreaders merge into the mana spreader.
+    Alternatives: keep each as its act's grade.
+38. **Ian: repeat machines go.** CelesTech's resonant pulverizer (its four recipes are Create crushing recipes), and
+    Oritech's destroyer, placer and fertilizer with their frame and crop filter (Create's drill and deployer, Create
+    Biomass's fertilizer). Alternative: keep the Oritech set as the wired fixed-gantry farm and quarry.
+39. **Kept, with a verb on record:** containment cells I-V (each holds stars a lower cell refuses), machine structures
+    1-5, implant tables I-V, the rolling mill, plasma arc furnace and gas centrifuge (each the only maker of its
+    products), Oritech's powered furnace and its pump (Act 7's endless water, rule 5), AE2's dense cables (the
+    32-channel trunk), Ars' warping ritual (sends everyone near the brazier).
+40. **#1399 needs code.** Speed, efficiency, yield and capacity chips are hook rows naming it and stay craftable until
+    CelesTech boards read Oritech's addons (rule 9).
+
+## Materials by role (#1386)
+
+41. **The five swap-test defaults**: epic ink takes a blood vial, not cobalt; the plasma arc furnace's electrodes are
+    graphite; the small battery pack is lithium; tin is plating only. The fifth, tungsten bits, is applied to the laser
+    quarry addon (a laser mirror, no bit) and **left on the Bedrock Extractor**: tungsten is an act later.
+42. **Ian: copper is not structure.** The Act 0 workbench takes cordage, the carpenter's table flint, the mason's table
+    cobblestone, the saddle a stick. The workbench can now be built before the first smelt. Alternative: keep copper
+    and record it as Act 0's hardware.
+43. **Ian: Ars' enchanting apparatus has a manasteel core**, which keeps it at Act 4 but makes Ars' station need
+    Botania's pool. Alternative: gold and sourcestone, an act earlier.
+44. **Element tokens for diamond**: Goety's frost, banish and telekinesis foci, the star fertilizer and Neo Vitae's
+    lava crystal take Ars essences.
+45. **By role**: the End locator eyes take silver (optics); Mystical Agriculture's altar and pedestal are gilded, its
+    can bronze, its frame iron; the steam engine takes lead governor weights, the ejector and stock ticker brass; the
+    magnetic stabilizer sits on iron.
+46. **Left, each with its reason in material-roles.md**: five locator eyes and the flight lock (no token is ledgered
+    at their act), the dimension gate, the apiary. Ian's four material calls are untouched; the role table now has
+    the counts for each (nickel 27 recipes against neodymium 7; source gem 31 against certus 29 with 9 overlapping;
+    rose gold in nothing; duratium in 21 implants).
+
+## Decor
+
+47. **Macaw's pavings are whole again**, as looks reached from Stoneworks' paver at a Chipped bench (they had been
+    hidden for eight stones while their paths stayed). The paver stays the one crafted paving (#594).
+48. **27 look-alikes are one**: snowy stone is Immersive Weathering's, cracked end stone and prismarine bricks IW's,
+    Terramity's stone tiles Supplementaries', Chipped's smooth stone bricks Dusty's, Dusty's fish barrels and life
+    preserver Crabber's.
+49. **Ian, only block states or his word settles these** (nothing changed): Chipped's wood looks for modded woods
+    (about 229,000 states, 90 to 115 MB, or cut Chipped's wood variants for vanilla woods too); Bits 'n' Bobs' iron
+    casings; a base for the cobblestone pavings.
+
+## Act tabs and pacing
+
+50. **Every pillar moves in Acts 2-9**, 15 required nodes each (Act 8 has 14; Act 10 waits on ids). A node sits in the
+    tab where its step can first be done; `gen.py` now fails when a tab lacks a pillar its ladder cell builds.
+51. **Pacing**: 23 Settling-ring structures open at Act 2; Goety's Skull Lord and Malghast and Mowzie's Sculptor at
+    Act 6 (#1389).
+52. **Answered by Ian (below): two sprinklers are live** (Things and Misc's, which the Fields tab asks for, and Farm and Charm's, which
+    DESIGN-CALLS #475 names). Not settled.
+
+## Records put straight in the second pass
+
+- **85 rows a later glob had silently reversed.** A Tinkers coin cast was castable again; Monster Expansion's maces and
+  spears were live. `build.py` fails on a new one.
+- **48 dead rows dropped** where a later row for the same id already won.
+- **Two ladder cells said what was cut**: Store 6 is open (#1589); Power 7 is the laser grid.
+- **big_recipes specs** match their written recipes again.
+- **Eleven materials had a role and no ladder cell**, so `check_ladder` failed. Each now sits in the cell that does
+  its job: ichor slime (Fight 4), pyrium the trophy metal (Fight 5), carminite (Build 6), the overcharged crystal
+  (Make 8), starlight and pulsing crystals (Power 9), the other corundum colours as socket gems (Fight 2, wired,
+  #1517), alumina and chromium oxide in the gem lab (Make 7), ruby and sapphire in the laser (Power 7, designed, #1516).
+- **Two more blind spots in the audits.** A loot table's tag entry and the coin entry (`exile_commons:coins`, #1500)
+  read as no drop, so three mobs that pay in beads and metal looked hollow; Superb Warfare's vehicle recipes list
+  their inputs as strings ("5 minecraft:iron_ingot"), so its battery looked unused. Both are read now.
+
+## Content that arrived between the passes
+
+53. **Hexalia's ancient seed is hidden.** Its only use was the centre of three ritual recipes, and those tools are now
+    Tinkers prefabs built from parts on the assembly bench (#1497); the pack's jungle temple chest does not hold it.
+    Alternative: add the seed to the three prefab plans as a fitting and put it in the jungle temple's chest, which
+    makes those three Act 1 tools wait on a find.
+54. **Hexalia's idols, sacs, heartseed and grimoire keep their own uses**, each checked in the mod's code: three idols
+    set the weather, the purity idol strips curses from held items, a sac bursts into an effect cloud, a heartseed
+    tames a tameable animal at once.
+55. **The Sealed Gate has a ledger row** (bosses, Act 4): it holds the End portal where the stronghold did.
+
+Monster Expansion's five boss structures and its matrix entry are left to its port (#1469).
+
+## Ian's answers, by card (2026-12-01)
+
+Put to him as two sets of question cards once both passes had landed. An answer of "keep" leaves the default above as
+applied.
+
+| Call | Answer | What changed |
+| --- | --- | --- |
+| 34. Cultural Delights' oven | **It comes back** as the kitchen's six-slot oven | Its nine bakes are the oven's again; the stove versions are removed; ledger, furniture and the kitchen oven tag name it |
+| 37. Stat tiers: CelesTech chips II-III, belts Mk2 and Mk3, elven and Gaia spreaders | **All three stay as tiers**, each its act's grade | 14 chip rows live at Acts 9 and 10, the belts at 8 and 9, the spreaders at 6 and 8; their recipes are back |
+| 52. Two sprinklers | **Keep both**, as two tiers | Things and Misc's is the Act 1 sprinkler, Farm and Charm's the powered Act 3 one; both rows say so |
+| 49. Chipped's wood looks | **Leave vanilla-only** | Recorded as an exception to the whole-or-cut rule: vanilla woods keep Chipped's looks, the 54 modded woods get none, no block states added |
+| 32. Jam Pot; 5. dragonskin dishes | Keep cut | Nothing |
+| 38. Oritech's gantry set; 19. the Wroughtnaut slam; 14. framed radon lamps | Keep cut | Nothing |
+| 42. Copper out of the Act 0 benches; 43. manasteel in Ars' apparatus; 16. AE2 presses from grist | Keep as applied | Nothing |
+| 28, 29. Additional Structures (#1530) | Leave as applied | Wells, camps, two pyramids and static trees stay off; the twelve other kinds keep generating. #1530 closed |
+| 23. Alex's Mobs' venom bottles; 15. the spike trap; 49. Bits 'n' Bobs' iron casings | Keep as applied | Nothing |
+
+What this says about rule 2: a tier of an automation part (a chip level, a belt mark, a spreader grade) is its act's
+grade and stays, even when the only thing it changes is a number. The pass read "verbs, not numbers" too widely there.
+Not asked: a base for the cobblestone pavings (#1591), and the four material calls of #1391.

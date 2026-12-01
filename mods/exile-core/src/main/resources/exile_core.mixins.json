@@ -100,7 +100,10 @@
     "world.ChunkStorageScanMixin",
     "world.ServerLevelUpdateMixin",
     "world.EntitySectionsAccess",
-    "world.EntityStorageAccess"
+    "world.EntityStorageAccess",
+    "paint.ChunkBlockChangePaintMixin",
+    "paint.PistonPaintMixin",
+    "paint.FallingBlockPaintMixin"
   ],
   "client": [
     "AdvancementToastAccessor",
@@ -120,7 +123,12 @@
     "vanity.CompositeRenderTypeAccessor",
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
-    "perf.QuietAmbientBiomeMixin"
+    "perf.QuietAmbientBiomeMixin",
+    "paint.ModelBlockRendererPaintMixin",
+    "paint.SectionCompilerPaintMixin",
+    "paint.BlockFaceCullPaintMixin",
+    "paint.BlockEntityRenderDispatcherPaintMixin",
+    "paint.FallingBlockRendererPaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1
