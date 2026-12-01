@@ -1780,3 +1780,11 @@ act can't build yet; another mod's station prints as a NOTE (57 rows remain, #13
    is the block that counts the building), the rack from four logs, two sticks and two cordage (lashed shelving set
    into the wall). One of each per craft; a storehouse takes one controller and up to eight racks.
 2. **Drops.** Both already had self-drop loot tables; nothing changed there.
+
+## The container tank's numbers under a Create mixer (#1279)
+
+The fluid edge keeps 250 mB/t each way and 16,000 mB (`ContainerTank`) until the run says otherwise. A mixer making
+mud takes 250 mB a craft, a craft every few seconds at a creative motor's 16 RPM, so the cap is two orders above what
+one mixer draws and a Create pump at full speed (the edge's only real stress) is still the limit to watch. 16,000 mB is
+64 crafts, about five minutes of one mixer unattended. `AdapterGameTests.aCreateMixerLineDrawsTheWaterItCountedUntilTheTankRunsDry`
+logs the mB drawn loaded and replayed; if a pump stalls on the 250 mB/t cap, raise it there.
