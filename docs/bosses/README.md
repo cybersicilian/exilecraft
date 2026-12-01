@@ -1,6 +1,6 @@
 # Boss plans
 
-This folder holds one plan per boss on Friendsgiving 2027's ladder, from the Tolling Ring to the Archon. Every plan follows
+This folder holds one plan per boss on Exilecraft's ladder, from the Tolling Ring to the Archon. Every plan follows
 [BRIEF.md](BRIEF.md): where the roster comes from, the eleven rules (ours not borrowed, one signature verb, a set
 piece, fair from the player's side, no cheese, Resonance modes, box models, server-driven animation, the pack's drop
 rules, four players scaled, planning only), and the section order. This README is the index and the cross-boss

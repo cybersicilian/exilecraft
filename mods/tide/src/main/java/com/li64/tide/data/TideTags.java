@@ -41,7 +41,7 @@ public class TideTags {
 
         public static final TagKey<Item> LUCK_BOOSTING_RODS = TagKey.create(Registries.ITEM, Tide.resource("luck_boosting_rods"));
         public static final TagKey<Item> LAVA_FISHING_RODS = TagKey.create(Registries.ITEM, Tide.resource("lava_fishing_rods"));
-        /** Friendsgiving fork (FORK.md, change 5): other mods' rods that cast Tide's hook. */
+        /** Exilecraft fork (FORK.md, change 5): other mods' rods that cast Tide's hook. */
         public static final TagKey<Item> CASTS_TIDE_HOOK = TagKey.create(Registries.ITEM, Tide.resource("casts_tide_hook"));
 
         public static final TagKey<Item> LAVA_BUCKETS = TagKey.create(Registries.ITEM, Tide.resource("lava_buckets"));

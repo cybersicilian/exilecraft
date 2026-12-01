@@ -14,7 +14,7 @@ public enum ResourceNodeTier implements StringRepresentable {
         this.name = name;
     }
 
-    // Friendsgiving fork (FORK.md, change 1): the yield is the strain rule's data (upstream's 1/2/4 by default).
+    // Exilecraft fork (FORK.md, change 1): the yield is the strain rule's data (upstream's 1/2/4 by default).
     public int getDropCount() {
         return ResourceNodesConfig.strain().yield(purity());
     }

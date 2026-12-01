@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The node pressurizer (Act 7; Satisfactory's resource well pressurizer). Placed against a node or a spent node, it
- * takes FE on any face and burns it to take strain off every node it touches. Friendsgiving fork (FORK.md, change 3).
+ * takes FE on any face and burns it to take strain off every node it touches. Exilecraft fork (FORK.md, change 3).
  */
 public class NodePressurizerBlock extends Block implements EntityBlock {
     public NodePressurizerBlock(Properties properties) {

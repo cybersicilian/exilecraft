@@ -3,7 +3,7 @@
 **Upstream:** Terramity 0.9.8 by Aurukel (gem tools art: Zphen), Forge 1.20.1, made in MCreator, All Rights Reserved
 (https://modrinth.com/mod/terramity). There is no NeoForge 1.21.1 build and no public source.
 
-**Permission:** Ian has the author's permission to port it for Friendsgiving 2027 (Ian, 2026-11-29). The port is for
+**Permission:** Ian has the author's permission to port it for Exilecraft (Ian, 2026-11-29). The port is for
 this private pack only: don't publish this mod or its assets anywhere else. Keep Aurukel's credit in
 `neoforge.mods.toml`.
 

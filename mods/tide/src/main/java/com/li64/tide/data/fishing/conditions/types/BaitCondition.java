@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /**
- * Friendsgiving fork (FORK.md, change 11): the rod's bait holds one of {@code items} (ids, or {@code #tags}). A lure
+ * Exilecraft fork (FORK.md, change 11): the rod's bait holds one of {@code items} (ids, or {@code #tags}). A lure
  * that calls one catch, as Terraria's truffle worm calls Duke Fishron. Items of mods that are not loaded never match.
  */
 public class BaitCondition extends FishingCondition {

@@ -2,7 +2,7 @@
 
 The brief each family auditor got (29 Nov 2026). Re-run a family by giving an agent this brief with FAMILY set and its family block below.
 
-You are one of 15 parallel auditors folding every mod in the Friendsgiving 2027 Minecraft pack (NeoForge 1.21.1) into one cohesive progression. Ian's ask: "Go through ALL the content in all the mods we're adding, and reconfigure everything to work into our cohesive progression plan." Cohesion, congruence and progression all at once.
+You are one of 15 parallel auditors folding every mod in the Exilecraft Minecraft pack (NeoForge 1.21.1) into one cohesive progression. Ian's ask: "Go through ALL the content in all the mods we're adding, and reconfigure everything to work into our cohesive progression plan." Cohesion, congruence and progression all at once.
 
 Repository: /home/user/friendsgiving-mc-27 (branch claude/project-thread-l955m0). Other auditors work in the SAME working tree at the same time, so:
 - Write ONLY inside your partition: docs/progression/ledger/<FAMILY>.csv, docs/progression/families/<FAMILY>.md, datapacks/exile-progression/data/<namespace>/... for YOUR mods' namespaces only, pack/config/<file> for YOUR mods' config files only, and Exile Core per-mod data files for your mods (mods/exile-core/src/main/resources/data/exile_core/exile/{skill_xp,furniture,machine_xp,foods}/<mod>.json). If a file you need already exists, read it first and extend it (e.g. pack/config/create-server.toml has world generation's fluid keys: keep them).

@@ -72,7 +72,7 @@ public class SpawnDollItem extends Item {
 
     /**
      * Creates the entity with the stack's name and data, its owner and persistence set before it joins the level, so
-     * a {@code EntityJoinLevelEvent} listener sees who placed it (Friendsgiving port: Exile Core's warband cap).
+     * a {@code EntityJoinLevelEvent} listener sees who placed it (Exilecraft port: Exile Core's warband cap).
      */
     @Nullable
     private static <T extends Entity> T place(EntityType<T> type, ServerLevel server, ItemStack stack,

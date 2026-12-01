@@ -3,7 +3,7 @@
   "about": "Iron's Spells is the pack's one combat-magic engine (schools open by act, scrolls written at the Arcana bench); Create: Enchantment Industry is Liquid Resonance and the Create machines that automate Apothic Enchanting and Apotheosis. Ars, Botania and Neo Vitae take Iron's schools as their reagent gates (magic-roots.md).",
   "mods": {
     "clay": {
-      "name": "Clay Soldiers (Friendsgiving port)",
+      "name": "Clay Soldiers (Exilecraft port)",
       "subsystems": {
         "warband": {
           "name": "The warband",

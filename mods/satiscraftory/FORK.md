@@ -1,4 +1,4 @@
-# Satiscraftory, forked for Friendsgiving 2027
+# Satiscraftory, forked for Exilecraft
 
 Upstream: https://github.com/StainlessStasis/Satiscraftory, the `main` module (Satiscraftory 0.6.2-alpha), commit
 `a8ab842` (a8ab84212be185a9199c3aee3fffb3ecc63591cc, 2026-11-13; Minecraft 26.1.2, NeoForge 26.1.2.78, Java 25).

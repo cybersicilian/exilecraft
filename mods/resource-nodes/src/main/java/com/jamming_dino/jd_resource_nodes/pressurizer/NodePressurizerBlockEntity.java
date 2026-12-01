@@ -16,7 +16,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 
 /**
  * Holds a small FE buffer and, each tick, spends up to its rated draw on every adjacent node that carries strain.
- * Relief is in proportion to the FE it actually had (NodeStrain.reliefFromPower), delivered through NodeStrainAccess. Friendsgiving fork (FORK.md, change 3).
+ * Relief is in proportion to the FE it actually had (NodeStrain.reliefFromPower), delivered through NodeStrainAccess. Exilecraft fork (FORK.md, change 3).
  */
 public class NodePressurizerBlockEntity extends BlockEntity {
     /** Ticks of rated draw the buffer holds, and how many ticks' worth it takes in at once. */

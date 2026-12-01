@@ -2896,7 +2896,7 @@
   "exile_core.graphics.tooltip.high": "12 chunks, fancy graphics, fancy clouds, no shaders.",
   "exile_core.graphics.tooltip.ultra": "High with Exile Lantern shaders (Lantern quality).",
   "exile_core.graphics.stepped_down": "Graphics lowered to %s",
-  "exile_core.graphics.stepped_down.where": "The game ran slow. Video Settings > Friendsgiving to change.",
+  "exile_core.graphics.stepped_down.where": "The game ran slow. Video Settings > Exilecraft to change.",
   "exile_core.graphics.report": "Graphics: %s, running %s (this machine: %s), %s fps",
   "exile_core.alchemy.effect.wolfsbane_draught": "Wolfsbane draught",
   "exile_core.alchemy.effect.wolfsbane_draught.desc": "Lifts the werewolf's curse",

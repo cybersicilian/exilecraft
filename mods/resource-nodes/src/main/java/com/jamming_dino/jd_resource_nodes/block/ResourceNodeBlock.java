@@ -127,7 +127,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         }
 
         // 4. Normal Mining -> REGENERATE
-        // Friendsgiving fork (FORK.md, change 8): the event for this break is cancelled below, so listeners after this
+        // Exilecraft fork (FORK.md, change 8): the event for this break is cancelled below, so listeners after this
         // one never see it. A harvest is mining the ore, so post the ore's own break: skill XP (Exile Core's Mining),
         // exposure and claims see it as they would the ore, and a listener that refuses it refuses the harvest.
         if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, readyBlock.defaultBlockState(), player)).isCanceled()) {
@@ -160,7 +160,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         level.setBlock(pos, oldState.setValue(REGENERATING, true), 3);
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof ResourceNodeBlockEntity nodeBe) {
-            // Friendsgiving fork (FORK.md, change 2): a harvest adds strain; the refill stretches, or the node is spent.
+            // Exilecraft fork (FORK.md, change 2): a harvest adds strain; the refill stretches, or the node is spent.
             nodeBe.harvest();
         }
     }
@@ -184,7 +184,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
                     }
 
                     int oldTimer = nodeBe.getTimer();
-                    double oldStrain = nodeBe.getStrain(); // Friendsgiving fork (FORK.md, change 2)
+                    double oldStrain = nodeBe.getStrain(); // Exilecraft fork (FORK.md, change 2)
                     boolean wasOre = !state.getValue(REGENERATING);
 
                     // A. Revive
@@ -193,7 +193,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
                     // B. Restore BE
                     BlockEntity newBe = level.getBlockEntity(pos);
                     if (newBe instanceof ResourceNodeBlockEntity newNodeBe) {
-                        // Friendsgiving fork (FORK.md, change 2): the strain survives the machine break.
+                        // Exilecraft fork (FORK.md, change 2): the strain survives the machine break.
                         newNodeBe.setStrain(oldStrain);
                         if (wasOre) {
                             // A machine harvest counts like a hand harvest.

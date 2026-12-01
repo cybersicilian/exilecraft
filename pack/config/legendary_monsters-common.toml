@@ -1,4 +1,4 @@
-# Friendsgiving 2027: only the keys the pack changes; Legendary Monsters fills in the rest.
+# Exilecraft: only the keys the pack changes; Legendary Monsters fills in the rest.
 # Owner: the bosses family (docs/progression/families/bosses.md, "Legendary Monsters"). Key names are read from the
 # 2.2.4 jar (ModConfig$MobConfig, the one spec it registers, as COMMON with the default file name).
 #

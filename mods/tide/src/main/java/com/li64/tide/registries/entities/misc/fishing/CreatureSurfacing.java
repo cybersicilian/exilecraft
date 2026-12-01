@@ -19,7 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Friendsgiving fork (FORK.md, change 11): how a hooked creature ({@link CreatureCatchData}) comes up, fairly.
+ * Exilecraft fork (FORK.md, change 11): how a hooked creature ({@link CreatureCatchData}) comes up, fairly.
  *
  * <ol>
  *   <li><b>The bite</b> is heavy: a deep splash, so the angler knows it is no fish. Letting the line go slack lets it

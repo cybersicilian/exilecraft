@@ -1,4 +1,4 @@
-// Friendsgiving 2027: one Gradle composite over the pack's own mods.
+// Exilecraft: one Gradle composite over the pack's own mods.
 // Each mod under mods/ is a standalone NeoForge 1.21.1 project (ModDevGradle 2) and can be built on its own.
 pluginManagement {
     repositories {

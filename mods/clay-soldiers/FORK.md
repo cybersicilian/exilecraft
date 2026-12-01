@@ -8,7 +8,7 @@ GeckoLib 4.5.6.
 **License:** MIT (`LICENSE`, upstream's, kept as is). Package `com.matthewperiut.clay` stays. Credit stays in
 `neoforge.mods.toml`.
 
-**What this is:** a NeoForge-only port for Friendsgiving 2027, plus a small owner layer (below). Mod id `clay` and
+**What this is:** a NeoForge-only port for Exilecraft, plus a small owner layer (below). Mod id `clay` and
 every registry id stay upstream's, so data, recipes and saved entities keep their names.
 
 ## How it was ported

@@ -1,6 +1,6 @@
 # Exile Tinkers
 
-The pack's gear layer (NeoForge 1.21.1, issue #6). Every tool, weapon and armor piece in Friendsgiving 2027 is a
+The pack's gear layer (NeoForge 1.21.1, issue #6). Every tool, weapon and armor piece in Exilecraft is a
 Neo Tinkers' Construct build; Apotheosis adds the loot layer (rarity, affixes, gems) on top. This mod holds the seam
 between the two, the pack's own tool types and modifiers, and the Frontier hook for Foundry stone.
 

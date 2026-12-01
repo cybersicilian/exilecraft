@@ -11,7 +11,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Friendsgiving fork (FORK.md, change 11): the body of fluid under the bobber is big enough. Counts the blocks of the
+ * Exilecraft fork (FORK.md, change 11): the body of fluid under the bobber is big enough. Counts the blocks of the
  * bobber's own fluid in the box {@code radius} out on each side and {@code depth} down from the bobber's block, and
  * holds once {@code min} are found: a tiny pond is not a lake. Asked when a bite is picked, never per tick.
  */

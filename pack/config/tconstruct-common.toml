@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (gear family, docs/progression/families/gear.md): only the keys the pack changes.
+# Exilecraft (gear family, docs/progression/families/gear.md): only the keys the pack changes.
 [gameplay]
 	# Guide books are hidden; the Ledger replaces them.
 	shouldSpawnWithTinkersBook = false

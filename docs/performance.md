@@ -6,7 +6,7 @@ and 90 without, at 12 chunks, on a mid-range laptop.
 
 ## Graphics profiles
 
-**Where players find it:** Video Settings > Friendsgiving > Graphics, one switch with five choices: *Auto (High)*,
+**Where players find it:** Video Settings > Exilecraft > Graphics, one switch with five choices: *Auto (High)*,
 Low, Medium, High and Ultra. The same choices work as the chat command `/graphics <auto|low|medium|high|ultra>`.
 `/graphics` with no argument shows the profile in force, what Auto would pick on this machine and why, and the fps.
 

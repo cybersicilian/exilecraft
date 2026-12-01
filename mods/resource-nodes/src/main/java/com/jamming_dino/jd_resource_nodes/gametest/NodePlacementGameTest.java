@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Friendsgiving fork (FORK.md, changes 7 and 9): the ore-node feature turns a listed ore into its node, and a loaded
+ * Exilecraft fork (FORK.md, changes 7 and 9): the ore-node feature turns a listed ore into its node, and a loaded
  * node is in the node index until it leaves the world. Written 2026-11-30, not yet run (no game runs that day).
  */
 @GameTestHolder(ResourceNodes.MODID)

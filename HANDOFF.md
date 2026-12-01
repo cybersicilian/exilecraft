@@ -19,7 +19,7 @@ Any repository you work in must stay in a state where another agent (Claude, Cod
 
 ## What this is
 
-Friendsgiving 2027 is a private Minecraft modpack for Ian's friend group, on NeoForge 1.21.1 (NeoForge 21.1.267, Java 21).
+**Exilecraft** (subtitle **BC27**, motto *Iacta tenebris est*, "into shadow we are cast"; renamed from Friendsgiving 2027 on 2026-11-30) is a private Minecraft modpack for Ian's friend group, on NeoForge 1.21.1 (NeoForge 21.1.267, Java 21).
 The design is one cohesive pack: our own Craft-to-Exile-2-style ARPG core (Exile Core) tied into a physical,
 skeuomorphic tech ladder (Create first), all gear from Tinkers plus Apotheosis (no vanilla tools, weapons or armor),
 magic rooted in tech, Eco-style meals and homes multiplying RuneScape-style skill XP, and a boss ladder (with the
@@ -130,7 +130,7 @@ Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
 Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Core GameTests with Botania, Ars Nouveau, Neo Vitae, Create and CEI (the Resonance faces, #384): `./gradlew :exile-core:runGameTestServer -PwithMagic` (the congruency audit then fails on the magic mods' blocks by design; run it in a copy of the tree when other sessions are building, since a shared `build/` can vanish mid-run). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
-the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Friendsgiving-2027-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
+the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
 
@@ -221,6 +221,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Decisions
 
+- 2026-11-30 (Ian: "rename and rebrand this pack"): the pack is **Exilecraft**, subtitle **BC27** (in place of "Friendsgiving 2027"), motto *Iacta tenebris est* ("into shadow we are cast"). Player-facing name, window titles, Video Settings page, data pack and mod descriptions, docs and fork comments say Exilecraft; the title screen, loading screens and splashes were redrawn dark to match the motto (`pack/tools/title-art/`). Kept on purpose: the repository slug and local folder `friendsgiving-mc-27` (issue links, worktrees, the journal project), Gradle's `rootProject.name`, dated history in `docs/handoff/` and `docs/journal/`, and in-world holiday content (the Hosting skill's "Friendsgiving" feast perk, the turkey and feast-table notes).
 - 2026-11-30 (Ian: "move the Factorio stuff into the normal crafting"): engine buildings (miner, burner, poles, container, constructor, splitter, merger, lane belts) are crafted at the bench; the build gun spends the crafted building and refunds it. DESIGN-CALLS § factory engine, call 8 (#1141).
 - 2026-11-30 (Ian: the advancement composition was "hideous color pairing"): tab backgrounds are our own generated grounds in one family (one lightness, low saturation, hue per tab), never vanilla block textures; the node frames stay the loudest thing. DESIGN-CALLS § Progression on advancements.
 - 2026-11-30 (Ian: "these tech mods aren't optimized for this"): the engine keeps a hard per-tick budget (2 ms) and measured 20-tick steps for unloaded components; overruns dilate distant factories, never the server tick. A foreign mod's code never runs unloaded; adapters replay rates counted at the engine's own ports (#1144). Satisfactory's MW maps to 10 kW; an engine machine reserves its draw while placed and linked, not only while crafting (no flicker; revisit if play shows otherwise).

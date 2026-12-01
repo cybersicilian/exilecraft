@@ -29,17 +29,17 @@ public class ResourceNodesConfig {
     public boolean text_enabled = true;
 
     // Silk Touch picks a node up as an item (lets players move nodes, including natural ones).
-    // Friendsgiving fork (FORK.md, change 4): off by default, since a picked-up node would come back unstrained.
+    // Exilecraft fork (FORK.md, change 4): off by default, since a picked-up node would come back unstrained.
     public boolean silk_touch_pickup = false;
     public float text_scale = 1.0f;
 
     // Scanner settings
     public int scanner_radius = 128;
 
-    // Friendsgiving fork (FORK.md, change 4): the V-key scanner is off; Satiscraftory's resource scanner finds nodes.
+    // Exilecraft fork (FORK.md, change 4): the V-key scanner is off; Satiscraftory's resource scanner finds nodes.
     public boolean scanner_enabled = false;
 
-    // Friendsgiving fork (FORK.md, change 1): the strain rule's numbers (NodeStrain, StrainRules).
+    // Exilecraft fork (FORK.md, change 1): the strain rule's numbers (NodeStrain, StrainRules).
     public StrainConfig strain = new StrainConfig();
     private transient NodeStrain strainRule;
 
@@ -54,7 +54,7 @@ public class ResourceNodesConfig {
     public List<CustomNodeConfig> custom_nodes = new ArrayList<>();
 
     // Global (pack/server) node disable list.
-    // Friendsgiving fork (FORK.md, change 4): emerald nodes are off (rule 8: emeralds are a gem, never a renewable).
+    // Exilecraft fork (FORK.md, change 4): emerald nodes are off (rule 8: emeralds are a gem, never a renewable).
     public List<String> disabled_nodes_global = new ArrayList<>(EMERALD_NODES);
 
     public static final List<String> EMERALD_NODES = List.of(

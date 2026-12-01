@@ -19,7 +19,7 @@ import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToIntFunction;
 
 /**
- * Friendsgiving fork (FORK.md, change 1): lets another mod veto, per player, which fish can bite and which fishing
+ * Exilecraft fork (FORK.md, change 1): lets another mod veto, per player, which fish can bite and which fishing
  * mediums a hook works in. Tide itself knows nothing about who may catch what; a skill mod (the pack's Exile Core)
  * supplies the rule. With no gate registered every fish and medium is allowed, as upstream.
  *

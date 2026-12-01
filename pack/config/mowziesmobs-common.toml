@@ -1,4 +1,4 @@
-# Friendsgiving 2027: only the keys the pack changes; Mowzie's fills in the rest.
+# Exilecraft: only the keys the pack changes; Mowzie's fills in the rest.
 # Owner: the bosses family (docs/progression/families/bosses.md). Boss structures sit in the act ring of their act
 # (docs/worldgen.md "The world in rings"): an empty biome_tags list means "no biomes by tag", so only the whitelist
 # places them. The whitelisted Terralith biomes are added to has_structure/has_mowzie_structure by the data pack.

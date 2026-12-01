@@ -4,7 +4,7 @@
 # What export.sh puts in a .mrpack, installed in place instead: packwiz-installer syncs the pinned mods, configs and
 # shader zip from pack/pack.toml (and removes what the pack dropped since the last sync), then our own jars
 # (mods/*/dist, minus Exile Lens) and the Tide fork are copied over. options.txt, saves and keybinds are left alone.
-# Used for the "Friendsgiving 2027 · everything (test)" profile (fg27-build/instances/fg27-test-all).
+# Used for the "Exilecraft · everything (test)" profile (fg27-build/instances/fg27-test-all).
 #
 #   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
 #

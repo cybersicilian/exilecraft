@@ -16,7 +16,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Friendsgiving fork (FORK.md, change 5): a node slows with every harvest, then is spent and stays spent; a powered
+ * Exilecraft fork (FORK.md, change 5): a node slows with every harvest, then is spent and stays spent; a powered
  * node pressurizer holds a node at its base rate and revives a spent one.
  */
 @GameTestHolder(ResourceNodes.MODID)

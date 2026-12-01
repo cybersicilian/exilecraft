@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ResourceNodeBlockEntity extends BlockEntity {
     private int timer = 0;
     private boolean permanentlyRemoved = false;
-    // Friendsgiving fork (FORK.md, change 2): harvests' worth of strain this node carries (NodeStrain).
+    // Exilecraft fork (FORK.md, change 2): harvests' worth of strain this node carries (NodeStrain).
     private double strain = 0;
 
     public ResourceNodeBlockEntity(BlockPos pos, BlockState state) {
@@ -42,7 +42,7 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         return permanentlyRemoved;
     }
 
-    // --- Friendsgiving fork (FORK.md, change 2): strain ---
+    // --- Exilecraft fork (FORK.md, change 2): strain ---
 
     public double getStrain() {
         return strain;
@@ -81,7 +81,7 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         return before - after;
     }
 
-    // --- Friendsgiving fork (FORK.md, change 9): the node index (NodeIndex, read through api/NodeFinder) ---
+    // --- Exilecraft fork (FORK.md, change 9): the node index (NodeIndex, read through api/NodeFinder) ---
 
     private boolean unloading;
 

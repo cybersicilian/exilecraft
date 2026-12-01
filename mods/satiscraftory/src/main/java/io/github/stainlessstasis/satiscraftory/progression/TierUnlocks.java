@@ -20,7 +20,7 @@ public final class TierUnlocks {
     }
 
     /**
-     * Friendsgiving 2027 (#1141): Satiscraftory's tier unlocks are cut. Every tier is open from the start; the pack's
+     * Exilecraft (#1141): Satiscraftory's tier unlocks are cut. Every tier is open from the start; the pack's
      * research (#1145), recipes and building costs set progression.
      */
     public static boolean isTierReachedOnServer(MinecraftServer server, int tier) {

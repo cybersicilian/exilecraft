@@ -1,4 +1,4 @@
-# Friendsgiving 2027 design bible
+# Exilecraft design bible
 
 Nov 28, 2026 · @Ian
 
