@@ -65,7 +65,7 @@ def scan():
     out = dict(sorted(out.items()))
     with open(os.path.join(HERE, 'biomes.json'), 'w') as fh:
         fh.write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in out.items()) + '\n}\n')
-    print(f'{len(out)} biomes without an icon')
+    print(f'{len(out)} biomes ship no icon of their own (this tool draws them)')
 
 
 def sheet(items, out, scale=6):
@@ -87,6 +87,8 @@ def main(argv):
     missing = sorted(set(effects) - set(S))
     if missing:
         print('no spec for:', ', '.join(missing))
+    else:
+        print(f'all {len(effects)} have a spec')
     if '--check' in argv:
         return 1 if missing else 0
     done = []
