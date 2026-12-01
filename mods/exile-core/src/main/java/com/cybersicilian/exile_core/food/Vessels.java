@@ -18,6 +18,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -33,6 +36,29 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class Vessels {
     public static final TagKey<Block> VESSELS =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "kitchen/vessels"));
+
+    /**
+     * Vessels used by hand in the world instead of through their menus (docs/kitchen-by-hand.md, the vessel rule): what
+     * they hold floats over them ({@code VesselRenderer}) and, on the fire, an empty hand stirs them (#1097).
+     */
+    public static final TagKey<Block> IN_WORLD =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "kitchen/in_world_vessels"));
+    private static final TagKey<Block> HEAT = fd("heat_sources"), CONDUCTS = fd("heat_conductors");
+
+    /**
+     * True when an empty hand on {@code pos} stirs it: an in-world vessel with heat under it, read as Farmer's Delight
+     * reads it (a lit heat source below, or one under a heat conductor).
+     */
+    public static boolean stirs(Level level, BlockPos pos) {
+        if (!level.getBlockState(pos).is(IN_WORLD)) return false;
+        BlockState below = level.getBlockState(pos.below());
+        if (below.is(CONDUCTS)) below = level.getBlockState(pos.below(2));
+        return below.is(HEAT) && below.getOptionalValue(BlockStateProperties.LIT).orElse(true);
+    }
+
+    private static TagKey<Block> fd(String path) {
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("farmersdelight", path));
+    }
 
     @SubscribeEvent
     public void onUse(PlayerInteractEvent.RightClickBlock event) {

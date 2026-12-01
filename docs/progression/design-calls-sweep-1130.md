@@ -1510,3 +1510,10 @@ health past 1024 too.
    stays open until picked.
 4. **Placeholder art** (vanilla flower and bush textures, as the rockhounding specimens did) until the herbs are drawn.
    The alchemy roster still takes the vanilla placeholder items, because the herbs have no worldgen yet.
+
+## In-world vessels: stir or take back (#1097)
+
+An empty hand on a pot both took back the last ingredient (#704) and, by the vessel rule, stirs. Default: on the fire
+(Farmer's Delight's own heat reading) with nothing finished to take, it stirs (a sound and splashes, nothing moves);
+off the fire it takes the last ingredient back. No recipe asks for stirs yet ("some recipes may ask for stirs" stays
+open).

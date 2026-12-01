@@ -77,6 +77,11 @@ its own. Core only blocks the menu and does the loading and serving. Which block
 brewer or cook is credited through `Vessels.batchDone`, as the keg and barrel already are. Farmer's Delight's pot comes first, then the keg
 (#498), the kettle, Vinery's barrel and any Let's Do pot #579 keeps.
 
+Built so far: the pot is used by hand (#704, `HandFed`); its inputs float over it (`VesselRenderer`, which names each
+vessel's block entity type) and, on the fire, an empty hand with nothing finished to take stirs it (`Vessels.stirs`,
+`Cue.stirred`, #1097). The tag is `exile_core:kitchen/in_world_vessels`. Off the fire, the empty hand takes the last
+ingredient back instead, so taking back means lifting the pot off the heat.
+
 ## What is reusable
 
 - `output_food_tiers` lets any station claim recipes by what they make, with no per-recipe lists.
