@@ -174,7 +174,7 @@ oritech,oritech:reactor_energy_port,Reactor Energy Port,block,8,Engineering 55; 
 oritech,oritech:reactor_explosion_large,Reactor Explosion Large,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
 oritech,oritech:reactor_explosion_medium,Reactor Explosion Medium,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
 oritech,oritech:reactor_explosion_small,Reactor Explosion Small,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
-oritech,oritech:reactor_fuel_port,Reactor Fuel Port,block,8,Engineering 55; Act 8 inputs,,engineering,55,gate,datapack,,"Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9)."
+oritech,oritech:reactor_fuel_port,Reactor Fuel Port,block,8,Engineering 55; Act 8 inputs,,engineering,55,gate,datapack,,"verb: placed on the reactor shell over the rods: where fuel is supplied to the reactor (not the cut fuel generator); Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9)."
 oritech,oritech:reactor_heat_pipe,Reactor Heat Pipe,block,8,Engineering 55; Act 8 inputs,,engineering,55,gate,datapack,,"Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9)."
 oritech,oritech:reactor_hot_indicator_block,Reactor Hot Indicator Block,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
 oritech,oritech:reactor_medium_indicator_block,Reactor Medium Indicator Block,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
@@ -223,7 +223,7 @@ oritech,oritech:still_biofuel_block,Biofuel,fluid,-,none,,,,cut,datapack,created
 oritech,oritech:still_biofuel_bucket,Biofuel Bucket,fluid,-,none,,,,cut,datapack,createdieselgenerators:biodiesel,"Wave 2, create-power: Oritech's biofuel fluid and its centrifuge recipe are cut; biodiesel is Diesel's, and the refinery refines it (refinery/biodiesel reads #c:biodiesel). Solid biofuel stays (bio generator, biopolymer)."
 oritech,oritech:still_diesel_block,Diesel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_diesel_bucket,Diesel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
-oritech,oritech:still_fuel_block,Turbofuel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
+oritech,oritech:still_fuel_block,Turbofuel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"verb: fluid block, not a machine: Oritech's fuel as it lies in the world"
 oritech,oritech:still_fuel_bucket,Turbofuel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_heavy_oil_block,Heavy Oil,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_heavy_oil_bucket,Heavy Oil Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
@@ -248,7 +248,7 @@ oritech,oritech:still_sheol_fire_block,Sheol Fire,fluid,7,Made by its Oritech ma
 oritech,oritech:still_sheol_fire_bucket,Sheol Fire Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_silicon_wash_block,Silicon Wash,item,-,none,,,,cut,datapack,#c:silicon (AE2 silicon from quartz dust),One silicon recipe: AE2's. Oritech's sand route and silicon-wash chain are removed.
 oritech,oritech:still_silicon_wash_bucket,Silicon Wash Bucket,item,-,none,,,,cut,datapack,#c:silicon (AE2 silicon from quartz dust),One silicon recipe: AE2's. Oritech's sand route and silicon-wash chain are removed.
-oritech,oritech:still_steam_block,Steam,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
+oritech,oritech:still_steam_block,Steam,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,"verb: fluid block, not a machine: Oritech's steam as it lies in the world"
 oritech,oritech:still_steam_bucket,Steam Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_strange_matter_block,Strange Matter,fluid,8,Made by its Oritech machine,oritech:refinery_block,engineering,55,keep,none,,
 oritech,oritech:still_strange_matter_bucket,Strange Matter Bucket,fluid,8,Made by its Oritech machine,oritech:refinery_block,engineering,55,keep,none,,
@@ -320,7 +320,7 @@ celestech,celestech:charger,Charger,block,-,none,,,,cut,datapack,createaddition:
 celestech,celestech:coal_dust,Coal Dust,item,8,Act material,,,,merge,datapack,#c:dusts/coal,"One item per element or alloy (Almost Unified). CelesTech 0.1.10's own c: tags name stale Spanish ids, so materials must tag these items."
 celestech,celestech:combat_drone,Combat Drone,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:combat_drone_spawn_egg,Combat Drone Spawn Egg,item,9,not obtainable,,,,hide,datapack,,
-celestech,celestech:compressed_matter,Compressed Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
+celestech,celestech:compressed_matter,Compressed Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,verb: the Penrose Engine's fuel: the Matter Compactor presses 64 of anything into one pellet and the Injector feeds it in
 celestech,celestech:condensed_plasma,Condensed Plasma,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:condensed_stellar_wind,Condensed Stellar Wind,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:containment_cell_1,Containment Cell I,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
@@ -632,16 +632,16 @@ celestech,celestech:stellar_alien_spawn_egg,Stellar Alien Spawn Egg,item,9,not o
 celestech,celestech:stellar_cannon,Stellar Cannon,block,9,Engineering 65; the star radar and a star tablet,celestech:structure_assembler,engineering,65,hook,fork,the pack's Stellar Cannon (one cannon),Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 10).
 celestech,celestech:stellar_diamond,Stellar Diamond,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stellar_fabricator,Stellar Fabricator,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:stellar_hydrogen,Stellar Hydrogen,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
+celestech,celestech:stellar_hydrogen,Stellar Hydrogen,item,9,No source,,engineering,65,hide,datapack,,"A plain material nothing in CelesTech 0.1.10-alpha makes or reads (no recipe, loot or code names it)"
 celestech,celestech:stellar_lithium,Stellar Lithium,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:stellar_matter,Stellar Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
+celestech,celestech:stellar_matter,Stellar Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,"verb: fed to the Condenser: the input of every star core, and of neutronium at the Foundry"
 celestech,celestech:stellar_ramp,Stellar Ramp,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stellar_slag,Stellar Slag,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:superconductor,Superconductor,item,8,Act material,,,,merge,datapack,oritech:superconductor,"Ian, 2026-12-01 (#1367): one superconductor. Every CelesTech recipe takes Oritech's (merge_item.py); the stellar foundry's copper route is off, so Oritech's Act 8 recipe is the only way."
 celestech,celestech:superconductor_cable,Superconductor Cable,block,-,none,,,,cut,datapack,oritech:superconductor,One-mod rule: the job is already done by oritech:superconductor.
 celestech,celestech:supernova_chamber,Supernova Chamber,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:surveillance_beacon,Surveillance Beacon,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:surveillance_radar,Surveillance Radar,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
+celestech,celestech:surveillance_beacon,Surveillance Beacon,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,verb: a hangar antenna: slotted in the Hangar it sets the antenna's level and range (AntenaHangarItem)
+celestech,celestech:surveillance_radar,Surveillance Radar,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,verb: a hangar antenna: slotted in the Hangar it sets the antenna's level and range (AntenaHangarItem)
 celestech,celestech:tableta_estelar_cargada,Tableta Estelar Cargada,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:tableta_estelar_deshecha,Tableta Estelar Deshecha,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:tableta_mision_cargada,Tableta Mision Cargada,item,8,Engineering 55; titanium plates,celestech:rocket_shipyard,engineering,55,gate,datapack,,Uncrewed asteroid-mining rockets (Act 8). Their returns are code-side: hook for asteroid loot tables (only what maps don't drop).
@@ -662,7 +662,7 @@ celestech,celestech:yield_chip_2,Yield Chip II,item,9,Engineering 65,,engineerin
 celestech,celestech:yield_chip_3,Yield Chip III,item,10,Engineering 75,,engineering,75,hook,fork,"the tier I chip, upgraded in place (or Oritech-style addon blocks)","verb: slotted: a CelesTech chip or module the implant table, machines and rockets read (code); Machine upgrade tiers II-III add numbers only (rule 2). Playable until the fork merges them.; paced: grade-three-implants"
 celestech,mob:celestech:combat_drone,Combat drone,mob,9,Summoning 65; the drone hangar,,summoning,65,keep,none,,"A sentry you build and command: Summoning, only while commanded."
 celestech,mob:celestech:drone_bolt,Drone bolt,mob,9,Fired by drones,,,,keep,none,,Projectile.
-celestech,mob:celestech:stellar_alien,Stellar alien,mob,9,Arrives with star matter,,,,hook,fork,Exile Core level band 75-85,Where it spawns is code-side; its level band and drops must match Act 9.
+celestech,mob:celestech:stellar_alien,Stellar alien,mob,9,Arrives with star matter,,,,hook,fork,Exile Core level band 75-85,"verb: a pet: CelesTech's companion alien (its AlienMascota), not a foe and not a loot mob; Where it spawns is code-side; its level band and drops must match Act 9."
 celestech,mechanic:celestech:star_power,Star power,mechanic,9,"Star radar, cannon and star generators",,engineering,65,keep,none,,The pack's fusion (materials). Stars wear out (vidaAstros stays true).
 celestech,mechanic:celestech:asteroid_mining,Asteroid mining missions,mechanic,8,Rocket shipyard and launch platform,,engineering,55,hook,fork,asteroid loot tables in the fork,Returns only what maps don't drop; the Act 8 source of End and asteroid ores.
 celestech,mechanic:celestech:implants,Implants,mechanic,8,"Implant table, surgery chair",,engineering,55,hook,fork,"Exile Core stats, body parts, Curios slots",The one implant system (audit).; paced: implants-tier-1
@@ -758,7 +758,7 @@ oritech,recipe:oritech:particle/stardust_from_presolar_grain,Stardust from preso
 celestech,recipe:celestech:triturador/escoria,Stellar slag to stardust (pulverizer),recipe,-,Cut: the accelerator collides it with charged certus,,,,cut,datapack,recipe:oritech:particle/stardust_from_stellar_slag,"One stardust route (rule 1, #558 seam 6)"
 celestech,recipe:celestech:triturador/polvo_estelar,Starlight crystal to stardust (pulverizer),recipe,-,Cut: the accelerator collides it with charged certus,,,,cut,datapack,recipe:oritech:particle/stardust_from_starlight_crystal,"One stardust route (rule 1, #558 seam 6)"
 celestech,recipe:celestech:triturador/polvo_estelar_grano,Presolar grain to stardust (pulverizer),recipe,-,Cut: the accelerator collides it with charged certus,,,,cut,datapack,recipe:oritech:particle/stardust_from_presolar_grain,"One stardust route (rule 1, #558 seam 6)"
-exile_core,exile_core:geiger_counter,Geiger Counter,item,8,"Brass, a glass pane, an Oritech processing unit and copper wire, at the engineering bench",exile:engineering_bench,engineering,55,keep,none,,"Radiation's ear (#1033): held in either hand it clicks at the rate RadiationDose gives where you stand, so a fuel port chatters in the open and falls quiet behind lead or concrete; it counts the dose before worn lead lining. body/GeigerCounterItem"
+exile_core,exile_core:geiger_counter,Geiger Counter,item,8,"Brass, a glass pane, an Oritech processing unit and copper wire, at the engineering bench",exile:engineering_bench,engineering,55,keep,none,,"verb: held in either hand it clicks at the radiation dose where you stand (GeigerCounterItem, #1033); Radiation's ear (#1033): held in either hand it clicks at the rate RadiationDose gives where you stand, so a fuel port chatters in the open and falls quiet behind lead or concrete; it counts the dose before worn lead lining. body/GeigerCounterItem"
 celestech,celestech:advanced_analysis_chip,,item,8,Engineering 55; platinum (Act 8) in the structure assembler and entry machines,exile:engineering_bench,engineering,55,gate,datapack,,"verb: slotted: a CelesTech chip or module the implant table, machines and rockets read (code)"
 celestech,celestech:auto_aim_chip,,item,8,Engineering 55; platinum (Act 8) in the structure assembler and entry machines,exile:engineering_bench,engineering,55,gate,datapack,,"verb: slotted: a CelesTech chip or module the implant table, machines and rockets read (code)"
 celestech,celestech:auto_loading_chip_1,,item,8,Engineering 55; platinum (Act 8) in the structure assembler and entry machines,exile:engineering_bench,engineering,55,gate,datapack,,"verb: slotted: a CelesTech chip or module the implant table, machines and rockets read (code)"
@@ -804,3 +804,7 @@ cyberspace,cyberspace:virtual_machine,Virtual Machine,block,7,Not crafted: the f
 cyberspace,cyberspace:virtual_machine_bounding_box,Virtual Machine Bounding Box,block,7,Technical: the multiblock's bounding box,,,,hide,none,,Technical: the multiblock's bounding box
 cyberspace,cyberspace:fabricator,Fabricator,block,7,No recipe ships,,,,hide,none,,No recipe ships
 cyberspace,cyberspace:cyberblock,Cyberblock,block,7,"The pocket dimension's ground, not crafted",,,,hide,none,,"The pocket dimension's ground, not crafted"
+oritech,oritech:basic_battery,Basic Battery,item,-,Recipe off,,,,cut,datapack,createaddition:modular_accumulator,Rule 1: a part with no job left. Its only consumers were the small storage block (cut for the modular accumulator) and the mining-speed augment (cut for CelesTech implants). Its three recipes are off
+celestech,celestech:folding_solar_charger,Folding Solar Charger,item,8,Engineering 55; platinum (Act 8) in the structure assembler and entry machines,exile:engineering_bench,engineering,55,gate,datapack,,"verb: carried under open sky: charges the FE items you carry, up to its rate (CargadorSolarItem)"
+rocketnautics,rocketnautics:fluid_hose,Fluid Hose,item,9,No source,create:mechanical_crafter,engineering,65,hide,datapack,,"Cosmonautics 26.08.307 ships no recipe for the hose or its anchor, so neither can be made. Verb once a recipe exists: a flexible fluid line between two anchors"
+rocketnautics,rocketnautics:hose_anchor,Hose Anchor,block,9,No source,create:mechanical_crafter,engineering,65,hide,datapack,,"Cosmonautics 26.08.307 ships no recipe for the hose or its anchor, so neither can be made. Verb once a recipe exists: a flexible fluid line between two anchors"

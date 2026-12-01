@@ -108,7 +108,8 @@ def load(idxdir):
             recipes[r] = j
             touched[r] = j
     rules = recipe_rules.load()
-    disabled |= rules.remove.exact     # removed by a rule, whether or not the index knows the recipe
+    # removed by a rule, whether or not the index knows the recipe; a keep wins, as it does in Core's RecipeRules
+    disabled |= {r for r in rules.remove.exact if not rules.keep.matches(r)}
     for r in rules.drop(recipes):
         disabled.add(r)
         touched.pop(r, None)
