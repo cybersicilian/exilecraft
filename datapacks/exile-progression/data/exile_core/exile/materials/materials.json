@@ -146,7 +146,7 @@
       "mineral": "Galena PbS",
       "act": "2",
       "frees": "Pb, S; refining over bone ash yields silver",
-      "notes": "Placed by TFMG (tfmg:lead_ore). Cupelled in a heated mixer over bone (the cupel), crushed galena gives lead and silver nuggets: silver's main source, with washed crushed gold (#1078)"
+      "notes": "Placed by TFMG (tfmg:lead_ore). Lead is cupelled into silver at the Chemist's lab's cupel hearth (#1125). Cupelled in a heated mixer over bone (the cupel), crushed galena gives lead and silver nuggets: silver's main source, with washed crushed gold (#1078)"
     },
     {
       "id": "amethyst",
@@ -357,7 +357,7 @@
       "formula": "Ag",
       "act": "2",
       "heat": "Fire",
-      "source": "Refining galena and gold",
+      "source": "Cupel hearth (lead on bone ash); galena and gold refined",
       "tinkers": "Heads that bane undead; the silver coin",
       "forging": "Folds with copper into mokume-gane"
     },

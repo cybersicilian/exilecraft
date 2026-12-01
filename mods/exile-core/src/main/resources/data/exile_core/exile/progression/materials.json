@@ -4066,7 +4066,10 @@
     {
       "id": "chemlib:silver_nugget",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:cupel_hearth"
     },
     {
       "id": "chemlib:silver_plate",

@@ -90,10 +90,10 @@ follow these text exports.
 11. **The Lich's blood scrolls at Act 4.** Two of the four Lich scrolls (Ray of Siphoning, Raise Dead) are blood
     scrolls, which opens at Act 5. This is intended: a scroll casts once, and hook 4 refuses to inscribe it before
     Act 5. No change.
-12. **Silver at Act 2.** Uncommon ink, the Field tome stand-in and three ward rings take silver at Act 2. The ore data
-    pack places no lead or silver yet (Materials: galena "not placed yet"), and the Create crushing recipes depend on
-    another mod's `#c:ores/silver`. Act 2 magic depends on the materials work (#52) placing a silver source. Check
-    this when the ore table gains lead.
+12. **Silver at Act 2.** Uncommon ink, the Field tome stand-in and three ward rings take silver at Act 2. **Closed
+    (#1078, #1125):** TFMG places lead ore, and lead is cupelled into silver nuggets and litharge on a bone-ash cupel
+    at the Chemist's lab's cupel hearth (Act 2, by hand). Crushed galena with bone meal in a heated mixer, and washed
+    crushed gold, are the faster repeats.
 
 ## What a mage does, act by act (after the fixes)
 

@@ -108,7 +108,9 @@ first drops. No new items.
    cupelled) and rare ink its lapis (ultramarine).
 3. **Silver by cupellation.** Act 2 silver comes from lead on a bone-ash cupel at the cupel hearth. That closes
    magic-by-act finding 12 (uncommon ink, the Field tome and the ward rings had no silver). Galena's silver from the
-   Refine step (Act 3) is the faster route later.
+   Refine step (Act 3) is the faster route later. **Built (#1078, #1120, #1125):** the cupel hearth's `exile_core:lab/silver` (four lead ingots
+   and a bone ash give two silver nuggets and three litharge) and the heated mixer's `create:mixing/silver_cupellation`;
+   finding 12 is closed.
 4. **The salt line.** Sprinkle salt on the ground as a thin line (placed like dust). Undead and spirits
    (`#exile_core:salt_warded`: zombies, skeletons, wraiths, Iron's ghosts) won't path across it; rain dissolves it, so a
    ward is upkeep, not a wall (rule 5: finite early). Trains Warding. It is sodium's holy school at Act 0, as folk magic.
