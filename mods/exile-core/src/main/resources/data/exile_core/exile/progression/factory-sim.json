@@ -328,7 +328,9 @@
       "id": "manifold:container",
       "act": 6,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "manifold:grid_interface",
@@ -342,13 +344,17 @@
       "id": "manifold:machine",
       "act": 7,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "manifold:merger",
       "act": 7,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "manifold:multiblock_filler",
@@ -374,7 +380,9 @@
       "id": "manifold:splitter",
       "act": 7,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:accumulator",
@@ -1825,25 +1833,33 @@
       "id": "satiscraftory:belt_mk1",
       "act": 7,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "satiscraftory:belt_mk2",
       "act": 8,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "satiscraftory:belt_mk3",
       "act": 9,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "satiscraftory:biomass_burner",
       "act": 6,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "satiscraftory:build_gun",
@@ -1884,13 +1900,17 @@
       "id": "satiscraftory:miner_mk1",
       "act": 6,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "satiscraftory:power_pole_mk1",
       "act": 6,
       "change": "recipe",
-      "station": "satiscraftory:build_gun"
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "satiscraftory:resource_scanner",
