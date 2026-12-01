@@ -249,7 +249,7 @@ rare mushrooms; 60 see a wild plant's reagent role for Alchemy; 99 a picked patc
 Trained by tracking and killing game animals, field-dressing a kill and mounting trophies. Cooking's Butchery still
 cuts a carcass in the kitchen; Hunting is what happens in the field. Fixed unlocks: 1 tracks show in snow, sand and
 mud; 20 see an animal's wariness; 45 read a track's age and the animal's size; 70 a field-dressed kill keeps for a
-day; 99 every kill of a pelted beast gives its pelt (#1236). Flat bonus: +30% hide and meat from game; game notices you 30% later.
+day; 99 every kill of a pelted beast gives its pelt. Flat bonus: +30% hide and meat from game; game notices you 30% later.
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
