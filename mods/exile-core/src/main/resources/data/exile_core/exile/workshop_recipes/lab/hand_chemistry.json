@@ -1,5 +1,5 @@
 {
-  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7) and Core's tannin; the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Saltpeter, alum and salt keep their own sources (rule 1); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
+  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7), Core's tannin and Iron's common ink (iron-gall, #1124); the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Saltpeter, alum and salt keep their own sources (rule 1); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
   "exile_core:lab/potash": {
     "result": {
       "item": "chemlib:potassium_carbonate_dust",
@@ -45,6 +45,38 @@
       "chemistry.quick_leach": "half_time"
     },
     "xp": 2
+  },
+  "exile_core:lab/iron_gall_ink": {
+    "_note": "Iron's common ink as iron-gall black (#1124): tannin and green vitriol blacken in the tub's water, vermilion (redstone, read as cinnabar) for the rubric, bottled. The Create mixer repeats it from the same inputs (irons_spellbooks:mixing/common_ink).",
+    "result": {
+      "item": "irons_spellbooks:common_ink",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_core:tannin"
+      },
+      {
+        "item": "chemlib:iron_ii_sulfate_dust"
+      },
+      {
+        "tag": "c:dusts/redstone"
+      },
+      {
+        "item": "minecraft:glass_bottle"
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 10,
+    "first_xp": 30,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
   },
   "exile_core:lab/green_vitriol": {
     "result": {

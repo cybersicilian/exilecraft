@@ -105,7 +105,9 @@ first drops. No new items.
 2. **Iron-gall ink.** Iron's common ink becomes iron-gall black: tannin (bark strips in the tub) with green vitriol,
    mixed at the bench, then vermilion (redstone, which is cinnabar) for the rubric. The Create mixer recipe stays as the
    faster repeat with the same inputs (rule 1); the black dye input is replaced. Uncommon ink keeps its silver (now
-   cupelled) and rare ink its lapis (ultramarine).
+   cupelled) and rare ink its lapis (ultramarine). **Built (#1124):** `exile_core:lab/iron_gall_ink` at the leaching
+   tub (tannin, green vitriol, redstone and a glass bottle give one bottle) and the mixer's `common_ink` with the same
+   three solids and 250 mB of water.
 3. **Silver by cupellation.** Act 2 silver comes from lead on a bone-ash cupel at the cupel hearth. That closes
    magic-by-act finding 12 (uncommon ink, the Field tome and the ward rings had no silver). Galena's silver from the
    Refine step (Act 3) is the faster route later. **Built (#1078, #1120, #1125):** the cupel hearth's `exile_core:lab/silver` (four lead ingots

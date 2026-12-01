@@ -4,11 +4,18 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
     }
   ],
   "ingredients": [
     {
-      "tag": "c:dyes/black"
+      "item": "exile_core:tannin"
+    },
+    {
+      "item": "chemlib:iron_ii_sulfate_dust"
     },
     {
       "tag": "c:dusts/redstone"

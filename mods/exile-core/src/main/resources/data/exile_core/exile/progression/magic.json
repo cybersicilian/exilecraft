@@ -604,7 +604,7 @@
       "change": "recipe",
       "skill": "arcana",
       "level": 5,
-      "station": "create:mechanical_mixer"
+      "station": "exile_core:chemists_bench"
     },
     {
       "id": "irons_spellbooks:compass/wayward_compass_00",

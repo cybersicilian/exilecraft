@@ -647,3 +647,11 @@ taken (exile-rules `FactionStanding.Tuning.DEFAULTS`, Legends `factions/`):
    point of change.
 9. **Iron's magehunter vindicator** joins the Hollowed Muster's third (one) and fourth (two) waves as a breacher.
 10. **A returning raid leader** whose force a town is now friendly with doesn't come (`/legends raid` says it is spared).
+
+## Iron-gall ink (#1124)
+Defaults taken from the early-chemistry calls (docs/progression/chemistry-early.md §3.2):
+
+1. **Iron-gall ink is mixed at the leaching tub, cold** (#1124). One tannin, one green vitriol, one redstone (the
+   vermilion) and a glass bottle make one bottle of Iron's common ink, matching the mixer's 250 mB. The tub's own
+   water stands in for the mixer's. No heat: iron-gall ink is a cold steep.
+2. **Common ink keeps its Arcana 5 gate** in the ledger; making it at the bench trains Chemistry, as every lab batch does.
