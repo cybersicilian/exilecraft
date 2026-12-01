@@ -1,7 +1,0 @@
-{
-  "parent": "chipped:block/checkered_iron_lantern_hanging",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/chipped/lantern/checkered_iron_lantern",
-    "lantern": "exile_compat:block/snuffed/chipped/lantern/checkered_iron_lantern"
-  }
-}

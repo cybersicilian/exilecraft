@@ -1,3 +1,0 @@
-{
-  "ars_additions.page.source_spawner": "The Source Spawner is a source-powered mob spawner that reads nearby Mob Jars to determine what to spawn. Each mob spawned consumes source from nearby Source Jars, with the cost varying based on the mob type. The spawner can be disabled with power and outputs a comparator signal proportional to the current spawn delay."
-}

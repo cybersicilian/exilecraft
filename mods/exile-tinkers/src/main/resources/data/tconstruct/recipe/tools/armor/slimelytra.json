@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:basin_tool_casting",
-  "cast": {
-    "item": "exile_tinkers:wing_membrane"
-  },
-  "cast_purpose": "consumed",
-  "item_cost": 8,
-  "result": "tconstruct:slime_wings"
-}

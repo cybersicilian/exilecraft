@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "exile_core:block/vent_cap_top",
-    "side": "exile_core:block/vent_cap_side",
-    "bottom": "exile_core:block/vent_cap_bottom"
-  }
-}

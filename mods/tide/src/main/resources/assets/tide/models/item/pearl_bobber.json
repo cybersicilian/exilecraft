@@ -1,6 +1,0 @@
-{
-   "parent": "tide:item/fishing_bobber_pearl",
-   "textures": {
-      "1": "tide:item/pearl_fishing_bobber"
-   }
-}

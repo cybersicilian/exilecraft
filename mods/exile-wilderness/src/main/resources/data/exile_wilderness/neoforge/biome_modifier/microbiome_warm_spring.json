@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/warm_spring",
-  "features": "exile_wilderness:warm_spring",
-  "step": "top_layer_modification"
-}

@@ -1,8 +1,0 @@
-# Ars glyph glyph_fell: cut (repeats Dynamic Trees' whole-tree felling, the one felling system)
-# Written by tools/progression/generators/ars/ars_gen.py; only the keys the pack changes.
-
-[general]
-	# repeats Dynamic Trees' whole-tree felling, the one felling system
-	enabled = false
-	# not a starter glyph
-	starter = false

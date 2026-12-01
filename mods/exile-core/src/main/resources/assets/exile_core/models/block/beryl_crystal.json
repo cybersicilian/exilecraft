@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/specimen",
-  "textures": {
-    "stone": "exile_core:block/specimen_beryl_crystal",
-    "particle": "exile_core:block/specimen_beryl_crystal"
-  }
-}

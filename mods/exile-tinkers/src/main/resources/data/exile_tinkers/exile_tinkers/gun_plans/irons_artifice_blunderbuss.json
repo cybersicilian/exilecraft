@@ -1,9 +1,0 @@
-{
-  "output": "irons_artifice:blunderbuss",
-  "act": 2,
-  "fittings": [
-    {
-      "tag": "c:ingots/lead"
-    }
-  ]
-}

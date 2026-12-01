@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/crafting_stump",
-  "textures": {
-    "side": "quark:block/blossom_log",
-    "end": "quark:block/blossom_log_top"
-  }
-}

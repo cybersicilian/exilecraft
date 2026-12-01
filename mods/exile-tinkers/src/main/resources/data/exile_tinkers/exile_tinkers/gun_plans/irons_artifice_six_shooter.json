@@ -1,9 +1,0 @@
-{
-  "output": "irons_artifice:six_shooter",
-  "act": 3,
-  "fittings": [
-    {
-      "item": "create:precision_mechanism"
-    }
-  ]
-}

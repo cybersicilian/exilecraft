@@ -1,4 +1,0 @@
-# Sophisticated Backpacks: only the keys the pack changes (storage family, docs/progression/families/storage.md).
-[common]
-	# Backpacks are the act-gated inventory growth (#95): they are crafted on the ladder, never found in chests.
-	chestLootEnabled = false

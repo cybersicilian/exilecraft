@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {
-      "id": "tconstruct:liquid_soul_bucket",
-      "required": false
-    }
-  ]
-}

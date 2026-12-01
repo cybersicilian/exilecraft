@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/crafting_stump",
-  "textures": {
-    "side": "alexscaves:block/pewen/pewen_log",
-    "end": "alexscaves:block/pewen/pewen_log_top"
-  }
-}

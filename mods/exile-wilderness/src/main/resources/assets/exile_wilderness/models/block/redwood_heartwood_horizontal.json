@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column_horizontal",
-  "textures": {
-    "side": "exile_wilderness:block/redwood_heartwood",
-    "end": "exile_wilderness:block/redwood_heartwood_top"
-  }
-}

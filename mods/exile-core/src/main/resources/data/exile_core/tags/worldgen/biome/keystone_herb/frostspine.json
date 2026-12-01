@@ -1,9 +1,0 @@
-{
-  "values": [
-    {
-      "id": "#c:is_snowy",
-      "required": false
-    },
-    "#minecraft:is_taiga"
-  ]
-}

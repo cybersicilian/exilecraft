@@ -1,8 +1,0 @@
-{
-  "parent": "dynamictrees:block/smartmodel/sapling",
-  "render_type": "minecraft:cutout_mipped",
-  "textures": {
-    "leaves": "goety:block/rotten_leaves",
-    "log": "goety:block/rotten_log"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "loader": "dynamictrees:branch",
-  "textures": {
-    "bark": "deeperdarker:block/echo_log",
-    "rings": "deeperdarker:block/echo_log_top"
-  }
-}

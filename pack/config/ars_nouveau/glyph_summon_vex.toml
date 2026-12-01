@@ -1,8 +1,0 @@
-# Ars glyph glyph_summon_vex: cut (summon glyph: Summoning is Iron's summons and our constructs)
-# Written by tools/progression/generators/ars/ars_gen.py; only the keys the pack changes.
-
-[general]
-	# summon glyph: Summoning is Iron's summons and our constructs
-	enabled = false
-	# not a starter glyph
-	starter = false

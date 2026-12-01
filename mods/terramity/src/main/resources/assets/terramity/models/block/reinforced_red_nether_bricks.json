@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/reinforced_red_nether_bricks",
-    "particle": "terramity:block/reinforced_red_nether_bricks"
-  },
-  "render_type": "solid"
-}

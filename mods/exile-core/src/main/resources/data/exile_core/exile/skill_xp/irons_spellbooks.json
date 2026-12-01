@@ -1,9 +1,0 @@
-{
-  "skill": "mining",
-  "entries": {
-    "#c:ores/mithril": {
-      "xp": 70,
-      "calories": 7
-    }
-  }
-}

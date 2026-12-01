@@ -1,9 +1,0 @@
-{
-  "faction_hostile": "{faction} turned on {town}: their bands will come.",
-  "faction_wary": "{faction} came to an uneasy peace with {town}.",
-  "faction_wary_fell": "{faction} grew wary of {town} again.",
-  "faction_friendly": "{town} made friends of {faction}, and their bands keep away.",
-  "faction_friendly_fell": "{faction} no longer stood with {town} as allies, but stayed friends.",
-  "faction_allied": "{faction} stood with {town} as allies.",
-  "faction_remembers": "{by} killed one of {faction} near {town}. {faction} will remember this."
-}

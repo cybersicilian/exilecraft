@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "exile_wilderness:block/fumarole",
-    "side": "minecraft:block/tuff",
-    "bottom": "minecraft:block/tuff"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "exile_wilderness:block/rubber_log_weeping",
-    "end": "exile_wilderness:block/rubber_log_top"
-  }
-}

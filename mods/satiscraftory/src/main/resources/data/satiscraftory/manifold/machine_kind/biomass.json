@@ -1,4 +1,0 @@
-{
-  "_comment": "The biomass burner's generator type: it supplies power (300 kW, its block's rating) and burns, so it pollutes like a lit furnace while it burns. power_w is a draw, so 0 here.",
-  "pollution_per_minute": 2
-}

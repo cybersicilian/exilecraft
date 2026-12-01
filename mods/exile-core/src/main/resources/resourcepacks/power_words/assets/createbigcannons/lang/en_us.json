@@ -1,6 +1,0 @@
-{
-  "block.createbigcannons.cannon_carriage.hotbar.fireRate.createbigcannons.cannon_mount": "Rate of fire: %s RPM (set power level on firing side to change)",
-  "createbigcannons.ponder.cannon_mount/assembly_and_use.text_2": "To assemble a cannon, power the hammer face with power.",
-  "item.createbigcannons.wired_fuze.tooltip.behaviour1": "The fuze detonates when powered.",
-  "item.createbigcannons.wired_fuze.tooltip.summary": "Detonates when the fuzed shell block is _powered._ Can be used for _improvised explosives._ _Does not explode in flight._"
-}

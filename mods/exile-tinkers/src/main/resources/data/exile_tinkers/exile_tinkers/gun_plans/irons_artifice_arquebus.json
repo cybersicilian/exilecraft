@@ -1,9 +1,0 @@
-{
-  "output": "irons_artifice:arquebus",
-  "act": 4,
-  "fittings": [
-    {
-      "item": "irons_artifice:clockwork_components"
-    }
-  ]
-}

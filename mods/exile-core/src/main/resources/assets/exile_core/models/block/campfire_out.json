@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/campfire_off",
-  "textures": {
-    "particle": "exile_core:block/campfire_log_charred",
-    "log": "exile_core:block/campfire_log_charred"
-  }
-}

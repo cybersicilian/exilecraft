@@ -1,8 +1,0 @@
-{
-  "create_mechanical_extruder:mechanical_extruder": {
-    "build": 10
-  },
-  "create_mechanical_extruder:mechanical_brass_extruder": {
-    "build": 10
-  }
-}

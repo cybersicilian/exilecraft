@@ -1,5 +1,0 @@
-# MineTorio client: only the keys the pack changes (factory-sim family, #1146). ClientConfig.SPEC, ModConfig.Type.CLIENT.
-
-# OFF: never convert or use art and sound from a local Factorio install, and never ask on the title screen. The pack
-# ships no Factorio assets; MineTorio's own placeholders stay (ASK, ON, OFF).
-factorioArt = "OFF"

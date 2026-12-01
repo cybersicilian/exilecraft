@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/fumarole_field",
-  "features": "exile_wilderness:fumarole_field",
-  "step": "local_modifications"
-}

@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/tor",
-  "features": "exile_wilderness:tor",
-  "step": "local_modifications"
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/cthonic_lamp",
-    "particle": "terramity:block/cthonic_lamp"
-  },
-  "render_type": "solid"
-}

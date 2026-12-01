@@ -1,1 +1,0 @@
-Hides the Essential partner button Decocraft bundles on the title screen (its presence is the switch).

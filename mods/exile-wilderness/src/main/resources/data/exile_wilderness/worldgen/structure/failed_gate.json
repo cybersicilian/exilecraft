@@ -1,8 +1,0 @@
-{
-  "type": "exile_wilderness:landmark",
-  "landmark": "failed_gate",
-  "biomes": "#minecraft:is_overworld",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin"
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "chipped:block/special_lantern/wide_soul_lantern",
-  "textures": {
-    "0": "exile_compat:block/snuffed/chipped/special_soul_lantern/wide_soul_lantern",
-    "particle": "exile_compat:block/snuffed/chipped/special_soul_lantern/wide_soul_lantern"
-  }
-}

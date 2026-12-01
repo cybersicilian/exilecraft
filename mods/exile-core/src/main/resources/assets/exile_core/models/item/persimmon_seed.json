@@ -1,6 +1,0 @@
-{
-  "parent": "dynamictrees:item/standard_seed",
-  "textures": {
-    "layer0": "fruitsdelight:block/persimmon_sapling"
-  }
-}

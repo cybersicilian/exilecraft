@@ -1,4 +1,0 @@
-{
-  "keep": ["exile_core:*", "exile_frontier:*", "exile_commons:*"],
-  "silent": ["twilightforest:progress_*", "twilightforest:exile/*", "aether:exile/*"]
-}

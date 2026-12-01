@@ -1,7 +1,0 @@
-{
-  "tag": "c:rods/wooden",
-  "medium": "wood",
-  "material": "tconstruct:wood",
-  "display": "minecraft:stripped_oak_log",
-  "knappable": true
-}

@@ -1,9 +1,0 @@
-# Merged branches' status (2026-11-29)
-
-Status paragraphs that `release/0.2.0` and the lanes carried in HANDOFF.md when every branch was merged into `main` (one build). They describe each slice as its branch left it; "uncommitted" and branch names are as of then, and all of it is now on `main`.
-
-Named geography (2026-11-29, uncommitted; [#485](https://github.com/cybersicilian/exilecraft/issues/485)): regions, rivers, lakes and peaks named from the seed; villages and landmarks named from their site; titles on walking in; `/exile_wilderness places`. 16 JUnit tests pass, Wilderness compiles; not yet seen in a world. Detail: [docs/worldgen.md](docs/worldgen.md), "Named geography".
-
-## Moved from HANDOFF.md Current state (2026-11-29, pack wave)
-
-One build (2026-11-29): `main` now carries every branch and PR: `release/0.2.0` and `integrate/round2` (gunsmithing #500, brewing #501, combat bestiary), the seven lanes, Immersive Portals everywhere (#531), golem automata, Frontier playtest 9, and the cherry-picked Terraria wave, Gilt, Frontier art, stone family (#297), Numismatics (#507), the DH shader (#232), multiblocks, storehouse and pollution (#16), then the turret fix (#530) and CC: Tweaked (#534). JEI 19.76 needs MezzConfig, now pinned (#553), without which the pack didn't load. `wip/spellcraft-528` stays out on purpose (slice 1 of #528 is in). `./gradlew buildMods` and the rules tests pass, `check_datapacks` is clean, and `pack/tools/export.sh` writes one `.mrpack` with the Exile jars and the Tide fork inside. Generated outputs that couldn't be regenerated here are #537; Core's congruency audit fails on Iron's mithril (#545, also on `main` before the merge). The branches' older status paragraphs are in [docs/handoff/pack-state/05-merged-branches-status-2026-11-29.md](docs/handoff/pack-state/05-merged-branches-status-2026-11-29.md).

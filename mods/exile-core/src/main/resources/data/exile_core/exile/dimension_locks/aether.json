@@ -1,6 +1,0 @@
-{
-  "_comment": "The Aether opens at Act 5 with the Gale Orrery (Ian, 2026-11-29). Its glowstone-and-water portal can't be gated by data (the return portal is built of hard-coded glowstone), so the lock is on travel. Advancement in datapacks/exile-progression.",
-  "dimension": "aether:the_aether",
-  "advancement": "aether:exile/orrery_slain",
-  "shows": "exile_frontier:orrery_gimbal"
-}

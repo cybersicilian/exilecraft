@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "tag": "c:ingots/enderite"
-  },
-  "material": "exile_tinkers:enderite",
-  "needed": 1,
-  "value": 1
-}

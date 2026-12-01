@@ -1,7 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    { "id": "#c:crude_oil", "required": false },
-    { "id": "#c:plantoil", "required": false }
-  ]
-}

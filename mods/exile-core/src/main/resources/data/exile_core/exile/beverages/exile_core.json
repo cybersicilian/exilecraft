@@ -1,7 +1,0 @@
-{
-  "exile_core:herb_tea": {
-    "fluid": "exile_core:herb_tea",
-    "mb": 250,
-    "container": "minecraft:glass_bottle"
-  }
-}

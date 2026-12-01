@@ -1,7 +1,0 @@
-{
-  "_comment": "Used on yourself, these wash the grimy state off (body/Grime, #855). The one soap is Supplementaries'.",
-  "replace": false,
-  "values": [
-    { "id": "supplementaries:soap", "required": false }
-  ]
-}

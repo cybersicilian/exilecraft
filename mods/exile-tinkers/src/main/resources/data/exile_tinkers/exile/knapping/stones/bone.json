@@ -1,9 +1,0 @@
-{
-  "items": [
-    "minecraft:bone"
-  ],
-  "medium": "bone",
-  "material": "tconstruct:bone",
-  "display": "minecraft:bone_block",
-  "knappable": true
-}

@@ -1,8 +1,0 @@
-{
-  "values": [
-    { "id": "#minecraft:head_armor", "required": false },
-    "minecraft:carved_pumpkin",
-    "minecraft:turtle_helmet",
-    { "id": "#tconstruct:modifiable/armor/helmets", "required": false }
-  ]
-}

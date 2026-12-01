@@ -1,5 +1,0 @@
-# Garnished: only the keys the pack changes (food family)
-
-[item]
-	# Foods give calories, nutrients and table effects, not potion effects (cinder nuts and dishes)
-	conditionalEffectsUponConsumption = false

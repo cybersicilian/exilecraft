@@ -1,9 +1,0 @@
-{
-  "type": "exile_wilderness:landmark",
-  "landmark": "relay_pylon",
-  "biomes": "#exile_wilderness:has_structure/relay_pylon",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none",
-  "max_radius": 3000
-}

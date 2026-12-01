@@ -1,5 +1,0 @@
-{
-  "block.tconstruct.end_fluid_cannon.tooltip": "Shoots faster, accurate fluid projectiles when triggered by power.\nRetains liquid when broken, higher capacity.",
-  "block.tconstruct.scorched_fluid_cannon.tooltip": "Shoots stronger fluid projectiles when triggered by power.\nRetains liquid when broken.",
-  "block.tconstruct.seared_fluid_cannon.tooltip": "Shoots basic amounts of fluids when triggered by power.\nRetains liquid when broken."
-}

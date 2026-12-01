@@ -1,9 +1,0 @@
-{
-  "output": "irons_artifice:flintlock",
-  "act": 1,
-  "fittings": [
-    {
-      "item": "minecraft:flint"
-    }
-  ]
-}

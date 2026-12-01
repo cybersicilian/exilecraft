@@ -1,9 +1,0 @@
-{
-  "skill": "mining",
-  "entries": {
-    "#c:ores/zinc": {
-      "xp": 12,
-      "calories": 4
-    }
-  }
-}

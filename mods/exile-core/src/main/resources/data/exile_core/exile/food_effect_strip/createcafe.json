@@ -1,4 +1,0 @@
-{
-  "_comment": "Create Cafe's drinks give no eat effects (#923): no caffeine or crash. They carry calories, nutrients and table effects (exile/foods/createcafe.json); caffeine as a stamina verb is left for Core (food family design call 5).",
-  "keep": []
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "exile_core:item/flask_liquid_3",
-    "layer1": "exile_core:item/flask_vessel"
-  }
-}

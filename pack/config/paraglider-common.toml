@@ -1,7 +1,0 @@
-# Exilecraft (vehicles family): Paragliders is the pack's one glider (Ian, 2026-11-29: "Paraglider early, cut
-# glider"). Only the keys the pack changes.
-
-[features]
-	# The Ledger's STAMINA picks are the one way the stamina bar grows (rule 1), so the Goddess Statue trades orbs for
-	# Heart Containers only. The bar itself is Exile Core's (compat/movement).
-	staminaVessels = false

@@ -1,8 +1,0 @@
-{
-  "trading_post_hall": {
-    "trigger": "exile_compat:trading_post_refused",
-    "match": "*",
-    "text": "exile_compat.hint.trading_post_hall",
-    "delay": 10
-  }
-}

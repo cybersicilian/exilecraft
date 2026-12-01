@@ -1,9 +1,0 @@
-{
-  "_comment": "Tinkers tools that do Immersive Weathering's axe verbs: scrape rust and wax, peel bark (compat/WeatheringTools, #649)",
-  "replace": false,
-  "values": [
-    "tconstruct:hand_axe",
-    "tconstruct:broad_axe",
-    "tconstruct:mattock"
-  ]
-}

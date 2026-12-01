@@ -1,6 +1,0 @@
-# Let's Do Brewery (docs/progression/families/letsdo.md). Only keys the pack changes.
-[Brewing]
-	# Beers and whiskeys ferment in the Brewin' and Chewin' keg (Ian, 2026-11-29); the brewing stations are cut.
-	enableBrewEvents = false
-	# Their spawn egg is cut with them: no mob from a badly brewed beer.
-	enableBeerElementals = false

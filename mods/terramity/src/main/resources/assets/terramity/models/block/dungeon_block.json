@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/dungeon_block",
-    "particle": "terramity:block/dungeon_block"
-  },
-  "render_type": "solid"
-}

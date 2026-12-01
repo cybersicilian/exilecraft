@@ -1,7 +1,0 @@
-{
-  "block.createaddition.redstone_relay.tooltip.summary": "Allows _⚡_ to pass from the _input connector_ to the _output connector_ when receiving _power_.",
-  "createaddition.ponder.pei_redstone.header": "Power Control",
-  "createaddition.ponder.pei_redstone.text_1": "Power will prevent the stationary interface from engaging.",
-  "createaddition.ponder.servo_motor.text_3": "Power on this side turns the Servo towards its Max Angle...",
-  "createaddition.ponder.tesla_coil_hurt.text_2": "This can be activated with power"
-}

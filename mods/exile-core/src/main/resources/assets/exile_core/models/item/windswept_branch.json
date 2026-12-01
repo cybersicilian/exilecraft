@@ -1,7 +1,0 @@
-{
-  "parent": "dynamictrees:item/branch",
-  "textures": {
-    "bark": "goety:block/windswept_log",
-    "rings": "goety:block/windswept_log_top"
-  }
-}

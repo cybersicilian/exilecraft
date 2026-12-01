@@ -1,8 +1,0 @@
-{
-  "tag": "c:ingots/bronze",
-  "material": "tconstruct:bronze",
-  "work_temp": 600,
-  "cold_work": true,
-  "anvil": 1,
-  "treatment": "work_harden"
-}

@@ -1,9 +1,0 @@
-{
-  "items": [
-    "minecraft:flint"
-  ],
-  "material": "tconstruct:flint",
-  "display": "minecraft:blackstone",
-  "knappable": true,
-  "hammer_uses": 24
-}

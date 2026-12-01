@@ -1,8 +1,0 @@
-{
-  "chiselsandbits:chiseled_block": {
-    "category": "decoration",
-    "value": 0.5,
-    "room": "any",
-    "act": 1
-  }
-}

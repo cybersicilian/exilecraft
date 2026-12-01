@@ -1,9 +1,0 @@
-{
-  "skill": "fishing",
-  "level": 30,
-  "xp": 3,
-  "recipes": [
-    "exile_core:lure",
-    "exile_core:lure_mend"
-  ]
-}

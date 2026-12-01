@@ -1,6 +1,0 @@
-{
-  "only_if_loaded": "meadow",
-  "primitive_leaves": "meadow:yellow_pine_leaves",
-  "cell_kit": "dynamictrees:conifer",
-  "smother": 3
-}

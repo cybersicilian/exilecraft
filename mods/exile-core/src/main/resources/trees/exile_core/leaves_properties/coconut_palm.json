@@ -1,8 +1,0 @@
-{
-  "only_if_loaded": "fishofthieves",
-  "primitive_leaves": "fishofthieves:coconut_fronds",
-  "type": "dynamictrees:palm",
-  "cell_kit": "dynamictrees:palm",
-  "smother": 4,
-  "connect_any_radius": true
-}

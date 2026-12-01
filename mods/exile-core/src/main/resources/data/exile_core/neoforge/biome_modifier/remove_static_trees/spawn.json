@@ -1,8 +1,0 @@
-{
-  "_comment": "Spawn's date palms are their own feature type (spawn:date_tree), which Dynamic Trees' tree canceller doesn't recognise, so they are removed here and grow as Exile Core's Dynamic Trees date palm instead (#812; trees/exile_core/world_gen/default.json).",
-  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "spawn" } ],
-  "type": "neoforge:remove_features",
-  "biomes": [ "spawn:dodo_island", "spawn:tropical_island", "spawn:volcanic_island" ],
-  "features": [ "spawn:date_tree" ],
-  "steps": [ "vegetal_decoration" ]
-}

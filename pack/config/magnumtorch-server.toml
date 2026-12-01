@@ -1,6 +1,0 @@
-# Pack changes only (docs/progression/families/fauna.md, Magnum Torch); NeoForge fills in the rest.
-# The ward torch keeps natural monster spawns out and nothing else: Hollowed patrols (illagers are the Hollow Star's
-# servants), portal piglins and every event still come, as with the hunt trophy's ward (#299).
-[diamond_torch.blocked_spawn_reasons]
-	patrol = false
-	structure = false

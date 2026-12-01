@@ -1,8 +1,0 @@
-{
-  "asset_id": "exile_tinkers:inlay_askew/coast",
-  "description": {
-    "translate": "trim_pattern.exile_tinkers.inlay_askew"
-  },
-  "template_item": "minecraft:structure_void",
-  "decal": false
-}

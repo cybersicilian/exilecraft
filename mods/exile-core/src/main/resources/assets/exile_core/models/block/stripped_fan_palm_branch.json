@@ -1,7 +1,0 @@
-{
-  "loader": "dynamictrees:branch",
-  "textures": {
-    "bark": "bloomingnature:block/fan_palm_log_stripped",
-    "rings": "bloomingnature:block/fan_palm_log_top_stripped"
-  }
-}

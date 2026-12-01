@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "exile_core:block/coin_turret_side",
-    "top": "exile_core:block/coin_turret_top",
-    "bottom": "minecraft:block/iron_block"
-  }
-}

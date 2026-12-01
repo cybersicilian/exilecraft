@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/sinkhole",
-  "features": "exile_wilderness:sinkhole",
-  "step": "local_modifications"
-}

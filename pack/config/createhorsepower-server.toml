@@ -1,4 +1,0 @@
-# Exilecraft (create-power, #338): only the keys the pack changes.
-# Any draft animal of the pack walks the crank: donkeys, mules and llamas pull like a cow (medium),
-# so the Act 1 mill doesn't wait for a horse. Horses stay the large worker.
-mediumCreatures = ["minecraft:cow", "minecraft:donkey", "minecraft:mule", "minecraft:llama"]

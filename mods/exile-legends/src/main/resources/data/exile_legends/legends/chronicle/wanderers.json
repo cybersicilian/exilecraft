@@ -1,5 +1,0 @@
-{
-  "wanderer_met": "{who} met {wanderer} in {band}, and came back up to tell of it.",
-  "wanderer_killed": "{wanderer} took {who} in {band}.",
-  "wanderer_slain": "{who} ended {wanderer}, which had taken {kills} below. It will not walk {band} again."
-}

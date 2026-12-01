@@ -1,6 +1,0 @@
-{
-  "parent": "beachparty:block/tall_palm_torch_top",
-  "textures": {
-    "1": "exile_compat:block/snuffed/beachparty/palm_torch_flame"
-  }
-}

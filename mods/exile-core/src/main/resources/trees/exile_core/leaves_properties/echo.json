@@ -1,6 +1,0 @@
-{
-  "only_if_loaded": "deeperdarker",
-  "primitive_leaves": "deeperdarker:echo_leaves",
-  "light_requirement": 0,
-  "smother": 5
-}

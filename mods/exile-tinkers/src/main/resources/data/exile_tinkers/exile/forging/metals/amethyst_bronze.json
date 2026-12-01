@@ -1,8 +1,0 @@
-{
-  "tag": "c:ingots/amethyst_bronze",
-  "material": "tconstruct:amethyst_bronze",
-  "work_temp": 600,
-  "cold_work": true,
-  "anvil": 1,
-  "treatment": "work_harden"
-}

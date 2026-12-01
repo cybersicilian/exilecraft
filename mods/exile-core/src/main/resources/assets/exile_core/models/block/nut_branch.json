@@ -1,7 +1,0 @@
-{
-  "loader": "dynamictrees:branch",
-  "textures": {
-    "bark": "garnished:block/nut_log",
-    "rings": "garnished:block/nut_log_top"
-  }
-}

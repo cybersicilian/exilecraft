@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_core:keystone_herb/sunwort",
-  "features": "exile_core:keystone_herb/sunwort",
-  "step": "vegetal_decoration"
-}

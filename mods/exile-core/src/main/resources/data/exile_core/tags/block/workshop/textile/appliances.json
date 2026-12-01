@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#exile_core:workshop/textile/loom",
-    "#exile_core:workshop/textile/vat",
-    "#exile_core:workshop/textile/bench",
-    "#exile_core:workshop/textile/storage"
-  ]
-}

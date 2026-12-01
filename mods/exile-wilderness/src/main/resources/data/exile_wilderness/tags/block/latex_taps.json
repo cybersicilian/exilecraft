@@ -1,7 +1,0 @@
-{
-  "_comment": "Tap points on a living rubber tree: a bowl at a full one takes a bowl of latex (RubberTapping, #7). Exile Core's Dynamic Trees pod on the rubber species' trunk (dt_woods/exile_wilderness.json, #812).",
-  "replace": false,
-  "values": [
-    { "id": "exile_core:latex_tap", "required": false }
-  ]
-}

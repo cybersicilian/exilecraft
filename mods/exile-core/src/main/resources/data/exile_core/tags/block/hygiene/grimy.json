@@ -1,7 +1,0 @@
-{
-  "_comment": "Working or breaking these makes a player grimy (body/Grime, #855): compost.",
-  "replace": false,
-  "values": [
-    "minecraft:composter"
-  ]
-}

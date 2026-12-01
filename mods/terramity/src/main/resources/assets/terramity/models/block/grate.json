@@ -1,9 +1,0 @@
-{
-  "parent": "terramity:custom/grate",
-  "textures": {
-    "all": "terramity:block/grate",
-    "particle": "terramity:block/grate",
-    "0": "terramity:block/grate"
-  },
-  "render_type": "solid"
-}

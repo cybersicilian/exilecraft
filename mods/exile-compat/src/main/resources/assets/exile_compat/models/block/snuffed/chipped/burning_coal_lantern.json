@@ -1,7 +1,0 @@
-{
-  "parent": "chipped:block/burning_coal_lantern",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/chipped/lantern/burning_coal_lantern",
-    "lantern": "exile_compat:block/snuffed/chipped/lantern/burning_coal_lantern"
-  }
-}

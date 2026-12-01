@@ -1,7 +1,0 @@
-{
-  "_note": "Nearby storage's ladder (#219): the base reach is the crafting stump's station reach (4). A ladder block within that reach of the player (or the stump) stretches nearby storage and craft-from-nearby to its number, capped at 16. Storage Drawers' controllers are Resonium storage (Act 3); AE2 reaches through its own network, not this box (follow-up).",
-  "ladder": {
-    "storagedrawers:controller": 8,
-    "storagedrawers:framed_controller": 8
-  }
-}

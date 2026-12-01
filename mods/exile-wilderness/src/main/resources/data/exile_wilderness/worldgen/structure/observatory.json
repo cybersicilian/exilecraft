@@ -1,8 +1,0 @@
-{
-  "type": "exile_wilderness:landmark",
-  "landmark": "observatory",
-  "biomes": "#minecraft:is_overworld",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin"
-}

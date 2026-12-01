@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/spring_head",
-  "features": "exile_wilderness:spring_head",
-  "step": "local_modifications"
-}

@@ -1,7 +1,0 @@
-{
-  "only_if_loaded": "aether",
-  "primitive_soil": "aether:enchanted_aether_grass_block",
-  "acceptable_soils": [
-    "dirt_like"
-  ]
-}

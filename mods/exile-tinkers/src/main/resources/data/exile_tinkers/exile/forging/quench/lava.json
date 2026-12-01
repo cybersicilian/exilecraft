@@ -1,7 +1,0 @@
-{
-  "fluid_tag": "minecraft:lava",
-  "blocks": [
-    "minecraft:lava_cauldron"
-  ],
-  "crack_chance": 0.0
-}

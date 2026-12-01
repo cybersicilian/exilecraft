@@ -1,7 +1,0 @@
-{
-  "parent": "framedblocks:block/framed_soul_wall_torch",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/framedblocks/framed_soul_torch",
-    "top": "exile_compat:block/snuffed/minecraft/soul_torch"
-  }
-}

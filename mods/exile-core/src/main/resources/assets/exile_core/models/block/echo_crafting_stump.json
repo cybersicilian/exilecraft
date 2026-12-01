@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/crafting_stump",
-  "textures": {
-    "side": "deeperdarker:block/echo_log",
-    "end": "deeperdarker:block/echo_log_top"
-  }
-}

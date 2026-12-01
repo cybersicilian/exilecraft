@@ -1,8 +1,0 @@
-# Let's Do Farm & Charm (docs/progression/families/letsdo.md). Only keys the pack changes.
-[Farming]
-	# Fertilizer is cut: Farmer's Delight's rich soil and organic compost do that job (rule 1).
-	enableFertilizer = false
-
-[Kitchen]
-	# No XP from cooking (rule 8); Exile Core's skills reward it instead.
-	cookingExperience = false

@@ -1,4 +1,0 @@
-{
-  "_comment": "Cast Net (Fishing 15, Netter, #1062): Create: Integrated Farming's fishing net is placed, on a contraption or anywhere, only by an angler with the node. Fish Traps (Fishing 50) is code (compat/cif/FishTraps): a net its setter set with that node fishes on a contraption at rest.",
-  "create_integrated_farming:fishing_net": { "perk": "fishing.cast_net", "on": "block" }
-}

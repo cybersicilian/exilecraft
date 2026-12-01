@@ -1,7 +1,0 @@
-{
-  "parent": "dynamictrees:item/branch",
-  "textures": {
-    "bark": "culturaldelights:block/lemon_log",
-    "rings": "culturaldelights:block/lemon_log_top"
-  }
-}

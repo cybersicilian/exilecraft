@@ -1,4 +1,0 @@
-{
-  "_note": "Neo Vitae (#1030, compat/vitae/AltarActs): the blood altar finishing a craft pays the nearest player tending it Arcana, more per altar tier.",
-  "neovitae:altar": { "skill": "arcana", "xp": 4, "per_level": 2 }
-}

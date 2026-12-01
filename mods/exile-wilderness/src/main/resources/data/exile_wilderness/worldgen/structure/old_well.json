@@ -1,9 +1,0 @@
-{
-  "type": "exile_wilderness:landmark",
-  "landmark": "old_well",
-  "biomes": "#exile_wilderness:has_structure/old_well",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none",
-  "max_radius": 5400
-}

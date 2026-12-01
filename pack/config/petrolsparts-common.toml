@@ -1,4 +1,0 @@
-# Exilecraft (create-core): only the keys the pack changes.
-[recipes]
-	# Item transport is Create's belts, chutes and chain conveyors; a third carrier would do the same job twice.
-	pneumaticTube = false

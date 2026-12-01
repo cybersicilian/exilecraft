@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "exile_core:item/cloak",
-    "layer1": "exile_core:item/cloak_clasp"
-  }
-}

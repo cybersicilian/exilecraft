@@ -1,7 +1,0 @@
-{
-  "only_if_loaded": "deeperdarker",
-  "primitive_soil": "deeperdarker:echo_soil",
-  "acceptable_soils": [
-    "dirt_like"
-  ]
-}

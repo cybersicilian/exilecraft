@@ -1,9 +1,0 @@
-{
-  "size": 0,
-  "order": 10000,
-  "use_native_gui": false,
-  "add_cosmetic": false,
-  "drop_rule": "DESTROY",
-  "icon": "curios:slot/empty_curio_slot",
-  "validators": ["exile_core:mirror"]
-}

@@ -1,9 +1,0 @@
-{
-  "values": [
-    "minecraft:crafting_table",
-    {
-      "id": "create:mechanical_crafter",
-      "required": false
-    }
-  ]
-}

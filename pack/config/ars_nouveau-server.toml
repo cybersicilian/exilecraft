@@ -1,6 +1,0 @@
-# Ars Nouveau server config
-# Written by tools/progression/generators/ars/ars_gen.py; only the keys the pack changes.
-
-[warp_portals]
-	# Iron's portal frames are the one portal (Act 8); warp scrolls stay
-	enableWarpPortals = false

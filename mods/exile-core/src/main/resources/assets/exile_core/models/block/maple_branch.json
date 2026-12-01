@@ -1,7 +1,0 @@
-{
-  "loader": "dynamictrees:branch",
-  "textures": {
-    "bark": "autumnity:block/maple_log",
-    "rings": "autumnity:block/maple_log_top"
-  }
-}

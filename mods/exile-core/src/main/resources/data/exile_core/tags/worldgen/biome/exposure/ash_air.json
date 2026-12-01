@@ -1,8 +1,0 @@
-{
-  "_comment": "Biomes whose air is thick with falling ash: the ash-air area exposure (exile/exposure/core.json, #1169; docs/inspiration/2026-11-29-acts-5-onward-mechanics.md § Hazards).",
-  "replace": false,
-  "values": [
-    "minecraft:basalt_deltas",
-    "minecraft:soul_sand_valley"
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "chipped:block/yellow_tube_lantern_hanging",
-  "textures": {
-    "0": "exile_compat:block/snuffed/chipped/lantern/yellow_tube_lantern",
-    "particle": "exile_compat:block/snuffed/chipped/lantern/yellow_tube_lantern",
-    "lantern": "exile_compat:block/snuffed/chipped/lantern/yellow_tube_lantern"
-  }
-}

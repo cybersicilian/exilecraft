@@ -1,7 +1,0 @@
-{
-  "fluid_tag": "minecraft:water",
-  "blocks": [
-    "minecraft:water_cauldron"
-  ],
-  "crack_chance": 0.15
-}

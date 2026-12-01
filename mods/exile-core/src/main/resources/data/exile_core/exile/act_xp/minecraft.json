@@ -1,4 +1,0 @@
-{
-  "_note": "Vanilla acts with no craft event (#99, ActXpTable). The loom: each banner pattern woven trains Tailoring (#829; mixin/LoomResultMixin).",
-  "minecraft:loom": { "skill": "tailoring", "xp": 3 }
-}

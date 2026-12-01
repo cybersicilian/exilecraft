@@ -1,6 +1,0 @@
-{
-  "_comment": "The Aether (#634): golden amber seals, as beeswax does (a merge: amber is the Aether's wax, not a new role). Unknown ids never match, so this is inert without the Aether.",
-  "finishes": {
-    "sealed": ["aether:golden_amber"]
-  }
-}

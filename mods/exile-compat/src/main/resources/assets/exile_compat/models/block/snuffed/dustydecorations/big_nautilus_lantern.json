@@ -1,6 +1,0 @@
-{
-  "parent": "dustydecorations:block/big_nautilus_lantern",
-  "textures": {
-    "north": "exile_compat:block/snuffed/dustydecorations/big_nautilus_shell_lantern"
-  }
-}

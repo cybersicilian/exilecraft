@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/accursed_lamp",
-    "particle": "terramity:block/accursed_lamp"
-  },
-  "render_type": "solid"
-}

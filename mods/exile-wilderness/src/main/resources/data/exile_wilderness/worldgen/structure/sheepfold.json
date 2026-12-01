@@ -1,9 +1,0 @@
-{
-  "type": "exile_wilderness:landmark",
-  "landmark": "sheepfold",
-  "biomes": "#exile_wilderness:has_structure/sheepfold",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none",
-  "max_radius": 5400
-}

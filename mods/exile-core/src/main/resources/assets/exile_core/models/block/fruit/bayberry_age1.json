@@ -1,6 +1,0 @@
-{
-  "parent": "exile_core:block/fruit/hanging_age1",
-  "textures": {
-    "fruit": "fruitsdelight:item/bayberry"
-  }
-}

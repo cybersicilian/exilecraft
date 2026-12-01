@@ -1,7 +1,0 @@
-{
-  "_comment": "Vehicles that seal their riders off from the place outside: an area exposure source naming this tag in sealed_vehicles never reaches them (the Deep, #1170).",
-  "replace": false,
-  "values": [
-    { "id": "alexscaves:submarine", "required": false }
-  ]
-}

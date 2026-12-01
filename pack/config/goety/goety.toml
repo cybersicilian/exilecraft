@@ -1,8 +1,0 @@
-# Goety, the pack's keys only (#647); NeoForge fills every other key with its default on first load.
-# Soul energy is Resonance on the one body bar (Exile Core, #645): no Totem of Souls, so its bar, its save-from-death
-# and the starter totem are off. The lich's own Arca rules stay (the lich is an Act 8 reward, #669).
-[General]
-	totemUndying = false
-	starterTotem = false
-	starterWitchBook = false
-	soulGuiShow = false

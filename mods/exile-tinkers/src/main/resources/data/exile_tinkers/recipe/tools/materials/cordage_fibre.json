@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "exile_tinkers:plant_fibre"
-  },
-  "material": "exile_tinkers:cordage",
-  "needed": 6,
-  "value": 1
-}

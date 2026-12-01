@@ -1,6 +1,0 @@
-{
-  "parent": "dustydecorations:block/panda_paper_lantern",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/dustydecorations/item/panda_paper_lantern"
-  }
-}

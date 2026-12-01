@@ -1,9 +1,0 @@
-{
-  "items": [
-    "exile_tinkers:loose_basalt"
-  ],
-  "material": "tconstruct:flint#basalt",
-  "display": "minecraft:basalt",
-  "knappable": true,
-  "hammer_uses": 64
-}

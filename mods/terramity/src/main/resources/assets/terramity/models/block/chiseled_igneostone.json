@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/chiseled_igneostone",
-    "particle": "terramity:block/chiseled_igneostone"
-  },
-  "render_type": "solid"
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "exile_core:block/geothermal_vent",
-    "side": "exile_core:block/geothermal_vent_side",
-    "bottom": "exile_core:block/geothermal_vent_side"
-  }
-}

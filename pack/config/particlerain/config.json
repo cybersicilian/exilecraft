@@ -1,9 +1,0 @@
-{
-  "configVersion": 8,
-  "perf": {
-    "particleAmount": 1000,
-    "particleStormDensity": 1.5,
-    "particleDistance": 16,
-    "surfaceRange": 100
-  }
-}

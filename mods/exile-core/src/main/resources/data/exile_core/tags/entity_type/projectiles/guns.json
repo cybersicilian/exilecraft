@@ -1,6 +1,0 @@
-{
-  "values": [
-    { "id": "ntgl:projectile", "required": false },
-    { "id": "ntgl:flame_projectile", "required": false }
-  ]
-}

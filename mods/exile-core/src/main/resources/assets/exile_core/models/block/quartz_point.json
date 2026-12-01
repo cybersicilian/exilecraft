@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/specimen",
-  "textures": {
-    "stone": "exile_core:block/specimen_quartz_point",
-    "particle": "exile_core:block/specimen_quartz_point"
-  }
-}

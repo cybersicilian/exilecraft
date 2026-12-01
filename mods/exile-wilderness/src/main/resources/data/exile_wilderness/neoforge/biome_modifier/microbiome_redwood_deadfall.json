@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/redwood_deadfall",
-  "features": "exile_wilderness:redwood_deadfall",
-  "step": "vegetal_decoration"
-}

@@ -1,7 +1,0 @@
-{
-  "create:builders_tea": {
-    "fluid": "create:tea",
-    "mb": 250,
-    "container": "minecraft:glass_bottle"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "_comment": "Gems are set and pried at the gunsmith's vise (bridge/GemSetting, #685), so the smithing table refuses socketing, withdrawal and adding sockets (Apotheosis spells the withdrawal recipe 'widthdrawal'). Apotheosis 8.9 has no vials; unnaming stays.",
-  "remove": [
-    "apotheosis:socketing",
-    "apotheosis:widthdrawal",
-    "apotheosis:sigil_add_sockets"
-  ]
-}

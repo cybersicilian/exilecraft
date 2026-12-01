@@ -1,9 +1,0 @@
-{
-  "type": "enhancedcelestials2core:spawn_category_multiplier",
-  "settings": {
-    "multipliers": {
-      "monster": 0.35,
-      "ambient": 2.5
-    }
-  }
-}

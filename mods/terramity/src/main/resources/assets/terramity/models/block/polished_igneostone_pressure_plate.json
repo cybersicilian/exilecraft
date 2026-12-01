@@ -1,8 +1,0 @@
-{
-  "parent": "block/pressure_plate_up",
-  "textures": {
-    "particle": "terramity:block/polished_igneostone",
-    "texture": "terramity:block/polished_igneostone"
-  },
-  "render_type": "solid"
-}

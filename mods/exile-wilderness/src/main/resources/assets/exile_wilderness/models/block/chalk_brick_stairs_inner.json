@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "exile_wilderness:block/chalk_bricks",
-    "top": "exile_wilderness:block/chalk_bricks",
-    "side": "exile_wilderness:block/chalk_bricks"
-  }
-}

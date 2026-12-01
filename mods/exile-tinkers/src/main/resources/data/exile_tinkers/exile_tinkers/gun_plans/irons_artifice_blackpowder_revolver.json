@@ -1,9 +1,0 @@
-{
-  "output": "irons_artifice:blackpowder_revolver",
-  "act": 2,
-  "fittings": [
-    {
-      "item": "irons_artifice:simple_mechanical_components"
-    }
-  ]
-}

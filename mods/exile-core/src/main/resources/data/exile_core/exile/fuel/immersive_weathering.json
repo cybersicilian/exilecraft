@@ -1,6 +1,0 @@
-{
-  "_comment": "Leaf piles (IW, one for every leaves type in the pack) are thin kindling: half a kindling piece. They burn only once they are in #exile_core:pottery/kiln_kindling (requested in the weathering family notes); until then this row is unused.",
-  "items": {
-    "#immersive_weathering:leaf_piles": 25
-  }
-}

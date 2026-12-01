@@ -1,6 +1,0 @@
-# Ars Nouveau startup config
-# Written by tools/progression/generators/ars/ars_gen.py; only the keys the pack changes.
-
-[mana]
-	# the shady wizard trades for emeralds; trade is Exile Commons' market
-	shadyVillagerEnabled = false

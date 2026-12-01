@@ -1,5 +1,0 @@
-# Exile Core opens Curios' inventory (with the accessory column) whenever you open your inventory
-# (compat/client/CuriosCompat), so Curios' button that switches back to the vanilla screen is hidden.
-[client]
-	renderCurios = true
-	enableButton = false

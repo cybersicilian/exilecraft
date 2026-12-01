@@ -1,5 +1,0 @@
-# Exilecraft: only the keys the pack changes; the rest stay Create Jetpack's defaults.
-# Owner: vehicles family (docs/progression/families/vehicles.md).
-# Flight is Exile Tinkers' wings (Ian). The jetpack keeps a different verb: a builder's hover pack that lifts you
-# up to 8 blocks above the ground on compressed air from the backtank, never free flight.
-heightAboveGroundLimit = 8

@@ -1,9 +1,0 @@
-{
-  "output": "irons_artifice:musket",
-  "act": 1,
-  "fittings": [
-    {
-      "item": "minecraft:flint"
-    }
-  ]
-}

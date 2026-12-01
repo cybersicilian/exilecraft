@@ -1,9 +1,0 @@
-{
-  "_comment": "A form (forms/Forms.java, FormTable.java). Taken by drinking the Sanguine draught; lifted by the Dawn draught.",
-  "skill": "vampire",
-  "discover_xp": 20,
-  "needs_off": true,
-  "silver_bane": true,
-  "brew": "turn_vampire",
-  "cure": "cure_vampirism"
-}

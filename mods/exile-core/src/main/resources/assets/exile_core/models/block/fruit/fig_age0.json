@@ -1,6 +1,0 @@
-{
-  "parent": "exile_core:block/fruit/hanging_age0",
-  "textures": {
-    "fruit": "fruitsdelight:item/fig"
-  }
-}

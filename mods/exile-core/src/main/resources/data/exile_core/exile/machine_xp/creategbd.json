@@ -1,8 +1,0 @@
-{
-  "creategbd:basic_laser_turret": {
-    "build": 12
-  },
-  "creategbd:advanced_laser_turret": {
-    "build": 25
-  }
-}

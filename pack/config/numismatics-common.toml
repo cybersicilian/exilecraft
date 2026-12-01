@@ -1,5 +1,0 @@
-# Create: Numismatics on the pack's coins (exile_compat, #507): a spur is one copper, a sprocket one silver, so prices
-# and balances read in silver and copper.
-#The reference coin to be used in UI related displays
-#Allowed Values: SPUR, BEVEL, SPROCKET, COG, CROWN, SUN
-defaultCoin = "SPROCKET"

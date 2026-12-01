@@ -1,8 +1,0 @@
-{
-  "calling_begun": "Resonance called {who}, who claimed a station and set out a list of what the work would need.",
-  "calling_player": "Resonance called {who} to their craft.",
-  "calling_relic": "{who} answered the calling and made {relic}. It depicts this: {depicts}",
-  "calling_failed_left": "{who} could not answer the calling in time, and left {town}.",
-  "calling_failed_grief": "{who} could not answer the calling in time, and {town} watched them grieve for it.",
-  "calling_failed_player": "the calling faded from {who}, unanswered."
-}

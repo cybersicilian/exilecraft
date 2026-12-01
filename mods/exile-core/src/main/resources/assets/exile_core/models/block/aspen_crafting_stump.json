@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/crafting_stump",
-  "textures": {
-    "side": "bloomingnature:block/aspen_log_side",
-    "end": "bloomingnature:block/aspen_log_top"
-  }
-}

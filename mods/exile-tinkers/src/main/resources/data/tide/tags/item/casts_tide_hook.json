@@ -1,7 +1,0 @@
-{
-  "_comment": "Exile Tinkers (#349): the Tinkers rod casts Tide's hook (the Tide fork, FORK.md change 5), so it gets Tide's fish tables, minigame and catch gates.",
-  "replace": false,
-  "values": [
-    {"id": "tconstruct:fishing_rod", "required": false}
-  ]
-}

@@ -1,7 +1,0 @@
-{
-  "size": 1,
-  "operation": "SET",
-  "icon": "exile_core:slot/empty_bullets_slot",
-  "add_cosmetic": false,
-  "render_toggle": false
-}

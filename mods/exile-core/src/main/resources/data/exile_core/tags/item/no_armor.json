@@ -1,8 +1,0 @@
-{
-  "_comment": "Worn gear that is not armour (gear/NoArmor.java): armour, toughness and knockback resistance stripped. The jetpack is a builder's hover pack, not a chestplate (vehicles family, hook 10; #958).",
-  "replace": false,
-  "values": [
-    {"id": "create_jetpack:jetpack", "required": false},
-    {"id": "create_jetpack:netherite_jetpack", "required": false}
-  ]
-}

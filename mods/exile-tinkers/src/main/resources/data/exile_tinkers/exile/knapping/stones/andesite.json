@@ -1,9 +1,0 @@
-{
-  "items": [
-    "exile_tinkers:loose_andesite"
-  ],
-  "material": "tconstruct:rock#andesite",
-  "display": "minecraft:andesite",
-  "knappable": true,
-  "hammer_uses": 64
-}

@@ -1,9 +1,0 @@
-{
-  "type": "exile_wilderness:redwood",
-  "config": {
-    "width": 1,
-    "min_height": 22,
-    "max_height": 32,
-    "hollow_chance": 0.0
-  }
-}

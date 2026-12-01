@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "terramity:block/reinforced_blackstone",
-    "particle": "terramity:block/reinforced_blackstone"
-  },
-  "render_type": "solid"
-}

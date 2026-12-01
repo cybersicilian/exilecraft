@@ -1,6 +1,0 @@
-{
-  "aeroworks.ponder.mechanical_servo.text_1": "Mechanical Servos relay a rotational angle based on the input power",
-  "aeroworks.ponder.mechanical_servo.text_3": "At full power level, the Servo rotates to the end of its range",
-  "aeroworks.ponder.mechanical_servo.text_4": "The Servo rotates to an angle proportional to the power level",
-  "aeroworks.ponder.stepper_servo.text_1": "Stepper Servos rotate to an angle proportional to the power level"
-}

@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#exile_wilderness:has_microbiome/salt_lick",
-  "features": "exile_wilderness:salt_lick",
-  "step": "local_modifications"
-}

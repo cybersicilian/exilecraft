@@ -1,6 +1,0 @@
-{
-  "parent": "dustydecorations:block/pillager_paper_lantern",
-  "textures": {
-    "particle": "exile_compat:block/snuffed/dustydecorations/item/pillager_paper_lantern"
-  }
-}

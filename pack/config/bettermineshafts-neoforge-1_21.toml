@@ -1,7 +1,0 @@
-# Exilecraft: only the keys the pack changes. Owner: the bosses family (docs/progression/families/bosses.md).
-["YUNG's Better Mineshafts"]
-
-	["YUNG's Better Mineshafts"."Ore Deposits"]
-		# One ore distribution (docs/worldgen.md): datapacks/exile-ores is the only thing that places ore. Mineshaft
-		# deposits would add emerald (cut), diamond (Act 6) and gold (Act 2) piles under the Wake ring.
-		"Enable Ore Deposits" = false

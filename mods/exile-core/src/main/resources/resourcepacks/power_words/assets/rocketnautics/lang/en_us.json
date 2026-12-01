@@ -1,8 +1,0 @@
-{
-  "block.rocketnautics.creative_thruster.summary": "A creative-only rocket thruster. Generates up to _10,000 N_ of pure thrust without requiring fuel. Output scales linearly with the strength of the incoming _Power_.",
-  "block.rocketnautics.separator.summary": "Explosive bolts designed for _stage separation_. Vital for _shedding_ dead weight during ascent. Triggered by a _pulse of power_.",
-  "block.rocketnautics.separator_charge.summary": "Explosive bolts and a _small shaped charge_ designed for _stage separation_. Vital for _shedding_ dead weight during ascent. Triggered by a _pulse of power_.",
-  "block.rocketnautics.separator_shaft.summary": "Explosive bolts and an _andesite shaft_ designed for _stage separation_. Vital for _shedding_ dead weight during ascent. Triggered by a _pulse of power_.",
-  "block.rocketnautics.vector_thruster.summary": "A _steerable_ _liquid_ engine. _Tilt angle_ is controlled by Power on its _sides_. Perfect for steering your _course_ without separate RCS _thrusters_.",
-  "rocketnautics.tooltip.creative_thruster.extra": "Requires power. Active thrust depends on power level."
-}
