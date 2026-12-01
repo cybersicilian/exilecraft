@@ -1958,7 +1958,7 @@ The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.j
 5. **Ground:** hue 300 (void violet), new in `grounds.py`, whose noise seeds are now fixed per tab so adding a tab no
    longer redraws every tile after it alphabetically.
 
-## The Act 5 boss rewards get their uses (#1337; lane uses100)
+## Uses for the Act 5 boss rewards, and a way into the Quiet (#1337, #1338; lane uses100)
 
 1. **Cinderite is an Exile Tinkers material** (`exile_tinkers:cinderite`: tier 3, head, handle and binding, no
    armour; forged at a seething blaze on the steel anvil like cobalt). It joins `#exile_tinkers:foundry_breakers`, and
@@ -1976,3 +1976,14 @@ The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.j
 4. **The Tuned Core** keeps the backpack as its use; the brass tier and Starfall craters it was meant to open stay
    unread (the issue's done-criteria name only the three Act 5 items).
 
+**The Quiet's way in and the porcelain shard (#1338).**
+
+5. **Breaches stand in the open, from the Frontier ring out.** The smallest sound way in, with the code that exists:
+   `exile_scp:overworld_breach` places a two-high column of the existing breach block (the one `BreachBlock` and
+   `Quiet.travel` already run) on sturdy, dry Overworld ground, about one in 192 chunks, held to the Frontier ring
+   and beyond by Exile Wilderness's ring filter, so the Quiet opens at Act 3-4 as the Composer's bestiary says. Walk
+   in, arrive at the plaza; the plaza's breach takes you back two steps from where you came in. No structure, no new
+   block, no item. Not taken: a containment-site structure around each breach (Ian may want one, as its own issue),
+   or a breach opened by a rite or a boss.
+6. **The porcelain shard is an alchemy ingredient**, as its family's other drops are: the shell of a thing that hunts
+   by sight walks a brew south (two legs, 3 map units) toward the veil draught, which hides you from sight.
