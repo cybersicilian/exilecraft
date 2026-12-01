@@ -13,13 +13,14 @@ crafters, furnaces and Create.
 ## Fast Server Pings: not added, port candidate
 
 Every Modrinth build is Fabric, for 1.21.11 and the 26.x snapshots: no 1.21.1 build on any loader, no NeoForge build.
-It is a client-side rewrite of the server-list ping (Netty I/O and stale-while-revalidate caching). **Left out**: the
-pack is mostly singleplayer plus one shared server, so the server list is short and the gain is small. Port candidate
+It is a client-side rewrite of the server-list ping (Netty I/O and stale-while-revalidate caching). The pack is
+played mostly multiplayer (Ian, 2026-12-01), so every player opens the server list: **port it** as a small client
+mixin into the server-list pinger, license permitting. Until then it is not in the pack. Port
 [#1467](https://github.com/cybersicilian/exilecraft/issues/1467); ROSTER row under "No NeoForge 1.21.1 build found".
 
 ## Underground Bunkers: the Buried Vault (bosses and dungeons family, Act 3)
 
-`underground-bunkers` 1.0.4 (mod id `underground_bunkers`, ARR, both sides so singleplayer generates it). One jigsaw
+`underground-bunkers` 1.0.4 (mod id `underground_bunkers`, ARR, both sides: the server generates it). One jigsaw
 structure, `underground_bunkers:underground_bunker` (size 6, buried at y -20 under taiga, hill, mountain, forest,
 jungle, plains, meadow, snowy plains and desert biomes): corridors, catwalks, rooms, spawner rooms, TNT traps (its
 processor turns a magenta glazed terracotta marker into TNT), redstone lamps and iron doors on levers. Three chest
