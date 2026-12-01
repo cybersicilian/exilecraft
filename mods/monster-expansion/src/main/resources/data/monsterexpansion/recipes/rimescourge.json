@@ -1,0 +1,31 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "  THH",
+    "  HDH",
+    "  CHT",
+    " A   ",
+    "C    "
+  ],
+  "key": {
+    "H": {
+      "item": "monsterexpansion:hoarfrost_shard"
+    },
+    "D": {
+      "item": "monsterexpansion:deepfreeze_gland"
+    },
+    "T": {
+      "item": "monsterexpansion:leivekilth_tusk"
+    },
+    "A": {
+      "item": "monsterexpansion:leivekilth_armorplate"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:rimescourge",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+package net.saksolm.monsterexpansion.item;
+
+import java.util.function.Consumer;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.saksolm.monsterexpansion.item.client.TestSwordRenderer;
+
+public class TestSwordItem extends SwordItem {
+   public TestSwordItem() {
+      super(Tiers.DIAMOND, 3, -2.4F, new Properties());
+   }
+
+   public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+      consumer.accept(new IClientItemExtensions() {
+         private TestSwordRenderer renderer;
+
+         public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+            if (this.renderer == null) {
+               this.renderer = new TestSwordRenderer();
+            }
+
+            return this.renderer;
+         }
+      });
+   }
+}

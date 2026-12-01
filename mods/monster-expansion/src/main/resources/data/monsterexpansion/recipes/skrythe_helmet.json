@@ -1,0 +1,25 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "F   F",
+    " AAA ",
+    "AANAA",
+    "A N A",
+    "     "
+  ],
+  "key": {
+    "F": {
+      "item": "monsterexpansion:skrythe_frill"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "A": {
+      "item": "monsterexpansion:skrythe_armorplate"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:skrythe_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    " AAA ",
+    " APA ",
+    "  A  ",
+    "     "
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "A": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:taunt_shield",
+    "count": 1
+  }
+}

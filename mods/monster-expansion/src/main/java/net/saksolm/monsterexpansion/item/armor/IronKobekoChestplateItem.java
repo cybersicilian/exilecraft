@@ -1,0 +1,50 @@
+package net.saksolm.monsterexpansion.item.armor;
+
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ProtectionEnchantment;
+import net.minecraft.world.level.Level;
+import net.saksolm.monsterexpansion.item.IKobekoArmor;
+import org.jetbrains.annotations.Nullable;
+
+public class IronKobekoChestplateItem extends Item implements IKobekoArmor {
+   public IronKobekoChestplateItem(Properties pProperties) {
+      super(pProperties);
+   }
+
+   @Override
+   public IKobekoArmor.ArmorSlot getArmorType() {
+      return IKobekoArmor.ArmorSlot.CHESTPLATE;
+   }
+
+   @Override
+   public int getDefense() {
+      return 1;
+   }
+
+   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+      pTooltipComponents.add(
+         Component.translatable("tooltip.monsterexpansion.kobeko_armor.description")
+            .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(10526880)).withItalic(true))
+      );
+      pTooltipComponents.add(Component.literal(""));
+      pTooltipComponents.add(
+         Component.translatable("tooltip.monsterexpansion.kobeko_armor.armor")
+            .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(10265519)))
+            .append(Component.literal(String.valueOf(this.getDefense())).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(13684944))))
+      );
+      super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+   }
+
+   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+      return enchantment instanceof ProtectionEnchantment ? true : enchantment == Enchantments.UNBREAKING || enchantment == Enchantments.MENDING;
+   }
+}

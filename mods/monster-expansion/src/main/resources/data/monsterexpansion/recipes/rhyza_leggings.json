@@ -1,0 +1,22 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    " AAA ",
+    "AA AA",
+    " S S ",
+    " A A "
+  ],
+  "key": {
+    "S": {
+      "item": "monsterexpansion:rhyza_scale"
+    },
+    "A": {
+      "item": "monsterexpansion:rhyza_fur"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:rhyza_leggings",
+    "count": 1
+  }
+}

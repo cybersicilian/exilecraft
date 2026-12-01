@@ -1,0 +1,19 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    "     ",
+    "  A  ",
+    " A A ",
+    "     "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:kobeko_iron_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    " FFF ",
+    " H H ",
+    " H H ",
+    " H H "
+  ],
+  "key": {
+    "F": {
+      "item": "monsterexpansion:ignathos_feather"
+    },
+    "H": {
+      "item": "monsterexpansion:ignathos_hide"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:ignathos_leggings",
+    "count": 1
+  }
+}

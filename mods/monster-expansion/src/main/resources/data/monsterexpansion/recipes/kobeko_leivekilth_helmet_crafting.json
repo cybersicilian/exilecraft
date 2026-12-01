@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CAC",
+    "A A"
+  ],
+  "key": {
+    "A": {
+      "item": "monsterexpansion:leivekilth_armorplate"
+    },
+    "C": {
+      "item": "monsterexpansion:hoarfrost_shard"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:kobeko_leivekilth_helmet",
+    "count": 1
+  }
+}

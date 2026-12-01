@@ -1,0 +1,19 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    "     ",
+    "     ",
+    " A A ",
+    "AA AA"
+  ],
+  "key": {
+    "A": {
+      "item": "monsterexpansion:skrythe_armorplate"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:skrythe_boots",
+    "count": 1
+  }
+}

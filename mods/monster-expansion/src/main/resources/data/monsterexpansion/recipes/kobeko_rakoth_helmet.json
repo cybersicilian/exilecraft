@@ -1,0 +1,22 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    "  S  ",
+    " SCS ",
+    " C C ",
+    "     "
+  ],
+  "key": {
+    "S": {
+      "item": "monsterexpansion:sedimentary_scarp_shell"
+    },
+    "C": {
+      "item": "monsterexpansion:rakoth_carapace"
+    }
+  },
+  "result": {
+    "item": "monsterexpansion:kobeko_rakoth_helmet",
+    "count": 1
+  }
+}

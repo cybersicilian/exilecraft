@@ -1,0 +1,66 @@
+package net.saksolm.monsterexpansion.item.armor;
+
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.ArmorItem.Type;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.saksolm.monsterexpansion.event.ModEventBusEventsClient;
+import org.jetbrains.annotations.Nullable;
+
+public class MonsterArmorSetItem extends MonsterArmorItem {
+   private final ResourceLocation armorTexture;
+   private final List<MonsterArmorSetItem.TooltipEntry> tooltipEntries;
+
+   public MonsterArmorSetItem(
+      ArmorMaterial material,
+      Type type,
+      Properties properties,
+      int defenseValue,
+      ResourceLocation armorTexture,
+      List<MonsterArmorSetItem.TooltipEntry> tooltipEntries
+   ) {
+      super(material, type, properties, defenseValue);
+      this.armorTexture = armorTexture;
+      this.tooltipEntries = tooltipEntries;
+   }
+
+   public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+      consumer.accept(ModEventBusEventsClient.getArmorRenderProperties());
+   }
+
+   @Nullable
+   public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
+      return this.armorTexture.toString();
+   }
+
+   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+      for (MonsterArmorSetItem.TooltipEntry entry : this.tooltipEntries) {
+         if (entry.translationKey().isEmpty()) {
+            pTooltipComponents.add(Component.literal(""));
+         } else {
+            Style style = Style.EMPTY.withColor(TextColor.fromRgb(entry.color()));
+            if (entry.bold()) {
+               style = style.withBold(true);
+            }
+
+            pTooltipComponents.add(Component.translatable(entry.translationKey()).setStyle(style));
+         }
+      }
+
+      super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+   }
+
+   public static record TooltipEntry(String translationKey, int color, boolean bold) {
+   }
+}
