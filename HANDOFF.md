@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 13:38 MST, by local-agent-mode-eng-journal: World updates (#1563, f961f2d8): a release that changes worldgen adds data/<ns>/exile/world_updates/*.json (epoch, dimensions, placed features). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 13:45 MST, by local-agent-mode-eng-journal: Designed the layered globe (Ian, 2026-12-01; docs/globe.md, landed 8ee50e88). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -275,11 +275,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 13:45 MST** · local-agent-mode-eng-journal · `h-f5b981` — Designed the layered globe (Ian, 2026-12-01; docs/globe.md, landed 8ee50e88). **Next:** #1571 first (one game slot): the Exile Portals spike, a far-box window drawn under Sodium and Iris, plus a crossing without the loading screen. **Issues:** opened #1570, #1571, #1572, #1573, #1574, #1575, #1576, #1577.
 - **2026-12-01 13:38 MST** · local-agent-mode-eng-journal · `h-95c99f` — World updates (#1563, f961f2d8): a release that changes worldgen adds data/<ns>/exile/world_updates/*.json (epoch, dimensions, placed features). **Next:** #1563 in-game check (one game slot): pregenerated dedicated server, add a test update listing an ore, see unvisited land regenerate and visited land gain it. **Issues:** opened #1563, #1568, #1569.
 - **2026-12-01 13:27 MST** · local-agent-mode-eng-journal · `h-b9a8ca` — The Boundary Seas (Ian: "a 16 border radius of ocean around the edge of the world that wraps around…"; 16 chunks), landed a360f88b. **Next:** #1551 (one game slot, new world): its overworld checks are rewritten for the Boundary Seas: coast look, F3 biome and region name, wrap by boat, swimming, elytra and a mount, a corner crossing, /world…
 - **2026-12-01 13:27 MST** · codex-mcp-client · `h-9ccdd0` — Recovered rules audit calls and gem finds, merged main and resolved ledger and generated map conflicts; removed recipe for cut utility pole top. **Next:** Implement CelesTech addon integration and HV connector as tracked in #1399.
 - **2026-12-01 13:16 MST** · local-agent-mode-eng-journal · `h-002b1b` — The five crime skills' unlocks, perks and bonus stats are built (#1501, f407ba6d): exile_core/crime/ (Looting, Stores, Graves, Arson, Bounty) with event/CrimeActs as hub; Legends' RaidManager honours No Escape's pin. **Next:** #1501: the five's law-bound pieces and the other eleven crime skills once the law (#1427) lands. **Issues:** opened #1552, #1553.
-- **2026-12-01 13:06 MST** · local-agent-mode-eng-journal · `h-e6d5cc` — Built the Scintillant Sands (Frontier-ring twilight crystal desert: dune_sea ground, scintillant sand, glimmer crystals, client-side eternal dusk) and the 27-floor ziggurat raised in code at each patch's heart: themed monsters, wards and champions; parkour (s… **Next:** #1556: run ZigguratGameTest through the game slot and climb floors 1-4 in a client (Sands look, rise, seal, parkour fall and plate, glyph panel, Egress, collapse). **Issues:** opened #1556, #1557, #1558, #1559, #1560; closed #1560.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
