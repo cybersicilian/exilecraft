@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/spatial",
+  "display": {
+    "icon": {
+      "id": "ae2:quantum_ring"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.quantum_ring"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.quantum_ring.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "ae2:quantum_ring",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -22,11 +22,34 @@
         "match": "exile_frontier:slag_regent",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/scorchsteel",
+          "exile_frontier:slag_regent/nether",
+          "exile_frontier:slag_regent/foundry",
+          "exile_frontier:slag_regent/rails",
+          "exile_frontier:slag_regent/far_cuisine",
+          "exile_frontier:slag_regent/blazing",
+          "exile_frontier:slag_regent/fireproof",
+          "exile_frontier:slag_regent/apprentice",
+          "exile_frontier:slag_regent/cobalt",
+          "exile_frontier:slag_regent/netherite",
+          "exile_frontier:slag_regent/timetable",
+          "exile_frontier:slag_regent/kindled"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

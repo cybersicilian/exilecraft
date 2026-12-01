@@ -2,21 +2,21 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "exile_core"
+      "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:shards_and_steam/bellbronze",
+  "parent": "exile_frontier:slag_regent/foundry",
   "display": {
     "icon": {
-      "id": "exile_core:resonance_cell"
+      "id": "tconstruct:cobalt_ingot"
     },
     "title": {
-      "translate": "exile_frontier.adv.shards_and_steam.resonance"
+      "translate": "exile_frontier.adv.slag_regent.cobalt"
     },
     "description": {
-      "translate": "exile_frontier.adv.shards_and_steam.resonance.desc"
+      "translate": "exile_frontier.adv.slag_regent.cobalt.desc"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false
@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "exile_core:resonance_cell",
+        "match": "tconstruct:cobalt_ingot",
         "count": 1
       }
     }

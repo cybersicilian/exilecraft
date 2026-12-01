@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/network",
+  "display": {
+    "icon": {
+      "id": "ae2:molecular_assembler"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.autocraft"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.autocraft.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "ae2:molecular_assembler",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "ae2:pattern_provider",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

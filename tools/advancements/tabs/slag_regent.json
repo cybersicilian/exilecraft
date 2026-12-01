@@ -25,7 +25,6 @@
     },
     "nether": {
       "frame": "goal",
-      "required": false,
       "icon": "minecraft:obsidian",
       "title": "Into the Nether",
       "description": "The Keeper's fall cracked something open. Past a frame of black glass, lit, there's somewhere hotter than the foundry.",
@@ -42,7 +41,6 @@
     "foundry": {
       "parent": "nether",
       "frame": "goal",
-      "required": false,
       "icon": "tconstruct:foundry_controller",
       "title": "A hotter foundry",
       "description": "The smeltery can't get hot enough for what's down here. Scorched brick round a fiercer controller might melt it, and mix metals the smeltery can't.",
@@ -71,7 +69,10 @@
                 "entity": "this",
                 "predicate": {
                   "location": {
-                    "structures": "minecraft:fortress"
+                    "structures": [
+                      "minecraft:fortress",
+                      "betterfortresses:fortress"
+                    ]
                   }
                 }
               }
@@ -112,7 +113,6 @@
       ]
     },
     "rails": {
-      "required": false,
       "icon": "create:track_station",
       "title": "Running a line",
       "description": "Carts get stuck and roads are slow. Track between two stations, and a train that knows its stops, would bring the ore home without me.",
@@ -144,6 +144,138 @@
         }
       ]
     },
+    "far_cuisine": {
+      "parent": "nether",
+      "icon": "farmersdelight:nether_salad",
+      "title": "Eating the Nether",
+      "description": "Nothing I know grows down here. Fungus the colour of old blood, roots out of the soul soil, a tusk off whatever was rooting for both. Cooked right, it's a meal.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:soul_khana|garnished:vermilion_stew|garnished:molten_stew|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle"
+        }
+      ]
+    },
+    "blazing": {
+      "parent": "nether",
+      "frame": "goal",
+      "icon": "create:blaze_cake",
+      "title": "Blazing",
+      "description": "The fire-things in the black brick halls burn without fuel. One caught in a burner and fed a cake of cinder and lava burns blue, hot enough for the metals down here.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:blaze_cake"
+        }
+      ]
+    },
+    "fireproof": {
+      "parent": "nether",
+      "icon": "minecraft:crimson_planks",
+      "title": "Wood that won't burn",
+      "description": "The great fungus down here cuts like timber and won't take a flame. Planks of it could stand beside a furnace.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:crimson_planks|minecraft:warped_planks",
+          "count": 8
+        }
+      ]
+    },
+    "apprentice": {
+      "parent": "nether",
+      "frame": "goal",
+      "icon": "ars_nouveau:apprentice_spell_book",
+      "title": "A longer sentence",
+      "description": "The novice's book has run out of pages. Bound again in black glass, with better ink and a blaze's rods, it holds glyphs the first could not.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ars_nouveau:apprentice_spell_book"
+        }
+      ]
+    },
+    "cobalt": {
+      "parent": "foundry",
+      "frame": "goal",
+      "icon": "tconstruct:cobalt_ingot",
+      "title": "Cobalt",
+      "description": "Blue ore in the Nether's walls, too stubborn for the smeltery. Out of the foundry it's light in the hand, and a head of it swings fast.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:cobalt_ingot"
+        }
+      ]
+    },
+    "manyullyn": {
+      "parent": "cobalt",
+      "required": false,
+      "icon": "tconstruct:manyullyn_ingot",
+      "title": "Manyullyn",
+      "description": "Cobalt and the old debris from the deep Nether, run together in the foundry. A purple metal that hits harder with every blow of a fight.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:manyullyn_ingot"
+        }
+      ]
+    },
+    "netherite": {
+      "parent": "foundry",
+      "frame": "goal",
+      "icon": "minecraft:netherite_ingot",
+      "title": "Netherite",
+      "description": "Scrap out of the deep Nether's debris, alloyed with gold at a blaze's heat. Too scarce to build with. It goes onto a thing I already own and makes it better.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:netherite_ingot"
+        }
+      ]
+    },
+    "timetable": {
+      "parent": "rails",
+      "icon": "create:schedule",
+      "title": "On a timetable",
+      "description": "A train I have to drive is a cart with a whistle. Handed a schedule, it loads at one station, unloads at the next, and comes back for more.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:schedule"
+        }
+      ]
+    },
+    "servant": {
+      "after": [
+        "scorchsteel"
+      ],
+      "required": false,
+      "icon": "goety:dark_wand",
+      "title": "The dead, kept",
+      "description": "The crypt-folk raised their dead, and the dead stayed. A dark wand with the right focus calls one up out of the ground, and it waits for my word.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "goety:dark_wand"
+        }
+      ]
+    },
+    "forgotten_guardian": {
+      "frame": "challenge",
+      "required": false,
+      "hidden": true,
+      "icon": "undergarden:forgotten_ingot",
+      "title": "The Forgotten Guardian",
+      "description": "In the catacombs under the Undergarden, something in old armour still walks its rounds.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "undergarden:forgotten_guardian"
+        }
+      ]
+    },
     "kindled": {
       "after": [
         "nether"
@@ -169,7 +301,21 @@
           "match": "exile_frontier:slag_regent"
         }
       ],
-      "parent": "kindled"
+      "parent": "kindled",
+      "after": [
+        "scorchsteel",
+        "nether",
+        "foundry",
+        "rails",
+        "far_cuisine",
+        "blazing",
+        "fireproof",
+        "apprentice",
+        "cobalt",
+        "netherite",
+        "timetable",
+        "kindled"
+      ]
     },
     "lens": {
       "after": [
@@ -196,7 +342,21 @@
           "match": "exile_frontier:gale_orrery"
         }
       ],
-      "parent": "lens"
+      "parent": "lens",
+      "after": [
+        "scorchsteel",
+        "nether",
+        "foundry",
+        "rails",
+        "far_cuisine",
+        "blazing",
+        "fireproof",
+        "apprentice",
+        "cobalt",
+        "netherite",
+        "timetable",
+        "lens"
+      ]
     },
     "storm_night": {
       "parent": "orrery",

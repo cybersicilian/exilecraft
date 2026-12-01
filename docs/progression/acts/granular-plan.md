@@ -20,25 +20,29 @@ skill-based (README rule 12, [advancements.md](../advancements.md)).
 The tables below are the floor (one node per pillar). Each act lane adds the second and third verbs a pillar's
 subsystems bring that act (from the matrix, `matrix/`) until the act has 15 required.
 
-## Where the tree stands (measured 2026-12-01, `tools/advancements/tabs/*.json`)
+## Where the tree stands (measured 2026-12-01, after the act lanes, `tools/advancements/tabs/*.json`)
 
-| Tab | Act | Nodes | Required | Pillars without a node |
-| --- | --- | --- | --- | --- |
-| Landfall | 0 | 39 | 20 | none |
-| The Tolling Ring | 1 | 31 | 15 | none |
-| Shards and Steam | 2 | 24 | 10 | none |
-| First Spark | 3 | 23 | 11 | none |
-| Foundry Keeper | 4 | 7 | 4 | Survive, Settle, Build, Magic, Fight, Explore |
-| Slag Regent | 5 | 12 | 5 | Survive, Settle, Build, Make, Magic, Store |
-| Warden | 6 | 8 | 4 | Survive, Settle, Build, Make, Magic, Store, Move |
-| Wither | 7 | 10 | 4 | Survive, Settle, Build, Fight |
-| Ender Dragon | 8 | 8 | 6 | Survive, Build, Make, Magic, Store, Fight |
-| Above the Sky | 9 | 13 | 8 | Survive, Settle, Build, Make, Magic |
-| The Hollow Star | 10 | 9 | 9 | everything but Fight |
-| Trades (12 tabs) | - | 2-7 each, 58 in all | all | most trades stop by Act 3 |
+| Tab | Act | Nodes | Required | Was (morning) | Pillars without a node |
+| --- | --- | --- | --- | --- | --- |
+| Landfall | 0 | 39 | 20 | 39 / 20 | none |
+| The Tolling Ring | 1 | 32 | 16 | 31 / 15 | none |
+| Shards and Steam | 2 | 26 | 15 | 24 / 10 | none |
+| First Spark | 3 | 25 | 15 | 23 / 11 | none |
+| Foundry Keeper | 4 | 20 | 15 | 7 / 4 | none (Settle is optional) |
+| Heat and Storm | 5 | 23 | 15 | 12 / 5 | Settle (rail towns, #29) |
+| Warden | 6 | 20 | 15 | 8 / 4 | Settle (the Delver, #1074), Store (its cell's upgrades were cut, #1369); Move is optional |
+| Wither | 7 | 19 | 15 | 10 / 4 | Survive (ear-cups, #1079), Settle (essence seeds need the star: Act 8) |
+| Ender Dragon | 8 | 20 | 14 | 8 / 6 | Magic (its cell needs the End: Act 9); Make, Power and Move are optional |
+| Above the Sky | 9 | 23 | 16 | 13 / 8 | none (Settle is optional) |
+| The Hollow Star | 10 | 9 | 9 | 9 / 9 | everything but Fight and Power: the Reach ids do not exist yet |
+| Trades (12 tabs) | - | 2-7 each, 59 in all | all | 58 | most trades stop by Act 3 (#1409, #1411) |
 
-So the tree is fine-grained for the first four acts and then thins to a boss road. The trade tabs are a handful of
-firsts each: Fishing has two nodes, Apiary, Library and Spellcraft three.
+Acts 2-7 and 9 turn on 15 or more required nodes; Act 8 on 14 and Act 10 on 9 (why, and what would close them:
+[acts-8-10.md](acts-8-10.md)). The maps are [acts-1-3.md](acts-1-3.md), [acts-4-7.md](acts-4-7.md) and
+[acts-8-10.md](acts-8-10.md). A node sits in the tab where its step can first be done, which for the steps a boss's
+fall opens is the next act's tab (the table in acts-4-7.md), so the proposed tables below show those
+steps one column early. The trade tabs are still a handful of firsts each: Fishing has two nodes, Apiary, Library and Spellcraft
+three.
 
 ## Done when
 

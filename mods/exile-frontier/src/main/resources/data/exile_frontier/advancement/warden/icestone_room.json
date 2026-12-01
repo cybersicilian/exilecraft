@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_frontier:warden/aether",
+  "display": {
+    "icon": {
+      "id": "aether:icestone"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.icestone_room"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.icestone_room.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "aether:icestone",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

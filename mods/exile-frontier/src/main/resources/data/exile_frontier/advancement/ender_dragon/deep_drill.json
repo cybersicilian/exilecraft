@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/root",
+  "display": {
+    "icon": {
+      "id": "oritech:deep_drill_block"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.deep_drill"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.deep_drill.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "oritech:deep_drill_block",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/nether_star"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

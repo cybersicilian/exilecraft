@@ -80,9 +80,21 @@
         }
       ]
     },
+    "ejector": {
+      "parent": "arm",
+      "icon": "create:weighted_ejector",
+      "title": "Across the gap",
+      "description": "The arm reaches only so far. A sprung plate throws a thing clean over a gap and onto the next belt, every time, without a bridge.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:weighted_ejector"
+        }
+      ]
+    },
     "battery": {
       "parent": "steam",
-      "required": false,
       "icon": "create_connected:kinetic_battery",
       "title": "Turning, saved",
       "description": "When the engine runs and nothing needs it, the turning goes to waste. Wound into a battery, it waits for me.",
@@ -91,19 +103,6 @@
           "kind": "hint",
           "trigger": "place",
           "match": "create_connected:kinetic_battery"
-        }
-      ]
-    },
-    "resonance": {
-      "parent": "bellbronze",
-      "required": false,
-      "icon": "exile_core:resonance_cell",
-      "title": "Stored resonance",
-      "description": "The bronze hums when struck. A cell of it holds the hum, the way a jar holds water.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_core:resonance_cell"
         }
       ]
     },
@@ -342,7 +341,6 @@
     },
     "tome": {
       "parent": "quicksilver",
-      "required": false,
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "Pages to keep",
       "description": "A scroll burns up when I read it. Bound in iron, a page stays, and I can cast it again tomorrow.",
@@ -350,6 +348,18 @@
         {
           "kind": "have",
           "match": "irons_spellbooks:iron_spell_book"
+        }
+      ]
+    },
+    "ward_ring": {
+      "parent": "tome",
+      "icon": "irons_spellbooks:frostward_ring",
+      "title": "A ward on the finger",
+      "description": "Silver takes a ward the way it takes a polish. A ring of it, set with the right reagent, turns frost or poison before either reaches me.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:frostward_ring|irons_spellbooks:poisonward_ring"
         }
       ]
     },
@@ -417,16 +427,37 @@
         }
       ]
     },
+    "crossbow": {
+      "after": [
+        "bellbronze"
+      ],
+      "icon": "tconstruct:crossbow",
+      "title": "A bow that waits",
+      "description": "A bow tires the arm that holds it drawn. Limbs on a stock, with a nut to hold the string, keep a bolt ready until I want it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:crossbow"
+        }
+      ]
+    },
     "matriarch": {
       "parent": "steam",
       "after": [
+        "bellbronze",
+        "precision",
         "steam",
         "arm",
+        "ejector",
+        "battery",
         "grey_metals",
-        "heart_of_the_sea",
         "deep_map",
+        "heart_of_the_sea",
         "feast",
-        "quicksilver"
+        "quicksilver",
+        "tome",
+        "ward_ring",
+        "crossbow"
       ],
       "frame": "challenge",
       "exists": [

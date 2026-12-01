@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/root",
+  "display": {
+    "icon": {
+      "id": "undergarden:forgotten_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.forgotten_guardian"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.forgotten_guardian.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "undergarden:forgotten_guardian",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -47,7 +47,6 @@
     },
     "wiring": {
       "parent": "spark",
-      "required": false,
       "icon": "exile_core:red_wire",
       "title": "Coloured wires",
       "description": "One wire carries one current. Sheathed and coloured, several could run side by side without crossing, each to its own machine.",
@@ -154,7 +153,6 @@
     },
     "overhead": {
       "parent": "wiring",
-      "required": false,
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Between buildings",
       "description": "Wire inside a wall is one thing. Strung high on treated posts it carries the spark across the yard to the next roof.",
@@ -312,9 +310,21 @@
         }
       ]
     },
+    "resonance": {
+      "parent": "novice",
+      "required": false,
+      "icon": "exile_core:resonance_cell",
+      "title": "Stored resonance",
+      "description": "A flask wound with electrum holds a charge of my own mana, the way a jar holds water. A golem runs on one until it's dry.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:resonance_cell"
+        }
+      ]
+    },
     "vault": {
       "parent": "drawers",
-      "required": false,
       "icon": "create:item_vault",
       "title": "Room for everything",
       "description": "Drawers are for the things I reach for. For the rest, a big iron vault that a funnel can fill.",
@@ -384,16 +394,20 @@
     },
     "mossback": {
       "after": [
+        "splinter_core",
         "spark",
-        "drawers",
-        "drawer_controller",
-        "monument",
+        "wiring",
         "bronze",
         "facade",
         "computer",
+        "drawers",
+        "drawer_controller",
+        "overhead",
         "wheels",
         "machine_kitchen",
-        "novice"
+        "novice",
+        "vault",
+        "monument"
       ],
       "frame": "challenge",
       "exists": [

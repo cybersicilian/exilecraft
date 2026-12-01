@@ -23,22 +23,6 @@
         "count": 12
       }
     },
-    "c1": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "minecraft:stronghold"
-              }
-            }
-          }
-        ]
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -52,9 +36,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

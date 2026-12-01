@@ -1,0 +1,32 @@
+{
+  "parent": "exile_frontier:slag_regent/nether",
+  "display": {
+    "icon": {
+      "id": "minecraft:crimson_planks"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.fireproof"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.fireproof.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:crimson_planks|minecraft:warped_planks",
+        "count": 8
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

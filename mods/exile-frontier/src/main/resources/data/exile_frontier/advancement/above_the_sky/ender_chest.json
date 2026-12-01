@@ -1,0 +1,33 @@
+{
+  "parent": "exile_frontier:above_the_sky/outer_end",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_chest"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.ender_chest"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.ender_chest.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:ender_chest",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
