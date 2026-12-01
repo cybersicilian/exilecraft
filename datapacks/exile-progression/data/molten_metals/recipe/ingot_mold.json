@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "SSS"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "molten_metals:ingot_mold"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "molten_metals"
+    }
+  ]
+}

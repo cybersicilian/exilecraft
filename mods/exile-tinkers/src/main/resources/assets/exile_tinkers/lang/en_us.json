@@ -2,6 +2,8 @@
   "itemGroup.exile_tinkers": "Exile Tinkers",
   "item.exile_tinkers.spear": "Spear",
   "item.exile_tinkers.spear.description": "A polearm. It reaches a block further than a sword and keeps enemies at the point; it is not thrown (that is the Javelin).",
+  "item.exile_tinkers.filled_ingot_mold": "Filled Ingot Mold",
+  "item.exile_tinkers.filled_ingot_mold.of": "%s Ingot Mold",
   "item.exile_tinkers.warhammer": "Warhammer",
   "item.exile_tinkers.warhammer.description": "A heavy blunt weapon. Land a hit while falling and it smashes: more damage for the drop, no fall damage for you, and everything near the target is shoved aside.",
   "modifier.exile_tinkers.smash": "Smash",
