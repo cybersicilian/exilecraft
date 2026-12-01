@@ -50,7 +50,7 @@
         "high_voltage": {"name": "High voltage: steel pylons, transformers, HV battery", "pillar": "power", "act": 4,
           "role": "A new place at Act 4: steel pylons carry 128-block spans through transformers (2% loss), so power reaches a second base.",
           "takes": [
-            {"from": "createaddition:power", "via": "part", "what": "a connector in every pylon arm", "items": ["createaddition:connector", "light_bulb_addon_create_crafts_and__addions:pylon_arm"]},
+            {"from": "immersiveengineering:wires", "via": "part", "what": "an IE MV connector in every pylon arm", "items": ["immersiveengineering:connector_mv", "light_bulb_addon_create_crafts_and__addions:pylon_arm"]},
             {"from": "tfmg:industry", "via": "material", "what": "steel in pylons and transformers"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]},

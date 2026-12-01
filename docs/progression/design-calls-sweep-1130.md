@@ -503,3 +503,16 @@ was checked in its jar first. No new item was needed: every drop is one the pack
    row says so; the Dead King's tables pay.
 5. **The audit follows tables that roll other tables** (`purpose_passes.Ctx.table_items`): Twilight's rising zombie
    rolls the zombie's table, so its rotten flesh counts.
+
+## The pylon arm takes IE's MV connector (#1113)
+
+Default call (sweep lane, not Ian's): the less destructive fix. Light Bulb Addon's (Create Advanced Electricity's)
+pylon arm takes `immersiveengineering:connector_mv` where it took Crafts & Additions' connector, cut by #1044. MV is
+the tier that fits: the pylons open at Act 4 behind Engineering 22, as IE's MV wire does, while IE's HV connector is
+aluminum at Act 9. The recipe override in `datapacks/exile-progression` now loads only with both mods, and the
+`high_voltage` matrix link takes its part from `immersiveengineering:wires`. Neither the ledger nor the create-power
+family doc says to merge the pylon line into IE's wire, so it stays.
+
+Left open for Ian (#1278): the pylon arm is a Crafts & Additions wire node in its own code, so the
+pylons still string CA spool wire 128 blocks between their arms. That keeps a second overhead wire beside IE's MV line
+at Act 4; the IE connector is only a crafting part, not what the pylon connects to.

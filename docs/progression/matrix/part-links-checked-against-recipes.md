@@ -6,7 +6,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 | | Consumer | Supplier | What | Recipes |
 | --- | --- | --- | --- | --- |
-| MISSING | `light_bulb_addon_create_crafts_and__addions:high_voltage` | `createaddition:power` | a connector in every pylon arm | light_bulb_addon_create_crafts_and__addions:pylon_arm, light_bulb_addon_create_crafts_and__addions:pylon_arm |
 | OK | `ae2:certus` | `oritech:machines` | the charger charges by induction through an Oritech coil (weave) | `ae2:network/blocks/crystal_processing_charger` (Act 7 into Act 7) |
 | OK | `ae2:network` | `create:processing` | the inscriber is a Create mechanical press (weave) | `ae2:network/blocks/inscribers` (Act 1 into Act 7) |
 | OK | `ae2:network` | `createaddition:power` | the energy acceptor buffers in a Crafts & Additions capacitor (weave) | `ae2:network/blocks/energy_energy_acceptor` (Act 3 into Act 7) |
@@ -116,6 +115,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 2 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 52 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
+| OK | `light_bulb_addon_create_crafts_and__addions:high_voltage` | `immersiveengineering:wires` | an IE MV connector in every pylon arm | `light_bulb_addon_create_crafts_and__addions:pylon_arm` (Act 4 into Act 4) |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 86 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
 | OK | `megacells:bulk` | `ae2:certus` | charged certus in sky steel | `extendedae:assembler/sky_steel` (Act 7 into Act 8) |
 | OK | `megacells:bulk` | `ae2:meteorites` | sky stone in sky steel | `extendedae:assembler/sky_steel` (Act 1 into Act 8) |

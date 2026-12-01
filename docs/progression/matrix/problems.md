@@ -4,9 +4,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 ## Problems
 
-### Part links with no recipe (1)
-
-- `light_bulb_addon_create_crafts_and__addions:high_voltage` ← `createaddition:power`: a connector in every pylon arm (light_bulb_addon_create_crafts_and__addions:pylon_arm, light_bulb_addon_create_crafts_and__addions:pylon_arm)
+None.
 
 ## Where everything sits
 
@@ -39,7 +37,7 @@ Declared links between families (row takes from column).
 | **brewing** |  |  |  |  |  | · |  |  |  |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
 | **computers** |  |  |  |  |  |  | · | 7 | 3 |  |  | 6 |  |  |  |  | 1 |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |
 | **create-core** |  |  | 1 |  |  |  |  | · | 4 | 1 |  | 32 |  |  |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  | 15 |  |  |  |  |
-| **create-power** |  |  |  |  |  |  |  | 12 | · |  | 1 | 11 |  |  |  | 1 |  |  |  |  | 2 |  |  | 4 |  |  |  |  |  |  |  | 5 | 1 |  |  |  |
+| **create-power** |  |  |  |  |  |  |  | 12 | · |  | 1 | 11 |  |  |  | 1 |  |  |  | 1 | 2 |  |  | 4 |  |  |  |  |  |  |  | 5 | 1 |  |  |  |
 | **decor** |  |  |  |  |  |  |  | 19 |  | · |  | 22 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 51 |  |  |  |  |
 | **depths** |  |  |  |  |  |  |  |  |  |  | · | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |
 | **exile** |  |  |  | 8 |  |  |  | 3 | 3 | 12 | 2 | · |  | 24 | 1 | 1 | 6 |  |  |  | 4 | 3 |  | 1 | 3 |  |  | 5 | 1 | 4 |  | 7 |  | 1 |  |  |
