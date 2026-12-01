@@ -33,4 +33,15 @@ class ResonancePowerTest {
     void eachMbIsFiftyFe() {
         assertEquals(FE_PER_MB * 3, ResonancePower.fe(3));
     }
+
+    @Test
+    void anArcanaBuildersCoilDrawsMoreFromEachMb() {
+        assertEquals(FE_PER_MB, ResonancePower.fePerMb(0));
+        assertEquals(65, ResonancePower.fePerMb(0.3));
+        assertEquals(FE_PER_MB, ResonancePower.fePerMb(-1), "never less than a plain coil");
+        assertEquals(130, ResonancePower.fe(2, ResonancePower.fePerMb(0.3)));
+        // Its buffer still never wastes Resonance: room for a whole mB at the richer rate.
+        assertEquals(0, ResonancePower.burn(1000, BUFFER_FE - 64, BUFFER_FE, 65));
+        assertEquals(1, ResonancePower.burn(1000, BUFFER_FE - 65, BUFFER_FE, 65));
+    }
 }

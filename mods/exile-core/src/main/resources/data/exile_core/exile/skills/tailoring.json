@@ -9,9 +9,9 @@
   },
   "bonuses": [
     {
-      "stat": "tailoring.quality",
-      "at99": 2,
-      "text": "quality grades on cloth and leather"
+      "stat": "tailoring.dye",
+      "at99": 0.5,
+      "text": "chance a pattern woven at the loom leaves its dye"
     },
     {
       "stat": "tailoring.thread",

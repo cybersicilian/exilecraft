@@ -841,7 +841,8 @@ public class FactoryNetwork extends SavedData {
                     machine.getInputFaceAssignments(), machine.getOutputFaceAssignments(),
                     outputPositions,
                     machine.isPowered(),
-                    machine.getPausedRemainingTicks()
+                    machine.getPausedRemainingTicks(),
+                    machine.getPace()
             ));
         }
 
@@ -977,6 +978,7 @@ public class FactoryNetwork extends SavedData {
                     machineData.inputCounts(), machineData.outputCounts(),
                     machineData.inputFaces(), machineData.outputFaces(),
                     machineData.powered(), machineData.pausedRemainingTicks());
+            machine.setPace(machineData.pace());
             machine.setRunMeter(new PollutionMeter(machineData.pos()));
             network.machines.put(machineData.pos(), machine);
 

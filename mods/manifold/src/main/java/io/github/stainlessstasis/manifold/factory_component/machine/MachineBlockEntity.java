@@ -38,6 +38,7 @@ import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y
 public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine> implements MenuDataProvider {
     private static final ResourceLocation DEFAULT_RECIPE_ID = Manifold.id("basic_processing");
     private ResourceLocation pendingRecipeId; // for the presetrecipe command
+    private double pendingPace; // its builder's pace, when placed before the machine exists (onLoad)
 
     private static final int[] INPUT_X = {21};
     private static final int[] INPUT_Y = {26};
@@ -85,6 +86,16 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());
 
         tryApplyPendingRecipe();
+        retune(pendingPace);
+    }
+
+    /**
+     * A player's pace ({@link MachinePace}) reaches the machine: it runs at the best pace of whoever built or has
+     * opened it, so a machine keeps up as its engineer's skill grows. Never slows it.
+     */
+    public void retune(double pace) {
+        if (machine == null) pendingPace = Math.max(pendingPace, pace);
+        else if (pace > machine.getPace()) machine.setPace(pace);
     }
 
     public void setPendingRecipe(ResourceLocation recipeId) {

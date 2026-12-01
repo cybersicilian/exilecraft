@@ -64,6 +64,11 @@ public enum CompatPatch {
      */
     MANIFOLD_POLLUTION(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * Manifold's machines run at their engineer's Engineering machine speed ({@code manifold.ManifoldPace}, #1266). No
+     * mixin: the bridge installs Manifold's pace source.
+     */
+    MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
      * Gears n' Kinetics swaps Dreams &amp; Desires' cog cranks and gear motor for its own from inside {@code getBlock},
      * {@code getItem}, {@code defaultBlockState}, {@code getDefaultInstance} and both {@code setBlock}s: a callback object
      * and a map lookup on every block and item lookup in the game, a fifth of all allocation in a singleplayer world

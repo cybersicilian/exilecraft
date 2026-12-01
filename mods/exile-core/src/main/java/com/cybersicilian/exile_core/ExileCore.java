@@ -46,6 +46,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.cosmetics.HeadMugs.init(modBus);
         com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
+        com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);

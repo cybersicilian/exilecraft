@@ -44,6 +44,10 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  *   drop (#744).</li>
  *   <li>{@code logging.logs}: a log may drop one more.</li>
  *   <li>{@code mining.hand_ore}: an ore broken with a pickaxe may drop one more (never under silk touch).</li>
+ *   <li>{@code arcana.crystal_yield}: a crystal cluster (amethyst, {@code #c:clusters}) may drop one more shard, never
+ *   under silk touch (#1266).</li>
+ *   <li>{@code tailoring.dye}: a loom pattern may leave its dye ({@code mixin/LoomResultMixin}, #1266).</li>
+ *   <li>{@code exploration.finds}: a chest's loot opened first may hold one more of a find ({@link ChestFinds}).</li>
  *   <li>{@code farming.breeding}: a breeding may bring twins.</li>
  *   <li>{@code archery.draw_speed}: bows and crossbows draw faster.</li>
  *   <li>{@code defense.block}: a shield block wears the shield less.</li>
@@ -123,9 +127,14 @@ public final class SkillPassives {
     static String dropStat(BlockState state, ItemStack tool, List<ItemEntity> drops) {
         if (state.is(BlockTags.LOGS)) return "logging.logs";
         if (state.is(BlockTags.CROPS)) return SkillXpTable.fullyGrown(state) ? "farming.yield" : null;
+        if (state.is(Tags.Blocks.CLUSTERS)) return dropsItself(state, drops) ? null : "arcana.crystal_yield";
         if (!state.is(Tags.Blocks.ORES) || !(tool.is(ItemTags.PICKAXES) || tool.canPerformAction(ItemAbilities.PICKAXE_DIG))) return null;
-        boolean silk = drops.stream().anyMatch(d -> d.getItem().is(state.getBlock().asItem()));
-        return silk ? null : "mining.hand_ore";
+        return dropsItself(state, drops) ? null : "mining.hand_ore";
+    }
+
+    /** Silk touch: the block dropped itself, so there is no yield to add to. */
+    private static boolean dropsItself(BlockState state, List<ItemEntity> drops) {
+        return drops.stream().anyMatch(d -> d.getItem().is(state.getBlock().asItem()));
     }
 
     /** Last, so a breeding another rule refuses (a crowded pen) brings no twin. */

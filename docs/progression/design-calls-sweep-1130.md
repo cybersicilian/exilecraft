@@ -1659,3 +1659,34 @@ rows 6-7). Code: `exile_core.boost.MachineBoosts`; numbers in exile-rules `facto
    `MachineBoostGameTest` (slot cap, take-out, a rushed furnace out-smelting a plain one, pollution arithmetic) and
    `CreateBoostGameTest` (stress scaling, an echo roll doubling; needs `-PwithIntegratedFarming`).
 
+## The last waiting skill passives: wired or rewritten as verbs (#1266; lane passives85)
+
+Every passive gives a real, felt bonus and costs nothing per tick: each is read when something happens (a placement,
+a menu opened, a block broken, a loot roll, a loom craft), never on a timer.
+
+1. **`engineering.machine_speed` is wired to Manifold's machines** (0.2 at 99). A factory machine runs at the best
+   pace of whoever built or has opened it: each craft takes the recipe's time over `1 + bonus`
+   (`manifold/MachinePace`, installed by exile-compat's `manifold.ManifoldPace`, patch `MANIFOLD_PACE`). The pace is
+   saved with the machine in the factory network, so an unloaded factory keeps it; opening a machine only ever raises
+   it, so a weaker player never slows another's line. Create, Oritech and AE2 machines are not covered: each ticks its
+   own way and would need its own mixin, which is more than a passive is worth. The tooltip says "factory machines".
+2. **`arcana.resonance_output` is wired to the Resonance Coil** (0.3 at 99), the one Resonance machine built so far: a
+   coil makes 65 FE from each mB instead of 50 when its builder is Arcana 99 (`ResonancePower.fePerMb`). It burns no
+   faster and its buffer still never wastes Resonance. The coil takes its builder's bonus when placed.
+3. **`arcana.crystal_growth` is now `arcana.crystal_yield`** (0.3 at 99): a crystal cluster you break (`#c:clusters`:
+   amethyst and any mod's cluster) may drop one more shard, never under silk touch. No grown focus crystal exists, and
+   amethyst is the crystal the stand-in Liquid Resonance is made from, so the verb is gathering, not growing. When
+   Resonance machines grow crystals, this can move to their growth step.
+4. **`exploration.survey_radius` is now `exploration.finds`** (0.5 at 99): a chest whose loot you open first (any
+   `chests/` table) may hold one more of one of its stackable finds (`skills/ChestFinds`, a global loot modifier).
+   Only loot already rolled grows, and gear, maps and books are never copied. Rejected: widening the atlas's map
+   reveal (vanilla's map update loads chunks past 128 blocks, a real server cost), the Resource Scanner's range (1,000
+   blocks already, so +50% is never felt) and sparing the atlas's paper (it holds 256 sheets, so never felt).
+5. **`tailoring.quality` is now `tailoring.dye`** (0.5 at 99): a pattern woven at the loom may leave its dye, handed
+   back as you take the banner (`mixin/LoomResultMixin`). No tailoring quality grades exist, and the loom is the hub of
+   the textile room (#1188). The dye vat isn't used for it: Amendments keeps its dyed water in a block entity Core
+   doesn't compile against.
+
+Tests: unit `MachinePaceTest` (manifold) and `ResonancePowerTest.anArcanaBuildersCoilDrawsMoreFromEachMb`
+(exile-rules) pass. GameTests written, not run (agent runs on hold): `ResonanceCoilGameTest.anAttunedCoilMakesMoreFromEachMb`,
+`PassiveVerbsGameTest.aCrystalClusterIsArcanasYield`, `PassiveVerbsGameTest.aChestsExtraFindGrowsOnlyAStackableStack`.
