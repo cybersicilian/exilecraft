@@ -89,7 +89,7 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 | Diesel Generators | 21 | 1 | 6 | · | 5 |  |  |  |  |  |
 | Oritech | 41 | 13 | 4 |  | · | 11 | 1 |  |  |  |
 | AE2 | 5 | 4 |  |  | 18 | · | 1 |  |  |  |
-| CelesTech | 5 |  | 2 |  | 98 | 16 | · | 2 |  |  |
+| CelesTech | 5 |  | 2 |  | 103 | 16 | · | 2 |  |  |
 | Cosmonautics | 12 |  |  |  |  | 2 | 4 | · |  |  |
 | Create Simulated | 41 |  |  |  |  |  |  |  | · |  |
 | Create Aeronautics | 10 |  |  |  |  |  |  |  | 4 | · |

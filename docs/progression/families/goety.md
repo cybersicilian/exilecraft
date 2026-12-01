@@ -153,3 +153,36 @@ check (#569).
   "Resonance Crystal" block renamed in #385.
 - **Goety's metals:** dark alloy and pale steel merge into cursed metal, the chain's one metal (DESIGN-CALLS
   materials 19, default 2026-11-30); the recipe and hide moves are #1083.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+Every same-named pair `tools/progression/consolidate.py` listed for Goety was read in the index and the 3.2.3 jar
+(recipes, loot, tags, the 389 structure templates' palettes, class strings). Not booted.
+
+- **Merged (rule 1), as decor's consistency pass did.** Each keeps its block where a structure placed it, loses its
+  recipes, is hidden, and drops the survivor:
+  - the nine cut end stones (chiseled, cobbled with slab, stairs and wall, pillar, tiles with slab and stairs) into
+    Stoneworks' of the same names (#320: the pack's stone variants are its). Both were stonecut from end stone. The
+    Final Terminal places six of the nine, and Goety's end stone slate and chorus grass break into Stoneworks' cobbled
+    end stone. Goety's End recipes that took one (dirty, grassy, grown and soiled cobbled end stone, chiseled bricks,
+    the chorus and infused pillars, grassy and soiled tiles, 13 recipes) take Stoneworks': eleven by the ingredient swap
+    table (`ingredient_swaps/pillars_arcana.json`, needs Exile Core rebuilt), and the stonecutting and smelting ones
+    as data pack files, because those two copy their ingredient. The rest of Goety's End palette has no twin and stays;
+  - cobbled dirt into Chipped's (no structure places Goety's, nothing took it);
+  - the gold trapdoor into Supplementaries' (Goety's had no recipe; six Wind Shrine templates place it).
+- **Same name, different thing (kept).** Red moss block: Goety's is packed red moss growth, the base of its slab,
+  snowy forms and the Wind Shrine's courtyards; Chipped's is a look of vanilla moss. Skull pile: Goety's is a crafted
+  building block in 59 crypt templates; Amendments' is two heads set on one another, with no item. Crystal ball:
+  Goety's calls the Crone in the Blighted Shack and takes a taglock kit (`CrystalBallBlock`); DecoCraft's is an
+  ornament. Plushie: Goety's 17 are loot rewards named for people, worn on the head (`curios:head`); Dusty Decorations' is a
+  crafted toy.
+  Pedestal: Goety's is the dark altar's; Supplementaries' shows an item. Renames went to the coordinator.
+- **Awakened emerald in the emerald tags (not fixed here: `c:` tags are the materials family's).** Goety's jar puts
+  `goety:magic_emerald` (made from jade) in `#c:gems/emerald` and its block in `#c:storage_blocks/emerald`. Almost
+  Unified unifies `c:gems/{material}` and `c:storage_blocks/{material}` for emerald with `minecraft` first, so it
+  would turn the awakened emerald into a plain emerald in every recipe and loot table (the dark altar would take a
+  mined emerald; the cursed infuser would make emeralds from jade). The Tinkers smeltery melts either as emerald
+  too, and its emerald modifier takes either. Fix: a `remove` entry for each in `data/c/tags/item/gems/emerald.json`,
+  `item/storage_blocks/emerald.json` and `block/storage_blocks/emerald.json` (as `ingots/steel.json` removes biosteel).
+- **Two woods twice, for Ian (nothing applied).** Pine beside Meadow's pine, and rotten beside Spawn's rotten wood:
+  the facts and a default for each went to the pass coordinator for the tightening design calls.

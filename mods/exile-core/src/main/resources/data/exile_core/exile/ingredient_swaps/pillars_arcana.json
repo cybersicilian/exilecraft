@@ -1,0 +1,14 @@
+{
+  "_comment": "Tightening pass (#1403), the Magic pillar's look-alikes: Goety's cut end stone is merged into Stoneworks' (goety.csv), so Goety's End recipes that asked for it (dirty, grassy, grown and soiled cobbled end stone, chiseled end stone bricks, the chorus and infused pillars, grassy and soiled tiles) take Stoneworks' block. Its stonecutting and smelting recipes copy their ingredient, so those two are data pack files (data/goety/recipe/end/).",
+  "swaps": {
+    "goety:chiseled_end_stone": "stoneworks:chiseled_end_stone",
+    "goety:cobbled_end_stone": "stoneworks:cobbled_end_stone",
+    "goety:cobbled_end_stone_slab": "stoneworks:cobbled_end_stone_slab",
+    "goety:cobbled_end_stone_stairs": "stoneworks:cobbled_end_stone_stairs",
+    "goety:cobbled_end_stone_wall": "stoneworks:cobbled_end_stone_wall",
+    "goety:end_stone_pillar": "stoneworks:end_stone_pillar",
+    "goety:end_stone_tiles": "stoneworks:end_stone_tiles",
+    "goety:end_stone_tile_slab": "stoneworks:end_stone_tile_slab",
+    "goety:end_stone_tile_stairs": "stoneworks:end_stone_tile_stairs"
+  }
+}

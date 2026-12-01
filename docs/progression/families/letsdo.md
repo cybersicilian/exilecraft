@@ -161,3 +161,12 @@ Open: the looks' Chipped group is not in the decor family's `looks.json`; the Ja
 furniture change; the duplicates `consolidate.py` lists for this family (three jams beside Fruits Delight's, onion
 soup, apple pie, dumplings, fried chicken, potato salad, quiche, egg fried rice, rice ball, strawberry tea,
 marshmallow) are not settled.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **Flower crowns.** Candlelight's is the second piece of its Evening Dress set (with the dress; the set makes Table
+  Set dishes fill more), made here from four roses. Immersive Weathering's azalea crown makes bees follow the wearer.
+  Simple Hats' is a hat-bag cosmetic. Three things with one name; both of ours have their verb on the row.
+- **Meadow's pine beside Goety's**, and **Wilder Nature's rotten log** (a log termites have eaten, with moisture and
+  infestation states, not a wood) beside Goety's and Spawn's rotten woods: written up for Ian, nothing applied.
+- **Blooming Nature's dry grass** is a plant that generates on beaches and in the oasis; Botania's is a grass block.

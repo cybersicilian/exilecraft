@@ -7195,9 +7195,9 @@
     },
     {
       "id": "botania:tiny_potato",
-      "act": 3,
+      "act": 1,
       "change": "keep",
-      "station": "botania:mana_pool"
+      "station": "exile:workbench"
     },
     {
       "id": "botania:toggle_luminizer",

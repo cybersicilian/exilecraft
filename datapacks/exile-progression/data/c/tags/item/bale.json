@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:rice_bale",
+      "required": false
+    },
+    "minecraft:hay_block"
+  ]
+}

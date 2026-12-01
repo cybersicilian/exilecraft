@@ -943,7 +943,7 @@ candlelight,candlelight:fillet_steak,Fillet Steak,item,3,"Act 3 kitchen, Cooking
 candlelight,candlelight:fillet_steak_1,Fillet Steak 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fillet_steak_2,Fillet Steak 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:floorboard,Floorboard,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:flower_crown,Flower Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:flower_crown,Flower Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,"verb: worn as a hat: the second piece of Candlelight's Evening Dress set (with candlelight:dress), whose bonus makes Table Set dishes fill more and count as one more table setting (ArmorSetRegistry, 2.1.16 jar); made from four roses, so not Immersive Weathering's azalea crown, which calls bees (#1403)"
 candlelight,candlelight:formal_shirt,Formal Shirt,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:fresh_garden_salad,Fresh Garden Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fresh_garden_salad_block,Fresh Garden Salad,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,

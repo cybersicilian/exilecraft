@@ -338,7 +338,7 @@ hash = "4fbcd18d2faa55227c1f5b82737f3bb13cf99a8a3b994eae11026dcb0e1905da"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "a1b3e296bec8166f3b96f302bda7e987ecb4dae4f898352cbd31924ff5ee01fa"
+hash = "ea26bd7a7aef58accafef6379c329563c41f86f3f9e13d4e58c4ae90cae35096"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -495,6 +495,10 @@ hash = "c66ce679d342b4a67ed7fda7d6b305033e5557f373b74533a7bbec0294250333"
 [[files]]
 file = "config/mowziesmobs-common.toml"
 hash = "b484c5784941cfa832d59ef5b4cc923bd29a20e07e04587c334cb7f05eb5286e"
+
+[[files]]
+file = "config/mysticalagradditions-common.toml"
+hash = "d619efe93793a78fb6012554a80536b590f9f06ad8cd733c4532dab44a45b263"
 
 [[files]]
 file = "config/mysticalagriculture-common.toml"

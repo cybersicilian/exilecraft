@@ -352,8 +352,8 @@
     },
     {
       "id": "hexalia:candle_skull",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "hexalia:celestial_bloom",
@@ -889,7 +889,9 @@
     {
       "id": "hexalia:ritual_brazier",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "skill": "arcana",
+      "level": 5
     },
     {
       "id": "hexalia:ritual_table",
@@ -925,13 +927,13 @@
     },
     {
       "id": "hexalia:salt",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "hexalia:salt_block",
-      "act": 1,
-      "change": "keep"
+      "act": 2,
+      "change": "merge"
     },
     {
       "id": "hexalia:salt_lamp",
@@ -1253,8 +1255,8 @@
     },
     {
       "id": "hexalia:wither_candle_skull",
-      "act": 1,
-      "change": "keep"
+      "act": 4,
+      "change": "merge"
     },
     {
       "id": "hexalia:withered_aegiflora",

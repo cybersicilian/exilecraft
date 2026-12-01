@@ -160,3 +160,10 @@ tick cost (upstream #5080).
   now says so. Its recipe is removed in `recipe_rules/weave_worlds.json`.
 - Verbs recorded for the purpose audit: infestation spores (sown: turn dirt and grass to mycelium) and the Pink
   Wither (made with the Pinkinator, not met).
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **The tiny potato is the pack's one** (Quark's merged into it, quark.md). It is first reached at Act 1 now: Quark's
+  heart recipe makes it from a potato and a stoneling's heart of diamond, and the mana pool still does at Act 3.
+- **Dry grass** is a grass block here and a wild grass plant in Blooming Nature: one name, two things (a rename
+  went to the pass coordinator).

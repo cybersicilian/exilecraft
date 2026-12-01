@@ -279,3 +279,36 @@ applied.
 What this says about rule 2: a tier of an automation part (a chip level, a belt mark, a spreader grade) is its act's
 grade and stays, even when the only thing it changes is a number. The pass read "verbs, not numbers" too widely there.
 Not asked: a base for the cobblestone pavings (#1591), and the four material calls of #1391.
+
+## Third pass: Store, Move, Fight and Magic (2026-12-01)
+
+`consolidate.py` listed the look-alikes in the four pillars the collapse had not reached: about 110 names shared by
+two ids. Most are one name on two different things; these were the same thing twice, and are one now.
+
+56. **One dragon scale, Tinkers'.** Mystical Agradditions' scale merges into it: the dragon egg crux takes Tinkers'
+    scale, and Agradditions' drop is off (`pack/config/mysticalagradditions-common.toml`).
+57. **Oritech's ion thruster part is Create Propulsion's ion thruster.** The part did nothing and one recipe still
+    took it, the accelerator's linear motor, which now takes two ship thrusters. Alternative: keep the assembler part.
+58. **Goety's nine cut end stones are Stoneworks'**, its cobbled dirt is Chipped's and its gold trapdoor is
+    Supplementaries'. Blocks its structures place stay where they are and drop the kept block.
+59. **Hexalia's candle skulls are Amendments'** (a candle set on a skull in the world), **its salt block is Cultural
+    Delights'** and its salt is ChemLib's. Its ritual brazier stays: it holds an offering for Hexalia's own table.
+60. **One tiny potato, Botania's, from Act 1.** Quark's never loaded its recipes beside Botania, so its "Act 1
+    trophy" row was untrue; the stoneling's diamond heart now makes Botania's. Alternative: Botania's Act 3 and no use
+    for the heart.
+61. **Four tags put straight.** Goety's awakened emerald is no longer a plain emerald to Almost Unified and Tinkers;
+    Create: Enchantment Industry's infused breath is no longer dragon's breath to Garnished (one bottle had become
+    three); `#c:bale` exists, so horse feed can be made; the Herbalist Hut's chest rolls the pack's lavender, salt and
+    silk in place of five cut items.
+62. **Ian: two grappling hooks stay, as two rungs.** Critters and Companions' is the Act 1 throw-and-pull whose reach
+    grows with Agility; ParCool's is the rope swing at Agility 60. Exile Core builds on both. Alternatives: one only,
+    which needs a Core change either way.
+63. **Ian: two woods share a name twice, and nothing was merged.** Goety's Pine beside Meadow's (the same tree twice,
+    both Dynamic Trees species), Goety's Rotten beside Spawn's fallen logs
+    ([#1621](https://github.com/cybersicilian/exilecraft/issues/1621), with the facts and a recommended default each).
+
+Not repeats: seven "dead ends" were hand tools or placed parts (the wire coil, the armour plate, the quick-firing
+mechanism and so on) and have their verified uses recorded. Our own rename had made Mystical Agriculture's accelerator
+"Growth accelerator" beside AE2's; it is "Crop growth accelerator". The other shared names (two Vector Thrusters,
+three Flower Crowns, two Hat Stands...) are different things; proposed renames are on
+[#1622](https://github.com/cybersicilian/exilecraft/issues/1622).

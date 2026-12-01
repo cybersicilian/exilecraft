@@ -289,3 +289,11 @@ Every flagged fauna item and mob has a call (`check_purpose.py`; the uses below 
 - **Loot:** the barracuda dropped nothing and has no other job, so it gives fish meal as bone meal
   (`spawn/loot_table/entities/barracuda.json`). Naturalist's clam (a duplicate that never spawns) gave the hidden
   `naturalist:clam_meat`; its table now gives `spawn:clam` (`naturalist/loot_table/entities/clam.json`).
+
+## Pillars pass (2026-12-01, #1403)
+
+- **Grappling hook:** kept, with its verb (thrown, it sticks, holds you on its line and pulls you in on a second
+  use). ParCool's hook (gear) is the same job with a fuller swing behind Agility 60; Core is wired to both, so which
+  stays is a call for Ian (gear's notes have the facts).
+- **Same name, different thing:** Species' ichor is the youth potion's base, bottled from the Mammutilation; Tinkers'
+  ichor is a slime.

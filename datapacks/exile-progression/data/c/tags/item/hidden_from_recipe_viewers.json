@@ -26818,6 +26818,30 @@
       "required": false
     },
     {
+      "id": "goety:chiseled_end_stone",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_dirt",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone_slab",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone_wall",
+      "required": false
+    },
+    {
       "id": "goety:conquillager_spawn_egg",
       "required": false
     },
@@ -27034,6 +27058,22 @@
       "required": false
     },
     {
+      "id": "goety:end_stone_pillar",
+      "required": false
+    },
+    {
+      "id": "goety:end_stone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "goety:end_stone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:end_stone_tiles",
+      "required": false
+    },
+    {
       "id": "goety:ender_keeper_spawn_egg",
       "required": false
     },
@@ -27171,6 +27211,10 @@
     },
     {
       "id": "goety:gold_trampler_armor",
+      "required": false
+    },
+    {
+      "id": "goety:gold_trapdoor",
       "required": false
     },
     {
@@ -28798,6 +28842,10 @@
       "required": false
     },
     {
+      "id": "hexalia:candle_skull",
+      "required": false
+    },
+    {
       "id": "hexalia:cinderhew",
       "required": false
     },
@@ -28854,6 +28902,14 @@
       "required": false
     },
     {
+      "id": "hexalia:salt",
+      "required": false
+    },
+    {
+      "id": "hexalia:salt_block",
+      "required": false
+    },
+    {
       "id": "hexalia:silk_fiber",
       "required": false
     },
@@ -28891,6 +28947,10 @@
     },
     {
       "id": "hexalia:thornbow",
+      "required": false
+    },
+    {
+      "id": "hexalia:wither_candle_skull",
       "required": false
     },
     {
@@ -40298,6 +40358,10 @@
       "required": false
     },
     {
+      "id": "mysticalagradditions:dragon_scale",
+      "required": false
+    },
+    {
       "id": "mysticalagradditions:end_inferium_ore",
       "required": false
     },
@@ -46146,6 +46210,10 @@
       "required": false
     },
     {
+      "id": "oritech:ion_thruster",
+      "required": false
+    },
+    {
       "id": "oritech:iron_dust",
       "required": false
     },
@@ -47575,6 +47643,10 @@
     },
     {
       "id": "quark:stripped_warped_post",
+      "required": false
+    },
+    {
+      "id": "quark:tiny_potato",
       "required": false
     },
     {

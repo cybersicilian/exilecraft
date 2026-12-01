@@ -237,3 +237,16 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
    storage ladder's crate exists. Default applied: (a).
 3. **Supplementaries' clock and wind vane** sit in its redstone section. Options: cut with the rest, or keep as decor.
    Default applied: keep as decor (they show time and wind; their redstone output is harmless until wiring).
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **One tiny potato, Botania's (rule 1).** Quark's is the same pet block, and Quark says so itself: its
+  `TinyPotatoModule` names `botania` as anti-overlap (read from the 4.1-489 jar; the pack leaves anti-overlap on), so
+  beside Botania the module is off and neither of its recipes loaded. The ledger had it as an Act 1 trophy all the
+  same, and the stoneling's heart of diamond as its ingredient. `quark:tiny_potato` is now a `merge` row;
+  `data/quark/recipe/oddities/crafting/tiny_potato_heart.json` makes Botania's from a potato and the heart (no Zeta
+  flag, which is what kept it off), so the heart has its job; a placed Quark potato drops Botania's. Owed by Exile
+  Core's furniture table: `furniture/quark.json`'s trophy entry should name `botania:tiny_potato`.
+- **Supplementaries' gold trapdoor and Amendments' candle on a skull** are the pack's one of each: Goety's gold
+  trapdoor and Hexalia's two candle skulls merge into them (goety.md, magic.md). Amendments' skull pile and Goety's
+  are different things.

@@ -6989,8 +6989,7 @@
     {
       "id": "quark:tiny_potato",
       "act": 1,
-      "change": "keep",
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "quark:torch_arrow",

@@ -12692,7 +12692,7 @@
     {
       "id": "mysticalagradditions:dragon_scale",
       "act": 10,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 75
     },

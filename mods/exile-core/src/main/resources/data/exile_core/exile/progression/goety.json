@@ -765,10 +765,7 @@
     {
       "id": "goety:chiseled_end_stone",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:chiseled_end_stone_bricks",
@@ -1148,39 +1145,27 @@
     {
       "id": "goety:cobbled_dirt",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "goety:cobbled_end_stone",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:cobbled_end_stone_slab",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:cobbled_end_stone_stairs",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:cobbled_end_stone_wall",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:cobbled_ominous_stone",
@@ -2865,10 +2850,7 @@
     {
       "id": "goety:end_stone_pillar",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:end_stone_slab",
@@ -2897,26 +2879,17 @@
     {
       "id": "goety:end_stone_tile_slab",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:end_stone_tile_stairs",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:end_stone_tiles",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "goety:end_walk_focus",
@@ -3428,7 +3401,7 @@
     {
       "id": "goety:gold_trapdoor",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "goety:grand_robe",

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "goety:awakened_emerald_block",
+      "required": false
+    }
+  ]
+}
