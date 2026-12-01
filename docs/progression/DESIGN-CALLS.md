@@ -4491,3 +4491,17 @@ Cooking 15 (spice mix Cooking 10 at the Prep Table), so no curry leaves its act.
 are Act 0 wild crops. The Prep Table's pestle stays the hand road and Create's millstone the later automation road.
 *Spiced at the smokehouse:* the unspiced early sausages and smoked meats stay as they are; once the Act 5 smokehouse
 exists, it adds spiced sausage and smoked-meat variants that take spice mix. The smokehouse doesn't exist yet: #1402.
+
+## Finer advancements, Acts 2-10 and the trades (#1405; 2026-12-01)
+
+Ian: "plan out the advancements to be more granular as well". Plan: [acts/granular-plan.md](acts/granular-plan.md).
+His card answers: Acts 4-10 turn on 15+ required nodes each; trade tabs become full ladders (~130 nodes); nodes that
+bundle two verbs are split; nine new trade tabs (Husbandry, Foraging, Hunting, Smithing, Gunsmithing, Gemcutting,
+Mining, Engineering, Construction). Calls made with defaults:
+
+1. **Acts 2 and 3 go to 15 too**, so the required count doesn't step down after Act 1.
+2. **Misplaced nodes move to the act the ladder puts them at** (Nether and Twilight to Act 4, the Aether to Act 5, the
+   ME network to Act 7, the outer End and Void Worm to Act 8).
+3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
+   plants.** One verb, one node, one tab.
+4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
