@@ -27,11 +27,15 @@ no special node blocks: ore is the world's ore.
 
 - **A miner reads the ground (#1271).** Its resource scanner counts ore blocks by kind (`#c:ores/<kind>`, so every
   mod's ores count) in a 13 by 13 column under its drill head, down to the bottom of the world
-  (`factory_component/miner/GroundScan`). The commonest kind is its output (the ore block's own drop, raw ore or gem),
-  and the count sets its pace (`OreRichness`): one item a minute per 3 ore blocks, at most 120 a minute (Satisfactory's
-  Mk1 on a pure node); under 6 ore the ground is too lean and placing is refused with the count. Ordinary iron ground
-  gives about 15 a minute; a deposit 60-120. One miner to a patch: a column another miner reads is refused. It removes
-  nothing; it scans when placed and again once a day while loaded, and runs unloaded on the engine at the cached pace.
+  (`factory_component/miner/GroundScan`). **The player picks the ore**: every kind with at least 6 blocks is offered,
+  commonest first, and sneak-use on the miner with an empty hand moves to the next (`OreChoice`; the actionbar reads
+  "iron: 45 ore, 15/min (1 of 3)"). A new miner mines the commonest; the pick is saved, holds through rescans, and falls
+  back to the commonest if the ground stops offering it. The output is the picked kind's ore block's own drop (raw ore
+  or gem), and that kind's count sets the pace (`OreRichness`): one item a minute per 3 ore blocks, at most 120 a
+  minute (Satisfactory's Mk1 on a pure node); placing is refused with the count only when no kind reaches 6. Ordinary
+  iron ground gives about 15 a minute; a deposit 60-120. One miner to a patch: a column another miner reads is refused.
+  It removes nothing; it scans when placed and again once a day while loaded, and runs unloaded on the engine at the
+  cached pace of the picked kind.
 - **Rich deposits, far out (#1271).** `datapacks/exile-ores` (`gen_ores.py`, `ore_table.json` key `deposits`) places
   `exile_ores:deposit_<ore>` for coal, copper, iron, zinc, redstone, tin, gold, lapis, diamond, nickel and lead: one
   chunk in 128 for each ore, held by `exile_wilderness:ring` to the Frontier ring or beyond (diamond the Hardlands,
@@ -63,7 +67,7 @@ empty.
 | --- | --- | --- | --- |
 | Resource scanner | Keep (counts one kind of ore per loaded chunk and draws a richness map; its shader is adapted from Scannable, credited) | 1 | knowledge: read the ground |
 | Build gun | Keep (places a crafted building from your inventory at reach, lays lane belts in a line; demolish refunds the building) | 2 | build: place at range |
-| Miner on rich ground | Keep: reads the real ore under it and mines the commonest kind at a pace set by the count (built, #1271) | 6 | tech: simulated extraction |
+| Miner on rich ground | Keep: reads the real ore under it and mines the kind the player picks (sneak-use cycles; the commonest by default) at a pace set by its count (built, #1271) | 6 | tech: simulated extraction |
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |

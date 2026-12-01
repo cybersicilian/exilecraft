@@ -3859,3 +3859,17 @@ glowing critter, spore hazard). Built in Exile Wilderness (`docs/biomes.md`, "Fo
    vanilla's mooshroom renamed and retextured (two mixins put foxfire on its back and in its shear drops).
 5. **Untested.** Compiled only; Ian boots. The climate box (how common the hollows are) and underground Spore Cow
    spawning are the things to watch.
+
+## Satiscraftory miners: the player picks the ore (2026-11-30)
+
+Ian, on the miners that read real ore (#1271): "Player picks the ore", not the commonest kind under the drill.
+
+1. **What is offered.** The scan keeps every kind it counts under the drill; a kind with at least 6 blocks is offered,
+   commonest first (`factory_component/miner/OreChoice`). Placing is refused only when no kind reaches 6.
+2. **How the player picks.** Sneak-use on the miner with an empty hand moves to the next offered kind, wrapping round;
+   the actionbar reads "<ore>: N ore, R/min (i of n)". Placing shows the same line, with a hint to switch when more
+   than one kind is offered. No new screen: one click per kind.
+3. **Defaults and memory.** A new miner mines the commonest, as before. The pick is saved on the miner, drives the
+   unloaded producer, and survives the daily rescan; if the ground stops offering it, the miner falls back to the
+   commonest (and returns to the pick if it comes back). Each kind's own count sets its pace. The ground still never
+   drains, and one miner still reads a patch.
