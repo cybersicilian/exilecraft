@@ -75,6 +75,7 @@
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
     "FishingHookAccess",
+    "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
     "RetiredHopperMixin",
     "TwilightPortalLitMixin",

@@ -56,14 +56,36 @@ adding a GC log and a JFR recording (`jfr view allocation-by-site`), and `jcmd <
 |---|---|---|---|
 | Before the cuts | 6.5 to 7.7 GB | at the cap | about 3.5 s every 4 s |
 | After the first cuts (Every Compat trimmed, Distant Horizons and Diagonal Walls/Windows out, swinging doors lazy) | 3.7 GB | 5.0 to 5.6 GB, growing to about 6.1 GB | 2 to 5 s, every few minutes |
-| After the garbage cuts below | not measured: agent test runs are on hold, Ian tests | | |
+| After the garbage cuts below (30 Nov, 16:33, Every Compat pruning off for the run) | 5.56 GB | 7.1 to 7.8 GB at world creation, 7.40 GB by histogram in play | about 40 in a row at world creation and join (about 1 s each, 1.5 s apart, "Can't keep up" up to 33 s); then one 2.0 s; then 7 minutes of play with no pause over 56 ms |
 
 The second row ran on a machine at load average about 62, so its lag numbers are pessimistic. The garbage cuts
 (DESIGN-CALLS § "The 8 GB client budget", items 8 to 10) remove the largest allocation sources JFR found:
 Gears n' Kinetics' block and item remapping mixins (about 50 GB of garbage per 20 minutes), Iris's `ResourceLocation`
 injects (22 GB), Advanced Electricity's camera texture sampler (froze the render thread after join and pinned every
 block model), and DataFixerUpper's rewrite caches (about 0.45 GB held after old structure templates are upgraded;
-Exile Core's `DfuCacheTrim` lets them go every 5 minutes).
+Exile Core's `DfuCacheTrim` lets them go).
+
+The third row is the state the garbage cuts left: steady play is smooth, but world creation and joining are not,
+because the live set is too close to the cap. What held it (histogram in the world, after a full collection):
+`byte[]` 1.07 GB, `Object[]` 612 MB, EMI's `ItemEmiStack` 301 MB (6.26 million, #1263), block states 272 MB (2.27
+million states), DataFixerUpper types about 370 MB (3.5 million `Product`, `Sum` and `Tag` types in fewer than 10,000
+rewrite-cache entries, so the old 10,000-entry bar never let them go), and structure templates about 150 MB (3.08 million
+template blocks and their positions). The templates were only softly held by ModernFix's cache, but G1 keeps a soft
+reference for a second per free megabyte since its last use, so on a full 8 GB heap nothing recent is let go. JFR saw up
+to 950,000 soft references per collection, so soft caches are a large share of the "live" set. Two fixes follow, both
+compiled and not yet measured:
+
+- `DfuCacheTrim` checks every minute with a bar of 500 entries, also clears DFU's two `Fold` memo maps, and empties
+  everything once the server has started (spawn generation fills the caches hardest).
+- `TemplateExpiry` swaps the server's template map, before any level loads, for one that drops a template two minutes
+  after its last use, swept every 30 s.
+
+The same run also had one 174 s server stall, on the fourth leg. That one comes from how the tour moves: it teleports 64
+blocks every 4 s, and once world generation (YUNG's jigsaw structures sample terrain height for every piece) fell behind
+the flight, a hop landed on a chunk that was not generated yet. NeoForge's `Entity.setPosRaw` loads the target chunk
+synchronously, so the server waited for the whole neighbourhood to generate. A player flying past generation only sees
+unloaded chunks; a `/tp` or pearl into ungenerated land would stall the same way. Read the tour's legs after the first
+with that in mind, or run them over pregenerated land.
 
 ## What keeps it inside
 
