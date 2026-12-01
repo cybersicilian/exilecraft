@@ -153,7 +153,8 @@ otherwise what the caster is looking at within the wand's reach (nothing, if the
 - **Skills.** Writing a logic card trains Arcana (with the Arcana bench, #1499). A cast that takes a branch or a repeat
   trains **Programming**, once per caster per Minecraft day: the same daily rule as a CC: Tweaked program you wrote
   (skills-niche-4), so the skill covers magic too.
-- **Writing, for now.** Until the Arcana bench lands, a card is written in the hand: use turns its test to the next on
+- **Writing, for now.** The Arcana bench is built (the study's table, #1185) but its worktop isn't yet, so a card is
+  written in the hand: use turns its test to the next on
   the list, sneak-use turns its setting (plain or inverted; Repeat's count). Its name reads it ("Branch Card: Not
   Undead"); a sigil per test on the card face is #1499.
 - **Found.** Act 6 and later bosses drop Branch and Seek cards, Act 7 and later Repeat, in the same pool as deck cards.

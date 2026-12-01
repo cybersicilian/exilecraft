@@ -932,6 +932,8 @@
   "block.exile_core.crafting_stump.cells": "Inlaid: %s of %s cells",
   "block.exile_core.crafting_stump.tip": "Lay items on the top. Use a side to craft once; sneak-use a side to work a whole batch from everything in reach (on a bare grid, the last recipe again).",
   "block.exile_core.workbench": "Workbench",
+  "block.exile_core.arcana_bench": "Arcana Bench",
+  "block.exile_core.arcana_bench.tip": "The study's 3x3 grid. Magic's grid recipes are made here: Botania's, the enchanting tomes, Ars', Neo Vitae's and Iron's. Shelves anywhere in the study lend their items.",
   "block.exile_core.workbench.tip": "A 4x4 grid on a bench. Lay items on the top; sneak-use a bare cell beside an inlaid one to inlay it. Recipes bigger than 3x3 are made here, and everything a stump makes.",
   "block.exile_core.engineering_bench": "Engineering Bench",
   "block.exile_core.engineering_bench.tip": "A 5x5 grid on a vice-and-press bench. Machines and their parts with 5x5 recipes are made here, and everything a workbench makes.",

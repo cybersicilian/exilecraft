@@ -81,7 +81,8 @@ public final class CraftingRegistry {
 
     /**
      * The grid stations after the stump (design: Crafting, The grid): workbench 4x4 (Act 1), engineering bench 5x5
-     * (Act 4), grand assembly table 6x6 (Act 7). Each is a {@link CraftingStumpBlock} of its {@link StationKind}.
+     * (Act 4), grand assembly table 6x6 (Act 7); and the Arcana bench, the study's 3x3 for magic (Act 1). Each is a
+     * {@link CraftingStumpBlock} of its {@link StationKind}.
      */
     /** The crafting mat: a bark strip in your own grid, laid on a log to make the stump ({@link CraftingMatItem}). */
     public static final DeferredItem<CraftingMatItem> CRAFTING_MAT = ITEMS.registerItem("crafting_mat", CraftingMatItem::new);
@@ -93,6 +94,7 @@ public final class CraftingRegistry {
         station(StationKind.WORKBENCH, MapColor.WOOD, SoundType.WOOD, 2.5f);
         station(StationKind.ENGINEERING_BENCH, MapColor.METAL, SoundType.COPPER, 3.5f);
         station(StationKind.GRAND_ASSEMBLY_TABLE, MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.0f);
+        station(StationKind.ARCANA_BENCH, MapColor.COLOR_BROWN, SoundType.WOOD, 2.5f);
     }
 
     private static void station(StationKind kind, MapColor color, SoundType sound, float strength) {

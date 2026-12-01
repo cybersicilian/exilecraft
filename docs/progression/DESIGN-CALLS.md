@@ -4776,3 +4776,23 @@ held one amount and converted the coins on its own, so the tie said which coin, 
 4. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
    encyclopedia, progression map) lose their Coin column, `Coins.topCoinForAct` is gone (nothing called it), and the
    shop's pacing reason no longer leans on "silver coinage". Dated calls above that name an act's coin are history.
+
+## The Arcana bench is the study's table (#1185, #1499; 2026-12-01)
+
+Ian, offered three shapes for the Arcana bench (the station 91 ledger rows name, with no block behind it): "Study
+table". Calls made with defaults:
+
+1. **A 3x3 grid station that is the study's hub.** Its recipes are real crafting grids (Botania's spreader and pool,
+   Apothic's tomes, Ars' books and charms, Neo Vitae's, Iron's rings and tables), so the bench is a grid station
+   (`StationKind.ARCANA_BENCH`, not general: it never takes oversized recipes) rather than a workshop table with batch
+   appliances. It owns them by recipe id in `exile/stations/arcana_bench.json`, which
+   `tools/progression/station_recipes.py exile:arcana_bench` fills from the ledger's `station` column: 71 grid recipes
+   for 63 rows. The other 28 rows are made by altars, rituals, the apparatus or a casting basin and keep those.
+2. **Act 1, on the stump:** a book, a candle, three planks and two logs. Iron's inscription table and scroll forge
+   (Act 1) are its earliest recipes. It trains Arcana per ingredient (1.0, as the engineering bench).
+3. **The study is a room, the carpenter's shop's way.** Candles, the lectern, bookshelves, the writing desks (Iron's
+   inscription table and scroll forge, Ars' scribe's table) and shared chests join by the tags `workshop/arcana/*`;
+   the room's help is that the bench's rack reads every shelf in it. The rule is now general (`crafting/StationRooms`,
+   a workshop file's `grid_hub`): the carpenter's shop uses it too. Nothing in the room is required.
+4. **Later phases:** the bench's worktop writes logic-card tests and edits decks (#1499), then unravelling (#1028);
+   the study's candlelight and moon conditions (#1185) wait on recipes that want them.

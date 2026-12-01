@@ -28,18 +28,23 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * #1158). {@code boosts} are what the world does for a recipe ({@link Workshop.Boost}, #1159): a condition is a
  * {@code @} kind the scanner reads off an appliance's place ({@code @water}, {@code @heat/hot}) or any appliance kind
  * ({@code vent}); boosts only ever help, so no recipe needs one. The appliances are the block tags
- * {@code exile_core:workshop/<domain>/appliances} and {@code exile_core:workshop/<domain>/<kind>}. A domain with no
- * file uses the defaults, with the domain id as its skill.
+ * {@code exile_core:workshop/<domain>/appliances} and {@code exile_core:workshop/<domain>/<kind>}. {@code grid_hub}
+ * names the kind that makes a room of a grid-station workshop ({@code crafting/StationRooms}: the carpenter's shop,
+ * the Arcana study): a grid station in {@code workshop/<domain>/grid} standing in such a room reads every shelf of it.
+ * A domain with no file uses the defaults, with the domain id as its skill.
  */
 public final class WorkshopDomains extends SimpleJsonResourceReloadListener {
     public static final WorkshopDomains INSTANCE = new WorkshopDomains();
 
     public record Domain(String id, String skill, List<String> skills, boolean heat, int maxBlocks, double speedPerKind,
-                         double minTimeFactor, @Nullable String yieldStat, double stroke, List<Workshop.Boost> boosts) {
+                         double minTimeFactor, @Nullable String yieldStat, double stroke, List<Workshop.Boost> boosts,
+                         @Nullable String gridHub) {
         /** The appliance tags' prefix. */
         public String prefix() { return "workshop/" + id + "/"; }
 
-        static Domain defaults(String id) { return new Domain(id, id, List.of(id), true, 48, 0.08, 0.5, null, 0.05, List.of()); }
+        static Domain defaults(String id) {
+            return new Domain(id, id, List.of(id), true, 48, 0.08, 0.5, null, 0.05, List.of(), null);
+        }
     }
 
     private final Map<String, Domain> domains = new TreeMap<>();
@@ -74,7 +79,8 @@ public final class WorkshopDomains extends SimpleJsonResourceReloadListener {
                 GsonHelper.getAsDouble(o, "speed_per_kind", d.speedPerKind()),
                 GsonHelper.getAsDouble(o, "min_time_factor", d.minTimeFactor()),
                 o.has("yield_stat") ? GsonHelper.getAsString(o, "yield_stat") : null,
-                GsonHelper.getAsDouble(o, "stroke", d.stroke()), boosts(o));
+                GsonHelper.getAsDouble(o, "stroke", d.stroke()), boosts(o),
+                o.has("grid_hub") ? GsonHelper.getAsString(o, "grid_hub") : null);
     }
 
     private static List<Workshop.Boost> boosts(JsonObject o) {
@@ -88,4 +94,7 @@ public final class WorkshopDomains extends SimpleJsonResourceReloadListener {
     }
 
     public Domain get(String id) { return domains.getOrDefault(id, Domain.defaults(id)); }
+
+    /** Every workshop with a file. */
+    public java.util.Collection<Domain> all() { return List.copyOf(domains.values()); }
 }

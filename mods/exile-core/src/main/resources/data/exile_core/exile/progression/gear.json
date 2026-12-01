@@ -1170,6 +1170,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:arcana_bench",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arolla_pine_crafting_stump",
       "act": 0,
       "change": "keep"
