@@ -2678,10 +2678,11 @@ written at every server start) names the cost per mod. Defaults applied; each is
    largest allocation site in the game. The pack already cuts D&D's two cog cranks for Gears n' Kinetics' and hides
    the gear motor (`cuts.md`, create-core wave 3), so the swap had nothing left to do. Gears n' Kinetics stays the
    gears mod; its creative-tab de-duplication stays. Undo: drop the enum entry.
-9. **Create: Advanced Electricity's camera samples no block textures** (Exile Compat `ELECTRICITY_NO_TEXTURE_SAMPLER`).
+9. **Create: Advanced Electricity's camera samples block textures lazily** (Exile Compat `ELECTRICITY_LAZY_TEXTURES`).
    After every join it baked the model of all 45 K blocks on the render thread in one tick, read their textures and
    uploaded the colours to the server for its camera: a freeze after joining and every block model pinned for the
-   session. Its camera now draws blocks in their map colours, its own fallback. Undo: drop the enum entry.
+   session. That sampler stays off; since #1265 the server asks a client for only the blocks its cameras see (at most
+   4,096 per server run), and a block draws in its map colour until its colours arrive. Undo: drop the enum entry.
 10. **Iris's resource-path rule without its injects** (Exile Compat `IRIS_RESOURCE_PATHS`): same rule (capitals allowed,
     `DUMMY` refused), no callback object per character of every path checked (22 GB of garbage in 20 minutes).
 

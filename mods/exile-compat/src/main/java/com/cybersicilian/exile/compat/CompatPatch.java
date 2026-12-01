@@ -81,10 +81,12 @@ public enum CompatPatch {
     IRIS_RESOURCE_PATHS(Set.of("ResourceLocationPathMixin"), Set.of("net.irisshaders.iris.mixin.texture.MixinResourceLocation"),
             Mods.IRIS),
     /**
-     * Create: Advanced Electricity's camera texture sampler off: it baked every block's model on the render thread after
-     * each join and kept them all (#1047); its camera falls back to map colours.
+     * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
+     * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
+     * for just the blocks the camera sees, a bounded table ({@code electricity.CameraTextures}, #1265).
      */
-    ELECTRICITY_NO_TEXTURE_SAMPLER("BlockTextureSamplerMixin", null, Mods.ADVANCED_ELECTRICITY),
+    ELECTRICITY_LAZY_TEXTURES(Set.of("BlockTextureSamplerMixin", "BlockTextureSamplerAccess", "BlockTexturesMixin"),
+            Set.of(), Mods.ADVANCED_ELECTRICITY),
     /**
      * JEI builds no GUI of its own beside EMI: no ingredient list, search index or overlay, only the library EMI reads
      * its plugins from ({@code jei.EmiOnlyJei}, #1263). No mixin: JEI's own {@code IJeiFeatures.disableJeiGui}.

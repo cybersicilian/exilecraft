@@ -580,3 +580,14 @@ offers for exactly this, so no JEI ingredient list, search index, overlay or boo
 recipes, categories and ingredients from JEI's library half, which keeps one small registered-ingredient index of its
 own. Not taken: dropping JEI (about 30 JEI-only mods' recipes would leave EMI) or a mixin into JEI's startup (the API
 switch does the same). Undo: drop the `JEI_GUI_OFF` entry. Measuring the saving is left to Ian (docs/memory-budget.md).
+
+## Advanced Electricity's camera samples textures lazily (#1265)
+
+Default call (sweep lane mem30, not Ian's): the camera's texture colours come back, sampled only for blocks a camera
+actually looks up, instead of the whole registry after every join. The server asks one connected player at a time for
+up to 128 missing blocks; that client samples 16 a tick with the mod's own per-face sampler and uploads through the
+mod's own packet. Bound: 4,096 blocks per server run (about 8 MB at most, against roughly 90 MB for the old full
+table on the server). Until a block's colours arrive, the camera draws it in its map colour, as before. Not taken:
+sampling on the client from what the player's own chunks hold (a camera can watch land the viewer hasn't loaded).
+Undo: drop `ELECTRICITY_LAZY_TEXTURES` (the camera then has no textures at all, and the whole-registry sampler runs
+again only if the `BlockTextureSamplerMixin` cancel goes too).

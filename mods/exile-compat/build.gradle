@@ -24,6 +24,10 @@ repositories {
         filter { includeGroup 'maven.modrinth' }
     }
     exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+    exclusiveContent {
         forRepository { maven { name = 'Bawnorton'; url = 'https://maven.bawnorton.com/releases' } }
         filter { includeGroup 'com.github.bawnorton.mixinsquared' }
     }
@@ -113,6 +117,10 @@ dependencies {
     // JEI 19.76.1.484 (project u6dRKJwZ, version Eynzc0hl; MIT), the file pack/mods/jei.pw.toml pins: only compiled
     // against, for its plugin API (jei.EmiOnlyJei turns JEI's own GUI off beside EMI, #1263).
     compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // Create: Advanced Electricity 1.0.10 (CurseForge project 1743391, file 9482843: the file
+    // pack/mods/create-advanced-electricity-addon.pw.toml pins), only compiled against: its camera's lazy texture
+    // sampling (electricity.CameraTextures, mixin/electricity, #1265).
+    compileOnly 'curse.maven:create-advanced-electricity-1743391:9482843'
     compileOnly "maven.modrinth:numismatics:${numismatics_version}"
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"

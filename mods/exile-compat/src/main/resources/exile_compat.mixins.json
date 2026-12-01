@@ -25,11 +25,13 @@
     "cctweaked.ItemGroupsMixin",
     "accessories.PlayerSlotsMixin",
     "iris.ResourceLocationPathMixin",
-    "unload.RegisterEventUnloadMixin"
+    "unload.RegisterEventUnloadMixin",
+    "electricity.BlockTexturesMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",
-    "electricity.BlockTextureSamplerMixin"
+    "electricity.BlockTextureSamplerMixin",
+    "electricity.BlockTextureSamplerAccess"
   ],
   "injectors": {
     "defaultRequire": 1
