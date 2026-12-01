@@ -147,6 +147,8 @@ def load(idxdir):
             for m in d.get("mods", []):
                 if m.get("id"):
                     mods.add(m["id"])
+            if not d.get("mods"):  # a source folder of ours (no mods.toml): its registered namespaces are its mods
+                mods.update(i.split(":")[0] for i in d.get("items", []) + d.get("blocks", []) if ":" in i)
             for sub in d.get("jarjar", {}).values():
                 mw(sub)
         mw(d)
