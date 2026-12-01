@@ -6,6 +6,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 
 /**
  * One invasion as data: {@code data/<ns>/legends/invasions/<path>.json}. The Terraria-style event above a raid band:
@@ -23,9 +25,25 @@ import java.util.List;
  * @param requires     mods the file waits for ({@code InvasionDefinitions} leaves it out while one is missing)
  * @param minPollution the pollution line: only towns whose air pressure (0 to 1) is at least this are heralded
  * @param target       what the waves march on: the centre, or the polluter (docs/invasions-and-defense.md)
+ * @param when         which nights it comes on (#1240): any night, or only a new moon
+ * @param biomes       ids or {@code #tags}; only a town with one of them near it is heralded (none: any town)
+ * @param fromWater    {@code "from": "water"}: each wave musters on open water where the town has some (#1240)
+ * @param drop         what each invader killed leaves, the stuff of its answer (invasion rule 4), if any
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
-                                 List<Wave> waves, List<String> requires, double minPollution, RaidTarget target) {
+                                 List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
+                                 When when, List<String> biomes, boolean fromWater, Optional<Drop> drop) {
+    /** The nights an invasion comes on. */
+    public enum When {
+        NIGHT,
+        /** Moon phase 4: the herald goes up the night before. */
+        NEW_MOON
+    }
+
+    /** {@code count} of {@code item} from each invader killed. */
+    public record Drop(String item, int count) {
+    }
+
     /** What a group does besides fighting. */
     public enum Role {
         /** Marches on the centre and fights what it meets. */
@@ -81,14 +99,24 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
                 int count = go.has("count") ? go.get("count").getAsInt() : 1;
                 int points = go.has("points") ? go.get("points").getAsInt() : 1;
                 if (count < 1 || points < 0) throw new IllegalArgumentException(id + ": bad count or points");
-                Role role = Role.valueOf(str(go, "role", "fighter").toUpperCase(java.util.Locale.ROOT));
+                Role role = Role.valueOf(str(go, "role", "fighter").toUpperCase(Locale.ROOT));
                 gs.add(new Group(go.get("entity").getAsString(), count, points, role));
             }
             waves.add(new Wave(List.copyOf(gs)));
         }
         if (waves.isEmpty()) throw new IllegalArgumentException(id + ": no waves");
+        When when = When.valueOf(str(o, "when", "night").toUpperCase(Locale.ROOT));
+        List<String> biomes = new ArrayList<>();
+        if (o.has("biomes")) o.getAsJsonArray("biomes").forEach(e -> biomes.add(e.getAsString()));
+        Optional<Drop> drop = Optional.empty();
+        if (o.has("drop")) {
+            JsonObject d = o.getAsJsonObject("drop");
+            int n = d.has("count") ? d.get("count").getAsInt() : 1;
+            if (!d.has("item") || n < 1) throw new IllegalArgumentException(id + ": a drop needs an item and a count");
+            drop = Optional.of(new Drop(d.get("item").getAsString(), n));
+        }
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
-                line, target);
+                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop);
     }
 
     private static String str(JsonObject o, String key, String fallback) {

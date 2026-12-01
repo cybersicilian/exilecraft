@@ -26,6 +26,14 @@ public final class InvasionPlan {
     private InvasionPlan() {
     }
 
+    /** Vanilla's moon phase with no light: {@code day % 8 == 4}. */
+    public static final int NEW_MOON = 4;
+
+    /** Whether an invasion that comes {@code when} may be heralded on {@code day}: it comes the next night (#1240). */
+    public static boolean heralds(InvasionDefinition.When when, long day) {
+        return when != InvasionDefinition.When.NEW_MOON || Math.floorMod(day + 1, 8) == NEW_MOON;
+    }
+
     /** A heralded invasion begins on the first night after the day it was heralded. */
     public static boolean begins(long heraldDay, long day, boolean night) {
         return night && day > heraldDay;

@@ -14,7 +14,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Piece | Where | State |
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
-| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; two rosters, the Hollowed Muster (#421 playtest) and Smog Night (MineTorio's biters, #1146) |
+| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; three rosters, the Hollowed Muster (#421 playtest), Smog Night (MineTorio's biters, #1146) and the Drowned Muster (Alex's Caves' Deep Ones, #1240) |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
 | Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); residents and recruits follow (#1281, #1282) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
@@ -70,7 +70,10 @@ first one at once: a hangar opened, a Reach key taken; after that it recurs like
 one invasion a night, and a town rests 5 days after one. **Built (#1146):** the pollution line, as `min_pollution`
 (an invasion is heralded only at a town whose air pressure, the mean over 4 chunks round its centre, clears it);
 `requires` (mods the file waits for); and `unlock` may name a Commons flag (`killed/minecraft:wither`) as well as
-Frontier's `boss/` flags.
+Frontier's `boss/` flags. **Built (#1240):** `when: new_moon` (heralded the night before a new moon, day % 8 = 3, so
+it comes on it); `biomes` (ids or `#tags`, as a raid force's: only a town with one near it is heralded); `from:
+water` (the herald and each wave take the nearest side with open water 48 blocks out, else the land as usual); and
+`drop` (an item and a count that each invader killed leaves, rule 4).
 
 **`target`.** What the force goes for: `centre` (default), `stores` (Commons stockpiles), `loudest` (the block
 making the most sound nearby), `polluter` (the machine adding the most pollution) or `players` (those in the
@@ -87,7 +90,7 @@ reaches the edge of town teleports away and its stack is gone, counted in the sa
 
 ## The roster
 
-Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239). The first is built; the rest are data on the framework above once their mobs exist.
+Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239). The Hollowed Muster, Smog Night and the Drowned Muster are built; the rest are data on the framework above once their mobs exist.
 
 | # | Invasion | Act | When | Who comes | Verb (what it tests) | Target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -104,7 +107,7 @@ Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md
 | 11 | **Hangar crews** (three) | 9 | First when its hangar opens, then recurs | The war engine's crew | An exam: two earlier verbs at once (below) | Centre |
 | 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
 | 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
-| 14 | **The Drowned Muster** | 4 | New moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, harbour chain) | Centre |
+| 14 | **The Drowned Muster** | 4 | After the Foundry Keeper, new moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, iron portcullis on the water gate) | Centre |
 
 Notes, one per row:
 
@@ -143,6 +146,14 @@ Notes, one per row:
 13. **The Last Muster.** Every Hollowed role at once, before the Dark Realm. Hollowed townsfolk (defectors) stand
     with the guards. It returns while the Hollow Star stands; when the Star falls the creed is broken and every
     Hollowed invasion stops for good (the story's Hollowed arc). The others go on.
+14. **The Drowned Muster.** Alex's Caves' Deep Ones come up out of the sea (#1240, built:
+    `legends/invasions/drowned_muster.json`). After the Foundry Keeper (`boss/foundry_keeper`, Act 4, the Deep Ones'
+    ledger act), on a new-moon night, only at a town with an ocean or a beach within 48 blocks (`#minecraft:is_ocean`,
+    `#minecraft:is_beach`). The herald points to the water, and each wave musters on open water where the town has
+    some. Four waves: deep ones, then knights (the breachers) and mages. The answer is a sea wall on the shore and
+    Macaw's iron portcullis across the water gate (the pack has no harbour chain; knights break the wooden one). Each
+    invader killed leaves two abyssmarine, the Deep Ones' ruin stone, which the masonry table cuts into the wall. A
+    town friendly with the Deep Ones is passed by (`legends/factions/deep_ones.json`).
 
 The nightly bands go on between invasions. Each band now belongs to a force: it is a small detachment of one
 unlocked invasion's force (Hollowed bands after the Muster, shardling bands after the Brood), and before any
@@ -188,6 +199,7 @@ bands from that force (below).
 | Hangar crews | Act 9 Create parts | | |
 | Reach incursions | That Reach's material, at a low rate | A second source of each key's material | |
 | The Last Muster | The broken creed (a lore item) | The Chronicle's last Hollowed line | Defectors stay |
+| Drowned Muster | Abyssmarine, two per invader (built, #1240) | The **sea wall**, cut at the masonry table; Macaw's iron portcullis on the water gate | |
 
 **War banners** (decided, Ian, 2026-11-29). Every invasion's standard-bearer drops its banner. Hung inside a town,
 it stops that force's nightly bands at that town: the force has been beaten there, and its small parties keep away.
@@ -234,6 +246,7 @@ The defence system is this table: one answer per threat, each something built in
 | Climbers | A one-block lip; **barbed coping** | Act 2 |
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
 | Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
+| From the water | A sea wall on the shore; Macaw's iron portcullis across the water gate | Act 4 |
 | Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
 | Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
 | Listeners | **Dampers** on machines; the alarm bell or a lure arrow at a killing ground | Act 6 |

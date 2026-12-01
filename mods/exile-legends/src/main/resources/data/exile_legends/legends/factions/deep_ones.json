@@ -1,5 +1,5 @@
 {
-  "_comment": "Alex's Caves' Deep Ones (docs/mob-uses-and-factions.md \u00a7 4, #1239). Start wary. Wants: pearls and fish. Their own barter counts as trade (follow-up). The Drowned Muster (#1240) is theirs when built.",
+  "_comment": "Alex's Caves' Deep Ones (docs/mob-uses-and-factions.md \u00a7 4, #1239). Start wary. Wants: pearls and fish. Their own barter counts as trade (follow-up). The Drowned Muster (invasions/drowned_muster.json, #1240) is theirs, and passes a friendly town by.",
   "name": "The Deep Ones",
   "requires": [
     "alexscaves"
@@ -16,5 +16,7 @@
   ],
   "locked": false,
   "forces": [],
-  "invasions": []
+  "invasions": [
+    "exile_legends:drowned_muster"
+  ]
 }

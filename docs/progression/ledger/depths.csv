@@ -169,7 +169,7 @@ alexscaves,alexscaves:block_of_*_neodymium,Neodymium blocks,block,3,the Magnetic
 alexscaves,alexscaves:*metal_*,"Scrap metal, rebar, scaffolding, barrels",block,3,the Magnetic Caves (Act 3); pieces at the station,exile:workbench,construction,15,keep,none,,metal swarf smelts to scrap metal
 alexscaves,alexscaves:rusty_*,Rusty metal set,block,3,the Magnetic Caves (Act 3); pieces at the station,exile:workbench,construction,15,keep,none,,ruin decor
 alexscaves,alexscaves:scrap_metal*,Scrap metal,block,3,the Magnetic Caves (Act 3),,,,keep,none,,smelted metal swarf
-alexscaves,alexscaves:*abyssmarine*,Abyssmarine palette,block,4,"the Abyssal Chasm, under deep ocean (Act 4); pieces at the station",exile:masonry_table,construction,22,keep,none,,Deep One ruin stone
+alexscaves,alexscaves:*abyssmarine*,Abyssmarine palette,block,4,"the Abyssal Chasm, under deep ocean (Act 4), and the Drowned Muster: two per Deep One killed (#1240); pieces at the station",exile:masonry_table,construction,22,keep,none,,Deep One ruin stone; the sea wall against the Drowned Muster
 alexscaves,alexscaves:muck,Muck,block,4,"the Abyssal Chasm, under deep ocean (Act 4)",,,,keep,none,,drops sea glass shards
 alexscaves,alexscaves:marine_snow,Marine snow,block,4,"the Abyssal Chasm, under deep ocean (Act 4)",,,,keep,none,,revives dead coral
 alexscaves,alexscaves:tube_worm,Tube worm,block,4,"the Abyssal Chasm, under deep ocean (Act 4)",,,,keep,none,,

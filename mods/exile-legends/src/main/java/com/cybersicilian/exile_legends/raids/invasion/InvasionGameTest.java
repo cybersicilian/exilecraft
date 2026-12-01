@@ -122,4 +122,25 @@ public final class InvasionGameTest {
             if (!data.lastEnded.containsKey(MUSTER)) helper.fail("the end day should be kept for the cooldown");
         });
     }
+
+    /** #1240: from the water, a wave musters on the side with open water out there; by land, on the side it was sent. */
+    @GameTest(template = "empty")
+    public static void aMusterFromTheWaterRisesOnTheSeaSide(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+        for (int dx = -64; dx <= 64; dx += 16) {
+            for (int dz = -64; dz <= 64; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
+        }
+        BlockPos east = InvasionSpawner.surface(level, center.east(InvasionSpawner.MUSTER));
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) level.setBlockAndUpdate(east.offset(dx, -1, dz), Blocks.WATER.defaultBlockState());
+        }
+        double west = Math.PI;
+        if (Math.abs(InvasionSpawner.waterSide(level, center, west).orElse(-1)) > 1e-6) helper.fail("the sea lies east");
+        BlockPos at = InvasionSpawner.muster(level, center, west, true).orElseThrow();
+        if (at.getX() <= center.getX()) helper.fail("a wave from the water should muster east, on the sea");
+        BlockPos land = InvasionSpawner.muster(level, center, west, false).orElseThrow();
+        if (land.getX() >= center.getX()) helper.fail("a wave by land comes from the side it was sent");
+        helper.succeed();
+    }
 }

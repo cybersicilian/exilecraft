@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
@@ -30,15 +32,37 @@ final class InvasionSpawner {
     private InvasionSpawner() {
     }
 
-    /** A ticking surface spot {@link #MUSTER} out at {@code angle}, else the nearest of seven others round the town. */
-    static Optional<BlockPos> muster(ServerLevel level, BlockPos center, double angle) {
+    /**
+     * A ticking surface spot {@link #MUSTER} out at {@code angle}, else the nearest of seven others round the town. From
+     * the water, the nearest side with open water out there comes first (#1240), else the land as usual.
+     */
+    static Optional<BlockPos> muster(ServerLevel level, BlockPos center, double angle, boolean fromWater) {
+        double from = fromWater ? waterSide(level, center, angle).orElse(angle) : angle;
         for (int i = 0; i < 8; i++) {
-            double a = angle + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * Math.PI / 4;
-            BlockPos p = new BlockPos(center.getX() + (int) (Math.cos(a) * MUSTER), center.getY(),
-                    center.getZ() + (int) (Math.sin(a) * MUSTER));
+            BlockPos p = ring(center, turn(from, i));
             if (level.isPositionEntityTicking(p)) return Optional.of(surface(level, p));
         }
         return Optional.empty();
+    }
+
+    /** The nearest of the eight sides to {@code angle} with open water {@link #MUSTER} out, among loaded ground. */
+    static OptionalDouble waterSide(ServerLevel level, BlockPos center, double angle) {
+        for (int i = 0; i < 8; i++) {
+            BlockPos p = ring(center, turn(angle, i));
+            if (level.isLoaded(p) && level.getFluidState(surface(level, p).below()).is(FluidTags.WATER)) {
+                return OptionalDouble.of(turn(angle, i));
+            }
+        }
+        return OptionalDouble.empty();
+    }
+
+    /** The {@code i}th side tried from {@code angle}: itself, then an eighth either way, a quarter, and so on. */
+    private static double turn(double angle, int i) {
+        return angle + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * Math.PI / 4;
+    }
+
+    private static BlockPos ring(BlockPos center, double a) {
+        return new BlockPos(center.getX() + (int) (Math.cos(a) * MUSTER), center.getY(), center.getZ() + (int) (Math.sin(a) * MUSTER));
     }
 
     static BlockPos surface(ServerLevel level, BlockPos p) {

@@ -116,4 +116,39 @@ class InvasionTest {
         assertEquals(com.cybersicilian.exile_legends.raids.RaidTarget.CENTRE, muster.target(), "the centre by default");
         assertEquals(0, muster.minPollution());
     }
+
+    /** The Drowned Muster (#1240): the Deep Ones, from the sea at seaside towns on a new moon, after the Foundry Keeper. */
+    @Test
+    void theDrownedMusterComesFromTheSeaOnANewMoon() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:drowned_muster", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/drowned_muster.json"))));
+        assertEquals("The Drowned Muster", d.name(), "the herald names it");
+        assertEquals(java.util.List.of("alexscaves"), d.requires());
+        assertEquals("boss/foundry_keeper", d.unlock(), "Act 4");
+        assertEquals(InvasionDefinition.When.NEW_MOON, d.when());
+        assertEquals(java.util.List.of("#minecraft:is_ocean", "#minecraft:is_beach"), d.biomes(), "seaside towns only");
+        assertTrue(d.fromWater());
+        assertEquals(java.util.Optional.of(new InvasionDefinition.Drop("alexscaves:abyssmarine", 2)), d.drop());
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.entity().startsWith("alexscaves:deep_one")));
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).filter(g -> g.role() == InvasionDefinition.Role.BREACHER)
+                .allMatch(g -> g.entity().equals("alexscaves:deep_one_knight")), "knights breach the water gate");
+        InvasionDefinition muster = InvasionDefinition.parse("exile_legends:hollowed_muster", json(MUSTER));
+        assertEquals(InvasionDefinition.When.NIGHT, muster.when(), "any night by default");
+        assertEquals(java.util.List.of(), muster.biomes(), "any town by default");
+        assertFalse(muster.fromWater());
+        assertEquals(java.util.Optional.empty(), muster.drop());
+    }
+
+    /** A new-moon invasion is heralded only the night before the new moon (day % 8 == 4), so it comes on it. */
+    @Test
+    void aNewMoonInvasionIsHeraldedTheNightBefore() {
+        for (long day = 0; day < 24; day++) {
+            assertEquals(day % 8 == 3, InvasionPlan.heralds(InvasionDefinition.When.NEW_MOON, day), "day " + day);
+            assertTrue(InvasionPlan.heralds(InvasionDefinition.When.NIGHT, day));
+        }
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"when\": \"full_moon\", \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")));
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"drop\": {\"count\": 2}, \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")));
+    }
 }

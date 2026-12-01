@@ -6,6 +6,7 @@ import com.cybersicilian.exile_legends.factions.FactionHooks;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_legends.raids.ForceHabits;
 import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -18,8 +19,10 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -29,6 +32,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -93,9 +98,9 @@ public final class InvasionManager {
                     && !SettlementData.get(server).hasFlag(def.unlock())) continue; // Frontier's boss/ or Commons' killed/
             Long ended = data.lastEnded.get(def.id());
             if (ended != null && day < ended + def.cooldownDays()) continue;
-            if (RNG.nextDouble() >= def.chance()) continue;
+            if (!InvasionPlan.heralds(def.when(), day) || RNG.nextDouble() >= def.chance()) continue;
             List<SettlementData.Town> fit = watched.stream()
-                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def))
+                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def))
                     .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())).toList(); // #1239
             if (fit.isEmpty()) continue;
             herald(server, data, def, fit.get(RNG.nextInt(fit.size())), day);
@@ -110,13 +115,20 @@ public final class InvasionManager {
         return level != null && ExileServices.pollution().pressure(level, t.center, RaidManager.AIR_RADIUS) >= def.minPollution();
     }
 
-    /** Announces {@code def} against {@code town} for the next night. */
+    /** Whether one of the invasion's biomes is near the town (the Drowned Muster's sea, #1240); any town for none. */
+    private static boolean near(MinecraftServer server, SettlementData.Town t, InvasionDefinition def) {
+        ServerLevel level = RaidManager.level(server, t.dimension);
+        return level != null && ForceHabits.near(level, t.center, def.biomes());
+    }
+
+    /** Announces {@code def} against {@code town} for the next night, from the side it will come (the water's, if from it). */
     public static void herald(MinecraftServer server, InvasionData data, InvasionDefinition def,
                               SettlementData.Town town, long day) {
+        ServerLevel level = RaidManager.level(server, town.dimension);
         double angle = RNG.nextDouble() * Math.PI * 2;
+        if (level != null && def.fromWater()) angle = InvasionSpawner.waterSide(level, town.center, angle).orElse(angle);
         data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle);
         data.setDirty();
-        ServerLevel level = RaidManager.level(server, town.dimension);
         if (level == null) return;
         String toward = InvasionPlan.compass(angle);
         ChronicleData.record(level, "invasion_heralded", town.center,
@@ -140,7 +152,7 @@ public final class InvasionManager {
         }
         ServerLevel level = RaidManager.level(server, town.dimension);
         if (level == null) return Optional.of(Component.translatable("commands.exile_legends.raid.no_level"));
-        if (InvasionSpawner.muster(level, town.center, angle).isEmpty()) {
+        if (InvasionSpawner.muster(level, town.center, angle, def.fromWater()).isEmpty()) {
             return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
         }
         data.herald = null;
@@ -199,7 +211,7 @@ public final class InvasionManager {
                                  long now) {
         int w = a.wavesSent;
         double angle = InvasionPlan.side(w, a.firstAngle);
-        Optional<BlockPos> at = InvasionSpawner.muster(level, center, angle);
+        Optional<BlockPos> at = InvasionSpawner.muster(level, center, angle, def.fromWater());
         a.wavesSent++;
         a.lastWaveTick = now;
         a.lastWavePoints = 0;
@@ -310,7 +322,15 @@ public final class InvasionManager {
         if (m != null) {
             data.active.killedPoints += m.points;
             data.setDirty();
+            InvasionDefinitions.INSTANCE.get(data.active.id).flatMap(InvasionDefinition::drop).ifPresent(d -> drop(event, d));
         }
+    }
+
+    /** Invasion rule 4: each invader killed leaves the stuff of its answer (the Drowned Muster's abyssmarine, #1240). */
+    private static void drop(LivingDeathEvent event, InvasionDefinition.Drop d) {
+        ResourceLocation rl = ResourceLocation.tryParse(d.item());
+        Optional<Item> item = rl == null ? Optional.empty() : BuiltInRegistries.ITEM.getOptional(rl);
+        item.ifPresent(i -> event.getEntity().spawnAtLocation(new ItemStack(i, d.count())));
     }
 
     /** Invaders saved in a chunk after their invasion ended never come back; live ones get their town target again. */

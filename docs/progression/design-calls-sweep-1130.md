@@ -732,3 +732,22 @@ Defaults taken:
    the angler looks at, up to 24 blocks off, whatever the charge (looking at nothing in reach casts as Tide does). The
    fish to target is the species held in the other hand (one caught before): it bites four times as often, still
    only where its water's gates let it bite. Both are Tide fork hooks (change 9) fed by Core.
+
+## The Drowned Muster (#1240)
+Defaults for the 14th invasion (`legends/invasions/drowned_muster.json`):
+
+1. **Act 4 is the Foundry Keeper's fall** (`boss/foundry_keeper`), the Deep Ones' ledger act and the Gleaning's
+   unlock too. Two invasions may share an unlock; they never share a night (one a night across the world).
+2. **Seaside is an ocean or a beach** (`#minecraft:is_ocean`, `#minecraft:is_beach`) within 48 blocks of the centre,
+   sampled like a raid force's biomes. Rivers and lakes don't count.
+3. **New moon: heralded the night before** (day % 8 = 3), so it comes on the new moon. With one night in eight
+   eligible, the chance is 0.5 and the cooldown 7 days, so it can come every new moon and comes about every other.
+4. **From the water**: the herald and each wave take the nearest of the eight sides with open water 48 blocks out,
+   so later waves still come round the shore; a town whose water isn't loaded gets a land muster as usual.
+5. **No harbour chain in the pack** (Macaw's has none), so the water gate's answer is Macaw's iron portcullis
+   (forge, Smithing 5), already gated. Knights are the breachers, which break the wooden one.
+6. **The drop is abyssmarine, two per invader killed** (rule 4: the mod's own item, the Deep Ones' ruin stone), cut
+   into the sea wall at the masonry table. A new optional `drop` on any invasion file; the Deep Ones' own loot tables
+   stay empty.
+7. **Four waves**: five deep ones; then deep ones and two knights; then knights and a mage; then three knights and two
+   mages among the deep ones. Group sizes scale with players watching as every invasion's do.
