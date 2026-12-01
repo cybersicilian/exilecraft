@@ -119,7 +119,8 @@ public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairCol
     }
 
     private static <T> Optional<T> choose(List<T> options, ToIntFunction<T> weight, long seed) {
-        long total = options.stream().mapToLong(o -> Math.max(0, weight.applyAsInt(o))).sum();
+        long total = 0;
+        for (T o : options) total += Math.max(0, weight.applyAsInt(o));
         if (total <= 0) return Optional.empty();
         long roll = Math.floorMod(seed, total);
         for (T o : options) {
