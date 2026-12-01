@@ -3272,8 +3272,8 @@
     },
     {
       "id": "botania:lens_clip",
-      "act": 6,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "botania:lexica_botania",

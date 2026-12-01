@@ -1826,10 +1826,6 @@
       "required": false
     },
     {
-      "id": "farmers_spell:mithril_cheese",
-      "required": false
-    },
-    {
       "id": "farmers_spell:mozhao",
       "required": false
     },

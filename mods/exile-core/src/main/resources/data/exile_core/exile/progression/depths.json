@@ -3258,9 +3258,7 @@
     {
       "id": "alexscaves:submarine",
       "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22
+      "change": "hide"
     },
     {
       "id": "alexscaves:subterranodon_egg",
@@ -4727,8 +4725,8 @@
     },
     {
       "id": "deeperdarker:dampens_vibrations",
-      "act": 6,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "deeperdarker:dark_heart_gloomsherd",

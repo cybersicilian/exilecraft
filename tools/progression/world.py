@@ -92,6 +92,20 @@ def load(idxdir):
                 tags[t] = vals
             else:
                 tags[t] |= vals
+        # our fluid tags too: a recipe that asks for #c:molten_adamant is no hole when our data pack or Exile Tinkers
+        # fills the tag (only the jars' fluid tags were read, so every pour into our own molten metals read as empty)
+        for p in glob.glob(os.path.join(base, "*/tags/fluid/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/fluids/**/*.json"), recursive=True):
+            rel = os.path.relpath(p, base).split(os.sep)
+            t = rel[0] + ":fluid/" + "/".join(rel[3:])[:-5]
+            try:
+                j = json.load(open(p))
+            except Exception:
+                continue
+            vals = set(x if isinstance(x, str) else x.get("id", "") for x in j.get("values", []))
+            if j.get("replace"):
+                tags[t] = vals
+            else:
+                tags[t] |= vals
     # data pack recipes
     touched, disabled = {}, set()
     for p in glob.glob(os.path.join(DP, "*/recipe/**/*.json"), recursive=True):

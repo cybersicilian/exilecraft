@@ -72,10 +72,10 @@
     },
     {
       "id": "clay:horse/lapis",
-      "act": 1,
+      "act": 3,
       "change": "recipe",
       "skill": "summoning",
-      "level": 1,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -96,10 +96,10 @@
     },
     {
       "id": "clay:horse/soul_sand",
-      "act": 1,
+      "act": 4,
       "change": "recipe",
       "skill": "summoning",
-      "level": 1,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -237,7 +237,7 @@
     },
     {
       "id": "exile_core:resonance_cell",
-      "act": 2,
+      "act": 3,
       "change": "recipe",
       "skill": "engineering",
       "station": "exile:workbench"
@@ -381,7 +381,7 @@
     },
     {
       "id": "modulargolems:bell",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -423,7 +423,7 @@
     },
     {
       "id": "modulargolems:carminite",
-      "act": 1,
+      "act": 6,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -441,7 +441,7 @@
     },
     {
       "id": "modulargolems:cauldron",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -519,10 +519,10 @@
     },
     {
       "id": "modulargolems:command_wand",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "summoning",
-      "level": 5,
+      "level": 10,
       "station": "minecraft:crafting_table"
     },
     {
@@ -550,7 +550,7 @@
     },
     {
       "id": "modulargolems:diamond",
-      "act": 1,
+      "act": 6,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -635,9 +635,8 @@
     },
     {
       "id": "modulargolems:enchanted_gold",
-      "act": 1,
-      "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "modulargolems:enchanted_gold_blue",
@@ -690,7 +689,7 @@
     },
     {
       "id": "modulargolems:ender_sight",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -708,7 +707,7 @@
     },
     {
       "id": "modulargolems:fiery",
-      "act": 1,
+      "act": 5,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -761,7 +760,7 @@
     },
     {
       "id": "modulargolems:fire_immune",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -836,7 +835,7 @@
     },
     {
       "id": "modulargolems:gold",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1166,7 +1165,7 @@
     },
     {
       "id": "modulargolems:ironwood",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1219,7 +1218,7 @@
     },
     {
       "id": "modulargolems:knightmetal",
-      "act": 1,
+      "act": 5,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1334,7 +1333,7 @@
     },
     {
       "id": "modulargolems:mechanical_arm",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1408,7 +1407,7 @@
     },
     {
       "id": "modulargolems:naga",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1446,7 +1445,7 @@
     },
     {
       "id": "modulargolems:netherite",
-      "act": 1,
+      "act": 6,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1667,9 +1666,8 @@
     },
     {
       "id": "modulargolems:push",
-      "act": 1,
-      "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "modulargolems:push_blue",
@@ -1685,7 +1683,7 @@
     },
     {
       "id": "modulargolems:quartz",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1703,7 +1701,7 @@
     },
     {
       "id": "modulargolems:recycle",
-      "act": 1,
+      "act": 5,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1794,7 +1792,7 @@
     },
     {
       "id": "modulargolems:slow",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1869,7 +1867,7 @@
     },
     {
       "id": "modulargolems:sponge",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1893,7 +1891,7 @@
     },
     {
       "id": "modulargolems:steeleaf",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1957,7 +1955,7 @@
     },
     {
       "id": "modulargolems:swim",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -1981,7 +1979,7 @@
     },
     {
       "id": "modulargolems:talented",
-      "act": 1,
+      "act": 7,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -2095,7 +2093,7 @@
     },
     {
       "id": "modulargolems:weak",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -2139,7 +2137,7 @@
     },
     {
       "id": "modulargolems:wither",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "station": "modulargolems:golem_workbench"
     },
@@ -2158,8 +2156,7 @@
     {
       "id": "modulargolems:wroughtnaut",
       "act": 1,
-      "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "change": "hide"
     },
     {
       "id": "modulargolems:wroughtnaut_blue",
@@ -2170,8 +2167,7 @@
     {
       "id": "modulargolems:wroughtnaut_ingot",
       "act": 1,
-      "change": "keep",
-      "station": "modulargolems:golem_workbench"
+      "change": "hide"
     },
     {
       "id": "modulargolems:wroughtnaut_purple",

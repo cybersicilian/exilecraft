@@ -1195,48 +1195,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "crabbersdelight:palm_cabinet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_sapling",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_trapdoor",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_trapdoor_bottom",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_wall_hanging_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_wall_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
       "id": "crabbersdelight:pearl",
       "act": -1,
       "change": "cut"
@@ -7466,6 +7424,341 @@
       "change": "hide"
     },
     {
+      "id": "dropthemeat:cooked_allay",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_armadillo",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_axolotl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_bat",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_bear",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_bee",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_camel",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_cat",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_dolphin",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_fox",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_frog",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_goat",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_golem_nugget",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_horse",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_iron_golem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_llama",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_monster_meat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_parrot",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_piglin_porkchop",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_red_meat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_sniffer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_squid",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_strider",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_turtle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_villager",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:cooked_white_meat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:cooked_wolf",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "dropthemeat:frozen_golem_nugget",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:piglin_porkchop",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_allay",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_armadillo",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_axolotl",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_bat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_bear",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_bee",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_camel",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_cat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_dolphin",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_fox",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_frog",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:raw_goat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_horse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_iron_golem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:raw_llama",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_monster_meat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:raw_parrot",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_red_meat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:raw_sniffer",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_squid",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:raw_strider",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_turtle",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_villager",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:raw_white_meat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "dropthemeat:raw_wolf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dropthemeat:villager_nose",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "dustydecorations:bratwurst_hot_dog",
       "act": 1,
       "change": "keep",
@@ -7544,10 +7837,10 @@
     },
     {
       "id": "exile_core:fig_seed",
-      "act": 3,
+      "act": 2,
       "change": "recipe",
       "skill": "farming",
-      "level": 15,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -7567,6 +7860,11 @@
       "skill": "farming",
       "level": 10,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:hay_albatross_nest",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:hay_alexsmobs_emu_nest",
@@ -7590,6 +7888,11 @@
     },
     {
       "id": "exile_core:hay_cassowary_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_cockatrice_nest",
       "act": 0,
       "change": "keep"
     },
@@ -7634,6 +7937,31 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hay_hybrid_birds_goose_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_hybrid_birds_guinea_fowl_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_hybrid_birds_peacock_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_hybrid_birds_swan_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_hybrid_birds_turkey_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hay_naturalist_duck_nest",
       "act": 0,
       "change": "keep"
@@ -7649,12 +7977,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hay_pelican_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hay_penguin_nest",
       "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_core:hay_potoo_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_puffin_nest",
       "act": 0,
       "change": "keep"
     },
@@ -7670,6 +8008,11 @@
     },
     {
       "id": "exile_core:hay_roadrunner_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_shima_enaga_nest",
       "act": 0,
       "change": "keep"
     },
@@ -7859,6 +8202,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_albatross_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_alexsmobs_emu_nest",
       "act": 0,
       "change": "keep"
@@ -7880,6 +8228,11 @@
     },
     {
       "id": "exile_core:twig_cassowary_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_cockatrice_nest",
       "act": 0,
       "change": "keep"
     },
@@ -7924,6 +8277,31 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_hybrid_birds_goose_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_hybrid_birds_guinea_fowl_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_hybrid_birds_peacock_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_hybrid_birds_swan_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_hybrid_birds_turkey_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_naturalist_duck_nest",
       "act": 0,
       "change": "keep"
@@ -7939,12 +8317,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_pelican_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_penguin_nest",
       "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_core:twig_potoo_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_puffin_nest",
       "act": 0,
       "change": "keep"
     },
@@ -7960,6 +8348,11 @@
     },
     {
       "id": "exile_core:twig_roadrunner_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_shima_enaga_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8583,6 +8976,11 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "expandeddelight:lemon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "expandeddelight:mac_and_cheese",
       "act": 2,
       "change": "keep",
@@ -9033,8 +9431,8 @@
     },
     {
       "id": "farmers_spell:decrepit_scrap",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "farmers_spell:dragon_pizza",
@@ -9046,11 +9444,8 @@
     },
     {
       "id": "farmers_spell:dragonskin_aspic",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "farmers_spell:alchemist_pot"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "farmers_spell:dragonskin_aspic_slice",
@@ -9091,34 +9486,34 @@
     },
     {
       "id": "farmers_spell:ember_bars",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "farmers_spell:ember_block",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "farmers_spell:ember_block_slab",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "farmers_spell:ember_pillar",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9237,11 +9632,8 @@
     },
     {
       "id": "farmers_spell:glutton_rune",
-      "act": 3,
-      "change": "keep",
-      "skill": "channeling",
-      "level": 15,
-      "station": "farmers_spell:alchemist_pot"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "farmers_spell:gluttony_chef_apron",
@@ -9270,10 +9662,10 @@
     },
     {
       "id": "farmers_spell:glyphed_ember_block",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9439,11 +9831,8 @@
     },
     {
       "id": "farmers_spell:mithril_cheese",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "farmers_spell:alchemist_pot"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "farmers_spell:mithril_knife",
@@ -9484,10 +9873,10 @@
     },
     {
       "id": "farmers_spell:polished_ember_block",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -16688,7 +17077,7 @@
     },
     {
       "id": "garnished:incomplete_weeping_tangle",
-      "act": 3,
+      "act": 4,
       "change": "keep"
     },
     {
@@ -24045,10 +24434,7 @@
     {
       "id": "kaleidoscope_cookery:oil_in_millstone",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "hide"
     },
     {
       "id": "kaleidoscope_cookery:oil_pot",
@@ -31966,7 +32352,7 @@
     {
       "id": "vinery:straw_hat",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"

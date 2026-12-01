@@ -42,6 +42,10 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/osmium",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/pearl",
       "required": false
     },

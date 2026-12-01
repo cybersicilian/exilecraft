@@ -337,7 +337,7 @@
     {
       "id": "apotheosis:lucky_foot",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "apotheosis:luminous_crystal_shard",
@@ -1129,10 +1129,7 @@
     {
       "id": "creategoggles:modifier_remover",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "creategoggles:module_goggle_unit",
@@ -2469,6 +2466,206 @@
       "skill": "smithing",
       "level": 5,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:molten_bellbronze_bucket",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_bellbronze_fluid",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cinderite_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cinderite_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cloggrum_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cloggrum_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_elementium_bucket",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_elementium_fluid",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_enderite_bucket",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_enderite_fluid",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_forgotten_metal_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_forgotten_metal_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_froststeel_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_froststeel_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_gaia_bucket",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_gaia_fluid",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_lithium_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_lithium_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_manasteel_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_manasteel_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_prometheum_bucket",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_prometheum_fluid",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_pyrium_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_pyrium_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_refined_radiance_bucket",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_refined_radiance_fluid",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_rogdorium_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_rogdorium_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_scorchsteel_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_scorchsteel_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_shadow_steel_bucket",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_shadow_steel_fluid",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_terrasteel_bucket",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_terrasteel_fluid",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_alloy_bucket",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_alloy_fluid",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_bucket",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_fluid",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_wrought_iron_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_wrought_iron_fluid",
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:moonweave_bindings",

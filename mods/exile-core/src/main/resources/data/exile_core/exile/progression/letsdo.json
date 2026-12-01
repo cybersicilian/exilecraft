@@ -6427,6 +6427,11 @@
       "station": "exile:carpentry_bench"
     },
     {
+      "id": "brewery:rope",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "brewery:sausage",
       "act": 0,
       "change": "keep",
@@ -8024,6 +8029,11 @@
       "change": "merge"
     },
     {
+      "id": "crabbersdelight:palm_cabinet",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "crabbersdelight:palm_chest_boat",
       "act": 0,
       "change": "merge"
@@ -8069,6 +8079,11 @@
       "change": "merge"
     },
     {
+      "id": "crabbersdelight:palm_sapling",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "crabbersdelight:palm_sign",
       "act": 0,
       "change": "merge"
@@ -8080,6 +8095,26 @@
     },
     {
       "id": "crabbersdelight:palm_stairs",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_trapdoor",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_trapdoor_bottom",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_wall_hanging_sign",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_wall_sign",
       "act": 0,
       "change": "merge"
     },
