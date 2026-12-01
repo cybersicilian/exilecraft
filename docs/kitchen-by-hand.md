@@ -27,7 +27,7 @@ of appliances you can see and use.
 | Knead dough | Prep Table (flour and water laid out) | Core | Built: Create's crafting dough is the table's |
 | Roll dough flat | Ube's Delight baking mat with the wooden rolling pin | Ube's Delight | Kept by #598; joins the kitchen as `prep`; Cooking XP still to hook; Bakery's second pin is settled in #579 |
 | Cut | Farmer's Delight cutting board with the Tinkers dagger | Farmer's Delight | Already in-world; Cooking XP still to hook |
-| Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); spice mixes later |
+| Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); Garnished nuts shelled (#709); spice mixes later (#1373) |
 | Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
 | Press cheese | Meadow's cheese form | Meadow | Joins the kitchen as `dairy`; one cheese (DESIGN-CALLS food item 4, #580) |
 | Cure meat with salt | Larder | **Core gap** | Issue |
@@ -62,7 +62,8 @@ calories, trains Cooking and wears the tool. The tool is an item tag (`exile_cor
 tool joins by tag. Strokes in progress are not saved; a restart loses a half-ground handful.
 
 First row: `#c:crops/wheat` under the pestle (`exile_core:mortar_and_pestle`, the same mortar alchemy grinds herbs with) becomes
-`create:wheat_flour` in 6 strokes. That is the Act 0 flour the millstone automates at Act 3.
+`create:wheat_flour` in 6 strokes. That is the Act 0 flour the millstone automates at Act 3. Each Garnished nut (ungarnished)
+shells into its cracked nut in 3 strokes, the Act 0 shelling that Create crushing automates at Act 3 (#709).
 
 ## The in-world vessel rule (to build)
 

@@ -4,6 +4,10 @@ The Command Post is a campaign table: an oak top framed in mitred boards with a 
 darker along the west coast, an inked shoreline, a river, a compass cross and two marker pins, copper for ours and
 brass for a townsperson's post), plank aprons, square legs shod in brass, and a brass pointer rod.
 
+The kitchen's Prep Table (#709) is a butcher's block: an end-grain top of small glued blocks, each with its own pith
+laid in a staggered checker of two tones and scored by the knife; its sides are long-grain staves
+glued edge to edge, with the top's end grain showing as a lip where the side meets it.
+
 Material names refer to ramps in families.json ("oak" is palette.json's wood ramp, 7 shades: 0-1 joints, 2 shadow,
 3-5 faces, 6 highlight; "parchment" 7, "ink" 3, "brass" 7, "copper" 7).
 """
@@ -11,7 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pixel_style import N, Canvas, bevel, clumps, courses, path, per_unit, stamp, streaks
+from pixel_style import N, Canvas, bevel, clumps, courses, crack, edges, path, per_unit, stamp, streaks
 
 ALL = np.ones((N, N), bool)
 
@@ -110,4 +114,50 @@ def command_post_brass(seed=204):
     return c, None
 
 
-DESIGNS = {f.__name__: f for f in (command_post_top, command_post_apron, command_post_leg, command_post_brass)}
+def butcher_block_top(seed=211):
+    """End grain: 4 px blocks (joint included) in courses offset by 2, every other block a step darker, each lit
+    along its top row with its pith in the middle, and two knife scores across the grain."""
+    label, joint = courses([(4, [4, 4, 4, 4], 0), (4, [4, 4, 4, 4], 2)] * 2)
+    row = (label - 1) // 4
+    dark = (label > 0) & (((label - 1) + row) % 2 == 1)
+    c = Canvas("oak", 4)
+    c.set(dark, 3)  # the checker: every other block from the darker heartwood
+    per_unit(c, label, seed, choices=(-1, 0, 0, 0, 1))
+    for u in np.unique(label[label > 0]):
+        cell = label == u
+        top = cell & (np.roll(label, 1, 0) != u)
+        c.shift(top, +1, 2, 6)  # lit from above
+        y, x = np.argwhere(cell & ~top & (np.roll(label, 1, 1) == u) & (np.roll(label, -1, 1) == u))[0]
+        c.shift(_at(y, x), -1, 2)  # the pith, the block's centre
+    c.set(joint, 2)
+    for pts in (((2, 3), (7, 6)), ((9, 11), (13, 13))):
+        crack(c, pts, groove=2, lip_by=0)  # knife scores
+    return c, None
+
+
+def butcher_block_side(seed=212):
+    """Long-grain staves 3-4 px wide glued edge to edge (a 1 px glue line, shade 2), vertical grain, each stave its
+    own tone. The model samples rows 4-15: row 4 is the top's end grain as a bright lip, row 15 the foot's shadow."""
+    label = np.zeros((N, N), int)
+    glue = np.zeros((N, N), bool)
+    x = 0
+    for uid, w in enumerate((4, 3, 4, 5), 1):
+        label[:, x:x + w - 1] = uid
+        glue[:, x + w - 1] = True
+        x += w
+    c = Canvas("oak", 4)
+    c.set(~glue, streaks(seed, 0, [3, 4, 5], [2, 5, 2], run=(3, 8)))
+    per_unit(c, label, seed + 1, choices=(-1, 0, 1))
+    _, left, _, right = edges(label)
+    c.shift(left, +1, 2, 6)
+    c.shift(right, -1, 2, 6)
+    c.set(glue, 2)
+    c.idx[:4, :] = c.idx[8:12, :]  # rows the model never shows repeat the stave face, so the sheet still tiles
+    c.idx[4, :] = np.where(np.arange(N) % 4 == 3, 3, 6)  # the end-grain lip, its block joints marked
+    c.idx[5, :] = np.maximum(c.idx[5, :] - 1, 2)
+    c.idx[15, :] = np.maximum(c.idx[15, :] - 1, 2)
+    return c, None
+
+
+DESIGNS = {f.__name__: f for f in (command_post_top, command_post_apron, command_post_leg, command_post_brass,
+                                   butcher_block_top, butcher_block_side)}

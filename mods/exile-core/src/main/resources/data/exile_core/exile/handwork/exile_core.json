@@ -1,5 +1,5 @@
 {
-  "_note": "Hand tool work on the prep table (food/kitchen/Handwork; Ian 2026-11-29: grinding by hand). Rolling dough is Ube's Delight's baking mat with its one wooden rolling pin (DESIGN-CALLS, #598), so no rolling rows here. Core's alchemy mortar and pestle is the tool (one mortar for herbs and for flour). Wheat under the pestle is the Act 0 flour the millstone automates at Act 3 (#169).",
+  "_note": "Hand tool work on the prep table (food/kitchen/Handwork; Ian 2026-11-29: grinding by hand). Rolling dough is Ube's Delight's baking mat with its one wooden rolling pin (DESIGN-CALLS, #598), so no rolling rows here. Core's alchemy mortar and pestle is the tool (one mortar for herbs and for flour). Wheat under the pestle is the Act 0 flour the millstone automates at Act 3 (#169). Ungarnished nuts under the pestle shell into Garnished's cracked nuts, the Act 0 shelling Create's crushing wheels and millstone automate at Act 3 (#709).",
   "exile_core:wheat_flour": {
     "tool": "exile_core:kitchen_tools/mortar",
     "input": {
@@ -12,5 +12,122 @@
     "strokes": 6,
     "calories": 4,
     "xp": 2
+  },
+  "exile_core:cracked_almond": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_almond"
+    },
+    "output": {
+      "id": "garnished:cracked_almond",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_cashew": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_cashew"
+    },
+    "output": {
+      "id": "garnished:cracked_cashew",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_chestnut": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_chestnut"
+    },
+    "output": {
+      "id": "garnished:cracked_chestnut",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_hazelnut": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_hazelnut"
+    },
+    "output": {
+      "id": "garnished:cracked_hazelnut",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_macadamia": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_macadamia"
+    },
+    "output": {
+      "id": "garnished:cracked_macadamia",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_peanut": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_peanut"
+    },
+    "output": {
+      "id": "garnished:cracked_peanut",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_pecan": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_pecan"
+    },
+    "output": {
+      "id": "garnished:cracked_pecan",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_pistachio": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_pistachio"
+    },
+    "output": {
+      "id": "garnished:cracked_pistachio",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
+  },
+  "exile_core:cracked_walnut": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "item": "garnished:ungarnished_walnut"
+    },
+    "output": {
+      "id": "garnished:cracked_walnut",
+      "count": 1
+    },
+    "strokes": 3,
+    "calories": 2,
+    "xp": 1
   }
 }

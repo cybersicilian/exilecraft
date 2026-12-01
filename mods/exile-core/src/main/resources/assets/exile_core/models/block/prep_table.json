@@ -1,7 +1,7 @@
 {
   "parent": "exile_core:block/crafting_stump",
   "textures": {
-    "side": "minecraft:block/stripped_oak_log",
-    "end": "minecraft:block/stripped_oak_log_top"
+    "side": "exile_core:block/prep_table_side",
+    "end": "exile_core:block/prep_table_top"
   }
 }

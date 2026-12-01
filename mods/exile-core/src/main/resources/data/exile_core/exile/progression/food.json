@@ -11968,75 +11968,75 @@
     },
     {
       "id": "garnished:cracked_almond",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_cashew",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_chestnut",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_hazelnut",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_macadamia",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_peanut",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_pecan",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_pistachio",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:cracked_walnut",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
-      "station": "create:millstone"
+      "level": 1,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "garnished:crestfallen_flora",

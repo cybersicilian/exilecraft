@@ -179,6 +179,10 @@
    {"out": "block/command_post_leg", "draw": "command_post_leg", "compare": "block/oak_log"},
    {"out": "block/command_post_brass", "draw": "command_post_brass", "compare": "block/copper_block"}
   ]},
+  {"name": "prep_table", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "wood", "_doc": "The kitchen's Prep Table, a butcher's block (#709; designs_town.py). Its model is the crafting stump's shape: up and down sample the top at 1-15, the sides rows 4-15.", "members": [
+   {"out": "block/prep_table_top", "draw": "butcher_block_top", "compare": "block/stripped_oak_log_top"},
+   {"out": "block/prep_table_side", "draw": "butcher_block_side", "compare": "block/stripped_oak_log"}
+  ]},
   {"name": "palm_fronds", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "leaves", "_doc": "The Dynamic Trees palms' frond sprites (#1313; designs_palms.py): rows 0-3 one frond, rows 4-15 the crown's tuft. Named by tools/progression/generators/nature/dt_woods/*.json leaves.<id>.frond.", "members": [
    {"out": "block/palm_frond", "draw": "palm_frond", "compare": "block/jungle_leaves"},
    {"out": "block/coconut_palm_frond", "draw": "coconut_palm_frond", "compare": "block/jungle_leaves"},
