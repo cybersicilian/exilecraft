@@ -4249,3 +4249,33 @@ books map to Tinkers' Luck with silver in its recipes.
 4. **Bronze checked again:** the two bronze uses added since (Exile Core's sextant, a ship's instrument, and MineTorio's
    flamethrower turret, whose fuel pump and valves are wet parts) are in role, so `material_uses.py` shows bronze only
    in parts that face water and weather.
+
+## Smoothing the ten acts (2026-12-01)
+
+Ian: content was "way too packed towards the early game"; smooth it across the ten acts with soft gates. Twelve
+pacing moves in `docs/progression/pacing.json` (`python3 tools/progression/pacing.py apply`) carry it out, by rule 12:
+no new hard locks. A moved row gets its act and level in the ledger and, where it is crafted at an Exile station or a
+cooking vessel, a soft recipe-skill key (`data/exile_core/exile/recipe_skills/pacing/<id>.json`): below the level the
+craft can botch, never refuse. Structures move outward instead, through the ring holds that `pacing.py` now writes to
+`exile_wilderness/rings/structures.json` (a move's `ring` field; exact ids only).
+
+| Move | To act | How it is held |
+|---|---|---|
+| wayside-structures (Trek medium, MVS houses and towers, Nova remnants, taverns, firewatch towers) | 1 | settling ring |
+| landmark-structures (Trek rare, MVS castle ruins and cathedral, Nova ruin town and taiga castle) | 3 | frontier ring |
+| remnant-villages (Nova remnant villages) | 2 | settling ring |
+| kinetic-refinements (Petrol's Parts, GN Kinetics, Create Connected, Create Things and Misc) | 1 | Engineering key |
+| second-kitchen (Farm & Charm, Herbal Brews, Lili's Lucky Lures at the kitchen) | 1 | Cooking key, stove and cooking pot |
+| travel-cuisines (Cultural, Rustic and Crabber's Delight) | 2 | Cooking key |
+| second-cuisines (Kaleidoscope Cookery, Expanded Delight) | 2 | Cooking key |
+| gunsmithing-mods (Iron's Artifice mods and modifiers) | 2 | Smithing key |
+| copycats (Create Connected copycat blocks) | 2 | Construction key |
+| beach-party (Beach Party, but coconut and mussel) | 2 | Construction key |
+| pure-grist (Supremium tier and the pure seeds) | 9 | Farming key |
+| insanium (Mystical Agradditions) | 10 | Farming key |
+
+Rows per level, Acts 0-10: before 369, 261, 150, 147, 105, 86, 39, 43, 53, 32, 5; after 312, 247, 209, 148, 105, 86,
+39, 43, 50, 33, 5. Acts 0-5 now taper. Left alone on purpose: the Let's Do furniture and Blooming Nature wood palettes
+(cosmetic, and wood is Act 0's), and the dimension content already paced by its bosses and dungeons. Acts 6-10 are thin
+because their content is not built yet, not because it sits early: #1092 (Act 6) and #1380 (Acts 7, 9, 10). The
+Rustic Delight pepper colours are a merge candidate, #1381.

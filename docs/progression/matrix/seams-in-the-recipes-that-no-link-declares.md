@@ -75,6 +75,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | twilightforest | twilightdelight | 10 | `twilightdelight:fiddlehead_clump`, `twilightdelight:mushgloom_colony`, `twilightdelight:raw_naga_meat`, `twilightdelight:raw_tomahawk_smeak` |
 | alexscaves | oritech | 10 | `#c:plates/plastic`, `#c:raw_materials/uranium` |
 | aether | mysticalagriculture | 10 | `mysticalagriculture:ambrosium_essence`, `mysticalagriculture:golden_amber_essence`, `mysticalagriculture:gravitite_essence`, `mysticalagriculture:icestone_essence` |
+| legendary_monsters | chemlib | 10 | `#c:ingots/nickel`, `#c:ingots/silver` |
 | weather2 | create | 10 | `#c:ingots/brass`, `#c:plates/copper`, `#c:plates/iron`, `create:electron_tube` |
 | createaddition | chemlib | 9 | `#c:ingots/silver`, `#c:plates/lead`, `#c:plates/zinc` |
 | create | simulated | 8 | `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail` |
@@ -105,8 +106,8 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | cgs | alloyed | 6 | `#c:nuggets/steel` |
 | culturaldelights | expandeddelight | 6 | `#c:dusts/cinnamon` |
 | brewery | farmersdelight | 6 | `#farm_and_charm:tomato`, `farmersdelight:chicken_cuts`, `farmersdelight:minced_beef` |
+| goety | chemlib | 6 | `#c:ingots/silver`, `#goety:ominous_metal_block`, `#goety:ominous_metal_ingot` |
 | immersive_melodies | create | 6 | `#c:ingots/brass`, `#c:plates/brass`, `#c:storage_blocks/brass` |
-| legendary_monsters | chemlib | 6 | `#c:ingots/nickel` |
 | bakery | create | 6 | `create:wheat_flour` |
 | wok_and_bowl | farm_and_charm | 6 | `farm_and_charm:lettuce`, `farm_and_charm:yeast` |
 | superbwarfare | createbigcannons | 6 | `#createbigcannons:big_cannon_propellant_bags`, `createbigcannons:ap_shot`, `createbigcannons:autocannon_cartridge`, `createbigcannons:he_shell` |
@@ -151,7 +152,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | irons_artifice | alloyed | 4 | `#c:ingots/steel` |
 | irons_artifice | chemlib | 4 | `#c:ingots/lead` |
 | irons_artifice | create | 4 | `#c:ingots/brass` |
-| legendary_monsters | createaddition | 4 | `#c:ingots/electrum` |
 | legendary_monsters | alexscaves | 4 | `alexscaves:scarlet_neodymium_ingot` |
 | mcwholidays | chipped | 4 | `chipped:orange_oak_leaves`, `chipped:red_oak_leaves` |
 | neovitae | create | 4 | `#c:ingots/brass`, `create:deployer` |

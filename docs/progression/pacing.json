@@ -1,5 +1,5 @@
 {
-  "_note": "The pacing overlay (Ian, 2026-11-30: 'spread out existing content to make progression smoother', and 'I don't want hard progression gates to be so blatant ... bosses should progress things, but I'd like there to be tangible flexibility'). Each move takes ledger rows that crowd an early act and places them later; the family generators may write those rows back at their old act, and tools/progression/pacing.py apply (run by regen.sh) moves them again. Keys are soft: below the level a craft may botch (Exile Core ReachRules), never refuse. Selectors: family and from are required (from is optional in an audit move); mod, kind, item and gate are regexes (search), not_item excludes, and 'set' overwrites columns (gate, notes) on the rows it moves. An 'audit' move sends its rows to their material act (act_audit.py); 'recipe_edits' rewrite recipes' ingredients as data-pack overrides (see pacing.py). 'recipes' are explicit grid recipes to soft-gate; 'from_rows' also soft-gates every grid recipe the index shows making a moved row. 'subsystems' are matrix subsystems (mod:subsystem) whose first act moves too. Level defaults to the act's skill level in README.md § Acts. Report: python3 tools/progression/pacing.py report.",
+  "_note": "The pacing overlay (Ian, 2026-11-30: 'spread out existing content to make progression smoother', and 'I don't want hard progression gates to be so blatant ... bosses should progress things, but I'd like there to be tangible flexibility'). Each move takes ledger rows that crowd an early act and places them later; the family generators may write those rows back at their old act, and tools/progression/pacing.py apply (run by regen.sh) moves them again. Keys are soft: below the level a craft may botch (Exile Core ReachRules), never refuse. Selectors: family and from are required (from is optional in an audit move); mod, kind, item, gate and station are regexes (search), not_item excludes, and 'set' overwrites columns (gate, notes) on the rows it moves. An 'audit' move sends its rows to their material act (act_audit.py); 'recipe_edits' rewrite recipes' ingredients as data-pack overrides (see pacing.py). 'recipes' are explicit grid recipes to soft-gate; 'from_rows' also soft-gates every grid recipe the index shows making a moved row. 'subsystems' are matrix subsystems (mod:subsystem) whose first act moves too. 'ring' (a ring name) holds a move's structure rows to that ring and farther out (rings/structures.json). Level defaults to the act's skill level in README.md § Acts. Report: python3 tools/progression/pacing.py report.",
   "moves": [
     {
       "id": "wok",
@@ -178,6 +178,120 @@
                         "celestech:technetium_rod": "oritech:uranium_pellet"}}
       ],
       "subsystems": ["celestech:implants"]
+    },
+    {
+      "id": "wayside-structures",
+      "to": 1,
+      "ring": "settling",
+      "why": "The Wake ring (Act 0) keeps the wayside: log piles, carts, stalls, lanterns, ponds, small ruins, the camps and shrines. Houses with loot, towers, remnant villages, taverns and Trek's medium set start in the Settling ring, so the first days are sparse and the second ring is worth reaching (rule 12: later content sits further out in the rings).",
+      "rows": [
+        {"family": "bosses", "from": [0], "kind": "^structure$", "item": "^structure:trek:overworld/medium/"},
+        {"family": "bosses", "from": [0], "kind": "^structure$", "item": "^structure:(mvs:azelea_house|mvs:deepslate_house|mvs:diorite_and_deepslate_house|mvs:diorite_tower|mvs:tall_house|mvs:cartographer_tower|mvs:mine_with_campsite|mvs:gallows|mvs:ruined_beacon|mvs:statue_ruins|mvs:sunzi_gate|mvs:crystal|mvs:warped_house|mvs:lamp_chest)$"},
+        {"family": "bosses", "from": [0], "kind": "^structure$", "item": "^structure:(nova_structures:remnant_big_remnant|nova_structures:remnant_big_remnant_2|nova_structures:remnant_big_remnant_3|nova_structures:remnant_birch_graveyard|nova_structures:remnant_bridge_remnant|nova_structures:remnant_bunny_base|nova_structures:remnant_classic_village|nova_structures:remnant_graveyard|nova_structures:remnant_medium_remnant|nova_structures:remnant_medium_remnant_2|nova_structures:remnant_miner_hut|nova_structures:remnant_ruin_farmer|nova_structures:remnant_ruin_smith|nova_structures:remnant_sawmill|nova_structures:remnant_school_remnant|nova_structures:remnant_zombie_horse_ranch|nova_structures:tavern_birch|nova_structures:tavern_oak|nova_structures:tavern_spruce|nova_structures:firewatch_tower_birch|nova_structures:firewatch_tower_forest|nova_structures:firewatch_tower_taiga|nova_structures:wild_ruin)$"}
+      ]
+    },
+    {
+      "id": "landmark-structures",
+      "to": 3,
+      "ring": "frontier",
+      "why": "Castles, a cathedral, manors, a ruined town and the rare islands are landmarks: worth a journey, with loot that fits a player who has machines. They start in the Frontier ring (Acts 3-4), not beside the pod.",
+      "rows": [
+        {"family": "bosses", "from": [0, 1], "kind": "^structure$", "item": "^structure:trek:overworld/(rare|very_rare)/"},
+        {"family": "bosses", "from": [0], "kind": "^structure$", "item": "^structure:(mvs:castle_ruins|mvs:cathedral|mvs:large_warped_tower|nova_structures:ruin_town|nova_structures:remnant_taiga_castle)$"}
+      ]
+    },
+    {
+      "id": "kinetic-refinements",
+      "to": 1,
+      "why": "Act 0's machine is one water wheel turning one millstone on plain shafts and cogs. Gearboxes, bevel, encased, hollow and shaftless cogs, crossings and the Create extras route rotation through a factory: Act 1's press-and-mixer line.",
+      "rows": [
+        {"family": "create-core", "from": [0], "kind": "^item$", "mod": "^(petrolsparts|gnkinetics|create_connected)$"},
+        {"family": "create-core", "from": [0], "kind": "^item$", "mod": "^create_things_and_misc$", "not_item": ":(copper_knife|diluted_bonemeal)$"}
+      ],
+      "keys": {"skill": "engineering", "from_rows": true}
+    },
+    {
+      "id": "second-kitchen",
+      "to": 1,
+      "why": "Act 0 cooks on a campfire and in the clay pot. Farm & Charm's plated dishes, Herbal Brews' teas and Lucky Lures' fish meals are the second kitchen, beside Act 1's stove, pot and bakery.",
+      "rows": [
+        {"family": "letsdo", "from": [0], "mod": "^(farm_and_charm|herbalbrews|lilis_lucky_lures)$", "station": "^exile:kitchen$"}
+      ],
+      "keys": {"skill": "cooking", "from_rows": true, "machines": ["farm_and_charm:stove", "farmersdelight:cooking"]}
+    },
+    {
+      "id": "travel-cuisines",
+      "to": 2,
+      "why": "Peppers, cucumbers, beans, lemons and crabs are found in Act 1's Settling ring and stay there as crops; the cuisines built on them (Cultural, Rustic and Crabber's Delight dishes and keg drinks) come once the kitchen and the traveller have range, beside Act 2's wok and winery.",
+      "rows": [
+        {"family": "food", "from": [1], "mod": "^(culturaldelights|rusticdelight|crabbersdelight)$", "station": "^(exile:kitchen|brewinandchewin:keg)$"}
+      ],
+      "keys": {"skill": "cooking", "from_rows": true, "machines": ["farmersdelight:cooking"]}
+    },
+    {
+      "id": "gunsmithing-mods",
+      "to": 2,
+      "why": "The flintlock is Act 1; fitting it with bayonets, springs, chain shot and special charges is the gunsmith's second step, beside Act 2's lead shot.",
+      "rows": [
+        {"family": "guns", "from": [1], "mod": "^irons_artifice$", "item": "(_mod|_modifier)$"}
+      ],
+      "keys": {"skill": "smithing", "from_rows": true}
+    },
+    {
+      "id": "copycats",
+      "to": 2,
+      "why": "A copycat takes another block's look, the same verb as Act 2's bit printer (copy a carving): they open together.",
+      "rows": [
+        {"family": "create-core", "from": [1], "item": "^create_connected:copycat_"}
+      ],
+      "keys": {"skill": "construction", "from_rows": true}
+    },
+    {
+      "id": "beach-party",
+      "to": 2,
+      "why": "Beach balls, hanging coconuts and party discs belong to the islands past the shelf (Act 2), not the first week. Coconuts and mussels stay Act 0 forage.",
+      "rows": [
+        {"family": "letsdo", "from": [0], "mod": "^beachparty$", "kind": "^item$", "not_item": ":(coconut|coconut_open|.*mussel.*)$"}
+      ],
+      "keys": {"skill": "construction", "from_rows": true}
+    },
+    {
+      "id": "insanium",
+      "to": 10,
+      "why": "Insanium, Mystical Agradditions' fifth essence and its boss-material cruxes, is the farmer's last tier: it waits for the Reaches, so the final act has a farm to build (Act 10 held 5 rows a level).",
+      "rows": [
+        {"family": "nature", "from": [9], "mod": "^mysticalagradditions$"}
+      ],
+      "keys": {"skill": "farming", "from_rows": true}
+    },
+    {
+      "id": "remnant-villages",
+      "to": 2,
+      "ring": "settling",
+      "why": "Dungeons & Taverns' remnant villages, graveyards, ranches and schools are the Settling ring's second half (levels 12-20, beside its illager hideouts and crypts already at Act 2), so Act 1 holds the houses and towers and Act 2 the ruins of whole settlements.",
+      "rows": [
+        {"family": "bosses", "from": [1], "kind": "^structure$", "item": "^structure:nova_structures:remnant_"}
+      ]
+    },
+    {
+      "id": "second-cuisines",
+      "to": 2,
+      "why": "Kaleidoscope's platters and skewers and Expanded Delight's dishes open with their own stations (the wok, the juicer and casks, Act 2), so each mod's kitchen arrives whole instead of half in Act 1. Their crops and forage stay early.",
+      "rows": [
+        {"family": "food", "from": [1], "mod": "^(kaleidoscope_cookery|expandeddelight)$", "station": "^exile:kitchen$"}
+      ],
+      "keys": {"skill": "cooking", "from_rows": true, "machines": ["farmersdelight:cooking"]}
+    },
+    {
+      "id": "pure-grist",
+      "to": 9,
+      "why": "Pure grist (MA's supremium) and the fifth-grade seeds it feeds (diamond, netherite, platinum and the boss alloys) are the farm's top tier: the Orbital Age, a step after bolted grist (Act 8), so Act 9 has a farm to grow. The grade's own recipe carries the soft key, so the seeds wait with it.",
+      "rows": [
+        {"family": "nature", "from": [8], "item": "^mysticalagriculture:supremium_(essence|block|farmland)$"},
+        {"family": "nature", "from": [7, 8], "item": "^mysticalagriculture:(diamond|netherite|platinum|manyullyn|queens_slime|hepatizon|terrasteel|cinderslime|gravitite|echo_shard|adamant|energite|chromatic_compound|refined_radiance|shadow_steel|duratium)_(seeds|essence)$"},
+        {"family": "nature", "from": [8], "item": "^mysticalagradditions:supremium_paxel$"}
+      ],
+      "keys": {"skill": "farming", "from_rows": true}
     },
     {
       "id": "material-acts",

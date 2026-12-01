@@ -165,7 +165,7 @@ explorify,structure:explorify:watchtower/taiga,Watchtower taiga,structure,-,from
 mvs,structure:mvs:acacia_log_pile,Acacia log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:acacia_tree,Acacia tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:acacia_well,Acacia well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:azelea_house,Azelea house,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:azelea_house,Azelea house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:barn,Barn,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:beach_bar,Beach bar,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 mvs,structure:mvs:bee_dome,Bee dome,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:apiary,an apiary: our wayside Apiary
@@ -178,12 +178,12 @@ mvs,structure:mvs:blue_stall,Blue stall,structure,0,"from wake, levels 1-5",,,,k
 mvs,structure:mvs:boulder,Boulder,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:campsite,Campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:cart,Cart,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:cartographer_tower,Cartographer tower,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:castle_ruins,Castle ruins,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:cathedral,Cathedral,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:cartographer_tower,Cartographer tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+mvs,structure:mvs:castle_ruins,Castle ruins,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
+mvs,structure:mvs:cathedral,Cathedral,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 mvs,structure:mvs:cherry_tree,Cherry tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:crimson_enchanting_table,Crimson enchanting table,structure,-,Nether,,,,cut,datapack,structure:incendium:*,"a shrine to the enchanting table, which the pack holds back (hook)"
-mvs,structure:mvs:crystal,Crystal,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:crystal,Crystal,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:dark_oak_log_pile,Dark oak log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:dark_oak_tree,Dark oak tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:dark_oak_well,Dark oak well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
@@ -195,18 +195,18 @@ mvs,structure:mvs:dead_tree_jungle,Dead tree jungle,structure,-,from frontier,,,
 mvs,structure:mvs:dead_tree_mangrove,Dead tree mangrove,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:dead_tree_oak,Dead tree oak,structure,-,from wake,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:dead_tree_spruce,Dead tree spruce,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
-mvs,structure:mvs:deepslate_house,Deepslate house,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:deepslate_house,Deepslate house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:desert_house,Desert house,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 mvs,structure:mvs:desert_pump,Desert pump,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 mvs,structure:mvs:desert_well,Desert well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:diorite_and_deepslate_house,Diorite and deepslate house,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:diorite_tower,Diorite tower,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:diorite_and_deepslate_house,Diorite and deepslate house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+mvs,structure:mvs:diorite_tower,Diorite tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:duck,Duck,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:fire_camp,Fire camp,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:floating_islands,Floating islands,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
 mvs,structure:mvs:flower_hole,Flower hole,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:fox_hut,Fox hut,structure,1,"from settling, levels 5-12",,,,keep,none,,
-mvs,structure:mvs:gallows,Gallows,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:gallows,Gallows,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:haystack,Haystack,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:horse_campsite,Horse campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:horse_pen,Horse pen,structure,0,"from wake, levels 1-5",,,,keep,none,,
@@ -216,12 +216,12 @@ mvs,structure:mvs:jungle_palm_tree,Jungle palm tree,structure,-,from frontier,,,
 mvs,structure:mvs:jungle_tower,Jungle tower,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 mvs,structure:mvs:jungle_tree,Jungle tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:jungle_well,Jungle well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:lamp_chest,Lamp chest,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:lamp_chest,Lamp chest,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:large_cart_1,Large cart 1,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:large_cart_2,Large cart 2,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:large_floating_island,Large floating island,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
 mvs,structure:mvs:large_mushroom,Large mushroom,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-mvs,structure:mvs:large_warped_tower,Large warped tower,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:large_warped_tower,Large warped tower,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:lil_house,Lil house,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:log_ruin,Log ruin,structure,0,"from wake, levels 1-5",,,,keep,none,,
@@ -229,7 +229,7 @@ mvs,structure:mvs:medium_bamboo_cart,Medium bamboo cart,structure,3,"from fronti
 mvs,structure:mvs:medium_igloo_1,Medium igloo 1,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:medium_igloo_2,Medium igloo 2,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:medium_oak_lantern,Medium oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:mine_with_campsite,Mine with campsite,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:mine_with_campsite,Mine with campsite,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:mud_brick_house_1,Mud brick house 1,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:mushroom_pond,Mushroom pond,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:mushroom_statue,Mushroom statue,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
@@ -252,7 +252,7 @@ mvs,structure:mvs:rare_well,Rare well,structure,-,from wake,,,,cut,datapack,stru
 mvs,structure:mvs:red_stall,Red stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:red_tower,Red tower,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:rocky_well,Rocky well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:ruined_beacon,Ruined beacon,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:ruined_beacon,Ruined beacon,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:shed,Shed,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:small_acacia_lantern,Small acacia lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:small_bamboo_lantern,Small bamboo lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,
@@ -279,15 +279,15 @@ mvs,structure:mvs:snowy_well,Snowy well,structure,-,from wake,,,,cut,datapack,st
 mvs,structure:mvs:spruce_log_pile,Spruce log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:spruce_tree,Spruce tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:spruce_well,Spruce well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:statue_ruins,Statue ruins,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:statue_ruins,Statue ruins,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:stone_fountain,Stone fountain,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:stone_pillars,Stone pillars,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:stone_rock,Stone rock,structure,1,"from settling, levels 5-12",,,,keep,none,,
-mvs,structure:mvs:sunzi_gate,Sunzi gate,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:tall_house,Tall house,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:sunzi_gate,Sunzi gate,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+mvs,structure:mvs:tall_house,Tall house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:tree_monument,Tree monument,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:villager_statue,Villager statue,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:warped_house,Warped house,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:warped_house,Warped house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:well,Well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:wheat_grain_bin,Wheat grain bin,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:windmill,Windmill,structure,0,"from wake, levels 1-5",,,,keep,none,,
@@ -523,15 +523,15 @@ nova_structures,structure:nova_structures:desert_ruins,Desert ruins,structure,3,
 nova_structures,structure:nova_structures:end_castle,End castle,structure,8,"End, levels 65-75",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:end_lighthouse,End lighthouse,structure,8,"End, levels 65-75",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:end_ship,End ship,structure,8,"End, levels 65-75",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:firewatch_tower_birch,Firewatch tower birch,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:firewatch_tower_birch,Firewatch tower birch,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:firewatch_tower_cherry,Firewatch tower cherry,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:firewatch_tower_dark_oak,Firewatch tower dark oak,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:firewatch_tower_forest,Firewatch tower forest,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:firewatch_tower_forest,Firewatch tower forest,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:firewatch_tower_jungle,Firewatch tower jungle,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:firewatch_tower_mangrove,Firewatch tower mangrove,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:firewatch_tower_savanna,Firewatch tower savanna,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:firewatch_tower_swamp,Firewatch tower swamp,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:firewatch_tower_taiga,Firewatch tower taiga,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:firewatch_tower_taiga,Firewatch tower taiga,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:hamlet,Hamlet,structure,4,"Nether, levels 28-36",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:illager_camp,Illager camp,structure,1,"Settling ring and out, levels 5-12",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/illager_camp (69 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:illager_hideout,Illager hideout,structure,2,"Settling ring and out, levels 12-20",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/illager_hideout (69 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
@@ -549,30 +549,30 @@ nova_structures,structure:nova_structures:piglin_camp,Piglin camp,structure,4,"N
 nova_structures,structure:nova_structures:piglin_donjon,Piglin donjon,structure,5,"Nether, levels 36-45",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:piglin_outstation,Piglin outstation,structure,4,"Nether, levels 28-36",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:remnant_bee_keeper,Remnant bee keeper,structure,-,from the Wake ring,,,,cut,datapack,structure:exile_wilderness:apiary,"an apiary: the wayside Apiary, with live bees"
-nova_structures,structure:nova_structures:remnant_big_remnant,Remnant big remnant,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_big_remnant_2,Remnant big remnant 2,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_big_remnant_3,Remnant big remnant 3,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_birch_graveyard,Remnant birch graveyard,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_bridge_remnant,Remnant bridge remnant,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_bunny_base,Remnant bunny base,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_classic_village,Remnant classic village,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:remnant_big_remnant,Remnant big remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_big_remnant_2,Remnant big remnant 2,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_big_remnant_3,Remnant big remnant 3,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_birch_graveyard,Remnant birch graveyard,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_bridge_remnant,Remnant bridge remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_bunny_base,Remnant bunny base,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_classic_village,Remnant classic village,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_desert_remnant,Remnant desert remnant,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_forest_smith,Remnant forest smith,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:remnant_forest_smith,Remnant forest smith,structure,2,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_frog_ranch,Remnant frog ranch,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_graveyard,Remnant graveyard,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_medium_remnant,Remnant medium remnant,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_medium_remnant_2,Remnant medium remnant 2,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_miner_hut,Remnant miner hut,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:remnant_graveyard,Remnant graveyard,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_medium_remnant,Remnant medium remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_medium_remnant_2,Remnant medium remnant 2,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_miner_hut,Remnant miner hut,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_mud_brick_constructor,Remnant mud brick constructor,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_ominous_shop,Remnant ominous shop,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_ruin_farmer,Remnant ruin farmer,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_ruin_smith,Remnant ruin smith,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_sawmill,Remnant sawmill,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_school_remnant,Remnant school remnant,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_taiga_castle,Remnant taiga castle,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_woodland_hud,Remnant woodland hud,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:remnant_zombie_horse_ranch,Remnant zombie horse ranch,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:ruin_town,Ruin town,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:remnant_ominous_shop,Remnant ominous shop,structure,2,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_ruin_farmer,Remnant ruin farmer,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_ruin_smith,Remnant ruin smith,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_sawmill,Remnant sawmill,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_school_remnant,Remnant school remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_taiga_castle,Remnant taiga castle,structure,3,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: landmark-structures
+nova_structures,structure:nova_structures:remnant_woodland_hud,Remnant woodland hud,structure,2,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_zombie_horse_ranch,Remnant zombie horse ranch,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:ruin_town,Ruin town,structure,3,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: landmark-structures
 nova_structures,structure:nova_structures:shrine_combat_tier_1,Shrine combat tier 1,structure,1,"Settling ring and out, levels 5-12",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/shrine_combat_tier_1 (73 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:shrine_combat_tier_2,Shrine combat tier 2,structure,2,"Settling ring and out, levels 12-20",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/shrine_combat_tier_2 (73 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:shrine_combat_tier_3,Shrine combat tier 3,structure,3,"Frontier ring and out, levels 20-28",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/shrine_combat_tier_3 (54 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
@@ -585,15 +585,15 @@ nova_structures,structure:nova_structures:skeleton_camp_warped,Skeleton camp war
 nova_structures,structure:nova_structures:skeleton_camp_waste,Skeleton camp waste,structure,4,"Nether, levels 28-36",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:stray_fort,Stray fort,structure,5,"Hardlands ring and out, levels 36-45",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/stray_fort (4 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:tavern_acacia,Tavern acacia,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:tavern_birch,Tavern birch,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:tavern_birch,Tavern birch,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:tavern_cherry,Tavern cherry,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:tavern_dark_oak,Tavern dark oak,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:tavern_desert,Tavern desert,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:tavern_jungle,Tavern jungle,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:tavern_mangrove,Tavern mangrove,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:tavern_oak,Tavern oak,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:tavern_oak,Tavern oak,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:tavern_snowy,Tavern snowy,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:tavern_spruce,Tavern spruce,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:tavern_spruce,Tavern spruce,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:tavern_swamp,Tavern swamp,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:toxic_lair,Toxic lair,structure,3,"Frontier ring and out, levels 20-28",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/toxic_lair (1 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:trident_trial_monument,Trident trial monument,structure,3,"under water or ground, every ring, levels 20-28",,,,loot,datapack,,"water or underground: every ring, act held by its loot (DESIGN-CALLS); templates still place cut stations and blocks (#620); Lens tour deferred to #632"
@@ -608,7 +608,7 @@ nova_structures,structure:nova_structures:well_jungle,Well jungle,structure,-,fr
 nova_structures,structure:nova_structures:well_oak,Well oak,structure,-,from the Wake ring,,,,cut,datapack,structure:exile_wilderness:old_well,a well: the wayside Old Well does the job (one structure per job)
 nova_structures,structure:nova_structures:well_savana,Well savana,structure,-,from the Settling ring,,,,cut,datapack,structure:exile_wilderness:old_well,a well: the wayside Old Well does the job (one structure per job)
 nova_structures,structure:nova_structures:well_spruce,Well spruce,structure,-,from the Wake ring,,,,cut,datapack,structure:exile_wilderness:old_well,a well: the wayside Old Well does the job (one structure per job)
-nova_structures,structure:nova_structures:wild_ruin,Wild ruin,structure,0,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:wild_ruin,Wild ruin,structure,1,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures
 nova_structures,structure:nova_structures:witch_villa,Witch villa,structure,2,"Settling ring and out, levels 12-20",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/witch_villa (2 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 trek,structure:minecraft:pillager_outpost_dark_forest,Pillager outpost dark forest,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:hollowed_watch,a pillager outpost: the Hollowed Watch rebuilt it (#157)
 trek,structure:minecraft:pillager_outpost_forest,Pillager outpost forest,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:hollowed_watch,a pillager outpost: the Hollowed Watch rebuilt it (#157)
@@ -640,12 +640,12 @@ trek,structure:trek:overworld/common/termite_hill,Termite hill,structure,0,"from
 trek,structure:trek:overworld/common/two_woods,Two woods,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/common/well,Well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 trek,structure:trek:overworld/common/well_pillager_small,Well pillager small,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-trek,structure:trek:overworld/medium/all_abandoned,All abandoned,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/all_abandoned,All abandoned,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/base_1,Base 1,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/base_2,Base 2,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/medium/base_pillager,Base pillager,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/base_pillager,Base pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/beehive_house,Beehive house,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:apiary,an apiary: our wayside Apiary
-trek,structure:trek:overworld/medium/birch_fort,Birch fort,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/birch_fort,Birch fort,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/birch_trade,Birch trade,structure,5,"from hardlands, levels 36-45",,,,keep,none,,no structure set: never generates; traders sell for emeralds: Commons trades hook (mechanic row)
 trek,structure:trek:overworld/medium/bone_dragon,Bone dragon,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/buried_village,Buried village,structure,3,"from frontier, levels 20-28",,,,keep,none,,
@@ -653,92 +653,92 @@ trek,structure:trek:overworld/medium/camp_1,Camp 1,structure,-,from wake,,,,cut,
 trek,structure:trek:overworld/medium/camp_2,Camp 2,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 trek,structure:trek:overworld/medium/camp_3,Camp 3,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 trek,structure:trek:overworld/medium/camp_4,Camp 4,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
-trek,structure:trek:overworld/medium/church,Church,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/claw_pillager,Claw pillager,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/church,Church,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/claw_pillager,Claw pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/claw_spike,Claw spike,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-trek,structure:trek:overworld/medium/cold_hideout,Cold hideout,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/cold_hideout,Cold hideout,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/cold_red_trade,Cold red trade,structure,5,"from hardlands, levels 36-45",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
-trek,structure:trek:overworld/medium/dark_oak_trade,Dark oak trade,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
+trek,structure:trek:overworld/medium/dark_oak_trade,Dark oak trade,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
 trek,structure:trek:overworld/medium/desert_outpost,Desert outpost,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:hollowed_watch,a pillager outpost: the Hollowed Watch rebuilt it (#157)
 trek,structure:trek:overworld/medium/desert_ranch,Desert ranch,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/medium/destroyed_house,Destroyed house,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/dirt_hut,Dirt hut,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/enchanter,Enchanter,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/destroyed_house,Destroyed house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/dirt_hut,Dirt hut,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/enchanter,Enchanter,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/explorer_cabin,Explorer cabin,structure,1,"from settling, levels 5-12",,,,keep,none,,
-trek,structure:trek:overworld/medium/farm,Farm,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/farm_pillager,Farm pillager,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/fort,Fort,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/farm,Farm,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/farm_pillager,Farm pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/fort,Fort,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/frozen_tree,Frozen tree,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 trek,structure:trek:overworld/medium/graveyard,Graveyard,structure,-,from wake,,,,cut,datapack,structure:nova_structures:remnant_graveyard,a graveyard: D&T's remnant graveyards
-trek,structure:trek:overworld/medium/haunted_house,Haunted house,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/hobbit_hole,Hobbit hole,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/ice_fort,Ice fort,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/haunted_house,Haunted house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/hobbit_hole,Hobbit hole,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/ice_fort,Ice fort,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/igloo_village,Igloo village,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 trek,structure:trek:overworld/medium/jungle_outpost,Jungle outpost,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:hollowed_watch,a pillager outpost: the Hollowed Watch rebuilt it (#157)
-trek,structure:trek:overworld/medium/jungle_trade,Jungle trade,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
+trek,structure:trek:overworld/medium/jungle_trade,Jungle trade,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
 trek,structure:trek:overworld/medium/jungle_treehouse,Jungle treehouse,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/medium/lush_ice,Lush ice,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/maison,Maison,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/lush_ice,Lush ice,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/maison,Maison,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/mangrove_watchtower,Mangrove watchtower,structure,-,from settling,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 trek,structure:trek:overworld/medium/oasis,Oasis,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/offshore_platform_pillager,Offshore platform pillager,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-trek,structure:trek:overworld/medium/orbital,Orbital,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/pillager_old_camp,Pillager old camp,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/pillager_weapons,Pillager weapons,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/plains_cottage,Plains cottage,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/orbital,Orbital,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/pillager_old_camp,Pillager old camp,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/pillager_weapons,Pillager weapons,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/plains_cottage,Plains cottage,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/railroad,Railroad,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/medium/ritual,Ritual,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/ritual,Ritual,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/ruine_bateaux,Ruine bateaux,structure,1,"from settling, levels 5-12",,,,keep,none,,
 trek,structure:trek:overworld/medium/ruine_cabane,Ruine cabane,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/medium/ruine_tour,Ruine tour,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/ruine_tour,Ruine tour,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/ship_pillager,Ship pillager,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 trek,structure:trek:overworld/medium/small_pyramide,Small pyramide,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:reliquary,a desert pyramid: the Reliquary rebuilt it (#157)
-trek,structure:trek:overworld/medium/small_red_trade,Small red trade,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
-trek,structure:trek:overworld/medium/snow_cottage,Snow cottage,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/snowman,Snowman,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/sorcerers_house,Sorcerers house,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/small_red_trade,Small red trade,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
+trek,structure:trek:overworld/medium/snow_cottage,Snow cottage,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/snowman,Snowman,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/sorcerers_house,Sorcerers house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/spruce_camp,Spruce camp,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
-trek,structure:trek:overworld/medium/spruce_cottage,Spruce cottage,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/spruce_cottage,Spruce cottage,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/square_tower,Square tower,structure,-,from wake,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 trek,structure:trek:overworld/medium/star_spike,Star spike,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-trek,structure:trek:overworld/medium/stelzen,Stelzen,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/stonehedge,Stonehedge,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/strange_house,Strange house,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/street_vendor_pillager,Street vendor pillager,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
+trek,structure:trek:overworld/medium/stelzen,Stelzen,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/stonehedge,Stonehedge,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/strange_house,Strange house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+trek,structure:trek:overworld/medium/street_vendor_pillager,Street vendor pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
 trek,structure:trek:overworld/medium/street_vendor_stall,Street vendor stall,structure,-,from wake,,,,cut,datapack,structure:mvs:red_stall,a market stall: Moog's stalls
 trek,structure:trek:overworld/medium/three_finger_ice,Three finger ice,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 trek,structure:trek:overworld/medium/tour,Tour,structure,-,from wake,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 trek,structure:trek:overworld/medium/tour_desert,Tour desert,structure,-,from frontier,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 trek,structure:trek:overworld/medium/tower,Tower,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/medium/tower_of_ice,Tower of ice,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/tower_of_ice,Tower of ice,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/underwater_sword,Underwater sword,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)
 trek,structure:trek:overworld/medium/wandering_trader_dark_oak,Wandering trader dark oak,structure,1,"from settling, levels 5-12",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
-trek,structure:trek:overworld/medium/wandering_trader_oak,Wandering trader oak,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
-trek,structure:trek:overworld/medium/wandering_trader_spruce,Wandering trader spruce,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
-trek,structure:trek:overworld/medium/water_reservoir_pillager,Water reservoir pillager,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/wandering_trader_oak,Wandering trader oak,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
+trek,structure:trek:overworld/medium/wandering_trader_spruce,Wandering trader spruce,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
+trek,structure:trek:overworld/medium/water_reservoir_pillager,Water reservoir pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/well_pillager_medium,Well pillager medium,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-trek,structure:trek:overworld/medium/wild_stone,Wild stone,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/medium/wild_stone,Wild stone,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/witch_tower,Witch tower,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:hedge_hut,a witch hut: the Hedge House rebuilt the swamp hut (#157)
-trek,structure:trek:overworld/rare/abandoned_castle_pillager,Abandoned castle pillager,structure,1,"from settling, levels 5-12",,,,keep,none,,
-trek,structure:trek:overworld/rare/castle,Castle,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/rare/cottage_island,Cottage island,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/rare/elven_tree,Elven tree,structure,1,"from settling, levels 5-12",,,,keep,none,,
+trek,structure:trek:overworld/rare/abandoned_castle_pillager,Abandoned castle pillager,structure,3,"from settling, levels 5-12",,,,keep,none,,paced: landmark-structures
+trek,structure:trek:overworld/rare/castle,Castle,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
+trek,structure:trek:overworld/rare/cottage_island,Cottage island,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
+trek,structure:trek:overworld/rare/elven_tree,Elven tree,structure,3,"from settling, levels 5-12",,,,keep,none,,paced: landmark-structures
 trek,structure:trek:overworld/rare/maya,Maya,structure,-,from settling,,,,cut,datapack,structure:betterjungletemples:*,a jungle temple: YUNG's Better Jungle Temples
 trek,structure:trek:overworld/rare/mushroom_island,Mushroom island,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 trek,structure:trek:overworld/rare/pillager_mansion,Pillager mansion,structure,-,from settling,,,,cut,datapack,structure:nova_structures:illager_manor,a third mansion: D&T's manor and the vanilla mansion stay
-trek,structure:trek:overworld/rare/portal_sword,Portal sword,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/rare/portal_sword,Portal sword,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 trek,structure:trek:overworld/rare/pyramide_of_anubis,Pyramide of anubis,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:reliquary,a desert pyramid: the Reliquary rebuilt it (#157)
-trek,structure:trek:overworld/rare/sleepy_island,Sleepy island,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/rare/sleepy_island,Sleepy island,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 trek,structure:trek:overworld/rare/sunken_city,Sunken city,structure,3,"ocean/underground, frontier ring and out, levels 20-28",,,,worldgen,datapack,,oceans and caves pass the ring filter: minimum ring in exile_wilderness rings/structures.json (#618)
 trek,structure:trek:overworld/rare/tower_island,Tower island,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-trek,structure:trek:overworld/rare/villager_castle,Villager castle,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/rare/villager_fortress,Villager fortress,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/rare/villager_castle,Villager castle,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
+trek,structure:trek:overworld/rare/villager_fortress,Villager fortress,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 trek,structure:trek:overworld/rare/villager_island,Villager island,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-trek,structure:trek:overworld/rare/wooden_manor,Wooden manor,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/rare/wooden_manor,Wooden manor,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 trek,structure:trek:overworld/very_common/plains,Plains,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/very_common/rocks,Rocks,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/very_rare/coves,Coves,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
-trek,structure:trek:overworld/very_rare/farm_island,Farm island,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/very_rare/farm_island,Farm island,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 trek,structure:trek:overworld/very_rare/floating_farm_large,Floating farm large,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
 trek,structure:trek:village/cherry,Village cherry,structure,-,from frontier,,,,cut,datapack,structure:minecraft:village_plains,"Trek's village replacement off (Ian: ""villages off"", #573); vanilla villages stay until Commons settlements (#131)"
 trek,structure:trek:village/desert,Village desert,structure,-,from frontier,,,,cut,datapack,structure:minecraft:village_plains,"Trek's village replacement off (Ian: ""villages off"", #573); vanilla villages stay until Commons settlements (#131)"

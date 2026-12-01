@@ -334,16 +334,16 @@ exile_core,exile_core:gravebell,Gravebell,block,2,"Grows wild in spooky biomes (
 exile_core,exile_core:gravebell_bloom,Gravebell Bloom,item,2,"Picked (use) from an open gravebell, which is then spent until its moment comes again; a coaxing draught opens it at any hour",,farming,1,keep,none,,#1310 the alchemy ingredient gravebell (alchemy_ingredients/roster.json); one bloom per plant per moment
 exile_core,exile_core:cinderbloom,Cinderbloom,block,4,"Grows wild in the Nether, beside lava; bone meal sets a new plant beside one",,farming,1,keep,none,,#1310 keystone herb: opens only by Overworld day with lava within 2 blocks; breaking it gives the plant back to replant on its soil (#exile_core:keystone_soil/cinderbloom)
 exile_core,exile_core:cinderbloom_bloom,Cinderbloom Bloom,item,4,"Picked (use) from an open cinderbloom, which is then spent until its moment comes again; a coaxing draught opens it at any hour",,farming,1,keep,none,,#1310 the alchemy ingredient cinderbloom (alchemy_ingredients/roster.json); one bloom per plant per moment
-mysticalagradditions,mysticalagradditions:*,Mystical Agradditions,item,9,Insanium; Farming 65,,farming,65,keep,none,,"Fallback. Keep (Ian): Insanium, a sixth grist, and the boss seeds it grows"
+mysticalagradditions,mysticalagradditions:*,Mystical Agradditions,item,10,Insanium; Farming 75,,farming,75,keep,none,,"Fallback. Keep (Ian): Insanium, a sixth grist, and the boss seeds it grows; paced: insanium"
 mysticalagradditions,mysticalagradditions:awakened_draconium_crux,Awakened Draconium Crux,item,0,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
 mysticalagradditions,mysticalagradditions:awakened_supremium_paxel,Awakened Supremium Paxel,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),awakened supremium is cut in Mystical Agriculture
 mysticalagradditions,mysticalagradditions:creative_essence,Creative Essence,item,0,Creative only,,,,hide,datapack,,creative item
-mysticalagradditions,mysticalagradditions:dragon_egg_chunk,Dragon Egg Chunk,item,9,Dropped by its crop,,farming,65,keep,none,,a boss-seed ingredient
-mysticalagradditions,mysticalagradditions:dragon_egg_crux,Dragon Egg Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
-mysticalagradditions,mysticalagradditions:dragon_scale,Dragon Scale,item,9,Dropped by the Ender Dragon,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:dragon_egg_chunk,Dragon Egg Chunk,item,10,Dropped by its crop,,farming,75,keep,none,,a boss-seed ingredient; paced: insanium
+mysticalagradditions,mysticalagradditions:dragon_egg_crux,Dragon Egg Crux,item,10,"Insanium grist, diamond blocks and the boss material",,farming,75,keep,none,,the crop's soil block; paced: insanium
+mysticalagradditions,mysticalagradditions:dragon_scale,Dragon Scale,item,10,Dropped by the Ender Dragon,,farming,75,keep,none,,a boss-seed ingredient; paced: insanium
 mysticalagradditions,mysticalagradditions:end_inferium_ore,End Inferium Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
 mysticalagradditions,mysticalagradditions:end_prosperity_ore,End Prosperity Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
-mysticalagradditions,mysticalagradditions:gaia_spirit_crux,Gaia Spirit Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:gaia_spirit_crux,Gaia Spirit Crux,item,10,"Insanium grist, diamond blocks and the boss material",,farming,75,keep,none,,the crop's soil block; paced: insanium
 mysticalagradditions,mysticalagradditions:imperium_apple,Imperium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
 mysticalagradditions,mysticalagradditions:imperium_coal,Imperium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:imperium_coal_block,Imperium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
@@ -353,11 +353,11 @@ mysticalagradditions,mysticalagradditions:inferium_coal,Inferium Coal,item,-,Cut
 mysticalagradditions,mysticalagradditions:inferium_coal_block,Inferium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:inferium_paxel,Inferium Paxel,item,7,Three blocks of coarse grist on two sticks; Farming 46,,farming,46,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
 mysticalagradditions,mysticalagradditions:insanium_apple,Insanium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
-mysticalagradditions,mysticalagradditions:insanium_block,Insanium Block,item,9,Insanium grist,,farming,65,keep,none,,
+mysticalagradditions,mysticalagradditions:insanium_block,Insanium Block,item,10,Insanium grist,,farming,75,keep,none,,paced: insanium
 mysticalagradditions,mysticalagradditions:insanium_coal,Insanium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:insanium_coal_block,Insanium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
-mysticalagradditions,mysticalagradditions:insanium_essence,Insanium Essence,item,9,Four pure grist around a Prometheum ingot (Act 9); Farming 65,,farming,65,recipe,datapack,,"Verb (rule 2): the boss seeds. Nether Star, Dragon Egg and Gaia Spirit seeds take it"
-mysticalagradditions,mysticalagradditions:insanium_farmland,Insanium Farmland,item,9,Insanium grist,,farming,65,keep,none,,
+mysticalagradditions,mysticalagradditions:insanium_essence,Insanium Essence,item,10,Four pure grist around a Prometheum ingot (Act 10); Farming 75,,farming,75,recipe,datapack,,"Verb (rule 2): the boss seeds. Nether Star, Dragon Egg and Gaia Spirit seeds take it; paced: insanium"
+mysticalagradditions,mysticalagradditions:insanium_farmland,Insanium Farmland,item,10,Insanium grist,,farming,75,keep,none,,paced: insanium
 mysticalagradditions,mysticalagradditions:insanium_gemstone,Insanium Gemstone,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
 mysticalagradditions,mysticalagradditions:insanium_gemstone_block,Insanium Gemstone Block,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
 mysticalagradditions,mysticalagradditions:insanium_ingot,Insanium Ingot,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
@@ -377,8 +377,8 @@ mysticalagradditions,mysticalagradditions:molten_tertium,,block,-,Cut,,,,cut,dat
 mysticalagradditions,mysticalagradditions:molten_tertium_bucket,Molten Tertium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
 mysticalagradditions,mysticalagradditions:nether_inferium_ore,Nether Inferium Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
 mysticalagradditions,mysticalagradditions:nether_prosperity_ore,Nether Prosperity Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
-mysticalagradditions,mysticalagradditions:nether_star_crux,Nether Star Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
-mysticalagradditions,mysticalagradditions:nether_star_shard,Nether Star Shard,item,9,Dropped by its crop,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:nether_star_crux,Nether Star Crux,item,10,"Insanium grist, diamond blocks and the boss material",,farming,75,keep,none,,the crop's soil block; paced: insanium
+mysticalagradditions,mysticalagradditions:nether_star_shard,Nether Star Shard,item,10,Dropped by its crop,,farming,75,keep,none,,a boss-seed ingredient; paced: insanium
 mysticalagradditions,mysticalagradditions:neutronium_crux,Neutronium Crux,item,0,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
 mysticalagradditions,mysticalagradditions:nitro_crystal_crux,Nitro Crystal Crux,item,0,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
 mysticalagradditions,mysticalagradditions:prudentium_apple,Prudentium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
@@ -388,24 +388,24 @@ mysticalagradditions,mysticalagradditions:prudentium_paxel,Prudentium Paxel,item
 mysticalagradditions,mysticalagradditions:supremium_apple,Supremium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
 mysticalagradditions,mysticalagradditions:supremium_coal,Supremium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:supremium_coal_block,Supremium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
-mysticalagradditions,mysticalagradditions:supremium_paxel,Supremium Paxel,item,8,Three blocks of pure grist on two sticks; Farming 60,,farming,60,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:supremium_paxel,Supremium Paxel,item,10,Three blocks of pure grist on two sticks; Farming 75,,farming,75,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist; paced: pure-grist; paced: insanium"
 mysticalagradditions,mysticalagradditions:tertium_apple,Tertium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
 mysticalagradditions,mysticalagradditions:tertium_coal,Tertium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:tertium_coal_block,Tertium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
 mysticalagradditions,mysticalagradditions:tertium_paxel,Tertium Paxel,item,7,Three blocks of fine grist on two sticks; Farming 54,,farming,54,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
-mysticalagradditions,mysticalagradditions:withering_soul,Withering Soul,item,9,Dropped by the Wither,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:withering_soul,Withering Soul,item,10,Dropped by the Wither,,farming,75,keep,none,,a boss-seed ingredient; paced: insanium
 mysticalagradditions,mysticalagriculture:awakened_draconium_crop,,block,0,Hidden: its mod is not in the pack,,,,hide,none,,
 mysticalagradditions,mysticalagriculture:awakened_draconium_essence,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
 mysticalagradditions,mysticalagriculture:awakened_draconium_seeds,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
-mysticalagradditions,mysticalagriculture:dragon_egg_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
-mysticalagradditions,mysticalagriculture:dragon_egg_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
-mysticalagradditions,mysticalagriculture:dragon_egg_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
-mysticalagradditions,mysticalagriculture:gaia_spirit_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
-mysticalagradditions,mysticalagriculture:gaia_spirit_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
-mysticalagradditions,mysticalagriculture:gaia_spirit_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
-mysticalagradditions,mysticalagriculture:nether_star_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
-mysticalagradditions,mysticalagriculture:nether_star_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
-mysticalagradditions,mysticalagriculture:nether_star_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:dragon_egg_crop,,block,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows dragon egg; paced: insanium
+mysticalagradditions,mysticalagriculture:dragon_egg_essence,,item,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows dragon egg; paced: insanium
+mysticalagradditions,mysticalagriculture:dragon_egg_seeds,,item,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows dragon egg; paced: insanium
+mysticalagradditions,mysticalagriculture:gaia_spirit_crop,,block,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows gaia spirit; paced: insanium
+mysticalagradditions,mysticalagriculture:gaia_spirit_essence,,item,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows gaia spirit; paced: insanium
+mysticalagradditions,mysticalagriculture:gaia_spirit_seeds,,item,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows gaia spirit; paced: insanium
+mysticalagradditions,mysticalagriculture:nether_star_crop,,block,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows nether star; paced: insanium
+mysticalagradditions,mysticalagriculture:nether_star_essence,,item,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows nether star; paced: insanium
+mysticalagradditions,mysticalagriculture:nether_star_seeds,,item,10,Insanium seeds at the infusion altar; Farming 75,,farming,75,keep,none,,boss seed: grows nether star; paced: insanium
 mysticalagradditions,mysticalagriculture:neutronium_crop,,block,0,Hidden: its mod is not in the pack,,,,hide,none,,
 mysticalagradditions,mysticalagriculture:neutronium_essence,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
 mysticalagradditions,mysticalagriculture:neutronium_seeds,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
@@ -431,9 +431,9 @@ mysticalagriculture,mysticalagriculture:tertium_farmland,Fine grist farmland,blo
 mysticalagriculture,mysticalagriculture:imperium_essence,Bolted grist,item,8,Four fine grist and popped chorus fruit (the End at Act 8; #1083); Farming 55,,farming,55,recipe,datapack,,Verb (rule 2): harvest: the harvester reaps and replants a field. Seeds of tier 4 take it
 mysticalagriculture,mysticalagriculture:imperium_block,Block of bolted grist,block,8,Nine grist,,farming,55,keep,none,,
 mysticalagriculture,mysticalagriculture:imperium_farmland,Bolted grist farmland,block,8,Grist on farmland,,farming,55,keep,none,,
-mysticalagriculture,mysticalagriculture:supremium_essence,Pure grist,item,8,Four bolted grist and dragon's breath (Act 8); Farming 60,,farming,60,recipe,datapack,,"Verb (rule 2): the rarest seeds: diamond, emerald, netherite, platinum. Seeds of tier 5 take it"
-mysticalagriculture,mysticalagriculture:supremium_block,Block of pure grist,block,8,Nine grist,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:supremium_farmland,Pure grist farmland,block,8,Grist on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:supremium_essence,Pure grist,item,9,Four bolted grist and dragon's breath (Act 9); Farming 65,,farming,65,recipe,datapack,,"Verb (rule 2): the rarest seeds: diamond, emerald, netherite, platinum. Seeds of tier 5 take it; paced: pure-grist"
+mysticalagriculture,mysticalagriculture:supremium_block,Block of pure grist,block,9,Nine grist,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:supremium_farmland,Pure grist farmland,block,9,Grist on farmland,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:prosperity_shard,Star grit,item,7,"Star grit (a Nether Star from the Wither, Act 7, crushed with certus quartz)",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:prosperity_block,Block of star grit,block,7,Nine star grit,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:prosperity_seed_base,Seed blank,item,7,Star grit around wheat seeds,,farming,46,keep,none,,"verb: the centre of every resource seed's infusion at the Infusion Altar (recipes built in code, #1134)"
@@ -912,20 +912,20 @@ mysticalagriculture,mysticalagriculture:energized_steel_crop,Energized steel cro
 mysticalagriculture,mysticalagriculture:blazing_crystal_seeds,Blazing crystal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:blazing_crystal_essence,Blazing crystal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:blazing_crystal_crop,Blazing crystal crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
-mysticalagriculture,mysticalagriculture:diamond_seeds,Diamond seeds,item,8,Infusion: four diamond and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:diamond_essence,Diamond grist,item,8,Grows from diamond seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:diamond_seeds,Diamond seeds,item,9,Infusion: four diamond and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:diamond_essence,Diamond grist,item,9,Grows from diamond seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:diamond_crop,Diamond crop,block,8,Plant diamond seeds on farmland,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:emerald_seeds,Emerald seeds,item,8,Not offered,,,,hide,datapack,,No emeralds (rule 8): money is the four coins; infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:emerald_essence,Emerald grist,item,8,Not offered,,,,hide,datapack,,No emeralds (rule 8): money is the four coins; infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:emerald_crop,Emerald crop,block,8,Not offered,,,,hide,datapack,,No emeralds (rule 8): money is the four coins; infusion and grist recipes off
-mysticalagriculture,mysticalagriculture:netherite_seeds,Netherite seeds,item,8,Infusion: four netherite and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:netherite_essence,Netherite grist,item,8,Grows from netherite seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:netherite_seeds,Netherite seeds,item,9,Infusion: four netherite and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:netherite_essence,Netherite grist,item,9,Grows from netherite seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:netherite_crop,Netherite crop,block,8,Plant netherite seeds on farmland,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:wither_skeleton_seeds,Wither skeleton seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
 mysticalagriculture,mysticalagriculture:wither_skeleton_essence,Wither skeleton essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
 mysticalagriculture,mysticalagriculture:wither_skeleton_crop,Wither skeleton crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
-mysticalagriculture,mysticalagriculture:platinum_seeds,Platinum seeds,item,8,Infusion: four platinum and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:platinum_essence,Platinum grist,item,8,Grows from platinum seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:platinum_seeds,Platinum seeds,item,9,Infusion: four platinum and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:platinum_essence,Platinum grist,item,9,Grows from platinum seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:platinum_crop,Platinum crop,block,8,Plant platinum seeds on farmland,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:iridium_seeds,Iridium seeds,item,8,Not offered,,,,hide,datapack,,"Iridium has no source in the pack (hidden, Act 9); infusion and grist recipes off"
 mysticalagriculture,mysticalagriculture:iridium_essence,Iridium grist,item,8,Not offered,,,,hide,datapack,,"Iridium has no source in the pack (hidden, Act 9); infusion and grist recipes off"
@@ -936,14 +936,14 @@ mysticalagriculture,mysticalagriculture:enderium_crop,Enderium crop,block,8,Not 
 mysticalagriculture,mysticalagriculture:flux_infused_gem_seeds,Flux-infused gem seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:flux_infused_gem_essence,Flux-infused gem grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:flux_infused_gem_crop,Flux-infused gem crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
-mysticalagriculture,mysticalagriculture:manyullyn_seeds,Manyullyn seeds,item,8,Infusion: four manyullyn and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:manyullyn_essence,Manyullyn grist,item,8,Grows from manyullyn seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:manyullyn_seeds,Manyullyn seeds,item,9,Infusion: four manyullyn and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:manyullyn_essence,Manyullyn grist,item,9,Grows from manyullyn seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:manyullyn_crop,Manyullyn crop,block,8,Plant manyullyn seeds on farmland,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:queens_slime_seeds,Queen's slime seeds,item,8,Infusion: four queens slime and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:queens_slime_essence,Queen's slime grist,item,8,Grows from queen's slime seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:queens_slime_seeds,Queen's slime seeds,item,9,Infusion: four queens slime and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:queens_slime_essence,Queen's slime grist,item,9,Grows from queen's slime seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:queens_slime_crop,Queen's slime crop,block,8,Plant queen's slime seeds on farmland,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:hepatizon_seeds,Hepatizon seeds,item,8,Infusion: four hepatizon and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:hepatizon_essence,Hepatizon grist,item,8,Grows from hepatizon seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:hepatizon_seeds,Hepatizon seeds,item,9,Infusion: four hepatizon and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:hepatizon_essence,Hepatizon grist,item,9,Grows from hepatizon seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:hepatizon_crop,Hepatizon crop,block,8,Plant hepatizon seeds on farmland,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:vibrant_alloy_seeds,Vibrant alloy seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:vibrant_alloy_essence,Vibrant alloy grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
@@ -951,8 +951,8 @@ mysticalagriculture,mysticalagriculture:vibrant_alloy_crop,Vibrant alloy crop,bl
 mysticalagriculture,mysticalagriculture:end_steel_seeds,End steel seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:end_steel_essence,End steel grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:end_steel_crop,End steel crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
-mysticalagriculture,mysticalagriculture:terrasteel_seeds,Terrasteel seeds,item,8,Infusion: four terrasteel and four pure grist around a seed blank,,farming,60,keep,none,,
-mysticalagriculture,mysticalagriculture:terrasteel_essence,Terrasteel grist,item,8,Grows from terrasteel seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:terrasteel_seeds,Terrasteel seeds,item,9,Infusion: four terrasteel and four pure grist around a seed blank,,farming,65,keep,none,,paced: pure-grist
+mysticalagriculture,mysticalagriculture:terrasteel_essence,Terrasteel grist,item,9,Grows from terrasteel seeds,,farming,65,keep,none,,paced: pure-grist
 mysticalagriculture,mysticalagriculture:terrasteel_crop,Terrasteel crop,block,8,Plant terrasteel seeds on farmland,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:rock_crystal_seeds,Rock crystal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
 mysticalagriculture,mysticalagriculture:rock_crystal_essence,Rock crystal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
@@ -1045,32 +1045,32 @@ mysticalagriculture,mysticalagriculture:nethersteel_crop,Nethersteel crop,block,
 mysticalagriculture,mysticalagriculture:lithium_seeds,Lithium seeds,item,8,Infusion: four lithium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/lithium (Act 8: batteries (from spodumene))
 mysticalagriculture,mysticalagriculture:lithium_essence,Lithium grist,item,8,Grows from lithium seeds; 8 make 4 lithium,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/lithium (Act 8: batteries (from spodumene))
 mysticalagriculture,mysticalagriculture:lithium_crop,Lithium crop,block,8,Plant lithium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/lithium (Act 8: batteries (from spodumene))
-mysticalagriculture,mysticalagriculture:cinderslime_seeds,Cinderslime seeds,item,8,Infusion: four cinderslime and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns)
-mysticalagriculture,mysticalagriculture:cinderslime_essence,Cinderslime grist,item,8,Grows from cinderslime seeds; 8 make 2 cinderslime,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns)
+mysticalagriculture,mysticalagriculture:cinderslime_seeds,Cinderslime seeds,item,9,Infusion: four cinderslime and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns); paced: pure-grist
+mysticalagriculture,mysticalagriculture:cinderslime_essence,Cinderslime grist,item,9,Grows from cinderslime seeds; 8 make 2 cinderslime,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns); paced: pure-grist
 mysticalagriculture,mysticalagriculture:cinderslime_crop,Cinderslime crop,block,8,Plant cinderslime seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns)
-mysticalagriculture,mysticalagriculture:gravitite_seeds,Gravitite seeds,item,8,Infusion: four gravitite and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift)
-mysticalagriculture,mysticalagriculture:gravitite_essence,Gravitite grist,item,8,Grows from gravitite seeds; 8 make 2 gravitite,,farming,60,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift)
+mysticalagriculture,mysticalagriculture:gravitite_seeds,Gravitite seeds,item,9,Infusion: four gravitite and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift); paced: pure-grist
+mysticalagriculture,mysticalagriculture:gravitite_essence,Gravitite grist,item,9,Grows from gravitite seeds; 8 make 2 gravitite,,farming,65,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift); paced: pure-grist
 mysticalagriculture,mysticalagriculture:gravitite_crop,Gravitite crop,block,8,Plant gravitite seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift)
-mysticalagriculture,mysticalagriculture:echo_shard_seeds,Echo shard seeds,item,8,Infusion: four echo shard and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed)
-mysticalagriculture,mysticalagriculture:echo_shard_essence,Echo shard grist,item,8,Grows from echo shard seeds; 8 make 2 echo shard,,farming,60,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed)
+mysticalagriculture,mysticalagriculture:echo_shard_seeds,Echo shard seeds,item,9,Infusion: four echo shard and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed); paced: pure-grist
+mysticalagriculture,mysticalagriculture:echo_shard_essence,Echo shard grist,item,9,Grows from echo shard seeds; 8 make 2 echo shard,,farming,65,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed); paced: pure-grist
 mysticalagriculture,mysticalagriculture:echo_shard_crop,Echo shard crop,block,8,Plant echo shard seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed)
-mysticalagriculture,mysticalagriculture:adamant_seeds,Adamant seeds,item,8,Infusion: four adamant and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts)
-mysticalagriculture,mysticalagriculture:adamant_essence,Adamant grist,item,8,Grows from adamant seeds; 8 make 2 adamant,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts)
+mysticalagriculture,mysticalagriculture:adamant_seeds,Adamant seeds,item,9,Infusion: four adamant and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts); paced: pure-grist
+mysticalagriculture,mysticalagriculture:adamant_essence,Adamant grist,item,9,Grows from adamant seeds; 8 make 2 adamant,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts); paced: pure-grist
 mysticalagriculture,mysticalagriculture:adamant_crop,Adamant crop,block,8,Plant adamant seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts)
-mysticalagriculture,mysticalagriculture:energite_seeds,Energite seeds,item,8,Infusion: four energite and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts)
-mysticalagriculture,mysticalagriculture:energite_essence,Energite grist,item,8,Grows from energite seeds; 8 make 2 energite,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts)
+mysticalagriculture,mysticalagriculture:energite_seeds,Energite seeds,item,9,Infusion: four energite and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts); paced: pure-grist
+mysticalagriculture,mysticalagriculture:energite_essence,Energite grist,item,9,Grows from energite seeds; 8 make 2 energite,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts); paced: pure-grist
 mysticalagriculture,mysticalagriculture:energite_crop,Energite crop,block,8,Plant energite seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts)
-mysticalagriculture,mysticalagriculture:chromatic_compound_seeds,Chromatic compound seeds,item,8,Infusion: four chromatic compound and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow)
-mysticalagriculture,mysticalagriculture:chromatic_compound_essence,Chromatic compound grist,item,8,Grows from chromatic compound seeds; 8 make 2 chromatic compound,,farming,60,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow)
+mysticalagriculture,mysticalagriculture:chromatic_compound_seeds,Chromatic compound seeds,item,9,Infusion: four chromatic compound and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow); paced: pure-grist
+mysticalagriculture,mysticalagriculture:chromatic_compound_essence,Chromatic compound grist,item,9,Grows from chromatic compound seeds; 8 make 2 chromatic compound,,farming,65,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow); paced: pure-grist
 mysticalagriculture,mysticalagriculture:chromatic_compound_crop,Chromatic compound crop,block,8,Plant chromatic compound seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow)
-mysticalagriculture,mysticalagriculture:refined_radiance_seeds,Refined radiance seeds,item,8,Infusion: four refined radiance and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing)
-mysticalagriculture,mysticalagriculture:refined_radiance_essence,Refined radiance grist,item,8,Grows from refined radiance seeds; 8 make 2 refined radiance,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing)
+mysticalagriculture,mysticalagriculture:refined_radiance_seeds,Refined radiance seeds,item,9,Infusion: four refined radiance and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing); paced: pure-grist
+mysticalagriculture,mysticalagriculture:refined_radiance_essence,Refined radiance grist,item,9,Grows from refined radiance seeds; 8 make 2 refined radiance,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing); paced: pure-grist
 mysticalagriculture,mysticalagriculture:refined_radiance_crop,Refined radiance crop,block,8,Plant refined radiance seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing)
-mysticalagriculture,mysticalagriculture:shadow_steel_seeds,Shadow steel seeds,item,8,Infusion: four shadow steel and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing)
-mysticalagriculture,mysticalagriculture:shadow_steel_essence,Shadow steel grist,item,8,Grows from shadow steel seeds; 8 make 2 shadow steel,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing)
+mysticalagriculture,mysticalagriculture:shadow_steel_seeds,Shadow steel seeds,item,9,Infusion: four shadow steel and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing); paced: pure-grist
+mysticalagriculture,mysticalagriculture:shadow_steel_essence,Shadow steel grist,item,9,Grows from shadow steel seeds; 8 make 2 shadow steel,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing); paced: pure-grist
 mysticalagriculture,mysticalagriculture:shadow_steel_crop,Shadow steel crop,block,8,Plant shadow steel seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing)
-mysticalagriculture,mysticalagriculture:duratium_seeds,Duratium seeds,item,8,Infusion: four duratium and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames)
-mysticalagriculture,mysticalagriculture:duratium_essence,Duratium grist,item,8,Grows from duratium seeds; 8 make 2 duratium,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames)
+mysticalagriculture,mysticalagriculture:duratium_seeds,Duratium seeds,item,9,Infusion: four duratium and four pure grist around a seed blank,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames); paced: pure-grist
+mysticalagriculture,mysticalagriculture:duratium_essence,Duratium grist,item,9,Grows from duratium seeds; 8 make 2 duratium,,farming,65,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames); paced: pure-grist
 mysticalagriculture,mysticalagriculture:duratium_crop,Duratium crop,block,8,Plant duratium seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames)
 mysticalagriculture,mysticalagriculture:titanium_seeds,Titanium seeds,item,9,Infusion: four titanium and four insanium grist around a seed blank,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/titanium (Act 9: light airframes)
 mysticalagriculture,mysticalagriculture:titanium_essence,Titanium grist,item,9,Grows from titanium seeds; 8 make 1 titanium,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/titanium (Act 9: light airframes)

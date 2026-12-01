@@ -27,6 +27,10 @@ Two more kinds of move need --index (without it they are skipped):
                      recipes (jars under our data packs) are written as data-pack overrides with those ingredients
                      swapped (results untouched, repeated entries merged). Idempotent: a substitute never maps again.
 
+A move's "ring" (a ring name from exile_wilderness rings/overworld.json) holds its moved structure rows to that ring and
+farther out: their ids are written to rings/structures.json (RingStructures), so the world places them where the
+ledger now says they open. Glob rows (mod:*) can't be held and are left out.
+
 A moved row's "level band N" (or "A-B") follows its act too (#1087). A move's keys may name "machines": recipe types
 whose recipes making a moved row join its keys beside the grid's (Farm & Charm's pot and roaster, whose dishes Exile
 Core gates as they leave the pot, #1085).
@@ -44,6 +48,7 @@ DOC = os.path.join(ROOT, "docs/progression")
 LEDGER, MATRIX, MOVES = os.path.join(DOC, "ledger"), os.path.join(DOC, "matrix"), os.path.join(DOC, "pacing.json")
 KEYS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/recipe_skills/pacing")
 DATAPACKS = os.path.join(ROOT, "datapacks")
+RING_FILE = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/structures.json")
 # Exile Core's Scaling.ACT_BANDS; the fauna family writes single-number bands as act * 10
 ACT_BANDS = [(1, 5), (5, 12), (12, 20), (20, 28), (28, 36), (36, 45), (45, 55), (55, 65), (65, 75), (75, 85), (85, 100)]
 ACTS = range(11)
@@ -87,7 +92,7 @@ def selects(sel, fam, row):
         return False
     if "from" in sel and int(row["act"]) not in sel["from"]:
         return False
-    for col, key in (("mod", "mod"), ("kind", "kind"), ("item", "item"), ("gate", "gate")):
+    for col, key in (("mod", "mod"), ("kind", "kind"), ("item", "item"), ("gate", "gate"), ("station", "station")):
         if key in sel and not re.search(sel[key], row.get(col, "")):
             return False
     return not ("not_item" in sel and re.search(sel["not_item"], row.get("item", "")))
@@ -211,6 +216,23 @@ def recipe_edits(mv, recipes):
     return out
 
 
+def ring_holds(moves, moved_items):
+    """New rings/structures.json text when a move with a "ring" holds structures it doesn't yet; None when current."""
+    data = json.load(open(RING_FILE, encoding="utf-8"))
+    held = data.setdefault("structures", {})
+    before = dict(held)
+    for mv in moves:
+        if not mv.get("ring"):
+            continue
+        for item in sorted(moved_items[mv["id"]]):
+            if item.startswith("structure:") and "*" not in item:
+                held[item[len("structure:"):]] = mv["ring"]
+    if held == before:
+        return None
+    data["structures"] = dict(sorted(held.items()))
+    return json.dumps(data, indent=2) + "\n"
+
+
 def all_recipes(index):
     """id -> (recipe JSON, its data-pack override path or None): the jars' recipes under ours, removals dropped."""
     recipes = {}
@@ -264,6 +286,9 @@ def plan(index=None):
                     moved_items[mv["id"]].add(row["item"])
         if changed:
             out[os.path.join(LEDGER, fam + ".csv")] = "\n".join(lines)
+    ring_text = ring_holds(moves, moved_items)
+    if ring_text is not None:
+        out[RING_FILE] = ring_text
     pool = all_recipes(index) if index and any(m.get("recipe_edits") for m in moves) else {}
     for mv in moves:
         if pool:
