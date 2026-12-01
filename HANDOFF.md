@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 15:34 MST, by local-agent-mode-eng-journal: Generating the overworld on the sphere (Ian: "Let's reconfigure world generation to be a sphere topological"; epic #1612, 038a78ab on main). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 15:50 MST, by local-agent-mode-eng-journal: Tightening, third pass (#1403, 38629549, data only, not booted): the look-alikes of Store, Move, Fight and Magic. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -266,11 +266,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 15:50 MST** · local-agent-mode-eng-journal · `h-757db3` — Tightening, third pass (#1403, 38629549, data only, not booted): the look-alikes of Store, Move, Fight and Magic. **Next:** Ian's calls: #1621 (Goety's Pine and Rotten woods share a name with Meadow's and Spawn's: merge or rename) and #1622 (proposed renames for names shared by different things). **Issues:** opened #1621, #1622, #1623, #1624.
 - **2026-12-01 15:34 MST** · local-agent-mode-eng-journal · `h-20f35f` — Generating the overworld on the sphere (Ian: "Let's reconfigure world generation to be a sphere topological"; epic #1612, 038a78ab on main). **Next:** #1613 (no game): sphere primitives in GlobeMap with tests. **Issues:** opened #1612, #1613, #1614, #1615, #1616, #1617, #1618.
 - **2026-12-01 15:32 MST** · local-agent-mode-eng-journal · `h-52c83d` — Exile Portals spike #1571 done; the answer is go, with changes. **Next:** #1611 (Ian): keep the globe's Iris pipelines through a small mixin, or accept the freeze with shaders on. **Issues:** opened #1601, #1611; closed #1571.
 - **2026-12-01 15:21 MST** · local-agent-mode-eng-journal · `h-93482f` — The Welkin (#1610, e98b2ac8 on main): a cloud-layer dimension exile_wilderness:welkin (y 272-1,295) between the overworld and the Aether. **Next:** #1606 (one game slot): boot a new world, look at the deck from both sides under Sodium and Iris, cross up and down a piercing mountain, light an Aether portal in the Welkin, run /exile_wilderness wel… **Issues:** opened #1606, #1607, #1608, #1609, #1610.
 - **2026-12-01 15:06 MST** · local-agent-mode-eng-journal · `h-eba47e` — Seas by shape and named islands and lands (#1602), Exile Wilderness geo/: SeaShape reads a sea region as a sea, bay, strait or the open deeps (RegionKind BAY, STRAIT, DEEPS; kind.water()), each with forms per voice, plus more sea forms; Regions.stem redraws a… **Next:** #1604 (one game slot): look at islands, sea kinds and land discovery in a world. **Issues:** opened #1602, #1603, #1604, #1605; closed #1602.
-- **2026-12-01 15:06 MST** · local-agent-mode-eng-journal · `h-5c3831` — Merged every finished branch and worktree into main (realms rules core d1423c9d, #1419; the rest were already there) and made main load as a whole pack. **Next:** Ian plays the installed profile. **Issues:** opened #1544.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
