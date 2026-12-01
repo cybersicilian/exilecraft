@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 16:15 MST, by local-agent-mode-eng-journal: #1625 done (b9e95f3e): DrainagePlan gives each lake one outlet through the new LakeOutlets.route. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 16:37 MST, by local-agent-mode-eng-journal: The web world map is on main (ad0ef2ce), its exporter following the sphere's geometry. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -267,11 +267,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-01 16:15 MST** · local-agent-mode-eng-journal · `h-dccbd7` — #1625 done (b9e95f3e): DrainagePlan gives each lake one outlet through the new LakeOutlets.route. **Next:** #1579 (one game slot) sees the change in game. **Issues:** closed #1625.
-- **2026-12-01 16:13 MST** · local-agent-mode-eng-journal · `h-017129` — Ian's answers to the third tightening pass, applied (#1621, #1622, ac00ca63, data only, not booted): Goety's Pine is merged into Meadow's (31 ids, 27 recipes off, placed blocks drop Meadow's, the goety_pine tree species gone, hills grow Meadow's pine, Every C… **Next:** #1626: the Goety pine crate and crafting stump are still registered (generated Java lists; mind the naming trap in gen_crates.py), gen_loot.py does not know Goety's merges, DESIGN-CALLS.md's #812 lis… **Issues:** opened #1626; closed #1621, #1622.
-- **2026-12-01 16:07 MST** · local-agent-mode-eng-journal · `h-890050` — Globe fixes from Ian's look (02e44f98; artifact v4). **Next:** #1625 (no game): port oneOutlet into DrainagePlan with a JUnit case of a capped basin. **Issues:** opened #1625.
-- **2026-12-01 15:50 MST** · local-agent-mode-eng-journal · `h-757db3` — Tightening, third pass (#1403, 38629549, data only, not booted): the look-alikes of Store, Move, Fight and Magic. **Next:** Ian's calls: #1621 (Goety's Pine and Rotten woods share a name with Meadow's and Spawn's: merge or rename) and #1622 (proposed renames for names shared by different things). **Issues:** opened #1621, #1622, #1623, #1624.
-- **2026-12-01 15:34 MST** · local-agent-mode-eng-journal · `h-20f35f` — Generating the overworld on the sphere (Ian: "Let's reconfigure world generation to be a sphere topological"; epic #1612, 038a78ab on main). **Next:** #1613 (no game): sphere primitives in GlobeMap with tests. **Issues:** opened #1612, #1613, #1614, #1615, #1616, #1617, #1618.
+- **2026-12-01 16:37 MST** · local-agent-mode-eng-journal · `h-b50eec` — The web world map is on main (ad0ef2ce), its exporter following the sphere's geometry. **Next:** Once the world generates on the ball (#1614-#1618), boot a fresh world, run /exile_wilderness worldmap (about 20 min, one game slot), then check #1599 and #1603 on that export and close them.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
