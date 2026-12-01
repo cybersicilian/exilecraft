@@ -4150,3 +4150,10 @@ Ian answered the content pass's question cards on 1 Dec 2026.
    CelesTech recipes that took `celestech:superconductor` take `oritech:superconductor` (`merge_item.py`), and the
    stellar foundry's two-copper route (`celestech:fundicion/superconductor`) is off, so Oritech's Act 8 recipe is the
    only way to make one: a second, cheaper route at Act 9 would be a second job for the same part.
+3. **Sophisticated Backpacks' Advanced upgrades fold into the base ones (#1369).** Ian took the default. The twelve
+   Advanced upgrades are cut to their base upgrade. Each base upgrade takes its twin's filter size in
+   `pack/config/sophisticatedbackpacks-server.toml` (16 slots, refill 12), the magnet its range (5), and compacting
+   also tries the full 3x3, so nothing the Advanced compacting did is lost. Three chest injects that rolled Advanced
+   upgrades roll the base ones. What goes with the cut: the Advanced jukebox's twelve-disc playlist, the Advanced
+   pump's placing and taking fluids in the world, and the Advanced tool swapper's filters; their base upgrades stay.
+   Filter size growing with Tailoring (the issue's suggestion) is not built: a fixed size keeps the piece lean.

@@ -17,10 +17,10 @@ configs were read for every key set. Curios, Polymorph and Contraption Terminals
 | --- | --- | --- |
 | 0 | Curios (3 accessory slots), Polymorph | start |
 | 1 | Backpack (9 slots, worn on the back), upgrade base, pickup, filter, deposit, restock, refill, crafting (2x2), smelting, smoking, tank, pump, tool swapper; sky stone decor and the press cube (found) | Tuned Core, brass |
-| 2 | Feeding upgrade, advanced filter | gold |
+| 2 | Feeding upgrade | gold |
 | 3 | Storage Drawers: drawers, compacting drawers, controller, keys, conversion, density tier I; backpack compacting and magnet | Resonium salts, bronze, lapis |
 | 4 | Riveted backpack (18 slots); drawer and backpack void upgrades; illumination | steel, Keeper's Crucible, obsidian |
-| 6 | Drawer density tier II; advanced backpack upgrades | echo shards, diamond |
+| 6 | Drawer density tier II (the Advanced backpack upgrades are cut, #1369) | echo shards, diamond |
 | 7 | AE2: certus growth, charger, inscriber, controller, drives, 1k item cells, Resonium cell (4k, holds blocks), 1k fluid cells, buses, terminals, autocrafting; drawer tier III; Nether Star backpack (27 slots) | nickel, Nether Star, Liquid Resonance |
 | 8 | Matter condenser, singularities; ExtendedAE (crystal assembler, circuit cutter, fixer, Assembler Matrix, faster buses and providers); MEGA bulk cell, compression, sky steel | platinum |
 | 9 | Wireless (access points, terminals, universal terminal, ExtendedAE connectors), quantum rings and bridge card, spatial IO; space backpack (36 slots) | prometheum |
