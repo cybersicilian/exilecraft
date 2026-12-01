@@ -198,6 +198,11 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:lore_book",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "guideme:guide",
       "act": 0,
       "change": "hide"

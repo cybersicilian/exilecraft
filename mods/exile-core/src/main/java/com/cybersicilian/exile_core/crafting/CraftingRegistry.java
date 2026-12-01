@@ -143,7 +143,7 @@ public final class CraftingRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);
                         })));
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         IngredientSwaps.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));

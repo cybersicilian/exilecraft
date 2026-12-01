@@ -22598,7 +22598,51 @@
       "required": false
     },
     {
+      "id": "exile_core:alpine_birch_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:arolla_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:aspen_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:avocado_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:baobab_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:blue_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:canopy_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:canopy_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:chestnut_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:cinnamon_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:clay_forming",
+      "required": false
+    },
+    {
+      "id": "exile_core:coconut_palm_branch",
       "required": false
     },
     {
@@ -22606,7 +22650,63 @@
       "required": false
     },
     {
+      "id": "exile_core:cypress_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:darkwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:darkwood_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:date_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:ebony_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:ebony_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:echo_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
+      "required": false
+    },
+    {
+      "id": "exile_core:fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:fir_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:green_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_root",
       "required": false
     },
     {
@@ -22614,11 +22714,55 @@
       "required": false
     },
     {
+      "id": "exile_core:larch_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:lemon_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:maple_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:marsh_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:meadow_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:nut_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:optic_lens",
       "required": false
     },
     {
+      "id": "exile_core:palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:purple_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:red_archwood_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:resonance_cell_charged",
+      "required": false
+    },
+    {
+      "id": "exile_core:rotten_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:rubber_branch",
       "required": false
     },
     {
@@ -22634,7 +22778,187 @@
       "required": false
     },
     {
+      "id": "exile_core:skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_arolla_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_aspen_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_baobab_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_blue_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_canopy_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_chestnut_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_cinnamon_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_coconut_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_cypress_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_darkwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_date_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_ebony_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_echo_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_fir_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_goety_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_golden_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_green_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_grongle_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_larch_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_maple_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_marsh_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_meadow_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_nut_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_purple_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_red_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_rotten_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_smogstem_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_swamp_cypress_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_swamp_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_twilight_mangrove_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_twilight_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_wigglewood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_windswept_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:swamp_cypress_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:swamp_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:test_wand",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_mangrove_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:wigglewood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:windswept_branch",
       "required": false
     },
     {
@@ -22670,6 +22994,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:reckoning_board",
+      "required": false
+    },
+    {
       "id": "exile_frontier:resident_spawn_egg",
       "required": false
     },
@@ -22679,6 +23007,10 @@
     },
     {
       "id": "exile_frontier:slag_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:specimen_glass",
       "required": false
     },
     {
@@ -22727,6 +23059,10 @@
     },
     {
       "id": "exile_tinkers:workpiece",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:glowworm_spawn_egg",
       "required": false
     },
     {
