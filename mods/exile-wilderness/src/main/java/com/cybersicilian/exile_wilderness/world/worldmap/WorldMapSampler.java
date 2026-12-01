@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.worldmap;
 import com.cybersicilian.exile_wilderness.geo.Cells;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Region;
+import com.cybersicilian.exile_wilderness.world.places.TerrainHeight;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.ArrayList;
@@ -23,13 +24,12 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * Samples a level as it generates, on a square grid of {@code step} blocks round (0, 0): the surface biome (asked of
  * the level's own biome source at the land's height, as chunk generation asks it, so ungenerated land reads the same
- * as generated land), the land or sea-floor height, the ring and the named region (from Geography, where the level is
+ * as generated land), the land or sea-floor height (TerrainHeight, the generator's column without its aquifer), the ring and the named region (from Geography, where the level is
  * ring-laid). The Boundary Seas past the land's circle are sampled but belong to no ring or region; a column past the
  * sea's wrapping square or the world border is {@link #VOID}. Off the server thread, on a few
  * low-priority threads of its own; inputs are taken on the server thread by the caller.
@@ -51,6 +51,7 @@ public final class WorldMapSampler {
     private final int step;
     private final int radius;
     private final int size;
+    private final TerrainHeight land;
     private final Map<Holder<Biome>, Integer> biomeIndex = new ConcurrentHashMap<>();
     private final List<Holder<Biome>> biomes = Collections.synchronizedList(new ArrayList<>());
     private final Map<Region.Key, Integer> regionIndex = new ConcurrentHashMap<>();
@@ -61,6 +62,7 @@ public final class WorldMapSampler {
         this.step = step;
         this.radius = radius - Math.floorMod(radius, step);
         this.size = 2 * this.radius / step + 1;
+        this.land = new TerrainHeight(src.generator(), src.random(), src.heights());
     }
 
     public int size() {
@@ -109,6 +111,7 @@ public final class WorldMapSampler {
         BiomeSource source = src.generator().getBiomeSource();
         Climate.Sampler climate = src.random().sampler();
         BoundarySea sea = source instanceof RingBiomeSource r ? r.sea() : BoundarySea.NONE;
+        TerrainHeight land = this.land;
         Cells cells = src.geography() == null ? null : src.geography().regions().cells();
         int z = -radius + j * step;
         for (int i = 0; i < size; i++) {
@@ -121,8 +124,7 @@ public final class WorldMapSampler {
                 ring[k] = (byte) 0xFF;
                 continue;
             }
-            int y = src.ceiling() ? src.generator().getSeaLevel()
-                    : src.generator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, src.heights(), src.random());
+            int y = src.ceiling() ? src.generator().getSeaLevel() : land.at(x, z);
             height[k] = (short) y;
             biome[k] = (short) indexOf(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, climate));
             if (cells != null && !sea.sea(x, z)) {

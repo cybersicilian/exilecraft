@@ -806,6 +806,10 @@ whole overworld disc takes a few minutes off the server thread (`world/worldmap/
   rings and peaks, and biome colours from each biome's own climate (vanilla's grass colour map, water colour, ground
   kind) or one distinct hue each. A ledger beside it lists regions (kind, ring, area, peak), biomes (share of the land,
   rings they reach) and rings; choosing a row or clicking the map lights that land and flies to it.
+- Heights come from `world/places/TerrainHeight`: the generator's own interpolated noise column with the aquifer and
+  ore veins left out, which an aquifer only fills (water, lava or air) yet costs about half of `getBaseHeight`
+  (profiled 2026-12-01). Region growth (`LevelTerrain`) reads the same. `/exile_wilderness worldmap probe` checks it
+  against `getBaseHeight` on 4,000 random land columns and prints how often they agree and the time each takes.
 - Opened without data it takes a `.json` the command wrote. `.claude/launch.json`'s `worldmap` serves
   `pack-run/worldmap/` for a local look.
 

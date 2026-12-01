@@ -525,7 +525,10 @@ async function start(d) {
   try { await load(d); $("#empty").hidden = true; }
   catch (err) { $("#empty").hidden = false; $("#empty p").textContent = "Couldn't read the map: " + err.message; }
 }
+// The data comes inlined (the page the command writes), else from worldmap.json beside the page (a page served with
+// its data as a file), else from a file the viewer picks.
 const raw = JSON.parse($("#worldmap-data").textContent);
-if (raw && typeof raw === "object") start(raw); else $("#empty").hidden = false;
+if (raw && typeof raw === "object") start(raw);
+else fetch("worldmap.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(start, () => { $("#empty").hidden = false; });
 $("#file").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) start(JSON.parse(await f.text())); });
 </script>

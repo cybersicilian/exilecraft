@@ -11,12 +11,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * Geography's view of a level: the ground from the biome the generator picks at the surface (through the ring
- * layer, so it is the biome you see), the height from the terrain noise. Both are pure functions of the seed and work
+ * layer, so it is the biome you see), the height from the terrain noise (TerrainHeight). Both are pure functions of the seed and work
  * on chunks that haven't generated, from any thread, as structure placement does.
  */
 public final class LevelTerrain implements Terrain {
@@ -30,13 +29,13 @@ public final class LevelTerrain implements Terrain {
 
     private final ChunkGenerator generator;
     private final RandomState random;
-    private final LevelHeightAccessor heights;
+    private final TerrainHeight heights;
     private final Map<Holder<Biome>, Ground> grounds = new ConcurrentHashMap<>();
 
     LevelTerrain(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
         this.generator = generator;
         this.random = random;
-        this.heights = heights;
+        this.heights = new TerrainHeight(generator, random, heights);
     }
 
     @Override
@@ -47,7 +46,7 @@ public final class LevelTerrain implements Terrain {
 
     @Override
     public int height(int x, int z) {
-        return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
+        return heights.at(x, z);
     }
 
     @Override
