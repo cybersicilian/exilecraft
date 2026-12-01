@@ -22582,7 +22582,31 @@
       "required": false
     },
     {
+      "id": "exile_compat:snuffed",
+      "required": false
+    },
+    {
+      "id": "exile_core:clay_forming",
+      "required": false
+    },
+    {
+      "id": "exile_core:core_regulator",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
+      "required": false
+    },
+    {
+      "id": "exile_core:hunt_banner",
+      "required": false
+    },
+    {
+      "id": "exile_core:optic_lens",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_cell_charged",
       "required": false
     },
     {
@@ -22594,11 +22618,103 @@
       "required": false
     },
     {
+      "id": "exile_core:servo",
+      "required": false
+    },
+    {
+      "id": "exile_core:test_wand",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ascent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cast_lock",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cryopod",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:descent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:foundry_keeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gale_orrery_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "required": false
     },
     {
+      "id": "exile_frontier:keeper_seal",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:resident_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:resonance_panel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:slag_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:tolling_ring_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_legends:rat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:breach",
+      "required": false
+    },
+    {
+      "id": "exile_scp:carbuncle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:composer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:assembly",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:carving",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/spear/blocking",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/spear/broken",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/blocking",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/broken",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:workpiece",
       "required": false
     },
     {

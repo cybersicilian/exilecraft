@@ -1704,3 +1704,24 @@ Tests: unit `MachinePaceTest` (manifold) and `ResonancePowerTest.anArcanaBuilder
    and energy storages, rather than cycling whatever happens to hold energy (Oritech's energy tools are hidden).
 3. **Left without ghosts:** slots that take anything, ghost-item filters, the Arcane Anvil (many unrelated input
    pairs) and the Lunch Basket (food-only storage: a ghost in every slot would be noise).
+
+## The Exile mods' own ids rowed (#1325; lane ledger83)
+
+138 rows, one per id, in their topic's family: Frontier in bosses, Wilderness in nature, Core and Tinkers in gear
+(the storehouse in storage), SCP in fauna, the ramp in decor, the command post in warfare, `exile_compat:snuffed` in
+aether beside its twins. coverage.md lists every `exile_*` namespace as an `(exile)` line, so a new id shows as missing.
+
+1. **Foundry stone is Act 5**: every block of `#exile_frontier:foundry_stone` is mined only with a cobalt-headed
+   Tinkers tool (`#exile_tinkers:foundry_breakers`), so the stone and its cut variants share that act.
+2. **Cast keys are Act 1, cast locks Act 4**: keys come from the upper halls' chests, which carry bellbronze (Act 1);
+   the locks bar the labyrinth's vaults, past the Keeper's Seal.
+3. **Summoning items take their boss's act** (as the Cracked Tuning Fork does): the Storm Lens and the Kindled
+   Crucible are Act 5, though the lens's glass and copper are older.
+4. **Fixtures placed by the world are `hide`** (not offered, kept for their structure): the cryopod, the Resonance
+   panel, the gates, the Keeper's Seal, the cast lock and the breach. So are spawn eggs, Core's three example implants
+   (stat-only placeholders; CelesTech's are the real ones, #240), the test wand, and ids that are only models or
+   in-world states (the hunt banner, the charged cell, clay forming, Tinkers' assembly, carving and workpiece, tool
+   model variants).
+5. **Holes found are rowed with their issue in the gate**: the Ember, Gimbal and Cinderite have no reader (#1337), no
+   breach leads into the Quiet (#1338), the storehouse has no recipe (#1339), tailings have no source (#1340), and the
+   engineering bench is an Act 5 build named on Act 1-3 rows (#1341).
