@@ -4713,3 +4713,23 @@ Calls made with defaults while building the mechanic (Core `pickpocket/`, `Pickp
    Master Thief pocket is one roll of its own drops and never refills.
 5. **Bump** lifts from any side at half the time; **Shadow** is ten seconds following a townsperson at 4-16 blocks,
    then a minute unseen by them; **Reverse Pickpocket** plants `#exile_core:pickpocket/bombs` (TNT) lit, riding the foe.
+## Town trade with empty treasuries: the tab (#1422; 2026-12-01)
+
+Every town starts with no coins (`SettlementData.found`), and coins only reach a town from players. Priced trade on
+links (`economy.trade.TownTrade`) would then leave towns no player has spent in unable to feed each other, which the
+old free surplus transfer (`Transport.trade`, removed) used to do. Coins can't be made (rule 8), so a founding purse
+would need a coin source that doesn't exist yet.
+
+1. **Food and staples go on the tab.** When the buyer can't pay a unit's price in coin and the good is food or a
+   staple (`TownTrade.onCredit`), it still moves at the same price; the debt is written on the link
+   (`Transport.Link.owed`, saved with the links) instead of coins moving. Other goods are for coin only.
+2. **The debtor pays first.** Before each day's trade, the town that owes pays what its treasury can toward the tab,
+   coin from its treasury to the creditor's. No coins are made, and a seller only ever spares stock above its own
+   target, so the tab never starves the town that extends it.
+3. **No ceiling yet.** A town that stays short runs up its tab for as long as it lacks coins. The realms layer
+   (docs/realms.md R2 law, claims) may later read a large tab as a grievance or a claim; that is its call, not trade's.
+4. **Emeralds are never a good.** The gems commodity lists gem subtags one by one (diamond, amethyst, lapis, quartz,
+   ruby, sapphire) and leaves out `c:gems/emerald`; emerald ore is no source of the gems staple; and
+   `EconomyData.commodityFor` refuses emeralds whatever tag a pack adds them to.
+5. **Regional staples are rules only for now.** `RegionalStaples` (cheap staples from land, goods a town can't make)
+   is not yet called in game; wiring it in (land sampling, daily gather, `canMake` on production) is #1459.
