@@ -9,11 +9,16 @@ the game refuses. This pass is idempotent; run it last, then datapacks/tools/che
   - fluid ids: ChemLib's source fluids are chemlib:<name>_fluid (plain chemlib:<name> is the liquid block)
   - an item ingredient that names a tag (an "item" value that is a c: tag path) -> {"tag": ...}
   - recipes that name items that don't exist (REMOVE below) -> neoforge:false
+  - coins in loot tables pay by worth, never by act (coin_worth.py; Ian, 2026-12-01): a coin item entry becomes an
+    exile_commons:coins entry worth the same in copper, and an emerald 100 copper (not in block tables)
   - recipes in the namespace of a mod that is set aside (OPTIONAL_NS) -> neoforge:mod_loaded on that mod, so the
     pack still loads without it (2026-11-29: Create's SequencedRecipe crashed the datapack load without Aeronautics, #203)
 Each rule names the boot test that found it (pack-run/server/progression-errors-2.txt, 2026-11-29).
 """
-import glob, json, os, re
+import glob, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coin_worth  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -55,6 +60,8 @@ def main():
             continue
         ch = []
         fix(j, ch)
+        if "/loot_table/" in p.replace(os.sep, "/") and not p.endswith(coin_worth.KEEP) and coin_worth.convert(j, emeralds=not coin_worth.in_blocks(p)):
+            ch.append("coin-worth")
         ns = os.path.relpath(p, DP).split(os.sep)[0]
         if ns in OPTIONAL_NS and isinstance(j, dict) and "/recipe/" in p.replace(os.sep, "/") \
                 and "neoforge:conditions" not in j:

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.mixin;
 
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
+import com.cybersicilian.exile_wilderness.world.rings.VoidCut;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
@@ -19,9 +20,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * The void beyond the world border (rings/overworld.json void_beyond_border): a chunk wholly outside it gets no
- * terrain, fluid, surface, caves or first mobs, so the world ends in open sky. Only the overworld's ring source
- * answers yes, so other dimensions and worlds without rings generate as before.
+ * The void beyond the disc's edge (rings/overworld.json void_beyond_border): a chunk wholly outside it gets no
+ * terrain, fluid, surface, caves or first mobs, so the world ends in open sky; in a chunk the edge runs through, the
+ * columns past it are emptied as soon as the noise has filled them (VoidCut), so the edge is a true circle. Only the
+ * overworld's ring source answers yes, so other dimensions and worlds without rings generate as before.
  */
 @Mixin(NoiseBasedChunkGenerator.class)
 public abstract class VoidEdgeNoiseMixin {
@@ -35,6 +37,15 @@ public abstract class VoidEdgeNoiseMixin {
                                  CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir) {
         if (exile$void(chunk.getPos())) {
             cir.setReturnValue(CompletableFuture.completedFuture(chunk));
+        }
+    }
+
+    @Inject(method = "fillFromNoise", at = @At("RETURN"), cancellable = true)
+    private void exile$cutNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk,
+                                CallbackInfoReturnable<CompletableFuture<ChunkAccess>> cir) {
+        if (((ChunkGenerator) (Object) this).getBiomeSource() instanceof RingBiomeSource rings
+                && rings.isCutChunk(chunk.getPos().x, chunk.getPos().z)) {
+            cir.setReturnValue(cir.getReturnValue().thenApply(filled -> VoidCut.empty(filled, rings)));
         }
     }
 

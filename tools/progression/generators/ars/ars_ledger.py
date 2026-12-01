@@ -83,7 +83,7 @@ cut("mechanic:shady_wizard", "Shady wizard villager", "mechanic", "Exile Commons
 cut("mechanic:budding_conversion", "Amethyst golem turns amethyst blocks into budding amethyst", "mechanic",
     "amethyst geodes (finite)", "An endless amethyst source before Act 7")
 cut("mechanic:summons", "Ars summons (wolves, steed, skeletons, vexes, decoy, animated blocks)", "mechanic", SUMMON)
-r("mechanic:spell_entities", "Spell projectiles, orbits, lingers and walls", "mechanic", 3, "the spell that makes them", "keep", mech="none",
+r("mechanic:ars_nouveau:spell_entities", "Spell projectiles, orbits, lingers and walls", "mechanic", 3, "the spell that makes them", "keep", mech="none",
   notes="Technical entities: spell_proj, arcing/homing/follow_proj, orbit, linger, spike, bubble, spell_arrow, flying_item, an_lightning, enchanted_* blocks, scryer_camera, ritual, fangs")
 r("mechanic:chimera_griefing", "Wilden Chimera dive bomb", "mechanic", 5, "the Chimera", "config", mech="config",
   notes="destructiveDiveBomb = false")

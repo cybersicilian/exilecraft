@@ -8,7 +8,7 @@
 # runs build.py on it. Without --check it rewrites the generated files (the
 # hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md, and Artifacts' loot held to
 # the acts by tools/accessories/gen_artifact_loot.py), rebuilds cut vanilla gear in loot as Tinkers gear
-# (scrub_gear_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
+# (scrub_gear_loot.py), drops loot the purpose audit finds no job for (scrub_purposeless_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
 # (recipe_rules.py), regenerates the shared-tag gap-fill pack (tools/tags/audit_tags.py), writes Every Compat's
 # blacklist of out-of-progression woods and entry sets and lists jars outside progression (unload.py, #1105), and
 # confirms a second pass would change
@@ -41,16 +41,21 @@ if [ "$CHECK" = 1 ]; then
   tools/progression/generators/check_folded.sh --index "$IDX" || status=1   # #1292, #1293
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
+  python3 tools/progression/coin_worth.py --check || status=1   # coins by worth, never by act
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
+  python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --check || status=1
+  python3 tools/progression/check_holes.py --index "$IDX" --check || status=1   # no recipe hole (#1403)
+  python3 tools/progression/check_foods.py --index "$IDX" --species > /dev/null || { echo "check_foods.py --species fails: a food row or a flora species under two systems" >&2; status=1; }
   exit $status
 fi
 python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay: generators may have written rows back
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/scrub_gear_loot.py --run "$RUN"
+python3 tools/progression/scrub_purposeless_loot.py --run "$RUN"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write

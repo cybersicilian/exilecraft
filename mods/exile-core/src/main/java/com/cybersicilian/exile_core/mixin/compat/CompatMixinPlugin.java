@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * {@code vitae} Neo Vitae, {@code botania} Botania, {@code celestech} CelesTech,
  * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
  * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks, {@code oritech} Oritech). Without this, a missing target class is a
- * load error.
+ * load error. {@link #postApply} feeds {@link com.cybersicilian.exile_core.compat.MixinAudit}, which reports the
+ * {@code require = 0} injectors that found nothing.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
@@ -66,5 +67,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
-    @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
+    /** Records which injectors found their target, for the audit logged at server start (#1383). */
+    @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        try {
+            com.cybersicilian.exile_core.compat.MixinAudit.applied(mixinClassName, mixinInfo.getClassNode(0), targetClass);
+        } catch (RuntimeException e) {
+            // the audit only reports; it never stops a class from loading
+        }
+    }
 }

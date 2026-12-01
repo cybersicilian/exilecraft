@@ -28,6 +28,9 @@ from typing import Callable
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import class_tool_art  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 ITEM = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/exile_tinkers/textures/item")
 GREYS = (0, 63, 102, 140, 178, 216, 255)
@@ -187,6 +190,9 @@ def outputs() -> dict[str, Image.Image]:
         for name, shape in parts.items():
             for prefix, (size, shift, scale) in SIZES.items():
                 out[f"tool/{tool}/{prefix}{name}"] = draw(shape, DETAIL.get(name.split("_")[0]), size, shift, scale)
+    for tool, parts in class_tool_art.PARTS.items():  # the class tools (#542): small only
+        for name, shape in parts.items():
+            out[f"tool/{tool}/{name}"] = draw(shape, class_tool_art.DETAIL.get(name), 16, 0.0, 1.0)
     return out
 
 
@@ -203,6 +209,11 @@ def sheet(images: dict[str, Image.Image]) -> Image.Image:
                     key = key + "_broken" if broken and key + "_broken" in images else key
                     im.alpha_composite(images[key])
                 tiles.append(im.resize((128, 128), Image.NEAREST))
+    for tool, parts in class_tool_art.PARTS.items():
+        im = Image.new("RGBA", (16, 16))
+        for n in parts:
+            im.alpha_composite(images[f"tool/{tool}/{n}"])
+        tiles.append(im.resize((128, 128), Image.NEAREST))
     tiles += [images[f"gun/{n}"].resize((128, 128), Image.NEAREST) for n in ("barrel", "lock", "stock")]
     o = Image.new("RGBA", (len(tiles) * 136, 128), (52, 52, 60, 255))
     for i, t in enumerate(tiles):

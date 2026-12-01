@@ -62,14 +62,8 @@
           "weight": 10
         },
         {
-          "name": "exile_commons:gold_coin",
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100
         },
         {
           "functions": [

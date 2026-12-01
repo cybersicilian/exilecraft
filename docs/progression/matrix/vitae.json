@@ -30,7 +30,7 @@
             {"from": "neovitae:blood", "via": "gate", "what": "the master ritual stone needs a tier 3 orb and the scribe tools come off the altar"},
             {"from": "ae2:network", "via": "gate", "what": "certus quartz in the master ritual stone and the simple key"},
             {"from": "ars_nouveau:apparatus", "via": "gate", "what": "the simple key and Mine Entrance Key are built on the apparatus"},
-            {"from": "chemlib:elements", "via": "material", "what": "#c:ingots/platinum in the Mine Entrance Key"}
+            {"from": "create:processing", "via": "material", "what": "brass in the mine entrance key"}
           ]}
       }
     }

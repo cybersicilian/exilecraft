@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile.rules.names.Peoples;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.DayPlan;
@@ -15,6 +16,7 @@ import com.cybersicilian.exile_commons.town.TownNames;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -103,15 +105,22 @@ class LooksTest {
 
     @Test
     void foundedTownsGetFreshSettlerNames() {
+        // Exile Core's Settler place names (docs/naming.md), as its jar carries them in game.
+        Peoples peoples = Peoples.load(Path.of("../exile-core/src/main/resources/data/exile_core/exile/naming"));
         List<String> taken = new ArrayList<>();
         for (int i = 0; i < 200; i++) {
-            String name = TownNames.pick(i * 31L, taken);
+            String name = TownNames.pick(peoples, i * 31L, taken);
             assertFalse(taken.contains(name), name);
             assertTrue(Character.isUpperCase(name.charAt(0)));
+            assertFalse(name.startsWith("New "), "ran out of fresh names at " + i + ": " + name);
             taken.add(name);
         }
-        assertEquals(TownNames.pick(42, List.of()), TownNames.pick(42, List.of()));
-        assertNotEquals(TownNames.pick(42, List.of()), TownNames.pick(43, List.of()));
+        assertEquals(TownNames.pick(peoples, 42, List.of()), TownNames.pick(peoples, 42, List.of()));
+        assertNotEquals(TownNames.pick(peoples, 42, List.of()), TownNames.pick(peoples, 43, List.of()));
+        // Without naming data the town is still named; a name already taken is made new.
+        assertEquals("Newstead", TownNames.pick(Peoples.EMPTY, 7, List.of()));
+        assertEquals("New Newstead", TownNames.pick(Peoples.EMPTY, 7, List.of("newstead")));
+        assertEquals("New Newstead 2", TownNames.pick(Peoples.EMPTY, 7, List.of("Newstead", "New Newstead")));
     }
 
     @Test

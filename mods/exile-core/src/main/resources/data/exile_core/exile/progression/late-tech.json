@@ -1779,10 +1779,7 @@
     {
       "id": "celestech:invar_ingot",
       "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "celestech:iridium_alloy",
@@ -2679,7 +2676,7 @@
     {
       "id": "celestech:stellar_hydrogen",
       "act": 9,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 65
     },
@@ -3324,11 +3321,8 @@
     },
     {
       "id": "oritech:basic_battery",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:basic_generator_block",
@@ -5554,7 +5548,7 @@
     {
       "id": "rocketnautics:fluid_hose",
       "act": 9,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 65,
       "station": "create:mechanical_crafter"
@@ -5578,7 +5572,7 @@
     {
       "id": "rocketnautics:hose_anchor",
       "act": 9,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 65,
       "station": "create:mechanical_crafter"

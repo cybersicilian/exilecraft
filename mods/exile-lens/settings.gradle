@@ -9,3 +9,12 @@ plugins {
 }
 
 rootProject.name = 'exile_lens'
+
+// Our mods from source, so a run started in this folder (../../gradlew runClient -PlensTour=...) resolves them as the
+// root composite does (#1561). Wilderness requires Exile Core (#1541); -PlensWithFoundry adds Commons and Frontier,
+// included only then so plain tours configure one extra build, not three.
+includeBuild '../exile-core'
+if (startParameter.projectProperties.containsKey('lensWithFoundry')) {
+    includeBuild '../exile-commons'
+    includeBuild '../exile-frontier'
+}

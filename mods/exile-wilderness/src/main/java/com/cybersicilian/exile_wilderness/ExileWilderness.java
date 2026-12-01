@@ -47,6 +47,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
+        com.cybersicilian.exile_wilderness.world.landform.LandformSite.register(modBus); // named landform sites (#1038)
         WildBiomeSources.SOURCES.register(modBus);
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
@@ -62,6 +63,13 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
+        // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.EdgeWind::onPlayerTick);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
@@ -71,6 +79,8 @@ public final class ExileWilderness {
         modBus.addListener(Places::enqueueImc);
         modBus.addListener(Discoveries::onImc);
         modBus.addListener(PlaceSync::register);
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer::register); // the atlas's region entries (#1452)
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns::onImc);
         PlaceMaps.TYPES.register(modBus);
         Atlases.register(modBus);
         NeoForge.EVENT_BUS.addListener(PlaceMaps::onPlayerTick);

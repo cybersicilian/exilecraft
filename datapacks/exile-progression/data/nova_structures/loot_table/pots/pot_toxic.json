@@ -17,21 +17,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "functions": [
             {
@@ -154,25 +139,15 @@
           "name": "minecraft:bone"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 200
+          }
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,
@@ -192,21 +167,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:tag",
@@ -333,25 +293,15 @@
           "name": "minecraft:bone"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 200
+          }
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,
@@ -371,21 +321,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -512,25 +447,15 @@
           "name": "minecraft:bone"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 200
+          }
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,
@@ -550,21 +475,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -691,25 +601,15 @@
           "name": "minecraft:bone"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 200
+          }
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,

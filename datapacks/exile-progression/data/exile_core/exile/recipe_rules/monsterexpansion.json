@@ -1,0 +1,9 @@
+{
+  "_comment": "Monster Expansion (hunt family, docs/progression/families/hunt.md): vanilla-tier maces and spears are cut for Tinkers' warhammer and spear (rule 6); Hunter's Notes is hidden for the Ledger (rule 4).",
+  "remove": [
+    "monsterexpansion:*_mace",
+    "monsterexpansion:*_spear",
+    "monsterexpansion:guidebook",
+    "monsterexpansion:guidebook_crafting"
+  ]
+}

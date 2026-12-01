@@ -44,14 +44,14 @@ alexsmobs,alexsmobs:centipede_leggings,Cave Centipede Leggings,item,-,"Gear rule
 alexsmobs,alexsmobs:emu_leggings,Outback Leggings,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
 alexsmobs,alexsmobs:flying_fish_boots,Flying Fish Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
 alexsmobs,alexsmobs:roadrunner_boots,Roadrunner Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
-alexsmobs,alexsmobs:moose_headgear,Antler Headdress,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Antlers as a hat
+alexsmobs,alexsmobs:moose_headgear,Antler Headdress,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Antlers as a hat"
 alexsmobs,alexsmobs:tarantula_hawk_elytra*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers; wings come from the Gale Orrery",,,,cut,datapack,exile_frontier Gale Orrery wings,
-alexsmobs,alexsmobs:fedora,Fedora,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
-alexsmobs,alexsmobs:sombrero,Sombrero,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
+alexsmobs,alexsmobs:fedora,Fedora,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
+alexsmobs,alexsmobs:sombrero,Sombrero,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
 alexsmobs,alexsmobs:sombrero_upside_down,,item,0,Not an item: a model variant,,,,hide,datapack,,
-alexsmobs,alexsmobs:novelty_hat,Novelty Hat,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
-alexsmobs,alexsmobs:frontier_cap,Frontiersman's Cap,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
-alexsmobs,alexsmobs:unsettling_kimono,Unsettling Kimono,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Robe
+alexsmobs,alexsmobs:novelty_hat,Novelty Hat,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
+alexsmobs,alexsmobs:frontier_cap,Frontiersman's Cap,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Hat"
+alexsmobs,alexsmobs:unsettling_kimono,Unsettling Kimono,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Robe"
 alexsmobs,alexsmobs:shield_of_the_deep*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers shields,
 alexsmobs,alexsmobs:skelewag_sword*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers swords,
 alexsmobs,alexsmobs:tendon_whip*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
@@ -89,14 +89,14 @@ naturalist,naturalist:rat,Rat,item,0,Only the capture net made it,,,,hide,datapa
 naturalist,naturalist:scorpion,Scorpion,item,0,Only the capture net made it,,,,hide,datapack,a jar,
 naturalist,naturalist:silverfish,Silverfish,item,0,Only the capture net made it,,,,hide,datapack,a jar,
 naturalist,naturalist:snail,Snail,item,0,Only the capture net made it,,,,hide,datapack,a jar,
-friendsandfoes,friendsandfoes:wildfire_crown,Wildfire Crown,item,5,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Trophy of the Wildfire mid-boss: crafted from the fragments it drops
+friendsandfoes,friendsandfoes:wildfire_crown,Wildfire Crown,item,5,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); Trophy of the Wildfire mid-boss: crafted from the fragments it drops"
 friendsandfoes,friendsandfoes:wildfire_crown_*_trim,,item,0,Not an item: a trim model variant,,,,hide,datapack,,
 friendsandfoes,friendsandfoes:totem_of_freezing,Totem of Freezing,item,2,The Iceologer drops it,,,,keep,none,,Charm: one verb (freezes attackers when you'd die)
 friendsandfoes,friendsandfoes:totem_of_illusion,Totem of Illusion,item,2,The Illusioner drops it,,,,keep,none,,Charm: one verb (decoys when you'd die)
 enderzoology,enderzoology:hunting_bow*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers bows,
 endermanoverhaul,endermanoverhaul:corrupted_blade,Corrupted Blade,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers swords,
 endermanoverhaul,endermanoverhaul:corrupted_shield*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers shields,
-endermanoverhaul,endermanoverhaul:*_hood,,item,2,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,"For looks only, so it does not calm endermen (a carved pumpkin does)"
+endermanoverhaul,endermanoverhaul:*_hood,,item,2,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,keep,core-hook,,"verb: worn: shown over armour from a vanity slot (#exile_core:vanity_only; Exile Core vanity/, built); For looks only, so it does not calm endermen (a carved pumpkin does)"
 endermanoverhaul,endermanoverhaul:ancient_pearl,Ancient Pearl,item,-,Summoning is Iron's Spells' job,,,,cut,datapack,nothing: the verb leaves the pack,
 endermanoverhaul,endermanoverhaul:crimson_pearl,Crimson Pearl,item,-,Stat-only pearl (material roles rule),,,,cut,datapack,minecraft:ender_pearl,
 endermanoverhaul,endermanoverhaul:warped_pearl,Warped Pearl,item,-,Stat-only pearl (material roles rule),,,,cut,datapack,minecraft:ender_pearl,
@@ -263,7 +263,7 @@ naturalist,mob:naturalist:butterfly,Butterfly,mob,0,Found in plains; level band 
 naturalist,mob:naturalist:capybara,Capybara,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Hydrochoerus hydrochaeris
 naturalist,mob:naturalist:caterpillar,Caterpillar,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,Bok's butterflies' caterpillars,Duplicate animal; Pieris rapae. Page kept for eggs and kin
 naturalist,mob:naturalist:catfish,Catfish,mob,0,Found in river; level band 1 (spawn removed),,,,worldgen,datapack,"alexsmobs:catfish (three sizes, swallows items)",Duplicate animal; Silurus glanis. Page kept for eggs and kin
-naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:clam (shell fragments, clam cases, chowder, pigment variants)",Duplicate animal; Mercenaria mercenaria. Page kept for eggs and kin
+naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:clam (shell fragments, clam cases, chowder, pigment variants)","Its loot gives spawn:clam, not the hidden naturalist:clam_meat (loot: naturalist/loot_table/entities/clam.json, #1403); Duplicate animal; Mercenaria mercenaria. Page kept for eggs and kin"
 naturalist,mob:naturalist:crab,Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
 naturalist,mob:naturalist:deer,Deer,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Odocoileus virginianus
 naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Hadrurus arizonensis
@@ -364,7 +364,7 @@ crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)
 crittersandcompanions,mob:crittersandcompanions:dragonfly,Dragonfly,mob,0,"Spawns: rivers, swamps, lush caves; tamed with spider eyes",,,,keep,none,,Wings (jumping spider taming); a pet that wears armour
-crittersandcompanions,mob:crittersandcompanions:leaf_insect,Leaf Insect,mob,0,"Spawns: forests, jungles",,,,keep,none,,Ambient; dances to music
+crittersandcompanions,mob:crittersandcompanions:leaf_insect,Leaf Insect,mob,0,"Spawns: forests, jungles",,,,keep,none,,"verb: critter: caught in a jar (#supplementaries:jar_catchable, the Bug Collector's Bible); Ambient; dances to music"
 crittersandcompanions,mob:crittersandcompanions:stick_bug,Stick Bug,mob,0,"Spawns: forests, lush caves",,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Ambient"
 crittersandcompanions,mob:crittersandcompanions:ladybug,Ladybug,mob,0,Spawns: flowers,,,,keep,none,,verb: tamed: a companion with a healing aura; Garden helper
 crittersandcompanions,mob:crittersandcompanions:roly_poly,Roly-Poly,mob,0,"Spawns: forests, swamps, lush caves",,,,keep,none,,Ambient; bait
@@ -377,7 +377,6 @@ crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
 crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,spawn:snail,Spawn's snail stays (#657)
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
-wildernature,mob:wildernature:turkey,Turkey,mob,0,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
 wildernature,wildernature:turkey_*,Turkey meat and egg,item,0,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)
 wildernature,wildernature:cooked_turkey_meat,Cooked turkey meat,item,0,No raw meat to cook,,,,hide,datapack,hybrid_birds:turkey,With its raw meat (#657)
 hybrid_birds,mob:hybrid_birds:goose,Goose,mob,0,"Spawns: rivers, taiga",,,,keep,none,,"Livestock: goose, eggs, feathers (down for bedding)"
@@ -445,7 +444,7 @@ spawn,spawn:coastal_crab_claw*,,item,-,"Gear rule: weapons, armour and tools com
 spawn,spawn:casting_net*,,item,-,One catching verb,,,,cut,datapack,"supplementaries:jar, supplementaries:cage and buckets",Tide is the one fishing engine; jars and cages catch critters
 spawn,spawn:coastal_crab_bucket,Bucket of Coastal Crab,item,0,"Needs a coastal crab, whose spawn is removed (one animal, one mod)",,,,hide,datapack,,
 spawn,spawn:crab_boil*,,item,0,"Needs a coastal crab, whose spawn is removed (one animal, one mod)",,,,hide,datapack,,Feast; its recipe takes a bucket of coastal crab
-spawn,spawn:dodo_translator,Dodo Translator,item,2,Dodo islands (one per world),,,,keep,none,,"Worn, but no armour: a verb, not gear"
+spawn,spawn:dodo_translator,Dodo Translator,item,2,Dodo islands (one per world),,,,keep,none,,"verb: worn on the head: the wearer hears dodo calls translated. One per world, in the giant villager head; Worn, but no armour: a verb, not gear"
 spawn,spawn:pigment_shifter,Pigment Shifter,block,3,"A heart of the sea, prismarine and shell fragments",,,,keep,none,,"Recolours clams, seahorses, tropical fish and axolotls"
 spawn,spawn:*reefstone*,,item,2,Reefs and coastal stone,,,,keep,none,,Decor stone (Chipped carries variants)
 spawn,spawn:*coral*,,item,3,Warm reefs (deep warm ocean),,,,keep,none,,Decor coral; dies out of water
@@ -600,7 +599,7 @@ species,recipe:species:chain_from_broken_links,Chain from broken links,recipe,-,
 species,recipe:species:leather_from_frozen_meat,Leather smelted from frozen meat,recipe,-,Removed,,,,cut,datapack,minecraft:leather,Leather is tanned on the drying rack; frozen meat into #exile_core:raw_hides is a request
 species,recipe:species:brown_wool_from_frozen_hair,Brown wool from frozen hair,recipe,-,Recipe removed,,,,cut,datapack,minecraft:white_wool (dyed),Second recipe for wool
 spawn,structure:spawn:ant_mount,,structure,0,Ant gardens,,,,keep,none,,Brushable ant mounds; chests lose emeralds and shovels
-spawn,structure:spawn:octopolis,,structure,3,Ocean floor,,,,keep,none,,Octopus houses
+spawn,structure:spawn:octopolis,,structure,3,Ocean floor,,,,keep,none,,verb: home: a seafloor town of shell houses and octoducts where octopuses live; Octopus houses
 spawn,structure:spawn:tide_pool,,structure,2,Deep cold ocean islands,,,,keep,none,,"Blennies, sea bunnies, red algae critters"
 spawn,structure:spawn:cold_island,,structure,2,Deep cold ocean,,,,keep,none,,Seals
 spawn,structure:spawn:sandy_island,,structure,2,Deep lukewarm ocean,,,,keep,none,,Boobies
@@ -629,9 +628,9 @@ spawn,loot:spawn:blocks/unstable_heliostone,,loot,3,Volcano eruptions,,,,loot,da
 spawn,mechanic:spawn:island_crab_spawns,,mechanic,2,Spawn's islands,,,,worldgen,datapack,friendsandfoes:crab,The islands' own spawn features lose the coastal crab (remove_spawns can't reach them)
 spawn,recipe:spawn:octoduct,,recipe,3,Sand and a Create deployer,,,,recipe,datapack,,"The vanilla dispenser is cut (Create's deployer does its job), so the octoduct takes the deployer"
 spawn,mob:spawn:angler_fish,Angler Fish,mob,3,"Found in deep cold ocean, deep frozen ocean; level band 30",,,,keep,none,,Scientific name Melanocetus johnsonii
-spawn,mob:spawn:ant,Ant,mob,0,"Found in plains, savanna, forest, ant gardens; level band 1",,,,keep,none,,Scientific name Formica rufa
+spawn,mob:spawn:ant,Ant,mob,0,"Found in plains, savanna, forest, ant gardens; level band 1",,,,keep,none,,"verb: critter: jarred, tamed and bred. A colony carries what it gathers into its anthill; Scientific name Formica rufa"
 spawn,mob:spawn:barbed,Barbed,mob,3,"Found in warm ocean, lukewarm ocean, tropical island, volcanic island; level band 30",,,,keep,none,,Scientific name Diodon barbifer
-spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 30",,,,keep,none,,Scientific name Sphyraena barracuda
+spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 30",,,,loot,datapack,,"Drops fish meal as bone meal, 1-2 (loot: spawn/loot_table/entities/barracuda.json, #1403); it dropped nothing and has no other job; Scientific name Sphyraena barracuda"
 spawn,mob:spawn:blenny,Blenny,mob,2,Found in tide pool; level band 20,,,,keep,none,,Scientific name Lipophrys pholis
 spawn,mob:spawn:bluefish,Bluefish,mob,3,"Found in ocean, cold ocean, deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Pomatomus saltatrix
 spawn,mob:spawn:booby,Booby,mob,2,Found in sandy island; level band 20,,,,keep,none,,Scientific name Sula nebouxii
@@ -640,20 +639,20 @@ spawn,mob:spawn:coastal_crab,Coastal Crab,mob,0,Found in beach; level band 1 (sp
 spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 20,,,,keep,none,,Scientific name Raphus cucullatus
 spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 30,,,,keep,none,,Scientific name Pyrocustos torridus
 spawn,mob:spawn:flukeshroom,Flukeshroom,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,Scientific name Dugong dugon fungiferus
-spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,keep,none,,Scientific name Mesocricetus auratus
+spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,keep,none,,"verb: pet: tamed and bred, keeps items in its cheek pouch and runs a hamster wheel into a redstone signal. Caged too; Scientific name Mesocricetus auratus"
 spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 30",,,,keep,none,,Scientific name Clupea harengus
-spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 20",,,,keep,none,,Scientific name Iguana iguana
-spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 30,,,,keep,none,,Scientific name Amblyrhynchus cristatus
+spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 20",,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from iguana eggs, caged (#supplementaries:cage_catchable); Scientific name Iguana iguana"
+spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 30,,,,keep,none,,"verb: husbandry: fed until it trusts one player, bred from marine iguana eggs; Scientific name Amblyrhynchus cristatus"
 spawn,mob:spawn:octopus,Octopus,mob,2,"Found in ocean, tide pool; level band 20",,,,keep,none,,Scientific name Octopus vulgaris
 spawn,mob:spawn:pilot_fish,Pilot Fish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Naucrates ductor
 spawn,mob:spawn:sea_cow,Sea Cow,mob,3,Found in seagrass meadow; level band 30,,,,keep,none,,Scientific name Dugong dugon
 spawn,mob:spawn:seahorse,Seahorse,mob,2,"Found in seagrass meadow, warm ocean, tide pool; level band 20",,,,keep,none,,Scientific name Hippocampus hippocampus
-spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 20",,,,keep,none,,Scientific name Phoca vitulina
-spawn,mob:spawn:snail,Snail,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cornu aspersum
+spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 20",,,,keep,none,,"verb: mount: ridden through water, where it surfs and jumps. Bred, and its pup goes in a bucket; Scientific name Phoca vitulina"
+spawn,mob:spawn:snail,Snail,mob,0,Found in forest; level band 1,,,,keep,none,,verb: critter: jarred and bred from snail eggs. It sheds the snail shell it grows and leaves mucus (an alchemy reagent); Scientific name Cornu aspersum
 spawn,mob:spawn:spider_crab,Spider Crab,mob,3,"Found in cold ocean, frozen ocean, cold island, tide pool; level band 30",,,,keep,none,,Scientific name Hyas araneus
 spawn,mob:spawn:stickbug,Stickbug,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Carausius morosus
 spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Naufragus cirripes
-spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,keep,none,,Scientific name Mola mola
+spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,keep,none,,"verb: husbandry: bred with its food, and its young goes in a bucket for a tank or pond; Scientific name Mola mola"
 spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Thunnus thynnus
 species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,keep,none,,Scientific name Castor lycanthropus. Hostile; drops werefang and iron
 species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs"
@@ -672,7 +671,7 @@ species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (for
 species,mob:species:fracture,Fracture,mob,2,Overworld: very rarely breaks out where a block is broken or a portal lights; level band 20,,,,keep,none,,"verb: transforms: hand it a music disc and it gives back the Fractured disc (species:gameplay/fracture); appears at random where blocks break, things explode or die; Scientific name Fractor discophagus. Changes what it is given (Species' fractured recipes); bestiary page (#644)"
 species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,keep,none,,Scientific name Spiracollis extensibilis. Tamed with saplings
 species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,keep,none,,"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
-species,mob:species:treeper,Treeper,mob,3,Found in old growth spruce and pine taiga; level band 30,,,,keep,none,,Scientific name Silvambulus pinifer. Drops the ancient pinecone
+species,mob:species:treeper,Treeper,mob,3,Found in old growth spruce and pine taiga; level band 30,,,,keep,none,,"verb: set alight, it sheds ancient pinecones, which plant troopers; Scientific name Silvambulus pinifer. Drops the ancient pinecone"
 species,mob:species:trooper,Trooper,mob,3,Found in grown from a planted ancient pinecone; level band 30,,,,keep,none,,Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
 species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 10,,,,keep,none,,Scientific name Obsessor nequam. Hostile; drops wicked wax
 species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 50",,,,keep,none,,Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
@@ -753,3 +752,17 @@ exile_scp,exile_scp:breach,Breach,block,3,"Found, never crafted: a two-high brea
 exile_scp,exile_scp:carbuncle_spawn_egg,Carbuncle Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 exile_scp,exile_scp:composer_spawn_egg,Composer Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 teallib,teallib:mannequin,Mannequin,item,0,No recipe: Teal Lib's (Spawn's library) test mannequin,,,,hide,none,,Mannequins' mannequin is the pack's (decor)
+alexsmobs,alexsmobs:fish_oil,Fish Oil,item,0,"A glass bottle and four blobfish, in the grid",,,,keep,none,,verb: fed to a bald eagle to tame it (#alexsmobs:bald_eagle_tameables)
+alexsmobs,alexsmobs:ancient_dart,Ancient Dart,item,3,Jungle temple chests and dispensers,,,,keep,none,,"verb: handed to a tamed capuchin monkey, which throws darts at what its owner strikes. Found in jungle temple chests and dispensers (Alex's Mobs' loot modifier)"
+alexsmobs,alexsmobs:mungal_spores,Mungal Spores,item,7,A Mungus sheds them (mushroom fields),,,,keep,none,,"verb: shed by a Mungus the way a hen lays, and fed back to breed it (#alexsmobs:mungus_breedables)"
+alexsmobs,alexsmobs:potted_flutter,Potted Flutter,item,3,A flower pot used on a flutter,,,,keep,none,,"verb: a flutter picked up in a flower pot, carried and set down again (its bucket)"
+spawn,spawn:fly_bottle,Bottle of Flies,item,0,A glass bottle used on a swarm of flies,,,,keep,none,,"verb: a bottle of caught flies: thrown, it moves them onto the nearest creature"
+alexsmobs,alexsmobs:halo,Halo,item,0,Not obtainable: a render prop,,,,hide,none,,"Drawn by the gorilla and kangaroo renderers; nothing makes, drops or takes it (purpose audit, #1403)"
+alexsmobs,alexsmobs:insulated_with_fur,Insulated from Snow (tooltip line),item,0,"Lang key only, no item",,,,hide,none,,lang key only: a tooltip line Alex's Mobs adds (ServerEvents.onTooltip)
+alexsmobs,alexsmobs:warped_mixture,Warped Mixture,item,5,Not obtainable: this port ships no recipe for it,,,,hide,none,,"Used on a crimson mosquito it makes a Warped Mosco, but nothing makes the mixture in Alex's Mobs 2.3.0. The Warped Mosco is still reached: a crimson mosquito that feeds on a Mungus turns into one (EntityCrimsonMosquito). Purpose audit, #1403"
+alexsmobs,alexsmobs:komodo_spit_bottle,Komodo Dragon Spit Bottle,item,-,Cut,,,,cut,datapack,exile_core:alchemy_bench and the cauldron (flasks),"A brewing-stand ingredient only (Alex's Mobs registers its brews in code); the brewing stand is cut, so the bottle had no use. Its recipe is off (weave_living.json). Komodo spit still makes slime balls (#1403)"
+alexsmobs,alexsmobs:poison_bottle,Poisonous Essence,item,-,Cut,,,,cut,none,exile_core:alchemy_bench and the cauldron (flasks),"Made and used only on the brewing stand (poison potion and a rattlesnake rattle, then a centipede leg for poison resistance); the brewing stand is cut, so nothing makes or takes it (#1403)"
+cosycritters,mechanic:cosycritters:birds,Birds (ambient flocks),mechanic,0,"Forests, taiga and jungle (#c:is_forest, #c:is_taiga, #c:is_jungle); they land on leaves",,,,keep,config,,"Keep. Verb: the canopy's tell. Flocks scatter when a mob, player, vehicle or arrow comes within 10 blocks, so a burst of birds gives away movement under the trees (a road for stealth and hunting, not a mechanic). Client particles: not mobs, nothing to catch, kill or name. Capped at 32 (default 50) for the fps budget (docs/progression/design-calls-mod-wave-1201-b.md; in-world check #1460)"
+cosycritters,mechanic:cosycritters:moths,Moths (ambient),mechanic,0,"Any light-emitting block open to the sky, at night",,,,keep,none,,"Keep. Verb: the light's tell. Moths circle an exposed light, so a lit window or torch shows from afar. Client particles, not the catchable moths (Aquamirae's golden moth, Alex's Caves' gloomoth stay the jar critters) (docs/progression/design-calls-mod-wave-1201-b.md; in-world check #1460)"
+cosycritters,mechanic:cosycritters:spiders,Tiny spiders (ambient),mechanic,0,"Cobwebs: they crawl out along walls, floors and ceilings",,,,keep,none,,Keep. Verb: the web's tell. A web nearby shows by its spiders before you walk into it. Client particles; the collectable spider stays Critters and Companions' jumping spider (docs/progression/design-calls-mod-wave-1201-b.md; in-world check #1460)
+cosycritters,mechanic:cosycritters:hat_man,The Hat Man,mechanic,0,None,,,,hide,config,,Off (the mod's own default). A sleep-paralysis jump scare with no verb; the pack's horror is Exile: SCP's (docs/progression/design-calls-mod-wave-1201-b.md; in-world check #1460)

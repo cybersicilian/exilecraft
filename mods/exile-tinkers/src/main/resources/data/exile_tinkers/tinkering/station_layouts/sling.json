@@ -1,0 +1,27 @@
+{
+  "icon": {
+    "item": "exile_tinkers:sling"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:bowstring"
+      },
+      "icon": "tconstruct:bowstring",
+      "translation_key": "item.tconstruct.bowstring",
+      "x": 44,
+      "y": 29
+    },
+    {
+      "filter": {
+        "item": "tconstruct:bow_grip"
+      },
+      "icon": "tconstruct:bow_grip",
+      "translation_key": "item.tconstruct.bow_grip",
+      "x": 21,
+      "y": 52
+    }
+  ],
+  "sortIndex": 41,
+  "translation_key": "item.exile_tinkers.sling"
+}

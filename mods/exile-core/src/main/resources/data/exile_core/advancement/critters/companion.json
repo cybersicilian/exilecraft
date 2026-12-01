@@ -18,17 +18,11 @@
   "criteria": {
     "c0": {
       "trigger": "minecraft:tame_animal"
-    },
-    "c1": {
-      "trigger": "minecraft:bred_animals"
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ]
   ]
 }

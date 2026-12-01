@@ -245,6 +245,8 @@ class Site:
             row("Gate", esc(led["gate"]))
         if p.get("min"):
             row("Mineral", esc(p["min"]))
+        if p.get("fm"):
+            row("Formula", esc(p["fm"]))
         if p.get("mk") and self.w.get("elements"):
             from chart import makeup_chips  # chart.py imports this module
             row("Elements", makeup_chips(p["mk"], self.w["elements"], self.chart_slug, self.href))

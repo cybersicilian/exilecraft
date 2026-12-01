@@ -34,7 +34,18 @@ public final class TinkersItems {
     public static final DeferredItem<ModifiableItem> WARHAMMER = ITEMS.register("warhammer",
             () -> new ModifiableItem(new Item.Properties().stacksTo(1), WARHAMMER_DEFINITION));
 
-    public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER);
+    /** The class tool types (#542, docs/progression/combat-classes.md); their verbs are born traits (classtools/). */
+    public static final DeferredItem<ModifiableItem> SLING = tool("sling");
+    public static final DeferredItem<ModifiableItem> QUARTERSTAFF = tool("quarterstaff");
+    public static final DeferredItem<ModifiableItem> MACE = tool("mace");
+    public static final DeferredItem<ModifiableItem> THROWING_KNIFE = tool("throwing_knife");
+    public static final DeferredItem<ModifiableItem> CHAKRAM = tool("chakram");
+    public static final DeferredItem<ModifiableItem> WHIP = tool("whip");
+    public static final DeferredItem<ModifiableItem> BRASS_HORN = tool("brass_horn");
+    public static final DeferredItem<ModifiableItem> LUTE = tool("lute");
+
+    public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF, MACE,
+            THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE);
 
     /**
      * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it
@@ -48,10 +59,17 @@ public final class TinkersItems {
             .displayItems((params, out) -> {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
                 out.accept(WING_MEMBRANE.get());
+                com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })
             .build());
 
     private TinkersItems() {
+    }
+
+    /** A tool whose definition is {@code data/exile_tinkers/tinkering/tool_definitions/<name>.json}. */
+    private static DeferredItem<ModifiableItem> tool(String name) {
+        ToolDefinition definition = ToolDefinition.create(ExileTinkers.id(name));
+        return ITEMS.register(name, () -> new ModifiableItem(new Item.Properties().stacksTo(1), definition));
     }
 
     public static void register(IEventBus modBus) {

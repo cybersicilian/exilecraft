@@ -126,6 +126,9 @@ vec2 hash22(vec2 p) {
     p3 += dot(p3, p3.yzx + 33.33);
     return fract((p3.xx + p3.yz) * p3.zy);
 }
+// Interleaved gradient noise (Jimenez 2014): neighbouring pixels get well-spread values, so few-tap filters
+// rotated by it read as a smooth gradient rather than the clumpy grain white noise gives.
+float ign(vec2 px) { return fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715)))); }
 float hash13(vec3 p3) {
     p3 = fract(p3 * 0.1031);
     p3 += dot(p3, p3.zyx + 31.32);

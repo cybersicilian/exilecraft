@@ -49,6 +49,9 @@
     "exile_frontier:forge_tile_wall",
     "exile_frontier:foundry_shingles",
     "exile_frontier:forge_shingles",
-    "exile_frontier:keepers_crucible"
+    "exile_frontier:keepers_crucible",
+    "exile_frontier:glimmer_crystal",
+    "exile_frontier:glyph_tile",
+    "exile_frontier:trial_plate"
   ]
 }

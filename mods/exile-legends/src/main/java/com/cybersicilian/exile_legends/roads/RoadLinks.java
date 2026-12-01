@@ -9,7 +9,7 @@ import java.util.Locale;
 /**
  * Which towns are joined by a link: the links Commons keeps and builds ({@link SettlementData#links()}, #171), as
  * far as they carry anything today ({@link Transport.Link#inRange()}), with the kind actually built. {@link #source}
- * stays swappable for tests.
+ * stays swappable for tests. {@link #route} gives the road a traveler walks between two linked towns.
  */
 public final class RoadLinks {
     @FunctionalInterface
@@ -20,6 +20,20 @@ public final class RoadLinks {
     public static volatile Source source = RoadLinks::saved;
 
     private RoadLinks() {
+    }
+
+    /**
+     * The road between two towns as walked from {@code from}: the link's route turned to start there, or null when
+     * the towns have no link or it has no route yet (the traveler walks the straight line).
+     */
+    @javax.annotation.Nullable
+    public static com.cybersicilian.exile_commons.town.Route route(SettlementData data, java.util.UUID from, java.util.UUID to) {
+        if (from == null || to == null || from.equals(to)) return null;
+        for (Transport.Link link : data.links()) {
+            if (link.route == null || !(link.a.equals(from) && link.b.equals(to) || link.a.equals(to) && link.b.equals(from))) continue;
+            return link.a.equals(from) ? link.route : link.route.reversed();
+        }
+        return null;
     }
 
     public static List<RoadPlanner.LinkView> saved(SettlementData data) {

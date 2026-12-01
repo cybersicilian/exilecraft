@@ -1,0 +1,53 @@
+{
+  "activation_item": {
+    "item": "minecraft:enchanted_golden_apple"
+  },
+  "craftType": "culinary",
+  "duration": 20,
+  "entity_to_sacrifice": {
+    "display_name": "entity.minecraft.villager",
+    "tag": "goetydelight:villager"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "goety:mystic_core"
+    },
+    {
+      "item": "goetydelight:ruby_syrup"
+    },
+    {
+      "item": "goety:quick_growing_seed"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "goetydelight:ancient_enchanted_golden_apple"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 10,
+  "type": "goety:ritual"
+}

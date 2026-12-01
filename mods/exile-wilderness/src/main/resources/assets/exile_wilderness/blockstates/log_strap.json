@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "axis=z": { "model": "exile_wilderness:block/log_strap" },
+    "axis=x": { "model": "exile_wilderness:block/log_strap", "y": 90 }
+  }
+}

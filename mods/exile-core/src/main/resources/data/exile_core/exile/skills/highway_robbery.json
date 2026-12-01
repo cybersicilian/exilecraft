@@ -1,0 +1,79 @@
+{
+  "skill": "highway_robbery",
+  "area": "odd",
+  "discovered": "New skill: Highway Robbery. Stand and deliver. Please.",
+  "trained_by": "a traveller handing over goods at weapon-point on a road: hold a drawn weapon on a caravan, a travelling merchant or a pilgrim on a Via Romana road for three seconds (use-on-entity, one check of your gear and group against its escort). It hands over part of its cargo, or its escort fights. Reports THEFT, and ASSAULT if anyone is hurt. Standing drops with both realms on the link (R3: \"banditry is a road\").",
+  "stations": "None",
+  "root": {
+    "name": "Highway Robbery",
+    "text": "Free: names Highway Robbery as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "highway_robbery.cargo_handed_over",
+      "at99": 0.3,
+      "text": "cargo handed over"
+    },
+    {
+      "stat": "highway_robbery.grudge_standing_lost",
+      "at99": 0.3,
+      "text": "less grudge and standing lost for a robbery without blood"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Size Them Up: see what a caravan carries and how many ride as its escort"
+    },
+    {
+      "level": 45,
+      "text": "Roadblock: a log or a cart across a Via Romana road halts the next caravan there"
+    },
+    {
+      "level": 70,
+      "text": "Masked: with a bandana over your face, witnesses report \"a highwayman\" and the mark carries no name"
+    },
+    {
+      "level": 99,
+      "text": "Gentleman Thief: a robbery with no blood gives up the best crate, and its people remember you fondly (no grudge)"
+    }
+  ],
+  "branches": [
+    {
+      "id": "road_agent",
+      "name": "Road Agent",
+      "nodes": [
+        {
+          "id": "lie_in_wait",
+          "name": "Lie in Wait",
+          "text": "crouched by a road, you hear caravans coming from 64 blocks",
+          "level": 15
+        },
+        {
+          "id": "spook_the_horses",
+          "name": "Spook the Horses",
+          "text": "a shot over a caravan scatters its pack animals and their loads",
+          "level": 30
+        },
+        {
+          "id": "toll_collector",
+          "name": "Toll Collector",
+          "text": "put up your own toll sign on a road; caravans pay a little rather than risk it",
+          "level": 50
+        },
+        {
+          "id": "over_the_hedge",
+          "name": "Over the Hedge",
+          "text": "a pursuing escort loses your trail once you leave the road",
+          "level": 70
+        },
+        {
+          "id": "legend_of_the_road",
+          "name": "Legend of the Road",
+          "text": "your mask gets a name in the rumours; that region's caravans hand over without a fight, but ride with twice the escort",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

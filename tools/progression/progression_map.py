@@ -73,7 +73,7 @@ def acts() -> list[dict]:
         power, storage, heat = INFRA.get(n, ("", "", ""))
         out.append({
             "act": n, "name": a.name, "age": a.age, "opens": r["Opens with"], "materials": r["Materials"],
-            "coin": r["Coin"], "skill": int(r["Default skill level"]), "band": d.get("Level band", ""),
+            "skill": int(r["Default skill level"]), "band": d.get("Level band", ""),
             "tech": d.get("Tech that opens", ""), "world": d.get("World that opens", ""),
             "power": power, "storage": storage, "heat": heat,
         })

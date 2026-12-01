@@ -317,7 +317,7 @@ _VANILLA_GEAR = [f"minecraft:{m}_{p}" for m in ("wooden", "stone", "iron", "gold
                 [f"minecraft:{m}_{p}" for m in ("leather", "chainmail", "iron", "golden", "diamond", "netherite")
                  for p in ("helmet", "chestplate", "leggings", "boots")] + \
                 ["minecraft:bow", "minecraft:crossbow", "minecraft:trident", "minecraft:shield", "minecraft:mace"]
-LOOT_SWAP = {"minecraft:emerald": "exile_commons:copper_coin", "minecraft:experience_bottle": None,
+LOOT_SWAP = {"minecraft:emerald": "exile_commons:garnet_bead", "minecraft:experience_bottle": None,
              **{g: None for g in _VANILLA_GEAR}}
 
 # Food: (calories, carbs, protein, fat, vitamins, tier, group, poison), scaled to vanilla's and Farmer's Delight's rows.

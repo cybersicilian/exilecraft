@@ -19,19 +19,16 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Lights the Reckoning Board's tubes: acts 1-5 along the top row, 6-10 along the bottom, as the plate's texture
- * (tools/textures/wake_hall.py, {@code reckoning_board}) draws them. A tube burns full Resonance blue once every boss
- * on its act's rung has fallen, and glows faintly while only some have; both breathe slowly, like the pods' lights.
+ * Lights the Reckoning Board's studs: ten round the dial carved in its face, act 1 at the top and on clockwise, as
+ * the board's texture (tools/textures/wake_hall.py, {@code reckoning_board}) draws them. A stud burns full Resonance
+ * blue once every boss on its act's rung has fallen, and glows faintly while only some have; both breathe slowly,
+ * like the pods' lights.
  */
 public class ReckoningBoardRenderer implements BlockEntityRenderer<ReckoningBoardBlockEntity> {
     private static final ResourceLocation GLOW = ExileFrontier.id("textures/block/reckoning_glow.png");
-    /** Texture pixels: tube k of a row sits in column 2 + 3k; the top row's tubes span rows 2-5, the bottom's 10-13. */
-    static final int FIRST_COLUMN = 2;
-    static final int COLUMN_STEP = 3;
-    static final int TOP_ROW = 2;
-    static final int BOTTOM_ROW = 10;
-    static final int TUBE_ROWS = 4;
-    static final int PER_ROW = BossLadder.ACTS / 2;
+    /** Texture pixels: the top-left of act k's 2 x 2 socket (wake_hall.py's RECKONING_SOCKETS; keep them equal). */
+    static final int[][] SOCKETS = {{7, 1}, {11, 2}, {13, 5}, {13, 9}, {11, 12}, {7, 13}, {3, 12}, {1, 9}, {1, 5}, {3, 2}};
+    static final int SIZE = 2;
 
     public ReckoningBoardRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -53,23 +50,23 @@ public class ReckoningBoardRenderer implements BlockEntityRenderer<ReckoningBoar
         pose.translate(-0.5, 0.0, -0.5);
         VertexConsumer glow = buffers.getBuffer(RenderType.eyes(GLOW));
         PoseStack.Pose last = pose.last();
-        for (int act = 1; act <= BossLadder.ACTS; act++) {
+        for (int act = 1; act <= Math.min(BossLadder.ACTS, SOCKETS.length); act++) {
             int lit = board.lit(act);
             if (lit == 0) {
                 continue;
             }
-            int k = (act - 1) % PER_ROW;
-            int row = act <= PER_ROW ? TOP_ROW : BOTTOM_ROW;
-            int column = FIRST_COLUMN + COLUMN_STEP * k;
+            int column = SOCKETS[act - 1][0];
+            int row = SOCKETS[act - 1][1];
             float strength = (lit == 2 ? 1.0F : 0.4F) * breath;
             // The north face is seen from outside, so texture column c is block x from 16 - c - 1 to 16 - c.
-            float x0 = (15 - column) / 16.0F;
+            float x0 = (16 - column - SIZE) / 16.0F;
             float x1 = (16 - column) / 16.0F;
             float y1 = (16 - row) / 16.0F;
-            float y0 = (16 - row - TUBE_ROWS) / 16.0F;
+            float y0 = (16 - row - SIZE) / 16.0F;
             quad(glow, last, x0, y0, x1, y1, -0.002F, strength);
-            if (lit == 2) { // a full tube throws a soft halo onto the plate beside it
-                quad(glow, last, x0 - 1 / 16.0F, y0, x1 + 1 / 16.0F, y1, -0.001F, 0.25F * breath);
+            if (lit == 2) { // a full stud throws a soft halo onto the stone round it
+                float h = 1 / 16.0F;
+                quad(glow, last, x0 - h, y0 - h, x1 + h, y1 + h, -0.001F, 0.25F * breath);
             }
         }
         pose.popPose();

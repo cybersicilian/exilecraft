@@ -13,7 +13,7 @@ irons_spellbooks,mechanic:scroll_recycling,Scroll recycling in the alchemist cau
 irons_spellbooks,mechanic:wandering_trader_trades,Wandering trader scroll and ink trades,mechanic,-,removed,,,,cut,config,Exile Commons Scribe trades in coins (#26),additionalWanderingTraderTrades = false; emeralds (rule 8)
 irons_spellbooks,mechanic:spell_griefing,Spells break terrain,mechanic,-,removed,,,,cut,config,Grounding band accessory (Magic tab),spellGriefing = false
 irons_spellbooks,mechanic:ice_spider_patrols,Ice spider patrols in snowfall,mechanic,2,snowy biomes (Act 2 ring),,,,keep,none,,
-irons_spellbooks,mechanic:spell_entities,Spell projectiles and summons (summoned_* entities),mechanic,1,the spell that makes them,,,,keep,none,,"Summoned vex/zombie/skeleton/polar bear/steed are spells, not constructs; Summoning XP for constructs only"
+irons_spellbooks,mechanic:irons_spellbooks:spell_entities,Spell projectiles and summons (summoned_* entities),mechanic,1,the spell that makes them,,,,keep,none,,"Summoned vex/zombie/skeleton/polar bear/steed are spells, not constructs; Summoning XP for constructs only"
 irons_spellbooks,config:irons_spellbooks_spell_config,Per-spell config,config,1,-,,,,hook,config,Per-spell school/min_rarity/enabled data under data/irons_spellbooks/irons_spellbooks_spell_config once the spell id list is dumped,No spell ids in the content index; run /ironsSpellbooks config list in a dev instance (#3)
 irons_spellbooks,dimension:irons_spellbooks:pocket_dimension,Pocket dimension,dimension,8,"portal frames, ender",,,,keep,none,,"Reached by portal frames (Act 8, platinum)"
 irons_spellbooks,irons_spellbooks:inscription_table,Inscription Table,block,1,brass from Act 1; Arcana 5,exile:arcana_bench,arcana,5,recipe,datapack,,The lectern piece of the Arcana bench: writes pages into tomes. One way to inscribe
@@ -57,7 +57,7 @@ irons_spellbooks,irons_spellbooks:example_regular_scroll,example scroll model,it
 irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,hide,none,,"lang string; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:common_ink,Common Ink,item,1,"Chemist's bench (leaching tub): tannin + green vitriol + vermilion (redstone), bottled; the Create mixer repeats it with water; Arcana 5",exile_core:chemists_bench,arcana,5,recipe,datapack,,"Iron-gall ink, no black dye (#1124). Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed"
 irons_spellbooks,irons_spellbooks:uncommon_ink,Uncommon Ink,item,2,Create mixer (heated): common ink + silver; Arcana 10,create:mechanical_mixer,arcana,10,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
-irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,Create mixer (heated): uncommon ink + lapis; Arcana 15,create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,"Create mixer (heated): uncommon ink + lapis or ultramarine (exile_core:pigments/ultramarine, #1527); Arcana 15",create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:epic_ink,Epic Ink,item,6,Create mixer (superheated): rare ink + cobalt; Arcana 38,create:mechanical_mixer,arcana,38,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed; paced: epic-ink
 irons_spellbooks,irons_spellbooks:legendary_ink,Legendary Ink,item,7,Create mixer (superheated): epic ink + certus quartz; Arcana 46,create:mechanical_mixer,arcana,46,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:arcane_essence,Arcane Essence,item,1,loot and mage drops,,,,hook,core-hook,"Resonium salts / Resonance (Exile Core, Act 3, #81)",The one Iron's reagent kept; becomes Resonance once Resonium exists
@@ -196,8 +196,8 @@ irons_spellbooks,irons_spellbooks:chronicle,The Chronicle,item,2,loot (chronicle
 irons_spellbooks,irons_spellbooks:ruined_book,Ruined Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
 irons_spellbooks,irons_spellbooks:unchained_book,Unchained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
 irons_spellbooks,irons_spellbooks:chained_book,Chained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
-exile_core,exile_core:lore_book,Lore Book,item,0,"Structure loot (survey posts, cold camps, elder redwood cellars and the rest)",,,,keep,none,,"verb: tells and teaches: data-pack journals, letters, field notes and treatises (exile/books); read once, kept in the Ledger's library; a treatise raises its skill (#45)"
 irons_spellbooks,irons_spellbooks:archevoker_logbook_*,Archevoker's Logbook,item,2,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
+exile_core,exile_core:lore_book,Lore Book,item,0,"Structure loot (survey posts, cold camps, elder redwood cellars and the rest)",,,,keep,none,,"verb: tells and teaches: data-pack journals, letters, field notes and treatises (exile/books); read once, kept in the Ledger's library; a treatise raises its skill (#45)"
 irons_spellbooks,irons_spellbooks:dead_king_phylactery,Dead King Phylactery,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
 irons_spellbooks,irons_spellbooks:dead_king_phylactery_shard,Phylactery Shard,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
 irons_spellbooks,irons_spellbooks:bone_key,Bone Key,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
@@ -251,8 +251,6 @@ irons_spellbooks,irons_spellbooks:tarnished_crown,lang string,item,1,-,,,,keep,n
 irons_spellbooks,irons_spellbooks:translated_archevoker_log,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:wayward_compass_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:*_spawn_egg,Iron's spawn eggs,item,0,creative,,,,hide,datapack,,creative only
-irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,"Catacombs throne room (overworld hills, forests, taiga, plains; spacing 72); re-summoned with the phylactery",,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"
-irons_spellbooks,mob:irons_spellbooks:fire_boss,"Echo of Tyros, First Flamebearer",boss,5,"Citadel in the Nether (bastion biomes), called with the Cinderous Soulcaller",,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"
 irons_spellbooks,mob:irons_spellbooks:citadel_keeper,Ancient Knight,mob,5,Citadel (Nether),,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5"
 irons_spellbooks,mob:irons_spellbooks:cursed_armor_stand,Cursed Armor Stand,mob,5,Citadel,,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5"
 irons_spellbooks,mob:irons_spellbooks:necromancer,Necromancer,mob,5,Catacombs only (natural overworld spawns switched off),,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5"
@@ -332,3 +330,70 @@ patchouli,mechanic:patchouli,Patchouli (book library),mechanic,0,-,,,,keep,none,
 guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's in-game guide
 patchouli,patchouli:pamphlet,Pamphlet,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
 patchouli,patchouli:test_completion,Test Completion,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
+hexalia,hexalia:*,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,"Catch-all; rows below override. Verb: herbcraft (grind, burn in pairs, offer)"
+hexalia,hexalia:mandrake,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:sunfire_tomato,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:chillberries,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:witchweed,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:spirit_bloom,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:ghost_fern,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:dreamshroom,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:siren_kelp,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:lotus_flower,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:celestial_bloom,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:saltsprout,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:rabbage,,item,1,Ritual table: rabbage seeds,,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:galeberries,,item,4,"Celestial infusion: glow berries, glowstone, a feather",,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:mortar_and_pestle,Mortar and Pestle,block,0,A bowl and stone,,alchemy,1,keep,none,,"Keep. Verb: grind herbs into powders and pastes (and saltsprout into salt, which Almost Unified makes ChemLib's)"
+hexalia,hexalia:censer,Censer,block,1,"Bricks, coal and logs",,foraging,5,keep,none,,Keep. Verb: burn two herbs for an area effect where it stands (ten pairs)
+hexalia,hexalia:ritual_table,Ritual Table,block,1,Deepslate and moss,,arcana,5,keep,none,,"Keep. Verb: offer at the table for enchanted plants, the four element nodes and the celestial infusions (Act 4: glowstone and quartz)"
+hexalia,hexalia:athame,Athame,item,0,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:athame,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:mutavis,Mutavis,item,1,"Mortar: resin, slime and a crushed herb",,,,keep,none,,"Keep. Verb: turn one block into its kin (stone, dirt, ice and plant mutations)"
+hexalia,hexalia:fire_node,Fire Node,item,1,Ritual table: its two offerings and chemlib:sulfur_dust,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the fire element. Takes the Chemist's lab sulfur salt (brimstone, roasted from pyrite on the hearth): chemistry feeds magic"
+hexalia,hexalia:water_node,Water Node,item,1,Ritual table: its two offerings and chemlib:sodium_chloride_dust,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the water element. Takes the Chemist's lab sodium salt (the sea's salt, from the salt pan): chemistry feeds magic"
+hexalia,hexalia:air_node,Air Node,item,1,Ritual table: its two offerings and exile_core:saltpeter,hexalia:ritual_table,arcana,5,recipe,datapack,,Keep: the air element. Takes the Chemist's lab nitrogen salt (air is four-fifths nitrogen; saltpeter is leached from manure): chemistry feeds magic
+hexalia,hexalia:earth_node,Earth Node,item,1,Ritual table: its two offerings and chemlib:calcium_oxide_dust,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the earth element. Takes the Chemist's lab calcium salt (quicklime, burnt from limestone on the hearth): chemistry feeds magic"
+hexalia,hexalia:small_cauldron,Small Cauldron,block,-,Cut,,,,cut,datapack,exile:alchemy_bench,One brewing job: the Alchemy bench. Its brews' effects are Alchemy brews (alchemy_hexalia.py)
+hexalia,hexalia:ladle,Ladle,item,-,Cut,,,,cut,datapack,exile:alchemy_bench,The small cauldron's tool
+hexalia,hexalia:rustic_bottle,Rustic Bottle,item,-,Cut,,,,cut,datapack,exile_core:draught,The small cauldron's bottle
+hexalia,hexalia:brew_of_arachnid_grace,Brew of Arachnid Grace,item,-,Cut,,,,cut,datapack,exile_core alchemy: arachnid_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_bloodlust,Brew of Bloodlust,item,-,Cut,,,,cut,datapack,"exile_core alchemy: brawn, leech",Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_daybloom,Brew of Daybloom,item,-,Cut,,,,cut,datapack,exile_core alchemy: daybloom_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_gravebloom,Brew of Gravebloom,item,-,Cut,,,,cut,datapack,exile_core alchemy: gravebloom_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_hollow_silence,Brew of Hollow Silence,item,-,Cut,,,,cut,datapack,exile_core alchemy: hollow_silence_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_homestead,Brew of Homestead,item,-,Cut,,,,cut,datapack,exile_core alchemy: homing_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_siphon,Brew of Siphon,item,-,Cut,,,,cut,datapack,"exile_core alchemy: quarry_draught, magnet_draught",Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_slimewalker,Brew of Slimewalker,item,-,Cut,,,,cut,datapack,exile_core alchemy: slimewalker_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_spikeskin,Brew of Spikeskin,item,-,Cut,,,,cut,datapack,"exile_core alchemy: bramble, iron",Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:menders_salve,Mender's Salve,item,-,Cut,,,,cut,datapack,"exile_core alchemy: mending, life_flask_1",Healing is the flasks' job
+hexalia,hexalia:brambleguard_salve,Brambleguard Salve,item,-,Cut,,,,cut,datapack,exile_core alchemy: briarward,Its effect is the Briarward flask
+hexalia,hexalia:silk_fiber,Silk Fiber,item,-,Cut,,,,cut,datapack,butterflies:silk,Butterflies owns the silk moth (one mod per animal)
+hexalia,hexalia:silkworm,Silkworm,item,-,Cut,,,,cut,datapack,butterflies:silk,Butterflies owns the silk moth
+hexalia,hexalia:nesting_block,Nesting Block,block,-,Cut,,,,cut,datapack,butterflies (its own breeding),Silk moth husbandry
+hexalia,hexalia:bottled_moth,Bottled Silk Moth,item,-,Cut,,,,cut,datapack,butterflies bottled moths,Silk moth
+hexalia,hexalia:silkworm_cocoon,Silkworm Cocoon,block,-,Cut,,,,cut,datapack,butterflies cocoons,Silk moth
+hexalia,hexalia:silk_moth_spawn_egg,Silk Moth Spawn Egg,item,-,Cut,,,,cut,datapack,butterflies,Silk moth
+hexalia,mob:hexalia:silk_moth,Silk Moth (Hexalia),mob,-,Cut,,,,cut,datapack,butterflies silk moth,Spawn modifier off; its summoning ritual removed
+hexalia,hexalia:lavender,Lavender (Hexalia),block,-,Cut,,,,cut,datapack,herbalbrews:lavender,Herbal Brews owns lavender; worldgen modifier off
+hexalia,hexalia:potted_lavender,Potted Lavender (Hexalia),block,-,Cut,,,,cut,datapack,herbalbrews:potted_lavender,With it
+hexalia,hexalia:briar_sickle,Briar Sickle,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:briar_sickle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:kelpweave_blade,Kelpweave Blade,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:kelpweave_blade,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:cinderhew,Cinderhew,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:cinderhew,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:rootshaper,Rootshaper Pickaxe,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:rootshaper,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:thornbow,Thornbow,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:thornbow,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bogshade_boots,Bogshade Boots,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bogshade_boots,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:ghostveil,Ghostveil,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:ghostveil,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_hat,Bloomwrap Hat,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_hat,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_robes,Bloomwrap Robes,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_robes,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_leggings,Bloomwrap Leggings,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_leggings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_boots,Bloomwrap Boots,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_boots,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_hood,Silkweave Hood,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_mantle,Silkweave Mantle,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_bindings,Silkweave Bindings,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_footwraps,Silkweave Footwraps,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_hood,Moonweave Hood,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_mantle,Moonweave Mantle,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_bindings,Moonweave Bindings,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_footwraps,Moonweave Footwraps,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,mob:hexalia:cacofey,Cacofey,mob,3,Jungle spirit; tamed with galeberries,,,,keep,none,,Keep: a jungle familiar summoned at the ritual table
+hexalia,structure:hexalia:herbalist_hut,Herbalist Hut,structure,1,Swamps,,,,keep,none,,Keep: where Hexalia's herbs and the Verdant Grimoire are first found

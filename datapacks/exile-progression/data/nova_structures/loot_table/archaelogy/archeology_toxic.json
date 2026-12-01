@@ -125,11 +125,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 3
         },
@@ -252,11 +247,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
           "weight": 3
         },
         {
@@ -445,11 +435,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 3
         },
@@ -571,11 +556,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
           "weight": 3
         },
         {
@@ -763,11 +743,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 3
         },
@@ -889,11 +864,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
           "weight": 3
         },
         {
@@ -1080,11 +1050,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 3
         },
@@ -1206,11 +1171,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
           "weight": 3
         },
         {
@@ -1398,11 +1358,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 3
         },
@@ -1524,11 +1479,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
           "weight": 3
         },
         {

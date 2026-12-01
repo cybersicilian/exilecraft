@@ -31,12 +31,18 @@ public final class TackleGameTest {
     @GameTest(template = "empty")
     public static void flyCastingAimsAtTheWaterInSight(GameTestHelper h) {
         BlockPos pool = new BlockPos(1, 1, 3);
+        com.cybersicilian.exile_core.gametest.Arena.open(h, new BlockPos(1, 1, 1), new BlockPos(1, 2, 1));   // the angler stands on the barrier wall
         h.setBlock(pool, Blocks.WATER);
         ServerPlayer caster = FishingPerksGameTest.angler(h, "fly_casting", FlyCasting.NODE);
         Vec3 water = h.absoluteVec(Vec3.atCenterOf(pool));
         caster.lookAt(EntityAnchorArgument.Anchor.EYES, water);
         Vec3 aim = FlyCasting.aim(caster);
-        if (aim == null || aim.distanceTo(water) > 1.0) { h.fail("Fly Casting should aim at the pool, got " + aim); return; }
+        if (aim == null || aim.distanceTo(water) > 1.0) {
+            net.minecraft.core.BlockPos eye = net.minecraft.core.BlockPos.containing(caster.getEyePosition());
+            h.fail("Fly Casting should aim at the pool, got " + aim + " from eye " + caster.getEyePosition() + " in "
+                    + h.getLevel().getBlockState(eye) + " / " + h.getLevel().getFluidState(eye));
+            return;
+        }
         ServerPlayer plain = FishingPerksGameTest.angler(h, "no_fly_casting");
         plain.lookAt(EntityAnchorArgument.Anchor.EYES, water);
         if (FlyCasting.aim(plain) != null) { h.fail("without Fly Casting a cast is not aimed"); return; }

@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:workshop/arcana/bench",
+    "#exile_core:workshop/arcana/grid",
+    "#exile_core:workshop/arcana/desk",
+    "#exile_core:workshop/arcana/lectern",
+    "#exile_core:workshop/arcana/light",
+    "#exile_core:workshop/arcana/storage",
+    "minecraft:bookshelf",
+    {
+      "id": "#c:bookshelves",
+      "required": false
+    },
+    {
+      "id": "minecraft:chiseled_bookshelf",
+      "required": false
+    }
+  ]
+}

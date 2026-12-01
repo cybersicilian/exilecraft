@@ -17,14 +17,6 @@
       ],
       "label": "Woodland Mansion"
     },
-    "minecraft:stronghold": {
-      "culture": "artificer",
-      "titles": [
-        "The Sealed Gate of %s",
-        "Stronghold of %s"
-      ],
-      "label": "Stronghold"
-    },
     "minecraft:monument": {
       "culture": "artificer",
       "titles": [
@@ -96,14 +88,6 @@
         "%s, City at the End"
       ],
       "label": "End City"
-    },
-    "betterstrongholds:stronghold": {
-      "culture": "artificer",
-      "titles": [
-        "The Sealed Gate of %s",
-        "Stronghold of %s"
-      ],
-      "label": "Stronghold"
     },
     "betteroceanmonuments:ocean_monument": {
       "culture": "artificer",
@@ -1082,6 +1066,14 @@
         "The Witch's Cottage of %s"
       ],
       "label": "Maple Hut"
+    },
+    "underground_bunkers:underground_bunker": {
+      "culture": "artificer",
+      "titles": [
+        "The Sealed Vault of %s",
+        "%s Vault"
+      ],
+      "label": "Buried Vault"
     }
   }
 }

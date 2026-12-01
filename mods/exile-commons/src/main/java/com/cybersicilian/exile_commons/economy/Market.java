@@ -8,7 +8,7 @@ import java.util.Map;
  * One settlement's market: how much of each commodity it holds, what it wants, and the coins it can spend.
  * Every unit traded moves the stock, so a big sale walks the price down as it goes.
  */
-public final class Market {
+public final class Market implements Treasury {
     /** The server's price level ({@link PriceLevel}); one for every market, set by the world economy each day. */
     private static volatile double priceLevel = 1.0;
     private final Map<String, Double> stock = new HashMap<>();
@@ -26,11 +26,11 @@ public final class Market {
         this.treasury = treasury;
     }
 
-    public long treasury() {
+    @Override public long treasury() {
         return treasury;
     }
 
-    public void addTreasury(long copper) {
+    @Override public void addTreasury(long copper) {
         treasury = Math.max(0, treasury + copper);
     }
 

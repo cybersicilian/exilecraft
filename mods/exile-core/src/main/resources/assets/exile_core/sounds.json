@@ -27,5 +27,16 @@
         "volume": 0.7
       }
     ]
+  },
+  "stealth.noticed": {
+    "subtitle": "exile_core.subtitle.stealth.noticed",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.heartbeat",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.4
+      }
+    ]
   }
 }

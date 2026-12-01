@@ -1,0 +1,23 @@
+{
+  "center": {
+    "item": "minecraft:gold_ingot"
+  },
+  "energy_cost": 6,
+  "offerings": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "hexalia:spirit_powder"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "hexalia:tree_resin"
+    }
+  ],
+  "output": "hexalia:sage_pendant",
+  "ritual_kind": "nature",
+  "type": "hexalia:natures_ritual"
+}

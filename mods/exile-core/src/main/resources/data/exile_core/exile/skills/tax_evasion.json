@@ -1,0 +1,79 @@
+{
+  "skill": "tax_evasion",
+  "area": "odd",
+  "discovered": "New skill: Tax Evasion. The crown sends its regards.",
+  "trained_by": "carrying taxable cargo into a holding off its roads, round its toll post (checked once, as you cross its bounds off a toll link with cargo), and your city's tithe falling short of its stock (the world turn's tithe, once a season). A dodge someone sees reports FRAUD.",
+  "stations": "None",
+  "root": {
+    "name": "Tax Evasion",
+    "text": "Free: names Tax Evasion as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "tax_evasion.tolls_tithes_pay",
+      "at99": 0.3,
+      "text": "less tolls and tithes you pay"
+    },
+    {
+      "stat": "tax_evasion.chance_toll_dodge",
+      "at99": 0.3,
+      "text": "less chance a toll dodge is seen"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Back Roads: the atlas shows a path round each toll post"
+    },
+    {
+      "level": 45,
+      "text": "Creative Accounting: your city's tithe counts a third less of its stock"
+    },
+    {
+      "level": 70,
+      "text": "Offshore: one hidden chest the tithe, the sack and the taxman never count"
+    },
+    {
+      "level": 99,
+      "text": "Loophole: once a season, one of your liege's laws doesn't apply to you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "dodger",
+      "name": "Dodger",
+      "nodes": [
+        {
+          "id": "small_change",
+          "name": "Small Change",
+          "text": "a toll keeper lets you through at half if you look poor: no armour",
+          "level": 15
+        },
+        {
+          "id": "cash_only",
+          "name": "Cash Only",
+          "text": "a trade paid coin in hand skips a market's fee",
+          "level": 30
+        },
+        {
+          "id": "charitable_foundation",
+          "name": "Charitable Foundation",
+          "text": "gifts to a Starwatch chapterhouse come off your tithe",
+          "level": 50
+        },
+        {
+          "id": "cooked_books",
+          "name": "Cooked Books",
+          "text": "the steward's books never show your shortfall",
+          "level": 70
+        },
+        {
+          "id": "bankruptcy",
+          "name": "Bankruptcy",
+          "text": "once a year, wipe every fine and debt you owe one holding, at the price of a mark there",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

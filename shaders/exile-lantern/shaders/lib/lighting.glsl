@@ -108,7 +108,9 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
         sun += sunCol * vis * back * sss * vec3(1.0, 0.95, 0.6);
     }
   #ifdef SPECULAR
-    spec += sunCol * vis * ggxSpecular(n, lightDir, V, s.smoothness, s.f0) * saturate(NdotL);
+    // Only faces the sun actually reaches get its highlight (most of a shadowed scene skips GGX outright).
+    if (NdotL > 0.0 && max(vis.r, max(vis.g, vis.b)) > 0.001)
+        spec += sunCol * vis * ggxSpecular(n, lightDir, V, s.smoothness, s.f0) * NdotL;
   #endif
 #endif
 
@@ -137,10 +139,16 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
     // Reflections of the sky (and a little lamplight) on polished, metal and wet faces.
     float NdotV = saturate(dot(n, V));
     vec3 Fenv = envFresnel(NdotV, s.f0, s.smoothness);
-    vec3 R = mat3(gbufferModelViewInverse) * reflect(viewDir, n);
-    vec3 skyR = skyGradient(normalize(vec3(R.x, abs(R.y) * 0.8 + 0.2 * R.y, R.z)), ds, pl);
     float gloss = s.smoothness * s.smoothness;
-    vec3 env = mix(amb * 1.5, skyR, gloss) * skyAccess * s.ao + lamp * 0.25 * gloss;
+    // The reflected sky only shows on glossy faces. Matte stone and dirt (gloss about 0.015) take the ambient
+    // instead, which is what the mix gave them anyway, and save the whole sky gradient per pixel.
+    vec3 env = amb * 1.5;
+    if (gloss > 0.04) {
+        vec3 R = mat3(gbufferModelViewInverse) * reflect(viewDir, n);
+        vec3 skyR = skyGradient(normalize(vec3(R.x, abs(R.y) * 0.8 + 0.2 * R.y, R.z)), ds, pl);
+        env = mix(env, skyR, gloss);
+    }
+    env = env * skyAccess * s.ao + lamp * 0.25 * gloss;
     spec += env * Fenv;
     diffuseAlbedo *= 1.0 - Fenv * 0.5;
     // Metals are lit only through their reflections, tinted by the metal itself.

@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-17 problems, 75 roads: 38 built, 10 wired, 27 designed, 0 hole. 0 errors, 0 notes against the principle.
+20 problems, 89 roads: 40 built, 15 wired, 34 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -17,15 +17,18 @@ not the answers: anything that meets a problem's test solves it.
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 7 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
+| 6 | muffling | build, gear (2/2) | 0 of 2 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
+| 7 | smog | alchemy, husbandry, knowledge, tech (4/3) | 0 of 4 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | dissonance-front | alchemy, build, husbandry, tech (4/3) | 0 of 4 |  |
-| 8 | dragon | fight, magic, tech (3/3) | 2 of 3 |  |
+| 8 | dragon | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | end-void | alchemy, build, gear, magic, move (5/3) | 4 of 5 |  |
-| 8 | radiation | alchemy, build, knowledge (3/3) | 1 of 3 |  |
+| 8 | radiation | alchemy, build, gear, knowledge (4/3) | 2 of 4 |  |
 | 9 | moon | magic, move, tech (3/3) | 3 of 3 |  |
-| 9 | vacuum | build, gear, tech (3/3) | 0 of 3 |  |
-| 9 | war-engines | fight, summon, tech (3/3) | 0 of 3 |  |
+| 9 | second-starfall | build, people, summon, tech (4/3) | 0 of 4 |  |
+| 9 | vacuum | alchemy, build, gear, tech (4/3) | 0 of 4 |  |
+| 9 | war-engines | build, fight, summon, tech (4/3) | 0 of 4 |  |
 | 10 | reach-gates | build, husbandry, knowledge, magic, tech (5/3) | 0 of 12 |  |
 | 10 | reach-hazards | alchemy, build, gear (3/3) | 1 of 3 |  |
 
@@ -131,6 +134,17 @@ Get through the Deep Dark and past the Warden.
 | tech | watch and lure it with machines | The radar's pulse lights the Warden through the walls; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
 | fight | kill it | Kill it. | `minecraft:bosses` | ● built |
 
+## Act 6: muffling
+
+Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.
+
+**Test:** time spent near sculk (the exposure table's muffling dose)
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| gear | wear tuned ear-cups | Amethyst-tuned ear-cups restore hearing while worn. | `exile_core:body` | ○ designed #1079 |
+| build | clear a quiet camp | Clear or wall off the sculk around a camp, so the dose falls while you rest. | `minecraft:building` | ○ designed #1079 |
+
 ## Act 7: renewables
 
 Keep a base supplied once the veins it was built on run dry.
@@ -144,6 +158,19 @@ _Three roads to the same items from three lenses: different lenses and verbs, so
 | husbandry | grow it | Essence seeds grow materials as crops. | `mysticalagriculture:resource_crops` | ● built |
 | tech | automate crushing | Crush the cobblestone generator's output in a Create line. | `create:processing` | ● built |
 | people | buy it | Buy ore and ingots from towns with coin. | `exile_commons:market` | ● built |
+
+## Act 7: smog
+
+Eat safely beside your own industry: mercury and arsenic from polluted chunks build up in fish, critters and crops.
+
+**Test:** the toxin load of what you eat (pollution by compound in the chunk it came from)
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| tech | scrub the stack | Air scrubbers by the roasters and stacks take the mercury and arsenic out of the air. |  | ◐ wired #981 |
+| husbandry | farm and fish upwind | Grow, graze and fish in clean chunks, away from the works. | `exile_core:food` | ○ designed #981 |
+| alchemy | take charcoal | Activated charcoal clears the toxin load you carry. | `exile_core:alchemy` | ○ designed #981 |
+| knowledge | assay before you eat | Tainted food shows a tell, and an assay puts a number on it. | `exile_core:body` | ○ designed #981 |
 
 ## Act 7: wither
 
@@ -182,6 +209,7 @@ Beat the Ender Dragon on its perch.
 | fight | shoot the crystals, fight the perch | Bows and guns for the crystals, melee on the perch. | `minecraft:bosses`, `tconstruct:tools` | ● built |
 | magic | cast from range | Spells from range. | `irons_spellbooks:spells` | ● built |
 | tech | winch it down and shell it | The harpoon-and-winch rework, and artillery on the islands. | `createbigcannons:artillery` | ○ designed #562 |
+| summon | hold the perch with servants | A Goety host stands on the perch and takes its dives while you work the crystals. | `goety:necromancy` | ● built |
 
 ## Act 8: end-void
 
@@ -208,6 +236,7 @@ Work beside a fission reactor.
 | build | shield the space | Lead lining and leaded concrete between you and the fuel ports. | `oritech:reactor`, `immersiveengineering:steelworks` | ◐ wired #938 |
 | alchemy | purge the dose | Iodine draught purges the dose you carry. | `exile_core:alchemy` | ● built |
 | knowledge | map the dose and avoid it | A Geiger counter shows where the dose is, so you work where it isn't. | `exile_core:body` | ○ designed #1033 |
+| gear | wear lead | Lead-lined armour: one piece lined with lead at the worktable lands the dose at a tenth. | `exile_tinkers:modifiers` | ● built |
 
 ## Act 9: moon
 
@@ -223,6 +252,21 @@ _The first landing stays the rocket's; roads 2 and 3 need something placed on th
 | magic | bind a portal and step through | After a landing, an Iron's portal frame bound by lodestone compass to a lodestone carried up by rocket; 100 R from your own pool per crossing, players and what they carry only, dark without the anchor. | `irons_spellbooks:portals` | ● built #1291 |
 | tech | ship yourself as cargo | After a landing, stand in an AE2 spatial pylon frame: the room and you go into a cell, over a quantum ring to the Moon network, and a matching Moon-side spatial IO port sets you down (the Moon base kept loaded by an Outpost Deed). | `ae2:spatial`, `exile_commons:keeping` | ● built |
 
+## Act 9: second-starfall
+
+Hold your town through the Second Starfall's invasions: waves from every side, with breachers.
+
+**Test:** the invasion's points before its second dawn, and what its breachers can break
+
+_The systems exist and the Hollowed Muster uses them at Act 1; the Act 9 roster that tests them is owed (#557)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | wall it in stone | Walls and gates of blocks breachers cannot break, on every side. | `exile_legends:raids`, `minecraft:building` | ◐ wired #557 |
+| tech | man the guns | Turrets and fire control: beam turrets, cannon mounts and emplacements shoot invaders first. | `creategbd:turrets`, `createbigcannons:artillery`, `superbwarfare:emplacements` | ◐ wired #557 |
+| people | arm the town | Townsfolk and recruits ordered from the Command Post hold the line. | `exile_legends:folk`, `exile_commons:towns` | ◐ wired #557 |
+| summon | field a host | A Goety host or a clay warband fights at the gate. | `goety:necromancy`, `clay:warband` | ◐ wired #557 |
+
 ## Act 9: vacuum
 
 Breathe on the Moon and in orbit.
@@ -234,6 +278,7 @@ Breathe on the Moon and in orbit.
 | tech | fit an implant | The hermetic seal implant. | `celestech:implants` | ◐ wired #942 |
 | gear | wear a suit | A vacuum suit. | `rocketnautics:vacuum_gear` | ◐ wired #942 |
 | build | seal a room | An airlocked room the scanner judges sealed counts as a home. | `exile_core:home` | ○ designed #1075 |
+| alchemy | drink a held breath | A held-breath draught: minutes of air from a bottle, for a dash across open vacuum. | `exile_core:alchemy` | ○ designed #942 |
 
 ## Act 9: war-engines
 
@@ -246,6 +291,7 @@ Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and t
 | fight | work the lever under fire | Work the lever by hand under fire. | `exile_frontier:bosses` | ○ designed #563 |
 | summon | send drones | CelesTech's combat drones. | `celestech:drones` | ○ designed #563 |
 | tech | plug it by machine or get under the guns | A deployer plugs the card; a tunnel or a flier gets under the guns. | `create:contraptions` | ○ designed #1130 |
+| build | dig in and wall it | Dig in: a stone bunker inside the guns' minimum range, and stone laid in the bore's path. | `superbwarfare:fortifications`, `minecraft:building` | ○ designed #563 |
 
 ## Act 10: reach-gates
 

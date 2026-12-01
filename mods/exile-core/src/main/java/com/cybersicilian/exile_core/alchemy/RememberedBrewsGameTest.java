@@ -69,6 +69,9 @@ public final class RememberedBrewsGameTest {
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.nameUUIDFromBytes(name.getBytes()), name));
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.getInventory().clearContent();
+        // the hand is the last hotbar slot: makings added to the pack land in the first free slot, not in the hand
+        // that use() empties
+        p.getInventory().selected = 8;
         RememberedBrews.of(p).clear();
         BlockPos at = h.absolutePos(POT.east());
         p.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);

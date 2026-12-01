@@ -29,14 +29,6 @@
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "storagedrawers:controller",
-        "count": 1
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -50,9 +42,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

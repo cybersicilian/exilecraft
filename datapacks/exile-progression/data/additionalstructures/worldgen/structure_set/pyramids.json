@@ -1,0 +1,20 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-12-01 Additional Structures duplicates, #1403): every structure in this set is cut (small desert pyramids: the Reliquary does the job (exile_wilderness:reliquary); rule 1, one structure per job); frequency 0 keeps the set valid. Structures: additionalstructures:pyramid_1, additionalstructures:pyramid_2.",
+  "placement": {
+    "salt": 53049200,
+    "separation": 5,
+    "spacing": 20,
+    "type": "minecraft:random_spread",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "additionalstructures:pyramid_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:pyramid_2",
+      "weight": 1
+    }
+  ]
+}

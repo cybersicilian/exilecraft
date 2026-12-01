@@ -16,6 +16,8 @@
 #   CLIENT_JVM      extra JVM options, space-separated (e.g. "-Xlog:gc:file=gc.log" to measure the heap)
 #   CLIENT_TOUR     an Exile Lens tour file to run instead of the one-shot boot tour (e.g. mods/exile-lens/tours/smooth.json,
 #                   the singleplayer smoothness run, docs/memory-budget.md); the run passes when its first stop's screenshot is saved
+#   CLIENT_DYNFPS=1 keep Dynamic FPS's throttling during a tour (default: off for tours, so an unfocused test window
+#                   still measures the pack's frame rate; LensPerf's unfocused_pct column flags what is left)
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
 #                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
 #
@@ -32,7 +34,7 @@ TIMEOUT="${CLIENT_TIMEOUT:-900}"
 
 # One modded Minecraft per machine (tools/game-slot): wait for the slot before booting.
 "$ROOT/tools/game-slot/game-slot.sh" boot-client || exit 1
-if [ "${EXILE_GAME_SLOTS:-1}" -le 1 ] && pgrep -f "XstartOnFirstThread" >/dev/null; then
+if [ "${EXILE_GAME_SLOTS:-1}" -le 1 ] && pgrep -f "^[^ ]*java .*-XstartOnFirstThread" >/dev/null; then
   echo "A Minecraft client is already running; boot-client.sh needs the client slot." >&2
   exit 2
 fi
@@ -66,6 +68,12 @@ for jar in ${CLIENT_EXTRA:-}; do cp "$jar" "$GAME/mods/"; done
 for skip in ${CLIENT_SKIP:-}; do rm -f "$GAME/mods/$skip"*.jar && echo "Leaving out $skip"; done
 cp "$LENS_JAR" "$GAME/mods/"
 [ -d "$CONFIG_FROM" ] && cp -R "$CONFIG_FROM" "$GAME/config"
+# A tour runs in a window the tester is not looking at. Dynamic FPS (the pack's, rightly) drops an unfocused or covered
+# window to a few fps, so tour stops measured that instead of the pack: a flat ~14.8 fps median at any profile in 9 of
+# 12 stops of the 1 Dec runs (#1333). Tours switch it off; CLIENT_DYNFPS=1 keeps the player's config.
+if [ -n "${CLIENT_TOUR:-}" ] && [ "${CLIENT_DYNFPS:-0}" != 1 ]; then
+  mkdir -p "$GAME/config" && echo '{"enabled": false}' > "$GAME/config/dynamic_fps.json"
+fi
 # Our data packs as a player's install has them: Moonlight's global data packs, mirrored on every boot. Exile Lens
 # carries only exile-ores and exile-world, so without this a test world lacks exile-progression's overrides (recipe
 # cuts, MineTorio's ore patches switched off), and perf runs measure worldgen the pack never ships (1 Dec 2026).
@@ -107,7 +115,16 @@ rm -f boot-client.log
 echo "Booting the client in $GAME (log: $GAME/boot-client.log)"
 ( "${CMD[@]}" > boot-client.log 2>&1 ) &
 PID=$!
-( sleep "$TIMEOUT"; kill "$PID" 2>/dev/null ) &
+# With the display asleep (no monitor), NeoForge's early window shows an error dialog and waits forever: stop at once
+# instead of holding the game slot until the timeout (two 45-minute hangs on 1 Dec).
+( end=$((SECONDS + TIMEOUT))
+  while [ $SECONDS -lt $end ] && kill -0 "$PID" 2>/dev/null; do
+    if grep -q "Failed to find a primary monitor" boot-client.log 2>/dev/null; then
+      echo "No display (asleep or locked?): stopping the client" >&2; break
+    fi
+    sleep 5
+  done
+  kill "$PID" 2>/dev/null ) &
 TIMER=$!
 wait "$PID" || echo "Client exited with an error"
 kill "$TIMER" 2>/dev/null || true

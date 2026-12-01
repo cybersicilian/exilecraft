@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/bellbronze"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/bellbronze"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_bellbronze"
+  },
+  "temperature": 700,
+  "time": 19
+}

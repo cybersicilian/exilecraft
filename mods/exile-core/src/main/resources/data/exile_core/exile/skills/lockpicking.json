@@ -1,0 +1,79 @@
+{
+  "skill": "lockpicking",
+  "area": "odd",
+  "discovered": "New skill: Lockpicking. Every door is a suggestion.",
+  "trained_by": "picking a lock that keeps you out (a townsfolk door or chest at night, a law-owned room): more for brass and steel locks than iron (exile/act_xp/lockpicking.json). Never a player's lock.",
+  "stations": "None",
+  "root": {
+    "name": "Lockpicking",
+    "text": "Free: names Lockpicking as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "lockpicking.steady_hand",
+      "at99": 0.6,
+      "text": "more lifts before the tension wrench slips"
+    },
+    {
+      "stat": "lockpicking.light_touch",
+      "at99": 0.8,
+      "text": "pins overset less often"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Bent Wire: a pick that breaks leaves its iron behind as a nugget"
+    },
+    {
+      "level": 45,
+      "text": "Spool Sense: a steel lock's false set grinds where a true set clicks"
+    },
+    {
+      "level": 70,
+      "text": "Careful Hands: a pick wears half as fast"
+    },
+    {
+      "level": 99,
+      "text": "Locksmith: a lock you pick stays open to you until dawn"
+    }
+  ],
+  "branches": [
+    {
+      "id": "light_fingers",
+      "name": "Light Fingers",
+      "nodes": [
+        {
+          "id": "quiet_pick",
+          "name": "Quiet Pick",
+          "text": "only those half as near notice you picking",
+          "level": 15
+        },
+        {
+          "id": "deft_wrench",
+          "name": "Deft Wrench",
+          "text": "three more lifts before the tension wrench slips, on every lock",
+          "level": 30
+        },
+        {
+          "id": "second_wind",
+          "name": "Second Wind",
+          "text": "the first time the pins drop on a lock, your pick doesn't wear",
+          "level": 50
+        },
+        {
+          "id": "feather_touch",
+          "name": "Feather Touch",
+          "text": "a pin that doesn't bind costs no tension",
+          "level": 70
+        },
+        {
+          "id": "slip_through",
+          "name": "Slip Through",
+          "text": "stepping through a door you picked is no trespass",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

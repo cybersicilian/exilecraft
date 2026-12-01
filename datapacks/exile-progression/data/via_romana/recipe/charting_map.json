@@ -1,0 +1,32 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "minecraft:map"
+    },
+    "I": {
+      "item": "minecraft:ink_sac"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "FI",
+    "MS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "via_romana:charting_map"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "via_romana"
+    }
+  ]
+}

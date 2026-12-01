@@ -1,5 +1,5 @@
 {
-  "_note": "Hand tool work on the prep table (food/kitchen/Handwork; Ian 2026-11-29: grinding by hand). Rolling dough is Ube's Delight's baking mat with its one wooden rolling pin (DESIGN-CALLS, #598), so no rolling rows here. Core's alchemy mortar and pestle is the tool (one mortar for herbs and for flour). Wheat under the pestle is the Act 0 flour the millstone automates at Act 3 (#169). Ungarnished nuts under the pestle shell into Garnished's cracked nuts, the Act 0 shelling Create's crushing wheels and millstone automate at Act 3 (#709).",
+  "_note": "Hand tool work on the prep table (food/kitchen/Handwork; Ian 2026-11-29: grinding by hand). Rolling dough is Ube's Delight's baking mat with its one wooden rolling pin (DESIGN-CALLS, #598), so no rolling rows here. Core's alchemy mortar and pestle is the tool (one mortar for herbs and for flour). Wheat under the pestle is the Act 0 flour the millstone automates at Act 3 (#169). Ungarnished nuts under the pestle shell into Garnished's cracked nuts, the Act 0 shelling Create's crushing wheels and millstone automate at Act 3 (#709). Chili, cinnamon or ginger (#exile_core:spices) under the pestle grinds into the spice mix, the Act 5 spice kitchen's intermediate the millstone automates (#1373).",
   "exile_core:wheat_flour": {
     "tool": "exile_core:kitchen_tools/mortar",
     "input": {
@@ -129,5 +129,18 @@
     "strokes": 3,
     "calories": 2,
     "xp": 1
+  },
+  "exile_core:spice_mix": {
+    "tool": "exile_core:kitchen_tools/mortar",
+    "input": {
+      "tag": "exile_core:spices"
+    },
+    "output": {
+      "id": "exile_core:spice_mix",
+      "count": 1
+    },
+    "strokes": 5,
+    "calories": 3,
+    "xp": 3
   }
 }

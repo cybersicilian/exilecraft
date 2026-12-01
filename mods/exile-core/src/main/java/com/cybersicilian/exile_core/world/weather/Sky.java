@@ -66,7 +66,10 @@ public final class Sky {
         if (!local() || level.isClientSide() || ANSWERING.get()) return null;
         ANSWERING.set(true);
         try {
-            return precipitating(level, pos) && level.canSeeSky(pos)
+            // Every entity asks this each tick (Entity.isInRain), so the cheap storm test goes first and the zoomed
+            // biome lookup runs once, last, only under a storm: getPrecipitationAt is NONE where hasPrecipitation is
+            // false, so the one biome test covers precipitating()'s too.
+            return source.precipitating(level, pos) && level.canSeeSky(pos)
                     && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() <= pos.getY()
                     && level.getBiome(pos).value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN;
         } finally {
@@ -118,10 +121,13 @@ public final class Sky {
         return local() ? thunderingAt(level, pos) : level.isThundering();
     }
 
-    /** Rain or snow is falling on this column now, in a biome that has any. Roofs don't count: see {@link #wetFromSky}. */
+    /**
+     * Rain or snow is falling on this column now, in a biome that has any. Roofs don't count: see {@link #wetFromSky}.
+     * The storm test goes first: it is a short loop over the engine's storms, while the biome lookup is vanilla's zoomed
+     * one (eight hashed cell distances), so clear skies cost no biome lookup at all.
+     */
     public static boolean precipitating(Level level, BlockPos pos) {
-        Biome biome = level.getBiome(pos).value();
-        return biome.hasPrecipitation() && source.precipitating(level, pos);
+        return source.precipitating(level, pos) && level.getBiome(pos).value().hasPrecipitation();
     }
 
     /** Rain or snow is falling on this very block: it is precipitating and nothing is overhead. */

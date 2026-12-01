@@ -1,0 +1,23 @@
+{
+  "output": "exile_tinkers:bloomwrap_robes",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:earth_node"
+    },
+    {
+      "item": "minecraft:moss_block"
+    },
+    {
+      "item": "hexalia:rabbage"
+    },
+    {
+      "item": "butterflies:silk"
+    }
+  ]
+}

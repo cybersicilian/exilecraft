@@ -1,0 +1,53 @@
+{
+  "_comment": "The Hollowed, the raiders who serve the Hollow Star: hard stops, short words, bynames earned in blood and a title for what they lost. Raid chiefs draw from here (population 'raiders'). Syllables follow geography/voices.json's hollowed voice (docs/naming.md).",
+  "title": "Hollowed",
+  "corpora": {
+    "given": ["Varn", "Hask", "Orrin", "Teld", "Mabry", "Cask", "Dunmore", "Ilse", "Roek", "Saffa", "Brannoc", "Quell",
+      "Yarrow", "Esk", "Torvi", "Hollin", "Grett", "Pell", "Ostrid", "Callum", "Wenna", "Jory", "Thessaly", "Marrow",
+      "Ghor", "Morg", "Skarr", "Ulg", "Dred", "Khorv", "Nax", "Grim", "Vex", "Thurk", "Zulg", "Gharn", "Krask", "Drogh",
+      "Vorsk", "Brakka", "Skel", "Murk", "Rusk", "Thrag", "Gorm", "Harg", "Kesk", "Mokk", "Nagh", "Rorn", "Slig", "Turv",
+      "Vask", "Yarg", "Zarn", "Fesk", "Grax", "Kruv", "Oszak", "Dagra"],
+    "bynames": ["Ashgrip", "Rustjaw", "Saltmouth", "Cinderhand", "Cold-Iron", "Shardback", "Mirefoot", "Thornwise",
+      "Bellbreaker", "Slagborn", "Glasseye", "Crookback", "Hollowsong", "Nine-Scars", "Wakeless"]
+  },
+  "parts": {
+    "given": {"kind": "mix", "of": [
+      {"weight": 3, "kind": "list", "corpus": "given"},
+      {"weight": 3, "kind": "markov", "corpus": "given", "order": 2, "min": 3, "max": 7},
+      {"weight": 2, "kind": "syllabic", "slots": [
+        {"parts": ["Gh", "Vrak", "Mor", "Skarr", "Ul", "Dread", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul", "Krag",
+          "Drog", "Vor", "Brak", "Gor", "Hask", "Rusk", "Teld"]},
+        {"parts": ["a", "o", "u", "ag", "ok", "ur"], "chance": 0.3},
+        {"parts": ["a", "ok", "us", "eth", "ak", "ug", "oth", "ar", "ek", "ul", "", "", ""]}]},
+      {"weight": 2, "kind": "phonetic",
+        "onsets": {"g": 2, "gh": 2, "gr": 2, "k": 2, "kh": 1.5, "kr": 1.5, "d": 1, "dr": 1.5, "v": 2, "vr": 1.5, "z": 1.5,
+          "th": 1, "thr": 1, "sk": 1.5, "m": 1.5, "n": 1, "t": 1, "b": 1, "br": 1, "h": 1},
+        "nuclei": {"a": 4, "o": 4, "u": 3, "au": 0.5, "e": 1, "i": 0.5},
+        "codas": {"k": 3, "g": 2, "r": 2, "rr": 1, "x": 1, "th": 1, "sk": 1, "ld": 0.5, "rn": 1, "z": 1, "sh": 0.5,
+          "ck": 1, "rg": 1, "rk": 1, "gh": 1},
+        "syllables": {"1": 3, "2": 5, "3": 0.4}, "onset_chance": 0.95, "coda_chance": 0.55, "final_coda_chance": 0.85}]},
+    "byname": {"kind": "mix", "of": [
+      {"weight": 2, "kind": "list", "corpus": "bynames"},
+      {"weight": 5, "kind": "syllabic", "slots": [
+        {"parts": ["Ash", "Rust", "Salt", "Cinder", "Cold", "Bone", "Grave", "Rot", "Gall", "Soot", "Iron", "Black",
+          "Blood", "Hollow", "Star", "Bell", "Wake", "Grim", "Dusk", "Night", "Lamp", "Thorn", "Mire", "Slag", "Glass",
+          "Crook", "Shard", "Gut", "Hook", "Chain", "Scab", "Smoke", "Pyre", "Ruin", "Wreck", "Bile", "Rime", "Pitch",
+          "Tar", "Nail"]},
+        {"parts": ["grip", "jaw", "mouth", "hand", "eye", "tongue", "heart", "maw", "fang", "brand", "hide", "skull",
+          "tooth", "back", "foot", "born", "sworn", "bane", "ward", "fist", "breaker", "song", "wise", "scar", "neck",
+          "gut", "spine", "crown", "cloak", "helm"]}]}]},
+    "epithet": ["Unlit", "Starless", "Hollowed", "Ninth", "Mute", "Ashen", "Sworn", "Tolled", "Unrung", "Wakeless",
+      "Dissonant", "Starfallen", "Lightless", "Unwept", "Cracked", "Hushed", "Gutted", "Silent", "Unburied", "Faithless",
+      "Riven", "Sunken", "Scoured", "Last", "Unwaking", "Blind", "Grey", "Broken", "Shriven", "Unmade", "Unnamed",
+      "Waning", "Wretched", "Rusted", "Bellbound", "Hollow-Eyed", "Tongueless", "Outcast"],
+    "family": {"kind": "derived", "from": "byname", "forms": ["%s"]},
+    "place": {"kind": "syllabic", "slots": [
+      {"parts": ["Gh", "Vrak", "Mor", "Skarr", "Ul", "Dread", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul"]},
+      {"parts": ["a", "o", "u", "ag", "ok", "ur"], "chance": 0.5},
+      {"parts": ["gath", "mok", "rak", "doth", "kul", "gorr", "nath", "zir", "vek", "thar"]}]}
+  },
+  "forms": {
+    "person": {"{given} {byname}": 5, "{given} the {epithet}": 4, "{given} {byname} the {epithet}": 1,
+      "{given} of the {place}": 0.5, "{given} of the Crater": 0.2}
+  }
+}

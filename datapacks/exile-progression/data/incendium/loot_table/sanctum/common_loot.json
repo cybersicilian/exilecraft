@@ -9,11 +9,6 @@
           "weight": 60
         },
         {
-          "name": "minecraft:flint_and_steel",
-          "type": "minecraft:item",
-          "weight": 80
-        },
-        {
           "type": "minecraft:item",
           "name": "minecraft:netherite_scrap",
           "weight": 100,
@@ -223,19 +218,13 @@
           "weight": 80
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 120,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          },
+          "weight": 120
         }
       ],
       "rolls": 5

@@ -3,11 +3,16 @@ package com.cybersicilian.exile_core.client.perf;
 import com.cybersicilian.exile.rules.perf.Detection;
 import com.cybersicilian.exile.rules.perf.FpsWatch;
 import com.cybersicilian.exile.rules.perf.Hardware;
+import com.cybersicilian.exile.rules.perf.ManualPins;
 import com.cybersicilian.exile.rules.perf.PerfTier;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -25,7 +30,9 @@ import net.neoforged.neoforge.common.NeoForge;
  * whichever comes first: with no saved choice, Auto reads the machine and applies its tier; with Auto on and a
  * different machine (new GPU, heap or memory), it reads again. A fixed tier is never re-applied on
  * launch, so a player's own later tweaks stay. In a world, Auto's {@link FpsWatch} steps the tier down when the median
- * fps stays under the tier's floor, and says so in a toast. The choice lives in Video Settings (Sodium's page,
+ * fps stays under the tier's floor, and says so in a toast. Whenever Auto applies a tier it first pins the settings the
+ * player changed since its last apply ({@link ManualPins}) and leaves those alone. Picking a fixed tier turns Auto off,
+ * applies the whole tier and clears the pins. The choice lives in Video Settings (Sodium's page,
  * {@link SodiumPerfPage}) and in the {@code /graphics} client command.
  */
 public final class PerfClient {
@@ -53,8 +60,14 @@ public final class PerfClient {
 
     public static void init() {
         // The first screen once loading is done: the title screen, or on a fresh install the accessibility screen.
+        // Not any screen with no overlay: Minecraft's constructor opens one before it sets the loading overlay, and
+        // applying a profile there (graphics mode -> LevelRenderer.allChanged) reached FramedBlocks' model-cache hook
+        // before the model bakery existed and crashed a fresh install's first launch (1 Dec perf tours).
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post e) -> {
-            if (Minecraft.getInstance().getOverlay() == null) startup();
+            if (Minecraft.getInstance().getOverlay() == null
+                    && (e.getScreen() instanceof TitleScreen || e.getScreen() instanceof AccessibilityOnboardingScreen)) {
+                startup();
+            }
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             startup();
@@ -70,6 +83,21 @@ public final class PerfClient {
         return state.auto() ? Choice.AUTO : Choice.of(state.tier());
     }
 
+    /** The full video settings: Sodium's screen when it is loaded, else vanilla's; {@code parent} on close. */
+    public static net.minecraft.client.gui.screens.Screen videoScreen(net.minecraft.client.gui.screens.Screen parent) {
+        Minecraft mc = Minecraft.getInstance();
+        return PerfSettings.sodium() ? SodiumBridge.screen(parent)
+                : new net.minecraft.client.gui.screens.options.VideoSettingsScreen(parent, mc, mc.options);
+    }
+
+    /** Whether shader packs can be chosen (Iris is loaded). */
+    public static boolean hasShaders() { return PerfSettings.iris(); }
+
+    /** Iris's shader pack screen, or null without Iris. */
+    public static net.minecraft.client.gui.screens.Screen shadersScreen(net.minecraft.client.gui.screens.Screen parent) {
+        return hasShaders() ? IrisBridge.screen(parent) : null;
+    }
+
     /** The tier in force (what Auto picked, or the fixed one). */
     public static PerfTier tier() {
         return state == null ? PerfTier.MEDIUM : state.tier();
@@ -81,8 +109,8 @@ public final class PerfClient {
             detectAndApply();
         } else {
             PerfTier detected = state == null ? c.tier() : state.detected();
-            setState(new PerfState(false, c.tier(), detected, state == null ? "" : state.fingerprint()));
-            PerfApplier.apply(PerfProfiles.get().profile(c.tier()));
+            Map<String, String> applied = PerfApplier.apply(PerfProfiles.get().profile(c.tier()), Set.of());
+            setState(new PerfState(false, c.tier(), detected, state == null ? "" : state.fingerprint(), applied, Set.of()));
         }
         WATCH.reset();
     }
@@ -104,8 +132,20 @@ public final class PerfClient {
         lastVerdict = PerfProfiles.get().detection().pick(lastHardware);
         PerfTier t = lastVerdict.tier();
         ExileCore.LOGGER.info("Graphics: Auto picked {} for {} ({})", t.id(), lastHardware.describe(), String.join("; ", lastVerdict.reasons()));
-        setState(new PerfState(true, t, t, HardwareProbe.fingerprint(lastHardware)));
-        PerfApplier.apply(PerfProfiles.get().profile(t));
+        applyAuto(t, t, HardwareProbe.fingerprint(lastHardware));
+    }
+
+    /** Auto puts a tier in force around the settings the player has set by hand, and remembers both. */
+    private static void applyAuto(PerfTier tier, PerfTier detected, String fingerprint) {
+        Set<String> pinned = state == null ? Set.of() : ManualPins.update(state.pinned(), state.applied(), PerfSettings.now());
+        if (!pinned.isEmpty()) ExileCore.LOGGER.info("Graphics: Auto leaves the player's own {} alone", pinned);
+        Map<String, String> applied = PerfApplier.apply(PerfProfiles.get().profile(tier), pinned);
+        setState(new PerfState(true, tier, detected, fingerprint, applied, pinned));
+    }
+
+    /** The settings Auto leaves alone because the player set them. */
+    public static Set<String> pinned() {
+        return state == null ? Set.of() : state.pinned();
     }
 
     private static void setState(PerfState s) {
@@ -139,8 +179,7 @@ public final class PerfClient {
         PerfTier to = from.down();
         ExileCore.LOGGER.info("Graphics: median {} fps under {}'s floor for a minute; Auto steps down to {}",
                 String.format(Locale.ROOT, "%.1f", WATCH.lastMedianFps()), from.id(), to.id());
-        setState(new PerfState(true, to, state.detected(), state.fingerprint()));
-        PerfApplier.apply(PerfProfiles.get().profile(to));
+        applyAuto(to, state.detected(), state.fingerprint());
         SystemToast.addOrUpdate(mc.getToasts(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
                 Component.translatable("exile_core.graphics.stepped_down", tierName(to)),
                 Component.translatable("exile_core.graphics.stepped_down.where"));
@@ -185,5 +224,9 @@ public final class PerfClient {
         Component why = Component.literal(lastHardware.describe() + ": " + String.join("; ", lastVerdict.reasons()));
         source.sendSuccess(() -> tiers, false);
         source.sendSuccess(() -> why, false);
+        if (choice() == Choice.AUTO && !pinned().isEmpty()) {
+            Component pins = Component.translatable("exile_core.graphics.report.pinned", String.join(", ", pinned()));
+            source.sendSuccess(() -> pins, false);
+        }
     }
 }

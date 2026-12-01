@@ -42,7 +42,7 @@ public final class FoundryWorld {
     private static final TicketType<ChunkPos> FOUNDRY_TICKET =
             TicketType.create("exile_frontier_foundry", Comparator.comparingLong(ChunkPos::toLong));
     /** Chunks out from the centre the build writes into: the labyrinth's stone block, the Wake Hall and its grove. */
-    private static final int FOUNDRY_CHUNKS = (Math.max(FoundryLabyrinth.SPAN, FoundryBuilder.WAKE_R + WakeGrove.REACH) >> 4) + 1;
+    private static final int FOUNDRY_CHUNKS = (Math.max(FoundryLabyrinth.SPAN, WakeLibrary.SOUTH + WakeGrove.REACH) >> 4) + 1;
     private static final ChunkPos CENTRE = new ChunkPos(0, 0);
     /** True while the Foundry's ticket is held and it waits to be built; main thread only. */
     private static boolean pendingFoundry;
@@ -118,7 +118,7 @@ public final class FoundryWorld {
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
         DropFreeBuild.run(overworld,
-                () -> WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), FoundryBuilder.WAKE_R)));
+                () -> WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), WakeLibrary.SOUTH)));
         ExileFrontier.LOG.info("Built the Sunken Foundry in {} ms", Util.getMillis() - started);
     }
 

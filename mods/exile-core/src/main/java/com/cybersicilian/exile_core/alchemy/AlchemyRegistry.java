@@ -103,6 +103,9 @@ public final class AlchemyRegistry {
     public static final DeferredItem<Item> ROCK_SALT = ITEMS.registerSimpleItem("rock_salt");
     public static final DeferredItem<Item> SALTPETER = ITEMS.registerSimpleItem("saltpeter");
     public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");
+    /** Synthetic ultramarine (#1527): the blue rare ink and glazes take in lapis's place, mixed hot from alumina,
+     *  quartz, salt, sulfur and charcoal (Guimet's process). A pigment, not a stone: it cuts nothing. */
+    public static final DeferredItem<Item> ULTRAMARINE = ITEMS.registerSimpleItem("ultramarine");
     /** Brushed from a living gilded critter (critters/GiltBrushing, #488); the Gilded finish. */
     public static final DeferredItem<Item> GILT = ITEMS.registerSimpleItem("gilt");
 

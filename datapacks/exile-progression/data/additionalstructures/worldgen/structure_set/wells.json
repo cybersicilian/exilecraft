@@ -1,0 +1,20 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-12-01 Additional Structures duplicates, #1403): every structure in this set is cut (wells: our wayside Old Well does the job (exile_wilderness:old_well); rule 1, one structure per job); frequency 0 keeps the set valid. Structures: additionalstructures:well_1, additionalstructures:well_2.",
+  "placement": {
+    "salt": 12984311,
+    "separation": 5,
+    "spacing": 20,
+    "type": "minecraft:random_spread",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "additionalstructures:well_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:well_2",
+      "weight": 1
+    }
+  ]
+}

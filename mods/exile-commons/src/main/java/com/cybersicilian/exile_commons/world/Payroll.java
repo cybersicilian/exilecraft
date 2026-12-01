@@ -31,7 +31,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * Station workers' employment and pay (docs/station-work.md, #690). Exile Command hires and releases them when a
  * commander assigns them a station from a post, and asks for payday before each stretch of work. The wage
  * ({@link com.cybersicilian.exile_commons.town.Settlement#wage}) is taken once a day from coins in the station's in
- * crates, making change, and goes into the town's treasury. A day it isn't there they don't work, a ghost copper coin
+ * crates, making change, and goes into the town's treasury. A day it isn't there they don't work, a ghost garnet bead
  * bobs over the in crate, and after {@link Wages#QUIT_AFTER} such days in a row they quit and say so.
  */
 public final class Payroll {
@@ -218,7 +218,7 @@ public final class Payroll {
         }
     }
 
-    /** A ghost copper coin over the in crate, for the players near enough to see it. */
+    /** A ghost garnet bead over the in crate, for the players near enough to see it. */
     private static void remind(ServerLevel level, BlockPos station, Entity person) {
         BlockPos at = station.above();
         for (WorkCrateBlockEntity crate : WorkCrates.around(level, station)) {
@@ -228,7 +228,7 @@ public final class Payroll {
             }
         }
         for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(person) <= VIEW * VIEW) Cue.want(p, at, CommonsRegistries.coin(Coins.Kind.COPPER));
+            if (p.distanceToSqr(person) <= VIEW * VIEW) Cue.want(p, at, CommonsRegistries.coin(Coins.Kind.GARNET));
         }
     }
 

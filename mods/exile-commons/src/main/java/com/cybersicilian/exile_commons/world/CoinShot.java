@@ -36,7 +36,7 @@ public class CoinShot extends ThrowableItemProjectile {
 
     @Override
     protected Item getDefaultItem() {
-        return CommonsRegistries.COPPER_COIN.get();
+        return CommonsRegistries.GARNET_BEAD.get();
     }
 
     @Override
@@ -45,7 +45,7 @@ public class CoinShot extends ThrowableItemProjectile {
     }
 
     Coins.Kind kind() {
-        return getItem().getItem() instanceof CoinItem coin ? coin.kind : Coins.Kind.COPPER;
+        return getItem().getItem() instanceof CoinItem coin ? coin.kind : Coins.Kind.GARNET;
     }
 
     @Override

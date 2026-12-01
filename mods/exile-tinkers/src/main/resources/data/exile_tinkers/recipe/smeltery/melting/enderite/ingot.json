@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/enderite"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:ingots/enderite"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_enderite"
+  },
+  "temperature": 1250,
+  "time": 74
+}

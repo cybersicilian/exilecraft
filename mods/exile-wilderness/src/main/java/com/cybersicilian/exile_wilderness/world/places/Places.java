@@ -122,7 +122,9 @@ public final class Places {
 
     /**
      * A settlement's names at a position, best first: from the village it stands in (named at the village's start,
-     * so every caller inside it agrees) or else from the position. Empty when the level has no geography.
+     * so every caller inside it agrees) or else from the position. Called on the server thread (Exile Commons names
+     * a town on a tick), so it never waits: empty when the level has no geography or while the names are still being
+     * worked out (a player entering the village starts that work), and the caller picks a name of its own.
      */
     public static List<String> settlementNames(ServerLevel level, BlockPos near) {
         Geography g = of(level);
@@ -130,7 +132,7 @@ public final class Places {
             return List.of();
         }
         BlockPos at = villageAnchor(level, near);
-        return g.settlementNames(at.getX(), at.getZ());
+        return g.settlementNamesNow(at.getX(), at.getZ());
     }
 
     /** The centre of the village whose pieces hold this position, or the position itself. */

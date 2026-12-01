@@ -2758,6 +2758,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:submarine",
+      "required": false
+    },
+    {
       "id": "alexscaves:sugar_staff",
       "required": false
     },
@@ -2894,6 +2898,10 @@
       "required": false
     },
     {
+      "id": "alexsmobs:halo",
+      "required": false
+    },
+    {
       "id": "alexsmobs:hemolymph_blaster",
       "required": false
     },
@@ -2902,7 +2910,19 @@
       "required": false
     },
     {
+      "id": "alexsmobs:insulated_with_fur",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:komodo_spit_bottle",
+      "required": false
+    },
+    {
       "id": "alexsmobs:pocket_sand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:poison_bottle",
       "required": false
     },
     {
@@ -3386,6 +3406,10 @@
       "required": false
     },
     {
+      "id": "alexsmobs:warped_mixture",
+      "required": false
+    },
+    {
       "id": "alloyed:forge",
       "required": false
     },
@@ -3722,6 +3746,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:lucky_foot",
+      "required": false
+    },
+    {
       "id": "apotheosis:no_ai_spawner_rune",
       "required": false
     },
@@ -4003,6 +4031,10 @@
     },
     {
       "id": "ars_additions:archwood_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:bound_wayfinder",
       "required": false
     },
     {
@@ -6314,6 +6346,10 @@
       "required": false
     },
     {
+      "id": "botania:lens_clip",
+      "required": false
+    },
+    {
       "id": "botania:lexica_botania_elven",
       "required": false
     },
@@ -7223,6 +7259,10 @@
     },
     {
       "id": "brewery:netherite_brewingstation",
+      "required": false
+    },
+    {
+      "id": "brewery:rope",
       "required": false
     },
     {
@@ -8578,6 +8618,10 @@
       "required": false
     },
     {
+      "id": "celestech:invar_ingot",
+      "required": false
+    },
+    {
       "id": "celestech:iridium_item_tube",
       "required": false
     },
@@ -8687,6 +8731,10 @@
     },
     {
       "id": "celestech:stellar_alien_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "celestech:stellar_hydrogen",
       "required": false
     },
     {
@@ -9226,10 +9274,6 @@
       "required": false
     },
     {
-      "id": "chemlib:aluminum_hydroxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:aluminum_nitrate",
       "required": false
     },
@@ -9239,10 +9283,6 @@
     },
     {
       "id": "chemlib:aluminum_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:aluminum_oxide_dust",
       "required": false
     },
     {
@@ -9891,10 +9931,6 @@
     },
     {
       "id": "chemlib:chromium_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:chromium_oxide_dust",
       "required": false
     },
     {
@@ -11059,18 +11095,6 @@
     },
     {
       "id": "chemlib:osmium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:osmium_ingot",
-      "required": false
-    },
-    {
-      "id": "chemlib:osmium_metal_block",
-      "required": false
-    },
-    {
-      "id": "chemlib:osmium_nugget",
       "required": false
     },
     {
@@ -13046,6 +13070,10 @@
       "required": false
     },
     {
+      "id": "crabbersdelight:palm_cabinet",
+      "required": false
+    },
+    {
       "id": "crabbersdelight:palm_chest_boat",
       "required": false
     },
@@ -13082,6 +13110,10 @@
       "required": false
     },
     {
+      "id": "crabbersdelight:palm_sapling",
+      "required": false
+    },
+    {
       "id": "crabbersdelight:palm_sign",
       "required": false
     },
@@ -13091,6 +13123,22 @@
     },
     {
       "id": "crabbersdelight:palm_stairs",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_trapdoor",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_trapdoor_bottom",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_wall_sign",
       "required": false
     },
     {
@@ -18494,6 +18542,10 @@
       "required": false
     },
     {
+      "id": "creategoggles:modifier_remover",
+      "required": false
+    },
+    {
       "id": "creategoggles:module_goggle_unit",
       "required": false
     },
@@ -19494,6 +19546,10 @@
       "required": false
     },
     {
+      "id": "createpropulsion:tab_icon",
+      "required": false
+    },
+    {
       "id": "createpropulsion:tempered_wing",
       "required": false
     },
@@ -20087,6 +20143,10 @@
     },
     {
       "id": "deeperdarker:cyan_sculk_transmitter_linked",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:dampens_vibrations",
       "required": false
     },
     {
@@ -22954,6 +23014,62 @@
       "required": false
     },
     {
+      "id": "dropthemeat:cooked_frog",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:cooked_golem_nugget",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:cooked_iron_golem",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:cooked_monster_meat",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:cooked_red_meat",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:cooked_squid",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:cooked_white_meat",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:frozen_golem_nugget",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:raw_frog",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:raw_iron_golem",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:raw_monster_meat",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:raw_red_meat",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:raw_squid",
+      "required": false
+    },
+    {
+      "id": "dropthemeat:raw_white_meat",
+      "required": false
+    },
+    {
       "id": "dtquark:ancient_branch",
       "required": false
     },
@@ -23538,6 +23654,10 @@
       "required": false
     },
     {
+      "id": "exile_core:bayberry_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:blood_mushroom_branch",
       "required": false
     },
@@ -23598,6 +23718,10 @@
       "required": false
     },
     {
+      "id": "exile_core:durian_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:ebony_branch",
       "required": false
     },
@@ -23619,6 +23743,10 @@
     },
     {
       "id": "exile_core:fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:fig_branch",
       "required": false
     },
     {
@@ -23650,6 +23778,10 @@
       "required": false
     },
     {
+      "id": "exile_core:hawthorn_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:hunt_banner",
       "required": false
     },
@@ -23667,6 +23799,18 @@
     },
     {
       "id": "exile_core:lemon_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:lychee_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:mango_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:mangosteen_branch",
       "required": false
     },
     {
@@ -23698,6 +23842,14 @@
       "required": false
     },
     {
+      "id": "exile_core:peach_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:pear_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:puff_mushroom_branch",
       "required": false
     },
@@ -23707,6 +23859,14 @@
     },
     {
       "id": "exile_core:red_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:redwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:redwood_root",
       "required": false
     },
     {
@@ -23758,6 +23918,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_bayberry_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_bloodshroom_branch",
       "required": false
     },
@@ -23798,6 +23962,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_durian_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_ebony_branch",
       "required": false
     },
@@ -23811,6 +23979,10 @@
     },
     {
       "id": "exile_core:stripped_fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_fig_branch",
       "required": false
     },
     {
@@ -23838,7 +24010,23 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_hawthorn_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_larch_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_lychee_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_mango_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_mangosteen_branch",
       "required": false
     },
     {
@@ -23862,11 +24050,23 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_peach_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_pear_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_purple_archwood_branch",
       "required": false
     },
     {
       "id": "exile_core:stripped_red_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_redwood_branch",
       "required": false
     },
     {
@@ -24055,6 +24255,10 @@
     },
     {
       "id": "expandeddelight:crushing_mallet",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:lemon",
       "required": false
     },
     {
@@ -24294,11 +24498,19 @@
       "required": false
     },
     {
+      "id": "fairylights:black_string",
+      "required": false
+    },
+    {
       "id": "fairylights:fastener",
       "required": false
     },
     {
       "id": "fairylights:ladder",
+      "required": false
+    },
+    {
+      "id": "fairylights:white_string",
       "required": false
     },
     {
@@ -24510,7 +24722,7 @@
       "required": false
     },
     {
-      "id": "farmers_spell:decrepit_scrap",
+      "id": "farmers_spell:dragonskin_aspic",
       "required": false
     },
     {
@@ -24523,6 +24735,10 @@
     },
     {
       "id": "farmers_spell:foodgeist_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:glutton_rune",
       "required": false
     },
     {
@@ -24563,6 +24779,10 @@
     },
     {
       "id": "farmers_spell:iris_fork",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:mithril_cheese",
       "required": false
     },
     {
@@ -25543,6 +25763,10 @@
     },
     {
       "id": "framedblocks:framing_saw",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framing_saw_pattern",
       "required": false
     },
     {
@@ -28374,6 +28598,174 @@
       "required": false
     },
     {
+      "id": "hexalia:athame",
+      "required": false
+    },
+    {
+      "id": "hexalia:bloomwrap_boots",
+      "required": false
+    },
+    {
+      "id": "hexalia:bloomwrap_hat",
+      "required": false
+    },
+    {
+      "id": "hexalia:bloomwrap_leggings",
+      "required": false
+    },
+    {
+      "id": "hexalia:bloomwrap_robes",
+      "required": false
+    },
+    {
+      "id": "hexalia:bogshade_boots",
+      "required": false
+    },
+    {
+      "id": "hexalia:bottled_moth",
+      "required": false
+    },
+    {
+      "id": "hexalia:brambleguard_salve",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_arachnid_grace",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_bloodlust",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_daybloom",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_gravebloom",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_hollow_silence",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_homestead",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_siphon",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_slimewalker",
+      "required": false
+    },
+    {
+      "id": "hexalia:brew_of_spikeskin",
+      "required": false
+    },
+    {
+      "id": "hexalia:briar_sickle",
+      "required": false
+    },
+    {
+      "id": "hexalia:cinderhew",
+      "required": false
+    },
+    {
+      "id": "hexalia:ghostveil",
+      "required": false
+    },
+    {
+      "id": "hexalia:kelpweave_blade",
+      "required": false
+    },
+    {
+      "id": "hexalia:ladle",
+      "required": false
+    },
+    {
+      "id": "hexalia:lavender",
+      "required": false
+    },
+    {
+      "id": "hexalia:menders_salve",
+      "required": false
+    },
+    {
+      "id": "hexalia:moonweave_bindings",
+      "required": false
+    },
+    {
+      "id": "hexalia:moonweave_footwraps",
+      "required": false
+    },
+    {
+      "id": "hexalia:moonweave_hood",
+      "required": false
+    },
+    {
+      "id": "hexalia:moonweave_mantle",
+      "required": false
+    },
+    {
+      "id": "hexalia:nesting_block",
+      "required": false
+    },
+    {
+      "id": "hexalia:potted_lavender",
+      "required": false
+    },
+    {
+      "id": "hexalia:rootshaper",
+      "required": false
+    },
+    {
+      "id": "hexalia:rustic_bottle",
+      "required": false
+    },
+    {
+      "id": "hexalia:silk_fiber",
+      "required": false
+    },
+    {
+      "id": "hexalia:silk_moth_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "hexalia:silkweave_bindings",
+      "required": false
+    },
+    {
+      "id": "hexalia:silkweave_footwraps",
+      "required": false
+    },
+    {
+      "id": "hexalia:silkweave_hood",
+      "required": false
+    },
+    {
+      "id": "hexalia:silkweave_mantle",
+      "required": false
+    },
+    {
+      "id": "hexalia:silkworm",
+      "required": false
+    },
+    {
+      "id": "hexalia:silkworm_cocoon",
+      "required": false
+    },
+    {
+      "id": "hexalia:small_cauldron",
+      "required": false
+    },
+    {
+      "id": "hexalia:thornbow",
+      "required": false
+    },
+    {
       "id": "hybrid_birds:cooked_duck",
       "required": false
     },
@@ -29810,6 +30202,10 @@
       "required": false
     },
     {
+      "id": "immersiveengineering:ingot_copper",
+      "required": false
+    },
+    {
       "id": "immersiveengineering:ingot_electrum",
       "required": false
     },
@@ -29879,6 +30275,10 @@
     },
     {
       "id": "immersiveengineering:manual",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:map_orevein",
       "required": false
     },
     {
@@ -29955,6 +30355,10 @@
     },
     {
       "id": "immersiveengineering:nugget_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_iron",
       "required": false
     },
     {
@@ -32122,6 +32526,10 @@
       "required": false
     },
     {
+      "id": "kaleidoscope_cookery:oil_in_millstone",
+      "required": false
+    },
+    {
       "id": "kaleidoscope_cookery:raw_dough",
       "required": false
     },
@@ -33770,11 +34178,27 @@
       "required": false
     },
     {
+      "id": "lilis_lucky_lures:elastic_fishing_net",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:fish_fence",
+      "required": false
+    },
+    {
       "id": "lilis_lucky_lures:fish_net",
       "required": false
     },
     {
+      "id": "lilis_lucky_lures:fish_net_fence",
+      "required": false
+    },
+    {
       "id": "lilis_lucky_lures:fish_trap",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:fish_trophy_frame",
       "required": false
     },
     {
@@ -33786,11 +34210,39 @@
       "required": false
     },
     {
+      "id": "lilis_lucky_lures:floating_books",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:floating_debris",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:hanging_frame",
+      "required": false
+    },
+    {
       "id": "lilis_lucky_lures:lilis_lucky_lures_banner",
       "required": false
     },
     {
       "id": "lilis_lucky_lures:lilis_lucky_lures_wall_banner",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:ocean_fish_pool",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:redstone_coil",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:river_fish_pool",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:soaked_bag",
       "required": false
     },
     {
@@ -38682,6 +39134,10 @@
       "required": false
     },
     {
+      "id": "minetorio:overmind_ganglion",
+      "required": false
+    },
+    {
       "id": "minetorio:overmind_spawn_egg",
       "required": false
     },
@@ -38763,6 +39219,10 @@
     },
     {
       "id": "minetorio:pumpjack",
+      "required": false
+    },
+    {
+      "id": "minetorio:queen_heart",
       "required": false
     },
     {
@@ -39214,6 +39674,10 @@
       "required": false
     },
     {
+      "id": "modulargolems:enchanted_gold",
+      "required": false
+    },
+    {
       "id": "modulargolems:ender_guardian_chestplate",
       "required": false
     },
@@ -39538,6 +40002,10 @@
       "required": false
     },
     {
+      "id": "modulargolems:push",
+      "required": false
+    },
+    {
       "id": "modulargolems:roman_guard_boots",
       "required": false
     },
@@ -39639,6 +40107,350 @@
     },
     {
       "id": "modulargolems:wind_spirit_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:wroughtnaut",
+      "required": false
+    },
+    {
+      "id": "modulargolems:wroughtnaut_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:bronze_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:electrum_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bismuth",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bismuth_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bismuth_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bismuth_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_brass",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_brass_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_brass_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_brass_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bronze",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bronze_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bronze_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_bronze_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_copper",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_copper_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_copper_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_copper_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_electrum",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_electrum_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_electrum_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_electrum_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_gold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_gold_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_gold_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_gold_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_iron",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_iron_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_iron_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_iron_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_lead",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_lead_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_lead_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_lead_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_necromium",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_necromium_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_necromium_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_necromium_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_netherite",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_netherite_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_netherite_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_netherite_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_silver",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_silver_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_silver_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_silver_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_steel",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_steel_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_steel_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_steel_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_tin",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_tin_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_tin_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_tin_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_zinc",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_zinc_bucket",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_zinc_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:molten_zinc_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "molten_metals:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:slag",
+      "required": false
+    },
+    {
+      "id": "molten_metals:slag_block",
+      "required": false
+    },
+    {
+      "id": "molten_metals:slag_nugget",
+      "required": false
+    },
+    {
+      "id": "molten_metals:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:tin_ingot",
+      "required": false
+    },
+    {
+      "id": "molten_metals:unfired_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:diamond_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:diamond_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:entity_marker",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:foundry_placeholder",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:golden_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:golden_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:great_sword",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:guidebook",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:iron_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:iron_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:netherite_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:netherite_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:stone_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:stone_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:test_sword",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:wooden_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:wooden_spear",
       "required": false
     },
     {
@@ -41126,6 +41938,18 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:invar_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:invar_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:invar_seeds",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:iridium_crop",
       "required": false
     },
@@ -41219,6 +42043,10 @@
     },
     {
       "id": "mysticalagriculture:mining_fatigue_resistance_augment",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:mystical_essence",
       "required": false
     },
     {
@@ -45482,6 +46310,10 @@
       "required": false
     },
     {
+      "id": "oritech:basic_battery",
+      "required": false
+    },
+    {
       "id": "oritech:basic_generator_block",
       "required": false
     },
@@ -49366,6 +50198,14 @@
       "required": false
     },
     {
+      "id": "rocketnautics:fluid_hose",
+      "required": false
+    },
+    {
+      "id": "rocketnautics:hose_anchor",
+      "required": false
+    },
+    {
       "id": "rocketnautics:jetpack",
       "required": false
     },
@@ -52538,6 +53378,10 @@
       "required": false
     },
     {
+      "id": "supplementaries:soap_water",
+      "required": false
+    },
+    {
       "id": "supplementaries:speaker_block",
       "required": false
     },
@@ -52782,14 +53626,6 @@
       "required": false
     },
     {
-      "id": "tconstruct:molten_aluminum_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_aluminum_fluid",
-      "required": false
-    },
-    {
       "id": "tconstruct:molten_bendalloy_bucket",
       "required": false
     },
@@ -52870,14 +53706,6 @@
       "required": false
     },
     {
-      "id": "tconstruct:molten_osmium_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_osmium_fluid",
-      "required": false
-    },
-    {
       "id": "tconstruct:molten_pewter_bucket",
       "required": false
     },
@@ -52927,14 +53755,6 @@
     },
     {
       "id": "tconstruct:molten_steeleaf",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_tungsten_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_tungsten_fluid",
       "required": false
     },
     {

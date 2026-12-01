@@ -118,7 +118,7 @@ public final class NicheActs {
 
     private static ResourceLocation act(String name) { return id(name); }
 
-    static boolean real(Entity e) { return e instanceof ServerPlayer p && !(p instanceof FakePlayer); }
+    public static boolean real(Entity e) { return e instanceof ServerPlayer p && !(p instanceof FakePlayer); }
 
     private static ResourceLocation type(Entity e) { return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()); }
 
@@ -153,7 +153,7 @@ public final class NicheActs {
     }
 
     /** The owner of the home whose bounds hold {@code pos}, if any. */
-    static Optional<UUID> homeOwnerAt(Level level, BlockPos pos) {
+    public static Optional<UUID> homeOwnerAt(Level level, BlockPos pos) {
         if (level.getServer() == null) return Optional.empty();
         return HouseData.get(level.getServer()).ownerAt(level.dimension().location().toString(), pos);
     }
@@ -412,6 +412,14 @@ public final class NicheActs {
         if (p.position().distanceTo(e.getRayTraceResult().getLocation()) <= DODGE_RANGE && rationed(p, "dodge", DODGE_GAP)) {
             pay(p, DODGE, type(e.getProjectile()), 0);
         }
+    }
+
+    /**
+     * Dodging: a hit your dodge evaded (the roll's invulnerability cancelled it). Called by the dodge roll's glue in
+     * Exile Compat (#1474); rationed like a near miss.
+     */
+    public static void dodged(ServerPlayer p, ResourceLocation subject) {
+        if (rationed(p, "dodge", DODGE_GAP)) pay(p, DODGE, subject, 0);
     }
 
     /** Snowball Fights: your snowball hitting another player. */

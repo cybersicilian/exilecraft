@@ -872,7 +872,7 @@ Flora, fauna and food
           quality).
           Chemistry: salt, lye, vinegar, ethanol, sugar and fats are the Materials tab's rows,
           made the Materials tab's way. No food mod gets its own salt or oil.
-          Economy: cooks, taverns and farmers' markets price food in the act's coin. Luxuries
+          Economy: cooks, taverns and farmers' markets price food in coin. Luxuries
           (truffles, oysters, roe, Reach delicacies) are the best trade goods.
           Sickness and the body: food poisoning from raw and spoiled food; swamp fever from
           mosquitoes; healing dishes for limbs.

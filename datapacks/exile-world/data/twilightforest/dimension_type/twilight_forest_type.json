@@ -1,0 +1,31 @@
+{
+  "_comment": "Twilight Forest's own type with one change (Ian, 2026-12-01: 'Appropriately scale the other dimensions'): coordinate_scale 8, as the Nether's, so a portal maps the overworld's disc (10,000) onto the forest's (1,250 of its 1,500; rings/dimensions.json). It shipped 0.125, so the forest was the overworld times 8 and every portal past 1,250 out landed on the forest's border. Twilight's portal and Exile Core's TwilightPools read the scale live. Portals linked in a world made before this keep their old pairs.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "ambient_light": 0.01,
+  "bed_works": true,
+  "coordinate_scale": 8.0,
+  "effects": "twilightforest:renderer",
+  "fixed_time": 13000,
+  "has_ceiling": false,
+  "has_raids": false,
+  "has_skylight": true,
+  "height": 288,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "logical_height": 288,
+  "min_y": -32,
+  "monster_spawn_block_light_limit": 7,
+  "monster_spawn_light_level": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 7,
+    "min_inclusive": 0
+  },
+  "natural": true,
+  "piglin_safe": false,
+  "respawn_anchor_works": false,
+  "ultrawarm": false
+}

@@ -38,13 +38,22 @@ Low, Medium, High and Ultra. The same choices work as the chat command `/graphic
 Auto runs again on its own only when the machine changes (GPU, CPU threads, heap or RAM). A fixed profile is never
 re-applied at launch, so a player's own changes to single settings stay.
 
+**Auto respects the player's own settings.** Every time Auto applies a profile it records each setting's value.
+Before it applies another (a step-down, a re-detect, picking Auto again), any setting whose value no longer matches
+is **pinned**: the player set it, and Auto leaves it alone from then on, stepping down only the rest. Pins are kept
+in `config/exile_core/graphics.json` and listed by `/graphics`. The pinnable settings are the ten vanilla options in
+the table, Sodium's leaves and weather, and shaders (on/off together with the shader profile).
+
+**Turning Auto off:** pick Low, Medium, High or Ultra. That applies the whole preset, clears the pins, and Auto
+neither watches the frame rate nor changes anything again until Auto is picked.
+
 **Where it lives:**
-- Rules (pure, tested): `libs/exile-rules/.../rules/perf/` (`Detection`, `FpsWatch`, `PerfTier`, `Hardware`);
-  `PerfRulesTest`.
+- Rules (pure, tested): `libs/exile-rules/.../rules/perf/` (`Detection`, `FpsWatch`, `PerfTier`, `Hardware`,
+  `ManualPins`); `PerfRulesTest`, `ManualPinsTest`.
 - Data: `mods/exile-core/src/main/resources/assets/exile_core/perf/profiles.json` (the tiers, GPU patterns and caps).
   A pack can replace it with `config/exile_core/perf-profiles.json`, and a new GPU line is a JSON edit.
 - Client: `mods/exile-core/.../client/perf/`. `PerfClient` holds the choice, the watch and the command,
-  `PerfApplier` sets the vanilla options, `SodiumBridge` sets leaves and weather, `IrisBridge` turns shaders on or
+  `PerfSettings` names each setting and reads it back as text, `PerfApplier` applies a profile around the pins, `SodiumBridge` sets leaves and weather, `IrisBridge` turns shaders on or
   off and writes the chosen Exile Lantern profile's values into `shaderpacks/<pack>.txt`, and `SodiumPerfPage` is
   the Video Settings page (Sodium 0.8's config API).
 - The player's choice is saved in `config/exile_core/graphics.json`.
@@ -83,3 +92,42 @@ the idle after 19:36, Auto picked Ultra with shaders on the M5 Max):
 
 To measure: `CLIENT_TOUR=mods/exile-lens/tours/perf.json` with JFR (above), once on jars from before these changes and
 once after, the same load average if possible; compare median and 1%-low fps per stop and the server's mean tick.
+
+**1 Dec 2026, second FPS pass (#1333; DESIGN-CALLS § "The 8 GB client budget" items 25-30).** Four lanes (JVM/GC,
+optimization-mod configs, render-thread costs, worldgen) found the costs below; perf.json tours on the M5 Max measured
+main (`perf-1201c-before`, load ~26-33) against this pass plus the held G1 flags (`perf-1201c-after`, load ~34);
+`unfocused_pct` was 0 on every row of both. Files are in `pack-run/` (TSV, JFR and gc log per run).
+
+| Stop | Main: median / 1% low / worst | Pass + G1 flags: median / 1% low / worst |
+|---|---|---|
+| spawn, Low | 106.3 / 15.4 / 187 ms | 55.3 / 33.7 / 42 ms |
+| spawn, High | 112.2 / 32.8 / 324 ms | 50.5 / 29.9 / 63 ms |
+| spawn, Ultra (shaders) | 116.2 / 47.4 / 162 ms | 41.6 / 24.9 / 131 ms |
+| forest, High | 114.0 / 35.0 / 127 ms | 48.3 / 20.5 / 109 ms |
+| herd, High | 111.5 / 10.1 / 313 ms | 51.7 / 22.9 / 76 ms |
+| flight, High | 113.8 / 34.0 / 174 ms | 47.6 / 15.9 / 285 ms |
+| G1 full GCs in the run | 2 in the earlier 1 Dec run (996 ms, 1.10 s) | 0 |
+
+How to read it: with the G1 set (15% reserve, 50 ms goal, fixed pre-touched heap) the full GCs and the 150-320 ms
+frames went, but the median sat near 50 fps at every profile, Low included: at 120 Hz with vsync a frame that misses
+8.3 ms falls to the next interval. The same code with the old flags reached 108.6 (forest, High) in a rerun too noisy
+to tabulate (load 169, `perf-1201d-oldflags`). So the flags are held for a flags-only A/B (#1450) and what landed is the
+code and config below, measured only as part of that run.
+
+| Change | Cost it removes (share) | Where |
+|---|---|---|
+| Vanilla ambient-particle roll skips its zoomed biome lookup in quiet sections | 6.4% render thread, idle | exile-core `QuietAmbientBiomeMixin` |
+| ParCool x Sable reflective lookups cached | 8.2% render idle, 3.7% render allocation | Exile Compat `PARCOOL_X_SABLE_METHOD_CACHE` |
+| Iron's Spells' curio check kept per tick | 1.2% render, 1.9% allocation | Exile Compat `IRONS_CURIO_EQUIPPED_CACHE` |
+| Contextual keys arbitrate only on change | 3.0% render allocation | exile-core `KeyContexts` |
+| Folk looks kept per entity | 1.9% render allocation (townsfolk in view) | exile-commons `FolkRenderer` |
+| Rain checks test storms before the biome | 1.1% server thread | exile-core `Sky` |
+| Landmark start search, relay pylons | 38% fewer height scans; ~2% of worldgen workers | exile-wilderness `SiteSearch` |
+| spark background profiler off | thread-dump sampling all session | `pack/config/spark` |
+| ModernFix faster item rendering | GUI item panels | `modernfix-mixins.properties` (#1361 checks it) |
+
+Harness fixes found on the way: the ~14.8 fps stops were macOS App Nap on the unfocused test window (Exile Lens now holds
+a latency-critical activity; Dynamic FPS is off in tours), a client with no display now stops instead of hanging on
+NeoForge's dialog, and Auto graphics no longer applies before models are baked (it crashed fresh first launches).
+Left as issues: MineTorio resource patches 8-13% of worldgen (#1392), Ars Nouveau's second sky pass (#1393), allocation
+leftovers (#1394), `processUnloads` chains (#1395), mods to try (#1396), Ian's content calls (#1397), G1 flags (#1450).

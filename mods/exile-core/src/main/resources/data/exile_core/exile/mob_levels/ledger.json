@@ -233,7 +233,7 @@
       ]
     },
     {
-      "entity": "mowziesmobs:elokosa",
+      "entity": "mowziesmobs:elokosa_follower_howler",
       "levels": [
         20,
         28
@@ -1203,6 +1203,41 @@
       "levels": [
         36,
         45
+      ]
+    },
+    {
+      "entity": "monsterexpansion:skrythe",
+      "levels": [
+        12,
+        20
+      ]
+    },
+    {
+      "entity": "monsterexpansion:ignathos",
+      "levels": [
+        20,
+        28
+      ]
+    },
+    {
+      "entity": "monsterexpansion:rakoth",
+      "levels": [
+        28,
+        36
+      ]
+    },
+    {
+      "entity": "monsterexpansion:leivekilth",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "monsterexpansion:rhyza",
+      "levels": [
+        65,
+        75
       ]
     },
     {

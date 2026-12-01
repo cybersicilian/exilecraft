@@ -53,4 +53,5 @@ const bool shadowHardwareFiltering = true;
 #define SOOT_FLOOR 1.0              // [0.0 0.5 1.0] Blacks lift to soot; the pack never uses pure black.
 #define VIGNETTE 1.0                // [0.0 0.5 1.0 1.5]
 #define PARCHMENT_GRAIN 1.0         // [0.0 0.5 1.0 2.0]
+#define SHARPEN 2                   // [0 1 2 3] Crisper far textures and fog-softened land. 0 off, 3 strongest.
 

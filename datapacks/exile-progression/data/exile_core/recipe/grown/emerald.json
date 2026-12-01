@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "exile_core:beryl_crystal"
+    },
+    {
+      "item": "chemlib:chromium_oxide_dust"
+    },
+    {
+      "item": "chemlib:lead_oxide_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "id": "chemlib:lead_oxide_dust",
+      "chance": 0.75
+    }
+  ]
+}

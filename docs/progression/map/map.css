@@ -84,7 +84,6 @@ table { border-collapse: collapse; }
 .acthead .meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .tag { display: inline-block; font: 500 .7rem var(--f-mono); padding: 1px 6px; border-radius: 3px; background: var(--soft); color: var(--muted); white-space: nowrap; }
 .acthead .tag { background: var(--panel); }
-.tag.coin { background: var(--brass-soft); color: var(--brass); }
 .cell-text { font-size: .84rem; }
 .faint { color: var(--muted); opacity: .6; }
 .divider th { background: var(--soft); font: 600 .74rem var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 6px 9px; }

@@ -173,12 +173,6 @@
     "room": "study",
     "act": 0
   },
-  "quark:oak_bookshelf": {
-    "category": "shelf",
-    "value": 4,
-    "room": "study",
-    "act": 0
-  },
   "quark:orange_crystal_lamp": {
     "category": "lamp",
     "value": 3,

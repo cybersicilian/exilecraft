@@ -14305,33 +14305,23 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:copper_coin",
+      "id": "exile_commons:diamond_bead",
       "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:copper_coin_pile",
+      "id": "exile_commons:diamond_bead_pile",
       "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:diamond_chip",
-      "act": 8,
+      "id": "exile_commons:garnet_bead",
+      "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:diamond_chip_pile",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_commons:gold_coin",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_commons:gold_coin_pile",
-      "act": 5,
+      "id": "exile_commons:garnet_bead_pile",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -14345,13 +14335,23 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:silver_coin",
-      "act": 2,
+      "id": "exile_commons:sapphire_bead",
+      "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:silver_coin_pile",
-      "act": 2,
+      "id": "exile_commons:sapphire_bead_pile",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:topaz_bead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:topaz_bead_pile",
+      "act": 0,
       "change": "keep"
     },
     {

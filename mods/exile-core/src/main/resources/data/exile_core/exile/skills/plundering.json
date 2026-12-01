@@ -1,0 +1,79 @@
+{
+  "skill": "plundering",
+  "area": "odd",
+  "discovered": "New skill: Plundering. Yo ho, et cetera.",
+  "trained_by": "carrying goods off from an enemy's stores: a Hollowed or faction camp's chests, a Wreckers or Ice Maze ship's hold, or the stores of a town your side sacked in a war you fought in (R5). Trained on the take from a container whose owner is a hostile faction or a holding at war with your house, more for its coin value. Lawful in war. The same take from a holding at peace is THEFT and trains Burglary instead. A Lootr chest in a camp trains Rummaging as well.",
+  "stations": "None",
+  "root": {
+    "name": "Plundering",
+    "text": "Free: names Plundering as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "plundering.plunder_store",
+      "at99": 0.3,
+      "text": "plunder in a store"
+    },
+    {
+      "stat": "plundering.slow_full_sack",
+      "at99": 0.3,
+      "text": "less slow from a full sack"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it"
+    },
+    {
+      "level": 45,
+      "text": "Plunder Sack: a sack (made at the tailor's) that holds a chest's worth and slows you while it's full"
+    },
+    {
+      "level": 70,
+      "text": "Strongbox: a camp's or ship's store lifts whole in your arms however heavy (Carry On's carry), to open at home; the lift is plunder"
+    },
+    {
+      "level": 99,
+      "text": "First Pick: when your side wins a siege you fought in, you take the town's best stack before the off-screen sack takes the rest"
+    }
+  ],
+  "branches": [
+    {
+      "id": "raider",
+      "name": "Raider",
+      "nodes": [
+        {
+          "id": "grab_and_go",
+          "name": "Grab and Go",
+          "text": "open a camp's store with foes near and what fits tips straight into your pack",
+          "level": 15
+        },
+        {
+          "id": "load_up",
+          "name": "Load Up",
+          "text": "plunder taken beside your chest boat, chest minecart or pack animal goes straight into it",
+          "level": 30
+        },
+        {
+          "id": "divide_the_spoils",
+          "name": "Divide the Spoils",
+          "text": "plunder you carry off splits evenly with groupmates within 16 blocks",
+          "level": 50
+        },
+        {
+          "id": "trophy",
+          "name": "Trophy",
+          "text": "take a camp's or ship's banner; while it hangs in your hall, that faction raids your town less",
+          "level": 70
+        },
+        {
+          "id": "dread_name",
+          "name": "Dread Name",
+          "text": "a faction you've plundered three times abandons a camp when you ride up, leaving its stores",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

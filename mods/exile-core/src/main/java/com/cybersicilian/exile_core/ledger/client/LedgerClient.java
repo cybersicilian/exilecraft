@@ -22,7 +22,7 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The Ledger on the client: its key (J), the pages the server sends, and a ribbon on top of the inventory window that
  * opens it, with a brass dot while something waits to be chosen and a quill dot for an unread note. The Ledger's part
- * of the HUD plate is {@link LedgerHud}.
+ * of the HUD plate is {@link LedgerHud}. In a world the pause menu's Options opens the book's back, its settings.
  */
 public final class LedgerClient {
     public static final KeyMapping OPEN = new KeyMapping("key.exile_core.ledger", InputConstants.Type.KEYSYM,
@@ -51,6 +51,16 @@ public final class LedgerClient {
         NeoForge.EVENT_BUS.addListener(LedgerClient::ribbon);
         NeoForge.EVENT_BUS.addListener(LedgerClient::ribbonClick);
         NearbyPanel.init();
+        NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
+    }
+
+    /** In a world, the pause menu's Options opens the back of the Ledger, where the settings are written. */
+    static void optionsInBook(ScreenEvent.Opening e) {
+        if (e.getNewScreen() instanceof net.minecraft.client.gui.screens.options.OptionsScreen
+                && e.getCurrentScreen() instanceof net.minecraft.client.gui.screens.PauseScreen pause
+                && Minecraft.getInstance().player != null) {
+            e.setNewScreen(LedgerScreen.settings(pause));
+        }
     }
 
     public static void open() {

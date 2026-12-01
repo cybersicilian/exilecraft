@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.raids;
 
+import com.cybersicilian.exile.rules.names.Sex;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.progress.Acts;
@@ -180,7 +182,7 @@ public final class RaidManager {
             leader.ride();
         } else {
             leader = new RaidLeader(UUID.randomUUID(),
-                    RaidDirector.name(RaidsInit.Names.INSTANCE.firsts(), RaidsInit.Names.INSTANCE.seconds(), RNG), s.id, s.name);
+                    PeopleNames.peoples().person("raiders", Sex.ANY, RNG), s.id, s.name);
             leader.raidsLed = 1;
             leader.force = ForceHabits.choose(server, level, town, threat.pollution(), act).map(RaidForce::id).orElse("");
             returning = false;
@@ -355,6 +357,10 @@ public final class RaidManager {
         if (end == RaidDirector.End.NONE && chief == null && loadedAlive == 0 && Eruptions.pending(raid.id) == 0) {
             end = RaidDirector.End.BAND_FADED;
         }
+        // Bounty Hunting's No Escape (#1501): a leader a hunter has pinned in the fight doesn't slip away.
+        if (end == RaidDirector.End.LEADER_ESCAPED && chief != null && com.cybersicilian.exile_core.event.CrimeActs.pinned(chief)) {
+            end = RaidDirector.End.NONE;
+        }
         switch (end) {
             case NONE -> {
             }
@@ -499,6 +505,8 @@ public final class RaidManager {
                 trophy.set(RaidsInit.TROPHY.get(), new RaiderTrophyItem.Trophy(l.name, l.townName, l.trick.id(),
                         ChronicleData.day(level.getServer())));
                 dead.spawnAtLocation(trophy);
+                // Bounty Hunting (#1501): each escape it made raises the bounty; one run to ground at its lair escaped.
+                com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
             }
             ChronicleData.record(level, atLair ? "raid_leader_ended" : "raid_leader_slain", dead.blockPosition(),
                     Map.of("who", l.name, "by", who, "town", l.townName), people, true);
@@ -510,6 +518,31 @@ public final class RaidManager {
             data.active.bandDead++;
             data.setDirty();
         }
+    }
+
+    /** How far from a lair's middle its camp reaches (the camp is a ring of radius ~3; its guards keep within 12). */
+    static final int CAMP_REACH = 8;
+
+    /** Whether {@code e} marches in a raid band or leads one (Looting's Battlefield reaches its body, #1501). */
+    public static boolean inBand(Entity e) {
+        return e.getPersistentData().hasUUID(RAID_TAG) || e.getPersistentData().hasUUID(LEADER_TAG);
+    }
+
+    /**
+     * Whether {@code pos} lies in a raid leader's built camp (for Core's Plundering and Arson, #1501): within
+     * {@link #CAMP_REACH} of a built lair, in its town's dimension. The camp stays a camp after its leader falls.
+     */
+    public static boolean inLeaderCamp(ServerLevel level, BlockPos pos) {
+        RaidData data = RaidData.get(level.getServer());
+        String dim = level.dimension().location().toString();
+        for (RaidLeader l : data.leaders.values()) {
+            if (!l.hasLair || !l.lairBuilt) continue;
+            double dx = pos.getX() - l.lairX, dz = pos.getZ() - l.lairZ;
+            if (dx * dx + dz * dz > CAMP_REACH * CAMP_REACH) continue;
+            String lairDim = SettlementData.get(level.getServer()).town(l.town).map(t -> t.dimension).orElse("minecraft:overworld");
+            if (lairDim.equals(dim)) return true;
+        }
+        return false;
     }
 
     /** Whether an entity is a band member or a band's leader. */

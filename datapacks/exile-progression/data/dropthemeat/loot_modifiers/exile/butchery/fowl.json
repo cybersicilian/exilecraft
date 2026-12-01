@@ -1,0 +1,55 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "crittersandcompanions:entities/shima_enaga"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "duckling:entities/quackling"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "enderzoology:entities/owl"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "friendsandfoes:entities/penguin"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "hybrid_birds:entities/peacock"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "hybrid_birds:entities/swan"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/bird"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "spawn:entities/booby"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "twilightforest:entities/penguin"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "twilightforest:entities/raven"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "twilightforest:entities/tiny_bird"
+        }
+      ]
+    }
+  ],
+  "table": "dropthemeat:exile/butchery/fowl"
+}

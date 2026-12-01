@@ -8,17 +8,12 @@
               "component": "minecraft:bundle_contents",
               "entries": [
                 {
-                  "functions": [
-                    {
-                      "count": {
-                        "max": 56,
-                        "min": 42
-                      },
-                      "function": "minecraft:set_count"
-                    }
-                  ],
-                  "name": "minecraft:emerald",
-                  "type": "minecraft:item"
+                  "type": "exile_commons:coins",
+                  "value": {
+                    "type": "minecraft:uniform",
+                    "min": 4200,
+                    "max": 5600
+                  }
                 }
               ],
               "function": "minecraft:set_contents"

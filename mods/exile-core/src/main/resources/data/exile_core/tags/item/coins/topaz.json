@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_commons:topaz_bead",
+      "required": false
+    }
+  ]
+}

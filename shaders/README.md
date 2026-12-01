@@ -10,15 +10,24 @@ The pack's own Iris shader pack, written for Exilecraft rather than taken off th
 |---|---|---|
 | Light | Parchment-warm sun, copper-gold low sun, platinum moonlight; lamplight is molten and starglass, never white. Dark rests on soot, never pure black (the art rule). | `lib/atmosphere.glsl`, `lib/lighting.glsl` |
 | Shadows | Distorted shadow map, rotated-disc soft filter, normal-offset bias; light through stained glass and ice is tinted (Hearth and up). | `lib/shadows.glsl`, `program/shadow.glsl` |
-| Materials | LabPBR 1.3 normal, specular, AO, height and emission maps; GGX sun specular and sky reflections; parallax depth. Textures without maps get a generated relief normal and, from Hearth, generated depth; smoothness and metal come from the block id (`block.properties`: glossy, polished, metal, weathered copper). Rain darkens porous blocks and pools on flat ground. | `lib/pbr.glsl` |
+| Materials | LabPBR 1.3 normal, specular, AO, height and emission maps; GGX sun specular and sky reflections; parallax depth. Textures without maps get a generated relief normal (out to 40 blocks; past that a texel is under a pixel and relief only shimmers) and, from Hearth, generated depth; smoothness and metal come from the block id (`block.properties`: glossy, polished, metal, weathered copper). Rain darkens porous blocks and pools on flat ground. | `lib/pbr.glsl` |
 | Wind | Leaves, plants and crops sway, in the shadow pass too. | `lib/wind.glsl` |
 | Water | Verdigris depth colour by distance through the water, refraction, rippled normals, Fresnel sky reflections, screen-space reflections from Hearth, a sun glint. | `lib/water.glsl`, `program/composite.glsl` |
 | Sky | Our own gradient, the broken starfield with dark gaps where stars fell, and the Hollow Star: a fixed dark disc with an inward-curling starglass corona, visible day and night. Vanilla's sun and moon stay, tinted. | `lib/stars.glsl`, `program/gbuffers_sky.glsl` |
 | Places | Six rings round the Sunken Foundry (Wake, Settling, Frontier, Hardlands, Outlands, Beyond; radii from `docs/worldgen.md`) each with its own fog, sky, grade and sunbeam strength, blended over 180 blocks; biome weights (swamp, dry, cold, forest, jungle, mushroom) on top. Inside the Foundry the air turns soot-red. The Nether is soot above and molten below, with heat haze that comes in gusts over lava and fire (see below); the End and the Dark Realm are near-black void with the Hollow Star; each Reach has its own air. The other mods' worlds have their own too: the Aether's thin cold-gold air over the clouds, the Twilight Forest's violet dusk with moss-green mist, the Otherside's sculk-teal soot under its stone sky, and the airless Moon and deep space (Cosmonautics), with no fog and stars by day. Any other world (pocket dimensions, AE2 spatial storage, Ars jars) gets the plain overworld air without the rings or the Foundry. | `lib/atmosphere.glsl`, `dimension.properties` |
 | Resonance and the Foundry | Resonance glows (cryopods, Keeper seal, gates) breathe together on one 11 s cycle, only on their blue-white texels. Foundry stone keeps a banked ember in its mortar. | `lib/lighting.glsl` |
-| Grade | Mip bloom, eye-adapted exposure, filmic curve, umber shadows and parchment highlights per place, warm vignette like a page edge, a fixed paper grain, dither. | `program/final.glsl` |
+| Grade | Mip bloom (tent-filtered wide rings, a faint veil, a soft glow from what is brighter than paper white), eye-adapted exposure, filmic curve, contrast-adaptive sharpening (**Sharpen** 0-3 on the Lens screen, default 2), umber shadows and parchment highlights per place, warm vignette like a page edge, a fixed paper-fibre grain, dither. | `program/final.glsl` |
 
 ## Quality tiers
+
+Memory: shaders run on the GPU, so the Java heap (`-Xmx`) does nothing for them; keep the pack's heap as it is (8 GB is
+the hard cap, and 5.5 GB or more lets Auto pick shaders at all). On a Mac the real lever is pixels: a Retina screen
+renders four times the pixels of its scaled size (#1332).
+
+Where the time goes, cheapest first to cut: the shadow pass draws the world a second time (shadow distance, and
+whether block entities cast shadows); terrain pixels pay for map reads, generated relief, shadow taps and specular;
+composite and final are a fixed cost per screen pixel. Matte surfaces skip the sky-reflection lookup, shadowed
+faces skip the sun highlight, and generated relief stops at 40 blocks.
 
 Pick one in Video Settings > Shader Packs > Exile Lantern > Profile.
 

@@ -42,6 +42,7 @@ public final class ExileFrontier {
 
     public ExileFrontier(IEventBus modBus, ModContainer container) {
         FrontierRegistries.register(modBus);
+        com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
@@ -49,6 +50,7 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.boss.ArenaSealGameTest.class);
             e.register(com.cybersicilian.exile_frontier.world.PortalLockoutGameTest.class);
             e.register(com.cybersicilian.exile_frontier.foundry.FoundryGameTest.class);
+            e.register(com.cybersicilian.exile_frontier.ziggurat.ZigguratGameTest.class);
         });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
@@ -67,6 +69,9 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(Recurrence.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.wake.BossLadder.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.AttackDirector.class);
+        for (Class<?> zigguratEvents : com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.EVENTS) {
+            NeoForge.EVENT_BUS.register(zigguratEvents);
+        }
     }
 
     public static ResourceLocation id(String path) {
@@ -96,6 +101,8 @@ public final class ExileFrontier {
         event.addListener(new FoundrySpawnTable());
         event.addListener(new BestiaryCheck());
         event.addListener(com.cybersicilian.exile_frontier.foundry.WakeLogText.INSTANCE);
+        event.addListener(com.cybersicilian.exile_frontier.foundry.LibraryShelves.INSTANCE);
         event.addListener(com.cybersicilian.exile_frontier.wake.BossLadder.INSTANCE);
+        event.addListener(com.cybersicilian.exile_frontier.ziggurat.ZigguratThemes.INSTANCE);
     }
 }

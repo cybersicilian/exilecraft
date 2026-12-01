@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "exile_wilderness:hazel_coppice",
+      "required": false
+    },
+    {
+      "id": "minecraft:flower_forest",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/elementium"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/nugget"
+  },
+  "cooling_time": 21,
+  "fluid": {
+    "amount": 10,
+    "tag": "c:molten_elementium"
+  },
+  "result": {
+    "tag": "c:nuggets/elementium"
+  }
+}

@@ -41,33 +41,6 @@
           "weight": 25
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": true,
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "weight": 80
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 90
-        },
-        {
           "type": "minecraft:tag",
           "functions": [
             {
@@ -119,18 +92,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 6.0
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 2,
+            "max": 6
+          }
         }
       ]
     }

@@ -1,80 +1,34 @@
 {
   "family": "vehicles",
-  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Create: Transcontinental lays old railway lines across the world from the start, and Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Simulated, Offroad and Aeronautics build physics vehicles on Sable from Act 3, airships at Act 8; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3.",
+  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Via Romana's roads join places from Act 1 (players chart them; towns build and chart theirs), and Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Simulated, Offroad and Aeronautics build physics vehicles on Sable from Act 3, airships at Act 8; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3.",
   "mods": {
     "createpropulsion": {
       "name": "Create Propulsion: Simulated",
       "subsystems": {
-        "thrusters": {
-          "name": "Thrusters",
-          "pillar": "move",
-          "act": 4,
+        "thrusters": {"name": "Thrusters", "pillar": "move", "act": 4,
           "role": "Thrust without rotation on Sable ships: solid fuel (4), throttled liquid fuel and vectoring (5), electric (7), ion vectoring and the vector core (8), fuel-free RCS (9).",
+          "leaf": "motion: nothing is made from it",
           "takes": [
-            {
-              "from": "aeronautics:airships",
-              "via": "host",
-              "what": "the assembled ship it pushes"
-            },
-            {
-              "from": "createdieselgenerators:fuels",
-              "via": "fluid",
-              "what": "biodiesel, ethanol and plant oil"
-            },
-            {
-              "from": "oritech:oil",
-              "via": "fluid",
-              "what": "diesel, a richer fuel",
-              "optional": true
-            },
-            {
-              "from": "oritech:power",
-              "via": "power",
-              "what": "J for the ion thrusters",
-              "optional": true
-            },
-            {
-              "from": "rocketnautics:space",
-              "via": "host",
-              "what": "RCS attitude jets in vacuum",
-              "optional": true
-            },
-            {
-              "from": "exile_core:skills",
-              "via": "gate",
-              "what": "Engineering 22 to 65"
-            }
-          ],
-          "leaf": "motion: nothing is made from it"
-        },
-        "wings": {
-          "name": "Copycat wings",
-          "pillar": "move",
-          "act": 4,
+            {"from": "aeronautics:airships", "via": "host", "what": "the assembled ship it pushes"},
+            {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "biodiesel, ethanol and plant oil"},
+            {"from": "oritech:oil", "via": "fluid", "what": "diesel, a richer fuel", "optional": true},
+            {"from": "oritech:power", "via": "power", "what": "J for the ion thrusters", "optional": true},
+            {"from": "rocketnautics:space", "via": "host", "what": "RCS attitude jets in vacuum", "optional": true},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22 to 65"}
+          ]},
+        "wings": {"name": "Copycat wings", "pillar": "move", "act": 4,
           "role": "Lift from forward speed, in any block's look.",
+          "leaf": "motion: nothing is made from it",
           "takes": [
-            {
-              "from": "aeronautics:airships",
-              "via": "host",
-              "what": "the ship they lift"
-            }
-          ],
-          "leaf": "motion: nothing is made from it"
-        },
-        "cockpit": {
-          "name": "Lidar, converter, hush kit",
-          "pillar": "move",
-          "act": 4,
+            {"from": "aeronautics:airships", "via": "host", "what": "the ship they lift"}
+          ]},
+        "cockpit": {"name": "Lidar, converter, hush kit", "pillar": "move", "act": 4,
           "role": "A rangefinder signal, a throttle curve, a quieter thruster.",
+          "leaf": "control: nothing is made from it",
           "takes": [
-            {
-              "from": "create:signals",
-              "via": "hook",
-              "what": "redstone links and analog signals"
-            }
-          ],
-          "leaf": "control: nothing is made from it"
-        }
+            {"from": "create:signals", "via": "hook", "what": "redstone links and analog signals"},
+            {"from": "simulated:sensors", "via": "part", "what": "an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters"}
+          ]}
       }
     },
     "aeroworks": {
@@ -184,13 +138,15 @@
             {"from": "oritech:power", "via": "power", "what": "FE from the Act 7 network"},
             {"from": "create:processing", "via": "part", "what": "andesite alloy and cogwheels"},
             {"from": "pantographsandwires:masts", "via": "place", "what": "wire is strung between masts"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46; nickel"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46; nickel"},
+            {"from": "chemlib:elements", "via": "material", "what": "nickel in the pantograph and the tensioning device"}
           ]},
         "masts": {"name": "Catenary masts and rail infrastructure", "pillar": "build", "act": 5,
           "role": "Masts, strips and rods for rail infrastructure, which weather and are galvanized.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "iron strips and rods"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"},
+            {"from": "createaddition:rolling", "via": "material", "what": "iron rods and copper wire"}
           ]},
         "graphite": {"name": "Graphite and the pencil", "pillar": "make", "act": 1,
           "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite: the electrical contact, as the brushes of every alternator and electric motor (and the pencil).",
@@ -208,9 +164,10 @@
           "takes": [
             {"from": "tconstruct:smeltery", "via": "fluid", "what": "molten cast iron, bronze and steel (#c:molten_*) for cannon casts"},
             {"from": "create:kinetics", "via": "part", "what": "andesite casing, shafts and a blaze burner"},
-            {"from": "alloyed", "via": "material", "what": "bronze sheet (#c:plates/bronze) for mounts and carriages"},
+            {"from": "alloyed", "via": "material", "what": "bronze and steel cast into barrels and breech pieces; steel plates in the cannon builder and welder (the mounts and carriage are cast iron, C10h)"},
             {"from": "createbigcannons:munitions", "via": "part", "what": "charges, shot and shells"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15 (Act 3), 22 (steel, Act 4)"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15 (Act 3), 22 (steel, Act 4)"},
+            {"from": "tfmg:industry", "via": "material", "what": "cast iron in the mounts, carriage, breechblocks and AP shot"}
           ]},
         "munitions": {"name": "Shot, shells, powder charges and fuzes", "pillar": "fight", "act": 3,
           "role": "Ammunition: solid shot, grapeshot, mortar and smoke shells and powder charges at Act 3; HE, AP, shrapnel and fluid shells, nitro and proximity fuzes in steel at Act 4.",
@@ -314,11 +271,11 @@
           "takes": [
             {"from": "sable:physics", "via": "hook", "what": "the assembled build is a Sable sub-level"},
             {"from": "create:processing", "via": "part", "what": "brass and andesite casing, iron sheet and the engine's sequenced assembly", "items": ["create:brass_casing", "simulated:analog_transmission"]},
-            {"from": "alloyed", "via": "material", "what": "bronze sheet in the physics assembler (#c:plates/bronze)"},
             {"from": "exile_core:fire", "via": "power", "what": "the portable engine burns from the one fuel table"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
             {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"},
-            {"from": "ballastmod:ballast", "via": "place", "what": "ballast stones placed into a build set its mass and balance"}
+            {"from": "ballastmod:ballast", "via": "place", "what": "ballast stones placed into a build set its mass and balance"},
+            {"from": "chemlib:elements", "via": "material", "what": "silver plates in the navigation table (a mirror)"}
           ]},
         "sensors": {"name": "Vehicle sensors and linked receivers", "pillar": "move", "act": 4,
           "role": "Altitude, velocity, laser and optical sensors and directional linked receivers read and steer a vehicle: they are wiring triggers on a moving build.",
@@ -354,7 +311,7 @@
           "role": "Slow, fuel-burning lift: envelopes sewn at the loom over the one envelope heater, a steel burner that pollutes with its fuel.",
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "envelopes at the loom (Tailoring 22), the burner at the engineering bench"},
-            {"from": "tfmg:industry", "via": "material", "what": "steel sheet in the burner"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel sheet in the burner"},
             {"from": "exile_core:fire", "via": "power", "what": "burns from the one fuel table"},
             {"from": "simulated:vehicles", "via": "hook", "what": "lifts an assembled vehicle"}
           ]},
@@ -393,7 +350,7 @@
           "gap": "#381",
           "takes": [
             {"from": "offroad:wheels", "via": "part", "what": "mounted on a wheeled vehicle"},
-            {"from": "tfmg:industry", "via": "material", "what": "steel sheet"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel sheet"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]}
       }
@@ -423,18 +380,6 @@
           ]}
       }
     },
-    "createtranscontinental": {
-      "name": "Create: Transcontinental",
-      "subsystems": {
-        "network": {"name": "Old railway lines laid by world generation", "pillar": "explore", "act": 0,
-          "role": "The world comes with railway lines: Create track snaking between nodes about 512 blocks apart, over viaducts and through tunnels, walkable from the start and ridden once trains open (Act 5).",
-          "leaf": "Travel: lines to ride from Act 5; their track breaks into finite salvage.",
-          "takes": [
-            {"from": "minecraft:terrain", "via": "place", "what": "laid across the Overworld's terrain (Terralith and Tectonic)"},
-            {"from": "create:trains", "via": "host", "what": "its lines are Create track, so a Create train runs on them"}
-          ]}
-      }
-    },
     "aero_player_tilt": {
       "name": "Aeronautics Player Tilt",
       "subsystems": {
@@ -445,9 +390,23 @@
             {"from": "sable", "via": "host", "what": "any moving Sable sub-level: boats, airships, rockets"}
           ]}
       }
+    },
+    "via_romana": {
+      "name": "Via Romana",
+      "subsystems": {
+        "roads": {"name": "Charted roads, signpost fast travel and the road map", "pillar": "move", "act": 1,
+          "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map, link signposts, and fast-travel between them only along roads; towns' own roads are charted onto it and traders walk them.",
+          "leaf": "A travel network: it moves players along roads; no recipe takes it.",
+          "takes": [
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:survey_desk"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Exploration 5"},
+            {"from": "exile_commons:towns", "via": "hook", "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)"}
+          ]}
+      }
     }
   },
   "excluded": {
+    "createtranscontinental": "Cut 2026-12-01 (Ian: get rid of the infinite railway): roads (Via Romana) are the world's travel network; players lay railways with Create.",
     "railwaysuntold": "Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees.",
     "createornithopterglider": "Cut (Ian, 2026-11-29: \"Paraglider early, cut glider\"): Paragliders is the one glider.",
     "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items.",

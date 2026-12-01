@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -71,6 +72,8 @@ public final class HuntTrophies {
      * stays the 50th kill's.
      */
     public static final TagKey<Block> NO_WARD = TagKey.create(Registries.BLOCK, id("hunt/no_ward"));
+    /** Blocks that hold a trophy on show, mounting it like a placed head or banner (#367; {@link TrophyStands}). */
+    public static final TagKey<Block> STANDS = TagKey.create(Registries.BLOCK, id("hunt/trophy_stands"));
     /** The hunt banner's charge: a beast's skull over crossed spears (data/exile_core/banner_pattern/hunt_trophy.json). */
     public static final ResourceKey<BannerPattern> PATTERN = ResourceKey.create(Registries.BANNER_PATTERN, id("hunt_trophy"));
     /** The furniture-table row every mounted trophy scores as (data/exile_core/exile/furniture/hunt.json). */
@@ -107,9 +110,26 @@ public final class HuntTrophies {
         return !state.is(NO_WARD);
     }
 
-    /** The species of the trophy mounted at {@code pos}, if a trophy hangs there. */
+    /** The species of the trophy mounted at {@code pos}, if a trophy hangs there or a stand there holds one. */
     public static Optional<ResourceLocation> mountedAt(Level level, BlockPos pos) {
-        return level.getBlockState(pos).hasBlockEntity() ? species(level.getBlockEntity(pos)) : Optional.empty();
+        BlockState state = level.getBlockState(pos);
+        if (!state.hasBlockEntity()) return Optional.empty();
+        BlockEntity be = level.getBlockEntity(pos);
+        Optional<ResourceLocation> own = species(be);
+        if (own.isPresent() || be == null || !state.is(STANDS)) return own;
+        return species(TrophyStands.held(be));
+    }
+
+    /**
+     * Whether the trophy mounted at {@code pos} wards its town: not when the block, or the trophy a stand holds, is a
+     * {@link #NO_WARD} block (a pelt rug on a pedestal still only exhibits).
+     */
+    public static boolean wardsAt(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!wards(state)) return false;
+        if (!state.is(STANDS)) return true;
+        BlockEntity be = level.getBlockEntity(pos);
+        return be == null || !(TrophyStands.held(be).getItem() instanceof BlockItem b) || wards(b.getBlock().defaultBlockState());
     }
 
     /** The trophy for a killed creature, stamped with its species. */

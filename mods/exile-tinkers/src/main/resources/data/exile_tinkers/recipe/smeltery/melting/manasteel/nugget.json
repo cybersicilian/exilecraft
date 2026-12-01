@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/manasteel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/manasteel"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_manasteel"
+  },
+  "temperature": 850,
+  "time": 21
+}

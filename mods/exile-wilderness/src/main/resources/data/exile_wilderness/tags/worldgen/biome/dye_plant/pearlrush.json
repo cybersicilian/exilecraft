@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_wilderness:sedgemere",
+      "required": false
+    },
+    {
+      "id": "minecraft:river",
+      "required": false
+    },
+    {
+      "id": "terralith:warm_river",
+      "required": false
+    }
+  ]
+}

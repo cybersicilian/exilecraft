@@ -1,0 +1,29 @@
+package com.cybersicilian.exile_core.api;
+
+import com.cybersicilian.exile.rules.crime.Crime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+
+/**
+ * The law's door (docs/realms.md § R10). A mod that lets a player do something unlawful (pickpocketing, lockpicking,
+ * theft, smuggling) reports it here with who saw it ({@link Sight#witnesses}); the law, which Exile Commons installs,
+ * decides what follows (grudges, a bounty, guards, a fine, standing with the holding). Ownership is asked here too,
+ * so every mod agrees on what is someone else's. The live instance is {@link ExileServices#crimes()}.
+ */
+public interface CrimeAccess {
+    /** A crime happened at {@code pos}; {@code witnesses} are the UUIDs of those who saw it (empty: unseen). */
+    void report(ServerLevel level, BlockPos pos, Crime crime, List<UUID> witnesses);
+
+    /** Who owns the block at {@code pos} (a townsperson, a settlement, a house), so taking from it is a crime. */
+    Optional<UUID> ownerOf(ServerLevel level, BlockPos pos);
+
+    /** Until the law is installed: nothing is owned and reports go nowhere. */
+    CrimeAccess NONE = new CrimeAccess() {
+        public void report(ServerLevel level, BlockPos pos, Crime crime, List<UUID> witnesses) {}
+
+        public Optional<UUID> ownerOf(ServerLevel level, BlockPos pos) { return Optional.empty(); }
+    };
+}

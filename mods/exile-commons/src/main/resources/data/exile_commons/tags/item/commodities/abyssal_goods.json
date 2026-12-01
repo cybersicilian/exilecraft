@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:pearl",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sea_glass_shards",
+      "required": false
+    },
+    {
+      "id": "alexscaves:abyssmarine",
+      "required": false
+    }
+  ]
+}

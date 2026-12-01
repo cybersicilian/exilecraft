@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.progress.CutItems;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -43,7 +44,6 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     /** Merchants whose own trades stand (ours, which already price in coins). */
     public static final TagKey<EntityType<?>> KEEPS_OWN_TRADES =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "keeps_own_trades"));
-    static final TagKey<Item> CUT = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "hidden_from_recipe_viewers"));
     /** The largest coin count one side of an offer may ask (a coin stack). */
     static final int MAX_COINS = 100;
 
@@ -109,7 +109,7 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     /** Rewrites the offers in place; returns how many changed or went. Stock, uses, XP and demand are kept. */
     public static int convert(MerchantOffers offers, @Nullable EntityType<?> merchant) {
         Map<Item, Long> rates = ratesFor(merchant);
-        if (Purse.coin(Purse.Kind.COPPER, 1).isEmpty() || rates.isEmpty()) return 0;
+        if (Purse.coin(Purse.Kind.GARNET, 1).isEmpty() || rates.isEmpty()) return 0;
         int changed = 0;
         for (int i = offers.size() - 1; i >= 0; i--) {
             MerchantOffer o = offers.get(i);
@@ -140,7 +140,7 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
         return new MerchantOffer(newA, newB, newResult, o.getUses(), o.getMaxUses(), o.getXp(), o.getPriceMultiplier(), o.getDemand());
     }
 
-    private static boolean cut(ItemStack s) { return !s.isEmpty() && s.is(CUT); }
+    private static boolean cut(ItemStack s) { return CutItems.cut(s); }
 
     /**
      * One kind of coin worth {@code copper}: the largest kind that pays it exactly in at most a stack, else the

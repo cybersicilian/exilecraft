@@ -125,6 +125,8 @@ dependencies {
     // sampling (electricity.CameraTextures, mixin/electricity, #1265).
     compileOnly 'curse.maven:create-advanced-electricity-1743391:9482843'
     compileOnly "maven.modrinth:numismatics:${numismatics_version}"
+    // Curios API, for the Terra Curio Demon Heart guard (terracurio.DemonHeartSlotGuardMixin)
+    compileOnly "maven.modrinth:curios:9.6.1+1.21.1"
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"
     compileOnly fileTree(layout.buildDirectory.dir('create-libraries')) { builtBy extractCreateLibraries }
@@ -134,6 +136,9 @@ dependencies {
     // Manifold (mods/manifold, MIT; resolved from the root composite): only compiled against, for the pollution bridge
     // (manifold.ManifoldAir). In the dev run only with -PwithManifold (runs ManifoldAirGameTest).
     compileOnly "io.github.stainlessstasis:manifold:${manifold_version}"
+    // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; resolved from the root composite):
+    // only compiled against, for its PlayerRollEvent (monsterexpansion.OneDodge, #1474).
+    compileOnly "net.saksolm.monsterexpansion:monster-expansion:0.7.6-fg.1"
     if (project.hasProperty('withManifold')) {
         localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
         localRuntime "io.github.stainlessstasis:manifold:${manifold_version}"

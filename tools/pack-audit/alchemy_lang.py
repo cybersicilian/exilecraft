@@ -35,6 +35,22 @@ def scan(root=ROOT):
         ings = json.loads(ing_path.read_text(encoding="utf-8"))["ingredients"] if ing_path.exists() else {}
         rel = lang_path.relative_to(root)
         problems += [f"{rel}: no {k}" for k in missing(effects, ings, lang, mod)]
+    # Ingredients added beside the roster (another mod's file, or a data pack's) are still named by the mod whose
+    # tables they join: the cauldron and the Ledger read <mod>.alchemy.ingredient.<id> whatever file added it.
+    # Fourteen had no name before this ran over them (#1403).
+    for mod_lang in sorted(root.glob("mods/*/src/main/resources/assets/*/lang/en_us.json")):
+        mod = mod_lang.parents[1].name
+        if not (mod_lang.parents[3] / "data" / mod / "exile" / "alchemy_ingredients" / "roster.json").exists():
+            continue
+        lang = json.loads(mod_lang.read_text(encoding="utf-8"))
+        extra = list(root.glob("mods/*/src/main/resources/data/*/exile/alchemy_ingredients/*.json")) + \
+            list(root.glob("datapacks/*/data/*/exile/alchemy_ingredients/*.json"))
+        for f in sorted(extra):
+            if f.name == "roster.json":
+                continue
+            ings = json.loads(f.read_text(encoding="utf-8")).get("ingredients", {})
+            problems += [f"{f.relative_to(root)}: no {mod}.alchemy.ingredient.{i} in {mod_lang.relative_to(root)}"
+                         for i in ings if f"{mod}.alchemy.ingredient.{i}" not in lang]
     return problems
 
 

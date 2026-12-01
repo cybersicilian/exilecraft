@@ -121,6 +121,7 @@ public final class MachineWrenchGameTest {
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH, timeoutTicks = 100)
     public static void anOverclockedMachineShowsItsStrain(GameTestHelper h) {
         rig(h);
+        motor(h, 0);   // at rest first: a creative motor starts at 16 RPM
         ServerPlayer gears = mechanic(h, "strain_gears", MachineWrench.OVERCLOCK);
         BlockPos small = h.absolutePos(SMALL), large = h.absolutePos(LARGE);
         h.startSequence().thenIdle(5).thenExecute(() -> {
@@ -145,6 +146,7 @@ public final class MachineWrenchGameTest {
     /** A thump with a blunt weapon puts a popped cog back by chance, picking up its part, and trains the skill. */
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
     public static void aThumpPutsAPoppedMachineBack(GameTestHelper h) {
+        h.setBlock(new BlockPos(1, 2, 1), net.minecraft.world.level.block.Blocks.AIR);   // on the runner's barrier wall
         BlockPos spot = h.absolutePos(new BlockPos(1, 2, 1));
         var cog = block("cogwheel").defaultBlockState();
         CreateBreaks.popped(h.getLevel(), spot, cog);
@@ -156,7 +158,7 @@ public final class MachineWrenchGameTest {
             long before = ExileXp.of(p).xp(pm);
             boolean back = false;
             for (int i = 0; i < 40 && !back; i++) back = Thump.thump(p, h.getLevel(), spot, false);
-            if (!back || !h.getLevel().getBlockState(spot).is(cog.getBlock())) { h.fail("thumping never put the cog back"); return; }
+            if (!back || !h.getLevel().getBlockState(spot).is(cog.getBlock())) { h.fail("thumping never put the cog back: " + parts(h, spot)); return; }
             if (!h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(4)).isEmpty()) {
                 h.fail("the thump left the dropped cog on the ground"); return;
             }
@@ -168,8 +170,20 @@ public final class MachineWrenchGameTest {
         h.succeed();
     }
 
+    /** What a put-back at {@code spot} would see: the break, the block there, the parts it needs and the items near. */
+    private static String parts(GameTestHelper h, BlockPos spot) {
+        var broken = CreateBreaks.get(h.getLevel()).broken(spot, h.getLevel().getGameTime());
+        var near = h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(4), ItemEntity::isAlive)
+                .stream().map(e -> e.getItem().toString()).toList();
+        return "broken " + broken.map(b -> b.state() + (b.spite() ? " (spite)" : "")).orElse("no") + ", block "
+                + h.getLevel().getBlockState(spot) + ", needs "
+                + broken.map(b -> net.minecraft.world.level.block.Block.getDrops(b.state(), h.getLevel(), spot, null).toString()).orElse("-")
+                + ", near " + near;
+    }
+
     /** Pops a small cog at {@code rel} (as Create would) and drops its part beside it; returns the absolute spot. */
     private static BlockPos popCog(GameTestHelper h, BlockPos rel) {
+        h.setBlock(rel, net.minecraft.world.level.block.Blocks.AIR);   // a popped machine leaves air (a barrier wall may stand there)
         BlockPos spot = h.absolutePos(rel);
         var cog = block("cogwheel").defaultBlockState();
         CreateBreaks.popped(h.getLevel(), spot, cog);
@@ -187,7 +201,8 @@ public final class MachineWrenchGameTest {
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
     public static void sympatheticTapMendsEverySpotBeside(GameTestHelper h) {
         BlockPos hit = new BlockPos(2, 2, 2);
-        List<BlockPos> one = List.of(popCog(h, hit.east()), popCog(h, hit.west()));
+        List<BlockPos> rels = List.of(hit.east(), hit.west());
+        List<BlockPos> one = rels.stream().map(r -> popCog(h, r)).toList();
         if (CreateBreaks.get(h.getLevel()).brokenNear(h.absolutePos(hit), 1, h.getLevel().getGameTime()).size() != 2) {
             h.fail("Sweet Spot's search missed a broken spot"); return;
         }
@@ -197,13 +212,12 @@ public final class MachineWrenchGameTest {
             if (Thump.thump(lone, h.getLevel(), Thump.brokenBeside(h.getLevel(), h.absolutePos(hit)), false) != 1) {
                 h.fail("Hammer Time without Sympathetic Tap did not mend exactly one spot"); return;
             }
-            for (BlockPos s : one) {   // break the mended one again, so both spots wait
-                if (!h.getLevel().getBlockState(s).is(block("cogwheel"))) continue;
-                h.getLevel().removeBlock(s, false);
-                popCog(h, h.relativePos(s));
-            }
+            // break the mended one again, so both spots wait; by its relative spot, since the helper's relativePos
+            // does not round-trip absolutePos
+            for (BlockPos r : rels) if (h.getBlockState(r).is(block("cogwheel"))) popCog(h, r);
+            String waiting = parts(h, one.get(0)) + " / " + parts(h, one.get(1));
             int back = Thump.thump(tapper, h.getLevel(), Thump.brokenBeside(h.getLevel(), h.absolutePos(hit)), false);
-            if (back != 2) { h.fail("Sympathetic Tap mended " + back + " spots, not 2"); return; }
+            if (back != 2) { h.fail("Sympathetic Tap mended " + back + " spots, not 2; before: " + waiting); return; }
             for (BlockPos s : one) if (!h.getLevel().getBlockState(s).is(block("cogwheel"))) { h.fail("a spot beside stayed broken"); return; }
         } finally {
             MockPlayers.leave(lone);
@@ -224,7 +238,8 @@ public final class MachineWrenchGameTest {
         }
         ServerPlayer p = thumper(h, "spiteful", 0, Thump.SPITE_FIX);
         try {
-            if (!Thump.thump(p, h.getLevel(), spot, true)) h.fail("Spite Fix did not mend a machine that broke twice in a day");
+            String before = parts(h, spot);
+            if (!Thump.thump(p, h.getLevel(), spot, true)) h.fail("Spite Fix did not mend a machine that broke twice in a day: " + before);
         } finally {
             MockPlayers.leave(p);
         }

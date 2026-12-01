@@ -58,12 +58,21 @@
       "hidden": true,
       "icon": "minecraft:lead",
       "title": "A companion",
-      "description": "Something followed me home and didn't leave. Fed and sheltered, others of its kind would raise young.",
+      "description": "Something followed me home and didn't leave.",
       "criteria": [
         {
           "kind": "raw",
           "trigger": "minecraft:tame_animal"
-        },
+        }
+      ]
+    },
+    "bred": {
+      "parent": "companion",
+      "hidden": true,
+      "icon": "minecraft:wheat",
+      "title": "Young of their own",
+      "description": "Fed and sheltered, two of a kind raised young. The herd grows without my hunting for it.",
+      "criteria": [
         {
           "kind": "raw",
           "trigger": "minecraft:bred_animals"

@@ -126,17 +126,27 @@
       "after": [
         "exile_core:landfall/turning"
       ],
-      "frame": "goal",
+      "frame": "task",
       "required": true,
-      "icon": "create:brass_ingot",
-      "title": "Press and mixer",
-      "description": "Turning shafts could do more than grind. Something heavy coming down, something stirring a basin, and copper and zinc might run together into brass.",
+      "icon": "create:mechanical_press",
+      "title": "The press",
+      "description": "Turning shafts could do more than grind. Something heavy, coming down on a rhythm, would flatten what I feed it.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:mechanical_press"
-        },
+        }
+      ]
+    },
+    "brass": {
+      "parent": "press",
+      "frame": "goal",
+      "required": true,
+      "icon": "create:brass_ingot",
+      "title": "Brass",
+      "description": "Something stirring a basin under the shafts, and copper and zinc might run together into brass.",
+      "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
@@ -451,7 +461,7 @@
     "market": {
       "parent": "stove",
       "required": true,
-      "icon": "exile_commons:copper_coin",
+      "icon": "exile_commons:garnet_bead",
       "title": "Market day",
       "description": "A town has stalls, and people at them who want what I have. A fair trade is worth more than a long walk.",
       "criteria": [
@@ -528,6 +538,7 @@
     },
     "night_bells": {
       "after": [
+        "brass",
         "smeltery",
         "crushing",
         "wire",

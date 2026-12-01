@@ -1,0 +1,146 @@
+[
+  {
+    "item": "tconstruct:sword",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:dagger",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:cleaver",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:broad_axe",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:hand_axe",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:mattock",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:kama",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:scythe",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:swasher",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:minotaur_axe",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:throwing_axe",
+    "weapon_type": "SLASHING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:sledge_hammer",
+    "weapon_type": "BLUNT",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:battlesign",
+    "weapon_type": "BLUNT",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:excavator",
+    "weapon_type": "BLUNT",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "exile_tinkers:warhammer",
+    "weapon_type": "BLUNT",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:plate_shield",
+    "weapon_type": "BLUNT",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:pickaxe",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:pickadze",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:war_pick",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:javelin",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:shuriken",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:longbow",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "tconstruct:crossbow",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  },
+  {
+    "item": "exile_tinkers:spear",
+    "weapon_type": "PIERCING",
+    "element_type": "NONE",
+    "elemental_damage": 0
+  }
+]

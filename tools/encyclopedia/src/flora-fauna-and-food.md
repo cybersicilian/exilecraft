@@ -383,7 +383,7 @@ Max health from variety is permanent. The meals multiplier comes from recent mea
 - **Climate and soil:** every crop row above has a climate band and a soil mix in the flora table. Rotating crops by their nutrient needs is how a field stays healthy.
 - **Genetics:** crops, fruit trees, livestock and bees all use the one genome. Breeding targets are yield, climate range, temperament and taste (better taste raises a dish's quality).
 - **Chemistry:** salt, lye, vinegar, ethanol, sugar and fats are the Materials tab's rows, made the Materials tab's way. No food mod gets its own salt or oil.
-- **Economy:** cooks, taverns and farmers' markets price food in the act's coin. Luxuries (truffles, oysters, roe, Reach delicacies) are the best trade goods.
+- **Economy:** cooks, taverns and farmers' markets price food in coin. Luxuries (truffles, oysters, roe, Reach delicacies) are the best trade goods.
 - **Sickness and the body:** food poisoning from raw and spoiled food; swamp fever from mosquitoes; healing dishes for limbs.
 - **Skills:** Farming grows it, Fishing catches it, Cooking makes it, and nothing else trains from food.
 

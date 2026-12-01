@@ -251,7 +251,7 @@ The Archivist is freed on the first kill, so in-world refights wait on #114. The
 - **Trophy part:** *Keeper's tong jaws*, a Scorchsteel pickaxe or hammer head with the Keeper's look. One per world,
   to the top-damage player.
 - **Gems:** one rare Apotheosis gem per participant. Rare starts at level 20 and the band is 28-36.
-- **Coins:** 40-60 silver per participant. This replaces the loot table's 3-6 gold ingots. Gold coin is Act 5.
+- **Coins:** 40-60 silver per participant. This replaces the loot table's 3-6 gold ingots. Paid by worth (4,000-6,000 copper), so the coins follow the amount.
 - **Repeat** (Recurrence or a #114 refight): Scorchsteel and coins only, with the Crucible once per player who lacks
   one.
 

@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/cybersicilian/exilecraft/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+credits="Monster Expansion by Saksolm (All Rights Reserved; https://modrinth.com/mod/monster-expansion). Textures by Cliosow. A private NeoForge 1.21.1 port for the Exilecraft pack only, never published."
+description='''
+Monster Expansion on NeoForge 1.21.1: large monsters with breakable and severable body parts, per-part damage-type
+and elemental weaknesses, telegraphed attacks, stagger, monster gear, a mount and a Monstereology guidebook.
+'''
+
+[[mixins]]
+config="mixins.monsterexpansion.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="bettercombat"
+    type="optional"
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="BOTH"

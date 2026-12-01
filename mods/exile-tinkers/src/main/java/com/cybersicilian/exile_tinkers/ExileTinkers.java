@@ -28,6 +28,7 @@ public final class ExileTinkers {
 
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
+        com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
@@ -35,6 +36,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
+        com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
+        com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);

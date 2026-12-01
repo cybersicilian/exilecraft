@@ -4,7 +4,10 @@ import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.Optional;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,9 +23,14 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Draws a {@link Wearer} on the player model: body texture as the base, then the outfit, then hair tinted by its
- * colour, then the village accent, then anything carried on the back. Female looks use the slim (Alex) arms. A finished skin replaces the
- * layers. Register it for any entity type whose class is a Mob implementing Wearer.
+ * Draws a {@link Wearer} on the player model: their look baked into one texture ({@link LookBaker}: the body with the
+ * outfit, the hair tinted by its colour and the village accent painted over it), then anything carried on the back.
+ * Female looks use the slim (Alex) arms. A finished skin replaces the look. Register it for any entity type whose class
+ * is a Mob implementing Wearer.
+ *
+ * <p>The look used to be three cutout layers drawn over the body on the same geometry, which relied on draw order:
+ * with ImmediatelyFast's batching the translucent body was drawn last, over its own clothes and hair, and every
+ * townsperson and traveller showed bare.
  */
 public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T, PlayerModel<T>> {
     private static final ResourceLocation FALLBACK = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
@@ -33,15 +41,31 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
         super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
         wide = model;
         slim = new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
-        addLayer(new LookLayer<>(this, Part.OUTFIT));
-        addLayer(new LookLayer<>(this, Part.HAIR));
-        addLayer(new LookLayer<>(this, Part.ACCENT));
         addLayer(new BackLayer<>(this, context.getItemRenderer()));
     }
 
+    /**
+     * The person's look. Asked every frame and the same until their trade or town changes, so the last answer is kept
+     * per entity and checked against the inputs it was picked from.
+     */
     static Looks.Look look(Wearer e) {
-        return LooksLoader.current().pick(e.lookSeed(), e.outfit(), e.village());
+        Looks looks = LooksLoader.current();
+        UUID seed = e.lookSeed();
+        String outfit = e.outfit(), village = e.village();
+        Picked last = PICKED.get(e);
+        if (last != null && last.looks == looks && last.seed.equals(seed) && Objects.equals(last.outfit, outfit)
+                && Objects.equals(last.village, village)) {
+            return last.look;
+        }
+        Looks.Look look = looks.pick(seed, outfit, village);
+        PICKED.put(e, new Picked(looks, seed, outfit, village, look));
+        return look;
     }
+
+    /** One entity's last look and what it was picked from; weak keys, so unloaded people are dropped. */
+    private record Picked(Looks looks, UUID seed, String outfit, String village, Looks.Look look) {}
+
+    private static final Map<Wearer, Picked> PICKED = new WeakHashMap<>();
 
     static boolean slim(Wearer e) {
         return e.skin().isPresent() ? e.slimSkin() : Looks.female(e.lookSeed());
@@ -55,35 +79,7 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
 
     @Override
     public ResourceLocation getTextureLocation(T entity) {
-        return entity.skin().orElseGet(() -> look(entity).body().map(LooksLoader::id).orElse(FALLBACK));
-    }
-
-    /** The layers over the body, in drawing order: a village accent (a headscarf, a straw hat) goes over the hair. */
-    enum Part { OUTFIT, HAIR, ACCENT }
-
-    /** One {@link Part} of the look over the body; hair is tinted. */
-    static final class LookLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel<T>> {
-        private final Part part;
-
-        LookLayer(RenderLayerParent<T, PlayerModel<T>> parent, Part part) {
-            super(parent);
-            this.part = part;
-        }
-
-        @Override
-        public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float limbSwing,
-                           float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (entity.isInvisible() || entity.skin().isPresent()) return;
-            Looks.Look look = look(entity);
-            Optional<String> texture = switch (part) {
-                case OUTFIT -> look.outfit();
-                case HAIR -> look.hair();
-                case ACCENT -> look.accent();
-            };
-            if (texture.isEmpty()) return;
-            int colour = part == Part.HAIR ? 0xFF000000 | look.hairColour() : -1;
-            renderColoredCutoutModel(getParentModel(), LooksLoader.id(texture.get()), pose, buffers, light, entity, colour);
-        }
+        return entity.skin().orElseGet(() -> LookBaker.texture(look(entity), FALLBACK));
     }
 
     /** A pack, barrel or bundle carried between the shoulders. */

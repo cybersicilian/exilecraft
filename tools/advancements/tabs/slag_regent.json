@@ -81,24 +81,34 @@
       ]
     },
     "twilight": {
+      "frame": "goal",
+      "required": false,
+      "icon": "twilightforest:twilight_oak_sapling",
+      "title": "Endless dusk",
+      "description": "A pool ringed with flowers opened onto a forest where it never gets past evening.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "twilightforest:twilight_forest"
+        }
+      ],
+      "after": [
+        "scorchsteel"
+      ]
+    },
+    "naga": {
+      "parent": "twilight",
       "frame": "challenge",
       "hidden": true,
       "required": false,
       "icon": "twilightforest:naga_scale",
       "title": "The Naga",
-      "description": "A pool ringed with flowers opened onto a forest of endless dusk. Something long and scaled guards a courtyard there.",
+      "description": "Something long and scaled guards a courtyard in the dusk forest, and it doesn't let me pass.",
       "criteria": [
-        {
-          "kind": "dimension",
-          "match": "twilightforest:twilight_forest"
-        },
         {
           "kind": "kill",
           "match": "twilightforest:naga"
         }
-      ],
-      "after": [
-        "scorchsteel"
       ]
     },
     "rails": {

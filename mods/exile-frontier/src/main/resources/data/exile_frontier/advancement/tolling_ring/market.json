@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/stove",
   "display": {
     "icon": {
-      "id": "exile_commons:copper_coin"
+      "id": "exile_commons:garnet_bead"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.market"

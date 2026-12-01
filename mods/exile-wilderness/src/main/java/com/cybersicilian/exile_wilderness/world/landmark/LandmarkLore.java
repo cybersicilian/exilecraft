@@ -80,6 +80,24 @@ public final class LandmarkLore {
         return Charting.mark(book("Gate " + attempt + ": " + p.name, p.keeper, pages), p, 2);
     }
 
+    /** The sealed gate: the order's record of the one gate that opened, and why its eyes were taken. */
+    public static ItemStack sealedRecord(LandmarkPiece p, RandomSource rnd) {
+        String toward = p.towardFoundry();
+        List<String> pages = new ArrayList<>();
+        pages.add("Record of the Sealed Gate at " + p.name + ", raised under " + p.founder + ".");
+        pages.add("Every outer gate failed but this one. It did not open below. It opened on a dark between the stars, and an island of pale stone hung in it, and something circled the island.");
+        List<String> pool = new ArrayList<>(List.of(
+                "We took the eyes from the frames, all twelve, and carried them away in lead. Loose, they still turn toward the frames, toward this gate or any other still standing.",
+                "The frames hold their note. Set an eye in one and it hums; set twelve and the well goes black and the stars show in it.",
+                "We bricked the stair and set lanterns that burn without oil, so whoever comes after will know the way was meant to be found.",
+                "The Order rules that no eye be set while the Wither walks. What circles that island is worse."));
+        for (int i = 0; i < 2; i++) {
+            pages.add(pool.remove(rnd.nextInt(pool.size())));
+        }
+        pages.add("If you have come this far, the Foundry lies " + toward + ". Finish what is there before you open this.\n\n- " + p.keeper + ", for the Order");
+        return Charting.mark(book("The Sealed Gate: " + p.name, p.keeper, pages), p, 2);
+    }
+
     /** The Hollowed watch: a scrap of the raiders' creed. The first the player hears of the Hollow Star. */
     public static ItemStack hollowedCreed(LandmarkPiece p, RandomSource rnd) {
         List<String> pages = new ArrayList<>();

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.town.Route;
+import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayList;
@@ -16,7 +18,7 @@ import net.minecraft.nbt.Tag;
  * Other mods read them through {@link SettlementData#links()} (Legends' roads send travelers along the ones in range).
  */
 public final class TownLinks {
-    /** The act that gates rails and trains; Commons has no act source yet, so links stop at roads and rivers. */
+    /** The act that gates trains; Commons has no act source yet, so links stop at roads and rivers. */
     static final int ACT = 0;
     /** The profession whose people lay roads. */
     static final String BUILDER = "builder";
@@ -50,10 +52,14 @@ public final class TownLinks {
                 }
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
-                Transport.trade(link, a.settlement.market, a.settlement.people.size(),
-                        b.settlement.market, b.settlement.people.size(), DailyTick.goods);
+                // no realm tolls roads yet; the toll law (docs/realms.md R2) passes its Terms here
+                TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.Terms.FREE);
             }
         }
+    }
+
+    private static TownTrade.Stall stall(SettlementData.Town t) {
+        return new TownTrade.Stall(t.settlement.id, t.settlement.market, t.settlement::target);
     }
 
     private static int builders(SettlementData.Town t) {
@@ -72,6 +78,10 @@ public final class TownLinks {
             c.putString("built", l.built.name());
             if (l.building != null) c.putString("building", l.building.name());
             c.putDouble("laid", l.laid);
+            if (l.route != null) c.putIntArray("route", l.route.flat());
+            if (!l.paved.isEmpty()) c.putLongArray("paved", l.paved.toLongArray());
+            if (l.charted) c.putBoolean("charted", true);
+            if (l.owed != 0) c.putLong("owed", l.owed);
             list.add(c);
         }
         return list;
@@ -85,11 +95,18 @@ public final class TownLinks {
             l.built = kind(c.getString("built"), Transport.Kind.TRAIL);
             l.building = c.contains("building") ? kind(c.getString("building"), null) : null;
             l.laid = c.getDouble("laid");
+            l.route = Route.fromFlat(c.getIntArray("route"));
+            if (l.route != null) {
+                l.paved.or(java.util.BitSet.valueOf(c.getLongArray("paved")));
+                l.charted = c.getBoolean("charted");
+            }
+            l.owed = c.getLong("owed");
             into.put(key(l.a, l.b), l);
         }
     }
 
     private static Transport.Kind kind(String name, Transport.Kind fallback) {
+        if ("RAIL".equals(name)) return Transport.Kind.ROAD; // towns lay no rails since 1 Dec 2026: a rail link is a road
         for (Transport.Kind k : Transport.Kind.values()) if (k.name().equals(name)) return k;
         return fallback;
     }

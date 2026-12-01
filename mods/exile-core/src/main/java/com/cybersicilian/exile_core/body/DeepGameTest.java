@@ -126,18 +126,33 @@ public final class DeepGameTest {
         helper.succeed();
     }
 
-    /** The dark doubles the Deep: a shut water shaft is dark and doses again; a sea lantern in its wall lifts it. */
-    @GameTest(template = "empty")
+    /**
+     * The dark doubles the Deep: a shut water shaft is dark and doses again; a sea lantern in its wall lifts it. Light is
+     * the light engine's, which catches up with a block change a few ticks later, so each look waits for it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
     public static void aLightBroughtDownLiftsTheDarkDeep(GameTestHelper helper) {
         BlockPos shaft = new BlockPos(2, 2, 2);
         Source dark = from(helper, deep(helper, true), shaft, 0);
-        Arena.inBiome(helper, Biomes.DEEP_OCEAN, 8, () -> {
-            box(helper, shaft, Blocks.WATER);
-            ServerPlayer diver = at(helper, shaft);
-            helper.assertTrue(AreaExposure.bands(diver, dark) == 1, "a shut, flooded shaft is the dark Deep");
-            helper.setBlock(shaft.offset(1, 1, 0), Blocks.SEA_LANTERN);
-            helper.assertTrue(AreaExposure.bands(diver, dark) == 0, "a sea lantern lifts the dark band");
-        });
-        helper.succeed();
+        Runnable restore = Arena.paintBiome(helper, Biomes.DEEP_OCEAN, 8);
+        box(helper, shaft, Blocks.WATER);
+        helper.startSequence().thenIdle(LIGHT_TICKS).thenExecute(() -> {
+            try {
+                helper.assertTrue(AreaExposure.bands(at(helper, shaft), dark) == 1, "a shut, flooded shaft is the dark Deep");
+                helper.setBlock(shaft.offset(1, 1, 0), Blocks.SEA_LANTERN);
+            } catch (RuntimeException e) {
+                restore.run();
+                throw e;
+            }
+        }).thenIdle(LIGHT_TICKS).thenExecute(() -> {
+            try {
+                helper.assertTrue(AreaExposure.bands(at(helper, shaft), dark) == 0, "a sea lantern lifts the dark band");
+            } finally {
+                restore.run();
+            }
+        }).thenSucceed();
     }
+
+    /** Ticks for the light engine to settle a few blocks' change. */
+    private static final int LIGHT_TICKS = 5;
 }

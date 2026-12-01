@@ -1,0 +1,39 @@
+{
+  "type": "create:emptying",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "exile_tinkers:filled_ingot_mold",
+      "components": {
+        "exile_tinkers:mold_fluid": "tconstruct:molten_aluminum"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "molten_metals:ingot_mold"
+    },
+    {
+      "id": "tconstruct:molten_aluminum",
+      "amount": 90
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "molten_metals"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

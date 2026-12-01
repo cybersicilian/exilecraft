@@ -1,5 +1,5 @@
 {
-  "_comment": "Vanilla's single entry (#618): Trek adds minecraft:stronghold_big; YUNG's Better Strongholds does the stronghold's job.",
+  "_comment": "Switched off (Ian, 2026-12-01: 'Ditch strongholds'): the Sealed Gate (exile_wilderness:sealed_gate) holds the End portal instead. A random spread at frequency 0 rather than concentric rings, so the server no longer works out 128 ring positions with biome searches on every start.",
   "structures": [
     {
       "structure": "minecraft:stronghold",
@@ -7,11 +7,10 @@
     }
   ],
   "placement": {
-    "type": "minecraft:concentric_rings",
-    "distance": 32,
-    "spread": 3,
-    "count": 128,
-    "preferred_biomes": "#minecraft:stronghold_biased_to",
-    "salt": 0
+    "type": "minecraft:random_spread",
+    "salt": 0,
+    "spacing": 64,
+    "separation": 32,
+    "frequency": 0.0
   }
 }

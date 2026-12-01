@@ -410,6 +410,18 @@
     [
       "ribbits:*",
       1
+    ],
+    [
+      "_comment: Underground Bunkers, the Artificer vaults below the Frontier (fit_wave_1201_a.py; design-calls-mod-wave-1201-a.md)",
+      0
+    ],
+    [
+      "underground_bunkers:chests/underground_bunker/underground_bunker_treasure",
+      4
+    ],
+    [
+      "underground_bunkers:*",
+      3
     ]
   ]
 }

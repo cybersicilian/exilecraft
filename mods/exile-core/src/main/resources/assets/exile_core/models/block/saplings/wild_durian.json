@@ -1,0 +1,8 @@
+{
+  "parent": "dynamictrees:block/smartmodel/sapling",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "leaves": "fruitsdelight:block/durian_leaves",
+    "log": "exile_wilderness:block/durian_log"
+  }
+}

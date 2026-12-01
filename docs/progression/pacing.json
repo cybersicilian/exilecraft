@@ -67,7 +67,7 @@
     {
       "id": "shops",
       "to": 2,
-      "why": "A player's own shop opens with silver coinage (Act 2), next to the bank terminal and salepoint already there.",
+      "why": "A player's own shop opens at Act 2, once town trade has grown past the stall, next to the bank terminal and salepoint already there.",
       "rows": [
         {"family": "create-core", "item": "^numismatics:(vendor|andesite_depositor|\\*id_card)$", "from": [1]}
       ],
@@ -299,7 +299,8 @@
       "why": "Rows the ledger placed before their own materials (a clock needs redstone and a clock, an End counter End stone): the game already holds them back, so the ledger now says so and the curve counts them where they open. Only families whose rows are crafted and nothing else; world, loot and boss items are left to review (#1093).",
       "rows": [
         {"family": "letsdo"}, {"family": "food"}, {"family": "decor"}, {"family": "create-core"},
-        {"family": "create-power"}, {"family": "gear", "mod": "^exile_core$"}
+        {"family": "create-power"}, {"family": "gear", "mod": "^exile_core$"},
+        {"family": "automata"}, {"family": "pastimes"}
       ]
     },
     {

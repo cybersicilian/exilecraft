@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "dynamictrees:jungle_seed",
+              "name": "exile_core:wild_mango_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

@@ -1,4 +1,4 @@
-"""Hand-drawn 16x16 ASCII for Exile Core's tool, salt and supply items (drawn by core_items.py).
+"""Hand-drawn 16x16 ASCII for Exile Core's tool, salt, spice and supply items (drawn by core_items.py).
 
 Each entry is (art, legend). Digits are the sprite's main material, shade = digit (darkest first, palette.json);
 letters are second materials. Rims are the darkest shade of the material they bound, never black.
@@ -52,6 +52,42 @@ ART: dict[str, tuple[list[str], Legend]] = {
         "..000000000000..",
         "................",
     ], pal("salt", DIGITS)),
+    "spice_mix": ([
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "......0000......",
+        "....00665400....",
+        "...0566555400...",
+        "..056565s54410..",
+        "..05655k554310..",
+        ".05s5554543k310.",
+        ".055545444s3210.",
+        "04k5444434322110",
+        "0344s43333k21110",
+        ".01222222111100.",
+        "..000000000000..",
+    ], {**pal("spice", DIGITS), "k": ("ink", 1), "s": ("parchment", 5)}),
+    "ultramarine": ([
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "......000.......",
+        "....0065400.....",
+        "...056654320....",
+        "..05665543210...",
+        "..05655443210...",
+        ".0566544332110..",
+        ".0455443322110..",
+        ".03444333221104.",
+        "..00000000000.3.",
+        "................",
+        "................",
+    ], pal("ultramarine", DIGITS)),
     "bandage": ([
         "................",
         "................",
