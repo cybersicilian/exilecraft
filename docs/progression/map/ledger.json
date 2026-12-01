@@ -10804,6 +10804,8 @@
 ["food","twilightdelight:twilight_ice_cream","Twilight Ice Cream","item",4,"Not offered: its recipe needs Neapolitan, which the pack lacks","hide","","","",""],
 ["food","twilightdelight:naga_chip","Naga Chip","item",null,"Cut","cut","","","","twilightdelight:raw_naga_piece"],
 ["food","twilightdelight:twilight_spring","Twilight Spring","item",null,"Cut","cut","","","","twilightdelight:torchberry_juice"],
+["food","fishofthieves:mango","Mango","item",0,"Merged into Fruits Delight's mango","merge","","","","fruitsdelight:mango"],
+["food","fishofthieves:raw_mango","Raw Mango","item",0,"Hidden: nothing drops it","hide","","","",""],
 ["frameworks","mechanic:fluid_framework","One fluid framework","mechanic",0,"Create's basin and spout at Act 0; pipes, pumps, tanks, valves, drains and the hose pulley at Act 1","keep","","","",""],
 ["frameworks","mechanic:fluid_late_tier","Later fluid tiers","mechanic",3,"Each later tier adds a verb, not a second network","keep","","","",""],
 ["frameworks","mechanic:fluid_units","Fluid units","mechanic",0,"1 bucket = 1,000 mB = 1 cubic metre; a bottle 250 mB; an ingot 90 mB, a nugget 10 mB, a block 810 mB","hook","","","",""],

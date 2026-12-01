@@ -17,13 +17,13 @@
   "preferred_climate": "tropical",
   "climate_tolerance": 0.4,
   "fruits": [
-    "exile_core:thieves_mango"
+    "exile_core:mango"
   ],
   "features": [
     {
       "name": "fruit",
       "properties": {
-        "fruit": "exile_core:thieves_mango"
+        "fruit": "exile_core:mango"
       }
     }
   ],

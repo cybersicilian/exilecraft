@@ -139,11 +139,12 @@ def load_ledger(progression_dir):
 # same rules as any item (cut, later act). Terra Curio's duplicates of Artifacts and Tide (#1298). Checked as loot
 # (#1304): Kaleidoscope Cookery's and Wok and Bowl's crops go to the Farmer's Delight / Expanded Delight / Farm and
 # Charm crop of the same act (0); Eternal Nether's warped ender pearl (Act 5) to the ender pearl (Act 1). Minecraft's
-# one item merge, the cauldron, goes to exile_core:cauldron, Act 1 like it (its ledger row, #1309).
+# one item merge, the cauldron, goes to exile_core:cauldron, Act 1 like it (its ledger row, #1309). Fish of Thieves'
+# mango goes to Fruits Delight's, Act 0 like it (#1314).
 # Left off: sophisticatedbackpacks (copper -> iron backpack, Act 4; gold -> diamond, Act 7: a grade up in the outer
 # rings); immersiveengineering, neovitae, superbwarfare (their owners are c: tags, which
 # Almost Unified's loot_unification already applies, and a tag owner would skip the later-act rule).
-LOOT_MERGE_MODS = {"terra_curio", "kaleidoscope_cookery", "wok_and_bowl", "eternalnether", "minecraft"}
+LOOT_MERGE_MODS = {"terra_curio", "kaleidoscope_cookery", "wok_and_bowl", "eternalnether", "minecraft", "fishofthieves"}
 LEDGER_MERGE = {}
 ITEM_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 

@@ -3894,3 +3894,19 @@ column of still oil, 13 blocks or more, on the ground over each reservoir when `
 3. **Unchanged.** Oritech's reservoir and shaft, so a pump on the pool still drains the spring; `easyFindFeatures`
    stays on so bedrock ore nodes keep their boulders. New chunks only: springs already generated keep their pillar.
    Compiled only; Ian boots.
+
+## One mango: Fish of Thieves' is Fruits Delight's (2026-12-01)
+
+Two mango items hung from Dynamic Trees fruit trees: `fishofthieves:mango` under the island mango
+(`exile_core:thieves_mango`, tropical island and sparse jungle) and `fruitsdelight:mango` under the grafted mango
+(`exile_core:mango`). Rule 1, one item per job (#1314).
+
+1. **Kept: Fruits Delight's.** Grafting, its crate, jam, tea and Create Cafe's mango tea already take it. The island
+   mango species keeps its own leaves, seed and biomes but hangs the grafted mango's fruit block (`exile_core:mango`),
+   so `exile_core:thieves_mango_fruit` and its models, loot and lang are gone (dt_woods/fishofthieves_orchard.json).
+2. **Merged, not cut.** `fishofthieves:mango` is a merge row onto `fruitsdelight:mango` (hidden; `fishofthieves` joins
+   gen_loot.py's `LOOT_MERGE_MODS`, so the seapost barrels roll Fruits Delight's). `fishofthieves:raw_mango` is hidden:
+   only its own fruit block dropped it unripe, and no recipe takes either. No recipe lost an ingredient.
+3. **Tags.** `#c:foods/mango` and `#c:fruits/mango` (Create Cafe's mango tea reads both) hold `fruitsdelight:mango`
+   in exile-progression, so the tea's `tag_empty` condition no longer depends on Fish of Thieves. Compiled only;
+   Ian boots.

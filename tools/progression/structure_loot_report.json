@@ -4164,7 +4164,8 @@
     7
    ],
    "changes": [
-    "late minecraft:map"
+    "late minecraft:map",
+    "merge fishofthieves:mango"
    ]
   },
   "friendsandfoes:barrels/citadel": {

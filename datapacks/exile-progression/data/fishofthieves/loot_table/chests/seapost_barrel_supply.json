@@ -66,7 +66,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:mango",
+          "name": "fruitsdelight:mango",
           "weight": 5
         },
         {
@@ -284,7 +284,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:mango",
+          "name": "fruitsdelight:mango",
           "weight": 5
         },
         {
@@ -526,7 +526,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:mango",
+          "name": "fruitsdelight:mango",
           "weight": 5
         },
         {
@@ -801,7 +801,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:mango",
+          "name": "fruitsdelight:mango",
           "weight": 5
         },
         {
@@ -1105,7 +1105,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:mango",
+          "name": "fruitsdelight:mango",
           "weight": 5
         },
         {

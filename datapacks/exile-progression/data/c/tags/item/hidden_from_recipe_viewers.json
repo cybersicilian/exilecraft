@@ -23286,6 +23286,14 @@
       "required": false
     },
     {
+      "id": "fishofthieves:mango",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:raw_mango",
+      "required": false
+    },
+    {
       "id": "framedblocks:error",
       "required": false
     },
