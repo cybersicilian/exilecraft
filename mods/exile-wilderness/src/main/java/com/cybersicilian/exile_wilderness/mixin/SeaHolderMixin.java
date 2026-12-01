@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Where a density function reference is mapped, the only point that still knows which registered function it names:
- * while SeaWiring is wiring the overworld, the continentalness function comes back wrapped for the Boundary Seas.
+ * while SeaWiring is wiring the overworld, the continentalness function comes back wrapped for the Boundary Seas, and
+ * any function NoiseRewiring has a wrap for (the Welkin's lift) comes back wrapped too.
  * Every other mapping (each chunk's noise, other dimensions) finds no wiring set and goes on as vanilla's.
  */
 @Mixin(DensityFunctions.HolderHolder.class)
@@ -25,6 +26,9 @@ public abstract class SeaHolderMixin {
     @Inject(method = "mapAll", at = @At("HEAD"), cancellable = true)
     private void exile$boundarySea(DensityFunction.Visitor visitor, CallbackInfoReturnable<DensityFunction> cir) {
         DensityFunction wrapped = SeaWiring.wrap(function, visitor);
+        if (wrapped == null) {
+            wrapped = com.cybersicilian.exile_wilderness.world.noise.NoiseRewiring.wrap(function, visitor); // the Welkin
+        }
         if (wrapped != null) {
             cir.setReturnValue(wrapped);
         }

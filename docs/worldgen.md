@@ -57,7 +57,9 @@ a catalogue for biomes of our own, drafted in [biomes.md](biomes.md), #334).
 ## Overworld
 
 **Terrain.** Tectonic's default preset: continents with real inland, mountain ranges you can see from far off, and
-river valleys. It keeps the world -64 to 320. The centre (0, 0) is where the Sunken Foundry goes; Frontier places it
+river valleys. It keeps the world -64 to 320, except that mountains of a certain size are lifted through a cloud
+deck at 256 and go on in the Welkin, a dimension above the overworld, to y 1,295; Tectonic's fade at the top of the
+world is off (`docs/welkin.md`, #1610). The centre (0, 0) is where the Sunken Foundry goes; Frontier places it
 with its own structure and terrain adaptation, and this pack keeps other structures out of a 512-block radius there
 (#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
 structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions. The Foundry itself is a labyrinth about 115 by 115

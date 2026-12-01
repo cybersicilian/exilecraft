@@ -17,10 +17,16 @@ Undergarden and the Nether are exactly the ones nested shells would give.
 
 | Layer | Dimension | Scale | Disc radius | Sphere radius (fiction) | Acts |
 |---|---|---|---|---|---|
+| Sky | the Aether | 1:1 | 10,000 | (above the crust) | 5 to 7 |
+| Cloud layer | **the Welkin** (new) | 1:1 | 10,000 | (above the crust) | 0 on |
 | Crust | overworld | 1:1 | 10,000 (land) | 3,183 | 0 to 9 |
 | Mantle | the Undergarden | 1:4 | 2,500 | 796 | 4 (catacombs 5) |
 | Outer core | the Nether | 1:8 | 1,250 | 398 | 4 to 5 |
 | Inner core | **the Core** (new) | 1:16 | 625 | 199 | 10 |
+
+**Above the crust** the layers stack by altitude, not by scale (`docs/welkin.md`, #1610): the Welkin carries the
+overworld's great mountains on through a cloud deck to y 1,295 at the same x, y and z, and the Aether's portal lights
+only there. Rise to 280 to enter the Welkin; fall below 272 to leave it.
 
 Earth's order fits: a liquid outer core (the Nether's lava seas) round a solid inner core. The acts don't change.
 The Undergarden was already Act 4 and the Nether Acts 4 to 5, so putting the Undergarden first moves no ledger rows.

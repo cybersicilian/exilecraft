@@ -53,13 +53,17 @@ public final class SeaWiring {
         RandomState fresh;
         ACTIVE.set(new Wiring(sea, target));
         try {
-            fresh = RandomState.create(noise.generatorSettings().value(),
-                    level.registryAccess().lookupOrThrow(Registries.NOISE), level.getSeed());
+            // The Welkin's lift wires in the same pass (docs/welkin.md), so the overworld is wired once.
+            fresh = com.cybersicilian.exile_wilderness.world.noise.NoiseRewiring.during(
+                    com.cybersicilian.exile_wilderness.world.sky.SkyWiring.overworldWraps(level),
+                    () -> RandomState.create(noise.generatorSettings().value(),
+                            level.registryAccess().lookupOrThrow(Registries.NOISE), level.getSeed()));
         } finally {
             ACTIVE.remove();
         }
         ((RandomStateAccessor) (Object) state).exile$setRouter(fresh.router());
         ((RandomStateAccessor) (Object) state).exile$setSampler(fresh.sampler());
+        com.cybersicilian.exile_wilderness.world.sky.SkyWiring.logged();
         ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, wrapping at {}.",
                 target.location(), sea.radius() - sea.shore(), sea.radius(), sea.half());
     }

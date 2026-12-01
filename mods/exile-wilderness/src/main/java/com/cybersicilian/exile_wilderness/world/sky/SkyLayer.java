@@ -1,0 +1,41 @@
+package com.cybersicilian.exile_wilderness.world.sky;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
+/** Wires the Welkin in (docs/welkin.md): its types, the terrain on level load, the crossing and the commands. */
+public final class SkyLayer {
+    private SkyLayer() {
+    }
+
+    public static void register(IEventBus modBus) {
+        Uplift.register(modBus);
+        WelkinGenerator.register(modBus);
+        // After RingInstaller, whose Boundary Seas pass wires the lift in with the coast when the sea is on.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, SkyLayer::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(SkyCrossing::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(SkyCrossing::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(SkyCrossing::onServerTick);
+        NeoForge.EVENT_BUS.addListener(WelkinCommands::register);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            SkyCrossing.onServerStopped();
+            SkyWiring.onServerStopped();
+        });
+    }
+
+    private static void onLevelLoad(LevelEvent.Load event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (level.dimension() == Level.OVERWORLD) {
+            SkyWiring.installOverworld(level);
+        } else if (Welkin.is(level)) {
+            SkyWiring.installWelkin(level);
+        }
+    }
+}
