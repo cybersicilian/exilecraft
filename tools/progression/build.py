@@ -275,6 +275,27 @@ def main(argv):
         if len({r["_family"] for r in rs}) > 1 and (len({r["act"] for r in rs}) > 1 or len({r["change"] for r in rs}) > 1):
             where = ", ".join(f"{r['_family']}.csv:{r['_line']} ({r['change']}, act {r['act']})" for r in rs)
             errors.append(f"{item} has rows in two families that disagree: {where}. Keep one")
+    # A later glob beats an earlier exact row (later rows win), so an exact cut, hide or merge placed above its mod's
+    # catch-all is silently undone, and an exact keep above a cut glob is dead. 85 ids stood that way on 2026-12-01
+    # (a Tinkers coin cast was castable again; Monster Expansion's maces and spears were live). Put the exception
+    # below the glob, or drop the dead row (#1403).
+    hidden = {"cut", "hide", "merge"}
+    prefixed = ("mob:", "structure:", "loot:", "recipe:", "mechanic:", "fluid:", "dimension:")
+    space = lambda it: it.split(":")[1] if it.startswith(prefixed) and it.count(":") > 1 else it.split(":")[0]
+    globs, last_exact = defaultdict(list), {}
+    for n, r in enumerate(rows):
+        if "*" in r["item"] or "[" in r["item"]:
+            globs[space(r["item"])].append((n, r))
+        else:
+            last_exact[r["item"]] = (n, r)
+    for item, (n, r) in sorted(last_exact.items()):
+        winner = None
+        for gn, g in globs.get(space(item), ()):
+            if gn > n and fnmatch.fnmatchcase(item, g["item"]):
+                winner = g
+        if winner is not None and (r["change"] in hidden) != (winner["change"] in hidden):
+            errors.append(f"{r['_family']}.csv:{r['_line']}: {item} is {r['change']} here, but the later glob {winner['item']} "
+                          f"({winner['_family']}.csv:{winner['_line']}, {winner['change']}) wins: move this row below it, or drop it")
     for e in errors:
         print("ERROR", e)
     idx = load_index(idx_path)
