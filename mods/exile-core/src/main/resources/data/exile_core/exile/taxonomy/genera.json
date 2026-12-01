@@ -443,6 +443,12 @@
     "Campaniformes",
     "Campanidae"
   ],
+  "Campanula": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Campanulaceae"
+  ],
   "Caniacus": [
     "Dulcia",
     "Saccharozoa",
@@ -611,6 +617,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cinerianthus": [
+    "Plantae",
+    "Infernopsida",
+    "Pyrophytales",
+    "Pyrophytaceae"
+  ],
   "Cinnamomum": [
     "Plantae",
     "Magnoliopsida",
@@ -736,6 +748,12 @@
     "Golemata",
     "Golemiformes",
     "Crustulidae"
+  ],
+  "Cryacantha": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Asteraceae"
   ],
   "Cryopithecus": [
     "Animalia",
@@ -1337,6 +1355,12 @@
     "Lepidoptera",
     "Sphingidae"
   ],
+  "Hypericum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Malpighiales",
+    "Hypericaceae"
+  ],
   "Hypnum": [
     "Plantae",
     "Bryopsida",
@@ -1540,6 +1564,12 @@
     "Lecanoromycetes",
     "Lecanorales",
     "Lucilichenaceae"
+  ],
+  "Lucirhiza": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lucifloriales",
+    "Lucifloraceae"
   ],
   "Lunopithecus": [
     "Animalia",
@@ -1858,6 +1888,12 @@
     "Aerozoa",
     "Turbiniformes",
     "Nubicolidae"
+  ],
+  "Nyctanthes": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lamiales",
+    "Oleaceae"
   ],
   "Nyctibius": [
     "Animalia",
@@ -2212,6 +2248,12 @@
     "Insecta",
     "Lepidoptera",
     "Plutellidae"
+  ],
+  "Pluviophylla": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Aizoaceae"
   ],
   "Poa": [
     "Plantae",

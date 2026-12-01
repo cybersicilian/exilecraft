@@ -1527,3 +1527,12 @@ open).
    the Dissonance exists (Ian's call). Flickerroot: lush caves, small clusters on moss found by scanning down from the
    cave air. Cinderbloom: the Nether, single plants placed only where lava is within 2 blocks (one up or down), as its
    moment needs.
+2. **The cauldron takes the blooms.** `gen_alchemy.py` `ING` now lists `exile_core:<herb>_bloom` for the seven
+   keystone herbs (paths unchanged), so the vanilla stand-ins (dandelion, blue orchid, glow lichen, fern, azure bluet,
+   wither rose, crimson fungus) are plain flowers again. Yarrow and meadowsweet keep their vanilla items: they are
+   secondaries, not keystones.
+3. **Systema names** (`tools/bestiary/flora.csv`): sunwort *Hypericum meridianum*, nightlace *Nyctanthes reticulata*,
+   flickerroot *Lucirhiza intermittens* (the glowing plants' Lucifloraceae), rainleaf *Pluviophylla deserti*, frostspine
+   *Cryacantha matutina*, gravebell *Campanula sepulcralis*, cinderbloom *Cinerianthus lavicola* (the Nether's
+   Pyrophytaceae). Ledger rows in `nature.csv`, farming 1, at the design doc's acts (sunwort 0; nightlace, flickerroot,
+   rainleaf, frostspine 1; gravebell 2; cinderbloom 4).

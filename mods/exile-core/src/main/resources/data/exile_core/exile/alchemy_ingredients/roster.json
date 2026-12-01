@@ -3,7 +3,7 @@
   "ingredients": {
     "sunwort": {
       "items": [
-        "minecraft:dandelion"
+        "exile_core:sunwort_bloom"
       ],
       "path": [
         [
@@ -18,7 +18,7 @@
     },
     "nightlace": {
       "items": [
-        "minecraft:blue_orchid"
+        "exile_core:nightlace_bloom"
       ],
       "path": [
         [
@@ -37,7 +37,7 @@
     },
     "flickerroot": {
       "items": [
-        "minecraft:glow_lichen"
+        "exile_core:flickerroot_bloom"
       ],
       "path": [
         [
@@ -60,7 +60,7 @@
     },
     "rainleaf": {
       "items": [
-        "minecraft:fern"
+        "exile_core:rainleaf_bloom"
       ],
       "path": [
         [
@@ -71,7 +71,7 @@
     },
     "frostspine": {
       "items": [
-        "minecraft:azure_bluet"
+        "exile_core:frostspine_bloom"
       ],
       "path": [
         [
@@ -90,7 +90,7 @@
     },
     "gravebell": {
       "items": [
-        "minecraft:wither_rose"
+        "exile_core:gravebell_bloom"
       ],
       "path": [
         [
@@ -105,7 +105,7 @@
     },
     "cinderbloom": {
       "items": [
-        "minecraft:crimson_fungus"
+        "exile_core:cinderbloom_bloom"
       ],
       "path": [
         [
