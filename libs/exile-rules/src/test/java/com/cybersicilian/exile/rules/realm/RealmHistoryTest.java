@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.realm.model.RealmState;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.Loss;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,6 +29,13 @@ class RealmHistoryTest {
         int count(Class<? extends RealmEvent> k) {
             return (int) events.stream().filter(k::isInstance).count();
         }
+    }
+
+    private static final Map<Long, Run> RUNS = new HashMap<>();
+
+    /** One unchecked 300-year run over 40 regions per seed, shared by the tests that only read it. */
+    static synchronized Run cached(long seed) {
+        return RUNS.computeIfAbsent(seed, s -> run(s, 40, false));
     }
 
     static Run run(long seed, int lands, boolean checkEveryTurn) {
@@ -64,7 +72,7 @@ class RealmHistoryTest {
     @Test
     void historyIsVariedPerSeed() {
         for (long seed = 1; seed <= 6; seed++) {
-            Run r = run(seed, 40, false);
+            Run r = cached(seed);
             String at = "seed " + seed + ": " + r.kinds();
             assertTrue(r.count(HeirSucceeded.class) >= 9, "several successions, " + at);
             assertTrue(r.count(Revolted.class) + r.count(WarDeclared.class) >= 3, "revolts or wars, " + at);
@@ -80,12 +88,52 @@ class RealmHistoryTest {
         int risen = 0;
         int fallen = 0;
         for (long seed = 1; seed <= 6; seed++) {
-            Run r = run(seed, 40, false);
+            Run r = cached(seed);
             if (r.maxKingdoms() > 0) risen++;
             fallen += r.kingdomsEnded();
         }
         assertTrue(risen >= 1, "a kingdom rose in some seed");
         assertTrue(fallen >= 1, "a kingdom fell in some seed");
+    }
+
+    /**
+     * Heirlooms mark occasions, not every season: well under one a year is commissioned, and with sacks, ended houses
+     * and mishaps a few dozen are still kept at the Wake.
+     */
+    @Test
+    void heirloomsAreRareAndAFewDozenSurvive() {
+        List<Runnable> checks = new ArrayList<>();
+        for (long seed = 1; seed <= 4; seed++) {
+            Run r = cached(seed);
+            int made = r.count(ArtifactMade.class);
+            long kept = r.end().artifacts().stream().filter(a -> a.holder().isPresent()).count();
+            Map<Loss, Integer> how = new TreeMap<>();
+            r.events().stream().filter(ArtifactMoved.class::isInstance)
+                    .forEach(e -> how.merge(((ArtifactMoved) e).how(), 1, Integer::sum));
+            String at = "seed " + seed + ": made " + made + ", kept " + kept + ", moved " + how;
+            System.out.println("heirlooms, " + at);
+            checks.add(() -> {
+                assertTrue(made < YEARS / 2, "well under one a year, " + at);
+                assertTrue(kept >= 20 && kept <= 80, "a few dozen kept, " + at);
+                assertFalse(how.isEmpty(), "some are lost or won, " + at);
+            });
+        }
+        checks.forEach(Runnable::run);
+    }
+
+    /** The rules' revolts happen in most runs, and realms survive them (the rise-and-fall test still holds). */
+    @Test
+    void vassalsRevoltInMostRuns() {
+        int seeds = 0;
+        int total = 0;
+        for (long seed = 1; seed <= 6; seed++) {
+            int n = cached(seed).count(Revolted.class);
+            System.out.println("revolts, seed " + seed + ": " + n);
+            total += n;
+            if (n > 0) seeds++;
+        }
+        assertTrue(total > 0, "revolts happen");
+        assertTrue(seeds >= 4, "in most runs: " + seeds + " of 6");
     }
 
     @Test
@@ -105,5 +153,15 @@ class RealmHistoryTest {
         assertTrue(lines.stream().allMatch(l -> l.matches("Year +-?\\d+, \\w+ +\\| .+")), "every line is dated");
         assertTrue(lines.stream().anyMatch(l -> l.contains("made war")), "wars are told");
         assertTrue(lines.stream().anyMatch(l -> l.contains("succeeded")), "successions are told");
+        for (String l : lines) {
+            assertFalse(l.contains("#c:"), "a material tag in words: " + l);
+            assertFalse(l.contains("["), "terms in prose: " + l);
+            assertFalse(l.contains("Vale "), "a place by its name: " + l);
+            assertFalse(l.matches(".*\\b\\d+(st|nd|rd|th)\\b.*"), "no ordinal on a house: " + l);
+            assertFalse(l.matches(".*House [^ ]*\\d.*"), "no number in a house name: " + l);
+            assertFalse(l.matches(".*(the [A-Z][a-z]+) was named \\1.*"), "an epithet told once: " + l);
+        }
+        RealmState end = History.run(f.genesis(), f.world(), f.config(), YEARS, (r, w) -> { }).state();
+        end.houses().forEach(h -> assertFalse(h.nameKey().matches(".*\\d.*"), "house name " + h.nameKey()));
     }
 }

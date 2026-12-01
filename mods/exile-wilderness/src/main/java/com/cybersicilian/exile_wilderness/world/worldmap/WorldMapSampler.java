@@ -4,6 +4,7 @@ import com.cybersicilian.exile_wilderness.geo.Cells;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -29,7 +30,8 @@ import net.minecraft.world.level.levelgen.RandomState;
  * Samples a level as it generates, on a square grid of {@code step} blocks round (0, 0): the surface biome (asked of
  * the level's own biome source at the land's height, as chunk generation asks it, so ungenerated land reads the same
  * as generated land), the land or sea-floor height, the ring and the named region (from Geography, where the level is
- * ring-laid). A column the void or the world border cuts off is {@link #VOID}. Off the server thread, on a few
+ * ring-laid). The Boundary Seas past the land's circle are sampled but belong to no ring or region; a column past the
+ * sea's wrapping square or the world border is {@link #VOID}. Off the server thread, on a few
  * low-priority threads of its own; inputs are taken on the server thread by the caller.
  */
 public final class WorldMapSampler {
@@ -106,13 +108,14 @@ public final class WorldMapSampler {
     private void sampleRow(int j, short[] biome, short[] height, byte[] ring, short[] region) {
         BiomeSource source = src.generator().getBiomeSource();
         Climate.Sampler climate = src.random().sampler();
-        RingBiomeSource rings = source instanceof RingBiomeSource r ? r : null;
+        BoundarySea sea = source instanceof RingBiomeSource r ? r.sea() : BoundarySea.NONE;
         Cells cells = src.geography() == null ? null : src.geography().regions().cells();
         int z = -radius + j * step;
         for (int i = 0; i < size; i++) {
             int x = -radius + i * step;
             int k = j * size + i;
-            if (!src.border().isWithinBounds(x + 0.5, z + 0.5) || rings != null && rings.isVoidChunk(x >> 4, z >> 4)) {
+            if (!src.border().isWithinBounds(x + 0.5, z + 0.5)
+                    || sea.on() && (Math.abs(x) > sea.half() || Math.abs(z) > sea.half())) {
                 biome[k] = (short) VOID;
                 region[k] = (short) VOID;
                 ring[k] = (byte) 0xFF;
@@ -122,7 +125,7 @@ public final class WorldMapSampler {
                     : src.generator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, src.heights(), src.random());
             height[k] = (short) y;
             biome[k] = (short) indexOf(source.getNoiseBiome(x >> 2, y >> 2, z >> 2, climate));
-            if (cells != null) {
+            if (cells != null && !sea.sea(x, z)) {
                 ring[k] = (byte) cells.ringOf(cells.cellAt(x, z));
                 region[k] = (short) indexOf(src.geography().regions().keyAt(x, z));
             } else {

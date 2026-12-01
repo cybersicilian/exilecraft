@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": {
+    "garnished:barren_roots": {
+      "burn_time": 100
+    }
+  }
+}

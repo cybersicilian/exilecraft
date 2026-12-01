@@ -357,6 +357,10 @@ public final class RaidManager {
         if (end == RaidDirector.End.NONE && chief == null && loadedAlive == 0 && Eruptions.pending(raid.id) == 0) {
             end = RaidDirector.End.BAND_FADED;
         }
+        // Bounty Hunting's No Escape (#1501): a leader a hunter has pinned in the fight doesn't slip away.
+        if (end == RaidDirector.End.LEADER_ESCAPED && chief != null && com.cybersicilian.exile_core.event.CrimeActs.pinned(chief)) {
+            end = RaidDirector.End.NONE;
+        }
         switch (end) {
             case NONE -> {
             }
@@ -518,6 +522,11 @@ public final class RaidManager {
 
     /** How far from a lair's middle its camp reaches (the camp is a ring of radius ~3; its guards keep within 12). */
     static final int CAMP_REACH = 8;
+
+    /** Whether {@code e} marches in a raid band or leads one (Looting's Battlefield reaches its body, #1501). */
+    public static boolean inBand(Entity e) {
+        return e.getPersistentData().hasUUID(RAID_TAG) || e.getPersistentData().hasUUID(LEADER_TAG);
+    }
 
     /**
      * Whether {@code pos} lies in a raid leader's built camp (for Core's Plundering and Arson, #1501): within

@@ -396,10 +396,11 @@ function readout(p) {
   const el = $("#readout");
   if (!p) { el.innerHTML = '<span class="xy">Point at the map</span>'; return; }
   const b = M.biome[p.k], xy = `<span class="xy">x ${signed(p.x)} · z ${signed(p.z)}${b === M.VOID ? "" : " · y " + M.height[p.k]}</span>`;
-  if (b === M.VOID) { el.innerHTML = xy + "<span>The void past the edge of the world</span>"; return; }
+  if (b === M.VOID) { el.innerHTML = xy + `<span>${M.d.sea ? "Past here the sea wraps round to the far side" : "The void past the edge of the world"}</span>`; return; }
   const B = M.bio[b], R = M.region[p.k] !== M.VOID ? M.reg[M.region[p.k]] : null, q = M.rin[M.ring[p.k]];
   el.innerHTML = xy + `<span><i class="sw" style="background:${rgb(B[S.mode === "natural" ? "nat" : "dis"])}"></i>${esc(B.name)}</span>`
-    + (R ? `<span><b>${esc(R.title)}</b> · ${esc(R.kind)}</span>` : "") + (q ? `<span>${cap(q.name)}</span>` : "");
+    + (R ? `<span><b>${esc(R.title)}</b> · ${esc(R.kind)}</span>` : "") + (q ? `<span>${cap(q.name)}</span>` : "")
+    + (M.d.sea && p.x * p.x + p.z * p.z > M.d.sea.radius ** 2 ? "<span>The Boundary Seas</span>" : "");
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };

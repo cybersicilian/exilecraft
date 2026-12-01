@@ -232,3 +232,12 @@ Tremorzilla atomica.
 - The Magnetron drops its heart of iron.
 - The Gum Worm comes to a gobthumper.
 - The boot test runs clean with the new recipe and loot JSON.
+
+## 2026-12-01: weave pass (#1403)
+
+- **The submarine is built in place, not crafted.** `EnigmaticEngineBlockEntity.attemptAssembly` turns an enigmatic
+  engine cased in `#alexscaves:submarine_assembly_blocks` (copper blocks) and depth glass into a submarine, and
+  abyssal ruins hold wrecks to repair with copper. Nothing makes or drops the `alexscaves:submarine` item (a broken
+  submarine drops copper ingots), so the item row is `hide` and the engine's row carries the verb.
+- `deeperdarker:dampens_vibrations` is a tooltip's lang key, not an item (`hide`).
+- Structures marked as scenery on purpose: the Candy Cavity's soda bottle (a soda source) and the Ice Maze's spiral.

@@ -103387,10 +103387,7 @@
     {
       "id": "fairylights:black_string",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile_core:crafting_stump"
+      "change": "hide"
     },
     {
       "id": "fairylights:candle_lantern",
@@ -103629,10 +103626,7 @@
     {
       "id": "fairylights:white_string",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile_core:crafting_stump"
+      "change": "hide"
     },
     {
       "id": "fairylights:witch_light",
@@ -105614,11 +105608,8 @@
     },
     {
       "id": "framedblocks:framing_saw_pattern",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:phantom_paste",

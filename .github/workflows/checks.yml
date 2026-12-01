@@ -60,5 +60,9 @@ jobs:
         run: python3 tools/progression/build.py --check && python3 tools/progression/progression_map.py --check
       - name: Big-grid recipe specs, their written files and ledger rows agree (#700; item and jar checks need an index)
         run: python3 tools/progression/big_recipes.py --check
+      - name: Data packs parse, and each ore block is placed once
+        run: python3 datapacks/tools/check_datapacks.py
+      - name: Recipe rules have no unfolded removal file, and the matcher agrees with exile-rules (#606)
+        run: python3 tools/progression/recipe_rules.py check && python3 tools/progression/test_recipe_rules.py
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

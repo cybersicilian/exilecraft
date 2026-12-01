@@ -23,7 +23,8 @@ import java.util.Set;
 
 /**
  * Step 6: unhappy vassals who share a grievance form a faction and demand a lower tithe; a refused faction, or a lone
- * vassal long at -50, may revolt, swearing to a friendlier rival or going free, and a strong liege answers with war.
+ * vassal long discontent (at or below {@code lowOpinion}), may revolt, swearing to a friendlier rival or going free,
+ * and a strong liege answers with war.
  * A small free barony may swear to a strong friendly neighbour of its own people.
  */
 final class Unrest {
@@ -58,7 +59,7 @@ final class Unrest {
     private static List<Holding> faction(Index ix, List<Holding> vassals, HouseId lh) {
         Map<Grudge.Tag, List<Holding>> by = new EnumMap<>(Grudge.Tag.class);
         for (Holding v : vassals) {
-            if (v.opinion() > -25) continue;
+            if (v.opinion() > ix.c.tuning().factionOpinion()) continue;
             HouseId vh = ix.houseOf(v).orElseThrow();
             Set<Grudge.Tag> tags = new HashSet<>();
             for (Grudge g : ix.s.grudges()) if (g.holder().equals(vh) && g.against().equals(lh)) tags.add(g.tag());

@@ -10,8 +10,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -92,14 +94,99 @@ class ArtifactGeneratorTest {
     }
 
     @Test
-    void mainMaterialRoleIsTheTrait() {
+    void mainMaterialRoleIsTheTraitWordedForTheForm() {
         for (long seed = 0; seed < 200; seed++) {
             Artifact a = gen(seed, null, (int) (seed % 11));
             ArtifactMaterial main = a.mainMaterial();
-            assertTrue(a.trait().text().contains(main.role()), a.trait().text());
-            assertEquals("artifact_" + main.trait(), a.trait().id());
-            if (a.stats() instanceof Artifact.Regalia r) assertTrue(r.text().contains(main.role()), r.text());
+            assertEquals(ArtifactGenerator.trait(a.form(), main), a.trait());
+            main.use(a.form().family).ifPresent(use -> {
+                assertTrue(a.trait().text().contains(use), a.trait().text());
+                assertEquals("artifact_" + main.trait(), a.trait().id());
+                if (a.stats() instanceof Artifact.Regalia r) assertTrue(r.text().contains(use), r.text());
+            });
         }
+    }
+
+    /** Every form x material pair: the trait is its family's wording of the role, or the form's verb, nothing else. */
+    @Test
+    void traitTextIsFromTheFormsFamilyOnly() {
+        for (ArtifactForm form : ArtifactForm.values()) {
+            for (ArtifactMaterial m : TABLE) {
+                Artifact.Trait t = ArtifactGenerator.trait(form, m);
+                assertEquals(m.id(), t.material());
+                Optional<String> use = m.use(form.family);
+                if (use.isPresent()) {
+                    assertEquals("artifact_" + m.trait(), t.id());
+                    assertEquals(m.word() + ": " + use.get(), t.text());
+                } else {
+                    assertEquals("artifact_" + form.verb.id(), t.id());
+                    assertTrue(t.text().endsWith(form.verb.text()), t.text());
+                }
+                for (ArtifactForm.Family other : ArtifactForm.Family.values()) {
+                    Optional<String> theirs = m.use(other);
+                    if (other == form.family || theirs.isEmpty() || use.map(u -> u.contains(theirs.get())).orElse(false))
+                        continue;
+                    assertFalse(t.text().contains(theirs.get()),
+                            form + " of " + m.id() + " borrows the " + other + " wording: " + t.text());
+                }
+                if (form.family != ArtifactForm.Family.ARMOUR)
+                    assertFalse(t.text().contains("light armour"), t.text());
+            }
+        }
+    }
+
+    @Test
+    void aLeatherBookRecallsRatherThanArmours() {
+        ArtifactMaterial leather = TABLE.stream().filter(m -> m.id().equals("leather")).findFirst().orElseThrow();
+        Artifact.Trait t = ArtifactGenerator.trait(ArtifactForm.BOOK, leather);
+        assertEquals("artifact_recall", t.id());
+        assertEquals("Leather Book: read aloud in a ruin, it names what the ruin was", t.text());
+        for (long seed = 0; seed < 20; seed++) {
+            Artifact a = gen(seed, ArtifactForm.BOOK, 0);
+            assertEquals("leather", a.mainMaterial().id());
+            assertEquals(t, a.trait());
+            Artifact.Regalia r = assertInstanceOf(Artifact.Regalia.class, a.stats());
+            assertFalse(r.text().contains("armour"), r.text());
+        }
+    }
+
+    @Test
+    void fallbackTraitsNeverCollideWithMaterialTraits() {
+        Set<String> verbs = Arrays.stream(ArtifactForm.values()).map(f -> f.verb.id()).collect(Collectors.toSet());
+        assertEquals(ArtifactForm.values().length, verbs.size(), "one verb per form");
+        for (String v : verbs) assertFalse(ArtifactMaterials.TRAITS.contains(v), v);
+    }
+
+    /** Unasked, forms come by weight: every form turns up, and no relic (books least of all) crowds the rest. */
+    @Test
+    void formMixOverTwoThousandSeeds() {
+        int n = 2000;
+        Map<ArtifactForm, Integer> count = new EnumMap<>(ArtifactForm.class);
+        for (long seed = 0; seed < n; seed++) count.merge(gen(seed, null, 4).form(), 1, Integer::sum);
+        for (ArtifactForm f : ArtifactForm.values()) {
+            double want = (double) f.weight / ArtifactForm.TOTAL_WEIGHT;
+            double got = count.getOrDefault(f, 0) / (double) n;
+            assertTrue(got > want * 0.6 && got < want * 1.4, f + " at " + got + ", want about " + want);
+        }
+        assertTrue(count.get(ArtifactForm.BOOK) < n * 0.08, "books at " + count.get(ArtifactForm.BOOK));
+        int relics = Arrays.stream(ArtifactForm.values()).filter(f -> f.family == ArtifactForm.Family.REGALIA)
+                .mapToInt(f -> count.getOrDefault(f, 0)).sum();
+        assertTrue(relics < n / 2, "relics at " + relics);
+        assertEquals(ArtifactForm.BLADE, ArtifactForm.byWeight(0));
+        assertEquals(ArtifactForm.INSTRUMENT, ArtifactForm.byWeight(ArtifactForm.TOTAL_WEIGHT - 1));
+        assertThrows(IllegalArgumentException.class, () -> ArtifactForm.byWeight(ArtifactForm.TOTAL_WEIGHT));
+    }
+
+    @Test
+    void historyFollowsTheLifeGiven() {
+        List<LifeEvent> wed = List.of(new LifeEvent(Deed.WED, 100, "House Orrin", "Veyhall"),
+                new LifeEvent(Deed.LOST, 60, "House Orrin", "the Sunken Stair"));
+        Artifact a = ArtifactGenerator.generate(req(5, ArtifactForm.RING, 2, wed), TABLE);
+        assertEquals(3, a.history().size());
+        assertTrue(a.history().get(1).contains("House Orrin") && a.history().get(1).contains("100 years"),
+                a.history().get(1));
+        assertTrue(a.history().get(2).contains("the Sunken Stair"), a.history().get(2));
+        assertNotEquals(gen(5, ArtifactForm.RING, 2).history(), a.history());
     }
 
     @Test

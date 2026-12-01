@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_frontier:block/glyph_tile"
+    },
+    "lit=true": {
+      "model": "exile_frontier:block/glyph_tile_lit"
+    }
+  }
+}

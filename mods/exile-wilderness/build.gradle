@@ -18,6 +18,12 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// People's names (landmark founders and keepers) come from Exile Core's name engine (docs/naming.md, #1541). Core's
+// pure rules come from exile_core's jar (compileOnly + localRuntime), never compiled into this jar, which would split
+// their packages across two mods. The tests compile the rules' sources instead, and read Core's naming data from
+// its source folder (world/landmark/LandmarkNamesTest).
+sourceSets.test.java.srcDir('../../libs/exile-rules/src/main/java')
+
 sourceSets.main.resources {
     srcDir('src/generated/resources')
     exclude('src/generated/**/.cache')
@@ -80,6 +86,10 @@ repositories {
 }
 
 dependencies {
+    // Exile Core, resolved from the composite build (settings.gradle at the repo root): its name engine
+    // (exile_core.naming.PeopleNames) names the landmarks' people.
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
+    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     // TerraBlender places the redwood grove. Optional at runtime: the mod checks ModList before touching it.
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"

@@ -64,6 +64,7 @@
     {
       "id": "terralith:snowy_badlands",
       "required": false
-    }
+    },
+    "exile_frontier:scintillant_sands"
   ]
 }

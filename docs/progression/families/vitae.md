@@ -162,3 +162,9 @@ Config: none. `neovitae-server.toml` only tunes Spiritus, the crafter and ritual
 - That First Aid reads a damage distribution from the `neovitae` namespace and accepts a namespaced damage type.
 - What Prismatic Demonite drops (no loot table in the jar: likely code-driven); hidden, left in the Mines.
 - Where the Slime of Vitae spawns (placed at Act 7 with the demons).
+
+## 2026-12-01: weave pass (#1403)
+
+The Slime of Vitae (`SlimeVitaeEntity extends Slime`, met at spawners in the dungeon rooms) ships no loot table and
+dropped nothing. `datapacks/exile-progression/data/neovitae/loot_table/entities/slime_vitae.json` is the vanilla
+slime's table: slime balls from the smallest size. Not booted.

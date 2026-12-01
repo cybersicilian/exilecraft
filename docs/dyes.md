@@ -5,15 +5,18 @@ dye systems from Terraria and dye slots as well as rare plants for dyes etc."
 
 This page is the system. The roster, one row per source, mordant, effect dye and rare plant, is
 [progression/dyes.json](progression/dyes.json), checked by `tools/progression/check_dyes.py` (it writes the readable
-[progression/dyes.md](progression/dyes.md)) and turned into recipes, kinds and biome tags by
+[progression/dyes.md](progression/dyes.md)) and turned into recipes, kinds, paints and biome tags by
 `tools/progression/gen_dyes.py`. The work is umbrella [#1532](https://github.com/cybersicilian/exilecraft/issues/1532).
 
-## Two layers of colour
+## Three layers of colour
 
 1. **Plain colour stays the 16 vanilla dyes.** Blocks, wool, glass, banners, beds and everything else that has a colour
    still takes one of the 16 (`frameworks.csv` `mechanic:dye_framework`: by hand, in a cauldron of dyed water, or in
    bulk by fan). Colours beyond the 16 stay cut for blocks and items.
-2. **Wearable dyes are a look on the body.** A wearable dye sits in a dye slot and changes how a worn piece is drawn:
+2. **Paint tints a placed block in place.** Any block of any mod, in one of the same 16 colours, plus two coats: Glow
+   (drawn full bright) and Ghost (drawn only for someone holding a wrench or wearing goggles). This is Terraria's paint;
+   see [Paint](#paint).
+3. **Wearable dyes are a look on the body.** A wearable dye sits in a dye slot and changes how a worn piece is drawn:
    tinted, brightened, pearly, flowing, glowing, burning, starry. It colours no block or item and is never used up.
    This is Terraria's dye system, kept to what is worn.
 
@@ -53,8 +56,10 @@ Five dye slots, one per worn row: head, chest, legs, feet and cape. The four bod
 player preview and the vanity column (the preview narrows to make room), the cape's dye slot left of the cape. A dye in
 a row colours whatever is drawn in that row: the vanity item if there is one, else the armour; the cape row colours
 the cloak. A slot takes any of the 16 plain dyes (drawn as a tint) or a wearable dye. Dyes are not used up. Everyone
-who can see the wearer sees the dyes (they travel with the vanity payload). Shift-clicking a dye from the bag puts it in
-the first empty dye slot. Dye slots for other gear (the paraglider, Accessories slots, mounts and pets) come later
+who can see the wearer sees the dyes (they travel with the vanity payload). Shift-clicking a dye from the bag puts one
+in the first empty dye slot. The dyes are kept in the vanity attachment after the five places (saves from before load
+as they were), and their slots follow the vanity slots in the inventory menu, so no vanilla index moves. Dye slots for
+other gear (the paraglider, Accessories slots, mounts and pets) come later
 ([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)).
 
 ## Wearable dyes
@@ -116,17 +121,60 @@ does ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)). Every b
 ([#1539](https://github.com/cybersicilian/exilecraft/issues/1539)); the Warden, Wither and Ender Dragon have theirs in
 the roster.
 
+## Paint
+
+Ian, 2026-12-01: "Can we also extend this to paint as well?" Terraria's paint, with one rule from before: "if you're
+going to support painting, it should be supported by every mod consistently" (frameworks.md). In-world painting was
+cut because every system then covered only some blocks, so paint is built only if it reaches every way a block is
+drawn ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554), the spike, goes first). The build is
+[#1555](https://github.com/cybersicilian/exilecraft/issues/1555); the roster's `paint` entry holds the numbers.
+
+- **Made like the dyes.** A dye, a binder and a glass bottle make a pot of paint (32 blocks; its durability bar is the
+  paint left). Binders come from both kingdoms again: an egg (tempera) or honeycomb (beeswax) from animals, the
+  kitchen's plant oil from plants. In the crafting grid until the dye vat ([#1188](https://github.com/cybersicilian/exilecraft/issues/1188)).
+- **Sixteen colours and two coats.** A paint is one of the 16 plain colours, drawn as a tint over the block's own
+  texture, so it shows best on pale blocks (chalk, calcite, birch, white plaster). Wool, concrete and glass keep their
+  crafted colours; paint is for everything that has no dyed form. The two coats:
+  - **Glow Coat** (a glow ink sac or glow berries): the block is drawn at full brightness in the dark. It gives no
+    light, so it marks a path or a sign without lighting a room.
+  - **Ghost Coat** (a phantom membrane): the block is not drawn unless you hold a wrench or wear goggles, the same
+    rule that shows wires behind facades. You still bump into it: hidden doors, unseen walls.
+  A block holds one colour and either or both coats.
+- **Few clicks.** Use a pot on a block to paint it. Sneak-use paints the block and its eight neighbours in the face
+  you clicked (Terraria's roller). A pot in your off hand paints every block you place (Terraria's sprayer). Soap used
+  on a painted block clears its paint and coats (the scraper). Breaking or replacing a block loses its paint; a state
+  change such as a door opening keeps it.
+- **Everyone sees it.** Paint is kept with the chunk and sent to every player who has it loaded.
+- **How paint is drawn** (to be settled by #1554): a colour multiply where each painted block's quads are emitted, in
+  both the vanilla mesher and Sodium's; block entity renderers (chests, signs, Create parts with Flywheel off) through
+  a wrapped buffer, the same idea as the armour dyes; Create's Flywheel parts through their instance colour. Terrain
+  takes no animated programs, so paint has no flowing or starry looks; those stay on what you wear.
+
+The Dyer ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)) sells the sixteen paints too, as
+Terraria's painter does.
+
 ## Drawing
 
-A dyed piece is drawn by one core shader with a program switch. It reads the piece's own texture, takes its luminance,
-and maps it through the dye's program and palette, so shading and detail survive. Palettes and the program come from
-the kind; the time uniform animates flow, ember, stars, ooze, drift and frost; the view direction drives lustre,
-sheen and frost glints; a status dye's colour is worked out on the client from the wearer's state each frame (health,
-height, time of day, the climate's warmth, speed) and passed as the vertex colour. Render types are cached per
-texture and kind. The armour layer and the cloak layer both route through it, and any armour model that draws through
-the layer's buffer (Tinkers' included) is caught by wrapping the buffer for that piece. With an Iris shader pack in use,
-custom core shaders are not safe, so a dyed piece falls back to a plain tint of the kind's first colour (animated and
-glowing looks need shaders off). Build and checks: [#1535](https://github.com/cybersicilian/exilecraft/issues/1535).
+A dyed piece is drawn by one core shader, `exile_core:rendertype_dyed_armor`, with a program switch. It reads the
+piece's own texture, takes its luminance, and maps it through the dye's program and palette (up to eight colours), so
+shading and detail survive; patterns (flow, ember, stars, ooze, drift, frost glints) are worked in the texture's own
+pixels, so they stay pixel art. The time uniform animates flow, ember, stars, phase, ooze, drift and frost; the view
+direction drives lustre, sheen, shade's rim, phase's edges and frost glints; glow, ember and stars ignore the light.
+Looks whose colour is per vertex share one shader path: a plain dye's colour, a blend's colour by height (each vertex
+taken back to the wearer's model space: feet to head on the body, top to hem on the cloak), and a status dye's colour,
+worked out on the client from the wearer's state each frame (health, height between the world floor, sea level and
+build height, time of day, warmth, speed) and passed as the vertex colour. Warmth is Exile's outdoor reading from the
+biome and altitude (the client has no climate of its own). Render types are cached per original render type and look,
+so the same texture and look batch together.
+
+The armour layer and the cloak layer draw a dyed row through a buffer source that hands out the dyed copy of any
+textured entity render type it is asked for (same texture, blending, depth and layering), so vanilla armour, its trims
+and any armour model drawn through the layer's buffer are dyed; the enchantment glint is left alone. Tinkers'
+Construct draws its armour through a buffer it captured from the render event, not the layer's, so that captured buffer
+is pointed at the dyed one while the row draws. With an Iris shader pack in use (or if the dye shader fails to load),
+custom core shaders are not safe, so a dyed piece falls back to the vanilla render type tinted with the kind's first
+colour (a blend and a status dye keep their colours; animated and glowing looks need shaders off). Build and checks:
+[#1535](https://github.com/cybersicilian/exilecraft/issues/1535).
 
 ## Where the work is
 
@@ -140,5 +188,7 @@ glowing looks need shaders off). Build and checks: [#1535](https://github.com/cy
 | [#1537](https://github.com/cybersicilian/exilecraft/issues/1537) | The Dyer buys rare plants and sells effect dyes |
 | [#1538](https://github.com/cybersicilian/exilecraft/issues/1538) | Dye slots for the paraglider, Accessories, mounts and pets |
 | [#1539](https://github.com/cybersicilian/exilecraft/issues/1539) | A signature dye from every boss |
+| [#1554](https://github.com/cybersicilian/exilecraft/issues/1554) | Paint coverage spike: a tint on every way a block is drawn |
+| [#1555](https://github.com/cybersicilian/exilecraft/issues/1555) | Paint: pot, roller, sprayer, soap, Glow and Ghost coats |
 | [#985](https://github.com/cybersicilian/exilecraft/issues/985) | Mordants on cloth and blocks (the wearable side is here) |
 | [#1188](https://github.com/cybersicilian/exilecraft/issues/1188) | The textile room's dye vat (wearable dyes move there when it is built) |

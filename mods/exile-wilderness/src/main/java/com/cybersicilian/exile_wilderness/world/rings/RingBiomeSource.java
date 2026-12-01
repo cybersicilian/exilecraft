@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
+import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.mojang.serialization.MapCodec;
 import java.util.Comparator;
 import java.util.List;
@@ -30,8 +32,8 @@ import net.minecraft.world.level.biome.Climate;
  * cell, and even then never brings snow to rain or rain to snow.</li>
  * <li>A retired biome (the ring data's {@code retired}, mushroom fields since the Foxfire Hollows took their place
  * underground) is swapped for a stand-in in every ring, past the last one too.</li>
- * <li>Beyond the last ring nothing is limited, and beyond the world border chunks generate empty when the ring
- * data sets void_beyond_border (VoidEdge, the mixin package).</li>
+ * <li>Beyond the last ring nothing is limited, and past the land's circle every column is the Boundary Seas when
+ * the ring data sets boundary_sea (BoundarySea; SeaWiring lowers the terrain there to open sea).</li>
  * </ul>
  *
  * Terrain shape is untouched: biomes don't shape terrain in 1.21, so a mountain stays a mountain whatever it is
@@ -49,6 +51,8 @@ public final class RingBiomeSource extends BiomeSource {
 
     private static final TagKey<Biome> C_CAVE = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_cave"));
     private static final TagKey<Biome> C_UNDERGROUND = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_underground"));
+    /** Biomes seeded by their own rules, which cross every ring (data/exile_wilderness/tags/worldgen/biome/rings_pass.json). */
+    private static final TagKey<Biome> RINGS_PASS = TagKey.create(Registries.BIOME, ExileWilderness.id("rings_pass"));
     private static final TagKey<Biome> C_MOUNTAIN = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_mountain"));
 
     final BiomeSource delegate;
@@ -59,9 +63,13 @@ public final class RingBiomeSource extends BiomeSource {
     /** (ring, biome id hash) -> its stand-ins; cleared with each new layout. */
     private final Map<Long, List<Holder<Biome>>> standIns = new ConcurrentHashMap<>();
 
-    public RingBiomeSource(BiomeSource delegate, long seed) {
+    /** The Boundary Seas' biome, or null; in the possible biomes from the start, so feature order covers it. */
+    private final Holder<Biome> seaBiome;
+
+    public RingBiomeSource(BiomeSource delegate, long seed, Holder<Biome> seaBiome) {
         this.delegate = delegate;
         this.seed = seed;
+        this.seaBiome = seaBiome;
     }
 
     public BiomeSource delegate() {
@@ -95,16 +103,15 @@ public final class RingBiomeSource extends BiomeSource {
         return niches;
     }
 
-    /** Radius past which chunks generate empty (VoidEdge), or 0 for none; set by RingInstaller from the ring data. */
-    private volatile int voidRadius;
+    /** The Boundary Seas past the land's circle, or NONE; set by RingInstaller from the ring data. */
+    private volatile BoundarySea sea = BoundarySea.NONE;
 
-    void setVoidRadius(int radius) {
-        this.voidRadius = radius;
+    void setSea(BoundarySea sea) {
+        this.sea = sea;
     }
 
-    /** True for a chunk wholly beyond the world border when the ring data asks for a void there. Read by the mixins. */
-    public boolean isVoidChunk(int chunkX, int chunkZ) {
-        return VoidEdge.outside(voidRadius, chunkX, chunkZ);
+    public BoundarySea sea() {
+        return sea;
     }
 
     @Override
@@ -114,12 +121,17 @@ public final class RingBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        // Only ever returns biomes the climate map can, so feature and structure caches stay valid.
-        return delegate.possibleBiomes().stream();
+        // Only ever returns biomes the climate map can, so feature and structure caches stay valid; the Boundary Seas'
+        // biome too, which carries deep ocean's features in deep ocean's order.
+        Stream<Holder<Biome>> own = delegate.possibleBiomes().stream();
+        return seaBiome == null ? own : Stream.concat(own, Stream.of(seaBiome)).distinct();
     }
 
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        if (seaBiome != null && sea.sea((qx << 2) + 2, (qz << 2) + 2)) {
+            return seaBiome;
+        }
         Holder<Biome> b = delegate.getNoiseBiome(qx, qy, qz, sampler);
         RingLayout l = layout;
         if (l == null) {
@@ -250,7 +262,7 @@ public final class RingBiomeSource extends BiomeSource {
 
     static Kind classify(Holder<Biome> b) {
         if (b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_DEEP_OCEAN) || b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_BEACH)
-                || b.is(C_CAVE) || b.is(C_UNDERGROUND)) {
+                || b.is(C_CAVE) || b.is(C_UNDERGROUND) || b.is(RINGS_PASS)) {
             return Kind.PASS;
         }
         if (b.is(BiomeTags.IS_MOUNTAIN) || b.is(C_MOUNTAIN)) {

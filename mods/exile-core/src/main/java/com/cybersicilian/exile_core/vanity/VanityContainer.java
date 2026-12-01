@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.vanity;
 
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,8 +12,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The player's vanity places as a {@link Container}, read and written straight through to their {@link VanityItems}
- * attachment, so the inventory menu's slots sync them to the owner and a change is sent to everyone tracking them.
+ * The player's vanity places and row dyes as a {@link Container}, read and written straight through to their {@link
+ * VanityItems} attachment, so the inventory menu's slots sync them to the owner and a change is sent to everyone
+ * tracking them.
  */
 public final class VanityContainer implements Container {
     private final Player player;
@@ -21,7 +23,7 @@ public final class VanityContainer implements Container {
 
     private VanityItems items() { return player.getData(Vanity.ITEMS.get()); }
 
-    @Override public int getContainerSize() { return Place.values().length; }
+    @Override public int getContainerSize() { return VanityItems.SIZE; }
 
     @Override public boolean isEmpty() { return items().all().stream().allMatch(ItemStack::isEmpty); }
 
@@ -65,7 +67,9 @@ public final class VanityContainer implements Container {
     }
 
     @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) { return Vanity.fits(Place.values()[slot], stack, player); }
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return slot < VanityItems.PLACES ? Vanity.fits(Place.values()[slot], stack, player) : Dyes.fits(stack);
+    }
 
     /** One vanity place in the inventory menu. */
     public static final class VanitySlot extends Slot {

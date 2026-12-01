@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.vanity;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.block.entity.BannerPatterns;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The inventory gains the vanity slots without moving vanilla's; vanity shows over armour; a banner becomes a cloak. */
+/** The inventory gains the vanity and dye slots without moving vanilla's; vanity shows over armour; a banner becomes a cloak. */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class VanityGameTest {
@@ -32,9 +33,10 @@ public final class VanityGameTest {
     public static void theInventoryHasVanitySlotsAfterVanillas(GameTestHelper helper) {
         InventoryMenu menu = helper.makeMockPlayer(GameType.SURVIVAL).inventoryMenu;
         int vanilla = Vanity.OFFHAND_INDEX + 1;
-        helper.assertTrue(menu.slots.size() == vanilla + Place.values().length, "menu has " + menu.slots.size() + " slots");
+        helper.assertTrue(menu.slots.size() == vanilla + VanityItems.SIZE, "menu has " + menu.slots.size() + " slots");
         for (int i = 0; i < vanilla; i++) helper.assertFalse(menu.slots.get(i) instanceof VanitySlot, "vanilla slot " + i + " kept");
-        for (int i = vanilla; i < menu.slots.size(); i++) helper.assertTrue(menu.slots.get(i) instanceof VanitySlot, "slot " + i + " is vanity");
+        for (int i = vanilla; i < vanilla + VanityItems.PLACES; i++) helper.assertTrue(menu.slots.get(i) instanceof VanitySlot, "slot " + i + " is vanity");
+        for (int i = vanilla + VanityItems.PLACES; i < menu.slots.size(); i++) helper.assertTrue(menu.slots.get(i) instanceof DyeSlot, "slot " + i + " is a dye slot");
         Slot offhand = menu.slots.get(Vanity.OFFHAND_INDEX);
         helper.assertTrue(offhand.x == Vanity.OFFHAND_X && offhand.y == Vanity.BOTTOM_Y, "offhand moved below the grid");
         helper.succeed();

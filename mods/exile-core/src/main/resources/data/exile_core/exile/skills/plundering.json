@@ -10,9 +10,9 @@
   },
   "bonuses": [
     {
-      "stat": "plundering.coin_value_plunder",
+      "stat": "plundering.plunder_store",
       "at99": 0.3,
-      "text": "coin value of plunder at market"
+      "text": "plunder in a store"
     },
     {
       "stat": "plundering.slow_full_sack",
@@ -23,7 +23,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Weigh the Hoard: see a store's worth in coin before you open it"
+      "text": "Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it"
     },
     {
       "level": 45,
@@ -31,7 +31,7 @@
     },
     {
       "level": 70,
-      "text": "Strongbox: a camp's or ship's strongbox can be carried off whole in your arms (Carry On's carry) and opened at home"
+      "text": "Strongbox: a camp's or ship's store lifts whole in your arms however heavy (Carry On's carry), to open at home; the lift is plunder"
     },
     {
       "level": 99,
@@ -46,19 +46,19 @@
         {
           "id": "grab_and_go",
           "name": "Grab and Go",
-          "text": "shift-click empties a container into your sack while foes are near",
+          "text": "open a camp's store with foes near and what fits tips straight into your pack",
           "level": 15
         },
         {
           "id": "load_up",
           "name": "Load Up",
-          "text": "plunder taken beside your cart, boat or pack animal goes straight into it",
+          "text": "plunder taken beside your chest boat, chest minecart or pack animal goes straight into it",
           "level": 30
         },
         {
           "id": "divide_the_spoils",
           "name": "Divide the Spoils",
-          "text": "back at your seat, a sack splits evenly into your groupmates' storage",
+          "text": "plunder you carry off splits evenly with groupmates within 16 blocks",
           "level": 50
         },
         {

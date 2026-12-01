@@ -204,6 +204,37 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
+## Wearable dyes (2026-12-01)
+
+Five dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
+#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/gen_wearable_dye_art.py`.
+
+- `vanity/dye/Dyes`: registration (item, `dye_kind` and `dye_blend` components, the blend recipe, the synced
+  `exile_core:dye_kind` registry), the slot layout, what fits a dye slot, a stack's plain dye colour.
+- `vanity/dye/DyeKind`: a kind (name, program, palette, act, what a status dye reads) and its registry codec.
+- `vanity/dye/DyeProgram`: the eighteen programs in the shader's order, and which are per-vertex or see-through.
+- `vanity/dye/DyeBlend`: a blend's two to four colours, a gradient feet to head.
+- `vanity/dye/WearableDyeItem`: the vial: its name from the kind (or the blend's colours), its look as a tooltip.
+- `vanity/dye/BlendRecipe`: two to four plain dyes and a glass bottle make a blend (grid order); anything else in the
+  grid leaves it to the generated kind recipes.
+- `vanity/dye/DyeSlot`: a row's dye slot in the inventory menu (after the vanity slots; `VanityItems` keeps the dyes
+  at 5-9, so older saves load).
+- `vanity/dye/DyeGameTest`: the kinds load, a row dye keeps through save and the payload, shift-click finds the first
+  empty dye slot, a mordant recipe makes its kind, the blend recipe makes its colours in grid order.
+- `vanity/dye/client/DyeShader`: the `exile_core:rendertype_dyed_armor` core shader and the uniforms each look sets.
+- `vanity/dye/client/DyeLook`: a look's program and palette, the key dyed render types are cached by.
+- `vanity/dye/client/DyedRenderTypes`: dyed copies of textured entity render types (glint and scrolling types left
+  alone), read through `mixin/vanity/CompositeRenderTypeAccessor` and `CompositeStateAccessor`.
+- `vanity/dye/client/DyedBuffers`: the buffer source a dyed row draws through (armour via `mixin/vanity/
+  ArmorLayerDyeMixin`, the cloak via `CloakLayer`); a blend's height per vertex; the shader-pack fallback.
+- `vanity/dye/client/TintingConsumer`: recolours vertices for per-vertex looks and the shader-pack tint.
+- `vanity/dye/client/RowDye`: the dye on one row as drawn this frame.
+- `vanity/dye/client/StatusReadings`: a status dye's colour from its wearer's health, depth, hour, warmth or speed.
+- `vanity/dye/client/CapturedBuffers`: points Tinkers' captured armour buffer at the dyed one while a row draws.
+- `vanity/dye/client/ShaderPacks`: whether an Iris shader pack is in use (reflection).
+- `vanity/dye/client/DyeClient`: registers the shader and the vial's liquid tint.
+- `mixin/vanity/InventoryScreenDyeMixin`: narrows vanilla's player preview for the dye column (`VanityClient.narrowPreview`).
+
 ## One stamina wheel (2026-11-29)
 
 Paragliders and ParCool spend from Exile Core's stamina meter (`stamina/Stamina`), so one bar covers sprinting,

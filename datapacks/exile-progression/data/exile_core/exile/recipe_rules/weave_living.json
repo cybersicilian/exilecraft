@@ -1,0 +1,6 @@
+{
+  "_comment": "Weave pass, living lane, 2026-12-01 (#1403): recipes of items the purpose audit settled as cut. alexsmobs:komodo_spit_bottle is a brewing-stand ingredient only (Alex's Mobs registers its brews in code) and the brewing stand is cut, so nothing takes the bottle; komodo spit still makes slime balls.",
+  "remove": [
+    "alexsmobs:komodo_spit_bottle"
+  ]
+}

@@ -265,6 +265,16 @@ def main(argv):
     if "--index" in argv:
         idx_path = argv[argv.index("--index") + 1]
     rows, errors = read_rows()
+    # One row per id across families: two family files naming the same id with a different act or change leave the
+    # winner to file order, and the loser's hook, level band or recipe note silently stops counting (19 such ids on
+    # 2026-12-01: the instruments in gear and pastimes, two bosses in bosses and magic, #1403).
+    by_item = defaultdict(list)
+    for r in rows:
+        by_item[r["item"]].append(r)
+    for item, rs in sorted(by_item.items()):
+        if len({r["_family"] for r in rs}) > 1 and (len({r["act"] for r in rs}) > 1 or len({r["change"] for r in rs}) > 1):
+            where = ", ".join(f"{r['_family']}.csv:{r['_line']} ({r['change']}, act {r['act']})" for r in rs)
+            errors.append(f"{item} has rows in two families that disagree: {where}. Keep one")
     for e in errors:
         print("ERROR", e)
     idx = load_index(idx_path)

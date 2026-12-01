@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
+import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -43,7 +45,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * crafting grid (beside the offhand, which moves there). What is in them is drawn instead of the armour, but it gives
  * nothing. Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and pattern.
  * Items tagged {@code exile_core:vanity_only} are cosmetics the gear rule keeps out of the armour slots: equipping one
- * puts it in its vanity place instead.
+ * puts it in its vanity place instead. Each place has a dye slot too ({@link Dyes}): what it holds colours that row.
  */
 public final class Vanity {
     private Vanity() {}
@@ -76,6 +78,7 @@ public final class Vanity {
         ATTACHMENTS.register(modBus);
         ITEM_REG.register(modBus);
         SERIALIZERS.register(modBus);
+        Dyes.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
             for (DyeColor c : DyeColor.values()) e.accept(CloakItem.of(c));
@@ -91,12 +94,18 @@ public final class Vanity {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.client.VanityClient.init(modBus);
     }
 
-    /** The menu slots for {@code owner}'s vanity places, in place order (called from the inventory menu's constructor). */
+    /**
+     * The menu slots for {@code owner}'s vanity places, then their row dyes, each in place order (called from the
+     * inventory menu's constructor).
+     */
     public static List<Slot> slots(Player owner) {
         VanityContainer c = new VanityContainer(owner);
         List<Slot> out = new ArrayList<>();
         for (Place p : Place.values()) {
             out.add(p == Place.CAPE ? new VanitySlot(c, p, CAPE_X, BOTTOM_Y) : new VanitySlot(c, p, COLUMN_X, 8 + p.ordinal() * 18));
+        }
+        for (Place p : Place.values()) {
+            out.add(p == Place.CAPE ? new DyeSlot(c, p, Dyes.CAPE_X, BOTTOM_Y) : new DyeSlot(c, p, Dyes.BODY_X, 8 + p.ordinal() * 18));
         }
         return out;
     }

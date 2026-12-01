@@ -434,7 +434,7 @@ goety,structure:goety:dark_manor,Dark Manor,structure,5,Hardlands snowy forests,
 goety,structure:goety:graveyard,Graveyard,structure,5,"Hardlands forests, plains and savannas",,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
 goety,structure:goety:mangrove_tower,Mangrove Tower,structure,3,Frontier swamps,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
 goety,structure:goety:ominous_blacksmith,Ominous Blacksmith,structure,6,Hardlands mountains,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
-goety,structure:goety:royal_tribute,Royal Tribute,structure,5,"Hardlands forests, plains and savannas",,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
+goety,structure:goety:royal_tribute,Royal Tribute,structure,5,"Hardlands forests, plains and savannas",,,,worldgen,datapack,,"verb: landmark: a tribute shrine round a sculptured statue; its chests hold fixed contents, not a loot table (ectoplasm, haunted saplings, golden apples and a dark wand; or witch's herbs, seeds and nether wart); has_structure tag replaced with the ring's biomes; #569 tour"
 goety,structure:goety:sorcerous_keep,Sorcerous Keep,structure,5,Hardlands forests and mountains,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
 goety,structure:goety:spider_den,Spider Den,structure,3,Frontier forests,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour
 goety,structure:goety:wind_shrine,Wind Shrine,structure,6,Hardlands and Outlands mountains,,,,worldgen,datapack,,has_structure tag replaced with the ring's biomes; #569 tour

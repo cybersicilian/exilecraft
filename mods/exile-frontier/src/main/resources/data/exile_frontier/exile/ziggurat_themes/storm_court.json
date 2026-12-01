@@ -1,0 +1,20 @@
+{
+  "min_floor": 13,
+  "max_floor": 27,
+  "weight": 8,
+  "monsters": [
+    {
+      "entity": "minecraft:breeze",
+      "weight": 3
+    },
+    {
+      "entity": "minecraft:stray",
+      "weight": 2
+    },
+    {
+      "entity": "minecraft:zoglin",
+      "weight": 1
+    }
+  ],
+  "champion": "minecraft:zoglin"
+}

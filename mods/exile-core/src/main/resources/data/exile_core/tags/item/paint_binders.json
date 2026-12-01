@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "minecraft:egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:honeycomb",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooking_oil",
+      "required": false
+    }
+  ]
+}

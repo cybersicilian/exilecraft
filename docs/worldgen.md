@@ -44,7 +44,7 @@ vanilla-plus blocks, but the pack ships them to both).
 | Nether | Incendium | 5.4.4 | Big, varied Nether biomes and structures | Alpha on 1.21.x; the Act 4 to 5 rework sits on it (#41) |
 | Nether | Amplified Nether | 1.2.16 | A 256-high Nether: the "bigger Nether" | Same authors as Incendium, made to stack |
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
-| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
+| Structures | YUNG's API + Better Dungeons, Mineshafts, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
 | Structures | Abridged | 2.0.2 | Eleven bridges over creeks, rivers and canyons; two keep a chest | Replaced YUNG's Bridges (Ian, 2026-11-29): one bridge family, with canyon spans YUNG's lacked. Loot rewrite and a Tectonic placement check are #596 |
 
@@ -176,7 +176,7 @@ structure's content stays where the ledger put it.
 | Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
 | Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
 | Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
-| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal and its guardian: a boss arena, and the frames take eyes only once the guardian falls (replaces the Wither flag; Ian, 2026-11-29) | Planned |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal: a gatehouse over a newel stair to a vault with twelve frames round a lava well, the stronghold's corridor and library chests, the order's record, silverfish in the walls. Three in the Hardlands; eyes of ender fly to the nearest (LandmarkLocate). Strongholds are gone (Ian, 2026-12-01: "Ditch strongholds"; YUNG's Better Strongholds cut). Its guardian (a boss arena; the frames take eyes once it falls, replacing the Wither flag; Ian, 2026-11-29) is still to come | Built (guardian planned) |
 | Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
 | Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
@@ -206,7 +206,7 @@ refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monum
 (Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
 under every ring at Act 1. `/locate` and explorer maps skip a refused spot (#763). The `minecraft:` sets that Trek and D&T both
 overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
-strongholds back to vanilla's single entry, End cities on Nullscape's spacing 26 and separation 18, and Trek's
+strongholds switched off (a random spread at frequency 0, so no ring positions are computed; the Sealed Gate replaces them), End cities on Nullscape's spacing 26 and separation 18, and Trek's
 `stronghold_big` and four pillager outposts with no biomes.
 
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
@@ -408,7 +408,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
   | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera (mushroom fields retired 2026-11-30: the Foxfire Hollows replace them underground). |
-  | Border | 10,000 | | A square world border round the Foundry (`world_border`). |
+  | Border | 10,000 | | The land's circle round the Foundry (`world_border`); the Boundary Seas past it, 256 blocks at their narrowest, wrapping at 10,256. |
 
 - **Blooming Nature's sub-biomes take their parent's ring** (#581). Biolith places each inside a vanilla parent's
   climate (a share of it, or beside it), so each sits in the ring where its parent first appears: forest edge, flower
@@ -420,7 +420,9 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
   wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.
 - **What a ring does to a column.** Oceans, rivers, beaches and caves always pass through, so coasts and caves follow
-  the terrain. A land or mountain biome from a later ring is swapped for an allowed biome of the same kind that fits
+  the terrain; so do the biomes in the `rings_pass` tag, which something else seeds (Alex's Caves' cave biomes, stony
+  shores, Spawn's islands; Ian, 2026-12-01: "Biomes can cross rings too; it's just that they should be seeded
+  according to biome"). A land or mountain biome from a later ring is swapped for an allowed biome of the same kind that fits
   its climate and ground (Ian, 2026-11-29: "make sure biome generation follows reasonable tectonics and
   climatology"). A ring allows its own biomes and every inner ring's.
 - **Climate and ground decide the stand-in.** On each start Exile Wilderness samples the climate map (Tectonic's
@@ -447,22 +449,59 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); amethyst
   canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
   nothing they hold is found only there.
-- **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of
-  `world_border` blocks (10,000) round the Foundry once the server has started. A border set with `/worldborder` is
-  left alone. The Nether and the End get the same size and centre (vanilla's `DelegateBorderChangeListener` copies
-  the overworld's border to every other dimension, unscaled), so the Nether's border sits 10,000 Nether blocks out,
-  which is 80,000 overworld blocks; a portal's exit is clamped inside the target dimension's border, so no portal
-  opens onto the overworld's void. Confirm with `/worldborder get` in each dimension in the post-wave boot (#632).
-- **Void beyond the border.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
-  radius"), every overworld chunk wholly outside the border generates empty: no terrain, water, surface, caves,
-  structures, features or first mobs, so the world ends in open sky. Two mixins in Exile Wilderness
-  (`mixin/VoidEdge*Mixin`) ask the ring source (`VoidEdge`, unit-tested); a radius of 10,000 falls on a chunk edge,
-  so no chunk inside is cut. Boot-tested: chunk 624 (x up to 9,999) is whole, chunk 625 (x from 10,000) is empty.
-  A tree or building that starts inside can reach a block or two over the edge. Other dimensions are untouched.
+- **The land is a disc** (Ian, 2026-12-01: "use a disc, but move to a circular world builder"). Everything that
+  knows the edge of the land treats it as a circle of radius `world_border` (10,000) round the Foundry: the rings,
+  the pregen and placement. Only the sea past it is not round.
+- **The Boundary Seas** (Ian, 2026-12-01: "a 16 border radius of ocean around the edge of the world that wraps around
+  to the ocean on the other side so you can circumnavigate"; 16 chunks; `boundary_sea` in the ring data,
+  `world/sea/`). Past the land's circle is open sea, one biome (`exile_wilderness:boundary_sea`, "Boundary Seas": deep
+  ocean's features, darker water) and one named region ("the Boundary Seas", `Regions.BOUNDARY_SEAS`), out to a square
+  of half-side 10,256: 256 blocks of sea due north, south, east and west, widening to some 4,100 on the diagonals, so
+  the square's corners hold four wide seas joined by straits. Crossing the square's edge brings you in from the
+  opposite edge on the same line (`SeaWrap`): sail east along any line and you come back from the west. A boat or
+  mount goes with its riders, a relative teleport keeps speed and heading, and the water across is loaded ahead once
+  you are within 96 blocks of an edge. Things nobody rides drift on over the line into more sea.
+  - *The coast.* The land falls to the sea over its last 512 blocks: when the overworld loads, `SeaWiring` wires its
+    noise again with Tectonic's continentalness (`tectonic:noise/raw_continents`, or vanilla's without Tectonic)
+    eased toward deep ocean (`SeaContinents`, a density function type), so heights, roughness, rivers and the biome
+    climate all see the coast, and no land or Tectonic island stands past the circle. In code rather than a data
+    pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
+    the land's own lie; the circle itself is always sea.
+  - *Ocean structures* (shipwrecks, ruins, monuments) may stand in the Boundary Seas, as in any deep ocean.
+- **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's overworld border to
+  a square 1,024 blocks past the wrap (11,280 each way) once the server has started: a backstop for what drifts, its
+  wall never seen, since players wrap first. A border set with `/worldborder` is left alone, save the land-sized one
+  an earlier build set, which the sea outgrows. The overworld has no disc (`DiscBorder` is for the other dimensions,
+  below).
+- **Every dimension's border is scaled** (Ian, 2026-12-01: "Appropriately scale the other dimensions";
+  `DimensionBorders`, data in `data/exile_wilderness/rings/dimensions.json`). Vanilla copies the overworld's border to
+  every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's land
+  (twice `world_border`, not vanilla's border, which stands out past the sea) times its scale, as a disc
+  (`DiscBorder`, a mixin on `WorldBorder`: in-bounds checks, the distance to the edge and the portal clamp answer for
+  the circle inscribed in vanilla's square). Past a disc's edge a wind blows players back toward the centre
+  (`EdgeWind`: a push that grows the farther out, a gust and its sound). A dimension reached through coordinate-mapped portals takes its portal's mapping and
+  follows the overworld's centre: the Nether 1,250, the Undergarden 2,500, the Aether, Otherside and biter dimension
+  10,000, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
+  8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
+  2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out
+  (factory plots, Iron's pocket rooms, private cyberspace, Neo Vitae's dungeons, deep space, AE2's spatial storage)
+  get no border. Each scale's reason is in the data file. Sable's ship plots, some 20 million blocks out in every
+  level, keep Sable's answer: the disc only narrows vanilla's own square. Cosmonautics' one-time "limit the world
+  border?" prompt is pre-answered in the shipped client config, since its Yes resizes the border to 40,000.
 - **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
-  inside the border on every seed. Other mods' story structures (strongholds, ancient cities, monuments, Mowzie's
+  inside the border on every seed. Other mods' structures sparse enough to miss the disc are given the same placement
+  by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, Mowzie's
   Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
   border is #158's job.
+- **Structure spread** (Ian, 2026-12-01: "better distribution for mods structures"). Mods tuned their spacing for
+  endless worlds. `tools/worldgen/structure_spread.py` reads every structure set the pack ships, works out the annulus
+  each may stand in (its rings, the Foundry clearing, its dimension's disc less 128 blocks) and the placement attempts
+  it expects there; a set expecting fewer than 8 becomes landmark placement with `spread: even` (copies spread by area
+  over the annulus at the golden angle, each steered toward its own biomes, findable by `/locate` through
+  `LandmarkLocate`). Four today: Iron's citadel, the Nether devil and Nova's Nether structures in the Nether's small
+  disc, and the shrine tower. The report (`structure_spread.json`) lists every set with its reason; rerun after
+  adding a structure mod or changing the rings, and `--check` keeps the files in step.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
   turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
   their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands, one ring with no
@@ -482,7 +521,8 @@ and nudged toward its preferred biomes. Past `guaranteed_within` (10,000 blocks,
 widening circles, so with the border on there are none. Copies of one
 type are never closer than 3,500 blocks, and the spacing grows 20% per circle, so the far world thins out instead of
 repeating. Positions come from the world seed alone. `/exile_wilderness landmarks` lists them, and
-`/exile_wilderness goto <set> [n]` flies there. Vanilla `/locate` can't see this placement.
+`/exile_wilderness goto <set> [n]` flies there. `/locate`, explorer maps and eyes of ender find them too
+(`LandmarkLocate`, a mixin on vanilla's search, which knows only rings and random spread).
 
 **Built in code, ruined per copy.** Each type is a builder (`LandmarkKind`) laying its blocks from the copy's own
 seed: which side fell in, which panels are missing, where the moss and vines grow, snow where it's cold. Two copies
@@ -491,7 +531,8 @@ share a plan but never the same ruin. Each copy picks the highest dry ground nea
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
 brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
 The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
-"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, and its
+"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, named
+by Exile Core's name engine in the same culture (`docs/naming.md`), and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
 (`exile_wilderness:landmarks` in persistent data: name, kind, position, day). That record is what the map and the
@@ -623,10 +664,14 @@ from the seed alone, so nothing is saved and every player sees the same map.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
     "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
-  - *One naming table.* Landmark names and their founders and keepers come from `voices.json` too: a landmark's
-    name is its culture's `place` word, a person its `person` form ("{given} {place}"; "{given} the {epithet}" for
-    the Hollowed). `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server. A datapack's
-    copy renames the land, not the landmarks.
+  - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
+    word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy
+    renames the land, not the landmarks. People are named by one engine for the whole pack, Exile Core's
+    (`docs/naming.md`, #1541): a landmark's founder and keeper are its culture's `person` form there (the culture ids
+    are the same in both tables: settler, starwatch, artificer, hollowed), drawn from the landmark's seed, so they
+    sound like the townsfolk, merchants and raid chiefs of the same people. Core's `PeopleNames` answers from its jar
+    before any reload, so worldgen threads draw from it too. Commons' `TownNames` fallback is the Settler `place` part
+    of the same engine. Exile Wilderness therefore requires Exile Core.
 - **Players see it.**
   - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
     rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no

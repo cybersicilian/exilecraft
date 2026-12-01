@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.worldmap;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.world.places.LevelTerrain;
 import com.cybersicilian.exile_wilderness.world.rings.RingLayout;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -37,9 +38,9 @@ public final class WorldMapPage {
     private WorldMapPage() {
     }
 
-    /** The map as JSON; layout is the ring data (null outside a ring-laid level). */
+    /** The map as JSON; layout is the ring data (null outside a ring-laid level), sea the Boundary Seas (or NONE). */
     public static JsonObject json(WorldMapSampler.Result r, String dimension, long seed, int seaLevel, int border,
-                                  @Nullable RingLayout layout) throws IOException {
+                                  @Nullable RingLayout layout, BoundarySea sea) throws IOException {
         JsonObject o = new JsonObject();
         o.addProperty("version", 1);
         o.addProperty("dimension", dimension);
@@ -52,6 +53,12 @@ public final class WorldMapPage {
         o.addProperty("seaLevel", seaLevel);
         o.addProperty("border", border);
         o.addProperty("void", WorldMapSampler.VOID);
+        if (sea.on()) {
+            JsonObject s = new JsonObject();
+            s.addProperty("radius", sea.radius());
+            s.addProperty("half", sea.half());
+            o.add("sea", s);
+        }
         JsonArray rings = new JsonArray();
         for (int k = 0; layout != null && k < layout.ringCount(); k++) {
             JsonObject ring = new JsonObject();

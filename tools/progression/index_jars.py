@@ -7,6 +7,7 @@ src/main/resources does), indexed as if it were a jar: that is how mods we build
 (the `#c:` tags it defines, such as `c:glass_blocks/colorless`), found in the Gradle caches at the versions in
 pack/pack.toml; index_pack.sh passes those jars explicitly instead. The whole pack's index: tools/progression/index_pack.sh."""
 import sys, os, io, json, zipfile, re, glob
+import tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -38,6 +39,15 @@ def mods_toml(z):
     for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
         if n in z.namelist():
             raw = z.read(n).decode("utf-8", "replace")
+            # Only the jar's own [[mods]] tables: a [[dependencies.x]] table also carries a modId, and reading those
+            # listed every optional dependency (Cataclysm, Atmospheric, Mekanism...) as a mod the pack ships, so
+            # recipes waiting on an absent mod read as live (#1403).
+            try:
+                own = tomllib.loads(raw).get("mods", [])
+                return [{"id": m.get("modId"), "name": str(m.get("displayName", "")), "version": str(m.get("version", ""))}
+                        for m in own if isinstance(m, dict) and m.get("modId")]
+            except tomllib.TOMLDecodeError:
+                raw = re.split(r'^\s*\[+\s*dependencies', raw, maxsplit=1, flags=re.M)[0]
             ids = re.findall(r'modId\s*=\s*"([^"]+)"', raw)
             vers = re.findall(r'version\s*=\s*"([^"]+)"', raw)
             names = re.findall(r'displayName\s*=\s*"([^"]+)"', raw)

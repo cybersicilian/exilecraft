@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.cybersicilian.exile_wilderness.geo.Cells;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 
@@ -203,6 +204,34 @@ public final class RingLayout implements Cells {
     /** The ring's outer radius in blocks from the ring data, or -1 past the last ring (the world map draws them). */
     public int outer(int ring) {
         return ring >= 0 && ring < rings.size() ? rings.get(ring).outer() : -1;
+    }
+
+    /** The Boundary Seas past the land's circle (RingInstaller sets it with the layout), or NONE. */
+    private volatile BoundarySea sea = BoundarySea.NONE;
+
+    void setSea(BoundarySea sea) {
+        this.sea = sea;
+    }
+
+    @Override
+    public boolean boundarySea(double x, double z) {
+        return sea.sea(x, z);
+    }
+
+    /** Sixteen points mid-strait round the land, the first due north. */
+    @Override
+    public int[][] boundaryProbes() {
+        BoundarySea s = sea;
+        if (!s.on()) {
+            return new int[0][];
+        }
+        double r = s.radius() + s.width() / 2.0;
+        int[][] out = new int[16][];
+        for (int i = 0; i < out.length; i++) {
+            double a = 2 * Math.PI * i / out.length;
+            out[i] = new int[] {(int) Math.round(r * Math.sin(a)), (int) Math.round(-r * Math.cos(a))};
+        }
+        return out;
     }
 
     /** The ring's name from the ring data ("wake"), or "beyond" past the last ring. */

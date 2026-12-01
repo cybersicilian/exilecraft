@@ -46,6 +46,11 @@ public final class FrontierClient {
     }
 
     @SubscribeEvent
+    public static void registerParticles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.GLINT.get(), GlintParticle.Provider::new);
+    }
+
+    @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(CryopodRenderer.DOOR);
     }

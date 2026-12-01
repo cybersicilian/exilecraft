@@ -1,0 +1,7 @@
+{
+  "_comment": "Eyes of ender fly toward the Sealed Gates, which replace strongholds (2026-12-01).",
+  "replace": true,
+  "values": [
+    "exile_wilderness:sealed_gate"
+  ]
+}

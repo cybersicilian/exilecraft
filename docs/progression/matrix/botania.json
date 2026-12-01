@@ -53,8 +53,9 @@
           "takes": [
             {"from": "botania:infusion", "via": "part", "what": "manasteel, mana pearl, mana diamond and mana quartz from the pool"},
             {"from": "botania:stones", "via": "part", "what": "livingrock as every rune's reagent"},
-            {"from": "tfmg:industry", "via": "material", "what": "#c:ingots/steel infused into manasteel"},
-            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "runes, terrasteel and the elven materials are assembled on the enchanting apparatus"}
+            {"from": "alloyed:alloys", "via": "material", "what": "#c:ingots/steel infused into manasteel"},
+            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "runes, terrasteel and the elven materials are assembled on the enchanting apparatus"},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "manasteel, elementium and terrasteel grow as resource crops, mystical flower grist makes the sixteen flowers, and Gaia spirit grist makes life essence (Acts 7-10)", "optional": true}
           ]},
         "trinkets": {"name": "Accessories", "pillar": "magic", "act": 4,
           "role": "Verb accessories in the trinket slots, each a verb no other mod gives: cirrus amulet (double jump), ring of correction, hand of ender, manaseer monocle, worldshaper's sextant, goddess charm, third eye, and the Flügel Tiara (flight, Act 9).",

@@ -1,0 +1,17 @@
+{
+  "_comment": "Weave pass, tech lane (#1403, 2026-12-01). remove: recipes of golem upgrades the ledger cuts or hides (the Enchanted Golden Apple and Extendo upgrades are stat tiers, rule 2; the Wroughtnaut upgrade, its ingot and the ingot's eight assembly recipes need the Wroughtnaut's axe or helm, both cut), and of Oritech's basic battery, which no kept recipe takes. keep: two Superb Warfare special recipes the generated rule file removed while their items stay: vehicle_reset is the Vehicle Reset Kit's only function, smoke_dye colours the kept smoke grenade.",
+  "remove": [
+    "modulargolems:enchanted_gold",
+    "modulargolems:push",
+    "modulargolems:wroughtnaut",
+    "modulargolems:wroughtnaut_ingot",
+    "modulargolems:sequenced_assembly/wroughtnaut_assemble_*",
+    "oritech:assembler/battery",
+    "oritech:centrifuge/fluid/batteryacid",
+    "oritech:motor/manualbattery"
+  ],
+  "keep": [
+    "superbwarfare:vehicle_reset",
+    "superbwarfare:smoke_dye"
+  ]
+}

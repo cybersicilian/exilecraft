@@ -5,7 +5,6 @@
     "createaddition": "Crafts & Additions",
     "tfmg": "TFMG",
     "createdieselgenerators": "Diesel Generators",
-    "create_new_age": "Create: New Age",
     "oritech": "Oritech",
     "ae2": "AE2",
     "celestech": "CelesTech",
@@ -42,6 +41,9 @@
     {"kind": "part", "from": "celestech:containment_crystal", "to": "oritech:dubios_container", "why": "Oritech's dubious container holds a CelesTech containment crystal, so the ultra core and what it builds lean on the space tier."},
     {"kind": "part", "from": "celestech:quantum_circuit", "to": "ae2:quantum_ring", "why": "AE2's quantum bridge entangles through a CelesTech quantum circuit: the network reaches other worlds with the space tier's part."},
     {"kind": "part", "from": "ae2:certus_quartz_crystal", "to": "create:refined_radiance", "why": "Create's refined radiance is light caught in AE2's certus (Chromatic Return, Act 7)."},
+    {"kind": "part", "from": "tfmg:fireproof_bricks", "to": "oritech:foundry_block", "why": "Oritech's foundry (and its powered furnace) is lined with TFMG's fireproof brick: the Act 1 refractory holds the Act 7 heat."},
+    {"kind": "part", "from": "tfmg:fireproof_bricks", "to": "celestech:plasma_arc_furnace", "why": "CelesTech's plasma arc furnace is lined with the same fireproof brick."},
+    {"kind": "part", "from": "celestech:quantum_circuit", "to": "rocketnautics:magnetic_stabilizer", "why": "Rocket guidance runs on a CelesTech quantum circuit (the stabilizer and the sputnik both take one): the Act 9 stellar tier is in the rocket, beside the titanium alloy (#397)."},
     {"kind": "product", "by": "oritech:grinder", "to": "create:crushed_raw_zinc", "why": "Oritech's fragment forge crushes raw zinc into Create's crushed zinc, which Create's fans wash: the new tier feeds the old line."},
     {"kind": "product", "by": "oritech:foundry", "to": "create:brass_ingot", "why": "Oritech's foundry alloys Create's brass, the mechanism metal every Create build needs."},
     {"kind": "flow", "carrier": "rotation", "from": "create", "to": "createaddition", "how": "A Create shaft turns a Crafts & Additions alternator (Act 3, 88% efficient).", "issue": "#120"},
@@ -58,7 +60,6 @@
   ],
   "seams": [["create", "createaddition"], ["create", "tfmg"], ["create", "createdieselgenerators"], ["createdieselgenerators", "oritech"], ["create", "oritech"], ["create", "ae2"], ["createaddition", "oritech"], ["oritech", "ae2"], ["oritech", "celestech"], ["ae2", "celestech"]],
   "open_calls": [
-    "Oritech's multiblocks at Act 3-4: the design document's Multiblocks table puts the pulverizer and foundry at Act 3 and the centrifuge and assembler at Act 4, but the ledger holds all of Oritech at Act 7 (nickel). Default kept: Act 7, with Immersive Engineering (#329) filling Acts 4-6.",
-    "Cosmonautics' rockets and thrusters: its jar is not in the indexed client, so no part hand-off from CelesTech is checked. Default: none until the jar is indexed."
+    "Oritech's multiblocks at Act 3-4: the design document's Multiblocks table puts the pulverizer and foundry at Act 3 and the centrifuge and assembler at Act 4, but the ledger holds all of Oritech at Act 7 (nickel). Default kept: Act 7, with Immersive Engineering (#329) filling Acts 4-6."
   ]
 }

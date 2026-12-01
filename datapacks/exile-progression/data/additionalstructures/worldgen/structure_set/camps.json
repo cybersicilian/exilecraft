@@ -1,0 +1,24 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-12-01 Additional Structures duplicates, #1403): every structure in this set is cut (campsites: our wayside Cold Camp does the job (exile_wilderness:cold_camp); rule 1, one structure per job); frequency 0 keeps the set valid. Structures: additionalstructures:camp_1, additionalstructures:camp_2, additionalstructures:camp_3.",
+  "placement": {
+    "salt": 98222113,
+    "separation": 40,
+    "spacing": 50,
+    "type": "minecraft:random_spread",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "additionalstructures:camp_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:camp_2",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:camp_3",
+      "weight": 1
+    }
+  ]
+}
