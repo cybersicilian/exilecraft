@@ -1517,3 +1517,13 @@ An empty hand on a pot both took back the last ingredient (#704) and, by the ves
 (Farmer's Delight's own heat reading) with nothing finished to take, it stirs (a sound and splashes, nothing moves);
 off the fire it takes the last ingredient back. No recipe asks for stirs yet ("some recipes may ask for stirs" stays
 open).
+
+## Keystone herbs in the world (#1310; lane herbs75)
+
+1. **Where they grow (defaults; biome tags `exile_core:keystone_herb/<herb>`, so a pack can widen one without code).**
+   Sunwort: plains and floral biomes (`#c:is_plains`, `#c:is_floral`), a patch in one chunk of three, since the life
+   flask needs it at Act 0. Nightlace: swamps and jungles, one in four. Rainleaf: deserts and savanna, one in five.
+   Frostspine: snowy biomes and taiga, one in four. Gravebell: `#c:is_spooky` (dark forest) one in six, a stand-in until
+   the Dissonance exists (Ian's call). Flickerroot: lush caves, small clusters on moss found by scanning down from the
+   cave air. Cinderbloom: the Nether, single plants placed only where lava is within 2 blocks (one up or down), as its
+   moment needs.
