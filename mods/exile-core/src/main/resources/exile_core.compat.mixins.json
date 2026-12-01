@@ -54,7 +54,8 @@
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
-    "jumpoverfences.client.FenceHopMixin"
+    "jumpoverfences.client.FenceHopMixin",
+    "irons.client.SpellWheelKitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

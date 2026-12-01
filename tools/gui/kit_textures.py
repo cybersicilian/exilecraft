@@ -75,7 +75,8 @@ def _sprites(ns, *names):
 CREATE = _sprites("create", "player_inventory", "schematics", "schematics_2", "filters", "filters_2", "curiosities",
                   "curiosities_2", "display_link", "schedule", "schedule_2", "assemble", "computer",
                   "frogport_and_mailbox")
-IRONS = _sprites("irons_spellbooks", "arcane_anvil", "inscription_table", "scroll_forge", "gui_vanilla")
+IRONS = _sprites("irons_spellbooks", "arcane_anvil", "inscription_table", "scroll_forge", "gui_vanilla") + [
+    ("assets/irons_spellbooks/textures/gui/icons.png", "spell_hud")]
 TINKERS = _sprites("tconstruct", "tinker", "generic", "panel", "blank", "blank_extra_row", "part_builder", "worktable",
                    "tool_inventory", "melter", "alloyer", "heater", "heating_structure", "duct", "icons")
 # name, Gradle cache glob for the pack's pin, rules
@@ -224,6 +225,51 @@ def engrave(im):
     return out
 
 
+# Iron's spell bar and wheel frames in icons.png (SpellBarOverlay, SpellWheelOverlay; #340): (x, y, w, h) -> how
+# each is re-inked. Frames keep their shading but take a brass ramp (bright for the selection, dark for the rest,
+# leather for a spell cast from an item rather than the spellbook); the veil over unselected spells is the kit's
+# outline brown and the cooldown fill is parchment, both at their own alpha. The cast and mana bars in the same atlas
+# are off (IronsSpellbooksCompat), so they stay as they are.
+BRASS_RAMP = [(0.0, OUTLINE), (0.35, BRASS_DARK), (0.7, BRASS), (1.0, BRASS_HI)]
+DARK_BRASS_RAMP = [(0.0, OUTLINE), (0.5, 0x5E4A32), (1.0, BRASS_DARK)]
+LEATHER_RAMP = [(0.0, OUTLINE), (0.5, 0x4A3020), (1.0, 0x7A5038)]
+SPELL_HUD = [
+    ((0, 84, 22, 22), BRASS_RAMP),          # the selected spell's frame
+    ((22, 84, 22, 22), DARK_BRASS_RAMP),    # an unselected spellbook spell: frame and veil
+    ((44, 84, 22, 22), DARK_BRASS_RAMP),    # the cooldown frame and its fill
+    ((66, 84, 22, 22), DARK_BRASS_RAMP),    # every slot's backing ring
+    ((132, 84, 22, 22), LEATHER_RAMP),      # an unselected spell from an item
+    ((0, 106, 32, 32), DARK_BRASS_RAMP),    # the wheel's frame
+    ((32, 106, 32, 32), BRASS_RAMP),        # the wheel's frame on the selected spell
+]
+COOLDOWN = (0xFF, 0xFF, 0xFF)   # Iron's cooldown fill; its other translucent pixels are the veil
+
+
+def ramp_of(stops, t):
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        if t <= t1:
+            return mix(c0, c1, (t - t0) / (t1 - t0))
+    return rgb(stops[-1][1])
+
+
+def spell_hud(im):
+    """Iron's spell bar and wheel frames in brass, its veil and cooldown fill in the kit's ink and parchment."""
+    im = im.convert("RGBA")
+    px = im.load()
+    for (x0, y0, w, h), stops in SPELL_HUD:
+        box = [(x, y) for y in range(y0, y0 + h) for x in range(x0, x0 + w) if px[x, y][3] > 0]
+        lum = {p: sum(px[p][:3]) / 3 for p in box if px[p][3] == 255}
+        lo, hi = min(lum.values(), default=0), max(lum.values(), default=255)
+        for p in box:
+            r, g, b, a = px[p]
+            if a < 255:   # translucent: the veil darkens, the cooldown fill lightens
+                c = rgb(OUTLINE) if (r, g, b) != COOLDOWN else rgb(0xEEDFB8)
+            else:
+                c = ramp_of(stops, (lum[p] - lo) / (hi - lo) if hi > lo else 0.0)
+            px[p] = (*c, a)
+    return im
+
+
 def write(name, im, z=None):
     out = OUT / name
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -242,7 +288,9 @@ def recolour(jar, rules):
             if kind is None:
                 continue
             im = Image.open(io.BytesIO(z.read(name)))
-            write(name, engrave(im) if kind == "icon" else kit(im, kind == "panel", PANEL_RECTS.get(name)), z)
+            out = engrave(im) if kind == "icon" else spell_hud(im) if kind == "spell_hud" \
+                else kit(im, kind == "panel", PANEL_RECTS.get(name))
+            write(name, out, z)
             count += 1
     return count
 
