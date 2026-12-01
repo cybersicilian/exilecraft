@@ -108,15 +108,28 @@ final class Pockets {
         return pockets;
     }
 
+    /**
+     * Takes everything the pockets hold (filled first when due) and leaves them empty: a fallen mark's pockets turned
+     * out by Looting (#1501). A boss's one pocket is still filled only once.
+     */
+    static List<ItemStack> empty(ServerLevel level, LivingEntity mark, Mark kind, ServerPlayer thief) {
+        List<ItemStack> out = new ArrayList<>(stored(level, mark, kind, thief));
+        out.removeIf(ItemStack::isEmpty);
+        List<ItemStack> none = new ArrayList<>();
+        for (int i = 0; i < POCKETS; i++) none.add(ItemStack.EMPTY);
+        write(level.registryAccess(), mark, none, filled(mark));
+        return out;
+    }
+
+    /** The table a mark's pockets fill from: {@code <entity namespace>:pickpocket/<entity path>}. */
+    static ResourceKey<LootTable> table(LivingEntity mark) {
+        ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(mark.getType());
+        return ResourceKey.create(Registries.LOOT_TABLE,
+                ResourceLocation.fromNamespaceAndPath(type.getNamespace(), "pickpocket/" + type.getPath()));
+    }
+
     private static List<ItemStack> roll(ServerLevel level, LivingEntity mark, Mark kind, ServerPlayer thief) {
-        ResourceKey<LootTable> key;
-        if (kind == Mark.BOSS) {
-            key = mark.getLootTable();
-        } else {
-            ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(mark.getType());
-            key = ResourceKey.create(Registries.LOOT_TABLE,
-                    ResourceLocation.fromNamespaceAndPath(type.getNamespace(), "pickpocket/" + type.getPath()));
-        }
+        ResourceKey<LootTable> key = kind == Mark.BOSS ? mark.getLootTable() : table(mark);
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.THIS_ENTITY, mark)
                 .withParameter(LootContextParams.ORIGIN, mark.position())

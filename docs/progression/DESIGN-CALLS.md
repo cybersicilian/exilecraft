@@ -4960,3 +4960,42 @@ challenges. It can be parkour, puzzles, etc." Calls made with defaults (full des
    forsakes it (abandoned just the same); one death collapses it for everyone, the others put out alive.
 7. **Loot**: nine band tables (one a terrace) and an apex table of coins, crystals and the Frontier's metals; legendary
    prefabs are a follow-up (see HANDOFF.md).
+
+## Crime skills: the five's unlocks and perks (#1501; 2026-12-01)
+
+Calls made with defaults while building Looting, Plundering, Grave Robbing, Arson and Bounty Hunting's unlocks, perks
+and bonuses (Core `crime/`; docs/progression/skills-niche-6.md carries the new wording):
+
+1. **One set of pockets.** A body's search rolls Pickpocketing's pockets table for its kind (`<ns>:pickpocket/<path>`),
+   else its own drops once more, and Turn Out Their Pockets (20) takes what its pockets still hold, so a foe you
+   lifted from first has less to find. Rule 1: one mod per job; a separate `pockets/` table set is dropped.
+2. **A search is held** for a second and a half (the client's repeated use, no tick), so `looting.search_time` and
+   Quick Hands have something to cut. Strip the Fallen (45) is a second search of the same body, not an "instead",
+   and never yields a cut item (`c:hidden_from_recipe_viewers`).
+3. **Keys and Notes carries a map**, not a key: no camp keys exist, and a vanilla explorer map to the nearest
+   `#exile_core:niche/hostile_camps` is the rumour made diegetic.
+4. **Ammo Belt tops up** the quiver or pouch slot already holding that ammunition; an empty slot never fills itself
+   (the ammo slots' own rule).
+5. **No sack yet.** Grab and Go tips a camp's store into your pack when you open it with a foe near; Divide the
+   Spoils splits plunder with groupmates within 16 blocks at the take, not "back at your seat". The Plunder Sack
+   (45) and its slow bonus wait on a tailored sack (#1552).
+6. **Plunder's bonus is more plunder in a store** (`plundering.plunder_store`, the chest-finds roll in a camp), not
+   coin value at market: marking plunder to price it would stop it stacking. Weigh the Hoard is a rap (left click)
+   that shows a dial of the store's worth, its loot rolled as opening would.
+7. **Strongbox is any camp store.** No strongbox block exists: at Plundering 70 a camp's container lifts whole
+   however heavy (Carry On), and the lift is the take.
+8. **A robbed grave wakes its dead** one time in three, less the bonus: the mechanic the wake bonus, Hush Now and
+   Restless Help all read. Hush Now keeps them down; Restless Help at night raises them on your side for a minute
+   (they glow; when the glow ends they crumble), Hush Now or not. Quiet Spade cancels vibrations in a crypt; Let
+   Them Lie stops a crypt's spawners while you're within 16 blocks.
+9. **Slow Burn is sneak-lit** and judged at the flame: a smouldering wisp (an area-effect cloud of smoke) burns out
+   in half a minute and sets the block alight, and the arson is reported then with whoever sees you then.
+10. **Strike Anywhere takes any tool** (`c:tools`) with flint in the off hand; "metal" isn't a tag the pack keeps.
+11. **Backdraft and Burn It Down never touch a player** (co-op). Pyromaniac checks every two seconds only for a
+    player with fires set in the last five minutes.
+12. **A named foe** is a hostile with a custom name (Legends' raid leaders). No Escape pins one for a minute after
+    your hit, and Legends keeps a pinned leader from fleeing at dawn or when its band breaks.
+13. **Gated, not cut:** the law-bound pieces stay on #1501 (Bounty Hunting's posters, Bring Them In, Manacles,
+    Retainer and bounty coin; Fill It In; Not Me); new items on #1552 (Firebomb and its radius, Fuse Trail, Plunder
+    Sack and its slow); Legends systems on #1553 (First Pick, Trophy, Dread Name, Heirloom, Barrow King,
+    Description, Stakeout, Trail).

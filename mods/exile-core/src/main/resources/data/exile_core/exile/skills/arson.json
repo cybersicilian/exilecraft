@@ -23,7 +23,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Slow Burn: a fire you set smoulders for half a minute before it flames (one scheduled tick), time to walk off; a witness who arrives after can't name you"
+      "text": "Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames, time to walk off; it's judged at the flame, so a witness who arrives after can't name you"
     },
     {
       "level": 45,
@@ -35,7 +35,7 @@
     },
     {
       "level": 99,
-      "text": "Pyromaniac: standing by a fire you set heals you slowly (on the stamina tick)"
+      "text": "Pyromaniac: standing by a fire you set heals you slowly (half a heart every two seconds)"
     }
   ],
   "branches": [
@@ -46,7 +46,7 @@
         {
           "id": "strike_anywhere",
           "name": "Strike Anywhere",
-          "text": "strike a spark with any flint and any metal tool",
+          "text": "flint in one hand and any tool in the other strikes a spark",
           "level": 15
         },
         {
@@ -58,7 +58,7 @@
         {
           "id": "backdraft",
           "name": "Backdraft",
-          "text": "open a door on a burning room and a gout of flame hits whatever stands before it",
+          "text": "open a door on a burning room and a gout of flame hits whatever stands before it, never a player",
           "level": 50
         },
         {

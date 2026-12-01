@@ -12,6 +12,9 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.bus.api.IEventBus;
+import com.cybersicilian.exile_core.crime.Stores;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -22,7 +25,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * Exploration's {@code exploration.finds} (#1266): a chest whose loot a player opens first (a dungeon's, a ruin's, a
  * village's: any {@code chests/} table) may hold one more of one of its stackable finds, with the bonus as the chance
  * (50% at Exploration 99). Only the loot already rolled grows, so nothing a chest couldn't hold appears, and nothing
- * unstackable (gear, a map, a book) is ever copied. Read once when the loot is rolled, never per tick.
+ * unstackable (gear, a map, a book) is ever copied. Read once when the loot is rolled, never per tick. Grave goods and
+ * plunder ride the same roll ({@link Stores#moreFinds}, #1501).
  */
 public final class ChestFinds extends LootModifier {
     static final String STAT = "exploration.finds";
@@ -42,11 +46,13 @@ public final class ChestFinds extends LootModifier {
         if (!context.getQueriedLootTableId().getPath().startsWith("chests/")) return loot;
         if (!(context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p) || p instanceof FakePlayer) return loot;
         if (SkillPassives.chance(p, STAT)) growOne(loot, context.getRandom());
+        Vec3 at = context.getParamOrNull(LootContextParams.ORIGIN);
+        if (at != null) Stores.moreFinds(p, context.getLevel(), BlockPos.containing(at), loot, context.getRandom());
         return loot;
     }
 
     /** One more of a random stackable stack with room; true when one grew. */
-    static boolean growOne(List<ItemStack> loot, RandomSource random) {
+    public static boolean growOne(List<ItemStack> loot, RandomSource random) {
         List<ItemStack> room = loot.stream().filter(s -> !s.isEmpty() && s.isStackable() && s.getCount() < s.getMaxStackSize()).toList();
         if (room.isEmpty()) return false;
         room.get(random.nextInt(room.size())).grow(1);
