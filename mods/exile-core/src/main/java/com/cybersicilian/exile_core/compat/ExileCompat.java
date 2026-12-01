@@ -80,6 +80,7 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(DYNAMIC_TREES)) modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(TreeTonicsGameTest.class); e.register(StaticTreesGameTest.class); });   // #809; no static trees
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.MODID)) com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.init();   // lived-through lunar events (#907)
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.cif.FishTraps.MODID)) com.cybersicilian.exile_core.compat.cif.FishTraps.init(modBus);   // Fish Traps (#1062)
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // the lich form: no bodily needs (#669) and its tree (forms/)
         if (mods.isLoaded(PARCOOL)) {
