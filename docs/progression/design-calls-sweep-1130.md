@@ -716,3 +716,15 @@ Defaults for the kobold warrens' nightly band (`legends/raid_forces/kobolds.json
 5. **A snare holds, it doesn't hurt**: the first player (not creative) or townsperson to walk in gets Slowness VII for
    3 seconds (no walking), and the snare is spent. Monsters step over it. It drops nothing, breaks with one hit and
    rots after a day, so a night's snares don't pile up round the town.
+
+## Angler nodes on Tide (#1150-#1153)
+
+Ian (30 Nov, question cards): lures wear out slowly and are mended at the bench; night lines are a baited rod in a
+rod holder; Legend Seeker marks the two biome legendaries on maps and shows the other five as signs on the water.
+Defaults taken:
+
+1. **Lure (#1151).** `exile_core:lure`, a tied fly, goes in the rod's bait slot (the Tinkers rod by hand) and wears by
+   one per fish instead of being eaten (Tide fork change 8): 64 fish to a lure, read as Ian's "about 64 casts" since
+   bait is spent per fish. Bait speed +1 (Tide's plain bait is +2), no luck. Tied from an iron nugget, a feather and
+   string; mended with a feather (a fresh lure back); both at the workbench and both train Fishing
+   (`exile/recipe_skills/fishing.json`, Fishing 30, soft). Only an angler with Lure Making can put one on a rod.

@@ -114,7 +114,16 @@ public class BaitContents {
             if (stack == null || stack.isEmpty()) return;
             int index = findStackIndex(stack);
             if (index == -1) return;
-            this.items.get(index).shrink(1);
+            // Friendsgiving fork (FORK.md, change 8): bait that takes damage (a lure) wears by one instead of being eaten.
+            ItemStack bait = this.items.get(index);
+            if (bait.isDamageableItem()) {
+                ItemStack worn = bait.copy();
+                worn.setDamageValue(worn.getDamageValue() + 1);
+                if (worn.getDamageValue() >= worn.getMaxDamage()) worn.setCount(0);
+                this.items.set(index, worn);
+                return;
+            }
+            bait.shrink(1);
         }
 
         public void shrinkAll() {

@@ -37,7 +37,7 @@ public final class FishingPerksGameTest {
     private FishingPerksGameTest() {}
 
     /** A fresh angler at the test's centre with these perk nodes taken. */
-    static ServerPlayer angler(GameTestHelper h, String name, String... perks) {
+    public static ServerPlayer angler(GameTestHelper h, String name, String... perks) {
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.nameUUIDFromBytes(name.getBytes()), name));
         for (String perk : perks) ExileXp.of(p).progress().restorePerk(perk);
         Vec3 at = h.absoluteVec(new Vec3(1.5, 1, 1.5));
@@ -47,12 +47,12 @@ public final class FishingPerksGameTest {
     }
 
     /** Posts a catch of {@code caught} for {@code p}, as a rod does when it reels in. */
-    static void land(ServerPlayer p, ItemStack caught) {
+    public static void land(ServerPlayer p, ItemStack caught) {
         land(p, caught, p.position());
     }
 
     /** Posts a catch of {@code caught} for {@code p} on a hook at {@code at}. */
-    static void land(ServerPlayer p, ItemStack caught, Vec3 at) {
+    public static void land(ServerPlayer p, ItemStack caught, Vec3 at) {
         FishingHook hook = new FishingHook(p, p.level(), 0, 0);
         hook.setPos(at);
         NeoForge.EVENT_BUS.post(new ItemFishedEvent(List.of(caught), 1, hook));
@@ -136,7 +136,7 @@ public final class FishingPerksGameTest {
     }
 
     /** Right-clicks {@code hook} onto a rod in {@code p}'s inventory; true when the perk gate refused it. */
-    static boolean clipRefused(ServerPlayer p, Item hook) {
+    public static boolean clipRefused(ServerPlayer p, Item hook) {
         ItemStackedOnOtherEvent e = new ItemStackedOnOtherEvent(new ItemStack(hook), new ItemStack(Items.FISHING_ROD),
                 p.inventoryMenu.getSlot(9), ClickAction.SECONDARY, p, SlotAccess.NULL);
         PerkUses.onStack(e);

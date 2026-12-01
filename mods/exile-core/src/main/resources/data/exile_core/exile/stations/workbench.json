@@ -14,7 +14,7 @@
       "count": 2
     }
   },
-  "recipes": ["fruitsdelight:graft/*", "exile_core:survey/*"],
+  "recipes": ["fruitsdelight:graft/*", "exile_core:survey/*", "exile_core:lure*"],
   "also": [
     "exile_core:crafting_stump"
   ]

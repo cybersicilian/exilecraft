@@ -1002,6 +1002,14 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:lure",
+      "act": 5,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
       "id": "mint_lib:template_spawn_egg",
       "act": 0,
       "change": "hide"

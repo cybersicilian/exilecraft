@@ -64,6 +64,7 @@ public final class Fishing {
         NeoForge.EVENT_BUS.addListener(Fishing::onFished);
         FishRelease.init(modBus);
         FishingPerks.init();
+        com.cybersicilian.exile_core.fishing.Tackle.init(modBus);
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 

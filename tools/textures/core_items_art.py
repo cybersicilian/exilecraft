@@ -181,4 +181,23 @@ ART: dict[str, tuple[list[str], Legend]] = {
     ], {**pal("brass", DIGITS), **pal("leather", "a_b"), **pal("steel", "A_BCDE"),
             **pal("parchment", "_P_r_RQ"), "n": ("ink", 0), "t": ("ink", 1),
             "k": ("blackened_iron", 2)}),
+    # Lure Making (#1151): a streamer fly on an iron hook, red thread at the head, a pale hackle trailing.
+    "lure": ([
+        "................",
+        "..........AAA...",
+        ".........AC.BA..",
+        "..........ABA...",
+        ".........rtsr...",
+        ".......fgrtsr...",
+        ".....fghgrtsr...",
+        "....fhiihfrsr...",
+        "...fhiihgf.AB...",
+        "..fhihgff..AB...",
+        "..fgggf....AB...",
+        "...fff.....AB.A.",
+        "...........AB.CA",
+        "...........ACBBA",
+        "............AAA.",
+        "................",
+    ], {**pal("steel", "_A_B_C"), **pal("ember", "r_st"), **pal("bone", "_fg_hi")}),
 }

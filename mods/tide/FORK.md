@@ -80,6 +80,10 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    tackle without the angling table, and Tide's rods and the angling table are cut from the pack (recipe rule
    `exile_core/exile/recipe_rules/tide.json`, their chest loot off, `overrideVanillaRod=false`).
 
+8. **Worn bait.** Bait that takes damage wears by one per fish instead of being eaten (`BaitContents.Mutable.shrinkStack`),
+   and comes off the rod when worn out. Exile Core's lure (`exile_core:lure`, durability 64, Lure Making #1151) is the
+   one such bait; its speed is ordinary bait data (`data/tide/bait/exile_core/lure.json` in Core).
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
