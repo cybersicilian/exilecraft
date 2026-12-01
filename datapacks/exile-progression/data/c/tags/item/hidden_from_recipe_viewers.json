@@ -19710,6 +19710,10 @@
       "required": false
     },
     {
+      "id": "culturaldelights:avocado_sapling",
+      "required": false
+    },
+    {
       "id": "culturaldelights:bamboo_mat",
       "required": false
     },
@@ -19787,6 +19791,10 @@
     },
     {
       "id": "culturaldelights:glow_wine",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon_sapling",
       "required": false
     },
     {
@@ -22578,6 +22586,10 @@
       "required": false
     },
     {
+      "id": "exile_core:rubber_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:sea_salt",
       "required": false
     },
@@ -22587,6 +22599,10 @@
     },
     {
       "id": "exile_legends:rat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon_sapling",
       "required": false
     },
     {
@@ -23290,6 +23306,10 @@
       "required": false
     },
     {
+      "id": "fruitsdelight:bayberry_sapling",
+      "required": false
+    },
+    {
       "id": "fruitsdelight:cranberry",
       "required": false
     },
@@ -23303,6 +23323,50 @@
     },
     {
       "id": "fruitsdelight:durian_helmet",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:persimmon_sapling",
       "required": false
     },
     {
