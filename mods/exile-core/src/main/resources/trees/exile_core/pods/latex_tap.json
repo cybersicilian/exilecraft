@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "exile_wilderness",
   "block_registry_name": "latex_tap",
   "max_age": 2,
   "minimum_radius": 3,

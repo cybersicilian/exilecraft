@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "fruitsdelight",
   "block_registry_name": "durian_fruit",
   "item_stack": "fruitsdelight:durian",
   "block_shapes": [

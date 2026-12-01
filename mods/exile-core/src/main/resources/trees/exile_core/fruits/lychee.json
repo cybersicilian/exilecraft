@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "fruitsdelight",
   "block_registry_name": "lychee_fruit",
   "item_stack": "fruitsdelight:lychee",
   "block_shapes": [

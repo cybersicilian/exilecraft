@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "culturaldelights",
   "block_registry_name": "lemon_fruit",
   "item_stack": "culturaldelights:lemon",
   "block_shapes": [

@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "fishofthieves",
   "block_registry_name": "thieves_mango_fruit",
   "item_stack": "fishofthieves:mango",
   "block_shapes": [

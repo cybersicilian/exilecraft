@@ -341,7 +341,9 @@ def build(woods, jars):
 
     for fid, fr in sorted(woods.get("fruits", {}).items()):
         block, (ns, name) = f"{fid}_fruit", fr["item"].split(":", 1)
-        put(f"trees/{NS}/fruits/{fid}.json", {"block_registry_name": block, "item_stack": fr["item"], "block_shapes": [
+        # Dynamic Trees checks only_if_loaded for every registry entry (JsonRegistryResourceLoader.prepareJson), fruits too (#1315).
+        put(f"trees/{NS}/fruits/{fid}.json", {"only_if_loaded": fr.get("mod") or ns, "block_registry_name": block,
+                                              "item_stack": fr["item"], "block_shapes": [
             {"function": "fruit", "parameters": {"width": w, "height": h, "stem_length": st}} for w, h, st in FRUIT_SIZES],
             **fr.get("extra", {})})
         sprite = fr.get("sprite") or jars.model(f"{ns}:item/{name}").get("layer0") or f"{ns}:item/{name}"
@@ -360,7 +362,9 @@ def build(woods, jars):
         ages, low = pd["ages"], pd.get("minimum_radius", 4)
         sides = {"south": 0, "west": 90, "north": 180, "east": 270}
         shape = {"function": "pod", "parameters": {"width": 4, "height": 5, "stem_length": 4, "side_offset": 5}}
-        put(f"trees/{NS}/pods/{pid}.json", {"block_registry_name": pid, **({"item_stack": pd["item"]} if pd.get("item") else {}),
+        mod = pd.get("mod") or (pd["item"] if pd.get("item") else next(g["texture"] for g in ages if g)).split(":")[0]
+        put(f"trees/{NS}/pods/{pid}.json", {"only_if_loaded": mod, "block_registry_name": pid,
+                                            **({"item_stack": pd["item"]} if pd.get("item") else {}),
                                             "max_age": len(ages) - 1, "minimum_radius": low, "block_shapes": {
             side: [{**shape, "parameters": {**shape["parameters"], "side": side}} for _ in ages] for side in sides},
             **pd.get("extra", {})})

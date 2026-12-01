@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "fruitsdelight",
   "block_registry_name": "fig_fruit",
   "item_stack": "fruitsdelight:fig",
   "block_shapes": [

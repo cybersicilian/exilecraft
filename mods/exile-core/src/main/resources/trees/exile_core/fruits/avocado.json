@@ -1,4 +1,5 @@
 {
+  "only_if_loaded": "culturaldelights",
   "block_registry_name": "avocado_fruit",
   "item_stack": "culturaldelights:avocado",
   "block_shapes": [
