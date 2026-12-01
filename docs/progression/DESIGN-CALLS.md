@@ -4932,3 +4932,31 @@ diversity of names." One engine names every person (docs/naming.md). Defaults ap
 4. **The Founding Record speaks in its factions' tongues:** the order's people take Artificer (some Starwatch) names
    and its posts, towers and workshops Artificer place names; survivors and their villages are Settler.
 5. **Coined words pass spelling rules and a deny list** (slurs and crude words) and are redrawn when they fail.
+
+## The Scintillant Sands and the ziggurat (2026-12-01)
+
+Ian, 1 Dec: a DCSS-like ziggurat in a twilight crystal desert, the **Scintillant Sands**; 27 floors, each smaller,
+harder and richer; leave when a floor is cleared (never to return, and the ruin can be demolished) or climb on; a
+death inside deletes everything carried and the ziggurat with it. Then: "it doesn't have to just be combat
+challenges. It can be parkour, puzzles, etc." Calls made with defaults (full design: `docs/ziggurat.md`):
+
+1. **The Sands are a Frontier-ring biome (Acts 3 to 4)**, guaranteed twice in the ring and taking some desert slots;
+   floor 1 is a fair Act 3 fight and the apex runs past Act 10 (Exile level 20 to 100). One line of
+   `rings/overworld.json` moves it.
+2. **One ziggurat per Sands patch, built in place from code** at the patch's deepest point when it is first entered,
+   not as a worldgen structure, so it sits at the true centre and works in old worlds.
+3. **Settle each piece (rule 1, one verb each).** Scintillant sand *glitters*: a look of sand, tagged as sand, not a
+   new material. Glimmer crystal *lights* the twilight (light 8, drops itself; no shard, so no material role to
+   collide with). The ziggurat's own blocks (seal, Egress Stone, ward, glyph tile, sinking sand, trial plate) are
+   structure-only: no loot, hidden from EMI, dragon- and wither-proof. The masonry is vanilla sandstone, so a spent
+   ruin demolishes into nothing of worth.
+4. **Three trials, from the seed**: combat (monsters and wards), parkour (stepping stones over sinking sand to a
+   plate) and glyphs (a Lights Out panel in the north wall). Floor 1 and the champion floors (9, 18, 27) always
+   fight; floors 2 to 4 show one of each; from 10 a floor stacks two, from 19 three; parkour only to floor 21, where
+   the rooms still fit a course. A floor clears when all its trials are done.
+5. **A parkour fall is a floor down, not a death**, since death costs everything: the player lands about six blocks
+   below and climbs back. Harder is wider gaps (1 to 3 blocks) and raised stones from floor 5.
+6. **Multiplayer**: the gate's ten seconds make the party; the Egress takes the whole party out; escaping another way
+   forsakes it (abandoned just the same); one death collapses it for everyone, the others put out alive.
+7. **Loot**: nine band tables (one a terrace) and an apex table of coins, crystals and the Frontier's metals; legendary
+   prefabs are a follow-up (see HANDOFF.md).
