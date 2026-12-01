@@ -40,7 +40,8 @@
             {"from": "dndesires:stirling_engine", "via": "power", "what": "rotation from fuel at Act 1, before steam"},
             {"from": "deeperdarker:otherside", "via": "material", "what": "the Otherside's sculk stone and gloomslate ores crush like any ore", "optional": true},
             {"from": "oritech:machines", "via": "material", "what": "nickel, platinum and uranium ores crush on the wheels (Acts 7-8)", "optional": true},
-            {"from": "ae2:certus", "via": "material", "what": "certus quartz in refined radiance (Act 7); the same hand-off is in the weave", "optional": true}
+            {"from": "ae2:certus", "via": "material", "what": "certus quartz in refined radiance (Act 7); the same hand-off is in the weave", "optional": true},
+            {"from": "exile_wilderness:ores", "via": "material", "what": "cassiterite ore crushes on the wheels to crushed raw tin, like its Act 1 siblings (rule 3)"}
           ]},
         "burner": {"name": "Blaze burner: Heated on coal, Superheated on a blaze cake", "pillar": "power", "act": 1,
           "role": "The heat under basins and boilers: a crafted coal burner gives Heated from Act 1 (brass, alloys), and a blaze cake from Nether material gives Superheated at Act 4.",

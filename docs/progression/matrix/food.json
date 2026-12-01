@@ -5,35 +5,15 @@
     "dropthemeat": {
       "name": "Drop the Meat (extended to the pack's animals)",
       "subsystems": {
-        "meat": {
-          "name": "Meat from every animal",
-          "pillar": "survive",
-          "act": 0,
+        "meat": {"name": "Meat from every animal", "pillar": "survive", "act": 0,
           "role": "Every animal you kill feeds you: vanilla animals drop their own meat, every pack animal with none drops the butchery cut of its kind, and the meats break into Farmer's Delight's cuts on the cutting board.",
+          "leaf": "Ends in the body.",
           "takes": [
-            {
-              "from": "exile_core:taxonomy",
-              "via": "gate",
-              "what": "Systema class and order pick the cut"
-            },
-            {
-              "from": "amcdelight:butchery",
-              "via": "part",
-              "what": "the five cuts (game, predator, small game, fowl, reptile)"
-            },
-            {
-              "from": "farmersdelight:kitchen",
-              "via": "part",
-              "what": "cutting board: minced beef, mutton chops, chicken cuts"
-            },
-            {
-              "from": "exile_core:food",
-              "via": "hook",
-              "what": "calories and spoilage"
-            }
-          ],
-          "leaf": "Ends in the body."
-        }
+            {"from": "exile_core:taxonomy", "via": "gate", "what": "Systema class and order pick the cut"},
+            {"from": "amcdelight:dishes", "via": "hook", "what": "the butchery hands out its five cuts (game, predator, small game, fowl, reptile) through loot modifiers, for every pack animal with no meat of its own"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board, where its meats are cut"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
       }
     },
     "seeddelight": {
@@ -82,7 +62,8 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 1, 5"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage for every dish"},
             {"from": "tfmg:industry", "via": "material", "what": "cast iron in the cooking pot, skillet and stove (Act 1)", "optional": true},
-            {"from": "create:food", "via": "material", "what": "wheat flour and dough in pie crust, pasta and cookies"}
+            {"from": "create:food", "via": "material", "what": "wheat flour and dough in pie crust, pasta and cookies"},
+            {"from": "dropthemeat:meat", "via": "part", "what": "its raw meats cut on the board into minced beef, mutton chops, chicken cuts and bacon"}
           ]},
         "crops": {"name": "Wild crops, cabbage, tomato, onion, rice, straw", "pillar": "settle", "act": 0,
           "role": "Foraged wild crops planted into fields, plus straw and canvas from cut grass: the vegetables and fibre the kitchen needs that vanilla farming lacks.",
@@ -550,6 +531,19 @@
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cooking pot and cutting board"},
             {"from": "farmersdelight:crops", "via": "material", "what": "cooked and fried rice, onion and tomato"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "farmers_spell": {
+      "name": "Farmer's Spell 'n Spell Book",
+      "subsystems": {
+        "gluttony": {"name": "The School of Gluttony and the arcane kitchen", "pillar": "magic", "act": 3,
+          "role": "A ninth school of food spells, and an arcane pot whose dishes take Iron's essences and the schools you know.",
+          "leaf": "meals and spells: its dishes are in the food table",
+          "takes": [
+            {"from": "irons_spellbooks:spells", "via": "host", "what": "the school, scrolls and casting"},
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "the cooking pot, dough and sauces"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, Channeling"}
           ]}
       }
     }

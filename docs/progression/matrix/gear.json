@@ -41,7 +41,8 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Smithing 5"},
             {"from": "minecraft:terrain", "via": "material", "what": "clay, sand and gravel for grout; sand for casts"},
             {"from": "tconstruct:slime_islands", "via": "material", "what": "sky slime for slimesteel"},
-            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8)", "optional": true}
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8)", "optional": true},
+            {"from": "createaddition:rolling", "via": "material", "what": "electrum (#c:ingots/electrum is Crafts & Additions' ingot) melts to molten electrum; diamond grit melts to molten diamond"}
           ]},
         "modifiers": {"name": "Modifiers: worktable, reinforcements, crystals", "pillar": "fight", "act": 1,
           "role": "Where a built tool gains abilities: reinforcements, modifier crystals, trims and enchantments turned into modifiers at the worktable; the slot other mods' gear ideas land in.",
@@ -223,6 +224,6 @@
     "mantle": "Neo Mantle: library for Neo Tinkers'; no content.",
     "apothic_attributes": "Attribute library (crit, life steal, armour pierce) that affixes and gems roll on; its potion effects ride on Core's alchemy flasks. No items of its own.",
     "apothic_spawners": "Spawner module cut by config (#49): runes and modifiers removed, spawners stay fixed. Inert; may leave the manifest.",
-    "immersive_armors": "Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:modifiers."
+    "immersive_armors": "Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:assembly."
   }
 }

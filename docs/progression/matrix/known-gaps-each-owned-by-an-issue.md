@@ -30,6 +30,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `blueprint` | nature | Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden. |
 | `codxlib` | fauna | Library for Alex's Mobs. |
 | `coroutil` | nature | Library for Weather, Storms & Tornadoes. |
+| `cosycritters` | fauna | Client only: ambient particles (birds, moths, tiny spiders), no items, mobs or recipes. Its tells are in the ledger's mechanic rows (docs/progression/design-calls-mod-wave-1201-b.md). |
 | `create_better_motors` | create-power | All content cut: stat tiers of the Crafts & Additions motor and alternator plus an off-table ore. |
 | `create_mixed_casing` | create-core | All content cut: merged into Create Encased (wave 3, design call 9). |
 | `create_new_age` | create-power | No longer in the pack (#1106, Ian 2026-11-30): its solar heating plate was the last kept piece; the factory engine grid (biomass burner Act 6, geothermal vents Act 7) and Oritech's big solar panel (Act 8) cover it. Every row is cut. |
@@ -45,6 +46,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `createornithopterglider` | vehicles | Cut (Ian, 2026-11-29: "Paraglider early, cut glider"): Paragliders is the one glider. |
 | `createschematicchecker` | create-core | QoL: compares a placed build with its schematic; no content of its own. |
 | `createtrackmap` | vehicles | A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items. |
+| `createtranscontinental` | vehicles | Cut 2026-12-01 (Ian: get rid of the infinite railway): roads (Via Romana) are the world's travel network; players lay railways with Create. |
 | `creatingspace` | late-tech | Dropped from the pack (hook 11, #120): design call 1 gives space to Cosmonautics and CelesTech. |
 | `cucumber` | nature | Library for Mystical Agriculture. |
 | `cumulus_menus` | aether | Embedded in the Aether: its title-screen menus. |
@@ -61,7 +63,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `ftblibrary` | frameworks | Library for FTB Ultimine; its two items are technical and hidden. |
 | `guideme` | magic | Guide library for AE2; its item is hidden. |
 | `hapi` | fauna | Library for Hybrid Birds. |
-| `immersive_armors` | gear | Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:modifiers. |
+| `immersive_armors` | gear | Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:assembly. |
 | `immersive_portals_core` | bosses | Left the pack (Ian, 2026-11-30, #1228; ROSTER, Not added on purpose): its see-through doorways cost every player all the time. Exile Core's SeeThroughPortals stays as the extension point and returns empty, so the Descent takes its plain-teleport fallback. |
 | `infiniverse` | ars | Dimension library bundled in the Ars jar; registers no content (the planarium that used it is cut). |
 | `integrated_api` | aether | Library for Integrated Aether's structures; no content of its own. |

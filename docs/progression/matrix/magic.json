@@ -9,23 +9,9 @@
           "role": "Folk magic from wild herbs: ground at the mortar, burnt in pairs at the censer, offered at the ritual table. Its herbs are Alchemy ingredients; its brews are Alchemy brews.",
           "leaf": "Ends in the Alchemy bench and the ritual table's plants",
           "takes": [
-            {"from": "exile_core:alchemy", "via": "part", "what": "herbs walk the map; Hexalia's effects are brews"},
-            {"from": "exile_core:chemists_bench", "via": "part", "what": "element nodes take the lab's sulfur, sea salt, saltpeter, quicklime"},
-            {"from": "butterflies:silk", "via": "part", "what": "silk for the cobweb and the silk idol"},
-            {"from": "exile_tinkers:assembly", "via": "part", "what": "Hexalia's gear: twenty Tinkers prefabs built from its nodes, herbs and silk (the athame bleeds resin and carves the ritual brazier)"}
-          ]}
-      }
-    },
-    "farmers_spell": {
-      "name": "Farmer's Spell 'n Spell Book",
-      "subsystems": {
-        "gluttony": {"name": "The School of Gluttony and the arcane kitchen", "pillar": "magic", "act": 3,
-          "role": "A ninth school of food spells, and an arcane pot whose dishes take Iron's essences and the schools you know.",
-          "leaf": "meals and spells: its dishes are in the food table",
-          "takes": [
-            {"from": "irons_spellbooks:spells", "via": "host", "what": "the school, scrolls and casting"},
-            {"from": "farmersdelight:kitchen", "via": "part", "what": "the cooking pot, dough and sauces"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, Channeling"}
+            {"from": "exile_core:alchemy", "via": "hook", "what": "Hexalia's brew effects are Core brews on the Alchemy map; its own small cauldron is cut (rule 1)"},
+            {"from": "exile_core:chemistry", "via": "part", "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt"},
+            {"from": "butterflies:bugs", "via": "part", "what": "silk moth silk (Hexalia's own silk merged into it) in the silk idol"}
           ]}
       }
     },
@@ -50,7 +36,8 @@
             {"from": "irons_spellbooks:mages", "via": "drop", "what": "school reagents: frozen bone, permafrost, divine pearl, ice spider parts"},
             {"from": "neovitae:blood", "via": "gate", "what": "the blood vial, the blood school's reagent, is filled on the Ara Vitae (500 LE), with Iron's blood cauldron as a stand-in until it is cut"},
             {"from": "exile_core:skills", "via": "gate", "what": "Arcana 5 (table, forge, common ink) up to Arcana 46 (legendary ink)"},
-            {"from": "exile_core:stations", "via": "gate", "what": "both blocks are pieces of the Arcana bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "both blocks are pieces of the Arcana bench"},
+            {"from": "exile_core:chemistry", "via": "gate", "what": "common ink is iron-gall ink made in the leaching tub at the Chemist's bench (#1124)"}
           ]},
         "wards": {"name": "Ward rings and loot charms", "pillar": "magic", "act": 2,
           "role": "Verb accessories in the trinket slots: fire, frost and poison wards, seeing the invisible, knocking attackers back, plus the loot-only amulets and boss rings.",

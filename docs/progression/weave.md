@@ -83,16 +83,16 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 
 | Takes from → | Create | Crafts & Additions | TFMG | Diesel Generators | Oritech | AE2 | CelesTech | Cosmonautics | Create Simulated | Create Aeronautics |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Create | · |  | 4 |  |  | 5 |  | 1 | 8 |  |
-| Crafts & Additions | 29 | · |  |  |  |  |  |  |  |  |
-| TFMG | 17 |  | · |  |  |  |  |  |  |  |
-| Diesel Generators | 38 | 2 | 12 | · | 10 |  |  |  |  |  |
-| Oritech | 59 | 24 | 8 |  | · | 20 | 2 |  |  |  |
-| AE2 | 10 | 8 |  |  | 36 | · | 2 |  |  |  |
-| CelesTech | 12 |  | 4 |  | 110 | 17 | · | 4 |  |  |
-| Cosmonautics | 23 |  |  |  |  | 4 | 8 | · |  |  |
-| Create Simulated | 74 |  |  |  |  |  |  |  | · |  |
-| Create Aeronautics | 19 |  |  |  |  |  |  |  | 8 | · |
+| Create | · |  | 4 |  |  | 5 |  | 1 | 7 |  |
+| Crafts & Additions | 17 | · |  |  |  |  |  |  |  |  |
+| TFMG | 9 |  | · |  |  |  |  |  |  |  |
+| Diesel Generators | 21 | 1 | 6 | · | 5 |  |  |  |  |  |
+| Oritech | 41 | 13 | 4 |  | · | 12 | 1 |  |  |  |
+| AE2 | 5 | 4 |  |  | 18 | · | 1 |  |  |  |
+| CelesTech | 6 |  | 2 |  | 97 | 15 | · | 4 |  |  |
+| Cosmonautics | 12 |  |  |  |  | 2 | 4 | · |  |  |
+| Create Simulated | 41 |  |  |  |  |  |  |  | · |  |
+| Create Aeronautics | 10 |  |  |  |  |  |  |  | 4 | · |
 
 ## Islands
 

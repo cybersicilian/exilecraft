@@ -68,7 +68,8 @@
             {"from": "naturalist:animals", "via": "drop", "what": "fat, the scorpion's poison gland and game meat in the roster"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "elastic tendon, kangaroo meat, moose ribs and the purpose-audit drops (cockroach, dropbear claw, gazelle horn and more) in the roster"},
             {"from": "quark:critters", "via": "drop", "what": "crab shell (the Sidestep draught: faster strafing) and the wraith's soul bead (the Soulsight draught: hostile creatures glow through walls)"},
-            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
+            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"},
+            {"from": "hexalia:herbcraft", "via": "material", "what": "its wild herbs are alchemy ingredients, each with its own path on the map; Hexalia's draughts and five new brews are keyed by them (alchemy_hexalia.py)"}
           ]},
         "racks": {"name": "Racks and the brew shelf", "pillar": "store", "act": 0,
           "role": "Storage you can see: weapons, armour and brews kept where they show (the brew shelf, bottles set down on a surface), read by nearby storage.",
@@ -192,6 +193,17 @@
             {"from": "exile_commons:market", "via": "hook", "what": "the daily coin wage"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"},
             {"from": "exile_command:command_post", "via": "hook", "what": "station workers are hired from the post"}
+          ]},
+        "taxonomy": {"name": "The Systema: a scientific name for every creature and plant", "pillar": "explore", "act": 0,
+          "role": "One table of names for the living world (docs/bestiary.md): every creature in the pack has a genus and species, with its class, order and family behind them, so kin across mods share a genus, and each plant has its flora species. Other systems read it by name alone: bestiary pages, the butchery cut, the species check on food.",
+          "root": "A table of names: it needs only the creatures and plants to exist."},
+        "chemistry": {"name": "The Chemist's lab: bench, leaching tub, roasting hearth and retort", "pillar": "make", "act": 0,
+          "role": "Hand chemistry from Act 0 at one skeuomorphic station (#1120, chemistry-early.md): each tool around the bench does one verb (the leaching tub soaks ash, bark and pyrite, the hearth roasts ore and lime, the retort distils from Act 1), and the salts and ink it makes feed scribing and ritual magic. It trains Chemistry.",
+          "takes": [
+            {"from": "exile_core:fire", "via": "power", "what": "a lit fire under the hearth and the retort"},
+            {"from": "chemlib:elements", "via": "material", "what": "what it isolates are ChemLib's elements and compounds (sulfur, quicklime, the salts)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Chemistry"},
+            {"from": "exile_core:stations", "via": "gate", "what": "its pieces are made on the crafting stump"}
           ]}
       }
     },
@@ -278,7 +290,8 @@
             {"from": "species:paleontology", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "species:hostiles", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
-            {"from": "mobs_of_mythology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+            {"from": "mobs_of_mythology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "exile_core:taxonomy", "via": "hook", "what": "a page's scientific name, kin and weaknesses come from the Systema"}
           ]},
         "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
           "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
@@ -365,13 +378,33 @@
             {"from": "undergarden:catacombs", "via": "drop", "what": "the Forgotten Guardian's forgotten ingot is forgotten metal (Homeground), #616"},
             {"from": "create:processing", "via": "material", "what": "brass in the bandolier and opening shot modifiers; brass and iron sheets in the steampunk and heavy looks", "optional": true},
             {"from": "deeperdarker:otherside", "via": "part", "what": "sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log", "optional": true},
-            {"from": "alexscaves:creatures", "via": "part", "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347", "optional": true}
+            {"from": "alexscaves:creatures", "via": "part", "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347", "optional": true},
+            {"from": "chemlib:elements", "via": "material", "what": "lead in the Lead Lined modifier"}
           ]},
         "act0_tools": {"name": "Act 0 tools", "pillar": "fight", "act": 0,
           "role": "Flint, stone and copper tools by hand before the smeltery.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "flint, stone"},
             {"from": "exile_core:pottery", "via": "part", "what": "copper cast in moulds"}
+          ]},
+        "assembly": {"name": "The assembly bench: tools, prefabs and looks", "pillar": "fight", "act": 0,
+          "role": "Where gear is put together in the world: parts are laid out on a bench and assembled on a plan. A prefab is another mod's gear rebuilt as a real Tinkers item on a fixed plan of parts and fittings, born with its set's gimmick, with fewer slots, modifiable and graded like any Tinkers piece (rule 6, #1007); a look template redraws armour with another set's model.",
+          "leaf": "Gear: it ends in the player's hands.",
+          "takes": [
+            {"from": "tconstruct:tools", "via": "part", "what": "Tinkers parts: blades, handles, plating and maille"},
+            {"from": "hexalia:herbcraft", "via": "part", "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)"},
+            {"from": "butterflies:bugs", "via": "part", "what": "silk moth silk in the Hexalia prefabs"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"}
+          ]},
+        "molten": {"name": "Molten pack metals and the filled ingot mold", "pillar": "make", "act": 1,
+          "role": "A molten fluid for every pack metal Tinkers has none for (#1494: bellbronze, scorchsteel, cinderite, manasteel, terrasteel, elementium, froststeel, lithium, titanium and the rest), at Tinkers' units, so each melts and casts in the smeltery like Tinkers' own; and the one filled ingot mold, which holds whichever metal a spout poured into it.",
+          "takes": [
+            {"from": "tconstruct:smeltery", "via": "gate", "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)"},
+            {"from": "molten_metals:pour", "via": "part", "what": "the iron ingot mold: filled by a spout it becomes the filled mold"},
+            {"from": "exile_frontier:bosses", "via": "material", "what": "bellbronze, scorchsteel and cinderite, the boss metals"},
+            {"from": "chemlib:elements", "via": "material", "what": "lithium and titanium"},
+            {"from": "botania:materials", "via": "material", "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)", "optional": true},
+            {"from": "rocketnautics:alloy", "via": "material", "what": "titanium alloy (Act 9)", "optional": true}
           ]}
       }
     },
@@ -382,6 +415,11 @@
           "role": "A grove biome of giant trees: a wood set with every wood block, and hollow elders to explore.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map"}
+          ]},
+        "ores": {"name": "Cassiterite, echo ore and enderite ore", "pillar": "explore", "act": 1,
+          "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "stone, deepslate and the outer End's end stone"}
           ]}
       }
     },
