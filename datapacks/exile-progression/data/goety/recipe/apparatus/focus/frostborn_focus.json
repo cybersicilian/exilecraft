@@ -16,7 +16,7 @@
       "item": "minecraft:packed_ice"
     },
     {
-      "tag": "c:gems/diamond"
+      "item": "ars_nouveau:water_essence"
     },
     {
       "item": "minecraft:tnt"
@@ -25,7 +25,7 @@
       "item": "minecraft:packed_ice"
     },
     {
-      "tag": "c:gems/diamond"
+      "item": "ars_nouveau:conjuration_essence"
     },
     {
       "item": "minecraft:blue_ice"

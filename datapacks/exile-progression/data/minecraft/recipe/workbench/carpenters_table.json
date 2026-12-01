@@ -5,10 +5,10 @@
       "item": "minecraft:crafting_table"
     },
     "A": {
-      "tag": "c:ingots/copper"
+      "item": "minecraft:flint"
     },
     "I": {
-      "tag": "c:ingots/copper"
+      "item": "minecraft:flint"
     },
     "P": {
       "tag": "minecraft:planks"

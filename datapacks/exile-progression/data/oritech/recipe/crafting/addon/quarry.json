@@ -5,7 +5,7 @@
       "tag": "oritech:plating"
     },
     "c": {
-      "tag": "c:gems/diamond"
+      "item": "oritech:laser_mirror"
     },
     "f": {
       "tag": "c:plates/plastic"

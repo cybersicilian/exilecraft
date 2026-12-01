@@ -8,7 +8,7 @@
   ],
   "ingredients": [
     {
-      "tag": "c:ingots/cobalt"
+      "item": "irons_spellbooks:blood_vial"
     },
     {
       "type": "neoforge:single",

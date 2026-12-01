@@ -139,12 +139,12 @@
    "key": {
     "K": "minecraft:coal_block",
     "F": "tfmg:fireproof_bricks",
-    "H": "#c:ingots/platinum",
+    "H": "#c:ingots/graphite",
     "S": "oritech:superconductor",
     "A": "exile_core:blast_furnace",
     "R": "#c:dusts/redstone"
    },
-   "why": "Platinum arc electrodes (platinum's role: plasma arc) fed by a superconductor, fireproof lining (6x3, Act 9)."
+   "why": "Graphite arc electrodes (graphite's role: contacts that wear) fed by a superconductor, fireproof lining (6x3, Act 9)."
   },
   {
    "item": "celestech:security_console",
