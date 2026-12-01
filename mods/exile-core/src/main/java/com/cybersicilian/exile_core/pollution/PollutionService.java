@@ -7,7 +7,9 @@ import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.api.PollutionAccess;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,7 +32,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * unload events, so a step reads only each loaded chunk's block entities, never every block. Land absorption samples
  * sixteen surface columns of each polluted loaded chunk per step ({@link LandAbsorption}); an unloaded chunk keeps its
  * last sampled rate, or the table's default if it was never sampled. Heavy air withers leaves the same way, by a few
- * random columns per chunk and step ({@link #wither}).
+ * random columns per chunk and step ({@link #wither}), and nests found in the same block entity pass blight and creep
+ * ({@link NestBlight}).
  */
 public final class PollutionService implements PollutionAccess {
     public static final PollutionService INSTANCE = new PollutionService();
@@ -40,7 +43,7 @@ public final class PollutionService implements PollutionAccess {
     private final Map<ResourceKey<Level>, Map<Long, Double>> land = new ConcurrentHashMap<>();
 
     /** How many leaves down from the top of a column one withering reaches (a crown's top layers, not the tree). */
-    private static final int WITHER_DEPTH = 4;
+    static final int WITHER_DEPTH = 4;
 
     private PollutionService() {}
 
@@ -72,17 +75,27 @@ public final class PollutionService implements PollutionAccess {
 
     /** The air each chunk's emitters add in one step (negative where scrubbers win). */
     public Map<Long, Double> emission(ServerLevel level) {
+        return scan(level, null);
+    }
+
+    /**
+     * One pass over the ticking chunks' block entities: the air their emitters add this step, and (into {@code nests},
+     * when given) where the table's nests stand, so blight and creep cost no second scan.
+     */
+    private Map<Long, Double> scan(ServerLevel level, @javax.annotation.Nullable List<BlockPos> nests) {
         PollutionTable table = PollutionTable.INSTANCE;
         AirModel.Params p = table.model();
         Map<Long, Double> out = new HashMap<>();
         Map<Long, LevelChunk> chunks = loaded.get(level.dimension());
         if (chunks == null) return out;
+        boolean findNests = nests != null && table.hasNests();
         for (Map.Entry<Long, LevelChunk> c : chunks.entrySet()) {
             if (!level.shouldTickBlocksAt(c.getKey())) continue;
             for (BlockEntity be : c.getValue().getBlockEntities().values()) {
                 PollutionTable.Row row = table.rowFor(be.getBlockState());
                 MachineBoost boost = MachineBoosts.get(be);   // a seated shard or core scales the smoke (#1116)
                 if (row != null || !boost.empty()) out.merge(c.getKey(), p.perStep(table.emitted(row, boost.pollution())), Double::sum);
+                if (findNests && table.nest(be.getBlockState()) != null) nests.add(be.getBlockPos());
             }
         }
         return out;
@@ -95,13 +108,15 @@ public final class PollutionService implements PollutionAccess {
     public void step(ServerLevel level) {
         PollutionData data = PollutionData.get(level);
         AirModel.Params p = PollutionTable.INSTANCE.model();
-        Map<Long, Double> emitted = emission(level);
+        List<BlockPos> nests = new ArrayList<>();
+        Map<Long, Double> emitted = scan(level, nests);
         data.addCumulative(AirEvolution.emitted(emitted));
         Map<Long, Double> next = AirModel.step(data.air(), emitted, k -> p.perStep(landRate(level, k)), p);
         Map<Long, Double> rates = land.get(level.dimension());
         if (rates != null) rates.keySet().retainAll(next.keySet());
         data.set(next);
         wither(level, next);
+        NestBlight.step(level, nests, this);
     }
 
     /**

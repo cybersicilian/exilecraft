@@ -32,10 +32,12 @@ import java.util.Random;
  * An optional {@code "biomes": ["#c:is_swamp", "minecraft:lush_caves"]} (ids or {@code #tags}) draws the force only to
  * a town with one of them near it, on the surface or below ({@link ForceHabits#near}); an optional {@code "snare":
  * "exile_legends:snare"} is a block each member lays once as it closes on the town (#1284, {@link ForceHabits}).
+ * An optional {@code "eruption"} ({@link Eruption}) brings a share of the band up out of the ground inside a heavily
+ * polluted town, from its {@code sapper} role, once a sapper's act has come.
  */
 public record RaidForce(String id, String name, List<String> requires, double minPollution, RaidTarget target,
                         List<Member> leader, Map<RaidDirector.Role, List<Member>> roles, Optional<Lair> lair,
-                        List<String> biomes, Optional<String> snare) {
+                        List<String> biomes, Optional<String> snare, Optional<Eruption> eruption) {
     /** An entity id and the act it joins the force at. */
     public record Member(String entity, int act) {
     }
@@ -61,6 +63,15 @@ public record RaidForce(String id, String name, List<String> requires, double mi
         List<Member> open = open(role, act);
         if (open.isEmpty()) open = open(RaidDirector.Role.MELEE, act);
         return open.isEmpty() ? Optional.empty() : Optional.of(open.get(rng.nextInt(open.size())).entity());
+    }
+
+    /**
+     * How many of a band of {@code band} come up out of the ground at a town under {@code pollution}, watched at
+     * {@code act}: the eruption's share when the town is over its line and a sapper's act has come, else none.
+     */
+    public int erupting(int band, double pollution, int act) {
+        if (eruption.isEmpty() || !eruption.get().erupts(pollution) || open(RaidDirector.Role.SAPPER, act).isEmpty()) return 0;
+        return eruption.get().count(band);
     }
 
     private List<Member> open(RaidDirector.Role role, int act) {
@@ -96,7 +107,7 @@ public record RaidForce(String id, String name, List<String> requires, double mi
         if (o.has("biomes")) o.getAsJsonArray("biomes").forEach(e -> biomes.add(e.getAsString()));
         Optional<String> snare = o.has("snare") ? Optional.of(o.get("snare").getAsString()) : Optional.empty();
         return new RaidForce(id, name, List.copyOf(requires), line, target, members(id, o.getAsJsonArray("leader")),
-                Map.copyOf(roles), lair, List.copyOf(biomes), snare);
+                Map.copyOf(roles), lair, List.copyOf(biomes), snare, Eruption.parse(id, o));
     }
 
     private static List<Member> members(String id, JsonArray a) {
