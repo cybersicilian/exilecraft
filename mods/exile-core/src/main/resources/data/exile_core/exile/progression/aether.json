@@ -4385,6 +4385,11 @@
       "station": "exile:carpentry_bench"
     },
     {
+      "id": "exile_compat:snuffed",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_compat:snuffed/amendments/forbidden_arcanus/wall_deorum_lantern",
       "act": 5,
       "change": "keep"

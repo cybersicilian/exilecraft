@@ -103380,6 +103380,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_ramps:ramp",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "fairylights:black_string",
       "act": 1,
       "change": "keep",

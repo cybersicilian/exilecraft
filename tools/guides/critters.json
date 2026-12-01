@@ -274,9 +274,9 @@
     },
     {
       "id": "minecraft:mooshroom",
-      "name": "Mooshroom calf",
+      "name": "Spore Cow calf",
       "holder": "cage_baby",
-      "where": "mushroom fields"
+      "where": "Foxfire Hollows"
     },
     {
       "id": "twilightforest:boar",

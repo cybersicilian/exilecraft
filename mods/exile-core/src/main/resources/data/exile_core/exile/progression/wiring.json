@@ -10,6 +10,14 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:breaker",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:conduit_binder",
       "act": 3,
       "change": "keep",

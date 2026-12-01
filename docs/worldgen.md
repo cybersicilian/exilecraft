@@ -394,7 +394,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; Autumnity's maple forest and pumpkin fields (Blueprint biome slice); windswept hills. |
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
-  | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
+  | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera (mushroom fields retired 2026-11-30: the Foxfire Hollows replace them underground). |
   | Border | 10,000 | | A square world border round the Foundry (`world_border`). |
 
 - **Blooming Nature's sub-biomes take their parent's ring** (#581). Biolith places each inside a vanilla parent's
@@ -431,7 +431,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   birch forest and Hazel Coppice (birch, withies); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
   woods); jungle, mangrove swamp, desert, badlands, cherry grove, jagged peaks, Verdigris Wilds and redwood grove
   (cocoa, Foliaath, mud, Reliquary, red sand, goats, woods); snowy plains and taiga, ice spikes, windswept savanna,
-  frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); mushroom fields and amethyst
+  frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); amethyst
   canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
   nothing they hold is found only there.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of

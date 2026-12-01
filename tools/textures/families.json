@@ -18,6 +18,11 @@
   "hazel_wood": ["5e4b33", "7a6446", "958060", "ad9876", "c2ae8b", "d3c19f", "e0d1b2"],
   "rush": ["24331c", "324626", "435b2f", "577139", "6d8746", "869d58"],
   "rush_seed": ["3a2614", "553a1e", "72502a", "8c6838"],
+  "foxfire": ["0d3b47", "176a78", "1f9aa3", "3cc8c4", "86eedc", "d6fff3"],
+  "foxfire_stem": ["4f5d63", "7f9196", "b3c4c4", "dde9e4"],
+  "foxfire_skin": ["0c1c2c", "13283c", "1a344c", "22415a", "2b4f68"],
+  "glowworm_silk": ["5f7f88", "8fb1b8", "b8d6da", "e2f3f2"],
+  "spore_hide": ["13293a", "1a3a4e", "214d63", "2a6378", "357b8d", "4594a2"],
   "stake": ["211b17", "302822", "41372e", "554a3e", "6b5f50"],
   "withy_bark": ["2a1f16", "3c2d1f", "52402a", "685335", "7d6641", "937a50", "a88f62"],
   "withy": ["2a2616", "3d3720", "524a2b", "676036", "7e7746", "968f5a"],
@@ -151,6 +156,15 @@
    {"out": "block/wattle", "draw": "wattle", "compare": "block/oak_planks"},
    {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"},
    {"out": "block/rushlight", "draw": "rushlight", "compare": "block/torch", "pbr": "none"}
+  ]},
+  {"name": "foxfire_hollows", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "members": [
+   {"out": "block/foxfire", "draw": "foxfire", "compare": "block/red_mushroom"},
+   {"out": "block/foxfire_cap", "draw": "foxfire_cap", "compare": "block/red_mushroom_block"},
+   {"out": "item/glowworm", "draw": "glowworm", "compare": "item/glow_ink_sac"},
+   {"out": "entity/glowworm", "draw": "glowworm_entity", "compare": "item/glow_berries"}
+  ]},
+  {"name": "spore_cow", "namespace": "minecraft", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "members": [
+   {"out": "entity/cow/red_mooshroom", "from": "entity/cow/red_mooshroom", "max_dist": 70, "regions": [{"like": "block/red_mushroom_block", "ramp": "spore_hide"}]}
   ]},
   {"name": "command_post", "namespace": "exile_command", "root": "mods/exile-command/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/command_post_top", "draw": "command_post_top", "compare": "block/cartography_table_top"},

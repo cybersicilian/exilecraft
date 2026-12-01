@@ -8654,6 +8654,11 @@
       "level": 1
     },
     {
+      "id": "exile_wilderness:atlas",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:cassiterite_ore",
       "act": 1,
       "change": "keep"
@@ -8792,6 +8797,106 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:redwood_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_button",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_chest_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_door",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_fence",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_fence_gate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_heartwood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_leaves",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_planks",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_pressure_plate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_slab",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_stairs",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_trapdoor",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_wall_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_wall_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_wood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:rubber_log",
       "act": 0,
       "change": "keep"
@@ -8804,6 +8909,16 @@
     {
       "id": "exile_wilderness:rushlight",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_redwood_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_redwood_wood",
+      "act": 1,
       "change": "keep"
     },
     {

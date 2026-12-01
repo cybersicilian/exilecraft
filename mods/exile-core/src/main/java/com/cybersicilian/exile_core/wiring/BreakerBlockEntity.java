@@ -1,0 +1,139 @@
+package com.cybersicilian.exile_core.wiring;
+
+import com.cybersicilian.exile.rules.power.Breaker;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.keep.KeepsState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * The breaker's works. It holds at most one tick of current ({@link Breaker#RATED_FE}): the line fills it (pushed in
+ * on top, or pulled from a battery there) and each tick it pushes what it holds down into the load. When the load took
+ * it all and still wants more, the tick is short ({@link Breaker#isShort}); storage below doesn't count as load (it
+ * would always want more), so batteries go on the line side. Steady strain crackles, then trips: the handle drops and
+ * nothing passes either way until it is thrown back.
+ */
+@KeepsState.Exempt("It holds one tick of current in passing; whether it is tripped is its block state, reset by placing.")
+public class BreakerBlockEntity extends BlockEntity {
+    private static final int WARN_EVERY = 20;
+    private int held;
+    /** FE a pulling carrier drew from the load face since the last tick; it counts as passed. */
+    private int drawn;
+    private int strain;
+    private final IEnergyStorage line = new Face(true), load = new Face(false);
+
+    public BreakerBlockEntity(BlockPos pos, BlockState state) {
+        super(Wiring.BREAKER_BE.get(), pos, state);
+    }
+
+    /** The FE face on {@code side}: the line takes current in, the load gives it out, the rest show nothing. */
+    @Nullable IEnergyStorage energyFace(@Nullable Direction side) {
+        return side == BreakerBlock.LINE ? line : side == BreakerBlock.LOAD ? load : null;
+    }
+
+    public boolean tripped() { return getBlockState().getValue(BreakerBlock.TRIPPED); }
+
+    public int strain() { return strain; }
+
+    static void serverTick(Level level, BlockPos pos, BlockState state, BreakerBlockEntity be) {
+        if (level instanceof ServerLevel sl) be.tick(sl);
+    }
+
+    /** One tick: draw from the line, pass it to the load, weigh the strain. Public for the GameTest. */
+    public void tick(ServerLevel level) {
+        if (tripped()) return;
+        IEnergyStorage src = neighbour(level, BreakerBlock.LINE);
+        if (src != null && src.canExtract() && held < Breaker.RATED_FE) held += src.extractEnergy(Breaker.RATED_FE - held, false);
+        IEnergyStorage to = neighbour(level, BreakerBlock.LOAD);
+        int passed = drawn, wanted = 0;
+        drawn = 0;
+        if (to != null && to.canReceive()) {
+            int pushed = held > 0 ? to.receiveEnergy(held, false) : 0;
+            held -= pushed;
+            passed += pushed;
+            if (!to.canExtract()) wanted = to.receiveEnergy(Breaker.RATED_FE, true);
+        }
+        strain = Breaker.strain(strain, Breaker.isShort(passed, held, wanted));
+        if (Breaker.trips(strain)) {
+            set(level, true);
+            Cue.burst(level, front(0.6), SoundEvents.LEVER_CLICK, 1.0f, 0.5f, ParticleTypes.ELECTRIC_SPARK, 14);
+            Cue.motes(level, front(0.6), ParticleTypes.SMOKE, 6, 0.2);
+        } else if (strain >= Breaker.WARN_STRAIN && level.getGameTime() % WARN_EVERY == 0) {
+            Cue.motes(level, front(0.55), ParticleTypes.ELECTRIC_SPARK, 3, 0.15);
+        }
+    }
+
+    /** A player threw the handle: a tripped breaker closes with its strain gone, a closed one opens. */
+    public void throwHandle(ServerLevel level) {
+        boolean close = tripped();
+        set(level, !close);
+        Cue.burst(level, front(0.55), SoundEvents.LEVER_CLICK, 0.8f, close ? 0.8f : 0.6f, ParticleTypes.CRIT, close ? 3 : 0);
+    }
+
+    private void set(ServerLevel level, boolean tripped) {
+        strain = 0;
+        held = 0;
+        drawn = 0;
+        level.setBlock(worldPosition, getBlockState().setValue(BreakerBlock.TRIPPED, tripped), Block.UPDATE_ALL);
+        setChanged();
+    }
+
+    private Vec3 front(double out) {
+        Direction f = getBlockState().getValue(BreakerBlock.FACING);
+        return Vec3.atCenterOf(worldPosition).add(f.getStepX() * out, 0.1, f.getStepZ() * out);
+    }
+
+    private @Nullable IEnergyStorage neighbour(Level level, Direction side) {
+        BlockPos n = worldPosition.relative(side);
+        return level.isLoaded(n) ? level.getCapability(Capabilities.EnergyStorage.BLOCK, n, side.getOpposite()) : null;
+    }
+
+    /** The line face takes current in (up to one tick's rating); the load face lets a pulling carrier draw it out. */
+    private final class Face implements IEnergyStorage {
+        private final boolean in;
+
+        Face(boolean in) { this.in = in; }
+
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            if (!in || tripped() || amount <= 0) return 0;
+            int took = Math.min(amount, Breaker.RATED_FE - held);
+            if (!simulate && took > 0) held += took;
+            return Math.max(0, took);
+        }
+
+        @Override
+        public int extractEnergy(int amount, boolean simulate) {
+            if (in || tripped() || amount <= 0) return 0;
+            int gave = Math.min(amount, held);
+            if (!simulate) {
+                held -= gave;
+                drawn += gave;
+            }
+            return gave;
+        }
+
+        @Override
+        public int getEnergyStored() { return held; }
+
+        @Override
+        public int getMaxEnergyStored() { return Breaker.RATED_FE; }
+
+        @Override
+        public boolean canExtract() { return !in && !tripped(); }
+
+        @Override
+        public boolean canReceive() { return in && !tripped(); }
+    }
+}

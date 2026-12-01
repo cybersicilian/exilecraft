@@ -1180,6 +1180,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:artificers_bestiary",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ash_flatbread",
       "act": 0,
       "change": "keep"
@@ -1359,6 +1364,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clay_forming",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:cloak",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:core_regulator",
+      "act": 7,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:corrupt_chorus_crafting_stump",
       "act": 8,
       "change": "keep"
@@ -1432,6 +1452,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:deck_card",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dreamwood_crafting_stump",
       "act": 6,
       "change": "keep"
@@ -1477,6 +1502,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:engineering_bench",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fallen_star",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:fan_palm_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1493,6 +1528,11 @@
     },
     {
       "id": "exile_core:fir_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:garbage",
       "act": 0,
       "change": "keep"
     },
@@ -1517,6 +1557,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:grand_assembly_table",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:greenheart_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1537,6 +1582,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:head_mug",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:herb_tea",
       "act": 0,
       "change": "keep"
@@ -1544,6 +1594,16 @@
     {
       "id": "exile_core:hide_sack",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hunt_banner",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:implant_frame",
+      "act": 9,
       "change": "keep"
     },
     {
@@ -1666,6 +1726,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:optic_lens",
+      "act": 7,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:paddle",
       "act": 0,
       "change": "keep",
@@ -1714,6 +1779,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:prep_table",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:raw_hide",
       "act": 0,
       "change": "keep"
@@ -1722,6 +1792,16 @@
       "id": "exile_core:redwood_crafting_stump",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:redwood_crate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:resonance_cell_charged",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_core:retort",
@@ -1765,6 +1845,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:scrubber",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sea_salt",
       "act": 0,
       "change": "hide"
@@ -1778,6 +1863,11 @@
       "id": "exile_core:sepia_crate",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:servo",
+      "act": 7,
+      "change": "hide"
     },
     {
       "id": "exile_core:sketching_kit",
@@ -1850,6 +1940,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:tailings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:tannin",
       "act": 0,
       "change": "keep",
@@ -1866,6 +1961,11 @@
       "id": "exile_core:tconstruct_skyroot_crate",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:test_wand",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_core:thornwood_crafting_stump",
@@ -1973,9 +2073,24 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:workbench",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:assembly",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_tinkers:bark_strip",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:carving",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_tinkers:cordage",
@@ -2023,6 +2138,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:gun_barrel",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:gun_lock",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:gun_stock",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing"
+    },
+    {
       "id": "exile_tinkers:gunsmith_vise",
       "act": 1,
       "change": "keep",
@@ -2030,6 +2165,11 @@
     },
     {
       "id": "exile_tinkers:knapping_surface",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:look_template",
       "act": 0,
       "change": "keep"
     },
@@ -2102,6 +2242,33 @@
       "station": "tconstruct:tinker_station"
     },
     {
+      "id": "exile_tinkers:steel_anvil",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:tool/spear/blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_tinkers:tool/spear/broken",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/broken",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_tinkers:warhammer",
       "act": 1,
       "change": "keep",
@@ -2113,6 +2280,11 @@
       "id": "exile_tinkers:wing_membrane",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:workpiece",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "firstaid:adrenaline_injector",

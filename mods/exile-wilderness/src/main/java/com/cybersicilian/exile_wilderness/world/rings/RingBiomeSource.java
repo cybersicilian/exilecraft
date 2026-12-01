@@ -28,6 +28,8 @@ import net.minecraft.world.level.biome.Climate;
  * <li>Anchor cells guarantee each ring's gating biomes at least twice. They are sited in the cells whose natural
  * ground suits the biome, and take only the columns it fits; a biome no cell suits is forced onto the nearest
  * cell, and even then never brings snow to rain or rain to snow.</li>
+ * <li>A retired biome (the ring data's {@code retired}, mushroom fields since the Foxfire Hollows took their place
+ * underground) is swapped for a stand-in in every ring, past the last one too.</li>
  * <li>Beyond the last ring nothing is limited, and beyond the world border chunks generate empty when the ring
  * data sets void_beyond_border (VoidEdge, the mixin package).</li>
  * </ul>
@@ -133,9 +135,11 @@ public final class RingBiomeSource extends BiomeSource {
             return anchor.biome();
         }
         int ring = l.ringOf(cell);
-        if (ring >= l.rings.size() || allowedIn(l, ring, b)) {
+        boolean retired = l.retired.contains(b);
+        if (l.rings.isEmpty() || !retired && (ring >= l.rings.size() || allowedIn(l, ring, b))) {
             return b;
         }
+        ring = Math.min(ring, l.rings.size() - 1);
         List<Holder<Biome>> options = standIns(l, ring, b, kind);
         if (options.isEmpty()) {
             return b;
@@ -161,13 +165,13 @@ public final class RingBiomeSource extends BiomeSource {
             if (!fitting.isEmpty()) {
                 return fitting;
             }
-            if (!l.gating.contains(b)) {
+            if (!l.gating.contains(b) && !l.retired.contains(b)) {
                 return List.of(); // nothing allowed fits and it gates nothing: it keeps its place
             }
             // A gating biome must give way. Prefer any biome that gates nothing and fits, even one from a later
             // ring's palette; only when none fits does it take the nearest the ring allows.
             List<Holder<Biome>> open = delegate.possibleBiomes().stream()
-                    .filter(c -> kindOf(c) == kind && !l.gating.contains(c))
+                    .filter(c -> kindOf(c) == kind && !l.gating.contains(c) && !l.retired.contains(c))
                     .sorted(Comparator.comparing(RingBiomeSource::keyName))
                     .toList();
             List<Holder<Biome>> wider = ClimateMatch.nearest(own, open, this::nicheOf, 3, 0.25).stream()
@@ -237,7 +241,7 @@ public final class RingBiomeSource extends BiomeSource {
     }
 
     private static boolean allowedIn(RingLayout l, int ring, Holder<Biome> b) {
-        return l.allowed.get(ring).contains(b) || (ring >= l.unlistedFrom && !l.listed.contains(b));
+        return !l.retired.contains(b) && (l.allowed.get(ring).contains(b) || (ring >= l.unlistedFrom && !l.listed.contains(b)));
     }
 
     Kind kindOf(Holder<Biome> b) {

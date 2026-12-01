@@ -36,6 +36,12 @@ public final class RingLayout implements Cells {
     final Set<Holder<Biome>> listed = new HashSet<>();
     /** Every ring's guaranteed biomes: the ones that gate content, so they never appear before their ring. */
     final Set<Holder<Biome>> gating = new HashSet<>();
+    /**
+     * Biomes the pack has taken out of the overworld (the ring data's {@code retired}): swapped for a climate stand-in
+     * in every ring, like a gating biome that no ring allows. Mushroom fields went this way when the Foxfire Hollows
+     * took their place underground (docs/biomes.md).
+     */
+    final Set<Holder<Biome>> retired = new HashSet<>();
     final int unlistedFrom;
     final int anchorsPerBiome;
     /** Cell key -> the guaranteed biome that cell shows. */

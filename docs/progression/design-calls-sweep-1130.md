@@ -1663,6 +1663,11 @@ rows 6-7). Code: `exile_core.boost.MachineBoosts`; numbers in exile-rules `facto
    Built as a bonus loot table the Resource Nodes fork rolls on every harvest (`jd_resource_nodes:harvest_bonus`,
    empty by default) that Exile Core fills, gated on the node's act ring. IE and Crafts & Additions machines get no
    adapter yet; both are in the issue comment.
+   Built (lane nodeshard89, FORK.md change 11): Exile Core adds to the table with the global loot modifier
+   `exile_core:node_drive_shards` (table `exile_core:boosts/node_drive_shard`, chance 0.02), keyed on the table id so
+   no load order matters, and gated by Exile Wilderness's existing `exile_wilderness:ring` condition (frontier,
+   hardlands, outlands; past the border counts as outlands). A dimension without the ring layout (the Nether is Act
+   4, the End Act 8) permits it (`default: true`). The ledger row's act moves from 6 to 3, its earliest source.
 7. **Tests** (not run: agent test runs are on hold): `MachineBoostTest` (exile-rules, passes); GameTests
    `MachineBoostGameTest` (slot cap, take-out, a rushed furnace out-smelting a plain one, pollution arithmetic) and
    `CreateBoostGameTest` (stress scaling, an echo roll doubling; needs `-PwithIntegratedFarming`).
@@ -1708,3 +1713,48 @@ Tests: unit `MachinePaceTest` (manifold) and `ResonancePowerTest.anArcanaBuilder
    and energy storages, rather than cycling whatever happens to hold energy (Oritech's energy tools are hidden).
 3. **Left without ghosts:** slots that take anything, ghost-item filters, the Arcane Anvil (many unrelated input
    pairs) and the Lunch Basket (food-only storage: a ghost in every slot would be noise).
+
+## The Exile mods' own ids rowed (#1325; lane ledger83)
+
+138 rows, one per id, in their topic's family: Frontier in bosses, Wilderness in nature, Core and Tinkers in gear
+(the storehouse in storage), SCP in fauna, the ramp in decor, the command post in warfare, `exile_compat:snuffed` in
+aether beside its twins. coverage.md lists every `exile_*` namespace as an `(exile)` line, so a new id shows as missing.
+
+1. **Foundry stone is Act 5**: every block of `#exile_frontier:foundry_stone` is mined only with a cobalt-headed
+   Tinkers tool (`#exile_tinkers:foundry_breakers`), so the stone and its cut variants share that act.
+2. **Cast keys are Act 1, cast locks Act 4**: keys come from the upper halls' chests, which carry bellbronze (Act 1);
+   the locks bar the labyrinth's vaults, past the Keeper's Seal.
+3. **Summoning items take their boss's act** (as the Cracked Tuning Fork does): the Storm Lens and the Kindled
+   Crucible are Act 5, though the lens's glass and copper are older.
+4. **Fixtures placed by the world are `hide`** (not offered, kept for their structure): the cryopod, the Resonance
+   panel, the gates, the Keeper's Seal, the cast lock and the breach. So are spawn eggs, Core's three example implants
+   (stat-only placeholders; CelesTech's are the real ones, #240), the test wand, and ids that are only models or
+   in-world states (the hunt banner, the charged cell, clay forming, Tinkers' assembly, carving and workpiece, tool
+   model variants).
+5. **Holes found are rowed with their issue in the gate**: the Ember, Gimbal and Cinderite have no reader (#1337), no
+   breach leads into the Quiet (#1338), the storehouse has no recipe (#1339), tailings have no source (#1340), and the
+   engineering bench is an Act 5 build named on Act 1-3 rows (#1341).
+
+## Breakers on the FE network (#1117; lane breakers87)
+
+Satisfactory's fuses (`docs/progression/design-calls-factory-games.md` row 11, Act 7). Code: `exile_core.wiring.BreakerBlock`
+and `BreakerBlockEntity`; numbers in exile-rules `power.Breaker` (unit-tested).
+
+1. **A block in the line, not a property of the network.** FE carriers (Exile wires, Oritech cables) have no network
+   object to watch, so the breaker is an in-line block: the line comes in on top, the load goes out underneath (as a
+   panel breaker is wired), the handle faces whoever placed it. Any FE carrier works on either side; a line without a
+   breaker behaves as before, so nothing existing changes.
+2. **What trips it.** A tick is short when current flowed, the load took all of it and still wanted more. Strain rises
+   one a short tick and eases one a fed tick; 200 (ten seconds of steady overload) trips it, so a machine filling its
+   buffer at start-up or a load short half the time rides through. It passes at most 10,000 FE a tick (one wire
+   connection), so a load above that trips it too. A dead line (no current at all) never trips it: nothing to overload,
+   and solar at night doesn't need a walk to the panel every morning.
+3. **Storage.** A battery above the breaker discharges through it, so it counts as supply ("more than it supplies plus
+   storage"). Storage directly below doesn't count as load (it would always want more): batteries go on the line side.
+4. **Reset.** Right-click the handle: a tripped breaker closes with its strain cleared; a closed one opens by hand (an
+   isolator). Feedback is diegetic only: sparks past half strain, a loud clack with sparks and smoke when it trips, the
+   handle and a red or green sight window on the block. No redstone output (lean; the wires already stop on a signal).
+5. **Recipe.** 3x3 at the engineering bench, Engineering 46 (Act 7, the resonance coil's level): two steel plates,
+   two copper wires, a plastic plate, a lever and two more steel plates.
+6. **Tests** (not run: agent test runs are on hold): `BreakerTest` (exile-rules, passes); GameTests in
+   `BreakerGameTest`: `anOverloadTripsItAndThrowingTheHandleResetsIt`, `aLineThatKeepsUpOrIsDeadNeverTripsIt`.

@@ -325,16 +325,20 @@ def main(argv):
                 lines.append(f"| {fam} | {ns} | {len(allids)} | {len(allids) - len(miss)} | {len(miss)} |")
                 if "--coverage" in argv and (want is None or want == fam) and miss:
                     print(f"-- {fam}/{ns}: {len(miss)} uncovered: " + " ".join(miss[:400]))
-        # a mod in the pack that no family lists is invisible to the rows above, so name it
+        # a mod in the pack that no family lists is invisible to the rows above, so name it. Our own exile_* mods are
+        # under no family on purpose (their rows sit in their topic's family), so each gets an (exile) line (#1325)
         listed = {ns for nss in fams.values() for ns in nss}
         # only installed mod ids: compat lang files also name mods that aren't in the pack
         for ns in sorted((set(idx["ids"]) & idx["mods"]) - listed - LIBRARY_NAMESPACES):
-            if ns.startswith("exile_") or not idx["ids"][ns]:
+            if not idx["ids"][ns]:
                 continue
+            ours = ns.startswith("exile_")
+            fam = "(exile)" if ours else "(no family)"
             n, miss = len(idx["ids"][ns]), sorted(idx["ids"][ns] - covered)
-            lines.append(f"| (no family) | {ns} | {n} | {n - len(miss)} | {len(miss)} |")
-            if "--coverage" in argv and want is None:
-                print(f"-- (no family)/{ns}: {n} ids, {len(miss)} uncovered; list it under a family in docs/progression/README.md")
+            lines.append(f"| {fam} | {ns} | {n} | {n - len(miss)} | {len(miss)} |")
+            if "--coverage" in argv and want in (None, fam):
+                hint = ": " + " ".join(miss[:400]) if ours else "; list it under a family in docs/progression/README.md"
+                print(f"-- {fam}/{ns}: {n} ids, {len(miss)} uncovered" + (hint if miss or not ours else ""))
         write_text(cov_path, "\n".join(lines) + "\n")
         # an owner (replaced_by) no row covers reads as Act 0 to every act tool: name each, so none hides (#1318)
         import merge_owners
