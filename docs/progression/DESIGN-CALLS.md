@@ -1049,16 +1049,28 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    Serene Seasons (each tree sets fruit in one season) and Terralith biomes. Twelve trees, three bushes, hamimelon and
    pineapple. Pam's HarvestCraft 2 Trees was the other candidate: 50 trees, all rights reserved, its own food line
    beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
-2. **Grafting is the way to a fruit tree.** Leaves drop no sapling. A sapling is grafted at the workbench: the scion (the
-   tree's leaves, taken with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak,
-   birch, spruce or jungle) and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
+2. **Grafting is the way to a fruit tree.** A fruit tree drops its rootstock's seed, never its own (a grafted tree
+   doesn't come true from seed). The tree's own seed is grafted at the workbench: the scion (the tree's leaves, taken
+   with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak, birch, spruce or jungle)
+   and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
    Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
 3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
    orchards out of most of the game. Wild fruit is picked from Act 0, and the Orchardist branch's early nodes work on wild
    trees. `docs/handoff/design-doc/04-skills-and-perks.md` moved to match.
-4. **Fruit trees are the one tree Dynamic Trees doesn't grow.** Dynamic Trees still owns forests and felling;
-   `replaceVanillaSaplings` only catches vanilla saplings, so a grafted sapling grows Fruits Delight's small static tree
-   on a vanilla log. Kept: an orchard is planted and tended, not a forest.
+4. **Ian, 30 Nov 2026: Dynamic Trees everywhere, orchards too.** (Was: fruit trees are the one tree Dynamic Trees
+   doesn't grow.) Each fruit tree is a Dynamic Trees species of its rootstock's family with its own leaves
+   (`tools/progression/generators/nature/dt_woods/fruitsdelight.json`, #812): it grows, fells and reseeds like any tree,
+   and its fruit hangs under the leaves as a Dynamic Trees fruit block (`exile_core:<fruit>_fruit`, like the apple oak's
+   apples) that ripens in the tree's Serene Seasons season (`seasonal_offsets`) and is picked for Farming XP. A graft
+   (`fruitsdelight:graft/*`, same inputs, Farming 10, Farming XP) makes the species' seed, `exile_core:<fruit>_seed`;
+   Fruits Delight's saplings are hidden, and one found in a chest plants as the Dynamic Trees tree. Wild fruit trees
+   grow in the biomes Fruits Delight named for each (`trees/exile_core/world_gen/default.json`). The same holds for
+   Cultural Delights' lemon (#661) and avocado, Expanded Delight's cinnamon (its bark: felled cinnamon logs cut to
+   sticks), Garnished's nut trees (#1235: nuts drop from the leaves; a planted cracked nut grows its own nut's tree) and
+   Fish of Thieves' mango. Two calls made with it: **Fish of Thieves' banana stays static** (a herb on a soft stem, not
+   a tree; `exile_core:banana_plants_*` places it on its tropical island and in sparse jungle, and it is in
+   `#dynamictrees:feature_canceller_exclusions`), and **its mango stays its own item** beside Fruits Delight's (whether
+   they merge is a ledger call). Vinery's apple and dark cherry trees were already cut and hidden: nothing to do.
 5. **Its apple tree is cut** (rule 1): Dynamic Trees' apple oak is the apple tree. Its sapling, pot and leaves are hidden
    and its worldgen is off. Its apple jam and jelly stay.
 6. **The durian helmet is cut** (no non-Tinkers armour). Cutting a durian gives flesh and shell, no sapling.
@@ -1984,6 +1996,13 @@ Ian's call: build all twelve, each lean. Defaults applied:
 Defaults applied: the rubber tree is a jungle log under vanilla jungle leaves (no new leaves, no wood set: the log is
 in `#minecraft:jungle_logs`, so it saws to jungle planks); tapped with a bowl (Act 0, no tap block); no sapling, so
 rubber is wild-only and finite early, as rule 5 asks. The latex-to-rubber recipe stays the materials hook (#54).
+
+Dynamic Trees everywhere (Ian, 30 Nov 2026, #812): the rubber tree is a Dynamic Trees species, rubber log under jungle
+leaves (`dt_woods/exile_wilderness.json`). It drops jungle seeds, not its own (its seed is hidden), so it stays
+wild-only. A living tree is tapped at tap points: Dynamic Trees pods (`exile_core:latex_tap`, like cocoa on a jungle
+trunk) on a trunk of radius 3 or more, which fill over their ages and show the latex drip when full. A bowl at a full
+one takes a bowl of latex and empties it (`RubberTapping`, `#exile_wilderness:latex_taps`); nothing else harvests it.
+Felled rubber logs, placed, weep and are tapped as before.
 
 ## Immersive Engineering (#329)
 
@@ -3444,11 +3463,10 @@ Ian: "Something is generating non-dynamic trees in the world. This is a failure 
    (`trees/exile_core/world_gen/default.json`): Blooming Nature's aspen as birch, larch, fir and cypress as spruce,
    baobab as acacia, fan palm and ebony as jungle, swamp cypress as swamp oak; the hazel coppice's standards as oak; the
    verdigris wilds' azalea grove as Dynamic Trees' azalea. Blooming Nature's own woods come back with their species.
-3. **Kept static trees are a tag, each with a reason** (`#dynamictrees:feature_canceller_exclusions`): the wild fruit
-   trees (Fruits Delight, Cultural Delights' lemon; the orchard call and #661), the crop trees under that call
-   (Expanded Delight's cinnamon, Garnished's nut trees: their only source), the rubber tree (#7) and Ars Nouveau's
-   archwood forest (its only archwood until #812). Dynamic Trees' vanilla canceller had been removing the fruit and crop
-   trees and rubber from vanilla biomes too, since they use `minecraft:tree`; the tag brings them back as designed.
+3. **Kept static trees are a tag, each with a reason** (`#dynamictrees:feature_canceller_exclusions`): Ars Nouveau's
+   archwood forest (its only archwood until #812) and Fish of Thieves' banana plants (a herb, not a tree). The fruit,
+   lemon, cinnamon, nut and rubber trees it kept until 30 Nov 2026 are Dynamic Trees species now ("fruit trees and
+   grafting", point 4).
 4. **Checked twice:** `tools/pack-audit/static_trees.py` (offline, CI when a pack-run is present) and
    `StaticTreesGameTest` (`-PwithDynamicTrees`). Autumnity's maple has its own feature type and stays static in the
    maple forest until #1023; our redwoods are not tree features (#71).

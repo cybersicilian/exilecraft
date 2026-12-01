@@ -8544,6 +8544,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:rubber_seed",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_genomics:breeders_loupe",
       "act": 1,
       "change": "keep",

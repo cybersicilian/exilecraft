@@ -52,6 +52,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
+        // A bowl at a full tap point on a living rubber tree (Dynamic Trees pod, #7, #812).
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.decor.DecorPalettes::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);

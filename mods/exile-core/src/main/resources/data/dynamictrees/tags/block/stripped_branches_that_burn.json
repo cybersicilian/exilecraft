@@ -26,6 +26,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_cinnamon_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_coconut_palm_branch",
       "required": false
     },
@@ -87,6 +91,10 @@
     },
     {
       "id": "exile_core:stripped_meadow_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_nut_branch",
       "required": false
     },
     {

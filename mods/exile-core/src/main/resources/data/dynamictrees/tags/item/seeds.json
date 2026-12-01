@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:almond_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:alpine_birch_seed",
       "required": false
     },
@@ -14,7 +18,15 @@
       "required": false
     },
     {
+      "id": "exile_core:avocado_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:baobab_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:bayberry_seed",
       "required": false
     },
     {
@@ -26,7 +38,15 @@
       "required": false
     },
     {
+      "id": "exile_core:cashew_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:chestnut_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:cinnamon_seed",
       "required": false
     },
     {
@@ -46,6 +66,10 @@
       "required": false
     },
     {
+      "id": "exile_core:durian_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:ebony_seed",
       "required": false
     },
@@ -55,6 +79,10 @@
     },
     {
       "id": "exile_core:fan_palm_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:fig_seed",
       "required": false
     },
     {
@@ -94,11 +122,43 @@
       "required": false
     },
     {
+      "id": "exile_core:hawberry_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:hazelnut_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:kiwi_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:larch_seed",
       "required": false
     },
     {
       "id": "exile_core:large_twilight_oak_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:lemon_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:lychee_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:macadamia_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:mango_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:mangosteen_seed",
       "required": false
     },
     {
@@ -114,11 +174,43 @@
       "required": false
     },
     {
+      "id": "exile_core:nut_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:orange_maple_seed",
       "required": false
     },
     {
+      "id": "exile_core:orange_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:palm_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:peach_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:peanut_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:pear_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:pecan_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:persimmon_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:pistachio_seed",
       "required": false
     },
     {
@@ -142,6 +234,10 @@
       "required": false
     },
     {
+      "id": "exile_core:rubber_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:skyroot_seed",
       "required": false
     },
@@ -162,6 +258,10 @@
       "required": false
     },
     {
+      "id": "exile_core:thieves_mango_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:twilight_mangrove_seed",
       "required": false
     },
@@ -171,6 +271,10 @@
     },
     {
       "id": "exile_core:twilight_swamp_oak_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:walnut_seed",
       "required": false
     },
     {

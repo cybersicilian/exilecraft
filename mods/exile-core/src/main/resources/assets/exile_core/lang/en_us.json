@@ -3124,5 +3124,21 @@
   "exile_core.adv.spellcraft.tome": "A tome",
   "exile_core.adv.spellcraft.tome.desc": "Scrolls burn up when read. Bound into a book, a spell would stay with me.",
   "exile_core.adv.spellcraft.ward_ring": "A ward ring",
-  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me."
+  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me.",
+  "block.exile_core.bayberry_fruit": "Bayberry",
+  "block.exile_core.durian_fruit": "Durian",
+  "block.exile_core.fig_fruit": "Fig",
+  "block.exile_core.hawberry_fruit": "Hawberry",
+  "block.exile_core.kiwi_fruit": "Kiwi",
+  "block.exile_core.lychee_fruit": "Lychee",
+  "block.exile_core.mango_fruit": "Mango",
+  "block.exile_core.mangosteen_fruit": "Mangosteen",
+  "block.exile_core.orange_fruit": "Orange",
+  "block.exile_core.peach_fruit": "Peach",
+  "block.exile_core.pear_fruit": "Pear",
+  "block.exile_core.persimmon_fruit": "Persimmon",
+  "block.exile_core.lemon_fruit": "Lemon",
+  "block.exile_core.avocado_fruit": "Avocado",
+  "block.exile_core.thieves_mango_fruit": "Island Mango",
+  "block.exile_core.latex_tap": "Rubber Tap Point"
 }

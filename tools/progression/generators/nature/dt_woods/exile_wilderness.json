@@ -1,0 +1,15 @@
+{
+  "_comment": "Exile Wilderness' rubber tree as a Dynamic Trees species (#7, #812; Ian, 30 Nov 2026). A rubber log trunk under jungle leaves, wild-only as before (DESIGN-CALLS, rubber trees): it drops jungle seeds, never its own, and its seed is hidden. Tapping moves onto the trunk as Dynamic Trees pods (exile_core:latex_tap, like cocoa on a jungle trunk): a tap point on a thick trunk fills over time and shows the latex drip when full; a bowl takes a bowl of latex and empties it (exile_wilderness RubberTapping, #exile_wilderness:latex_taps). Felled logs are rubber logs, tapped as before once placed. Jungles (#c:is_jungle); world generation in trees/exile_core/world_gen/default.json. Numbers start from Dynamic Trees' jungle.",
+  "families": {
+    "rubber": {"mod": "exile_wilderness", "log": "exile_wilderness:rubber_log", "name": "Rubber Tree"}
+  },
+  "leaves": {
+    "rubber": {"primitive": "minecraft:jungle_leaves", "mod": "exile_wilderness"}
+  },
+  "species": {
+    "rubber": {"family": "rubber", "leaves": "rubber", "name": "Rubber", "seed_name": "Rubber Seed", "seed_drop": "dynamictrees:jungle_seed", "extra": {"tapering": 0.2, "signal_energy": 16.0, "up_probability": 3, "lowest_branch_height": 5, "growth_rate": 0.8, "preferred_climate": "tropical", "climate_tolerance": 0.3, "pods": ["exile_core:latex_tap"], "features": [{"name": "pod", "properties": {"pod": "exile_core:latex_tap", "fruiting_radius": 3, "blocks_per_pod": 6}}]}}
+  },
+  "pods": {
+    "latex_tap": {"minimum_radius": 3, "extra": {"can_bone_meal": false}, "ages": [null, null, {"texture": "exile_wilderness:block/rubber_log_weeping", "uv": [10, 8, 13, 14], "size": [3, 6]}]}
+  }
+}

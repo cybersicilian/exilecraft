@@ -3400,7 +3400,7 @@
     {
       "id": "culturaldelights:avocado_sapling",
       "act": 3,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 15
     },
@@ -4126,7 +4126,7 @@
     {
       "id": "culturaldelights:lemon_sapling",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 5
     },
@@ -5078,11 +5078,107 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "exile_core:bayberry_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:cooks_table",
       "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1
+    },
+    {
+      "id": "exile_core:durian_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:fig_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:hawberry_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:kiwi_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:lychee_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:mango_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:mangosteen_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:orange_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:peach_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:pear_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:persimmon_seed",
+      "act": 2,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 10,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:space_ration",
@@ -5387,7 +5483,7 @@
     {
       "id": "expandeddelight:cinnamon_sapling",
       "act": 0,
-      "change": "keep",
+      "change": "hide",
       "skill": "farming",
       "level": 1
     },
@@ -8556,10 +8652,7 @@
     {
       "id": "fruitsdelight:bayberry_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:bayberry_soup",
@@ -8936,10 +9029,7 @@
     {
       "id": "fruitsdelight:durian_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:durian_shell",
@@ -9050,10 +9140,7 @@
     {
       "id": "fruitsdelight:fig_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:fig_tart",
@@ -9313,10 +9400,7 @@
     {
       "id": "fruitsdelight:hawberry_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:hawberry_sheet",
@@ -9443,10 +9527,7 @@
     {
       "id": "fruitsdelight:kiwi_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:lemon",
@@ -9664,10 +9745,7 @@
     {
       "id": "fruitsdelight:lychee_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:mango",
@@ -9762,10 +9840,7 @@
     {
       "id": "fruitsdelight:mango_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:mango_tea",
@@ -9860,10 +9935,7 @@
     {
       "id": "fruitsdelight:mangosteen_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:mangosteen_tea",
@@ -10030,10 +10102,7 @@
     {
       "id": "fruitsdelight:orange_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:orange_slice",
@@ -10120,10 +10189,7 @@
     {
       "id": "fruitsdelight:peach_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:peach_tea",
@@ -10218,10 +10284,7 @@
     {
       "id": "fruitsdelight:pear_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:pear_with_rock_sugar",
@@ -10316,10 +10379,7 @@
     {
       "id": "fruitsdelight:persimmon_sapling",
       "act": 2,
-      "change": "recipe",
-      "skill": "farming",
-      "level": 10,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "fruitsdelight:pineapple",

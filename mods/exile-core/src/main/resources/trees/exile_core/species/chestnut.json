@@ -17,5 +17,10 @@
   "climate_tolerance": 0.5,
   "features": [
     "bee_nest"
+  ],
+  "primitive_saplings": [
+    {
+      "sapling_block": "garnished:chestnut_sapling"
+    }
   ]
 }

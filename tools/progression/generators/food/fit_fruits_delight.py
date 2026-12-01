@@ -126,7 +126,7 @@ def fit_data(d, acts, idx):
         fk.write(fk.rpath(f"{FD}:graft/{f}_sapling"), {
             "type": "minecraft:crafting_shapeless", "category": "misc",
             "ingredients": [{"item": f"{FD}:{f}_leaves"}, {"item": f"{DT}:{wood}_seed"}, {"item": "farmersdelight:straw"}],
-            "result": {"id": f"{FD}:{f}_sapling", "count": 1}})
+            "result": {"id": f"exile_core:{f}_seed", "count": 1}})  # the Dynamic Trees species seed (30 Nov 2026)
         made[f"{FD}:{f}_sapling"] = GRAFT_ACT
         loot = d["loot_tables"].get(f"{FD}:blocks/{f}_leaves")
         if loot is None:
