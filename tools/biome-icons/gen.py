@@ -36,7 +36,7 @@ def scan():
 
     def take(ns, path, data):
         e = json.loads(data).get('effects', {})
-        found[f'{ns}:{path}'] = {**{k[:-6]: '%06x' % e[k] for k in keys if k in e},
+        found[f'{ns}:{path}'] = {**{k[:-6]: '%06x' % (e[k] & 0xffffff) for k in keys if k in e},
                                  'temp': json.loads(data).get('temperature'),
                                  'rain': json.loads(data).get('has_precipitation')}
 
@@ -59,7 +59,10 @@ def scan():
         m = tex.search(f)
         if f'{m[1]}:{m[2]}' not in S:  # our own output does not count as "has an icon"
             icons.add(f'{m[1]}:{m[2]}')
-    out = {k: v for k, v in sorted(found.items()) if k not in icons}
+    out = {k: v for k, v in found.items() if k not in icons}
+    old = json.load(open(os.path.join(HERE, 'biomes.json')))
+    out.update({k: v for k, v in old.items() if k in S and k not in out})  # mods that left the client
+    out = dict(sorted(out.items()))
     with open(os.path.join(HERE, 'biomes.json'), 'w') as fh:
         fh.write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in out.items()) + '\n}\n')
     print(f'{len(out)} biomes without an icon')
