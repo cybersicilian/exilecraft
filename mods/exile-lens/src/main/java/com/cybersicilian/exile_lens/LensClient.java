@@ -190,12 +190,15 @@ final class LensClient {
     /**
      * An unattended run lets no other mod's screen open on its own between joining the world and the tour's first stop:
      * a join notice (First Aid's knockdown rules, #1259) would hold the tour, which starts on an empty screen. Cancelled
-     * at opening rather than closed, since First Aid queues a notice that closes unconfirmed to open again.
+     * at opening rather than closed, since First Aid queues a notice that closes unconfirmed to open again. Only while a
+     * tour is pending or running: a tour that failed to load (or finished) must not keep the player out of every
+     * modded screen, Video Settings included, for the rest of the session.
      */
     @SubscribeEvent
     public void onScreenOpening(ScreenEvent.Opening event) {
         Minecraft mc = Minecraft.getInstance();
-        if (autoWorldRequested && mc.player != null && current == null && phase == 0
+        boolean tourPending = autoWorldRequested && (!autoTourStarted || tourName != null);
+        if (tourPending && mc.player != null && current == null && phase == 0
                 && !event.getNewScreen().getClass().getName().startsWith("net.minecraft.")) {
             ExileLens.LOGGER.info("Exile Lens: kept {} from opening before the tour", event.getNewScreen().getClass().getName());
             event.setCanceled(true);
