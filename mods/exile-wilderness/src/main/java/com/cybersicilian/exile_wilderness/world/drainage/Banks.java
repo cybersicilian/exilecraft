@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Sloped banks: beside an open stream the land steps down to it a block at a time (one block over the water beside
- * it, one more for each block further off), so a cut through rising ground opens into a small valley instead of a slot.
+ * Sloped banks: beside an open stream the land steps down to it a block at a time (its ground one block over the
+ * water's top beside it, one more for each block further off), so a cut through rising ground opens into a small valley instead of a slot.
  * A column is cut only where the stream beside it would run open (its ground no more than tunnel_cover over the water,
  * plus the slope's own rise), never under a tree, never into anything built, and never where it would let a pond out.
  * Each column depends only on the plan and its own ground, so neighbouring chunks agree.
@@ -47,7 +47,7 @@ final class Banks {
                 int r = (int) best;
                 Carve.Ground g = Carve.Ground.read(level, x, z, m);
                 int top = g.top();
-                int bank = water + 1 + r;
+                int bank = water + r;
                 if (g.wet() || top <= bank || top - water > reach + r) {
                     continue; // under water, already low enough, or so high the stream beside it runs under ground
                 }
@@ -76,7 +76,7 @@ final class Banks {
                 if (k < 0 || cols.level[k] == DrainagePlan.DRY || cols.lake[k] != DrainagePlan.DRY) {
                     continue;
                 }
-                int bank = cols.level[k] + 1 + r;
+                int bank = cols.level[k] + r;
                 if (bank < bestBank) {
                     bestBank = bank;
                     best = ((long) cols.level[k] << 32) | r;

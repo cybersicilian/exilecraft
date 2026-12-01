@@ -199,6 +199,8 @@ class DrainageTest {
         assertEquals(30, c.streamArea());
         assertEquals(DrainageConfig.DEFAULT.lakeMaxDepth(), c.lakeMaxDepth());
         assertTrue(c.enabled());
-        assertArrayEquals(new double[] {0.8 + 0.9, 7.0}, new double[] {c.halfWidth(90), c.halfWidth(1e9)}, 1e-9);
+        DrainageConfig d = DrainageConfig.DEFAULT;
+        assertArrayEquals(new double[] {d.minHalf() + d.widthScale(), d.maxHalf()}, new double[] {c.halfWidth(90), c.halfWidth(1e9)},
+                1e-9);
     }
 }

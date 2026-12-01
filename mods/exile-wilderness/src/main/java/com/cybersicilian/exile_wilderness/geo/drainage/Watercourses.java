@@ -306,7 +306,7 @@ public final class Watercourses {
                 run += seg;
                 prev = next;
             }
-            length = (int) Math.round(Math.max(run, STEP));
+            length = (int) Math.round(Math.max(run, grid.cell())); // a one-cell course still runs its cell
             mid = points.get(points.size() / 2);
             anchor = channel.node(ref.id());
         }

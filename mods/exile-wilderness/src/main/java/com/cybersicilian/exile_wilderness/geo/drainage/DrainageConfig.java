@@ -29,7 +29,7 @@ public record DrainageConfig(boolean enabled, int cell, double streamArea, doubl
                              int lakeMaxDepth, int lakeMaxCells, double minHalf, double widthScale, double widthArea,
                              double maxHalf, int tunnelCover, int headroom, double jitter, double bow, double current,
                              double riverArea) {
-    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 12, 0.15, 3, 2, 12, 600, 0.8, 0.9, 160, 7.0,
+    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 12, 0.15, 3, 2, 12, 600, 1.6, 1.4, 160, 8.0,
             5, 2, 0.3, 0.15, 0.015, 200);
 
     public static DrainageConfig parse(JsonObject o) {

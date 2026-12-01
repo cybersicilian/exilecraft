@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
@@ -14,19 +15,28 @@ import java.util.Set;
 import java.util.function.IntPredicate;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * /exile_wilderness drainage: the plan's counts; "here" for the cell you stand on (its catchment, its water and how
- * far it runs to the sea); "nearest lake|stream|tunnel|sealed" for the closest such cell's node, to go and look;
- * "nearest <kind> tp" takes you there: above and behind it, facing it, or inside a tunnel looking downstream.
+ * far it runs to the sea, its name, and the water laid below you); "nearest lake|stream|tunnel|sealed" for the
+ * closest such water; "nearest <kind> tp" takes you there (above and behind it, facing it, or inside a tunnel looking
+ * downstream), "nearest <kind> above" right over it, looking straight down.
  */
 final class DrainageCommands {
     private static final int SEARCH = 96;
+    /** How far from a cell's node to look for its painted water. */
+    private static final int SNAP = 16;
+
+    private enum Go { SAY, TP, ABOVE }
 
     private DrainageCommands() {
     }
@@ -42,8 +52,9 @@ final class DrainageCommands {
                                     }
                                     return b.buildFuture();
                                 })
-                                .executes(ctx -> nearest(ctx, false))
-                                .then(Commands.literal("tp").executes(ctx -> nearest(ctx, true)))))));
+                                .executes(ctx -> nearest(ctx, Go.SAY))
+                                .then(Commands.literal("tp").executes(ctx -> nearest(ctx, Go.TP)))
+                                .then(Commands.literal("above").executes(ctx -> nearest(ctx, Go.ABOVE)))))));
     }
 
     private static Drainage.Planned ready(CommandSourceStack src) {
@@ -110,14 +121,15 @@ final class DrainageCommands {
         WaterBody named = ref == null || geo == null ? null : geo.nearest(x, z, ref.kind(), 96);
         String name = named == null ? "" : String.format(" It is %s, a %s about %d blocks long.", named.title(),
                 named.kind().id, named.length());
+        String laid = laid(ctx.getSource().getLevel(), x, (int) Math.floor(at.y), z);
         ctx.getSource().sendSuccess(() -> Component.literal(String.format(
-                "Cell [%d, %d]: ground y %d (here %d), catchment %.0f cells; %s%s. It drains to the sea in about %d blocks.%s",
+                "Cell [%d, %d]: ground y %d (here %d), catchment %.0f cells; %s%s. It drains to the sea in about %d blocks.%s%s",
                 g.col(cell), g.row(cell), g.surface()[cell], real, plan.catchment(cell), water, toward, steps * g.cell(),
-                name)), false);
+                name, laid)), false);
         return steps;
     }
 
-    private static int nearest(CommandContext<CommandSourceStack> ctx, boolean go) {
+    private static int nearest(CommandContext<CommandSourceStack> ctx, Go go) {
         Drainage.Planned p = ready(ctx.getSource());
         if (p == null) {
             return 0;
@@ -149,12 +161,16 @@ final class DrainageCommands {
                     }
                     int k = g.index(ci + di, cj + dj);
                     if (!g.sink(k) && test.test(k)) {
-                        double[] n = ch.node(k);
+                        double[] n = snap(ch, ch.node(k));
                         int y = plan.wet(k) ? plan.level(k) : g.surface()[k];
                         ctx.getSource().sendSuccess(() -> Component.literal(String.format("Nearest %s: %d %d %d (%d blocks away).",
                                 kind, (int) n[0], y, (int) n[1], (int) Math.hypot(n[0] - at.x, n[1] - at.z))), false);
-                        if (go) {
+                        if (go == Go.TP) {
                             visit(ctx.getSource(), n[0], y, n[1], ch.flow(k), kind.equals("tunnel"));
+                        } else if (go == Go.ABOVE && ctx.getSource().getEntity() != null) {
+                            ServerLevel level = ctx.getSource().getLevel();
+                            ctx.getSource().getEntity().teleportTo(level, n[0] + 0.5,
+                                    clear(level, (int) Math.floor(n[0]), y, (int) Math.floor(n[1])), n[1] + 0.5, Set.of(), 0, 90);
                         }
                         return 1;
                     }
@@ -165,7 +181,42 @@ final class DrainageCommands {
         return 0;
     }
 
-    /** Puts the source's entity where it can see the place: inside a tunnel looking downstream, else above and behind it. */
+    /**
+     * Where to hang over water at y to look down on it: 9 blocks up, or just under whatever is over the water first (a
+     * canopy, a tunnel's roof, an overhang), so the view is not leaves or rock.
+     */
+    private static double clear(ServerLevel level, int x, int y, int z) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, y + 1, z);
+        for (; p.getY() <= y + 9; p.move(0, 1, 0)) {
+            if (!level.getBlockState(p).isAir()) {
+                return Math.max(y + 1, p.getY() - 2);
+            }
+        }
+        return y + 9;
+    }
+
+    /** The painted water column nearest a node (a reach bends past its node), or the node itself when none is near. */
+    private static double[] snap(Channel ch, double[] node) {
+        int x0 = (int) Math.floor(node[0]) - SNAP;
+        int z0 = (int) Math.floor(node[1]) - SNAP;
+        Channel.Columns cols = ch.paint(x0, z0, 2 * SNAP + 1, 2 * SNAP + 1);
+        double best = Double.MAX_VALUE;
+        double[] out = node;
+        for (int k = 0; k < cols.level.length; k++) {
+            if (cols.level[k] == DrainagePlan.DRY && cols.lake[k] == DrainagePlan.DRY) {
+                continue;
+            }
+            int x = x0 + k % cols.w;
+            int z = z0 + k / cols.w;
+            double d = Math.hypot(x - node[0], z - node[1]);
+            if (d < best) {
+                best = d;
+                out = new double[] {x, z};
+            }
+        }
+        return out;
+    }
+
     private static void visit(CommandSourceStack src, double x, int y, double z, double[] flow, boolean inside) {
         Entity e = src.getEntity();
         if (e == null) {
@@ -184,6 +235,25 @@ final class DrainageCommands {
         float yaw = (float) Math.toDegrees(-Math.atan2(tx - cx, tz - cz));
         float pitch = (float) Math.toDegrees(-Math.atan2(ty - cy, Math.hypot(tx - cx, tz - cz)));
         e.teleportTo(src.getLevel(), cx, cy, cz, Set.of(), yaw, pitch);
+    }
+
+    /** The first water below (x, y, z) within 32 blocks: running water and its heading, or still water. */
+    private static String laid(ServerLevel level, int x, int y, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, y, z);
+        for (int i = 0; i < 32; i++, m.move(0, -1, 0)) {
+            BlockState s = level.getBlockState(m);
+            if (s.getBlock() instanceof StreamWaterBlock) {
+                Vec3 f = StreamWaterBlock.flow(s);
+                return String.format(" Below, at y %d: running water heading %s.", m.getY(), compass(new double[] {f.x, f.z}));
+            }
+            if (s.getFluidState().is(FluidTags.WATER)) {
+                return String.format(" Below, at y %d: %s water.", m.getY(), s.getFluidState().isSource() ? "still" : "flowing");
+            }
+            if (!s.isAir() && !s.canBeReplaced()) {
+                return "";
+            }
+        }
+        return "";
     }
 
     private static String compass(double[] f) {
