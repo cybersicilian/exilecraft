@@ -82,10 +82,6 @@
       "required": false
     },
     {
-      "id": "mysticalagriculture:pyrium_crop",
-      "required": false
-    },
-    {
       "id": "mysticalagriculture:nethersteel_crop",
       "required": false
     },

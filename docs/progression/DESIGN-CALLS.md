@@ -4005,6 +4005,14 @@ demands") walked all 34 families. Calls taken as defaults:
    vanilla iron, chainmail and leather armour and iron tools (17 entries): they roll the Tinkers builds now, by the same
    tier table as `scrub_gear_loot.py`. The vanilla fishing rod left the seal's junk and the trash bag (junk, not gear
    worth rebuilding). Botania's Loonium keeps its bows by the standing #145 exception (mob AI, drop chance 0).
+6. **No crop for a one-job metal.** Pyrium is the Echo of Tyros' loot-only trophy metal (materials call above), so
+   Exile Core's pyrium crop gave a farm to a metal with one decorative use (rule 11). The crop leaves the crop table and
+   its seeds, grist and crop are cut.
+7. **Let's Do's wearables go** (rule 6; the family doc already said "every wearable is cut"): Candlelight's chef's
+   boots, jacket and pants and Meadow's fur armour. A fur prefab with a cold-weather trait is the gear family's call
+   (#1363).
+8. **The checkers know the swap table.** `check_holes.py` no longer reports a recipe as a hole for asking for a part
+   `IngredientSwaps` re-points.
 
 ## Gun forms on Create: Gunsmithing guns: damage and bullet speed per shot, the rest at build (#727; 2026-12-01)
 

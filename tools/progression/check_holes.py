@@ -16,7 +16,7 @@ written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:w
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
-import os, re, sys
+import glob, json, os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world
@@ -25,6 +25,19 @@ FLUID_KEYS = {"fluid", "fluids", "base_fluid", "fluid_ingredient", "fluid_input"
               "output_fluid", "fluid_result"}
 # keys that name something other than items: a structure or structure tag (Ars Additions' locate recipes)
 NOT_ITEM_KEYS = {"neoforge:conditions", "conditions", "type", "structure"}
+
+
+def swapped():
+    """Cut items Exile Core's IngredientSwaps re-points at load (data/*/exile/ingredient_swaps/*.json): a recipe asking
+    for one gets its replacement in game, so it is no hole."""
+    out = set()
+    for f in glob.glob(os.path.join(world.ROOT, "mods/*/src/main/resources/data/*/exile/ingredient_swaps/*.json")) + \
+            glob.glob(os.path.join(world.ROOT, "datapacks/*/data/*/exile/ingredient_swaps/*.json")):
+        out |= set(json.load(open(f, encoding="utf-8")).get("swaps", {}))
+    return out
+
+
+SWAPPED = swapped()
 
 
 def main(argv):
@@ -85,7 +98,7 @@ def main(argv):
             if o in cut:
                 problems[fam].append(f"cut-made {rid} -> {o} (cut by {cut[o]})")
         for i, kind in ins:
-            if kind == "item" and i in cut:
+            if kind == "item" and i in cut and i not in SWAPPED:
                 problems[fam].append(f"cut-used {rid} needs {i} (cut by {cut[i]})")
         if rid in touched or check_all:
             for i, kind in ins:

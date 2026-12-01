@@ -8438,6 +8438,18 @@
       "required": false
     },
     {
+      "id": "candlelight:chefs_boots",
+      "required": false
+    },
+    {
+      "id": "candlelight:chefs_jacket",
+      "required": false
+    },
+    {
+      "id": "candlelight:chefs_pants",
+      "required": false
+    },
+    {
       "id": "candlelight:cooking_hat",
       "required": false
     },
@@ -34510,6 +34522,22 @@
       "required": false
     },
     {
+      "id": "meadow:fur_boots",
+      "required": false
+    },
+    {
+      "id": "meadow:fur_chestplate",
+      "required": false
+    },
+    {
+      "id": "meadow:fur_helmet",
+      "required": false
+    },
+    {
+      "id": "meadow:fur_leggings",
+      "required": false
+    },
+    {
       "id": "meadow:goat_cheese_slice",
       "required": false
     },
@@ -39255,6 +39283,18 @@
     },
     {
       "id": "mysticalagriculture:pulsating_alloy_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_seeds",
       "required": false
     },
     {

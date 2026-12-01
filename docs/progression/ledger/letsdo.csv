@@ -913,9 +913,9 @@ candlelight,candlelight:cabinet,Cabinet,block,0,"Act 0 kitchen, Cooking 1",exile
 candlelight,candlelight:candlelight_banner,Completionist Banner: §6Candlelight,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 candlelight,candlelight:candlelight_wall_banner,Candlelight Wall Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 candlelight,candlelight:chair,Chair,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chefs_boots,Chef's Boots,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chefs_jacket,Chef's Jacket,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chefs_pants,Chef's Pants,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: material-acts
+candlelight,candlelight:chefs_boots,Chef's Boots,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way) (content pass 2026-11-30)"
+candlelight,candlelight:chefs_jacket,Chef's Jacket,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way) (content pass 2026-11-30)"
+candlelight,candlelight:chefs_pants,Chef's Pants,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way) (content pass 2026-11-30)"
 candlelight,candlelight:chicken_alfredo,Chicken Alfredo,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chicken_teriyaki,Chicken Teriyaki,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chicken_with_vegetables,Chicken with Vegetables,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
@@ -1998,10 +1998,10 @@ meadow,meadow:felting_needle,Felting Needle,item,1,"Act 1 carpentry bench, Const
 meadow,meadow:fire_lily,Fire Lily,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:firewood,Firewood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:fondue_pot,Fondue Pot,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
-meadow,meadow:fur_boots,Fur Boots,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-meadow,meadow:fur_chestplate,Fur Chestplate,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-meadow,meadow:fur_helmet,Fur Helmet,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-meadow,meadow:fur_leggings,Fur Leggings,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+meadow,meadow:fur_boots,Fur Boots,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way); a fur prefab with a cold-weather trait is the gear family's call (content pass 2026-11-30)"
+meadow,meadow:fur_chestplate,Fur Chestplate,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way); a fur prefab with a cold-weather trait is the gear family's call (content pass 2026-11-30)"
+meadow,meadow:fur_helmet,Fur Helmet,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way); a fur prefab with a cold-weather trait is the gear family's call (content pass 2026-11-30)"
+meadow,meadow:fur_leggings,Fur Leggings,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,"Rule 6: no other mod's armor or wear in the armor slots (the cooking hat went the same way); a fur prefab with a cold-weather trait is the gear family's call (content pass 2026-11-30)"
 meadow,meadow:furnace_cobblestone,Furnace Cobblestone,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:goat_cheese_slice,Goat Cheese Slice,item,0,Merged into expandeddelight:goat_cheese_slice,,,,merge,datapack,expandeddelight:goat_cheese_slice,Recipes off; recipes that took it take the pack's item
 meadow,meadow:goat_cheese_wheel,Goat Cheese Wheel,block,0,Merged into expandeddelight:goat_cheese_wheel,,,,merge,datapack,expandeddelight:goat_cheese_wheel,Recipes off; recipes that took it take the pack's item

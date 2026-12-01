@@ -13266,24 +13266,18 @@
     },
     {
       "id": "mysticalagriculture:pyrium_crop",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:pyrium_essence",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:pyrium_seeds",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:quartz_enriched_iron_crop",

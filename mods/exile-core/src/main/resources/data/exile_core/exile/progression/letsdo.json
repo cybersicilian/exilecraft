@@ -7102,27 +7102,18 @@
     },
     {
       "id": "candlelight:chefs_boots",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:chefs_jacket",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:chefs_pants",
-      "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:chicken_alfredo",
@@ -15368,35 +15359,23 @@
     },
     {
       "id": "meadow:fur_boots",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:fur_chestplate",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:fur_helmet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:fur_leggings",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:furnace_cobblestone",

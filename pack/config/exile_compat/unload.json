@@ -1469,6 +1469,9 @@
   "candlelight": [
    "candlelight_banner",
    "candlelight_wall_banner",
+   "chefs_boots",
+   "chefs_jacket",
+   "chefs_pants",
    "cooking_hat"
   ],
   "cccbridge": [
@@ -3880,6 +3883,10 @@
    "cheese_wheel",
    "cooking_frame",
    "cookpot",
+   "fur_boots",
+   "fur_chestplate",
+   "fur_helmet",
+   "fur_leggings",
    "goat_cheese_slice",
    "goat_cheese_wheel",
    "grain_cheese_slice",
