@@ -29,6 +29,7 @@ public final class Alchemy {
         MotionVerbs.init(modBus);
         AlchemyInstants.init();
         BrewWares.register();
+        RememberedBrews.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(AlchemyTables.MAPS_LISTENER);
             e.addListener(AlchemyTables.INGREDIENTS_LISTENER);

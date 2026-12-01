@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.alchemy.AlchemyRecipeCard;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
@@ -65,4 +68,33 @@ public final class AlchemyPlayers {
             }
         }
     }
+
+    /** What a recipe takes from the inventory: item keys and counts per ingredient and salt, or the unknown id. */
+    public record Needs(List<Map.Entry<List<String>, Integer>> items, String unknown) {}
+
+    /** What repeating this recipe takes; {@code unknown} names an ingredient or salt no table has any more. */
+    public static Needs needs(AlchemyRecipeCard card) {
+        List<Map.Entry<List<String>, Integer>> out = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : card.ingredients().entrySet()) {
+            AlchemyTables.Ingredient ing = AlchemyTables.ingredientEntry(e.getKey());
+            if (ing == null) return new Needs(List.of(), e.getKey());
+            out.add(Map.entry(ing.items(), e.getValue()));
+        }
+        for (Map.Entry<String, Integer> e : card.salts().entrySet()) {
+            AlchemyTables.Salt salt = saltById(e.getKey());
+            if (salt == null) return new Needs(List.of(), e.getKey());
+            out.add(Map.entry(salt.items(), e.getValue()));
+        }
+        return new Needs(out, null);
+    }
+
+    /** Whether the player carries everything the recipe takes (in creative, always). */
+    public static boolean carries(ServerPlayer p, Needs needs) {
+        if (needs.unknown() != null) return false;
+        if (p.getAbilities().instabuild) return true;
+        for (Map.Entry<List<String>, Integer> n : needs.items()) if (count(p, n.getKey()) < n.getValue()) return false;
+        return true;
+    }
+
+    public static boolean carries(ServerPlayer p, AlchemyRecipeCard card) { return carries(p, needs(card)); }
 }

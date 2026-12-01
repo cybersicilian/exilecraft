@@ -14,12 +14,15 @@ import net.minecraft.nbt.Tag;
  * @param curdles x, y, radius per patch
  * @param far     from and to bearings per visible far region
  * @param water   thirds of plain water left (3 once anything goes in): sets how high the liquid stands
+ * @param mapId   the base's map id, which remembered recipes are keyed by (#1220)
+ * @param fresh   nothing has gone in yet, so a recipe can be followed here
  */
 public record CauldronView(boolean liquid, String base, float inner, float outer, float clear, float markerX,
                            float markerY, boolean sludge, boolean bottling, int heat, int pumps, int[] path,
-                           int[] nodes, String[] nodeIds, int[] curdles, int[] far, int effects, int water) {
+                           int[] nodes, String[] nodeIds, int[] curdles, int[] far, int effects, int water,
+                           String mapId, boolean fresh) {
     public static final CauldronView EMPTY = new CauldronView(false, "", 1, 1, 0, 0, 0, false, false, 0, 3,
-            new int[0], new int[0], new String[0], new int[0], new int[0], 0, 3);
+            new int[0], new int[0], new String[0], new int[0], new int[0], 0, 3, "", false);
 
     static CauldronView read(CompoundTag v) {
         if (!v.contains("base")) return EMPTY;
@@ -27,7 +30,8 @@ public record CauldronView(boolean liquid, String base, float inner, float outer
                 v.getFloat("clear"), v.getFloat("mx"), v.getFloat("my"), v.getBoolean("sludge"), v.getBoolean("bottling"),
                 v.getInt("heat"), v.getInt("pumps"), v.getIntArray("path"), v.getIntArray("nodes"), ids(v),
                 v.getIntArray("curdles"), v.getIntArray("far"), v.getInt("effects"),
-                v.contains("water") ? v.getInt("water") : 3);
+                v.contains("water") ? v.getInt("water") : 3, v.contains("map") ? v.getString("map") : v.getString("base"),
+                v.getBoolean("fresh"));
     }
 
     private static String[] ids(CompoundTag v) {

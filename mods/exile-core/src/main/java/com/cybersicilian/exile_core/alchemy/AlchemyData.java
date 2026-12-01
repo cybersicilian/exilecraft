@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile.rules.alchemy.AlchemyMemory;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -15,7 +16,8 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 /**
  * A player's alchemy (Alchemy tab): the Ledger of nodes brewed, the fantasy elements whose reagents they've used
  * (which clear far-region fog), the brews active on them (for tolerance, attribute expiry and custom effects other
- * systems read, flask combat verbs among them), healing still flowing from a life flask, and mana waiting for the spell system.
+ * systems read, flask combat verbs among them), healing still flowing from a life flask, mana waiting for the spell
+ * system, and the brews they remember and have bookmarked (#1220, kept through death like the Ledger).
  */
 public final class AlchemyData implements INBTSerializable<CompoundTag> {
     /** One active brewed effect, until {@code untilTick} (game time). */
@@ -28,12 +30,15 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
     private double healLeft;
     private int healTicks;
     private double mana;
+    private final AlchemyMemory memory = new AlchemyMemory();
 
     public Set<String> ledger() { return ledger; }
 
     public Set<String> elements() { return elements; }
 
     public List<Active> active() { return active; }
+
+    public AlchemyMemory memory() { return memory; }
 
 
     /** Active draughts that count against tolerance. */
@@ -125,6 +130,7 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
         tag.putDouble("heal", healLeft);
         tag.putInt("healTicks", healTicks);
         tag.putDouble("mana", mana);
+        tag.put("memory", RememberedBrews.write(memory));
         return tag;
     }
 
@@ -144,6 +150,7 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
         healLeft = tag.getDouble("heal");
         healTicks = tag.getInt("healTicks");
         mana = tag.getDouble("mana");
+        RememberedBrews.read(tag.getList("memory", Tag.TAG_COMPOUND), memory);
     }
 
     private static ListTag strings(Set<String> set) {

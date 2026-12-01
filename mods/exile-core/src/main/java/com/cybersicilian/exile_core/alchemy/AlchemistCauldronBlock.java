@@ -56,7 +56,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * alchemist's one). Set over a fire, filled with a base, its liquid surface is the
  * brew map. Everything is done with things in hand: an ingredient (used, or dropped in), the paddle to stir, the
  * ladle, a salt, the bellows to heat, a vial or flask body to bottle, paper to write a recipe card, a recipe card to
- * repeat one. Sneak with an empty hand to tip it out. Plain water still does what the vanilla cauldron did (bottles,
+ * repeat one; an empty hand on a fresh pot follows a bookmarked brew from memory (#1220). Sneak with an empty hand to tip it out. Plain water still does what the vanilla cauldron did (bottles,
  * buckets, washing dye off), and vanilla cauldrons met in the world become this block (see AlchemyEvents).
  *
  * <p>Two tiers share this block (Ian, 29 Nov 2026: "a clay cauldron for basic alchemy"): the clay cauldron of Act 0,
@@ -224,6 +224,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             be.reset();
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 0.8f);
         } else if (player instanceof ServerPlayer sp) {
+            // a bookmarked brew of this base (#1220): followed from memory, as a card would be
+            Component memo = RememberedBrews.fromBookmark(sp, be);
+            if (memo != null) {
+                react(sp, pos, memo);
+                return InteractionResult.SUCCESS;
+            }
             // a look in: the brew's place is the chart's job; here the pot only says whether a fire is under it
             if (!heated(level, pos)) {
                 Cue.mark(sp, pos.below());

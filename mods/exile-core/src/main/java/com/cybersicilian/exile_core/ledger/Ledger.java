@@ -58,7 +58,8 @@ public final class Ledger {
 
     /** The choices the book can make. */
     /** DRAFT's arg is the kept cards' keys joined by commas. */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK }
+    /** BREW_*'s arg is a remembered brew's key (#1220, the Alchemy page). */
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -253,6 +254,11 @@ public final class Ledger {
                 try { i = Integer.parseInt(arg); } catch (NumberFormatException ex) { i = -1; }
                 ok = com.cybersicilian.exile_core.house.Houses.contest(player, i);
                 said = Component.empty(); // the page answers: the room's name fades to "being weighed"
+            }
+            case BREW_BOOKMARK, BREW_REPEAT, BREW_CARD -> {
+                ok = com.cybersicilian.exile_core.alchemy.RememberedBrews.act(player,
+                        com.cybersicilian.exile_core.alchemy.RememberedBrews.Act.valueOf(act.action().name().substring("BREW_".length())), arg);
+                said = Component.empty();   // the page answers: the ribbon, the card in hand, the cauldron's own cue
             }
             case FLAW -> {
                 ok = p.buyOffFlaw();

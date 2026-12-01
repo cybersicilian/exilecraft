@@ -40,9 +40,9 @@ import org.lwjgl.glfw.GLFW;
  * The Ledger, held open in front of you (#51; Design tab: the Ledger holds every progression surface). A leather
  * book with parchment pages and cloth ribbons, drawn over the world (no dimming, the game keeps running). Ribbons
  * or the scroll wheel turn the spreads: the character, Growth (the level-up draft), the three skill areas (only the
- * skills you have trained; click one for what you know of it), meals and home, the body, the Places found and Notes.
- * Every number you plan with sits on one of these pages. One ribbon, the Tree, is no spread: it opens the advancement
- * tree, where progression is recorded ({@code docs/progression/advancements.md}).
+ * skills you have trained; click one for what you know of it), meals and home, the body, the Places found and Notes,
+ * and the Brews you remember (#1220). Every number you plan with sits on one of these pages. One ribbon, the Tree,
+ * is no spread: it opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
  *
  * <p>Drawn with fills in the UI kit's colours until the art thread's sprites land; each surface checks for its
  * sprite first ({@code textures/gui/sprites/ledger/*.png}: cover, page_left, page_right, ribbon, star_taken,
@@ -59,7 +59,7 @@ public final class LedgerScreen extends Screen {
     enum Spread {
         SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A), ODD(0xFF5A5A2A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), TREE(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
-        FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A), LIBRARY(0xFF704F42);
+        FISHING(0xFF2A5A7A), BREWS(0xFF6A3A5A), BESTIARY(0xFF2A6A5A), LIBRARY(0xFF704F42);
 
         final int cloth;
 
@@ -100,6 +100,7 @@ public final class LedgerScreen extends Screen {
     private final BestiaryPage bestiaryPage = new BestiaryPage();
     private final SkillPages skillPages = new SkillPages();
     private final LibraryPage libraryPage = new LibraryPage();
+    private final BrewsPage brewsPage = new BrewsPage();
     private int left, top;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
@@ -205,6 +206,7 @@ public final class LedgerScreen extends Screen {
             case PLACES -> places(g);
             case NOTES -> notes(g);
             case FISHING -> fishing(g);
+            case BREWS -> brewsPage.draw(g, font, lp(), rp(), pageTop(), pageBottom(), this::hot, this::send);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lp(), rp(), pageTop(), pageBottom(), this::hot, id -> send(Ledger.Action.READ_BOOK, id));
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lp(), rp(), pageTop(), pageBottom(), this::hot);
         }

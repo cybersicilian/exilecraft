@@ -266,6 +266,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             if (!brew.sludge()) for (AlchemyBrew.Effect e : brew.effects()) {
                 if (ledger.add(e.id())) ExileHints.fire(player, "exile_core:brew", e.id());   // an effect never brewed before
             }
+            RememberedBrews.brewed(player, c);   // #1220: never steered twice
             xpPaid = true;
         }
         List<AlchemyComponents.BrewEffect> effects = new ArrayList<>();
@@ -293,47 +294,39 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     public ItemStack writeCard() {
         AlchemyCauldron c = cauldron();
         if (c == null) return ItemStack.EMPTY;
-        Optional<AlchemyRecipeCard> card = AlchemyRecipeCard.of(c);
-        if (card.isEmpty()) return ItemStack.EMPTY;
-        ItemStack out = new ItemStack(AlchemyRegistry.RECIPE_CARD.get());
-        out.set(AlchemyRegistry.CARD.get(), new AlchemyComponents.Card(card.get().mapId(),
-                AlchemyStep.encodeAll(card.get().steps()), card.get().kind().id(), card.get().effectIds()));
-        return out;
+        return AlchemyRecipeCard.of(c).map(RecipeCardItem::stack).orElse(ItemStack.EMPTY);
     }
 
-    /** Repeats a recipe card by hand: takes its ingredients and salts from the inventory and replays its steps. */
+    /** Repeats a recipe card by hand (see {@link #repeat}). */
     public Component repeatCard(ServerPlayer player, AlchemyComponents.Card card) {
-        if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
-        if (!card.map().equals(mapId)) return Component.translatable("exile_core.alchemy.card_wrong_base",
-                Component.translatable("exile_core.alchemy.map." + card.map()));
-        AlchemyCauldron c = cauldron();
-        if (c == null || !c.isEmpty() || bottling()) return Component.translatable("exile_core.alchemy.card_needs_fresh");
-        if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
-        AlchemyRecipeCard rc;
         try {
-            rc = new AlchemyRecipeCard(card.map(), AlchemyStep.decodeAll(card.steps()),
-                    BrewKind.byId(card.kind()).orElse(BrewKind.DRAUGHT), card.effects());
+            return repeat(player, RecipeCardItem.read(card));
         } catch (IllegalArgumentException e) {
             return Component.translatable("exile_core.alchemy.card_unreadable");
         }
-        List<Map.Entry<List<String>, Integer>> needs = new ArrayList<>();
-        for (Map.Entry<String, Integer> e : rc.ingredients().entrySet()) {
-            AlchemyTables.Ingredient ing = AlchemyTables.ingredientEntry(e.getKey());
-            if (ing == null) return Component.translatable("exile_core.alchemy.card_unknown", e.getKey());
-            needs.add(Map.entry(ing.items(), e.getValue()));
-        }
-        for (Map.Entry<String, Integer> e : rc.salts().entrySet()) {
-            AlchemyTables.Salt salt = AlchemyPlayers.saltById(e.getKey());
-            if (salt == null) return Component.translatable("exile_core.alchemy.card_unknown", e.getKey());
-            needs.add(Map.entry(salt.items(), e.getValue()));
-        }
+    }
+
+    /** Whether nothing has gone in yet: a recipe can be followed here. */
+    public boolean fresh() {
+        AlchemyCauldron c = cauldron();
+        return c != null && c.isEmpty() && !bottling();
+    }
+
+    /**
+     * Repeats a recipe by hand, from a card or from the player's memory (#1220): takes its ingredients and salts from
+     * the inventory and replays its steps. Null when it brewed; otherwise why not.
+     */
+    public Component repeat(ServerPlayer player, AlchemyRecipeCard rc) {
+        if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
+        if (!rc.mapId().equals(mapId)) return Component.translatable("exile_core.alchemy.card_wrong_base",
+                Component.translatable("exile_core.alchemy.map." + rc.mapId()));
+        if (!fresh()) return Component.translatable("exile_core.alchemy.card_needs_fresh");
+        if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
+        AlchemyPlayers.Needs needs = AlchemyPlayers.needs(rc);
+        if (needs.unknown() != null) return Component.translatable("exile_core.alchemy.card_unknown", needs.unknown());
+        if (!AlchemyPlayers.carries(player, needs)) return Component.translatable("exile_core.alchemy.card_missing");
         if (!player.getAbilities().instabuild) {
-            for (Map.Entry<List<String>, Integer> n : needs) {
-                if (AlchemyPlayers.count(player, n.getKey()) < n.getValue()) {
-                    return Component.translatable("exile_core.alchemy.card_missing", n.getValue());
-                }
-            }
-            for (Map.Entry<List<String>, Integer> n : needs) AlchemyPlayers.take(player, n.getKey(), n.getValue());
+            for (Map.Entry<List<String>, Integer> n : needs.items()) AlchemyPlayers.take(player, n.getKey(), n.getValue());
         }
         brewer = AlchemyPlayers.brewer(player);
         brewerLocked = true;
@@ -439,6 +432,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (c == null) return v;
         AlchemyMap map = c.map();
         v.putString("base", map.base());
+        v.putString("map", map.id());
+        v.putBoolean("fresh", c.isEmpty() && !bottling());
         v.putFloat("inner", (float) map.innerRadius());
         v.putFloat("outer", (float) map.outerRadius());
         v.putFloat("clear", (float) AlchemyFog.clearRadius(map, viewerLevel));

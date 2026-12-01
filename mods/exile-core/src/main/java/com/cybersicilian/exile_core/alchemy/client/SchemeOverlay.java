@@ -3,9 +3,13 @@ package com.cybersicilian.exile_core.alchemy.client;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity;
 import com.cybersicilian.exile_core.alchemy.CauldronView;
+import com.cybersicilian.exile_core.alchemy.RememberedBrews;
+import com.cybersicilian.exile.rules.alchemy.AlchemyMemory;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -22,6 +26,8 @@ import net.minecraft.world.phys.HitResult;
  * path as an ink line with the nib at its end, curdle patches as blots, the edge of the fog you haven't learned yet
  * pencilled in, and a little bottle for the marker. The work stays in the world (paddle, ladle, bellows, salts and herbs on the cauldron itself); the scheme is
  * only how you read it, so it never takes the mouse or pauses the game. North on the scheme is north in the world.
+ * Brews you remember are inked with a tick beside their node, and on a fresh pot your bookmarks for its base sit on a
+ * strip above the sheet, each with its ribbon: an empty hand follows the first you carry the makings for (#1220).
  *
  * <p>Art, all under {@code textures/alchemy/}: {@code chart_paper.png} (128 px), an optional {@code chart_wash_<base>.png},
  * {@code frame_<kind>.png} per brew kind and {@code frame_unknown.png} for a node still in fog, an optional {@code effect/<id>.png} per effect (else the kind's frame),
@@ -44,6 +50,9 @@ public final class SchemeOverlay {
     private static final int ICON = 10;
     private static final int INK = 0xFF3B2414;
     private static final int INK_FAINT = 0x803B2414;
+    private static final int PARCHMENT = 0xFFEADCB8, RIBBON = 0xFF8A2A1A;
+    /** Bookmarks shown on the strip; the rest wait in the Ledger. */
+    private static final int MAX_MARKS = 4;
 
     private static final Map<String, ResourceLocation> EFFECT_ICONS = new HashMap<>();
 
@@ -65,7 +74,10 @@ public final class SchemeOverlay {
         g.pose().pushPose();
         g.pose().translate(g.guiWidth() - SIZE * zoom - 6, 6, 0);
         g.pose().scale(zoom, zoom, 1);
-        int x0 = 0, y0 = 0;
+        AlchemyMemory memory = RememberedBrews.latest;
+        List<AlchemyMemory.Recipe> marks = v.fresh() ? memory.bookmarks(v.mapId()) : List.of();
+        int x0 = 0, y0 = marks.isEmpty() ? 0 : bookmarks(g, mc.font, marks);
+        Set<String> remembered = memory.effectsOn(v.mapId());
         RenderSystem.enableBlend();
         g.blit(PAPER, x0, y0, 0f, 0f, SIZE, SIZE, SIZE, SIZE);
         ResourceLocation wash = optional(DIR + "chart_wash_" + v.base() + ".png");
@@ -101,6 +113,10 @@ public final class SchemeOverlay {
                 if (state == 2 && (t / 5) % 2 == 0) circle(g, nx, ny, ICON * 0.8f, 0xFFC06020, 1);
                 blitCentred(g, iconFor(effect, n[i + 3]), nx, ny, ICON);
                 if (state == 1) blitCentred(g, SEAL, nx + 4, ny + 4, 7);
+                else if (!effect.isEmpty() && remembered.contains(effect)) {   // inked in: you've brewed it before
+                    line(g, nx + 3, ny - 5, nx + 4, ny - 4, INK, 1);
+                    line(g, nx + 4, ny - 4, nx + 6, ny - 7, INK, 1);
+                }
                 float d = Mth.square(n[i] / 100f - v.markerX()) + Mth.square(n[i + 1] / 100f - v.markerY());
                 if (!effect.isEmpty() && d < best) { best = d; nearest = effect; }
             }
@@ -131,6 +147,24 @@ public final class SchemeOverlay {
         }
         RenderSystem.disableBlend();
         g.pose().popPose();
+    }
+
+    /** The bookmark strip above the sheet: a ribbon and the brew's effects per line. Returns its height. */
+    private static int bookmarks(GuiGraphics g, Font font, List<AlchemyMemory.Recipe> marks) {
+        int n = Math.min(MAX_MARKS, marks.size()), h = n * 10 + 3;
+        g.fill(2, 0, SIZE - 2, h, INK_FAINT);
+        g.fill(3, 0, SIZE - 3, h - 1, PARCHMENT);
+        for (int i = 0; i < n; i++) {
+            int y = 2 + i * 10;
+            g.fill(6, y - 1, 9, y + 8, RIBBON);
+            StringBuilder name = new StringBuilder();
+            for (String e : marks.get(i).card().effectIds()) {
+                if (!name.isEmpty()) name.append(" + ");
+                name.append(Component.translatable("exile_core.alchemy.effect." + e).getString());
+            }
+            g.drawString(font, font.plainSubstrByWidth(name.toString(), SIZE - 18), 12, y, INK, false);
+        }
+        return h + 2;
     }
 
     /** An effect's own composited icon if the art has one, otherwise its kind's frame. */

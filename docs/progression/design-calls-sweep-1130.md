@@ -542,3 +542,24 @@ dish (their trade levels through the station turn, as at every station). Their f
 the worker to take into the *out* crate; a player's still pops out on top, and a player who clicks the table while a
 townsperson's dish waits takes it. The player's own ingredients now also come from *in* crates touching the table, as
 at the workshop tables.
+
+## Remembered brews and bookmarks (#1220)
+
+Default calls (sweep lane, not Ian's), for Ian's "once you discover one, you shouldn't have to redo it":
+
+1. **A brew is remembered when its first vial is bottled,** for the player who bottles it (a brew from a card counts,
+   so a card handed over is learned by using it). Remembering trains nothing; the brew's XP was paid as before.
+2. **Keyed by the base's map and the set of effects,** so a compound that shares an effect with a pure brew is its
+   own recipe and never overwrites it. **Better** is a higher mean landing accuracy (closer to dead centre); an equal
+   or worse brew changes nothing, and the better one keeps the old one's bookmark.
+3. **Choosing a bookmark at a cauldron is by what you carry:** an empty hand on a fresh, heated pot follows the first
+   bookmark of its base (in the order remembered) whose makings are in your pack, exactly as a recipe card would
+   (ingredients taken, no steering, the card's small XP). With bookmarks but no makings it knocks; with no bookmark
+   for that base the pot is only looked into, as before. The scheme shows up to four bookmarks on a strip above the
+   sheet on a fresh pot, and ticks the nodes you have brewed before.
+4. **The list lives in the Ledger, not on the scheme** (the scheme is a HUD that never takes the mouse, so nothing on
+   it can be clicked). **The Ledger has a Brews spread** (a new ribbon): every remembered brew by base, with its
+   makings and accuracy; the ribbon toggles the bookmark; "Brew it here" repeats at the cauldron you look at, else the
+   nearest fresh pot of its base within 4 blocks; "Write a card" costs one paper from the pack (free in creative).
+5. **Memory lives on the player's alchemy attachment** (`AlchemyData`, copied on death), so it survives relog and
+   death; it is per player, and a card is how a recipe is shared.
