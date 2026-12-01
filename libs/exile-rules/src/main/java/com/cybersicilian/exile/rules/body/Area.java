@@ -74,8 +74,16 @@ public record Area(int minY, int maxY, int minLight, int maxLight, double minPol
     /** How many times over {@code h} is dosed: 0 when it isn't, 1 in the first band, one more each {@link #band} deeper. */
     public int bands(Here h) {
         if (!doses(h)) return 0;
-        if (band <= 0 || minDepth == Integer.MIN_VALUE) return 1;
-        return 1 + (h.depth() - minDepth) / band;
+        return minDepth == Integer.MIN_VALUE ? 1 : bandAt(h.depth());
+    }
+
+    /**
+     * The depth band at {@code depth} blocks below sea level by depth alone, whatever else the spot is (dry, lit, a
+     * diving bell): what a sounding reads (#1299). 0 above {@link #minDepth} or for an area with no depth band.
+     */
+    public int bandAt(int depth) {
+        if (minDepth == Integer.MIN_VALUE || depth < minDepth) return 0;
+        return band <= 0 ? 1 : 1 + (depth - minDepth) / band;
     }
 
     /**

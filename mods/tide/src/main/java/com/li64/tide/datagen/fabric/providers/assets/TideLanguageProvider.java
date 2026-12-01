@@ -385,6 +385,7 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         builder.add("item.tide.climate_gauge.desc_0", "Displays biome temperature");
         builder.add("item.tide.climate_gauge.desc_1", "Unaffected by weather or seasonal changes");
         builder.add("item.tide.depth_meter.desc", "Displays the depth below sea level");
+        builder.add("item.tide.depth_meter.band", "%s, Deep band %s"); // Friendsgiving fork (FORK.md, change 12)
         builder.add("item.tide.weather_radio.desc", "Displays upcoming weather conditions");
         builder.add("item.tide.weather_radio.forecast", "%s in %s");
         builder.add("item.tide.weather_radio.forecast.seconds", "%s seconds");

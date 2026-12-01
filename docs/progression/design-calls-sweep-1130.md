@@ -1249,3 +1249,26 @@ Alchemy's room around the cauldron (docs/workshops.md § Workshops today). Defau
 8. **Tests** (`ApothecaryGameTest`, not run: agent test runs are on hold): the room joins by tag; a repeat takes its
    makings off a shelf in the room, not one outside it, and the bottled repeat pays Alchemy XP; herbs dried in the room
    pay Alchemy XP. The rack case needs Twilight Forest: run with `-PwithTwilight` (new flag, CurseForge 227639/7797302).
+
+## The Deep: a tank of air and a sounding chart (#1299)
+Defaults taken for the Deep's last two designed roads (gear and knowledge); neither needs a card:
+
+1. **The gas is ChemLib's oxygen, no new fluid.** The pack already has one: `#c:oxygen` (canonical `chemlib:oxygen`,
+   from electrolysis at Act 3, frameworks ledger). The tank reads `#exile_tinkers:breathable`, which holds `#c:oxygen`,
+   so a compressed-air fluid can join later by tag. Create's backtank, CelesTech's lung implant and the cut oxygen
+   tanks are not this road.
+2. **Tinkers' own tank modifier, no new modifier.** Any worn armour piece with `tconstruct:tank` holding a breathable
+   gas counts; pieces are drawn in slot order. The hook is Exile Tinkers' `modifier/BreathingTank`, once a second with
+   the eyes under water.
+3. **It tops up, it doesn't cancel.** Each second the tank gives back what the water took (drowning and the Deep's
+   squeeze alike) at 5 air ticks a millibucket (`AirTank.TICKS_PER_MB`), whole millibuckets, never past a full bar.
+   A 1,000 mB tank is about four minutes of plain diving and about a minute and a half at the Abyssal Chasm's floor in
+   the dark. The pressure dose still builds: the tank holds breath, not pressure.
+4. **The sounding chart is Tide's depth meter, no new item.** It already reads the depth below sea level on Tide's info
+   overlay while held (either hand, Curios' informational slot, or placed nearby); Tide's fork (change 12, the
+   `"depth_band"` gate) adds the Deep's band beside it, "-57 m, Deep band 4". Core sends `AreaExposure.depthBand`.
+5. **The band is by depth alone.** It is the highest band of any depth-banded `area` source whose biome and dimension
+   match, whatever the light or water at the head, so it reads the same from a diving bell or the submarine as in the
+   open water, and above the Deep's floor it reads nothing. The dark doubling isn't shown; the player sees the light.
+6. **Air pockets are not charted.** The issue's "and air pockets nearby" would mean a scan for enclosed air every read;
+   left out (lean). A diving bell you built is where you left it.

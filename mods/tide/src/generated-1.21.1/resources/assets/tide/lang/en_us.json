@@ -267,6 +267,7 @@
   "item.tide.deep_grouper_bucket": "Deep Grouper Bucket",
   "item.tide.deep_grouper_spawn_egg": "Deep Grouper Spawn Egg",
   "item.tide.depth_meter": "Depth Meter",
+  "item.tide.depth_meter.band": "%s, Deep band %s",
   "item.tide.depth_meter.desc": "Displays the depth below sea level",
   "item.tide.devils_hole_pupfish": "Devils Hole Pupfish",
   "item.tide.devils_hole_pupfish_bucket": "Devils Hole Pupfish Bucket",

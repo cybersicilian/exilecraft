@@ -175,7 +175,8 @@ our names and the Starfall story.
    less), biome tag `#exile_core:exposure/the_deep` (deep oceans, the Abyssal Chasm): from 24 blocks below sea level
    with water over the head, one band more every 10, each squeezing 2 air ticks a second and dosing a new pressure
    sickness (cured by sleeping in a sealed room). Air at the head (a sealed room, a diving bell) and the AC submarine
-   keep it off; Respiration and water breathing answer the breath. Tank of air and sounding chart: #1299.
+   keep it off; Respiration and water breathing answer the breath. *Landed (#1299):* a Tinkers tank of oxygen worn
+   tops up breath under water (Exile Tinkers `BreathingTank`), and Tide's depth meter reads the Deep's band.
 2. **Containing the Dissonance.** Act 2, the Settling, faster at Act 8. *Verb:* the sour ground creeps by contact;
    you decide where it stops. *Condition:* contact (soil and stone touching; air gaps, running water and bellbronze
    edging don't carry it). *Lenses:* tech (Harmonizer), build (trench, edging), husbandry (chime lilies hold ground),

@@ -109,6 +109,11 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
     comes up at the bobber facing the angler and the lure is spent. `CreatureSurfacing.hook(Entity, ResourceLocation)`
     hooks a named creature on a hook for GameTests. Hookless rolls (change 10) never pick a creature. Exile Core ships
     the pack's three (the Maze Mother, Captain Cornelia, the Hullbreaker) and their lures' bait files.
+12. **A depth hazard on the depth meter.** `CatchGates` also takes `"depth_band"` (`ToIntFunction<Player>`): the band of
+    a depth hazard where the player stands, 0 for none. The depth meter's reading (`DepthMeterItem`, shown on Tide's
+    info overlay while held) adds the highest band beside the depth, "-57 m, Deep band 4" (lang key
+    `item.tide.depth_meter.band`). Exile Core sends the Deep's band by depth alone (#1299, the Deep's sounding road), so
+    it reads the same in a diving bell as in the open water outside.
 
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.google.gson.JsonObject;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -84,6 +85,30 @@ public final class AreaExposure {
         int n = w.area().bands(here(level, feet, BlockPos.containing(player.getEyePosition()), w.area()));
         if (n == 0) return 0;
         return !w.room() || RoomClimates.inRoom(level, feet) == null ? n : 0;  // the room scan last: it is the dear test
+    }
+
+    /**
+     * The Deep's band where {@code player} stands, by depth alone ({@link Area#bandAt}): the highest band of any
+     * depth-banded {@code area} source whose biome and dimension match, whether or not it reaches them there (a diving
+     * bell, a submarine, the surface above). What a sounding reads (#1299: Tide's depth meter); 0 outside the Deep.
+     */
+    public static int depthBand(ServerPlayer player, List<ExposureTable.Source> sources) {
+        ServerLevel level = player.serverLevel();
+        BlockPos feet = player.blockPosition();
+        int depth = level.getSeaLevel() - feet.getY(), band = 0;
+        for (ExposureTable.Source s : sources) {
+            Where w = s.where();
+            if (w == null || w.area().bandAt(depth) <= band) continue;
+            if (w.dimension() != null && !level.dimension().equals(w.dimension())) continue;
+            if (w.biomes() != null && !level.getBiome(feet).is(w.biomes())) continue;
+            band = w.area().bandAt(depth);
+        }
+        return band;
+    }
+
+    /** {@link #depthBand(ServerPlayer, List)} over the loaded {@code area} sources. */
+    public static int depthBand(ServerPlayer player) {
+        return depthBand(player, ExposureTable.INSTANCE.sources(ExposureTable.Trigger.AREA));
     }
 
     /** Squeezes {@code bands} bands of {@code s}'s breath out of {@code player} (never below an empty bar: drowning stays vanilla's). */
