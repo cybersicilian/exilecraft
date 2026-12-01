@@ -544,7 +544,6 @@ minecraft,minecraft:poisonous_potato,Poisonous Potato,item,0,"Food: raw from the
 minecraft,minecraft:porkchop,Porkchop,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:potato,Potato,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:pufferfish,Pufferfish,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:pumpkin_pie,Pumpkin Pie,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:rabbit,Rabbit,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:rabbit_stew,Rabbit Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:salmon,Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,

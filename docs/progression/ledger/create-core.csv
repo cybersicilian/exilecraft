@@ -142,7 +142,6 @@ create,create:clipboard,Clipboard,item,0,"Engineering 1; Alloy, planks, paper",e
 create,create:clipboard_0,,block,0,Engineering 1; Clipboard model,exile:workbench,engineering,1,keep,none,,
 create,create:clipboard_1,,block,0,Engineering 1; Clipboard model,exile:workbench,engineering,1,keep,none,,
 create,create:clipboard_2,,block,0,Engineering 1; Clipboard model,exile:workbench,engineering,1,keep,none,,
-create,create:wrench,Wrench,item,0,Engineering 1; Copper ingots and a cogwheel,exile:workbench,engineering,1,keep,none,,
 create,create:wrench/gear,,block,0,Engineering 1; Wrench model,exile:workbench,engineering,1,keep,none,,
 create,create:wrench/item,,block,0,Engineering 1; Wrench model,exile:workbench,engineering,1,keep,none,,
 create,create:empty_schematic,Empty Schematic,item,0,Engineering 1; Paper and dye,exile:workbench,engineering,1,keep,none,,
@@ -421,17 +420,14 @@ create_connected,create_connected:fan_smoking_catalyst,Fan Smoking Catalyst,item
 create_connected,create_connected:fan_soul_stripping_catalyst,Fan Soul Stripping Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_splashing_catalyst,Fan Washing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_transmutation_catalyst,Fan Transmutation Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
-create_connected,create_connected:fan_withering_catalyst,Fan Withering Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fluid_vessel,Fluid Vessel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: material-acts
 create_connected,create_connected:freewheel_clutch,Freewheel Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:gray_fan_dyeing_catalyst,Gray Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:green_fan_dyeing_catalyst,Green Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
-create_connected,create_connected:incomplete_control_chip,Incomplete Control Chip,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:inventory_access_port,Inventory Access Port,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:inventory_bridge,Inventory Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:inverted_clutch,Inverted Clutch,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: material-acts
 create_connected,create_connected:inverted_gearshift,Inverted Gearshift,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: material-acts
-create_connected,create_connected:item_silo,Item Silo,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,paced: factory-readouts; paced: material-acts
 create_connected,create_connected:kinetic_battery,Kinetic Battery,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
 create_connected,create_connected:kinetic_battery_level_0,,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:kinetic_battery_level_1,,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
@@ -471,8 +467,6 @@ create_connected,create_connected:parallel_gearbox,Parallel Gearbox,item,1,Engin
 create_connected,create_connected:pink_fan_dyeing_catalyst,Pink Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:purple_fan_dyeing_catalyst,Purple Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:red_fan_dyeing_catalyst,Red Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
-create_connected,create_connected:redstone_link_wildcard,Redstone Link Wildcard,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
-create_connected,create_connected:sequenced_pulse_generator,Sequenced Pulse Generator,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_connected,create_connected:shear_pin,Shear Pin,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_connected,create_connected:six_way_gearbox,6-way Gearbox,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_connected,create_connected:vertical_parallel_gearbox,Vertical Parallel Gearbox,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -579,7 +573,6 @@ petrolsparts,petrolsparts:large_coaxial_gear,,item,2,Engineering 10; its recipe'
 petrolsparts,petrolsparts:movement,Movement,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:overload_clutch,Overload Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:planetary_gearset,Planetary Gearset,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-petrolsparts,petrolsparts:redstone_transmission,Redstone Transmission,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:separate_shaft_halves_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 petrolsparts,petrolsparts:shaft_half,Shaft Half,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 petrolsparts,petrolsparts:single_shaft_assemblage,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -695,7 +688,6 @@ create_things_and_misc,create_things_and_misc:dark_oak_sail,Dark Oak Sail,item,1
 create_things_and_misc,create_things_and_misc:diluted_bonemeal,Diluted Bonemeal,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:diluted_bonemeal_bucket,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:empty_card,Empty Card,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: material-acts
-create_things_and_misc,create_things_and_misc:empty_ticket,Empty Ticket,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: train-signage
 create_things_and_misc,create_things_and_misc:experience_sheet,Experience Sheet,item,-,Not offered: see replaced_by,,,,cut,datapack,create_enchantment_industry:experience,Recipe removed in the first pass (made from experience nuggets)
 create_things_and_misc,create_things_and_misc:glue_packaging,Glue Packaging,item,-,Not offered: see replaced_by,,,,cut,datapack,create:super_glue,Wave 3: a second super glue route (fill a package with slime); Create's recipe stands
 create_things_and_misc,create_things_and_misc:green_sing,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -705,15 +697,12 @@ create_things_and_misc,create_things_and_misc:green_sing_3,Train Sign,item,1,Eng
 create_things_and_misc,create_things_and_misc:green_sing_4,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:green_sing_5,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:green_sing_6,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:incomplete_vibration_mechanism,Incomplete Vibration Mechanism,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:jungle_sail,Jungle Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:magnifying_glass,Magnifying Glass,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,
 create_things_and_misc,create_things_and_misc:mangrove_sail,Mangrove Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:neon_tube,Neon Tube,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:neon_tube_block,Neon Tube Block,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:oak_sail,Oak Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:obsidian_sand_paper,Obsidian Sand Paper,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
-create_things_and_misc,create_things_and_misc:portable_whistle,Portable Whistle,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,Powdered Obsidian Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:radar,Radar,item,4,Engineering 22; nether quartz's pulse (Act 4),exile:workbench,engineering,22,keep,none,,"verb: the pack's one radar (DESIGN-CALLS ""One radar"", 2026-11-30): used, it lights every living thing within 25 blocks for 3 s (25 s cooldown) and points at the 3 nearest biter nests within 7 chunks with a mark and dial each, charting them on MineTorio's map (Exile Core NestRadar); it absorbs the worn radar (terra_curio:radar) and MineTorio's radar (minetorio:radar); ring 4 recipe (#700)"
 create_things_and_misc,create_things_and_misc:redsing,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -739,7 +728,6 @@ create_things_and_misc,create_things_and_misc:sticky_launcher,Copper Sticky Laun
 create_things_and_misc,create_things_and_misc:sturdy_sheet_block,Sturdy Sheet Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab,Sturdy Sheet Slab,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab_stairs,Sturdy Sheet Stairs,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
-create_things_and_misc,create_things_and_misc:ticket,Ticket,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: train-signage
 create_things_and_misc,create_things_and_misc:train_buffer,Train Buffer,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:train_sing,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
 create_things_and_misc,create_things_and_misc:train_sing_2,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
@@ -779,7 +767,6 @@ create_things_and_misc,create_things_and_misc:blaze_balloon_fire,,item,-,Not off
 create_things_and_misc,create_things_and_misc:sturdy_sheet*,,item,4,Engineering 22; Sturdy sheet (obsidian),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,,item,4,Engineering 22; Powdered obsidian,exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:crushed_magma,,item,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:magma_cream,Wave 3: a second magma cream route; the vanilla recipe stands
-create_things_and_misc,create_things_and_misc:magnifying_glass,,item,3,Engineering 15; Amethyst lens,exile:workbench,engineering,15,keep,none,,
 create_things_and_misc,create_things_and_misc:chorus_sail,,item,8,Wood from a mod not in the pack,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:jaboticaba_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
 create_things_and_misc,create_things_and_misc:ramboutan_sail,,item,0,Wood from a mod not in the pack,,,,hide,datapack,,
