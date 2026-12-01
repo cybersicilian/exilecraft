@@ -1650,6 +1650,27 @@ Defaults (rule 10; say if any should change):
     is open in #583. Smoker keeps its one block.
 11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
 
+Let's Do gear, the rest (#584, 2026-12-01; defaults, rule 10):
+
+12. **Lili's Lucky Lures keeps its fish dishes and the fish bag (nine fish packed as a block). Everything else yields to
+    Tide.** Lucky Lures has no fish of its own. Its four floating pools (ocean, river, books, debris) hand out vanilla
+    fish, enchanted books and junk to any rod, outside Tide's catch tables, so they never spawn
+    (`#exile_core:never_spawns`; no config exists) and their spawn items are cut. The soaked bag (a loot bag only the
+    cut net and pools gave) is cut. The fish trophy frame and hanging frame are cut for Tide's fish display, as the
+    fish plaques were. The redstone coil, a tesla that zaps fish, players or monsters, is a turret and a fish farm
+    outside Tide: cut. The elastic net and net fence are cut with the decor fish net that places them.
+13. **Curios: nothing to do.** Camping's back slot is the back slot Sophisticated Backpacks already uses. Beachparty's
+    feet slot and Candlelight's ring, necklace and head slots are taken off the player like every mod's per-kind slot
+    (`tools/accessories/gen_slots.py`), and their items fit the generic pool. Every Let's Do wearable that would sit
+    in an armour slot is cut (call 9).
+14. **Sleep: the tent and sleeping bag are an outpost bed, not a ward.** Sleeping in a bag never sets the spawn (the
+    home stays the house around your bed). Tents no longer keep monsters from spawning within 16 blocks (`tentSafeRange
+    = 0`): the town ward is the hunt trophy's, earned per species (#299). Monsters nearby keep you awake in a tent as
+    in a bed (`enableTentSleepNearMonsters = false`). The bag's Regeneration on lying down stays.
+15. **Legacy is out of the pack.** Its journal of firsts and its server milestones are a second achievement record:
+    the Ledger records (rule 4), and advancements, which its journeys trigger on, are gone (2026-11-30). Its titles
+    have nothing left to award them and no other job.
+
 ## decocraft: the ornament catalogue (#758)
 
 Ian added Decocraft on 2026-11-29 ("aww yea"). These calls were made against the rules and applied.

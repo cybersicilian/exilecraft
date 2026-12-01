@@ -189,6 +189,10 @@ file = "config/brewery-common.toml"
 hash = "46f29d6a66d63d3a8401e89480840001c4cf095f3946619e76a58cc3e0f5f429"
 
 [[files]]
+file = "config/camping-common.toml"
+hash = "7a2b52ca5533077e66abc58f4f6014561a5ff58ffa310e66593c4dd0d238a1fe"
+
+[[files]]
 file = "config/carryon-common.toml"
 hash = "7c5d22441938cc3732242122e803d9e90e6723854169dd01845be79fd3371313"
 
@@ -1959,11 +1963,6 @@ metafile = true
 [[files]]
 file = "mods/lets-do-herbalbrews.pw.toml"
 hash = "4b9615192f59c2c77291e11c1fba829d94866758816424c8c3ac072d89c875bc"
-metafile = true
-
-[[files]]
-file = "mods/lets-do-legacy.pw.toml"
-hash = "0d2a98acb0eb5b87172c58d48f05855f5693cc825156460ec768ccf5afe1d9b4"
 metafile = true
 
 [[files]]

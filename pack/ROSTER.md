@@ -363,13 +363,12 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | [Let's Do] BloomingNature | `lets-do-bloomingnature` | 1.1.13 | Custom | Overworld sub-biomes and plants through Biolith. Worldgen against the rings (#581) |
 | [Let's Do] Alpine Whispers | `lets-do-alpine-whispers` | 1.0.4 | Custom | Alpine biomes, wildlife, trees, flowers and stone. Worldgen against the rings (#581, #582) |
 | [Let's Do] WilderNature | `lets-do-wildernature` | 1.1.9 (beta, the only 1.21.1 build) | Custom | Wildlife, hunting, bounties and trophies. One animal, one mod (Naturalist) and Just Mob Heads' trophies (#582) |
-| [Let's Do] Beachparty | `lets-do-beachparty` | 2.1.5 | Custom | Beach decor, drinks and wear (uses Curios) (#584, #583) |
-| [Let's Do] Camping | `lets-do-camping` | 2.1.7 | ARR | Backpacks, tents, grill, sleeping bag (uses Curios). Backpack against the back slot (#584, #583) |
-| [Let's Do] Lili's Lucky Lures | `lets-do-lilis-lucky-lures` | 1.1.6 | ARR | Fishing gear, fish and rubble pools, decor. Against Tide, the one fishing engine (#584) |
+| [Let's Do] Beachparty | `lets-do-beachparty` | 2.1.5 | Custom | Beach decor and cocktails. Its wear and floaties are cut; its Curios slots are taken off the player like every mod's (docs/accessories.md) (#584, #583) |
+| [Let's Do] Camping | `lets-do-camping` | 2.1.7 | ARR | Tents and sleeping bags: the outpost bed, which never sets your spawn. Tents ward no monsters, and monsters nearby keep you awake (`config/camping-common.toml`). Backpacks, grill and multitool cut (#584, #583) |
+| [Let's Do] Lili's Lucky Lures | `lets-do-lilis-lucky-lures` | 1.1.6 | ARR | Fish dishes and the fish bag. Its rods, nets, trap, dynamite, pools, soaked bag, frames and tesla coil are cut for Tide and the warfare turrets; the pools never spawn (#584) |
 | [Let's Do] Furniture | `lets-do-furniture` | 1.1.11 | Custom | Furniture in the Let's Do style. Into the furniture catalogue and its act tiers (#583) |
 | [Let's Do] Hearth & Timber | `lets-do-hearth-timber` | 1.0.5 | Custom | Timber-frame building: beams, frames, wooden details (#583) |
 | [Let's Do] Lili's Pottery | `lets-do-lilis-pottery` | 1.0.3 | Custom | Glazed ceramics from clay (#583) |
-| [Let's Do] Legacy | `lets-do-legacy` | 1.0.3 | Custom | Cosmetic titles over the name and a journal of firsts and server milestones (#584) |
 | Biolith | `biolith` | 3.0.14 | LGPL-3.0-only | Dependency: biome placement for BloomingNature |
 
 ## Dimensions and portals

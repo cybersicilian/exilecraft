@@ -3,6 +3,22 @@
     {
       "id": "bloomingnature:wandering_gardener",
       "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:ocean_fish_pool",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:river_fish_pool",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:floating_books",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:floating_debris",
+      "required": false
     }
   ]
 }
