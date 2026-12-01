@@ -285,24 +285,6 @@
       ]
     },
     {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
       "rolls": {
         "type": "minecraft:uniform",
         "min": 1.0,
@@ -492,24 +474,6 @@
               }
             }
           ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle"
         }
       ],
       "conditions": [
@@ -738,24 +702,6 @@
               }
             }
           ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "hardlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle"
         }
       ],
       "conditions": [
@@ -1008,24 +954,6 @@
               }
             }
           ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle"
         }
       ],
       "conditions": [

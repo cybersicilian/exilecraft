@@ -829,7 +829,7 @@
    "material": "Amethyst",
    "act": 2,
    "acts": "2",
-   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks)",
+   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7)",
    "where": "machine, gear",
    "status": "ok"
   },
@@ -885,7 +885,7 @@
    "material": "Lapis",
    "act": 3,
    "acts": "3",
-   "role": "Ultramarine: the blue pigment of rare ink and glazes",
+   "role": "Ultramarine: the blue pigment of rare ink and glazes; synthetic ultramarine from Act 7 (#1527)",
    "where": "magic",
    "status": "ok (its Luck modifier is re-cut in silver, C4 and #1083)"
   },
@@ -1229,7 +1229,7 @@
    "material": "Diamond",
    "act": 6,
    "acts": "6",
-   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient",
+   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7",
    "where": "machine",
    "status": "ok (C9 applied)"
   },
@@ -1237,7 +1237,7 @@
    "material": "Emerald",
    "act": 2,
    "acts": "2",
-   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Never money (rule 8)",
+   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Grown by flux from beryl and chromium from Act 7 (#1527). Never money (rule 8)",
    "where": "gear, world",
    "status": "ok (Ian, 2026-11-29)"
   },
@@ -1245,7 +1245,7 @@
    "material": "Ruby (red corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8. Also the Warlord socket gem",
+   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 7, doped with chromium oxide from nickel ore (#1527). Also the Warlord socket gem",
    "where": "machine, gear",
    "status": "ok (Ian, 2026-12-01)"
   },
@@ -1253,8 +1253,24 @@
    "material": "Sapphire (blue corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516). Also the Guardian socket gem",
+   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem",
    "where": "machine, gear",
+   "status": "ok (Ian, 2026-12-01)"
+  },
+  {
+   "material": "Chromium oxide",
+   "act": 7,
+   "acts": "7",
+   "role": "The dopant: a pinch turns grown corundum into ruby and grown beryl into emerald. Washed out of nickel ore's chromite (#1527)",
+   "where": "machine",
+   "status": "ok (Ian, 2026-12-01)"
+  },
+  {
+   "material": "Alumina",
+   "act": 7,
+   "acts": "7",
+   "role": "The gem lab's feed: alum spun clean and calcined, grown into corundum, pressed into jade, fired into ultramarine (#1527). Not aluminium metal (Act 9)",
+   "where": "machine",
    "status": "ok (Ian, 2026-12-01)"
   },
   {
@@ -1501,7 +1517,7 @@
    "material": "Jade (Goety)",
    "act": 5,
    "acts": "5",
-   "role": "The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8)",
+   "role": "The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8); grown by melt and press from Act 7 (#1527)",
    "where": "magic",
    "status": "ok"
   },
@@ -15067,7 +15083,7 @@
    "name": "Create's melt and pour",
    "pillar": "make",
    "act": 1,
-   "role": "Every metal the pack melts (42) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 10 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
+   "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 12 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
    "gap": "",
    "takes": [
     {
@@ -27610,25 +27626,25 @@
    "mods": 242
   },
   "ledger": {
-   "rows": 23470,
+   "rows": 23622,
    "byChange": {
-    "keep": 10905,
-    "loot": 523,
-    "cut": 5561,
-    "hide": 2343,
-    "hook": 560,
+    "keep": 10977,
+    "loot": 528,
+    "cut": 5565,
+    "hide": 2357,
+    "hook": 580,
     "merge": 868,
     "retag": 50,
-    "recipe": 1578,
+    "recipe": 1611,
     "config": 85,
     "gate": 839,
-    "worldgen": 158
+    "worldgen": 162
    },
    "byActChange": {
     "1": {
-     "keep": 2058,
+     "keep": 2061,
      "hook": 81,
-     "merge": 218,
+     "merge": 234,
      "hide": 400,
      "recipe": 376,
      "loot": 54,
@@ -27639,24 +27655,24 @@
      "cut": 1
     },
     "2": {
-     "loot": 67,
-     "merge": 71,
-     "keep": 1157,
+     "loot": 68,
+     "merge": 74,
+     "keep": 1182,
      "recipe": 119,
-     "hook": 33,
+     "hook": 39,
      "hide": 38,
-     "worldgen": 14,
+     "worldgen": 15,
      "config": 13,
      "gate": 47,
      "retag": 1
     },
     "4": {
-     "loot": 139,
-     "merge": 88,
-     "recipe": 197,
-     "keep": 1020,
-     "worldgen": 13,
-     "hook": 29,
+     "loot": 140,
+     "merge": 93,
+     "recipe": 201,
+     "keep": 1030,
+     "worldgen": 14,
+     "hook": 31,
      "cut": 3,
      "hide": 92,
      "gate": 120,
@@ -27664,56 +27680,55 @@
      "retag": 1
     },
     "5": {
-     "loot": 85,
-     "keep": 648,
+     "loot": 86,
+     "keep": 660,
      "hide": 150,
      "retag": 3,
-     "recipe": 83,
+     "recipe": 90,
      "config": 13,
      "gate": 85,
-     "hook": 36,
-     "worldgen": 20,
+     "hook": 38,
+     "worldgen": 21,
      "merge": 23
     },
     "8": {
-     "loot": 25,
-     "keep": 410,
-     "recipe": 52,
+     "loot": 26,
+     "keep": 421,
+     "recipe": 56,
      "gate": 141,
-     "hide": 138,
+     "hide": 137,
      "worldgen": 19,
      "config": 6,
      "merge": 77,
-     "hook": 68,
+     "hook": 70,
      "retag": 2,
      "cut": 4
     },
     "cut": {
-     "cut": 5546,
-     "merge": 26
+     "cut": 5550
     },
     "0": {
-     "hide": 1147,
-     "hook": 68,
+     "hide": 1157,
+     "hook": 73,
      "keep": 3776,
-     "merge": 192,
+     "merge": 193,
      "loot": 50,
      "config": 23,
-     "recipe": 409,
+     "recipe": 410,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 37
     },
     "3": {
-     "keep": 994,
-     "merge": 59,
-     "hook": 45,
+     "keep": 1001,
+     "merge": 60,
+     "hook": 47,
      "recipe": 148,
      "gate": 112,
      "hide": 203,
-     "loot": 40,
-     "worldgen": 18,
+     "loot": 41,
+     "worldgen": 19,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -27731,24 +27746,24 @@
      "config": 1
     },
     "7": {
-     "keep": 375,
+     "keep": 376,
      "loot": 35,
-     "hide": 131,
-     "recipe": 90,
+     "hide": 132,
+     "recipe": 100,
      "worldgen": 4,
      "gate": 46,
      "config": 1,
      "cut": 2,
      "merge": 82,
-     "hook": 43,
+     "hook": 44,
      "retag": 4
     },
     "9": {
      "hook": 74,
-     "recipe": 36,
-     "keep": 148,
+     "recipe": 43,
+     "keep": 151,
      "retag": 1,
-     "hide": 36,
+     "hide": 40,
      "gate": 142,
      "merge": 31
     },
@@ -27881,7 +27896,7 @@
      "2": 1
     },
     "fauna": {
-     "0": 274,
+     "0": 275,
      "1": 138,
      "5": 29,
      "3": 134,
@@ -27918,7 +27933,7 @@
      "9": 1
     },
     "frameworks": {
-     "0": 13,
+     "0": 19,
      "3": 7,
      "1": 10,
      "7": 6,
@@ -27928,14 +27943,14 @@
     "gear": {
      "1": 177,
      "0": 307,
-     "4": 90,
-     "8": 41,
+     "4": 92,
+     "8": 43,
      "3": 53,
      "2": 48,
-     "5": 48,
+     "5": 51,
      "6": 20,
-     "7": 7,
-     "9": 19,
+     "7": 9,
+     "9": 22,
      "10": 1
     },
     "goety": {
@@ -27954,6 +27969,15 @@
      "5": 4,
      "0": 10,
      "1": 11
+    },
+    "hunt": {
+     "2": 33,
+     "5": 13,
+     "3": 11,
+     "4": 12,
+     "8": 12,
+     "1": 3,
+     "0": 6
     },
     "immersive-engineering": {
      "5": 6,
@@ -27988,27 +28012,27 @@
      "4": 1
     },
     "magic": {
-     "1": 70,
+     "1": 85,
      "2": 40,
      "8": 10,
      "5": 51,
-     "0": 22,
+     "0": 23,
      "6": 7,
      "3": 10,
      "7": 3,
-     "4": 14,
+     "4": 18,
      "9": 1
     },
     "materials": {
-     "0": 44,
-     "3": 40,
-     "9": 43,
-     "7": 48,
-     "8": 32,
-     "5": 35,
-     "2": 50,
-     "1": 134,
-     "4": 38,
+     "0": 47,
+     "3": 41,
+     "9": 54,
+     "7": 59,
+     "8": 35,
+     "5": 42,
+     "2": 53,
+     "1": 135,
+     "4": 43,
      "6": 4
     },
     "nature": {

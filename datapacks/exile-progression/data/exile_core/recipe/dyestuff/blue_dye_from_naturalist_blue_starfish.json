@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "naturalist:blue_starfish"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "blue_dye",
+  "ingredients": [
+    {
+      "item": "naturalist:blue_starfish"
+    }
+  ],
+  "result": {
+    "id": "minecraft:blue_dye",
+    "count": 1
+  }
+}

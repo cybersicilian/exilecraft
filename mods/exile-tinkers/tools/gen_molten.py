@@ -8,8 +8,13 @@ block in the basin) recipes, and the lang lines.
 Run from anywhere: python3 mods/exile-tinkers/tools/gen_molten.py. Edit the table, rerun, commit the output; then
 rerun tools/progression/generators/_waves/fit_wave_1201_molten.py so Create's melt and pour cover the new fluids.
 
-No part casting (tconstruct:material_fluid) and no alloy recipes: these metals' parts are forged at the anvil, and
-none of them is made by alloying (each comes from a boss, an ore or a mana pool), so a fluid alloy would skip a gate.
+Optional row keys (#1519): "forms" limits the melting and casting to those forms (lithium: its nugget and block are
+hidden, so no cast may make them); "alloy" ({"inputs": [{"tag", "amount"}], "amount"}) writes Tinkers' smeltery alloy
+for an alloy metal, which alloys only with the Keeper's Crucible in the shell (#930). The table's "reused" rows are
+metals whose molten fluid is another mod's: only their #c:molten_<metal> tag is written (one fluid per metal).
+
+No part casting (tconstruct:material_fluid): these metals' parts are forged at the anvil. No alloy unless the row
+names one: the rest come from a boss, an ore, a mana pool or a machine, so a fluid alloy would skip a gate.
 """
 import json
 from pathlib import Path
@@ -50,7 +55,7 @@ def metal(row: dict, lang: dict) -> None:
     write(DATA / NS / "tags/fluid" / f"{fluid}.json", {"values": ids})
     write(DATA / "c/tags/fluid" / f"{fluid}.json", {"values": ids})
     recipes = DATA / NS / "recipe/smeltery"
-    for form, tag, mb in FORMS:
+    for form, tag, mb in [f for f in FORMS if f[0] in row.get("forms", [g[0] for g in FORMS])]:
         items, t = f"c:{tag}/{m}", time(temp, mb)
         write(recipes / "melting" / m / f"{form}.json", {
             "neoforge:conditions": filled(items), "type": "tconstruct:melting", "ingredient": {"tag": items},
@@ -64,12 +69,20 @@ def metal(row: dict, lang: dict) -> None:
             write(recipes / "casting" / m / f"{form}_{cast}_cast.json", {
                 "neoforge:conditions": filled(items), "type": "tconstruct:casting_table",
                 "cast": {"tag": f"tconstruct:casts/{use}/{form}"}, **extra, "cooling_time": t, **out})
+    if "alloy" in row:
+        a = row["alloy"]
+        write(recipes / "alloys" / f"{m}.json", {
+            "neoforge:conditions": filled(f"c:ingots/{m}"), "type": "tconstruct:alloy", "inputs": a["inputs"],
+            "result": {"amount": a["amount"], "tag": f"c:{fluid}"}, "temperature": temp})
     lang.update({f"fluid.{NS}.{fluid}": title, f"fluid.{NS}.flowing_{fluid}": f"Flowing {title}",
                  f"block.{NS}.{fluid}_fluid": title, f"item.{NS}.{fluid}_bucket": f"{title} Bucket"})
 
 
 def main() -> None:
-    table = json.loads((ROOT / NS / "molten_metals.json").read_text(encoding="utf-8"))["metals"]
+    data = json.loads((ROOT / NS / "molten_metals.json").read_text(encoding="utf-8"))
+    table = data["metals"]
+    for row in data.get("reused", []):
+        write(DATA / "c/tags/fluid" / f"molten_{row['metal']}.json", {"values": [row["fluid_tag"]]})
     lang_path = ASSETS / "lang/en_us.json"
     lang = json.loads(lang_path.read_text(encoding="utf-8"))
     for row in table:

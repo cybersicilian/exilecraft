@@ -12,6 +12,17 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:wearable_dye",
+      "act": 0,
+      "change": "hook",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_wilderness:cochineal",
+      "act": 0,
+      "change": "hook"
+    },
+    {
       "id": "ftblibrary:fluid_container",
       "act": 0,
       "change": "hide"

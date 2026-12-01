@@ -30,12 +30,12 @@ NS = "legendary_monsters:"
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 
 # ------------------------------------------------------------------------------------------------ coins and entries
-COIN = {0: "copper_coin", 1: "copper_coin", 2: "silver_coin", 3: "silver_coin", 4: "silver_coin",
-        5: "gold_coin", 6: "gold_coin", 7: "gold_coin"}
+COIN = {0: "garnet_bead", 1: "garnet_bead", 2: "topaz_bead", 3: "topaz_bead", 4: "topaz_bead",
+        5: "sapphire_bead", 6: "sapphire_bead", 7: "sapphire_bead"}
 
 
 def coin(act):
-    return "exile_commons:" + COIN.get(act, "diamond_chip")
+    return "exile_commons:" + COIN.get(act, "diamond_bead")
 
 
 def count(lo, hi):

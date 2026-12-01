@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:coral_fragments"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:coral_fragments"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:pink_dye",
+      "count": 2
+    }
+  ]
+}

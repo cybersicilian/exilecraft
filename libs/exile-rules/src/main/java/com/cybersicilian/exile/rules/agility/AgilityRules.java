@@ -74,11 +74,19 @@ public final class AgilityRules {
      * {@link #PARCOOL_DEFAULT_LEVEL}.
      */
     public static final Map<String, Integer> PARCOOL_LEVELS = Map.ofEntries(
-            Map.entry("breakfall", 1), Map.entry("dodge", 1), Map.entry("hang_on", 1), Map.entry("climb_up", 1),
+            Map.entry("breakfall", 1), Map.entry("hang_on", 1), Map.entry("climb_up", 1),
             Map.entry("crawl", 1), Map.entry("wall_run", 20), Map.entry("horizontal_wall_run", 20), Map.entry("slide", 30),
             Map.entry("wall_jump", 40), Map.entry("fast_run", 45), Map.entry("long_jump", 45), Map.entry("grapple", 60),
             Map.entry("ride_zipline", 60));
     public static final int PARCOOL_DEFAULT_LEVEL = 10;
+    /**
+     * ParCool actions that never start, for anyone: the pack has one dodge, Monster Expansion's roll (Ian, 2026-12-01;
+     * #1474), so ParCool's dodge is off.
+     */
+    public static final java.util.Set<String> PARCOOL_OFF = java.util.Set.of("dodge");
+
+    /** Whether a ParCool action ({@code path} of its id) is off for everyone. */
+    public static boolean parcoolOff(String path) { return PARCOOL_OFF.contains(path); }
 
     /** The Agility level a ParCool action ({@code path} of its id, e.g. {@code wall_run}) needs. */
     public static int parcoolLevel(String path) { return PARCOOL_LEVELS.getOrDefault(path, PARCOOL_DEFAULT_LEVEL); }

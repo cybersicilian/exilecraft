@@ -104,10 +104,6 @@
           "name": "minecraft:chest_minecart"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/zinc",
           "expand": true
@@ -190,10 +186,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chest_minecart"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
         },
         {
           "type": "minecraft:tag",
@@ -305,10 +297,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chest_minecart"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
         },
         {
           "type": "minecraft:item",
@@ -442,10 +430,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chest_minecart"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
         },
         {
           "type": "minecraft:tag",

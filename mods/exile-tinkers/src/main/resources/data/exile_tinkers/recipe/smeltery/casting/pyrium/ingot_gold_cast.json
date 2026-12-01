@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/pyrium"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "cooling_time": 69,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_pyrium"
+  },
+  "result": {
+    "tag": "c:ingots/pyrium"
+  }
+}

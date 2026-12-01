@@ -44,7 +44,9 @@ public final class PlaceMaps {
 
     /** What a label names; each has its own decoration type, so the client letters it in its own style. */
     public enum Label {
-        REGION("label"), SEA("label"), WATER("label"), PEAK("peak"), VILLAGE("village"), LANDMARK("landmark");
+        REGION("label"), SEA("label"), WATER("label"), PEAK("peak"), VILLAGE("village"), LANDMARK("landmark"),
+        /** A named landform you have found (a tor, a crater lake): small, the name alone. */
+        SITE("label");
 
         /** The decoration's icon in textures/map/decorations ("label" is blank: the name alone). */
         public final String icon;
@@ -191,20 +193,32 @@ public final class PlaceMaps {
         return out;
     }
 
-    /** The villages and landmarks this player has found on the map. */
+    /** The villages, landmarks and named landforms this player has found on the map. */
     private static List<Placed> found(ServerPlayer player, int cx, int cz, int size) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            int x = e.getInt("x");
-            int z = e.getInt("z");
-            if (inside(cx, cz, size / 2, x, z)) {
-                Label l = "village".equals(e.getString("kind")) ? Label.VILLAGE : Label.LANDMARK;
-                out.add(new Placed(ExileWilderness.MODID + ":found/" + key, l, e.getString("name"), x, z));
+            Label l = "village".equals(e.getString("kind")) ? Label.VILLAGE : Label.LANDMARK;
+            add(out, key, l, e, cx, cz, size);
+        }
+        // Regions, rivers, lakes and peaks are lettered from the geography itself; landforms only once found.
+        CompoundTag land = player.getPersistentData().getCompound(PlaceDiscovery.KEY);
+        for (String key : land.getAllKeys()) {
+            CompoundTag e = land.getCompound(key);
+            if (e.getString("kind").startsWith("site/")) {
+                add(out, key, Label.SITE, e, cx, cz, size);
             }
         }
         return out;
+    }
+
+    private static void add(List<Placed> out, String key, Label label, CompoundTag e, int cx, int cz, int size) {
+        int x = e.getInt("x");
+        int z = e.getInt("z");
+        if (inside(cx, cz, size / 2, x, z)) {
+            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name"), x, z));
+        }
     }
 
     static boolean inside(int cx, int cz, int half, int x, int z) {

@@ -75,6 +75,7 @@
         }
       ]
     },
-    "dressing_chance": 0.35
+    "dressing_chance": 0.35,
+    "site": "sinkhole"
   }
 }

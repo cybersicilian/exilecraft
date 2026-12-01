@@ -184,7 +184,7 @@ structure's content stays where the ledger put it.
 
 **Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
 and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
-Their watchtowers, halls and forts all carry that one thread.
+Their watchtowers, halls and forts all carry that one thread. Each culture names its people in its own tongue (docs/naming.md).
 
 **Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
 Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are
@@ -660,11 +660,16 @@ from the seed alone, so nothing is saved and every player sees the same map.
 - **Players see it.**
   - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
     rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no
-    title card (#247): the compass bar's location tag says where you are (below), and the map and the Ledger read
-    the record.
+    title card (#247): the compass bar's location tag says where you've arrived for a few seconds (below); the map
+    and the Ledger read the record.
   - Places nest. A landmark, village, peak or river lies in a region: its record keeps the region (`in`), and the
     location tag names the innermost place first ("Hazelwyndcombe", with "Hazelwynd Fell" beneath).
   - Climbing within 24 blocks of a region's peak finds the peak.
+  - **Landforms** (#1038). Walking onto a named microbiome (a tor, crater lake, kettle pond, warm spring, sinkhole,
+    cinder cone and the rest; not a deadfall) finds it: "Hazelwynd Tor", "Bramley Tarn". The landform records its site
+    on its chunk as it generates (`world/landform/LandformSite`); `Geography.siteName` names it in its region's voice
+    from `voices.json` (a form per kind). On the location tag it is the innermost place unless a landmark or village is
+    nearer in. `docs/biomes.md` "Names".
   - **Discovered by.** The first player on the server to find a place is written down
     (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
     it, the location tag says "Discovered by" them under the place's name.
@@ -680,7 +685,9 @@ from the seed alone, so nothing is saved and every player sees the same map.
       meals, home and calories apply as to every XP award. Without Core, places are still named and credited.
   - Regions, rivers and lakes are recorded on the player in `exile_wilderness:places` (key: name, kind, x, y, z, day;
     the same shape as the landmark record). Villages go into `exile_wilderness:landmarks` with kind `village`.
-  - The map (#130) and the survey map (#239) read these records.
+  - The map (#130) and the survey map (#239) read these records, and so does the Ledger's Places page, which lists the
+    land (`exile_wilderness:places`) beside the buildings (`exile_wilderness:landmarks`), newest first, each with the
+    region it lies in. Maps letter found landforms (`Label.SITE`) beside the villages and landmarks.
 - **Checking it.** `/exile_wilderness places [radius]` lists the region and river you are on, what a village here
   would be called, every region round you with its kind, ring, voice and peak, and every river and lake. It works
   this out off the server thread and writes it to the log too. On server start, the places within 1,000 blocks of
@@ -704,13 +711,18 @@ from the seed alone, so nothing is saved and every player sees the same map.
   to `libs/exile-rules` when Wilderness takes Core as a dependency.
 
 **On screen** (Ian, 2026-11-29: "a location tag at the top next to a compass bar"). `client/CompassBar`:
-- While you carry anything tagged `exile_wilderness:shows_compass_bar` (the compasses), a strip across the top of the
-  screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
+- Always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"; until then only
+  while you carried one), a strip across the top of the screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
   landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
 - Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
   brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
   The server sends it as a `PlaceSync` payload when it changes.
 - Outside the overworld the card swings, as a compass does there, and marks nothing.
+- The tag shows for four seconds when you arrive somewhere (Ian, 2026-12-01: "it should show briefly"), then fades
+  over one and a half; until then it stayed up, and only while you carried a compass (the item tag
+  `exile_wilderness:shows_compass_bar`, now gone). Arriving means a name comes into the sync that wasn't there a moment ago (a region, river, lake,
+  village, landmark or landform walked into), and the same name pops at most once a minute, so walking a riverbank
+  doesn't flash the river. Leaving a place for the one round it is not arriving. (`PlaceSync.arrived`, `CompassBar.brief`.)
 - This is the one exception to the pack's "no words on the HUD" rule (`docs/feedback.md`), at Ian's request.
 
 ## Maps and the atlas

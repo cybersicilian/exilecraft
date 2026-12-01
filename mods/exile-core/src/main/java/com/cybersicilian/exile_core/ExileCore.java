@@ -173,6 +173,7 @@ public final class ExileCore {
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);
             e.addListener(SkillTable.ICONS);
+            e.addListener(com.cybersicilian.exile_core.naming.PeopleNames.INSTANCE);   // every people's names (docs/naming.md)
         });
         game.addListener((RegisterCommandsEvent e) -> {
             ExileCommand.register(e.getDispatcher());

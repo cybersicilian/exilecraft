@@ -2,6 +2,8 @@ package com.cybersicilian.exile_legends.folk;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.cybersicilian.exile.rules.names.PersonNamer;
+import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Needs;
 import com.cybersicilian.exile_commons.town.Profession;
@@ -25,7 +27,15 @@ class FolkRulesTest {
             new Trait("tinkerer", Map.of("work", 0.1), "workshop", "c:ingots/copper", "sulk", 0, Set.of())),
             List.of(new Likes.Material("c:ingots/copper", "copper"), new Likes.Material("minecraft:wool", "wool")),
             List.of(new Likes.Food("minecraft:baked_potato", "baked potatoes", "produce")),
-            List.of("tavern", "shrine"), List.of("Mara", "Tobin"), List.of("Saltmarsh", "Reed"));
+            List.of("tavern", "shrine"), named(List.of("Mara", "Wren"), List.of("Tobin", "Hal")));
+
+    /** A namer for tests: a woman's or a man's given name from the lists, and Saltmarsh or Reed. */
+    static PersonNamer named(List<String> women, List<String> men) {
+        return (sex, r) -> {
+            List<String> given = sex == Sex.FEMALE ? women : men;
+            return given.get(r.nextInt(given.size())) + " " + List.of("Saltmarsh", "Reed").get(r.nextInt(2));
+        };
+    }
 
     static Folk folk(String... traits) {
         Folk f = new Folk(UUID.randomUUID(), UUID.randomUUID(), "Test");
@@ -50,8 +60,7 @@ class FolkRulesTest {
     /** #454: a specialist's name follows the sex their own skin is drawn as, not the UUID's look. */
     @Test
     void specialistsAreNamedForTheirSkin() {
-        TraitBook book = new TraitBook(List.of(), List.of(), List.of(), List.of(), List.of("Ash"),
-                List.of("Mara", "Wren"), List.of("Tobin", "Hal"), List.of("Reed"));
+        TraitBook book = new TraitBook(List.of(), List.of(), List.of(), List.of(), named(List.of("Mara", "Wren"), List.of("Tobin", "Hal")));
         Random r = new Random(11);
         for (int i = 0; i < 200; i++) {
             UUID id = UUID.randomUUID();

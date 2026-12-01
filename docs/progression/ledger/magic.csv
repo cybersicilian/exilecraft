@@ -57,7 +57,7 @@ irons_spellbooks,irons_spellbooks:example_regular_scroll,example scroll model,it
 irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,hide,none,,"lang string; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:common_ink,Common Ink,item,1,"Chemist's bench (leaching tub): tannin + green vitriol + vermilion (redstone), bottled; the Create mixer repeats it with water; Arcana 5",exile_core:chemists_bench,arcana,5,recipe,datapack,,"Iron-gall ink, no black dye (#1124). Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed"
 irons_spellbooks,irons_spellbooks:uncommon_ink,Uncommon Ink,item,2,Create mixer (heated): common ink + silver; Arcana 10,create:mechanical_mixer,arcana,10,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
-irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,Create mixer (heated): uncommon ink + lapis; Arcana 15,create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,"Create mixer (heated): uncommon ink + lapis or ultramarine (exile_core:pigments/ultramarine, #1527); Arcana 15",create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:epic_ink,Epic Ink,item,6,Create mixer (superheated): rare ink + cobalt; Arcana 38,create:mechanical_mixer,arcana,38,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed; paced: epic-ink
 irons_spellbooks,irons_spellbooks:legendary_ink,Legendary Ink,item,7,Create mixer (superheated): epic ink + certus quartz; Arcana 46,create:mechanical_mixer,arcana,46,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:arcane_essence,Arcane Essence,item,1,loot and mage drops,,,,hook,core-hook,"Resonium salts / Resonance (Exile Core, Act 3, #81)",The one Iron's reagent kept; becomes Resonance once Resonium exists
@@ -349,7 +349,7 @@ hexalia,hexalia:galeberries,,item,4,"Celestial infusion: glow berries, glowstone
 hexalia,hexalia:mortar_and_pestle,Mortar and Pestle,block,0,A bowl and stone,,alchemy,1,keep,none,,"Keep. Verb: grind herbs into powders and pastes (and saltsprout into salt, which Almost Unified makes ChemLib's)"
 hexalia,hexalia:censer,Censer,block,1,"Bricks, coal and logs",,foraging,5,keep,none,,Keep. Verb: burn two herbs for an area effect where it stands (ten pairs)
 hexalia,hexalia:ritual_table,Ritual Table,block,1,Deepslate and moss,,arcana,5,keep,none,,"Keep. Verb: offer at the table for enchanted plants, the four element nodes and the celestial infusions (Act 4: glowstone and quartz)"
-hexalia,hexalia:athame,Athame,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:athame,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:athame,Athame,item,0,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:athame,"Rule 6, #1497: merged into its Tinkers prefab"
 hexalia,hexalia:mutavis,Mutavis,item,1,"Mortar: resin, slime and a crushed herb",,,,keep,none,,"Keep. Verb: turn one block into its kin (stone, dirt, ice and plant mutations)"
 hexalia,hexalia:fire_node,Fire Node,item,1,Ritual table: its two offerings and chemlib:sulfur_dust,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the fire element. Takes the Chemist's lab sulfur salt (brimstone, roasted from pyrite on the hearth): chemistry feeds magic"
 hexalia,hexalia:water_node,Water Node,item,1,Ritual table: its two offerings and exile_core:sea_salt,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the water element. Takes the Chemist's lab sodium salt (the sea's salt, from the salt pan): chemistry feeds magic"
@@ -378,24 +378,24 @@ hexalia,hexalia:silk_moth_spawn_egg,Silk Moth Spawn Egg,item,-,Cut,,,,cut,datapa
 hexalia,mob:hexalia:silk_moth,Silk Moth (Hexalia),mob,-,Cut,,,,cut,datapack,butterflies silk moth,Spawn modifier off; its summoning ritual removed
 hexalia,hexalia:lavender,Lavender (Hexalia),block,-,Cut,,,,cut,datapack,herbalbrews:lavender,Herbal Brews owns lavender; worldgen modifier off
 hexalia,hexalia:potted_lavender,Potted Lavender (Hexalia),block,-,Cut,,,,cut,datapack,herbalbrews:potted_lavender,With it
-hexalia,hexalia:briar_sickle,Briar Sickle,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:briar_sickle,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:kelpweave_blade,Kelpweave Blade,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:kelpweave_blade,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:cinderhew,Cinderhew,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:cinderhew,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:rootshaper,Rootshaper Pickaxe,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:rootshaper,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:thornbow,Thornbow,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:thornbow,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:bogshade_boots,Bogshade Boots,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bogshade_boots,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:ghostveil,Ghostveil,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:ghostveil,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:bloomwrap_hat,Bloomwrap Hat,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_hat,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:bloomwrap_robes,Bloomwrap Robes,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_robes,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:bloomwrap_leggings,Bloomwrap Leggings,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_leggings,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:bloomwrap_boots,Bloomwrap Boots,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_boots,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:silkweave_hood,Silkweave Hood,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:silkweave_mantle,Silkweave Mantle,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:silkweave_bindings,Silkweave Bindings,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:silkweave_footwraps,Silkweave Footwraps,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:moonweave_hood,Moonweave Hood,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:moonweave_mantle,Moonweave Mantle,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:moonweave_bindings,Moonweave Bindings,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
-hexalia,hexalia:moonweave_footwraps,Moonweave Footwraps,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:briar_sickle,Briar Sickle,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:briar_sickle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:kelpweave_blade,Kelpweave Blade,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:kelpweave_blade,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:cinderhew,Cinderhew,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:cinderhew,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:rootshaper,Rootshaper Pickaxe,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:rootshaper,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:thornbow,Thornbow,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:thornbow,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bogshade_boots,Bogshade Boots,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bogshade_boots,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:ghostveil,Ghostveil,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:ghostveil,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_hat,Bloomwrap Hat,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_hat,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_robes,Bloomwrap Robes,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_robes,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_leggings,Bloomwrap Leggings,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_leggings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_boots,Bloomwrap Boots,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_boots,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_hood,Silkweave Hood,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_mantle,Silkweave Mantle,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_bindings,Silkweave Bindings,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_footwraps,Silkweave Footwraps,item,1,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_hood,Moonweave Hood,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_mantle,Moonweave Mantle,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_bindings,Moonweave Bindings,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_footwraps,Moonweave Footwraps,item,4,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
 hexalia,mob:hexalia:cacofey,Cacofey,mob,3,Jungle spirit; tamed with galeberries,,,,keep,none,,Keep: a jungle familiar summoned at the ritual table
 hexalia,structure:hexalia:herbalist_hut,Herbalist Hut,structure,1,Swamps,,,,keep,none,,Keep: where Hexalia's herbs and the Verdant Grimoire are first found

@@ -1,0 +1,63 @@
+{
+  "_comment": "The Starwatch, the astronomers: long vowels, light, open syllables; houses named like stars, lineages as 'ap' (child of). Syllables follow geography/voices.json's starwatch voice (docs/naming.md).",
+  "title": "Starwatch",
+  "corpora": {
+    "female": ["Aelith", "Aelwen", "Aelis", "Amalith", "Amarys", "Caeris", "Caerwen", "Eiria", "Eirlune", "Elaune",
+      "Ilsaen", "Isolwen", "Lirae", "Lumae", "Lumiel", "Lunet", "Miravel", "Naelis", "Naevys", "Nysa", "Oriane", "Oriel",
+      "Orinae", "Saelin", "Selua", "Selwen", "Seraine", "Serawen", "Sylvae", "Thaliel", "Thessaly", "Vaesa", "Vesaria",
+      "Ysara", "Ysilde", "Ysolwen", "Eluned", "Ariae", "Celune", "Ithae", "Noriel", "Yselle", "Aurae", "Liseth",
+      "Mireth", "Ondine", "Saevra", "Taliesa", "Uriae", "Velune"],
+    "male": ["Aelor", "Aeron", "Amarel", "Caerdon", "Caerith", "Eiran", "Eirwyn", "Elarion", "Ilvar", "Isoren", "Lumeth",
+      "Lumor", "Maelis", "Naeor", "Naeris", "Oriseth", "Orith", "Orivan", "Saelor", "Selvan", "Serion", "Serith",
+      "Thalor", "Thaeron", "Vaeris", "Vesmar", "Ysandor", "Ysfael", "Eluor", "Corael", "Ilvaen", "Lirion", "Noreth",
+      "Sorael", "Taeron", "Vaelor", "Yrian", "Aldaen", "Cael", "Eluin", "Haelor", "Mirion", "Oseth", "Talion", "Yseth"],
+    "houses": ["Vael", "Oriseth", "Lumarae", "Caerys", "Ysmere", "Naeloth", "Sereth", "Thalwen", "Eirhal", "Amarune",
+      "Ilsavel", "Selaris", "Aethe", "Vesmaris", "Orluin", "Caelan", "Myraen", "Nyseth", "Lunaeth", "Sythae", "Ithmere",
+      "Aurelune", "Celestine", "Halorae", "Miraune", "Ostrae", "Saelwen", "Tiraen", "Vaelune", "Ysalith"]
+  },
+  "parts": {
+    "given_female": {"kind": "mix", "of": [
+      {"weight": 3, "kind": "list", "corpus": "female"},
+      {"weight": 3, "kind": "markov", "corpus": "female", "order": 2, "min": 4, "max": 9},
+      {"weight": 2, "kind": "syllabic", "slots": [
+        {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama", "Il", "Mir", "Ny",
+          "Lir", "Sae", "El", "Ith", "Cel", "Ar", "Tal", "Vel", "Ur"]},
+        {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou", "i"], "chance": 0.3},
+        {"parts": ["a", "e", "wen", "is", "iel", "ae", "ys", "une", "ith", "elle", "ara", "ine", "eth", "ia", "ra"]}]},
+      {"weight": 1.5, "kind": "phonetic",
+        "onsets": {"l": 3, "s": 3, "th": 2, "n": 2, "m": 2, "v": 2, "r": 2, "c": 1, "y": 1, "f": 1, "h": 0.5},
+        "nuclei": {"a": 3, "e": 3, "i": 3, "ae": 2, "ai": 1, "ei": 1, "y": 1, "ia": 1, "o": 1, "ou": 0.5, "au": 0.5},
+        "codas": {"l": 3, "n": 3, "r": 2, "s": 2, "th": 2},
+        "endings": {"a": 3, "iel": 2, "ae": 2, "wen": 2, "is": 2, "e": 1, "une": 1, "ys": 1},
+        "syllables": {"2": 4, "3": 4, "4": 1}, "onset_chance": 0.7, "coda_chance": 0.3}]},
+    "given_male": {"kind": "mix", "of": [
+      {"weight": 3, "kind": "list", "corpus": "male"},
+      {"weight": 3, "kind": "markov", "corpus": "male", "order": 2, "min": 4, "max": 9},
+      {"weight": 2, "kind": "syllabic", "slots": [
+        {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama", "Il", "Mir", "Ny",
+          "Lir", "Sae", "El", "Ith", "Cor", "Tha", "Hael", "Nor", "Tir"]},
+        {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou", "i"], "chance": 0.3},
+        {"parts": ["or", "on", "ion", "eth", "ar", "el", "an", "is", "aen", "ir", "ael", "yr", "un", "ith", "orn"]}]},
+      {"weight": 1.5, "kind": "phonetic",
+        "onsets": {"l": 3, "s": 3, "th": 2, "n": 2, "m": 2, "v": 2, "r": 2, "c": 1, "y": 1, "f": 1, "h": 1},
+        "nuclei": {"a": 3, "e": 3, "i": 3, "ae": 2, "ai": 1, "ei": 1, "y": 1, "o": 2, "ou": 0.5, "au": 0.5},
+        "codas": {"l": 3, "n": 3, "r": 3, "s": 2, "th": 2},
+        "endings": {"or": 2, "ion": 2, "eth": 2, "ar": 2, "el": 2, "an": 1, "aen": 1, "ir": 1, "on": 1},
+        "syllables": {"2": 4, "3": 4, "4": 1}, "onset_chance": 0.7, "coda_chance": 0.3}]},
+    "family": {"kind": "mix", "of": [
+      {"weight": 2, "kind": "list", "corpus": "houses"},
+      {"weight": 4, "kind": "syllabic", "slots": [
+        {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama"]},
+        {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou"], "chance": 0.45},
+        {"parts": ["wen", "is", "ion", "eth", "ara", "ys", "ael", "iel", "or", "une", "mere", "luin", "rae", "loth"]}]},
+      {"weight": 1.5, "kind": "derived", "from": "given_male", "forms": ["ap %s"]},
+      {"weight": 1, "kind": "markov", "corpus": "houses", "order": 2, "min": 4, "max": 10}]},
+    "place": {"kind": "syllabic", "slots": [
+      {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama"]},
+      {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou"], "chance": 0.45},
+      {"parts": ["wen", "is", "ion", "eth", "ara", "ys", "ael", "iel", "or", "une"]}]}
+  },
+  "forms": {
+    "person": {"{given} {family}": 8, "{given} {given}": 2, "{given} of {place}": 2}
+  }
+}

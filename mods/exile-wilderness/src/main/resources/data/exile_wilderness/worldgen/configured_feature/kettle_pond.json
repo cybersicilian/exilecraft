@@ -64,6 +64,7 @@
         "Name": "exile_wilderness:rush"
       }
     },
-    "dressing_chance": 0.5
+    "dressing_chance": 0.5,
+    "site": "kettle_pond"
   }
 }

@@ -151,6 +151,16 @@
    "rgb": 11498053
   },
   {
+   "metal": "cloggrum",
+   "act": 4,
+   "fluid": "exile_tinkers:molten_cloggrum",
+   "tag": "c:molten_cloggrum",
+   "ingot": "undergarden:cloggrum_ingot",
+   "nugget": true,
+   "block": true,
+   "rgb": 10518624
+  },
+  {
    "metal": "froststeel",
    "act": 4,
    "fluid": "exile_tinkers:molten_froststeel",
@@ -169,6 +179,16 @@
    "nugget": true,
    "block": true,
    "rgb": 7381247
+  },
+  {
+   "metal": "rogdorium",
+   "act": 4,
+   "fluid": "exile_tinkers:molten_rogdorium",
+   "tag": "c:molten_rogdorium",
+   "ingot": "undergarden:rogdorium",
+   "nugget": true,
+   "block": true,
+   "rgb": 8431808
   },
   {
    "metal": "scorchsteel",
@@ -261,6 +281,16 @@
    "rgb": 14281155
   },
   {
+   "metal": "lithium",
+   "act": 5,
+   "fluid": "exile_tinkers:molten_lithium",
+   "tag": "c:molten_lithium",
+   "ingot": "chemlib:lithium_ingot",
+   "nugget": true,
+   "block": true,
+   "rgb": 14211280
+  },
+  {
    "metal": "manyullyn",
    "act": 5,
    "fluid": "tconstruct:molten_manyullyn",
@@ -291,6 +321,16 @@
    "rgb": 8346461
   },
   {
+   "metal": "pyrium",
+   "act": 5,
+   "fluid": "exile_tinkers:molten_pyrium",
+   "tag": "c:molten_pyrium",
+   "ingot": "irons_spellbooks:pyrium_ingot",
+   "nugget": false,
+   "block": false,
+   "rgb": 14716992
+  },
+  {
    "metal": "queens_slime",
    "act": 5,
    "fluid": "tconstruct:molten_queens_slime",
@@ -299,6 +339,16 @@
    "nugget": true,
    "block": true,
    "rgb": 5391136
+  },
+  {
+   "metal": "wrought_iron",
+   "act": 5,
+   "fluid": "exile_tinkers:molten_wrought_iron",
+   "tag": "c:molten_wrought_iron",
+   "ingot": "twilightforest:wrought_iron_bar",
+   "nugget": false,
+   "block": false,
+   "rgb": 11577504
   },
   {
    "metal": "elementium",
@@ -351,6 +401,16 @@
    "rgb": 10849891
   },
   {
+   "metal": "refined_radiance",
+   "act": 7,
+   "fluid": "exile_tinkers:molten_refined_radiance",
+   "tag": "c:molten_refined_radiance",
+   "ingot": "create:refined_radiance",
+   "nugget": false,
+   "block": false,
+   "rgb": 15791328
+  },
+  {
    "metal": "duratium",
    "act": 8,
    "fluid": "oritech:still_molten_duratium",
@@ -369,6 +429,16 @@
    "nugget": false,
    "block": false,
    "rgb": 8022232
+  },
+  {
+   "metal": "gaia",
+   "act": 8,
+   "fluid": "exile_tinkers:molten_gaia",
+   "tag": "c:molten_gaia",
+   "ingot": "botania:gaia_ingot",
+   "nugget": false,
+   "block": false,
+   "rgb": 13682912
   },
   {
    "metal": "osmium",
@@ -391,6 +461,16 @@
    "rgb": 9687770
   },
   {
+   "metal": "shadow_steel",
+   "act": 8,
+   "fluid": "exile_tinkers:molten_shadow_steel",
+   "tag": "c:molten_shadow_steel",
+   "ingot": "create:shadow_steel",
+   "nugget": false,
+   "block": false,
+   "rgb": 5917304
+  },
+  {
    "metal": "uranium",
    "act": 8,
    "fluid": "tconstruct:molten_uranium",
@@ -409,6 +489,36 @@
    "nugget": true,
    "block": true,
    "rgb": 12561830
+  },
+  {
+   "metal": "prometheum",
+   "act": 9,
+   "fluid": "exile_tinkers:molten_prometheum",
+   "tag": "c:molten_prometheum",
+   "ingot": "oritech:prometheum_ingot",
+   "nugget": false,
+   "block": false,
+   "rgb": 8364200
+  },
+  {
+   "metal": "titanium",
+   "act": 9,
+   "fluid": "exile_tinkers:molten_titanium",
+   "tag": "c:molten_titanium",
+   "ingot": "chemlib:titanium_ingot",
+   "nugget": true,
+   "block": true,
+   "rgb": 12107976
+  },
+  {
+   "metal": "titanium_alloy",
+   "act": 9,
+   "fluid": "exile_tinkers:molten_titanium_alloy",
+   "tag": "c:molten_titanium_alloy",
+   "ingot": "rocketnautics:titanium_alloy",
+   "nugget": true,
+   "block": true,
+   "rgb": 8949920
   },
   {
    "metal": "tungsten",
@@ -455,6 +565,10 @@
    "why": "its molten fluid tconstruct:molten_enderium is hide in the ledger"
   },
   {
+   "metal": "fiery",
+   "why": "its molten form is Tinkers' fiery liquid (#c:molten_fiery): 250 mB cast over an iron ingot, melting back into both, and the casting table is its one way (twilight ledger); no 90 mB pour"
+  },
+  {
    "metal": "invar",
    "why": "its molten fluid tconstruct:molten_invar is hide in the ledger"
   },
@@ -493,6 +607,32 @@
  ],
  "alloys": [
   {
+   "alloy": "titanium_alloy",
+   "recipe": "exile_tinkers:smeltery/alloys/titanium_alloy",
+   "act": 9,
+   "opens": 9,
+   "heat": "superheated",
+   "inputs": [
+    {
+     "type": "neoforge:tag",
+     "tag": "c:molten_titanium",
+     "amount": 270
+    },
+    {
+     "type": "neoforge:tag",
+     "tag": "tconstruct:molten_debris",
+     "amount": 90
+    }
+   ],
+   "result": {
+    "id": "exile_tinkers:molten_titanium_alloy",
+    "amount": 360
+   },
+   "mods": [
+    "exile_tinkers"
+   ]
+  },
+  {
    "alloy": "amethyst_bronze",
    "recipe": "tconstruct:smeltery/alloys/molten_amethyst_bronze",
    "act": 3,
@@ -528,7 +668,7 @@
     {
      "type": "neoforge:tag",
      "tag": "c:molten_copper",
-     "amount": 90
+     "amount": 180
     },
     {
      "type": "neoforge:tag",
@@ -538,7 +678,7 @@
    ],
    "result": {
     "id": "tconstruct:molten_brass",
-    "amount": 180
+    "amount": 270
    },
    "mods": [
     "tconstruct"
@@ -565,6 +705,42 @@
    "result": {
     "id": "tconstruct:molten_bronze",
     "amount": 360
+   },
+   "mods": [
+    "tconstruct"
+   ]
+  },
+  {
+   "alloy": "cinderslime",
+   "recipe": "tconstruct:smeltery/alloys/molten_cinderslime",
+   "act": 5,
+   "opens": 5,
+   "heat": "superheated",
+   "inputs": [
+    {
+     "type": "neoforge:tag",
+     "tag": "c:molten_gold",
+     "amount": 90
+    },
+    {
+     "type": "neoforge:tag",
+     "tag": "tconstruct:ichor",
+     "amount": 250
+    },
+    {
+     "type": "neoforge:tag",
+     "tag": "tconstruct:scorched_stone",
+     "amount": 250
+    },
+    {
+     "type": "neoforge:tag",
+     "tag": "c:molten_cobalt",
+     "amount": 10
+    }
+   ],
+   "result": {
+    "id": "tconstruct:molten_cinderslime",
+    "amount": 180
    },
    "mods": [
     "tconstruct"
@@ -768,18 +944,13 @@
    ]
   }
  ],
- "alloys_skipped": [
-  {
-   "alloy": "cinderslime",
-   "recipe": "tconstruct:smeltery/alloys/molten_cinderslime",
-   "why": "its inputs and superheat both come by Act 4, before its Act 5: the smeltery's alone (Keeper's Crucible)"
-  }
- ],
+ "alloys_skipped": [],
  "written": [
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/molten_metals.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/amethyst_bronze.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/brass.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/bronze.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/alloying/cinderslime.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/electrum.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/hepatizon.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/manyullyn.json",
@@ -787,6 +958,7 @@
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/queens_slime.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/rose_gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/alloying/slimesteel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/alloying/titanium_alloy.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/adamant.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/aluminum.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/amethyst_bronze.json",
@@ -796,6 +968,7 @@
   "datapacks/exile-progression/data/molten_metals/recipe/draining/cast_iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/cinderite.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/cinderslime.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/cloggrum.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/cobalt.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/copper.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/duratium.json",
@@ -805,11 +978,13 @@
   "datapacks/exile-progression/data/molten_metals/recipe/draining/energite.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/forgotten_metal.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/froststeel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/gaia.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/hepatizon.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/knightmetal.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/lead.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/lithium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/manasteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/manyullyn.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/netherite.json",
@@ -817,17 +992,25 @@
   "datapacks/exile-progression/data/molten_metals/recipe/draining/nickel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/osmium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/platinum.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/prometheum.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/pyrium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/queens_slime.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/refined_radiance.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/rogdorium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/rose_gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/scorchsteel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/shadow_steel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/silver.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/slimesteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/steel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/steeleaf.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/terrasteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/tin.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/titanium.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/titanium_alloy.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/tungsten.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/uranium.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/draining/wrought_iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/draining/zinc.json",
   "datapacks/exile-progression/data/molten_metals/recipe/ingot_mold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/adamant_from_block.json",
@@ -852,6 +1035,9 @@
   "datapacks/exile-progression/data/molten_metals/recipe/melting/cinderslime_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/cinderslime_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/cinderslime_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/cloggrum_from_block.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/cloggrum_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/cloggrum_from_nugget.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/cobalt_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/cobalt_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/cobalt_from_nugget.json",
@@ -875,6 +1061,7 @@
   "datapacks/exile-progression/data/molten_metals/recipe/melting/froststeel_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/froststeel_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/froststeel_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/gaia_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/gold_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/gold_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/gold_from_nugget.json",
@@ -890,6 +1077,9 @@
   "datapacks/exile-progression/data/molten_metals/recipe/melting/lead_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/lead_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/lead_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/lithium_from_block.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/lithium_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/lithium_from_nugget.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/manasteel_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/manasteel_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/manasteel_from_nugget.json",
@@ -911,13 +1101,20 @@
   "datapacks/exile-progression/data/molten_metals/recipe/melting/platinum_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/platinum_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/platinum_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/prometheum_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/pyrium_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/queens_slime_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/queens_slime_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/queens_slime_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/refined_radiance_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/rogdorium_from_block.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/rogdorium_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/rogdorium_from_nugget.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/rose_gold_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/rose_gold_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/rose_gold_from_nugget.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/scorchsteel_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/shadow_steel_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/silver_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/silver_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/silver_from_nugget.json",
@@ -935,12 +1132,19 @@
   "datapacks/exile-progression/data/molten_metals/recipe/melting/tin_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/tin_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/tin_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/titanium_alloy_from_block.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/titanium_alloy_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/titanium_alloy_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/titanium_from_block.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/titanium_from_ingot.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/titanium_from_nugget.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/tungsten_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/tungsten_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/tungsten_from_nugget.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/uranium_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/uranium_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/uranium_from_nugget.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/melting/wrought_iron_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/zinc_from_block.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/zinc_from_ingot.json",
   "datapacks/exile-progression/data/molten_metals/recipe/melting/zinc_from_nugget.json",
@@ -953,6 +1157,7 @@
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/cast_iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/cinderite.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/cinderslime.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/cloggrum.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/cobalt.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/copper.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/duratium.json",
@@ -962,11 +1167,13 @@
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/energite.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/forgotten_metal.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/froststeel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/gaia.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/hepatizon.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/knightmetal.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/lead.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/lithium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/manasteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/manyullyn.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/netherite.json",
@@ -974,17 +1181,25 @@
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/nickel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/osmium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/platinum.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/prometheum.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/pyrium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/queens_slime.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/refined_radiance.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/rogdorium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/rose_gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/scorchsteel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/shadow_steel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/silver.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/slimesteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/steel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/steeleaf.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/terrasteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/tin.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/titanium.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/titanium_alloy.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/tungsten.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/uranium.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/pouring/wrought_iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/pouring/zinc.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/adamant.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/aluminum.json",
@@ -995,6 +1210,7 @@
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/cast_iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/cinderite.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/cinderslime.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/cloggrum.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/cobalt.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/copper.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/duratium.json",
@@ -1004,11 +1220,13 @@
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/energite.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/forgotten_metal.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/froststeel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/gaia.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/hepatizon.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/knightmetal.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/lead.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/lithium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/manasteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/manyullyn.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/netherite.json",
@@ -1016,17 +1234,25 @@
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/nickel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/osmium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/platinum.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/prometheum.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/pyrium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/queens_slime.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/refined_radiance.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/rogdorium.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/rose_gold.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/scorchsteel.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/shadow_steel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/silver.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/slimesteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/steel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/steeleaf.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/terrasteel.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/tin.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/titanium.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/titanium_alloy.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/tungsten.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/uranium.json",
+  "datapacks/exile-progression/data/molten_metals/recipe/quenching/wrought_iron.json",
   "datapacks/exile-progression/data/molten_metals/recipe/quenching/zinc.json",
   "docs/progression/ledger/materials.csv",
   "docs/progression/matrix/materials.json"

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.record;
 
+import com.cybersicilian.exile.rules.names.Peoples;
+import com.cybersicilian.exile.rules.names.Sex;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -15,7 +17,7 @@ import java.util.UUID;
  * The Founding Record (Living world tab, idea 7): a seeded, pure simulation of the sixty years before the first wake.
  * The old artificer order watches the Starfall's aftermath from survey posts and tuning towers; towers fall, posts are
  * left, survivors found villages, and the order goes down into the Foundry until the last of them seal it. No
- * Minecraft types and no wall clock: the same seed and names give the same Record, figure for figure.
+ * Minecraft types and no wall clock: the same seed and peoples give the same Record, figure for figure.
  *
  * <p>Years count back: year 60 is the Starfall, year 1 the year before the Wake. A Chronicle day is
  * {@code -year * 96 + season * 24 + dayInSeason}, so {@code ChronicleText.when} reads "N years before the Wake".
@@ -154,7 +156,7 @@ public final class FoundingRecord {
             "when the line to the Foundry went quiet", "after a winter with no supply cart", "when the chart table split"};
 
     private final Random rng;
-    private final NameParts names;
+    private final Peoples peoples;
     private final long seed;
     private final List<Figure> figures = new ArrayList<>();
     private final List<Relation> relations = new ArrayList<>();
@@ -167,15 +169,15 @@ public final class FoundingRecord {
     private int foundry;
     private int currentYear = YEARS + 1;
 
-    private FoundingRecord(long seed, NameParts names) {
+    private FoundingRecord(long seed, Peoples peoples) {
         this.seed = seed;
         this.rng = new Random(seed ^ 0x5EEDF00DL);
-        this.names = names.orDefaults();
+        this.peoples = peoples;
     }
 
     /** Runs the whole simulation. Pure and fast (well under a millisecond per year); safe off the main thread. */
-    public static Result generate(long seed, NameParts names) {
-        FoundingRecord r = new FoundingRecord(seed, names);
+    public static Result generate(long seed, Peoples peoples) {
+        FoundingRecord r = new FoundingRecord(seed, peoples);
         r.run();
         List<Event> byDay = new ArrayList<>(r.events);
         byDay.sort(java.util.Comparator.comparingLong(Event::day));   // stable: same-day events keep their order
@@ -237,8 +239,8 @@ public final class FoundingRecord {
         }
         for (Figure f : living(year, null)) {
             int age = f.age(year);
-            if (age > 58 && rng.nextDouble() < (age - 58) * 0.035) die(year, f, NameParts.pick(rng, List.of(DEATHS)));
-            else if (age >= 16 && rng.nextDouble() < 0.008) die(year, f, NameParts.pick(rng, List.of(ACCIDENTS)));
+            if (age > 58 && rng.nextDouble() < (age - 58) * 0.035) die(year, f, pick(DEATHS));
+            else if (age >= 16 && rng.nextDouble() < 0.008) die(year, f, pick(ACCIDENTS));
         }
     }
 
@@ -327,7 +329,7 @@ public final class FoundingRecord {
         if (a == b || related(a.id, b.id)) return;
         relations.add(new Relation(a.id, b.id, RelationKind.RIVAL));
         Map<String, String> m = two(a, b);
-        m.put("matter", NameParts.pick(rng, List.of(MATTERS)));
+        m.put("matter", pick(MATTERS));
         event(year, rng.nextInt(4), "record_rivalry", List.of(a.id, b.id), -1, m, false);
     }
 
@@ -350,7 +352,7 @@ public final class FoundingRecord {
     private void abandon(int year, Figure keeper) {
         leftSites.add(keeper.site);
         Map<String, String> a = args("who", keeper.name());
-        a.put("why", NameParts.pick(rng, List.of(LEAVE_REASONS)));
+        a.put("why", pick(LEAVE_REASONS));
         event(year, rng.nextInt(4), "record_post_abandoned", List.of(keeper.id), keeper.site, a, false);
         keeper.role = Role.WANDERER;
         keeper.site = -1;
@@ -389,11 +391,15 @@ public final class FoundingRecord {
     // --- helpers -----------------------------------------------------------------------------------------------
 
     private Figure person(Role role, Faction faction, int bornYear, Figure siblingOf) {
+        // The order's people carry its names (population "order": Artificer, some Starwatch); survivors are Settlers.
+        Peoples.Heritage h = peoples.heritage(faction == Faction.ORDER ? "order" : "survivors", rng).orElse(null);
         String given, family;
         int tries = 0;
         do {
-            given = names.given(rng);
-            family = siblingOf != null ? siblingOf.family : names.family(rng);
+            Sex sex = Sex.of(rng.nextBoolean());
+            given = h == null ? "" : peoples.word(h, "given", sex, rng);
+            family = siblingOf != null ? siblingOf.family : h == null ? "" : peoples.word(h, "family", sex, rng);
+            if (given.isEmpty()) given = "Nameless";
         } while (!usedNames.add(given + " " + family) && ++tries < 20);
         Figure f = new Figure(figures.size(), given, family, role, faction, bornYear);
         f.joined = currentYear;
@@ -402,13 +408,20 @@ public final class FoundingRecord {
         return f;
     }
 
+    private String pick(String[] from) {
+        return from[rng.nextInt(from.length)];
+    }
+
     private int site(SiteKind kind, String fixedName) {
         String name = fixedName;
         if (name == null) {
             String place;
             int tries = 0;
+            // Villages are the survivors' and take Settler names; posts, towers and workshops are the order's.
+            String culture = kind == SiteKind.VILLAGE ? "settler" : "artificer";
             do {
-                place = names.place(rng);
+                place = peoples.word(culture, "place", rng);
+                if (place.isEmpty()) place = "Nameless";
             } while (!usedPlaces.add(place) && ++tries < 20);
             name = kind == SiteKind.VILLAGE ? place : "the " + place + " " + kind.noun;
         }

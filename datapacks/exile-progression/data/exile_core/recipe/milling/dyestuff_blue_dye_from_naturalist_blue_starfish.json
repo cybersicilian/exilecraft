@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "naturalist:blue_starfish"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "naturalist:blue_starfish"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:blue_dye",
+      "count": 2
+    }
+  ]
+}

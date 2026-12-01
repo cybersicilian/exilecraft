@@ -112,6 +112,11 @@ EXTRA = {
 }
 
 
+# Each microbiome but these is a named place (#1038): the configured feature records its site, and a player who walks
+# onto it finds it by the name voices.json gives its kind ("Hazelwynd Tor"). A fallen log is not a place.
+UNNAMED = {"deadfall", "redwood_deadfall"}
+
+
 def tag_value(v):
     return {"id": v, "required": False}
 
@@ -132,6 +137,8 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
     if thaw:
         config["thaw"] = True
     config.update(EXTRA.get(name, {}))
+    if name not in UNNAMED:
+        config["site"] = name
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
     placement = [{"type": "minecraft:rarity_filter", "chance": rarity}, {"type": "minecraft:in_square"},
                  {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},

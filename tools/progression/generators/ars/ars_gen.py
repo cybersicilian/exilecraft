@@ -124,7 +124,7 @@ def cnt(lo, hi):
 
 # the Wilden Chimera (Act 5 boss): gold coins, and the three Ars discs that were dungeon loot
 w("loot_table/entities/wilden_boss.json", {"type": "minecraft:entity", "random_sequence": f"{AN}:entities/wilden_boss", "pools": [
-    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "exile_commons:gold_coin", "functions": cnt(6, 10)}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "exile_commons:sapphire_bead", "functions": cnt(6, 10)}]},
     {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.5}], "entries": [
         {"type": "minecraft:item", "name": f"{AN}:{d}"} for d in
         ("music_disc_aria_biblio", "music_disc_firel_the_wild_hunt", "music_disc_thistle_the_sound_of_glass")]},

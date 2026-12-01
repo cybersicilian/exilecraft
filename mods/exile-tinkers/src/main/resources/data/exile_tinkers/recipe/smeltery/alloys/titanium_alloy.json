@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/titanium_alloy"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "tag": "c:molten_titanium",
+      "amount": 270
+    },
+    {
+      "tag": "tconstruct:molten_debris",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "amount": 360,
+    "tag": "c:molten_titanium_alloy"
+  },
+  "temperature": 1050
+}

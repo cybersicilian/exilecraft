@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/lithium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:ingots/lithium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_lithium"
+  },
+  "temperature": 200,
+  "time": 38
+}

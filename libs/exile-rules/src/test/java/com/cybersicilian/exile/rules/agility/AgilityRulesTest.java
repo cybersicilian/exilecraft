@@ -71,5 +71,7 @@ class AgilityRulesTest {
         assertEquals(45, AgilityRules.parcoolLevel("long_jump"));
         assertEquals(60, AgilityRules.parcoolLevel("ride_zipline"));
         assertEquals(10, AgilityRules.parcoolLevel("vault"), "unlisted actions open at 10");
+        assertTrue(AgilityRules.parcoolOff("dodge"), "one dodge: ParCool's is off (#1474)");
+        assertFalse(AgilityRules.parcoolOff("breakfall"));
     }
 }

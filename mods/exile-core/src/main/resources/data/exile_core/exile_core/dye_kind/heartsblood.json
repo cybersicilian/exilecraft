@@ -1,0 +1,11 @@
+{
+  "name": "Heartsblood",
+  "program": "status",
+  "colours": [
+    "3bff6a",
+    "ffd24a",
+    "ff2a2a"
+  ],
+  "act": 2,
+  "reads": "health"
+}

@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    { "id": "#exile_core:coins/copper", "required": false },
-    { "id": "#exile_core:coins/silver", "required": false },
-    { "id": "#exile_core:coins/gold", "required": false },
+    { "id": "#exile_core:coins/garnet", "required": false },
+    { "id": "#exile_core:coins/topaz", "required": false },
+    { "id": "#exile_core:coins/sapphire", "required": false },
     { "id": "#exile_core:coins/diamond", "required": false },
     "minecraft:enchanted_book",
     "minecraft:experience_bottle",

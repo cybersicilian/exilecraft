@@ -46,11 +46,11 @@
   },
   "minecraft:overworld": {
    "convert": 1,
-   "keep": 276,
+   "keep": 280,
    "skip": 93
   },
   "minecraft:the_end": {
-   "keep": 40,
+   "keep": 41,
    "skip": 2
   },
   "minecraft:the_nether": {
@@ -430,6 +430,11 @@
   {"set": "minecraft:villages", "source": "datapacks/exile-world/data/minecraft/worldgen/structure_set/villages.json", "placement": "minecraft:random_spread", "spacing": 44, "separation": 14, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10000], "attempts": 630.55, "decision": "keep", "reason": "630.5 attempts expected in its area"},
   {"set": "minecraft:woodland_mansions", "source": "jar:dungeons-and-taverns-v4.4.4.jar", "placement": "minecraft:random_spread", "spacing": 80, "separation": 20, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [1200, 10000], "attempts": 188.99, "decision": "keep", "reason": "189.0 attempts expected in its area"},
   {"set": "mobs_of_mythology:automaton_structure", "source": "jar:mobs_of_mythology-neoforge-1.21.1-3.1.0.jar", "placement": "minecraft:random_spread", "spacing": 50, "separation": 20, "frequency": 0.1, "dimension": "minecraft:overworld", "annulus": [724, 10000], "attempts": 48.83, "decision": "keep", "reason": "48.8 attempts expected in its area"},
+  {"set": "monsterexpansion:ignathos_placement", "source": "mods/monster-expansion/src/main/resources/data/monsterexpansion/worldgen/structure_set/ignathos_placement.json", "placement": "minecraft:random_spread", "spacing": 60, "separation": 20, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [3000, 10000], "attempts": 310.21, "decision": "keep", "reason": "310.2 attempts expected in its area"},
+  {"set": "monsterexpansion:leivekilth_placement", "source": "mods/monster-expansion/src/main/resources/data/monsterexpansion/worldgen/structure_set/leivekilth_placement.json", "placement": "minecraft:random_spread", "spacing": 60, "separation": 20, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [5400, 10000], "attempts": 241.48, "decision": "keep", "reason": "241.5 attempts expected in its area"},
+  {"set": "monsterexpansion:rakoth_placement", "source": "mods/monster-expansion/src/main/resources/data/monsterexpansion/worldgen/structure_set/rakoth_placement.json", "placement": "minecraft:random_spread", "spacing": 60, "separation": 20, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [3000, 10000], "attempts": 310.21, "decision": "keep", "reason": "310.2 attempts expected in its area"},
+  {"set": "monsterexpansion:rhyza_placement", "source": "mods/monster-expansion/src/main/resources/data/monsterexpansion/worldgen/structure_set/rhyza_placement.json", "placement": "minecraft:random_spread", "spacing": 60, "separation": 20, "frequency": 1.0, "dimension": "minecraft:the_end", "annulus": [1024, 4000], "attempts": 50.97, "decision": "keep", "reason": "51.0 attempts expected in its area"},
+  {"set": "monsterexpansion:skrythe_placement", "source": "mods/monster-expansion/src/main/resources/data/monsterexpansion/worldgen/structure_set/skrythe_placement.json", "placement": "minecraft:random_spread", "spacing": 60, "separation": 20, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [1200, 10000], "attempts": 335.98, "decision": "keep", "reason": "336.0 attempts expected in its area"},
   {"set": "mowziesmobs:frostmaw_spawns", "source": "jar:mowziesmobs-1.21.1-1.8.2.jar", "placement": "minecraft:random_spread", "spacing": 25, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10000], "attempts": 1953.2, "decision": "keep", "reason": "1,953.2 attempts expected in its area"},
   {"set": "mowziesmobs:monasteries", "source": "jar:mowziesmobs-1.21.1-1.8.2.jar", "placement": "minecraft:random_spread", "spacing": 25, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10000], "attempts": 1953.2, "decision": "keep", "reason": "1,953.2 attempts expected in its area"},
   {"set": "mowziesmobs:umvuthana_groves", "source": "jar:mowziesmobs-1.21.1-1.8.2.jar", "placement": "minecraft:random_spread", "spacing": 25, "separation": 8, "frequency": 1.0, "dimension": "minecraft:overworld", "annulus": [724, 10000], "attempts": 1953.2, "decision": "keep", "reason": "1,953.2 attempts expected in its area"},

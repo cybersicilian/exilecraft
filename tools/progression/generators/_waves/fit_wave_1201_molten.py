@@ -25,8 +25,10 @@ The calls are in docs/progression/design-calls-mod-wave-1201-d.md. In short:
     (exile_tinkers:filled_ingot_mold, the fluid in a component, tinted by dyed_color); fan splashing quenches it into
     the ingot and the mold comes back; an item drain empties it again.
   - Coverage: every metal with a #c:molten_<metal> tag (or a Tinkers ingot cast), a #c:ingots tag and a molten fluid
-    the ledgers keep, Exile Tinkers' own molten metals among them (#1494). A metal with no kept molten fluid is
+    the ledgers keep, Exile Tinkers' own molten metals among them (#1494, #1519). A metal with no kept molten fluid is
     listed in the report with the reason. In-world checks: #1493.
+  - Tinkers' recipes are read as the pack runs them: the jar's, then the pack datapack's overrides of the same ids
+    (brass at 2:1, cinderslime with cobalt) and Exile Tinkers' own smeltery alloys (titanium alloy, #1519).
 """
 import csv, glob, io, json, os, sys, zipfile
 
@@ -48,9 +50,18 @@ TINTS = {"oritech:still_molten_adamant": 0x66A0CB, "oritech:still_molten_duratiu
          "oritech:still_molten_energite": 0xE04CFF, "oritech:still_molten_biosteel": 0x25582D}
 PREFER = ("tconstruct:", ET + ":", "createbigcannons:", "oritech:")  # whose fluid a melt makes, when a tag holds several
 MERGED = {"pig_iron"}  # Tinkers' pig iron is cast iron now (gear ledger)
+# Acts of the port's own six ingots, which merge into the pack's (wave 1201-d coverage table).
+PORT_INGOT_ACT = {"tin": 1, "lead": 2, "silver": 2, "electrum": 2, "bronze": 3, "steel": 4}
+
 # The port's fluids for metals the pack doesn't have (Etcetera's bismuth, Caverns & Chasms' necromium). Its mercury
 # recipes name a fluid it never registers; they go with the rest.
 PORT_FLUIDS = {"bismuth": None, "necromium": None}
+# Metals whose molten form is not 90 mB an ingot stay the smeltery's: no Create melt or mold pour (#1519).
+SMELTERY_ONLY = {"fiery": "its molten form is Tinkers' fiery liquid (#c:molten_fiery): 250 mB cast over an iron ingot, "
+                          "melting back into both, and the casting table is its one way (twilight ledger); no 90 mB pour"}
+# Where the pack overrides or adds Tinkers recipes: {namespace: recipe folder}.
+TC_DATA = {"tconstruct": os.path.join(w.DP, "tconstruct/recipe"),
+           ET: os.path.join(w.ROOT, "mods/exile-tinkers/src/main/resources/data/exile_tinkers/recipe")}
 COND = lambda *mods: [{"type": "neoforge:mod_loaded", "modid": m}  # noqa: E731
                       for m in dict.fromkeys((NS, ET, "create") + mods)]
 
@@ -138,11 +149,25 @@ def still_texture(z, fluid):
     return f"assets/{ns}/textures/fluid/{path}_still.png"
 
 
+def tinkers_recipes(idx):
+    """Tinkers' recipes as the pack runs them: the jar's (content index), overlaid by the pack's files of the same ids
+    and Exile Tinkers' own; a file disabled by a neoforge:false condition removes its recipe."""
+    tc = dict(json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
+                             encoding="utf-8"))["recipes"])
+    for ns, base in TC_DATA.items():
+        for f in sorted(glob.glob(os.path.join(base, "**/*.json"), recursive=True)):
+            rid, r = f"{ns}:{os.path.relpath(f, base)[:-5]}", json.load(open(f, encoding="utf-8"))
+            if any(c.get("type") == "neoforge:false" for c in r.get("neoforge:conditions", [])):
+                tc.pop(rid, None)
+            else:
+                tc[rid] = r
+    return tc
+
+
 # ------------------------------------------------------------------------------------------------------------- metals
 def metals(idx, tags, mods):
     """Every metal the pack melts: a kept molten fluid and a #c:ingots tag. Returns (covered, uncovered)."""
-    tc = json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
-                       encoding="utf-8"))["recipes"]
+    tc = tinkers_recipes(idx)
     tinkers = {k.split("/")[3] for k in tc if k.startswith("tconstruct:smeltery/casting/metal/")
                and k.endswith("/ingot_sand_cast")}
     names = tinkers | set(EXTRA) | {k[len("c:fluid/molten_"):] for k in tags if k.startswith("c:fluid/molten_")}
@@ -153,6 +178,9 @@ def metals(idx, tags, mods):
         ingots = tags.get(f"c:item/ingots/{m}", set())
         if not ingots and m not in tinkers:
             continue  # glass, clay, gems, slime: not a metal
+        if m in SMELTERY_ONLY:
+            uncovered.append({"metal": m, "why": SMELTERY_ONLY[m]})
+            continue
         fl = sorted(x for x in tags.get(f"c:fluid/molten_{m}", ()) if not x.startswith("#")) + sorted(
             y for x in tags.get(f"c:fluid/molten_{m}", ()) if x.startswith("#")
             for y in tags.get(x[1:].replace(":", ":fluid/", 1), ()))
@@ -195,8 +223,7 @@ def alloys(idx, tags, cov):
     tag has in the ledgers. Heated (Act 1) if the alloy is below Act 4 and its inputs arrive no earlier than it;
     else superheated (Act 4); if the inputs and superheat both still come before the alloy's act, no Create recipe.
     Returns (made, skipped)."""
-    tc = json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
-                       encoding="utf-8"))["recipes"]
+    tc = tinkers_recipes(idx)
     removed = set(json.load(open(os.path.join(w.DP, "exile_core/exile/recipe_rules/progression/tconstruct.json"),
                                  encoding="utf-8"))["remove"])
     rows, by_fluid, by_tag = ledger_fluids(molten_only=False),{c["fluid"]: c for c in cov}, {c["tag"]: c for c in cov}
@@ -341,7 +368,7 @@ def rows_for(cov, made, jar):
                       "quenches it into the ingot and the mold comes back (an item drain pours it out again). It casts "
                       "ingots only, so the gold casts (Act 2) keep every part shape. Recipe reads #c: tags (rule 7)"))
     rows.append(w.row(ET, FILLED, "Filled Ingot Mold", "item", 1, "A spout fills an ingot mold with 90 mB of a molten "
-                      "metal", station="create:spout", change="keep", mech="code", notes="Keep: the one filled mold "
+                      "metal", station="create:spout", change="keep", mech="none", notes="Keep: the one filled mold "
                       "for every metal (the fluid it holds is a component, tinted by dyed_color); replaces the port's "
                       "28 per-metal filled molds, which covered its fourteen fluids only"))
     for c in cov:
@@ -375,11 +402,11 @@ def rows_for(cov, made, jar):
             rows.append(w.cut_row(NS, i, name, kind, MOLD, "a mold that cracks one pour in five is the iron mold "
                                   "with a worse number (rule 2); clay's vessels stay the pit kiln's"))
         elif path.startswith("slag"):
-            rows.append(w.cut_row(NS, i, name, kind, "", "slag is cut pack-wide (frameworks); nothing here melts raw "
-                                  "ore, so nothing makes it"))
+            rows.append(w.row(NS, i, name, kind, 0, "Never made", change="hide", mech="datapack",
+                              notes="slag is cut pack-wide (frameworks); nothing here melts raw ore, so nothing makes it"))
         elif path.endswith("_ingot"):
             m = path[: -len("_ingot")]
-            rows.append(w.row(NS, i, name, kind, "-", "Merged", change="merge", mech="datapack", rb=f"#c:ingots/{m}",
+            rows.append(w.row(NS, i, name, kind, PORT_INGOT_ACT[m], "Merged", change="merge", mech="datapack", rb=f"#c:ingots/{m}",
                               notes="Almost Unified picks the one item (molten_metals is in no priority list)"))
     for path, (name, kind) in sorted(items.items()):
         if kind != "fluid":
@@ -388,8 +415,10 @@ def rows_for(cov, made, jar):
         rb = PORT_FLUIDS.get(metal, f"#c:molten_{metal} (Tinkers' {name.lower()})")
         why = (f"one molten fluid per metal: Tinkers' at 90 mB an ingot (the port's is 144); every recipe that made "
                f"it is removed") if rb else f"{name}: a metal the pack doesn't have; every recipe that made it is removed"
-        rows.append(w.cut_row(NS, f"{NS}:{path}", name, "fluid", rb or "", why))
-        rows.append(w.cut_row(NS, f"{NS}:{path}_bucket", f"{name} Bucket", "item", rb or "", why))
+        for iid, nm, k in ((f"{NS}:{path}", name, "fluid"), (f"{NS}:{path}_bucket", f"{name} Bucket", "item")):
+            # a metal the pack doesn't have has no owner: hidden, as Tinkers' own unused fluids are (gear ledger)
+            rows.append(w.cut_row(NS, iid, nm, k, rb, why) if rb else
+                        w.row(NS, iid, nm, k, 9, "A metal the pack doesn't have", change="hide", mech="datapack", notes=why))
     return rows
 
 

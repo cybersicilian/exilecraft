@@ -42,10 +42,10 @@ public final class PurseClient {
 
     static int top(AbstractContainerScreen<?> s) { return s.getGuiTop() + 4; }
 
-    /** How many of each coin the purse holds, copper first. */
+    /** How many of each bead the purse holds, garnets first. */
     public static long[] counts() {
         Coins.Purse p = Coins.split(Purse.ClientState.copper());
-        return new long[] {p.copper(), p.silver(), p.gold(), p.diamond()};
+        return new long[] {p.garnet(), p.topaz(), p.sapphire(), p.diamond()};
     }
 
     static void render(ScreenEvent.Render.Post event) {
@@ -67,7 +67,7 @@ public final class PurseClient {
         long[] counts = counts();
         int hovered = -1;
         for (int i = 0; i < 4; i++) {
-            int kind = 3 - i; // diamond chips on top
+            int kind = 3 - i; // diamond beads on top
             int cy = y + 6 + i * ROW;
             ItemStack coin = Purse.coin(Purse.Kind.values()[kind], 1);
             if (coin.isEmpty()) continue;
@@ -120,14 +120,14 @@ public final class PurseClient {
         return mx >= x && mx < x + w && my >= y && my < y + h;
     }
 
-    /** "1g 20s 5c", "0c" when empty. */
+    /** "1s 20t 5g" (a sapphire, 20 topaz, 5 garnets), "0g" when empty. */
     public static String format(long copper) {
         Coins.Purse p = Coins.split(copper);
         StringBuilder sb = new StringBuilder();
         if (p.diamond() > 0) sb.append(p.diamond()).append("d ");
-        if (p.gold() > 0) sb.append(p.gold()).append("g ");
-        if (p.silver() > 0) sb.append(p.silver()).append("s ");
-        if (p.copper() > 0 || sb.isEmpty()) sb.append(p.copper()).append("c");
+        if (p.sapphire() > 0) sb.append(p.sapphire()).append("s ");
+        if (p.topaz() > 0) sb.append(p.topaz()).append("t ");
+        if (p.garnet() > 0 || sb.isEmpty()) sb.append(p.garnet()).append("g");
         return sb.toString().trim();
     }
 }

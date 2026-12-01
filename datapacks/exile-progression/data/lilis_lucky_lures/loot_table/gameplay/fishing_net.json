@@ -131,23 +131,6 @@
             {
               "damage": {
                 "max": 0.8,
-                "min": 0.3
-              },
-              "function": "minecraft:set_damage"
-            },
-            {
-              "function": "minecraft:enchant_randomly"
-            }
-          ],
-          "name": "minecraft:fishing_rod",
-          "type": "minecraft:item",
-          "weight": 3
-        },
-        {
-          "functions": [
-            {
-              "damage": {
-                "max": 0.8,
                 "min": 0.1
               },
               "function": "minecraft:set_damage"

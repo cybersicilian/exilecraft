@@ -9,11 +9,6 @@
           "weight": 60
         },
         {
-          "name": "minecraft:flint_and_steel",
-          "type": "minecraft:item",
-          "weight": 80
-        },
-        {
           "type": "minecraft:item",
           "name": "minecraft:netherite_scrap",
           "weight": 100,

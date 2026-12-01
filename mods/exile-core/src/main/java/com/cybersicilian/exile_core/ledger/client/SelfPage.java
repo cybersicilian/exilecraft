@@ -149,7 +149,7 @@ final class SelfPage {
         c.hot().add(x, y - 1, w(), RES_H - 2, null, List.of(tr("resonance_tip").copy().withStyle(ChatFormatting.GRAY)));
     }
 
-    /** The coin purse, platinum first (#217): each count written beside its coin, never over it. */
+    /** The coin purse, diamonds first (#217): each count written beside its coin, never over it. */
     private static void purse(LedgerCtx c, int x, int y) {
         int width = w(), cell = (width - 4) / 4;
         long[] counts = PurseClient.counts();

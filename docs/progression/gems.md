@@ -72,7 +72,7 @@ _quartz and chalcedony; every spell gem is one._
 | **Citrine** (spell) `SiO2 (Fe3+)` | 3 | Desert stone; or amethyst baked in a kiln | `minecraft:amethyst_shard (baked)` | facet | Fire school | fire spell power | data: `exile_tinkers:spell/citrine` |
 | **Jasper** (spell) `SiO2 (Fe2O3)` | 3 | Banded Scarps (Quark jasper) | `quark:jasper` | cabochon | Spell Ward | spell resistance | data: `exile_tinkers:spell/jasper` |
 | **Onyx** (spell) `SiO2` | 3 | Badlands banded chalcedony | uncut gem | cabochon | Summoner | summon damage | data: `exile_tinkers:spell/onyx` |
-| **Rock Crystal** (spell) `SiO2` | 3 | Any stone (the quartz point specimen); Nether quartz | `exile_core:quartz_point`, `minecraft:quartz` | facet | Holy school | holy spell power. Also: Nether quartz stays the oscillator | data: `exile_tinkers:spell/rock_crystal` |
+| **Rock Crystal** (spell) `SiO2` | 3 | Any stone (the quartz point specimen); Nether quartz | `exile_core:quartz_point`, `minecraft:quartz` | facet | Holy school | holy spell power. Also: Nether quartz, one of its roughs, is the oscillator | data: `exile_tinkers:spell/rock_crystal` |
 | **Rutilated Quartz** (spell) `SiO2 (TiO2 needles)` | 3 | Mountain veins | uncut gem | facet | Lightning school | lightning spell power | data: `exile_tinkers:spell/rutilated_quartz` |
 | **Smoky Quartz** (spell) `SiO2 (Al, irradiated)` | 3 | Heathmoor granite tors | uncut gem | facet | Recovery | shorter spell cooldowns | data: `exile_tinkers:spell/smoky_quartz` |
 | **Snow Quartz** (spell) `SiO2` | 3 | Snowy mountain veins | uncut gem | cabochon | Ice school | ice spell power | data: `exile_tinkers:spell/snow_quartz` |
@@ -155,7 +155,7 @@ _natural glasses: volcanic, impact and lightning._
 | Gem | Act | Home | Rough | Cut | Verb | What it does | Bonus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Fulgurite** `lechatelierite, SiO2` | 1 | Lightning-struck sand; most in the Stormglass Erg | `immersive_weathering:fulgurite` | cabochon | Storm Call | in a thunderstorm, critical hits call lightning down on the target | hook: `exile_tinkers:glass/fulgurite` |
-| **Obsidian** `volcanic glass, SiO2` | 4 | Where lava meets water | `minecraft:obsidian` | cabochon | Tyrannical | knockback, armour toughness, bleeding arrows | existing: `apotheosis:core/tyrannical` |
+| **Obsidian** `volcanic glass, SiO2` | 4 | Where lava meets water | `minecraft:obsidian` | cabochon | Tyrannical | knockback, armour toughness, bleeding arrows. Also: blast-proof plates (Act 4) | existing: `apotheosis:core/tyrannical` |
 | **Moldavite** `tektite glass, SiO2` | 8 | Tektites strewn on the End's islands | uncut gem | facet | Mageslayer | magic damage resistance | existing: `apotheosis:the_end/mageslayer` |
 
 ## Organic
@@ -190,3 +190,21 @@ _minerals with no sister in the roster._
 | **Kunzite** `LiAlSi2O6` | 6 | Lithium pegmatites in the Hardlands mountains | uncut gem | facet | Calm | neutral animals and mobs stay calm when you fight near them | hook: `exile_tinkers:single/kunzite` |
 | **Spinel** `MgAl2O4` | 7 | Outlands marble | uncut gem | facet | Grievous | hits leave Grievous Wounds: the target heals less | data: `exile_tinkers:single/spinel` |
 | **Painite** `CaZrAl9O15(BO3)` | 10 | The four Reaches | uncut gem | facet | Opening Blow | melee hits deal more the healthier the target is (current health damage) | data: `exile_tinkers:single/painite` |
+
+## Grown stones
+
+A gem with a job besides its socket can be made (Ian, 2026-12-01). New lab roads open at Act 7 or later
+(rule 5); grown stones are the same items as found ones and cut like any stone.
+
+| Gem | Its job | Grown by | At | From | Makes | Act |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Rock Crystal** | Nether quartz, one of its roughs, is the oscillator | already made: Create's millstone grinds quartz out of diorite | Create's millstone or crushing wheel | diorite | minecraft:quartz | 1 |
+| **Obsidian** | blast-proof plates (Act 4) | already made: lava meets water | the world | lava and water | minecraft:obsidian | 4 |
+| **Rose Quartz** | electron tubes | already made: Create mixes quartz with redstone | Create's mixer | quartz and redstone | create:rose_quartz | 4 |
+| **Amethyst** | tunes (amethyst bronze, tuned instruments); counts as Resonium | already made: AE2's crystal growth accelerator speeds budding amethyst (NeoForge's c:budding_blocks holds it) | AE2's crystal growth accelerator | a geode's budding amethyst, which can't be moved | minecraft:amethyst_shard | 7 |
+| **Diamond** | precise cuts (abrasive, cutting edge); synthetic diamond (Act 7) cuts too | already made: Create Diamond Factory's freeze chain | Create's superheated mixer (the freeze chain) | ice and a nickel freeze ingot | minecraft:diamond | 7 |
+| **Emerald** | the Tinkers emerald modifier and reinforcement, the emerald block (rule 8: never money) | flux growth: pale beryl dissolved in molten litharge regrows green on a seed once chromium is added (emerald is beryl coloured by chromium) | Create's superheated mixer | beryl crystal, chromium oxide (washed out of nickel ore, Act 7) and litharge flux | minecraft:emerald | 7 |
+| **Jade** | Goety's soul gem | melt and press: a glass of jadeite's makeup pressed hot until it recrystallises, the high-pressure route that first made synthetic jadeite | Create's superheated press (compacting) | salt, alumina and quartz | goety:jade | 7 |
+| **Lapis Lazuli** | ultramarine, the blue of rare ink | made as the pigment, not the stone: synthetic ultramarine, clay, soda, sulfur and charcoal fired together (Guimet's process) | Create's heated mixer | alumina, quartz, salt, sulfur and charcoal | exile_core:ultramarine, the pigment rare ink takes in lapis's place (exile_core:pigments/ultramarine); it cuts nothing | 7 |
+| **Ruby** | the laser's ruby rod, its gain medium (Act 7) | flame fusion (Verneuil): alumina with a pinch of chromium oxide builds a red boule on a seed | Create's superheated mixer | alumina (alum spun in Oritech's centrifuge, then calcined) and chromium oxide (washed out of nickel ore, Act 7) | quark:red_corundum_cluster | 7 |
+| **Sapphire** | sapphire glass: a laser beam passes through it unburnt (Act 7) | flame fusion, undoped: alumina melts in the flame and builds a colourless boule on a seed, which is what real sapphire windows are | Create's superheated mixer | alumina (alum spun in Oritech's centrifuge, then calcined) | quark:white_corundum_cluster | 7 |
