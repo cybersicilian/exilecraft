@@ -65,8 +65,10 @@ def flatten(args):
     return out
 
 
-# The pack's JVM flags beside -Xmx; pack/README.md tells players to add the same ones in their launcher.
-JVM_FLAGS = ["-XX:ReservedCodeCacheSize=512m", "-XX:+UseStringDeduplication", "-XX:SoftRefLRUPolicyMSPerMB=100"]
+# The pack's JVM flags beside -Xms/-Xmx; pack/README.md tells players to add the same ones in their launcher.
+JVM_FLAGS = ["-XX:+UseG1GC", "-XX:MaxGCPauseMillis=50", "-XX:G1ReservePercent=15", "-XX:+AlwaysPreTouch",
+             "-XX:+ExplicitGCInvokesConcurrent", "-XX:MetaspaceSize=1G", "-XX:ReservedCodeCacheSize=512m",
+             "-XX:+UseStringDeduplication", "-XX:SoftRefLRUPolicyMSPerMB=100"]
 
 
 def main():
@@ -143,7 +145,11 @@ def main():
     # 240 MB (the default) fills in this pack, and a full code cache forces a GC every few seconds and drops compiled
     # code (#1332). G1 shares the bytes of equal strings, and soft caches go after 100 ms per free MB unused instead of a
     # second, so a full heap lets go of what was not used for a few minutes (#1358, docs/memory-budget.md).
-    cmd = [a.java, f"-Xmx{a.xmx}"] + JVM_FLAGS + jvm + [neo["mainClass"]] + game + extra
+    # The live heap is 5-6 GB of the 8 (1 Dec JFRs): with G1's default 10% reserve, young collections ran out of
+    # to-space and ended in 1.0-1.7 s full GCs about twice a session. A 15% reserve and a 50 ms goal stop that, a fixed
+    # pre-touched heap stops load-time resizing, a 1 GB metaspace trigger skips seven load-time GCs, and System.gc()
+    # runs concurrently (#1333, docs/memory-budget.md).
+    cmd = [a.java, f"-Xms{a.xmx}", f"-Xmx{a.xmx}"] + JVM_FLAGS + jvm + [neo["mainClass"]] + game + extra
     print("\n".join(cmd))
 
 

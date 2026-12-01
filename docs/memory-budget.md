@@ -200,6 +200,8 @@ What else holds memory, and where it is tracked:
 ## For players
 
 Give the instance 8 GB (Prism: the instance's Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the
-instance's Options, Java and memory). A .mrpack carries no memory setting, so this is a one-time step per player. Use
-the launcher's default Java 21 flags; no special GC tuning is needed. The host, who runs the world for everyone over
+instance's Options, Java and memory). A .mrpack carries no memory setting, so this is a one-time step per player. Add the
+JVM flags in `pack/README.md` (Memory): G1 with a fixed 8 GB heap, a 15% reserve and a 50 ms pause goal. The 1 Dec
+JFRs show a 5-6 GB live set, young GCs every ~1.3 s, and two 1.0-1.7 s full GCs a session after evacuation failures
+under the default 10% reserve; the flags are there to stop those (#1333). The host, who runs the world for everyone over
 e4mc, is the one closest to the limit.

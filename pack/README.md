@@ -17,11 +17,16 @@ FTB Ultimine, CelesTech, Chisels & Bits and two Create addons) are added by `too
   `pack-run/` is gitignored.
 - Memory: the pack is built to run with **8 GB given to Minecraft**, the host included (client and integrated server
   share it). A .mrpack carries no memory setting, so each player sets it once in the launcher (Prism: the instance's
-  Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the instance's Options, Java and memory). Add these
-  JVM arguments there too: `-XX:ReservedCodeCacheSize=512m -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100`.
-  The default 240 MB code cache fills in this pack and forces a collection every few seconds (#1332); the other two
-  share the bytes of equal strings and let soft caches go after a few minutes unused instead of holding them on a full
-  heap (#1358). The
+  Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the instance's Options, Java and memory). Set the
+  minimum memory to 8192 MiB as well (or add `-Xms8G`), and add these JVM arguments:
+  `-XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:G1ReservePercent=15 -XX:+AlwaysPreTouch -XX:+ExplicitGCInvokesConcurrent -XX:MetaspaceSize=1G -XX:ReservedCodeCacheSize=512m -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100`.
+  The pack's live heap is 5 to 6 GB of the 8, so G1 runs close to full: the larger reserve and the 50 ms goal stop the
+  one-second full collections that otherwise come about twice a session, and a fixed, pre-touched heap removes
+  load-time resizing (#1333). The default 240 MB code cache fills in this pack and forces a collection every few
+  seconds (#1332); string deduplication and the soft-reference policy hand back memory on a full heap (#1358). Do not
+  paste community flag sets (Aikar's, Obydux's): their large young generation does not fit beside this live set, and
+  some of Obydux's flags no longer exist in Java 21 and stop the game from starting. Do not switch to ZGC: without
+  compressed pointers the live set grows past what 8 GB holds. On Linux, `-XX:+UseTransparentHugePages` is safe to add. The
   machine needs 16 GB in all: the client's process measured 8.7 GB in a world and peaked at 14.5 GB while loading
   textures, which live outside the heap. `boot-test.sh` boots inside
   the same budget (`BOOT_XMX`, default 8G). Measurements and levers: `docs/memory-budget.md`.
