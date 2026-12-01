@@ -146,6 +146,7 @@
   "commands.exile_legends.invasion.stopped": "The invasion is called off.",
   "exile_legends.invasion.wave": "Wave %s of %s, from the %s",
   "exile_legends.invasion.bar": "%s: wave %s of %s",
+  "exile_legends.invasion.leader_fed": "%s (fed by the stack)",
   "message.exile_legends.calling.list": "%s needs, before day %s:",
   "message.exile_legends.calling.rare": " (rare)",
   "message.exile_legends.calling.any": "any %s",

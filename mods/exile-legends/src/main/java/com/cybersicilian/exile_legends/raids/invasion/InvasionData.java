@@ -51,6 +51,9 @@ public final class InvasionData extends SavedData {
         public int sentPoints;
         public int killedPoints;
         public final Map<UUID, Member> alive = new LinkedHashMap<>();
+        /** The leader, once its wave is sent (#1166); it stays named after it falls. */
+        @Nullable
+        public UUID leader;
 
         public Active(UUID runId, String id, UUID town, String dimension, int x, int y, int z, long startDay,
                       double firstAngle) {
@@ -134,6 +137,7 @@ public final class InvasionData extends SavedData {
                 members.add(mt);
             });
             c.put("alive", members);
+            if (a.leader != null) c.putUUID("leader", a.leader);
             tag.put("active", c);
         }
         return tag;
@@ -170,6 +174,7 @@ public final class InvasionData extends SavedData {
                     a.alive.put(mt.getUUID("u"), new Member(mt.getInt("p"), mt.getInt("w"), mt.getBoolean("b"),
                             mt.getLong("at")));
                 }
+                if (c.hasUUID("leader")) a.leader = c.getUUID("leader");
                 d.active = a;
             }
         }

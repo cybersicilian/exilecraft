@@ -61,8 +61,9 @@ public final class InvasionManager {
 
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
-        if (server.getTickCount() % CHECK_TICKS != 21) return;
         InvasionData data = InvasionData.get(server);
+        if (data.active != null && data.active.leader != null) leaderTick(server, data.active);
+        if (server.getTickCount() % CHECK_TICKS != 21) return;
         long day = ChronicleData.day(server);
         boolean night = server.overworld().isNight();
         if (data.active != null) {
@@ -207,6 +208,14 @@ public final class InvasionManager {
         showBar(level, a, def.get(), center);
     }
 
+    /** The leader's every-tick work: leash, scaling, its verb and its bar (#1166). */
+    private static void leaderTick(MinecraftServer server, InvasionData.Active a) {
+        ServerLevel level = RaidManager.level(server, a.dimension);
+        Optional<InvasionDefinition.Leader> l = InvasionDefinitions.INSTANCE.get(a.id).flatMap(InvasionDefinition::leader);
+        if (level == null || l.isEmpty()) return;
+        InvasionLeader.tick(level, a, l.get(), watchers(level, new BlockPos(a.centerX, a.centerY, a.centerZ)));
+    }
+
     private static void sendWave(ServerLevel level, InvasionData.Active a, InvasionDefinition def, BlockPos center,
                                  long now) {
         int w = a.wavesSent;
@@ -227,6 +236,14 @@ public final class InvasionManager {
                 a.sentPoints += g.points();
             }
         }
+        def.leader().filter(l -> l.wave() == w).ifPresent(l -> {
+            Mob m = InvasionLeader.spawn(level, at.get(), l, a.runId);
+            if (m == null) return;
+            a.leader = m.getUUID();
+            a.alive.put(m.getUUID(), new InvasionData.Member(l.points(), w, false, m.blockPosition().asLong()));
+            a.lastWavePoints += l.points();
+            a.sentPoints += l.points();
+        });
         // The horn sounds at the muster point, conveying the direction of the incoming wave.
         Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(at.get()), SoundEvents.RAID_HORN.value(),
                 64F, 1F, net.minecraft.core.particles.ParticleTypes.SMOKE, 6);
@@ -242,6 +259,7 @@ public final class InvasionManager {
             bar = null;
             barRun = null;
         }
+        InvasionLeader.clear();
         ServerLevel level = RaidManager.level(server, a.dimension);
         String name = InvasionDefinitions.INSTANCE.get(a.id).map(InvasionDefinition::name).orElse(a.id);
         if (level == null) return;
@@ -280,7 +298,7 @@ public final class InvasionManager {
         }
         // Like Terraria's, the bar fills with kills: what was sent plus what the waves still to come are worth.
         int planned = a.sentPoints;
-        for (int w = a.wavesSent; w < def.waves().size(); w++) planned += def.waves().get(w).points();
+        for (int w = a.wavesSent; w < def.waves().size(); w++) planned += def.wavePoints(w);
         bar.setName(Component.translatable("exile_legends.invasion.bar", def.name(), a.wavesSent, def.waves().size()));
         bar.setProgress(Math.min(1F, (float) a.killedPoints / Math.max(1, planned)));
         List<ServerPlayer> near = watchers(level, center);
@@ -288,7 +306,7 @@ public final class InvasionManager {
         for (ServerPlayer p : near) bar.addPlayer(p);
     }
 
-    private static List<ServerPlayer> watchers(ServerLevel level, BlockPos center) {
+    static List<ServerPlayer> watchers(ServerLevel level, BlockPos center) {
         List<ServerPlayer> out = new ArrayList<>();
         double r = RaidManager.WATCH_RANGE;
         for (ServerPlayer p : level.players()) {
@@ -310,6 +328,7 @@ public final class InvasionManager {
         if (bar != null) bar.removeAllPlayers();
         bar = null;
         barRun = null;
+        InvasionLeader.clear();
     }
 
     public static void onDeath(LivingDeathEvent event) {
@@ -322,8 +341,21 @@ public final class InvasionManager {
         if (m != null) {
             data.active.killedPoints += m.points;
             data.setDirty();
-            InvasionDefinitions.INSTANCE.get(data.active.id).flatMap(InvasionDefinition::drop).ifPresent(d -> drop(event, d));
+            Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(data.active.id);
+            def.flatMap(InvasionDefinition::drop).ifPresent(d -> drop(event, d));
+            if (InvasionLeader.leader(event.getEntity())) def.ifPresent(d -> leaderFell(level, data.active, d, event));
         }
+    }
+
+    /** The leader's own drop, and its fall in the Chronicle with the defenders who saw it (#1166). */
+    private static void leaderFell(ServerLevel level, InvasionData.Active a, InvasionDefinition def, LivingDeathEvent event) {
+        def.leader().flatMap(InvasionDefinition.Leader::drop).ifPresent(d -> drop(event, d));
+        InvasionLeader.clear();
+        BlockPos center = new BlockPos(a.centerX, a.centerY, a.centerZ);
+        String town = SettlementData.get(level.getServer()).town(a.town).map(t -> t.settlement.name).orElse("?");
+        String leader = def.leader().map(InvasionDefinition.Leader::name).orElse(def.name());
+        ChronicleData.record(level, "invasion_leader_slain", center,
+                Map.of("leader", leader, "invasion", def.name(), "town", town), playerIds(level, center), true);
     }
 
     /** Invasion rule 4: each invader killed leaves the stuff of its answer (the Drowned Muster's abyssmarine, #1240). */

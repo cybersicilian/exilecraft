@@ -227,6 +227,8 @@ no core, never a gate; drops per BRIEF rule 9).
    which walks out of the Starwake (**its trick changes with the crater it stands in**). No new invasion and no new
    system; the Eclipse capstone is the Starwake's one fight. Terraria shape: Pumpking, Ice Queen, Betsy, Mothron, the
    Acid Rain minis.
+   **Built (#1166):** the invasion file's `leader` (bar, grace, scaling, leash, verb, drop); the Wildfire leads the
+   Cinder Host and the Stackfed Smog Night. The elder and the Eclipse elite wait on their invasions.
 6. **Hollow pays nothing of its own.** *Every rung, first Hollow kill. Size S.* **The Hollow relic**: a cast bellbronze
    statuette of the boss, one per player present at their first Hollow kill (the BossShares pattern), placeable and
    counted as a museum exhibit (`Settlement.exhibited`, `DESIGN-CALLS.md` museum prestige). **Verb (the player's):

@@ -31,6 +31,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionCommands;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionDefinitions;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionLeader;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
 
 /** The raider who got away (Living world tab, idea 6). {@link #init} is the one line ExileLegends calls. */
@@ -83,6 +84,9 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onDeath);
         game.addListener(InvasionManager::onJoin);
         game.addListener(InvasionManager::onStopping);
+        // Leaders as barred minibosses: grace from big hits, and a stack-fed leader's half damage (#1166).
+        game.addListener(InvasionLeader::onIncomingDamage);
+        game.addListener(InvasionLeader::onDamage);
     }
 
     /** Raid leader names: data/&lt;ns&gt;/legends/raids/*.json with "first" and "second" lists, merged. */

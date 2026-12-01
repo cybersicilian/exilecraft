@@ -29,10 +29,12 @@ import java.util.Optional;
  * @param biomes       ids or {@code #tags}; only a town with one of them near it is heralded (none: any town)
  * @param fromWater    {@code "from": "water"}: each wave musters on open water where the town has some (#1240)
  * @param drop         what each invader killed leaves, the stuff of its answer (invasion rule 4), if any
+ * @param leader       the barred miniboss that comes with one wave (#1166), if any
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
-                                 When when, List<String> biomes, boolean fromWater, Optional<Drop> drop) {
+                                 When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
+                                 Optional<Leader> leader) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
@@ -42,6 +44,22 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
 
     /** {@code count} of {@code item} from each invader killed. */
     public record Drop(String item, int count) {
+    }
+
+    /** What a leader does besides fighting: its invasion's verb, made its own (#1166). */
+    public enum Verb {
+        /** Nothing more: its own mob's fight (the Wildfire's blaze shields) under the bar, grace and leash. */
+        NONE,
+        /** Smog Night's: takes half damage while the stack it marched on smokes over {@link Leader#feedsAbove}. */
+        STACK_FED
+    }
+
+    /**
+     * The invasion's leader (#1166): one {@code entity} with wave {@code wave}, its health times {@code health}, worth
+     * {@code points}, under its own bar named {@code name}; {@code drop} is its own, on top of the invasion's.
+     */
+    public record Leader(String entity, String name, int wave, double health, int points, Verb verb, double feedsAbove,
+                         Optional<Drop> drop) {
     }
 
     /** What a group does besides fighting. */
@@ -71,8 +89,13 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
 
     public int points() {
         int p = 0;
-        for (Wave w : waves) p += w.points();
+        for (int w = 0; w < waves.size(); w++) p += wavePoints(w);
         return p;
+    }
+
+    /** What wave {@code w} is worth toward the bar, its leader's points with it if the leader comes then. */
+    public int wavePoints(int w) {
+        return waves.get(w).points() + leader.filter(l -> l.wave() == w).map(Leader::points).orElse(0);
     }
 
     /** Parses one file; throws {@link IllegalArgumentException} naming what is wrong. */
@@ -109,14 +132,32 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         List<String> biomes = new ArrayList<>();
         if (o.has("biomes")) o.getAsJsonArray("biomes").forEach(e -> biomes.add(e.getAsString()));
         Optional<Drop> drop = Optional.empty();
-        if (o.has("drop")) {
-            JsonObject d = o.getAsJsonObject("drop");
-            int n = d.has("count") ? d.get("count").getAsInt() : 1;
-            if (!d.has("item") || n < 1) throw new IllegalArgumentException(id + ": a drop needs an item and a count");
-            drop = Optional.of(new Drop(d.get("item").getAsString(), n));
-        }
+        if (o.has("drop")) drop = Optional.of(drop(id, o.getAsJsonObject("drop")));
+        Optional<Leader> leader = o.has("leader") ? Optional.of(leader(id, name, o.getAsJsonObject("leader"), waves.size(), line))
+                : Optional.empty();
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
-                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop);
+                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader);
+    }
+
+    private static Drop drop(String id, JsonObject d) {
+        int n = d.has("count") ? d.get("count").getAsInt() : 1;
+        if (!d.has("item") || n < 1) throw new IllegalArgumentException(id + ": a drop needs an item and a count");
+        return new Drop(d.get("item").getAsString(), n);
+    }
+
+    /** The leader block: it comes with the last wave unless {@code wave} (from 1) says otherwise. */
+    private static Leader leader(String id, String invasion, JsonObject o, int waveCount, double line) {
+        if (!o.has("entity")) throw new IllegalArgumentException(id + ": the leader has no entity");
+        int wave = o.has("wave") ? o.get("wave").getAsInt() - 1 : waveCount - 1;
+        double health = o.has("health") ? o.get("health").getAsDouble() : 1;
+        int points = o.has("points") ? o.get("points").getAsInt() : 10;
+        if (wave < 0 || wave >= waveCount) throw new IllegalArgumentException(id + ": the leader's wave is not one of its waves");
+        if (health < 1 || points < 0) throw new IllegalArgumentException(id + ": the leader's health is at least 1, points 0 or more");
+        Verb verb = Verb.valueOf(str(o, "verb", "none").toUpperCase(Locale.ROOT));
+        double feeds = o.has("feeds_above") ? o.get("feeds_above").getAsDouble() : line;
+        if (verb == Verb.STACK_FED && feeds <= 0) throw new IllegalArgumentException(id + ": a stack-fed leader needs a line");
+        Optional<Drop> drop = o.has("drop") ? Optional.of(drop(id, o.getAsJsonObject("drop"))) : Optional.empty();
+        return new Leader(o.get("entity").getAsString(), str(o, "name", invasion), wave, health, points, verb, feeds, drop);
     }
 
     private static String str(JsonObject o, String key, String fallback) {

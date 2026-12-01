@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -80,6 +81,8 @@ final class InvasionSpawner {
         m.setPersistenceRequired();
         for (EquipmentSlot slot : EquipmentSlot.values()) m.setDropChance(slot, 0F);
         m.getPersistentData().putUUID(TAG, run);
+        // The Cinder Host's brutes keep their nature out of the Nether (#1166): a zombified one would leave the fight.
+        if (m instanceof AbstractPiglin piglin) piglin.setImmuneToZombification(true);
         targetTownsfolk(m);
         level.addFreshEntityWithPassengers(m);
         return m;

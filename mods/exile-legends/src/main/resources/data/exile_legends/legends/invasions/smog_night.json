@@ -10,6 +10,18 @@
   "min_tier": 0,
   "chance": 0.15,
   "cooldown_days": 10,
+  "leader": {
+    "_comment": "#1166: the barred miniboss that comes with the last wave. Verb: clean the stack it feeds on. While the chunk round the polluter it marched on is over the invasion's own line (0.25), smoke runs from the stack to it and it takes half damage; scrub the stack's chunk or shut the stack down and it goes out with a hiss. Its own drop is soot, the invasion's canon stuff (carbon black).",
+    "entity": "minetorio:behemoth_biter",
+    "name": "The Stackfed",
+    "health": 3,
+    "points": 12,
+    "verb": "stack_fed",
+    "drop": {
+      "item": "immersive_weathering:soot",
+      "count": 8
+    }
+  },
   "waves": [
     {
       "groups": [

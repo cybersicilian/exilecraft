@@ -14,7 +14,8 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Piece | Where | State |
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
-| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; three rosters, the Hollowed Muster (#421 playtest), Smog Night (MineTorio's biters, #1146) and the Drowned Muster (Alex's Caves' Deep Ones, #1240) |
+| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146) and the Drowned Muster (Alex's Caves' Deep Ones, #1240) |
+| Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; the Gleaning's elder and the Eclipse's elite wait on their invasions; GameTests unrun |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
 | Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); residents and recruits follow (#1281, #1282) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
@@ -75,6 +76,26 @@ it comes on it); `biomes` (ids or `#tags`, as a raid force's: only a town with o
 water` (the herald and each wave take the nearest side with open water 48 blocks out, else the land as usual); and
 `drop` (an item and a count that each invader killed leaves, rule 4).
 
+**`leader`** (built, #1166; [terraria/bosses.md](progression/terraria/bosses.md) thin spot 5). Every Terraria event
+ends on a boss-sized enemy; ours end on their leader. The file's optional `leader` names an `entity` that comes once
+with one `wave` (the last by default) and counts its `points` (default 10) toward the invasion's bar, so the invasion
+isn't won until it falls. On top of that it is a miniboss, all from machinery that exists:
+
+- **Its own bar**, named (`name`), over its health, shown to everyone the invasion's bar is shown to; its name floats
+  over its head. `health` multiplies its own max health (default 1: a mob that is a miniboss already, the Wildfire).
+- **Grace** (Frontier's `AttackDirector`, BRIEF rule 4): a player it just hit for a fifth of their health or more
+  takes none of its hits for two seconds. No stun-lock.
+- **Party scaling** (Core's `PartyScaling`, x(1 + 0.75(n − 1)) for the players within 48 blocks, never lowered).
+- **A leash** (Frontier's `BossArena`): pulled more than 80 blocks from the town's centre it drops its target, walks
+  back and heals a hundredth of its health a second. It can't be dragged off to a pillar, and the town can fall back
+  behind its walls (the way out).
+- **Its verb** (`verb`), its invasion's verb made its own. `none`: its own mob's fight under the bar (the Wildfire's
+  four blaze shields). `stack_fed` (Smog Night): while the air of the chunk round the stack it marched on is at or
+  over `feeds_above` (default: the invasion's own `min_pollution`), a trail of smoke runs from the stack to it (the
+  tell; its bar reads "fed by the stack") and it takes half of every hit. Scrub the stack's chunk or shut the stack
+  down and the trail goes out with a hiss: **clean the stack it feeds on**.
+- **Its own `drop`**, on top of the invasion's, and a Chronicle line naming who brought it down.
+
 **`target`.** What the force goes for: `centre` (default), `stores` (Commons stockpiles), `loudest` (the block
 making the most sound nearby), `polluter` (the machine adding the most pollution) or `players` (those in the
 open). **Built (#1146):** `centre` and `polluter`, shared by invasions and raid forces (`RaidTarget`). The polluter
@@ -90,7 +111,7 @@ reaches the edge of town teleports away and its stack is gone, counted in the sa
 
 ## The roster
 
-Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239). The Hollowed Muster, Smog Night and the Drowned Muster are built; the rest are data on the framework above once their mobs exist.
+Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239). The Hollowed Muster, the Cinder Host, Smog Night and the Drowned Muster are built; the rest are data on the framework above once their mobs exist. The leaders of the Gleaning (Act 4), the Cinder Host (5), Smog Night (7) and the Eclipse (8) are barred minibosses (#1166, `leader` above).
 
 | # | Invasion | Act | When | Who comes | Verb (what it tests) | Target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -119,10 +140,15 @@ Notes, one per row:
    the listening drum, made from their rumble sacs, warns where they dig.
 4. **Gleaning.** Endermen come at new moon, lift a stack from the stores and walk for the edge of town, the stack
    held in their arms where everyone can see it. One carrying can't teleport, so it can be caught (the fair tell).
-   Strongboxes are passed by, and a thief killed in town drops what it carried.
-5. **Cinder Host.** The Nether answers the Slag Regent's fall. A Wildfire leads; blazes are the arsonists, and fire
-   arcs over the wall at flammable roofs. Stone and tile roofs,
-   water and menders are the answer; a burnt store goes through relief like a wildfire.
+   Strongboxes are passed by, and a thief killed in town drops what it carried. Its leader, an elder, is a barred
+   miniboss whose verb is **catch it before it blinks**: it carries the best stack and can't teleport while it holds
+   it (#1166; a `verb` of its own once the Thief role exists, #555).
+5. **Cinder Host.** The Nether answers the Slag Regent's fall (built, #1166: `legends/invasions/cinder_host.json`;
+   needs Friends&Foes). Four waves of blazes, whose fire charges are the arsonists' fire until the Arsonist role
+   lands (#555), and piglin brutes, the breachers, who don't zombify here. **The Wildfire** comes with the last wave
+   as a barred miniboss: its own four blaze shields under the bar, grace and the leash. Stone and tile roofs,
+   water and menders are the answer; a burnt store goes through relief like a wildfire. Cinder pitch, its drop,
+   waits on #556.
 6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
    walks, the storm lens and archers answer them.
 7. **The Hush.** Listeners go to the loudest block in town: a running Create machine, a bell, a fight. Dampers
@@ -133,12 +159,16 @@ Notes, one per row:
    whose air pressure is at least 0.25; four waves of Act 7's ground force, small biters up to behemoths and a
    tanker. No worms (they guard nests and don't march) and no flyers (the biter dimension's; fliers are Storm
    Night's verb). Waves scale with players watching like every invasion's; cumulative pollution doesn't scale them
-   (Ian: raids only, #1115). Scrubbers lower the line (canon), and turrets by the stacks hold them.
+   (Ian: raids only, #1115). Scrubbers lower the line (canon), and turrets by the stacks hold them. **The Stackfed**
+   (#1166), a behemoth biter at three times its health, leads the last wave: fed by the stack it marched on, it takes
+   half damage until the town cleans that stack (`stack_fed` above); it drops eight soot.
 9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
    (a Command Post sortie) or counter-fires: the spotter's glass lets a commander call fire control's cannons on a
    spot.
 10. **The Eclipse.** A daytime hunt, not a siege: each elite has one Resonance trick, and they drop Resonant motes,
-    the war engines' summon ingredient (canon).
+    the war engines' summon ingredient (canon). Its last elite walks out of the Starwake as a barred miniboss whose
+    trick changes with the crater it stands in, the Starwake's one fight (#1166; a `verb` of its own once the
+    Starborn and the Eclipse exist).
 11. **Hangar crews.** Each crew combines two earlier verbs: the Loom's crew climbs and breaches (loomwire up the
     walls), the Walker's crew bombards and breaches, the Abbot's crew digs and burns.
 12. **Reach incursions.** Taking a key brings that Reach's force home, and it keeps coming back, with its hazard over the town
@@ -190,10 +220,10 @@ bands from that force (below).
 | Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip) | |
 | Undermining | Rumble sacs | The **listening drum**: placed under a wall, it marks digging within 24 blocks in the Command Post and rings the alarm | |
 | Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox** (iron-banded), which thieves pass by | |
-| Cinder Host | Cinder pitch; the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
+| Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
-| Smog Night | Soot (canon: carbon black for rubber and ink) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side |
+| Smog Night | Soot (canon: carbon black for rubber and ink); eight from the Stackfed (built, #1166) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side |
 | Starfall Muster | Spotter's glass | Fitted to the Command Post: mark a spot and every fire control in range shells it | |
 | The Eclipse | Resonant motes (canon) | The war engines' summons | |
 | Hangar crews | Act 9 Create parts | | |
@@ -322,6 +352,7 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Alarm bell, barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
 | Spotter's glass and the weak points layer | Exile Command | #556 |
 | Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
+| Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |
 | Ian's calls below | Ian | #554 |
 
 ## Open calls for Ian

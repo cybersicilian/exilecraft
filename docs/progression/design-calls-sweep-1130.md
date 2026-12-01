@@ -807,3 +807,24 @@ Defaults taken while coding the three built bosses' levers as conditions; Ian to
 7. **The Warden's wool.** The plan ignored vibration occlusion in its arena; under rule 13 wool and soundproof glass
    halve the noise that passes through them and wool underfoot halves step noise, while placing them stays loud and
    temporary (docs only; the Warden fight isn't built).
+
+## Invasion leaders as barred minibosses (#1166)
+Defaults for thin spot 5 of `terraria/bosses.md` (the invasion file's `leader`, `raids/invasion/InvasionLeader`):
+
+1. **Reuse, don't add.** The bar is a plain `ServerBossEvent` over the leader's health beside the invasion's points
+   bar; grace is Frontier's `AttackDirector` (a big hit, a fifth of the player's health, gives that player two
+   seconds in which the leader's hits don't land, since a foreign mob's tells can't be held back); scaling is Core's
+   `PartyScaling`; the leash is Frontier's `BossArena`, 80 blocks round the town's centre (a wave musters 48 out).
+2. **The leader is an invader too**: it comes with the last wave unless the file says otherwise, is worth 10 points
+   by default, and the invasion isn't won while it stands. Its drop comes on top of the invasion's, and its fall is a
+   Chronicle line with the defenders present.
+3. **Smog Night's leader is a behemoth biter, the Stackfed**, at three times its health, not a new soot-wraith mob
+   (lean: the roster is MineTorio's). It is fed while the air of the chunk round its stack is at or over the
+   invasion's own line (0.25), and fed it takes half of every hit; the tell is a smoke trail from the stack and "fed by
+   the stack" on its bar. It drops eight Immersive Weathering soot, the invasion's canon stuff.
+4. **The Cinder Host is built so its Wildfire can lead it** (row 5 of the roster; its data was #557's). Blazes and
+   piglin brutes only, as the design says; blazes' fire charges are its fire until the Arsonist role lands (#555),
+   brutes breach, and piglins sent by an invasion don't zombify. The Wildfire keeps its own health and shields (it is
+   already a mid-boss); cinder pitch waits on #556. It needs Friends&Foes, and the Slag Regent's fall unlocks it.
+5. **The Gleaning's elder and the Eclipse's last elite wait for their invasions**: the elder's verb needs the Thief
+   role and the stores target (#555), the elite's the Starborn and the Starwake. Each becomes a `verb` of its own then.

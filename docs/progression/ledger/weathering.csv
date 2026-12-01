@@ -100,7 +100,7 @@ immersive_weathering,recipe:immersive_weathering:*_from_scales,Hyphae from scale
 immersive_weathering,recipe:immersive_weathering:paper_from_birch_bark,Paper from birch bark,recipe,-,Cut,,,,cut,datapack,minecraft:paper,
 immersive_weathering,immersive_weathering:charred_*,Charred wood,block,0,Fire chars logs and planks,,,,keep,none,,Still burns as furnace fuel (IW's data map)
 immersive_weathering,recipe:immersive_weathering:charred_log,Charred log from charcoal,recipe,-,Cut,,,,cut,datapack,Fire chars wood (IW),Charred wood comes from fire only
-immersive_weathering,immersive_weathering:soot,Soot,block,0,Builds up above fires and chimneys; blazes drop it,,,,keep,none,,Black dye. Breaking it adds lung-sickness exposure (exile_core exposure/immersive_weathering.json)
+immersive_weathering,immersive_weathering:soot,Soot,block,0,Builds up above fires and chimneys; blazes drop it; Smog Night's leader drops eight (#1166),,,,keep,none,,Black dye. Breaking it adds lung-sickness exposure (exile_core exposure/immersive_weathering.json)
 immersive_weathering,immersive_weathering:fire,Fire (technical),block,0,Technical,,,,hide,datapack,,
 immersive_weathering,immersive_weathering:soul_fire,Soul fire (technical),block,0,Technical,,,,hide,datapack,,
 immersive_weathering,mechanic:frost,"Frost, frosty glass and grass in the cold",mechanic,0,Cold biomes at night; snowfall,,,,keep,core-hook,,"Frost forms by IW's own cold check (coldEnoughToSnow, which Serene Seasons moves); snow ticks and rain melt follow the storm overhead (#650)"

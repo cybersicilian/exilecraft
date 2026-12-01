@@ -23,6 +23,11 @@ public final class InvasionPlan {
 
     public enum Step { NONE, NEXT_WAVE, WON, LOST, FADED }
 
+    /** A leader dragged further than this from the town's centre walks home and heals (BossArena's leash, #1166). */
+    public static final double LEADER_LEASH = 80;
+    /** The share of a hit a stack-fed leader takes while its stack smokes over the line (#1166). */
+    public static final float FED_SHARE = 0.5F;
+
     private InvasionPlan() {
     }
 
@@ -63,6 +68,14 @@ public final class InvasionPlan {
         if (alive > 0) return Step.NONE;
         // Everyone sent is dead or gone: a victory if the defenders did the killing, else it melted away.
         return sentPoints > 0 && killedPoints * 2 >= sentPoints ? Step.WON : Step.FADED;
+    }
+
+    /**
+     * Whether a leader is fed: only a stack-fed one, while the air of the chunk round its stack ({@code pressure}, 0
+     * to 1) is at or over its line. Cleaning the stack (a scrubber, or shutting it down) starves it.
+     */
+    public static boolean fed(InvasionDefinition.Verb verb, double pressure, double line) {
+        return verb == InvasionDefinition.Verb.STACK_FED && pressure >= line;
     }
 
     /** How many of a group come, with {@code players} watching. */
