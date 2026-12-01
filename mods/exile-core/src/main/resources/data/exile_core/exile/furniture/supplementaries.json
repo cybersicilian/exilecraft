@@ -89,7 +89,7 @@
     "room": "any",
     "act": 4
   },
-  "supplementaries:candelabra": {
+  "supplementaries:candle_holder": {
     "category": "lamp",
     "value": 2,
     "room": "any",
@@ -320,12 +320,6 @@
   "supplementaries:fire_pit": {
     "category": "stove",
     "value": 2,
-    "room": "any",
-    "act": 0
-  },
-  "supplementaries:flag": {
-    "category": "decor",
-    "value": 1,
     "room": "any",
     "act": 0
   },
