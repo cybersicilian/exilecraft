@@ -7,14 +7,12 @@ import com.cybersicilian.exile_commons.world.ResidentBodies;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
-import com.jamming_dino.jd_resource_nodes.api.NodeStrainAccess;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
@@ -26,8 +24,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * #1283: a town friendly with the kobold warrens takes in their delver (a kobold, as a Commons resident), which digs the
- * town's Resource Node into its storage: a normal iron node gives {@link Delvers#HARVESTS} harvests of two raw iron,
- * strains the node by as many harvests, and digs once a day. Needs Mobs of Mythology and Resource Nodes.
+ * town's real ore into its storage: an iron ore block under the town gives its raw iron and becomes stone, and it digs
+ * once a day. Needs Mobs of Mythology.
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -37,7 +35,7 @@ public final class DelverGameTest {
     private DelverGameTest() {}
 
     @GameTest(template = "empty")
-    public static void aFriendlyTownsKoboldDelverDigsItsNodeIntoTheStores(GameTestHelper h) {
+    public static void aFriendlyTownsKoboldDelverDigsItsOreIntoTheStores(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         MinecraftServer server = level.getServer();
         Optional<Faction> kobolds = Factions.INSTANCE.all().stream()
@@ -45,7 +43,7 @@ public final class DelverGameTest {
         if (kobolds.isEmpty()) { h.fail("no faction with a delver is loaded (Mobs of Mythology?)"); return; }
         Faction f = kobolds.get();
         Faction.Envoy envoy = f.envoy().get();
-        h.setBlock(NODE, BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("jd_resource_nodes", "node_iron_normal")));
+        h.setBlock(NODE, Blocks.IRON_ORE);
         h.setBlock(CHEST, Blocks.CHEST);
         SettlementData.Town town = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)), "Delvingham");
         FactionStandings standings = FactionStandings.get(server);
@@ -69,22 +67,18 @@ public final class DelverGameTest {
         }
         if (!"resident".equals(body.getPersistentData().getString(FactionHooks.ROLE))) { h.fail("the delver isn't marked a resident"); return; }
 
-        BlockPos node = h.absolutePos(NODE);
+        BlockPos ore = h.absolutePos(NODE);
         long today = ChronicleData.day(server);
         h.startSequence()
-                .thenWaitUntil(() -> {   // the node is in the index once its block entity has loaded
-                    if (Delvers.vein(level, town).filter(v -> v.pos().equals(node)).isEmpty()) h.fail("the town's node isn't found");
-                })
                 .thenExecute(() -> {
+                    if (Delvers.veins(level, town, Delvers.HARVESTS).stream().noneMatch(v -> v.pos().equals(ore))) h.fail("the town's ore isn't found");
                     int stored = Delvers.dig(level, town, body, today);
-                    int expected = Delvers.HARVESTS * NodeStrainAccess.rule().yield(
-                            com.jamming_dino.jd_resource_nodes.strain.Purity.NORMAL);
-                    if (stored != expected) h.fail("the delver should store " + expected + " raw iron, stored " + stored);
+                    if (stored < 1) h.fail("the delver should store raw iron, stored " + stored);
                     if (!(level.getBlockEntity(h.absolutePos(CHEST)) instanceof ChestBlockEntity chest)
-                            || chest.countItem(Items.RAW_IRON) != expected) {
+                            || chest.countItem(Items.RAW_IRON) < 1) {
                         h.fail("the raw iron should be in the town's chest");
                     }
-                    if (NodeStrainAccess.strain(level, node).orElse(0) < Delvers.HARVESTS) h.fail("the node should carry the dig's strain");
+                    if (!level.getBlockState(ore).is(Blocks.STONE)) h.fail("the dug ore should leave stone");
                     if (Delvers.dig(level, town, body, today) != 0) h.fail("a delver digs once a day");
                 })
                 .thenSucceed();

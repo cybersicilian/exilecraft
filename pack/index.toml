@@ -466,7 +466,7 @@ hash = "cef91c7c32589fa571fff7b6100c4084b143a780c0bf4553915b9d42768acc1f"
 
 [[files]]
 file = "config/minetorio-server.toml"
-hash = "1273731e4ddab4d41eb6edbdbbe347d3cc9082bf7e238150e8533191c4ad46e1"
+hash = "7a8e524036f2d27b047ac7c96ead951ec5ebbc4788e937b8c9b71fc4416cd1a0"
 
 [[files]]
 file = "config/modernfix-mixins.properties"

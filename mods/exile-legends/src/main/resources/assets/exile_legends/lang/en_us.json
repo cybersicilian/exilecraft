@@ -231,7 +231,7 @@
   "exile_legends.talk.family.sibling": "Sibling of %s",
   "exile_legends.talk.family.sibling.dead": "Sibling of %s, now gone",
   "exile_legends.thought.memory.courted": "Walked with %s by the river. Nice, that.",
-  "exile_legends.delver.digs": "I dig the %s node, %s blocks off.",
-  "exile_legends.delver.no_node": "No node to dig near %s.",
+  "exile_legends.delver.digs": "I dig the %s, %s blocks off.",
+  "exile_legends.delver.no_node": "No ore to dig near %s.",
   "exile_legends.delver.stores_full": "No room in the stores for my ore."
 }

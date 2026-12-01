@@ -53,7 +53,7 @@ minetorio,minetorio:boiler,Boiler,block,-,Not offered: see replaced_by,,,,cut,da
 minetorio,mob:minetorio:bombardier,Bombardier,mob,6,Nests from the Frontier ring (nestMinDistanceFromSpawn 3000); level band 45-55,,,,hook,core-hook,,"size by the world's cumulative pollution (evolution, #1115); waves through Exile Core's invasions, Smog Night is theirs (#1146)"
 minetorio,minetorio:bombardier_spawn_egg,Bombardier Spawn Egg,item,6,Creative only,,,,hide,datapack,,
 minetorio,minetorio:burner_inserter,Burner Inserter,block,-,Not offered: see replaced_by,,,,cut,datapack,"Create belts and arms (Acts 0-6); Satiscraftory lane belts (Act 7, #1141)",
-minetorio,minetorio:burner_mining_drill,Burner Mining Drill,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:burner_mining_drill,Burner Mining Drill,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,mob:minetorio:burrower,Burrower,mob,5,Nests from the Frontier ring (nestMinDistanceFromSpawn 3000); level band 36-45,,,,hook,core-hook,,"size by the world's cumulative pollution (evolution, #1115); waves through Exile Core's invasions, Smog Night is theirs (#1146)"
 minetorio,minetorio:burrower_spawn_egg,Burrower Spawn Egg,item,5,Creative only,,,,hide,datapack,,
 minetorio,minetorio:cannon_shell,Cannon Shell,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
@@ -68,14 +68,14 @@ minetorio,minetorio:chemical_science_pack,Chemical Science Pack,item,1,Not offer
 minetorio,minetorio:chunk_loader,Chunk Loader,block,-,Not offered: see replaced_by,,,,cut,datapack,"Create, Exile Core and the stations (chunk loading is never offered: the engine runs unloaded factories, #1143)",
 minetorio,minetorio:cluster_grenade,Cluster Grenade,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
 minetorio,minetorio:coal,Coal,item,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:coal,Factorio intermediate
-minetorio,minetorio:coal_deposit,Coal Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:coal_deposit,Coal Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:combat_shotgun,Combat Shotgun,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
 minetorio,minetorio:concrete,Concrete,block,1,Stonecutting concrete (Act 1),exile:masonry_table,construction,5,recipe,datapack,,"a faster paving floor, no spawns; concrete's role is poured structure"
 minetorio,minetorio:constant_combinator,Constant Combinator,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,numeric signals; verb: set a number by hand
 minetorio,minetorio:construction_robot,Construction Robot,item,6,"Engineering 38: propellers, a lithium cell, super glue",exile:workbench,engineering,38,recipe,datapack,,"put in a roboport: flies repair packs to cracked walls, gates, turrets and machines within 55 blocks (its BUILD and DISMANTLE jobs need blueprints and planners, which stay cut); verb: mend the wall after a raid"
 minetorio,minetorio:copper_cable,Copper Cable,item,1,Not offered: see replaced_by,,,,merge,config,#c:wires/copper,Almost Unified: MineTorio ships it in this tag
 minetorio,minetorio:copper_ore,Copper Ore,item,-,Not offered: see replaced_by,,,,cut,datapack,#c:raw_materials/copper,Factorio intermediate
-minetorio,minetorio:copper_ore_deposit,Copper Ore Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:copper_ore_deposit,Copper Ore Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:copper_plate,Copper Plate,item,1,Not offered: see replaced_by,,,,merge,config,#c:plates/copper,Almost Unified: MineTorio ships it in this tag
 minetorio,minetorio:copy_paste_tool,Copy Tool,item,-,Not offered: see replaced_by,,,,cut,datapack,"AE2, Create packages and frogports, Create schematics, Schematic Energistics (storage, create-core)",
 minetorio,minetorio:crude_oil_barrel,Crude Oil Barrel,item,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
@@ -96,8 +96,8 @@ minetorio,minetorio:effectivity_module,Effectivity Module,item,-,Not offered: se
 minetorio,minetorio:effectivity_module_2,Effectivity Module 2,item,-,Not offered: see replaced_by,,,,cut,datapack,"None needed: modules speed only MineTorio's machines, all cut; the pack's road is drive shards and echo cores (#1116)",
 minetorio,minetorio:effectivity_module_3,Effectivity Module 3,item,-,Not offered: see replaced_by,,,,cut,datapack,"None needed: modules speed only MineTorio's machines, all cut; the pack's road is drive shards and echo cores (#1116)",
 minetorio,minetorio:electric_engine_unit,Electric Engine Unit,item,-,Not offered: see replaced_by,,,,cut,datapack,createaddition:electric_motor,Factorio intermediate
-minetorio,minetorio:electric_furnace,Electric Furnace,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
-minetorio,minetorio:electric_mining_drill,Electric Mining Drill,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:electric_furnace,Electric Furnace,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:electric_mining_drill,Electric Mining Drill,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:electronic_circuit,Electronic Circuit,item,-,Not offered: see replaced_by,,,,cut,datapack,create:electron_tube,Factorio intermediate
 minetorio,minetorio:empty_barrel,Empty Barrel,item,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
 minetorio,minetorio:energy_shield_equipment,Energy Shield,item,-,Not offered: see replaced_by,,,,cut,datapack,"Tinkers gear, prefabs and CelesTech implants (gear family, rule 6); flight waits for Act 9",
@@ -142,7 +142,7 @@ minetorio,minetorio:inserter,Inserter,block,-,Not offered: see replaced_by,,,,cu
 minetorio,minetorio:iron_chest,Iron Chest,block,-,Not offered: see replaced_by,,,,cut,datapack,"Create, Exile Core and the stations (chunk loading is never offered: the engine runs unloaded factories, #1143)",
 minetorio,minetorio:iron_gear_wheel,Iron Gear Wheel,item,1,Not offered: see replaced_by,,,,merge,config,#c:gears/iron,Almost Unified: MineTorio ships it in this tag
 minetorio,minetorio:iron_ore,Iron Ore,item,-,Not offered: see replaced_by,,,,cut,datapack,#c:raw_materials/iron,Factorio intermediate
-minetorio,minetorio:iron_ore_deposit,Iron Ore Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:iron_ore_deposit,Iron Ore Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:iron_plate,Iron Plate,item,1,Not offered: see replaced_by,,,,merge,config,#c:plates/iron,Almost Unified: MineTorio ships it in this tag
 minetorio,minetorio:iron_stick,Iron Stick,item,1,Not offered: see replaced_by,,,,merge,config,#c:rods/iron,Almost Unified: MineTorio ships it in this tag
 minetorio,minetorio:jetpack_equipment,Jetpack,item,-,Not offered: see replaced_by,,,,cut,datapack,"Tinkers gear, prefabs and CelesTech implants (gear family, rule 6); flight waits for Act 9",
@@ -182,7 +182,7 @@ minetorio,minetorio:nest_horn,Nest Horn,item,3,A nest destroyed by a weapon (nes
 minetorio,minetorio:night_vision_equipment,Nightvision,item,-,Not offered: see replaced_by,,,,cut,datapack,"Tinkers gear, prefabs and CelesTech implants (gear family, rule 6); flight waits for Act 9",
 minetorio,minetorio:nuclear_fuel,Nuclear Fuel,item,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,minetorio:nuclear_reactor,Nuclear Reactor,block,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
-minetorio,minetorio:offshore_pump,Offshore Pump,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:offshore_pump,Offshore Pump,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:oil_refinery,Oil Refinery,block,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
 minetorio,mob:minetorio:overmind,Overmind,boss,8,Leads attack groups from evolution 80% (Act 8); level band 65-75,,,,hook,core-hook,,a boss of the biter wars; its rung and core are the bosses family's
 minetorio,minetorio:overmind_ganglion,Overmind Ganglion,item,8,"The Overmind, leading the biter dimension's attacks",,,,keep,none,,boss drop; its use (a core or rung key) is the bosses family's
@@ -264,12 +264,12 @@ minetorio,minetorio:stack_inserter,Stack Inserter,block,-,Not offered: see repla
 minetorio,minetorio:steam_engine,Steam Engine,block,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,minetorio:steam_turbine,Steam Turbine,block,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,minetorio:steel_chest,Steel Chest,block,-,Not offered: see replaced_by,,,,cut,datapack,"Create, Exile Core and the stations (chunk loading is never offered: the engine runs unloaded factories, #1143)",
-minetorio,minetorio:steel_furnace,Steel Furnace,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:steel_furnace,Steel Furnace,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:steel_plate,Steel Plate,item,-,Not offered: see replaced_by,,,,cut,datapack,#c:plates/steel,Factorio intermediate
 minetorio,minetorio:stone,Stone,item,-,Not offered: see replaced_by,,,,cut,datapack,minecraft:cobblestone,Factorio intermediate
 minetorio,minetorio:stone_brick,Stone Brick,block,0,Stonecutting stone,exile:masonry_table,construction,1,recipe,datapack,,a paving floor: walkers on it move faster and no mob spawns on it (MineTorio's floors); decor family may fold it into a Chipped group
-minetorio,minetorio:stone_deposit,Stone Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
-minetorio,minetorio:stone_furnace,Stone Furnace,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:stone_deposit,Stone Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:stone_furnace,Stone Furnace,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:stone_wall,Stone Wall,block,3,"Construction 15: stone bricks round a poured concrete core, 4 a craft",exile:masonry_table,construction,15,recipe,datapack,,"the wall biters chew: MineTorio's biters land their structure damage only on its walls, gates, poles and machines (StructureDamage in the jar: a wall holds 35), which crack and are mended with a repair pack or a construction robot, never razed (bitersDestroyMachines=false); verb: hold a breach you can mend. Beside sandbags (soak blasts), barbed wire (slows the approach) and plain walls"
 minetorio,minetorio:storage_tank,Storage Tank,block,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
 minetorio,minetorio:submachine_gun,Submachine Gun,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
@@ -291,7 +291,7 @@ minetorio,minetorio:uranium_238,Uranium-238,item,-,Not offered: see replaced_by,
 minetorio,minetorio:uranium_cannon_shell,Uranium Cannon Shell,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
 minetorio,minetorio:uranium_fuel_cell,Uranium Fuel Cell,item,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,minetorio:uranium_ore,Uranium Ore,item,-,Not offered: see replaced_by,,,,cut,datapack,#c:raw_materials/uranium,Factorio intermediate
-minetorio,minetorio:uranium_ore_deposit,Uranium Ore Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Resource Nodes (#1142), Create's drills and the ore table; infinite water waits for Act 7",
+minetorio,minetorio:uranium_ore_deposit,Uranium Ore Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,"Satiscraftory miners on rich deposits (#1271), Create's drills and the ore table; infinite water waits for Act 7",
 minetorio,minetorio:uranium_rounds_magazine,Uranium Rounds Magazine,item,-,Not offered: see replaced_by,,,,cut,datapack,"Piercing rounds (Act 5) are the armour-piercing round; a third, stronger round would be a number (rule 2)",
 minetorio,minetorio:used_up_uranium_fuel_cell,Used-Up Uranium Fuel Cell,item,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,minetorio:utility_science_pack,Utility Science Pack,item,1,Not offered,,,,hide,datapack,,The engine's act kits replace Factorio's packs (#1145); research is off
@@ -316,7 +316,7 @@ minetorio,mechanic:minetorio:tree_killing,Pollution kills trees,mechanic,-,Off (
 minetorio,mechanic:minetorio:machine_breaking,Biters and meltdowns destroy machines,mechanic,-,"Off (bitersDestroyMachines=false, meltdownDestroysMachines=false)",,,,cut,config,"Breaches stay repairable: biters attack players and defences, never tear machines down",
 minetorio,mechanic:minetorio:hand_crafting,Hand crafting (G),mechanic,-,"Its screen stays, with nothing to offer",,,,cut,datapack,Exile Core's stations,every minetorio:machine recipe is removed or replaced by a grid recipe; a #632 check that the G screen lists none
 minetorio,mechanic:minetorio:train_chunk_loading,Trains load chunks,mechanic,-,Off (trainsLoadChunks=false),,,,cut,config,Never offered: the engine's measured clock runs unloaded factories (#1143),
-minetorio,mechanic:minetorio:ore_patches,Ore patches (deposits),mechanic,-,Its biome modifier removed,,,,cut,datapack,Resource Nodes (#1142),"the biter dimension uses overworld biomes, so its patches go too; its rich nodes are Resource Nodes' (#1142)"
+minetorio,mechanic:minetorio:ore_patches,Ore patches (deposits),mechanic,-,Its biome modifier removed,,,,cut,datapack,Satiscraftory miners on real ore and rich deposits (#1271),"the biter dimension uses overworld biomes, so its patches go too; its rich nodes are Resource Nodes' (#1142)"
 minetorio,mechanic:minetorio:biter_nests,Biter nests in the world,mechanic,3,From the Frontier ring (nestMinDistanceFromSpawn 3000),,,,config,config,,"enableBiters=true; nests expand every ~30 min, faster with evolution"
 minetorio,dimension:minetorio:biter_dimension,The biter dimension,dimension,7,Through a charged dimension gate (Act 7),,,,keep,none,,"an expedition world: dense nests, the Queen (7) and the Overmind (8)"
 minetorio,config:minetorio-client.toml,Factorio art from an installed copy,config,-,Off (factorioArt=OFF),,,,cut,config,MineTorio's own placeholder art; the pack ships no Factorio assets,

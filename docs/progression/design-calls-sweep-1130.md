@@ -1607,6 +1607,9 @@ Tailoring's room around the vanilla loom (docs/workshops.md § Workshops today).
 
 ## The kobold delver (#1283; lane delver80)
 
+*Superseded in part (2026-11-30): Resource Nodes was cut, so the delver digs up to 4 blocks of real ore a day from
+the town's ground, leaving host rock (DESIGN-CALLS, "Resource Nodes' late dependents"). Calls 2-3 below are history.*
+
 Defaults taken for the kobolds' friendly resident (docs/mob-uses-and-factions.md § 4); Ian to confirm.
 
 1. **The delver is the kobolds' envoy with a job instead of a shop.** `legends/factions/kobolds.json` names
@@ -1653,7 +1656,8 @@ rows 6-7). Code: `exile_core.boost.MachineBoosts`; numbers in exile-rules `facto
 5. **Where they come from (defaults).** Shards: a quarter of ancient city (Act 6) and end city (Act 8) treasure chests.
    Echo cores: one per player kill of each Act 6+ boss (the same 18 as the Act 6-8 boss word tables). "Coins can't be
    made" already holds: no recipe outputs coins, so no machine needs an echo refusal.
-6. **Act 3 shards come from Resource Nodes (default, Ian 30 Nov: "pick a default").** Starfall crater digs were cut
+6. *(Superseded 2026-11-30: Resource Nodes was cut; Act 3 shards now come from real ore mined in the Frontier ring or
+   beyond, one block in 50, DESIGN-CALLS "Resource Nodes' late dependents".)* **Act 3 shards came from Resource Nodes (default, Ian 30 Nov: "pick a default").** Starfall crater digs were cut
    and AE2 meteorites have no chest, so a harvest of a node in the Act 3 ring or further out turns up a drive shard
    one time in 50, by hand or by machine. Mining is where Satisfactory hides its slugs too, and it needs no new place.
    Built as a bonus loot table the Resource Nodes fork rolls on every harvest (`jd_resource_nodes:harvest_bonus`,

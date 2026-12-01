@@ -3825,3 +3825,17 @@ dictates throughput" and "some sort of world generation cue to indicate it far e
    #1329. `/findnode` is gone with the nodes.
 7. **Satiscraftory's own node blocks stay registered** (no items, not generated) for old dev worlds; nothing places
    them. They can go once no world needs them.
+
+## Resource Nodes' late dependents, rehomed (2026-11-30)
+
+Two pieces landed on main while Resource Nodes was being cut, and both read its nodes. Defaults, built (compiled, not run):
+
+1. **The kobold delver digs real ore** (#1283, `exile_legends.factions.Delvers`). Once a day it digs up to four blocks
+   of `#c:ores` from the town's ground (96 blocks of its centre, nearest columns first, loaded chunks only; sections
+   whose palette holds no ore are skipped), puts their drops in the town's stores and leaves the host rock (stone,
+   deepslate or netherrack). So a delver wears the ground down as a player would, finite like any hand mine; full
+   stores stop it with the block left in place. Iron gives 4-8 raw iron a day, close to the node's 8.
+2. **Act 3 drive shards come from real ore far out** (#1116). Any Overworld ore block (`gen_ores.py`'s ore table, lead
+   included) broken in the Frontier ring or beyond, by hand or by a Create drill, adds a drive shard one time in 50
+   (`exile_ores:drive_shard_from_ore`, a loot modifier gated by `exile_wilderness:ring`). Same odds as the node rule,
+   same "mining is where the slugs hide"; a Satiscraftory miner rolls no loot table, so it finds none.

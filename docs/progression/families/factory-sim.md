@@ -109,7 +109,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | Blueprints, planners, ghosts, the flying robot frame, personal roboports | Create schematics, Schematic Energistics; the robots' own recipes carry their body; armor is gear (rule 6) |
 | Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech (its big solar panel is the solar road), the energy wires, FE breakers (#1117). Every MineTorio machine takes FE straight into its own side, so no pole is needed; a pole would also give FE out, a second wireless carrier beside the wires |
 | Pumpjack, refinery, chemical plant, barrels, oil, sulfur, plastic | Oritech's refinery and oil springs, TFMG |
-| Drills, furnaces, ore patches and deposits, offshore pump | Resource Nodes, Create, the ore table; infinite water waits for Act 7 |
+| Drills, furnaces, ore patches and deposits, offshore pump | Satiscraftory miners on rich deposits (#1271), Create, the ore table; infinite water waits for Act 7 |
 | Modules and beacons | Drive shards and echo cores (#1116) |
 | Armor and equipment grid | Tinkers gear, prefabs, CelesTech implants (rule 6); equipment ideas go to the gear family |
 | Hand guns, shotguns, rocket launcher, flamethrower (hand), grenades, uranium and shotgun rounds, cannon shells, tank, car | The gun line, Superb Warfare, Create Big Cannons |
