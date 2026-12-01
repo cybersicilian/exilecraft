@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.item;
 
+import java.util.Optional;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -53,14 +54,14 @@ public abstract class ActionWeaponItem extends TieredItem {
    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
       if (entity instanceof Player player) {
          if (isSelected) {
-            player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> this.tick(player, stack, state, level, level.getGameTime()));
+            Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> this.tick(player, stack, state, level, level.getGameTime()));
          }
       }
    }
 
    public void handleActionPress(Player player, ItemStack stack, Level level) {
       if (!level.isClientSide) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             boolean consumed = this.onActionPress(player, stack, state, level, level.getGameTime());
             if (consumed) {
                state.syncToClient();
@@ -71,7 +72,7 @@ public abstract class ActionWeaponItem extends TieredItem {
 
    public void handleActionRelease(Player player, ItemStack stack, Level level) {
       if (!level.isClientSide) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             boolean consumed = this.onActionRelease(player, stack, state, level, level.getGameTime());
             if (consumed) {
                state.syncToClient();
@@ -82,7 +83,7 @@ public abstract class ActionWeaponItem extends TieredItem {
 
    public void handleActionHold(Player player, ItemStack stack, Level level, int holdDuration) {
       if (!level.isClientSide) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE))
             .ifPresent(state -> this.onActionHold(player, stack, state, level, level.getGameTime(), holdDuration));
       }
    }

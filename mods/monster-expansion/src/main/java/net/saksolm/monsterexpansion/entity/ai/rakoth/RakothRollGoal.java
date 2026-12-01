@@ -8,7 +8,7 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 import net.saksolm.monsterexpansion.entity.custom.RakothEntity;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
@@ -163,7 +163,7 @@ public class RakothRollGoal extends Goal {
                         BlockState state = this.rakoth.level().getBlockState(pos);
                         if (!state.isAir()
                            && state.getDestroySpeed(this.rakoth.level(), pos) >= 0.0F
-                           && ForgeEventFactory.getMobGriefingEvent(this.rakoth.level(), this.rakoth)) {
+                           && EventHooks.getMobGriefingEvent(this.rakoth.level(), this.rakoth)) {
                            this.rakoth.level().destroyBlock(pos, true, this.rakoth);
                         }
                      }

@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.projectile.IceSpikeMarkerEntity;
 
 public class IceSpikeMarkerRenderer extends EntityRenderer<IceSpikeMarkerEntity> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/ice_spike.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/ice_spike.png");
    private final IceSpikeMarkerModel model;
 
    public IceSpikeMarkerRenderer(Context pContext) {
@@ -26,8 +26,7 @@ public class IceSpikeMarkerRenderer extends EntityRenderer<IceSpikeMarkerEntity>
       this.model.setupAnim(pEntity, 0.0F, 0.0F, (float)pEntity.tickCount + pPartialTicks, 0.0F, 0.0F);
       this.model
          .renderToBuffer(
-            pPoseStack, pBuffer.getBuffer(this.model.renderType(this.getTextureLocation(pEntity))), pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F
-         );
+            pPoseStack, pBuffer.getBuffer(this.model.renderType(this.getTextureLocation(pEntity))), pPackedLight, OverlayTexture.NO_OVERLAY, -1);
       pPoseStack.popPose();
       super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
    }

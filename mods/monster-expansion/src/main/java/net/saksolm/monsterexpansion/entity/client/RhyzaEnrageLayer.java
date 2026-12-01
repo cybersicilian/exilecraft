@@ -11,7 +11,7 @@ import net.saksolm.monsterexpansion.client.ModRenderTypes;
 import net.saksolm.monsterexpansion.entity.custom.RhyzaEntity;
 
 public class RhyzaEnrageLayer<T extends RhyzaEntity, M extends RhyzaModel<T>> extends RenderLayer<T, M> {
-   private static final ResourceLocation ENRAGED_EYES = new ResourceLocation("monsterexpansion", "textures/entity/rhyza_enrage_layer.png");
+   private static final ResourceLocation ENRAGED_EYES = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/rhyza_enrage_layer.png");
 
    public RhyzaEnrageLayer(RenderLayerParent<T, M> pRenderer) {
       super(pRenderer);
@@ -32,7 +32,7 @@ public class RhyzaEnrageLayer<T extends RhyzaEntity, M extends RhyzaModel<T>> ex
       if (entity.isEnraged()) {
          VertexConsumer vertexConsumer = buffer.getBuffer(ModRenderTypes.getGlowingTranslucent(ENRAGED_EYES));
          int fullBright = 15728640;
-         ((RhyzaModel)this.getParentModel()).renderToBuffer(poseStack, vertexConsumer, fullBright, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+         ((RhyzaModel)this.getParentModel()).renderToBuffer(poseStack, vertexConsumer, fullBright, OverlayTexture.NO_OVERLAY, -1);
       }
    }
 }

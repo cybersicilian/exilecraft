@@ -3,20 +3,20 @@ package net.saksolm.monsterexpansion.event;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 import net.saksolm.monsterexpansion.item.ModItems;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class KobekoRhyzaSetBonusEvents {
    @SubscribeEvent
-   public static void onLivingTick(LivingTickEvent event) {
+   public static void onLivingTick(EntityTickEvent.Pre event) {
       if (event.getEntity() instanceof KobekoEntity kobeko && !kobeko.hasEffect(MobEffects.MOVEMENT_SPEED) && isFullSetWorn(kobeko)) {
          kobeko.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 0, false, false, false));
       }

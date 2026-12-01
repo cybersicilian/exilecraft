@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 public class SoundSphereModel<T extends Entity> extends EntityModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "sound_sphere"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "sound_sphere"), "main");
    private final ModelPart sphere;
 
    public SoundSphereModel(ModelPart root) {
@@ -36,7 +36,7 @@ public class SoundSphereModel<T extends Entity> extends EntityModel<T> {
       this.sphere.xRot = ageInTicks * 0.3F;
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.sphere.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.sphere.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 }

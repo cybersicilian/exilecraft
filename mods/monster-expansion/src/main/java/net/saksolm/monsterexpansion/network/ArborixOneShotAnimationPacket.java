@@ -4,10 +4,9 @@ import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
-public class ArborixOneShotAnimationPacket {
+public class ArborixOneShotAnimationPacket implements ModPacket {
    private final int entityId;
    private final ArborixEntity.OneShotAnimation animation;
 
@@ -26,8 +25,8 @@ public class ArborixOneShotAnimationPacket {
       buf.writeEnum(this.animation);
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          ClientLevel level = Minecraft.getInstance().level;
          if (level != null && level.getEntity(this.entityId) instanceof ArborixEntity arborix) {

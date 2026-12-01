@@ -18,7 +18,7 @@ import net.saksolm.monsterexpansion.screen.entry.RemedyEntry;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class EffectsPage implements IPage {
-   private static final ResourceLocation TAB_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_effects_button.png");
+   private static final ResourceLocation TAB_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_effects_button.png");
    private static final int TAB_TEX_W = 27;
    private static final int TAB_TEX_H = 14;
    private static final float TAB_SCALE = 1.0F;
@@ -30,7 +30,7 @@ public class EffectsPage implements IPage {
    private static final int TAB_BOT_LIT = 12093780;
    private static final int TAB_HI_LIT = 14924159;
    private static final int TAB_SH_LIT = 16771009;
-   private static final ResourceLocation ENTRY_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_effects_effect_button.png");
+   private static final ResourceLocation ENTRY_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_effects_effect_button.png");
    private static final int ENTRY_W = 165;
    private static final int ENTRY_H = 50;
    private static final int ENTRY_STATE_H = 25;
@@ -46,7 +46,7 @@ public class EffectsPage implements IPage {
    private static final int TEXT_OFFSET_X = 36;
    private static final int TEXT_TOP = 10250810;
    private static final int TEXT_BOTTOM = 5913116;
-   private static final ResourceLocation STAR_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_star.png");
+   private static final ResourceLocation STAR_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_star.png");
    private static final int STAR_SIZE = 7;
    private static final int STAR_GAP = 2;
    private static final int RIGHT_PAGE_CENTER = 375;
@@ -65,7 +65,7 @@ public class EffectsPage implements IPage {
    private static final int DESC_TEXT_WIDTH = 150;
    private static final int DESC_VISIBLE_HEIGHT = 35;
    private static final float DESC_SCALE = 0.7F;
-   private static final ResourceLocation GUIDEBOOK_MONSTER_BOX = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_monster_box.png");
+   private static final ResourceLocation GUIDEBOOK_MONSTER_BOX = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_monster_box.png");
    private static final int MONSTER_LIST_X_OFFSET = 284;
    private static final int MONSTER_LIST_Y_OFFSET = 225;
    private static final int MONSTER_LIST_WIDTH = 160;

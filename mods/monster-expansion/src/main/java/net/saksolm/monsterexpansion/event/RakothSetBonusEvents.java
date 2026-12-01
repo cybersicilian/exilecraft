@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -16,17 +17,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.item.ModItems;
 
 @EventBusSubscriber(
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class RakothSetBonusEvents {
    private static final String SPRINT_TAG = "RakothSprintTicks";
@@ -34,13 +34,13 @@ public class RakothSetBonusEvents {
    private static final UUID STEP_ASSIST_ID = UUID.fromString("a25d84d7-1337-4a0f-9024-0000000abcde");
 
    @SubscribeEvent
-   public static void onPlayerTick(PlayerTickEvent event) {
-      if (event.phase == Phase.END && !event.player.level().isClientSide()) {
-         Player player = event.player;
-         AttributeInstance stepAttribute = player.getAttribute((Attribute)ForgeMod.STEP_HEIGHT_ADDITION.get());
+   public static void onPlayerTick(PlayerTickEvent.Post event) {
+      if (!event.getEntity().level().isClientSide()) {
+         Player player = event.getEntity();
+         AttributeInstance stepAttribute = player.getAttribute(Attributes.STEP_HEIGHT);
          if (hasFullRakothSet(player)) {
             if (stepAttribute != null && stepAttribute.getModifier(STEP_ASSIST_ID) == null) {
-               stepAttribute.addTransientModifier(new AttributeModifier(STEP_ASSIST_ID, "Rakoth Step Assist", 0.6, Operation.ADDITION));
+               stepAttribute.addTransientModifier(new AttributeModifier(STEP_ASSIST_ID, "Rakoth Step Assist", 0.6, Operation.ADD_VALUE));
             }
 
             if (player.isSprinting()) {
@@ -71,7 +71,7 @@ public class RakothSetBonusEvents {
    }
 
    @SubscribeEvent
-   public static void onLivingAttack(LivingAttackEvent event) {
+   public static void onLivingAttack(LivingIncomingDamageEvent event) {
       if (event.getEntity() instanceof Player player
          && !player.level().isClientSide()
          && hasFullRakothSet(player)

@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.particles.client;
 
+import net.minecraft.world.phys.AABB;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -76,8 +77,8 @@ public class BigDustParticle extends TextureSheetParticle implements IForcedPart
       this.forceRender = force;
    }
 
-   public boolean shouldCull() {
-      return this.forceRender ? false : super.shouldCull();
+   public AABB getRenderBoundingBox(float partialTicks) {
+      return this.forceRender ? AABB.INFINITE : super.getRenderBoundingBox(partialTicks);
    }
 
    public ParticleRenderType getRenderType() {

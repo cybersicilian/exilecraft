@@ -6,20 +6,20 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.saksolm.monsterexpansion.block.ModBlocks;
 
 public class ModCreativeModTabs {
    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "monsterexpansion");
-   public static final RegistryObject<CreativeModeTab> MONSTEREXPANSION_TAB = CREATIVE_MODE_TABS.register(
+   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MONSTEREXPANSION_TAB = CREATIVE_MODE_TABS.register(
       "monsterexpansion_tab",
       () -> CreativeModeTab.builder()
             .icon(() -> new ItemStack((ItemLike)ModItems.SKRYTHE_FANG.get()))
             .title(Component.translatable("creativetab.monsterexpansion_tab"))
             .displayItems((itemDisplayParameters, output) -> {
-               for (RegistryObject<Item> item : ModItems.ITEMS.getEntries()) {
+               for (DeferredHolder<Item, Item> item : ModItems.ITEMS.getEntries()) {
                   output.accept((ItemLike)item.get());
                }
 

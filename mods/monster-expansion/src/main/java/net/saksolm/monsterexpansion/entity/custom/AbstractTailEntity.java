@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -8,7 +9,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class AbstractTailEntity extends Entity {
@@ -64,7 +64,7 @@ public abstract class AbstractTailEntity extends Entity {
 
    protected abstract void dropLoot();
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    protected void readAdditionalSaveData(CompoundTag pCompound) {
@@ -75,8 +75,4 @@ public abstract class AbstractTailEntity extends Entity {
       pCompound.putInt("Health", this.health);
    }
 
-   @NotNull
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

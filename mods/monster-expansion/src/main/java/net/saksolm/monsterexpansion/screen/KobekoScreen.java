@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 public class KobekoScreen extends AbstractContainerScreen<KobekoMenu> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/kobeko_inventory.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/kobeko_inventory.png");
    private final KobekoEntity kobeko;
 
    public KobekoScreen(KobekoMenu pMenu, Inventory pPlayerInventory, Component pTitle) {

@@ -299,7 +299,7 @@ public class SlayQuest extends Quest {
             if (count > 1 && e instanceof LivingEntity monster) {
                AttributeInstance attr = monster.getAttribute(Attributes.MAX_HEALTH);
                if (attr != null && attr.getModifier(HEALTH_MODIFIER_ID) == null) {
-                  attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, "quest_party_scale", (double)(count - 1) * 0.5, Operation.MULTIPLY_BASE));
+                  attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, "quest_party_scale", (double)(count - 1) * 0.5, Operation.ADD_MULTIPLIED_BASE));
                }
             }
 
@@ -485,7 +485,7 @@ public class SlayQuest extends Quest {
                   float hpRatio = monster.getHealth() / monster.getMaxHealth();
                   attr.removeModifier(HEALTH_MODIFIER_ID);
                   if (count > 1) {
-                     attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, "quest_party_scale", (double)(count - 1) * 0.5, Operation.MULTIPLY_BASE));
+                     attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, "quest_party_scale", (double)(count - 1) * 0.5, Operation.ADD_MULTIPLIED_BASE));
                   }
 
                   monster.setHealth(Math.max(1.0F, monster.getMaxHealth() * hpRatio));

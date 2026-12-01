@@ -2,17 +2,16 @@ package net.saksolm.monsterexpansion.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE,
+   bus = Bus.GAME,
    value = {Dist.CLIENT}
 )
 public class ClientFlashHandler {
@@ -30,8 +29,8 @@ public class ClientFlashHandler {
    }
 
    @SubscribeEvent
-   public static void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END && flashTicks > 0) {
+   public static void onClientTick(ClientTickEvent.Post event) {
+      if (flashTicks > 0) {
          flashTicks--;
       }
    }

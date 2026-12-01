@@ -4,9 +4,8 @@ import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.network.NetworkEvent.Context;
 
-public class StunFlagPacket {
+public class StunFlagPacket implements ModPacket {
    private final int entityId;
    private final boolean isStunned;
 
@@ -25,8 +24,8 @@ public class StunFlagPacket {
       buf.writeBoolean(this.isStunned);
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          if (Minecraft.getInstance().level != null) {
             Entity entity = Minecraft.getInstance().level.getEntity(this.entityId);

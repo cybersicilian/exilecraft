@@ -21,8 +21,8 @@ import net.saksolm.monsterexpansion.client.ClientKillTracker;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class EcologyPage implements IPage {
-   private static final ResourceLocation THREAT_STAR = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_star.png");
-   private static final ResourceLocation TAB_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_ecology_button.png");
+   private static final ResourceLocation THREAT_STAR = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_star.png");
+   private static final ResourceLocation TAB_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_ecology_button.png");
    private static final int TAB_TEX_W = 31;
    private static final int TAB_TEX_H = 16;
    private static final int STAR_GAP = 2;

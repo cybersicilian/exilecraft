@@ -13,12 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.FrostWalkerEnchantment;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.item.ModItems;
 import net.saksolm.monsterexpansion.network.GenericParticlePacket;
 import net.saksolm.monsterexpansion.network.ModNetwork;
@@ -27,11 +26,11 @@ import net.saksolm.monsterexpansion.particles.options.ColorParticleOptions;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class LeivekilthSetBonusEvents {
    @SubscribeEvent
-   public static void onPlayerHurt(LivingHurtEvent event) {
+   public static void onPlayerHurt(LivingIncomingDamageEvent event) {
       if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) {
          return;
       }
@@ -70,9 +69,9 @@ public class LeivekilthSetBonusEvents {
    }
 
    @SubscribeEvent
-   public static void onPlayerTick(PlayerTickEvent event) {
-      if (event.phase == Phase.END && !event.player.level().isClientSide()) {
-         Player player = event.player;
+   public static void onPlayerTick(PlayerTickEvent.Post event) {
+      if (!event.getEntity().level().isClientSide()) {
+         Player player = event.getEntity();
          if (isFullSetWorn(player)) {
             if (player.onGround() || player.isInWater()) {
                BlockPos playerPos = player.blockPosition();

@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.projectile;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.List;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,7 +31,7 @@ public class DistortionOrbProjectile extends ThrowableProjectile {
       this.setNoGravity(true);
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    public void tick() {

@@ -3,13 +3,12 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.client.DamageIndicatorManager;
 import net.saksolm.monsterexpansion.entity.util.DamageTypes;
 
-public class DamageIndicatorPacket {
+public class DamageIndicatorPacket implements ModPacket {
    public final float rawDamage;
    public final float elemDamage;
    public final DamageTypes.ElementType elemType;
@@ -49,7 +48,7 @@ public class DamageIndicatorPacket {
       return new DamageIndicatorPacket(raw, elem, type, hz, new Vec3(x, y, z));
    }
 
-   public static void handle(DamageIndicatorPacket pkt, Supplier<Context> ctx) {
+   public static void handle(DamageIndicatorPacket pkt, Supplier<PacketContext> ctx) {
       ctx.get()
          .enqueueWork(
             () -> DistExecutor.unsafeRunWhenOn(

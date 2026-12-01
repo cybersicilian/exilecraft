@@ -26,7 +26,7 @@ import net.saksolm.monsterexpansion.entity.util.BoneTransform;
 import net.saksolm.monsterexpansion.entity.util.SmoothRotator;
 
 public class RhyzaModel<T extends RhyzaEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "rhyzamodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rhyzamodel"), "main");
    private long frameAnimHash = 0L;
    private int frameAnimBit = 0;
    private final ModelPart Rhyza;
@@ -1023,8 +1023,8 @@ public class RhyzaModel<T extends RhyzaEntity> extends HierarchicalModel<T> {
       return LayerDefinition.create(meshdefinition, 256, 256);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.Rhyza.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.Rhyza.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

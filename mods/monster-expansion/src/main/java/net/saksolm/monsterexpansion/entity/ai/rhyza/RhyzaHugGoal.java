@@ -70,7 +70,7 @@ public class RhyzaHugGoal extends Goal {
             .knockback(AbstractLargeMonster.KnockbackType.FORWARD, 2.0)
             .ignoreShield()
             .stun(35)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.2F)
+            .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.2F)
             .build();
          this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 2.0), 6.0, 10.0, 6.0, attackDefinition);
       }

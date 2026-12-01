@@ -4,19 +4,18 @@ import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent.LevelTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.command.QuestCommand;
 import net.saksolm.monsterexpansion.command.TestHuntCommand;
 import net.saksolm.monsterexpansion.command.TestLongHuntCommand;
@@ -27,7 +26,7 @@ import net.saksolm.monsterexpansion.quest.QuestManager;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class QuestEvents {
    @SubscribeEvent
@@ -44,20 +43,20 @@ public class QuestEvents {
    }
 
    @SubscribeEvent
-   public static void onPlayerTick(PlayerTickEvent event) {
-      if (event.phase == Phase.END) {
-         if (!event.player.level().isClientSide()) {
-            QuestManager.tickForPlayer((ServerPlayer)event.player);
+   public static void onPlayerTick(PlayerTickEvent.Post event) {
+      if (true) {
+         if (!event.getEntity().level().isClientSide()) {
+            QuestManager.tickForPlayer((ServerPlayer)event.getEntity());
          }
       }
    }
 
    @SubscribeEvent
-   public static void onLevelTick(LevelTickEvent event) {
-      if (event.phase == Phase.END) {
-         if (!event.level.isClientSide()) {
-            if (event.level.getGameTime() % 4L == 0L) {
-               QuestManager.tickAllPaths((ServerLevel)event.level);
+   public static void onLevelTick(LevelTickEvent.Post event) {
+      if (true) {
+         if (!event.getLevel().isClientSide()) {
+            if (event.getLevel().getGameTime() % 4L == 0L) {
+               QuestManager.tickAllPaths((ServerLevel)event.getLevel());
             }
          }
       }
@@ -96,7 +95,7 @@ public class QuestEvents {
    }
 
    @SubscribeEvent
-   public static void onLivingAttack(LivingAttackEvent event) {
+   public static void onLivingAttack(LivingIncomingDamageEvent event) {
       if (!event.getEntity().level().isClientSide()) {
          UUID victimUuid = event.getEntity().getUUID();
          if (event.getEntity() instanceof LargeMonsterPartEntity<?> part && part.parent != null) {

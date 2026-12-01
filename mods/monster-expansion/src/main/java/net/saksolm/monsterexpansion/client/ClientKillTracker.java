@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class ClientKillTracker {
    private static final Map<ResourceLocation, Integer> killCounts = new HashMap<>();
@@ -14,7 +14,7 @@ public class ClientKillTracker {
    }
 
    public static int getKillCount(EntityType<?> entityType) {
-      ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entityType);
+      ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
       return key == null ? 0 : killCounts.getOrDefault(key, 0);
    }
 }

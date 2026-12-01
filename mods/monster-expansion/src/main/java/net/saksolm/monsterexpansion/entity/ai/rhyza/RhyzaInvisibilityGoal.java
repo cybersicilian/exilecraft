@@ -267,7 +267,7 @@ public class RhyzaInvisibilityGoal extends Goal {
                   .damage(3.0F)
                   .knockback(AbstractLargeMonster.KnockbackType.FORWARD, 1.0)
                   .ignoreShield()
-                  .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 1.0F)
+                  .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 1.0F)
                   .build();
                this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 3.0), 8.0, 8.0, 6.0, attackDefinition);
             }

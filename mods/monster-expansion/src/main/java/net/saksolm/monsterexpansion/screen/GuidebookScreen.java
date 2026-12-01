@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.data.MonsterologyDataManager;
 import net.saksolm.monsterexpansion.data.QuestDataManager;
 import net.saksolm.monsterexpansion.screen.entry.DropEntry;
@@ -31,29 +31,29 @@ import net.saksolm.monsterexpansion.screen.page.QuestScrollPanel;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class GuidebookScreen extends Screen {
-   private static final ResourceLocation GUIDEBOOK_CLOSED = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_closed.png");
-   private static final ResourceLocation GUIDEBOOK_OPEN = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_open.png");
-   private static final ResourceLocation GUIDEBOOK_MONSTER_OVERLAY = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_ecology_overlay.png");
-   private static final ResourceLocation GUIDEBOOK_PHYSIOLOGY_OVERLAY = new ResourceLocation(
+   private static final ResourceLocation GUIDEBOOK_CLOSED = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_closed.png");
+   private static final ResourceLocation GUIDEBOOK_OPEN = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_open.png");
+   private static final ResourceLocation GUIDEBOOK_MONSTER_OVERLAY = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_ecology_overlay.png");
+   private static final ResourceLocation GUIDEBOOK_PHYSIOLOGY_OVERLAY = ResourceLocation.fromNamespaceAndPath(
       "monsterexpansion", "textures/gui/guidebook_physiology_overlay.png"
    );
-   private static final ResourceLocation GUIDEBOOK_PHYSIOLOGY_ELEMENT_OVERLAY = new ResourceLocation(
+   private static final ResourceLocation GUIDEBOOK_PHYSIOLOGY_ELEMENT_OVERLAY = ResourceLocation.fromNamespaceAndPath(
       "monsterexpansion", "textures/gui/guidebook_physiology_element_overlay.png"
    );
-   private static final ResourceLocation GUIDEBOOK_DROPS_OVERLAY = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_drops_overlay.png");
-   private static final ResourceLocation GUIDEBOOK_EFFECTS_OVERLAY = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_effects_overlay.png");
-   private static final ResourceLocation GUIDEBOOK_QUESTS_OVERVIEW_OVERLAY = new ResourceLocation(
+   private static final ResourceLocation GUIDEBOOK_DROPS_OVERLAY = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_drops_overlay.png");
+   private static final ResourceLocation GUIDEBOOK_EFFECTS_OVERLAY = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_effects_overlay.png");
+   private static final ResourceLocation GUIDEBOOK_QUESTS_OVERVIEW_OVERLAY = ResourceLocation.fromNamespaceAndPath(
       "monsterexpansion", "textures/gui/guidebook_quests_overview_overlay.png"
    );
-   private static final ResourceLocation GUIDEBOOK_QUESTS_REWARDS_OVERLAY = new ResourceLocation(
+   private static final ResourceLocation GUIDEBOOK_QUESTS_REWARDS_OVERLAY = ResourceLocation.fromNamespaceAndPath(
       "monsterexpansion", "textures/gui/guidebook_quests_rewards_overlay.png"
    );
-   private static final ResourceLocation GUIDEBOOK_MONSTER_BOX = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_monster_box.png");
-   private static final ResourceLocation GUIDEBOOK_BACK_BUTTON = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_back_button.png");
+   private static final ResourceLocation GUIDEBOOK_MONSTER_BOX = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_monster_box.png");
+   private static final ResourceLocation GUIDEBOOK_BACK_BUTTON = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_back_button.png");
    private static final int BACK_BTN_W = 18;
    private static final int BACK_BTN_H = 20;
    private static final int BACK_BTN_STATE_H = 10;
-   private static final ResourceLocation GUIDEBOOK_QUEST_TYPE_BOX = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_quest_type_box.png");
+   private static final ResourceLocation GUIDEBOOK_QUEST_TYPE_BOX = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_quest_type_box.png");
    private static final int QUEST_TYPE_BOX_W = 138;
    private static final int QUEST_TYPE_BOX_FULL_H = 32;
    private static final int QUEST_TYPE_BOX_STATE_H = 16;
@@ -179,7 +179,7 @@ public class GuidebookScreen extends Screen {
 
       for (MonsterologyEntry data : MonsterologyDataManager.INSTANCE.getEntries()) {
          MonsterRef ref = data.ref();
-         EntityType<?> entityType = (EntityType<?>)ForgeRegistries.ENTITY_TYPES.getValue(ref.entityId);
+         EntityType<?> entityType = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(ref.entityId);
          MonsterEntry entry = new MonsterEntry(ref.name, ref.entityId, ref.smallIcon, ref.bigIcon);
          List<DropEntry> drops = data.drops()
             .stream()
@@ -209,9 +209,9 @@ public class GuidebookScreen extends Screen {
       }
 
       this.pathologyPages.clear();
-      ResourceLocation rhyzaId = new ResourceLocation("monsterexpansion", "rhyza");
-      ResourceLocation ignathosId = new ResourceLocation("monsterexpansion", "ignathos");
-      ResourceLocation leivekilthId = new ResourceLocation("monsterexpansion", "leivekilth");
+      ResourceLocation rhyzaId = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rhyza");
+      ResourceLocation ignathosId = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "ignathos");
+      ResourceLocation leivekilthId = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "leivekilth");
       List<MonsterEntry> bleedMonsters = this.allMonsters.stream().filter(m -> rhyzaId.equals(m.entityId)).collect(Collectors.toList());
       List<MonsterEntry> flareveinMonsters = this.allMonsters.stream().filter(m -> ignathosId.equals(m.entityId)).collect(Collectors.toList());
       List<MonsterEntry> frostveinMonsters = this.allMonsters.stream().filter(m -> leivekilthId.equals(m.entityId)).collect(Collectors.toList());
@@ -220,7 +220,7 @@ public class GuidebookScreen extends Screen {
             new EffectsPage(
                List.of(
                   new EffectEntry(
-                     new ResourceLocation("monsterexpansion", "textures/mob_effect/discombobulated.png"),
+                     ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/mob_effect/discombobulated.png"),
                      Component.translatable("effect.monsterexpansion.discombobulated"),
                      discombobulatedDescription,
                      18,
@@ -230,7 +230,7 @@ public class GuidebookScreen extends Screen {
                      new ArrayList<>(this.allMonsters)
                   ),
                   new EffectEntry(
-                     new ResourceLocation("monsterexpansion", "textures/mob_effect/stunned.png"),
+                     ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/mob_effect/stunned.png"),
                      Component.translatable("effect.monsterexpansion.stunned"),
                      stunnedDescription,
                      18,
@@ -240,7 +240,7 @@ public class GuidebookScreen extends Screen {
                      this.allMonsters
                   ),
                   new EffectEntry(
-                     new ResourceLocation("monsterexpansion", "textures/mob_effect/bleeding.png"),
+                     ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/mob_effect/bleeding.png"),
                      Component.translatable("effect.monsterexpansion.bleeding"),
                      bleedingDescription,
                      18,
@@ -253,7 +253,7 @@ public class GuidebookScreen extends Screen {
                      bleedMonsters
                   ),
                   new EffectEntry(
-                     new ResourceLocation("monsterexpansion", "textures/mob_effect/flarevein.png"),
+                     ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/mob_effect/flarevein.png"),
                      Component.translatable("effect.monsterexpansion.flarevein"),
                      flareveinDescription,
                      18,
@@ -266,7 +266,7 @@ public class GuidebookScreen extends Screen {
                      flareveinMonsters
                   ),
                   new EffectEntry(
-                     new ResourceLocation("monsterexpansion", "textures/mob_effect/frostvein.png"),
+                     ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/mob_effect/frostvein.png"),
                      Component.translatable("effect.monsterexpansion.frostvein"),
                      frostveinDescription,
                      18,

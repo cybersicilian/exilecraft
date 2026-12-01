@@ -4,11 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.client.ClientQuestState;
 import net.saksolm.monsterexpansion.quest.QuestStatus;
 
-public class QuestSyncPacket {
+public class QuestSyncPacket implements ModPacket {
    private final boolean hasQuest;
    private final String objectiveText;
    private final int questTimerTicks;
@@ -128,7 +127,7 @@ public class QuestSyncPacket {
       );
    }
 
-   public static void handle(QuestSyncPacket pkt, Supplier<Context> ctx) {
+   public static void handle(QuestSyncPacket pkt, Supplier<PacketContext> ctx) {
       ctx.get().enqueueWork(() -> ClientQuestState.update(pkt));
       ctx.get().setPacketHandled(true);
    }

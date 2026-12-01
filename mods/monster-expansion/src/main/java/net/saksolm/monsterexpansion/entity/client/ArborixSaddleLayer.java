@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
 public class ArborixSaddleLayer extends RenderLayer<ArborixEntity, ArborixModel<ArborixEntity>> {
-   private static final ResourceLocation SADDLE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/arborix_saddle.png");
+   private static final ResourceLocation SADDLE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_saddle.png");
    private final ArborixSaddleModel<ArborixEntity> saddleModel;
 
    public ArborixSaddleLayer(RenderLayerParent<ArborixEntity, ArborixModel<ArborixEntity>> pRenderer, Context context) {
@@ -31,7 +31,7 @@ public class ArborixSaddleLayer extends RenderLayer<ArborixEntity, ArborixModel<
    ) {
       if (entity.isSaddled()) {
          this.copyBoneAnimations((ArborixModel<ArborixEntity>)this.getParentModel(), this.saddleModel);
-         renderColoredCutoutModel(this.saddleModel, SADDLE_TEXTURE, poseStack, buffer, packedLight, entity, 1.0F, 1.0F, 1.0F);
+         renderColoredCutoutModel(this.saddleModel, SADDLE_TEXTURE, poseStack, buffer, packedLight, entity, -1);
       }
    }
 

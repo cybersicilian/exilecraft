@@ -7,15 +7,14 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.data.MonsterRefManager;
 import net.saksolm.monsterexpansion.data.MonsterologyDataManager;
 import net.saksolm.monsterexpansion.screen.entry.MonsterRef;
 import net.saksolm.monsterexpansion.screen.entry.MonsterologyEntry;
 
-public class ClientboundMonsterologyPacket {
+public class ClientboundMonsterologyPacket implements ModPacket {
    private final List<MonsterologyEntry> entries;
 
    public ClientboundMonsterologyPacket(List<MonsterologyEntry> entries) {
@@ -125,7 +124,7 @@ public class ClientboundMonsterologyPacket {
       return new ClientboundMonsterologyPacket(entries);
    }
 
-   public static void handle(ClientboundMonsterologyPacket msg, Supplier<Context> ctx) {
+   public static void handle(ClientboundMonsterologyPacket msg, Supplier<PacketContext> ctx) {
       ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MonsterologyDataManager.INSTANCE.acceptSynced(msg.entries)));
       ctx.get().setPacketHandled(true);
    }

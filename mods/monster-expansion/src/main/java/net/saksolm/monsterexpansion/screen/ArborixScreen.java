@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
 public class ArborixScreen extends AbstractContainerScreen<ArborixMenu> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/arborix_gui.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/arborix_gui.png");
    private final ArborixEntity arborix;
    private Button followBtn;
    private Button sitBtn;

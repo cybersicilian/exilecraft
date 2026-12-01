@@ -1,33 +1,30 @@
 package net.saksolm.monsterexpansion;
 
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.fml.config.ModConfig.Type;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
+import net.saksolm.monsterexpansion.util.StackData;
+import net.neoforged.fml.config.ModConfig.Type;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.saksolm.monsterexpansion.block.ModBlockEntities;
 import net.saksolm.monsterexpansion.block.ModBlocks;
-import net.saksolm.monsterexpansion.block.ModPaintings;
-import net.saksolm.monsterexpansion.compat.EpicFightCompat;
 import net.saksolm.monsterexpansion.config.ModConfig;
 import net.saksolm.monsterexpansion.config.RollConfig;
 import net.saksolm.monsterexpansion.effect.ModEffects;
@@ -59,6 +56,7 @@ import net.saksolm.monsterexpansion.entity.client.YellowLightningMarkerRenderer;
 import net.saksolm.monsterexpansion.event.KillEventHandler;
 import net.saksolm.monsterexpansion.item.ModCreativeModTabs;
 import net.saksolm.monsterexpansion.item.ModItems;
+import net.saksolm.monsterexpansion.item.armor.ModArmorMaterials;
 import net.saksolm.monsterexpansion.item.armor.ModAttributes;
 import net.saksolm.monsterexpansion.mixin.RangedAttributeAccessor;
 import net.saksolm.monsterexpansion.network.ModNetwork;
@@ -80,16 +78,17 @@ public class MonsterExpansion {
    public static final String MOD_ID = "monsterexpansion";
    public static final Logger LOGGER = LogManager.getLogger("monsterexpansion");
    public static final boolean DEBUG_MODE = false;
-   public static final ResourceLocation ROTATED_PROPERTY = new ResourceLocation("monsterexpansion", "is_rotated");
+   public static final ResourceLocation ROTATED_PROPERTY = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "is_rotated");
 
-   public MonsterExpansion() {
-      IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+   public MonsterExpansion(IEventBus modEventBus, ModContainer modContainer) {
       modEventBus.addListener(this::commonSetup);
-      ModLoadingContext.get().registerConfig(Type.SERVER, ModConfig.SERVER_SPEC);
-      ModLoadingContext.get().registerConfig(Type.COMMON, RollConfig.SPEC, "monsterexpansion-rolls.toml");
-      ModLoadingContext.get().registerConfig(Type.CLIENT, ModConfig.CLIENT_SPEC);
-      ModNetwork.register();
+      modContainer.registerConfig(Type.SERVER, ModConfig.SERVER_SPEC);
+      modContainer.registerConfig(Type.COMMON, RollConfig.SPEC, "monsterexpansion-rolls.toml");
+      modContainer.registerConfig(Type.CLIENT, ModConfig.CLIENT_SPEC);
+      ModNetwork.register(modEventBus);
+      ModCapabilities.register(modEventBus);
       ModAttributes.register(modEventBus);
+      ModArmorMaterials.register(modEventBus);
       ModItems.register(modEventBus);
       ModCreativeModTabs.register(modEventBus);
       ModParticles.register(modEventBus);
@@ -99,7 +98,6 @@ public class MonsterExpansion {
       ModBlockEntities.register(modEventBus);
       ModMenuTypes.register(modEventBus);
       ModEffects.register(modEventBus);
-      ModPaintings.register(modEventBus);
       ModStructureProcessors.register(modEventBus);
       FoundryTriggers.register();
       modEventBus.addListener(this::addCreative);
@@ -107,12 +105,8 @@ public class MonsterExpansion {
 
    private void commonSetup(FMLCommonSetupEvent event) {
       ((RangedAttributeAccessor)Attributes.MAX_HEALTH).setMaxValue(Double.MAX_VALUE);
-      MinecraftForge.EVENT_BUS.register(this);
-      MinecraftForge.EVENT_BUS.register(new KillEventHandler());
-      if (ModList.get().isLoaded("epicfight")) {
-         EpicFightCompat.registerCompat();
-         MinecraftForge.EVENT_BUS.register(EpicFightCompat.class);
-      }
+      NeoForge.EVENT_BUS.register(this);
+      NeoForge.EVENT_BUS.register(new KillEventHandler());
    }
 
    private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -164,22 +158,21 @@ public class MonsterExpansion {
                EntityRenderers.register((EntityType)ModEntities.LEIVEKILTH_PART.get(), EmptyRenderer::new);
                EntityRenderers.register((EntityType)ModEntities.RAKOTH_PART.get(), EmptyRenderer::new);
                EntityRenderers.register((EntityType)ModEntities.IGNATHOS_PART.get(), EmptyRenderer::new);
-               MenuScreens.register((MenuType)ModMenuTypes.SKRYTHE_MENU.get(), MonsterScreen::new);
-               MenuScreens.register((MenuType)ModBlocks.FOUNDRY_MENU.get(), FoundryScreen::new);
-               MenuScreens.register((MenuType)ModMenuTypes.KOBEKO_MENU.get(), KobekoScreen::new);
-               MenuScreens.register((MenuType)ModMenuTypes.ARBORIX_MENU.get(), ArborixScreen::new);
                ItemProperties.register(
-                  (Item)ModItems.HORN_OF_THE_SHATTERCRY.get(), new ResourceLocation("monsterexpansion", "is_rotated"), (stack, level, livingEntity, seed) -> {
-                     CompoundTag nbt = stack.getTag();
-                     if (nbt != null && nbt.contains("is_rotated")) {
-                        return nbt.getBoolean("is_rotated") ? 1.0F : 0.0F;
-                     } else {
-                        return 0.0F;
-                     }
+                  (Item)ModItems.HORN_OF_THE_SHATTERCRY.get(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "is_rotated"), (stack, level, livingEntity, seed) -> {
+                     return StackData.read(stack).getBoolean("is_rotated") ? 1.0F : 0.0F;
                   }
                );
             }
          );
+      }
+
+      @SubscribeEvent
+      public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+         event.register(ModMenuTypes.SKRYTHE_MENU.get(), MonsterScreen::new);
+         event.register(ModBlocks.FOUNDRY_MENU.get(), FoundryScreen::new);
+         event.register(ModMenuTypes.KOBEKO_MENU.get(), KobekoScreen::new);
+         event.register(ModMenuTypes.ARBORIX_MENU.get(), ArborixScreen::new);
       }
    }
 }

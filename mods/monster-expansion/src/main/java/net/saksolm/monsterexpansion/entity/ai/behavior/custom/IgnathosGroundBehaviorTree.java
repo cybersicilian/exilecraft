@@ -10,26 +10,26 @@ import net.saksolm.monsterexpansion.entity.custom.IgnathosEntity;
 
 public class IgnathosGroundBehaviorTree extends BehaviorTree<IgnathosEntity> {
    public IgnathosGroundBehaviorTree() {
-      this.root = new ParallelNode(
-         new SelectorNode(
-            new WeightedSelectorNode(
-               new ScoredAction(IgnathosEntity::tryRightSwipe, IgnathosEntity::startRightSwipe),
-               new ScoredAction(IgnathosEntity::tryCharge, IgnathosEntity::startCharge),
-               new ScoredAction(IgnathosEntity::tryRoar, IgnathosEntity::startRoar),
-               new ScoredAction(IgnathosEntity::trySpit, IgnathosEntity::startSpit),
-               new ScoredAction(IgnathosEntity::tryMegaSpit, IgnathosEntity::startMegaSpit),
-               new ScoredAction(IgnathosEntity::tryMultiSpit, IgnathosEntity::startMultiSpit),
-               new ScoredAction(IgnathosEntity::tryStomp, IgnathosEntity::startStomp),
-               new ScoredAction(IgnathosEntity::tryBite, IgnathosEntity::startBite),
-               new ScoredAction(IgnathosEntity::tryFuel, IgnathosEntity::startFuel),
-               new ScoredAction(IgnathosEntity::tryTailSwipe, IgnathosEntity::startTailSwipe),
-               new ScoredAction(IgnathosEntity::tryLegSwipes, IgnathosEntity::startLegSwipes),
-               new ScoredAction(IgnathosEntity::tryDash, IgnathosEntity::startDash),
-               new ScoredAction(IgnathosEntity::tryReposition, IgnathosEntity::startReposition),
-               new ScoredAction(IgnathosEntity::tryPeck, IgnathosEntity::startPeck)
+      this.root = new ParallelNode<IgnathosEntity>(
+         new SelectorNode<IgnathosEntity>(
+            new WeightedSelectorNode<IgnathosEntity>(
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryRightSwipe, IgnathosEntity::startRightSwipe),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryCharge, IgnathosEntity::startCharge),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryRoar, IgnathosEntity::startRoar),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::trySpit, IgnathosEntity::startSpit),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryMegaSpit, IgnathosEntity::startMegaSpit),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryMultiSpit, IgnathosEntity::startMultiSpit),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryStomp, IgnathosEntity::startStomp),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryBite, IgnathosEntity::startBite),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryFuel, IgnathosEntity::startFuel),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryTailSwipe, IgnathosEntity::startTailSwipe),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryLegSwipes, IgnathosEntity::startLegSwipes),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryDash, IgnathosEntity::startDash),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryReposition, IgnathosEntity::startReposition),
+               new ScoredAction<IgnathosEntity>(IgnathosEntity::tryPeck, IgnathosEntity::startPeck)
             )
          ),
-         new ActionNode(IgnathosEntity::updateGroundMovement)
+         new ActionNode<IgnathosEntity>(IgnathosEntity::updateGroundMovement)
       );
    }
 }

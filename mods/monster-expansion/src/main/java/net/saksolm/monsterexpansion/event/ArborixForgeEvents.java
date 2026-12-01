@@ -4,27 +4,27 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.Clone;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class ArborixForgeEvents {
    @SubscribeEvent
-   public static void onPlayerSuffocate(LivingAttackEvent event) {
+   public static void onPlayerSuffocate(LivingIncomingDamageEvent event) {
       if (event.getEntity() instanceof Player player && player.getVehicle() instanceof ArborixEntity && event.getSource().is(DamageTypes.IN_WALL)) {
          event.setCanceled(true);
       }
    }
 
    @SubscribeEvent
-   public static void onLivingAttack(LivingAttackEvent event) {
+   public static void onLivingAttack(LivingIncomingDamageEvent event) {
       if (event.getEntity() instanceof Player player && player.getVehicle() instanceof ArborixEntity arborix) {
          if (event.getSource().is(DamageTypeTags.BYPASSES_ARMOR) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return;

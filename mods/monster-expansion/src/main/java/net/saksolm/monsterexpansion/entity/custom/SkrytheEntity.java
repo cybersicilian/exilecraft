@@ -89,7 +89,7 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
    public static final double BASE_ATTACK_DAMAGE = 15.0;
    private float serverLimbSwingAmount;
    private float serverLimbSwing;
-   private static final Map<String, String> SKRYTHE_HIERARCHY = ImmutableMap.builder()
+   private static final Map<String, String> SKRYTHE_HIERARCHY = ImmutableMap.<String, String>builder()
       .put("torso", "Skrythe")
       .put("right_wing", "torso")
       .put("right_wing1", "right_wing")
@@ -134,7 +134,7 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
       .put("left_headthing", "left_headthings")
       .put("left_headthing2", "left_headthings")
       .build();
-   private static final Map<String, Vec3> SKRYTHE_DEFAULT_OFFSETS = ImmutableMap.builder()
+   private static final Map<String, Vec3> SKRYTHE_DEFAULT_OFFSETS = ImmutableMap.<String, Vec3>builder()
       .put("torso", new Vec3(0.0, 3.625, -0.3125))
       .put("right_wing", new Vec3(0.68695625, 0.194775, -1.26838125))
       .put("right_wing1", new Vec3(1.535675, 1.11143125, 1.77388125))
@@ -179,7 +179,7 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
       .put("left_headthing", new Vec3(0.0, 0.0, 0.0))
       .put("left_headthing2", new Vec3(0.0, 0.0, 0.0))
       .build();
-   private static final Map<String, Vec3> SKRYTHE_DEFAULT_ROTATIONS = ImmutableMap.builder()
+   private static final Map<String, Vec3> SKRYTHE_DEFAULT_ROTATIONS = ImmutableMap.<String, Vec3>builder()
       .put("torso", new Vec3(0.0436F, 0.0, 0.0))
       .put("right_wing", new Vec3(0.0715F, 0.05F, -0.6091F))
       .put("right_wing1", new Vec3(0.4309F, -0.2909F, 0.0658F))
@@ -532,28 +532,28 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
    }
 
    @Override
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(FLAPPING, false);
-      this.entityData.define(HEADSHAKE, false);
-      this.entityData.define(HOVER_TRANSITION, false);
-      this.entityData.define(FLY_TRANSITION, false);
-      this.entityData.define(AERIAL, false);
-      this.entityData.define(FLY, false);
-      this.entityData.define(HOVER, false);
-      this.entityData.define(TAIL_CUT, false);
-      this.entityData.define(ROAR_STATE, SkrytheEntity.RoarState.NONE.ordinal());
-      this.entityData.define(TURN_STATE, SkrytheEntity.TurnState.NONE.ordinal());
-      this.entityData.define(AIR_DASH_STATE, SkrytheEntity.AirDashState.NONE.ordinal());
-      this.entityData.define(ENRAGED_RUSH_STATE, SkrytheEntity.EnragedRushState.NONE.ordinal());
-      this.entityData.define(ENRAGED_FRONT_BITE_STATE, SkrytheEntity.EnragedFrontBiteState.NONE.ordinal());
-      this.entityData.define(LAND_STATE, SkrytheEntity.LandState.NONE.ordinal());
-      this.entityData.define(FLY_STATE, SkrytheEntity.FlyState.NONE.ordinal());
-      this.entityData.define(STOMP_STATE, SkrytheEntity.StompState.NONE.ordinal());
-      this.entityData.define(CHARGE_STATE, SkrytheEntity.ChargeState.NONE.ordinal());
-      this.entityData.define(AERIAL_ASSAULT_STATE, SkrytheEntity.AerialAssaultState.NONE.ordinal());
-      this.entityData.define(AIR_TOPPLE_STATE, SkrytheEntity.AirToppleState.NONE.ordinal());
-      this.entityData.define(AIR_TAIL_CUT_STATE, SkrytheEntity.AirTailCutState.NONE.ordinal());
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(FLAPPING, false);
+      builder.define(HEADSHAKE, false);
+      builder.define(HOVER_TRANSITION, false);
+      builder.define(FLY_TRANSITION, false);
+      builder.define(AERIAL, false);
+      builder.define(FLY, false);
+      builder.define(HOVER, false);
+      builder.define(TAIL_CUT, false);
+      builder.define(ROAR_STATE, SkrytheEntity.RoarState.NONE.ordinal());
+      builder.define(TURN_STATE, SkrytheEntity.TurnState.NONE.ordinal());
+      builder.define(AIR_DASH_STATE, SkrytheEntity.AirDashState.NONE.ordinal());
+      builder.define(ENRAGED_RUSH_STATE, SkrytheEntity.EnragedRushState.NONE.ordinal());
+      builder.define(ENRAGED_FRONT_BITE_STATE, SkrytheEntity.EnragedFrontBiteState.NONE.ordinal());
+      builder.define(LAND_STATE, SkrytheEntity.LandState.NONE.ordinal());
+      builder.define(FLY_STATE, SkrytheEntity.FlyState.NONE.ordinal());
+      builder.define(STOMP_STATE, SkrytheEntity.StompState.NONE.ordinal());
+      builder.define(CHARGE_STATE, SkrytheEntity.ChargeState.NONE.ordinal());
+      builder.define(AERIAL_ASSAULT_STATE, SkrytheEntity.AerialAssaultState.NONE.ordinal());
+      builder.define(AIR_TOPPLE_STATE, SkrytheEntity.AirToppleState.NONE.ordinal());
+      builder.define(AIR_TAIL_CUT_STATE, SkrytheEntity.AirTailCutState.NONE.ordinal());
    }
 
    @Override

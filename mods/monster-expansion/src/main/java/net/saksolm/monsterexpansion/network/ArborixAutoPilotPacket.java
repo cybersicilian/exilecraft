@@ -5,10 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
-public class ArborixAutoPilotPacket {
+public class ArborixAutoPilotPacket implements ModPacket {
    private final int mode;
    private final BlockPos targetPos;
    private final int targetEntityId;
@@ -48,8 +47,8 @@ public class ArborixAutoPilotPacket {
       }
    }
 
-   public static void handle(ArborixAutoPilotPacket message, Supplier<Context> contextSupplier) {
-      Context context = contextSupplier.get();
+   public static void handle(ArborixAutoPilotPacket message, Supplier<PacketContext> contextSupplier) {
+      PacketContext context = contextSupplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null && player.getVehicle() instanceof ArborixEntity arborix) {

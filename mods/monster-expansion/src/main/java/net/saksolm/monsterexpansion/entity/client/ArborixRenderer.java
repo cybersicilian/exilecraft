@@ -19,16 +19,16 @@ import org.jetbrains.annotations.Nullable;
 public class ArborixRenderer extends MobRenderer<ArborixEntity, ArborixModel<ArborixEntity>> {
    private static final Map<ArborixVariant, ResourceLocation> LOCATION_BY_VARIANT = (Map<ArborixVariant, ResourceLocation>)Util.make(
       Maps.newEnumMap(ArborixVariant.class), map -> {
-         map.put(ArborixVariant.ORANGE, new ResourceLocation("monsterexpansion", "textures/entity/arborix_orange.png"));
-         map.put(ArborixVariant.OCEAN, new ResourceLocation("monsterexpansion", "textures/entity/arborix_ocean.png"));
-         map.put(ArborixVariant.RED, new ResourceLocation("monsterexpansion", "textures/entity/arborix_red.png"));
-         map.put(ArborixVariant.TIGER, new ResourceLocation("monsterexpansion", "textures/entity/arborix_tiger.png"));
-         map.put(ArborixVariant.CANDY, new ResourceLocation("monsterexpansion", "textures/entity/arborix_candy.png"));
-         map.put(ArborixVariant.PALE, new ResourceLocation("monsterexpansion", "textures/entity/arborix_pale.png"));
-         map.put(ArborixVariant.GRIM, new ResourceLocation("monsterexpansion", "textures/entity/arborix_grim.png"));
-         map.put(ArborixVariant.BERRY, new ResourceLocation("monsterexpansion", "textures/entity/arborix_berry.png"));
-         map.put(ArborixVariant.ACID, new ResourceLocation("monsterexpansion", "textures/entity/arborix_acid.png"));
-         map.put(ArborixVariant.LAVENDER, new ResourceLocation("monsterexpansion", "textures/entity/arborix_lavender.png"));
+         map.put(ArborixVariant.ORANGE, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_orange.png"));
+         map.put(ArborixVariant.OCEAN, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_ocean.png"));
+         map.put(ArborixVariant.RED, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_red.png"));
+         map.put(ArborixVariant.TIGER, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_tiger.png"));
+         map.put(ArborixVariant.CANDY, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_candy.png"));
+         map.put(ArborixVariant.PALE, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_pale.png"));
+         map.put(ArborixVariant.GRIM, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_grim.png"));
+         map.put(ArborixVariant.BERRY, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_berry.png"));
+         map.put(ArborixVariant.ACID, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_acid.png"));
+         map.put(ArborixVariant.LAVENDER, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_lavender.png"));
       }
    );
 

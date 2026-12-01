@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.UUID;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -10,16 +11,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.item.ModItems;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class IgnathosSetBonusEvents {
    private static final UUID BLOCK_REACH_UUID = UUID.fromString("d4e7a2f1-6c3b-4a89-b5d2-1f8e9c0a7b3d");
@@ -52,15 +53,15 @@ public class IgnathosSetBonusEvents {
    @SubscribeEvent
    public static void onLivingEquipmentChange(LivingEquipmentChangeEvent event) {
       if (event.getEntity() instanceof Player player) {
-         AttributeInstance var4 = player.getAttribute((Attribute)ForgeMod.BLOCK_REACH.get());
-         AttributeInstance entityReach = player.getAttribute((Attribute)ForgeMod.ENTITY_REACH.get());
+         AttributeInstance var4 = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+         AttributeInstance entityReach = player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
          if (isFullSetWorn(player)) {
             if (var4 != null && var4.getModifier(BLOCK_REACH_UUID) == null) {
-               var4.addTransientModifier(new AttributeModifier(BLOCK_REACH_UUID, "Ignathos Set Bonus", 1.0, Operation.ADDITION));
+               var4.addTransientModifier(new AttributeModifier(BLOCK_REACH_UUID, "Ignathos Set Bonus", 1.0, Operation.ADD_VALUE));
             }
 
             if (entityReach != null && entityReach.getModifier(ENTITY_REACH_UUID) == null) {
-               entityReach.addTransientModifier(new AttributeModifier(ENTITY_REACH_UUID, "Ignathos Set Bonus", 1.0, Operation.ADDITION));
+               entityReach.addTransientModifier(new AttributeModifier(ENTITY_REACH_UUID, "Ignathos Set Bonus", 1.0, Operation.ADD_VALUE));
             }
          } else {
             if (var4 != null) {

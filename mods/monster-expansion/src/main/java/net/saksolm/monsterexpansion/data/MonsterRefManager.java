@@ -56,11 +56,11 @@ public class MonsterRefManager extends SimpleJsonResourceReloadListener {
          String bigIcon = GsonHelper.getAsString(obj, "big_icon", "");
          boolean tempered = GsonHelper.getAsBoolean(obj, "tempered", false);
          float scale = GsonHelper.getAsFloat(obj, "scale", 1.0F);
-         ResourceLocation entityId = new ResourceLocation(entityIdStr);
+         ResourceLocation entityId = ResourceLocation.parse(entityIdStr);
          return new MonsterRef(
             Component.translatable("entity." + entityId.getNamespace() + "." + entityId.getPath()),
-            new ResourceLocation(smallIcon),
-            new ResourceLocation(bigIcon),
+            ResourceLocation.parse(smallIcon),
+            ResourceLocation.parse(bigIcon),
             entityId,
             tempered,
             scale
@@ -75,7 +75,7 @@ public class MonsterRefManager extends SimpleJsonResourceReloadListener {
 
    @Nullable
    public MonsterRef get(String entityId) {
-      return this.registry.get(new ResourceLocation(entityId));
+      return this.registry.get(ResourceLocation.parse(entityId));
    }
 
    public Collection<MonsterRef> getAll() {

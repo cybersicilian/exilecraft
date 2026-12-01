@@ -18,14 +18,14 @@ import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class QuestHudOverlay implements IGuiOverlay {
    public static final QuestHudOverlay INSTANCE = new QuestHudOverlay();
-   private static final ResourceLocation BANNER = new ResourceLocation("monsterexpansion", "textures/gui/quest_banner.png");
-   private static final ResourceLocation CHECKBOX = new ResourceLocation("monsterexpansion", "textures/gui/quest_checkbox.png");
-   private static final ResourceLocation CHECK = new ResourceLocation("monsterexpansion", "textures/gui/quest_checkbox_tick.png");
-   private static final ResourceLocation HEALTHBAR = new ResourceLocation("monsterexpansion", "textures/gui/quest_healthbar.png");
-   private static final ResourceLocation QUEST_STARTED = new ResourceLocation("monsterexpansion", "textures/gui/quest_started.png");
-   private static final ResourceLocation QUEST_FAILED = new ResourceLocation("monsterexpansion", "textures/gui/quest_failed.png");
-   private static final ResourceLocation QUEST_ABANDONED = new ResourceLocation("monsterexpansion", "textures/gui/quest_abandoned.png");
-   private static final ResourceLocation QUEST_COMPLETED = new ResourceLocation("monsterexpansion", "textures/gui/quest_completed.png");
+   private static final ResourceLocation BANNER = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_banner.png");
+   private static final ResourceLocation CHECKBOX = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_checkbox.png");
+   private static final ResourceLocation CHECK = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_checkbox_tick.png");
+   private static final ResourceLocation HEALTHBAR = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_healthbar.png");
+   private static final ResourceLocation QUEST_STARTED = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_started.png");
+   private static final ResourceLocation QUEST_FAILED = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_failed.png");
+   private static final ResourceLocation QUEST_ABANDONED = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_abandoned.png");
+   private static final ResourceLocation QUEST_COMPLETED = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_completed.png");
    private static final int STARTED_W = 182;
    private static final int STARTED_H = 87;
    private static final int FAILED_W = 142;
@@ -35,7 +35,7 @@ public class QuestHudOverlay implements IGuiOverlay {
    private static final int COMPLETED_W = 220;
    private static final int COMPLETED_H = 95;
    private static final int RIPPLE_EDGE_TICKS = 15;
-   private static final ResourceLocation GUIDEBOOK_FONT = new ResourceLocation("monsterexpansion", "guidebook_font");
+   private static final ResourceLocation GUIDEBOOK_FONT = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "guidebook_font");
    private static final int TOP_COLOR = 4917760;
    private static final int BOT_COLOR = 6819331;
    private static final int HI_COLOR = 9903116;

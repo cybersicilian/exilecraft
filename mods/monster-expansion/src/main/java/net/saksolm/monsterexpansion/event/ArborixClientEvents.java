@@ -1,9 +1,9 @@
 package net.saksolm.monsterexpansion.event;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent.Key;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.InputEvent.Key;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.input.KeyInit;
 import net.saksolm.monsterexpansion.network.ArborixCallPacket;
 import net.saksolm.monsterexpansion.network.ModNetwork;

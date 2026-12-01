@@ -1,46 +1,29 @@
 package net.saksolm.monsterexpansion.particles.options;
 
-import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.serialization.Codec;
-import net.minecraft.commands.arguments.blocks.BlockStateParser;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.particles.ParticleOptions.Deserializer;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.saksolm.monsterexpansion.particles.ModParticles;
 
 public class BigDustParticleOptions implements ParticleOptions {
-   public static final Codec<BigDustParticleOptions> CODEC = BlockState.CODEC.xmap(BigDustParticleOptions::new, BigDustParticleOptions::getBlockState);
-   public static final Deserializer<BigDustParticleOptions> DESERIALIZER = new Deserializer<BigDustParticleOptions>() {
-      public BigDustParticleOptions fromCommand(ParticleType<BigDustParticleOptions> pParticleType, StringReader pStringReader) throws CommandSyntaxException {
-         pStringReader.expect(' ');
-         return new BigDustParticleOptions(BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), pStringReader, false).blockState());
-      }
-
-      public BigDustParticleOptions fromNetwork(ParticleType<BigDustParticleOptions> pParticleType, FriendlyByteBuf pBuffer) {
-         return new BigDustParticleOptions(Block.stateById(pBuffer.readVarInt()));
-      }
-   };
+   public static final MapCodec<BigDustParticleOptions> CODEC = BlockState.CODEC.xmap(BigDustParticleOptions::new, BigDustParticleOptions::getBlockState).fieldOf("block_state");
+   public static final StreamCodec<RegistryFriendlyByteBuf, BigDustParticleOptions> STREAM_CODEC = ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)
+      .map(BigDustParticleOptions::new, BigDustParticleOptions::getBlockState)
+      .cast();
    private final BlockState blockState;
 
    public BigDustParticleOptions(BlockState blockState) {
       this.blockState = blockState;
    }
 
-   public void writeToNetwork(FriendlyByteBuf pBuffer) {
-      pBuffer.writeVarInt(Block.getId(this.blockState));
-   }
-
-   public String writeToString() {
-      return BuiltInRegistries.PARTICLE_TYPE.getKey(this.getType()) + " " + BlockStateParser.serialize(this.blockState);
-   }
-
+   @Override
    public ParticleType<?> getType() {
-      return (ParticleType<?>)ModParticles.BIG_DUST.get();
+      return ModParticles.BIG_DUST.get();
    }
 
    public BlockState getBlockState() {

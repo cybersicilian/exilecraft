@@ -11,9 +11,9 @@ public class ModItemProperties {
    }
 
    private static void makeShieldBlockingProperty(Item item) {
-      ItemProperties.register(item, new ResourceLocation("blocking"), (pStack, pLevel, pEntity, pSeed) -> {
+      ItemProperties.register(item, ResourceLocation.withDefaultNamespace("blocking"), (pStack, pLevel, pEntity, pSeed) -> {
          if (pEntity != null && pEntity.isUsingItem() && pEntity.getUseItem() == pStack) {
-            return pStack.getOrCreateTag().getBoolean("IsCharging") ? 0.0F : 1.0F;
+            return StackData.read(pStack).getBoolean("IsCharging") ? 0.0F : 1.0F;
          } else {
             return 0.0F;
          }

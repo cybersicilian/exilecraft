@@ -2,15 +2,14 @@ package net.saksolm.monsterexpansion.util;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.ServerTickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class ServerDelayedTasks {
    private static final List<ServerDelayedTasks.Entry> pending = new ArrayList<>();
@@ -20,8 +19,8 @@ public class ServerDelayedTasks {
    }
 
    @SubscribeEvent
-   public static void onServerTick(ServerTickEvent event) {
-      if (event.phase == Phase.END && !pending.isEmpty()) {
+   public static void onServerTick(ServerTickEvent.Post event) {
+      if (!pending.isEmpty()) {
          int now = event.getServer().getTickCount();
          List<Runnable> due = null;
 

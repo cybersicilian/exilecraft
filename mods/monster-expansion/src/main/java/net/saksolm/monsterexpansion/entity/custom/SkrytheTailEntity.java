@@ -39,8 +39,8 @@ public class SkrytheTailEntity extends AbstractTailEntity {
       this.level().addFreshEntity(itemEntity);
    }
 
-   public void onAddedToWorld() {
-      super.onAddedToWorld();
+   public void onAddedToLevel() {
+      super.onAddedToLevel();
       if (!this.onGround() && !this.flingAnimation.isStarted() && !this.fallAnimation.isStarted()) {
          this.flingAnimation.start(this.tickCount);
       }

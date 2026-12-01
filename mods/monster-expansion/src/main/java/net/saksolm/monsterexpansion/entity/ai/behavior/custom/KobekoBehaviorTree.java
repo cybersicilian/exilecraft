@@ -10,20 +10,20 @@ import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 public class KobekoBehaviorTree extends BehaviorTree<KobekoEntity> {
    public KobekoBehaviorTree() {
-      this.root = new ParallelNode(
-         new SelectorNode(
-            new WeightedSelectorNode(
-               new ScoredAction(KobekoEntity::tryAttack, KobekoEntity::startAttack),
-               new ScoredAction(KobekoEntity::tryHeavyAttack, KobekoEntity::startHeavyAttack),
-               new ScoredAction(KobekoEntity::tryHeal, KobekoEntity::startHeal),
-               new ScoredAction(KobekoEntity::trySelfHeal, KobekoEntity::startSelfHeal),
-               new ScoredAction(KobekoEntity::tryFlash, KobekoEntity::startFlash),
-               new ScoredAction(KobekoEntity::tryTaunt, KobekoEntity::startTaunt),
-               new ScoredAction(KobekoEntity::tryHorn, KobekoEntity::startHorn),
-               new ScoredAction(KobekoEntity::tryGuard, KobekoEntity::startGuard)
+      this.root = new ParallelNode<KobekoEntity>(
+         new SelectorNode<KobekoEntity>(
+            new WeightedSelectorNode<KobekoEntity>(
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryAttack, KobekoEntity::startAttack),
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryHeavyAttack, KobekoEntity::startHeavyAttack),
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryHeal, KobekoEntity::startHeal),
+               new ScoredAction<KobekoEntity>(KobekoEntity::trySelfHeal, KobekoEntity::startSelfHeal),
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryFlash, KobekoEntity::startFlash),
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryTaunt, KobekoEntity::startTaunt),
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryHorn, KobekoEntity::startHorn),
+               new ScoredAction<KobekoEntity>(KobekoEntity::tryGuard, KobekoEntity::startGuard)
             )
          ),
-         new ActionNode(KobekoEntity::updateRepositioningMovement)
+         new ActionNode<KobekoEntity>(KobekoEntity::updateRepositioningMovement)
       );
    }
 }

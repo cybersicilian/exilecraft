@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.client.ClientQuestData;
 import net.saksolm.monsterexpansion.network.ModNetwork;
 import net.saksolm.monsterexpansion.network.ServerboundStartQuestPacket;
@@ -49,7 +49,7 @@ public class QuestRewardsPage implements IPage {
    private static final int COL_ITEM = 3;
    private static final int COL_COUNT_CENTER = 75;
    private static final int COL_CHANCE_CENTER = 140;
-   private static final ResourceLocation QUEST_START_BUTTON = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_quest_start_button.png");
+   private static final ResourceLocation QUEST_START_BUTTON = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_quest_start_button.png");
    private static final int BTN_W = 29;
    private static final int BTN_FULL_H = 62;
    private static final int BTN_STATE_H = 31;
@@ -241,7 +241,7 @@ public class QuestRewardsPage implements IPage {
 
       for (String id : entry.manualBiomes) {
          try {
-            biomeIds.add(new ResourceLocation(id));
+            biomeIds.add(ResourceLocation.parse(id));
          } catch (Exception var14) {
          }
       }
@@ -266,7 +266,7 @@ public class QuestRewardsPage implements IPage {
 
       for (String id : entry.manualStructures) {
          try {
-            structureIds.add(new ResourceLocation(id));
+            structureIds.add(ResourceLocation.parse(id));
          } catch (Exception var12) {
          }
       }
@@ -290,7 +290,7 @@ public class QuestRewardsPage implements IPage {
       List<ServerboundStartQuestPacket.RewardData> rewardData = new ArrayList<>();
 
       for (RewardEntry r : entry.rewards) {
-         ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(r.item().get());
+         ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(r.item().get());
          if (itemId != null) {
             rewardData.add(new ServerboundStartQuestPacket.RewardData(itemId, r.minCount(), r.maxCount(), r.chance()));
          }

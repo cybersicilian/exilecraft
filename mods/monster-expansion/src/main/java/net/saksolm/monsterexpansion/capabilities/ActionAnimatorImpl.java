@@ -217,7 +217,7 @@ public class ActionAnimatorImpl implements IActionAnimator {
    @Override
    public void loadNBT(CompoundTag tag) {
       if (tag.contains("animID")) {
-         this.currentAnim = new ResourceLocation(tag.getString("animID"));
+         this.currentAnim = ResourceLocation.parse(tag.getString("animID"));
       }
 
       this.timer = tag.getInt("timer");

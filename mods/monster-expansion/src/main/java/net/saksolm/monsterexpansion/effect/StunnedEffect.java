@@ -19,7 +19,7 @@ public class StunnedEffect extends MobEffect {
 
    public StunnedEffect(MobEffectCategory category, int color) {
       super(category, color);
-      this.addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160890", -1.0, Operation.MULTIPLY_TOTAL);
+      this.addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160890", -1.0, Operation.ADD_MULTIPLIED_TOTAL);
    }
 
    public void applyEffectTick(LivingEntity entity, int amplifier) {
@@ -30,7 +30,7 @@ public class StunnedEffect extends MobEffect {
 
          entity.setSprinting(false);
          boolean hasSpawnedParticles = entity.getPersistentData().getBoolean("StunParticlesActive");
-         MobEffectInstance instance = entity.getEffect((MobEffect)ModEffects.STUNNED.get());
+         MobEffectInstance instance = entity.getEffect(ModEffects.STUNNED);
          int duration = instance != null ? instance.getDuration() : 0;
          if (!hasSpawnedParticles && duration > 0) {
             this.spawnDizzyParticles(entity, duration);

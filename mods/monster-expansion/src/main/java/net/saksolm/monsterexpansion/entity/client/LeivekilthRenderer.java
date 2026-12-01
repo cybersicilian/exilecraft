@@ -13,7 +13,7 @@ import net.saksolm.monsterexpansion.entity.layers.MonsterModelLayers;
 import org.jetbrains.annotations.Nullable;
 
 public class LeivekilthRenderer extends MobRenderer<LeivekilthEntity, LeivekilthModel<LeivekilthEntity>> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/leivekilth_ice.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/leivekilth_ice.png");
 
    public LeivekilthRenderer(Context pContext) {
       super(pContext, new LeivekilthModel(pContext.bakeLayer(MonsterModelLayers.LEIVEKILTH_LAYER)), 2.0F);

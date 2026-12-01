@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
@@ -57,7 +57,7 @@ public class ArborixPathNavigation extends GroundPathNavigation {
 
       for (BlockPos pos : positions) {
          Node node = new Node(pos.getX(), pos.getY(), pos.getZ());
-         node.type = BlockPathTypes.WALKABLE;
+         node.type = PathType.WALKABLE;
          nodes.add(node);
       }
 
@@ -89,7 +89,7 @@ public class ArborixPathNavigation extends GroundPathNavigation {
       }
    }
 
-   public boolean canCutCorner(BlockPathTypes type) {
+   public boolean canCutCorner(PathType type) {
       return false;
    }
 

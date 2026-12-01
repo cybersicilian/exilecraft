@@ -1,8 +1,8 @@
 package net.saksolm.monsterexpansion.event;
 
-import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 @EventBusSubscriber(

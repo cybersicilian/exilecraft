@@ -15,7 +15,7 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class ShockwaveRenderer extends EntityRenderer<ShockwaveEntity> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/effect/shockwave.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/effect/shockwave.png");
 
    public ShockwaveRenderer(Context pContext) {
       super(pContext);

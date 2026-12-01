@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.projectile;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.List;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +18,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
@@ -36,7 +36,7 @@ public class IceSpikeMarkerEntity extends Entity {
       this.noPhysics = true;
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    public IceSpikeMarkerEntity(Level level, Vec3 position, float yaw, LivingEntity owner) {
@@ -64,8 +64,8 @@ public class IceSpikeMarkerEntity extends Entity {
       }
    }
 
-   public void onAddedToWorld() {
-      super.onAddedToWorld();
+   public void onAddedToLevel() {
+      super.onAddedToLevel();
       if (!this.spawnAnimation.isStarted()) {
          this.spawnAnimation.start(this.tickCount);
       }
@@ -85,7 +85,7 @@ public class IceSpikeMarkerEntity extends Entity {
                      .damage(1.5F)
                      .indirect()
                      .knockback(AbstractLargeMonster.KnockbackType.UPWARD, 0.5)
-                     .addEffect(new MobEffectInstance((MobEffect)ModEffects.FROSTVEIN.get(), 400, 0, false, false, true), 0.5F)
+                     .addEffect(new MobEffectInstance(ModEffects.FROSTVEIN, 400, 0, false, false, true), 0.5F)
                      .withElement(DamageTypes.ElementType.ICE)
                      .build();
                   largeMonster.applyDamageToTarget(target, attackDefinition);
@@ -125,7 +125,4 @@ public class IceSpikeMarkerEntity extends Entity {
    protected void addAdditionalSaveData(CompoundTag pCompound) {
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

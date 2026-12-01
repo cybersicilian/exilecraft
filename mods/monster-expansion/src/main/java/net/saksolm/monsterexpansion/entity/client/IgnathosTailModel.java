@@ -16,7 +16,7 @@ import net.saksolm.monsterexpansion.entity.animations.IgnathosTailModelAnimation
 import net.saksolm.monsterexpansion.entity.custom.IgnathosTailEntity;
 
 public class IgnathosTailModel<T extends IgnathosTailEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "ignathostailmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "ignathostailmodel"), "main");
    private final ModelPart root;
    private final ModelPart tail4;
    private final ModelPart tail5;
@@ -65,8 +65,8 @@ public class IgnathosTailModel<T extends IgnathosTailEntity> extends Hierarchica
       this.animate(entity.flingAnimation, IgnathosTailModelAnimations.fling, ageInTicks, 1.0F);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.SkrytheEntity;
 
 public class SkrytheTailCutLayer<T extends SkrytheEntity, M extends SkrytheModel<T>> extends RenderLayer<T, M> {
-   private static final ResourceLocation ENRAGED_EYES = new ResourceLocation("monsterexpansion", "textures/entity/skrythe_tailcut_layer.png");
+   private static final ResourceLocation ENRAGED_EYES = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/skrythe_tailcut_layer.png");
 
    public SkrytheTailCutLayer(RenderLayerParent<T, M> pRenderer) {
       super(pRenderer);
@@ -32,7 +32,7 @@ public class SkrytheTailCutLayer<T extends SkrytheEntity, M extends SkrytheModel
       if (entity.isTailCut()) {
          VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(ENRAGED_EYES));
          int fullBright = 15728640;
-         ((SkrytheModel)this.getParentModel()).renderToBuffer(poseStack, vertexConsumer, fullBright, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+         ((SkrytheModel)this.getParentModel()).renderToBuffer(poseStack, vertexConsumer, fullBright, OverlayTexture.NO_OVERLAY, -1);
       }
    }
 }

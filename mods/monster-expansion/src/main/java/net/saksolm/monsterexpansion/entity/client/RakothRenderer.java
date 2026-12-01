@@ -13,7 +13,7 @@ import net.saksolm.monsterexpansion.entity.layers.MonsterModelLayers;
 import org.jetbrains.annotations.Nullable;
 
 public class RakothRenderer extends MobRenderer<RakothEntity, RakothModel<RakothEntity>> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/rakoth.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/rakoth.png");
 
    public RakothRenderer(Context pContext) {
       super(pContext, new RakothModel(pContext.bakeLayer(MonsterModelLayers.RAKOTH_LAYER)), 2.0F);

@@ -2,7 +2,7 @@ package net.saksolm.monsterexpansion.input;
 
 import com.mojang.blaze3d.platform.InputConstants.Type;
 import net.minecraft.client.KeyMapping;
-import net.minecraftforge.client.settings.KeyConflictContext;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 
 public class KeyInit {
    public static final String CATEGORY = "key.categories.monsterexpansion";

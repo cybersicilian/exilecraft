@@ -799,8 +799,8 @@ public class IgnathosModel<T extends IgnathosEntity> extends HierarchicalModel<T
       this.frameAnimBit++;
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    private void applyProceduralUpperBodyRotation(IgnathosEntity entity, float ageInTicks) {

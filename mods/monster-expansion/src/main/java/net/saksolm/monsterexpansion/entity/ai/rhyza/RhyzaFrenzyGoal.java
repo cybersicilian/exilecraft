@@ -113,7 +113,7 @@ public class RhyzaFrenzyGoal extends Goal {
                   .knockback(AbstractLargeMonster.KnockbackType.FORWARD, 1.0)
                   .breakShield(100)
                   .stun(25)
-                  .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.2F)
+                  .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.2F)
                   .build();
                this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 2.0), 6.0, 10.0, 5.0, attackDefinition);
             }
@@ -170,7 +170,7 @@ public class RhyzaFrenzyGoal extends Goal {
                   .knockback(AbstractLargeMonster.KnockbackType.FORWARD, 1.0)
                   .breakShield(100)
                   .stun(25)
-                  .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.2F)
+                  .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.2F)
                   .build();
                this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 2.0), 6.0, 8.0, 5.0, attackDefinition);
             }

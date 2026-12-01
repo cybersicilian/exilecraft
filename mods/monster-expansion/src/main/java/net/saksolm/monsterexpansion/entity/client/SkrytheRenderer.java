@@ -13,8 +13,8 @@ import net.saksolm.monsterexpansion.entity.layers.MonsterModelLayers;
 import org.jetbrains.annotations.Nullable;
 
 public class SkrytheRenderer extends MobRenderer<SkrytheEntity, SkrytheModel<SkrytheEntity>> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/skrythe.png");
-   private static final ResourceLocation ENRAGED_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/skrythe_enraged.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/skrythe.png");
+   private static final ResourceLocation ENRAGED_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/skrythe_enraged.png");
 
    public SkrytheRenderer(Context pContext) {
       super(pContext, new SkrytheModel(pContext.bakeLayer(MonsterModelLayers.SKRYTHE_LAYER)), 2.0F);

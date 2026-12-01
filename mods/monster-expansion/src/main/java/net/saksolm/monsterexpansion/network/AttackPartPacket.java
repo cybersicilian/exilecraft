@@ -4,11 +4,10 @@ import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 import net.saksolm.monsterexpansion.entity.custom.LargeMonsterPartEntity;
 
-public class AttackPartPacket {
+public class AttackPartPacket implements ModPacket {
    private final int parentId;
    private final int partId;
 
@@ -26,8 +25,8 @@ public class AttackPartPacket {
       return new AttackPartPacket(buffer.readInt(), buffer.readInt());
    }
 
-   public static void handle(AttackPartPacket message, Supplier<Context> contextSupplier) {
-      Context context = contextSupplier.get();
+   public static void handle(AttackPartPacket message, Supplier<PacketContext> contextSupplier) {
+      PacketContext context = contextSupplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null) {

@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class ConsumablesPage implements IPage {
-   private static final ResourceLocation TAB_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_consumables_button.png");
+   private static final ResourceLocation TAB_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_consumables_button.png");
    private static final int TAB_TEX_W = 52;
    private static final int TAB_TEX_H = 16;
    private static final float TAB_SCALE = 1.0F;

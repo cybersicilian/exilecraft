@@ -1,8 +1,8 @@
 package net.saksolm.monsterexpansion.recipe;
 
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 public class FoundryTriggers {

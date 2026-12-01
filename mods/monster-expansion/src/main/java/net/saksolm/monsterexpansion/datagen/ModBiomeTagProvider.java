@@ -10,11 +10,11 @@ import net.minecraft.data.tags.TagsProvider.TagAppender;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class ModBiomeTagProvider extends BiomeTagsProvider {
    public static final TagKey<Biome> SKRYTHE_SPAWN_BIOMES = TagKey.create(
-      Registries.BIOME, new ResourceLocation("monsterexpansion", "skrythe_spawn_biomes")
+      Registries.BIOME, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "skrythe_spawn_biomes")
    );
 
    public ModBiomeTagProvider(PackOutput output, CompletableFuture<Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
@@ -27,9 +27,9 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
 
       for (String entry : spawnEntries) {
          if (entry.startsWith("#")) {
-            builder.addTag(TagKey.create(Registries.BIOME, new ResourceLocation(entry.substring(1))));
+            builder.addTag(TagKey.create(Registries.BIOME, ResourceLocation.parse(entry.substring(1))));
          } else {
-            builder.addOptional(new ResourceLocation(entry));
+            builder.addOptional(ResourceLocation.parse(entry));
          }
       }
    }

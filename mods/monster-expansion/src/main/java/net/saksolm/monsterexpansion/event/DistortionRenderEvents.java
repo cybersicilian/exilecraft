@@ -1,18 +1,18 @@
 package net.saksolm.monsterexpansion.event;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent.Stage;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.client.DistortionFboManager;
 import net.saksolm.monsterexpansion.client.ShaderPackCompat;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
    value = {Dist.CLIENT},
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class DistortionRenderEvents {
    @SubscribeEvent

@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.network;
 
+import java.util.Optional;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -9,14 +10,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.client.AnimationEvents;
 import net.saksolm.monsterexpansion.client.TransformData;
 
-public class ClientboundPlayAnimationPacket {
+public class ClientboundPlayAnimationPacket implements ModPacket {
    private final int entityId;
    private final boolean stop;
    private final ResourceLocation animId;
@@ -54,7 +54,7 @@ public class ClientboundPlayAnimationPacket {
    private ClientboundPlayAnimationPacket(int entityId) {
       this.entityId = entityId;
       this.stop = true;
-      this.animId = new ResourceLocation("dummy", "dummy");
+      this.animId = ResourceLocation.fromNamespaceAndPath("dummy", "dummy");
       this.duration = 0;
       this.lockHead = false;
       this.forcedYaw = 0.0F;
@@ -111,8 +111,8 @@ public class ClientboundPlayAnimationPacket {
       }
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(
          () -> DistExecutor.unsafeRunWhenOn(
                Dist.CLIENT,
@@ -120,7 +120,7 @@ public class ClientboundPlayAnimationPacket {
                      if (Minecraft.getInstance().level != null) {
                         Entity target = Minecraft.getInstance().level.getEntity(this.entityId);
                         if (target != null) {
-                           target.getCapability(ModCapabilities.ACTION_ANIMATOR)
+                           Optional.ofNullable(target.getCapability(ModCapabilities.ACTION_ANIMATOR))
                               .ifPresent(
                                  cap -> {
                                     if (this.stop) {

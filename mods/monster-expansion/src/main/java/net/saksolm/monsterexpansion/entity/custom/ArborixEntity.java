@@ -60,7 +60,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.data.PetOwnershipSavedData;
 import net.saksolm.monsterexpansion.entity.ai.arborix.ArborixCallGoal;
 import net.saksolm.monsterexpansion.entity.ai.arborix.ArborixFleeWhenHurtGoal;
@@ -448,7 +447,7 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
          this.lookAtRollRotators[i] = new SmoothRotator(0.0F);
       }
 
-      this.setMaxUpStep(2.0F);
+      this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0F);
       this.inventory.addListener(container -> {
          this.entityData.set(IS_SADDLED, !container.getItem(0).isEmpty());
          this.entityData.set(HEAD_COSMETIC_STACK, container.getItem(1));
@@ -525,71 +524,71 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       }
    }
 
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(MOUNT_STATE, 0);
-      this.entityData.define(HAS_MOMENTUM, false);
-      this.entityData.define(AUTO_PILOT_MODE, 0);
-      this.entityData.define(AUTO_PILOT_TARGET, BlockPos.ZERO);
-      this.entityData.define(IS_PIVOTING, false);
-      this.entityData.define(PIVOT_DIRECTION, false);
-      this.entityData.define(PIVOT_START_YAW, 0.0F);
-      this.entityData.define(PIVOT_TARGET_YAW, 0.0F);
-      this.entityData.define(PIVOT_TICKS_REMAINING, 0);
-      this.entityData.define(PIVOT_ANIMATION_TICKS_REMAINING, 0);
-      this.entityData.define(DESIRED_YAW, 0.0F);
-      this.entityData.define(AERIAL_STATE, 0);
-      this.entityData.define(FALL_TIME_TICKS, 0);
-      this.entityData.define(JUMP_TICKS_REMAINING, 0);
-      this.entityData.define(GLIDE_TRANSITION_TICKS, 0);
-      this.entityData.define(JUMP_IMPULSE_APPLIED, false);
-      this.entityData.define(USING_JUMP_TO_GLIDE, false);
-      this.entityData.define(IS_GLIDE_LANDING, false);
-      this.entityData.define(GLIDE_LAND_TICKS_REMAINING, 0);
-      this.entityData.define(IS_CLIMBING, false);
-      this.entityData.define(CLIMB_WALL_YAW, 0.0F);
-      this.entityData.define(CLIMB_DIRECTION, 0);
-      this.entityData.define(CLIMB_INPUT_X, 0.0F);
-      this.entityData.define(CLIMB_INPUT_Y, 0.0F);
-      this.entityData.define(IS_START_CLIMBING, false);
-      this.entityData.define(START_CLIMB_TICKS_REMAINING, 0);
-      this.entityData.define(IS_LEDGE_CRESTING, false);
-      this.entityData.define(LEDGE_CREST_TICKS_REMAINING, 0);
-      this.entityData.define(IS_CLIMB_JUMPING, false);
-      this.entityData.define(CLIMB_JUMP_TICKS_REMAINING, 0);
-      this.entityData.define(IS_SWIMMING, false);
-      this.entityData.define(IS_DOLPHIN_LEAPING, false);
-      this.entityData.define(IS_LEAPING, false);
-      this.entityData.define(LEAP_TICKS_REMAINING, 0);
-      this.entityData.define(AUTO_PILOT_FORWARD, 0.0F);
-      this.entityData.define(AUTO_PILOT_STRAFE, 0.0F);
-      this.entityData.define(AUTO_PILOT_VERTICAL, 0.0F);
-      this.entityData.define(AUTO_PILOT_TARGET_ENTITY_ID, -1);
-      this.entityData.define(CALL_RIDE_TICKS, 0);
-      this.entityData.define(AI_FORWARD, 0.0F);
-      this.entityData.define(AI_STRAFE, 0.0F);
-      this.entityData.define(AI_VERTICAL, 0.0F);
-      this.entityData.define(IS_INSTANT_STOPPING, false);
-      this.entityData.define(INSTANT_STOP_TICKS_REMAINING, 0);
-      this.entityData.define(INSTANT_STOP_SOURCE_STATE, 0);
-      this.entityData.define(IS_INSTANT_STARTING, false);
-      this.entityData.define(INSTANT_START_TICKS_REMAINING, 0);
-      this.entityData.define(MOUNT_STATE_COOLDOWN, 0);
-      this.entityData.define(STOP_COOLDOWN, 0);
-      this.entityData.define(IS_LOOKING_AT, false);
-      this.entityData.define(LOOK_AT_X, 0.0F);
-      this.entityData.define(LOOK_AT_Y, 0.0F);
-      this.entityData.define(LOOK_AT_Z, 0.0F);
-      this.entityData.define(CURRENT_EMOTE_ID, 0);
-      this.entityData.define(BEHAVIOR_STATE, 0);
-      this.entityData.define(DISMOUNT_GAUGE, 0.0F);
-      this.entityData.define(IS_STAGGERED, false);
-      this.entityData.define(RIGHT_STAGGER, false);
-      this.entityData.define(IS_SADDLED, false);
-      this.entityData.define(HEAD_COSMETIC_STACK, ItemStack.EMPTY);
-      this.entityData.define(CHEST_COSMETIC_STACK, ItemStack.EMPTY);
-      this.entityData.define(TAIL_COSMETIC_STACK, ItemStack.EMPTY);
-      this.entityData.define(DATA_ID_TYPE_VARIANT, 0);
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(MOUNT_STATE, 0);
+      builder.define(HAS_MOMENTUM, false);
+      builder.define(AUTO_PILOT_MODE, 0);
+      builder.define(AUTO_PILOT_TARGET, BlockPos.ZERO);
+      builder.define(IS_PIVOTING, false);
+      builder.define(PIVOT_DIRECTION, false);
+      builder.define(PIVOT_START_YAW, 0.0F);
+      builder.define(PIVOT_TARGET_YAW, 0.0F);
+      builder.define(PIVOT_TICKS_REMAINING, 0);
+      builder.define(PIVOT_ANIMATION_TICKS_REMAINING, 0);
+      builder.define(DESIRED_YAW, 0.0F);
+      builder.define(AERIAL_STATE, 0);
+      builder.define(FALL_TIME_TICKS, 0);
+      builder.define(JUMP_TICKS_REMAINING, 0);
+      builder.define(GLIDE_TRANSITION_TICKS, 0);
+      builder.define(JUMP_IMPULSE_APPLIED, false);
+      builder.define(USING_JUMP_TO_GLIDE, false);
+      builder.define(IS_GLIDE_LANDING, false);
+      builder.define(GLIDE_LAND_TICKS_REMAINING, 0);
+      builder.define(IS_CLIMBING, false);
+      builder.define(CLIMB_WALL_YAW, 0.0F);
+      builder.define(CLIMB_DIRECTION, 0);
+      builder.define(CLIMB_INPUT_X, 0.0F);
+      builder.define(CLIMB_INPUT_Y, 0.0F);
+      builder.define(IS_START_CLIMBING, false);
+      builder.define(START_CLIMB_TICKS_REMAINING, 0);
+      builder.define(IS_LEDGE_CRESTING, false);
+      builder.define(LEDGE_CREST_TICKS_REMAINING, 0);
+      builder.define(IS_CLIMB_JUMPING, false);
+      builder.define(CLIMB_JUMP_TICKS_REMAINING, 0);
+      builder.define(IS_SWIMMING, false);
+      builder.define(IS_DOLPHIN_LEAPING, false);
+      builder.define(IS_LEAPING, false);
+      builder.define(LEAP_TICKS_REMAINING, 0);
+      builder.define(AUTO_PILOT_FORWARD, 0.0F);
+      builder.define(AUTO_PILOT_STRAFE, 0.0F);
+      builder.define(AUTO_PILOT_VERTICAL, 0.0F);
+      builder.define(AUTO_PILOT_TARGET_ENTITY_ID, -1);
+      builder.define(CALL_RIDE_TICKS, 0);
+      builder.define(AI_FORWARD, 0.0F);
+      builder.define(AI_STRAFE, 0.0F);
+      builder.define(AI_VERTICAL, 0.0F);
+      builder.define(IS_INSTANT_STOPPING, false);
+      builder.define(INSTANT_STOP_TICKS_REMAINING, 0);
+      builder.define(INSTANT_STOP_SOURCE_STATE, 0);
+      builder.define(IS_INSTANT_STARTING, false);
+      builder.define(INSTANT_START_TICKS_REMAINING, 0);
+      builder.define(MOUNT_STATE_COOLDOWN, 0);
+      builder.define(STOP_COOLDOWN, 0);
+      builder.define(IS_LOOKING_AT, false);
+      builder.define(LOOK_AT_X, 0.0F);
+      builder.define(LOOK_AT_Y, 0.0F);
+      builder.define(LOOK_AT_Z, 0.0F);
+      builder.define(CURRENT_EMOTE_ID, 0);
+      builder.define(BEHAVIOR_STATE, 0);
+      builder.define(DISMOUNT_GAUGE, 0.0F);
+      builder.define(IS_STAGGERED, false);
+      builder.define(RIGHT_STAGGER, false);
+      builder.define(IS_SADDLED, false);
+      builder.define(HEAD_COSMETIC_STACK, ItemStack.EMPTY);
+      builder.define(CHEST_COSMETIC_STACK, ItemStack.EMPTY);
+      builder.define(TAIL_COSMETIC_STACK, ItemStack.EMPTY);
+      builder.define(DATA_ID_TYPE_VARIANT, 0);
    }
 
    protected void customServerAiStep() {
@@ -2139,7 +2138,7 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       } else if (this.isTame() && this.isOwnedBy(pPlayer) && itemstack.isEmpty()) {
          if (!this.level().isClientSide) {
             if (pPlayer.isSecondaryUseActive()) {
-               NetworkHooks.openScreen((ServerPlayer)pPlayer, this, buf -> buf.writeInt(this.getId()));
+               ((ServerPlayer)pPlayer).openMenu(this, buf -> buf.writeInt(this.getId()));
             } else if (this.dismountCooldownTimer <= 0 && this.isSaddled()) {
                if (this.getBehaviorState() == ArborixEntity.BehaviorState.SIT) {
                   this.setBehaviorState(ArborixEntity.BehaviorState.WANDER);
@@ -3561,7 +3560,7 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       this.setFallTimeTicks(0);
       this.setJumpTicksRemaining(0);
       this.setGlideTransitionTicks(0);
-      this.setMaxUpStep(2.0F);
+      this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0F);
       this.setJumpImpulseApplied(false);
       this.setUsingJumpToGlide(false);
    }
@@ -4787,7 +4786,7 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
    }
 
    private void handleShallowWaterTravel(Vec3 pTravelVector) {
-      this.setMaxUpStep(2.0F);
+      this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0F);
       Player passenger = null;
       if (this.getControllingPassenger() instanceof Player p) {
          passenger = p;
@@ -5170,19 +5169,19 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       super.addAdditionalSaveData(pCompound);
       pCompound.putInt("BehaviorState", this.getBehaviorState().id);
       if (!this.inventory.getItem(0).isEmpty()) {
-         pCompound.put("SaddleItem", this.inventory.getItem(0).save(new CompoundTag()));
+         pCompound.put("SaddleItem", this.inventory.getItem(0).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(1).isEmpty()) {
-         pCompound.put("ArborixHeadCosmetic", this.inventory.getItem(1).save(new CompoundTag()));
+         pCompound.put("ArborixHeadCosmetic", this.inventory.getItem(1).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(2).isEmpty()) {
-         pCompound.put("ArborixChestCosmetic", this.inventory.getItem(2).save(new CompoundTag()));
+         pCompound.put("ArborixChestCosmetic", this.inventory.getItem(2).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(3).isEmpty()) {
-         pCompound.put("ArborixTailCosmetic", this.inventory.getItem(3).save(new CompoundTag()));
+         pCompound.put("ArborixTailCosmetic", this.inventory.getItem(3).saveOptional(this.registryAccess()));
       }
 
       pCompound.putInt("Variant", this.getTypeVariant());
@@ -5192,19 +5191,19 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       super.readAdditionalSaveData(pCompound);
       this.setBehaviorState(ArborixEntity.BehaviorState.byId(pCompound.getInt("BehaviorState")));
       if (pCompound.contains("SaddleItem")) {
-         this.inventory.setItem(0, ItemStack.of(pCompound.getCompound("SaddleItem")));
+         this.inventory.setItem(0, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("SaddleItem")));
       }
 
       if (pCompound.contains("ArborixHeadCosmetic")) {
-         this.inventory.setItem(1, ItemStack.of(pCompound.getCompound("ArborixHeadCosmetic")));
+         this.inventory.setItem(1, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("ArborixHeadCosmetic")));
       }
 
       if (pCompound.contains("ArborixChestCosmetic")) {
-         this.inventory.setItem(2, ItemStack.of(pCompound.getCompound("ArborixChestCosmetic")));
+         this.inventory.setItem(2, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("ArborixChestCosmetic")));
       }
 
       if (pCompound.contains("ArborixTailCosmetic")) {
-         this.inventory.setItem(3, ItemStack.of(pCompound.getCompound("ArborixTailCosmetic")));
+         this.inventory.setItem(3, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("ArborixTailCosmetic")));
       }
 
       this.entityData.set(DATA_ID_TYPE_VARIANT, pCompound.getInt("Variant"));

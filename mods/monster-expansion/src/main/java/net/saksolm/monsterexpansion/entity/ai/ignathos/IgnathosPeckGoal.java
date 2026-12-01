@@ -126,7 +126,7 @@ public class IgnathosPeckGoal extends Goal {
                      .damage(2.0F)
                      .knockback(AbstractLargeMonster.KnockbackType.STANDARD, 1.0)
                      .withElement(DamageTypes.ElementType.FIRE)
-                     .addEffect(new MobEffectInstance((MobEffect)ModEffects.FLAREVEIN.get(), 400, 0, false, false, true), 0.5F)
+                     .addEffect(new MobEffectInstance(ModEffects.FLAREVEIN, 400, 0, false, false, true), 0.5F)
                      .breakShield(100)
                      .stun(35)
                      .build();

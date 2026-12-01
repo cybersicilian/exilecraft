@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import java.util.Optional;
 import com.google.common.collect.Maps;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -65,9 +66,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.ModList;
 import net.saksolm.monsterexpansion.capabilities.IMonsterWeapon;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.compat.EpicFightCompat;
@@ -220,7 +220,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       this.damageUntilEnrage = this.getMaxHealth() * this.getInitialEnrageThreshold();
       this.navigation = new BigMobPathNavigate(this, world);
       this.moveControl = new BigMobMoveControl(this);
-      this.setMaxUpStep(3.0F);
+      this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(3.0F);
       this.animationPlayer = new AnimationPlayer(this.getBoneHierarchy(), this.getDefaultOffsets(), this.getDefaultRotations());
       if (!this.level().isClientSide()) {
          this.registerServerAnimations();
@@ -296,35 +296,35 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       return false;
    }
 
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(IS_NAV_PIVOTING, false);
-      this.entityData.define(NAV_PIVOT_DIRECTION, false);
-      this.entityData.define(NAV_PIVOT_START_YAW, 0.0F);
-      this.entityData.define(NAV_PIVOT_TARGET_YAW, 0.0F);
-      this.entityData.define(NAV_PIVOT_TICKS, 0);
-      this.entityData.define(TARGET_YAW, 0.0F);
-      this.entityData.define(TARGET_PITCH, 0.0F);
-      this.entityData.define(TURN_DURATION, 0);
-      this.entityData.define(TURN_DIRECTION, (byte)AbstractLargeMonster.TurnDirection.SHORTEST.ordinal());
-      this.entityData.define(MANUAL_ROTAION, false);
-      this.entityData.define(SMOOTH_ROTATION, false);
-      this.entityData.define(ROTATION_TICK_COUNT, 0);
-      this.entityData.define(ROTATION_START_YAW_BODY, 0.0F);
-      this.entityData.define(ROTATION_START_YAW, 0.0F);
-      this.entityData.define(TRACKING_MODE, (byte)AbstractLargeMonster.TrackingMode.NONE.ordinal());
-      this.entityData.define(TRACKING_TARGET_ID, -1);
-      this.entityData.define(TRACKING_DURATION, 0);
-      this.entityData.define(TAMED_BEHAVIOR, (byte)AbstractLargeMonster.TamedBehavior.PASSIVE.ordinal());
-      this.entityData.define(TAMED_STANCE, (byte)AbstractLargeMonster.TamedStance.WANDERING.ordinal());
-      this.entityData.define(IS_RIDER_ASCENDING, false);
-      this.entityData.define(IS_RIDER_DESCENDING, false);
-      this.entityData.define(ENRAGED_ABILITY, false);
-      this.entityData.define(ENRAGED, false);
-      this.entityData.define(ABILITY_STATE, 0);
-      this.entityData.define(STAGGER_STATE, 0);
-      this.entityData.define(TEMPERED, false);
-      this.entityData.define(ENTITY_SCALE, 1.0F);
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(IS_NAV_PIVOTING, false);
+      builder.define(NAV_PIVOT_DIRECTION, false);
+      builder.define(NAV_PIVOT_START_YAW, 0.0F);
+      builder.define(NAV_PIVOT_TARGET_YAW, 0.0F);
+      builder.define(NAV_PIVOT_TICKS, 0);
+      builder.define(TARGET_YAW, 0.0F);
+      builder.define(TARGET_PITCH, 0.0F);
+      builder.define(TURN_DURATION, 0);
+      builder.define(TURN_DIRECTION, (byte)AbstractLargeMonster.TurnDirection.SHORTEST.ordinal());
+      builder.define(MANUAL_ROTAION, false);
+      builder.define(SMOOTH_ROTATION, false);
+      builder.define(ROTATION_TICK_COUNT, 0);
+      builder.define(ROTATION_START_YAW_BODY, 0.0F);
+      builder.define(ROTATION_START_YAW, 0.0F);
+      builder.define(TRACKING_MODE, (byte)AbstractLargeMonster.TrackingMode.NONE.ordinal());
+      builder.define(TRACKING_TARGET_ID, -1);
+      builder.define(TRACKING_DURATION, 0);
+      builder.define(TAMED_BEHAVIOR, (byte)AbstractLargeMonster.TamedBehavior.PASSIVE.ordinal());
+      builder.define(TAMED_STANCE, (byte)AbstractLargeMonster.TamedStance.WANDERING.ordinal());
+      builder.define(IS_RIDER_ASCENDING, false);
+      builder.define(IS_RIDER_DESCENDING, false);
+      builder.define(ENRAGED_ABILITY, false);
+      builder.define(ENRAGED, false);
+      builder.define(ABILITY_STATE, 0);
+      builder.define(STAGGER_STATE, 0);
+      builder.define(TEMPERED, false);
+      builder.define(ENTITY_SCALE, 1.0F);
    }
 
    public float getEntityScale() {
@@ -512,7 +512,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
                   weaponStack = attacker.getMainHandItem();
                }
 
-               LazyOptional<IMonsterWeapon> weaponCap = weaponStack.getCapability(ModCapabilities.WEAPON_DATA);
+               Optional<IMonsterWeapon> weaponCap = Optional.ofNullable(weaponStack.getCapability(ModCapabilities.WEAPON_DATA));
                weaponType = weaponCap.map(c -> c.getWeaponType(weaponStack)).orElse(DamageTypes.WeaponType.SLASHING);
                elementType = weaponCap.map(c -> c.getElementType(weaponStack)).orElse(DamageTypes.ElementType.NONE);
                weaponElementDamage = weaponCap.map(c -> c.getElementalDamage(weaponStack)).orElse(0.0F);
@@ -524,7 +524,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
             MonsterPreDamageEvent preDamageEvent = new MonsterPreDamageEvent(
                this, pPart, attacker, pSource, amount, weaponElementDamage, weaponType, elementType
             );
-            MinecraftForge.EVENT_BUS.post(preDamageEvent);
+            NeoForge.EVENT_BUS.post(preDamageEvent);
             amount = preDamageEvent.getRawAmount();
             weaponElementDamage = preDamageEvent.getElementalDamage();
             Map<String, Float> damageToApplyToParts = new HashMap<>();
@@ -960,7 +960,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
                weaponElementDamage = combatData.getElementalDamage();
             } else {
                ItemStack weaponStack = attacker.getMainHandItem();
-               LazyOptional<IMonsterWeapon> weaponCap = weaponStack.getCapability(ModCapabilities.WEAPON_DATA);
+               Optional<IMonsterWeapon> weaponCap = Optional.ofNullable(weaponStack.getCapability(ModCapabilities.WEAPON_DATA));
                weaponType = weaponCap.map(c -> c.getWeaponType(weaponStack)).orElse(DamageTypes.WeaponType.SLASHING);
                elementType = weaponCap.map(c -> c.getElementType(weaponStack)).orElse(DamageTypes.ElementType.NONE);
                weaponElementDamage = weaponCap.map(c -> c.getElementalDamage(weaponStack)).orElse(0.0F);
@@ -1228,7 +1228,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
 
          for (LivingEntity target : this.level().getEntitiesOfClass(LivingEntity.class, area)) {
             if (target != this && !(target.distanceToSqr(this) > radius * radius)) {
-               target.addEffect(new MobEffectInstance((MobEffect)ModEffects.DISCOMBOBULATED.get(), durationTicks, 0));
+               target.addEffect(new MobEffectInstance(ModEffects.DISCOMBOBULATED, durationTicks, 0));
             }
          }
       }
@@ -1275,11 +1275,11 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
          if (target.hurt(damageSource, damage)) {
             this.applyKnockback(target, def.getKnockbackType(), def.getKnockbackStrength());
             if (target instanceof Player player && def.getStunBuildup() > 0) {
-               player.getCapability(ModCapabilities.PLAYER_STUN).ifPresent(stunCap -> {
-                  if (!player.hasEffect((MobEffect)ModEffects.STUNNED.get())) {
+               Optional.ofNullable(player.getCapability(ModCapabilities.PLAYER_STUN)).ifPresent(stunCap -> {
+                  if (!player.hasEffect(ModEffects.STUNNED)) {
                      stunCap.addStun(def.getStunBuildup());
                      if (stunCap.getStunValue() >= 100) {
-                        player.addEffect(new MobEffectInstance((MobEffect)ModEffects.STUNNED.get(), 100, 0));
+                        player.addEffect(new MobEffectInstance(ModEffects.STUNNED, 100, 0));
                         player.level().playSound(null, player.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.0F, 1.0F);
                         stunCap.setStunValue(0);
                      }
@@ -1866,8 +1866,8 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       }
    }
 
-   public void onAddedToWorld() {
-      super.onAddedToWorld();
+   public void onAddedToLevel() {
+      super.onAddedToLevel();
       if (!this.level().isClientSide) {
          for (LargeMonsterPartEntity<?> part : this.getBodyParts()) {
             this.level().addFreshEntity(part);

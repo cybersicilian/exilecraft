@@ -16,7 +16,7 @@ import net.saksolm.monsterexpansion.entity.animations.RakothTailModelAnimations;
 import net.saksolm.monsterexpansion.entity.custom.RakothTailEntity;
 
 public class RakothTailModel<T extends RakothTailEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "rakothtailmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rakothtailmodel"), "main");
    private final ModelPart root;
    private final ModelPart tail6;
    private final ModelPart tail7;
@@ -259,8 +259,8 @@ public class RakothTailModel<T extends RakothTailEntity> extends HierarchicalMod
       this.animate(entity.flingAnimation, RakothTailModelAnimations.fling, ageInTicks, 1.0F);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

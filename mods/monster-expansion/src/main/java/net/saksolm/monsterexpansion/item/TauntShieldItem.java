@@ -16,7 +16,7 @@ public class TauntShieldItem extends Item {
       super(pProperties);
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.taunt_shield.description").setStyle(Style.EMPTY.withColor(TextColor.fromRgb(3881787)))
       );

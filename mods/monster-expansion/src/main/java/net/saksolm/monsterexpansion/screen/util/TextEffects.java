@@ -12,7 +12,7 @@ import net.saksolm.monsterexpansion.client.SplitTextShader;
 import net.saksolm.monsterexpansion.client.TextFboRenderer;
 
 public final class TextEffects {
-   private static final ResourceLocation GUIDEBOOK_FONT = new ResourceLocation("monsterexpansion", "guidebook_font");
+   private static final ResourceLocation GUIDEBOOK_FONT = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "guidebook_font");
    private static final Set<String> NON_LATIN_PREFIXES = Set.of(
       "ja",
       "zh",

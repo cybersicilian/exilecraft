@@ -1,5 +1,8 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap.Builder;
@@ -36,12 +39,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
 import net.saksolm.monsterexpansion.client.ShakeEasing;
 import net.saksolm.monsterexpansion.effect.ModEffects;
@@ -54,7 +56,7 @@ import net.saksolm.monsterexpansion.particles.ModParticles;
 import net.saksolm.monsterexpansion.particles.options.ColorParticleOptions;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
 
-public class RimescourgeItem extends TieredItem {
+public class RimescourgeItem extends TieredItem implements ClientExtensionsProvider {
    private static final int MAX_CHARGE_TICKS = 60;
    private static final int HIT_ANIM_DURATION = 20;
    private static final int COOLDOWN_TICKS = 100;
@@ -68,8 +70,8 @@ public class RimescourgeItem extends TieredItem {
    private static final float MIN_LAUNCH_FORCE = 0.65F;
    private static final float MAX_LAUNCH_FORCE = 2.0F;
    private float lockedYaw = 0.0F;
-   public static final ResourceLocation CHARGE_ANIM = new ResourceLocation("monsterexpansion", "animations/hammer_charge.json");
-   public static final ResourceLocation HIT_ANIM = new ResourceLocation("monsterexpansion", "animations/hammer_hit.json");
+   public static final ResourceLocation CHARGE_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/hammer_charge.json");
+   public static final ResourceLocation HIT_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/hammer_hit.json");
    private final float attackDamage;
    private final float attackSpeedModifier;
 
@@ -87,13 +89,13 @@ public class RimescourgeItem extends TieredItem {
       pStack.hurtAndBreak(1, pAttacker, player -> player.broadcastBreakEvent(EquipmentSlot.MAINHAND));
       if (!pAttacker.level().isClientSide() && pAttacker.getRandom().nextInt(3) == 0) {
          int currentAmplifier = -1;
-         MobEffectInstance existingEffect = pTarget.getEffect((MobEffect)ModEffects.FROSTVEIN.get());
+         MobEffectInstance existingEffect = pTarget.getEffect(ModEffects.FROSTVEIN);
          if (existingEffect != null) {
             currentAmplifier = existingEffect.getAmplifier();
          }
 
          int newAmplifier = Math.min(currentAmplifier + 1, 2);
-         pTarget.addEffect(new MobEffectInstance((MobEffect)ModEffects.FROSTVEIN.get(), 200, newAmplifier, false, false, true));
+         pTarget.addEffect(new MobEffectInstance(ModEffects.FROSTVEIN, 200, newAmplifier, false, false, true));
       }
 
       return true;
@@ -251,8 +253,8 @@ public class RimescourgeItem extends TieredItem {
       Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
       builder.putAll(super.getAttributeModifiers(slot, stack));
       if (slot == EquipmentSlot.MAINHAND) {
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADDITION));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADDITION));
+         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
+         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
       }
 
       return builder.build();
@@ -262,7 +264,7 @@ public class RimescourgeItem extends TieredItem {
       return !pPlayer.isCreative();
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.rimescourge.description")
             .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(8026746)).withItalic(true))
@@ -298,10 +300,11 @@ public class RimescourgeItem extends TieredItem {
       return this.getTier().getEnchantmentValue();
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return enchantment.category == EnchantmentCategory.WEAPON ? true : super.canApplyAtEnchantingTable(stack, enchantment);
+   public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.value().isPrimaryItem(new ItemStack(Items.DIAMOND_SWORD)) ? true : super.isPrimaryItemFor(stack, enchantment);
    }
 
+   @Override
    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
       consumer.accept(new IClientItemExtensions() {
          private RimescourgeRenderer renderer;

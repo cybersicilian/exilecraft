@@ -3,11 +3,10 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.client.RoarShakeHandler;
 import net.saksolm.monsterexpansion.client.ShakeEasing;
 
-public class ScreenShakePacket {
+public class ScreenShakePacket implements ModPacket {
    public final int duration;
    public final float intensity;
    public final ShakeEasing easing;
@@ -35,7 +34,7 @@ public class ScreenShakePacket {
       return new ScreenShakePacket(duration, intensity, easing);
    }
 
-   public static void handle(ScreenShakePacket pkt, Supplier<Context> ctx) {
+   public static void handle(ScreenShakePacket pkt, Supplier<PacketContext> ctx) {
       ctx.get().enqueueWork(() -> {
          Minecraft mc = Minecraft.getInstance();
          if (mc.player != null && mc.level != null) {

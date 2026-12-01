@@ -29,7 +29,7 @@ public class RakothModel<T extends RakothEntity> extends HierarchicalModel<T> {
    private long frameAnimHash = 0L;
    private int frameAnimBit = 0;
    private final ModelPart[] spineBones;
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "rakothmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rakothmodel"), "main");
    private final ModelPart Rakoth;
    private final ModelPart torso;
    private final ModelPart upper;
@@ -1703,8 +1703,8 @@ public class RakothModel<T extends RakothEntity> extends HierarchicalModel<T> {
       }
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.Rakoth.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.Rakoth.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

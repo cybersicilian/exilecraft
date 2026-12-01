@@ -3,12 +3,11 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.sounds.ClientSoundManager;
 
-public class SoundPacket {
+public class SoundPacket implements ModPacket {
    public final ResourceLocation soundLocation;
    public final boolean playSound;
    public final SoundPacket.SoundType soundType;
@@ -36,7 +35,7 @@ public class SoundPacket {
       return new SoundPacket(soundLocation, playSound, soundType);
    }
 
-   public static void handle(SoundPacket pkt, Supplier<Context> ctx) {
+   public static void handle(SoundPacket pkt, Supplier<PacketContext> ctx) {
       ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> SoundPacket.ClientPacketHandler.handle(pkt)));
       ctx.get().setPacketHandled(true);
    }

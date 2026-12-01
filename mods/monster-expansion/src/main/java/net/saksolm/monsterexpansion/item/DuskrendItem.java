@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.minecraft.world.item.Item;
+import java.util.Optional;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap.Builder;
@@ -28,7 +30,7 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
 import net.saksolm.monsterexpansion.capabilities.IWeaponActionState;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
@@ -40,7 +42,7 @@ import net.saksolm.monsterexpansion.network.ModNetwork;
 import net.saksolm.monsterexpansion.network.ScreenShakePacket;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
 
-public class DuskrendItem extends ActionWeaponItem {
+public class DuskrendItem extends ActionWeaponItem implements ClientExtensionsProvider {
    private static final String IDLE = "IDLE";
    private static final String CHARGING = "CHARGING";
    private static final String COUNTERING = "COUNTERING";
@@ -51,8 +53,8 @@ public class DuskrendItem extends ActionWeaponItem {
    private static final int DASH_TICKS = 16;
    private static final int DAMAGE_DELAY = 16;
    private static final int IFRAME_TICKS = 10;
-   public static final ResourceLocation DASH_ANIM = new ResourceLocation("monsterexpansion", "animations/dagger_dash.json");
-   public static final ResourceLocation GUARD_ANIM = new ResourceLocation("monsterexpansion", "animations/dagger_guard.json");
+   public static final ResourceLocation DASH_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/dagger_dash.json");
+   public static final ResourceLocation GUARD_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/dagger_guard.json");
    private final float attackDamage;
    private final float attackSpeedModifier;
 
@@ -74,8 +76,8 @@ public class DuskrendItem extends ActionWeaponItem {
    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
       if (slot == EquipmentSlot.MAINHAND) {
          Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADDITION));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADDITION));
+         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
+         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
          return builder.build();
       } else {
          return super.getAttributeModifiers(slot, stack);
@@ -193,7 +195,7 @@ public class DuskrendItem extends ActionWeaponItem {
          ModNetwork.sendToPlayer(impactShake, serverPlayer);
       }
 
-      player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+      Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
          state.getCustomData().putFloat("LockedYaw", lockedYaw);
          state.getCustomData().putInt("CounterTargetId", damageTarget.getId());
          state.getCustomData().putBoolean("CounterPending", true);
@@ -206,7 +208,7 @@ public class DuskrendItem extends ActionWeaponItem {
    }
 
    public boolean isCharging(Player player) {
-      return player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).map(state -> state.getCurrentAction().equals("CHARGING")).orElse(false);
+      return Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).map(state -> state.getCurrentAction().equals("CHARGING")).orElse(false);
    }
 
    private boolean isDualWielding(Player player) {
@@ -256,7 +258,7 @@ public class DuskrendItem extends ActionWeaponItem {
       return slotChanged || oldStack.getItem() != newStack.getItem();
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.duskrend.description").setStyle(Style.EMPTY.withColor(TextColor.fromRgb(8026746)).withItalic(true))
       );
@@ -285,6 +287,7 @@ public class DuskrendItem extends ActionWeaponItem {
       return super.getName(pStack).copy().setStyle(nameStyle);
    }
 
+   @Override
    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
       consumer.accept(new IClientItemExtensions() {
          private DuskrendRenderer renderer;

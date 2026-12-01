@@ -3,8 +3,8 @@ package net.saksolm.monsterexpansion.client;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ClientQuestData {

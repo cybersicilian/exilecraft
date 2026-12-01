@@ -5,10 +5,9 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 
-public class ParticleImpactPacket {
+public class ParticleImpactPacket implements ModPacket {
    private final Vec3 impactPos;
    private final int ownerId;
 
@@ -29,8 +28,8 @@ public class ParticleImpactPacket {
       buf.writeInt(this.ownerId);
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null) {

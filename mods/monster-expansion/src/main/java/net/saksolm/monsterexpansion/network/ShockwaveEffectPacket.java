@@ -5,10 +5,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.particles.ModParticles;
 
-public class ShockwaveEffectPacket {
+public class ShockwaveEffectPacket implements ModPacket {
    public final Vec3 pos;
    public final Vec3 look;
 
@@ -32,7 +31,7 @@ public class ShockwaveEffectPacket {
       return new ShockwaveEffectPacket(pos, look);
    }
 
-   public static void handle(ShockwaveEffectPacket pkt, Supplier<Context> ctx) {
+   public static void handle(ShockwaveEffectPacket pkt, Supplier<PacketContext> ctx) {
       ctx.get()
          .enqueueWork(
             () -> {

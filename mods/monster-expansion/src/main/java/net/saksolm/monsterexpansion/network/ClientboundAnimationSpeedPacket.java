@@ -1,15 +1,15 @@
 package net.saksolm.monsterexpansion.network;
 
+import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 
-public class ClientboundAnimationSpeedPacket {
+public class ClientboundAnimationSpeedPacket implements ModPacket {
    private final int entityId;
    private final float speed;
 
@@ -28,13 +28,13 @@ public class ClientboundAnimationSpeedPacket {
       buf.writeFloat(this.speed);
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
                if (Minecraft.getInstance().level != null) {
                   Entity target = Minecraft.getInstance().level.getEntity(this.entityId);
                   if (target != null) {
-                     target.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> cap.setSpeed(this.speed));
+                     Optional.ofNullable(target.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> cap.setSpeed(this.speed));
                   }
                }
             }));

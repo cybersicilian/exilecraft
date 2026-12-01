@@ -13,7 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
 public class IgnathosChestplateModel<T extends LivingEntity> extends HumanoidModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "ignathos_chestplate"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "ignathos_chestplate"), "main");
 
    public IgnathosChestplateModel(ModelPart root) {
       super(root);

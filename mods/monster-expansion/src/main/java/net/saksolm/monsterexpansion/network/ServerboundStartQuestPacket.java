@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.network;
 
+import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -22,8 +23,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent.Context;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.entity.ai.control.PathfindingCore;
 import net.saksolm.monsterexpansion.quest.Party;
@@ -32,7 +32,7 @@ import net.saksolm.monsterexpansion.quest.QuestManager;
 import net.saksolm.monsterexpansion.quest.SlayQuest;
 import net.saksolm.monsterexpansion.quest.reward.RewardTable;
 
-public class ServerboundStartQuestPacket {
+public class ServerboundStartQuestPacket implements ModPacket {
    private static final int BIOME_SEARCH_RADIUS = 3000;
    private static final int DESTINATION_DISTANCE = 200;
    private final List<ResourceLocation> entityIds;
@@ -211,7 +211,7 @@ public class ServerboundStartQuestPacket {
       );
    }
 
-   public static void handle(ServerboundStartQuestPacket msg, Supplier<Context> ctx) {
+   public static void handle(ServerboundStartQuestPacket msg, Supplier<PacketContext> ctx) {
       ctx.get()
          .enqueueWork(
             () -> {
@@ -225,7 +225,7 @@ public class ServerboundStartQuestPacket {
 
                   for (int i = 0; i < msg.entityIds.size(); i++) {
                      ResourceLocation id = msg.entityIds.get(i);
-                     EntityType<?> type = (EntityType<?>)ForgeRegistries.ENTITY_TYPES.getValue(id);
+                     EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(id);
                      if (type != null) {
                         types.add((EntityType<? extends LivingEntity>)type);
                         names.add(formatEntityName(id.getPath()));
@@ -244,7 +244,7 @@ public class ServerboundStartQuestPacket {
                      } else {
                         if (!msg.questId.isEmpty()) {
                            boolean[] blocked = new boolean[]{false};
-                           player.getCapability(ModCapabilities.PLAYER_QUEST_DATA).ifPresent(data -> {
+                           Optional.ofNullable(player.getCapability(ModCapabilities.PLAYER_QUEST_DATA)).ifPresent(data -> {
                               if (msg.oneTime && data.hasCompleted(msg.questId)) {
                                  player.sendSystemMessage(Component.literal("You have already completed this quest."));
                                  blocked[0] = true;
@@ -267,7 +267,7 @@ public class ServerboundStartQuestPacket {
                                     ServerPlayer member = player.getServer().getPlayerList().getPlayer(memberId);
                                     if (member != null) {
                                        boolean[] memberBlocked = new boolean[]{false};
-                                       member.getCapability(ModCapabilities.PLAYER_QUEST_DATA)
+                                       Optional.ofNullable(member.getCapability(ModCapabilities.PLAYER_QUEST_DATA))
                                           .ifPresent(
                                              data -> {
                                                 if (!checkAllPrerequisites(
@@ -305,7 +305,7 @@ public class ServerboundStartQuestPacket {
                            boolean anyAdded = false;
 
                            for (ServerboundStartQuestPacket.RewardData r : msg.rewards) {
-                              Item item = (Item)ForgeRegistries.ITEMS.getValue(r.itemId());
+                              Item item = (Item)BuiltInRegistries.ITEM.get(r.itemId());
                               if (item != null) {
                                  builder.add(() -> item, r.minCount(), r.maxCount(), r.chance());
                                  anyAdded = true;
@@ -466,7 +466,7 @@ public class ServerboundStartQuestPacket {
 
    private static boolean hasAdvancement(ServerPlayer player, String advancementId) {
       try {
-         Advancement adv = player.getServer().getAdvancements().getAdvancement(new ResourceLocation(advancementId));
+         Advancement adv = player.getServer().getAdvancements().getAdvancement(ResourceLocation.parse(advancementId));
          return adv != null && player.getAdvancements().getOrStartProgress(adv).isDone();
       } catch (Exception var3) {
          return false;

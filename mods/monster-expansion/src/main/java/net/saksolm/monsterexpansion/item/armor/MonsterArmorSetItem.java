@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.item.armor;
 
+import net.saksolm.monsterexpansion.item.ClientExtensionsProvider;
+import net.minecraft.world.item.Item;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
@@ -14,11 +16,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.event.ModEventBusEventsClient;
 import org.jetbrains.annotations.Nullable;
 
-public class MonsterArmorSetItem extends MonsterArmorItem {
+public class MonsterArmorSetItem extends MonsterArmorItem implements ClientExtensionsProvider {
    private final ResourceLocation armorTexture;
    private final List<MonsterArmorSetItem.TooltipEntry> tooltipEntries;
 
@@ -35,6 +37,7 @@ public class MonsterArmorSetItem extends MonsterArmorItem {
       this.tooltipEntries = tooltipEntries;
    }
 
+   @Override
    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
       consumer.accept(ModEventBusEventsClient.getArmorRenderProperties());
    }
@@ -44,7 +47,7 @@ public class MonsterArmorSetItem extends MonsterArmorItem {
       return this.armorTexture.toString();
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       for (MonsterArmorSetItem.TooltipEntry entry : this.tooltipEntries) {
          if (entry.translationKey().isEmpty()) {
             pTooltipComponents.add(Component.literal(""));

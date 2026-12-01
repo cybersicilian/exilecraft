@@ -13,7 +13,7 @@ import net.saksolm.monsterexpansion.screen.entry.DropEntry;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class DropsPage implements IPage {
-   private static final ResourceLocation TAB_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_drops_button.png");
+   private static final ResourceLocation TAB_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_drops_button.png");
    private static final int TAB_TEX_W = 22;
    private static final int TAB_TEX_H = 16;
    private static final float TAB_SCALE = 1.0F;
@@ -25,7 +25,7 @@ public class DropsPage implements IPage {
    private static final int TAB_BOT_LIT = 12093780;
    private static final int TAB_HI_LIT = 14924159;
    private static final int TAB_SH_LIT = 16771009;
-   private static final ResourceLocation GUIDEBOOK_STAR = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_star.png");
+   private static final ResourceLocation GUIDEBOOK_STAR = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_star.png");
    private static final int STAR_SIZE = 7;
    private static final int STAR_GAP = 2;
    private static final int BOX_LEFT = 58;

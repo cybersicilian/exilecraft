@@ -26,7 +26,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> extends LivingEntity {
@@ -81,11 +80,11 @@ public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> ext
       return pSource == this.damageSources().inWall() || pSource == this.damageSources().cramming() || super.isInvulnerableTo(pSource);
    }
 
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(DATA_WIDTH, 1.0F);
-      this.entityData.define(DATA_HEIGHT, 1.0F);
-      this.entityData.define(PARENT_UUID, Optional.empty());
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(DATA_WIDTH, 1.0F);
+      builder.define(DATA_HEIGHT, 1.0F);
+      builder.define(PARENT_UUID, Optional.empty());
    }
 
    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey) {
@@ -194,10 +193,6 @@ public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> ext
       return false;
    }
 
-   @NotNull
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 
    public boolean is(@NotNull Entity pEntity) {
       return this == pEntity || this.parent == pEntity;

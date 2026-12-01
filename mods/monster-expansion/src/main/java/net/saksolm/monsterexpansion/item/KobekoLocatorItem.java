@@ -60,7 +60,7 @@ public class KobekoLocatorItem extends Item {
          } else if (playerData.contains("KobekoLastDim") && playerData.contains("KobekoLastPos")) {
             String dimString = playerData.getString("KobekoLastDim");
             long posLong = playerData.getLong("KobekoLastPos");
-            ResourceKey<Level> dimKey = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimString));
+            ResourceKey<Level> dimKey = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(dimString));
             ServerLevel targetLevel = pLevel.getServer().getLevel(dimKey);
             if (targetLevel == null) {
                serverPlayer.sendSystemMessage(Component.literal("Error: Could not find your Kobeko's dimension.").withStyle(ChatFormatting.RED));
@@ -195,7 +195,7 @@ public class KobekoLocatorItem extends Item {
       return null;
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.kobeko_locator.description").setStyle(Style.EMPTY.withColor(TextColor.fromRgb(3881787)))
       );

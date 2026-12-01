@@ -10,16 +10,16 @@ import net.saksolm.monsterexpansion.entity.custom.LeivekilthEntity;
 
 public class LeivekilthAerialBehaviorTree extends BehaviorTree<LeivekilthEntity> {
    public LeivekilthAerialBehaviorTree() {
-      this.root = new ParallelNode(
-         new SelectorNode(
-            new WeightedSelectorNode(
-               new ScoredAction(LeivekilthEntity::tryAirTailswipe, LeivekilthEntity::startAirTailswipe),
-               new ScoredAction(LeivekilthEntity::tryAirBreath, LeivekilthEntity::startAirBreath),
-               new ScoredAction(LeivekilthEntity::trySupercoolDetonation, LeivekilthEntity::startSupercoolDetonation),
-               new ScoredAction(LeivekilthEntity::tryAirBombard, LeivekilthEntity::startAirBombard)
+      this.root = new ParallelNode<LeivekilthEntity>(
+         new SelectorNode<LeivekilthEntity>(
+            new WeightedSelectorNode<LeivekilthEntity>(
+               new ScoredAction<LeivekilthEntity>(LeivekilthEntity::tryAirTailswipe, LeivekilthEntity::startAirTailswipe),
+               new ScoredAction<LeivekilthEntity>(LeivekilthEntity::tryAirBreath, LeivekilthEntity::startAirBreath),
+               new ScoredAction<LeivekilthEntity>(LeivekilthEntity::trySupercoolDetonation, LeivekilthEntity::startSupercoolDetonation),
+               new ScoredAction<LeivekilthEntity>(LeivekilthEntity::tryAirBombard, LeivekilthEntity::startAirBombard)
             )
          ),
-         new ActionNode(LeivekilthEntity::updateAerialMovement)
+         new ActionNode<LeivekilthEntity>(LeivekilthEntity::updateAerialMovement)
       );
    }
 }

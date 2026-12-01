@@ -3,10 +3,9 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
-public class ServerboundClimbSyncPacket {
+public class ServerboundClimbSyncPacket implements ModPacket {
    private final float wallYaw;
    private final int direction;
    private final float inputX;
@@ -33,8 +32,8 @@ public class ServerboundClimbSyncPacket {
       buf.writeFloat(this.inputY);
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null && player.getVehicle() instanceof ArborixEntity arborix) {

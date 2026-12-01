@@ -3,10 +3,9 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
-public class ArborixGlidePacket {
+public class ArborixGlidePacket implements ModPacket {
    private final boolean wasClimbing;
 
    public ArborixGlidePacket(boolean wasClimbing) {
@@ -21,8 +20,8 @@ public class ArborixGlidePacket {
       return new ArborixGlidePacket(buffer.readBoolean());
    }
 
-   public static void handle(ArborixGlidePacket message, Supplier<Context> contextSupplier) {
-      Context context = contextSupplier.get();
+   public static void handle(ArborixGlidePacket message, Supplier<PacketContext> contextSupplier) {
+      PacketContext context = contextSupplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null && player.getVehicle() instanceof ArborixEntity arborix) {

@@ -12,7 +12,7 @@ public class ModTags {
       public static final TagKey<Block> IGNATHOS_FUELS = tag("ignathos_fuels");
 
       private static TagKey<Block> tag(String name) {
-         return BlockTags.create(new ResourceLocation("monsterexpansion", name));
+         return BlockTags.create(ResourceLocation.fromNamespaceAndPath("monsterexpansion", name));
       }
    }
 
@@ -20,7 +20,7 @@ public class ModTags {
       public static final TagKey<Item> SAFE_TO_USE_WHILE_RIDING = tag("safe_to_use_while_riding");
 
       private static TagKey<Item> tag(String name) {
-         return ItemTags.create(new ResourceLocation("monsterexpansion", name));
+         return ItemTags.create(ResourceLocation.fromNamespaceAndPath("monsterexpansion", name));
       }
    }
 }

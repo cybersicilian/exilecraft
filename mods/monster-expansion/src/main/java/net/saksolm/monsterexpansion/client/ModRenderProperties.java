@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.item.ModItems;
 import net.saksolm.monsterexpansion.item.armor.client.IgnathosBootsModel;
 import net.saksolm.monsterexpansion.item.armor.client.IgnathosChestplateModel;

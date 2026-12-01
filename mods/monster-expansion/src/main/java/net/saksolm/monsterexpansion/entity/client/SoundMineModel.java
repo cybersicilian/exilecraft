@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 public class SoundMineModel<T extends Entity> extends EntityModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "sound_mine"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "sound_mine"), "main");
    private final ModelPart outer_shell;
    private final ModelPart inner_shell;
 
@@ -47,8 +47,8 @@ public class SoundMineModel<T extends Entity> extends EntityModel<T> {
       this.inner_shell.zRot = ageInTicks * 0.04F;
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.outer_shell.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-      this.inner_shell.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.outer_shell.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+      this.inner_shell.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 }

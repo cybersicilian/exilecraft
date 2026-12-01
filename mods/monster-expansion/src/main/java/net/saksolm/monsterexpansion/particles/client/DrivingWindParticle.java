@@ -101,8 +101,8 @@ public class DrivingWindParticle extends TextureSheetParticle implements IForced
       this.forceRender = force;
    }
 
-   public boolean shouldCull() {
-      return this.forceRender ? false : super.shouldCull();
+   public AABB getRenderBoundingBox(float partialTicks) {
+      return this.forceRender ? AABB.INFINITE : super.getRenderBoundingBox(partialTicks);
    }
 
    public static class Provider implements ParticleProvider<ColorParticleOptions> {

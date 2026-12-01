@@ -8,12 +8,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.particles.CustomParticles;
 
-public class GenericParticlePacket {
+public class GenericParticlePacket implements ModPacket {
    private final ParticleOptions particle;
    private final Vec3 pos;
    private final Vec3 velocity;
@@ -55,8 +54,8 @@ public class GenericParticlePacket {
       return (T)type.getDeserializer().fromNetwork(type, buffer);
    }
 
-   public static void handle(GenericParticlePacket message, Supplier<Context> contextSupplier) {
-      Context context = contextSupplier.get();
+   public static void handle(GenericParticlePacket message, Supplier<PacketContext> contextSupplier) {
+      PacketContext context = contextSupplier.get();
       context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GenericParticlePacket.ClientPacketHandler.handleParticle(message)));
       context.setPacketHandled(true);
    }

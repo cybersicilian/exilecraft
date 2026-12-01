@@ -11,13 +11,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLivingEvent.Pre;
-import net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLivingEvent.Pre;
+import net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
+import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.saksolm.monsterexpansion.entity.client.ArborixModel;
 import net.saksolm.monsterexpansion.entity.client.ArborixRenderer;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
@@ -25,7 +25,7 @@ import org.joml.Matrix4f;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE,
+   bus = Bus.GAME,
    value = {Dist.CLIENT}
 )
 public class ArborixPassengerRenderHandler {

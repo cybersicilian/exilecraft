@@ -10,22 +10,21 @@ import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent.Post;
-import net.minecraftforge.client.event.RenderLevelStageEvent.Stage;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Post;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.entity.util.DamageTypes;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE,
+   bus = Bus.GAME,
    value = {Dist.CLIENT}
 )
 public class DamageIndicatorRenderer {
@@ -47,8 +46,8 @@ public class DamageIndicatorRenderer {
    }
 
    @SubscribeEvent
-   public static void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END) {
+   public static void onClientTick(ClientTickEvent.Post event) {
+      if (true) {
          Minecraft mc = Minecraft.getInstance();
          if (mc.level != null && !mc.isPaused()) {
             DamageIndicatorManager.tick();

@@ -21,7 +21,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.client.ClientQuestData;
 import net.saksolm.monsterexpansion.data.QuestDataManager;
 import net.saksolm.monsterexpansion.network.ModNetwork;
@@ -44,7 +44,7 @@ public class QuestOverviewPage implements IPage {
    private static final int TAB_SH_LIT = 16771009;
    private static final int R_BASE = 250;
    private static final int R_ZONE = 218;
-   private static final ResourceLocation GUIDEBOOK_STAR = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_star.png");
+   private static final ResourceLocation GUIDEBOOK_STAR = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_star.png");
    private static final int STAR_SIZE = 7;
    private static final int STAR_GAP = 2;
    private static final int DIFF_STARS_Y = 168;
@@ -70,7 +70,7 @@ public class QuestOverviewPage implements IPage {
    private static final int DESC_Y_BOTTOM = 269;
    private static final int DESC_VISIBLE_H = 30;
    private static final float DESC_SCALE = 0.7F;
-   private static final ResourceLocation QUEST_START_BUTTON = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_quest_start_button.png");
+   private static final ResourceLocation QUEST_START_BUTTON = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_quest_start_button.png");
    private static final int BTN_W = 29;
    private static final int BTN_FULL_H = 62;
    private static final int BTN_STATE_H = 31;
@@ -407,7 +407,7 @@ public class QuestOverviewPage implements IPage {
       try {
          Minecraft mc = Minecraft.getInstance();
          if (mc.player != null && mc.player.connection != null) {
-            Advancement advancement = mc.player.connection.getAdvancements().getAdvancements().get(new ResourceLocation(advancementId));
+            Advancement advancement = mc.player.connection.getAdvancements().getAdvancements().get(ResourceLocation.parse(advancementId));
             if (advancement != null && advancement.getDisplay() != null) {
                return advancement.getDisplay().getTitle().getString();
             }
@@ -539,7 +539,7 @@ public class QuestOverviewPage implements IPage {
 
       for (String id : entry.manualBiomes) {
          try {
-            biomeIds.add(new ResourceLocation(id));
+            biomeIds.add(ResourceLocation.parse(id));
          } catch (Exception var14) {
          }
       }
@@ -564,7 +564,7 @@ public class QuestOverviewPage implements IPage {
 
       for (String id : entry.manualStructures) {
          try {
-            structureIds.add(new ResourceLocation(id));
+            structureIds.add(ResourceLocation.parse(id));
          } catch (Exception var12) {
          }
       }
@@ -588,7 +588,7 @@ public class QuestOverviewPage implements IPage {
       List<ServerboundStartQuestPacket.RewardData> rewardData = new ArrayList<>();
 
       for (RewardEntry r : entry.rewards) {
-         ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(r.item().get());
+         ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(r.item().get());
          if (itemId != null) {
             rewardData.add(new ServerboundStartQuestPacket.RewardData(itemId, r.minCount(), r.maxCount(), r.chance()));
          }

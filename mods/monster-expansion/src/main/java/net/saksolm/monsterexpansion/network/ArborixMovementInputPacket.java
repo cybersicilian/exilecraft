@@ -4,11 +4,10 @@ import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
 
-public class ArborixMovementInputPacket {
+public class ArborixMovementInputPacket implements ModPacket {
    private final boolean hasInput;
 
    public ArborixMovementInputPacket(boolean hasInput) {
@@ -23,8 +22,8 @@ public class ArborixMovementInputPacket {
       return new ArborixMovementInputPacket(buffer.readBoolean());
    }
 
-   public static void handle(ArborixMovementInputPacket message, Supplier<Context> contextSupplier) {
-      Context context = contextSupplier.get();
+   public static void handle(ArborixMovementInputPacket message, Supplier<PacketContext> contextSupplier) {
+      PacketContext context = contextSupplier.get();
       context.enqueueWork(
          () -> {
             ServerPlayer player = context.getSender();

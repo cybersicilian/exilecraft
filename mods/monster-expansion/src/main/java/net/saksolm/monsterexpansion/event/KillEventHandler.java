@@ -5,10 +5,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.data.MonsterRefManager;
 import net.saksolm.monsterexpansion.network.KillSyncPacket;
 import net.saksolm.monsterexpansion.network.ModNetwork;
@@ -29,7 +29,7 @@ public class KillEventHandler {
    public void onPlayerLogin(PlayerLoggedInEvent event) {
       if (event.getEntity() instanceof ServerPlayer player) {
          for (MonsterRef ref : MonsterRefManager.INSTANCE.getAll()) {
-            EntityType<?> type = (EntityType<?>)ForgeRegistries.ENTITY_TYPES.getValue(ref.entityId);
+            EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(ref.entityId);
             if (type != null) {
                int count = player.getStats().getValue(Stats.ENTITY_KILLED.get(type));
                ModNetwork.sendToPlayer(new KillSyncPacket(ref.entityId, count), player);
@@ -42,7 +42,7 @@ public class KillEventHandler {
    public void onLivingDeath(LivingDeathEvent event) {
       LivingEntity victim = event.getEntity();
       EntityType<?> type = victim.getType();
-      ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(type);
+      ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
       if (key != null && isTracked(key)) {
          if (event.getSource().getEntity() instanceof ServerPlayer player) {
             int var7 = player.getStats().getValue(Stats.ENTITY_KILLED.get(type)) + 1;

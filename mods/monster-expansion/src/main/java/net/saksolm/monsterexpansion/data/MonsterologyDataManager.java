@@ -17,7 +17,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import net.saksolm.monsterexpansion.screen.entry.MonsterRef;
 import net.saksolm.monsterexpansion.screen.entry.MonsterologyEntry;
@@ -72,7 +72,7 @@ public class MonsterologyDataManager extends SimpleJsonResourceReloadListener {
             if (obj.has("biome_tag") && !obj.get("biome_tag").isJsonNull()) {
                String tagStr = GsonHelper.getAsString(obj, "biome_tag");
                if (!tagStr.isEmpty()) {
-                  biomeTag = new ResourceLocation(tagStr);
+                  biomeTag = ResourceLocation.parse(tagStr);
                }
             }
 
@@ -81,11 +81,11 @@ public class MonsterologyDataManager extends SimpleJsonResourceReloadListener {
             ResourceLocation silhouette = null;
             ResourceLocation hitzones = null;
             if (obj.has("silhouette_texture")) {
-               silhouette = new ResourceLocation(GsonHelper.getAsString(obj, "silhouette_texture"));
+               silhouette = ResourceLocation.parse(GsonHelper.getAsString(obj, "silhouette_texture"));
             }
 
             if (obj.has("hitzone_texture")) {
-               hitzones = new ResourceLocation(GsonHelper.getAsString(obj, "hitzone_texture"));
+               hitzones = ResourceLocation.parse(GsonHelper.getAsString(obj, "hitzone_texture"));
             }
 
             int iceWeakness = GsonHelper.getAsInt(obj, "ice_effectiveness", 0);
@@ -100,7 +100,7 @@ public class MonsterologyDataManager extends SimpleJsonResourceReloadListener {
                   String chance = GsonHelper.getAsString(dObj, "chance", "100%");
                   boolean tail = GsonHelper.getAsBoolean(dObj, "tail_drop", false);
                   if (!itemId.isEmpty()) {
-                     Item item = (Item)ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
+                     Item item = (Item)BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
                      if (item != null) {
                         drops.add(new MonsterologyEntry.DropData(new ItemStack(item), rarity, range, chance, tail));
                      } else {
@@ -110,7 +110,7 @@ public class MonsterologyDataManager extends SimpleJsonResourceReloadListener {
                }
             }
 
-            ResourceLocation refLoc = new ResourceLocation(monsterRefId);
+            ResourceLocation refLoc = ResourceLocation.parse(monsterRefId);
             String ns = refLoc.getNamespace();
             String path = refLoc.getPath();
             return new MonsterologyEntry(

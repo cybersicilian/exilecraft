@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.item;
 
+import java.util.Optional;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -476,7 +477,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
    @Override
    protected void tick(Player player, ItemStack stack, IWeaponActionState state, Level level, long currentTick) {
       if (!level.isClientSide) {
-         player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
             if (rollCap.isRolling() && !state.getCurrentAction().equals("IDLE")) {
                this.forceIdle(state, level);
             }
@@ -957,7 +958,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
                break;
             case "IDLE":
                if (this.isRightClickHeld(state)) {
-                  player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+                  Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
                      if (rollCap.isRolling() && rollCap.getTimer() < 10) {
                         rollCap.setRolling(false);
                         this.performTackle(player, stack, state, level, currentTick);
@@ -976,7 +977,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
       String currentAction = state.getCurrentAction();
       long actionDuration = currentTick - state.getActionStartTick();
       AtomicBoolean isRolling = new AtomicBoolean(false);
-      player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+      Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
          if (rollCap.isRolling()) {
             this.forceIdle(state, level);
             isRolling.set(true);
@@ -1102,7 +1103,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
    }
 
    private void performLeapingSlash(Player player, ItemStack stack, IWeaponActionState state, Level level, long currentTick) {
-      player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+      Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
          if (rollCap.isRolling()) {
             this.forceIdle(state, level);
          }
@@ -1126,7 +1127,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
 
    private void performSlash(Player player, ItemStack stack, IWeaponActionState state, Level level, long currentTick, int stage) {
       new AtomicBoolean(false);
-      player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+      Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
          if (rollCap.isRolling()) {
             this.forceIdle(state, level);
          }

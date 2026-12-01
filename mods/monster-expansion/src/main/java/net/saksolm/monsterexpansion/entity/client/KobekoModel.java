@@ -17,7 +17,7 @@ import net.saksolm.monsterexpansion.entity.animations.KobekoModelAnimations;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 public class KobekoModel<T extends KobekoEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "kobekomodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "kobekomodel"), "main");
    public final ModelPart Kobeko;
    public final ModelPart torso;
    public final ModelPart upper;
@@ -190,8 +190,8 @@ public class KobekoModel<T extends KobekoEntity> extends HierarchicalModel<T> {
       this.animate(entity.sitEndAnimation, KobekoModelAnimations.sit_end, ageInTicks, 1.0F);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.Kobeko.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.Kobeko.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

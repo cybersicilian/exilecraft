@@ -3,10 +3,9 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.SkrytheEntity;
 
-public class RiderInputPacket {
+public class RiderInputPacket implements ModPacket {
    private final boolean isJumping;
    private final boolean isDescending;
 
@@ -24,8 +23,8 @@ public class RiderInputPacket {
       return new RiderInputPacket(buffer.readBoolean(), buffer.readBoolean());
    }
 
-   public static void handle(RiderInputPacket message, Supplier<Context> contextSupplier) {
-      Context context = contextSupplier.get();
+   public static void handle(RiderInputPacket message, Supplier<PacketContext> contextSupplier) {
+      PacketContext context = contextSupplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null && player.getVehicle() instanceof SkrytheEntity skrythe) {

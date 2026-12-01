@@ -12,13 +12,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.saksolm.monsterexpansion.item.CharcrawItem;
 
 @OnlyIn(Dist.CLIENT)
 public class CharcrawRenderer extends BlockEntityWithoutLevelRenderer {
-   public static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/item/charcraw.png");
+   public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/item/charcraw.png");
    private final CharcrawModel model;
    private final AnimationState chargeState = new AnimationState();
 
@@ -42,7 +42,7 @@ public class CharcrawRenderer extends BlockEntityWithoutLevelRenderer {
       poseStack.translate(0.5, 0.0, 0.5);
       poseStack.scale(1.0F, -1.0F, -1.0F);
       VertexConsumer vertexConsumer = ItemRenderer.getFoilBufferDirect(buffer, RenderType.entityCutout(TEXTURE), false, stack.hasFoil());
-      this.model.renderToBuffer(poseStack, vertexConsumer, packedLight, packedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
+      this.model.renderToBuffer(poseStack, vertexConsumer, packedLight, packedOverlay, -1);
       poseStack.popPose();
    }
 }

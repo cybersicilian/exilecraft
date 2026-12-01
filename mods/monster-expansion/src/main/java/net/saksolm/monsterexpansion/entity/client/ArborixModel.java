@@ -27,7 +27,7 @@ import net.saksolm.monsterexpansion.entity.util.BoneTransform;
 import net.saksolm.monsterexpansion.entity.util.SmoothRotator;
 
 public class ArborixModel<T extends ArborixEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "arborixmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "arborixmodel"), "main");
    private long frameAnimHash = 0L;
    private int frameAnimBit = 0;
    protected final ModelPart root;
@@ -1305,8 +1305,8 @@ public class ArborixModel<T extends ArborixEntity> extends HierarchicalModel<T> 
       this.body.zRot = this.body.zRot - entity.bodyRotator.getValue() * (float) (Math.PI / 180.0);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

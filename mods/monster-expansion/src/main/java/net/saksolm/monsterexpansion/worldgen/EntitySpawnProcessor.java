@@ -44,7 +44,7 @@ public class EntitySpawnProcessor extends StructureProcessor {
          CompoundTag nbt = currentBlockInfo.nbt();
          if (nbt != null && nbt.contains("EntityType")) {
             String entityTypeId = nbt.getString("EntityType");
-            ResourceLocation entityRL = new ResourceLocation(entityTypeId);
+            ResourceLocation entityRL = ResourceLocation.parse(entityTypeId);
             EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(entityRL);
             if (type != null && type != EntityType.PIG) {
                if (level instanceof ServerLevelAccessor levelAccessor) {

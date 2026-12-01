@@ -15,7 +15,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
@@ -40,10 +39,10 @@ public class ShockwaveEntity extends Entity {
       this.setLifetime(lifetime);
    }
 
-   protected void defineSynchedData() {
-      this.entityData.define(DATA_RADIUS, 0.0F);
-      this.entityData.define(DATA_MAX_RADIUS, 15.0F);
-      this.entityData.define(DATA_LIFETIME, 40);
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      builder.define(DATA_RADIUS, 0.0F);
+      builder.define(DATA_MAX_RADIUS, 15.0F);
+      builder.define(DATA_LIFETIME, 40);
    }
 
    public void tick() {
@@ -118,7 +117,4 @@ public class ShockwaveEntity extends Entity {
       pCompound.putFloat("Damage", this.damage);
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

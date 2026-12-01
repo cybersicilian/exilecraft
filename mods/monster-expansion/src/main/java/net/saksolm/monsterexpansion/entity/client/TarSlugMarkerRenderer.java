@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.client;
 
+import net.minecraft.util.FastColor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -11,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.projectile.TarSlugMarkerEntity;
 
 public class TarSlugMarkerRenderer extends EntityRenderer<TarSlugMarkerEntity> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/tar_slug.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/tar_slug.png");
    private final TarSlugMarkerModel<TarSlugMarkerEntity> model;
 
    public TarSlugMarkerRenderer(Context pContext) {
@@ -37,7 +38,7 @@ public class TarSlugMarkerRenderer extends EntityRenderer<TarSlugMarkerEntity> {
       pPoseStack.mulPose(Axis.YP.rotationDegrees(180.0F - pEntity.getYRot()));
       this.model.setupAnim(pEntity, 0.0F, 0.0F, (float)pEntity.tickCount + pPartialTicks, 0.0F, 0.0F);
       this.model
-         .renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucentEmissive(this.getTextureLocation(pEntity))), 15728880, OverlayTexture.NO_OVERLAY, rgb, rgb, rgb, alpha);
+         .renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucentEmissive(this.getTextureLocation(pEntity))), 15728880, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.colorFromFloat(alpha, rgb, rgb, rgb));
       pPoseStack.popPose();
       super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
    }

@@ -20,11 +20,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.entity.custom.effect.ShockwaveEntity;
 import net.saksolm.monsterexpansion.entity.custom.effect.SmashedGroundEffectEntity;
 import net.saksolm.monsterexpansion.item.ModItems;
@@ -38,7 +38,7 @@ import net.saksolm.monsterexpansion.sounds.ModSounds;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class SkrytheSetBonusEvents {
    private static final UUID KNOCKBACK_RESISTANCE_UUID = UUID.fromString("0a647d95-8857-4148-be26-9a293f0b2f90");
@@ -91,7 +91,7 @@ public class SkrytheSetBonusEvents {
 
          if (isFullSetWorn(player)) {
             if (knockbackResistance.getModifier(KNOCKBACK_RESISTANCE_UUID) == null) {
-               knockbackResistance.addTransientModifier(new AttributeModifier(KNOCKBACK_RESISTANCE_UUID, "Skrythe Set Bonus", 4.0, Operation.ADDITION));
+               knockbackResistance.addTransientModifier(new AttributeModifier(KNOCKBACK_RESISTANCE_UUID, "Skrythe Set Bonus", 4.0, Operation.ADD_VALUE));
             }
          } else {
             knockbackResistance.removeModifier(KNOCKBACK_RESISTANCE_UUID);

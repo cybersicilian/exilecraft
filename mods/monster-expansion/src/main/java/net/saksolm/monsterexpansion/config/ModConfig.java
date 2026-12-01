@@ -1,14 +1,14 @@
 package net.saksolm.monsterexpansion.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
-import net.minecraftforge.common.ForgeConfigSpec.Builder;
-import net.minecraftforge.common.ForgeConfigSpec.DoubleValue;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
+import net.neoforged.neoforge.common.ModConfigSpec.Builder;
+import net.neoforged.neoforge.common.ModConfigSpec.DoubleValue;
 
 public class ModConfig {
-   public static final ForgeConfigSpec SERVER_SPEC;
+   public static final ModConfigSpec SERVER_SPEC;
    public static final ModConfig.Server SERVER;
-   public static final ForgeConfigSpec CLIENT_SPEC;
+   public static final ModConfigSpec CLIENT_SPEC;
    public static final ModConfig.Client CLIENT;
 
    static {

@@ -1,19 +1,19 @@
 package net.saksolm.monsterexpansion.event;
 
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.config.RollConfig;
 import net.saksolm.monsterexpansion.effect.ModEffects;
@@ -29,7 +29,7 @@ public class RollEventsClient {
    @SubscribeEvent
    public static void onInputUpdate(MovementInputUpdateEvent event) {
       if (event.getEntity() instanceof LocalPlayer player) {
-         player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(cap -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(cap -> {
             if (cap.isRolling()) {
                event.getInput().forwardImpulse = 0.0F;
                event.getInput().leftImpulse = 0.0F;
@@ -41,14 +41,14 @@ public class RollEventsClient {
    }
 
    @SubscribeEvent
-   public static void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END) {
+   public static void onClientTick(ClientTickEvent.Post event) {
+      if (true) {
          Minecraft mc = Minecraft.getInstance();
          LocalPlayer player = mc.player;
          if (player != null) {
             while (KeyInit.ROLL_KEY.consumeClick()) {
-               if (player.onGround() && !player.hasEffect((MobEffect)ModEffects.DISCOMBOBULATED.get()) && !player.hasEffect((MobEffect)ModEffects.STUNNED.get())) {
-                  player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+               if (player.onGround() && !player.hasEffect(ModEffects.DISCOMBOBULATED) && !player.hasEffect(ModEffects.STUNNED)) {
+                  Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
                      if (rollCap.getCooldown() <= 0 && !rollCap.isRolling()) {
                         float forward = 0.0F;
                         float strafe = 0.0F;
@@ -78,11 +78,11 @@ public class RollEventsClient {
    }
 
    @SubscribeEvent
-   public static void onPlayerTick(PlayerTickEvent event) {
-      if (event.phase == Phase.END && event.player.level().isClientSide) {
-         event.player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(rollCap -> {
+   public static void onPlayerTick(PlayerTickEvent.Post event) {
+      if (event.getEntity().level().isClientSide) {
+         Optional.ofNullable(event.getEntity().getCapability(ModCapabilities.ROLL_DATA)).ifPresent(rollCap -> {
             rollCap.decreaseCooldown();
-            event.player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(animCap -> {
+            Optional.ofNullable(event.getEntity().getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(animCap -> {
                if (animCap.isPlaying() && animCap.getAnimationID() != null && animCap.getAnimationID().equals(RollPacket.ROLL_ANIM) && !rollCap.isRolling()) {
                   rollCap.setRolling(true);
                   rollCap.setTimer(animCap.getTimer());
@@ -95,17 +95,17 @@ public class RollEventsClient {
                if (timer > 15) {
                   float lockedYaw = rollCap.getRollYaw();
                   Vec3 dir = Vec3.directionFromRotation(0.0F, lockedYaw).scale(RollConfig.rollSpeed).scale(0.65F);
-                  double yVel = event.player.getDeltaMovement().y;
-                  event.player.setDeltaMovement(dir.x * 0.7F, yVel, dir.z * 0.7F);
-               } else if (event.player.onGround()) {
-                  event.player.setDeltaMovement(event.player.getDeltaMovement().multiply(0.8, 1.0, 0.8));
+                  double yVel = event.getEntity().getDeltaMovement().y;
+                  event.getEntity().setDeltaMovement(dir.x * 0.7F, yVel, dir.z * 0.7F);
+               } else if (event.getEntity().onGround()) {
+                  event.getEntity().setDeltaMovement(event.getEntity().getDeltaMovement().multiply(0.8, 1.0, 0.8));
                }
 
-               if (!event.player.isLocalPlayer()) {
+               if (!event.getEntity().isLocalPlayer()) {
                   float lockedYaw = rollCap.getRollYaw();
-                  event.player.setYBodyRot(lockedYaw);
-                  event.player.setYHeadRot(lockedYaw);
-                  event.player.walkAnimation.setSpeed(0.0F);
+                  event.getEntity().setYBodyRot(lockedYaw);
+                  event.getEntity().setYHeadRot(lockedYaw);
+                  event.getEntity().walkAnimation.setSpeed(0.0F);
                }
             }
          });
@@ -117,7 +117,7 @@ public class RollEventsClient {
       if (event.isAttack() || event.isUseItem()) {
          LocalPlayer player = Minecraft.getInstance().player;
          if (player != null) {
-            player.getCapability(ModCapabilities.ROLL_DATA).ifPresent(cap -> {
+            Optional.ofNullable(player.getCapability(ModCapabilities.ROLL_DATA)).ifPresent(cap -> {
                if (cap.isRolling()) {
                   event.setCanceled(true);
                   event.setSwingHand(false);

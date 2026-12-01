@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.item.armor;
 
+import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap.Builder;
@@ -25,7 +26,7 @@ public abstract class MonsterArmorItem extends ArmorItem {
    };
    private final int defenseValue;
 
-   public MonsterArmorItem(ArmorMaterial material, Type type, Properties properties, int defenseValue) {
+   public MonsterArmorItem(Holder<ArmorMaterial> material, Type type, Properties properties, int defenseValue) {
       super(material, type, properties);
       this.defenseValue = defenseValue;
    }
@@ -49,7 +50,7 @@ public abstract class MonsterArmorItem extends ArmorItem {
 
          int slotIndex = slot.getIndex();
          builder.put(
-            (Attribute)ModAttributes.DEFENSE.get(), new AttributeModifier(DEFENSE_UUIDS[slotIndex], "Defense", (double)this.defenseValue, Operation.ADDITION)
+            ModAttributes.DEFENSE, new AttributeModifier(DEFENSE_UUIDS[slotIndex], "Defense", (double)this.defenseValue, Operation.ADD_VALUE)
          );
          return builder.build();
       }

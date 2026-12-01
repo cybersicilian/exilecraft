@@ -4,12 +4,12 @@ import java.lang.reflect.Field;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLivingEvent.Post;
-import net.minecraftforge.client.event.RenderLivingEvent.Pre;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLivingEvent.Post;
+import net.neoforged.neoforge.client.event.RenderLivingEvent.Pre;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 
@@ -24,7 +24,7 @@ public class CloakedEffectInvisibilityEvents {
    @SubscribeEvent
    public static void onRenderLivingPre(Pre event) {
       LivingEntity entity = event.getEntity();
-      if (entity.hasEffect((MobEffect)ModEffects.CLOAKED.get())) {
+      if (entity.hasEffect(ModEffects.CLOAKED)) {
          trySetShadowRadius(event.getRenderer(), 0.0F);
          event.setCanceled(true);
       }

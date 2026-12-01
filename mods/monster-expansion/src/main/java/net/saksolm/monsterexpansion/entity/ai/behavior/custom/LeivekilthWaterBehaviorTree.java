@@ -8,6 +8,6 @@ import net.saksolm.monsterexpansion.entity.custom.LeivekilthEntity;
 
 public class LeivekilthWaterBehaviorTree extends BehaviorTree<LeivekilthEntity> {
    public LeivekilthWaterBehaviorTree() {
-      this.root = new ParallelNode(new SelectorNode(new WeightedSelectorNode()));
+      this.root = new ParallelNode<LeivekilthEntity>(new SelectorNode<LeivekilthEntity>(new WeightedSelectorNode<LeivekilthEntity>()));
    }
 }

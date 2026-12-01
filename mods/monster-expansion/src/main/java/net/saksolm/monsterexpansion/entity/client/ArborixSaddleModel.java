@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
 public class ArborixSaddleModel<T extends ArborixEntity> extends ArborixModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "arborixsaddlemodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "arborixsaddlemodel"), "main");
 
    public ArborixSaddleModel(ModelPart root) {
       super(root);
@@ -173,7 +173,7 @@ public class ArborixSaddleModel<T extends ArborixEntity> extends ArborixModel<T>
    }
 
    @Override
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 }

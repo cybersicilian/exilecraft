@@ -11,10 +11,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
 
 public class FoundryCraftedTrigger extends SimpleCriterionTrigger<FoundryCraftedTrigger.TriggerInstance> {
-   private static final ResourceLocation ID = new ResourceLocation("monsterexpansion", "foundry_crafted");
+   private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "foundry_crafted");
 
    protected FoundryCraftedTrigger.TriggerInstance createInstance(JsonObject pJson, ContextAwarePredicate pPlayerPredicate, DeserializationContext pContext) {
-      ResourceLocation recipeId = new ResourceLocation(GsonHelper.getAsString(pJson, "recipe_id"));
+      ResourceLocation recipeId = ResourceLocation.parse(GsonHelper.getAsString(pJson, "recipe_id"));
       return new FoundryCraftedTrigger.TriggerInstance(ID, pPlayerPredicate, recipeId);
    }
 

@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.client;
 
+import net.minecraft.util.FastColor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -17,8 +18,8 @@ import net.saksolm.monsterexpansion.entity.layers.MonsterModelLayers;
 import org.jetbrains.annotations.Nullable;
 
 public class RhyzaRenderer extends MobRenderer<RhyzaEntity, RhyzaModel<RhyzaEntity>> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/rhyza.png");
-   private static final ResourceLocation ENRAGED_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/rhyza_enraged.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/rhyza.png");
+   private static final ResourceLocation ENRAGED_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/rhyza_enraged.png");
 
    public RhyzaRenderer(Context pContext) {
       super(pContext, new RhyzaModel(pContext.bakeLayer(MonsterModelLayers.RHYZA_LAYER)), 2.0F);
@@ -62,7 +63,7 @@ public class RhyzaRenderer extends MobRenderer<RhyzaEntity, RhyzaModel<RhyzaEnti
          RenderType renderType = RenderType.entityTranslucent(this.getTextureLocation(pEntity));
          VertexConsumer vertexConsumer = pBuffer.getBuffer(renderType);
          int packedOverlay = LivingEntityRenderer.getOverlayCoords(pEntity, 0.0F);
-         ((RhyzaModel)this.model).renderToBuffer(pPoseStack, vertexConsumer, pPackedLight, packedOverlay, 1.0F, 1.0F, 1.0F, alpha);
+         ((RhyzaModel)this.model).renderToBuffer(pPoseStack, vertexConsumer, pPackedLight, packedOverlay, FastColor.ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
          pPoseStack.popPose();
       }
    }

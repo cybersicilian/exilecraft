@@ -79,7 +79,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class IgnathosEntity extends AbstractLargeMonster<IgnathosEntity.Ability, IgnathosEntity.StaggerState> {
-   private static final Map<String, String> IGNATHOS_HIERARCHY = ImmutableMap.builder()
+   private static final Map<String, String> IGNATHOS_HIERARCHY = ImmutableMap.<String, String>builder()
       .put("torso", "root")
       .put("stomach", "torso")
       .put("chest", "stomach")
@@ -136,7 +136,7 @@ public class IgnathosEntity extends AbstractLargeMonster<IgnathosEntity.Ability,
       .put("feather16", "torso")
       .put("feather17", "torso")
       .build();
-   private static final Map<String, Vec3> IGNATHOS_DEFAULT_OFFSETS = ImmutableMap.builder()
+   private static final Map<String, Vec3> IGNATHOS_DEFAULT_OFFSETS = ImmutableMap.<String, Vec3>builder()
       .put("root", new Vec3(0.0, 1.05, -0.9))
       .put("torso", new Vec3(0.0, 0.9375, 0.0))
       .put("stomach", new Vec3(0.0, 0.2625, 0.6375))
@@ -194,7 +194,7 @@ public class IgnathosEntity extends AbstractLargeMonster<IgnathosEntity.Ability,
       .put("feather16", new Vec3(0.3978075, 0.42363, -0.376005))
       .put("feather17", new Vec3(-0.3978075, 0.42363, -0.376005))
       .build();
-   private static final Map<String, Vec3> IGNATHOS_DEFAULT_ROTATIONS = ImmutableMap.builder()
+   private static final Map<String, Vec3> IGNATHOS_DEFAULT_ROTATIONS = ImmutableMap.<String, Vec3>builder()
       .put("torso", new Vec3(0.2618F, 0.0, 0.0))
       .put("stomach", new Vec3(0.0, 0.0, 0.0))
       .put("chest", new Vec3(0.1745F, 0.0, 0.0))
@@ -548,25 +548,25 @@ public class IgnathosEntity extends AbstractLargeMonster<IgnathosEntity.Ability,
    }
 
    @Override
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(RUNNING, false);
-      this.entityData.define(HAS_FUEL, false);
-      this.entityData.define(TAIL_CUT, false);
-      this.entityData.define(RIGHT_CLAW_BREAK, false);
-      this.entityData.define(LEFT_CLAW_BREAK, false);
-      this.entityData.define(TURN_STATE, IgnathosEntity.TurnState.NONE.ordinal());
-      this.entityData.define(DASH_STATE, IgnathosEntity.DashState.NONE.ordinal());
-      this.entityData.define(FUEL_STATE, IgnathosEntity.FuelState.NONE.ordinal());
-      this.entityData.define(CHARGE_STATE, IgnathosEntity.ChargeState.NONE.ordinal());
-      this.entityData.define(REPOSITION_STATE, IgnathosEntity.RepositionState.NONE.ordinal());
-      this.entityData.define(MULTI_SPIT_STATE, IgnathosEntity.MultiSpitState.NONE.ordinal());
-      this.entityData.define(PECK_STATE, IgnathosEntity.PeckState.NONE.ordinal());
-      this.entityData.define(HELD_BLOCK, Optional.empty());
-      this.entityData.define(IS_LOOKING_AT, false);
-      this.entityData.define(LOOK_AT_X, 0.0F);
-      this.entityData.define(LOOK_AT_Y, 0.0F);
-      this.entityData.define(LOOK_AT_Z, 0.0F);
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(RUNNING, false);
+      builder.define(HAS_FUEL, false);
+      builder.define(TAIL_CUT, false);
+      builder.define(RIGHT_CLAW_BREAK, false);
+      builder.define(LEFT_CLAW_BREAK, false);
+      builder.define(TURN_STATE, IgnathosEntity.TurnState.NONE.ordinal());
+      builder.define(DASH_STATE, IgnathosEntity.DashState.NONE.ordinal());
+      builder.define(FUEL_STATE, IgnathosEntity.FuelState.NONE.ordinal());
+      builder.define(CHARGE_STATE, IgnathosEntity.ChargeState.NONE.ordinal());
+      builder.define(REPOSITION_STATE, IgnathosEntity.RepositionState.NONE.ordinal());
+      builder.define(MULTI_SPIT_STATE, IgnathosEntity.MultiSpitState.NONE.ordinal());
+      builder.define(PECK_STATE, IgnathosEntity.PeckState.NONE.ordinal());
+      builder.define(HELD_BLOCK, Optional.empty());
+      builder.define(IS_LOOKING_AT, false);
+      builder.define(LOOK_AT_X, 0.0F);
+      builder.define(LOOK_AT_Y, 0.0F);
+      builder.define(LOOK_AT_Z, 0.0F);
    }
 
    @Override

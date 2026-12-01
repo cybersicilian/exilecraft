@@ -6,16 +6,16 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.client.event.RegisterShadersEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent.AddLayers;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.client.DistortionShader;
 import net.saksolm.monsterexpansion.client.GreatswordChargeGlintLayer;
 import net.saksolm.monsterexpansion.client.ModRenderProperties;
@@ -92,33 +92,33 @@ public class ModEventBusEventsClient {
    @SubscribeEvent
    public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
       event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("monsterexpansion", "rendertype_split_text_bevel"), DefaultVertexFormat.POSITION_TEX),
+         new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rendertype_split_text_bevel"), DefaultVertexFormat.POSITION_TEX),
          shader -> SplitTextShader.BEVEL_INSTANCE = shader
       );
       event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("monsterexpansion", "rendertype_distortion_entity"), DefaultVertexFormat.NEW_ENTITY),
+         new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rendertype_distortion_entity"), DefaultVertexFormat.NEW_ENTITY),
          shader -> DistortionShader.ENTITY_INSTANCE = shader
       );
       event.registerShader(
          new ShaderInstance(
-            event.getResourceProvider(), new ResourceLocation("monsterexpansion", "rendertype_distortion_particle"), DefaultVertexFormat.PARTICLE
+            event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rendertype_distortion_particle"), DefaultVertexFormat.PARTICLE
          ),
          shader -> DistortionShader.PARTICLE_INSTANCE = shader
       );
       event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("monsterexpansion", "rendertype_entity_refraction"), DefaultVertexFormat.NEW_ENTITY),
+         new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rendertype_entity_refraction"), DefaultVertexFormat.NEW_ENTITY),
          shader -> DistortionShader.ENTITY_REFRACTION_INSTANCE = shader
       );
       event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("monsterexpansion", "particle_refraction"), DefaultVertexFormat.PARTICLE),
+         new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "particle_refraction"), DefaultVertexFormat.PARTICLE),
          shader -> DistortionShader.PARTICLE_REFRACTION_INSTANCE = shader
       );
       event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("monsterexpansion", "rendertype_quest_ripple"), DefaultVertexFormat.POSITION_TEX),
+         new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rendertype_quest_ripple"), DefaultVertexFormat.POSITION_TEX),
          shader -> QuestRippleShader.RIPPLE_INSTANCE = shader
       );
       event.registerShader(
-         new ShaderInstance(event.getResourceProvider(), new ResourceLocation("monsterexpansion", "rendertype_quest_completed"), DefaultVertexFormat.POSITION_TEX),
+         new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rendertype_quest_completed"), DefaultVertexFormat.POSITION_TEX),
          shader -> QuestCompletedShader.COMPLETED_INSTANCE = shader
       );
    }

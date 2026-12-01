@@ -1,6 +1,5 @@
 {
-  "replace": false,
-  "values": [
-    "monsterexpansion:skrythe"
-  ]
+  "asset_id": "monsterexpansion:skrythe",
+  "width": 3,
+  "height": 3
 }

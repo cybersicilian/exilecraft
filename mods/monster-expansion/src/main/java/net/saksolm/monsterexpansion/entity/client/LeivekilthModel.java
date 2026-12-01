@@ -25,7 +25,7 @@ import net.saksolm.monsterexpansion.entity.util.AnimationBlender;
 import net.saksolm.monsterexpansion.entity.util.BoneTransform;
 
 public class LeivekilthModel<T extends LeivekilthEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "leivekilthmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "leivekilthmodel"), "main");
    private long frameAnimHash = 0L;
    private int frameAnimBit = 0;
    private final ModelPart Leivekilth;
@@ -2115,8 +2115,8 @@ public class LeivekilthModel<T extends LeivekilthEntity> extends HierarchicalMod
       this.applyProceduralTailRotation(entity, ageInTicks);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.Leivekilth.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.Leivekilth.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.projectile;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -62,7 +63,7 @@ public class VolatileGlobEntity extends ThrowableProjectile {
       }
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    protected float getGravity() {

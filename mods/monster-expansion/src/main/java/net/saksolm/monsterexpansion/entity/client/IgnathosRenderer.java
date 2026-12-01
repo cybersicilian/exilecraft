@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class IgnathosRenderer extends MobRenderer<IgnathosEntity, IgnathosModel<IgnathosEntity>> {
-   private static final ResourceLocation BASE_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/ignathos.png");
+   private static final ResourceLocation BASE_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/ignathos.png");
 
    public IgnathosRenderer(Context pContext) {
       super(pContext, new IgnathosModel(pContext.bakeLayer(MonsterModelLayers.IGNATHOS_LAYER)), 2.0F);

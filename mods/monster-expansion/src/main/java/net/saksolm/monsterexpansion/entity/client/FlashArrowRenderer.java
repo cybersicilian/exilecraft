@@ -7,7 +7,7 @@ import net.saksolm.monsterexpansion.entity.custom.projectile.FlashArrowEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class FlashArrowRenderer extends ArrowRenderer<FlashArrowEntity> {
-   public static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/flash_arrow.png");
+   public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/flash_arrow.png");
 
    public FlashArrowRenderer(Context context) {
       super(context);

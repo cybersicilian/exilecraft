@@ -10,17 +10,16 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.data.MonsterRefManager;
 import net.saksolm.monsterexpansion.data.QuestDataManager;
 import net.saksolm.monsterexpansion.quest.reward.RewardEntry;
 import net.saksolm.monsterexpansion.screen.entry.MonsterRef;
 import net.saksolm.monsterexpansion.screen.entry.QuestEntry;
 
-public class ClientboundQuestRegistryPacket {
+public class ClientboundQuestRegistryPacket implements ModPacket {
    private final Map<ResourceLocation, MonsterRef> monsterRefs;
    private final List<QuestEntry> assignments;
    private final List<QuestEntry> optionals;
@@ -75,7 +74,7 @@ public class ClientboundQuestRegistryPacket {
       return new ClientboundQuestRegistryPacket(refs, assignments, optionals, events);
    }
 
-   public static void handle(ClientboundQuestRegistryPacket msg, Supplier<Context> ctx) {
+   public static void handle(ClientboundQuestRegistryPacket msg, Supplier<PacketContext> ctx) {
       ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
                MonsterRefManager.INSTANCE.acceptSynced(msg.monsterRefs);
                QuestDataManager.INSTANCE.acceptSynced(msg.assignments, msg.optionals, msg.events);
@@ -136,8 +135,8 @@ public class ClientboundQuestRegistryPacket {
          buf.writeInt(q.rewards.size());
 
          for (RewardEntry r : q.rewards) {
-            ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(r.item().get());
-            buf.writeResourceLocation(itemId != null ? itemId : new ResourceLocation("minecraft", "air"));
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(r.item().get());
+            buf.writeResourceLocation(itemId != null ? itemId : ResourceLocation.fromNamespaceAndPath("minecraft", "air"));
             buf.writeInt(r.minCount());
             buf.writeInt(r.maxCount());
             buf.writeFloat(r.chance());
@@ -222,7 +221,7 @@ public class ClientboundQuestRegistryPacket {
             int minCount = buf.readInt();
             int maxCount = buf.readInt();
             float chance = buf.readFloat();
-            Item item = (Item)ForgeRegistries.ITEMS.getValue(itemRL);
+            Item item = (Item)BuiltInRegistries.ITEM.get(itemRL);
             if (item != null) {
                rewards.add(new RewardEntry(() -> item, minCount, maxCount, chance));
             }

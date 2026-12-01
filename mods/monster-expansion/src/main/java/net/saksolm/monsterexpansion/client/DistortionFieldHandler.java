@@ -17,12 +17,12 @@ import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.PostPass;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent.Stage;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
@@ -31,12 +31,12 @@ import org.lwjgl.opengl.GL11;
 @EventBusSubscriber(
    modid = "monsterexpansion",
    value = {Dist.CLIENT},
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public final class DistortionFieldHandler {
    private static final int MAX_SOURCES = 64;
    private static final String DISTORTION_PASS_NAME = "monsterexpansion:distortion_field";
-   private static final ResourceLocation CHAIN_LOCATION = new ResourceLocation("monsterexpansion", "shaders/post/distortion_field.json");
+   private static final ResourceLocation CHAIN_LOCATION = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "shaders/post/distortion_field.json");
    private static PostChain postChain;
    private static Field passesField;
    private static boolean failed = false;

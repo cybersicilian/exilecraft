@@ -16,7 +16,7 @@ import net.saksolm.monsterexpansion.entity.animations.SkrytheTailModelAnimations
 import net.saksolm.monsterexpansion.entity.custom.SkrytheTailEntity;
 
 public class SkrytheTailModel<T extends SkrytheTailEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("modid", "skrythetailmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("modid", "skrythetailmodel"), "main");
    private final ModelPart tail;
    private final ModelPart tail4;
    private final ModelPart tail5;
@@ -82,8 +82,8 @@ public class SkrytheTailModel<T extends SkrytheTailEntity> extends HierarchicalM
       this.animate(entity.flingAnimation, SkrytheTailModelAnimations.fling, ageInTicks, 1.0F);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.tail.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.tail.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

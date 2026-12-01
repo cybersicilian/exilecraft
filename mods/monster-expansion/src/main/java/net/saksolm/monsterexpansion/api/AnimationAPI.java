@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.api;
 
+import java.util.Optional;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -56,7 +57,7 @@ public class AnimationAPI {
    ) {
       Map<String, TransformData> serverSnapshot = new HashMap<>();
       if (transitionTicks > 0 && !player.level().isClientSide) {
-         player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> {
             ResourceLocation lastAnimId = cap.getLastAnimationID();
             float lastAnimTime = cap.getLastAnimationTime();
             if (lastAnimId != null) {
@@ -65,7 +66,7 @@ public class AnimationAPI {
          });
       }
 
-      player.getCapability(ModCapabilities.ACTION_ANIMATOR)
+      Optional.ofNullable(player.getCapability(ModCapabilities.ACTION_ANIMATOR))
          .ifPresent(cap -> cap.playAnimation(animation, durationTicks, lockHead, forcedYaw, transitionTicks, serverSnapshot, boneMask, looping));
       if (player instanceof ServerPlayer serverPlayer) {
          ClientboundPlayAnimationPacket packet = new ClientboundPlayAnimationPacket(
@@ -77,7 +78,7 @@ public class AnimationAPI {
    }
 
    public static void setSpeed(Player player, float speed) {
-      player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> cap.setSpeed(speed));
+      Optional.ofNullable(player.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> cap.setSpeed(speed));
       if (player instanceof ServerPlayer serverPlayer) {
          ClientboundAnimationSpeedPacket packet = new ClientboundAnimationSpeedPacket(player.getId(), speed);
          ModNetwork.sendToClientsTracking(packet, serverPlayer);
@@ -86,7 +87,7 @@ public class AnimationAPI {
    }
 
    public static void stop(Player player) {
-      player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> cap.stop());
+      Optional.ofNullable(player.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> cap.stop());
       if (player instanceof ServerPlayer serverPlayer) {
          ClientboundPlayAnimationPacket packet = ClientboundPlayAnimationPacket.createStopPacket(player.getId());
          ModNetwork.sendToClientsTracking(packet, serverPlayer);

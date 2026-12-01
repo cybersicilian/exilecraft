@@ -4,12 +4,11 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent.Context;
+import net.neoforged.api.distmarker.Dist;
+import net.saksolm.monsterexpansion.util.DistExecutor;
 import net.saksolm.monsterexpansion.client.ClientQuestData;
 
-public class ClientboundQuestDataPacket {
+public class ClientboundQuestDataPacket implements ModPacket {
    private final Set<String> completedIds;
    private final Set<String> completedAdvancements;
 
@@ -50,7 +49,7 @@ public class ClientboundQuestDataPacket {
       return new ClientboundQuestDataPacket(ids, advIds);
    }
 
-   public static void handle(ClientboundQuestDataPacket msg, Supplier<Context> ctx) {
+   public static void handle(ClientboundQuestDataPacket msg, Supplier<PacketContext> ctx) {
       ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
                ClientQuestData.updateCompleted(msg.completedIds);
                ClientQuestData.updateAdvancements(msg.completedAdvancements);

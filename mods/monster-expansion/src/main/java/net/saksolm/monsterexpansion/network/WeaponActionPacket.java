@@ -1,14 +1,14 @@
 package net.saksolm.monsterexpansion.network;
 
+import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
 
-public class WeaponActionPacket {
+public class WeaponActionPacket implements ModPacket {
    private final String actionType;
    private final boolean isHolding;
    private final boolean isRightClickHeld;
@@ -29,7 +29,7 @@ public class WeaponActionPacket {
       return new WeaponActionPacket(buf.readUtf(), buf.readBoolean(), buf.readBoolean());
    }
 
-   public static void handle(WeaponActionPacket msg, Supplier<Context> ctx) {
+   public static void handle(WeaponActionPacket msg, Supplier<PacketContext> ctx) {
       ctx.get()
          .enqueueWork(
             () -> {
@@ -37,7 +37,7 @@ public class WeaponActionPacket {
                if (player != null) {
                   ItemStack mainHandItem = player.getMainHandItem();
                   if (mainHandItem.getItem() instanceof ActionWeaponItem weapon) {
-                     player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)
+                     Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE))
                         .ifPresent(state -> state.getCustomData().putBoolean("RightClickHeld", msg.isRightClickHeld));
                      String var7 = msg.actionType;
                      switch (var7) {

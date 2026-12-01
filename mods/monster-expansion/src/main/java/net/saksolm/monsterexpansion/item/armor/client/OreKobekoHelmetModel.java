@@ -13,7 +13,7 @@ import net.saksolm.monsterexpansion.entity.client.KobekoModel;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 public class OreKobekoHelmetModel<T extends KobekoEntity> extends KobekoModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "orekobekohelmetmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "orekobekohelmetmodel"), "main");
 
    public OreKobekoHelmetModel(ModelPart root) {
       super(root);

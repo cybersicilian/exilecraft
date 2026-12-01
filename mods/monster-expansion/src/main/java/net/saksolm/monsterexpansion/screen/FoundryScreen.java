@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class FoundryScreen extends AbstractContainerScreen<FoundryMenu> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/foundry_gui.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/foundry_gui.png");
 
    public FoundryScreen(FoundryMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
       super(pMenu, pPlayerInventory, pTitle);

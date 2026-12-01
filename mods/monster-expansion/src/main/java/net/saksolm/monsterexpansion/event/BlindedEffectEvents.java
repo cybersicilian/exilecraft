@@ -1,9 +1,9 @@
 package net.saksolm.monsterexpansion.event;
 
 import net.minecraft.world.effect.MobEffect;
-import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 
 @EventBusSubscriber(
@@ -12,7 +12,7 @@ import net.saksolm.monsterexpansion.effect.ModEffects;
 public class BlindedEffectEvents {
    @SubscribeEvent
    public static void onTargetSet(LivingChangeTargetEvent event) {
-      if (event.getEntity().hasEffect((MobEffect)ModEffects.BLINDED.get()) && event.getNewTarget() != null) {
+      if (event.getEntity().hasEffect(ModEffects.BLINDED) && event.getNewTarget() != null) {
          event.setCanceled(true);
       }
    }

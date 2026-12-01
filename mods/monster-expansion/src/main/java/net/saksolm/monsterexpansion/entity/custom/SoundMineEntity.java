@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.particles.ParticleOptions;
@@ -20,7 +21,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.client.ShakeEasing;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 import net.saksolm.monsterexpansion.entity.custom.effect.ShockwaveEntity;
@@ -59,7 +59,7 @@ public class SoundMineEntity extends ThrowableProjectile {
       return this.getOwner() instanceof LivingEntity le ? le : null;
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    protected void readAdditionalSaveData(CompoundTag pCompound) {
@@ -163,7 +163,4 @@ public class SoundMineEntity extends ThrowableProjectile {
       }
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

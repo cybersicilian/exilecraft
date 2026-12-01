@@ -23,7 +23,7 @@ import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 
 public class TestSwordModel extends HierarchicalModel<Entity> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "test_sword"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "test_sword"), "main");
    private final ModelPart root;
    private final ModelPart blade;
    public static final AnimationDefinition test = Builder.withLength(1.0F)
@@ -66,8 +66,8 @@ public class TestSwordModel extends HierarchicalModel<Entity> {
       return LayerDefinition.create(meshdefinition, 16, 16);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public void setupItemAnim(AnimationState idleState, float ageInTicks) {

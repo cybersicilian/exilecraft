@@ -1,14 +1,14 @@
 package net.saksolm.monsterexpansion.entity.ai.control;
 
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.level.ChunkEvent.Load;
-import net.minecraftforge.event.level.ChunkEvent.Unload;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.event.level.ChunkEvent.Load;
+import net.neoforged.neoforge.event.level.ChunkEvent.Unload;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 
 @EventBusSubscriber(
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class PathfindingEvents {
    @SubscribeEvent

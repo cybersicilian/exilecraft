@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.effect;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -13,8 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.entity.IEntityAdditionalSpawnData;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 
 public class SmashedGroundEffectEntity extends Entity implements IEntityAdditionalSpawnData {
@@ -81,7 +81,7 @@ public class SmashedGroundEffectEntity extends Entity implements IEntityAddition
       return this.getBoundingBox().inflate((double)this.maxRadius + 2.0);
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    protected void readAdditionalSaveData(CompoundTag pCompound) {
@@ -90,7 +90,4 @@ public class SmashedGroundEffectEntity extends Entity implements IEntityAddition
    protected void addAdditionalSaveData(CompoundTag pCompound) {
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

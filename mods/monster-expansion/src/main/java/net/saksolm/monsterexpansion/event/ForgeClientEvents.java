@@ -17,15 +17,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingIn;
-import net.minecraftforge.client.event.InputEvent.MouseButton.Pre;
-import net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn;
+import net.neoforged.neoforge.client.event.InputEvent.MouseButton.Pre;
+import net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.saksolm.monsterexpansion.ModTags;
 import net.saksolm.monsterexpansion.client.ClientQuestState;
 import net.saksolm.monsterexpansion.client.RoarShakeHandler;
@@ -43,7 +42,7 @@ import net.saksolm.monsterexpansion.network.RiderInputPacket;
 @EventBusSubscriber(
    modid = "monsterexpansion",
    value = {Dist.CLIENT},
-   bus = Bus.FORGE
+   bus = Bus.GAME
 )
 public class ForgeClientEvents {
    private static boolean wasSpacePressed = false;
@@ -56,8 +55,8 @@ public class ForgeClientEvents {
    private static final int HOLD_THRESHOLD = 10;
 
    @SubscribeEvent
-   public static void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END) {
+   public static void onClientTick(ClientTickEvent.Post event) {
+      if (true) {
          Minecraft mc = Minecraft.getInstance();
          if (mc.player != null && mc.player.getVehicle() instanceof SkrytheEntity) {
             boolean jumping = mc.options.keyJump.isDown();
@@ -138,13 +137,13 @@ public class ForgeClientEvents {
    }
 
    @SubscribeEvent
-   public static void onClientTickShake(ClientTickEvent event) {
+   public static void onClientTickShake(ClientTickEvent.Post event) {
       RoarShakeHandler.onClientTick(event);
    }
 
    @SubscribeEvent
-   public static void onClientTickQuest(ClientTickEvent event) {
-      if (event.phase == Phase.END) {
+   public static void onClientTickQuest(ClientTickEvent.Post event) {
+      if (true) {
          ClientQuestState.clientTick();
       }
    }

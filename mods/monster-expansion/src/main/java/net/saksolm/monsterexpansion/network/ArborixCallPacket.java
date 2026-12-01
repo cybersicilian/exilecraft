@@ -23,7 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.util.ITeleporter;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
 import net.saksolm.monsterexpansion.data.PetOwnershipSavedData;
@@ -31,8 +30,8 @@ import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
 import net.saksolm.monsterexpansion.util.ServerDelayedTasks;
 
-public class ArborixCallPacket {
-   public static final ResourceLocation CALL_ANIM = new ResourceLocation("monsterexpansion", "animations/whistle.json");
+public class ArborixCallPacket implements ModPacket {
+   public static final ResourceLocation CALL_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/whistle.json");
    private static final Map<UUID, double[]> lastCallPos = new HashMap<>();
    private static final Map<UUID, Integer> searchGeneration = new HashMap<>();
 
@@ -45,8 +44,8 @@ public class ArborixCallPacket {
    public void toBytes(FriendlyByteBuf buf) {
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null) {
@@ -63,7 +62,7 @@ public class ArborixCallPacket {
          String dimStr = data.getString("ArborixLastDim");
          long posLong = data.getLong("ArborixLastPos");
          BlockPos lastKnownPos = BlockPos.of(posLong);
-         ResourceLocation dimLoc = new ResourceLocation(dimStr);
+         ResourceLocation dimLoc = ResourceLocation.parse(dimStr);
          ResourceKey<Level> targetDimKey = ResourceKey.create(Registries.DIMENSION, dimLoc);
          ServerLevel targetLevel = player.server.getLevel(targetDimKey);
          if (targetLevel != null && targetLevel.getEntity(arborixId) instanceof ArborixEntity arborix) {

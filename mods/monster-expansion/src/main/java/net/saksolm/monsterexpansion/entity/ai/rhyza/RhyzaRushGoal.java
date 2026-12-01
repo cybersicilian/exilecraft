@@ -77,7 +77,7 @@ public class RhyzaRushGoal extends Goal {
             .knockback(AbstractLargeMonster.KnockbackType.FORWARD, 2.0)
             .ignoreShield()
             .stun(35)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.5F)
+            .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.5F)
             .build();
          this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 3.0), 2.0, 6.0, 6.0, attackDefinition);
          this.rhyza.setTargetRotation(this.rhyza.getYawFromDirection(this.direction), 0.0F, 10, AbstractLargeMonster.TurnDirection.SHORTEST, true);
@@ -103,7 +103,7 @@ public class RhyzaRushGoal extends Goal {
             .knockback(AbstractLargeMonster.KnockbackType.FORWARD, 1.0)
             .breakShield(100)
             .stun(35)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.2F)
+            .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.2F)
             .build();
          this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 2.0), 8.0, 6.0, 6.0, attackDefinition);
          this.rhyza.setPartOffset(this.rhyza.getHeadPart(), new Vec3(0.0, 0.0, -0.35));

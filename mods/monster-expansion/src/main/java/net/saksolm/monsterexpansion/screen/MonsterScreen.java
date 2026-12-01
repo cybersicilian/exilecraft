@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class MonsterScreen extends AbstractContainerScreen<MonsterMenu> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/gui/demo_background.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/demo_background.png");
 
    public MonsterScreen(MonsterMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
       super(pMenu, pPlayerInventory, pTitle);

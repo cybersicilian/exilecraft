@@ -2,7 +2,7 @@ package net.saksolm.monsterexpansion.event;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 import net.saksolm.monsterexpansion.entity.custom.LargeMonsterPartEntity;
 import net.saksolm.monsterexpansion.entity.util.DamageTypes;

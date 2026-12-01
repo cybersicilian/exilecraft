@@ -21,7 +21,7 @@ public class MonsterMaterial extends Item {
       this.rarity = rarity;
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable(this.descriptionKey).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(this.rarity.getDescriptionColor())))
       );

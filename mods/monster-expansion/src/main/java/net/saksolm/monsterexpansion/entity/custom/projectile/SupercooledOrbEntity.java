@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.projectile;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
@@ -53,11 +54,11 @@ public class SupercooledOrbEntity extends ThrowableProjectile {
       this.setNoGravity(true);
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
-   public void onAddedToWorld() {
-      super.onAddedToWorld();
+   public void onAddedToLevel() {
+      super.onAddedToLevel();
       this.spinAnimation.start(this.tickCount);
    }
 
@@ -99,7 +100,7 @@ public class SupercooledOrbEntity extends ThrowableProjectile {
             AttackDefinition attackDefinition = new AttackDefinition.Builder()
                .damage(5.0F)
                .knockback(AbstractLargeMonster.KnockbackType.NONE, 1.0)
-               .addEffect(new MobEffectInstance((MobEffect)ModEffects.FROSTVEIN.get(), 400, 0, false, false, true), 1.0F)
+               .addEffect(new MobEffectInstance(ModEffects.FROSTVEIN, 400, 0, false, false, true), 1.0F)
                .withElement(DamageTypes.ElementType.ICE)
                .ignoreShield()
                .build();

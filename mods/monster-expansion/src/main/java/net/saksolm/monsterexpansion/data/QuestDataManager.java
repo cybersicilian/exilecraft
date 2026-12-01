@@ -16,7 +16,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import net.saksolm.monsterexpansion.quest.reward.RewardEntry;
 import net.saksolm.monsterexpansion.screen.entry.MonsterRef;
@@ -147,7 +147,7 @@ public class QuestDataManager extends SimpleJsonResourceReloadListener {
          if (obj.has("biome_tag") && !obj.get("biome_tag").isJsonNull()) {
             String tagStr = GsonHelper.getAsString(obj, "biome_tag");
             if (!tagStr.isEmpty()) {
-               biomeTag = new ResourceLocation(tagStr);
+               biomeTag = ResourceLocation.parse(tagStr);
             }
          }
 
@@ -162,7 +162,7 @@ public class QuestDataManager extends SimpleJsonResourceReloadListener {
          if (obj.has("structure_tag") && !obj.get("structure_tag").isJsonNull()) {
             String tagStr = GsonHelper.getAsString(obj, "structure_tag");
             if (!tagStr.isEmpty()) {
-               structureTag = new ResourceLocation(tagStr);
+               structureTag = ResourceLocation.parse(tagStr);
             }
          }
 
@@ -182,8 +182,8 @@ public class QuestDataManager extends SimpleJsonResourceReloadListener {
                int maxCount = GsonHelper.getAsInt(rObj, "max_count", 1);
                float chance = GsonHelper.getAsFloat(rObj, "chance", 1.0F);
                if (!itemId.isEmpty()) {
-                  ResourceLocation itemRL = new ResourceLocation(itemId);
-                  Item item = (Item)ForgeRegistries.ITEMS.getValue(itemRL);
+                  ResourceLocation itemRL = ResourceLocation.parse(itemId);
+                  Item item = (Item)BuiltInRegistries.ITEM.get(itemRL);
                   if (item != null) {
                      rewards.add(new RewardEntry(() -> item, minCount, maxCount, chance));
                   } else {

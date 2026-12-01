@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.SoundMineEntity;
 
 public class SoundMineRenderer extends EntityRenderer<SoundMineEntity> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/distortion_orb.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/distortion_orb.png");
 
    public SoundMineRenderer(Context pContext) {
       super(pContext);

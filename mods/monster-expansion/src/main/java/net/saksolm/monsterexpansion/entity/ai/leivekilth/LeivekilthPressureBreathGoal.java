@@ -129,7 +129,7 @@ public class LeivekilthPressureBreathGoal extends Goal {
          AttackDefinition attackDefinition = new AttackDefinition.Builder()
             .damage(3.0F)
             .knockback(AbstractLargeMonster.KnockbackType.STANDARD, 1.0)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.FROSTVEIN.get(), 400, 0, false, false, true), 0.5F)
+            .addEffect(new MobEffectInstance(ModEffects.FROSTVEIN, 400, 0, false, false, true), 0.5F)
             .withElement(DamageTypes.ElementType.ICE)
             .stun(55)
             .build();

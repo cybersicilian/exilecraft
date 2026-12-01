@@ -3,10 +3,9 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
-public class ServerboundLedgeCrestPacket {
+public class ServerboundLedgeCrestPacket implements ModPacket {
    public ServerboundLedgeCrestPacket() {
    }
 
@@ -16,8 +15,8 @@ public class ServerboundLedgeCrestPacket {
    public void toBytes(FriendlyByteBuf buf) {
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null && player.getVehicle() instanceof ArborixEntity arborix) {

@@ -16,7 +16,7 @@ import net.saksolm.monsterexpansion.entity.animations.IceSpikeMarkerModelAnimati
 import net.saksolm.monsterexpansion.entity.custom.projectile.IceSpikeMarkerEntity;
 
 public class IceSpikeMarkerModel<T extends IceSpikeMarkerEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "icespikemarkermodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "icespikemarkermodel"), "main");
    private final ModelPart IceSpike;
    private final ModelPart ground;
    private final ModelPart spike;
@@ -89,8 +89,8 @@ public class IceSpikeMarkerModel<T extends IceSpikeMarkerEntity> extends Hierarc
       this.animate(entity.spawnAnimation, IceSpikeMarkerModelAnimations.spawn, ageInTicks, 1.0F);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.IceSpike.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.IceSpike.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

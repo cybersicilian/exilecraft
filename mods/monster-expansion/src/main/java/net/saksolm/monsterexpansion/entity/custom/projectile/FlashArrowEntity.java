@@ -107,7 +107,7 @@ public class FlashArrowEntity extends AbstractArrow {
                   if (entity instanceof AbstractLargeMonster<?, ?> largeMonster) {
                      largeMonster.flash();
                   } else if (entity instanceof Mob mob) {
-                     mob.addEffect(new MobEffectInstance((MobEffect)ModEffects.BLINDED.get(), 400, 0));
+                     mob.addEffect(new MobEffectInstance(ModEffects.BLINDED, 400, 0));
                   }
                }
             }

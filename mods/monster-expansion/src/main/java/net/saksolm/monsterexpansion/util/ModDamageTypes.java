@@ -7,6 +7,6 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class ModDamageTypes {
    public static final ResourceKey<DamageType> GUARD_BREAK = ResourceKey.create(
-      Registries.DAMAGE_TYPE, new ResourceLocation("monsterexpansion", "guard_break")
+      Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "guard_break")
    );
 }

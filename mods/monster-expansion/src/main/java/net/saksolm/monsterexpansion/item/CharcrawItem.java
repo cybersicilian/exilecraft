@@ -1,5 +1,8 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap.Builder;
@@ -35,12 +38,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
 import net.saksolm.monsterexpansion.client.ShakeEasing;
 import net.saksolm.monsterexpansion.item.client.CharcrawRenderer;
@@ -50,7 +52,7 @@ import net.saksolm.monsterexpansion.network.ScreenShakePacket;
 import net.saksolm.monsterexpansion.particles.ModParticles;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
 
-public class CharcrawItem extends TieredItem {
+public class CharcrawItem extends TieredItem implements ClientExtensionsProvider {
    private static final int CHARGE_DURATION = 31;
    private static final int HIT_FRAME_TICK = 30;
    private static final int COOLDOWN_TICKS = 100;
@@ -60,8 +62,8 @@ public class CharcrawItem extends TieredItem {
    private static final double UPWARD_OFFSET = 0.34;
    private static final int CRUNCH_TICK_1 = 5;
    private static final int CRUNCH_TICK_2 = 15;
-   public static final ResourceLocation CHARGE_ANIM = new ResourceLocation("monsterexpansion", "animations/lance_charge.json");
-   public static final ResourceLocation HIT_ANIM = new ResourceLocation("monsterexpansion", "animations/lance_hit.json");
+   public static final ResourceLocation CHARGE_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/lance_charge.json");
+   public static final ResourceLocation HIT_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/lance_hit.json");
    private final float attackDamage;
    private final float attackSpeedModifier;
 
@@ -224,8 +226,8 @@ public class CharcrawItem extends TieredItem {
       Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
       builder.putAll(super.getAttributeModifiers(slot, stack));
       if (slot == EquipmentSlot.MAINHAND) {
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADDITION));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADDITION));
+         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
+         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
       }
 
       return builder.build();
@@ -243,8 +245,8 @@ public class CharcrawItem extends TieredItem {
       return false;
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return enchantment.category == EnchantmentCategory.WEAPON ? true : super.canApplyAtEnchantingTable(stack, enchantment);
+   public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.value().isPrimaryItem(new ItemStack(Items.DIAMOND_SWORD)) ? true : super.isPrimaryItemFor(stack, enchantment);
    }
 
    public Component getName(ItemStack pStack) {
@@ -252,7 +254,7 @@ public class CharcrawItem extends TieredItem {
       return super.getName(pStack).copy().setStyle(nameStyle);
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.charcraw.description").setStyle(Style.EMPTY.withColor(TextColor.fromRgb(8026746)).withItalic(true))
       );
@@ -269,6 +271,7 @@ public class CharcrawItem extends TieredItem {
       super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
    }
 
+   @Override
    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
       consumer.accept(new IClientItemExtensions() {
          private CharcrawRenderer renderer;

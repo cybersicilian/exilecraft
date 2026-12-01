@@ -14,7 +14,7 @@ import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 public class LeivekilthKobekoHelmetModel<T extends KobekoEntity> extends KobekoModel<T> {
    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-      new ResourceLocation("monsterexpansion", "leivekilthkobekohelmetmodel"), "main"
+      ResourceLocation.fromNamespaceAndPath("monsterexpansion", "leivekilthkobekohelmetmodel"), "main"
    );
 
    public LeivekilthKobekoHelmetModel(ModelPart root) {

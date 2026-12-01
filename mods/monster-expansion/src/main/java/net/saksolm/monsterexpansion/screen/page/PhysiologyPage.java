@@ -7,9 +7,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
 public class PhysiologyPage implements IPage {
-   private static final ResourceLocation TAB_TEXTURE = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_physiology_button.png");
-   private static final ResourceLocation GUIDEBOOK_STAR = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_star.png");
-   private static final ResourceLocation GUIDEBOOK_CROSS = new ResourceLocation("monsterexpansion", "textures/gui/guidebook_cross.png");
+   private static final ResourceLocation TAB_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_physiology_button.png");
+   private static final ResourceLocation GUIDEBOOK_STAR = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_star.png");
+   private static final ResourceLocation GUIDEBOOK_CROSS = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/guidebook_cross.png");
    private static final int TAB_TEX_W = 42;
    private static final int TAB_TEX_H = 18;
    private static final float TAB_SCALE = 1.0F;

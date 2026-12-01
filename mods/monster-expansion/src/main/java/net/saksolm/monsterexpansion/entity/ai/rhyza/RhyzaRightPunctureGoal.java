@@ -68,7 +68,7 @@ public class RhyzaRightPunctureGoal extends Goal {
             .knockback(AbstractLargeMonster.KnockbackType.NONE, 1.0)
             .ignoreShield()
             .stun(25)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.5F)
+            .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.5F)
             .build();
          this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(0.0, 0.0, 3.0), 3.0, 6.0, 6.0, attackDefinition);
       }

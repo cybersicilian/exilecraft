@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.quest;
 
+import java.util.Optional;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -264,7 +265,7 @@ public abstract class Quest {
          for (UUID uuid : recipients) {
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(uuid);
             if (player != null) {
-               player.getCapability(ModCapabilities.PLAYER_QUEST_DATA).ifPresent(data -> {
+               Optional.ofNullable(player.getCapability(ModCapabilities.PLAYER_QUEST_DATA)).ifPresent(data -> {
                   data.markCompleted(this.questId);
                   CapabilityEvents.persistQuestCompletion(player, this.questId);
                   Set<String> completedAdv = new HashSet<>();

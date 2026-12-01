@@ -69,7 +69,7 @@ public class RhyzaEntity extends AbstractLargeMonster<RhyzaEntity.Ability, Rhyza
    private final RhyzaAnimationState animationState;
    public static final double BASE_MAX_HEALTH = 500.0;
    public static final double BASE_ATTACK_DAMAGE = 10.0;
-   private static final Map<String, String> RHYZA_HIERARCHY = ImmutableMap.builder()
+   private static final Map<String, String> RHYZA_HIERARCHY = ImmutableMap.<String, String>builder()
       .put("torso", "Rhyza")
       .put("lower", "torso")
       .put("upper", "torso")
@@ -134,7 +134,7 @@ public class RhyzaEntity extends AbstractLargeMonster<RhyzaEntity.Ability, Rhyza
       .put("ra_7", "ra_6")
       .put("ra_8", "ra_7")
       .build();
-   private static final Map<String, Vec3> RHYZA_DEFAULT_OFFSETS = ImmutableMap.builder()
+   private static final Map<String, Vec3> RHYZA_DEFAULT_OFFSETS = ImmutableMap.<String, Vec3>builder()
       .put("Rhyza", new Vec3(0.0, 1.5625, -0.8125))
       .put("torso", new Vec3(0.0, -0.125, 0.6875))
       .put("lower", new Vec3(0.0, 0.5625, -0.6875))
@@ -200,7 +200,7 @@ public class RhyzaEntity extends AbstractLargeMonster<RhyzaEntity.Ability, Rhyza
       .put("ra_7", new Vec3(-0.1811125F, -0.04853125F, 0.0))
       .put("ra_8", new Vec3(-0.0960125F, -0.17275F, 0.0))
       .build();
-   private static final Map<String, Vec3> RHYZA_DEFAULT_ROTATIONS = ImmutableMap.builder()
+   private static final Map<String, Vec3> RHYZA_DEFAULT_ROTATIONS = ImmutableMap.<String, Vec3>builder()
       .put("Rhyza", new Vec3(-0.3491F, 0.0, 0.0))
       .put("hip", new Vec3(-0.1309F, 0.0, 0.0))
       .put("left_leg", new Vec3(0.7109F, -0.0741F, -0.3414F))
@@ -467,16 +467,16 @@ public class RhyzaEntity extends AbstractLargeMonster<RhyzaEntity.Ability, Rhyza
    }
 
    @Override
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(RUNNING, false);
-      this.entityData.define(INVISIBLE, false);
-      this.entityData.define(RIGHT_TAIL_CUT, false);
-      this.entityData.define(LEFT_TAIL_CUT, false);
-      this.entityData.define(FADE_TICKS, 0);
-      this.entityData.define(FRENZY_STATE, RhyzaEntity.FrenzyState.NONE.ordinal());
-      this.entityData.define(FLASH_STATE, RhyzaEntity.FlashState.NONE.ordinal());
-      this.entityData.define(INVISIBILITY_STATE, RhyzaEntity.InvisibilityState.NONE.ordinal());
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(RUNNING, false);
+      builder.define(INVISIBLE, false);
+      builder.define(RIGHT_TAIL_CUT, false);
+      builder.define(LEFT_TAIL_CUT, false);
+      builder.define(FADE_TICKS, 0);
+      builder.define(FRENZY_STATE, RhyzaEntity.FrenzyState.NONE.ordinal());
+      builder.define(FLASH_STATE, RhyzaEntity.FlashState.NONE.ordinal());
+      builder.define(INVISIBILITY_STATE, RhyzaEntity.InvisibilityState.NONE.ordinal());
    }
 
    public static Builder createAttributes() {

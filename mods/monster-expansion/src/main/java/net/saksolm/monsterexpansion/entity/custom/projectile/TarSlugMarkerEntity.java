@@ -15,7 +15,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
@@ -43,9 +42,9 @@ public class TarSlugMarkerEntity extends Entity {
       this.noPhysics = true;
    }
 
-   protected void defineSynchedData() {
-      this.entityData.define(LIFE_TICKS, 0);
-      this.entityData.define(LIFE_SPAN, 60);
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      builder.define(LIFE_TICKS, 0);
+      builder.define(LIFE_SPAN, 60);
    }
 
    public int getLifeTicks() {
@@ -82,7 +81,7 @@ public class TarSlugMarkerEntity extends Entity {
             .knockback(AbstractLargeMonster.KnockbackType.NONE, 0.0)
             .ignoreShield()
             .withElement(DamageTypes.ElementType.FIRE)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.FLAREVEIN.get(), 400, 0, false, false, true), 0.5F)
+            .addEffect(new MobEffectInstance(ModEffects.FLAREVEIN, 400, 0, false, false, true), 0.5F)
             .build();
          largeMonster.dealDamageInOrientedBox(this.position(), new Vec3(0.0, 0.0, 0.0), 4.0, 4.0, 4.0, attackDefinition);
       }
@@ -107,8 +106,8 @@ public class TarSlugMarkerEntity extends Entity {
       }
    }
 
-   public void onAddedToWorld() {
-      super.onAddedToWorld();
+   public void onAddedToLevel() {
+      super.onAddedToLevel();
       if (!this.spawnAnimation.isStarted()) {
          this.spawnAnimation.start(this.tickCount);
       }
@@ -128,7 +127,4 @@ public class TarSlugMarkerEntity extends Entity {
    protected void addAdditionalSaveData(CompoundTag pCompound) {
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

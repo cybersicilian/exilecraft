@@ -10,29 +10,29 @@ import net.saksolm.monsterexpansion.entity.custom.SkrytheEntity;
 
 public class SkrytheGroundBehaviorTree extends BehaviorTree<SkrytheEntity> {
    public SkrytheGroundBehaviorTree() {
-      this.root = new ParallelNode(
-         new SelectorNode(
-            new WeightedSelectorNode(
-               new ScoredAction(SkrytheEntity::tryStomp, SkrytheEntity::startStomp),
-               new ScoredAction(SkrytheEntity::tryLegStomp, SkrytheEntity::startLegStomp),
-               new ScoredAction(SkrytheEntity::tryFly, SkrytheEntity::startFly),
-               new ScoredAction(SkrytheEntity::tryCharge, SkrytheEntity::startCharge),
-               new ScoredAction(SkrytheEntity::tryFrontBite, SkrytheEntity::startFrontBite),
-               new ScoredAction(SkrytheEntity::tryWalkBite, SkrytheEntity::startWalkBite),
-               new ScoredAction(SkrytheEntity::tryWingSlap, SkrytheEntity::startWingSlap),
-               new ScoredAction(SkrytheEntity::tryTailSlam, SkrytheEntity::startTailSlam),
-               new ScoredAction(SkrytheEntity::tryTailSwipe, SkrytheEntity::startTailSwipe),
-               new ScoredAction(SkrytheEntity::trySeismicRoar, SkrytheEntity::startSeismicRoar),
-               new ScoredAction(SkrytheEntity::tryTurn, SkrytheEntity::startTurn),
-               new ScoredAction(SkrytheEntity::tryGlance, SkrytheEntity::startGlance),
-               new ScoredAction(SkrytheEntity::tryStuckAttack, SkrytheEntity::startStuckAttack),
-               new ScoredAction(SkrytheEntity::tryRoar, SkrytheEntity::startRoar),
-               new ScoredAction(SkrytheEntity::tryRush, SkrytheEntity::startRush),
-               new ScoredAction(SkrytheEntity::tryOrbFly, SkrytheEntity::startOrbFly),
-               new ScoredAction(SkrytheEntity::tryHalt, SkrytheEntity::startHalt)
+      this.root = new ParallelNode<SkrytheEntity>(
+         new SelectorNode<SkrytheEntity>(
+            new WeightedSelectorNode<SkrytheEntity>(
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryStomp, SkrytheEntity::startStomp),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryLegStomp, SkrytheEntity::startLegStomp),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryFly, SkrytheEntity::startFly),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryCharge, SkrytheEntity::startCharge),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryFrontBite, SkrytheEntity::startFrontBite),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryWalkBite, SkrytheEntity::startWalkBite),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryWingSlap, SkrytheEntity::startWingSlap),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryTailSlam, SkrytheEntity::startTailSlam),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryTailSwipe, SkrytheEntity::startTailSwipe),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::trySeismicRoar, SkrytheEntity::startSeismicRoar),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryTurn, SkrytheEntity::startTurn),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryGlance, SkrytheEntity::startGlance),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryStuckAttack, SkrytheEntity::startStuckAttack),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryRoar, SkrytheEntity::startRoar),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryRush, SkrytheEntity::startRush),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryOrbFly, SkrytheEntity::startOrbFly),
+               new ScoredAction<SkrytheEntity>(SkrytheEntity::tryHalt, SkrytheEntity::startHalt)
             )
          ),
-         new ActionNode(SkrytheEntity::updateGroundMovement)
+         new ActionNode<SkrytheEntity>(SkrytheEntity::updateGroundMovement)
       );
    }
 }

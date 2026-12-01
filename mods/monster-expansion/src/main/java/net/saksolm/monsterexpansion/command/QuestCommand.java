@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.command;
 
+import java.util.Optional;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -51,7 +52,7 @@ public class QuestCommand {
    private static int debugComplete(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
       ServerPlayer player = ((CommandSourceStack)ctx.getSource()).getPlayerOrException();
       String questId = StringArgumentType.getString(ctx, "quest_id");
-      player.getCapability(ModCapabilities.PLAYER_QUEST_DATA).ifPresent(data -> {
+      Optional.ofNullable(player.getCapability(ModCapabilities.PLAYER_QUEST_DATA)).ifPresent(data -> {
          data.markCompleted(questId);
          CapabilityEvents.persistQuestCompletion(player, questId);
          Set<String> completedAdv = new HashSet<>();

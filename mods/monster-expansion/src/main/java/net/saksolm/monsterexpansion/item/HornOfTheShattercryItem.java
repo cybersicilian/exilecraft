@@ -1,5 +1,8 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap.Builder;
@@ -34,11 +37,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
 import net.saksolm.monsterexpansion.client.ShakeEasing;
 import net.saksolm.monsterexpansion.entity.custom.SoundMineEntity;
@@ -50,14 +52,14 @@ import net.saksolm.monsterexpansion.network.SoundPacket;
 import net.saksolm.monsterexpansion.particles.ModParticles;
 import net.saksolm.monsterexpansion.sounds.ModSounds;
 
-public class HornOfTheShattercryItem extends TieredItem {
+public class HornOfTheShattercryItem extends TieredItem implements ClientExtensionsProvider {
    private static final int CHARGE_DURATION = 31;
    private static final int HIT_FRAME_TICK = 30;
    private static final int COOLDOWN_TICKS = 50;
    private static final double FORWARD_DISTANCE = 2.75;
    private static final double UPWARD_OFFSET = 0.34;
-   public static final ResourceLocation CALL_ANIM = new ResourceLocation("monsterexpansion", "animations/horn_call.json");
-   public static final ResourceLocation SPAWN_ANIM = new ResourceLocation("monsterexpansion", "animations/horn_spawn.json");
+   public static final ResourceLocation CALL_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/horn_call.json");
+   public static final ResourceLocation SPAWN_ANIM = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "animations/horn_spawn.json");
    private final float attackDamage;
    private final float attackSpeedModifier;
 
@@ -181,8 +183,8 @@ public class HornOfTheShattercryItem extends TieredItem {
       Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
       builder.putAll(super.getAttributeModifiers(slot, stack));
       if (slot == EquipmentSlot.MAINHAND) {
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADDITION));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADDITION));
+         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
+         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
       }
 
       return builder.build();
@@ -196,8 +198,8 @@ public class HornOfTheShattercryItem extends TieredItem {
       return this.getTier().getEnchantmentValue();
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return enchantment.category == EnchantmentCategory.WEAPON ? true : super.canApplyAtEnchantingTable(stack, enchantment);
+   public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.value().isPrimaryItem(new ItemStack(Items.DIAMOND_SWORD)) ? true : super.isPrimaryItemFor(stack, enchantment);
    }
 
    public Component getName(ItemStack pStack) {
@@ -205,7 +207,7 @@ public class HornOfTheShattercryItem extends TieredItem {
       return super.getName(pStack).copy().setStyle(nameStyle);
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.horn_of_shattercry.description")
             .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(8026746)).withItalic(true))
@@ -226,6 +228,7 @@ public class HornOfTheShattercryItem extends TieredItem {
       super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
    }
 
+   @Override
    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
       consumer.accept(new IClientItemExtensions() {
          private HornOfTheShattercryRenderer renderer;

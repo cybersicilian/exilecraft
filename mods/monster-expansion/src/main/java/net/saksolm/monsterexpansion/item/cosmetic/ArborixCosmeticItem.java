@@ -26,7 +26,7 @@ public abstract class ArborixCosmeticItem extends Item implements IArborixCosmet
       return this.slot;
    }
 
-   public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+   public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
       pTooltipComponents.add(
          Component.translatable("tooltip.monsterexpansion.arborix_cosmetic_slot." + this.slot.name().toLowerCase(Locale.ROOT))
             .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(10265519)))

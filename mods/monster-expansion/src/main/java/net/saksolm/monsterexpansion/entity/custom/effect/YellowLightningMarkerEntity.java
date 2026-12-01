@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.effect;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.client.ShakeEasing;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 import net.saksolm.monsterexpansion.network.GenericParticlePacket;
@@ -49,7 +49,7 @@ public class YellowLightningMarkerEntity extends Entity {
       this.owner = owner;
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    public void tick() {
@@ -188,7 +188,4 @@ public class YellowLightningMarkerEntity extends Entity {
       tag.putInt("LastLightLevel", this.lastLightLevel);
    }
 
-   public Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return NetworkHooks.getEntitySpawningPacket(this);
-   }
 }

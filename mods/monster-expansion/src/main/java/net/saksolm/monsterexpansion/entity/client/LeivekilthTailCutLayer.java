@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.saksolm.monsterexpansion.entity.custom.LeivekilthEntity;
 
 public class LeivekilthTailCutLayer<T extends LeivekilthEntity, M extends LeivekilthModel<T>> extends RenderLayer<T, M> {
-   private static final ResourceLocation ENRAGED_EYES = new ResourceLocation("monsterexpansion", "textures/entity/leivekilth_tailcut_layer.png");
+   private static final ResourceLocation ENRAGED_EYES = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/leivekilth_tailcut_layer.png");
 
    public LeivekilthTailCutLayer(RenderLayerParent<T, M> pRenderer) {
       super(pRenderer);
@@ -32,7 +32,7 @@ public class LeivekilthTailCutLayer<T extends LeivekilthEntity, M extends Leivek
       if (entity.isTailCut()) {
          VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(ENRAGED_EYES));
          int fullBright = 15728640;
-         ((LeivekilthModel)this.getParentModel()).renderToBuffer(poseStack, vertexConsumer, fullBright, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+         ((LeivekilthModel)this.getParentModel()).renderToBuffer(poseStack, vertexConsumer, fullBright, OverlayTexture.NO_OVERLAY, -1);
       }
    }
 }

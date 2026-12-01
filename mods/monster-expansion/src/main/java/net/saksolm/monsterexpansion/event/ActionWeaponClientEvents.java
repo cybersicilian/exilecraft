@@ -1,19 +1,19 @@
 package net.saksolm.monsterexpansion.event;
 
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.item.ActionWeaponItem;
 
@@ -27,7 +27,7 @@ public class ActionWeaponClientEvents {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
       if (main.getItem() instanceof ActionWeaponItem weapon) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                event.getInput().forwardImpulse = 0.0F;
                event.getInput().leftImpulse = 0.0F;
@@ -43,7 +43,7 @@ public class ActionWeaponClientEvents {
       if (event.getEntity() instanceof Player player) {
          ItemStack main = player.getMainHandItem();
          if (main.getItem() instanceof ActionWeaponItem weapon) {
-            player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+            Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
                if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                   player.setDeltaMovement(player.getDeltaMovement().x, 0.0, player.getDeltaMovement().z);
                }
@@ -53,13 +53,13 @@ public class ActionWeaponClientEvents {
    }
 
    @SubscribeEvent
-   public static void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END) {
+   public static void onClientTick(ClientTickEvent.Post event) {
+      if (true) {
          Player player = Minecraft.getInstance().player;
          if (player != null) {
             ItemStack main = player.getMainHandItem();
             if (main.getItem() instanceof ActionWeaponItem weapon) {
-               player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+               Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
                   if (weapon.shouldBlockMovement(state.getCurrentAction()) && player.getAbilities().flying) {
                      player.getAbilities().flying = false;
                   }
@@ -76,7 +76,7 @@ public class ActionWeaponClientEvents {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
       if (main.getItem() instanceof ActionWeaponItem weapon) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockInput(state.getCurrentAction())) {
                event.setCanceled(true);
             }
@@ -91,7 +91,7 @@ public class ActionWeaponClientEvents {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
       if (main.getItem() instanceof ActionWeaponItem weapon) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                event.setCanceled(true);
             }
@@ -106,7 +106,7 @@ public class ActionWeaponClientEvents {
       Player player = event.getEntity();
       ItemStack main = player.getMainHandItem();
       if (main.getItem() instanceof ActionWeaponItem weapon) {
-         player.getCapability(ModCapabilities.WEAPON_ACTION_STATE).ifPresent(state -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.WEAPON_ACTION_STATE)).ifPresent(state -> {
             if (weapon.shouldBlockMovement(state.getCurrentAction())) {
                event.setCanceled(true);
             }

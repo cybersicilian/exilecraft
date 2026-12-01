@@ -67,7 +67,7 @@ public class RhyzaLeftUppercutGoal extends Goal {
             .knockback(AbstractLargeMonster.KnockbackType.UPWARD, 0.5)
             .ignoreShield()
             .stun(35)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.BLEEDING.get(), 200), 0.2F)
+            .addEffect(new MobEffectInstance(ModEffects.BLEEDING, 200), 0.2F)
             .build();
          this.rhyza.dealDamageInOrientedBox(this.rhyza.position(), new Vec3(-1.0, 4.0, 2.0), 4.0, 16.0, 6.0, attackDefinition);
       }

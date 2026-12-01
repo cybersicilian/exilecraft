@@ -7,10 +7,10 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 
 @EventBusSubscriber(
@@ -20,13 +20,13 @@ public class BleedingEffectEvents {
    private static final Map<UUID, Vec3> previousPositions = new HashMap<>();
 
    @SubscribeEvent
-   public static void onLivingTick(LivingTickEvent event) {
+   public static void onLivingTick(EntityTickEvent.Pre event) {
       if (event.getEntity() instanceof Player player) {
          if (!player.level().isClientSide()) {
-            if (!player.hasEffect((MobEffect)ModEffects.BLEEDING.get())) {
+            if (!player.hasEffect(ModEffects.BLEEDING)) {
                previousPositions.remove(player.getUUID());
             } else {
-               MobEffectInstance instance = player.getEffect((MobEffect)ModEffects.BLEEDING.get());
+               MobEffectInstance instance = player.getEffect(ModEffects.BLEEDING);
                if (instance != null) {
                   int currentDuration = instance.getDuration();
                   if (currentDuration > 1) {
@@ -52,14 +52,14 @@ public class BleedingEffectEvents {
 
                      if (shouldUpdate) {
                         MobEffectInstance newInstance = new MobEffectInstance(
-                           (MobEffect)ModEffects.BLEEDING.get(),
+                           ModEffects.BLEEDING,
                            newDuration,
                            instance.getAmplifier(),
                            instance.isAmbient(),
                            instance.isVisible(),
                            instance.showIcon()
                         );
-                        player.removeEffect((MobEffect)ModEffects.BLEEDING.get());
+                        player.removeEffect(ModEffects.BLEEDING);
                         player.addEffect(newInstance);
                      }
                   }

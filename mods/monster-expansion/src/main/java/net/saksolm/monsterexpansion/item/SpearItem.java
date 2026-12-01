@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap.Builder;
@@ -17,10 +19,9 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 public class SpearItem extends TieredItem {
    private final float attackDamage;
@@ -44,11 +45,11 @@ public class SpearItem extends TieredItem {
       Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
       builder.putAll(super.getAttributeModifiers(slot, stack));
       if (slot == EquipmentSlot.MAINHAND) {
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADDITION));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADDITION));
+         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
+         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
          builder.put(
-            (Attribute)ForgeMod.ENTITY_REACH.get(),
-            new AttributeModifier(BASE_ATTACK_RANGE_UUID, "Weapon modifier", (double)this.attackRangeModifier, Operation.ADDITION)
+            Attributes.ENTITY_INTERACTION_RANGE,
+            new AttributeModifier(BASE_ATTACK_RANGE_UUID, "Weapon modifier", (double)this.attackRangeModifier, Operation.ADD_VALUE)
          );
       }
 
@@ -63,7 +64,7 @@ public class SpearItem extends TieredItem {
       return this.getTier().getEnchantmentValue();
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return enchantment.category == EnchantmentCategory.WEAPON ? true : super.canApplyAtEnchantingTable(stack, enchantment);
+   public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.value().isPrimaryItem(new ItemStack(Items.DIAMOND_SWORD)) ? true : super.isPrimaryItemFor(stack, enchantment);
    }
 }

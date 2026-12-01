@@ -15,7 +15,7 @@ import net.saksolm.monsterexpansion.entity.client.ArborixModel;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
 public class ArborixRoyalCosmeticChestModel<T extends ArborixEntity> extends ArborixModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "arborixroyalcosmeticchest"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "arborixroyalcosmeticchest"), "main");
 
    public ArborixRoyalCosmeticChestModel(ModelPart root) {
       super(root);
@@ -218,7 +218,7 @@ public class ArborixRoyalCosmeticChestModel<T extends ArborixEntity> extends Arb
    }
 
    @Override
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 }

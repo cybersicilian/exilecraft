@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.network.SoundPacket;
 
 public class ClientSoundManager {
@@ -18,7 +18,7 @@ public class ClientSoundManager {
 
    public static void playPacketSound(ResourceLocation soundLocation, SoundPacket.SoundType soundType) {
       stopPacketSound(soundLocation);
-      SoundEvent soundEvent = (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(soundLocation);
+      SoundEvent soundEvent = (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(soundLocation);
       if (soundEvent != null) {
          SoundInstance soundInstance = switch (soundType) {
             case LOOPING_MUSIC -> new SimpleSoundInstance(

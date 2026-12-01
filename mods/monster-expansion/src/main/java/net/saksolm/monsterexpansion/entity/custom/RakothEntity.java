@@ -71,7 +71,7 @@ public class RakothEntity extends AbstractLargeMonster<RakothEntity.Ability, Rak
    public static final double BASE_MAX_HEALTH = 750.0;
    public static final double BASE_ATTACK_DAMAGE = 15.0;
    private final RakothAnimationState rakothAnimationState;
-   private static final Map<String, String> RAKOTH_HIERARCHY = ImmutableMap.builder()
+   private static final Map<String, String> RAKOTH_HIERARCHY = ImmutableMap.<String, String>builder()
       .put("torso", "Rakoth")
       .put("upper", "torso")
       .put("neck1", "upper")
@@ -122,7 +122,7 @@ public class RakothEntity extends AbstractLargeMonster<RakothEntity.Ability, Rak
       .put("right_toe2", "right_foot")
       .put("right_toe3", "right_foot")
       .build();
-   private static final Map<String, Vec3> RAKOTH_DEFAULT_OFFSETS = ImmutableMap.builder()
+   private static final Map<String, Vec3> RAKOTH_DEFAULT_OFFSETS = ImmutableMap.<String, Vec3>builder()
       .put("torso", new Vec3(0.0, 3.0, -1.875))
       .put("upper", new Vec3(0.0, 0.45, 0.975))
       .put("neck1", new Vec3(0.0, 0.0, -1.65))
@@ -173,7 +173,7 @@ public class RakothEntity extends AbstractLargeMonster<RakothEntity.Ability, Rak
       .put("right_toe2", new Vec3(0.196425, -0.24375, -0.0900375))
       .put("right_toe3", new Vec3(-0.196425, -0.24375, -0.0900375))
       .build();
-   private static final Map<String, Vec3> RAKOTH_DEFAULT_ROTATIONS = ImmutableMap.builder()
+   private static final Map<String, Vec3> RAKOTH_DEFAULT_ROTATIONS = ImmutableMap.<String, Vec3>builder()
       .put("upper", new Vec3(0.2618F, 0.0, 0.0))
       .put("neck1", new Vec3(0.1745F, 0.0, 0.0))
       .put("neck2", new Vec3(0.1745F, 0.0, 0.0))
@@ -437,13 +437,13 @@ public class RakothEntity extends AbstractLargeMonster<RakothEntity.Ability, Rak
    }
 
    @Override
-   protected void defineSynchedData() {
-      this.entityData.define(SLAM_STATE, RakothEntity.SlamState.NONE.ordinal());
-      this.entityData.define(ROLL_STATE, RakothEntity.RollState.NONE.ordinal());
-      this.entityData.define(TURN_STATE, RakothEntity.TurnState.NONE.ordinal());
-      this.entityData.define(CHARGE_STATE, RakothEntity.ChargeState.NONE.ordinal());
-      this.entityData.define(TAIL_CUT, false);
-      super.defineSynchedData();
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      builder.define(SLAM_STATE, RakothEntity.SlamState.NONE.ordinal());
+      builder.define(ROLL_STATE, RakothEntity.RollState.NONE.ordinal());
+      builder.define(TURN_STATE, RakothEntity.TurnState.NONE.ordinal());
+      builder.define(CHARGE_STATE, RakothEntity.ChargeState.NONE.ordinal());
+      builder.define(TAIL_CUT, false);
+      super.defineSynchedData(builder);
    }
 
    @Override

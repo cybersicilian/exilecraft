@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.client;
 
+import java.util.Optional;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -9,13 +10,12 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLivingEvent.Post;
-import net.minecraftforge.client.event.RenderLivingEvent.Pre;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLivingEvent.Post;
+import net.neoforged.neoforge.client.event.RenderLivingEvent.Pre;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.saksolm.monsterexpansion.capabilities.IActionAnimator;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import org.joml.Vector3f;
@@ -32,7 +32,7 @@ public class AnimationEvents {
    public static void onRenderPlayerPre(Pre<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> event) {
       if (event.getRenderer() instanceof PlayerRenderer) {
          AbstractClientPlayer player = (AbstractClientPlayer)event.getEntity();
-         player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> {
+         Optional.ofNullable(player.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> {
             if (cap.isPlaying()) {
                if (cap.shouldLockHead()) {
                   float headYaw = player.getYHeadRot();
@@ -52,7 +52,7 @@ public class AnimationEvents {
    }
 
    public static void applyBodyAnimation(AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> model, float partialTicks) {
-      IActionAnimator cap = (IActionAnimator)player.getCapability(ModCapabilities.ACTION_ANIMATOR).orElse(null);
+      IActionAnimator cap = Optional.ofNullable((IActionAnimator)player.getCapability(ModCapabilities.ACTION_ANIMATOR)).orElse(null);
       if (cap != null && cap.isPlaying()) {
          ResourceLocation animId = cap.getAnimationID();
          AnimationSystem.AnimationClip clip = AnimationSystem.getAnimation(animId);
@@ -102,7 +102,7 @@ public class AnimationEvents {
             pendingAnimator.restore();
             pendingAnimator = null;
          } else {
-            player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> {
+            Optional.ofNullable(player.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> {
                if (!cap.isPlaying()) {
                   clientVisualCache.remove(player.getId());
                }
@@ -127,17 +127,17 @@ public class AnimationEvents {
    }
 
    @SubscribeEvent
-   public static void onPlayerTick(PlayerTickEvent event) {
-      if (event.phase == Phase.END && event.player.level().isClientSide) {
-         event.player.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> {
-            cap.decreaseTimer(event.player.tickCount);
+   public static void onPlayerTick(PlayerTickEvent.Post event) {
+      if (event.getEntity().level().isClientSide) {
+         Optional.ofNullable(event.getEntity().getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> {
+            cap.decreaseTimer(event.getEntity().tickCount);
             if (cap.isPlaying()) {
                if (cap.shouldLockHead()) {
-                  event.player.setYBodyRot(event.player.getYHeadRot());
+                  event.getEntity().setYBodyRot(event.getEntity().getYHeadRot());
                } else {
                   float forcedYaw = cap.getForcedYaw();
                   if (forcedYaw != -1.0F) {
-                     event.player.setYBodyRot(forcedYaw);
+                     event.getEntity().setYBodyRot(forcedYaw);
                   }
                }
             }

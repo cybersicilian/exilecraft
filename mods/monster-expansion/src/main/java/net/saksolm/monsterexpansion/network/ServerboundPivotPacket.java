@@ -3,10 +3,9 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent.Context;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 
-public class ServerboundPivotPacket {
+public class ServerboundPivotPacket implements ModPacket {
    private float yaw;
 
    public ServerboundPivotPacket(float yaw) {
@@ -21,8 +20,8 @@ public class ServerboundPivotPacket {
       buf.writeFloat(this.yaw);
    }
 
-   public boolean handle(Supplier<Context> supplier) {
-      Context context = supplier.get();
+   public boolean handle(Supplier<PacketContext> supplier) {
+      PacketContext context = supplier.get();
       context.enqueueWork(() -> {
          ServerPlayer player = context.getSender();
          if (player != null && player.getVehicle() instanceof ArborixEntity arborix) {

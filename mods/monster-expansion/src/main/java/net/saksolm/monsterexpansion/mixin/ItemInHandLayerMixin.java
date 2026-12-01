@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.mixin;
 
+import java.util.Optional;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.Map;
@@ -49,7 +50,7 @@ public abstract class ItemInHandLayerMixin {
       int light,
       CallbackInfo ci
    ) {
-      entity.getCapability(ModCapabilities.ACTION_ANIMATOR).ifPresent(cap -> {
+      Optional.ofNullable(entity.getCapability(ModCapabilities.ACTION_ANIMATOR)).ifPresent(cap -> {
          if (cap.isPlaying()) {
             ResourceLocation animId = cap.getAnimationID();
             AnimationSystem.AnimationClip clip = AnimationSystem.getAnimation(animId);

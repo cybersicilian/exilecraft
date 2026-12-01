@@ -70,7 +70,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import net.saksolm.monsterexpansion.ModTags;
 import net.saksolm.monsterexpansion.data.PetOwnershipSavedData;
 import net.saksolm.monsterexpansion.effect.ModEffects;
@@ -278,7 +277,7 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
       return Animal.createLivingAttributes()
          .add(Attributes.MAX_HEALTH, 50.0)
          .add(Attributes.MOVEMENT_SPEED, 0.4)
-         .add((Attribute)ModAttributes.DEFENSE.get(), 0.0)
+         .add(ModAttributes.DEFENSE, 0.0)
          .add(Attributes.FOLLOW_RANGE, 100.0)
          .add(Attributes.ATTACK_DAMAGE, 5.0)
          .add(Attributes.ATTACK_KNOCKBACK, 5.0)
@@ -286,64 +285,64 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
          .add(Attributes.JUMP_STRENGTH, 0.5);
    }
 
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(HELMET_STACK, ItemStack.EMPTY);
-      this.entityData.define(CHESTPLATE_STACK, ItemStack.EMPTY);
-      this.entityData.define(WEAPON_STACK, ItemStack.EMPTY);
-      this.entityData.define(HELD_ITEM_STACK, ItemStack.EMPTY);
-      this.entityData.define(GADGET_STACK_1, ItemStack.EMPTY);
-      this.entityData.define(GADGET_STACK_2, ItemStack.EMPTY);
-      this.entityData.define(GADGET_STACK_3, ItemStack.EMPTY);
-      this.entityData.define(TAMED_BEHAVIOR, (byte)KobekoEntity.TamedBehavior.PASSIVE.ordinal());
-      this.entityData.define(TAMED_STANCE, (byte)KobekoEntity.TamedStance.WANDERING.ordinal());
-      this.entityData.define(DATA_ID_TYPE_VARIANT, 0);
-      this.entityData.define(ABILITY_STATE, KobekoEntity.Ability.NONE.ordinal());
-      this.entityData.define(ATTACK_STATE, KobekoEntity.AttackState.NONE.ordinal());
-      this.entityData.define(GUARD_STATE, KobekoEntity.GuardState.NONE.ordinal());
-      this.entityData.define(HEAVY_ATTACK_STATE, KobekoEntity.HeavyAttackState.NONE.ordinal());
-      this.entityData.define(HEAL_STATE, KobekoEntity.HealState.NONE.ordinal());
-      this.entityData.define(FAINT_STATE, KobekoEntity.FaintState.NONE.ordinal());
-      this.entityData.define(IDLE_STATE, KobekoEntity.IdleState.NONE.ordinal());
-      this.entityData.define(TAUNT_STATE, KobekoEntity.TauntState.NONE.ordinal());
-      this.entityData.define(IS_FAINTED, false);
-      this.entityData.define(TARGET_YAW, 0.0F);
-      this.entityData.define(TARGET_PITCH, 0.0F);
-      this.entityData.define(TURN_DURATION, 0);
-      this.entityData.define(TURN_DIRECTION, (byte)AbstractLargeMonster.TurnDirection.SHORTEST.ordinal());
-      this.entityData.define(MANUAL_ROTAION, false);
-      this.entityData.define(SMOOTH_ROTATION, false);
-      this.entityData.define(ROTATION_TICK_COUNT, 0);
-      this.entityData.define(ROTATION_START_YAW_BODY, 0.0F);
-      this.entityData.define(ROTATION_START_YAW, 0.0F);
-      this.entityData.define(HOLDING_WEAPON, false);
-      this.entityData.define(HEAVY_WEAPON, false);
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(HELMET_STACK, ItemStack.EMPTY);
+      builder.define(CHESTPLATE_STACK, ItemStack.EMPTY);
+      builder.define(WEAPON_STACK, ItemStack.EMPTY);
+      builder.define(HELD_ITEM_STACK, ItemStack.EMPTY);
+      builder.define(GADGET_STACK_1, ItemStack.EMPTY);
+      builder.define(GADGET_STACK_2, ItemStack.EMPTY);
+      builder.define(GADGET_STACK_3, ItemStack.EMPTY);
+      builder.define(TAMED_BEHAVIOR, (byte)KobekoEntity.TamedBehavior.PASSIVE.ordinal());
+      builder.define(TAMED_STANCE, (byte)KobekoEntity.TamedStance.WANDERING.ordinal());
+      builder.define(DATA_ID_TYPE_VARIANT, 0);
+      builder.define(ABILITY_STATE, KobekoEntity.Ability.NONE.ordinal());
+      builder.define(ATTACK_STATE, KobekoEntity.AttackState.NONE.ordinal());
+      builder.define(GUARD_STATE, KobekoEntity.GuardState.NONE.ordinal());
+      builder.define(HEAVY_ATTACK_STATE, KobekoEntity.HeavyAttackState.NONE.ordinal());
+      builder.define(HEAL_STATE, KobekoEntity.HealState.NONE.ordinal());
+      builder.define(FAINT_STATE, KobekoEntity.FaintState.NONE.ordinal());
+      builder.define(IDLE_STATE, KobekoEntity.IdleState.NONE.ordinal());
+      builder.define(TAUNT_STATE, KobekoEntity.TauntState.NONE.ordinal());
+      builder.define(IS_FAINTED, false);
+      builder.define(TARGET_YAW, 0.0F);
+      builder.define(TARGET_PITCH, 0.0F);
+      builder.define(TURN_DURATION, 0);
+      builder.define(TURN_DIRECTION, (byte)AbstractLargeMonster.TurnDirection.SHORTEST.ordinal());
+      builder.define(MANUAL_ROTAION, false);
+      builder.define(SMOOTH_ROTATION, false);
+      builder.define(ROTATION_TICK_COUNT, 0);
+      builder.define(ROTATION_START_YAW_BODY, 0.0F);
+      builder.define(ROTATION_START_YAW, 0.0F);
+      builder.define(HOLDING_WEAPON, false);
+      builder.define(HEAVY_WEAPON, false);
    }
 
    public void addAdditionalSaveData(CompoundTag pCompound) {
       super.addAdditionalSaveData(pCompound);
       if (!this.inventory.getItem(0).isEmpty()) {
-         pCompound.put("KobekoHelmet", this.inventory.getItem(0).save(new CompoundTag()));
+         pCompound.put("KobekoHelmet", this.inventory.getItem(0).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(1).isEmpty()) {
-         pCompound.put("KobekoChest", this.inventory.getItem(1).save(new CompoundTag()));
+         pCompound.put("KobekoChest", this.inventory.getItem(1).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(2).isEmpty()) {
-         pCompound.put("KobekoWeapon", this.inventory.getItem(2).save(new CompoundTag()));
+         pCompound.put("KobekoWeapon", this.inventory.getItem(2).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(3).isEmpty()) {
-         pCompound.put("KobekoGadget1", this.inventory.getItem(3).save(new CompoundTag()));
+         pCompound.put("KobekoGadget1", this.inventory.getItem(3).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(4).isEmpty()) {
-         pCompound.put("KobekoGadget2", this.inventory.getItem(4).save(new CompoundTag()));
+         pCompound.put("KobekoGadget2", this.inventory.getItem(4).saveOptional(this.registryAccess()));
       }
 
       if (!this.inventory.getItem(5).isEmpty()) {
-         pCompound.put("KobekoGadget3", this.inventory.getItem(5).save(new CompoundTag()));
+         pCompound.put("KobekoGadget3", this.inventory.getItem(5).saveOptional(this.registryAccess()));
       }
 
       if (this.lastTargetUUID != null) {
@@ -358,27 +357,27 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
    public void readAdditionalSaveData(CompoundTag pCompound) {
       super.readAdditionalSaveData(pCompound);
       if (pCompound.contains("KobekoHelmet", 10)) {
-         this.inventory.setItem(0, ItemStack.of(pCompound.getCompound("KobekoHelmet")));
+         this.inventory.setItem(0, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("KobekoHelmet")));
       }
 
       if (pCompound.contains("KobekoChest", 10)) {
-         this.inventory.setItem(1, ItemStack.of(pCompound.getCompound("KobekoChest")));
+         this.inventory.setItem(1, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("KobekoChest")));
       }
 
       if (pCompound.contains("KobekoWeapon", 10)) {
-         this.inventory.setItem(2, ItemStack.of(pCompound.getCompound("KobekoWeapon")));
+         this.inventory.setItem(2, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("KobekoWeapon")));
       }
 
       if (pCompound.contains("KobekoGadget1", 10)) {
-         this.inventory.setItem(3, ItemStack.of(pCompound.getCompound("KobekoGadget1")));
+         this.inventory.setItem(3, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("KobekoGadget1")));
       }
 
       if (pCompound.contains("KobekoGadget2", 10)) {
-         this.inventory.setItem(4, ItemStack.of(pCompound.getCompound("KobekoGadget2")));
+         this.inventory.setItem(4, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("KobekoGadget2")));
       }
 
       if (pCompound.contains("KobekoGadget3", 10)) {
-         this.inventory.setItem(5, ItemStack.of(pCompound.getCompound("KobekoGadget3")));
+         this.inventory.setItem(5, ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("KobekoGadget3")));
       }
 
       this.setHelmetStack(this.inventory.getItem(0));
@@ -492,7 +491,7 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
 
       if (this.isTame() && this.isOwnedBy(pPlayer) && itemstack.isEmpty()) {
          if (!this.level().isClientSide) {
-            NetworkHooks.openScreen((ServerPlayer)pPlayer, this, buf -> buf.writeInt(this.getId()));
+            ((ServerPlayer)pPlayer).openMenu(this, buf -> buf.writeInt(this.getId()));
          }
 
          return InteractionResult.SUCCESS;
@@ -646,21 +645,21 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
    }
 
    public void updateArmorAttributes() {
-      AttributeInstance defenseAttribute = this.getAttribute((Attribute)ModAttributes.DEFENSE.get());
+      AttributeInstance defenseAttribute = this.getAttribute(ModAttributes.DEFENSE);
       if (defenseAttribute != null) {
          defenseAttribute.removeModifier(HELMET_DEFENSE_MODIFIER_ID);
          defenseAttribute.removeModifier(CHESTPLATE_DEFENSE_MODIFIER_ID);
          ItemStack helmet = this.getHelmetStack();
          if (helmet.getItem() instanceof IKobekoArmor armorItem) {
             defenseAttribute.addTransientModifier(
-               new AttributeModifier(HELMET_DEFENSE_MODIFIER_ID, "Kobeko Helmet Defense", (double)armorItem.getDefense(), Operation.ADDITION)
+               new AttributeModifier(HELMET_DEFENSE_MODIFIER_ID, "Kobeko Helmet Defense", (double)armorItem.getDefense(), Operation.ADD_VALUE)
             );
          }
 
          ItemStack chestplate = this.getChestplateStack();
          if (chestplate.getItem() instanceof IKobekoArmor armorItem) {
             defenseAttribute.addTransientModifier(
-               new AttributeModifier(CHESTPLATE_DEFENSE_MODIFIER_ID, "Kobeko Chestplate Defense", (double)armorItem.getDefense(), Operation.ADDITION)
+               new AttributeModifier(CHESTPLATE_DEFENSE_MODIFIER_ID, "Kobeko Chestplate Defense", (double)armorItem.getDefense(), Operation.ADD_VALUE)
             );
          }
       }
@@ -696,7 +695,7 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
                   .findFirst()
                   .orElse(0.0);
                if (attackSpeedModifier < -2.6) {
-                  AttributeModifier speedModifier = new AttributeModifier(WEAPON_SPEED_MODIFIER_ID, "Weapon speed debuff", -0.15, Operation.MULTIPLY_BASE);
+                  AttributeModifier speedModifier = new AttributeModifier(WEAPON_SPEED_MODIFIER_ID, "Weapon speed debuff", -0.15, Operation.ADD_MULTIPLIED_BASE);
                   this.setHeavyWeapon(true);
                   speedAttribute.addPermanentModifier(speedModifier);
                } else {
@@ -1089,7 +1088,7 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
             score = 10.0;
          }
 
-         if (this.getTarget().hasEffect((MobEffect)ModEffects.BLINDED.get()) && !(this.getTarget() instanceof Warden) || this.distanceToSqr(this.getTarget()) > 400.0) {
+         if (this.getTarget().hasEffect(ModEffects.BLINDED) && !(this.getTarget() instanceof Warden) || this.distanceToSqr(this.getTarget()) > 400.0) {
             score = 0.0;
          }
 

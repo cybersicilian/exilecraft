@@ -16,7 +16,7 @@ import net.saksolm.monsterexpansion.entity.animations.RhyzaTailModelAnimations;
 import net.saksolm.monsterexpansion.entity.custom.RhyzaTailEntity;
 
 public class RhyzaTailModel<T extends RhyzaTailEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "rhyzatailmodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rhyzatailmodel"), "main");
    private final ModelPart tail;
    private final ModelPart right_tail_3;
    private final ModelPart right_tail_4;
@@ -58,8 +58,8 @@ public class RhyzaTailModel<T extends RhyzaTailEntity> extends HierarchicalModel
       return LayerDefinition.create(meshdefinition, 256, 256);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

@@ -1,8 +1,8 @@
 package net.saksolm.monsterexpansion.event;
 
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Finish;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 @EventBusSubscriber(
    modid = "monsterexpansion"

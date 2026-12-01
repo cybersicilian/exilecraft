@@ -7,7 +7,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
 public class KobekoFollowOwnerGoal extends Goal {
@@ -55,14 +55,14 @@ public class KobekoFollowOwnerGoal extends Goal {
 
    public void start() {
       this.timeToRecalcPath = 0;
-      this.oldWaterCost = this.kobeko.getPathfindingMalus(BlockPathTypes.WATER);
-      this.kobeko.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
+      this.oldWaterCost = this.kobeko.getPathfindingMalus(PathType.WATER);
+      this.kobeko.setPathfindingMalus(PathType.WATER, 0.0F);
    }
 
    public void stop() {
       this.owner = null;
       this.navigation.stop();
-      this.kobeko.setPathfindingMalus(BlockPathTypes.WATER, this.oldWaterCost);
+      this.kobeko.setPathfindingMalus(PathType.WATER, this.oldWaterCost);
    }
 
    public void tick() {

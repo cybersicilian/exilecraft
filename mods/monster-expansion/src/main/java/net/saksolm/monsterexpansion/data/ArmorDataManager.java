@@ -15,7 +15,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import net.saksolm.monsterexpansion.entity.util.DamageTypes;
 
@@ -85,12 +85,12 @@ public class ArmorDataManager extends SimpleJsonResourceReloadListener {
    }
 
    public Optional<ArmorDataManager.ArmorEntry> getArmorData(Item item) {
-      ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
+      ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
       return key == null ? Optional.empty() : Optional.ofNullable(this.armorData.get(key));
    }
 
    public boolean hasArmorData(Item item) {
-      ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
+      ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
       return key == null ? false : this.armorData.containsKey(key);
    }
 

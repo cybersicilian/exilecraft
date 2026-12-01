@@ -39,7 +39,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.IRON_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoHelmetModel<>(context.bakeLayer(OreKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/iron_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/iron_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -47,7 +47,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.IRON_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoChestplateModel<>(context.bakeLayer(OreKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/iron_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/iron_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -55,7 +55,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.GOLD_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoHelmetModel<>(context.bakeLayer(OreKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/gold_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/gold_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -63,7 +63,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.GOLD_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoChestplateModel<>(context.bakeLayer(OreKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/gold_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/gold_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -71,7 +71,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.DIAMOND_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoHelmetModel<>(context.bakeLayer(OreKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/diamond_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/diamond_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -79,7 +79,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.DIAMOND_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoChestplateModel<>(context.bakeLayer(OreKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/diamond_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/diamond_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -87,7 +87,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.NETHERITE_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoHelmetModel<>(context.bakeLayer(OreKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/netherite_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/netherite_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -95,7 +95,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.NETHERITE_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new OreKobekoChestplateModel<>(context.bakeLayer(OreKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/netherite_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/netherite_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -103,7 +103,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.RHYZA_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new RhyzaKobekoHelmetModel<>(context.bakeLayer(RhyzaKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/rhyza_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/rhyza_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -111,7 +111,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.RHYZA_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new RhyzaKobekoChestplateModel<>(context.bakeLayer(RhyzaKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/rhyza_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/rhyza_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -119,7 +119,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.SKRYTHE_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new SkrytheKobekoChestplateModel<>(context.bakeLayer(SkrytheKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/skrythe_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/skrythe_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -127,7 +127,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.SKRYTHE_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new SkrytheKobekoHelmetModel<>(context.bakeLayer(SkrytheKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/skrythe_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/skrythe_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -135,7 +135,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.LEIVEKILTH_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new LeivekilthKobekoChestplateModel<>(context.bakeLayer(LeivekilthKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/leivekilth_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/leivekilth_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -143,7 +143,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.LEIVEKILTH_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new LeivekilthKobekoHelmetModel<>(context.bakeLayer(LeivekilthKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/leivekilth_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/leivekilth_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -151,7 +151,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.RAKOTH_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new RakothKobekoChestplateModel<>(context.bakeLayer(RakothKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/rakoth_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/rakoth_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -159,7 +159,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.RAKOTH_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new RakothKobekoHelmetModel<>(context.bakeLayer(RakothKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/rakoth_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/rakoth_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -167,7 +167,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.IGNATHOS_KOBEKO_CHESTPLATE.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new IgnathosKobekoChestplateModel<>(context.bakeLayer(IgnathosKobekoChestplateModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/ignathos_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/ignathos_kobeko_armor.png")
             )
          );
       this.armorModels
@@ -175,7 +175,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             (Item)ModItems.IGNATHOS_KOBEKO_HELMET.get(),
             new KobekoArmorLayer.ArmorModelInfo(
                new IgnathosKobekoHelmetModel<>(context.bakeLayer(IgnathosKobekoHelmetModel.LAYER_LOCATION)),
-               new ResourceLocation("monsterexpansion", "textures/entity/armor/ignathos_kobeko_armor.png")
+               ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/armor/ignathos_kobeko_armor.png")
             )
          );
    }
@@ -203,7 +203,7 @@ public class KobekoArmorLayer extends RenderLayer<KobekoEntity, KobekoModel<Kobe
             KobekoModel<KobekoEntity> armorModel = info.model();
             KobekoModel<KobekoEntity> parentModel = (KobekoModel<KobekoEntity>)this.getParentModel();
             this.copyBoneAnimations(parentModel, armorModel);
-            renderColoredCutoutModel(armorModel, info.texture(), poseStack, buffer, packedLight, entity, 1.0F, 1.0F, 1.0F);
+            renderColoredCutoutModel(armorModel, info.texture(), poseStack, buffer, packedLight, entity, -1);
          }
       }
    }

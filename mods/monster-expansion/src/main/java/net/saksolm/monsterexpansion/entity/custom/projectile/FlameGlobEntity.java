@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom.projectile;
 
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -101,7 +102,7 @@ public class FlameGlobEntity extends ThrowableProjectile {
                .ignoreShield()
                .indirect()
                .withElement(DamageTypes.ElementType.FIRE)
-               .addEffect(new MobEffectInstance((MobEffect)ModEffects.FLAREVEIN.get(), 400, 0, false, false, true), 0.5F)
+               .addEffect(new MobEffectInstance(ModEffects.FLAREVEIN, 400, 0, false, false, true), 0.5F)
                .stun(35)
                .build();
             largeMonster.dealDamageInOrientedBox(hitPos, new Vec3(0.0, 0.0, 0.0), 6.0, 6.0, 6.0, attackDefinition);
@@ -135,7 +136,7 @@ public class FlameGlobEntity extends ThrowableProjectile {
       return super.canHitEntity(pTarget);
    }
 
-   protected void defineSynchedData() {
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
    protected float getGravity() {

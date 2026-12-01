@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.item.armor;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -18,7 +19,7 @@ public final class DefenseReduction {
          }
       }
 
-      AttributeInstance defenseAttribute = entity.getAttribute((Attribute)ModAttributes.DEFENSE.get());
+      AttributeInstance defenseAttribute = entity.getAttribute(ModAttributes.DEFENSE);
       if (defenseAttribute != null) {
          totalDefense += defenseAttribute.getValue();
       }

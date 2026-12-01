@@ -5,14 +5,15 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.saksolm.monsterexpansion.item.client.TestSwordRenderer;
 
-public class TestSwordItem extends SwordItem {
+public class TestSwordItem extends SwordItem implements ClientExtensionsProvider {
    public TestSwordItem() {
       super(Tiers.DIAMOND, 3, -2.4F, new Properties());
    }
 
+   @Override
    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
       consumer.accept(new IClientItemExtensions() {
          private TestSwordRenderer renderer;

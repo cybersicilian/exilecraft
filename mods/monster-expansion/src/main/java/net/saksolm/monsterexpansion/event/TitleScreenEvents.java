@@ -1,7 +1,7 @@
 package net.saksolm.monsterexpansion.event;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 @EventBusSubscriber(
    modid = "monsterexpansion",

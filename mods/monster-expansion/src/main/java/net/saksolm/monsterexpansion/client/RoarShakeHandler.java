@@ -1,8 +1,7 @@
 package net.saksolm.monsterexpansion.client;
 
-import net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
+import net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 public class RoarShakeHandler {
    private static int shakeTicks = 0;
@@ -21,8 +20,8 @@ public class RoarShakeHandler {
       startShake(duration, intensity, ShakeEasing.CONSTANT);
    }
 
-   public static void onClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END && shakeTicks > 0) {
+   public static void onClientTick(ClientTickEvent.Post event) {
+      if (shakeTicks > 0) {
          shakeTicks--;
       }
    }

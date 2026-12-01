@@ -1,6 +1,5 @@
 {
-  "replace": false,
-  "values": [
-    "monsterexpansion:painting/rhyza"
-  ]
+  "asset_id": "monsterexpansion:rhyza",
+  "width": 4,
+  "height": 2
 }

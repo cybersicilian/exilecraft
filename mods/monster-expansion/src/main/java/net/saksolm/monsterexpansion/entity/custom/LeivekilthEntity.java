@@ -42,7 +42,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import net.saksolm.monsterexpansion.config.ModConfig;
@@ -104,7 +104,7 @@ import org.joml.Vector3f;
 public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Ability, LeivekilthEntity.StaggerState> implements IFlyingMonster {
    public static final double BASE_MAX_HEALTH = 1000.0;
    public static final double BASE_ATTACK_DAMAGE = 20.0;
-   private static final Map<String, String> LEIVEKILTH_HIERARCHY = ImmutableMap.builder()
+   private static final Map<String, String> LEIVEKILTH_HIERARCHY = ImmutableMap.<String, String>builder()
       .put("body", "Leivekilth")
       .put("torso", "body")
       .put("upper", "torso")
@@ -155,7 +155,7 @@ public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Abil
       .put("tail1_anchor", "tail1")
       .put("tail_anchor", "tail")
       .build();
-   private static final Map<String, Vec3> LEIVEKILTH_DEFAULT_OFFSETS = ImmutableMap.builder()
+   private static final Map<String, Vec3> LEIVEKILTH_DEFAULT_OFFSETS = ImmutableMap.<String, Vec3>builder()
       .put("body", new Vec3(0.0, 0.0, 0.0))
       .put("torso", new Vec3(0.0, 1.625, 0.0))
       .put("upper", new Vec3(0.0, 1.6875, 1.6875))
@@ -206,7 +206,7 @@ public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Abil
       .put("tail1_anchor", new Vec3(-0.0025375F, -0.966575F, 1.0912F))
       .put("tail_anchor", new Vec3(0.0, -1.5749375F, 0.97229373F))
       .build();
-   private static final Map<String, Vec3> LEIVEKILTH_DEFAULT_ROTATIONS = ImmutableMap.builder()
+   private static final Map<String, Vec3> LEIVEKILTH_DEFAULT_ROTATIONS = ImmutableMap.<String, Vec3>builder()
       .put("body", new Vec3(0.0, 0.0, 0.0))
       .put("torso", new Vec3(-0.4363F, 0.0, 0.0))
       .put("upper", new Vec3(0.0, 0.0, 0.0))
@@ -544,7 +544,7 @@ public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Abil
       this.registerElementalHitzone("left_upper_ice", DamageTypes.ElementType.ICE, 0.05F);
       this.registerElementalHitzone("left_upper_ice", DamageTypes.ElementType.FIRE, 0.3F);
       this.navigation.setCanFloat(true);
-      this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
+      this.setPathfindingMalus(PathType.WATER, 0.0F);
       this.damageUntilEnrage = this.getMaxHealth() * 0.4F;
    }
 
@@ -950,7 +950,7 @@ public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Abil
          AttackDefinition attackDefinition = new AttackDefinition.Builder()
             .damage(1.0F)
             .knockback(AbstractLargeMonster.KnockbackType.NONE, 1.0)
-            .addEffect(new MobEffectInstance((MobEffect)ModEffects.FROSTVEIN.get(), 400, 0, false, false, true), 0.5F)
+            .addEffect(new MobEffectInstance(ModEffects.FROSTVEIN, 400, 0, false, false, true), 0.5F)
             .withElement(DamageTypes.ElementType.ICE)
             .build();
          this.dealDamageInOrientedBox(impactPos, new Vec3(0.0, 0.0, 0.0), 6.0, 6.0, 6.0, attackDefinition);
@@ -992,24 +992,24 @@ public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Abil
    }
 
    @Override
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      this.entityData.define(TURN_STATE, LeivekilthEntity.TurnState.NONE.ordinal());
-      this.entityData.define(TURN_SLAM_STATE, LeivekilthEntity.TurnSlamState.NONE.ordinal());
-      this.entityData.define(AIR_BOMBARD_STATE, LeivekilthEntity.AirBombardState.NONE.ordinal());
-      this.entityData.define(AIR_TAIL_CUT_STATE, LeivekilthEntity.AirTailCutState.NONE.ordinal());
-      this.entityData.define(AIR_TOPPLE_STATE, LeivekilthEntity.AirToppleState.NONE.ordinal());
-      this.entityData.define(AERIAL, false);
-      this.entityData.define(TAIL_CUT, false);
-      this.entityData.define(RIGHT_UPPER_ICE_BROKEN, false);
-      this.entityData.define(RIGHT_LOWER_ICE_BROKEN, false);
-      this.entityData.define(LEFT_LOWER_ICE_BROKEN, false);
-      this.entityData.define(LEFT_UPPER_ICE_BROKEN, false);
-      this.entityData.define(HEAD_ICE_BROKEN, false);
-      this.entityData.define(SWIPE_STATE, LeivekilthEntity.SwipeState.NONE.ordinal());
-      this.entityData.define(BITE_STATE, LeivekilthEntity.BiteState.NONE.ordinal());
-      this.entityData.define(PRESSURE_BREATH_STATE, LeivekilthEntity.PressureBreathState.NONE.ordinal());
-      this.entityData.define(BELLY_FLOP_STATE, LeivekilthEntity.BellyFlopState.NONE.ordinal());
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(TURN_STATE, LeivekilthEntity.TurnState.NONE.ordinal());
+      builder.define(TURN_SLAM_STATE, LeivekilthEntity.TurnSlamState.NONE.ordinal());
+      builder.define(AIR_BOMBARD_STATE, LeivekilthEntity.AirBombardState.NONE.ordinal());
+      builder.define(AIR_TAIL_CUT_STATE, LeivekilthEntity.AirTailCutState.NONE.ordinal());
+      builder.define(AIR_TOPPLE_STATE, LeivekilthEntity.AirToppleState.NONE.ordinal());
+      builder.define(AERIAL, false);
+      builder.define(TAIL_CUT, false);
+      builder.define(RIGHT_UPPER_ICE_BROKEN, false);
+      builder.define(RIGHT_LOWER_ICE_BROKEN, false);
+      builder.define(LEFT_LOWER_ICE_BROKEN, false);
+      builder.define(LEFT_UPPER_ICE_BROKEN, false);
+      builder.define(HEAD_ICE_BROKEN, false);
+      builder.define(SWIPE_STATE, LeivekilthEntity.SwipeState.NONE.ordinal());
+      builder.define(BITE_STATE, LeivekilthEntity.BiteState.NONE.ordinal());
+      builder.define(PRESSURE_BREATH_STATE, LeivekilthEntity.PressureBreathState.NONE.ordinal());
+      builder.define(BELLY_FLOP_STATE, LeivekilthEntity.BellyFlopState.NONE.ordinal());
    }
 
    @Override

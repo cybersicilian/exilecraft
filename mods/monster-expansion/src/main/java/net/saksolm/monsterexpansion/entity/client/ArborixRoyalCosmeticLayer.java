@@ -19,9 +19,9 @@ import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 import net.saksolm.monsterexpansion.item.ModItems;
 
 public class ArborixRoyalCosmeticLayer extends RenderLayer<ArborixEntity, ArborixModel<ArborixEntity>> {
-   private static final ResourceLocation TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/cosmetic/arborix_royal_cosmetic.png");
-   private static final ResourceLocation TOPHAT_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/cosmetic/arborix_tophat_cosmetic.png");
-   private static final ResourceLocation SKULL_TEXTURE = new ResourceLocation("monsterexpansion", "textures/entity/cosmetic/arborix_skull_cosmetic.png");
+   private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/cosmetic/arborix_royal_cosmetic.png");
+   private static final ResourceLocation TOPHAT_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/cosmetic/arborix_tophat_cosmetic.png");
+   private static final ResourceLocation SKULL_TEXTURE = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/cosmetic/arborix_skull_cosmetic.png");
    private final Map<Item, ArborixRoyalCosmeticLayer.CosmeticModelInfo> cosmeticModels = new HashMap<>();
 
    public ArborixRoyalCosmeticLayer(RenderLayerParent<ArborixEntity, ArborixModel<ArborixEntity>> pRenderer, Context context) {
@@ -85,7 +85,7 @@ public class ArborixRoyalCosmeticLayer extends RenderLayer<ArborixEntity, Arbori
          ArborixRoyalCosmeticLayer.CosmeticModelInfo info = this.cosmeticModels.get(stack.getItem());
          if (info != null) {
             this.copyBoneAnimations((ArborixModel<ArborixEntity>)this.getParentModel(), info.model());
-            renderColoredCutoutModel(info.model(), info.texture(), poseStack, buffer, packedLight, entity, 1.0F, 1.0F, 1.0F);
+            renderColoredCutoutModel(info.model(), info.texture(), poseStack, buffer, packedLight, entity, -1);
          }
       }
    }

@@ -27,7 +27,7 @@ import net.saksolm.monsterexpansion.entity.util.BoneTransform;
 import net.saksolm.monsterexpansion.entity.util.SmoothRotator;
 
 public class SkrytheModel<T extends SkrytheEntity> extends HierarchicalModel<T> {
-   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("monsterexpansion", "skrythemodel"), "main");
+   public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "skrythemodel"), "main");
    private long frameAnimHash = 0L;
    private long frameAnimHashHi = 0L;
    private int frameAnimBit = 0;
@@ -825,8 +825,8 @@ public class SkrytheModel<T extends SkrytheEntity> extends HierarchicalModel<T> 
       }
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+      this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
    }
 
    public ModelPart root() {

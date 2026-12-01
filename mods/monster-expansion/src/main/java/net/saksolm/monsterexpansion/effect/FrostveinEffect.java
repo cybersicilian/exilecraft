@@ -28,12 +28,12 @@ public class FrostveinEffect extends MobEffect {
       double slowAmount = -0.1 - (double)effectiveAmplifier * 0.2;
       AttributeInstance moveInstance = pAttributeMap.getInstance(Attributes.MOVEMENT_SPEED);
       if (moveInstance != null) {
-         moveInstance.addPermanentModifier(new AttributeModifier(MOVEMENT_SPEED_MODIFIER_UUID, "Frostvein movement slow", slowAmount, Operation.MULTIPLY_TOTAL));
+         moveInstance.addPermanentModifier(new AttributeModifier(MOVEMENT_SPEED_MODIFIER_UUID, "Frostvein movement slow", slowAmount, Operation.ADD_MULTIPLIED_TOTAL));
       }
 
       AttributeInstance attackInstance = pAttributeMap.getInstance(Attributes.ATTACK_SPEED);
       if (attackInstance != null) {
-         attackInstance.addPermanentModifier(new AttributeModifier(ATTACK_SPEED_MODIFIER_UUID, "Frostvein attack slow", slowAmount, Operation.MULTIPLY_TOTAL));
+         attackInstance.addPermanentModifier(new AttributeModifier(ATTACK_SPEED_MODIFIER_UUID, "Frostvein attack slow", slowAmount, Operation.ADD_MULTIPLIED_TOTAL));
       }
 
       super.addAttributeModifiers(pLivingEntity, pAttributeMap, pAmplifier);

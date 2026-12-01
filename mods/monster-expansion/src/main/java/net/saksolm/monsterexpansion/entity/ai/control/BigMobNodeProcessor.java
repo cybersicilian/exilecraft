@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.pathfinder.Target;
@@ -53,9 +53,9 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
    public int getNeighbors(Node[] neighbors, Node node) {
       int i = 0;
       int stepUp = 0;
-      BlockPathTypes typeAbove = this.getCachedBlockType(this.mob, node.x, node.y + 1, node.z);
-      BlockPathTypes typeHere = this.getCachedBlockType(this.mob, node.x, node.y, node.z);
-      if (this.mob.getPathfindingMalus(typeAbove) >= 0.0F && typeHere != BlockPathTypes.STICKY_HONEY) {
+      PathType typeAbove = this.getCachedBlockType(this.mob, node.x, node.y + 1, node.z);
+      PathType typeHere = this.getCachedBlockType(this.mob, node.x, node.y, node.z);
+      if (this.mob.getPathfindingMalus(typeAbove) >= 0.0F && typeHere != PathType.STICKY_HONEY) {
          stepUp = Mth.floor(Math.max(1.0F, this.mob.getStepHeight()));
       }
 
