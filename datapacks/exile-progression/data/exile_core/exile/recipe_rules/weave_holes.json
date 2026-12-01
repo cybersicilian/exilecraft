@@ -1,5 +1,5 @@
 {
-  "_comment": "Tightening pass, 2026-12-01 (#1403, check_holes.py): recipes that could never be made because an input is cut and has no stand-in (recycling cut gear, smelting cut ores, unpacking cut slabs, compat for cut parts), or that still made a cut item. Mystical Agradditions' Tinkers compat goes whole: every essence metal it melts and casts is cut. Farmer's Spell: no dragonskin, mithril or blank runes in the pack, so the aspic, the mithril cheese and the glutton rune go; an ember block no longer smelts to netherite scrap (ancient debris is netherite's one source, rule 11). The Aether's fire ban names the Tinkers flint and brick (aether:flint_and_brick_item_ban). Hidden blocks whose recipes were still live (the matrix pass): Create: Framed's 32 radon lamp recipes (the ledger hides the framed lamps) and Neo Vitae's spike trap (a Demon Realm structure block).",
+  "_comment": "Tightening pass, 2026-12-01 (#1403, check_holes.py): recipes that could never be made because an input is cut and has no stand-in (recycling cut gear, smelting cut ores, unpacking cut slabs, compat for cut parts), or that still made a cut item. Mystical Agradditions' Tinkers compat goes whole: every essence metal it melts and casts is cut. Farmer's Spell: no dragonskin, mithril or blank runes in the pack, so the aspic, the mithril cheese and the glutton rune go; an ember block no longer smelts to netherite scrap (ancient debris is netherite's one source, rule 11). The Aether's fire ban names the Tinkers flint and brick (aether:flint_and_brick_item_ban). Hidden blocks whose recipes were still live (the matrix pass): Create: Framed's 32 radon lamp recipes (the ledger hides the framed lamps) and Neo Vitae's spike trap (a Demon Realm structure block). Invar is merged into steel (material-roles C10j): CelesTech's invar recipe goes and solar alloy takes steel.",
   "remove": [
     "mysticalagradditions:tconstruct/*",
     "aether:aether_gold_nugget_from_blasting",
@@ -8,6 +8,7 @@
     "aether:aether_iron_nugget_from_smelting",
     "aether:flint_and_steel_item_ban",
     "aether:swet_banner",
+    "celestech:horno_arco/lingote_invar",
     "celestech:mesa_implantes/implante_bolsillo_implantado_1",
     "celestech:mesa_implantes/implante_bolsillo_implantado_2",
     "celestech:mesa_implantes/implante_bolsillo_implantado_3",
