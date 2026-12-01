@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
  * <p>First runs (#81): every Create processing recipe rolls its results while its machine ticks, so the press, mixer,
  * millstone, crushing wheels (through the controller between them), fan, spout and deployer report to
  * {@link MachineRuns} from {@code mixin/compat/create/ProcessingOutputMixin}. The mechanical crafter assembles a
- * crafting recipe instead and is not hooked yet.
+ * crafting recipe instead and pays from {@code CrafterFirstRunMixin} ({@link CrafterFirstRunGameTest}, #1378).
  */
 final class CreateCompat {
     private CreateCompat() {}
@@ -49,6 +49,7 @@ final class CreateCompat {
             e.register(CreateBoostGameTest.class);
             e.register(VentCapGameTest.class);
             e.register(ElectricHeaterGameTest.class);
+            e.register(CrafterFirstRunGameTest.class);   // #1383
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
     }

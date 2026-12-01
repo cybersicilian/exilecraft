@@ -49,6 +49,7 @@ public final class ExileCompat {
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new MachineBuilding());
         game.addListener((AddReloadListenerEvent e) -> e.addListener(MachineXpTable.INSTANCE));
+        game.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> MixinAudit.report());   // #1383
 
         ModList mods = ModList.get();
         if (mods.isLoaded(CREATE)) CreateCompat.init(modBus, game);
