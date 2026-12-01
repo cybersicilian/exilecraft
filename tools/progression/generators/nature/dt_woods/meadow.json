@@ -1,5 +1,5 @@
 {
-  "_comment": "Let's Do Meadow's pine (green and yellow crowns) and alpine birch as Dynamic Trees (#812), grown in the meadow. Pine from Dynamic Trees' spruce, alpine birch from its tall birch. Ids say meadow_ because Goety has a pine too. The alpine birch has no stripped log, so its branch has no stripped form.",
+  "_comment": "Let's Do Meadow's pine (green and yellow crowns) and alpine birch as Dynamic Trees (#812), grown in the meadow. Pine from Dynamic Trees' spruce, alpine birch from its tall birch. Ids say meadow_ because Goety had a pine too; it is merged into this one (#1403) and the ids stay. The alpine birch has no stripped log, so its branch has no stripped form.",
   "families": {
     "meadow_pine": {
       "mod": "meadow",

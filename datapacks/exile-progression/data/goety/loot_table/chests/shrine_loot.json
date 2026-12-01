@@ -1415,7 +1415,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:pine_log"
+          "name": "meadow:pine_log"
         },
         {
           "type": "minecraft:item",
@@ -1460,7 +1460,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:pine_sapling"
+          "name": "meadow:pine_sapling"
         },
         {
           "type": "minecraft:item",
@@ -1839,7 +1839,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:pine_log"
+          "name": "meadow:pine_log"
         },
         {
           "type": "minecraft:item",
@@ -1884,7 +1884,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:pine_sapling"
+          "name": "meadow:pine_sapling"
         },
         {
           "type": "minecraft:item",

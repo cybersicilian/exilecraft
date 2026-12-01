@@ -1,5 +1,5 @@
 {
-  "_comment": "Tightening pass (#1403), the Magic pillar's look-alikes: Goety's cut end stone is merged into Stoneworks' (goety.csv), so Goety's End recipes that asked for it (dirty, grassy, grown and soiled cobbled end stone, chiseled end stone bricks, the chorus and infused pillars, grassy and soiled tiles) take Stoneworks' block. Its stonecutting and smelting recipes copy their ingredient, so those two are data pack files (data/goety/recipe/end/).",
+  "_comment": "Tightening pass (#1403), the Magic pillar's look-alikes: Goety's cut end stone is merged into Stoneworks' (goety.csv), so Goety's End recipes that asked for it (dirty, grassy, grown and soiled cobbled end stone, chiseled end stone bricks, the chorus and infused pillars, grassy and soiled tiles) take Stoneworks' block. Its stonecutting and smelting recipes copy their ingredient, so those two are data pack files (data/goety/recipe/end/). Goety's pine is merged into Meadow's (Ian, 1 Dec 2026): a recipe that asks for a Goety pine piece takes Meadow's (the jade crystal lamps' fences), and the cut snowy pine pillar in the jade crystal lamp is a Meadow pine beam.",
   "swaps": {
     "goety:chiseled_end_stone": "stoneworks:chiseled_end_stone",
     "goety:cobbled_end_stone": "stoneworks:cobbled_end_stone",
@@ -9,6 +9,26 @@
     "goety:end_stone_pillar": "stoneworks:end_stone_pillar",
     "goety:end_stone_tiles": "stoneworks:end_stone_tiles",
     "goety:end_stone_tile_slab": "stoneworks:end_stone_tile_slab",
-    "goety:end_stone_tile_stairs": "stoneworks:end_stone_tile_stairs"
+    "goety:end_stone_tile_stairs": "stoneworks:end_stone_tile_stairs",
+    "goety:pine_boat": "meadow:pine_boat",
+    "goety:pine_button": "meadow:pine_button",
+    "goety:pine_chest_boat": "meadow:pine_chest_boat",
+    "goety:pine_door": "meadow:pine_door",
+    "goety:pine_fence": "meadow:pine_fence",
+    "goety:pine_fence_gate": "meadow:pine_fence_gate",
+    "goety:pine_hanging_sign": "meadow:pine_hanging_sign",
+    "goety:pine_leaves": "meadow:pine_leaves",
+    "goety:pine_log": "meadow:pine_log",
+    "goety:pine_planks": "meadow:pine_planks",
+    "goety:pine_pressure_plate": "meadow:pine_pressure_plate",
+    "goety:pine_sapling": "meadow:pine_sapling",
+    "goety:pine_sign": "meadow:pine_sign",
+    "goety:pine_slab": "meadow:pine_slab",
+    "goety:pine_stairs": "meadow:pine_stairs",
+    "goety:pine_trapdoor": "meadow:pine_trapdoor",
+    "goety:pine_wood": "meadow:pine_wood",
+    "goety:stripped_pine_log": "meadow:stripped_pine_log",
+    "goety:stripped_pine_wood": "meadow:stripped_pine_wood",
+    "goety:snowy_pine_pillar": "meadow:pine_beam"
   }
 }

@@ -167,6 +167,10 @@ marshmallow) are not settled.
 - **Flower crowns.** Candlelight's is the second piece of its Evening Dress set (with the dress; the set makes Table
   Set dishes fill more), made here from four roses. Immersive Weathering's azalea crown makes bees follow the wearer.
   Simple Hats' is a hat-bag cosmetic. Three things with one name; both of ours have their verb on the row.
-- **Meadow's pine beside Goety's**, and **Wilder Nature's rotten log** (a log termites have eaten, with moisture and
-  infestation states, not a wood) beside Goety's and Spawn's rotten woods: written up for Ian, nothing applied.
+- **Meadow's pine is the pack's one pine (Ian, 1 Dec 2026, #1621).** Goety's pine set is merged into it (goety.md):
+  placed Goety pine blocks and the Wind Shrine chest give Meadow's pieces, Goety's jade crystal lamps take Meadow's
+  pine fence and beam, and hills and mountains grow the `meadow_pine` species where Goety's pine grew. Meadow's
+  Dynamic Trees ids keep `meadow_` in them.
+- **Wilder Nature's rotten log** is a log termites have eaten (moisture and infestation states), not a wood; it
+  shares a name with Goety's and Spawn's rotten woods, which stay two sets.
 - **Blooming Nature's dry grass** is a plant that generates on beaches and in the oasis; Botania's is a grass block.

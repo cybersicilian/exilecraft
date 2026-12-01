@@ -480,7 +480,7 @@ mysticalagriculture,mysticalagriculture:*_agglomeratio,"Compounds (nature, dye, 
 mysticalagriculture,mysticalagriculture:watering_can,Watering can,item,7,"Bronze, a bowl and star grit",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:fertilized_essence,Fertile grist,item,7,Dropped by ripe resource crops,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:mystical_fertilizer,Star fertilizer,item,7,Sifted grist; Farming 50,,farming,50,recipe,datapack,,The sifted grist verb
-mysticalagriculture,mysticalagriculture:inferium_growth_accelerator,Growth accelerator,block,7,Fine grist; Farming 54,,farming,54,recipe,datapack,,The fine grist verb
+mysticalagriculture,mysticalagriculture:inferium_growth_accelerator,Crop growth accelerator,block,7,Fine grist; Farming 54,,farming,54,recipe,datapack,,The fine grist verb
 mysticalagriculture,mysticalagriculture:machine_frame,Machine frame,block,8,Bolted grist; Farming 55,,farming,55,recipe,datapack,,The bolted grist verb
 mysticalagriculture,mysticalagriculture:harvester,Harvester,block,8,Bolted grist; Farming 55,,farming,55,recipe,datapack,,The bolted grist verb
 mysticalagriculture,mysticalagriculture:*_axe,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
@@ -1367,7 +1367,7 @@ garnished,exile_core:peanut_seed,Peanut Seed,item,0,Dropped by its leaves and fe
 garnished,exile_core:pecan_seed,Pecan Seed,item,0,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Pecan species' seed (#812); act from garnished:pecan_sapling's act (#1316)
 garnished,exile_core:pistachio_seed,Pistachio Seed,item,0,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Pistachio species' seed (#812); act from garnished:pistachio_sapling's act (#1316)
 garnished,exile_core:walnut_seed,Walnut Seed,item,0,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Walnut species' seed (#812); act from garnished:walnut_sapling's act (#1316)
-goety,exile_core:goety_pine_seed,Pine Cone,item,5,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Pine species' seed (#812); act from goety:pine_sapling's act (#1316)
+goety,exile_core:goety_pine_seed,Pine Cone,item,-,Cut: Goety's pine is merged into Meadow's,,,,cut,datapack,exile_core:meadow_pine_seed,"#1403 (Ian, 1 Dec 2026): the goety_pine Dynamic Trees species is gone (dt_woods/goety.json) and this seed with it; hills and mountains grow Meadow's pine, whose cone is exile_core:meadow_pine_seed"
 goety,exile_core:windswept_seed,Windswept Seed,item,5,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Windswept Tree species' seed (#812); act from goety:windswept_sapling's act (#1316)
 goety,exile_core:marsh_seed,Marsh Seed,item,3,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Marsh Tree species' seed (#812); act from goety:marsh_sapling's act (#1316)
 goety,exile_core:rotten_seed,Rotten Seed,item,5,Dropped by its leaves and felled trees in its biome; plant it,,farming,,keep,none,,Verb: plant. The Dynamic Trees Rotten Tree species' seed (#812); act from goety:rotten_sapling's act (#1316)

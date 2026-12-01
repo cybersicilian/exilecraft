@@ -23858,6 +23858,18 @@
       "required": false
     },
     {
+      "id": "exile_core:goety_pine_crafting_stump",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_crate",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:golden_oak_branch",
       "required": false
     },
@@ -26842,6 +26854,14 @@
       "required": false
     },
     {
+      "id": "goety:compacted_pine_planks",
+      "required": false
+    },
+    {
+      "id": "goety:compacted_pine_slab",
+      "required": false
+    },
+    {
       "id": "goety:conquillager_spawn_egg",
       "required": false
     },
@@ -27646,6 +27666,98 @@
       "required": false
     },
     {
+      "id": "goety:pine_boat",
+      "required": false
+    },
+    {
+      "id": "goety:pine_bookshelf",
+      "required": false
+    },
+    {
+      "id": "goety:pine_button",
+      "required": false
+    },
+    {
+      "id": "goety:pine_chest",
+      "required": false
+    },
+    {
+      "id": "goety:pine_chest_boat",
+      "required": false
+    },
+    {
+      "id": "goety:pine_door",
+      "required": false
+    },
+    {
+      "id": "goety:pine_fence",
+      "required": false
+    },
+    {
+      "id": "goety:pine_fence_gate",
+      "required": false
+    },
+    {
+      "id": "goety:pine_firewood",
+      "required": false
+    },
+    {
+      "id": "goety:pine_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_lantern",
+      "required": false
+    },
+    {
+      "id": "goety:pine_leaves",
+      "required": false
+    },
+    {
+      "id": "goety:pine_log",
+      "required": false
+    },
+    {
+      "id": "goety:pine_planks",
+      "required": false
+    },
+    {
+      "id": "goety:pine_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "goety:pine_sapling",
+      "required": false
+    },
+    {
+      "id": "goety:pine_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_slab",
+      "required": false
+    },
+    {
+      "id": "goety:pine_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:pine_trapdoor",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wall_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wood",
+      "required": false
+    },
+    {
       "id": "goety:poison_anemone_spawn_egg",
       "required": false
     },
@@ -27655,6 +27767,10 @@
     },
     {
       "id": "goety:polar_bear_servant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "goety:potted_pine_sapling",
       "required": false
     },
     {
@@ -27866,6 +27982,10 @@
       "required": false
     },
     {
+      "id": "goety:snowy_pine_pillar",
+      "required": false
+    },
+    {
       "id": "goety:sorcerer_spawn_egg",
       "required": false
     },
@@ -27986,6 +28106,14 @@
       "required": false
     },
     {
+      "id": "goety:stripped_pine_log",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_pine_wood",
+      "required": false
+    },
+    {
       "id": "goety:sunken_skeleton_servant_spawn_egg",
       "required": false
     },
@@ -28003,6 +28131,10 @@
     },
     {
       "id": "goety:template_hammer",
+      "required": false
+    },
+    {
+      "id": "goety:thatched_pine_planks",
       "required": false
     },
     {
@@ -28031,6 +28163,10 @@
     },
     {
       "id": "goety:transfer_scroll_unsigned",
+      "required": false
+    },
+    {
+      "id": "goety:trapped_pine_chest",
       "required": false
     },
     {

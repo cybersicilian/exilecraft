@@ -28,8 +28,8 @@ animation too) takes an echo shard from the Warden's ancient cities (`CRAFT_ACT`
   Iron's named spells, Ars' composed spells and Neo Vitae's held sigils. Each focus opens at the act of its ritual's
   craft type (`CRAFT_ACT`: Nether rituals at 5 or 7, sky and storm at 6, End at 8). The flight focus waits for Act 9:
   its ritual takes a prometheum ingot in place of one shulker shell. Pulverize stays as a spell. Also
-  Goety's materials, scrolls (its research unlocks), six
-  wood sets, the stone palettes and decor.
+  Goety's materials, scrolls (its research unlocks), five
+  wood sets (its pine is merged into Meadow's, #1403, below), the stone palettes and decor.
 - **Servants obey the Command Post:** `#goety:servants` joins `#exile_command:commandable`.
 - **Trains Summoning** on every summon (Core's XP hook, #99).
 
@@ -184,5 +184,25 @@ Every same-named pair `tools/progression/consolidate.py` listed for Goety was re
   mined emerald; the cursed infuser would make emeralds from jade). The Tinkers smeltery melts either as emerald
   too, and its emerald modifier takes either. Fix: a `remove` entry for each in `data/c/tags/item/gems/emerald.json`,
   `item/storage_blocks/emerald.json` and `block/storage_blocks/emerald.json` (as `ingots/steel.json` removes biosteel).
-- **Two woods twice, for Ian (nothing applied).** Pine beside Meadow's pine, and rotten beside Spawn's rotten wood:
-  the facts and a default for each went to the pass coordinator for the tightening design calls.
+- **Pine is merged into Meadow's (Ian, 1 Dec 2026, by card; #1621).** All 31 `goety:` pine ids have their own row at
+  the end of `goety.csv`. Not booted.
+  - The 22 pieces Meadow also has (log, wood, both stripped, planks, stairs, slab, fence, gate, door, trapdoor, sign and
+    hanging sign with their wall forms, button, pressure plate, leaves, sapling and its pot, boat, chest boat) are
+    `merge` rows into Meadow's of the same name.
+  - Nine pieces have no Meadow twin and go with the wood. Five are `hide`, because Goety's templates place them and the
+    block must stay registered: compacted pine planks (12 templates) and slab (46), thatched pine planks (22), the pine
+    bookshelf (6) and lantern (6). Four are `cut` (no template places them): pine chest, trapped pine chest, pine
+    firewood, snowy pine pillar.
+  - All 25 `goety:pine/` recipes are off (`recipe_rules/pillars_arcana.json`). The two jade crystal lamps took a Goety
+    pine fence, and the full lamp a snowy pine pillar: by the swap table they take Meadow's pine fence and a Meadow
+    pine beam (the fence would have made both lamps one recipe).
+  - Every placed Goety pine block drops Meadow's piece (27 block tables under `data/goety/loot_table/blocks/`; a piece
+    without a twin drops Meadow's planks or slab, a plain bookshelf or lantern), and the Wind Shrine chest's pine logs
+    and saplings are Meadow's. 59 templates are built of this wood (Wind Shrine, Blighted Shack, Ominous Blacksmith):
+    they look as they did.
+  - Trees: the `goety_pine` Dynamic Trees species is gone (`dt_woods/goety.json`, and its branch, leaves, sapling,
+    seed, loot and names in Exile Core), and its share of the trees in hills and mountains grows `meadow_pine`
+    (`trees/exile_core/world_gen/default.json`). Goety's static pine was already cancelled with every static tree.
+  - Left for the Exile Core wood tools (they write Java lists): the Goety pine crate and crafting stump are still
+    registered. Their rows are `merge` rows in `gear.csv`, the crate's recipe is off, and the stump drops Meadow's.
+- **Rotten wood** keeps its set beside Spawn's; the coordinator renames it (lang).

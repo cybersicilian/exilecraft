@@ -334,11 +334,11 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "4fbcd18d2faa55227c1f5b82737f3bb13cf99a8a3b994eae11026dcb0e1905da"
+hash = "ab9a47feaac0a30a945fc3572378e768acdaee25e34332845f25e5fdd88d9be4"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "ea26bd7a7aef58accafef6379c329563c41f86f3f9e13d4e58c4ae90cae35096"
+hash = "e39d69255791b58a6490637e0b550ba5f7b3198a7788afa67aa83939de855d55"
 
 [[files]]
 file = "config/exposure-server.toml"

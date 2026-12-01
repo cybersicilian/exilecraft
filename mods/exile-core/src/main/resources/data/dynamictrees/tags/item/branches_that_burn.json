@@ -90,10 +90,6 @@
       "required": false
     },
     {
-      "id": "exile_core:goety_pine_branch",
-      "required": false
-    },
-    {
       "id": "exile_core:golden_oak_branch",
       "required": false
     },

@@ -1275,18 +1275,12 @@
     {
       "id": "goety:compacted_pine_planks",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "goety:compacted_pine_slab",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "goety:compacted_windswept_planks",
@@ -5648,186 +5642,117 @@
     {
       "id": "goety:pine_boat",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_bookshelf",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "goety:pine_button",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_chest",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:pine_chest_boat",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_door",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_fence",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_fence_gate",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_firewood",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:pine_hanging_sign",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_lantern",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "goety:pine_leaves",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_log",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_planks",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_pressure_plate",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_sapling",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_sign",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_slab",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_stairs",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_trapdoor",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_wall_hanging_sign",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_wall_sign",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pine_wood",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:pithos",
@@ -6167,10 +6092,7 @@
     {
       "id": "goety:potted_pine_sapling",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:potted_rotten_sapling",
@@ -7861,11 +7783,8 @@
     },
     {
       "id": "goety:snowy_pine_pillar",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:snowy_red_moss_block",
@@ -8592,18 +8511,12 @@
     {
       "id": "goety:stripped_pine_log",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:stripped_pine_wood",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "goety:stripped_rotten_log",
@@ -8772,10 +8685,7 @@
     {
       "id": "goety:thatched_pine_planks",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "goety:thrash_glove",
@@ -8890,11 +8800,8 @@
     },
     {
       "id": "goety:trapped_pine_chest",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:trapped_raiding_chest",

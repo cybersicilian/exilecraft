@@ -943,7 +943,7 @@ candlelight,candlelight:fillet_steak,Fillet Steak,item,3,"Act 3 kitchen, Cooking
 candlelight,candlelight:fillet_steak_1,Fillet Steak 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fillet_steak_2,Fillet Steak 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:floorboard,Floorboard,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:flower_crown,Flower Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,"verb: worn as a hat: the second piece of Candlelight's Evening Dress set (with candlelight:dress), whose bonus makes Table Set dishes fill more and count as one more table setting (ArmorSetRegistry, 2.1.16 jar); made from four roses, so not Immersive Weathering's azalea crown, which calls bees (#1403)"
+candlelight,candlelight:flower_crown,Rose Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,"verb: worn as a hat: the second piece of Candlelight's Evening Dress set (with candlelight:dress), whose bonus makes Table Set dishes fill more and count as one more table setting (ArmorSetRegistry, 2.1.16 jar); made from four roses, so not Immersive Weathering's azalea crown, which calls bees (#1403)"
 candlelight,candlelight:formal_shirt,Formal Shirt,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:fresh_garden_salad,Fresh Garden Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fresh_garden_salad_block,Fresh Garden Salad,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -2177,7 +2177,7 @@ wildernature,wildernature:pathfinders_call,Pathfinder's Call,item,-,Cut,,,,cut,d
 wildernature,wildernature:provision_request,Provision Request,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:raccoon_spawn_egg,Raccoon Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:red_mushroom_colony,Red Mushroom Colony,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:rotten_log,Rotten Log,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:rotten_log,Termite-Eaten Log,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:scorpion_spawn_egg,Scorpion Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:squirrel_spawn_egg,Squirrel Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:stylin_purple_hat,Stylin' Purple Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots

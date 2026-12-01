@@ -1571,12 +1571,12 @@
     {
       "id": "exile_core:goety_pine_crafting_stump",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "exile_core:goety_pine_crate",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "exile_core:goety_rotten_crafting_stump",

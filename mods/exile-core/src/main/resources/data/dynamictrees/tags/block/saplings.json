@@ -110,10 +110,6 @@
       "required": false
     },
     {
-      "id": "exile_core:goety_pine_sapling",
-      "required": false
-    },
-    {
       "id": "exile_core:golden_larch_sapling",
       "required": false
     },

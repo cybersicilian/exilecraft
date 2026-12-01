@@ -300,10 +300,10 @@ two ids. Most are one name on two different things; these were the same thing tw
     Create: Enchantment Industry's infused breath is no longer dragon's breath to Garnished (one bottle had become
     three); `#c:bale` exists, so horse feed can be made; the Herbalist Hut's chest rolls the pack's lavender, salt and
     silk in place of five cut items.
-62. **Ian: two grappling hooks stay, as two rungs.** Critters and Companions' is the Act 1 throw-and-pull whose reach
+62. **Confirmed by Ian (below): two grappling hooks stay, as two rungs.** Critters and Companions' is the Act 1 throw-and-pull whose reach
     grows with Agility; ParCool's is the rope swing at Agility 60. Exile Core builds on both. Alternatives: one only,
     which needs a Core change either way.
-63. **Ian: two woods share a name twice, and nothing was merged.** Goety's Pine beside Meadow's (the same tree twice,
+63. **Answered by Ian (below): two woods share a name twice.** Nothing was merged in the pass itself. Goety's Pine beside Meadow's (the same tree twice,
     both Dynamic Trees species), Goety's Rotten beside Spawn's fallen logs
     ([#1621](https://github.com/cybersicilian/exilecraft/issues/1621), with the facts and a recommended default each).
 
@@ -312,3 +312,16 @@ mechanism and so on) and have their verified uses recorded. Our own rename had m
 "Growth accelerator" beside AE2's; it is "Crop growth accelerator". The other shared names (two Vector Thrusters,
 three Flower Crowns, two Hat Stands...) are different things; proposed renames are on
 [#1622](https://github.com/cybersicilian/exilecraft/issues/1622).
+
+## Ian's answers to the third pass, by card (2026-12-01)
+
+| Call | Answer | What changed |
+| --- | --- | --- |
+| 63. Pine twice | **Merge Goety's into Meadow's** | Goety's 31 pine ids are merge, hide or cut rows; 27 recipes off; placed blocks drop Meadow's; the `goety_pine` tree species is gone and the hills and mountains grow Meadow's pine; the jade crystal lamps take Meadow's fence and beam; Every Compat stops copying sets onto Goety's pine |
+| 63. Rotten twice | **Rename Goety's** | Goety's set is "Blighted" wood; Wilder Nature's termite log is "Termite-Eaten Log" |
+| Names shared by different things (#1622) | **Apply the fourteen** | A new always-on pack, `resourcepacks/one_name` in Exile Core: 51 names in 15 mods (Ion Vector Thruster, Swing Rope, Hat Display, Azalea and Rose Crown, Gun Steam Engine, Bottled Cloud, Crystal Growth Accelerator, Offering Brazier, Ornamental Crystal Ball, Stuffed Toy, Crimson Moss Block, Ritual Pedestal, Dry Grass Block) |
+| 62. Two grappling hooks | **Keep both as two rungs** | Nothing; ParCool's is "Swing Rope" |
+
+Left by the Pine merge, on [#1626](https://github.com/cybersicilian/exilecraft/issues/1626): the Goety pine crate and
+crafting stump are still registered (generated Java lists), `gen_loot.py` does not know Goety's merges, and
+`DESIGN-CALLS.md`'s #812 wood list still names the species.
