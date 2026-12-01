@@ -108,7 +108,6 @@ the 30 Nov landings. Check before resuming one.
 5. What "Pangeo" is.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
-8. The Act 0 chat's question (it may be answered already: f8d53120 "Landfall is a proper node sequence in game" is in flight): what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
-9. Rename the repository, folder and journal project to Exilecraft, or keep exilecraft.
+8. The Act 0 chat's question (possibly answered: f8d53120 "Landfall is a proper node sequence in game" is on main): what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
 9. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
    keep list and the unbooted landings all wait on it.
