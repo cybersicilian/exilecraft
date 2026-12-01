@@ -1495,3 +1495,18 @@ health past 1024 too.
 2. **`minecraft` joins `LOOT_MERGE_MODS`.** Its one item merge is the cauldron, and the owner is the same act (1), so
    the toxic archaeology site and Trek's tower roll the Exile Core cauldron in rings 1 and up; ring 0 still swaps it
    for the act's materials.
+
+## Keystone herb blocks, first slice (#1310, #1029; lane herbs71)
+
+1. **Moments (defaults, `libs/exile-rules` `alchemy/KeystoneBloom`).** Sunwort: 10:30-13:30, no rain, open sky. Nightlace:
+   19:00-05:00. Flickerroot: open three minutes, closed three, each plant on its own rhythm. Rainleaf: while the world's
+   weather is rain, so it opens in deserts and savanna where no drop falls. Frostspine: 05:00-09:00 where the open air
+   reads 4 °C or less (taiga and snow; temperate winters with Serene Seasons). Gravebell: night at full moon. Cinderbloom:
+   Overworld day (the Nether keeps that clock) with lava within 2 blocks.
+2. **Picking.** Use on an open flower drops its bloom (`exile_core:<herb>_bloom`, the ingredient) and leaves the plant
+   spent until its moment passes and comes again: one bloom per plant per moment. Breaking gives the plant back (and the
+   bloom if open). Bone meal sets a new plant beside it. Soils are block tags `exile_core:keystone_soil/<herb>`.
+3. **Coax.** Drunk, it opens every keystone herb within the instant radius; thrown, those where it lands. A coaxed flower
+   stays open until picked.
+4. **Placeholder art** (vanilla flower and bush textures, as the rockhounding specimens did) until the herbs are drawn.
+   The alchemy roster still takes the vanilla placeholder items, because the herbs have no worldgen yet.

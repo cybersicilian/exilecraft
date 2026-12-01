@@ -3119,5 +3119,19 @@
   "exile_core.adv.spellcraft.tome": "A tome",
   "exile_core.adv.spellcraft.tome.desc": "Scrolls burn up when read. Bound into a book, a spell would stay with me.",
   "exile_core.adv.spellcraft.ward_ring": "A ward ring",
-  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me."
+  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me.",
+  "block.exile_core.sunwort": "Sunwort",
+  "item.exile_core.sunwort_bloom": "Sunwort Bloom",
+  "block.exile_core.nightlace": "Nightlace",
+  "item.exile_core.nightlace_bloom": "Nightlace Bloom",
+  "block.exile_core.flickerroot": "Flickerroot",
+  "item.exile_core.flickerroot_bloom": "Flickerroot Bloom",
+  "block.exile_core.rainleaf": "Rainleaf",
+  "item.exile_core.rainleaf_bloom": "Rainleaf Bloom",
+  "block.exile_core.frostspine": "Frostspine",
+  "item.exile_core.frostspine_bloom": "Frostspine Bloom",
+  "block.exile_core.gravebell": "Gravebell",
+  "item.exile_core.gravebell_bloom": "Gravebell Bloom",
+  "block.exile_core.cinderbloom": "Cinderbloom",
+  "item.exile_core.cinderbloom_bloom": "Cinderbloom Bloom"
 }
