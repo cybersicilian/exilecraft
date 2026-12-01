@@ -123,11 +123,6 @@
           "weight": 60
         },
         {
-          "name": "minecraft:flint_and_steel",
-          "type": "minecraft:item",
-          "weight": 100
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/steel",
           "expand": true,

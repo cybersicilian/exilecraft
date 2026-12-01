@@ -1,0 +1,22 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    "     ",
+    "     ",
+    " H H ",
+    "TH HT"
+  ],
+  "key": {
+    "T": {
+      "item": "monsterexpansion:ignathos_talon"
+    },
+    "H": {
+      "item": "monsterexpansion:ignathos_hide"
+    }
+  },
+  "result": {
+    "id": "monsterexpansion:ignathos_boots",
+    "count": 1
+  }
+}

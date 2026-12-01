@@ -1,0 +1,9 @@
+{
+  "name": "Lanternfish",
+  "program": "glow",
+  "colours": [
+    "3a7bff",
+    "a8d0ff"
+  ],
+  "act": 4
+}

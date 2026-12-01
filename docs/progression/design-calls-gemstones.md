@@ -21,6 +21,8 @@ Asked after "Gemstones - we need to flesh out this system substantially. Emerald
 5. **Grown stones** (in chat, after the cards): "For gems that are useful for other things; we should be able to
    fabricate / lab-grow them." Every gem with a job besides its socket gets a lab road (`grown` in `gems.json`,
    enforced by `check_gems.py`); defaults 14 to 18 below. #1527.
+6. **Chromium earlier** (in chat, while #1527 was built): "we probably need an earlier source of chromium for laser
+   purposes." Chromium oxide now comes from nickel ore at Act 7 (defaults 19 and 20), so ruby grows beside the laser.
 
 ## Defaults applied under those calls (rule 10)
 
@@ -76,8 +78,7 @@ Asked after "Gemstones - we need to flesh out this system substantially. Emerald
     and later, too late for the Act 7 beam window).
 15. **The beam window is colourless.** Alumina alone grows white corundum, which is what real sapphire windows are, so
     sapphire glass takes blue or white corundum and the Act 7 window needs no chromium or titanium. Ruby and emerald
-    need chromium and so wait for Act 8, chromium's act on the chart (#371); the Act 7 laser runs on found and
-    Quark-regrown rubies until then.
+    need chromium: first written as waiting for Act 8, chromium's act then; call 6 brought chromium to Act 7.
 16. **Act 7 floor.** A new lab road opens at Act 7 or later (rule 5); the checker enforces it. Roads the pack already
     has (diamond's freeze chain, rose quartz, Nether quartz from diorite, obsidian) are recorded at their own acts.
 17. **Grown stones are the same items.** A grown ruby is `quark:red_corundum_cluster` and cuts like any stone, as
@@ -87,3 +88,23 @@ Asked after "Gemstones - we need to flesh out this system substantially. Emerald
 18. **Lapis is made as ultramarine.** Its job is the pigment, so the lab makes synthetic ultramarine (one new item and a
     tag rare ink and glazes read), not lapis. Socket-only gems get no lab road: they stay finds, and the checker
     refuses `grown` on a gem with no job.
+
+## Defaults applied while building #1527 (2026-12-01)
+
+19. **Chromium from nickel ore.** The pack had no chromium source (#371 said "reduced from chromite or ruby", and
+    there is no chromite). Nickel is the laser's act, and laterite nickel ore carries chromite, so the nickel washing
+    (Create, 1 in 4 per crushed ore) and Oritech's water and acid centrifuge (one per clump) give
+    `chemlib:chromium_oxide_dust`. Chromium's Chart act moves from 8 to 7, with its oxide as its canonical form.
+    Options were a chromite specimen or ore (new worldgen) or a byproduct of platinum (whose reefs are chromitite,
+    but platinum is Act 8, too late for the laser).
+20. **The floor sits in the feed.** Superheat is reachable from Act 4 (the blaze cake), so a superheated recipe alone
+    would grow gems at Act 4. Alumina is the gate: alum spun clean in Oritech's centrifuge (Act 7), then calcined in a
+    furnace. Every lab recipe but emerald's takes alumina; emerald's takes chromium oxide (Act 7).
+21. **Quantities.** Four alumina grow four corundum (one per bulk crystal, so four to a socket gem); one chromium oxide
+    dopes four rubies; one beryl crystal (a specimen, a parcel's worth) with one chromium oxide and a litharge flux,
+    which comes back three times in four, grows four emeralds; salt, two alumina and two quartz press two jade; alumina,
+    quartz, salt, sulfur and charcoal make two ultramarine. Balance is a later pass (rule 10).
+22. **Jade on the press.** Create's compacting (the press over a superheated basin) does "melt, then press" in one
+    step, so no intermediate glass item. Ultramarine takes alumina and quartz in kaolin's place, so it shares the floor.
+23. **Amethyst needs nothing.** AE2's growth accelerator reads `#c:budding_blocks`, which NeoForge fills with budding
+    amethyst, so the road was already in the pack; it is recorded as existing.

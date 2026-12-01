@@ -1,0 +1,24 @@
+{
+  "type": "create:splashing",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_nickel"
+    }
+  ],
+  "results": [
+    {
+      "id": "immersiveengineering:nugget_nickel",
+      "count": 9
+    },
+    {
+      "id": "chemlib:chromium_oxide_dust",
+      "chance": 0.25
+    }
+  ]
+}

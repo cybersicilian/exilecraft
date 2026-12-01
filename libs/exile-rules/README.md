@@ -11,6 +11,9 @@ Recipe rules (`recipes.RecipeRules`, `recipes.IdPatterns`): which recipes the pa
 type or output, with `keep` exemptions; `tools/progression/recipe_rules.py` mirrors it and both run
 `src/test/resources/recipe_rules_cases.txt`.
 
+Names (`names.Peoples`, docs/naming.md): every people's naming, mixing cultures, syllables, phonemes, Markov chains
+and derived words; `PeoplesTest` reads Exile Core's shipped data.
+
 Exile Core compiles these sources into its jar, so the mod and these tests run the same code.
 
 Test (needs only Maven Central): `cd libs/exile-rules && ../../gradlew test`

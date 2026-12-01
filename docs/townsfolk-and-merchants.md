@@ -16,7 +16,8 @@ batching (in the pack) draws translucent types last, so the bare body was painte
 townsperson, summoned or not, showed naked (fixed 2026-12-01). A baked look is released a minute after its last
 wearer was drawn.
 
-- Half are women (`Looks.female(UUID)`): slim arms, their own faces, given names from the women's list.
+- Half are women (`Looks.female(UUID)`): slim arms, their own faces, and a woman's given name. Names come from
+  Exile Core's peoples, mostly Settler with some old-order families and mixed heritage (docs/naming.md, #1540).
 - 6 skin tones × 3 eye colours × 2 sexes, 10 hairstyles (beards only on men), 8 hair colours by weight.
 - Outfits for common folk (6), every trade (one each, two for the guard), and the three road roles. A trade with
   no outfit of its own wears common clothes, so a summoned townsperson (no trade) is dressed too.

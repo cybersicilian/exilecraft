@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "complicated_bees:propolis"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "complicated_bees:propolis"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:brown_dye",
+      "count": 2
+    }
+  ]
+}

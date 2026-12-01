@@ -184,7 +184,7 @@ structure's content stays where the ledger put it.
 
 **Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
 and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
-Their watchtowers, halls and forts all carry that one thread.
+Their watchtowers, halls and forts all carry that one thread. Each culture names its people in its own tongue (docs/naming.md).
 
 **Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
 Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are
@@ -630,8 +630,8 @@ from the seed alone, so nothing is saved and every player sees the same map.
 - **Players see it.**
   - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
     rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no
-    title card (#247): the compass bar's location tag says where you are (below), and the map and the Ledger read
-    the record.
+    title card (#247): the compass bar's location tag says where you've arrived for a few seconds (below); the map
+    and the Ledger read the record.
   - Places nest. A landmark, village, peak or river lies in a region: its record keeps the region (`in`), and the
     location tag names the innermost place first ("Hazelwyndcombe", with "Hazelwynd Fell" beneath).
   - Climbing within 24 blocks of a region's peak finds the peak.
@@ -681,15 +681,18 @@ from the seed alone, so nothing is saved and every player sees the same map.
   to `libs/exile-rules` when Wilderness takes Core as a dependency.
 
 **On screen** (Ian, 2026-11-29: "a location tag at the top next to a compass bar"). `client/CompassBar`:
-- While you carry anything tagged `exile_wilderness:shows_compass_bar` (vanilla's compasses and the pack's brass
-  compass, `#exile_core:survey/compass`; until 2026-12-01 only vanilla's, so carrying the brass compass
-  showed nothing), a strip across the top of the
-  screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
+- Always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"; until then only
+  while you carried one), a strip across the top of the screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
   landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
 - Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
   brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
   The server sends it as a `PlaceSync` payload when it changes.
 - Outside the overworld the card swings, as a compass does there, and marks nothing.
+- The tag shows for four seconds when you arrive somewhere (Ian, 2026-12-01: "it should show briefly"), then fades
+  over one and a half; until then it stayed up, and only while you carried a compass (the item tag
+  `exile_wilderness:shows_compass_bar`, now gone). Arriving means a name comes into the sync that wasn't there a moment ago (a region, river, lake,
+  village, landmark or landform walked into), and the same name pops at most once a minute, so walking a riverbank
+  doesn't flash the river. Leaving a place for the one round it is not arriving. (`PlaceSync.arrived`, `CompassBar.brief`.)
 - This is the one exception to the pack's "no words on the HUD" rule (`docs/feedback.md`), at Ian's request.
 
 ## Maps and the atlas

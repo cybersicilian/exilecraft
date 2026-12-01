@@ -122,10 +122,4 @@ public final class RaidDirector {
         double dist = LAIR_MIN + rng.nextDouble() * (LAIR_MAX - LAIR_MIN);
         return new int[] {townX + (int) Math.round(Math.cos(angle) * dist), townZ + (int) Math.round(Math.sin(angle) * dist)};
     }
-
-    /** "Varn Ashgrip": a first name and a second part, from the data lists; "the Nameless" if a list is empty. */
-    public static String name(List<String> firsts, List<String> seconds, Random rng) {
-        if (firsts.isEmpty() || seconds.isEmpty()) return "the Nameless";
-        return firsts.get(rng.nextInt(firsts.size())) + " " + seconds.get(rng.nextInt(seconds.size()));
-    }
 }

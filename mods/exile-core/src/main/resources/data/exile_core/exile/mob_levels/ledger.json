@@ -1206,6 +1206,41 @@
       ]
     },
     {
+      "entity": "monsterexpansion:skrythe",
+      "levels": [
+        12,
+        20
+      ]
+    },
+    {
+      "entity": "monsterexpansion:ignathos",
+      "levels": [
+        20,
+        28
+      ]
+    },
+    {
+      "entity": "monsterexpansion:rakoth",
+      "levels": [
+        28,
+        36
+      ]
+    },
+    {
+      "entity": "monsterexpansion:leivekilth",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "monsterexpansion:rhyza",
+      "levels": [
+        65,
+        75
+      ]
+    },
+    {
       "entity": "undergarden:rotling",
       "levels": [
         28,

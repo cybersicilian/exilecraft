@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "monsterexpansion:item/taunt_shield_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "monsterexpansion:item/taunt_shield_2d"
+    },
+    "ground": {
+      "parent": "monsterexpansion:item/taunt_shield_2d"
+    },
+    "fixed": {
+      "parent": "monsterexpansion:item/taunt_shield_2d"
+    }
+  }
+}

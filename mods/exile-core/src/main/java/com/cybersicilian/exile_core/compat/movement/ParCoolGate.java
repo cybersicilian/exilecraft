@@ -25,6 +25,7 @@ public final class ParCoolGate {
 
     /** Whether the player's Agility opens the action whose id path is {@code action}. */
     public static boolean allows(Player player, String action) {
+        if (AgilityRules.parcoolOff(action)) return false;
         if (player.isCreative()) return true;
         int level = player instanceof ServerPlayer sp ? ExileXp.of(sp).level(Skill.AGILITY) : AgilitySync.clientLevel();
         return level >= AgilityRules.parcoolLevel(action);

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "terralith:cloud_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:old_growth_spruce_taiga",
+      "required": false
+    }
+  ]
+}

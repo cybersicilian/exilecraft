@@ -857,10 +857,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:minecart"
         }
       ],
@@ -1363,10 +1359,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tnt_minecart"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
         },
         {
           "type": "minecraft:item",
@@ -1893,10 +1885,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tnt_minecart"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
         },
         {
           "type": "minecraft:item",
@@ -2452,10 +2440,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tnt_minecart"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:furnace_minecart"
         },
         {
           "type": "minecraft:item",

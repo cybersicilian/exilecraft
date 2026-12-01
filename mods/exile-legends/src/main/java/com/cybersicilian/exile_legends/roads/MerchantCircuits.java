@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Market;
@@ -10,8 +11,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.CoinItem;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
-import com.cybersicilian.exile_legends.folk.FolkTraits;
-import com.cybersicilian.exile_legends.folk.TraitBook;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,14 +88,9 @@ final class MerchantCircuits {
         }
     }
 
-    /** A given and a family name from the Legends trait book, the given name matching the look's sex. */
+    /** A merchant's name (Exile Core's population {@code merchants}, docs/naming.md), matching the look's sex. */
     private static String name(UUID id) {
-        TraitBook book = FolkTraits.book();
-        List<String> given = book.givenFor(Looks.female(id));
-        if (given.isEmpty()) return "a merchant";
-        Random r = new Random(id.getMostSignificantBits());
-        String first = given.get(r.nextInt(given.size()));
-        return book.familyNames.isEmpty() ? first : first + " " + book.familyNames.get(r.nextInt(book.familyNames.size()));
+        return PeopleNames.peoples().person("merchants", Sex.of(Looks.female(id)), new Random(id.getMostSignificantBits()));
     }
 
     /** A half day at a town's square, with whatever is left in the pack. */

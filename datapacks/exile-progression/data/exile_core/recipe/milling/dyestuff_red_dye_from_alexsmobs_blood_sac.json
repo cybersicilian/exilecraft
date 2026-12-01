@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "alexsmobs:blood_sac"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "alexsmobs:blood_sac"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:red_dye",
+      "count": 2
+    }
+  ]
+}

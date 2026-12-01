@@ -1,0 +1,33 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:dusts/salt"
+    },
+    {
+      "item": "chemlib:aluminum_oxide_dust"
+    },
+    {
+      "item": "chemlib:aluminum_oxide_dust"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "goety:jade",
+      "count": 2
+    }
+  ]
+}

@@ -4611,6 +4611,33 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
 
+## Monster Expansion: the hunt family (#1469-#1474; 2026-12-01)
+
+Ian asked to add Monster Expansion "and add its systems seamlessly in". It is Forge 1.20.1 only, All Rights Reserved
+and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK.md`.
+
+1. **A private port (Ian's call).** The options were to build our own hitzone system, to ask the author, a private
+   decompile port, or listing it only. Ian chose the port. It is for this pack only and is never published, like the
+   other ARR forks (gotchas). Mod id and registry ids stay upstream's.
+2. **Acts by monster (default).** Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8 (the End). Each anchor is
+   held to its ring, and each band follows the act table. They are side hunts beside the boss ladder: none drops an
+   act-opening core.
+3. **One dodge (Ian, 2026-12-01: "I also want a single dodge").** Monster Expansion's roll is the pack's one dodge,
+   on one key. Adrenaline keeps its meter but loses its own dash: a full meter makes the next roll a longer,
+   invulnerable burst. Rolling trains Dodging (#1474).
+4. **Gear becomes prefabs; the Foundry goes with them.** Every monster weapon and armor set has a verb, so none is cut.
+   They stay live (hook) until #1470. Vanilla-tier maces and spears are cut now.
+5. **Damage types for Tinkers** (`weapon_data/exilecraft_tinkers.json`). The mattock and kama count as SLASHING,
+   since their heads are axe and blade; picks and the war pick count as PIERCING.
+6. **Pet gear is not rule 6.** Kobeko armor, including the iron, gold, diamond and netherite sets, stays as pet
+   gear, gated by its metal's act.
+7. **Kill money by worth, rising with danger** (#1500: no coin belongs to an act), only for player kills, as the bosses
+   pay: `exile_commons:coins` worth 300-600 copper (Skrythe), 400-800 (Ignathos), 600-1,000 (Rakoth), 1,500-3,000
+   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance).
+8. **Each monster spawns once per anchor; bounties are the only repeat (Ian, 2026-12-01: "Bounties only").** An anchor spawns its monster when its chunk generates, and the
+   monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
+   ring fit, so there are several of each species across the world. Anchors never respawn. Repeat hunts come only from bounties:
+   upstream's slay quests already spawn a fresh target, and #1472 turns them into bounties.
 ## Via Romana is the road system; towns lay no rails (#1462; 2026-12-01)
 
 Ian: "ditch the rail track paths, and use [Via Romana] as the general road system, and for the emergent road system
@@ -4864,12 +4891,16 @@ Ian: "Geographical locations should also have names; not just buildings, etc., a
 The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
 them unless they carried a vanilla compass. Calls:
 
-1. **The brass compass shows the compass bar.** `exile_wilderness:shows_compass_bar` took only `#minecraft:compasses`,
-   so the pack's own Act 1 compass (`exile_core:brass_compass`) showed no bar and no location tag. It now takes
-   `#exile_core:survey/compass` too, so any compass that counts for the survey counts here. The rule stays Ian's
-   (2026-11-29): words on the HUD only on the compass bar, only while a compass is carried; no title card (#247).
-   **Ian, 2026-12-01, asked whether a new place's name should show briefly on arrival without a compass: "Keep
-   compass-only".** Without a compass a find is the bell and the Ledger's quill mark; don't propose an arrival card.
+1. **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
+   while you carried something tagged `exile_wilderness:shows_compass_bar`, which took only `#minecraft:compasses`, so
+   the pack's own Act 1 compass (`exile_core:brass_compass`) showed nothing. **Ian, 2026-12-01, asked whether a new
+   place's name should show briefly on arrival without a compass: first "Keep compass-only", then "it should show
+   briefly, and we should have that compass top bar"; asked whether the bar should show all the time, even without a
+   compass: "Yes, always show it"; on a compass keeping the name up: "nah, we don't need the compass at all".** So
+   the bar (which way you face, pips for places you've found, the Foundry) is always up, and the location tag under
+   it shows for about four seconds on arriving somewhere, then fades, each name at most once a minute. Carrying a
+   compass changes nothing on the HUD; the gating item tag (`exile_wilderness:shows_compass_bar`) is deleted. Words
+   on the HUD stay only on the compass bar (2026-11-29); no title card (#247).
 2. **The Ledger's Places lists the land beside the buildings.** It read only the landmark record (landmarks, villages);
    it now reads `exile_wilderness:places` too, one log newest first, each place's kind ("Fells", "River", "Tor") and,
    in its tooltip, the region it lies in. A new region or river notes the Ledger like a new landmark. Kept one log
@@ -4882,3 +4913,22 @@ them unless they carried a vanilla compass. Calls:
 4. **A site is worth a fortieth of a region** in Exploration XP (weight 0.1 against 4; about 20 per km² estimated
    from rarities), so the many small places add up to about an eighth of the budget without crowding out the rest.
 5. Only chunks generated from now on carry sites; nothing is back-filled into existing worlds.
+
+## Names from many generators (#1540; 2026-12-01)
+
+Ian: "Names should use a combination of racial, syllabic, phonetic, and other generators to ensure a massive
+diversity of names." One engine names every person (docs/naming.md). Defaults applied:
+
+1. **The races are the four cultures already in the lore** (Settler, Starwatch, Artificer, Hollowed), each naming in
+   the syllables the land is named in. No new peoples were invented.
+2. **Townsfolk are mostly Settlers; some families keep old-order names.** Population `townsfolk`: Settler 72,
+   Starwatch 14, Artificer 14, and 22% draw their family name from a second culture. Merchants travel and mix more
+   (Settler 55, Starwatch 20, Artificer 25, 30%). Hollowed names stay with the raiders. Ring-weighted heritage waits on
+   #1542.
+3. **Every culture's given names mix all four kinds** (curated list, syllables, phonemes, a Markov chain trained on the
+   list). Family names add derived ones (patronyms, a place as a surname, trades for Settlers). The old fixed lists
+   (traits.json `names`, raids/names.json, legends/names/record.json) moved into the cultures' corpora; nothing was
+   dropped.
+4. **The Founding Record speaks in its factions' tongues:** the order's people take Artificer (some Starwatch) names
+   and its posts, towers and workshops Artificer place names; survivors and their villages are Settler.
+5. **Coined words pass spelling rules and a deny list** (slurs and crude words) and are redrawn when they fail.

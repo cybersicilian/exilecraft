@@ -4,6 +4,7 @@ import static com.cybersicilian.exile.rules.pickpocket.PickpocketRules.POCKETS;
 
 import com.cybersicilian.exile.rules.pickpocket.PickpocketRules;
 import com.cybersicilian.exile.rules.pickpocket.PickpocketRules.Mark;
+import com.cybersicilian.exile_core.progress.CutItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
@@ -42,10 +43,15 @@ final class Pockets {
     static List<ItemStack> view(ServerLevel level, LivingEntity mark, Mark kind, ServerPlayer thief) {
         List<ItemStack> out = stored(level, mark, kind, thief);
         if (kind == Mark.HOSTILE) {
-            out.add(mark.getItemBySlot(EquipmentSlot.MAINHAND).copy());
-            out.add(mark.getItemBySlot(EquipmentSlot.OFFHAND).copy());
+            out.add(liftable(mark.getItemBySlot(EquipmentSlot.MAINHAND)).copy());
+            out.add(liftable(mark.getItemBySlot(EquipmentSlot.OFFHAND)).copy());
         }
         return out;
+    }
+
+    /** A hand's item as the thief sees it: empty when the pack cuts it (a skeleton's vanilla bow stays its own). */
+    private static ItemStack liftable(ItemStack held) {
+        return CutItems.cut(held) ? ItemStack.EMPTY : held;
     }
 
     static int hands(Mark kind) {
@@ -57,8 +63,8 @@ final class Pockets {
         if (i >= POCKETS) {
             if (kind != Mark.HOSTILE || i >= POCKETS + HANDS) return ItemStack.EMPTY;
             EquipmentSlot hand = i == POCKETS ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-            ItemStack held = mark.getItemBySlot(hand);
-            mark.setItemSlot(hand, ItemStack.EMPTY);
+            ItemStack held = liftable(mark.getItemBySlot(hand));
+            if (!held.isEmpty()) mark.setItemSlot(hand, ItemStack.EMPTY);
             return held;
         }
         List<ItemStack> pockets = read(level.registryAccess(), mark);

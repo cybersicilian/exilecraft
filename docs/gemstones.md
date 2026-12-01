@@ -77,7 +77,7 @@ Several roads, each a different thing to do (the many-roads principle):
 | Fighting | Kills mobs and bosses | Apotheosis's drops, unchanged, now minerals; the new kinds join by act | #1509 |
 | Trade | Sells cut gems to a town's Gemcutter, buys the rough of that town's ring | Coins for gems, gems for coins (trade is a lawful coin source) | #1512 |
 | Baking | Bakes amethyst in a kiln or furnace (real heat treatment) | Citrine rough | #1512 |
-| Growing (Act 7 and later) | Grows a gem that has a job: corundum by flame fusion, emerald by flux, jade by melt and press, amethyst under AE2's accelerator; diamond by the freeze chain ([Grown stones](#grown-stones)) | The same items as found ones: the infinite roads, waiting for Act 7 (rule 5) | [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) |
+| Growing (Act 7 and later) | Grows a gem that has a job on Create's superheated mixer: corundum by flame fusion, emerald by flux, jade on the hot press; ultramarine for lapis's blue; diamond by the freeze chain ([Grown stones](#grown-stones)) | The same items as found ones: the infinite roads, waiting for Act 7 (rule 5) | [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) |
 
 A gem is named when found. The assay kit (#983) stays for specimens, so gems cost no extra click.
 
@@ -134,15 +134,20 @@ Ian, 2026-12-01: a gem with a job besides its socket can be made. In `gems.json`
 - **The real process.** Corundum by flame fusion (Verneuil's boule): alumina alone grows colourless corundum, which is
   what real sapphire windows are, so the beam window needs no blue stone; with chromium oxide it grows ruby. Emerald by
   flux growth: beryl dissolved in molten litharge regrows green once chromium is added, since emerald is beryl
-  coloured by chromium. Jade by melt and press, the high-pressure route that first made synthetic jadeite. Lapis is
-  made as its pigment, not its stone: synthetic ultramarine (Guimet's clay, soda, sulfur and charcoal), taken by rare
-  ink and glazes in lapis's place. Amethyst grows faster under AE2's crystal growth accelerator at the geode.
-- **One lab.** The melt routes all run on Create's superheated mixer, which already runs the diamond freeze chain;
-  jade adds the mechanical press. No new machine.
-- **Act 7 or later** (rule 5): the lab is the infinite road, and the finds are the road before it. Ruby and emerald
-  wait for Act 8, chromium's act; the Act 7 laser runs on found and regrowing rubies until then.
+  coloured by chromium. Jade is pressed hot until it recrystallises, the high-pressure route that first made synthetic
+  jadeite. Lapis is made as its pigment, not its stone: synthetic ultramarine (`exile_core:ultramarine`, Guimet's
+  process with alumina and quartz in kaolin's place), which rare ink takes through `exile_core:pigments/ultramarine`.
+- **One lab.** The melt routes run on Create's superheated mixer, which already runs the diamond freeze chain; jade on
+  the superheated press (compacting) and ultramarine on the heated mixer. No new machine.
+- **Act 7 or later** (rule 5). Superheat is reachable from Act 4 (the blaze cake), so the floor sits in the feed:
+  alumina is alum spun clean in Oritech's centrifuge (Act 7), then calcined.
+- **Chromium at Act 7** (Ian: "we probably need an earlier source of chromium for laser purposes"). Nickel ore carries
+  chromite, as real laterite does, so washing crushed nickel (1 in 4) or spinning nickel clumps in Oritech's centrifuge
+  leaves chromium oxide. Ruby and emerald grow at Act 7, beside the laser grid; chromium's act on the Chart moves from
+  8 to 7.
 - **Already in the pack:** synthetic diamond (the freeze chain), rose quartz (quartz with redstone), Nether quartz
-  (milled diorite) and obsidian (lava meets water) are recorded, not rebuilt.
+  (milled diorite), obsidian (lava meets water) and amethyst (AE2's growth accelerator already speeds budding amethyst,
+  which NeoForge's `c:budding_blocks` holds) are recorded, not rebuilt.
 - **Same items.** A grown ruby is a ruby: it cuts on the wheel like any stone, as synthetic diamond already does.
   Purity above the lowest still comes from finds and Apotheosis's upgrade.
 - **Socket-only gems stay finds.** The checker refuses a `grown` road on a gem with no job.

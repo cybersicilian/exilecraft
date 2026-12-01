@@ -69,3 +69,35 @@ Each call names its owning family (`families/<family>.md`), its verb and its iss
 15. **Check the sculk XP gap** (vanilla, depths). The sculk catalyst spreads only when a mob that dies drops vanilla
     XP. If rule 8's removal of XP also stops XP from dropping, ancient cities stop spreading. Done when the cause is
     found and catalysts spread on mob deaths in a test. Issue [#1491](https://github.com/cybersicilian/exilecraft/issues/1491).
+
+## Cut vanilla, every channel (2026-12-01)
+
+Ian, 2026-12-01: "remove all vanilla content that's not part of the vision". The ledger's keep rows stand, so nothing was
+reopened. What changed: every item a `minecraft` row cuts, hides or merges now leaves each channel that still handed it
+out. Before this, its recipe was removed, but a chest, a mob, a pocket or a world-placed block could still give it.
+
+16. **Cut blocks break into nothing.** A cut block that worldgen places breaks into nothing, and never into its item.
+    This covers a jungle temple's pistons and dispensers, a trial chamber's crafters and copper bulbs, and a village's
+    crafting table and furnaces. The block stays as decor. Options: (a) it breaks into nothing; (b) it breaks into its
+    replacement. Applied: (a). Handing out a deployer for a dispenser would skip that tier.
+    `tools/progression/scrub_purposeless_loot.py` writes empty block tables.
+17. **Brewing stands are retired like furnaces.** Found stands (churches, igloos, End ships) stay as decor. They
+    never brew, even when a funnel feeds them. Using one points to the alchemy bench and the cauldron. They join by
+    tag (`#exile_core:retired_brewing_stands`) and are handled by Exile Core `world/RetiredStations`, which now covers
+    furnaces too.
+18. **Mob armour becomes Tinkers armour.** Zombies, skeletons and piglins wear Tinkers armour where vanilla dressed
+    them by difficulty. The tier table is the one loot uses: leather and chainmail become travelers, and iron, gold,
+    diamond and netherite become plate in iron, rose gold, cobalt and manyullyn. A zombie's helmet and a chest's helmet
+    agree. The tables come from `mods/exile-tinkers/tools/gen_spawn_gear.py`.
+19. **AI-held vanilla gear never reaches a hand.** Skeleton bows, drowned tridents and pillager crossbows stay, because
+    the AI needs them. None drops (`#exile_frontier:cut_from_drops/vanilla`), and pickpocketing can't lift any cut
+    item (Exile Core `progress/CutItems`, the same tag the recipe viewer and Commons already read).
+20. **Arrows still drop.** Skeletons drop vanilla arrows as ammo, and Tinkers bows fire them. Spawn eggs stay out of
+    the loot scrub.
+21. **Brewed vanilla potions leave loot.** Every `minecraft:potion` that isn't water or a base brew (mundane, thick,
+    awkward) leaves chests and mob drops, because brewing is Exile Core alchemy. Water bottles stay.
+22. **Found cauldrons become Exile Core's.** A vanilla cauldron, and every other mod's filled-cauldron block, breaks
+    into `exile_core:cauldron`. This follows the cauldron's ledger merge. The same scrub renames any merged vanilla
+    item in loot to its replacement.
+
+Not run: a game. [#1531](https://github.com/cybersicilian/exilecraft/issues/1531) is the in-game check.

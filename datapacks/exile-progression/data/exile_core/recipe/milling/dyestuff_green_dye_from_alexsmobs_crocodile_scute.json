@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "alexsmobs:crocodile_scute"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "alexsmobs:crocodile_scute"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:green_dye",
+      "count": 2
+    }
+  ]
+}

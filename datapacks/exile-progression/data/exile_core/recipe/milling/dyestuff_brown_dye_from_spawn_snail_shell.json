@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "spawn:snail_shell"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "spawn:snail_shell"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:brown_dye",
+      "count": 2
+    }
+  ]
+}

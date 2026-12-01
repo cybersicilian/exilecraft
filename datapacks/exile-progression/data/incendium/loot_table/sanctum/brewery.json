@@ -192,7 +192,7 @@
           "weight": 40
         },
         {
-          "name": "minecraft:cauldron",
+          "name": "exile_core:cauldron",
           "type": "minecraft:item",
           "weight": 70
         },
@@ -219,11 +219,6 @@
           "type": "minecraft:loot_table",
           "value": "incendium:sanctum/potions",
           "weight": 140
-        },
-        {
-          "name": "minecraft:brewing_stand",
-          "type": "minecraft:item",
-          "weight": 20
         }
       ],
       "rolls": {

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "terralith:stony_spires",
+      "required": false
+    },
+    {
+      "id": "terralith:savanna_badlands",
+      "required": false
+    }
+  ]
+}
