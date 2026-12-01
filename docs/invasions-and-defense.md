@@ -158,8 +158,10 @@ level's evolution (#1115), so no force scales its own numbers. A leader keeps it
 force so far is **the biters** (`biters.json`, MineTorio): air pressure 0.1, on the polluter; small biters from
 Act 3, medium biters and spitters 4, chargers and burrowers (the sappers) 5, big biters, big spitters and
 bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber role; worms and flyers stay out.
-Without MineTorio the file is left out and bands are as before. Open: a biter leader who escapes still makes the
-raiders' camp at its lair. A town that hangs a force's war banner gets no more
+Without MineTorio the file is left out and bands are as before. A force's optional `lair` (a `core` block on a
+patch of `ground`, #1277) is what an escaped leader's lair is built from: an escaped biter leader founds a MineTorio
+biter spawner on coarse dirt, a real nest to clear; with no `lair`, or a core that isn't registered, it's the
+raiders' camp. A town that hangs a force's war banner gets no more
 bands from that force (below).
 
 ## What invasions leave behind

@@ -26,12 +26,18 @@ import java.util.Random;
  *             "ranged": [{"entity": "minetorio:small_spitter", "act": 4}]} }</pre>
  * Roles are {@link RaidDirector.Role}s; a role with nobody whose act has come sends a melee member instead. The
  * leader is the latest-act entry whose act has come. {@code requires} names mods the file waits for (checked by the
- * loader, {@code RaidsInit.Forces}).
+ * loader, {@code RaidsInit.Forces}). An optional {@code "lair": {"core": "minetorio:biter_spawner", "ground":
+ * "minecraft:coarse_dirt"}} is what an escaped leader's lair is built from (#1277): the core block at its middle on a
+ * patch of the ground block; without it, or when the core isn't registered, the lair is the human raiders' camp.
  */
 public record RaidForce(String id, String name, List<String> requires, double minPollution, RaidTarget target,
-                        List<Member> leader, Map<RaidDirector.Role, List<Member>> roles) {
+                        List<Member> leader, Map<RaidDirector.Role, List<Member>> roles, Optional<Lair> lair) {
     /** An entity id and the act it joins the force at. */
     public record Member(String entity, int act) {
+    }
+
+    /** An escaped leader's lair: a core block on a patch of ground (block ids; ground may be empty to leave it). */
+    public record Lair(String core, String ground) {
     }
 
     /** Whether a town with this air pressure (0 to 1), watched at this act, draws the force. */
@@ -75,8 +81,14 @@ public record RaidForce(String id, String name, List<String> requires, double mi
         }
         if (!roles.containsKey(RaidDirector.Role.MELEE)) throw new IllegalArgumentException(id + ": no melee role");
         String name = o.has("name") ? o.get("name").getAsString() : id;
+        Optional<Lair> lair = Optional.empty();
+        if (o.has("lair")) {
+            JsonObject l = o.getAsJsonObject("lair");
+            if (!l.has("core")) throw new IllegalArgumentException(id + ": a lair needs a core block");
+            lair = Optional.of(new Lair(l.get("core").getAsString(), l.has("ground") ? l.get("ground").getAsString() : ""));
+        }
         return new RaidForce(id, name, List.copyOf(requires), line, target, members(id, o.getAsJsonArray("leader")),
-                Map.copyOf(roles));
+                Map.copyOf(roles), lair);
     }
 
     private static List<Member> members(String id, JsonArray a) {

@@ -6,6 +6,10 @@
   ],
   "min_pollution": 0.1,
   "target": "polluter",
+  "lair": {
+    "core": "minetorio:biter_spawner",
+    "ground": "minecraft:coarse_dirt"
+  },
   "leader": [
     {
       "entity": "minetorio:small_biter",

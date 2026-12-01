@@ -21,6 +21,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -44,6 +45,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -374,8 +376,8 @@ public final class RaidManager {
             }
             if (!seen || !level.isPositionEntityTicking(probe)) continue;
             BlockPos at = surface(level, probe);
-            camp(level, at);
             Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(l.force);
+            if (!force.flatMap(RaidForce::lair).map(lair -> nest(level, at, lair)).orElse(false)) camp(level, at);
             int act = act(level, at);
             Mob chief = spawnLeader(level, at.offset(2, 0, 2), l, data, true, force, act);
             if (chief == null) continue;
@@ -393,6 +395,31 @@ public final class RaidManager {
             data.setDirty();
             ChronicleData.record(level, "raid_lair_found", at, Map.of("who", l.name, "town", l.townName), List.of(), false);
         }
+    }
+
+    /**
+     * A force's own lair (#1277): its ground over the dirt round the middle and its core block there (for biters, a
+     * MineTorio spawner, a real nest the player has to clear). False, and nothing placed, when the core isn't registered.
+     */
+    private static boolean nest(ServerLevel level, BlockPos at, RaidForce.Lair lair) {
+        Optional<Block> core = block(lair.core());
+        if (core.isEmpty()) return false;
+        block(lair.ground()).ifPresent(ground -> {
+            for (int dx = -3; dx <= 3; dx++) {
+                for (int dz = -3; dz <= 3; dz++) {
+                    if (dx * dx + dz * dz > 10) continue;
+                    BlockPos below = surface(level, at.offset(dx, 0, dz)).below();
+                    if (level.getBlockState(below).is(net.minecraft.tags.BlockTags.DIRT)) level.setBlock(below, ground.defaultBlockState(), 3);
+                }
+            }
+        });
+        place(level, at, core.get().defaultBlockState());
+        return true;
+    }
+
+    private static Optional<Block> block(String id) {
+        ResourceLocation rl = id.isEmpty() ? null : ResourceLocation.tryParse(id);
+        return rl == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(rl);
     }
 
     /** A small camp: a ring of trodden earth, a fire, two log seats and a hide lean-to. Only replaces air and plants. */

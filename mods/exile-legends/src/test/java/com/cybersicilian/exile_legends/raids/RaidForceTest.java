@@ -36,6 +36,15 @@ class RaidForceTest {
     }
 
     @Test
+    void anEscapedBiterLeaderFoundsANest() throws java.io.IOException {
+        assertEquals(Optional.of(new RaidForce.Lair("minetorio:biter_spawner", "minecraft:coarse_dirt")), biters().lair());
+        JsonObject noCore = JsonParser.parseString("""
+                {"leader": [{"entity": "a:b"}], "roles": {"melee": [{"entity": "a:b"}]}, "lair": {"ground": "a:c"}}
+                """).getAsJsonObject();
+        assertThrows(IllegalArgumentException.class, () -> RaidForce.parse("x", noCore));
+    }
+
+    @Test
     void eachKindWaitsForItsAct() throws java.io.IOException {
         RaidForce f = biters();
         Random rng = new Random(3);
