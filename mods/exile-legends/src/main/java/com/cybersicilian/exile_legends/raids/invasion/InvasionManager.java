@@ -78,6 +78,10 @@ public final class InvasionManager {
                 data.setDirty();
             } else if (InvasionPlan.begins(h.day(), day, night)) {
                 begin(server, data, def.get(), town.get(), day, h.angle());
+            } else if (night && def.get().landers()) {
+                // The Wreckers' herald (#1295): lights over the shore where they will land, the night before.
+                ServerLevel level = RaidManager.level(server, town.get().dimension);
+                if (level != null) InvasionSpawner.shoreLights(level, town.get().center, watchers(level, town.get().center));
             }
         } else if (night && data.lastRollDay != day && RaidData.get(server).active == null) {
             data.lastRollDay = day;

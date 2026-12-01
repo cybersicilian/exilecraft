@@ -123,6 +123,11 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         }
     }
 
+    /** Whether any wave brings landers (#1172): its herald lights the shore where they will land (#1295). */
+    public boolean landers() {
+        return waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.LANDER));
+    }
+
     /** The flag set when this invasion is beaten: {@code invasion/<path>}, for a resident's {@code arrival: flag}. */
     public String victoryFlag() {
         return "invasion/" + id.substring(id.indexOf(':') + 1);

@@ -201,7 +201,9 @@ our names and the Starfall story.
    `legends/invasions/wreckers.json`, roster 15 in [invasions-and-defense.md](../../invasions-and-defense.md): drowned
    and tortured souls, all `lander`s, each coming ashore at one of the landing points found on sixteen bearings (the
    first dry ground in from open water), where the Drowned Muster rises at one spot on the water on a new moon. Drop:
-   gunpowder, the coast guns' powder. The Lighthouse herald and a harbour boom are not built.
+   gunpowder, the coast guns' powder. *Landed (#1295):* the herald lights the shore (a light at night over every
+   landing point till they come, standing in for the unbuilt Lighthouse landmark), and a harbour boom (chains or Dusty
+   Decorations' buoys across the water, `#exile_legends:harbour_booms`) closes the landings behind it.
 6. **The Backlash (defend a working machine).** Act 2 to 3, at the Dissonance's edge. *Verb:* the Harmonizer has to run
    uninterrupted for a time; the Dissonance sends shardlings at it, and if it breaks the ground takes back what it
    cleaned. *Condition:* the machine's health and running time. *Lenses:* build, tech (turrets), summon (the Spark post),

@@ -168,11 +168,13 @@ class InvasionTest {
         assertTrue(d.fromWater(), "the herald points to the water");
         assertTrue(d.drop().isPresent(), "rule 4: one drop");
         assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.role() == InvasionDefinition.Role.LANDER));
+        assertTrue(d.landers(), "its herald lights the shore where they land (#1295)");
         InvasionDefinition muster = InvasionDefinition.parse("exile_legends:drowned_muster", json(java.nio.file.Files.readString(
                 java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/drowned_muster.json"))));
         assertTrue(muster.waves().stream().flatMap(w -> w.groups().stream()).noneMatch(g -> g.role() == InvasionDefinition.Role.LANDER),
                 "the Muster rises at one spot on the water");
         assertEquals(InvasionDefinition.When.NEW_MOON, muster.when(), "and on another night");
+        assertFalse(muster.landers(), "the Muster's herald is the horn and the smoke alone");
     }
 
     /** A bearing's landing is the first dry ground walking in from open water; a bearing that starts on land has none. */
@@ -182,6 +184,15 @@ class InvasionTest {
         assertEquals(-1, InvasionPlan.shore(r -> false, 48, 16), "no sea that way");
         assertEquals(-1, InvasionPlan.shore(r -> true, 48, 16), "all sea to the inner ring: no shore");
         assertEquals(40, InvasionPlan.shore(r -> r > 40 || r < 20, 48, 16), "the first shore in, not a lagoon behind it");
+    }
+
+    /** A harbour boom on the water closes a bearing (#1295); one on the land past the shore doesn't. */
+    @Test
+    void aBoomOnTheWaterClosesTheLandingBehindIt() {
+        assertEquals(-1, InvasionPlan.shore(r -> r > 30, r -> r == 40, 48, 16), "a boom across the water at 40");
+        assertEquals(-1, InvasionPlan.shore(r -> r > 30, r -> r == 48, 48, 16), "a boom out at the muster ring");
+        assertEquals(30, InvasionPlan.shore(r -> r > 30, r -> r == 20, 48, 16), "a chain on the land behind the beach");
+        assertEquals(30, InvasionPlan.shore(r -> r > 30, r -> false, 48, 16), "no boom: the beach as before");
     }
 
     /** The Backlash's framework (#1172): {@code "target": "block"} names a machine; it cracks with blows and is lost with it. */

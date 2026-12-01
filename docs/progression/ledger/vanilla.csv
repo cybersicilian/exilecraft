@@ -372,7 +372,7 @@ minecraft,minecraft:soul_torch,Soul Torch,block,4,Soul soil (Nether),,,,keep,non
 minecraft,minecraft:soul_wall_torch,Soul Wall Torch,block,4,technical block,,,,keep,none,,
 minecraft,minecraft:lantern,Lantern,block,1,Iron nuggets and a torch,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:soul_lantern,Soul Lantern,block,4,Iron nuggets and a soul torch,exile:forge,smithing,22,keep,none,,
-minecraft,minecraft:chain,Chain,block,1,Iron,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:chain,Chain,block,1,Iron,exile:forge,smithing,5,keep,none,,"verb: a harbour boom: a line of chains across the water at its surface, and no Wrecker lands behind it (#1295, #exile_legends:harbour_booms)"
 minecraft,minecraft:iron_bars,Iron Bars,block,1,Iron,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:iron_door,Iron Door,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:iron_trapdoor,Iron Trapdoor,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,

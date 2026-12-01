@@ -58,7 +58,7 @@ thing.
 | --- | --- | --- |
 | Fighter | Marches on the target and fights what it meets | Built |
 | Breacher | Breaks soft blocks (doors, planks, glass) in its way | Built |
-| Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall | Built (#1172), the Wreckers, Act 4 |
+| Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall; none lands behind a harbour boom | Built (#1172, boom #1295), the Wreckers, Act 4 |
 | Climber | Climbs any wall face; it can't climb past an overhang | Shard Brood, Act 2 |
 | Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Undermining, Act 3 |
 | Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Gleaning, Act 4 |
@@ -143,7 +143,7 @@ Seventeen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.m
 | 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
 | 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
 | 14 | **The Drowned Muster** | 4 | After the Foundry Keeper, new moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, iron portcullis on the water gate) | Centre |
-| 15 | **The Wreckers** | 4 | After the Foundry Keeper, any night, seaside towns | Drowned crews out of the Ice Maze: drowned and Aquamirae's tortured souls, all landers | Hold the whole waterfront (a sea wall along the shore, coast guns) | Centre |
+| 15 | **The Wreckers** | 4 | After the Foundry Keeper, any night, seaside towns | Drowned crews out of the Ice Maze: drowned and Aquamirae's tortured souls, all landers | Hold the whole waterfront (a sea wall along the shore, a harbour boom, coast guns) | Centre |
 | 16 | **The Backlash** | 2-3 | While a Harmonizer runs at the Dissonance's edge | Shardlings | Keep a working machine alive (walls round it, turrets, wards) | Block (the Harmonizer) |
 | 17 | **The Long Toll** | 6-7 | After the Warden, summoned: a toll loud enough at a town at night | The Hollowed and their casters, in waves that climb past the file's last | Hold as long as you choose (the whole defence, scored by the wave you stop at) | Centre |
 
@@ -208,8 +208,14 @@ Notes, one per row:
     at random, so a wave lands all along the waterfront at once. That keeps it apart from the Drowned Muster, whose
     new-moon waves rise together at one spot on the water and test the water gate: the Muster asks for a gate, the
     Wreckers for a whole shore. Four waves of drowned, then tortured souls (worth two). Each invader killed leaves one
-    gunpowder from the barges' wet stores, the coast guns' powder. Not built: the Lighthouse landmark heralding them a
-    night early, and a log boom across the harbour (no such block).
+    gunpowder from the barges' wet stores, the coast guns' powder. **The herald lights the shore** (#1295): from the
+    herald till they come, a light burns at night over every landing point, seen from the town, so the night before
+    shows which stretches they will land on (a stand-in for the Lighthouse landmark, which worldgen hasn't built; when
+    it is, its lamp can be the light). **The harbour boom** (#1295) is the answer that isn't a wall: a line of
+    `#exile_legends:harbour_booms` (a vanilla chain, waterlogged at the surface, or Dusty Decorations' wooden or glass
+    buoys) across the water closes every bearing it crosses, so no lander comes ashore behind it and the shore lights
+    there go out. Boom the harbour and they land on the open beaches where the guns are; boom every bearing and the
+    landers come in at the wave's muster on the water instead, one spot, as the Drowned Muster does. No new block.
 16. **The Backlash.** Terraria's Old One's Army (#1172). While a Harmonizer purifies the Dissonance's edge, the
     Dissonance sends shardlings at it; if it breaks, the ground takes back what it cleaned. The framework is built
     (`target: block` above); the file waits on the Dissonance, its shardlings and the Harmonizer (#13). Its draft:
@@ -322,6 +328,7 @@ The defence system is this table: one answer per threat, each something built in
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
 | Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
 | From the water | A sea wall on the shore; Macaw's iron portcullis across the water gate | Act 4 |
+| Landers | A sea wall along the shore; a **harbour boom** (chains or buoys across the water) closes the shore behind it; coast guns on the open beaches | Act 4 |
 | Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
 | Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
 | Listeners | **Dampers** on machines; the alarm bell or a lure arrow at a killing ground | Act 6 |
@@ -338,7 +345,7 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | 1 | Stone walls, Macaw's portcullis, **alarm bell**, barbed wire | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
 | 2 | **Barbed coping** | | |
 | 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
-| 4 | **Strongbox** | Frost spire, mortar, Type-63 rocket battery | |
+| 4 | **Strongbox**, **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
 | 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
 | 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |

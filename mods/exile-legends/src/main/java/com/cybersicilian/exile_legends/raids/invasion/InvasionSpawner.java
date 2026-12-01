@@ -8,17 +8,22 @@ import java.util.OptionalDouble;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -31,6 +36,9 @@ final class InvasionSpawner {
     /** Persistent-data key naming the invasion run an invader belongs to. */
     static final String TAG = "exile_legends_invasion";
     private static final Random RNG = new Random();
+    /** Harbour booms (#1295): a line across the water stops landers coming ashore behind it. */
+    static final TagKey<Block> HARBOUR_BOOMS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("exile_legends", "harbour_booms"));
 
     private InvasionSpawner() {
     }
@@ -66,11 +74,37 @@ final class InvasionSpawner {
         List<BlockPos> out = new ArrayList<>();
         for (int i = 0; i < InvasionPlan.LANDING_BEARINGS; i++) {
             double a = i * Math.PI * 2 / InvasionPlan.LANDING_BEARINGS;
-            int r = InvasionPlan.shore(d -> wet(level, ring(center, a, d)), MUSTER, InvasionPlan.SHORE_INNER);
+            int r = InvasionPlan.shore(d -> wet(level, ring(center, a, d)), d -> boomed(level, ring(center, a, d)), MUSTER,
+                    InvasionPlan.SHORE_INNER);
             BlockPos p = r < 0 ? null : ring(center, a, r);
             if (p != null && level.isPositionEntityTicking(p)) out.add(surface(level, p));
         }
         return out;
+    }
+
+    /**
+     * A harbour boom at the top of this column (#1295): a block of {@code #exile_legends:harbour_booms} (a chain or
+     * Dusty Decorations' buoys) in or on the water. A line of them across the water closes the landings behind it.
+     */
+    static boolean boomed(ServerLevel level, BlockPos p) {
+        if (!level.isLoaded(p)) return false;
+        BlockPos top = surface(level, p).below();
+        return level.getBlockState(top).is(HARBOUR_BOOMS) || level.getBlockState(top.below()).is(HARBOUR_BOOMS);
+    }
+
+    /**
+     * The Wreckers' herald (#1295): from the herald till they come, a light burns at night over every landing point,
+     * seen from the town (long-distance particles to each watcher), so the town knows which shore they come to and
+     * sees a boom close its stretch. A stand-in for the lit Lighthouse landmark until worldgen builds one.
+     */
+    static void shoreLights(ServerLevel level, BlockPos center, List<ServerPlayer> watchers) {
+        if (watchers.isEmpty()) return;
+        for (BlockPos p : landings(level, center)) {
+            for (ServerPlayer w : watchers) {
+                level.sendParticles(w, ParticleTypes.END_ROD, true, p.getX() + 0.5, p.getY() + 3, p.getZ() + 0.5, 8, 0.1, 2, 0.1, 0.01);
+                level.sendParticles(w, ParticleTypes.FLAME, true, p.getX() + 0.5, p.getY() + 5.5, p.getZ() + 0.5, 4, 0.15, 0.1, 0.15, 0.005);
+            }
+        }
     }
 
     /** Open water at the top of this column; unloaded ground counts as dry. */

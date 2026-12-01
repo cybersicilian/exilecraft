@@ -1015,3 +1015,19 @@ files (`data/tide/fishing/creatures/`) and their lures' bait files. Defaults tak
    when it is, its moon is the natural condition for a later catch (thin spot 7's Old Grouper).
 7. **Ledger and problems.** No ledger row changes (bait files are data, the bosses keep their rows); `problems.json`
    has no reach-the-boss problem for these three, so no road was added.
+
+## The Wreckers' shore lights and harbour boom (#1295)
+
+Defaults taken for the two Wreckers pieces #1172 left; Ian to confirm.
+
+1. **The herald points at the shore with lights, not a Lighthouse.** The Lighthouse landmark (`docs/worldgen.md`,
+   Frontier, coasts) isn't built, so an invasion with landers lights its landing points instead: every check (2 s)
+   from the herald till it begins, at night, END_ROD and flame particles over each landing point, sent long-distance
+   to the players watching the town. No light blocks are placed. When the Lighthouse is built its lamp can light too.
+2. **The boom is existing blocks in a tag, no new block.** `#exile_legends:harbour_booms`: the vanilla chain (a
+   harbour chain, waterlogged at the surface) and Dusty Decorations' giant chain, wooden buoys and glass buoys
+   (optional entries). A boom block at the top of the water on a bearing between the muster ring (48) and the shore
+   closes that bearing's landing; a chain on dry land past the beach doesn't count.
+3. **A boom moves landers, it doesn't drown them.** Behind a boom nobody lands; with every bearing boomed the
+   landers come in at the wave's muster on the water (one spot), the Drowned Muster's fight. Drowned swimming in
+   aren't stopped by the boom itself. The buoys and the chain take "harbour boom" as their verb in the ledger.

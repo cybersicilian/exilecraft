@@ -48,8 +48,19 @@ public final class InvasionPlan {
      * dry distance after water, or -1 when the bearing starts on land (no sea that way) or never comes ashore.
      */
     public static int shore(IntPredicate wet, int outer, int inner) {
-        if (!wet.test(outer)) return -1;
-        for (int r = outer - 1; r >= inner; r--) if (!wet.test(r)) return r;
+        return shore(wet, r -> false, outer, inner);
+    }
+
+    /**
+     * As {@link #shore(IntPredicate, int, int)}, but a harbour boom on the water on the way in ({@code boomed}, #1295)
+     * closes the bearing: no lander comes ashore behind a boom. A boom on dry ground past the shore doesn't count.
+     */
+    public static int shore(IntPredicate wet, IntPredicate boomed, int outer, int inner) {
+        if (boomed.test(outer) || !wet.test(outer)) return -1;
+        for (int r = outer - 1; r >= inner; r--) {
+            if (boomed.test(r)) return -1;
+            if (!wet.test(r)) return r;
+        }
         return -1;
     }
 
