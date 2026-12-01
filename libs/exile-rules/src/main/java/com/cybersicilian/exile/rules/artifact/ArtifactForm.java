@@ -1,6 +1,5 @@
 package com.cybersicilian.exile.rules.artifact;
 
-import com.cybersicilian.exile.rules.Attribute;
 import java.util.List;
 import java.util.Locale;
 
@@ -13,27 +12,29 @@ public enum ArtifactForm {
     AXE("Axe", Kind.LEGENDARY, List.of(Part.HEAD, Part.BINDING, Part.HANDLE), false, List.of(), null),
     HELM("Helm", Kind.LEGENDARY, List.of(Part.PLATE, Part.BINDING), true, List.of(), null),
     RING("Ring", Kind.ACCESSORY, List.of(Part.SETTING), true,
-            List.of(Attribute.FOCUS, Attribute.STAMINA), null),
+            List.of(AccessoryAffix.LUCKY, AccessoryAffix.SWIFT, AccessoryAffix.REACHING,
+                    AccessoryAffix.QUARRYING), null),
     AMULET("Amulet", Kind.ACCESSORY, List.of(Part.SETTING, Part.BINDING), true,
-            List.of(Attribute.VITALITY, Attribute.STAMINA), null),
-    CROWN("Crown", Kind.REGALIA, List.of(Part.SETTING), true, List.of(Attribute.VITALITY),
+            List.of(AccessoryAffix.HEARTY, AccessoryAffix.STEADY, AccessoryAffix.SUREFOOTED,
+                    AccessoryAffix.DEEP_BREATH), null),
+    CROWN("Crown", Kind.REGALIA, List.of(Part.SETTING), true, List.of(AccessoryAffix.HEARTY),
             new Verb("command", "a house's vassals answer to whoever wears it")),
-    CHALICE("Chalice", Kind.REGALIA, List.of(Part.SETTING), true, List.of(Attribute.FOCUS),
+    CHALICE("Chalice", Kind.REGALIA, List.of(Part.SETTING), true, List.of(AccessoryAffix.LUCKY),
             new Verb("purify", "a brew poured into it comes out purified")),
-    IDOL("Idol", Kind.REGALIA, List.of(Part.PLATE), true, List.of(Attribute.FOCUS),
+    IDOL("Idol", Kind.REGALIA, List.of(Part.PLATE), true, List.of(AccessoryAffix.STEADY),
             new Verb("hallow", "the room it stands in keeps as a shrine")),
-    BANNER("Banner", Kind.REGALIA, List.of(Part.CLOTH, Part.HANDLE), false, List.of(Attribute.STAMINA),
+    BANNER("Banner", Kind.REGALIA, List.of(Part.CLOTH, Part.HANDLE), false, List.of(AccessoryAffix.SUREFOOTED),
             new Verb("steady", "a town's levies hold their ground under it")),
-    BOOK("Book", Kind.REGALIA, List.of(Part.CLOTH, Part.SETTING), false, List.of(Attribute.FOCUS),
+    BOOK("Book", Kind.REGALIA, List.of(Part.CLOTH, Part.SETTING), false, List.of(AccessoryAffix.REACHING),
             new Verb("recall", "read aloud in a ruin, it names what the ruin was")),
-    INSTRUMENT("Horn", Kind.REGALIA, List.of(Part.FRAME, Part.SETTING), false, List.of(Attribute.STAMINA),
+    INSTRUMENT("Horn", Kind.REGALIA, List.of(Part.FRAME, Part.SETTING), false, List.of(AccessoryAffix.SWIFT),
             new Verb("rally", "sounded, it calls its house's people to the one who plays it"));
 
     /** How an artifact's stats are made. */
     public enum Kind {
         /** Weapons, tools and armour: a legendary under the prefab contract (gear call 10). */
         LEGENDARY,
-        /** Rings, amulets and trinkets: an accessory with Exile Core affixes. */
+        /** Rings, amulets and trinkets: an accessory that rolls the pack's accessory affixes. */
         ACCESSORY,
         /** Regalia and relics: one verb plus a small passive. */
         REGALIA
@@ -49,17 +50,17 @@ public enum ArtifactForm {
     public final List<Part> parts;
     /** Whether a gem may be set in it. */
     public final boolean takesGem;
-    /** The attributes its affix (accessory) or passive (regalia) is rolled from; empty for legendaries. */
-    public final List<Attribute> attributes;
+    /** The accessory affixes its affixes (accessory) or passive (regalia) are rolled from; empty for legendaries. */
+    public final List<AccessoryAffix> affixes;
     /** A relic's verb; null unless {@link Kind#REGALIA}. */
     public final Verb verb;
 
-    ArtifactForm(String noun, Kind kind, List<Part> parts, boolean takesGem, List<Attribute> attributes, Verb verb) {
+    ArtifactForm(String noun, Kind kind, List<Part> parts, boolean takesGem, List<AccessoryAffix> affixes, Verb verb) {
         this.noun = noun;
         this.kind = kind;
         this.parts = parts;
         this.takesGem = takesGem;
-        this.attributes = attributes;
+        this.affixes = affixes;
         this.verb = verb;
     }
 

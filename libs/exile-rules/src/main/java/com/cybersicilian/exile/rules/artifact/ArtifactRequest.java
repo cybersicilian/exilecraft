@@ -51,7 +51,9 @@ public record ArtifactRequest(long seed, Optional<ArtifactForm> form, int act, S
     /**
      * One event of an artifact's life.
      *
-     * @param who   the house or person it happened by or to
+     * @param who   the house or person who acts in the deed: the keeper ({@code TREASURED}), the one wed ({@code WED}),
+     *              the levy's lord ({@code WAR}), the plunderer ({@code PLUNDERED}), the thief ({@code STOLEN}), the
+     *              one who brought it back ({@code RECOVERED}); for {@code LOST}, the last to hold it
      * @param where the named place it happened
      */
     public record LifeEvent(Deed deed, int year, String who, String where) {

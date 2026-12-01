@@ -43,7 +43,7 @@ final class ArtifactNames {
         if (deed == null) return base + " of " + house;
         return base + switch (deed.deed()) {
             case LOST -> " Lost at " + deed.where();
-            case STOLEN -> " Stolen from " + deed.who();
+            case STOLEN -> " Stolen by " + deed.who();
             case PLUNDERED -> " Taken at " + deed.where();
             case WAR -> " of " + deed.where();
             case WED -> " of the " + deed.who() + " Wedding";

@@ -10,8 +10,8 @@ import java.util.Set;
  * @param id    the pack material id, as its {@code #c:} tag names it ({@code silver}, {@code oak})
  * @param word  how a name says it ({@code Silver}, {@code Oak})
  * @param act   the act the material opens in; an artifact of a lower act never uses it
- * @param role  the signature role in words ({@code bane of the undead})
- * @param trait the trait id the role becomes on gear and in affixes ({@code bane_undead})
+ * @param role  the role in words, a verb the finished item performs ({@code bane of the undead})
+ * @param trait the trait id the role becomes on the artifact ({@code bane_undead}): a verb, never points
  * @param parts the parts it can fill
  */
 public record ArtifactMaterial(String id, String word, int act, String role, String trait, Set<Part> parts) {

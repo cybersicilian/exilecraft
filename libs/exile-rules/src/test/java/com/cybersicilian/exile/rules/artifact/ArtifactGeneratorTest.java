@@ -6,10 +6,17 @@ import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile.rules.artifact.ArtifactRequest.Deed;
 import com.cybersicilian.exile.rules.artifact.ArtifactRequest.LifeEvent;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 
 /** The artifact generator (#1425, docs/realms.md R9). */
@@ -40,7 +47,6 @@ class ArtifactGeneratorTest {
     void neverAboveTheActBand() {
         for (int act = 0; act < Scaling.ACT_BANDS.length; act++) {
             int[] band = Scaling.ACT_BANDS[act];
-            int cap = ArtifactGenerator.affixCap(act);
             for (long seed = 0; seed < 60; seed++) {
                 Artifact a = gen(seed, null, act);
                 assertTrue(a.level() >= band[0] && a.level() <= band[1], "level in band");
@@ -50,9 +56,15 @@ class ArtifactGeneratorTest {
                 switch (a.stats()) {
                     case Artifact.Legendary l -> assertTrue(
                             l.modifierSlots() < ArtifactGenerator.CRAFTED_MODIFIER_SLOTS, "fewer slots");
-                    case Artifact.Accessory acc -> acc.affixes().forEach(f -> assertTrue(
-                            f.points() >= 1 && f.points() <= cap, "affix under cap"));
-                    case Artifact.Regalia r -> assertEquals(ArtifactGenerator.PASSIVE_POINTS, r.passive().points());
+                    case Artifact.Accessory acc -> {
+                        assertEquals(2, acc.affixes().stream().map(Artifact.Affix::affix).distinct().count());
+                        for (Artifact.Affix f : acc.affixes()) {
+                            assertTrue(a.form().affixes.contains(f.affix()), "from the form's pool");
+                            assertEquals(AccessoryAffix.tier(a.rarity()), f.tier());
+                            assertTrue(f.tier().ordinal() <= AccessoryAffix.TOP_TIER.ordinal(), "a defined tier");
+                        }
+                    }
+                    case Artifact.Regalia r -> assertEquals(ArtifactGenerator.PASSIVE_TIER, r.passive().tier());
                 }
             }
         }
@@ -87,8 +99,46 @@ class ArtifactGeneratorTest {
             assertTrue(a.trait().text().contains(main.role()), a.trait().text());
             assertEquals("artifact_" + main.trait(), a.trait().id());
             if (a.stats() instanceof Artifact.Regalia r) assertTrue(r.text().contains(main.role()), r.text());
-            if (a.stats() instanceof Artifact.Accessory acc)
-                assertTrue(acc.affixes().stream().anyMatch(f -> f.stat().equals(main.trait())));
+        }
+    }
+
+    @Test
+    void everyStarterMaterialCarriesAKnownVerbOfItsOwn() {
+        Set<String> seen = new HashSet<>();
+        for (ArtifactMaterial m : TABLE) {
+            assertTrue(ArtifactMaterials.TRAITS.contains(m.trait()), m.id() + " carries an unknown trait " + m.trait());
+            assertTrue(seen.add(m.trait()), "two materials share " + m.trait());
+        }
+        assertEquals(ArtifactMaterials.TRAITS, seen, "every known trait is some material's");
+        for (String notAVerb : List.of("cupel", "carries_power", "noble", "ultramarine", "oscillator", "focus_shard"))
+            assertFalse(seen.contains(notAVerb), notAVerb + " is a non-gear signature, not an item's verb");
+    }
+
+    @Test
+    void accessoryAffixesAreThePacksOwn() throws IOException {
+        Path dir = Path.of("../../mods/exile-tinkers/src/main/resources/data/exile_tinkers/affixes/accessory",
+                "attribute");
+        Assumptions.assumeTrue(Files.isDirectory(dir), "the exile-tinkers sources are beside this library");
+        Set<String> files;
+        try (Stream<Path> s = Files.list(dir)) {
+            files = s.map(f -> f.getFileName().toString()).filter(n -> n.endsWith(".json"))
+                    .map(n -> n.substring(0, n.length() - 5)).collect(Collectors.toSet());
+        }
+        Set<String> ours = Arrays.stream(AccessoryAffix.values()).map(AccessoryAffix::id).collect(Collectors.toSet());
+        assertEquals(files, ours);
+        assertEquals(Scaling.Rarity.MYTHIC, AccessoryAffix.tier(Scaling.Rarity.ANCIENT));
+        assertEquals(Scaling.Rarity.RARE, AccessoryAffix.tier(Scaling.Rarity.RARE));
+    }
+
+    @Test
+    void stolenEpithetAndHistoryNameTheSameThief() {
+        List<LifeEvent> life = List.of(new LifeEvent(Deed.STOLEN, 40, "House Corrin", "Veyhall"));
+        for (long seed = 0; seed < 20; seed++) {
+            Artifact a = ArtifactGenerator.generate(req(seed, ArtifactForm.CROWN, 3, life), TABLE);
+            assertTrue(a.epithet().endsWith("Stolen by House Corrin"), a.epithet());
+            String told = a.history().get(1);
+            assertTrue(told.startsWith("House Corrin stole it")
+                    || told.endsWith("still names House Corrin for it."), told);
         }
     }
 

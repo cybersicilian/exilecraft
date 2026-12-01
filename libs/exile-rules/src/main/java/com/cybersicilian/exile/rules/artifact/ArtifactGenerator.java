@@ -1,6 +1,5 @@
 package com.cybersicilian.exile.rules.artifact;
 
-import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile.rules.artifact.ArtRecipe.Motif;
 import com.cybersicilian.exile.rules.artifact.ArtRecipe.Wear;
@@ -18,22 +17,19 @@ import java.util.SplittableRandom;
  *
  * <p>Stats stay inside the band of the request's act, never above: its level is in {@link Scaling#ACT_BANDS}, its
  * rarity is what that level allows, its materials open no later than its act, a legendary has fewer modifier slots
- * than a crafted tool, and an accessory's affixes stay under {@link #affixCap}. The main material's signature role is
- * always its trait (rule 11).
+ * than a crafted tool, and an accessory rolls the pack's own accessory affixes at a tier no higher than its rarity.
+ * The main material's signature verb is always its trait (rule 11), a verb and never a number of points (rule 2).
  */
 public final class ArtifactGenerator {
     /** A crafted Tinkers tool's upgrade slots; a legendary always has fewer. */
     public static final int CRAFTED_MODIFIER_SLOTS = 3;
-    /** A relic's passive: always one point, small by design. */
-    public static final int PASSIVE_POINTS = 1;
+    /** A relic's passive tier: always the lowest, small by design. */
+    public static final Scaling.Rarity PASSIVE_TIER = Scaling.Rarity.COMMON;
 
     private ArtifactGenerator() {}
 
     /** A legendary's modifier slots in an act: one, two from Act 6. */
     public static int modifierSlots(int act) { return act >= 6 ? 2 : 1; }
-
-    /** The most points one affix may have in an act: 1 at Acts 0-2, up to 4 at Acts 9-10. */
-    public static int affixCap(int act) { return 1 + act / 3; }
 
     /** Makes the artifact, with no names to avoid. */
     public static Artifact generate(ArtifactRequest req, List<ArtifactMaterial> table) {
@@ -64,7 +60,7 @@ public final class ArtifactGenerator {
         String name = ArtifactNames.coin(new SplittableRandom(rng.nextLong()), taken);
         String epithet = ArtifactNames.epithet(main, form, req.house(), req.life());
         String title = ArtifactNames.title(name, main, form, epithet);
-        Artifact.Stats stats = stats(form, req.act(), materials, main, rng);
+        Artifact.Stats stats = stats(form, req.act(), rarity, materials, main, rng);
         List<String> history = ArtifactHistory.write(req, form, materials, rng);
         ArtRecipe art = ArtRecipe.of(form, materials, motif(form, req.life()), rng.nextInt(4), wear(req.life()));
         return new Artifact(id, form, req.act(), level, rarity, materials, name, epithet, title, trait, stats, history,
@@ -99,22 +95,25 @@ public final class ArtifactGenerator {
 
     private static int weight(ArtifactMaterial m) { return 1 + 2 * m.act(); }
 
-    private static Artifact.Stats stats(ArtifactForm form, int act, List<Artifact.PartMaterial> materials,
-                                        ArtifactMaterial main, SplittableRandom rng) {
+    private static Artifact.Stats stats(ArtifactForm form, int act, Scaling.Rarity rarity,
+                                        List<Artifact.PartMaterial> materials, ArtifactMaterial main,
+                                        SplittableRandom rng) {
         return switch (form.kind) {
             case LEGENDARY -> new Artifact.Legendary(materials, modifierSlots(act));
             case ACCESSORY -> {
-                int cap = affixCap(act);
-                Attribute a = form.attributes.get(rng.nextInt(form.attributes.size()));
+                Scaling.Rarity tier = AccessoryAffix.tier(rarity);
+                int n = form.affixes.size();
+                int first = rng.nextInt(n);
+                int second = (first + 1 + rng.nextInt(n - 1)) % n;
                 yield new Artifact.Accessory(List.of(
-                        new Artifact.Affix(a.id(), 1 + rng.nextInt(cap), form.id()),
-                        new Artifact.Affix(main.trait(), 1 + rng.nextInt(Math.max(1, cap - 1)), main.id())));
+                        new Artifact.Affix(form.affixes.get(first), tier, form.id()),
+                        new Artifact.Affix(form.affixes.get(second), tier, form.id())));
             }
             case REGALIA -> {
-                Attribute a = form.attributes.get(rng.nextInt(form.attributes.size()));
+                AccessoryAffix a = form.affixes.get(rng.nextInt(form.affixes.size()));
                 String text = capital(form.verb.text()) + ". Its " + main.word().toLowerCase(Locale.ROOT)
                         + " lends it " + main.role() + ".";
-                yield new Artifact.Regalia(form.verb, text, new Artifact.Affix(a.id(), PASSIVE_POINTS, form.id()));
+                yield new Artifact.Regalia(form.verb, text, new Artifact.Affix(a, PASSIVE_TIER, form.id()));
             }
         };
     }

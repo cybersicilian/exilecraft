@@ -6,7 +6,8 @@ import java.util.List;
 /**
  * A generated artifact (docs/realms.md R9): what it is, what it is made of, what it is called, what happened to it,
  * what it does and how it is drawn. Plain data, with no Minecraft types; a runtime adapter turns {@link #stats} into
- * a real Tinkers item, an accessory or a relic, and {@link #art} into a sprite.
+ * a real Tinkers item, an accessory or a relic, {@link #trait} into its material's verb, and {@link #art} into a
+ * sprite.
  *
  * @param id        a stable id from the seed ({@code artifact_...})
  * @param form      what it is
@@ -46,14 +47,14 @@ public record Artifact(String id, ArtifactForm form, int act, int level, Scaling
     public record Trait(String id, String material, String text) {}
 
     /**
-     * An affix in points: one point is what one attribute pick at a level gives ({@link
-     * com.cybersicilian.exile.rules.Attribute}), or one step of a material trait.
+     * One of the pack's accessory affixes at an Apotheosis tier; the affix's own data gives the value for that tier.
+     * An artifact adds no stat channel of its own: its material's verb is its {@link Trait}, never a number.
      *
-     * @param stat   an attribute id, or a material's trait id
-     * @param points how many steps
-     * @param source the form or material it was rolled from
+     * @param affix  which accessory affix
+     * @param tier   the tier it rolls at, never above the artifact's rarity or {@link AccessoryAffix#TOP_TIER}
+     * @param source the form it was rolled from
      */
-    public record Affix(String stat, int points, String source) {}
+    public record Affix(AccessoryAffix affix, Scaling.Rarity tier, String source) {}
 
     /** What an artifact does; one shape per {@link ArtifactForm.Kind}. */
     public sealed interface Stats permits Legendary, Accessory, Regalia {}
@@ -66,11 +67,11 @@ public record Artifact(String id, ArtifactForm form, int act, int level, Scaling
         public Legendary { parts = List.copyOf(parts); }
     }
 
-    /** An accessory: a form affix and a material affix, rolled inside the act's cap. */
+    /** An accessory: two different affixes from its form's pool, at the artifact's tier. */
     public record Accessory(List<Affix> affixes) implements Stats {
         public Accessory { affixes = List.copyOf(affixes); }
     }
 
-    /** A relic: one verb, and a small passive. */
+    /** A relic: one verb, and a small passive (one affix at the lowest tier). */
     public record Regalia(ArtifactForm.Verb verb, String text, Affix passive) implements Stats {}
 }
