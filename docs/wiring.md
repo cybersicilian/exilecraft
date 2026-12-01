@@ -10,7 +10,7 @@ Tables:
   (`["foraging", "alchemy"]`): each skill named gets the whole award. The same holds in `exile/act_xp`.
 - `exile/act_xp/<mod>.json`: XP for acts that aren't a block (a cast, a hunt, a breeding). Core's own acts
   (`exile_core:hunt`, `breed`, `shear`, `mend`, `horn`, `charge`, `enchant`) are fired by `event/SkillActs` (#548).
-  Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 69 in all, training 67 of the 76) are fired
+  Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 70 in all, training 68 of the 76) are fired
   by `event/NicheActs` (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid
   from `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point (landfill,
   clay forming, kilns, the home rescan's `house/HomeCollections`, Talk, quick stack); Curios supplies worn
@@ -38,7 +38,7 @@ Tables:
 
 | Mod (id) | Core system | How | Status |
 |---|---|---|---|
-| Create (`create`) | Mining (zinc), Engineering (machines), furniture (seats, toolboxes, schematic table) | data: `skill_xp/create.json`, `machine_xp/create.json`, `furniture/create.json`; event: `MachineBuilding` via `CreateCompat` | Building done. Engineering 60's diagnose: a held wrench counts as goggles (`Diagnose`, #1267). Field Repair (30) and Overclock (50) on Create's pops: `mixin/compat/create` records every over-speed or conflict pop in `CreateBreaks`; `MachineWrench` wrenches one back (repair XP once per spot) and marks one overclocked block per player (#1274). First runs TODO: Create has no recipe-finished event; needs mixins into its processing block entities calling `MachineBuilding.firstRun` |
+| Create (`create`) | Mining (zinc), Engineering (machines), furniture (seats, toolboxes, schematic table) | data: `skill_xp/create.json`, `machine_xp/create.json`, `furniture/create.json`; event: `MachineBuilding` via `CreateCompat` | Building done. Engineering 60's diagnose: a held wrench counts as goggles (`Diagnose`, #1267). Field Repair (30) and Overclock (50) on Create's pops: `mixin/compat/create` records every over-speed or conflict pop in `CreateBreaks`; `MachineWrench` wrenches one back (repair XP once per spot) and marks one overclocked block per player (#1274). Percussive Maintenance's thump (`Thump`, act `exile_core:thump`) puts one back by chance (#1275). First runs TODO: Create has no recipe-finished event; needs mixins into its processing block entities calling `MachineBuilding.firstRun` |
 | Exile Core wiring (`exile_core:wire_bundle`; Ender IO until 30 Nov 2026, #1230) | Engineering (placing a wire tile), the energy wires | data: `machine_xp/exile_core_wiring.json`, `recipe/wiring/*`; code: `wiring/` (one block, four colours, facades, wrench) | Wires and facades done (GameTests); see docs/wiring-conduits.md. Client check open |
 | CC: Tweaked (`computercraft`) | Engineering (building computers, turtles, modems, relays, printers, drives, speakers), redstone on electricity, tool turtles on Tinkers tools | data: `machine_xp/computercraft.json`; computers, turtles and the relay in `tags/block/needs_power.json`; the turtle tool tags are in the exile-progression data pack. Code: `mixin/compat/computercraft/TurtleToolDamageMixin` (a turtle hits with its tool's damage) | Done (#534); in-game check is the client playtest |
 | Create deployers, AE2 planes (fake players) | none | `ExileXp.award` returns 0 for a `FakePlayer` | Done |

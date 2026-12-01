@@ -9,7 +9,8 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
  * (via {@link MachineBuilding}); zinc ore trains Mining ({@code skill_xp/create.json}); seats, toolboxes and the
  * schematic table are furniture ({@code furniture/create.json}). Deployers act as fake players and train nothing.
  * Engineering's diagnose unlock ({@link Diagnose}) counts a held wrench as goggles, so Create's overlay reads machines.
- * Field Repair and Overclock ({@link MachineWrench}) work on the machines Create pops ({@link CreateBreaks}).
+ * Field Repair and Overclock ({@link MachineWrench}) and Percussive Maintenance's thump ({@link Thump}) work on the
+ * machines Create pops ({@link CreateBreaks}).
  *
  * <p>TODO(first runs): Create fires no event when a machine finishes a recipe, and its API has no hook for it. The
  * press, mixer, millstone, crushing wheels, fan, spout, deployer and mechanical crafter should each call
@@ -24,6 +25,7 @@ final class CreateCompat {
         Diagnose.init(modBus);
         GogglesItem.addIsWearingPredicate(Diagnose::reads);
         MachineWrench.init(game);
+        Thump.init(game);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(MachineWrenchGameTest.class));
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }

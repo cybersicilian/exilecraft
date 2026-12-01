@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -11,12 +13,14 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Field Repair and Overclock on Create's own breaks (#1274). The rig: a creative motor drives a large cogwheel, which
+ * Field Repair and Overclock on Create's own breaks (#1274), and Percussive Maintenance's thump on them (#1275). The rig: a creative motor drives a large cogwheel, which
  * meshes with a small one; at 256 RPM the small cog would turn at 512, past Create's limit, and the pair pops. Needs
  * Create in the dev run ({@code -PwithIntegratedFarming}); registered by {@link CreateCompat} only when Create is
  * loaded (no {@code @GameTestHolder}, as {@code FishTrapsGameTest}).
@@ -109,5 +113,31 @@ public final class MachineWrenchGameTest {
                 MockPlayers.leave(novice);
             }
         }).thenSucceed();
+    }
+
+    /** A thump with a blunt weapon puts a popped cog back by chance, picking up its part, and trains the skill. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
+    public static void aThumpPutsAPoppedMachineBack(GameTestHelper h) {
+        BlockPos spot = h.absolutePos(new BlockPos(1, 2, 1));
+        var cog = block("cogwheel").defaultBlockState();
+        CreateBreaks.popped(h.getLevel(), spot, cog);
+        h.getLevel().addFreshEntity(new ItemEntity(h.getLevel(), spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, new ItemStack(cog.getBlock())));
+        ServerPlayer p = MockPlayers.join(h, "thumper");
+        try {
+            Skill pm = Skill.require(Thump.SKILL);
+            ExileXp.of(p).progress().addXp(pm, XpCurve.xpForLevel(Thump.GOOD_THUMP_LEVEL));   // one in three: 40 misses is ~1e-7
+            long before = ExileXp.of(p).xp(pm);
+            boolean back = false;
+            for (int i = 0; i < 40 && !back; i++) back = Thump.thump(p, h.getLevel(), spot, false);
+            if (!back || !h.getLevel().getBlockState(spot).is(cog.getBlock())) { h.fail("thumping never put the cog back"); return; }
+            if (!h.getLevel().getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(4)).isEmpty()) {
+                h.fail("the thump left the dropped cog on the ground"); return;
+            }
+            if (ExileXp.of(p).xp(pm) <= before) { h.fail("a thump that worked trained no Percussive Maintenance"); return; }
+            if (Thump.thump(p, h.getLevel(), spot, false)) { h.fail("a thump put back a machine that was not broken"); return; }
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
     }
 }

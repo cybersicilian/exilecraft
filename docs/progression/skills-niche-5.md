@@ -9,7 +9,8 @@ unlocks at 20, 45, 70 and 99, one branch of five verbs at 15 to 90, and a flat b
 Standing Still and Allergies read once a second on the stamina tick that already runs, and Insomnia checks once at
 dawn. Node names are placeholders.
 
-Hooks it leans on that exist: machine breakdowns (Engineering's repair), the stockpile count from the room scan
+Hooks it leans on that exist: Create's machine breaks (the pops on over-speed or a gear conflict that
+Engineering's Field Repair wrenches back, #1274), the stockpile count from the room scan
 (`exile/stockpiles`), Fruits Delight's fruit, Serene Seasons, Naturalist's songbirds, Simple Hats, the Curios and
 armour slots, Create Cafe's coffee, vanilla phantoms. One effect is new and small: Allergies' sneeze.
 
@@ -18,16 +19,17 @@ armour slots, Create Cafe's coffee, vanilla phantoms. One effect is new and smal
 ### Percussive Maintenance
 
 - **Line:** "New skill: Percussive Maintenance. Have you tried hitting it?"
-- **Trained by:** hitting a broken-down machine and it starting again (a hit on a block in the breakdown state).
-  Engineering still trains on proper repairs.
-- **Unlocks:** 20 Good Thump: one hit in three gets a broken machine running for a minute. 45 Sweet Spot: a broken
-  machine shows the one place to hit it. 70 Kick Start: a stalled shaft or a cold engine starts with a kick. 99 Fixed
-  It: a machine you thump back to life stays fixed until its next breakdown.
-- **Branch, Wrench Monkey:** 15 Rattle Test (hit a machine to hear whether it's about to break down) · 30 Jiggle the
-  Handle (a jammed door, hopper or chute frees with a jiggle) · 50 Sympathetic Tap (a thump on one machine restarts
-  every broken one linked to it by shaft or belt) · 70 Spite Fix (a machine that broke on you twice in a day always
-  takes a thump) · 90 Hammer Time (a hit with a hammer gets a broken machine running at full speed for a minute).
-- **Bonus:** +30% chance a thump works; −50% harm to the machine when a thump fails.
+- **Trained by:** thumping a machine Create broke back into place: a fist or a blunt weapon on a block beside the
+  spot a machine popped from (over-speed or a gear conflict) puts it back with a chance, picking up its dropped parts.
+  Engineering's Field Repair wrench always works and trains Engineering.
+- **Unlocks:** 20 Good Thump: one thump in three puts a broken machine back. 45 Sweet Spot: sparks mark the spot a
+  machine broke from, so you know where to hit. 70 Kick Start: a kick gets an overstressed network turning for a
+  minute. 99 Fixed It: a machine you thump back into place can't pop again for a day.
+- **Branch, Wrench Monkey:** 15 Rattle Test (hit a machine to hear how near Create's speed limit it runs) · 30 Jiggle
+  the Handle (a jammed door, hopper or chute frees with a jiggle) · 50 Sympathetic Tap (a thump puts back every machine
+  that broke around the spot you hit) · 70 Spite Fix (a machine that broke twice in a day always takes a thump) · 90
+  Hammer Time (a thump with a hammer always works).
+- **Bonus:** +30% chance a thump works; −50% hurt to your hand when a thump misses.
 
 ### Clumsiness
 
@@ -192,8 +194,8 @@ the skill JSONs and the feats, and against the sibling file's skills (Hydrology,
 Pottery, Fermentation, Preserving, Programming, Musicianship, Curating, Property, Watchkeeping, Bushcraft, Salvage,
 Teaching, Gardening, Dyeing, Cybernetics):
 
-- **Near, kept distinct:** Percussive Maintenance restarts a machine for a while; Engineering's repair fixes it, and
-  Engineering keeps the breakdown-rate stat. Clumsiness's Trip knocks you both down, where Running Away's Distraction
+- **Near, kept distinct:** Percussive Maintenance thumps a broken machine back by luck; Engineering's Field Repair
+  wrenches it back every time. Clumsiness's Trip knocks you both down, where Running Away's Distraction
   throws an item. Getting Ambushed reacts to unseen hits; Dodging is near misses and Last Legs is low health. Standing
   Still's Eye of Calm is hearing, not Sentinel's Anchor (no knockback while still), and it never touches Napping's chair.
   Hoarding's Hoard Sense counts what you have at home, where Tidying's Where Did I Put It finds the chest; the Packrat

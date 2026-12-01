@@ -21,6 +21,7 @@
   "exile_core:gift": { "skill": "gift_giving", "xp": 5 },
   "exile_core:ambushed": { "skill": "getting_ambushed", "xp": 4 },
   "exile_core:clumsy": { "skill": "clumsiness", "xp": 4 },
+  "exile_core:thump": { "skill": "percussive_maintenance", "xp": 5 },
   "exile_core:junk_armour": { "skill": "improvised_armour", "xp": 3 },
   "exile_core:cursed": { "skill": "cursed", "xp": 2 },
   "exile_core:teach": { "skill": "teaching", "xp": 4 },

@@ -495,6 +495,14 @@ Ian declined the question card, so the recommended defaults stand. Each is rever
      into that machine. Anything it drives past the limit still pops. Flicker and conflicts still pop it. Its stress
      impact doubles for every machine that uses `KineticBlockEntity`'s own stress lookup.
    - `trained_by` adds "and wrenching broken machines back". The Overclock text now says "off-handed".
+3. **#1275, Percussive Maintenance rebuilt on Create's breaks (option 1, the default):** a thump is a fist or a blunt
+   weapon (`#exile_core:weapons/blunt`) hitting a block beside a popped machine's spot. It puts the machine back with
+   a chance, taking back its dropped parts as Field Repair does: one in ten, one in three from Good Thump (20), plus
+   the "+30% chance a thump works" bonus. A thump that works pays `exile_core:thump` (5 XP, at most once per 30
+   seconds, so a still-overspeeding machine can't be farmed). The second bonus, "harm to the machine", becomes "less
+   hurt to your hand when a thump misses", because a missed bare-fist thump deals one point of damage. No line names
+   a breakdown state now. Sweet Spot, Kick Start, Fixed It, Rattle Test, Sympathetic Tap, Spite Fix and Hammer Time
+   are rewritten on Create's pops and stress. They are still text only: #1280.
 
 ## Mob drops into existing systems (#1237)
 

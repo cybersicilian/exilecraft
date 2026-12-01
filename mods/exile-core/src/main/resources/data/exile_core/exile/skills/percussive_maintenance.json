@@ -2,7 +2,7 @@
   "skill": "percussive_maintenance",
   "area": "odd",
   "discovered": "New skill: Percussive Maintenance. Have you tried hitting it?",
-  "trained_by": "hitting a broken-down machine and it starting again (a hit on a block in the breakdown state). Engineering still trains on proper repairs.",
+  "trained_by": "thumping a machine Create broke back into place: a fist or a blunt weapon on a block beside the spot a machine popped from (over-speed or a gear conflict) puts it back with a chance, picking up its dropped parts. Engineering's Field Repair wrench always works and trains Engineering.",
   "stations": "None",
   "root": {
     "name": "Percussive Maintenance",
@@ -15,27 +15,27 @@
       "text": "chance a thump works"
     },
     {
-      "stat": "percussive_maintenance.harm_machine_thump",
+      "stat": "percussive_maintenance.hurt_hand_thump",
       "at99": 0.5,
-      "text": "less harm to the machine when a thump fails"
+      "text": "less hurt to your hand when a thump misses"
     }
   ],
   "unlocks": [
     {
       "level": 20,
-      "text": "Good Thump: one hit in three gets a broken machine running for a minute"
+      "text": "Good Thump: one thump in three puts a broken machine back"
     },
     {
       "level": 45,
-      "text": "Sweet Spot: a broken machine shows the one place to hit it"
+      "text": "Sweet Spot: sparks mark the spot a machine broke from, so you know where to hit"
     },
     {
       "level": 70,
-      "text": "Kick Start: a stalled shaft or a cold engine starts with a kick"
+      "text": "Kick Start: a kick gets an overstressed network turning for a minute"
     },
     {
       "level": 99,
-      "text": "Fixed It: a machine you thump back to life stays fixed until its next breakdown"
+      "text": "Fixed It: a machine you thump back into place can't pop again for a day"
     }
   ],
   "branches": [
@@ -46,7 +46,7 @@
         {
           "id": "rattle_test",
           "name": "Rattle Test",
-          "text": "hit a machine to hear whether it's about to break down",
+          "text": "hit a machine to hear how near Create's speed limit it runs",
           "level": 15
         },
         {
@@ -58,19 +58,19 @@
         {
           "id": "sympathetic_tap",
           "name": "Sympathetic Tap",
-          "text": "a thump on one machine restarts every broken one linked to it by shaft or belt",
+          "text": "a thump puts back every machine that broke around the spot you hit",
           "level": 50
         },
         {
           "id": "spite_fix",
           "name": "Spite Fix",
-          "text": "a machine that broke on you twice in a day always takes a thump",
+          "text": "a machine that broke twice in a day always takes a thump",
           "level": 70
         },
         {
           "id": "hammer_time",
           "name": "Hammer Time",
-          "text": "a hit with a hammer gets a broken machine running at full speed for a minute",
+          "text": "a thump with a hammer always works",
           "level": 90
         }
       ]
