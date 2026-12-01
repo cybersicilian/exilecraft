@@ -11,6 +11,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -58,8 +60,14 @@ public final class PerfClient {
 
     public static void init() {
         // The first screen once loading is done: the title screen, or on a fresh install the accessibility screen.
+        // Not any screen with no overlay: Minecraft's constructor opens one before it sets the loading overlay, and
+        // applying a profile there (graphics mode -> LevelRenderer.allChanged) reached FramedBlocks' model-cache hook
+        // before the model bakery existed and crashed a fresh install's first launch (1 Dec perf tours).
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post e) -> {
-            if (Minecraft.getInstance().getOverlay() == null) startup();
+            if (Minecraft.getInstance().getOverlay() == null
+                    && (e.getScreen() instanceof TitleScreen || e.getScreen() instanceof AccessibilityOnboardingScreen)) {
+                startup();
+            }
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             startup();
