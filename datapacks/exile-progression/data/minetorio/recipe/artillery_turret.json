@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "combat",
+  "key": {
+    "C": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "G": {
+      "item": "create:large_cogwheel"
+    },
+    "K": {
+      "tag": "c:concretes"
+    },
+    "O": {
+      "tag": "c:plates/obsidian"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "CCCCP",
+    "OSGSO",
+    "KKKKK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:artillery_turret"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

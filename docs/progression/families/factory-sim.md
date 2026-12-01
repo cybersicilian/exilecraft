@@ -87,7 +87,9 @@ empty.
 MineTorio is all of Factorio: 311 items, blocks and mobs, 190 technologies, its own pollution, power, belts,
 trains, robots and biters. Ian: take what we lack and merge it in as systems. Its config turns pollution, biters and
 research off one by one, and its technologies are data (`data/minetorio/technology/*.json`: prerequisites, kit
-ingredients, count, time, unlocks), so the engine reads the same format.
+ingredients, count, time, unlocks), so the engine reads the same format. On 2026-11-30 Ian kept it, narrowed: "keep the
+biter raids and nests, especially played up for horror, and parts of the logistics systems and base defense systems".
+So the bot network and the base defence came back from the cut list (below, and § "Bot network and base defence").
 
 **Taken: what the pack lacks**
 
@@ -100,6 +102,8 @@ ingredients, count, time, unlocks), so the engine reads the same format.
 | **Numeric signals**: arithmetic, decider and constant combinators, red and green wire, display panel, speaker | Kept as the numeric road beside the four boolean wire colours (#22) and CC: Tweaked's programs; a spike checks they read Create and engine containers | 4 |
 | **Combat drone capsules** (defender, distractor, destroyer) | Kept as Summoning's tech road | 5-7 |
 | **Spidertron** and its remote | Kept as the late legged vehicle | 9 |
+| **Base defence** (2026-11-30, Ian): stone walls and gates, gun turret with firearm and piercing magazines, land mines, repair packs, radar, flamethrower turret, laser turret, artillery turret with its shells and remote | Kept as the biters' counterpart: MineTorio's biters land their structure damage only on its walls, gates and machines, which crack and are mended (repair pack, construction robot), never razed. Each keeps one verb beside the pack's other defences (below) | 3-7 |
+| **The bot network** (2026-11-30, Ian): roboport, logistic and construction robots, the five logistic chests | Kept as the flying road: robots carry items between chests and mend biter damage anywhere in a roboport's square, with no track. Blueprints and planners stay cut, so construction robots repair; they don't build | 6 |
 | **Withered leaves** | Exile Core's air withers leaves into MineTorio's withered leaf blocks (its own tree-killing off); built, see below | 3 |
 | **Production and pollution stats** | Reimplemented from engine rates as the Ledger planner (#22) | 1 |
 
@@ -109,15 +113,15 @@ ingredients, count, time, unlocks), so the engine reads the same format.
 | --- | --- |
 | Belts, underground belts, splitters, inserters | Create (0-6), lane belts (7+) |
 | Rails, trains, stops, signals, wagons | Create trains, Steam 'n' Rails |
-| Logistic and construction robots, roboports, logistic chests, blueprints, planners, ghosts | AE2, Create packages and frogports, Create schematics, Schematic Energistics |
-| Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech (its big solar panel is the solar road), Ender IO wires, FE breakers (#1117) |
+| Blueprints, planners, ghosts, the flying robot frame, personal roboports | Create schematics, Schematic Energistics; the robots' own recipes carry their body; armor is gear (rule 6) |
+| Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech (its big solar panel is the solar road), the energy wires, FE breakers (#1117). Every MineTorio machine takes FE straight into its own side, so no pole is needed; a pole would also give FE out, a second wireless carrier beside the wires |
 | Pumpjack, refinery, chemical plant, barrels, oil, sulfur, plastic | Oritech's refinery and oil springs, TFMG |
 | Drills, furnaces, ore patches and deposits, offshore pump | Resource Nodes, Create, the ore table; infinite water waits for Act 7 |
 | Modules and beacons | Drive shards and echo cores (#1116) |
 | Armor and equipment grid | Tinkers gear, prefabs, CelesTech implants (rule 6); equipment ideas go to the gear family |
-| Guns, ammo, grenades, turrets, artillery, tank, car | The gun line, Superb Warfare, Create Big Cannons |
+| Hand guns, shotguns, rocket launcher, flamethrower (hand), grenades, uranium and shotgun rounds, cannon shells, tank, car | The gun line, Superb Warfare, Create Big Cannons |
 | Rocket silo and satellite | Cosmonautics; the satellite becomes the orbit kit's source |
-| Radar, chunk loader, chests, lamps, pipes, landfill, repair packs, wrench, copy tool, hand-craft queue | Create, Exile Core, stations (chunk loading is never offered) |
+| Chunk loader, plain chests, lamps, pipes, landfill, wrench, copy tool, hand-craft queue | Create, Exile Core, stations (chunk loading is never offered) |
 | Intermediates (plates, gears, sticks, cable, circuits, engines, battery) | Merged into the pack's `#c:` items by Almost Unified; the rest hidden |
 | Guide book, Factorio art from an installed copy | Hidden; art off (the Ledger explains) |
 
@@ -132,11 +136,11 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | 0 | Resource nodes in every ring (depleting); unloaded Create lines keep running at measured rates |
 | 1 | The lab and brass kits; resource scanner; the planner |
 | 2 | Build gun; Shardglass kits |
-| 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits |
-| 4 | Combinators and numeric signals; medium biters and spitters; foundry kits |
-| 5 | Worms, chargers and burrowers; defender capsules |
-| 6 | Bombardiers; miner on a node, container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116) |
-| 7 | Lane belts, splitters, mergers, constructor; node pressurizer (nodes become infinite on power); biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117) |
+| 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
+| 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar |
+| 5 | Worms, chargers and burrowers; defender capsules; the flamethrower turret (light oil from biodiesel), piercing magazines |
+| 6 | Bombardiers; miner on a node, container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, the five logistic chests, the laser turret |
+| 7 | Lane belts, splitters, mergers, constructor; node pressurizer (nodes become infinite on power); biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
 | 8 | The overmind; seal kits |
 | 9 | Spidertron; orbit kits; factory halls run on the engine |
 
@@ -172,13 +176,15 @@ stays but has nothing left to offer; its 190 technologies stay as data, unused w
 from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must
 come through Exile Core's invasions, #1146), `pollutionKillsTrees=false`, `enableBiters=true`,
 `nestMinDistanceFromSpawn=3000` (nests from the Frontier ring), `bitersDestroyMachines=false`,
-`meltdownDestroysMachines=false`, `enableResearch=false`, `trainsLoadChunks=false`; client `factorioArt="OFF"`.
+`meltdownDestroysMachines=false`, `enableResearch=false`, `trainsLoadChunks=false`, and (2026-11-30) `joulesPerFe=100`
+(one FE is 100 J, the pack's unit); client `factorioArt="OFF"`.
 
 **Where the audit moved.** Its guide says flyers live only in the biter dimension, so all flyers and their drops
 (acid gland, flyer stinger, pincer claw) are Act 7, not 5. By its evolution order: chargers and burrowers 5,
 bombardiers 6, tankers 7, overminds 8 (they lead attack groups from 80% evolution). Stone brick (0), concrete (1) and
 refined concrete (4) stay as paving floors, because MineTorio's floors make walkers faster, stop mob spawns, and
-burrowers can't dig under concrete. Its walls and gate, assemblers and the dimensional converter are cut. Its death
+burrowers can't dig under concrete. Its assemblers and the dimensional converter are cut (its walls and gate came
+back with the base defence, 2026-11-30). Its death
 "body" block is a `hook`: no config key turns it off, so it may compete with Gravestone.
 
 **Pacing.** No moves were needed: the generator writes each row at its act, and `pacing.py check` passes (the
@@ -198,9 +204,10 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 **Open.**
 - Do the combinators read other mods' containers (Create, engine containers)? Its guide says inserters work with any
   container, but says nothing about wires on a chest. Checked at the boot.
-- Does the dimension gate charge from FE (the pack cuts MineTorio's poles; `joulesPerFe` suggests it can)? An open
-  gate keeps the ground loaded at both ends, which is chunk loading. Engine adapters (#1144) or a hook may need to
-  stop it.
+- The dimension gate charges from FE: every MineTorio machine block, the gate included, registers NeoForge's
+  energy capability on its own blocks (read from the jar, 2026-11-30), so the energy wires feed it with no pole. At
+  `joulesPerFe = 100` its default 50 GJ charge is 500 million FE at up to 25,000 FE/t. An open gate keeps the ground
+  loaded at both ends, which is chunk loading. Engine adapters (#1144) or a hook may need to stop it.
 - Evolution grows with time, pollution and nests killed. With its pollution off, #1115 drives raid pressure from
   Exile Core's cumulative air instead (Ian: raids only; it never scales invasion groups). Its own evolution still
   picks what its nests spawn, which nothing here touches.
@@ -211,13 +218,13 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 - Hand crafting is bound to G, and its key may clash (contextual keys, Exile Core's `exile_keys`).
 
 **Boot checks for #632.** These run with the jar installed and Exile Core in the pack:
-- The recipe-rule log line counts MineTorio's 218 removals.
-- EMI shows no cut MineTorio item, and the hidden tag lists 232.
+- The recipe-rule log line counts MineTorio's 197 removals (218 before the bot network and base defence came back, 2026-11-30).
+- EMI shows no cut MineTorio item, and the hidden tag lists 211 (232 before 2026-11-30).
 - The G screen lists nothing.
-- `minetorio-server.toml` loads with the eight keys above.
+- `minetorio-server.toml` loads with the keys above (joulesPerFe = 100 since 2026-11-30).
 - No ore patch appears in a new Overworld or biter-dimension chunk.
 - No nest appears within 3000 blocks of spawn, and world spawn sits near (0, 0).
-- The seven big-grid recipes and twelve small recipes show at their stations.
+- The thirteen big-grid recipes, twenty-seven small recipes and two mixing recipes show at their stations.
 - A gate charges from an FE source.
 - Dying leaves a Gravestone grave, not a MineTorio body.
 - Polluting a test region far out draws a biter wave (the hook below): `/legends raid <town>` at Act 3+ with the
@@ -250,4 +257,41 @@ checked with `ModList`), so the pack runs the same without it.
 - **Not verified in game** (no runs): biters following our navigation to the polluter while their own raid goal
   idles (MineTorio's pollution is off), the leader's camp for a biter leader who escapes (still the raiders' camp),
   withering's look and pace.
+
+## Bot network and base defence (2026-11-30, #1146)
+
+Ian kept MineTorio narrowed: biters and nests, and "parts of the logistics systems and base defense systems". 21 ids
+came back from the cut list, each with a data-pack recipe at its own id (`datapacks/exile-progression/data/minetorio/
+recipe/`), six of them big grids (`tools/progression/big_recipes/minetorio.json`), dropped from the hand-kept removal
+rule (`recipe_rules/progression/minetorio.json`, 218 to 197 removals) and set in the ledger by hand. Design calls:
+`DESIGN-CALLS.md` § "MineTorio's bot network and base defence return"; Ian's questions: #1336; in-game checks: #1335.
+
+**How they run (read from the jar with `javap`).** Every MineTorio machine block registers NeoForge's item, fluid and
+energy capabilities (`registry/ModCapabilities`). The energy side only takes FE (`ElectricBuffer$1`), so the pack's
+energy wires power the radar, roboport, laser turret and dimension gate straight into their side, and no pole comes
+back (a pole also gives FE out: a second wireless FE carrier). `joulesPerFe = 100` makes one FE 100 J, the pack's unit.
+Gun and artillery turrets take ammo through their item handler (hand, hopper, Create funnel, logistic robot). Biters'
+structure damage (`biter/StructureDamage`) lands only on MineTorio walls, gates, poles and machines, which crack and
+are mended by a repair pack or a construction robot.
+
+| Piece | Act | Station, skill | Verb | Power or ammo | The road beside it |
+| --- | --- | --- | --- | --- | --- |
+| Stone wall, gate | 3 | Masonry table, Construction 15 | Hold a breach you can mend; the gate lets your own through | None; mended with repair packs | Sandbags soak blasts, barbed wire slows, plain walls aren't the biters' target |
+| Gun turret | 3 | Workbench (4x3), Engineering 15 | Turn a supply line of magazines into a wall's guns | Firearm or piercing magazines by item handler; no power | Arrow turret (arrows from racks), coin turret (spends coins), guardian beam turrets (held beams) |
+| Firearm magazine | 3 | Workbench, Engineering 15 | Feed a turret (lead bullets, lead's role) | - | The gun line's cartridges feed hand guns only |
+| Land mine | 3 | Workbench, Engineering 15 | Mine the ground biters walk: only a hostile sets it off | - | Claymore: directional, the gate trap |
+| Repair pack | 3 | Workbench, Construction 15 | Mend a cracked wall or machine | - | - |
+| Radar | 4 | Workbench (4x3), Engineering 22 | See the nests before the raid: marks every nest within 7 chunks | 300 kW, 150 FE/t | Worn radar (enemies near you), Create Things and Misc's radar (a contraption's targets) |
+| Flamethrower turret | 5 | Engineering bench (5x3), Engineering 30 | Burn a band, not a target | MineTorio light oil (biodiesel and slime in a heated mixer, Act 5) or crude oil (the pack's crude, Act 7) by pipe | No other area turret |
+| Piercing magazine | 5 | Workbench, Engineering 30 | Pierce a big biter's flat armour | - | - |
+| Roboport, logistic and construction robots, five logistic chests | 6 | Engineering bench (5x3) for the port, workbench for the rest, Engineering 38 | Fly items and mends anywhere in a square, with no track | 50 kW idle, recharge up to 4 MW (2,000 FE/t) | Create packages and frogports (addressed, along chains), AE2 (stored as data) |
+| Laser turret | 6 | Engineering bench (5x3), Engineering 38 | Turn the grid into a wall's guns | 8,000 FE a shot from a 2 MJ store | Guardian beam turrets |
+| Artillery turret, shell, remote | 7 | Engineering bench (5x3) for the turret, Engineering 46 | Clear nests from home: fires by itself at nests and worms out to 224 blocks | Shells by item handler; no power | Create Big Cannons (you build and aim), Superb Warfare's mortar (over the wall) |
+
+**Still cut.** Electric poles and substations (the wires carry FE), the flying robot frame (the robots' recipes carry
+their body: propellers, a lithium cell, a precision mechanism), blueprints, planners and personal roboports (construction
+robots repair only), uranium rounds (a number), hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
+MineTorio's oil fluids stay unpumped; the two mixing recipes are their only source.
+
+**Not verified in game** (the game-slot hold): every line of #1335.
 

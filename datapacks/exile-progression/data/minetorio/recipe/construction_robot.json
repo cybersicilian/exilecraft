@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "IMI",
+    " G "
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "L": {
+      "tag": "c:ingots/lithium"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "G": {
+      "item": "create:super_glue"
+    }
+  },
+  "result": {
+    "id": "minetorio:construction_robot",
+    "count": 1
+  }
+}

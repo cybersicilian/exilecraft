@@ -419,18 +419,27 @@
     },
     {
       "id": "minetorio:artillery_shell",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:artillery_targeting_remote",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:artillery_turret",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:artillery_wagon",
@@ -698,8 +707,11 @@
     },
     {
       "id": "minetorio:construction_robot",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:copper_cable",
@@ -936,8 +948,11 @@
     },
     {
       "id": "minetorio:firearm_magazine",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:flamethrower",
@@ -951,8 +966,11 @@
     },
     {
       "id": "minetorio:flamethrower_turret",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:fluid_wagon",
@@ -976,8 +994,11 @@
     },
     {
       "id": "minetorio:gate",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
     },
     {
       "id": "minetorio:gate_frame",
@@ -1014,8 +1035,11 @@
     },
     {
       "id": "minetorio:gun_turret",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:hazard_concrete",
@@ -1092,8 +1116,11 @@
     },
     {
       "id": "minetorio:land_mine",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:landfill",
@@ -1102,8 +1129,11 @@
     },
     {
       "id": "minetorio:laser_turret",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:light_armor",
@@ -1122,33 +1152,51 @@
     },
     {
       "id": "minetorio:logistic_chest_active_provider",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:logistic_chest_buffer",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:logistic_chest_passive_provider",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:logistic_chest_requester",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:logistic_chest_storage",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:logistic_robot",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:logistic_science_pack",
@@ -1277,8 +1325,11 @@
     },
     {
       "id": "minetorio:piercing_rounds_magazine",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:piercing_shotgun_shell",
@@ -1390,8 +1441,11 @@
     },
     {
       "id": "minetorio:radar",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:rail",
@@ -1439,13 +1493,19 @@
     },
     {
       "id": "minetorio:repair_pack",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:roboport",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minetorio:rocket",
@@ -1648,8 +1708,11 @@
     },
     {
       "id": "minetorio:stone_wall",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
     },
     {
       "id": "minetorio:storage_tank",

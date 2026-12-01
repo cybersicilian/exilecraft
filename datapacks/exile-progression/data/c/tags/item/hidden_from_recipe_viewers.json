@@ -35774,18 +35774,6 @@
       "required": false
     },
     {
-      "id": "minetorio:artillery_shell",
-      "required": false
-    },
-    {
-      "id": "minetorio:artillery_targeting_remote",
-      "required": false
-    },
-    {
-      "id": "minetorio:artillery_turret",
-      "required": false
-    },
-    {
       "id": "minetorio:artillery_wagon",
       "required": false
     },
@@ -35962,10 +35950,6 @@
       "required": false
     },
     {
-      "id": "minetorio:construction_robot",
-      "required": false
-    },
-    {
       "id": "minetorio:copper_cable",
       "required": false
     },
@@ -36110,19 +36094,11 @@
       "required": false
     },
     {
-      "id": "minetorio:firearm_magazine",
-      "required": false
-    },
-    {
       "id": "minetorio:flamethrower",
       "required": false
     },
     {
       "id": "minetorio:flamethrower_ammo",
-      "required": false
-    },
-    {
-      "id": "minetorio:flamethrower_turret",
       "required": false
     },
     {
@@ -36135,10 +36111,6 @@
     },
     {
       "id": "minetorio:fusion_reactor_equipment",
-      "required": false
-    },
-    {
-      "id": "minetorio:gate",
       "required": false
     },
     {
@@ -36155,10 +36127,6 @@
     },
     {
       "id": "minetorio:guide_book",
-      "required": false
-    },
-    {
-      "id": "minetorio:gun_turret",
       "required": false
     },
     {
@@ -36214,15 +36182,7 @@
       "required": false
     },
     {
-      "id": "minetorio:land_mine",
-      "required": false
-    },
-    {
       "id": "minetorio:landfill",
-      "required": false
-    },
-    {
-      "id": "minetorio:laser_turret",
       "required": false
     },
     {
@@ -36235,30 +36195,6 @@
     },
     {
       "id": "minetorio:locomotive",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_active_provider",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_buffer",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_passive_provider",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_requester",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_storage",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_robot",
       "required": false
     },
     {
@@ -36354,10 +36290,6 @@
       "required": false
     },
     {
-      "id": "minetorio:piercing_rounds_magazine",
-      "required": false
-    },
-    {
       "id": "minetorio:piercing_shotgun_shell",
       "required": false
     },
@@ -36426,10 +36358,6 @@
       "required": false
     },
     {
-      "id": "minetorio:radar",
-      "required": false
-    },
-    {
       "id": "minetorio:rail",
       "required": false
     },
@@ -36443,14 +36371,6 @@
     },
     {
       "id": "minetorio:rail_signal",
-      "required": false
-    },
-    {
-      "id": "minetorio:repair_pack",
-      "required": false
-    },
-    {
-      "id": "minetorio:roboport",
       "required": false
     },
     {
@@ -36591,10 +36511,6 @@
     },
     {
       "id": "minetorio:stone_furnace",
-      "required": false
-    },
-    {
-      "id": "minetorio:stone_wall",
       "required": false
     },
     {
