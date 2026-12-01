@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * One faction as data: {@code data/<ns>/legends/factions/<path>.json} (docs/mob-uses-and-factions.md § 4). A faction is
@@ -13,7 +14,8 @@ import java.util.List;
  * <pre>{ "name": "The Deep Ones", "requires": ["alexscaves"],
  *   "members": ["alexscaves:deep_one", "alexscaves:deep_one_knight"],
  *   "start": 0, "wants": ["alexscaves:pearl", "#c:foods/raw_fish"], "locked": false,
- *   "forces": [], "invasions": [], "lifted_by": "" }</pre>
+ *   "forces": [], "invasions": [], "lifted_by": "",
+ *   "envoy": { "entity": "alexscaves:deep_one", "resident": "exile_legends:deep_one_envoy", "role": "" } }</pre>
  *
  * @param members   entity ids; killing one near a town lowers standing, gifting one raises it
  * @param start     the standing every town begins with (most are wary, at 0)
@@ -22,9 +24,19 @@ import java.util.List;
  * @param forces    raid force ids ({@code legends/raid_forces}) whose bands are this faction's
  * @param invasions invasion ids ({@code legends/invasions}) that are this faction's muster
  * @param liftedBy  an entity whose death lifts every town to at least wary (Umvuthi for the Umvuthana), or empty
+ * @param envoy     the member who moves into a friendly town as a resident with a shop (#1281), if any
  */
 public record Faction(String id, String name, List<String> requires, List<String> members, int start, List<String> wants,
-                      boolean locked, List<String> forces, List<String> invasions, String liftedBy) {
+                      boolean locked, List<String> forces, List<String> invasions, String liftedBy, Optional<Envoy> envoy) {
+    /**
+     * A friendly town's resident from this faction (docs/mob-uses-and-factions.md § 4): one of its members, living as
+     * the Commons specialist {@code resident} names ({@code data/<ns>/exile/townsfolk/<path>.json}: its name, its
+     * shop of the faction's goods, its arrival kind {@code faction}), and doing an extra town {@code role} if one is
+     * given (an Exile Command role, e.g. {@code medic}; empty for none).
+     */
+    public record Envoy(String entity, String resident, String role) {
+    }
+
     /** Parses one file; throws {@link IllegalArgumentException} naming what is wrong. */
     public static Faction parse(String id, JsonObject o) {
         List<String> members = strings(o, "members");
@@ -34,7 +46,18 @@ public record Faction(String id, String name, List<String> requires, List<String
         if (!locked && wants.isEmpty()) throw new IllegalArgumentException(id + ": an open faction needs wants");
         return new Faction(id, o.has("name") ? o.get("name").getAsString() : id, strings(o, "requires"), members,
                 o.has("start") ? o.get("start").getAsInt() : 0, wants, locked, strings(o, "forces"),
-                strings(o, "invasions"), o.has("lifted_by") ? o.get("lifted_by").getAsString() : "");
+                strings(o, "invasions"), o.has("lifted_by") ? o.get("lifted_by").getAsString() : "",
+                envoy(id, o, members, locked));
+    }
+
+    private static Optional<Envoy> envoy(String id, JsonObject o, List<String> members, boolean locked) {
+        if (!o.has("envoy")) return Optional.empty();
+        if (locked) throw new IllegalArgumentException(id + ": a locked faction sends no envoy");
+        JsonObject e = o.getAsJsonObject("envoy");
+        String entity = e.has("entity") ? e.get("entity").getAsString() : "";
+        if (!members.contains(entity)) throw new IllegalArgumentException(id + ": the envoy must be a member, not " + entity);
+        if (!e.has("resident")) throw new IllegalArgumentException(id + ": the envoy needs a resident (its townsfolk file)");
+        return Optional.of(new Envoy(entity, e.get("resident").getAsString(), e.has("role") ? e.get("role").getAsString() : ""));
     }
 
     private static List<String> strings(JsonObject o, String key) {

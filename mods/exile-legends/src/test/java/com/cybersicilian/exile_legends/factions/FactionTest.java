@@ -58,6 +58,41 @@ class FactionTest {
     }
 
     @Test
+    void theEnvoysAreMembersLivingAsTheirTownsfolkFiles() throws IOException {
+        Map<String, Faction> f = shipped();
+        assertEquals("alexscaves:deep_one", f.get("deep_ones").envoy().orElseThrow().entity());
+        Faction.Envoy crane = f.get("umvuthana").envoy().orElseThrow();
+        assertEquals("mowziesmobs:umvuthana_crane", crane.entity());
+        assertEquals("medic", crane.role(), "the crane is the town's second medic");
+        for (Faction x : f.values()) {
+            if (x.envoy().isEmpty()) continue;
+            Faction.Envoy e = x.envoy().get();
+            assertFalse(x.locked(), x.id());
+            assertTrue(e.role().isEmpty() || java.util.Set.of("mender", "hauler", "guard", "medic").contains(e.role()), e.role());
+            String[] rl = e.resident().split(":");
+            Path file = Path.of("src/main/resources/data/" + rl[0] + "/exile/townsfolk/" + rl[1] + ".json");
+            assertTrue(Files.exists(file), "no townsfolk file for " + e.resident());
+            JsonObject o = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            JsonObject arrival = o.getAsJsonObject("arrival");
+            assertEquals("faction", arrival.get("kind").getAsString(), e.resident());
+            assertEquals(x.id(), arrival.get("flag").getAsString(), e.resident() + " should wait on its own faction");
+            assertFalse(o.getAsJsonArray("wares").isEmpty(), e.resident() + " should sell the faction's goods");
+            o.getAsJsonArray("wares").forEach(w -> assertTrue(w.getAsJsonObject().has("copper"), "priced in coin, not emeralds"));
+        }
+    }
+
+    @Test
+    void anEnvoyIsAnOpenFactionsMember() {
+        String base = "{\"members\": [\"a:b\"], \"wants\": [\"a:c\"], \"envoy\": {\"entity\": \"%s\", \"resident\": \"x:e\"}%s}";
+        assertEquals("a:b", Faction.parse("x:y", JsonParser.parseString(base.formatted("a:b", "")).getAsJsonObject())
+                .envoy().orElseThrow().entity());
+        assertThrows(IllegalArgumentException.class, () -> Faction.parse("x:y",
+                JsonParser.parseString(base.formatted("a:z", "")).getAsJsonObject()));
+        assertThrows(IllegalArgumentException.class, () -> Faction.parse("x:y",
+                JsonParser.parseString(base.formatted("a:b", ", \"locked\": true")).getAsJsonObject()));
+    }
+
+    @Test
     void anOpenFactionNeedsWants() {
         JsonObject o = JsonParser.parseString("{\"members\": [\"a:b\"]}").getAsJsonObject();
         assertThrows(IllegalArgumentException.class, () -> Faction.parse("x:y", o));

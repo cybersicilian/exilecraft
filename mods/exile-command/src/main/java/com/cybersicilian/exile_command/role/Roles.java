@@ -15,12 +15,28 @@ import net.neoforged.fml.ModList;
  * until then it comes from {@link RoleDefaults}. Its task is transient, written by whatever is driving it.
  */
 public final class Roles {
+    /**
+     * Persistent-data key another mod writes on one mob to give it a role and the autopilot without this mod as a
+     * dependency, e.g. {@code "medic"} on Exile Legends' Umvuthana crane envoy (#1281). The mob isn't made commandable
+     * by it: no post can order it; it only works its role.
+     */
+    public static final String HINT = "exile_command.role";
+
     private Roles() {
     }
 
     public static RoleKind role(PathfinderMob mob) {
         if (mob.hasData(CommandRegistries.ROLE)) return mob.getData(CommandRegistries.ROLE);
+        RoleKind hinted = hint(mob);
+        if (hinted != null) return hinted;
         return RoleDefaults.INSTANCE.of(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString(), profession(mob));
+    }
+
+    /** The role another mod gave this mob ({@link #HINT}), or null. */
+    @javax.annotation.Nullable
+    public static RoleKind hint(PathfinderMob mob) {
+        String name = mob.getPersistentData().getString(HINT);
+        return name.isEmpty() ? null : RoleKind.byName(name, null);
     }
 
     /** Sets a unit's role from a post; the unit drops what it was doing for the new role (and any station). */

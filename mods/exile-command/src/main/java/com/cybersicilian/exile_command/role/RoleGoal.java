@@ -44,7 +44,7 @@ public final class RoleGoal extends Goal {
 
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
-        if (!m.getType().is(CommandRegistries.COMMANDABLE)) return;
+        if (!m.getType().is(CommandRegistries.COMMANDABLE) && Roles.hint(m) == null) return;
         for (WrappedGoal g : m.goalSelector.getAvailableGoals()) if (g.getGoal() instanceof RoleGoal) return;
         m.goalSelector.addGoal(0, new RoleGoal(m));
     }

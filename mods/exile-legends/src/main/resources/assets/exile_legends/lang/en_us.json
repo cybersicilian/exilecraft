@@ -1,4 +1,6 @@
 {
+  "exile_legends.arrival.faction": "the town in good standing with %s",
+  "exile_legends.arrival.faction_missing": "a faction this world doesn't have (%s)",
   "item.exile_legends.chronicle": "The Chronicle",
   "item.exile_legends.chronicle.empty": "The pages are blank. Nothing has happened yet that anyone thought to write down.",
   "item.exile_legends.carving_chisel": "Carving Chisel",

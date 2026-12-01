@@ -53,6 +53,7 @@ public final class FactionHooks {
         game.addListener(FactionHooks::onInteract);
         game.addListener(FactionHooks::onDeath);
         game.addListener(FactionHooks::onChangeTarget);
+        Envoys.register();
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */
@@ -129,13 +130,20 @@ public final class FactionHooks {
         }
     }
 
-    /** A member near a town that isn't hostile leaves its people be, unless one of them struck it. */
+    /**
+     * A member near a town that isn't hostile leaves its people be, unless one of them struck it. A housed resident
+     * (an envoy) never turns on them unprovoked, even after the town falls to hostile.
+     */
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity target = event.getNewAboutToBeSetTarget();
         if (target == null || target instanceof Enemy || !(event.getEntity() instanceof Mob mob)
                 || !(mob.level() instanceof ServerLevel level) || mob.getLastHurtByMob() == target || fighting(mob)) return;
         Optional<Faction> faction = open(mob);
         if (faction.isEmpty()) return;
+        if ("resident".equals(mob.getPersistentData().getString(ROLE))) {
+            event.setCanceled(true);
+            return;
+        }
         Optional<SettlementData.Town> town = near(level, mob.blockPosition());
         if (town.isPresent() && FactionStandings.get(level.getServer()).tier(town.get().settlement.id, faction.get()).ignores()) {
             event.setCanceled(true);

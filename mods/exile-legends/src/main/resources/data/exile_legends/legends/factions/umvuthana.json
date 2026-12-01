@@ -17,5 +17,10 @@
   "locked": false,
   "forces": [],
   "invasions": [],
-  "lifted_by": "mowziesmobs:umvuthi"
+  "lifted_by": "mowziesmobs:umvuthi",
+  "envoy": {
+    "entity": "mowziesmobs:umvuthana_crane",
+    "resident": "exile_legends:umvuthana_crane_envoy",
+    "role": "medic"
+  }
 }

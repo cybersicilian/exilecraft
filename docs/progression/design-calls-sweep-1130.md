@@ -1031,3 +1031,27 @@ Defaults taken for the two Wreckers pieces #1172 left; Ian to confirm.
 3. **A boom moves landers, it doesn't drown them.** Behind a boom nobody lands; with every bearing boomed the
    landers come in at the wave's muster on the water (one spot), the Drowned Muster's fight. Drowned swimming in
    aren't stopped by the boom itself. The buoys and the chain take "harbour boom" as their verb in the ledger.
+
+## Faction envoys (#1281)
+
+Defaults taken for docs/mob-uses-and-factions.md § 4's friendly resident; Ian to confirm.
+
+1. **An envoy is a Commons specialist in its faction member's body.** The faction file names it
+   (`"envoy": {"entity", "resident", "role"}`); `resident` is an ordinary townsfolk file
+   (`data/exile_legends/exile/townsfolk/`) holding its name and its shop. It arrives as any specialist does (a free
+   bedroom, the next dawn) once the town is friendly or allied (arrival kind `faction`, shown on the Census Board),
+   and its body is the real Deep One or crane, held to the town's ground. Using it opens its shop at once: no talk
+   box, verbs or beds for a body.
+2. **Its shop is wares priced in coin**, as other specialists' wares are, restocked each day; no emeralds. The Deep
+   One envoy sells the Chasm's goods (abyssmarine, mussels, sea glass, marine snow, tube worms, one gazing pearl a
+   day); the Umvuthana crane the groves' (clawed logs, painted acacia, one foliaath seed a day). Prices are first
+   guesses (20 to 150 copper), like the Angler's.
+3. **A sale there is one `TRADE` (+2)**, the customer named in the Chronicle when it crosses a tier.
+4. **At hostile the envoy stays and its shop shuts** (it offers nothing, to a window or a Trading Post); it reopens
+   at wary, not only at friendly again: "until standing climbs back" read as climbs out of hostile. A housed envoy
+   never turns on the town's people unprovoked, even at hostile. Killed, it costs `RESIDENT_KILLED` and comes back
+   three days later if the town is still friendly, as a slain specialist does.
+5. **The crane's medic work is Exile Command's medic role**, given by a persistent-data hint (`exile_command.role`)
+   rather than the commandable tag, so no post can order it and wild cranes stay wild.
+6. **The kobold warrens send no envoy here**: their resident is the delver (#1283), which can now be an envoy with a
+   node job once that job exists.

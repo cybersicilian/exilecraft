@@ -18,5 +18,9 @@
   "forces": [],
   "invasions": [
     "exile_legends:drowned_muster"
-  ]
+  ],
+  "envoy": {
+    "entity": "alexscaves:deep_one",
+    "resident": "exile_legends:deep_one_envoy"
+  }
 }

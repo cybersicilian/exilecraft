@@ -27,6 +27,16 @@ public final class SpecialistArrivals {
     static final int ITEMS_NAMED = 3;
 
     private static BiPredicate<ServerLevel, String> flags = (level, flag) -> false;
+    private static final Map<String, Kind> KINDS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * An arrival kind a content mod answers for one town (Exile Legends' {@code faction}: friendly standing, #1281),
+     * so a specialist can wait on something Commons knows nothing about. Its need is shown on the Census Board.
+     */
+    @FunctionalInterface
+    public interface Kind {
+        Need need(ServerLevel level, SettlementData.Town town, ResidentDefinition.Arrival arrival);
+    }
 
     /** One thing a specialist waits for, written for the player, and whether the town has it. */
     public record Need(Component text, boolean met) {
@@ -45,6 +55,11 @@ public final class SpecialistArrivals {
     /** Lets a content mod answer progression flags ("boss/foundry_keeper") without Commons depending on it. */
     public static void setFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
         flags = Objects.requireNonNull(predicate);
+    }
+
+    /** Lets a content mod answer the arrival kind {@code kind} ({@code "arrival": {"kind": kind, ...}}). */
+    public static void registerKind(String kind, Kind answer) {
+        KINDS.put(Objects.requireNonNull(kind), Objects.requireNonNull(answer));
     }
 
     /** Is a progression flag set in this world (a boss fallen, a captive freed), by Commons or a content mod? */
@@ -104,7 +119,8 @@ public final class SpecialistArrivals {
             case "player_has_item", "holding" -> Optional.of(new Need(
                     Component.translatable("exile_commons.arrival.holding", itemNames(arrival.items())),
                     someoneHolds(level, town, arrival.items())));
-            default -> Optional.of(new Need(Component.translatable("exile_commons.arrival.unknown", arrival.type()), false));
+            default -> Optional.of(KINDS.containsKey(arrival.type()) ? KINDS.get(arrival.type()).need(level, town, arrival)
+                    : new Need(Component.translatable("exile_commons.arrival.unknown", arrival.type()), false));
         };
     }
 

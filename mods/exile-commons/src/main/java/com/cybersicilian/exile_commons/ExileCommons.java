@@ -54,6 +54,7 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
+        com.cybersicilian.exile_commons.world.ResidentBodies.init(NeoForge.EVENT_BUS); // specialists in other mods' bodies (#1281)
         com.cybersicilian.exile_commons.world.TrophyWard.init();
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
