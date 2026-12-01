@@ -32,8 +32,10 @@ public abstract class PlayerBodyAnimationMixin<T extends LivingEntity, M extends
       T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci
    ) {
       if (entity instanceof AbstractClientPlayer player) {
-         if (this.model instanceof PlayerModel<AbstractClientPlayer> playerModel) {
-            AnimationEvents.applyBodyAnimation(player, playerModel, partialTick);
+         if (this.model instanceof PlayerModel<?> playerModel) {
+            @SuppressWarnings("unchecked")
+            PlayerModel<AbstractClientPlayer> typedModel = (PlayerModel<AbstractClientPlayer>)playerModel;
+            AnimationEvents.applyBodyAnimation(player, typedModel, partialTick);
          }
       }
    }

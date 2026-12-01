@@ -55,7 +55,7 @@ public abstract class ItemInHandLayerMixin {
             ResourceLocation animId = cap.getAnimationID();
             AnimationSystem.AnimationClip clip = AnimationSystem.getAnimation(animId);
             if (clip != null) {
-               float partialTicks = Minecraft.getInstance().getFrameTime();
+               float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
                float maxTicks = (float)cap.getLength();
                float currentTick = Math.max(0.0F, maxTicks - (float)cap.getTimer() + partialTicks);
                float timeInSeconds = currentTick / 20.0F;

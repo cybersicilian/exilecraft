@@ -15,7 +15,7 @@ public abstract class LivingEntityMagicAbsorbMixin {
       at = {@At("HEAD")}
    )
    private void monsterexpansion$setDefender(DamageSource source, float amount, CallbackInfoReturnable<Float> cir) {
-      DefenseArmorContext.set((LivingEntity)this);
+      DefenseArmorContext.set((LivingEntity)(Object)this);
    }
 
    @Inject(

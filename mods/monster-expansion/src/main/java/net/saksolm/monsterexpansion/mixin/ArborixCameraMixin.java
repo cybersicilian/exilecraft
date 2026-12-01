@@ -14,6 +14,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.saksolm.monsterexpansion.entity.custom.ArborixEntity;
 import org.joml.Vector3f;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,26 +31,27 @@ public class ArborixCameraMixin {
    @Shadow
    private Vec3 position;
    @Shadow
+   @Final
    private Vector3f forwards;
 
    @ModifyArg(
       method = {"setup"},
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/Camera;getMaxZoom(D)D"
+         target = "Lnet/minecraft/client/Camera;getMaxZoom(F)F"
       ),
       index = 0
    )
-   private double increaseMountCameraDistance(double defaultDistance) {
-      return this.entity != null && this.entity.getVehicle() instanceof ArborixEntity ? 8.0 : defaultDistance;
+   private float increaseMountCameraDistance(float defaultDistance) {
+      return this.entity != null && this.entity.getVehicle() instanceof ArborixEntity ? 8.0F : defaultDistance;
    }
 
    @Inject(
-      method = {"getMaxZoom(D)D"},
+      method = {"getMaxZoom(F)F"},
       at = {@At("HEAD")},
       cancellable = true
    )
-   private void customMountZoom(double startingDistance, CallbackInfoReturnable<Double> cir) {
+   private void customMountZoom(float startingDistance, CallbackInfoReturnable<Float> cir) {
       if (this.entity != null && this.entity.getVehicle() instanceof ArborixEntity) {
          double thresholdY = this.entity.getY() + 1.0;
          Vec3 targetPos = new Vec3(
@@ -68,7 +70,7 @@ public class ArborixCameraMixin {
          }, context -> BlockHitResult.miss(targetPos, Direction.UP, BlockPos.containing(targetPos)));
          if (hitResult != null && hitResult.getType() != Type.MISS) {
             double groundDistance = hitResult.getLocation().distanceTo(this.position);
-            cir.setReturnValue(Math.max(0.0, groundDistance - 0.1));
+            cir.setReturnValue((float)Math.max(0.0, groundDistance - 0.1));
             return;
          }
 
