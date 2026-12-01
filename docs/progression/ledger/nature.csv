@@ -275,8 +275,8 @@ autumnity,autumnity:*maple_sapling,Maple saplings,block,1,Drop from maple leaves
 autumnity,autumnity:potted_*,Potted plants,block,1,"Place a sapling, crocus or foul berries in a flower pot",,,,keep,none,,technical block
 autumnity,autumnity:*maple_leaf_pile,Maple leaf piles,block,1,Maple leaves in your own grid (four piles make the leaves); fallen in maple forests,,,,keep,none,,The pack's one set of maple leaf piles (woodworks:leaf_piles); Immersive Weathering's generated piles must skip Autumnity's leaves
 autumnity,autumnity:*maple_leaf_carpet,Maple leaf carpets,block,1,Lang key only: Autumnity 6.0.1 registers no leaf carpet,,,,hide,none,,Not a block in this version
-autumnity,autumnity:sappy_maple_*,Sappy maple log and wood,block,1,On wild maples; or a sap bottle on stripped maple,,logging,5,keep,none,,A glass bottle on it draws sap
-autumnity,autumnity:sap_bottle,Sap bottle,item,1,A glass bottle on a sappy maple log,,farming,5,keep,none,,Boiled into syrup
+autumnity,autumnity:sappy_maple_*,Sappy maple log and wood,block,1,A sap bottle on stripped maple (wild maples are Dynamic Trees and tap through sap taps instead),,logging,5,keep,none,,A glass bottle on it draws sap
+autumnity,autumnity:sap_bottle,Sap bottle,item,1,A glass bottle on a full sap tap on a wild maple's trunk (exile_core:maple_sap_tap) or on a sappy maple log,,farming,5,keep,none,,Boiled into syrup
 autumnity,autumnity:maple_chest,Maple chest,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Chests are vanilla's (Quark's variant chests are off too)
 autumnity,autumnity:trapped_maple_chest,Trapped maple chest,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Chests are vanilla's
 autumnity,autumnity:*maple_bookshelf,Maple bookshelves,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Every Compat's Quark module makes maple's bookshelf like every modded wood's (check on the first boot)

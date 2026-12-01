@@ -2045,3 +2045,13 @@ Ian chose the word **power** (30 Nov). Defaults taken for the pack-wide sweep:
    get the same rules inside `one_resonance.py`, plus the hand-written strings from 67b3a001
    (`tools/lang/power_words_hand.json`), so the two top packs never override the same key. Ars Nouveau's Redstone
    Signal glyph reads **Power Source**.
+
+## Wild maple sap taps (#1311)
+
+1. **Wild maples tap like the rubber tree.** A Dynamic Trees pod (`exile_core:maple_sap_tap`) grows on maple trunks
+   of radius 3 and up, on all four maple species. It fills over three ages and shows a sap patch when full. A glass
+   bottle at a full tap gives Autumnity's sap bottle and empties the tap. Anything else does nothing, and bone meal
+   doesn't hurry it. `RubberTapping` became a small table of taps (pod tag, held item, yield), so latex and sap share
+   one handler. Sap keeps its role: it boils into the pack's one maple syrup. Sappy maple logs stay as Autumnity's
+   placed-log route.
+
