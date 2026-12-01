@@ -213,6 +213,11 @@
       "change": "hide"
     },
     {
+      "id": "hexalia:aegiflora",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:air_node",
       "act": 1,
       "change": "recipe",
@@ -221,39 +226,69 @@
       "station": "hexalia:ritual_table"
     },
     {
+      "id": "hexalia:ancient_seed",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:astrylis",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:athame",
-      "act": -1,
+      "act": 0,
       "change": "merge"
     },
     {
+      "id": "hexalia:begonia",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:bloomwrap_boots",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:bloomwrap_hat",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:bloomwrap_leggings",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:bloomwrap_robes",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:bogshade_boots",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:bottled_moth",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "hexalia:bottled_moth_black",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:bottled_moth_blue",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:bottled_moth_pink",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:brambleguard_salve",
@@ -307,8 +342,18 @@
     },
     {
       "id": "hexalia:briar_sickle",
-      "act": -1,
+      "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "hexalia:cacofey_spawn_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:candle_skull",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:celestial_bloom",
@@ -316,6 +361,16 @@
       "change": "keep",
       "skill": "foraging",
       "level": 1
+    },
+    {
+      "id": "hexalia:celestial_crystal",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:celestial_crystal_block",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:censer",
@@ -332,9 +387,139 @@
       "level": 1
     },
     {
+      "id": "hexalia:chillberry_bush",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:chillberry_pie",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:cinderhew",
-      "act": -1,
+      "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "hexalia:clarity_idol",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_button",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_catkin",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_chest_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_door",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_fence",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_fence_gate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_hanging_wall_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_leaves",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_planks",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_pressure_plate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_slab",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_stairs",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_trapdoor",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_wall_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:cottonwood_wood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:dahlia",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:dream_paste",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:dreamcatcher",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:dreamshroom",
@@ -342,6 +527,11 @@
       "change": "keep",
       "skill": "foraging",
       "level": 1
+    },
+    {
+      "id": "hexalia:earplugs",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:earth_node",
@@ -352,12 +542,32 @@
       "station": "hexalia:ritual_table"
     },
     {
+      "id": "hexalia:egg_cluster",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:fire_node",
       "act": 1,
       "change": "recipe",
       "skill": "arcana",
       "level": 5,
       "station": "hexalia:ritual_table"
+    },
+    {
+      "id": "hexalia:foul_sac",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:fragrant_nectar",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:frost_sac",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:galeberries",
@@ -367,6 +577,21 @@
       "level": 1
     },
     {
+      "id": "hexalia:galeberries_cookie",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:galeberries_vine",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:galeberries_vine_plant",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:ghost_fern",
       "act": 0,
       "change": "keep",
@@ -374,13 +599,53 @@
       "level": 1
     },
     {
+      "id": "hexalia:ghost_powder",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:ghostveil",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
+      "id": "hexalia:green_omen",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:grimshade",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:heartseed",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:herb_jar",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:hex_focus",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:infused_dirt",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:infused_farmland",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:kelpweave_blade",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
@@ -394,11 +659,21 @@
       "change": "cut"
     },
     {
+      "id": "hexalia:lotus_blossom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:lotus_flower",
       "act": 0,
       "change": "keep",
       "skill": "foraging",
       "level": 1
+    },
+    {
+      "id": "hexalia:lourdes",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:mandrake",
@@ -408,29 +683,54 @@
       "level": 1
     },
     {
+      "id": "hexalia:mandrake_crop",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:mandrake_seeds",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:mandrake_stew",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:menders_salve",
       "act": -1,
       "change": "cut"
     },
     {
+      "id": "hexalia:moonward_ring",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:moonweave_bindings",
-      "act": -1,
+      "act": 4,
       "change": "merge"
     },
     {
       "id": "hexalia:moonweave_footwraps",
-      "act": -1,
+      "act": 4,
       "change": "merge"
     },
     {
       "id": "hexalia:moonweave_hood",
-      "act": -1,
+      "act": 4,
       "change": "merge"
     },
     {
       "id": "hexalia:moonweave_mantle",
-      "act": -1,
+      "act": 4,
       "change": "merge"
+    },
+    {
+      "id": "hexalia:morphora",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:mortar_and_pestle",
@@ -445,9 +745,69 @@
       "change": "keep"
     },
     {
+      "id": "hexalia:nautilite",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:nesting_block",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "hexalia:nightshade_bush",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:pale_mushroom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_aegiflora",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_astrylis",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_begonia",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_celestial_bloom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_cottonwood_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_dahlia",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_dreamshroom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_ghost_fern",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_grimshade",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:potted_lavender",
@@ -455,11 +815,81 @@
       "change": "cut"
     },
     {
+      "id": "hexalia:potted_lourdes",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_morphora",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_nightshade_bush",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_spirit_bloom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_willow_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_windsong",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_withered_aegiflora",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:potted_withered_celestial_bloom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:purifying_sac",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:purity_idol",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:rabbage",
       "act": 1,
       "change": "keep",
       "skill": "foraging",
       "level": 1
+    },
+    {
+      "id": "hexalia:rabbage_crop",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:rabbage_seeds",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:rainfall_idol",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:ritual_brazier",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:ritual_table",
@@ -470,13 +900,43 @@
     },
     {
       "id": "hexalia:rootshaper",
-      "act": -1,
+      "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "hexalia:rootshaper_shovel",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:rustic_bottle",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "hexalia:rustic_oven",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:sage_pendant",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:salt",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:salt_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:salt_lamp",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:saltsprout",
@@ -486,9 +946,29 @@
       "level": 1
     },
     {
+      "id": "hexalia:seafoam_talisman",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:searing_sac",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:shelf",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:silk_fiber",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "hexalia:silk_idol",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:silk_moth_spawn_egg",
@@ -497,22 +977,22 @@
     },
     {
       "id": "hexalia:silkweave_bindings",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:silkweave_footwraps",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:silkweave_hood",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
       "id": "hexalia:silkweave_mantle",
-      "act": -1,
+      "act": 1,
       "change": "merge"
     },
     {
@@ -533,9 +1013,19 @@
       "level": 1
     },
     {
+      "id": "hexalia:siren_paste",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:small_cauldron",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "hexalia:spicy_sandwich",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:spirit_bloom",
@@ -545,6 +1035,41 @@
       "level": 1
     },
     {
+      "id": "hexalia:spirit_powder",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:spiritroot_tether",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:spiritroot_tether_bound",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:stripped_cottonwood_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:stripped_cottonwood_wood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:stripped_willow_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:stripped_willow_wood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:sunfire_tomato",
       "act": 0,
       "change": "keep",
@@ -552,9 +1077,49 @@
       "level": 1
     },
     {
+      "id": "hexalia:sunfire_tomato_crop",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:sunfire_tomato_seeds",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:tempest_idol",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:thornbow",
-      "act": -1,
+      "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "hexalia:thornbow_pulling_0",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:thornbow_pulling_1",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:thornbow_pulling_2",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:tree_resin",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:verdant_grimoire",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "hexalia:water_node",
@@ -565,11 +1130,146 @@
       "station": "hexalia:ritual_table"
     },
     {
+      "id": "hexalia:wild_mandrake",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:wild_sunfire_tomato",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_button",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_chest_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_door",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_fence",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_fence_gate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_hanging_wall_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_leaves",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_planks",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_pressure_plate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_slab",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_stairs",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_trapdoor",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_wall_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:willow_wood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:windsong",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:witchheart_cluster",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "hexalia:witchweed",
       "act": 0,
       "change": "keep",
       "skill": "foraging",
       "level": 1
+    },
+    {
+      "id": "hexalia:wither_candle_skull",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:withered_aegiflora",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:withered_celestial_bloom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:wyrd_feather",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "irons_lib:player_statue",

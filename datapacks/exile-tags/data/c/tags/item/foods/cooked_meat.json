@@ -10,6 +10,14 @@
       "required": false
     },
     {
+      "id": "farm_and_charm:cooked_cod",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooked_salmon",
+      "required": false
+    },
+    {
       "id": "hybrid_birds:cooked_turkey",
       "required": false
     }

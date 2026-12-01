@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "#c:nuggets/osmium",
+      "required": false
+    },
+    {
       "id": "#c:nuggets/tin",
       "required": false
     },
