@@ -266,6 +266,24 @@ def twine() -> Canvas:
     return c
 
 
+def salt_line() -> Canvas:
+    """Sprinkled salt (#1126), drawn like vanilla's redstone dust: a band of loose grains down the middle, sparse at
+    its edges with a few strays, on a clear ground. Each clump is lit on its top and left, shadowed underneath, never outlined. The
+    line's dot samples the 6x6 centre and each arm a 6x5 strip from the edge, so the band runs top to bottom."""
+    c = Canvas("salt", 3)
+    density = np.array([0, 0, 0, 0, 0.1, 0.4, 0.75, 0.9, 0.9, 0.75, 0.4, 0.1, 0, 0, 0, 0])
+    rank = clumps(6701, list(range(20)), [1] * 20, grain=1) / 20   # clumpy, evenly spread ranks
+    keep = rank < density[None, :]
+    paint(c, keep, [("salt", 2), ("salt", 3), ("salt", 4)], [1, 3, 2], 6703)
+    above, below = np.roll(keep, 1, 0), np.roll(keep, -1, 0)
+    left = np.roll(keep, 1, 1)
+    c.set(keep & ~above, 5)                       # the lit top of each clump
+    c.set(keep & above & ~left & ~below, 4)       # and its lit left side
+    c.set(keep & ~below & above, 1)               # the shadow under it
+    c.clear(~keep)
+    return c
+
+
 # ---------------------------------------------------------------- material swatches
 # No shipped model uses these yet: they are the faces of the alchemy props the art thread modelled but that have no
 # block yet (alembic and still: glass, copper; mortar and pestle: iron, wood; bellows: wood, copper; water jug: clay).
@@ -338,7 +356,7 @@ DESIGNS: dict[str, Callable[[], Canvas]] = {
     "cauldron_bottom": cauldron_bottom, "fired_clay": fired_clay, "salt_pan_body": salt_pan_body,
     "salt_pan_water": salt_pan_water, "salt_pan_salt": salt_pan_salt, "kiln_ash": kiln_ash, "twine": twine,
     "clay_material": clay_material, "glass_material": glass_material, "wood_material": wood_material,
-    "copper_material": copper_material, "iron_material": iron_material,
+    "copper_material": copper_material, "iron_material": iron_material, "salt_line": salt_line,
 }
 
 
@@ -366,7 +384,7 @@ def review(out: Path, extra: list[str]) -> None:
                "kiln_ash": "gravel", "twine": "stripped_oak_log", "clay_material": "clay", "glass": "glass",
                "wood": "oak_planks", "copper": "copper_block", "iron": "iron_block", "campfire_log_lit":
                "campfire_log_lit", "campfire_log": "campfire_log", "campfire_fire": "campfire_fire",
-               "clay_cauldron": "terracotta"}
+               "clay_cauldron": "terracotta", "salt_line": "redstone_dust_line0"}
     rows_: list[tuple[str, list[tuple[str, Image.Image | None]]]] = []
     for name in list(DESIGNS) + extra:
         rel = f"mods/exile-core/src/main/resources/assets/exile_core/textures/block/{name}.png"

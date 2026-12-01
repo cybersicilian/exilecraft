@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:undead",
+    {
+      "id": "#c:spirit",
+      "required": false
+    }
+  ]
+}

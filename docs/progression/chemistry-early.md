@@ -116,6 +116,11 @@ first drops. No new items.
 4. **The salt line.** Sprinkle salt on the ground as a thin line (placed like dust). Undead and spirits
    (`#exile_core:salt_warded`: zombies, skeletons, wraiths, Iron's ghosts) won't path across it; rain dissolves it, so a
    ward is upkeep, not a wall (rule 5: finite early). Trains Warding. It is sodium's holy school at Act 0, as folk magic.
+   **Built (#1126):** `exile_core:salt_line` (`chemistry/SaltLine`, `SaltLineBlock`). Using sea salt or any
+   `#c:dusts/salt` on the ground (after the clicked block's own use) sprinkles one, which joins the lines beside it;
+   there is no item. `#exile_core:salt_warded` is `#minecraft:undead` and `#c:spirit`; those mobs get malus -1 for the
+   line's path type, which also covers the blocks touching it. Rain falling on it and flowing water wash it away; it
+   drops nothing. One Warding XP a line. GameTest `chemistry/SaltLineGameTest` (not yet run).
 
 ## 4. Alchemy crossings
 

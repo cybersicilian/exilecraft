@@ -1743,6 +1743,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:salt_line",
+      "act": 0,
+      "change": "keep",
+      "skill": "warding",
+      "level": 1
+    },
+    {
       "id": "exile_core:salt_pan",
       "act": 0,
       "change": "keep"

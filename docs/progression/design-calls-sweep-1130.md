@@ -684,3 +684,18 @@ Default calls (sweep lane, not Ian's), building Ian's pelt call (DESIGN-CALLS §
    head away from whoever lays it. Art: `tools/textures/pelts.py` (the tinted rug and pelt in spawn-egg layers; the
    big five drawn on their own: the tiger's stripes, the snow leopard's rosettes, the gorilla's silver saddle, the
    elephant's ears, trunk and tusks, the rhino's horn and folds). Three fur ramps added to `palette.json`.
+
+## The salt line (#1126)
+Defaults taken from the early-chemistry calls (docs/progression/chemistry-early.md §3.4):
+
+1. **The salt is the item.** Using sea salt (the salt pan's, Act 0) or any `#c:dusts/salt`
+   (`#exile_core:salt_line_salts`) on the ground sprinkles a line, after the clicked block's own use, so a chest or
+   the salt pan still opens. No salt line item and no recipe (rule 7). Rock salt is left out: it is a lump to grind.
+2. **Warded = `#minecraft:undead` + `#c:spirit`.** That covers zombies, skeletons, phantoms, the Twilight, Quark and
+   Goety wraiths and Goety's spirits. Iron's Spells registers no ghost mob (its summoned zombie and skeleton are
+   undead). Flyers path through the air and are not stopped: a salt line is a ground ward.
+3. **Pathing, not a wall.** Warded mobs won't plan a path onto the line or the blocks touching it (vanilla caches path
+   types without the mob, so the line uses the wither rose's `DAMAGE_CAUTIOUS` type, which no vanilla mob minds, and
+   warded mobs get malus -1 for it). A mob knocked onto it is not pushed back.
+4. **Upkeep.** Rain on the line clears it at a random tick (about a minute of rain per block); flowing water washes it
+   away; breaking it gives nothing back. One Warding XP per line sprinkled.
