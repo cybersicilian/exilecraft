@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -74,9 +75,10 @@ public final class Heirlooms {
                 .findFirst();
         Set<Part> parts = EnumSet.of(mainPart);
         known.ifPresent(m -> parts.addAll(m.parts()));
-        return known.map(m -> new ArtifactMaterial(m.id(), m.word(), m.act(), m.role(), m.trait(), parts))
+        return known.map(m -> new ArtifactMaterial(m.id(), m.word(), m.act(), m.role(), m.trait(), m.uses(), parts))
                 .orElseGet(() -> new ArtifactMaterial(id, word(a.materialTag()), 0,
-                        "the mark of the hands that made it", id, parts));
+                        "the mark of the hands that made it", id,
+                        Map.of(form(a.form()).family, "the mark of the hands that made it"), parts));
     }
 
     private static String id(String tag) {
