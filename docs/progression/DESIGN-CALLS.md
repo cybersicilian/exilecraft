@@ -4766,14 +4766,23 @@ held one amount and converted the coins on its own, so the tie said which coin, 
    all 9,063 coin item entries in 1,096 tables into it at the same amount (a boss's "40-60 silver" is now
    4,000-6,000 copper, so a few copper come with the silver). `fixup_datapack.py` and `structure_loot.py` run it and
    `regen.sh --check` checks it, so no generator brings an act coin back. Coin piles' own block tables stay item drops.
-2. **Amounts may still grow with danger.** A deeper ring's chest and a later boss pay more, and an emerald in a
-   table still pays the coin it used to (one copper at Act 0, one gold at Act 5): only which coin it lands as follows
-   the amount now. Default kept so no table's money changed. The other road, an emerald in loot worth what a merchant
-   pays for one (100 copper, `exile/merchant_coins/vanilla.json`) at every act, is Ian's to pick.
-3. **One combining fee.** Every accessory combination costs a silver coin plus its tier part (brass, electrum, bronze,
+2. **Amounts may still grow with danger.** A deeper ring's chest and a later boss pay more.
+3. **An emerald in loot is 100 copper everywhere** (Ian, same day: "100 copper everywhere"), what a merchant pays for
+   one (`exile/merchant_coins/vanilla.json`; a block is 900). It had paid its act's coin (one copper at Act 0, one gold
+   at Act 5) or a family's own rate (ten copper, a gold coin). About 1,100 coin entries in about 290 tables that
+   started as an emerald were repriced (found by lining each table up with the mod's original in the content index,
+   and structure tables checked against a `structure_loot.py` rebuild, which merges ring groups that now pay the same,
+   and its saved bases repriced too); 9 raw emeralds
+   still left in loot (Terralith's barracks and fortified treasure, Furniture's trash bag, the Foundry vault, Terramity's
+   catacombs) and six tables with no override (Terralith's igloo and mage extras, Beach Party's seashells, Lili's
+   Lucky Lures' net, Wildernature's squirrel gifts, Deeper Darker's ancient vase) now pay coins. `coin_worth.py`
+   turns any emerald in a loot table into coins at this rate (not a block's own drops: an ore drops its emerald), and
+   the shared loot rules (`gen_loot.py`, `vanilla_loot.py`) use it. Apothic Enchanting's Boon of the Earth drops stay
+   as mined emeralds.
+4. **One combining fee.** Every accessory combination costs a silver coin plus its tier part (brass, electrum, bronze,
    Scorchsteel, echo shard, platinum); the part carries the act. Before: a copper coin at Act 1 up to a diamond chip
    at Act 8.
-4. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
+5. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
    encyclopedia, progression map) lose their Coin column, `Coins.topCoinForAct` is gone (nothing called it), and the
    shop's pacing reason no longer leans on "silver coinage". Dated calls above that name an act's coin are history.
 

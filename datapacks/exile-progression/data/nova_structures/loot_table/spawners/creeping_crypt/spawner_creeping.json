@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands/outlands Act 5).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling/frontier/hardlands/outlands Act 1).",
   "type": "minecraft:chest",
   "functions": [
     {
@@ -60,8 +60,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 2,
-            "max": 4
+            "min": 200,
+            "max": 400
           },
           "weight": 2
         },
@@ -135,81 +135,6 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 2,
-            "max": 4
-          },
-          "weight": 2
-        },
-        {
-          "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:empty"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:bread"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:carrot"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:iron_ingot",
-          "weight": 2
-        },
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
             "min": 200,
             "max": 400
           },
@@ -227,81 +152,8 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:bread"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:carrot"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:iron_ingot",
-          "weight": 2
-        },
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 20000,
-            "max": 40000
-          },
-          "weight": 2
-        },
-        {
-          "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:empty"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
+            "settling",
+            "frontier",
             "hardlands",
             "outlands"
           ],

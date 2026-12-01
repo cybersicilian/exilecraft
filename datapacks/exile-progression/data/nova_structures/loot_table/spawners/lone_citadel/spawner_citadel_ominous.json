@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands/outlands Act 5).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier/hardlands/outlands Act 3).",
   "type": "minecraft:chest",
   "functions": [
     {
@@ -88,7 +88,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 4,
+          "value": 400,
           "weight": 7
         },
         {
@@ -196,7 +196,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 4,
+          "value": 400,
           "weight": 7
         },
         {
@@ -325,114 +325,7 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 12.0,
-                "min": 4.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cooked_rabbit",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:pumpkin_pie",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 4.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:sweet_berries",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "functions": [
-            {
-              "add": false,
-              "count": 2.0,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": 3.0,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:iron_ingot",
-          "weight": 7
-        },
-        {
-          "type": "exile_commons:coins",
-          "value": 40000,
-          "weight": 7
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 1
-        }
-      ],
-      "rolls": 2.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
+            "frontier",
             "hardlands",
             "outlands"
           ],

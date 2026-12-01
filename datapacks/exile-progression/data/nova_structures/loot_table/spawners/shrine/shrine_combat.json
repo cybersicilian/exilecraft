@@ -109,7 +109,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 3,
+          "value": 300,
           "weight": 9
         },
         {
@@ -259,7 +259,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 3,
+          "value": 300,
           "weight": 9
         },
         {
@@ -556,7 +556,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 30000,
+          "value": 300,
           "weight": 9
         },
         {
@@ -705,7 +705,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 30000,
+          "value": 300,
           "weight": 9
         },
         {

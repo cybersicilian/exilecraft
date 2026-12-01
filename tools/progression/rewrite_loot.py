@@ -4,7 +4,7 @@
     python3 tools/progression/rewrite_loot.py ACT NS:PATH=FILE [NS:PATH=FILE ...]
 
 Each FILE is a mod's own loot table (from its jar). It is rewritten for ACT with the rules in
-generators/bosses/gen_loot.py (no vanilla gear, emeralds to coins at the act's rate, paid by worth, enchantments stripped, no XP bottles,
+generators/bosses/gen_loot.py (no vanilla gear, emeralds to coins at 100 copper each, enchantments stripped, no XP bottles,
 items of later acts to the act's signature materials) and written to
 datapacks/exile-progression/data/NS/loot_table/PATH.json. Prints what changed in each table.
 Use it for a mod added after the index was built; gen_loot.py itself stays the record for the mods it lists.

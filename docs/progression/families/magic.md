@@ -50,7 +50,7 @@ Data pack `datapacks/exile-progression/data/{irons_spellbooks,create_enchantment
 - **Tags**: the scroll forge's school reagents set by act (`irons_spellbooks:{evocation,lightning,nature,ender}_focus`;
   fire, ice, holy, blood, eldritch keep theirs, which already sit on their acts); `patchouli_drop` emptied.
 - **Worldgen**: Iron's mithril ore feature and natural overworld necromancer spawns set to `neoforge:none`.
-- **68 loot tables**: every tool, weapon and armor out (vanilla and Iron's); emeralds become coins at the act's rate (paid by worth), diamonds
+- **68 loot tables**: every tool, weapon and armor out (vanilla and Iron's); emeralds become coins at 100 copper an emerald, diamonds
   below Act 6 become coins; unfiltered scrolls split into one entry per school open at the table's act (weights kept so
   the scroll share is unchanged); school-filtered scrolls past their act fall back to evocation; scroll quality capped
   by act (0.3 / 0.55 / 0.75 / 0.9 / 1.0, matching the ink ladder); ink sub-tables re-pointed so no chest beats its act.

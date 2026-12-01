@@ -21,7 +21,11 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": 100,
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 0,
+            "max": 100
+          },
           "functions": [
             {
               "count": {

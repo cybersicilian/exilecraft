@@ -177,8 +177,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 4,
-            "max": 8
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -221,8 +221,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 4,
-            "max": 8
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -464,8 +464,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 4,
-            "max": 8
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -509,8 +509,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 4,
-            "max": 8
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -1105,8 +1105,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 40000,
-            "max": 80000
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -1149,8 +1149,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 40000,
-            "max": 80000
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -1460,8 +1460,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 40000,
-            "max": 80000
+            "min": 400,
+            "max": 800
           }
         },
         {
@@ -1503,8 +1503,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 40000,
-            "max": 80000
+            "min": 400,
+            "max": 800
           }
         },
         {

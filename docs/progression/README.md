@@ -103,7 +103,8 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
   and the coins it comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value
   in copper, paid as the fewest coins; `tools/progression/coin_worth.py` converts a coin item entry, and regeneration
   runs it), mob drops split their copper the same way, and fees name one coin for every act. How much a source pays
-  may still grow with its danger (a deeper ring's chest, a later boss), never which coin it pays.
+  may still grow with its danger (a deeper ring's chest, a later boss), never which coin it pays. An emerald in loot
+  pays 100 copper at every act, what a merchant pays for one.
 - **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
 1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
    same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's

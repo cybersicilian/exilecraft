@@ -13,7 +13,7 @@ datapacks/exile-progression/data/ (re-runnable; it owns every file it lists in f
   - the loot tables tools/progression/structure_loot.py leaves alone (it grades every chest, pot, archaeology and
     spawner table by the ring the chest stands in, D&T's 19 new minecraft: paths too): mob equipment emptied, as the
     vanilla family does; keys, special items and mob drops by gen_loot.py's rules at their structure's act (no
-    vanilla gear, emeralds to coins at the act's rate, no XP bottles, enchantments stripped), written only when they change;
+    vanilla gear, emeralds to coins at 100 copper each, no XP bottles, enchantments stripped), written only when they change;
   - docs/progression/ledger/bosses.csv: the nova_structures rows (replaced in place).
 How an act is found: a structure's earliest ring (mods/exile-wilderness/.../rings/overworld.json) by its biomes, its
 floor if it has one, the Nether at 4 and the End at 8. A table takes the lowest act of the live structures whose

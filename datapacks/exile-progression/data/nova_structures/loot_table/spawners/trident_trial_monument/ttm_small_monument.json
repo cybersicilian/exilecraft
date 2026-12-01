@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands/outlands Act 5).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling/frontier/hardlands/outlands Act 1).",
   "type": "minecraft:chest",
   "functions": [
     {
@@ -15,8 +15,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 1,
-            "max": 5
+            "min": 100,
+            "max": 500
           },
           "weight": 5
         },
@@ -67,58 +67,6 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 1,
-            "max": 5
-          },
-          "weight": 5
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:nautilus_shell",
-          "weight": 5
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "nova_structures:special_items/water_breathing_long_splash_potion"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
             "min": 100,
             "max": 500
           },
@@ -139,58 +87,8 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "nova_structures:special_items/water_breathing_long_splash_potion"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 10000,
-            "max": 50000
-          },
-          "weight": 5
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:nautilus_shell",
-          "weight": 5
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
+            "settling",
+            "frontier",
             "hardlands",
             "outlands"
           ],
@@ -211,6 +109,8 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
+            "settling",
+            "frontier",
             "hardlands",
             "outlands"
           ],

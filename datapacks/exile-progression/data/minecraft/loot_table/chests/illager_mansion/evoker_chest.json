@@ -112,7 +112,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 5
+          "value": 500
         }
       ],
       "conditions": [
@@ -288,7 +288,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 5
+          "value": 500
         }
       ],
       "conditions": [
@@ -661,7 +661,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 50000
+          "value": 500
         }
       ],
       "conditions": [
@@ -884,7 +884,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 50000
+          "value": 500
         }
       ],
       "conditions": [

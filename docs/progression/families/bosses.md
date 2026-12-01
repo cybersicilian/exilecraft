@@ -65,7 +65,7 @@ Data pack `datapacks/exile-progression/data/<ns>/`:
   betterjungletemples 3, betterfortresses 7, betterstrongholds 9, yungsextras 2, create_ltab 14, lootr 1). One rule set for
   all of them: every vanilla, Cataclysm and Mowzie's tool, weapon, armor piece, horse armor, fishing rod, trim and
   netherite template becomes the table's act material (a `c:` tag entry, so Almost Unified picks the item); emeralds become
-  coins worth the act's rate (paid by worth, `coin_worth.py`); experience bottles and spawn eggs go; enchanted books become books and enchant functions are stripped;
+  coins at 100 copper an emerald (`coin_worth.py`); experience bottles and spawn eggs go; enchanted books become books and enchant functions are stripped;
   any item above the table's act becomes that act's material. Bosses get hand-written tables (the core, coins, disc).
   Black steel drops become steel, ancient metal becomes bronze. Incendium's armour-stand tables are empty.
   Act per table: Cataclysm prison and pyramid 5, acropolis 6, amethyst nest 2; Incendium 4 (villages, pipeline, kitchens)
@@ -467,7 +467,7 @@ exile-progression, exile-world); between jars, mod order decides, which is not f
 | 19 `loot_table/chests/...`, `archaelogy/...` | D&T new paths | none | D&T: act fixes requested (below) |
 
 **Loot.** 325 of the 390 tables change (D&T 204, Trek 89, Moog's 29, Explorify 3); the rest were clean. Rules: vanilla
-gear to Tinkers casts (387), emeralds to coins at the act's rate, paid by worth (145), XP bottles to copper coins (33), enchanted books to
+gear to Tinkers casts (387), emeralds to coins at 100 copper an emerald (145), XP bottles to copper coins (33), enchanted books to
 books (127), brewed potions dropped (200), out-of-act materials swapped down the vanilla chain (353) or dropped when the
 ledger puts them above the act (205), hidden or cut items dropped (87, arrows among them). Casts follow the ledger: sand
 casts from Act 1, gold casts from Act 2 (82 gold casts became sand; Act 0 tables lose the slot). Mob equipment tables are

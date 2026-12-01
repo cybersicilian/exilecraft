@@ -23,7 +23,7 @@
           "value": {
             "type": "minecraft:uniform",
             "min": 0,
-            "max": 10
+            "max": 100
           },
           "functions": [
             {

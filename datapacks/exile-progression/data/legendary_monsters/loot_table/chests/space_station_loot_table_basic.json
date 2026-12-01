@@ -25,8 +25,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 2,
-            "max": 3
+            "min": 200,
+            "max": 300
           },
           "weight": 2
         },
@@ -494,8 +494,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 2,
-            "max": 3
+            "min": 200,
+            "max": 300
           },
           "weight": 2
         },
@@ -1474,8 +1474,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 20000,
-            "max": 30000
+            "min": 200,
+            "max": 300
           },
           "weight": 2
         },
@@ -1996,8 +1996,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 20000,
-            "max": 30000
+            "min": 200,
+            "max": 300
           },
           "weight": 2
         },

@@ -6,7 +6,7 @@
 Reads every chest, archaeology and pot loot table the installed pack ships (PACK_RUN/client/mods and server/mods,
 default pack-run, plus Minecraft's own jar; MC_JAR overrides it) and writes each one to
 datapacks/exile-progression/data/NS/loot_table/PATH.json, rewritten by the structure-loot rules in
-generators/bosses/gen_loot.py: no vanilla gear, emeralds to coins at the act's rate (paid by worth, coin_worth.py), no XP bottles or brewed potions,
+generators/bosses/gen_loot.py: no vanilla gear, emeralds to coins at 100 copper each (coin_worth.py), no XP bottles or brewed potions,
 enchantments stripped, cut items and items of later acts (the progression ledger's acts) to the act's materials.
 Chest tables also get the act's money pools by worth (the vanilla family's, docs/progression/families/vanilla.md):
 no coin belongs to an act, only how much a chest holds grows with its place.
@@ -237,26 +237,8 @@ def act_pools(base, kind, act, tid):
 
 
 def coin_pools(act):
-    """A structure chest's money, by worth (coin_worth.py; Ian, 2026-12-01: coins are not tied to the act). A chest
-    deeper in the rings holds more, and its coins fall out of what it holds: copper always, a purse worth a silver or
-    more from Act 2, a gold coin's worth from 5, a diamond chip's at 8 (the amounts the act-coin pools paid)."""
-    lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80),
-              8: (40, 90)}[min(act, 8)]
-
-    def pool(worth, a, b, chance=None):
-        value = a * worth if a == b else {"type": "minecraft:uniform", "min": a * worth, "max": b * worth}
-        p = {"rolls": 1, "entries": [{"type": coin_worth.ENTRY, "value": value}], "name": "exile_coins"}
-        if chance:
-            p["conditions"] = [{"condition": "minecraft:random_chance", "chance": round(chance, 2)}]
-        return p
-    ps = [pool(1, lo, hi)]
-    if act >= 2:
-        ps.append(pool(100, 1, 1 + act // 2, min(0.2 + 0.1 * act, 0.8)))
-    if act >= 5:
-        ps.append(pool(10_000, 1, 1 + (act - 5) // 2, 0.1 + 0.05 * (act - 5)))
-    if act >= 8:
-        ps.append(pool(1_000_000, 1, 1, 0.1))
-    return ps
+    """A structure chest's money, by worth (coin_worth.chest_pools; Ian, 2026-12-01: coins are not tied to the act)."""
+    return coin_worth.chest_pools(act)
 
 
 def ring_condition(names, cfg):

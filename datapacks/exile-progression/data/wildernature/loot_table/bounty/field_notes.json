@@ -122,8 +122,8 @@
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 1,
-            "max": 2
+            "min": 100,
+            "max": 200
           },
           "weight": 4
         }

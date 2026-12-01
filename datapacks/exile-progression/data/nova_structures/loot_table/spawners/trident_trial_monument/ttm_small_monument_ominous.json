@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands/outlands Act 5).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier/hardlands/outlands Act 3).",
   "type": "minecraft:chest",
   "functions": [
     {
@@ -13,11 +13,7 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 3,
-            "max": 6
-          },
+          "value": 900,
           "weight": 3
         },
         {
@@ -81,11 +77,7 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 3,
-            "max": 6
-          },
+          "value": 900,
           "weight": 3
         },
         {
@@ -149,11 +141,7 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 300,
-            "max": 600
-          },
+          "value": 900,
           "weight": 3
         },
         {
@@ -187,74 +175,7 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "nova_structures:special_items/water_breathing_short_splash_potion"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 30000,
-            "max": 60000
-          },
-          "weight": 3
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:nautilus_shell",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_apple",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 5
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
+            "frontier",
             "hardlands",
             "outlands"
           ],
@@ -275,6 +196,7 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
+            "frontier",
             "hardlands",
             "outlands"
           ],

@@ -55,11 +55,7 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 600,
-            "max": 1200
-          }
+          "value": 900
         }
       ],
       "rolls": 1.0
@@ -69,11 +65,7 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 600,
-            "max": 1200
-          }
+          "value": 900
         }
       ],
       "rolls": 1.0

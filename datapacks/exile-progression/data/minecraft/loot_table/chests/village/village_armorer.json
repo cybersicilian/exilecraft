@@ -44,7 +44,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         }
       ],
       "rolls": {
@@ -127,7 +127,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         }
       ],
       "rolls": {
@@ -209,7 +209,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         }
       ],
       "rolls": {
@@ -318,7 +318,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         }
       ],
       "rolls": {
@@ -450,7 +450,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         }
       ],
       "rolls": {

@@ -88,7 +88,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         },
         {
           "type": "minecraft:item",
@@ -234,7 +234,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         },
         {
           "type": "minecraft:tag",
@@ -381,7 +381,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         },
         {
           "name": "tconstruct:small_blade_cast",
@@ -554,7 +554,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         },
         {
           "name": "tconstruct:small_blade_cast",
@@ -750,7 +750,7 @@
         },
         {
           "type": "exile_commons:coins",
-          "value": 10
+          "value": 100
         },
         {
           "name": "tconstruct:small_blade_cast",

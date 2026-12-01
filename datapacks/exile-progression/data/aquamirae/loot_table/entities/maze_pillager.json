@@ -5,11 +5,7 @@
       "entries": [
         {
           "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 100,
-            "max": 300
-          },
+          "value": 100,
           "weight": 20
         },
         {
