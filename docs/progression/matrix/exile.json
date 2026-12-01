@@ -60,6 +60,14 @@
             {"from": "minecraft:terrain", "via": "material", "what": "clay"},
             {"from": "exile_core:fire", "via": "power", "what": "kiln heat"}
           ]},
+        "dyes": {"name": "Wearable dyes, dye slots and paint", "pillar": "build", "act": 0,
+          "role": "A look, never a stat: a dye in a dye slot colours what the player wears in that row, and a paint pot colours a block. Mordanted, blended and effect dyes come from plants, minerals and rare creature parts (#1532).",
+          "leaf": "A look: nothing takes from it.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "the sixteen plain dyes and the plants behind them"},
+            {"from": "aquamirae:ice_maze", "via": "drop", "what": "esca, jellyfish jelly and luminescent bubbles make effect dyes"},
+            {"from": "crittersandcompanions:animals", "via": "drop", "what": "dragonfly wing and sea bunny slime make effect dyes"}
+          ]},
         "alchemy": {"name": "Alchemy: cauldron, flasks, draughts", "pillar": "magic", "act": 1,
           "role": "The pack's one potion system: ingredients mapped on a cauldron, finishes and flasks; replaces vanilla brewing.",
           "takes": [

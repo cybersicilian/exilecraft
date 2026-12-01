@@ -5,6 +5,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 ## Known gaps (each owned by an issue)
 
 - `manifold:research`: dead end: nothing takes from it and it is no leaf (#1145)
+- `monsterexpansion:hunts`: dead end: nothing takes from it and it is no leaf (#1470)
 - `offroad:earthworks`: dead end: nothing takes from it and it is no leaf (#381)
 
 ## Seams in the recipes that no link declares
@@ -13,9 +14,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
-| exile_core | aquamirae | 6 | `aquamirae:esca`, `aquamirae:jellyfish_jelly`, `aquamirae:luminescent_bubble` |
-| exile_core | crittersandcompanions | 4 | `crittersandcompanions:dragonfly_wing`, `crittersandcompanions:sea_bunny_slime_bottle` |
-| hexalia | chemlib | 3 | `chemlib:calcium_oxide_dust`, `chemlib:sodium_chloride_dust`, `chemlib:sulfur_dust` |
 
 ## Excluded
 
@@ -29,6 +27,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `ars_elemental` | ars | Not a mod in the pack: Not Enough Glyphs registers four glyphs under this namespace (arc and homing projectile and their propagators). Counted under not_enough_glyphs:glyphs. |
 | `better_material` | materials | All content cut (material scrap, auto tuff); its tuff crushing override goes back to Create's. |
 | `betterdeserttemples` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour. |
+| `betterstrongholds` | bosses | Left the pack with strongholds (Ian, 2026-12-01: ditch strongholds); the Sealed Gate, built by Exile Wilderness, holds the End portal and the stronghold's chests. |
 | `betterwitchhuts` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour. |
 | `blueprint` | nature | Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden. |
 | `codxlib` | fauna | Library for Alex's Mobs. |
@@ -95,6 +94,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `smart_bounds` | create-core | QoL: easier schematic bounds selection; no content of its own. |
 | `sophisticatedcore` | storage | Library for Sophisticated Backpacks; its two items are cut. |
 | `starbunclemania` | ars | Not in the pack: only ids named by Create Ars Compat's optional data; all hidden. |
+| `streamsreflowing` | bosses | Left the pack (Ian, 2026-12-01): every body of water joins Exile Wilderness's drainage plan to the Boundary Seas (#1578). |
 | `struts` | create-core | Library (Strut Your Stuff) for Create: Bits 'n' Bobs; no content of its own. |
 | `teallib` | fauna | Library for Spawn (Teal Lib); its one item, a test mannequin, is hidden. |
 | `toms_storage` | storage | Library pulled in by Contraption Terminals; its one block is hidden (a second storage network, #49). |
