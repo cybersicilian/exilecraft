@@ -647,6 +647,12 @@
     "Testudines",
     "Cheloniidae"
   ],
+  "Chimaerofelis": [
+    "Animalia",
+    "Chimaerida",
+    "Chimaeriformes",
+    "Rhyzidae"
+  ],
   "Chlamydoselachus": [
     "Animalia",
     "Chondrichthyes",
@@ -827,6 +833,12 @@
     "Asterales",
     "Asteraceae"
   ],
+  "Cryodobenus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Odobenidae"
+  ],
   "Cryopithecus": [
     "Animalia",
     "Mammalia",
@@ -880,6 +892,12 @@
     "Insecta",
     "Coleoptera",
     "Curculionidae"
+  ],
+  "Cursoravis": [
+    "Animalia",
+    "Aves",
+    "Struthioniformes",
+    "Cursoravidae"
   ],
   "Custos": [
     "Sculcata",
@@ -2333,6 +2351,12 @@
     "Diprotodontia",
     "Petauridae"
   ],
+  "Petroceras": [
+    "Animalia",
+    "Reptilia",
+    "Squamata",
+    "Petroceratidae"
+  ],
   "Petrophthalmus": [
     "Animalia",
     "Draconia",
@@ -2573,6 +2597,12 @@
     "Coleoptera",
     "Elateridae"
   ],
+  "Pyrornis": [
+    "Animalia",
+    "Aves",
+    "Pyrornithiformes",
+    "Pyrornithidae"
+  ],
   "Pyrus": [
     "Plantae",
     "Magnoliopsida",
@@ -2800,6 +2830,12 @@
     "Aves",
     "Passeriformes",
     "Solavidae"
+  ],
+  "Sonodrakon": [
+    "Animalia",
+    "Draconia",
+    "Draconiformes",
+    "Sonodraconidae"
   ],
   "Spectator": [
     "Animae",
@@ -3184,6 +3220,12 @@
     "Mammalia",
     "Perissodactyla",
     "Rhinocerotidae"
+  ],
+  "Venatorculus": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Venatorculidae"
   ],
   "Venefica": [
     "Animalia",

@@ -1,0 +1,36 @@
+{
+  "icon": {
+    "item": "exile_tinkers:chakram"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:small_blade"
+      },
+      "icon": "tconstruct:small_blade",
+      "translation_key": "item.tconstruct.small_blade",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "filter": {
+        "item": "tconstruct:small_blade"
+      },
+      "icon": "tconstruct:small_blade",
+      "translation_key": "item.tconstruct.small_blade",
+      "x": 31,
+      "y": 44
+    },
+    {
+      "filter": {
+        "item": "tconstruct:bow_grip"
+      },
+      "icon": "tconstruct:bow_grip",
+      "translation_key": "item.tconstruct.bow_grip",
+      "x": 14,
+      "y": 62
+    }
+  ],
+  "sortIndex": 45,
+  "translation_key": "item.exile_tinkers.chakram"
+}

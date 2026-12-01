@@ -25,6 +25,7 @@ includeBuild 'mods/exile-scp'       // Exile: SCP, anomalous specimens from the 
 includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
 includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)
 includeBuild 'mods/clay-soldiers'  // Clay Soldiers Reborn (MIT), ported to NeoForge 1.21.1; summoners' warband
+includeBuild 'mods/monster-expansion' // Monster Expansion (Saksolm, ARR), a private NeoForge 1.21.1 port for this pack only: large monsters and hunts (#1469)
 includeBuild 'mods/celestisynth'   // Celestisynth (MIT through 1.3.4), ported to NeoForge 1.21.1; celestial weapons (#1453)
 includeBuild 'mods/fast-server-pings'  // FastServerPings (MIT), ported to NeoForge 1.21.1; client-only server-list pings (#1467)
 includeBuild 'mods/exile-genomics'  // Exile Genomics: the one genome for everything you breed, crops first (#54)

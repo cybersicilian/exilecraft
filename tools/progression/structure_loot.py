@@ -50,7 +50,7 @@ MARK = "Structure loot (tools/progression/structure_loot.py)"
 TABLE_RE = re.compile(r"^data/([^/]+)/loot_table/(.+)\.json$")  # 1.21 reads only loot_table/; a 1.20 loot_tables/ copy is dead (#834)
 REGISTERED = set()  # every item the --index jars register; empty means no pruning
 INDEXED = set()  # the jar names the --index lists; empty means every jar in the pack-run is read
-COINS = {"exile_commons:copper_coin", "exile_commons:silver_coin", "exile_commons:gold_coin", "exile_commons:diamond_chip"}
+COINS = {"exile_commons:garnet_bead", "exile_commons:topaz_bead", "exile_commons:sapphire_bead", "exile_commons:diamond_bead"}
 
 
 # ---------------------------------------------------------------- what the pack ships

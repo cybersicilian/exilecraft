@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/rogdorium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/rogdorium"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_rogdorium"
+  },
+  "temperature": 900,
+  "time": 21
+}

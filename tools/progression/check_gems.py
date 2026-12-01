@@ -25,6 +25,10 @@ Schema, one entry of "gems":
     bonus    existing (Apotheosis's own data, renamed), data (new gem data with Apotheosis's bonus types) or hook
              (needs a custom gem bonus type in Exile Tinkers)
     also     optional: the mineral's other jobs (material roles)
+    grown    required when there is an `also` (Ian, 2026-12-01: a gem with a job besides its socket can be made):
+             how (the real process), at (the station), act, from (the feed), makes (the item it yields), and
+             existing: true when the pack already makes it. A new lab road opens at Act 7 or later (rule 5).
+             Grown stones are the same items as found ones and cut like any stone.
 """
 import json, os, re, sys
 from collections import Counter, defaultdict
@@ -60,6 +64,8 @@ SPELL_COUNT = 13  # Iron's schools and stats: fire ice lightning ender nature bl
                   # cooldown, max mana, spell resist, summon damage
 CUTS = ("facet", "cabochon", "whole")
 BONUS = ("existing", "data", "hook")
+GROWN = ("how", "at", "act", "from", "makes")
+GROWN_FLOOR = 7  # rule 5: no infinite resource before Act 7
 REQUIRED = ("id", "name", "family", "formula", "colour", "kind", "gem", "act", "home", "rough", "cut", "verb",
             "does", "bonus")
 
@@ -98,11 +104,28 @@ def check(gems):
         elif b != "existing" and not gem.startswith(f"exile_tinkers:{g.get('family')}/") \
                 and not gem.startswith("exile_tinkers:spell/"):
             errs.append(f"{gid}: a new gem's id is exile_tinkers:<family>/<id> (spell gems exile_tinkers:spell/<id>)")
+        errs += grown_errors(gid, g)
     used = {g.get("gem") for g in gems}
     errs += [f"Apotheosis gem {m} has no mineral" for m in sorted(MAPPED - used)]
     spells = sum(1 for g in gems if g.get("kind") == "spell")
     if spells != SPELL_COUNT:
         errs.append(f"{spells} spell gems; Iron's schools and stats need {SPELL_COUNT}")
+    return errs
+
+
+def grown_errors(gid, g):
+    """A gem with a job besides its socket can be made, by a real process, once the pack allows renewables."""
+    r = g.get("grown")
+    if r is None:
+        return [f"{gid}: has a job ({g['also']}) but no grown road (Ian, 2026-12-01)"] if g.get("also") else []
+    if not g.get("also"):
+        return [f"{gid}: grown without a job: socket-only gems stay finds"]
+    errs = [f"{gid}: grown needs {k}" for k in GROWN if k not in r]
+    act = r.get("act")
+    if not isinstance(act, int) or not 0 <= act <= 10:
+        errs.append(f"{gid}: grown act must be 0 to 10")
+    elif not r.get("existing") and act < GROWN_FLOOR:
+        errs.append(f"{gid}: a new lab road opens at Act {GROWN_FLOOR} or later (rule 5), not Act {act}")
     return errs
 
 
@@ -138,6 +161,17 @@ def render(gems):
             L.append(f"| {cell(name)} `{g['formula']}` | {g['act']} | {cell(g['home'])} | {rough} | {g['cut']} | "
                      f"{cell(g['verb'])} | {cell(what)} | {g['bonus']}: `{g['gem']}` |")
         L.append("")
+    grown = sorted((g for g in gems if g.get("grown")), key=lambda g: (g["grown"]["act"], g["name"]))
+    L += ["## Grown stones", "",
+          "A gem with a job besides its socket can be made (Ian, 2026-12-01). New lab roads open at Act 7 or later",
+          "(rule 5); grown stones are the same items as found ones and cut like any stone.", "",
+          "| Gem | Its job | Grown by | At | From | Makes | Act |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for g in grown:
+        r = g["grown"]
+        how = r["how"]
+        L.append(f"| **{cell(g['name'])}** | {cell(g['also'])} | {cell(how)} | {cell(r['at'])} | {cell(r['from'])} | "
+                 f"{cell(r['makes'])} | {r['act']} |")
+    L.append("")
     return "\n".join(L)
 
 

@@ -48,6 +48,13 @@ public final class TinkersModifiers {
      * (read by Exile Core through #exile_core:lengthens_brews). */
     public static final ModifierId THORNSHOT = new ModifierId(ExileTinkers.id("thornshot"));
     public static final ModifierId MOONWOVEN = new ModifierId(ExileTinkers.id("moonwoven"));
+    /** The class tool types' born verbs (#542, classtools/): the sling's slinging, the mace's denting, the whip's
+     * marking, the Brass horn's call and the Lute's song. */
+    public static final ModifierId SLINGING = new ModifierId(ExileTinkers.id("slinging"));
+    public static final ModifierId DENTING = new ModifierId(ExileTinkers.id("denting"));
+    public static final ModifierId MARKING = new ModifierId(ExileTinkers.id("marking"));
+    public static final ModifierId CALL = new ModifierId(ExileTinkers.id("call"));
+    public static final ModifierId SONG = new ModifierId(ExileTinkers.id("song"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -77,6 +84,11 @@ public final class TinkersModifiers {
         event.registerStatic(ECHOLOCATION, new EcholocationModifier());
         event.registerStatic(RITUAL_EDGE, new RitualEdgeModifier());
         event.registerStatic(TIDE_LUNGE, new TideLungeModifier());
+        event.registerStatic(SLINGING, new com.cybersicilian.exile_tinkers.classtools.SlingingModifier());
+        event.registerStatic(DENTING, new com.cybersicilian.exile_tinkers.classtools.DentingModifier());
+        event.registerStatic(MARKING, new com.cybersicilian.exile_tinkers.classtools.MarkingModifier());
+        event.registerStatic(CALL, new com.cybersicilian.exile_tinkers.classtools.CallModifier());
+        event.registerStatic(SONG, new com.cybersicilian.exile_tinkers.classtools.SongModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "terralith:highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:lavender_valley",
+      "required": false
+    }
+  ]
+}

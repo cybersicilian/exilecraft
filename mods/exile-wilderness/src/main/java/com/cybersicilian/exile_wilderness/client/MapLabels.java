@@ -78,7 +78,8 @@ final class MapLabels {
             Label.WATER, new Style(0xFF1E4A80, PARCHMENT, 0.4f, true, false),
             Label.PEAK, new Style(0xFF3A2A1C, PARCHMENT, 0.4f, false, true),
             Label.VILLAGE, new Style(0xFF2E4A1E, PARCHMENT, 0.4f, false, true),
-            Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true)));
+            Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true),
+            Label.SITE, new Style(0xFF4A3A26, PARCHMENT, 0.35f, true, false)));
 
     static void register(RegisterMapDecorationRenderersEvent event) {
         STYLES.forEach((label, style) -> event.register(PlaceMaps.TYPE.get(label).get(), style));

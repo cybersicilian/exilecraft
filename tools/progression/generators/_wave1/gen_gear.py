@@ -270,7 +270,7 @@ def tag(t, w, lo=1, hi=1):
         e["functions"] = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]
     return e
 
-COIN_C, COIN_S = "exile_commons:copper_coin", "exile_commons:silver_coin"
+COIN_C, COIN_S = "exile_commons:garnet_bead", "exile_commons:topaz_bead"
 # Boss dungeons (Act 1 to 2 band): no gear, no diamonds or emeralds, coins instead
 wjson("apotheosis/loot_table/chests/chest_valuable.json", table([
     {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 6}, "entries": [

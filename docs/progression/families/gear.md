@@ -115,8 +115,11 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
    - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
      enchantment-to-modifier map and gems to sockets are in (README seam table). Vanilla melee spawn gear (zombies,
      piglins, wither skeletons, vindicators, vexes) becomes Tinkers builds through Tinkers' mob equipment
-     (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). Open: bows, tridents and crossbows (the mobs' AI checks the
-     vanilla item), armor, trial-chamber tables, the Eterna/Quanta mapping.
+     (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). 2026-12-01: spawn armour too (zombies, skeletons and
+     piglins wear the Tinkers piece, with the same tier table as loot, `vanilla_armor.json`). Bows, tridents and
+     crossbows stay vanilla in mobs' hands (their AI checks the vanilla item), but they never drop
+     (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`). Open:
+     trial-chamber tables, the Eterna/Quanta mapping.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
@@ -169,7 +172,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
    - Status: done (#932). `SkillEffects` adds `UltimineRange.bonus(level)` to the attribute; unit test `UltimineRangeTest`.
 10. **ParCool actions from Agility**
-    - What: learn actions by Agility level: 1 breakfall, dodge, hang on, climb up, crawl; 20 wall run, horizontal wall
+    - What: learn actions by Agility level: 1 breakfall, hang on, climb up, crawl; 20 wall run, horizontal wall
       run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at 10; then
       `enable_skill_tree_ui = false` in `parcool-server.toml`. Why: ParCool is the base of Agility. Where: Core skills.
       Done when: ParCool's own points are gone.

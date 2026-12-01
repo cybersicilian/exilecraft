@@ -50,6 +50,10 @@ jobs:
         run: python3 tools/progression/check_problems.py --check
       - name: Every gem is a mineral with its own verb, and gems.md is current (gem roster, #1517)
         run: python3 tools/progression/check_gems.py --check
+      - name: Every dye colour comes from plants and animals, and dyes.md is current (dye roster, #1532)
+        run: python3 tools/progression/check_dyes.py --check
+      - name: The dye roster's recipes, kinds and biome tags match their generator (#1532)
+        run: python3 tools/progression/gen_dyes.py --check
       - name: Folded family ledgers match their generators (#1292, #1293)
         run: tools/progression/generators/check_folded.sh
       - name: The ledger's index-free outputs and the progression map are current (#1294)

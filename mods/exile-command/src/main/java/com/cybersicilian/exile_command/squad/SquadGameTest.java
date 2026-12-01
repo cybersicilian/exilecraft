@@ -101,7 +101,7 @@ public final class SquadGameTest {
     @GameTest(template = "field")
     public static void aSquadSoldierIsFedAndPaidFromItsCrate(GameTestHelper h) {
         ground(h);
-        WorkCrateBlockEntity crate = crate(h, new ItemStack(Items.BREAD, 4), new ItemStack(CommonsRegistries.coin(Coins.Kind.GOLD)));
+        WorkCrateBlockEntity crate = crate(h, new ItemStack(Items.BREAD, 4), new ItemStack(CommonsRegistries.coin(Coins.Kind.SAPPHIRE)));
         TownspersonEntity mob = soldier(h, "Messhall");
         SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).townAt(h.getLevel(), mob.blockPosition()).orElseThrow();
         long wage = Wages.soldier(town.settlement.wage(town.settlement.person(mob.getUUID()).orElseThrow(), DailyTick.professions,
@@ -116,7 +116,7 @@ public final class SquadGameTest {
         SquadUpkeep u = data.upkeepIfAny(mob.getUUID()).orElseThrow();
         h.assertTrue(u.fedOn(day) && u.paidOn(day) && u.status(day) == SquadUpkeep.Status.OK, "today should be fed and paid");
         h.assertTrue(count(crate, Items.BREAD) == 3, "one bread a day from the crate, has " + count(crate, Items.BREAD));
-        h.assertTrue(coins(crate) == Coins.GOLD - wage, "the crate should hold the gold coin's change after a wage of " + wage
+        h.assertTrue(coins(crate) == Coins.SAPPHIRE - wage, "the crate should hold the sapphire bead's change after a wage of " + wage
                 + ", has " + coins(crate));
         h.assertTrue(town.settlement.market.treasury() == treasury + wage, "the wage goes into the town's treasury");
         data.squads(key).disband(1);

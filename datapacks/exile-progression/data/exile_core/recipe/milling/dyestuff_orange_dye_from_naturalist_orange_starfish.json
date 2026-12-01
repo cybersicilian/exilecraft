@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "naturalist:orange_starfish"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "naturalist:orange_starfish"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:orange_dye",
+      "count": 2
+    }
+  ]
+}

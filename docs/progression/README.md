@@ -98,15 +98,23 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 
 ## Rules every family follows
 
+- **Money is four gem beads** (Ian, 2026-12-01: "four currency tiers, each represented by gems rather than metal
+  coins (thinking like Stormlight archive)"; #1523). A garnet, topaz, sapphire or diamond sealed in a glass bead:
+  `exile_commons:garnet_bead` (1), `topaz_bead` (100 garnets), `sapphire_bead` (100 topaz) and `diamond_bead` (100
+  sapphires). They took the copper, silver and gold coins' and the diamond chip's places at the same worths, and
+  registry aliases turn old saves' coins into them. A pile of beads set on a block glows softly. The code and data keep
+  the old words: money is "coins" (`Coins`, `CoinItem`, `exile_commons:coins`, `#exile_core:coins/<gem>`), and amounts
+  are counted in the smallest bead under the name `copper`. Money beads are not the gem roster's minerals: a mined or
+  cut garnet is a gem for sockets and jewels, never money (the rule below), as copper ore never was a coin.
 - **Coins are one money, not an act's tier** (Ian, 2026-12-01: "coins should not be directly tied to the act"; #1500).
-  Copper, silver, gold and the diamond chip are four sizes of one amount (100 of one make the next; the purse holds it
-  in copper). No coin belongs to an act, opens anything or prices anything as "the act's coin": a payment is a worth,
-  and the coins it comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value
-  in copper, paid as the fewest coins; `tools/progression/coin_worth.py` converts a coin item entry, and regeneration
-  runs it), mob drops split their copper the same way, and fees name one coin for every act. How much a source pays
-  may still grow with its danger (a deeper ring's chest, a later boss), never which coin it pays. An emerald in loot
-  pays 100 copper at every act, what a merchant pays for one.
-- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
+  The four beads are four sizes of one amount (100 of one make the next; the purse holds it in garnets). No bead
+  belongs to an act, opens anything or prices anything as "the act's bead": a payment is a worth, and the beads it
+  comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value in garnets, paid
+  as the fewest beads; `tools/progression/coin_worth.py` converts a bead item entry, and regeneration runs it), mob
+  drops split their worth the same way, and fees name one bead for every act. How much a source pays may still grow
+  with its danger (a deeper ring's chest, a later boss), never which bead it pays. An emerald in loot pays 100
+  garnets (a topaz bead) at every act, what a merchant pays for one.
+- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint, setting or trade turns materials (mined or cut gems and glass included) into money beads, and none breaks them back. Money enters the world only from loot, mob drops, townsfolk trade and bounties, and leaves through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
 1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
    same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's
    verb. A second machine may run the same recipe faster. Record every cut in the ledger with `replaced_by`. Check
@@ -139,7 +147,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
 8. **No vanilla XP; emeralds are a gem, never money** (Ian, 2026-11-29). XP costs become Resonance; emerald trades
-   become the four coins (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`). The emerald itself
+   become the four money beads (`exile_commons:garnet_bead`, `topaz_bead`, `sapphire_bead`, `diamond_bead`; #1523). The emerald itself
    stays, mined in mountains at Act 2, with three jobs only: the Tinkers emerald modifier and reinforcement, the
    emerald block and its looks, and a gem for the gem systems. No trade, shop, merchant, price or loot coin pool takes
    or gives emeralds; a merchant's emerald offer becomes coins (#640).
@@ -313,6 +321,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `botania` | botania; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
 | `bosses` | mowziesmobs, trek, additionalstructures, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras, tlc, legendary_monsters, yungsbridges, nova_structures, explorify, mvs, moogs_structures, mes, witherreincarnated, mr_dungeons_andtavernsancientcityoverhaul |
+| `hunt` | monsterexpansion; Monster Expansion, our private port: large monsters with hitzones and part breaks on the rings (Acts 2-8), the Kobeko companion and Arborix mount; gear to Tinkers prefabs (`families/hunt.md`, #1469-#1474) |
 | `twilight` | twilightforest |
 | `aether` | aether, integrated_aether, aether_enhanced_extinguishing, deep_aether; The Aether (Acts 5-7, opened by the Gale Orrery) with Integrated Aether's dungeons and Enhanced Extinguishing (`families/aether.md`) |
 | `depths` | aquamirae, fragmentum, deeperdarker, alexscaves; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |

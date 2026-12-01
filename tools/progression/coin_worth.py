@@ -3,7 +3,7 @@
 
     python3 tools/progression/coin_worth.py [--check] [PATH ...]
 
-A loot entry that names one coin (`exile_commons:copper_coin` ... `diamond_chip`) with a count becomes an
+A loot entry that names one coin (`exile_commons:garnet_bead` ... `diamond_bead`) with a count becomes an
 `exile_commons:coins` entry worth the same in copper (Exile Commons' CoinLoot), which pays the fewest coins for the
 amount it rolls. The amounts stay what each table paid; only the coin kinds come loose from the acts, so a hoard
 worth 10,000 copper holds a gold coin at any act and a late chest can pay in silver and copper.
@@ -20,14 +20,14 @@ when an entry is left to convert.
 import glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WORTH = {"exile_commons:copper_coin": 1, "exile_commons:silver_coin": 100, "exile_commons:gold_coin": 10_000,
-         "exile_commons:diamond_chip": 1_000_000}
+WORTH = {"exile_commons:garnet_bead": 1, "exile_commons:topaz_bead": 100, "exile_commons:sapphire_bead": 10_000,
+         "exile_commons:diamond_bead": 1_000_000}
 # An emerald is a gem, never money (README rule 8): in loot it pays what a merchant pays for one, 100 copper, at every
 # act (Ian, 2026-12-01: "100 copper everywhere"; exile/merchant_coins/vanilla.json). Not in block tables: ore drops.
 EMERALDS = {"minecraft:emerald": 100, "minecraft:emerald_block": 900, "minecraft:emerald_ore": 100,
             "minecraft:deepslate_emerald_ore": 100}
 ENTRY = "exile_commons:coins"
-KEEP = ("_coin_pile.json",)  # a pile's block table drops that pile's own coins
+KEEP = ("_bead_pile.json",)  # a pile's block table drops that pile's own beads
 GLOBS = ["datapacks/exile-progression/data/*/loot_table/**/*.json", "mods/*/src/main/resources/data/*/loot_table/**/*.json",
          "tools/progression/structure_loot_bases/**/*.json", "tools/progression/generators/bosses/structures/**/*.json",
          "tools/progression/generators/magic/boss_pools.json"]

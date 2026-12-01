@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "crittersandcompanions:pearl",
+      "required": false
+    },
+    {
+      "id": "minecraft:nautilus_shell",
+      "required": false
+    },
+    {
+      "id": "alexscaves:pearl",
+      "required": false
+    }
+  ]
+}

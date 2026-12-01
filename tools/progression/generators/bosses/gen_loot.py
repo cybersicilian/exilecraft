@@ -49,7 +49,7 @@ def W(path, obj):
 # ---------------------------------------------------------------- acts of things
 COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold"}
 def coin(act):
-    return "exile_commons:%s_coin" % COIN[act] if act in COIN else "exile_commons:diamond_chip"
+    return "exile_commons:%s_coin" % COIN[act] if act in COIN else "exile_commons:diamond_bead"
 
 def T(tag): return ("tag", tag)
 def I(item): return ("item", item)

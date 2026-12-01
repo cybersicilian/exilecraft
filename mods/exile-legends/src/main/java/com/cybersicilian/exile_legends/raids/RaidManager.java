@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.raids;
 
+import com.cybersicilian.exile.rules.names.Sex;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.progress.Acts;
@@ -180,7 +182,7 @@ public final class RaidManager {
             leader.ride();
         } else {
             leader = new RaidLeader(UUID.randomUUID(),
-                    RaidDirector.name(RaidsInit.Names.INSTANCE.firsts(), RaidsInit.Names.INSTANCE.seconds(), RNG), s.id, s.name);
+                    PeopleNames.peoples().person("raiders", Sex.ANY, RNG), s.id, s.name);
             leader.raidsLed = 1;
             leader.force = ForceHabits.choose(server, level, town, threat.pollution(), act).map(RaidForce::id).orElse("");
             returning = false;

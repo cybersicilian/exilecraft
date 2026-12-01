@@ -64,6 +64,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Monster Expansion (our private port) | — (built from `mods/monster-expansion`) | 1.20.1-v0.7.6, ported to NeoForge 1.21.1 | All Rights Reserved (Saksolm): decompiled and ported for this pack only, never published (Ian, 2026-12-01) | Monster Hunter-style large monsters with hitzones, part breaks and tail severs, per-part weaknesses, ice and fire, stagger, a roll; Skrythe (2), Ignathos (3), Rakoth (4), Leivekilth (5), Rhyza (8), held to the rings; Kobeko companion and Arborix mount. Gear becomes Tinkers prefabs (#1470); hunt family, `docs/progression/families/hunt.md`; port notes `mods/monster-expansion/FORK.md`; boot #1469 |
 | Mowzie's Mobs | `mowzies-mobs` | 1.8.2 | LicenseRef-Mowzies-Mobs-License |  |
 | Legendary Monsters | `legendary-monsters` | 2.2.4 | ARR | Sixteen side bosses in thirteen structures (Ian, 2026-11-29), placed on Acts 2 to 8 in their rings and found with locator eyes that need the previous act's metal; drops are the act's materials, coins and discs. All gear, the summoners, warpers and Enderitium are cut; projectile immunity off so archers can fight them. Bosses family (`docs/progression/families/bosses.md`); leftovers #642, #643 |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |

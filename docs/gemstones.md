@@ -13,6 +13,9 @@ calls, made by question card (the options and defaults are in
    verb and its own home.
 4. **All four extras:** ruby lasers and sapphire glass, gem pockets, gem critters and gem staves.
 
+A fifth call came after, in chat: "For gems that are useful for other things; we should be able to fabricate / lab-grow
+them." See [Grown stones](#grown-stones).
+
 This page is the system. The roster, one row per gem, is [progression/gems.json](progression/gems.json), checked by
 `tools/progression/check_gems.py`, which writes the readable table [progression/gems.md](progression/gems.md). How
 stones are cut, set and made into jewels stays in [gemcutting-and-jewelry.md](gemcutting-and-jewelry.md). The work
@@ -74,7 +77,7 @@ Several roads, each a different thing to do (the many-roads principle):
 | Fighting | Kills mobs and bosses | Apotheosis's drops, unchanged, now minerals; the new kinds join by act | #1509 |
 | Trade | Sells cut gems to a town's Gemcutter, buys the rough of that town's ring | Coins for gems, gems for coins (trade is a lawful coin source) | #1512 |
 | Baking | Bakes amethyst in a kiln or furnace (real heat treatment) | Citrine rough | #1512 |
-| Synthesis (Act 7 and later) | Runs Create Diamond Factory's freeze chain (Act 7), or a flame-fusion furnace for corundum (Act 8) | Bulk diamond, ruby and sapphire: the infinite roads, waiting for Act 7 (rule 5) | #1516 |
+| Growing (Act 7 and later) | Grows a gem that has a job on Create's superheated mixer: corundum by flame fusion, emerald by flux, jade on the hot press; ultramarine for lapis's blue; diamond by the freeze chain ([Grown stones](#grown-stones)) | The same items as found ones: the infinite roads, waiting for Act 7 (rule 5) | [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) |
 
 A gem is named when found. The assay kit (#983) stays for specimens, so gems cost no extra click.
 
@@ -123,6 +126,32 @@ The bulk items keep their roles; being a gem is one job more.
 | **Ruby** | **The laser's gain medium**: every laser emitter takes a ruby rod ground on the wheel ([#1516](https://github.com/cybersicilian/exilecraft/issues/1516)) | new, Act 7 |
 | **Sapphire** | **The beam window**: sapphire glass lets a laser beam through unburnt, so beams can enter sealed rooms (#1516) | new, Act 7 |
 
+## Grown stones
+
+Ian, 2026-12-01: a gem with a job besides its socket can be made. In `gems.json` every gem with an `also` carries a
+`grown` road, and the checker fails a job without one. The table is in [gems.md](progression/gems.md#grown-stones).
+
+- **The real process.** Corundum by flame fusion (Verneuil's boule): alumina alone grows colourless corundum, which is
+  what real sapphire windows are, so the beam window needs no blue stone; with chromium oxide it grows ruby. Emerald by
+  flux growth: beryl dissolved in molten litharge regrows green once chromium is added, since emerald is beryl
+  coloured by chromium. Jade is pressed hot until it recrystallises, the high-pressure route that first made synthetic
+  jadeite. Lapis is made as its pigment, not its stone: synthetic ultramarine (`exile_core:ultramarine`, Guimet's
+  process with alumina and quartz in kaolin's place), which rare ink takes through `exile_core:pigments/ultramarine`.
+- **One lab.** The melt routes run on Create's superheated mixer, which already runs the diamond freeze chain; jade on
+  the superheated press (compacting) and ultramarine on the heated mixer. No new machine.
+- **Act 7 or later** (rule 5). Superheat is reachable from Act 4 (the blaze cake), so the floor sits in the feed:
+  alumina is alum spun clean in Oritech's centrifuge (Act 7), then calcined.
+- **Chromium at Act 7** (Ian: "we probably need an earlier source of chromium for laser purposes"). Nickel ore carries
+  chromite, as real laterite does, so washing crushed nickel (1 in 4) or spinning nickel clumps in Oritech's centrifuge
+  leaves chromium oxide. Ruby and emerald grow at Act 7, beside the laser grid; chromium's act on the Chart moves from
+  8 to 7.
+- **Already in the pack:** synthetic diamond (the freeze chain), rose quartz (quartz with redstone), Nether quartz
+  (milled diorite), obsidian (lava meets water) and amethyst (AE2's growth accelerator already speeds budding amethyst,
+  which NeoForge's `c:budding_blocks` holds) are recorded, not rebuilt.
+- **Same items.** A grown ruby is a ruby: it cuts on the wheel like any stone, as synthetic diamond already does.
+  Purity above the lowest still comes from finds and Apotheosis's upgrade.
+- **Socket-only gems stay finds.** The checker refuses a `grown` road on a gem with no job.
+
 ## Gem pockets and gem critters
 
 **Gem pockets** ([#1513](https://github.com/cybersicilian/exilecraft/issues/1513); Terraria's gem caves). A small
@@ -138,7 +167,7 @@ rough; caught, it lives in a terrarium and keeps its crystal. It never regrows t
 
 - **Rule 2, verbs.** One verb per gem, unique across the roster, enforced by the checker.
 - **Rule 5, finite early.** Budding amethyst and Quark's corundum already regrow slowly (#949); four crystals to a
-  parcel keeps that slow. Synthesis and critter regrowth wait for Act 7 and later.
+  parcel keeps that slow. Grown stones and critter regrowth wait for Act 7 and later.
 - **Rule 8.** Emerald is a gem and never money; the Gemcutter's trade is coins for cut gems, never emeralds as coin.
 - **Rule 11, material roles.** A gem's socket verb is its role in sockets; ruby and sapphire gain one bulk role each.
 - **Element names are real chemistry.** The formulas bring six elements the chart lacks (boron, fluorine, manganese,
@@ -161,3 +190,4 @@ rough; caught, it lives in a terrarium and keeps its crystal. It never regrows t
 | [#1514](https://github.com/cybersicilian/exilecraft/issues/1514) | Gem critters |
 | [#1515](https://github.com/cybersicilian/exilecraft/issues/1515) | Gem staves |
 | [#1516](https://github.com/cybersicilian/exilecraft/issues/1516) | Ruby rod and sapphire glass for the laser grid |
+| [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) | Grown stones: the lab roads for gems with a job |

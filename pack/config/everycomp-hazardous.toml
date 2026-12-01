@@ -101,6 +101,11 @@
 		"mcwwindows:pane_window",
 		# unload.py begin (generated from the ledger, #1105)
 		# Entry sets whose vanilla-wood originals the ledger cuts, or hides for a named replacement
+		"fishofthieves:copper_frame_fish_plaque",
+		"fishofthieves:fish_plaque",
+		"fishofthieves:gilded_fish_plaque",
+		"fishofthieves:golden_frame_fish_plaque",
+		"fishofthieves:iron_frame_fish_plaque",
 		"quark:chest",
 		"quark:leaf_carpet",
 		"quark:lootr_chest",

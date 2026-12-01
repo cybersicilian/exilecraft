@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Likes;
@@ -30,7 +31,7 @@ class FamilyRulesTest {
             new Trait("tinkerer", Map.of(), "", "", "", 0, Set.of())),
             List.of(new Likes.Material("c:ingots/copper", "copper")),
             List.of(new Likes.Food("minecraft:bread", "bread", "meals")), List.of("tavern"),
-            List.of("Wren"), List.of("Ana"), List.of("Tobin"), List.of("Saltmarsh", "Reed"));
+            (sex, r) -> (sex == Sex.FEMALE ? "Ana " : "Tobin ") + List.of("Saltmarsh", "Reed").get(r.nextInt(2)));
 
     static Settlement fedTown() {
         Settlement s = new Settlement(UUID.randomUUID(), "Test", 1000);

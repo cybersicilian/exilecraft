@@ -237,6 +237,23 @@ public final class Geography {
         }
     }
 
+    /**
+     * A landform site's name (a tor, a crater lake, a warm spring: the microbiome kind is the form's key), in the voice
+     * of the region it lies in: "Hazelwynd Tor" on the region's stem a third of the time, else a stem of its own
+     * ("Bramley Tarn"). A pure function of the seed and the site's chunk. Null when no voice has a form for the kind,
+     * so a kind is named by giving it forms in voices.json.
+     */
+    public String siteName(String kind, int x, int z, Region region) {
+        Voice voice = voices.get(region.voice());
+        Voice v = voice.hasForm(kind) ? voice : voices.fallback();
+        if (!v.hasForm(kind)) {
+            return null;
+        }
+        long h = Seeded.hash(seed, x >> 4, z >> 4, 0x517E);
+        String stem = Seeded.unit(Seeded.mix(h, 3)) < 0.34 ? region.stem() : voice.word("stem", Seeded.mix(h, 4));
+        return Voice.capitalise(v.form(kind, stem, h));
+    }
+
     private void addForms(Set<String> out, Voice voice, String form, String stem, long h) {
         Voice v = voice.hasForm(form) ? voice : voices.fallback();
         List<String> forms = v.forms().get(form);

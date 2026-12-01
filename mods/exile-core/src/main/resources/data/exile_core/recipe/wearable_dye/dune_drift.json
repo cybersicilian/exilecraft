@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:wearable_dye"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_wilderness:dunebell"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "exile_core:wearable_dye",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:dunebell"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "id": "exile_core:wearable_dye",
+    "count": 1,
+    "components": {
+      "exile_core:dye_kind": "exile_core:dune_drift"
+    }
+  }
+}

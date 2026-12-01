@@ -112,7 +112,7 @@ public final class StationHandGameTest {
         kiln(h);
         WorkCrateBlockEntity in = crate(h, IN, WorkMark.IN, new ItemStack(Items.SAND, 32), new ItemStack(Items.CHARCOAL, 64),
                 new ItemStack(Items.WHEAT, 8), new ItemStack(Items.FLINT_AND_STEEL),
-                new ItemStack(CommonsRegistries.coin(Coins.Kind.GOLD)));
+                new ItemStack(CommonsRegistries.coin(Coins.Kind.SAPPHIRE)));
         WorkCrateBlockEntity out = crate(h, OUT, WorkMark.OUT);
         TownspersonEntity worker = worker(h);
         SettlementData.Town town = town(h, worker, "Kilnby");
@@ -145,8 +145,8 @@ public final class StationHandGameTest {
                     "the sand should all be in the kiln and the flint and steel back in the in crate");
             h.assertTrue(town.settlement.market.treasury() == treasury + wage, "the treasury should rise by the wage of "
                     + wage + ", from " + treasury + " to " + town.settlement.market.treasury());
-            h.assertTrue(coins(in) == Coins.GOLD - wage, "the in crate should hold the gold coin's change, "
-                    + (Coins.GOLD - wage) + " copper, has " + coins(in));
+            h.assertTrue(coins(in) == Coins.SAPPHIRE - wage, "the in crate should hold the sapphire bead's change, "
+                    + (Coins.SAPPHIRE - wage) + " copper, has " + coins(in));
         });
     }
 

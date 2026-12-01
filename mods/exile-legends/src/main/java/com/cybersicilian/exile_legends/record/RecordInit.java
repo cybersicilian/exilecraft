@@ -17,7 +17,6 @@ public final class RecordInit {
     public static void init(IEventBus modBus) {
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> {
-            e.addListener(RecordResources.NAMES);
             e.addListener(RecordResources.SITES);
         });
         // LOWEST, so Frontier's own server-start listener has built the Foundry first; RecordJob retries if not.

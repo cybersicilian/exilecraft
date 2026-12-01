@@ -16,7 +16,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -24,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Smelting after the furnace (docs/progression/vanilla-rework.md, sections 1 and 2): the Blast Furnace hearth, and
- * the retired vanilla furnaces ({@link RetiredFurnaces}). The kiln lives with pottery. ExileCore calls {@link #init}.
+ * the retired vanilla furnaces ({@link #RETIRED}, handled by {@code world.RetiredStations}). The kiln lives with pottery. ExileCore calls {@link #init}.
  */
 public final class SmeltingRegistry {
     private SmeltingRegistry() {}
@@ -64,6 +63,5 @@ public final class SmeltingRegistry {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(BLAST_FURNACE_ITEM);
         });
-        NeoForge.EVENT_BUS.register(new RetiredFurnaces());
     }
 }

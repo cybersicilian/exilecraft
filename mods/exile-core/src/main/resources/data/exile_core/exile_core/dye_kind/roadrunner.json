@@ -1,0 +1,11 @@
+{
+  "name": "Roadrunner",
+  "program": "status",
+  "colours": [
+    "6b5a4a",
+    "ffb000",
+    "ffffff"
+  ],
+  "act": 3,
+  "reads": "speed"
+}

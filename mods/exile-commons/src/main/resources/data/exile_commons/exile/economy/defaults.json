@@ -40,6 +40,14 @@
       "tag": "exile_commons:commodities/meals",
       "kind": "crafted"
     },
+    "drink": {
+      "base_value": 8,
+      "daily_use": 0.1,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/drink",
+      "kind": "crafted"
+    },
     "wool": {
       "base_value": 4,
       "daily_use": 0.05,
@@ -401,6 +409,69 @@
       "output": 3,
       "inputs": {},
       "skill": "construction"
+    },
+    "woodcutter": {
+      "work_room": "workshop",
+      "product": "timber",
+      "output": 3,
+      "inputs": {
+        "tools": 0.01
+      },
+      "skill": "logging"
+    },
+    "gardener": {
+      "work_room": "farmhouse",
+      "product": "produce",
+      "output": 2.5,
+      "inputs": {},
+      "skill": "gardening"
+    },
+    "hunter": {
+      "work_room": "farmhouse",
+      "product": "hides",
+      "output": 1,
+      "inputs": {
+        "arrow_parts": 0.1
+      },
+      "skill": "hunting"
+    },
+    "salter": {
+      "work_room": "kitchen",
+      "product": "salt",
+      "output": 2,
+      "inputs": {
+        "fuel": 0.25
+      },
+      "skill": "preserving"
+    },
+    "dyer": {
+      "work_room": "workshop",
+      "product": "dyes",
+      "output": 1.5,
+      "inputs": {
+        "produce": 0.5
+      },
+      "skill": "dyeing"
+    },
+    "glassblower": {
+      "work_room": "workshop",
+      "product": "glass",
+      "output": 1,
+      "inputs": {
+        "stone": 0.5,
+        "fuel": 0.5
+      },
+      "skill": "pottery"
+    },
+    "brewer": {
+      "work_room": "tavern",
+      "product": "drink",
+      "output": 2,
+      "inputs": {
+        "grain": 0.5,
+        "produce": 0.25
+      },
+      "skill": "fermentation"
     }
   }
 }

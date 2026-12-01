@@ -158,8 +158,8 @@ def rows():
           C(NS, f"{NS}:lavender", "Lavender (Hexalia)", "block", "herbalbrews:lavender",
             "Herbal Brews owns lavender; worldgen modifier off"),
           C(NS, f"{NS}:potted_lavender", "Potted Lavender (Hexalia)", "block", "herbalbrews:potted_lavender", "With it")]
-    for g, (name, *_) in GEAR.items():
-        m.append(R(NS, f"{NS}:{g}", name, "item", "-", "Not offered: see replaced_by", change="merge",
+    for g, (name, act, *_) in GEAR.items():
+        m.append(R(NS, f"{NS}:{g}", name, "item", act, "Not offered: see replaced_by", change="merge",
                    mech="datapack", rb=f"exile_tinkers:{g}", notes="Rule 6, #1497: merged into its Tinkers prefab"))
     m += [R(NS, "mob:hexalia:cacofey", "Cacofey", "mob", 3, "Jungle spirit; tamed with galeberries", notes="Keep: "
             "a jungle familiar summoned at the ritual table"),

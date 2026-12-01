@@ -1,0 +1,19 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    "     ",
+    "  A  ",
+    " A A ",
+    "     "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "monsterexpansion:kobeko_diamond_helmet",
+    "count": 1
+  }
+}

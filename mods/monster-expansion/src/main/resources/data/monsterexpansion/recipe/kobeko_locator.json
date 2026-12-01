@@ -1,0 +1,19 @@
+{
+  "type": "monsterexpansion:foundry",
+  "pattern": [
+    "     ",
+    "   B ",
+    "  B  ",
+    " B   ",
+    "     "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "id": "monsterexpansion:kobeko_locator",
+    "count": 1
+  }
+}

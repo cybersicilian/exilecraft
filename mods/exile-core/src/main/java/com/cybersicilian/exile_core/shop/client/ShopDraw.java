@@ -55,7 +55,7 @@ final class ShopDraw {
     }
 
     /**
-     * An amount as coin icons with counts, largest coin first: a gold coin then "1", a silver coin then "50". At
+     * An amount as coin icons with counts, largest coin first: a sapphire bead then "1", a topaz bead then "50". At
      * most {@code parts} coins (the tile shows two; the tooltip shows all four).
      */
     static List<Piece> coins(long copper, int parts) {
@@ -111,6 +111,6 @@ final class ShopDraw {
 
     private static long[] units(long copper) {
         Coins.Purse p = Coins.split(copper);
-        return new long[] {p.diamond(), p.gold(), p.silver(), p.copper()};
+        return new long[] {p.diamond(), p.sapphire(), p.topaz(), p.garnet()};
     }
 }

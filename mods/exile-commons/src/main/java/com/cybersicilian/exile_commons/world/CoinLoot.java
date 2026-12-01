@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
 /**
  * Money in a loot table, by worth: {@code value} is an amount in copper, paid as the fewest coins (Ian, 2026-12-01:
  * coins are not tied to the act). Which coins drop falls out of how much the table pays, never out of an act, so a
- * rich hoard can hold a gold coin anywhere and a late chest can still pay in silver and copper.
+ * rich hoard can hold a sapphire bead anywhere and a late chest can still pay in topaz and garnets.
  *
  * <pre>{@code {"type": "exile_commons:coins", "value": {"type": "minecraft:uniform", "min": 400, "max": 1200}}}</pre>
  *

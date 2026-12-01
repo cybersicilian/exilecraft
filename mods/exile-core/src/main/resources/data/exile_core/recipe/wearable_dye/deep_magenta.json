@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:wearable_dye"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "chemlib:iron_ii_sulfate_dust"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "exile_core:wearable_dye",
+  "ingredients": [
+    {
+      "tag": "c:dyes/magenta"
+    },
+    {
+      "item": "chemlib:iron_ii_sulfate_dust"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "id": "exile_core:wearable_dye",
+    "count": 1,
+    "components": {
+      "exile_core:dye_kind": "exile_core:deep_magenta"
+    }
+  }
+}

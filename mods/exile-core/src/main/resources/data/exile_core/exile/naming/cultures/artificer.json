@@ -1,0 +1,67 @@
+{
+  "_comment": "The Artificers, the old order who built the Foundry: clipped, brassy, Latinate; family names like old houses and guild seats. Syllables follow geography/voices.json's artificer voice (docs/naming.md).",
+  "title": "Artificer",
+  "corpora": {
+    "female": ["Aurenna", "Aurelia", "Velia", "Velisa", "Cassara", "Cassia", "Torva", "Torane", "Braxa", "Helvia",
+      "Ostra", "Ostrella", "Varina", "Quella", "Quintara", "Desma", "Desmira", "Cora", "Corvina", "Ithra", "Ithessa",
+      "Severa", "Octavia", "Fausta", "Livia", "Marcella", "Petronella", "Albina", "Tertia", "Ferra", "Calixa", "Ambra",
+      "Orsina", "Vespera", "Calpurnia", "Domitia", "Lucilla", "Nerissa", "Prisca", "Severine", "Bracca",
+      "Hesta", "Tulla"],
+    "male": ["Aurex", "Aurelian", "Velan", "Velox", "Cassor", "Cassius", "Torvus", "Torquin", "Braxus", "Braxen",
+      "Helmar", "Helvix", "Ostrian", "Ostrum", "Varo", "Varrus", "Quellan", "Quintus", "Desmus", "Corvin", "Corax",
+      "Ithan", "Ithon", "Lucan", "Octavian", "Faustus", "Marcus", "Petronius", "Albinus", "Tertius", "Ferrant", "Calix",
+      "Ambrus", "Orsino", "Vesper", "Gaius", "Decimus", "Nerio", "Priscus", "Tullian", "Fabrix", "Cato", "Draxus",
+      "Hadrix"],
+    "houses": ["Aurifex", "Ferrant", "Brassard", "Velarius", "Cassarion", "Torquatus", "Desmorum", "Quellarion",
+      "Itharian", "Varanius", "Corvinus", "Helvarion", "Ostrevan", "Braxian", "Fabricant", "Lucanor", "Calderan",
+      "Orichal", "Vessaline", "Ambrosian", "Castellan", "Machinor", "Quillon", "Rotarius", "Tessarin", "Gearhart",
+      "Ductilian", "Anvarro", "Cuprian", "Stannard"]
+  },
+  "parts": {
+    "given_female": {"kind": "mix", "of": [
+      {"weight": 3, "kind": "list", "corpus": "female"},
+      {"weight": 3, "kind": "markov", "corpus": "female", "order": 2, "min": 4, "max": 9},
+      {"weight": 2, "kind": "syllabic", "slots": [
+        {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith", "Luc", "Sev",
+          "Oct", "Liv", "Marc", "Petr", "Alb", "Fer", "Cal", "Amb", "Ors", "Vesp", "Dom", "Ner", "Prisc", "Tull"]},
+        {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.3},
+        {"parts": ["a", "ina", "ella", "ia", "ara", "essa", "ix", "ine", "ena", "isa", "illa", "ta"]}]},
+      {"weight": 1.5, "kind": "phonetic",
+        "onsets": {"b": 1, "br": 1, "c": 2, "cr": 0.5, "d": 2, "f": 1, "h": 1, "l": 2, "m": 2, "n": 1, "p": 1, "pr": 0.5,
+          "qu": 1, "r": 1, "s": 2, "st": 0.5, "t": 2, "tr": 1, "v": 3},
+        "nuclei": {"a": 4, "e": 3, "i": 3, "o": 3, "u": 2, "au": 1, "ae": 0.5},
+        "codas": {"r": 2, "s": 2, "x": 1, "n": 2, "l": 1, "nt": 1, "st": 1, "m": 0.5, "ss": 0.5, "rr": 0.3},
+        "endings": {"a": 4, "ia": 2, "ina": 1, "ella": 1, "essa": 1, "ix": 0.5},
+        "syllables": {"2": 5, "3": 4}, "onset_chance": 0.85, "coda_chance": 0.4}]},
+    "given_male": {"kind": "mix", "of": [
+      {"weight": 3, "kind": "list", "corpus": "male"},
+      {"weight": 3, "kind": "markov", "corpus": "male", "order": 2, "min": 4, "max": 9},
+      {"weight": 2, "kind": "syllabic", "slots": [
+        {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith", "Luc", "Sev",
+          "Oct", "Fab", "Marc", "Petr", "Alb", "Fer", "Cal", "Amb", "Ors", "Vesp", "Dec", "Ner", "Prisc", "Tull", "Drax"]},
+        {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.3},
+        {"parts": ["us", "o", "en", "ix", "an", "ius", "ex", "or", "ian", "ar", "in", "on", "ax"]}]},
+      {"weight": 1.5, "kind": "phonetic",
+        "onsets": {"b": 1, "br": 1, "c": 2, "cr": 0.5, "d": 2, "dr": 0.5, "f": 1, "h": 1, "l": 2, "m": 2, "n": 1,
+          "p": 1, "pr": 0.5, "qu": 1, "r": 1, "s": 2, "st": 0.5, "t": 2, "tr": 1, "v": 3},
+        "nuclei": {"a": 4, "e": 3, "i": 3, "o": 3, "u": 2, "au": 1},
+        "codas": {"r": 2, "s": 2, "x": 1.5, "n": 2, "l": 1, "nt": 1, "st": 1, "m": 0.5, "rr": 0.3},
+        "endings": {"us": 4, "o": 2, "ex": 1, "ian": 1, "ius": 1, "ar": 1, "or": 1, "en": 1, "ax": 0.5},
+        "syllables": {"2": 5, "3": 4}, "onset_chance": 0.85, "coda_chance": 0.4}]},
+    "family": {"kind": "mix", "of": [
+      {"weight": 2, "kind": "list", "corpus": "houses"},
+      {"weight": 4, "kind": "syllabic", "slots": [
+        {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith", "Ferr",
+          "Cupr", "Stann", "Plumb", "Argent", "Fabr", "Mach", "Rot", "Cast", "Anv"]},
+        {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.55},
+        {"parts": ["ius", "ian", "ane", "ex", "arius", "or", "ent", "ant", "ix", "orum", "ard", "ell", "ion", "us"]}]},
+      {"weight": 1, "kind": "markov", "corpus": "houses", "order": 2, "min": 5, "max": 11}]},
+    "place": {"kind": "syllabic", "slots": [
+      {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith"]},
+      {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.55},
+      {"parts": ["ium", "ara", "ex", "ant", "ion", "us", "ith", "orum", "ae", "ent"]}]}
+  },
+  "forms": {
+    "person": {"{given} {family}": 10, "{given} {given} {family}": 3}
+  }
+}

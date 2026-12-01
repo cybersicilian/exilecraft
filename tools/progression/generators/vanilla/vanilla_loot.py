@@ -265,7 +265,7 @@ def fix_entry(e, act):
         return out if out is not None else coin_worth.money(coin_worth.EMERALDS[name])
     if name == "minecraft:experience_bottle":
         STATS["xp"] += 1
-        return dict(e, name="exile_commons:copper_coin", functions=scale_count(clean_funcs(fs), 3))
+        return dict(e, name="exile_commons:garnet_bead", functions=scale_count(clean_funcs(fs), 3))
     if name == "minecraft:enchanted_book" or (name == "minecraft:book" and any(f.get("function") in ENCHANT_FUNCS for f in fs)):
         STATS["book"] += 1
         e = dict(e, name="minecraft:book", functions=clean_funcs(fs))

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/refined_radiance"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:ingots/refined_radiance"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_refined_radiance"
+  },
+  "temperature": 1000,
+  "time": 66
+}

@@ -28,6 +28,7 @@ public final class ExileTinkers {
 
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
+        com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);

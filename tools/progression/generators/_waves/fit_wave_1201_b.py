@@ -53,7 +53,7 @@ ROWS = [
     ("spiders", "Tiny spiders (ambient)", "Cobwebs: they crawl out along walls, floors and ceilings", "keep", "none",
      "Keep. Verb: the web's tell. A web nearby shows by its spiders before you walk into it. Client particles; the "
      "collectable spider stays Critters and Companions' jumping spider"),
-    ("hat_man", "The Hat Man", "None", "cut", "config",
+    ("hat_man", "The Hat Man", "None", "hide", "config",
      "Off (the mod's own default). A sleep-paralysis jump scare with no verb; the pack's horror is Exile: SCP's"),
 ]
 
@@ -61,7 +61,7 @@ ROWS = [
 def rows():
     out = []
     for key, name, gate, change, mech, notes in ROWS:
-        out.append(w.row(NS, f"mechanic:{NS}:{key}", name, "mechanic", 0 if change == "keep" else "-", gate,
+        out.append(w.row(NS, f"mechanic:{NS}:{key}", name, "mechanic", 0, gate,
                          change=change, mech=mech, notes=f"{notes} ({CALLS}; in-world check {CHECK})"))
     return out
 

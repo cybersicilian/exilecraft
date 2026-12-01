@@ -67,7 +67,7 @@ combination and listing its parts in the tooltip. Combinations chain: a part can
 ```json
 {"type": "exile_core:accessory_combo", "combo": "exile_core:combo/skyhopper_boots",
  "parts": ["artifacts:bunny_hoppers", "artifacts:cloud_in_a_bottle"],
- "cost": [{"item": "exile_commons:silver_coin"}, {"tag": "c:ingots/electrum"}]}
+ "cost": [{"item": "exile_commons:topaz_bead"}, {"tag": "c:ingots/electrum"}]}
 ```
 
 The cost is the combining fee, one silver coin at every act (coins are not tied to the act, Ian 2026-12-01), and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
