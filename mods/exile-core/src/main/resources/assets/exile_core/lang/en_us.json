@@ -840,7 +840,6 @@
   "exile_core.pottery.storage.holds": "Holds %s items in %s of %s places",
   "item.exile_core.unfired_bricks": "Unfired Bricks",
   "key.categories.exile_core": "Exile",
-  "key.exile_core.adrenaline_dodge": "Adrenaline dodge",
   "exile_core.adrenaline.ready": "Adrenaline ready: %s to dodge",
   "exile_core.killcam.boss": "%s falls",
   "exile_core.killcam.long_shot": "Long shot · %s m",

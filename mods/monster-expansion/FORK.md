@@ -169,3 +169,13 @@ Better Combat `weapon_attributes` data is kept; the dependency is optional.
 - **Kobeko and Arborix** spawn naturally through `neoforge/biome_modifier/add_{kobeko,arborix}_spawn.json`
   (weight 1, 1 to 1, 41 overworld biomes).
 - Spawn placements as listed above.
+
+## Added for the pack: the roll as the one dodge (#1474)
+
+`api/PlayerRollEvent` (on `NeoForge.EVENT_BUS`, server only). `Start` is posted before a roll moves, and is
+cancellable. Its speed, invulnerable ticks (upstream: 3) and food exhaustion (upstream: 0.5) can be changed.
+`Evaded` is posted when the roll's invulnerability cancels a hit. Upstream decided invulnerability from the roll
+timer; it is now a per-player window (`RollEventsServer.startIframes`) of the length `Start` settles on. Exile Compat's
+`monsterexpansion/OneDodge` uses it: a full Adrenaline meter makes a burst roll, Dodging's bonuses widen and cheapen
+every roll, and an evaded hit trains Dodging. ParCool's dodge is off (exile-rules `AgilityRules.PARCOOL_OFF`), and
+Adrenaline's own dash and key are gone.

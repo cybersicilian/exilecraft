@@ -414,6 +414,14 @@ public final class NicheActs {
         }
     }
 
+    /**
+     * Dodging: a hit your dodge evaded (the roll's invulnerability cancelled it). Called by the dodge roll's glue in
+     * Exile Compat (#1474); rationed like a near miss.
+     */
+    public static void dodged(ServerPlayer p, ResourceLocation subject) {
+        if (rationed(p, "dodge", DODGE_GAP)) pay(p, DODGE, subject, 0);
+    }
+
     /** Snowball Fights: your snowball hitting another player. */
     @SubscribeEvent
     public void onImpact(ProjectileImpactEvent e) {

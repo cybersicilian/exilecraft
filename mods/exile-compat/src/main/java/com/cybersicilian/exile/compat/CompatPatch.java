@@ -69,6 +69,12 @@ public enum CompatPatch {
      */
     MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * One dodge (Ian, 2026-12-01; #1474): Monster Expansion's roll is the pack's dodge. A full Adrenaline meter makes a
+     * roll a burst, Dodging's bonuses widen and cheapen it, and a hit it evades trains Dodging
+     * ({@code monsterexpansion.OneDodge}). No mixin: it listens to the port's {@code PlayerRollEvent}.
+     */
+    ONE_DODGE(Set.of(), Set.of(), Mods.MONSTER_EXPANSION, Mods.EXILE_CORE),
+    /**
      * Gears n' Kinetics swaps Dreams &amp; Desires' cog cranks and gear motor for its own from inside {@code getBlock},
      * {@code getItem}, {@code defaultBlockState}, {@code getDefaultInstance} and both {@code setBlock}s: a callback object
      * and a map lookup on every block and item lookup in the game, a fifth of all allocation in a singleplayer world
@@ -205,6 +211,7 @@ public enum CompatPatch {
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
         public static final String MANIFOLD = "manifold";
+        public static final String MONSTER_EXPANSION = "monsterexpansion";
         public static final String GNKINETICS = "gnkinetics";
         public static final String IRIS = "iris";
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";

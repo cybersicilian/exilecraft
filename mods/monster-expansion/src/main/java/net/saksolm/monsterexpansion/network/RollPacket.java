@@ -11,6 +11,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
+import net.saksolm.monsterexpansion.api.PlayerRollEvent;
+import net.saksolm.monsterexpansion.event.RollEventsServer;
+import net.neoforged.neoforge.common.NeoForge;
 import net.saksolm.monsterexpansion.capabilities.IWeaponActionState;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
 import net.saksolm.monsterexpansion.config.RollConfig;
@@ -80,6 +83,15 @@ public class RollPacket implements ModPacket {
                            Vec3 rollDir = inputVec.yRot((float)Math.toRadians((double)(-player.getYRot()))).normalize();
                            double yawRad = Math.atan2(rollDir.z, rollDir.x);
                            float lockedYaw = (float)(Math.toDegrees(yawRad) - 90.0);
+                           PlayerRollEvent.Start start = NeoForge.EVENT_BUS.post(
+                              new PlayerRollEvent.Start(player, RollConfig.rollSpeed, RollEventsServer.ROLL_IFRAME_TICKS, 0.5F)
+                           );
+                           if (start.isCanceled()) {
+                              return;
+                           }
+
+                           double speed = start.speed();
+                           RollEventsServer.startIframes(player, start.iframeTicks());
                            rollCap.setRolling(true);
                            rollCap.setTimer(27);
                            rollCap.setCooldown(RollConfig.rollCooldown);
@@ -95,11 +107,10 @@ public class RollPacket implements ModPacket {
                               );
                            }
 
-                           double speed = RollConfig.rollSpeed;
                            player.setDeltaMovement(rollDir.scale(speed));
                            player.hurtMarked = true;
                            player.connection.send(new ClientboundSetEntityMotionPacket(player));
-                           player.causeFoodExhaustion(0.5F);
+                           player.causeFoodExhaustion(start.exhaustion());
                            AnimationAPI.transitionTo(player, ROLL_ANIM, 27, false, lockedYaw, 2);
                         }
                      }

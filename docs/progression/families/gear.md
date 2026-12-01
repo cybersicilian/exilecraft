@@ -169,7 +169,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
    - Status: done (#932). `SkillEffects` adds `UltimineRange.bonus(level)` to the attribute; unit test `UltimineRangeTest`.
 10. **ParCool actions from Agility**
-    - What: learn actions by Agility level: 1 breakfall, dodge, hang on, climb up, crawl; 20 wall run, horizontal wall
+    - What: learn actions by Agility level: 1 breakfall, hang on, climb up, crawl; 20 wall run, horizontal wall
       run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at 10; then
       `enable_skill_tree_ui = false` in `parcool-server.toml`. Why: ParCool is the base of Agility. Where: Core skills.
       Done when: ParCool's own points are gone.

@@ -1,7 +1,6 @@
 {
   "_note": "ParCool's moves train Agility (#1377), paid by compat/movement/ParCoolTraining when the server starts an action, keyed by ParCool's action id. One action pays one player at most once per 5 s. Moves that open later (AgilityRules.PARCOOL_LEVELS) pay more. Toggles and holds (crawl, fast_run, fast_swim, hang_on, hang_down, hide_in_block) have no row and pay nothing. Base XP stays 2 or more: XP is floored after a fresh player's 0.5 multiplier.",
   "parcool:breakfall": { "skill": "agility", "xp": 3 },
-  "parcool:dodge": { "skill": "agility", "xp": 2 },
   "parcool:climb_up": { "skill": "agility", "xp": 2 },
   "parcool:vault": { "skill": "agility", "xp": 3 },
   "parcool:pole_climb": { "skill": "agility", "xp": 2 },
