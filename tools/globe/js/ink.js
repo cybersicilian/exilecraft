@@ -97,13 +97,12 @@ export function graticule(ctx, T, ink) {
 }
 
 /**
- * Distance on the ball from each sea cell to the nearest land, out to `limit` blocks (Infinity beyond, 0 on land):
- * a Dijkstra over the grid with true step lengths, for the coast's engraved water-lines.
+ * Distance on the ball from each wet cell (`wet(k)`) of an N x N grid to the nearest land, out to `limit` blocks
+ * (Infinity beyond, 0 on land): a Dijkstra over the grid with the metric frame's true step lengths, for the coast's
+ * engraved water-lines.
  */
-export function coastDistance(world, limit) {
-  const { N, water, drain, frame } = world;
+export function coastDistance(N, frame, wet, limit) {
   const n = N * N;
-  const wet = (k) => water[k] === 1 || drain.kind[k] === 2;
   const dist = new Float32Array(n).fill(Infinity);
   const heap = new FloatHeap(1 << 16);
   for (let k = 0; k < n; k++) {

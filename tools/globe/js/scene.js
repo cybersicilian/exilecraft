@@ -6,7 +6,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { POLE, SPHERE_R } from './sphere.js';
 import { buildFurniture } from './furniture.js';
-import { SEA } from './terrain.js';
 import { SHELLS, BANDS } from './layers.js';
 
 export const R_BLOCKS = SPHERE_R; // the crust's sphere radius in blocks (3,189)
@@ -43,7 +42,7 @@ function heightAt(world, x, z) {
   const j1 = Math.min(N - 1, j0 + 1);
   const tx = clamp(gx - i0, 0, 1);
   const tz = clamp(gz - j0, 0, 1);
-  const y = (i, j) => Math.max(top[j * N + i], SEA);
+  const y = (i, j) => Math.max(top[j * N + i], world.seaLevel);
   return (y(i0, j0) * (1 - tx) + y(i1, j0) * tx) * (1 - tz) + (y(i0, j1) * (1 - tx) + y(i1, j1) * tx) * tz;
 }
 
@@ -161,7 +160,7 @@ export function createGlobe(host, labelHost) {
     return m;
   };
 
-  const surfaceR = (x, z) => 1 + ((heightAt(state.world, x, z) - SEA) / R_BLOCKS) * state.relief;
+  const surfaceR = (x, z) => 1 + ((heightAt(state.world, x, z) - state.world.seaLevel) / R_BLOCKS) * state.relief;
   const surfaceAtDir = (d) => {
     const [x, z] = dirToDisc(d, POLE);
     return surfaceR(x, z);
@@ -172,6 +171,7 @@ export function createGlobe(host, labelHost) {
     shellMeshes.length = 0;
     SHELLS.forEach((sh, i) => {
       const tex = new THREE.CanvasTexture(textures[sh.id]);
+      tex.userData.width = textures[sh.id].width;
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       const geo = i === 0 ? discSphere(POLE, POLE, surfaceR) : discSphere(sh.disc, sh.disc, () => sh.sphere);
@@ -256,7 +256,11 @@ export function createGlobe(host, labelHost) {
   function refreshTexture(id) {
     dirty = true;
     const i = SHELLS.findIndex((s) => s.id === id);
-    if (i >= 0) shellMeshes[i].material.map.needsUpdate = true;
+    if (i < 0) return;
+    const map = shellMeshes[i].material.map;
+    if (map.userData.width !== map.image.width) map.dispose(); // a canvas of a new size needs new storage, not a corner of the old
+    map.userData.width = map.image.width;
+    map.needsUpdate = true;
   }
 
   function setCut(cut) {
@@ -315,6 +319,7 @@ export function createGlobe(host, labelHost) {
 
   // Labels: HTML spans placed over the canvas each frame, hidden on the far side or in the cut-away part.
   let labels = [];
+  let labelFilter = null; // which labels have formed (the reveal), or null for all
   const SVGNS = 'http://www.w3.org/2000/svg';
   function setLabels(specs) {
     dirty = true;
@@ -389,6 +394,7 @@ export function createGlobe(host, labelHost) {
       if (show && l.disc) show = state.peel === 0 && !removed(state.cut, l.pos) && l.pos.dot(tmp.copy(camera.position).sub(l.pos)) > 0;
       if (show && l.band !== undefined) show = state.cut !== 'none' && state.peel <= l.band && camera.position.x > 0;
       if (show && l.minZoom) show = camera.position.length() < l.minZoom;
+      if (show && labelFilter) show = labelFilter(l);
       if (show) {
         tmp.copy(l.pos).project(camera);
         show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
@@ -465,6 +471,10 @@ export function createGlobe(host, labelHost) {
     setRelief,
     setPin,
     setLabels,
+    setLabelFilter: (f) => {
+      labelFilter = f;
+      dirty = true;
+    },
     setLabelsOn: (on) => {
       state.labels = on;
       dirty = true;
