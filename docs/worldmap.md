@@ -16,8 +16,8 @@ viewer beside it in resources (`viewer.html` and its modules, inlined into one p
 ## What the page shows
 
 - **Map (2D).** The overworld disc: biome colours (natural or distinct), relief, region borders and names, rings,
-  peaks, the Boundary Seas. Layers: regions, rings, settlements, landmarks, structures, and duchies and kingdoms
-  once holdings exist.
+  peaks, the Boundary Seas. Layers: regions, rings, named lands and waters, settlements, landmarks, structures,
+  and duchies and kingdoms once holdings exist.
 - **Globe (3D).** `docs/globe.md`: each layer's disc read as an azimuthal-equidistant sphere map, the Foundry at the
   north pole, the rim the south pole. The crust (overworld) carries relief. A wedge cutaway opens it to show the
   mantle (Undergarden), outer core (Nether) and inner core (Core), each a sphere wearing its own sampled map. The cut
@@ -48,6 +48,7 @@ u16 with VOID (65535) for no sample; height grids are signed i16. Sample `(i, j)
 | `maps` | `[{dimension, step, origin, size, seaLevel, minY, maxY, ceiling, grids: {biome: u16, height: i16}}]`: the lower layers. With a ceiling, `height` is the floor of the highest open space (down through the roof to the first open block, then on to the first solid one), or -32768 where the column is rock all the way down; the biome is read at the floor, or at sea level where the column is rock |
 | `volume` | The overworld's underground: `{step, origin, size, minY, cellHeight, cells, kinds, cell: u8, bandHeight, bands, biome: u16}`. `cell[(j * size + i) * cells + c]` is an index into `kinds` (`air`, `stone`, `water`, `lava`, `ore`) for the cell `c` up from `minY`, read at the cell's middle with the aquifer and ore veins on (structures and carvers aren't in it). `biome[(j * size + i) * bands + b]` is the biome at band `b`'s middle y. Off the map (past the border or the sea's square): VOID biome, air |
 | `places` | `{kinds: [{id, name, layer, mod}], at: i32, towns: [{name, tier, population, x, z}], skipped: {placement type: sets}}`. `at` holds triples `(x, z, kind)`, the site at its chunk's middle. `layer` is `settlement` (the `#minecraft:village` tag, or village, town, settlement, hamlet or steading in the id), `landmark` (Exile's landmark placement or namespace) or `structure`. Sites are forecast by replaying each structure set's placement (random spread, concentric rings, landmarks; other placement types are counted in `skipped`) and vanilla's weighted draw, a structure kept when the biome at the site's surface (or, for one below the surface, any biome under it) may hold it, so a few may not build. Towns are the settlements that have been founded, from Exile Commons over IMC ("towns") |
+| `names` | `{lands: [{name, size, km2, x, z}], waters: [{name, kind, km2, x, z}]}`: the named geography (#485, #1602), every land and island (`size` its class: Skerry, Isle, Land, …) and every river and lake (`kind` `river` or `lake`), each at the point its name stands on, largest first. Open sea isn't named; seas, bays and straits are regions |
 | `holdings` | Absent until Realms 2 (#1420): `{duchies: [{id, name, holder?, baronies: [region index]}], kingdoms: [{id, name, holder?, duchies: [duchy index]}]}` |
 
 ## The viewer's modules

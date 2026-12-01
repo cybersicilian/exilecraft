@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_wilderness.world.worldmap;
 
+import com.cybersicilian.exile_wilderness.geo.Landmass;
 import com.cybersicilian.exile_wilderness.geo.Region;
+import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
 import com.cybersicilian.exile_wilderness.world.places.LevelTerrain;
 import com.cybersicilian.exile_wilderness.world.rings.RingLayout;
@@ -58,7 +60,7 @@ public final class WorldMapPage {
     /** The whole export as JSON; layers, volume and places are empty or null where they weren't made. */
     public static JsonObject json(Top top, List<Layer> layers, List<Holder<Biome>> biomes,
                                   @Nullable WorldMapVolume.Result volume, @Nullable WorldMapPlaces.Result places,
-                                  long millis) throws IOException {
+                                  @Nullable WorldMapNames.Result names, long millis) throws IOException {
         WorldMapSampler.Result r = top.grids();
         BoundarySea sea = top.sea();
         RingLayout layout = top.layout();
@@ -120,6 +122,36 @@ public final class WorldMapPage {
         if (places != null) {
             o.add("places", places(places));
         }
+        if (names != null) {
+            o.add("names", names(names));
+        }
+        return o;
+    }
+
+    private static JsonObject names(WorldMapNames.Result n) {
+        JsonArray lands = new JsonArray();
+        for (Landmass l : n.lands()) {
+            JsonObject o = new JsonObject();
+            o.addProperty("name", l.name());
+            o.addProperty("size", l.size().label());
+            o.addProperty("km2", Math.round(l.samples().length * (double) l.step() * l.step() / 1e4) / 100.0);
+            o.addProperty("x", l.x());
+            o.addProperty("z", l.z());
+            lands.add(o);
+        }
+        JsonArray waters = new JsonArray();
+        for (WaterBody w : n.waters()) {
+            JsonObject o = new JsonObject();
+            o.addProperty("name", w.name());
+            o.addProperty("kind", w.kind().id);
+            o.addProperty("km2", Math.round(w.samples().length * (double) w.step() * w.step() / 1e4) / 100.0);
+            o.addProperty("x", w.x());
+            o.addProperty("z", w.z());
+            waters.add(o);
+        }
+        JsonObject o = new JsonObject();
+        o.add("lands", lands);
+        o.add("waters", waters);
         return o;
     }
 

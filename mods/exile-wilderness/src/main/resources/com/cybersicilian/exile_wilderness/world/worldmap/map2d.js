@@ -13,7 +13,7 @@ const cap = WM.cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const css = WM.css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const store = WM.store = { get(k, d) { try { const v = localStorage.getItem("worldmap." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("worldmap." + k, JSON.stringify(v)); } catch { /* per-viewer only */ } } };
-const LAYERS = { relief: true, borders: true, names: true, rings: true, peaks: true, settlements: true, landmarks: true, structures: true, duchies: true, kingdoms: true };
+const LAYERS = { relief: true, borders: true, names: true, rings: true, peaks: true, settlements: true, landmarks: true, structures: true, duchies: true, kingdoms: true, lands: true, waters: true };
 const S = WM.S = { s: 1, cx: 0, cy: 0, layers: { ...LAYERS, ...store.get("layers", {}) },
   mode: store.get("mode", "natural"), tab: store.get("tab", "regions"), pick: null, sort: {}, q: "", flight: 0 };
 let M = null;

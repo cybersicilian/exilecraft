@@ -93,6 +93,25 @@ WM.tabs.places = { cols: [["name", "Place"], ["layer", "Layer"], ["mod", "Mod"],
   selected: (r) => S.place === r.i,
   choose: (i) => { S.place = S.place === i ? null : i; WM.ledger(); WM.draw(); if (S.place != null) WM.flyTo(places[i].x, places[i].z); } };
 
+// ---------------------------------------------------------------- names: lands and islands, rivers and lakes (#1602)
+let lands = [], waters = [];
+WM.on("load", (M) => {
+  lands = M.d.names?.lands || []; waters = M.d.names?.waters || [];
+  $("#l-lands").hidden = !lands.length; $("#l-waters").hidden = !waters.length;
+});
+WM.on("labels:under", (L) => { // largest first, each once it spans enough of the screen to carry its name
+  const bpp = WM.M.step / S.s, f = css("--f-map");
+  const put = (list, minPx, font, ink) => {
+    for (const o of list) {
+      if (Math.sqrt(o.km2) * 1000 / bpp < minPx) continue;
+      const [x, y] = WM.screen(WM.toGrid(o.x), WM.toGrid(o.z));
+      if (L.inView(x, y)) L.text(o.name, x, y, font, ink, L.halo, L.boxes);
+    }
+  };
+  if (S.layers.lands) put(lands, 70, `italic 600 13px ${f}`, L.ink);
+  if (S.layers.waters) put(waters, 18, `italic 500 12px ${f}`, css("--water-ink"));
+});
+
 // ---------------------------------------------------------------- holdings: duchies of baronies (regions), kingdoms of duchies
 function holdings(M) {
   const h = M.d.holdings, dl = h?.duchies || [], kl = h?.kingdoms || [];

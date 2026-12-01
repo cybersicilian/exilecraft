@@ -88,7 +88,8 @@ public final class WorldMapCommand {
         int border = sea.on() ? sea.radius() : (int) Math.min(10_000, level.getWorldBorder().getSize() / 2);
         int radius = radiusArg > 0 ? radiusArg : sea.on() ? sea.half() : border;
         WorldMapBiomes biomes = new WorldMapBiomes();
-        WorldMapSampler.Source source = source(level, Places.of(level));
+        Geography geography = Places.of(level);
+        WorldMapSampler.Source source = source(level, geography);
         WorldMapSampler sampler = new WorldMapSampler(source, step, radius, biomes);
         // The overworld carries the globe: its underground, the layers below, and the sites on it.
         boolean globe = level.dimension() == Level.OVERWORLD;
@@ -138,6 +139,7 @@ public final class WorldMapCommand {
                             l.scale(), l.disc(), l.seaLevel(), l.minY(), l.maxY(), l.ceiling(), r));
                 }
                 WorldMapPlaces.Result sites = places == null ? null : places.run(pool, towns, progress);
+                WorldMapNames.Result names = geography == null ? null : WorldMapNames.run(geography, radius, pool, progress);
                 if (sites != null) {
                     int n = sites.at().length / 3;
                     progress.accept("World map: " + n + " sites forecast, " + sites.kinds().size() + " kinds, "
@@ -147,7 +149,7 @@ public final class WorldMapCommand {
                 progress.accept("World map: writing");
                 return WorldMapPage.write(WorldMapPage.json(new WorldMapPage.Top(top, dim, seed, seaLevel, minY, maxY,
                         border, rings == null ? null : rings.layout(), sea), layers, biomes.all(), under, sites,
-                        System.currentTimeMillis() - t0), dir, name);
+                        names, System.currentTimeMillis() - t0), dir, name);
             } catch (Exception e) {
                 throw new IllegalStateException(e);
             } finally {

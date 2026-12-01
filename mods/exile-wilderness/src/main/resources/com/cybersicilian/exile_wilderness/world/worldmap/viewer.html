@@ -15,7 +15,7 @@
   --edge-region: rgba(28, 26, 20, .45); --edge-ring: #f1e3b5; --edge-ring-case: rgba(20, 18, 14, .55);
   --edge-world: rgba(241, 227, 181, .45); --pick: #ffc93c; --on-void: #f1ece0; --on-void-soft: #e9e4d8;
   --edge-kingdom: #7a1f2b; --edge-kingdom-case: rgba(250, 240, 220, .75); --edge-duchy: rgba(122, 31, 43, .7);
-  --site-settlement: #d9822b; --site-landmark: #6b4fa0; --site-structure: #2f6f9f; --site-town: #b8322a;
+  --water-ink: #1f4f7a; --site-settlement: #d9822b; --site-landmark: #6b4fa0; --site-structure: #2f6f9f; --site-town: #b8322a;
   --layer-crust: #7d6a55; --layer-mantle: #5d6b4c; --layer-outer: #b4492a; --layer-inner: #e3b04b;
   --k-air: #1b2024; --k-stone: #8c8a84; --k-water: #3b6fb6; --k-lava: #e8622a; --k-ore: #d6c15a;
   --rock-deep: #4a4b52; --rock-hot: #7c3424; /* the crust under the volume: depictions, the same in both themes */
@@ -173,6 +173,8 @@ tr[aria-selected="true"] { background: color-mix(in srgb, var(--pick) 28%, trans
       <button class="chip" id="l-landmarks" aria-pressed="true" hidden><i class="sym landmark"></i>Landmarks</button>
       <button class="chip" id="l-structures" aria-pressed="true" hidden><i class="sym structure"></i>Structures</button>
       <select id="l-mod" aria-label="Structures from which mod" hidden><option value="">All mods</option></select>
+      <button class="chip" id="l-lands" aria-pressed="true" hidden>Lands</button>
+      <button class="chip" id="l-waters" aria-pressed="true" hidden>Waters</button>
       <button class="chip" id="l-duchies" aria-pressed="true" hidden>Duchies</button>
       <button class="chip" id="l-kingdoms" aria-pressed="true" hidden>Kingdoms</button>
     </div>
