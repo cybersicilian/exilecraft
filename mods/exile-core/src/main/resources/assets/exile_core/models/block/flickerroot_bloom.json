@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/torchflower"
+    "cross": "exile_core:block/herb/flickerroot_bloom"
   }
 }

@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/cornflower"
+    "cross": "exile_core:block/herb/rainleaf_bloom"
   }
 }

@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/wither_rose"
+    "cross": "exile_core:block/herb/gravebell_bloom"
   }
 }

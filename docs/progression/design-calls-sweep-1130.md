@@ -1536,6 +1536,12 @@ open).
    *Cryacantha matutina*, gravebell *Campanula sepulcralis*, cinderbloom *Cinerianthus lavicola* (the Nether's
    Pyrophytaceae). Ledger rows in `nature.csv`, farming 1, at the design doc's acts (sunwort 0; nightlace, flickerroot,
    rainleaf, frostspine 1; gravebell 2; cinderbloom 4).
+4. **Drawn, not placeholders** (`tools/textures/keystone_herbs.py`): each herb in bud and in bloom on vanilla's cross
+   model, told apart by habit (sunwort's golden stars over paired leaves, nightlace's lace umbels, flickerroot's low
+   rosette of glowing orbs with pale roots, rainleaf's cupped leaves, frostspine's frost-tipped spines and thistle head,
+   gravebell's arched stem of hanging bells, cinderbloom's charred stem and flame petals), plus the picked bloom as a
+   cut sprig. A spent plant shows its bud; the plant's item shows the bud, as vanilla's flowers show their block.
+   Petal ramps are new palette.json materials; stems are the shared foliage ramp (cinderbloom's the Nether's cinderite).
 
 ## The carpenter's shop (#1187; lane rooms77)
 Construction's room around Chipped's carpenter's table (docs/workshops.md § Workshops today). Defaults taken without a card:

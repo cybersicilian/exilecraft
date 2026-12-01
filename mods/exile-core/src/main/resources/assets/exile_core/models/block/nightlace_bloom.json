@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/blue_orchid"
+    "cross": "exile_core:block/herb/nightlace_bloom"
   }
 }

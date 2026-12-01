@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:block/azure_bluet"
+    "layer0": "exile_core:item/herb/frostspine_bloom"
   }
 }

@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "minecraft:block/crimson_fungus"
+    "cross": "exile_core:block/herb/cinderbloom_bloom"
   }
 }
