@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "IIII",
+    "WQQW",
+    " TC "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:radar"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

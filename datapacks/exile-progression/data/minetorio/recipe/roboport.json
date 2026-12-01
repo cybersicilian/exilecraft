@@ -1,0 +1,44 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "tag": "c:chests/wooden"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "K": {
+      "item": "createaddition:capacitor"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "IIIII",
+    "WMHMW",
+    "IKKKI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:roboport"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

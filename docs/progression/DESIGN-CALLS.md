@@ -3600,3 +3600,53 @@ this". Defaults, built:
    act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
    lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
 
+## MineTorio's bot network and base defence return (2026-11-30)
+
+Ian kept MineTorio, narrowed: "keep the biter raids and nests, especially played up for horror, and parts of the
+logistics systems and base defense systems" (#1146). Twenty-one ids came back from the cut list. Rows are in
+`ledger/factory-sim.csv`. The audit is in `families/factory-sim.md` § "Bot network and base defence". In-game checks:
+#1335. Ian's questions: #1336. Calls 1, 2, 4 and 9 below are those questions. Each default stands unless he
+overrules it.
+
+1. **No poles; FE goes straight into each machine.** Read from the jar: every MineTorio machine block (the radar,
+   roboport, laser turret and dimension gate among them) registers NeoForge's energy capability, and it only takes FE
+   in. So the energy wires power them directly. Poles and substations stay cut: a pole also gives FE out, which would
+   make it a wireless FE carrier beside the wires (rule 1). `joulesPerFe = 100` puts MineTorio on the pack's unit
+   (1 FE = 100 J, 1 FE/t = 2 kW). Its default of 50 would make every Factorio watt cost twice the pack's rate.
+   **Ian's call** (#1336) if he wants the small and medium poles back as a MineTorio-only area feed.
+2. **The radar's verb is finding nests.** It marks every biter nest within 7 chunks on MineTorio's map (its own help
+   text). The worn radar (`terra_curio`) shows enemies near you. Create Things and Misc's radar tracks a contraption's
+   targets. The cost: it reads one uncharted chunk every 10 s out to 7 chunks (`ServerLevel.getChunk`), which
+   generates that terrain but keeps none of it loaded. Act 4, nether quartz as its pulse. **Ian's call** (#1336):
+   keep it, or cut it as a third radar.
+3. **The flamethrower burns oils the pack makes for it.** The jar hard-codes its fuel to MineTorio's crude, heavy and
+   light oil (`FlamethrowerTurretBlockEntity.burns`), and nothing in the pack makes those, so two Create mixing
+   recipes do. One is the farm road: biodiesel thickened with a slimeball in a heated mixer gives light oil (Act 5,
+   `minetorio:mixing/light_oil_from_biodiesel`). The other is the well road: the pack's crude (`#c:crude_oil`, Act 7)
+   gives MineTorio crude, `minetorio:mixing/crude_oil_from_oil`. Light oil is the strongest of its three fuels, so
+   the farm road is a real choice, not a stopgap. Heavy oil has no road, since a third oil would add nothing new.
+4. **Construction robots only repair.** Blueprints, planners and ghosts stay cut (Create schematics are the blueprint
+   road), so a construction robot flies repair packs to whatever biters cracked within 55 blocks of its roboport.
+   **Ian's call** (#1336) if he wants MineTorio's blueprints back.
+5. **The robots' bodies are in their own recipes.** The flying robot frame stays cut. Each robot is propellers, a
+   lithium cell (lithium's role: the light cell), a precision mechanism and its tool: a brass hand for the logistic
+   robot, super glue for the construction robot. One intermediate fewer.
+6. **Logistic chests are a chest, an electron tube and Factorio's dye.** Red is the passive provider, purple the
+   active provider, yellow storage, blue the requester and green the buffer. Funnels and hoppers reach them too (item
+   handler), so robots and Create lines can share a chest.
+7. **The defences' acts follow the biters'.** Small biters come at Act 3, so walls, gates, the gun turret, firearm
+   magazines, land mines and repair packs are Act 3. The radar is Act 4. The flamethrower turret and piercing
+   magazines are Act 5, with the chargers and burrowers. The bot network and laser turret are Act 6, the thinnest act
+   per level (39 rows a level). Artillery is Act 7, with the biter dimension and its nests. Engineering levels follow
+   the act ladder (15, 22, 30, 38, 46); walls, gates and repair packs train Construction.
+8. **One verb each beside the pack's defences.** The MineTorio wall is the one biters damage and robots mend (their
+   structure damage lands only on MineTorio walls, gates and machines). The gun turret turns a magazine supply line
+   into guns: beside the arrow turret (racks), the coin turret (money) and the guardian beam turrets (held beams). The
+   land mine fires only under a hostile; the claymore is directional. The laser turret runs on the grid with no ammo.
+   The artillery turret hunts nests on its own out to 224 blocks; Create Big Cannons are built and aimed by hand.
+9. **Two magazines.** The firearm magazine is lead bullets (lead's role) in an iron case. The piercing magazine wraps
+   it in steel, and its verb is getting through a big biter's flat armour. Uranium rounds stay cut, since they'd only
+   be a bigger number (rule 2). **Ian's call** (#1336).
+10. **Turret XP is inert.** MineTorio turrets store their kills' XP and offer it to players. Exile Core's
+    `VanillaXpRemoval` cancels the change, so the screen gives nothing (rule 8). No hook is needed, but #1335 checks it.
+
