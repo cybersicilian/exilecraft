@@ -3,31 +3,31 @@
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "bakery:brick_counter": {
     "category": "counter",
     "value": 3,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "bakery:cabinet": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "bakery:cake_stand": {
     "category": "tableware",
     "value": 2,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "bakery:drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "bakery:iron_bench": {
     "category": "seat",
@@ -51,7 +51,7 @@
     "category": "decor",
     "value": 1,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "bakery:kitchen_sink": {
     "category": "sink",
@@ -69,6 +69,6 @@
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   }
 }

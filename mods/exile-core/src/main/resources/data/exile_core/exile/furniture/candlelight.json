@@ -3,31 +3,31 @@
     "category": "sink",
     "value": 5,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "candlelight:bamboo_stove": {
     "category": "stove",
     "value": 2,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "candlelight:basalt_counter": {
     "category": "counter",
     "value": 3,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "candlelight:basalt_kitchen_sink": {
     "category": "sink",
     "value": 5,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "candlelight:basalt_stove": {
     "category": "stove",
     "value": 2,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "candlelight:cabinet": {
     "category": "storage",
@@ -93,19 +93,19 @@
     "category": "counter",
     "value": 3,
     "room": "kitchen",
-    "act": 1
+    "act": 8
   },
   "candlelight:end_kitchen_sink": {
     "category": "sink",
     "value": 5,
     "room": "kitchen",
-    "act": 1
+    "act": 8
   },
   "candlelight:end_stove": {
     "category": "stove",
     "value": 2,
     "room": "kitchen",
-    "act": 1
+    "act": 8
   },
   "candlelight:granite_counter": {
     "category": "counter",
@@ -177,19 +177,19 @@
     "category": "counter",
     "value": 3,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "candlelight:red_nether_bricks_kitchen_sink": {
     "category": "sink",
     "value": 5,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "candlelight:red_nether_bricks_stove": {
     "category": "stove",
     "value": 2,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "candlelight:sandstone_counter": {
     "category": "counter",

@@ -1,7 +1,7 @@
 {
   "skill": "engineering",
   "area": "make",
-  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, repairing breakdowns",
+  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, driving machines",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {
     "name": "Engineering",
@@ -38,7 +38,7 @@
     },
     {
       "level": 60,
-      "text": "diagnose: see which part of a machine will fail next"
+      "text": "diagnose: a wrench in hand reads a machine's speed and stress, as goggles do"
     },
     {
       "level": 70,
@@ -63,13 +63,13 @@
         {
           "id": "field_repair",
           "name": "Field Repair",
-          "text": "fix one breakdown a day without parts",
+          "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed",
           "level": 30
         },
         {
           "id": "overclock",
           "name": "Overclock",
-          "text": "push one machine past its rating, at the cost of wear",
+          "text": "one machine you wrench runs past Create's speed limit without breaking, for twice its stress",
           "level": 50
         },
         {

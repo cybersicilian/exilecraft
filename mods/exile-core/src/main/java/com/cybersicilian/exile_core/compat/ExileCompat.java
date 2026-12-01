@@ -50,7 +50,7 @@ public final class ExileCompat {
         game.addListener((AddReloadListenerEvent e) -> e.addListener(MachineXpTable.INSTANCE));
 
         ModList mods = ModList.get();
-        if (mods.isLoaded(CREATE)) CreateCompat.init(game);
+        if (mods.isLoaded(CREATE)) CreateCompat.init(modBus, game);
         if (mods.isLoaded(AE2)) Ae2Compat.init(game);
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);

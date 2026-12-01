@@ -39,7 +39,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 3
+    "act": 4
   },
   "createaddition:small_light_connector": {
     "category": "lamp",

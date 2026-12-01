@@ -3,13 +3,13 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "bits_n_bobs:headlamp": {
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "bits_n_bobs:black_large_nixie_tube": {
     "category": "decor",

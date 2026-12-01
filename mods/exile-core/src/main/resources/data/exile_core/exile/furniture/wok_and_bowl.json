@@ -3,48 +3,48 @@
     "category": "seat",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:ingredient_cubby": {
     "category": "storage",
     "value": 2,
     "room": "kitchen",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:paper_lantern": {
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:rattan_basket": {
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:rattan_chair": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:rattan_mat": {
     "category": "rug",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:rattan_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "wok_and_bowl:tatami_mat": {
     "category": "rug",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   }
 }

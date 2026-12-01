@@ -249,7 +249,7 @@
     "category": "decor",
     "value": 1,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:hazel_seaglass_lamp": {
     "category": "lamp",
@@ -399,7 +399,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "dustydecorations:plushie": {
     "category": "decor",

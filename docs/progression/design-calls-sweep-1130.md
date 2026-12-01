@@ -455,7 +455,18 @@ Ian declined the question card, so the recommended defaults stand. Each is rever
 
 1. **#1267, Engineering's breakdown lines become wrench and build verbs:** Field Repair fixes a broken contraption
    block on the spot, diagnose reads a machine's stress or throughput, Engineering XP comes from building and
-   wrenching machines, and Overclock costs fuel or stress instead of wear.
+   wrenching machines, and Overclock costs fuel or stress instead of wear. As built:
+   - **"Broken" is Create's own break:** Create pops a kinetic block when over-speed or a gear conflict hits it
+     (`RotationPropagator`). Field Repair (30) wrenches such a machine back onto its spot with no new part; Overclock
+     (50) lets one wrenched machine run past Create's speed limit without breaking, for twice its stress (stress, not
+     fuel: every Create machine has stress, few burn fuel). Neither is read by code yet: #1274.
+   - **Diagnose (60) is wired:** from Engineering 60 a wrench in hand counts as Create's goggles
+     (`compat/Diagnose`, added to `GogglesItem`'s predicates), so Create's overlay reads a machine's speed and stress
+     without goggles on. Belt Sense (Architect 30) keeps throughput on belts and pipes.
+   - **`trained_by`** drops "repairing breakdowns" and names what pays today: building machines and multiblocks, a
+     machine's first run of each recipe, wiring, and driving machines (#956). Wrenching a broken machine back pays
+     once Field Repair is wired (#1274).
+   - Percussive Maintenance, a niche skill, still rests on a breakdown state: #1275.
 2. **#1266, spare parts stays Engineering's passive:** it is the same "spare one" verb that Construction, Tailoring and
    Cooking use at their stations.
 3. **#1259, First Aid's knockdown notice stays:** it shows once per player per world, until confirmed. It is the only
