@@ -141,13 +141,13 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 
 1. #1571 Exile Portals spike, a remote-volume window under Sodium and Iris.
 2. #1572 Exile Portals: windows, far-side sync, render and crossing.
-3. #1573 the Descent lands in the Undergarden; Undergarden portals never light.
-4. #1574 layer seams: dig through a floor into the layer below.
-5. #1575 the Core dimension and the crossing through the centre.
+3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
+4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
+5. #1575 the Core dimension and the crossing through the centre. **Built** (01344283).
 6. #1576 the Rising, the south-pole shaft with mouths in every layer.
 7. #1577 realm portals and the ziggurat's Egress on Exile Portals.
 
-#1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does.
+#1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 
 ## Calls
 

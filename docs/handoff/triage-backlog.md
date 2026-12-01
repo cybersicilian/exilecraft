@@ -1,5 +1,12 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, globe pass)
+
+- Agents: [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) large: tightening, phase 2 next (collapse what repeats: one kitchen [#1384](https://github.com/cybersicilian/exilecraft/issues/1384) first, then decor sets, power tiers #1385); done per pillar as [TIGHTENING.md](docs/progression/TIGHTENING.md) says. Small: [#1528](https://github.com/cybersicilian/exilecraft/issues/1528) confirm or file the 55 hook rows.
+- Agents: [#1405](https://github.com/cybersicilian/exilecraft/issues/1405) large: finer advancements; plan in [granular-plan.md](docs/progression/acts/granular-plan.md); next the act lanes #1407 and #1408.
+- Agents: [#1518](https://github.com/cybersicilian/exilecraft/issues/1518) medium: edit a wand's deck on the Arcana bench worktop (logic cards are written there with a sigil per test, #1499; compiled, not booted); then unravelling ([#1028](https://github.com/cybersicilian/exilecraft/issues/1028)).
+- Agents: [#1468](https://github.com/cybersicilian/exilecraft/issues/1468) small: stumps and crates for the seven pack woods that have none; done as the issue says.
+
 ## Moved from HANDOFF.md Triage (2026-12-01)
 
 - Human (Ian) and agents (one game slot): mod wave 1201 (Underground Bunkers, Cosy Critters, Drop the Meat, Hexalia, Create: Molten Metals; calls in `docs/progression/design-calls-mod-wave-1201-{a,b,c,d}.md`) is wired but not booted: in-world checks [#1466](https://github.com/cybersicilian/exilecraft/issues/1466), [#1460](https://github.com/cybersicilian/exilecraft/issues/1460), [#1495](https://github.com/cybersicilian/exilecraft/issues/1495), [#1496](https://github.com/cybersicilian/exilecraft/issues/1496), [#1493](https://github.com/cybersicilian/exilecraft/issues/1493); then re-index the pack and rerun `structure_loot.py --only 'underground_bunkers:*'` once the jars are in pack-run. Open calls: [#1494](https://github.com/cybersicilian/exilecraft/issues/1494) metals with no kept molten fluid (aluminium/tungsten contradiction), [#1497](https://github.com/cybersicilian/exilecraft/issues/1497) Hexalia gear as Tinkers prefabs, [#1498](https://github.com/cybersicilian/exilecraft/issues/1498) taxonomy species files. Fast Server Pings ported as `mods/fast-server-pings` (client only; in-game checks [#1467](https://github.com/cybersicilian/exilecraft/issues/1467)). Goety: Awaken cut (#1461 closed).
