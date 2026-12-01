@@ -325,3 +325,38 @@ hook** (acid), with 34 more recipes removed and 6 more rewritten.
   frameworks' table, which names ChemLib's acid, so the coordinator should confirm.
 - **check_merges**: nothing from late-tech. create-power's three Diesel rows name `oritech:still_oil` and
   `still_diesel`, which are fluid ids. The item ids are `oritech:still_oil_bucket` and `still_diesel_bucket`.
+
+## Collapse pass (2026-12-01, #1385, #1403)
+
+Rule 1 and rule 2 over the rows the `oritech:*` and `celestech:*` catch-alls had let in. Read from CelesTech's jar
+(0.1.10: `mejoras/TipoMejora`, `AlmacenMejoras`, `astro/TipoAstro`, the machines' block entities, `data/celestech/implantes`,
+its wiki pages) and the Oritech fork's source. Nothing was booted.
+
+- **Upgrade chips.** A board takes one chip of a type, so a level is a number on the same slot.
+  - Speed, efficiency, yield and capacity I-III are `hook` rows naming #1399 (Ian: Oritech's addons are the one upgrade
+    system); they stay playable until CelesTech's boards read an Oritech addon, then go with their recipes.
+  - Cadence, fleet, hold, rapid repair, recycling, slow burn and stability keep level I with its verb; levels II-III
+    are cut for it (recipes removed).
+  - Throughput I-III, reach and solar tracker fit only cut machines (energy bank, water pump, solar panel): cut.
+    Auto-loading fits no board (the mod switches the type off): hidden.
+  - The one-level chips each have their verb recorded (cooling, network, telemetry, insulation, weather shield, fast
+    crane, auto-aim, auto-scanner, both analysis chips, minor body tracking, targeted prospecting, assisted return).
+    Cooling matters only above a 2x work rate, which only a Speed Chip III reaches: it goes with #1399's mapping.
+- **Tiers that are verbs, kept.** A containment cell holds stars up to its tier (I-V, three or four kinds each). A big
+  machine's casing tier decides which fabricator recipes and stars it takes, and is raised in place from its TIER tab.
+  An implant table fabricates only the implant families of its tier or lower (13, 13, 9, 7 and 3 families, the
+  last three counting the cut implanted pocket). On the
+  small two-block machines a tier is speed and buffer only.
+- **Machines.** The resonant pulverizer is cut for Create's crushing wheels: its four live recipes (ilmenite and
+  lithium dust) were Create crushing recipes already. The magnetic rolling mill (star-alloy plates), plasma arc
+  furnace (titanium under argon) and gas centrifuge (argon, helium, nitrogen, deuterium; code-made) keep, each with
+  the recipes only it runs. Oritech's powered furnace keeps as the wired furnace of power-tiers step 3 (#1347).
+- **Frame machines.** Oritech's destroyer, placer and fertilizer are cut for Create's drill and harvester, the deployer
+  and Create: Biomass's fertilizer; the machine frame and crop filter served only them. The quarry, silk-touch and
+  hunter addons stay for the Enderic Laser. The pump keeps: water it pumps is endless (the Act 7 unlock of rule 5,
+  with Create's hose pulley set finite), and it drains an oil spring source by source.
+- **Machine cores 1-3** keep as the audit left them; each step lets addons chain one layer further (two, three, four).
+
+Found, not fixed here: 31 implant families' level I rows sit at Act 8 (pacing move `implants-tier-1`) while the table
+tier they need (II-V, `params._tier`) takes Act 9 materials; and `world.py` does not read CelesTech's `salida` and
+`resultado` result keys, so the fabricator's and foundry's products are invisible to `check_holes.py`.

@@ -209,7 +209,9 @@ for t, note in (("ritual_animal_summon", "Animals from nothing"), ("ritual_conju
                 ("ritual_fertility", "Breeds animals; drains Source (bridge)"), ("ritual_containment", "Puts a mob in a jar; drains Source (bridge)")):
     arc(t, t.replace("ritual_", "Ritual: "), 7, "Tablet with certus quartz (Act 7): an infinite ritual", "recipe", BRAZ,
         notes=note + ". Nothing infinite before Act 7")
-arc("ritual_warping", "Ritual: warping", 8, "A warp scroll (Act 8)", station=BRAZ)
+arc("ritual_warping", "Ritual: warping", 8, "A warp scroll (Act 8)", station=BRAZ,
+    notes="verb: performed at a brazier fed an inscribed warp scroll: sends every creature standing near to the scroll's place; "
+          "the scroll alone carries only its reader (#1385)")
 # Cut under the old rule 1, back as roads beside the Create machine (#1137); the cut rows below are what they were
 RITUAL_ROADS = {
     "ritual_burrowing": ("Tablet at the brazier; a Tinkers pick head replaces the cut iron pickaxe in its recipe",

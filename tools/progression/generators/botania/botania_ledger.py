@@ -179,8 +179,10 @@ r("mana_pump", "Mana Pump", "block", 4, "livingrock, manasteel", "keep", notes="
 r("*mana_spreader", "Mana spreaders (and wool-covered ones)", "block", 3, "livingwood, copper, petal, Resonium (Act 3)", "recipe",
   station="exile:arcana_bench", skill="arcana", notes="The one wireless Resonance carrier")
 r("*pulse_mana_spreader", "Pulse Mana Spreader", "block", 3, "a mana spreader and redstone", "keep", skill="arcana")
-r("*elven_mana_spreader", "Elven Mana Spreader", "block", 6, "dreamwood and elementium", "keep", skill="arcana")
-r("*gaia_mana_spreader", "Gaia Mana Spreader", "block", 8, "an elven spreader, dragonstone, gaia spirit", "keep", skill="arcana")
+cut("*elven_mana_spreader", "Elven Mana Spreader (and wool-covered ones)", "block", "botania:mana_spreader",
+    notes="Rule 2 (#1385): the mana spreader with bigger numbers (more mana a burst, faster, farther; Botania's own entry: 'Better spreaders, that's it'). More throughput is more spreaders. Recipe removed (collapse_power)")
+cut("*gaia_mana_spreader", "Gaia Mana Spreader (and wool-covered ones)", "block", "botania:mana_spreader",
+    notes="Rule 2 (#1385): the elven spreader with bigger numbers again ('upgrades pretty much all around'). Recipe removed (collapse_power)")
 r("spreader_turntable", "Spreader Turntable", "block", 3, "livingwood and a sticky piston", "keep")
 r("mana_detector", "Mana Detector", "block", 3, "livingrock, redstone, target", "keep")
 r("mana_void", "Mana Void", "block", 4, "livingrock and obsidian (Act 4)", "keep")

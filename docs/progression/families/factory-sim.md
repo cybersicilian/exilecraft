@@ -71,7 +71,7 @@ empty.
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
-| Lane belts, splitters, mergers | Keep (Ian: lanes from Act 7) | 7 | tech: simulated long-haul throughput |
+| Lane belt, splitters, mergers | Keep (Ian: lanes from Act 7). One belt, 60 items a minute: Mk2 and Mk3 differed only in speed and are cut (rule 2, #1385); more throughput is more lanes | 7 | tech: simulated long-haul throughput |
 | Machine (constructor) | Keep, recipes from pack data; its recipe menu stays until stations pick recipes by out-crate sample (#693) | 7 | tech |
 | Its resource nodes | Cut: miners read real ore and deposits form far out (#1271). Its worldgen stays off; node blocks kept for old worlds (no items) | - | |
 | Its plates, rods, wire | Merge into `#c:plates/iron`, `#c:rods/iron`, `#c:plates/copper`, `#c:wires/copper` (built; Almost Unified folds and hides them) | - | |
