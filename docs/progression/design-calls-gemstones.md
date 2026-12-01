@@ -1,0 +1,66 @@
+# Design calls: gemstones
+
+Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over its file budget. The system is
+[docs/gemstones.md](../gemstones.md); the roster is [gems.json](gems.json) ([gems.md](gems.md)). Umbrella #1517.
+
+## Ian's calls (2026-12-01, by question card)
+
+Asked after "Gemstones - we need to flesh out this system substantially. Emeralds, diamonds, etc."
+
+1. **Gem identity.** Options: (a) every Apotheosis gem becomes a mineral whose lore fits its bonus, with the spell
+   gems as the quartz family; (b) keep the abstract gems as mob drops and add mineral gems beside them; (c) minerals
+   stay bulk materials and the socket gems stay abstract. Recommended (a). **Ian: (a).**
+2. **Grades.** Options: (a) two grades: ore drops the bulk item, and a rare gem-quality rough is the socket gem; (b)
+   cut any stone: any bulk stone can go on the wheel and come off a gem, several bulk stones a gem; (c) both.
+   Recommended (a). **Ian: (b), cut any stone.**
+3. **Roster size.** Options: (a) only the minerals that map onto existing gems (about 36); (b) those plus about six
+   new kinds; (c) a big catalogue, dozens more, each with its own bonus and home. Recommended (a). **Ian: (c).** The
+   roster has 79: 23 renamed, 13 spell gems and 43 new combat gems.
+4. **Extras** (multi-select): ruby lasers and sapphire glass; gem pockets; gem critters; gem staves. **Ian: all
+   four.**
+
+## Defaults applied under those calls (rule 10)
+
+1. **A parcel cuts one gem.** Four of a bulk item, or one specimen or block, cut one gem at the mineral's lowest
+   purity. Higher purity comes from finds or from Apotheosis's own upgrade cost (a second gem of the same purity, dust
+   and material), where a cut-from-bulk gem counts as the second gem. Options were one bulk stone a gem (too cheap
+   once diamonds and amethyst are plentiful) or a parcel sized by the mineral. Four keeps the regrowing crystals
+   (budding amethyst, Quark corundum) slow.
+2. **Purity sets the pattern.** Cracked and chipped a dome, flawed a table, normal a step cut, flawless a rose,
+   perfect a brilliant: Apotheosis 8.9's purities in place of the rarities the gemcutting doc was written against.
+   Gemcutting 45's fixed unlock opens step and rose.
+3. **Three cut styles.** `facet` follows the ladder; `cabochon` (opaque stones and ones with a play of light) is a dome
+   at every purity, with more cells as it rises; `whole` (pearl) is set as found. The early finds are mostly
+   cabochons, so a new cutter starts on easy stones.
+4. **The mapping is by lore and bonus.** Each of Apotheosis's 23 gems took the mineral whose folklore or physics
+   matches what it does (Breach, armour pierce, is the hardest stone; Warlord is ruby, the warrior's stone; Guardian
+   is sapphire; Lightning is tourmaline, which charges when heated; Blood Lord is garnet). Any single mapping is easy
+   to change in `gems.json` if Ian wants another.
+5. **Spell gems are quartzes.** Quartz is the Resonance mineral (certus stores it, amethyst tunes it), and spell gems
+   already need electrum. Iron's 3.16.4 ships no spell gem data, only the art, so the 13 ledger rows for
+   `apotheosis:gems/<school>` described gems that weren't in play; the quartz family defines them (#1509).
+6. **One verb per gem, enforced.** `check_gems.py` fails on a repeated verb. The new gems use verbs no existing gem
+   has: attributes Apotheosis's gems leave unused (safe fall, sweeping, jump, sneaking speed, water movement, burning
+   time, armour and protection shred, current-health damage, overheal), effects on the target (glowing, levitation,
+   wither, grievous wounds, sundering, irradiation, a moment's stillness) and Apothic enchantments (Boon of the
+   Earth, Scavenger, Tempting, Nature's Blessing, Life Mending, Stable Footing, Rebounding, Reflective Defenses,
+   Shield Bash, Frost Walker, Fire Aspect). Ghost Health is skipped: Apothic Attributes 2.11.0 marks it "Not Yet
+   Implemented".
+7. **Thirteen verbs need a hook** (#1511), grouped into a few general bonus types rather than one per gem: effect
+   ward, worn effect with a condition, by daylight, Sight, aura, calm, mount ward, storm call, skill XP.
+8. **Opal's XP bonus.** Splendor gives experience gained on weapons and tools; XP is gone (rule 8), so that line
+   becomes Resonance gain, or is dropped if the pack has no attribute for it (#1510).
+9. **Homes by geology, acts smoothed.** Each home is a pack place where the mineral really forms. Gems whose home
+   spans two acts (the Frontier biomes are Acts 3-4) or fits a later ring were moved later, so the count runs 4, 7,
+   18, 18, 14, 5, 4, 3, 3, 2, 1 over Acts 0-10 (it was 26 at Act 3 and thin after). The back half waits on Acts 7-10
+   being built (#1380).
+10. **Named on find.** A gem's kind shows when it is found. The assay kit (#983) stays for specimens, so gems cost no
+    identifying click. A specimen is also a rough: cutting it spends the display piece.
+11. **Renewables.** Budding amethyst and Quark corundum regrow as before (#949). Synthetic diamond stays Act 7 (Create
+    Diamond Factory); synthetic ruby and sapphire come at Act 8 from a flame-fusion furnace, when chromium is
+    isolated. Gem critters regrow nothing before Act 7.
+12. **The Gemcutter trades.** Coins for cut gems, by purity, and the rough of the town's ring for coins. Trade is a
+    lawful coin source (the coin rule); emerald is never money (rule 8).
+13. **Elements the formulas bring.** Boron, fluorine, manganese, strontium, vanadium and zirconium are not on the
+    Chemist's Chart. Each takes an isolation act beside the elements its process already makes, or is recorded as a
+    trace, by #371's rule (a) (DESIGN-CALLS "Elements only makeups hold"). Part of #1510.

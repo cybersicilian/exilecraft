@@ -5,16 +5,20 @@ gunsmithing does ([guns-and-brewing.md](guns-and-brewing.md)). Stones are worked
 together on the assembly bench from Tinkers parts. Gems are set at the vise. No menu opens anywhere. Every step reuses
 a station or a rule the pack already has; the one new block is the lapidary wheel.
 
-What stays: Apotheosis owns gems. They keep their kinds, rarities, bonuses, act-by-world-tier drops and upgrade costs.
+What stays: Apotheosis owns gems. They keep their kinds, purities, bonuses, act-by-world-tier drops and upgrade costs.
 Only the screens are replaced, as gunsmithing replaced Iron's and CGS's.
+
+Since 2026-12-01 every gem is a mineral, and any stone of that mineral can be cut (Ian): Apotheosis's kinds carry
+minerals' names, the catalogue holds 79, and a mined diamond or emerald goes on the wheel. Which gems exist, where
+they form and what each does is [gemstones.md](gemstones.md); this page is how they are cut, set and worn.
 
 ## The pieces
 
 | Step | Where | Reuses | Trains |
 | --- | --- | --- | --- |
-| Rough stone | Drops, geodes, Heartstone, rockhounding (#315) | Apotheosis gem drops | - |
+| Rough stone | Drops, mined bulk stones, specimens, geodes, Heartstone, rockhounding, gem pockets ([gemstones.md](gemstones.md) § Finds) | Apotheosis gem drops; the bulk items | - |
 | Cut | Lapidary wheel (new block) | `PixelFace` and the forging draw grid; Worktop | Gemcutting |
-| Upgrade rarity | Lapidary wheel | Apotheosis's own upgrade costs | Gemcutting |
+| Upgrade purity | Lapidary wheel | Apotheosis's own upgrade costs | Gemcutting |
 | Band, setting, chain | Anvil (forged small), or a clay mould (cast copper) | Forging rows; pottery moulds | Smithing |
 | Jewel | Assembly bench | `PlanSource`, the hammer fit, `ToolGrade` | Gemcutting |
 | Set or pry a gem | Gunsmith's vise | `ItemFitter` | Gemcutting |
@@ -23,8 +27,14 @@ Only the screens are replaced, as gunsmithing replaced Iron's and CGS's.
 
 An Apotheosis gem drops **rough**: the same item with no `exile_tinkers:cut` component. A rough stone has its own
 model (one rough sprite per gem kind's colour, drawn by the vanilla rules), can't be socketed, and its tooltip names
-only the gem kind and how big the stone is. That size is its rarity, said in words. No new item is added for any gem
+only the gem kind and how big the stone is. That size is its purity, said in words. No new item is added for any gem
 kind. Rockhounding crystals and Mining's Heartstone (Gemcutting Rockhound 90) give rough stones too.
+
+**Parcels (cut any stone).** The wheel also takes a mineral's bulk item, specimen or block, the `rough` list in
+[progression/gems.json](progression/gems.json): four bulk stones (a diamond, an emerald, an amethyst shard, a Quark
+corundum cluster...) or one specimen or block make a parcel, and a parcel cuts one gem at the mineral's lowest purity.
+A cut-from-parcel gem counts as the second gem in an upgrade, so bulk climbs the purity ladder by being cut and
+joined.
 
 ## The lapidary wheel
 
@@ -32,25 +42,29 @@ A flat wheel on a bench, turned by a crank (Act 1, Gemcutting 1; it takes over f
 the Arcana bench).
 
 - **Set a stone.** Use a rough stone on the wheel and it lies on the lap, shown through the Worktop.
-- **Choose nothing.** The pattern is the stone's rarity, so the stone tells you what it can become. A common stone
-  is a cabochon (a dome, few cells), uncommon a table cut, rare a step cut, epic a rose cut and mythic a brilliant
-  (many small facets). The pattern is chalked over the stone's 16x16 face, like a part's sprite on the anvil
-  (`forge/PixelFace`, the forging `DrawGrid`).
+- **Choose nothing.** The pattern is the stone's purity, so the stone tells you what it can become. A cracked or
+  chipped stone is a cabochon (a dome, few cells), flawed a table cut, normal a step cut, flawless a rose cut and
+  perfect a brilliant (many small facets). A mineral cut `cabochon` in the roster (opaque, or with a play of light) is
+  a dome at every purity, with more cells as it rises; a `whole` one (pearl) is drilled, not cut, in one use. The
+  pattern is chalked over the stone's 16x16 face, like a part's sprite on the anvil (`forge/PixelFace`, the forging
+  `DrawGrid`).
 - **Grind.** Each use grinds the cell you aim at. A facet is done when every cell in it is ground. If you grind past
   a facet's line, the stone loses that cell, and the missing cells show on the cut gem the way carved parts show
   their tears (`forge/Carved`).
 - **Finish.** When the last facet is ground, the gem pops off cut, with a grade made the way a forged part's grade
-  is made: the cells kept against the pattern. A cut that loses too much drops one rarity, so the stone is cut
+  is made: the cells kept against the pattern. A cut that loses too much drops one purity, so the stone is cut
   smaller. Grinding through the middle shatters it into gem dust.
 - **Sneak-use with an empty hand** lifts the stone back off, with its work kept on it.
 
-Cutting rare and epic patterns needs Gemcutting 45, which is the skill's fixed unlock. Below that level the wheel
-won't take the stone, and a cue says why.
+Cutting the step and rose patterns (normal and flawless stones) needs Gemcutting 45, which is the skill's fixed
+unlock. Below that level the wheel won't take the stone, and a cue says why.
 
-**Upgrading rarity** (the Gem Cutting Table's job) also happens on the wheel. Set a cut gem on the wheel, then use
-the upgrade's materials on it: the same-kind gems, the gem dust and the rarity material, read from Apotheosis's own
-upgrade recipe so that its costs stay. They lie on the lap beside the gem. Then grind the next rarity's pattern over
-the gem. The Gem Cutting Table is hidden once the wheel lands, and its menu never opens.
+**Upgrading purity** (the Gem Cutting Table's job) also happens on the wheel. Set a cut gem on the wheel, then use
+the upgrade's materials on it: a second gem of the same kind and purity, the gem dust and the rarity material, read
+from Apotheosis's own upgrade recipe so that its costs stay. They lie on the lap beside the gem. Then grind the next
+purity's pattern over the gem. The Gem Cutting Table is hidden once the wheel lands, and its menu never opens.
+
+The wheel also grinds the laser's **ruby rod** from red corundum (#1516).
 
 ## Jewel parts
 
@@ -121,3 +135,5 @@ Apotheosis sockets: Tinkers gear, guns, accessories and jewels.
   category.
 - [#685](https://github.com/cybersicilian/exilecraft/issues/685): setting and prying at the vise, sigils as fittings, refusing the smithing-table route, and cutting the
   vials.
+- [#1517](https://github.com/cybersicilian/exilecraft/issues/1517): gemstones, every gem a mineral (the roster, finds,
+  parcels, gem staves on the jewel plans, the ruby rod); its pieces are listed in [gemstones.md](gemstones.md) § Work.

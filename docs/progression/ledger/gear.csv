@@ -518,25 +518,26 @@ tconstruct,recipe:tconstruct:smeltery/casting/diamond/smithing_template,Template
 tconstruct,config:tconstruct-common,Tinkers common config,config,0,"No starting book, no cheap netherite, no wandering-trader ancient tools, no gravel-to-flint crafting, no ingotless compat alloys",,,,config,config,,
 mantle,mechanic:mantle:library,Neo Mantle,mechanic,0,Library for Neo Tinkers'; no content,,,,keep,,,
 apotheosis,apotheosis:*,Apotheosis (default),item,2,Apotheosis content not placed below,,,,keep,,,
-apotheosis,apotheosis:gem,Gem,item,1,"Drops from mobs and bosses by world tier; socketed at the smithing table, cut at the gem cutting table",,,,keep,,,world tier follows the act (hook)
-apotheosis,apotheosis:gems/core/*,Core gems,item,1,"Any mob, by world tier: Haven acts 0-1, Frontier 2-3, Ascent 4-5, Summit 6-8, Pinnacle 9-11",,,,keep,,,
-apotheosis,apotheosis:gems/overworld/*,Overworld gems,item,1,Overworld mobs and bosses,,,,keep,,,
-apotheosis,apotheosis:gems/the_nether/*,Nether gems,item,4,The Nether (Act 4),,,,keep,,,
-apotheosis,apotheosis:gems/the_end/*,End gems,item,8,The End (Act 8),,,,keep,,,
-apotheosis,apotheosis:gems/twilight/*,Twilight gems,item,5,Twilight Forest,,,,keep,,,
-apotheosis,apotheosis:gems/blood,Blood gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/cast_time,Cast Time gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/cooldown,Cooldown gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/evocation,Evocation gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/fire,Fire gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/holy,Holy gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/ice,Ice gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/intelligent,Intelligent gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/lightning,Lightning gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/nature,Nature gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/spell_resist,Spell Resist gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/summoning,Summoning gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
-apotheosis,apotheosis:gems/ender,Ender gem (Iron's Spells),item,3,Spell gems: magic opens with Resonium at Act 3,,,,keep,,,
+apotheosis,apotheosis:gem,Gem,item,1,"Every gem is a mineral (docs/gemstones.md): found by rockhounding, Heartstone, gem pockets, critters, drops and trade; cut from its rough or a parcel of bulk stones on the lapidary wheel; set at the vise",,,,keep,,,world tier follows the act (hook); 79 kinds in docs/progression/gems.json (#1517)
+apotheosis,apotheosis:gems/core/*,"Core gems (Aquamarine, Carnelian, Diamond, Hematite, Jade, Moonstone, Obsidian, Opal, Ruby, Sapphire, Sunstone, Tiger's Eye, Tourmaline)",item,1,"Any mob, by world tier: Haven acts 0-1, Frontier 2-3, Ascent 4-5, Summit 6-8, Pinnacle 9-11",,,,keep,,,"renamed to minerals, bonuses kept (#1510)"
+apotheosis,apotheosis:gems/overworld/*,"Overworld gems (Emerald, Imperial Topaz, Malachite)",item,1,Overworld mobs and bosses,,,,keep,,,"renamed to minerals, bonuses kept (#1510)"
+apotheosis,apotheosis:gems/the_nether/*,"Nether gems (Fire Opal, Garnet, Zircon)",item,4,The Nether (Act 4),,,,keep,,,"renamed to minerals, bonuses kept (#1510)"
+apotheosis,apotheosis:gems/the_end/*,"End gems (Moldavite, Purpurite)",item,8,The End (Act 8),,,,keep,,,"renamed to minerals, bonuses kept (#1510)"
+apotheosis,apotheosis:gems/twilight/*,"Twilight gems (Labradorite, Moss Agate)",item,5,Twilight Forest,,,,keep,,,"renamed to minerals, bonuses kept (#1510)"
+apotheosis,apotheosis:gems/blood,Blood gem (Iron's Spells): Bloodstone,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/bloodstone,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Bloodstone defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/cast_time,Cast Time gem (Iron's Spells): Rose Quartz,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/rose_quartz,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Rose Quartz defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/cooldown,Cooldown gem (Iron's Spells): Smoky Quartz,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/smoky_quartz,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Smoky Quartz defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/evocation,Evocation gem (Iron's Spells): Aventurine,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/aventurine,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Aventurine defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/fire,Fire gem (Iron's Spells): Citrine,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/citrine,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Citrine defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/holy,Holy gem (Iron's Spells): Rock Crystal,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/rock_crystal,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Rock Crystal defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/ice,Ice gem (Iron's Spells): Snow Quartz,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/snow_quartz,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Snow Quartz defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/intelligent,Intelligent gem (Iron's Spells): Agate,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/agate,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Agate defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/lightning,Lightning gem (Iron's Spells): Rutilated Quartz,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/rutilated_quartz,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Rutilated Quartz defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/nature,Nature gem (Iron's Spells): Chrysoprase,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/chrysoprase,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Chrysoprase defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/spell_resist,Spell Resist gem (Iron's Spells): Jasper,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/jasper,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Jasper defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/summoning,Summoning gem (Iron's Spells): Onyx,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/onyx,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Onyx defines it (#1509), set in electrum only"
+apotheosis,apotheosis:gems/ender,Ender gem (Iron's Spells): Amethyst,item,3,Spell gems: magic opens with Resonium at Act 3,,,,hook,datapack,exile_tinkers:spell/amethyst,"Iron's 3.16.4 ships this gem's art but no gem data, so it is not in play; the quartz spell gem Amethyst defines it (#1509), set in electrum only"
+exile_tinkers,mechanic:exile_tinkers:mineral_gems,Every gem a mineral,mechanic,0,Each gem's act is the act its home opens (docs/progression/gems.json); cut on the lapidary wheel from Act 1,,,,hook,datapack,,"Ian 2026-12-01 (#1517): 23 Apotheosis gems renamed (#1510), 43 new combat and 13 spell gems as data (#1509), 13 hook verbs (#1511), finds (#1512), pockets (#1513), critters (#1514), staves (#1515), ruby rod and sapphire glass (#1516)"
 apotheosis,apotheosis:gem_dust,Gem Dust,item,1,Salvaged gems,apotheosis:salvaging_table,,,keep,,,
 apotheosis,apotheosis:gem_fused_slate,Gem-Fused Slate,item,2,Gem dust on deepslate,,,,keep,,,
 apotheosis,apotheosis:god_fused_pearl,God-Fused Pearl,item,8,Ender pearl with gem dust,,,,keep,,,

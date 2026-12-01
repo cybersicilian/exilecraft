@@ -40,6 +40,10 @@ Status key:
 - "(C*n* applied)": the call's default was applied on 2026-11-30 (#404); Ian can overrule it in `DESIGN-CALLS.md`
   § materials, calls 9-18.
 
+Gems (Ian, 2026-12-01): every socket gem is a mineral, and its socket bonus is its verb, one per gem, unique across the
+79 in [gems.json](gems.json) (checked by `tools/progression/check_gems.py`). Only minerals with a job beyond sockets
+have a row here.
+
 | Material | Act | Signature role | Where | Status |
 | --- | --- | --- | --- | --- |
 | Wood, each species | 0 | Handles. A species' density sets its trait | gear | ok |
@@ -123,7 +127,10 @@ Status key:
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
 | Reinforced echo shard (Deeper and Darker) | 6 | None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed | - | cut for resonarium's Sonic Ward (#347) |
 | Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient | machine | ok (C9 applied) |
-| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
+| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds ([gemstones.md](../gemstones.md)). Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
+| Ruby (red corundum) | 2 | The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8. Also the Warlord socket gem | machine, gear | ok (Ian, 2026-12-01) |
+| Sapphire (blue corundum) | 2 | The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516). Also the Guardian socket gem | machine, gear | ok (Ian, 2026-12-01) |
+| Corundum, the other seven colours | 2 | Socket gems only, one verb each (padparadscha, yellow, green, indigo, violet, white and black star sapphire, [gems.md](gems.md)); the crystal blocks, panes and lamps are decor | gear, world | ok (Ian, 2026-12-01) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
 | Certus quartz | 7 | Stores Resonance charge | magic | ok |
 | Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
