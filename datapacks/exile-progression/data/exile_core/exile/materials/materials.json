@@ -268,6 +268,14 @@
       "act": "8",
       "frees": "Li, Al, Si",
       "notes": "CelesTech's lithium; the ore data pack places it"
+    },
+    {
+      "id": "enderite",
+      "name": "Enderite",
+      "mineral": "Enderite, nullium (Nl) bound in end stone",
+      "act": "8",
+      "frees": "Nl; the end stone gives Si, O",
+      "notes": "Exile Wilderness's outer-End ore (#1073); the ore data pack places it (size 4, 16 tries a chunk). Smelted to the enderite ingot: the Tinkers head with Displace, and the Act 8 head that mines the tier-8 ores (#929)"
     }
   ],
   "materials": [
