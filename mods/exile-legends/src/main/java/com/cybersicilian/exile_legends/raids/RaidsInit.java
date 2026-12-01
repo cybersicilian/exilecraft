@@ -66,7 +66,6 @@ public final class RaidsInit {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(RAIDER_TROPHY.get());
         });
         IEventBus game = NeoForge.EVENT_BUS;
-        game.addListener((AddReloadListenerEvent e) -> e.addListener(Names.INSTANCE));
         game.addListener((AddReloadListenerEvent e) -> e.addListener(Forces.INSTANCE));
         // Factions: who a force is to a town, and how the town stands with it (#1239).
         game.addListener((AddReloadListenerEvent e) -> e.addListener(com.cybersicilian.exile_legends.factions.Factions.INSTANCE));
@@ -97,38 +96,6 @@ public final class RaidsInit {
         game.addListener(Eruptions::onStopping);
         game.addListener(DreadHunt::onServerTick);
         game.addListener(DreadHunt::onStopping);
-    }
-
-    /** Raid leader names: data/&lt;ns&gt;/legends/raids/*.json with "first" and "second" lists, merged. */
-    public static final class Names extends SimpleJsonResourceReloadListener {
-        public static final Names INSTANCE = new Names();
-        private volatile List<String> firsts = List.of();
-        private volatile List<String> seconds = List.of();
-
-        private Names() {
-            super(new com.google.gson.Gson(), "legends/raids");
-        }
-
-        @Override
-        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-            List<String> f = new ArrayList<>(), s = new ArrayList<>();
-            files.values().forEach(json -> {
-                if (!json.isJsonObject()) return;
-                JsonObject o = json.getAsJsonObject();
-                if (o.has("first")) o.getAsJsonArray("first").forEach(x -> f.add(x.getAsString()));
-                if (o.has("second")) o.getAsJsonArray("second").forEach(x -> s.add(x.getAsString()));
-            });
-            firsts = List.copyOf(f);
-            seconds = List.copyOf(s);
-        }
-
-        public List<String> firsts() {
-            return firsts;
-        }
-
-        public List<String> seconds() {
-            return seconds;
-        }
     }
 
     /**

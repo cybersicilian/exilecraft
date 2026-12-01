@@ -184,7 +184,7 @@ structure's content stays where the ledger put it.
 
 **Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
 and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
-Their watchtowers, halls and forts all carry that one thread.
+Their watchtowers, halls and forts all carry that one thread. Each culture names its people in its own tongue (docs/naming.md).
 
 **Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
 Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are

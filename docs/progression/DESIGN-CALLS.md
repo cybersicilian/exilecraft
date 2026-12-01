@@ -4913,3 +4913,22 @@ them unless they carried a vanilla compass. Calls:
 4. **A site is worth a fortieth of a region** in Exploration XP (weight 0.1 against 4; about 20 per km² estimated
    from rarities), so the many small places add up to about an eighth of the budget without crowding out the rest.
 5. Only chunks generated from now on carry sites; nothing is back-filled into existing worlds.
+
+## Names from many generators (#1540; 2026-12-01)
+
+Ian: "Names should use a combination of racial, syllabic, phonetic, and other generators to ensure a massive
+diversity of names." One engine names every person (docs/naming.md). Defaults applied:
+
+1. **The races are the four cultures already in the lore** (Settler, Starwatch, Artificer, Hollowed), each naming in
+   the syllables the land is named in. No new peoples were invented.
+2. **Townsfolk are mostly Settlers; some families keep old-order names.** Population `townsfolk`: Settler 72,
+   Starwatch 14, Artificer 14, and 22% draw their family name from a second culture. Merchants travel and mix more
+   (Settler 55, Starwatch 20, Artificer 25, 30%). Hollowed names stay with the raiders. Ring-weighted heritage waits on
+   #1542.
+3. **Every culture's given names mix all four kinds** (curated list, syllables, phonemes, a Markov chain trained on the
+   list). Family names add derived ones (patronyms, a place as a surname, trades for Settlers). The old fixed lists
+   (traits.json `names`, raids/names.json, legends/names/record.json) moved into the cultures' corpora; nothing was
+   dropped.
+4. **The Founding Record speaks in its factions' tongues:** the order's people take Artificer (some Starwatch) names
+   and its posts, towers and workshops Artificer place names; survivors and their villages are Settler.
+5. **Coined words pass spelling rules and a deny list** (slurs and crude words) and are redrawn when they fail.

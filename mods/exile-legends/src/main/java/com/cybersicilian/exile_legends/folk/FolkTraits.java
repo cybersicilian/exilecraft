@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile.rules.names.PersonNamer;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -21,11 +23,15 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
  * Loads data/&lt;ns&gt;/legends/traits.json from every namespace into one {@link TraitBook}: traits merge by id (a
- * later pack replaces one), and the likes pools and name lists add up.
+ * later pack replaces one), and the likes pools add up. Names come from Exile Core's peoples (population
+ * {@code townsfolk}, docs/naming.md), read when someone is named, so a reload of either takes effect at once.
  */
 public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> {
     public static final FolkTraits INSTANCE = new FolkTraits();
     private static volatile TraitBook book = TraitBook.EMPTY;
+
+    /** Townsfolk names: the peoples loaded now, population {@code townsfolk}. */
+    static final PersonNamer TOWNSFOLK = (sex, r) -> PeopleNames.peoples().person("townsfolk", sex, r);
 
     private FolkTraits() {}
 
@@ -39,9 +45,6 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
         List<Likes.Material> materials = new ArrayList<>();
         List<Likes.Food> foods = new ArrayList<>();
         List<String> rooms = new ArrayList<>();
-        List<String> given = new ArrayList<>();
-        List<String> female = new ArrayList<>(), male = new ArrayList<>();
-        List<String> family = new ArrayList<>();
         for (String ns : rm.getNamespaces()) {
             Optional<Resource> res = rm.getResource(ResourceLocation.fromNamespaceAndPath(ns, "legends/traits.json"));
             if (res.isEmpty()) continue;
@@ -63,16 +66,11 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
                             o.get("commodity").getAsString()));
                 });
                 if (likes.has("rooms")) likes.getAsJsonArray("rooms").forEach(j -> rooms.add(j.getAsString()));
-                JsonObject names = root.has("names") ? root.getAsJsonObject("names") : new JsonObject();
-                if (names.has("given")) names.getAsJsonArray("given").forEach(j -> given.add(j.getAsString()));
-                if (names.has("female")) names.getAsJsonArray("female").forEach(j -> female.add(j.getAsString()));
-                if (names.has("male")) names.getAsJsonArray("male").forEach(j -> male.add(j.getAsString()));
-                if (names.has("family")) names.getAsJsonArray("family").forEach(j -> family.add(j.getAsString()));
             } catch (Exception e) {
                 ExileLegends.LOG.error("Bad legends/traits.json in {}", ns, e);
             }
         }
-        return new TraitBook(new ArrayList<>(traits.values()), materials, foods, rooms, given, female, male, family);
+        return new TraitBook(new ArrayList<>(traits.values()), materials, foods, rooms, TOWNSFOLK);
     }
 
     private static Trait trait(String id, JsonObject o) {

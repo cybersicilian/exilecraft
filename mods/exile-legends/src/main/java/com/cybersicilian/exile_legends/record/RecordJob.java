@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.record;
 
+import com.cybersicilian.exile.rules.names.Peoples;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -58,10 +60,10 @@ public final class RecordJob {
         waitingForFoundry = false;
         running = true;
         long seed = server.overworld().getSeed();
-        NameParts names = RecordResources.NAMES.parts();
+        Peoples peoples = PeopleNames.peoples();
         Map<String, String> templates = ChronicleTemplates.INSTANCE.templates();
         CompletableFuture.supplyAsync(() -> {
-            FoundingRecord.Result r = FoundingRecord.generate(seed, names);
+            FoundingRecord.Result r = FoundingRecord.generate(seed, peoples);
             return new Done(r, LoreBooks.write(r, templates));
         }, Util.backgroundExecutor()).whenCompleteAsync((done, error) -> {
             running = false;
