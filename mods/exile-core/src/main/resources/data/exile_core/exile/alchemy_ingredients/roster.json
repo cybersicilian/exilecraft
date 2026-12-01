@@ -1,5 +1,5 @@
 {
-  "_comment": "Alchemy tab ingredients. items are vanilla placeholders until the flora, fauna and chemistry threads add the real species and reagents; path legs are [east, north] map units, fully ground.",
+  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; arsenic waits for its Act 5 ore); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground.",
   "ingredients": {
     "sunwort": {
       "items": [
@@ -406,7 +406,7 @@
     },
     "mercury": {
       "items": [
-        "minecraft:ghast_tear"
+        "chemlib:mercury"
       ],
       "path": [
         [
@@ -491,7 +491,7 @@
     },
     "bone_ash": {
       "items": [
-        "minecraft:bone_meal"
+        "chemlib:hydroxylapatite"
       ],
       "path": [
         [
@@ -502,8 +502,7 @@
     },
     "quicklime": {
       "items": [
-        "spawn:shell_fragments",
-        "minecraft:calcite"
+        "chemlib:calcium_oxide_dust"
       ],
       "path": [
         [
@@ -629,7 +628,7 @@
     },
     "magnetite_dust": {
       "items": [
-        "minecraft:iron_nugget"
+        "chemlib:iron_oxide_dust"
       ],
       "path": [
         [
@@ -694,6 +693,111 @@
         [
           -1,
           -2
+        ]
+      ]
+    },
+    "charcoal": {
+      "items": [
+        "minecraft:charcoal"
+      ],
+      "path": [
+        [
+          -1,
+          0.3
+        ],
+        [
+          -1,
+          -0.3
+        ]
+      ]
+    },
+    "sulfur": {
+      "items": [
+        "chemlib:sulfur_dust"
+      ],
+      "path": [
+        [
+          -1.5,
+          0
+        ],
+        [
+          -1,
+          -0.5
+        ]
+      ]
+    },
+    "potash": {
+      "items": [
+        "chemlib:potassium_carbonate_dust"
+      ],
+      "path": [
+        [
+          1.5,
+          0.5
+        ],
+        [
+          1,
+          -0.2
+        ]
+      ]
+    },
+    "green_vitriol": {
+      "items": [
+        "chemlib:iron_ii_sulfate_dust"
+      ],
+      "path": [
+        [
+          0.3,
+          1.5
+        ],
+        [
+          -0.3,
+          1
+        ]
+      ]
+    },
+    "litharge": {
+      "items": [
+        "chemlib:lead_oxide_dust"
+      ],
+      "path": [
+        [
+          -0.5,
+          -1.5
+        ],
+        [
+          0.3,
+          -1.2
+        ]
+      ]
+    },
+    "phosphorus": {
+      "items": [
+        "chemlib:phosphorus_dust"
+      ],
+      "path": [
+        [
+          -1,
+          0.5
+        ],
+        [
+          2.5,
+          0.5
+        ]
+      ]
+    },
+    "verdigris": {
+      "items": [
+        "chemlib:copper_carbonate_dust"
+      ],
+      "path": [
+        [
+          1.5,
+          1.5
+        ],
+        [
+          -1,
+          -1.5
         ]
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "_comment": "Finishing ingredients at the Alchemy bench (finishing rack). Placeholders until the chemistry thread adds beeswax, black powder, alum and the rest.",
+  "_comment": "Finishing ingredients at the Alchemy bench (finishing rack). Quick is the lab's quicksilver (#1127); the rest are placeholders until the chemistry thread adds beeswax, black powder and the rest.",
   "finishes": {
     "sealed": [
       "minecraft:honeycomb"
@@ -17,7 +17,7 @@
       "exile_core:alum"
     ],
     "quick": [
-      "minecraft:ghast_tear"
+      "chemlib:mercury"
     ],
     "deep": [
       "exile_core:flask_body"

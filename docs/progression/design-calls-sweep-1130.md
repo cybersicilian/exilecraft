@@ -850,3 +850,26 @@ and never checks which machine delivered it. The plans are in `reach-gates.md`, 
    at night, so 32 mirrors hold a focus through a clear midday.
 5. **The storm road's lens is knowledge** (reading the forecast and catching the lightning), and the sun road's lens
    is build. `check_problems.py` has no weather lens, so none was added.
+
+## Hand-made reagents and element salts in the cauldron (#1127)
+Defaults taken for `chemistry-early.md` section 4 (items 1 and 2); Ian to confirm.
+
+1. **Old ingredients keep their paths; only their items change.** Brew nodes sit where their key ingredients' paths
+   land, so moving bone ash, quicklime, mercury or magnetite would move every brew keyed on them. Bone ash is
+   `chemlib:hydroxylapatite`, quicklime `chemlib:calcium_oxide_dust` (spawn's shell fragments dropped: shell is
+   quicklime's input, not quicklime), mercury `chemlib:mercury`.
+2. **Magnetite dust is ChemLib's iron oxide** (`chemlib:iron_oxide_dust`, the pyrite roast's byproduct, Act 0).
+   ChemLib has no magnetite and vanilla lodestone is Act 5 (netherite), so "crushed lodestone" can't be the source
+   while the Magnet draught is Act 1. The name stays Magnetite dust (black iron oxide).
+3. **The Quick finish is quicksilver.** It was a ghast tear (Act 4) on an Act 2 finish; now `chemlib:mercury` (Act 2,
+   the retort), which closes that hole.
+4. **One salt per element, heading toward its property** (restorative north, stimulant east, toxic south, volatile
+   west). New rows: charcoal (carbon, west), sulfur (west), potash (potassium, east), green vitriol (iron, north: the
+   iron tonic), litharge (lead, south; the cupel's byproduct, Act 2), phosphorus (west then east: volatile, then
+   stimulant) and verdigris (copper, Act 3). Existing rows stand for the rest: bone ash for calcium (calcium phosphate,
+   north), silver dust, mercury and gold dust. Sodium and nitrogen are already on the map as the sea salt and saltpeter
+   turns, so they get no second row. Tin's property is none, so it has no row.
+5. **Catalytic doubles back.** Copper's property has no compass point, so verdigris's path runs out north-east and
+   back (net half a unit east): it moves the marker past nodes without carrying the brew far.
+6. **Arsenic keeps its poisonous potato** until its Act 5 ore lands, as the issue says. Herb and critter stand-ins
+   stay for #58.

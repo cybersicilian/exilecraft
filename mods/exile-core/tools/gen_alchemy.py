@@ -57,8 +57,8 @@ ING = {
     "scorpion_venom": (["naturalist:scorpion_poison_gland", "minecraft:spider_eye"], [(0, -2), (0.5, -0.5)], None, "Scorpion venom"),
     "pitcher_plant_fluid": (["minecraft:pitcher_plant"], [(-1, -1.5)], None, "Pitcher plant fluid"),
     "copperleaf": (["minecraft:small_dripleaf"], [(0.5, -1.5)], None, "Copperleaf"),
-    "mercury": (["minecraft:ghast_tear"], [(-2, -1)], None, "Mercury"),
-    "arsenic": (["minecraft:poisonous_potato"], [(0, -2.5)], None, "Arsenic"),
+    "mercury": (["chemlib:mercury"], [(-2, -1)], None, "Mercury"),  # quicksilver from the lab's retort (#1127)
+    "arsenic": (["minecraft:poisonous_potato"], [(0, -2.5)], None, "Arsenic"),  # stand-in until its Act 5 ore
     # mind and luck
     "truffle": (["minecraft:brown_mushroom"], [(1, 2), (0, 0.5)], None, "Truffle"),
     "pearl": (["minecraft:prismarine_crystals"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
@@ -66,8 +66,8 @@ ING = {
     "sculk_bloom": (["minecraft:sculk"], [(-2, -2)], None, "Sculk bloom"),
     "coffee_beans": (["minecraft:cocoa_beans"], [(2.5, 0)], None, "Coffee beans"),
     # earth and building
-    "bone_ash": (["minecraft:bone_meal"], [(-0.5, 1)], None, "Bone ash"),
-    "quicklime": (["spawn:shell_fragments", "minecraft:calcite"], [(0.5, -1), (0.5, 0)], None, "Quicklime"),
+    "bone_ash": (["chemlib:hydroxylapatite"], [(-0.5, 1)], None, "Bone ash"),  # calcium's salt: restorative
+    "quicklime": (["chemlib:calcium_oxide_dust"], [(0.5, -1), (0.5, 0)], None, "Quicklime"),
     "crater_beetle_shell": (["minecraft:flint"], [(1, -1.5)], None, "Crater beetle shell"),
     "armadillo_scute": (["minecraft:armadillo_scute"], [(0.5, -0.5), (0, -1)], None, "Armadillo scute"),
     # others named by the roster
@@ -78,12 +78,23 @@ ING = {
     "earthworm": (["minecraft:wheat_seeds"], [(0.5, -0.5)], None, "Earthworm"),
     "raw_meat": (["naturalist:venison", "naturalist:bushmeat", "naturalist:mammoth_meat", "alexsmobs:kangaroo_meat", "alexsmobs:moose_ribs", "minecraft:beef", "minecraft:porkchop", "minecraft:mutton"], [(1, -1)], None, "Raw meat"),
     "goat_milk": (["minecraft:milk_bucket"], [(0, 1)], None, "Goat milk"),
-    "magnetite_dust": (["minecraft:iron_nugget"], [(1, 0.5)], None, "Magnetite dust"),
+    "magnetite_dust": (["chemlib:iron_oxide_dust"], [(1, 0.5)], None, "Magnetite dust"),  # black iron oxide (#1127)
     "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Four-leaf clover"),
     "gold_dust": (["minecraft:gold_nugget"], [(1, 0)], None, "Gold dust"),
     "dyes": (["#c:dyes"], [(0.5, 0.5)], None, "Dye"),
     "sugar": (["minecraft:sugar"], [(1.5, 0)], None, "Sugar"),
     "shardglass_dust": (["minecraft:echo_shard"], [(-1, -2)], None, "Shardglass dust"),
+    # the Chemist's lab (#1127, docs/progression/chemistry-early.md section 4): each element isolable before Act 3
+    # has its salt on the map, heading toward its property (restorative north, stimulant east, toxic south, volatile
+    # west). Calcium is bone ash, iron also magnetite, silver, mercury and gold their dusts above; sodium and nitrogen
+    # are the sea salt and saltpeter turns; tin has no property, so no row.
+    "charcoal": (["minecraft:charcoal"], [(-1, 0.3), (-1, -0.3)], None, "Charcoal"),  # carbon: volatile
+    "sulfur": (["chemlib:sulfur_dust"], [(-1.5, 0), (-1, -0.5)], None, "Sulfur"),  # volatile
+    "potash": (["chemlib:potassium_carbonate_dust"], [(1.5, 0.5), (1, -0.2)], None, "Potash"),  # potassium: stimulant
+    "green_vitriol": (["chemlib:iron_ii_sulfate_dust"], [(0.3, 1.5), (-0.3, 1)], None, "Green vitriol"),  # iron: restorative
+    "litharge": (["chemlib:lead_oxide_dust"], [(-0.5, -1.5), (0.3, -1.2)], None, "Litharge"),  # lead: toxic
+    "phosphorus": (["chemlib:phosphorus_dust"], [(-1, 0.5), (2.5, 0.5)], None, "Phosphorus"),  # volatile, then stimulant
+    "verdigris": (["chemlib:copper_carbonate_dust"], [(1.5, 1.5), (-1, -1.5)], None, "Verdigris"),  # copper: catalytic doubles back
     # spellcraft
     "fallen_star": (["exile_core:fallen_star"], [(0.72, 0.48)], None, "Fallen star"),
 }
@@ -431,7 +442,7 @@ for i, (items, legs, el, name) in ING.items():
         o["element"] = el
     ings[i] = o
 write("alchemy_ingredients/roster.json", dict(
-    _comment="Alchemy tab ingredients. items are vanilla placeholders until the flora, fauna and chemistry threads add the real species and reagents; path legs are [east, north] map units, fully ground.",
+    _comment="Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; arsenic waits for its Act 5 ore); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground.",
     ingredients=ings,
     salts={
         "sea_salt": dict(items=["exile_core:sea_salt", "chemlib:sodium_chloride_dust"], degrees=15),
@@ -452,14 +463,14 @@ write("alchemy_effects/roster.json", dict(
     effects=effects))
 
 write("alchemy_finishes/roster.json", dict(
-    _comment="Finishing ingredients at the Alchemy bench (finishing rack). Placeholders until the chemistry thread adds beeswax, black powder, alum and the rest.",
+    _comment="Finishing ingredients at the Alchemy bench (finishing rack). Quick is the lab's quicksilver (#1127); the rest are placeholders until the chemistry thread adds beeswax, black powder and the rest.",
     finishes={
         "sealed": ["minecraft:honeycomb"],
         "concentrated": ["minecraft:glowstone_dust"],
         "splash": ["minecraft:gunpowder"],
         "lingering": ["minecraft:dragon_breath"],
         "stabilised": ["exile_core:alum"],
-        "quick": ["minecraft:ghast_tear"],
+        "quick": ["chemlib:mercury"],
         "deep": ["exile_core:flask_body"],
         "tacky": ["minecraft:slime_ball"],
         "resonant": ["minecraft:amethyst_shard"],
