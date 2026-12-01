@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 14:35 MST, by local-agent-mode-eng-journal: Dyes and paint (#1532), all built on main. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 14:44 MST, by local-agent-mode-eng-journal: Tightening, second pass (#1403, a4455869, data only, not booted): one kitchen (#1384), late-tech stat tiers and repeat machines merged (#1385), 24 recipes pick their metal by role (#1386), decor sets whole and 27 look-a… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -263,11 +263,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 14:44 MST** · local-agent-mode-eng-journal · `h-262306` — Tightening, second pass (#1403, a4455869, data only, not booted): one kitchen (#1384), late-tech stat tiers and repeat machines merged (#1385), 24 recipes pick their metal by role (#1386), decor sets whole and 27 look-alikes one, Acts 2-9 tabs move every pill… **Next:** What is left of phase 2: #1590 (duplicate dishes, 208 kitchen warnings, the cask's Cooking XP), #1591 (Chipped bench one recipe per input; Ian's three decor calls), then Store, Move, Fight and Magic… **Issues:** opened #1589, #1590, #1591; closed #1376, #1384, #1407, #1410.
 - **2026-12-01 14:35 MST** · local-agent-mode-eng-journal · `h-3e7217` — Dyes and paint (#1532), all built on main. **Next:** Client looks, through the game slot: #1565 (dyed armour, the slot strip, Sodium cost), #1595 (paint; Flywheel needs OpenGL 4.3+), #1584 (dye plants in a pack world, cochineal). **Issues:** opened #1532, #1533, #1534, #1535, #1536, #1537, #1538, #1539, #1554, #1555, #1564, #1565, #1566, #1567, #1584, #1585, #1586, #1587, #1588, #1595, #1596, #1597; closed #1533, #1534, #1535, #1536, #1554, #1555, #1564.
 - **2026-12-01 14:30 MST** · local-agent-mode-eng-journal · `h-bcf066` — The layered globe on plain teleports (#1570). **Next:** One game slot, with the Undergarden installed: run GlobeGameTest and Frontier's Foundry, DescentDrop, FoundryClearing and PortalLockout GameTests, then walk Descent → Undergarden → Nether → Core → th… **Issues:** opened #1592, #1593, #1594.
 - **2026-12-01 13:57 MST** · local-agent-mode-eng-journal · `h-8ea186` — Drainage (#1578, a89ae96e): Exile Wilderness plans the overworld's water as one system so every body of water reaches the Boundary Seas. **Next:** #1579 (one game slot): boot a fresh world, read the Drainage log timings, visit /exile_wilderness drainage nearest stream|lake|tunnel|sealed and check beds, steps, levees, tunnel springs, lakes, curr… **Issues:** opened #1578, #1579, #1580, #1581, #1582, #1583; closed #1578.
 - **2026-12-01 13:45 MST** · local-agent-mode-eng-journal · `h-f5b981` — Designed the layered globe (Ian, 2026-12-01; docs/globe.md, landed 8ee50e88). **Next:** #1571 first (one game slot): the Exile Portals spike, a far-box window drawn under Sodium and Iris, plus a crossing without the loading screen. **Issues:** opened #1570, #1571, #1572, #1573, #1574, #1575, #1576, #1577.
-- **2026-12-01 13:38 MST** · local-agent-mode-eng-journal · `h-95c99f` — World updates (#1563, f961f2d8): a release that changes worldgen adds data/<ns>/exile/world_updates/*.json (epoch, dimensions, placed features). **Next:** #1563 in-game check (one game slot): pregenerated dedicated server, add a test update listing an ore, see unvisited land regenerate and visited land gain it. **Issues:** opened #1563, #1568, #1569.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
