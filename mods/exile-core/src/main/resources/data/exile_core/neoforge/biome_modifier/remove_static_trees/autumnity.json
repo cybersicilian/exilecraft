@@ -1,0 +1,14 @@
+{
+  "_comment": "Autumnity's maples are their own feature type (autumnity:maple_tree), which Dynamic Trees' tree canceller doesn't recognise, so they are removed here and grow as Exile Core's Dynamic Trees maples instead (#1023, #812; trees/exile_core/world_gen/default.json). The two vegetation features also carried a few huge mushrooms; Dynamic Trees' own mushrooms cover them.",
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "autumnity" } ],
+  "type": "neoforge:remove_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "autumnity:maple_forest_vegetation",
+    "autumnity:pumpkin_fields_vegetation",
+    "autumnity:trees_maple",
+    "autumnity:spotted_maples_orange",
+    "autumnity:spotted_maples_red"
+  ],
+  "steps": [ "vegetal_decoration" ]
+}

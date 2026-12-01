@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:maple_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:orange_maple_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:red_maple_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:yellow_maple_seed",
+      "required": false
+    }
+  ]
+}

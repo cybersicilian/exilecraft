@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Exile Core's Dynamic Trees species (#812): every wood gets a living tree (README rule 1, Dynamic Trees owns trees).
+
+    python3 tools/progression/generators/nature/dt_species.py [--run PACK_RUN] [--check]
+
+Reads dt_woods.json beside this file (the one declaration: families, leaves and species) and writes, under
+mods/exile-core/src/main/resources:
+
+    trees/exile_core/{families,leaves_properties,species}/*.json      what Dynamic Trees builds the blocks from
+    assets/exile_core/{blockstates,models}/...                        branch, stripped branch, leaves, sapling, seed
+    data/exile_core/loot_table/{blocks,trees/...}/*.json              leaves, voluntary seed drops, felled branches
+    data/dynamictrees/tags/{block,item}/*.json                        leaves, saplings, seeds, branches that burn
+
+Textures come from the wood's own mod, read from its jar in the pack run (default pack-run/client/mods): the log's
+model gives bark and rings, the primitive leaves' blockstate gives the leaves model, the primitive sapling's item model
+gives the seed sprite. A wood whose mod has no jar there is written with the conventional paths and reported.
+World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept: they are choices per biome.
+
+dt_woods.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
+  families.<id>: mod, log, stripped_log?, type?, burns? (default true), name (the branch's name), extra?
+  leaves.<id>:   primitive, type?, extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin)
+  species.<id>:  family, leaves, sapling?, name, seed_name?, extra?
+  files.<path>:  any extra file, written as is (palm fronds' models and the like)
+Exit 1 with --check when a written file would change (CI: the table and the resources must agree).
+"""
+import argparse, glob, json, os, re, sys, zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "../../../.."))
+RES = os.path.join(ROOT, "mods/exile-core/src/main/resources")
+NS = "exile_core"
+SHEARS_OR_SILK = {"condition": "minecraft:any_of", "terms": [
+    {"condition": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}},
+    {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
+        {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}]}
+SEED = {"type": "dynamictrees:seed_item", "conditions": [
+    {"condition": "minecraft:survives_explosion"},
+    {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [0.015625, 0.03125, 0.046875, 0.0625]},
+    {"condition": "dynamictrees:seasonal_seed_drop_chance"}]}
+STICKS = {"type": "minecraft:item", "name": "minecraft:stick", "conditions": [
+    {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [0.02, 0.022222223, 0.025, 0.033333335, 0.1]}],
+    "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}, "add": False},
+                  {"function": "minecraft:explosion_decay"}]}
+
+
+def pool(*entries, conditions=None):
+    p = {"rolls": 1.0, "bonus_rolls": 0.0, "entries": list(entries)}
+    if conditions:
+        p["conditions"] = conditions
+    return p
+
+
+def table(seq, *pools):
+    return {"type": "minecraft:block", "pools": list(pools), "random_sequence": f"{NS}:{seq}"}
+
+
+class Jars:
+    """Asset lookups across the pack run's jars: first jar that has the path wins."""
+
+    def __init__(self, run):
+        self.files = {}
+        for jar in sorted(glob.glob(os.path.join(run, "client/mods/*.jar"))):
+            try:
+                z = zipfile.ZipFile(jar)
+            except zipfile.BadZipFile:
+                continue
+            for n in z.namelist():
+                if n.startswith("assets/") and n.endswith(".json"):
+                    self.files.setdefault(n, (z, n))
+        self.missing = []
+
+    def json(self, rid, kind):
+        ns, path = rid.split(":", 1)
+        hit = self.files.get(f"assets/{ns}/{kind}/{path}.json")
+        if not hit:
+            return None
+        try:
+            return json.loads(hit[0].read(hit[1]))
+        except ValueError:
+            return None
+
+    def model(self, rid):
+        """The parent-resolved textures of a block or item model id."""
+        tex, seen = {}, set()
+        while rid and rid not in seen:
+            seen.add(rid)
+            rid = rid if ":" in rid else "minecraft:" + rid
+            m = self.json(rid, "models")
+            if not m:
+                break
+            for k, v in m.get("textures", {}).items():
+                tex.setdefault(k, v)
+            rid = m.get("parent")
+        return {k: self.deref(v, tex) for k, v in tex.items()}
+
+    @staticmethod
+    def deref(v, tex, depth=0):
+        while v.startswith("#") and depth < 8:
+            v, depth = tex.get(v[1:], v), depth + 1
+        return v if ":" in v or v.startswith("#") else "minecraft:" + v
+
+    def state_model(self, block):
+        """The first model a block's blockstate names (variants or multipart)."""
+        s = self.json(block, "blockstates")
+        if not s:
+            self.missing.append(block)
+            return None
+        for v in (s.get("variants") or {}).values():
+            v = v[0] if isinstance(v, list) else v
+            return v.get("model")
+        for part in s.get("multipart", []):
+            a = part.get("apply")
+            a = a[0] if isinstance(a, list) else a
+            return a.get("model")
+        return None
+
+    def log_textures(self, log):
+        tex = self.model(self.state_model(log) or "")
+        ns, name = log.split(":", 1)
+        return (tex.get("side") or tex.get("all") or f"{ns}:block/{name}",
+                tex.get("end") or tex.get("top") or f"{ns}:block/{name}_top")
+
+    def leaves_texture(self, model, primitive):
+        tex = self.model(model or "")
+        ns, name = primitive.split(":", 1)
+        return tex.get("all") or tex.get("leaves") or next(iter(tex.values()), f"{ns}:block/{name}")
+
+    def sprite(self, sapling):
+        ns, name = sapling.split(":", 1)
+        item = self.model(f"{ns}:item/{name}")
+        if item.get("layer0"):
+            return item["layer0"]
+        block = self.model(self.state_model(sapling) or f"{ns}:block/{name}")
+        return block.get("cross") or block.get("plant") or f"{ns}:block/{name}"
+
+
+def build(woods, jars):
+    out = {}
+
+    def put(path, obj):
+        out[path] = obj
+
+    fams, leaves, species = woods.get("families", {}), woods.get("leaves", {}), woods.get("species", {})
+    tags = {k: [] for k in ("block/leaves", "block/saplings", "block/branches_that_burn",
+                            "block/stripped_branches_that_burn", "item/seeds", "item/branches_that_burn")}
+    for fid, f in sorted(fams.items()):
+        common = next((s for s, sp in sorted(species.items()) if sp["family"] == fid), None)
+        fam = {"only_if_loaded": f["mod"]} if f.get("mod") else {}
+        if f.get("type"):
+            fam["type"] = f["type"]
+        fam.update({"common_species": f"{NS}:{common}",
+                    "common_leaves": f"{NS}:{species[common]['leaves']}" if common else None,
+                    "primitive_log": f["log"], "max_branch_radius": 8, "lang_overrides": {"branch": f["name"]}})
+        if f.get("stripped_log"):
+            fam["primitive_stripped_log"] = f["stripped_log"]
+        else:
+            fam["generate_stripped_branch"] = False
+        fam.update(f.get("extra", {}))
+        put(f"trees/{NS}/families/{fid}.json", {k: v for k, v in fam.items() if v is not None})
+        bark, rings = jars.log_textures(f["log"])
+        variants = [("", f["log"], bark, rings)]
+        if f.get("stripped_log"):
+            sb, sr = jars.log_textures(f["stripped_log"])
+            variants.append(("stripped_", f["stripped_log"], sb, sr))
+        for pre, _, b, r in variants:
+            name = f"{pre}{fid}_branch"
+            put(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+            put(f"assets/{NS}/models/block/{name}.json", {"loader": f.get("branch_loader", "dynamictrees:branch"),
+                                                          "textures": {"bark": b, "rings": r}})
+            if not pre:
+                put(f"assets/{NS}/models/item/{name}.json", {"parent": "dynamictrees:item/branch",
+                                                             "textures": {"bark": b, "rings": r}})
+            if f.get("burns", True):
+                tags[f"block/{'stripped_' if pre else ''}branches_that_burn"].append(f"{NS}:{name}")
+                if not pre:
+                    tags["item/branches_that_burn"].append(f"{NS}:{name}")
+        put(f"data/{NS}/loot_table/trees/branches/{fid}.json", table(
+            f"trees/branches/{fid}",
+            pool({"type": "minecraft:item", "name": f["log"], "functions": [
+                {"function": "dynamictrees:multiply_logs_count"}, {"function": "minecraft:explosion_decay"}]}),
+            pool({"type": "minecraft:item", "name": "minecraft:stick", "functions": [
+                {"function": "dynamictrees:multiply_sticks_count"}, {"function": "minecraft:explosion_decay"}]})))
+
+    leaf_models = {}
+    for lid, l in sorted(leaves.items()):
+        props = {"primitive_leaves": l["primitive"]}
+        if l.get("type"):
+            props["type"] = l["type"]
+        mod = l.get("mod") or l["primitive"].split(":")[0]
+        props = {"only_if_loaded": mod, **props, **l.get("extra", {})}
+        put(f"trees/{NS}/leaves_properties/{lid}.json", props)
+        model = jars.state_model(l["primitive"])
+        leaf_models[lid] = (model, jars.leaves_texture(model, l["primitive"]))
+        if not l.get("type"):   # special leaves (palm fronds) bring their own state and models through "files"
+            put(f"assets/{NS}/blockstates/{lid}_leaves.json",
+                {"variants": {"": {"model": model or l["primitive"].replace(":", ":block/", 1)}}})
+        tags["block/leaves"].append(f"{NS}:{lid}_leaves")
+        extra = [pool(e) for e in l.get("drops", [])]
+        not_sheared = [{"condition": "minecraft:inverted", "term": SHEARS_OR_SILK}]
+        put(f"data/{NS}/loot_table/blocks/{lid}_leaves.json", table(
+            f"blocks/{lid}_leaves",
+            pool({"type": "minecraft:alternatives", "children": [
+                {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, SEED]}),
+            pool(STICKS, conditions=not_sheared), *extra))
+        put(f"data/{NS}/loot_table/trees/leaves/{lid}.json", table(f"trees/leaves/{lid}", pool(SEED), pool(STICKS), *extra))
+
+    for sid, s in sorted(species.items()):
+        f = fams[s["family"]]
+        sp = {"family": f"{NS}:{s['family']}", "leaves_properties": f"{NS}:{s['leaves']}"}
+        if s.get("sapling"):
+            sp["primitive_sapling"] = s["sapling"]
+        sp["lang_overrides"] = {"species": s["name"], "seed": s.get("seed_name", s["name"] + " Seed")}
+        sp.update(s.get("extra", {}))
+        put(f"trees/{NS}/species/{sid}.json", sp)
+        bark, _ = jars.log_textures(f["log"])
+        _, leaf_tex = leaf_models[s["leaves"]]
+        put(f"assets/{NS}/blockstates/{sid}_sapling.json", {"variants": {"": {"model": f"{NS}:block/saplings/{sid}"}}})
+        put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": "dynamictrees:block/smartmodel/sapling",
+                                                               "render_type": "minecraft:cutout_mipped",
+                                                               "textures": {"leaves": leaf_tex, "log": bark}})
+        put(f"assets/{NS}/models/item/{sid}_seed.json", {"parent": "dynamictrees:item/standard_seed",
+                                                          "textures": {"layer0": jars.sprite(s["sapling"]) if s.get("sapling")
+                                                                       else "dynamictrees:item/oak_seed"}})
+        put(f"data/{NS}/loot_table/trees/voluntary/{sid}.json", table(f"trees/voluntary/{sid}", pool(
+            {"type": "minecraft:item", "name": f"{NS}:{sid}_seed",
+             "conditions": [{"condition": "dynamictrees:voluntary_seed_drop_chance", "rarity": 1.0}]})))
+        tags["block/saplings"].append(f"{NS}:{sid}_sapling")
+        tags["item/seeds"].append(f"{NS}:{sid}_seed")
+
+    for tag, values in tags.items():   # required: false, so a wood whose mod is absent leaves no broken tag
+        put(f"data/dynamictrees/tags/{tag}.json", {"replace": False,
+                                                   "values": [{"id": v, "required": False} for v in sorted(values)]})
+    for path, obj in woods.get("files", {}).items():
+        put(path, obj)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", default=os.path.join(ROOT, "pack-run"))
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    woods = json.load(open(os.path.join(HERE, "dt_woods.json")))
+    jars = Jars(a.run)
+    out = build(woods, jars)
+    stale = []
+    for path, obj in sorted(out.items()):
+        full = os.path.join(RES, path)
+        text = json.dumps(obj, indent=2) + "\n"
+        if os.path.exists(full) and open(full).read() == text:
+            continue
+        stale.append(path)
+        if not a.check:
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            open(full, "w").write(text)
+    if jars.missing:
+        print("no blockstate in the pack run for:", ", ".join(sorted(set(jars.missing))), file=sys.stderr)
+    print(f"{len(out)} files, {len(stale)} {'stale' if a.check else 'written'}")
+    sys.exit(1 if a.check and stale else 0)
+
+
+if __name__ == "__main__":
+    main()

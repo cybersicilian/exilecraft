@@ -1,0 +1,16 @@
+{
+  "family": "exile_core:maple",
+  "leaves_properties": "exile_core:red_maple",
+  "primitive_sapling": "autumnity:red_maple_sapling",
+  "lang_overrides": {
+    "species": "Red Maple",
+    "seed": "Red Maple Samara"
+  },
+  "tapering": 0.3,
+  "signal_energy": 14.0,
+  "up_probability": 2,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.8,
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.5
+}

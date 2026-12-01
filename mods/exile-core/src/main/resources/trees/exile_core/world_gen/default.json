@@ -57,5 +57,19 @@
     "_comment": "The hazel coppice's standards: big oaks over the coppiced stools (coppice_oaks placed minecraft:fancy_oak at rarity 2).",
     "select": { "names": [ "exile_wilderness:hazel_coppice" ] },
     "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
+  },
+  {
+    "_comment": "Autumnity's maple forest and pumpkin fields grow Exile Core's Dynamic Trees maples (#1023) in its four leaf colours; its static maples are removed by data/exile_core/neoforge/biome_modifier/remove_static_trees/autumnity.json.",
+    "select": { "names": [ "autumnity:maple_forest" ] },
+    "apply": { "species": { "random": { "exile_core:maple": 3, "exile_core:yellow_maple": 3, "exile_core:orange_maple": 3, "exile_core:red_maple": 2 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+  },
+  {
+    "select": { "names": [ "autumnity:pumpkin_fields" ] },
+    "apply": { "species": { "random": { "exile_core:orange_maple": 2, "exile_core:red_maple": 1, "exile_core:yellow_maple": 1 } }, "density": 0, "chance": 0.05 }
+  },
+  {
+    "_comment": "Autumnity scattered maples and spotted orange and red maples through these forests (#autumnity:has_feature/maple_tree); spliced into Dynamic Trees' own forest mix at about that rate.",
+    "select": { "names": [ "minecraft:forest", "minecraft:windswept_forest", "minecraft:flower_forest" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:maple": 1, "exile_core:orange_maple": 1, "exile_core:red_maple": 1, "...": 40 } } }
   }
 ]
