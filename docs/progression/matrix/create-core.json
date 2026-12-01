@@ -33,7 +33,6 @@
             {"from": "createbiomass", "via": "host", "what": "Biomass's crushing and pressing recipes for plant waste"},
             {"from": "create_ultimate_factory", "via": "host", "what": "its eight extra press, mixer, crushing and washing recipes"},
             {"from": "create_dragons_plus", "via": "host", "what": "the freezing, sanding and ending fan types"},
-            {"from": "petrolsparts:friction_heater", "via": "host", "what": "a basin over a friction heater counts as Heated"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "create_mechanical_extruder:extruder", "via": "material", "what": "extruded crimsite, asurine, ochrum and veridium go to crushing", "optional": true},
@@ -177,12 +176,6 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts", "items": ["create:shaft", "petrolsparts:shaft_half"]},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"}
-          ]},
-        "friction_heater": {"name": "Friction heater", "pillar": "power", "act": 4,
-          "role": "Heat from rotation: a fast shaft rubbing high-friction compound heats a basin to Heated with no fuel (it never superheats here).",
-          "takes": [
-            {"from": "create:kinetics", "via": "power", "what": "a fast shaft"},
-            {"from": "create:processing", "via": "part", "what": "powdered obsidian in the high-friction compound", "items": ["create:powdered_obsidian", "petrolsparts:high_friction_compound"]}
           ]}
       }
     },

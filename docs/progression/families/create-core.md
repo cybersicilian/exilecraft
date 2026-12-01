@@ -53,7 +53,7 @@ Configs (only changed keys, each with its reason):
 - `pack/config/create-server.toml`: `[logistics] seatHostileMobs = false` (world generation's `[fluids]` key kept).
 - `pack/config/create_power_loader-server.toml`: every mode of both loaders off (`enableStatic`, `enableContraption`, `enableTrain`, `enableStation`), #72.
 - `pack/config/create_mobile_packages-server.toml`: `beeMaxDistance = 256`.
-- `pack/config/petrolsparts-server.toml`: `superHeatedMinSpeedDifference = 1024` (friction heater never superheats).
+- `pack/config/petrolsparts-server.toml`: `superHeatedMinSpeedDifference = 1024` (belt and braces: the friction heater itself is cut, rule 2, #432).
 - `pack/config/petrolsparts-common.toml`: `pneumaticTube = false`.
 - `pack/config/createcobblestone-common.toml`: basalt, limestone and scoria generators off (cobble and stone stay).
 - `pack/config/create_connected-common.toml`: `copycats = false` (Copycats+ owns copycats).

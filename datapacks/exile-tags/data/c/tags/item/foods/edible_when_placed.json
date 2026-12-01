@@ -32,10 +32,6 @@
     {
       "id": "rusticdelight:pancake",
       "required": false
-    },
-    {
-      "id": "trailandtales_delight:cheese_wheel",
-      "required": false
     }
   ]
 }
