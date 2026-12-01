@@ -591,3 +591,35 @@ table on the server). Until a block's colours arrive, the camera draws it in its
 sampling on the client from what the player's own chunks hold (a camera can watch land the viewer hasn't loaded).
 Undo: drop `ELECTRICITY_LAZY_TEXTURES` (the camera then has no textures at all, and the whole-registry sampler runs
 again only if the `BlockTextureSamplerMixin` cancel goes too).
+
+## Percussive Maintenance's unlocks and branch, wired (#1280)
+
+Default calls (sweep lane, not Ian's). Each line is one check in `compat/Thump` or `CreateBreaks`; the math is
+`ThumpRules` in exile-rules (unit tested).
+
+1. **A kick is a thump.** Kick Start (70) is a fist or blunt-weapon left click on an overstressed machine: for 1200
+   ticks its network's members hear a capacity at least equal to their stress (`KineticStressMixin` on
+   `updateFromNetwork`), so it turns, and the client agrees because that capacity is what the block saves. Added load
+   during the kick can still stop it. A kick lapses on restart. A network can be kicked again once a kick wears off;
+   no cooldown beyond that. Text now: "thump an overstressed machine and its network turns for a minute".
+2. **Fixed It (99) covers over-speed only.** It reuses Overclock's pair exemption with a one-day expiry
+   (`CreateBreaks.speedExempt`) and doubles no stress. Flicker and gear conflicts still pop the machine (a conflict is a
+   wiring mistake, and skipping that pop would leave Create's propagation half done). Text: "can't pop from over-speed
+   for a day".
+3. **Jiggle the Handle (30) is rewritten.** The pack has no jammed doors, hoppers or chutes, and building a jam state is
+   a new system. The nearest Create failure that a jiggle fits is flicker: Create pops a machine whose speed changes
+   too often (tally past 128). A thump clears the tally (`FlickerSettle`). Text: "a thump settles a machine whose speed
+   keeps flicking, so Create won't pop it for that".
+4. **Hammer Time (90) means any blunt weapon** (`#exile_core:weapons/blunt`: maces, Tinkers' sledge hammer, war pick,
+   battlesign). The pack has no separate hammer tag, and the thump already accepts exactly that tag. A fist never
+   counts.
+5. **Sympathetic Tap (50) rolls once.** One roll per thump; with the node it applies to every broken spot beside the
+   block hit (each still needs its parts); without it, only the first (in `Direction` order). Spite Fix (70) is per
+   spot: a spot whose pop came within a day of its previous pop goes back whatever the roll. Pop times survive a
+   repair (`CreateBreaks.lastPop`, saved). XP is paid once per thump, still rationed to once per 30 s. A missed fist
+   hurts only when the roll failed and nothing went back.
+6. **Sweet Spot (45)** sends electric-spark particles to the skilled player only, at every broken spot within 16
+   blocks on each axis, on `Diagnose`'s existing once-a-second player tick (which also lets worn-off kicks stop).
+7. **Rattle Test (15)** plays a chain rattle to the player alone, its pitch rising linearly from 0.5 (still) to 2.0 at
+   Create's `maxRotationSpeed` (`ThumpRules.rattlePitch`, theoretical speed so a stalled machine still reads). No
+   number is shown: you hear it.

@@ -31,11 +31,11 @@
     },
     {
       "level": 70,
-      "text": "Kick Start: a kick gets an overstressed network turning for a minute"
+      "text": "Kick Start: thump an overstressed machine and its network turns for a minute"
     },
     {
       "level": 99,
-      "text": "Fixed It: a machine you thump back into place can't pop again for a day"
+      "text": "Fixed It: a machine you thump back into place can't pop from over-speed for a day"
     }
   ],
   "branches": [
@@ -52,7 +52,7 @@
         {
           "id": "jiggle_the_handle",
           "name": "Jiggle the Handle",
-          "text": "a jammed door, hopper or chute frees with a jiggle",
+          "text": "a thump settles a machine whose speed keeps flicking, so Create won't pop it for that",
           "level": 30
         },
         {
@@ -70,7 +70,7 @@
         {
           "id": "hammer_time",
           "name": "Hammer Time",
-          "text": "a thump with a hammer always works",
+          "text": "a thump with a blunt weapon always works",
           "level": 90
         }
       ]

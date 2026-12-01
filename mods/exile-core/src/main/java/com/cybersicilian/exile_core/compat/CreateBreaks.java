@@ -1,6 +1,11 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile.rules.ThumpRules;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,7 +26,10 @@ import net.minecraft.world.level.saveddata.SavedData;
  * {@code RotationPropagator.propagateNewSource}) when it spins past the speed limit, flickers, or two sources conflict;
  * {@code mixin.compat.create.RotationPropagatorMixin} records each pop here, so Field Repair can wrench the block back
  * and Percussive Maintenance can thump it back (#1275). Also holds Overclock's marks: one machine per player that runs
- * past the speed limit without popping, for twice its stress. Vanilla types only, so the mixins can call it freely.
+ * past the speed limit without popping, for twice its stress. Percussive Maintenance's state too (#1280): each spot's
+ * pop before the last (Spite Fix), the spots Fixed It guards from over-speed for a day, and the networks Kick Start
+ * keeps turning for a minute (not saved: a kick outlives no restart). Vanilla types only, so the mixins can call it
+ * freely.
  */
 public final class CreateBreaks extends SavedData {
     static final String NAME = "exile_core_create_breaks";
@@ -30,11 +38,25 @@ public final class CreateBreaks extends SavedData {
     /** Broken machines a level remembers; the oldest are forgotten first. */
     static final int MAX_BROKEN = 512;
 
-    /** A popped machine: the block state it had and the game time it broke. */
-    public record Broken(BlockState state, long time) {}
+    /**
+     * A popped machine: the block state it had, the game time it broke and the time it broke before that at the same
+     * spot ({@link ThumpRules#NEVER} if it hadn't).
+     */
+    public record Broken(BlockState state, long time, long prior) {
+        /** Spite Fix: it broke twice in a day. */
+        public boolean spite() { return ThumpRules.brokeTwiceInADay(prior, time); }
+    }
+
+    /** A kick-started network: a member's position (to find it again) and when the kick wears off. */
+    private record Kick(BlockPos pos, long until) {}
 
     private final Map<BlockPos, Broken> broken = new LinkedHashMap<>();
     private final Map<UUID, BlockPos> overclocks = new LinkedHashMap<>();
+    /** Each spot's latest pop time, kept after a repair, for Spite Fix. */
+    private final Map<BlockPos, Long> lastPop = new LinkedHashMap<>();
+    /** Fixed It: spots that can't pop from over-speed until the given time. */
+    private final Map<BlockPos, Long> fixed = new LinkedHashMap<>();
+    private final Map<Long, Kick> kicks = new HashMap<>();
 
     public static CreateBreaks get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(CreateBreaks::new, CreateBreaks::load, null), NAME);
@@ -52,14 +74,37 @@ public final class CreateBreaks extends SavedData {
         return !b.overclocks.isEmpty() && b.overclocks.containsValue(pos);
     }
 
+    /** Mixin hook: whether Create's over-speed test skips the machine at {@code pos}: overclocked, or Fixed It. */
+    public static boolean speedExempt(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel sl)) return false;
+        CreateBreaks b = get(sl);
+        if (!b.overclocks.isEmpty() && b.overclocks.containsValue(pos)) return true;
+        Long until = b.fixed.isEmpty() ? null : b.fixed.get(pos);
+        return until != null && sl.getGameTime() < until;
+    }
+
+    /** Mixin hook: whether Kick Start keeps network {@code network} turning now. False on the client. */
+    public static boolean kicked(Level level, Long network) {
+        if (network == null || !(level instanceof ServerLevel sl)) return false;
+        CreateBreaks b = get(sl);
+        Kick k = b.kicks.isEmpty() ? null : b.kicks.get(network);
+        return k != null && sl.getGameTime() < k.until();
+    }
+
     void record(BlockPos pos, BlockState state, long time) {
+        Long prior = lastPop.remove(pos);
+        lastPop.put(pos, time);
         broken.remove(pos);
-        broken.put(pos, new Broken(state, time));
-        while (broken.size() > MAX_BROKEN) {
-            broken.remove(broken.keySet().iterator().next());
-        }
+        broken.put(pos, new Broken(state, time, prior == null ? ThumpRules.NEVER : prior));
+        trim(broken);
+        trim(lastPop);
+        fixed.remove(pos);      // a machine popped by flicker or a conflict loses Fixed It
         setDirty();
-        dropOverclockAt(pos);   // a machine popped by flicker or a conflict loses its overclock
+        dropOverclockAt(pos);   // and its overclock
+    }
+
+    private static void trim(Map<BlockPos, ?> oldestFirst) {
+        while (oldestFirst.size() > MAX_BROKEN) oldestFirst.remove(oldestFirst.keySet().iterator().next());
     }
 
     /** The machine Create broke at {@code pos} within {@link #KEEP_TICKS}, if any. */
@@ -76,6 +121,39 @@ public final class CreateBreaks extends SavedData {
     /** Forgets the broken machine at {@code pos} (it was put back). */
     public void mend(BlockPos pos) {
         if (broken.remove(pos) != null) setDirty();
+    }
+
+    /** Sweet Spot: the broken spots within {@code reach} blocks of {@code centre} (each axis). */
+    public List<BlockPos> brokenNear(BlockPos centre, int reach, long now) {
+        List<BlockPos> out = new ArrayList<>();
+        for (Map.Entry<BlockPos, Broken> e : broken.entrySet()) {
+            BlockPos p = e.getKey();
+            if (now - e.getValue().time() <= KEEP_TICKS && Math.abs(p.getX() - centre.getX()) <= reach
+                    && Math.abs(p.getY() - centre.getY()) <= reach && Math.abs(p.getZ() - centre.getZ()) <= reach) out.add(p);
+        }
+        return out;
+    }
+
+    /** Fixed It: the machine at {@code pos} skips Create's over-speed test until {@code until}. */
+    public void fix(BlockPos pos, long until) {
+        fixed.remove(pos);
+        fixed.put(pos.immutable(), until);
+        trim(fixed);
+        setDirty();
+    }
+
+    /** Kick Start: network {@code network}, which has a member at {@code pos}, turns overstressed until {@code until}. */
+    public void kick(long network, BlockPos pos, long until) { kicks.put(network, new Kick(pos.immutable(), until)); }
+
+    /** Forgets the kicks that wore off by {@code now}; returns a member position of each, to settle its network. */
+    public List<BlockPos> wornOffKicks(long now) {
+        if (kicks.isEmpty()) return List.of();
+        List<BlockPos> out = new ArrayList<>();
+        for (Iterator<Kick> it = kicks.values().iterator(); it.hasNext(); ) {
+            Kick k = it.next();
+            if (now >= k.until()) { out.add(k.pos()); it.remove(); }
+        }
+        return out;
     }
 
     /** The machine {@code player} has overclocked in this level, if any. */
@@ -99,8 +177,11 @@ public final class CreateBreaks extends SavedData {
         ListTag list = tag.getList("broken", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag e = list.getCompound(i);
-            c.broken.put(BlockPos.of(e.getLong("pos")), new Broken(NbtUtils.readBlockState(blocks, e.getCompound("state")), e.getLong("time")));
+            long prior = e.contains("prior") ? e.getLong("prior") : ThumpRules.NEVER;
+            c.broken.put(BlockPos.of(e.getLong("pos")), new Broken(NbtUtils.readBlockState(blocks, e.getCompound("state")), e.getLong("time"), prior));
         }
+        readTimes(tag.getList("last_pop", Tag.TAG_COMPOUND), c.lastPop);
+        readTimes(tag.getList("fixed", Tag.TAG_COMPOUND), c.fixed);
         ListTag marks = tag.getList("overclocks", Tag.TAG_COMPOUND);
         for (int i = 0; i < marks.size(); i++) {
             CompoundTag e = marks.getCompound(i);
@@ -117,6 +198,7 @@ public final class CreateBreaks extends SavedData {
             e.putLong("pos", pos.asLong());
             e.put("state", NbtUtils.writeBlockState(b.state()));
             e.putLong("time", b.time());
+            e.putLong("prior", b.prior());
             list.add(e);
         });
         tag.put("broken", list);
@@ -128,6 +210,23 @@ public final class CreateBreaks extends SavedData {
             marks.add(e);
         });
         tag.put("overclocks", marks);
+        tag.put("last_pop", writeTimes(lastPop));
+        tag.put("fixed", writeTimes(fixed));
         return tag;
+    }
+
+    private static void readTimes(ListTag list, Map<BlockPos, Long> into) {
+        for (int i = 0; i < list.size(); i++) into.put(BlockPos.of(list.getCompound(i).getLong("pos")), list.getCompound(i).getLong("time"));
+    }
+
+    private static ListTag writeTimes(Map<BlockPos, Long> times) {
+        ListTag list = new ListTag();
+        times.forEach((pos, time) -> {
+            CompoundTag e = new CompoundTag();
+            e.putLong("pos", pos.asLong());
+            e.putLong("time", time);
+            list.add(e);
+        });
+        return list;
     }
 }

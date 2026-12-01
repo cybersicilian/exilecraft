@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +21,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Field Repair and Overclock on Create's own breaks (#1274), and Percussive Maintenance's thump on them (#1275). The rig: a creative motor drives a large cogwheel, which
+ * Field Repair and Overclock on Create's own breaks (#1274), and Percussive Maintenance's thump on them (#1275) with
+ * its unlocks and branch (#1280). The rig: a creative motor drives a large cogwheel, which
  * meshes with a small one; at 256 RPM the small cog would turn at 512, past Create's limit, and the pair pops. Needs
  * Create in the dev run ({@code -PwithIntegratedFarming}); registered by {@link CreateCompat} only when Create is
  * loaded (no {@code @GameTestHolder}, as {@code FishTrapsGameTest}).
@@ -139,5 +141,131 @@ public final class MachineWrenchGameTest {
             MockPlayers.leave(p);
         }
         h.succeed();
+    }
+
+    /** Pops a small cog at {@code rel} (as Create would) and drops its part beside it; returns the absolute spot. */
+    private static BlockPos popCog(GameTestHelper h, BlockPos rel) {
+        BlockPos spot = h.absolutePos(rel);
+        var cog = block("cogwheel").defaultBlockState();
+        CreateBreaks.popped(h.getLevel(), spot, cog);
+        h.getLevel().addFreshEntity(new ItemEntity(h.getLevel(), spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, new ItemStack(cog.getBlock())));
+        return spot;
+    }
+
+    private static ServerPlayer thumper(GameTestHelper h, String name, int level, String... perks) {
+        ServerPlayer p = mechanic(h, name, perks);
+        ExileXp.of(p).progress().addXp(Skill.require(Thump.SKILL), XpCurve.xpForLevel(level));
+        return p;
+    }
+
+    /** Hammer Time: a blunt thump always works. Sympathetic Tap: it mends both spots beside the block, not just one. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
+    public static void sympatheticTapMendsEverySpotBeside(GameTestHelper h) {
+        BlockPos hit = new BlockPos(2, 2, 2);
+        List<BlockPos> one = List.of(popCog(h, hit.east()), popCog(h, hit.west()));
+        if (CreateBreaks.get(h.getLevel()).brokenNear(h.absolutePos(hit), 1, h.getLevel().getGameTime()).size() != 2) {
+            h.fail("Sweet Spot's search missed a broken spot"); return;
+        }
+        ServerPlayer lone = thumper(h, "lone_tapper", 0, Thump.HAMMER_TIME);
+        ServerPlayer tapper = thumper(h, "sympathetic_tapper", 0, Thump.HAMMER_TIME, Thump.SYMPATHETIC_TAP);
+        try {
+            if (Thump.thump(lone, h.getLevel(), Thump.brokenBeside(h.getLevel(), h.absolutePos(hit)), false) != 1) {
+                h.fail("Hammer Time without Sympathetic Tap did not mend exactly one spot"); return;
+            }
+            for (BlockPos s : one) {   // break the mended one again, so both spots wait
+                if (!h.getLevel().getBlockState(s).is(block("cogwheel"))) continue;
+                h.getLevel().removeBlock(s, false);
+                popCog(h, h.relativePos(s));
+            }
+            int back = Thump.thump(tapper, h.getLevel(), Thump.brokenBeside(h.getLevel(), h.absolutePos(hit)), false);
+            if (back != 2) { h.fail("Sympathetic Tap mended " + back + " spots, not 2"); return; }
+            for (BlockPos s : one) if (!h.getLevel().getBlockState(s).is(block("cogwheel"))) { h.fail("a spot beside stayed broken"); return; }
+        } finally {
+            MockPlayers.leave(lone);
+            MockPlayers.leave(tapper);
+        }
+        h.succeed();
+    }
+
+    /** Spite Fix: a cog that popped twice in a day always takes a fist's thump, even at level 0. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
+    public static void spiteFixMendsATwiceBrokenMachine(GameTestHelper h) {
+        BlockPos rel = new BlockPos(1, 2, 1);
+        BlockPos spot = popCog(h, rel);
+        CreateBreaks.get(h.getLevel()).mend(spot);
+        popCog(h, rel);
+        if (!CreateBreaks.get(h.getLevel()).broken(spot, h.getLevel().getGameTime()).orElseThrow().spite()) {
+            h.fail("a second pop in a day was not counted"); return;
+        }
+        ServerPlayer p = thumper(h, "spiteful", 0, Thump.SPITE_FIX);
+        try {
+            if (!Thump.thump(p, h.getLevel(), spot, true)) h.fail("Spite Fix did not mend a machine that broke twice in a day");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+    /** Fixed It: at 99, a cog thumped back runs at 512 RPM without popping, as an overclocked one does. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH, timeoutTicks = 100)
+    public static void fixedItGuardsAThumpedMachineFromOverSpeed(GameTestHelper h) {
+        rig(h);
+        ServerPlayer p = thumper(h, "fixer_99", 99, Thump.HAMMER_TIME);
+        h.startSequence().thenIdle(5).thenExecute(() -> motor(h, 256)).thenIdle(5).thenExecute(() -> {
+            BlockPos gone = h.getBlockState(LARGE).isAir() ? LARGE : h.getBlockState(SMALL).isAir() ? SMALL : null;
+            if (gone == null) { h.fail("256 RPM through a large-to-small mesh popped no cog"); return; }
+            if (!Thump.thump(p, h.getLevel(), h.absolutePos(gone), false)) h.fail("a hammer thump did not put the cog back");
+            if (!CreateBreaks.speedExempt(h.getLevel(), h.absolutePos(gone))) h.fail("Fixed It did not guard the cog");
+        }).thenIdle(10).thenExecute(() -> {
+            try {
+                if (h.getBlockState(LARGE).isAir() || h.getBlockState(SMALL).isAir()) h.fail("the fixed cog popped again");
+            } finally {
+                MockPlayers.leave(p);
+            }
+        }).thenSucceed();
+    }
+
+    /** Kick Start: a kicked network's members hear capacity at least their stress until the kick wears off. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH, timeoutTicks = 100)
+    public static void kickStartKeepsAnOverstressedNetworkTurning(GameTestHelper h) {
+        rig(h);
+        ServerPlayer novice = thumper(h, "kicker_novice", 0);
+        ServerPlayer kicker = thumper(h, "kicker_70", 70);
+        h.startSequence().thenIdle(5).thenExecute(() -> motor(h, 64)).thenIdle(5).thenExecute(() -> {
+            try {
+                KineticBlockEntity cog = (KineticBlockEntity) h.getBlockEntity(LARGE);
+                cog.updateFromNetwork(1, 10, 1);
+                if (!cog.isOverStressed()) { h.fail("capacity 1 under stress 10 is not overstressed"); return; }
+                if (Thump.kickStart(novice, h.getLevel(), cog)) { h.fail("a kick below 70 worked"); return; }
+                cog.updateFromNetwork(1, 10, 1);
+                if (!Thump.kickStart(kicker, h.getLevel(), cog)) { h.fail("Kick Start did not take"); return; }
+                cog.updateFromNetwork(1, 10, 1);
+                if (cog.isOverStressed()) { h.fail("a kicked network is still overstressed"); return; }
+                CreateBreaks.get(h.getLevel()).wornOffKicks(Long.MAX_VALUE);
+                cog.updateFromNetwork(1, 10, 1);
+                if (!cog.isOverStressed()) h.fail("the network stayed kicked after the kick wore off");
+            } finally {
+                MockPlayers.leave(novice);
+                MockPlayers.leave(kicker);
+            }
+        }).thenSucceed();
+    }
+
+    /** Jiggle the Handle: a thump clears the flicker tally a speed change leaves on a machine. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH, timeoutTicks = 100)
+    public static void jiggleSettlesAFlickeringMachine(GameTestHelper h) {
+        rig(h);
+        ServerPlayer p = thumper(h, "jiggler", 0, Thump.JIGGLE);
+        h.startSequence().thenIdle(5).thenExecute(() -> motor(h, 64)).thenIdle(2).thenExecute(() -> {
+            try {
+                KineticBlockEntity cog = (KineticBlockEntity) h.getBlockEntity(LARGE);
+                cog.onSpeedChanged(0);   // a start from still adds to the tally
+                if (cog.getFlickerScore() <= 0) { h.fail("a speed change left no flicker"); return; }
+                Thump.machine(p, h.getLevel(), cog);
+                if (cog.getFlickerScore() != 0) h.fail("Jiggle the Handle left a flicker tally of " + cog.getFlickerScore());
+            } finally {
+                MockPlayers.leave(p);
+            }
+        }).thenSucceed();
     }
 }

@@ -26,7 +26,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * ({@code #c:tools/wrench}) reads a machine as Create's goggles do, its speed and stress. {@code CreateCompat} adds
  * {@link #reads} to Create's goggles predicates, so Create's own overlay does the reading. The overlay runs on the
  * client, which does not know the player's level, so the server sends whether they may diagnose whenever that changes
- * (checked once a second). Without Create nothing reads the predicate.
+ * (checked once a second). Without Create nothing reads the predicate. The same once-a-second tick runs
+ * {@link Thump#secondly} (#1280).
  */
 public final class Diagnose {
     /** engineering.json's "diagnose" unlock. */
@@ -52,7 +53,10 @@ public final class Diagnose {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(Sync.TYPE, Sync.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> clientSkilled = msg.skilled())));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer) && p.tickCount % 20 == 7) tick(p);
+            if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer) && p.tickCount % 20 == 7) {
+                tick(p);
+                Thump.secondly(p);   // Percussive Maintenance's Sweet Spot and Kick Start (#1280)
+            }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
     }

@@ -17,8 +17,9 @@ import org.spongepowered.asm.mixin.injection.At;
  * {@code level.destroyBlock(pos, true)} at three places (Create 6.0.10): over-speed or flicker, opposing directions, and
  * two speeds meeting in one network. Every pop is recorded in {@link CreateBreaks} for Field Repair. Overclock: the
  * method's first two {@code Math.abs(float)} calls are the over-speed test ({@code |speed| > maxRotationSpeed} both
- * ways between the block and a neighbour); where either of the two is overclocked they read 0, so that pair never pops
- * for speed. Flicker and conflicts still pop it. Applied only with Create loaded ({@code CompatMixinPlugin}).
+ * ways between the block and a neighbour); where either of the two is overclocked, or guarded by Percussive
+ * Maintenance's Fixed It (#1280), they read 0, so that pair never pops for speed ({@link CreateBreaks#speedExempt}).
+ * Flicker and conflicts still pop it. Applied only with Create loaded ({@code CompatMixinPlugin}).
  */
 @Mixin(value = RotationPropagator.class, remap = false)
 abstract class RotationPropagatorMixin {
@@ -37,7 +38,7 @@ abstract class RotationPropagatorMixin {
     private static float exile$overclock(float speed, Operation<Float> original,
                                          @Local(ordinal = 0) KineticBlockEntity current, @Local(ordinal = 1) KineticBlockEntity neighbour) {
         Level level = current.getLevel();
-        if (CreateBreaks.overclocked(level, current.getBlockPos()) || CreateBreaks.overclocked(level, neighbour.getBlockPos())) return 0;
+        if (CreateBreaks.speedExempt(level, current.getBlockPos()) || CreateBreaks.speedExempt(level, neighbour.getBlockPos())) return 0;
         return original.call(speed);
     }
 }
