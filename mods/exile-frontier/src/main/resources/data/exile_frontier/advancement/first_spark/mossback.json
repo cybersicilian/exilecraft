@@ -39,7 +39,9 @@
           "exile_frontier:first_spark/bronze",
           "exile_frontier:first_spark/facade",
           "exile_frontier:first_spark/computer",
-          "exile_frontier:first_spark/wheels"
+          "exile_frontier:first_spark/wheels",
+          "exile_frontier:first_spark/machine_kitchen",
+          "exile_frontier:first_spark/novice"
         ],
         "any": false
       }

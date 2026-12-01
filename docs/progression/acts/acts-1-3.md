@@ -1,101 +1,94 @@
-# Acts 1-3 node maps: the Tolling Ring, Shards and Steam, First Spark (2026-12-01)
+# Acts 0-3: every pillar moves in every act (2026-12-01)
 
-Ian, 2026-12-01: "let's deepen Acts 0 - 3". Landfall ([act-0-landfall.md](act-0-landfall.md)) had 16 required and
-18 optional nodes; the next three act tabs had only 4-6 required nodes each before their boss, so an act could turn
-on a handful of crafts while most of what the act's ladder cells ([ladder.md](../ladder.md)) build went unrecorded.
-This pass gives each act Landfall's depth from content already in the pack: no new items, mechanics or hint
-triggers. Sources: `tools/advancements/tabs/{tolling_ring,shards_and_steam,first_spark}.json`.
+Ian, 2026-12-01: "let's deepen Acts 0 - 3", then: "Acts shouldn't just be combat, but represent progression in most,
+if not all, of the pillars." Each act tab now records a step in every pillar its ladder cells ([ladder.md](../ladder.md))
+build, and most of those steps are required, so an act turns on a home, a kitchen, a trade, a brew and a journey as
+well as a forge and a fight. Everything uses content already in the pack: no new items, mechanics or hint triggers.
+Sources: `tools/advancements/tabs/{landfall,tolling_ring,shards_and_steam,first_spark}.json`; Act 0's own map is
+[act-0-landfall.md](act-0-landfall.md).
 
-| Tab | Before | After |
-| --- | --- | --- |
-| Landfall (Act 0) | 16 required, 18 optional | 16 required, 19 optional (`dressed`) |
-| The Tolling Ring (Act 1) | 4 required, 13 optional | 10 required, 17 optional |
-| Shards and Steam (Act 2) | 5 required, 6 optional | 8 required, 10 optional |
-| First Spark (Act 3) | 6 required, 5 optional | 9 required, 8 optional |
+| Tab | Required | Optional | Was (this morning) |
+| --- | --- | --- | --- |
+| Landfall (Act 0) | 20 | 19 | 16 / 18 |
+| The Tolling Ring (Act 1) | 15 | 16 | 4 / 13 |
+| Shards and Steam (Act 2) | 10 | 14 | 5 / 6 |
+| First Spark (Act 3) | 11 | 12 | 6 / 5 |
+
+## Pillars by act
+
+**Bold** is required, plain is optional, *(hidden)* shows only once found. The boss is always the last required node.
+
+| Pillar | Act 0 Landfall | Act 1 Tolling Ring | Act 2 Shards and Steam | Act 3 First Spark |
+| --- | --- | --- | --- | --- |
+| Survive | **first_night, fire, table**, bandage | **stove** | **feast** | **machine_kitchen** |
+| Settle | **roof, sown** | **market** | deed | mellarium |
+| Build | **roof**, shingles, furnished | **concrete**, chisel | printer | **facade** |
+| Make | **edge, clay, copper**, mortar | **press, crushing, wire, smeltery**, cast iron | **grey_metals**, cupel | **computer**, magnet |
+| Power | **charcoal, turning**, bellows, windmill | **heat, fireclay**, blast, horse_crank | **precision, steam**, battery, resonance | **spark**, wiring, overhead, diesel |
+| Store | **keep** | **pipes** (tanks), backpack | **arm** | **drawers**, vault |
+| Move | **glide**, ride | **cart** | flight | **wheels** |
+| Magic | **petals**, hum, chemist | **brew** | **quicksilver**, tome | **novice** |
+| Fight | **edge, bound, hunt**, spear, first_kill | **ring_falls**, first_gun, socket | **matriarch**, ancient_guardian, raid | **bronze, monument, mossback**, cannon, cumulonimbus, brood_mother |
+| Explore | camp, lore, ruins *(hidden)* | **delve** (a mineshaft or dungeon), meteor, tavern, treasure_map *(hidden)* | **deep_map, heart_of_the_sea**, cave_biomes, islands, mage_tower *(hidden)* | frozen_sea, jungle_temple, magnetic *(hidden)* |
+
+Act 0's Explore and Act 2-3's Settle stay optional on purpose: the first hour's ranging is the whole act, and an
+outpost deed or a mellarium is a long chain (a friendly village with a Scribe; bee genetics) that shouldn't hold an
+act. Act 2's Move (subterranodon flight) and Build (the bit printer) are optional for the same reason.
 
 ## The rules this pass followed
 
-- **Act tabs carry the act's spine; trade tabs carry the trades.** Each act's required nodes come from its ladder
-  cells for Make, Power, Store, Move, Build, Explore and Fight. Survive (the stove, the feast), Settle (the charter,
-  the deed, the mellarium) and most of Magic (scrolls, tomes, glyphs) are already nodes in the Kitchen, Commons,
-  Apiary, Spellcraft and Glyphcraft tabs, so the act tabs don't repeat them: one verb, one node, one toast.
-- **Required means every player can do it alone.** Nothing required depends on a shared, one-per-town act (placing
-  the charter): a friend's town still lets you carry on.
-- **Strands, not a sequence.** Landfall is `sequence: true` because the first hour is one road. From Act 1 the
-  player runs several strands at once, so these tabs keep free order: each strand has a head (goal frame) hanging
-  from the root, tasks under it, and the boss node's `after` names every required node.
-- **Optional nodes are things to stumble on or go looking for**: side bosses, structures (hidden until found),
-  workshop extras. Each names one verb.
-- Every id is a live ledger row at or before the tab's act (`check_ids.py`: 0 problems, 0 act warnings).
+- **Every pillar the act's ladder builds gets a node in the act tab**, even where a trade tab (Kitchen, Commons,
+  Apiary, Spellcraft, Glyphcraft) records the same craft. The act node asks for the act's step (Act 1's stove and
+  pot, Act 2's feast, Act 3's machine kitchen); the trade tab keeps the trade's own depth.
+- **Required means every player can do it alone.** `market` is any stall trade, in your own town or a friend's;
+  nothing required needs the one-per-town charter.
+- **Act 0 is one road** (`sequence: true`): `sown` and `petals` sit in the Camp stage before Charcoal, `dry` and
+  `glide` became required, and the capstone waits on the paraglider. **Acts 1-3 are free-order strands**: each strand's
+  head hangs from the root, and the boss's `after` (or the fork's, in Act 1) lists every required node.
+- **Structures are found by `location`** on ids read from the mod jars (2026-12-01): `#bettermineshafts:better_mineshafts`,
+  YUNG's four overworld dungeons, the eleven `nova_structures:tavern_*`, fifteen `create_ltab` ruins, Spawn's islands,
+  Iron's Spellbooks' towers and forts, `betterjungletemples:jungle_temple`.
+- Every item id is a live ledger row at or before the tab's act (`check_ids.py`: 0 problems, 0 act warnings).
 
-## Act 1: The Tolling Ring
+## Act 1: The Tolling Ring, by strand
 
-| Strand | Head | Required tasks | Optional |
+| Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
-| Hot heat (Power 1, Fight 1) | **heat**: coke oven, coal coke | fireclay, smeltery (iron) | cast iron (`coke`), blast, retort, first_gun |
-| Rotation (Make 1) | **press**: press, mixer, brass | crushing, wire (rolling mill) | fan, pipes, schematic, survey |
-| The road (Move 1, Build 1) | **cart**: a supply cart | concrete | horse_crank, backpack, chisel, brush |
-| Anywhere | | | treasure_map, tavern, socket, meteor, nightlace (hidden) |
-| The boss | **night_bells** (the fork, after smeltery, crushing, wire, concrete), then **ring_falls** | | |
+| Hot heat | **heat** (coke oven, coke) | fireclay, smeltery | cast iron (`coke`), blast, retort, first_gun |
+| Rotation | **press** (press, mixer, brass) | crushing, wire, pipes | fan, schematic, survey |
+| The road | **cart** | concrete | horse_crank, backpack, chisel, brush |
+| Hearth and town | **stove** | market, brew | |
+| Below | **delve** | | |
+| The boss | **night_bells** (after every strand), **ring_falls** | | |
 
-```mermaid
-flowchart LR
-  heat{{Hot enough for iron}} --> fireclay[Fireclay] --> smeltery{{A proper smeltery}}
-  press{{Press and mixer}} --> crushing[Crushed ore]
-  press --> wire[Drawn thin]
-  cart{{On the road}} --> concrete[Poured stone]
-  smeltery & crushing & wire & concrete --> night_bells[Bells at night] --> ring((The Ring falls))
-  smeltery -.-> coke[Cast iron]:::side
-  smeltery -.-> blast[A hotter hearth]:::side
-  smeltery -.-> retort[Distilled]:::side
-  smeltery -.-> gun[Powder and shot]:::side
-  press -.-> fan[Wind through the works]:::side
-  press -.-> pipes[Pipes and pumps]:::side
-  press -.-> schematic[Built from a plan]:::side
-  press -.-> survey[Measured ground]:::side
-  cart -.-> crank[Horsepower]:::side
-  cart -.-> backpack[On my back]:::side
-  cart -.-> brush[Brushed clean]:::side
-  concrete -.-> chisel[A finer edge]:::side
-  classDef side stroke-dasharray: 4 3,color:#888
-```
+## Act 2: Shards and Steam, by strand
 
-New nodes: `heat`, `fireclay`, `wire`, `cart`, `concrete` (required); `fan`, `chisel`, `brush`, `treasure_map`,
-`tavern` (optional). `crushing` became required. `coke` now asks only for cast iron (coke itself is `heat`).
-
-## Act 2: Shards and Steam
-
-| Strand | Head | Required tasks | Optional |
+| Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
-| Steam (Power 2, Store 2) | **bellbronze** | precision, steam, arm | battery, resonance |
-| Grey metals (Make 2, Build 2) | **bellbronze** | grey_metals | cupel, printer |
-| The caves (Explore 2, Move 2) | **deep_map**: a cave map, then any Alex's Caves biome | | cave_biomes (hidden), flight |
-| The sea | **heart_of_the_sea** | | |
-| Anywhere | | | ancient_guardian, raid, graft, gravebell (hidden) |
-| The boss | **matriarch** (after steam, arm, grey_metals, heart_of_the_sea, deep_map) | | |
+| Steam | **bellbronze** | precision, steam, arm | battery, resonance |
+| Grey metals | **bellbronze** | grey_metals, quicksilver | cupel, printer, tome |
+| The caves | **deep_map** | | cave_biomes, flight |
+| The table | **feast** | | deed |
+| The sea | **heart_of_the_sea** | | islands |
+| The boss | **matriarch** | | ancient_guardian, raid, graft, gravebell, mage_tower |
 
-New nodes: `precision`, `arm`, `deep_map` (required); `battery`, `printer`, `flight`, `ancient_guardian` (optional).
-`cave_biomes` now hangs from `deep_map`.
+## Act 3: First Spark, by strand
 
-## Act 3: First Spark
-
-| Strand | Head | Required tasks | Optional |
+| Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
-| The spark (Power 3, Build 3, Make 3) | **spark**: capacitor, LV connector | bronze, facade, computer | wiring, overhead, diesel |
-| Storage (Store 3) | **drawers** | | |
-| Afield (Move 3, Explore 3, Fight 3) | **wheels** (required) | | cannon, magnet, frozen_sea (hidden) |
-| The sea | **monument** (three elder guardians) | | |
-| Anywhere | | | cumulonimbus, brood_mother (hidden) |
-| The boss | **mossback** (after spark, drawers, monument, bronze, facade, computer, wheels) | | |
-
-New nodes: `facade` (required); `overhead`, `magnet`, `frozen_sea`, `cumulonimbus`, `brood_mother` (optional).
-`computer` and `wheels` became required.
+| The spark | **spark** | bronze, facade, computer | wiring, overhead, diesel |
+| Storage | **drawers** | | vault |
+| Afield | **wheels** | | cannon, magnet, magnetic, frozen_sea |
+| Kitchen | **machine_kitchen** | | mellarium |
+| Glyphs | **novice** | | |
+| The sea | **monument** | | jungle_temple |
+| The boss | **mossback** | | cumulonimbus, brood_mother |
 
 ## Not done here
 
-- **Fight 3's amethyst broadhead** and **Magic 1-2's wired cells** (ladder ○/◐) are owed code or art, not nodes;
-  they get nodes once they exist.
-- **Act 2's Dissonance** (Discord Hearts, #13) is unbuilt; when its items register, a required `exists`-keyed node
-  for the third heart goes before `matriarch`.
-- Mineshafts and Create ruins have no node: their structure ids weren't confirmed, and a wrong id in a raw
-  `location` criterion fails silently. A follow-up can add them once checked in game (#1251's boot).
+- **Acts 4-10** need the same pillar pass ([#1376](https://github.com/cybersicilian/exilecraft/issues/1376)).
+- **Fight 3's amethyst broadhead** and **Magic 1-2's Starglass and Shardglass foci** (ladder ○/◐) are owed code or
+  art; they get nodes once they exist.
+- **Act 2's Dissonance** (Discord Hearts, #13) is unbuilt; when its items register, a required `exists`-keyed node for
+  the third heart goes before `matriarch`.
+- Everything here is compile-checked only; #1372 confirms the new criteria fire at #1251's boot.

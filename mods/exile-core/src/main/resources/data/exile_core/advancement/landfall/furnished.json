@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "handcrafted"
+    }
+  ],
+  "parent": "exile_core:landfall/roof",
+  "display": {
+    "icon": {
+      "id": "handcrafted:oak_chair"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.furnished"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.furnished.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "handcrafted:*",
+        "count": 3
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/roof"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

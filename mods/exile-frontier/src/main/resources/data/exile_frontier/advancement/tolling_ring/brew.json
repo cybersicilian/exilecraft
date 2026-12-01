@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/stove",
+  "display": {
+    "icon": {
+      "id": "exile_core:draught"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.brew"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.brew.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:brew",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

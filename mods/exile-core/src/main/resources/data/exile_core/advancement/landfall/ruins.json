@@ -1,0 +1,69 @@
+{
+  "parent": "exile_core:landfall/awake",
+  "display": {
+    "icon": {
+      "id": "minecraft:cracked_stone_bricks"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.ruins"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.ruins.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": [
+                  "create_ltab:ruins",
+                  "create_ltab:oak_house",
+                  "create_ltab:birch_structures",
+                  "create_ltab:spruce_structures",
+                  "create_ltab:plains_small",
+                  "create_ltab:railroad",
+                  "create_ltab:quarry",
+                  "create_ltab:big_windmill",
+                  "create_ltab:dark_forest_house",
+                  "create_ltab:cherry_house",
+                  "create_ltab:sand_house",
+                  "create_ltab:snow_fort",
+                  "create_ltab:cave_ruins",
+                  "create_ltab:mangrove_structures",
+                  "create_ltab:jungle_well"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/awake"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -379,7 +379,7 @@
     "dry": {
       "parent": "hunt",
       "frame": "goal",
-      "required": false,
+      "required": true,
       "icon": "minecraft:leather",
       "title": "Hide to leather",
       "description": "A raw hide stiffens and stinks if I leave it. Stretched on a frame in the sun and wind, with bark to tan it, it might turn into something I can sew.",
@@ -397,7 +397,7 @@
     },
     "glide": {
       "parent": "dry",
-      "required": false,
+      "required": true,
       "icon": "paraglider:paraglider",
       "title": "Off the edge",
       "description": "From up high the land looks smaller. Cloth stretched on rods would catch the air, and the heat rising off a fire would lift it.",
@@ -439,13 +439,44 @@
         }
       ]
     },
+    "sown": {
+      "parent": "fire",
+      "required": true,
+      "icon": "minecraft:wheat_seeds",
+      "title": "Something growing",
+      "description": "Seeds from the grass, pressed into turned earth by the door. In a few days there will be more than I planted.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#minecraft:crops",
+          "count": 4
+        }
+      ]
+    },
+    "petals": {
+      "parent": "fire",
+      "required": true,
+      "icon": "botania:white_mystical_petal",
+      "title": "Petals that glow",
+      "description": "Some flowers out here are wrong in a pretty way: they shed petals with a faint light in them. I keep them without knowing why.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:*_mystical_petal",
+          "count": 4
+        }
+      ]
+    },
     "charcoal": {
       "parent": "table",
       "after": [
         "keep",
         "roof",
         "hunt",
-        "table"
+        "table",
+        "sown",
+        "petals"
       ],
       "frame": "goal",
       "icon": "minecraft:charcoal",
@@ -536,7 +567,8 @@
       "parent": "copper",
       "after": [
         "clay",
-        "copper"
+        "copper",
+        "glide"
       ],
       "frame": "challenge",
       "required": true,
@@ -691,6 +723,64 @@
         {
           "kind": "have",
           "match": "tconstruct:travelers_helmet|tconstruct:travelers_chestplate|tconstruct:travelers_leggings|tconstruct:travelers_boots"
+        }
+      ]
+    },
+    "furnished": {
+      "parent": "roof",
+      "required": false,
+      "icon": "handcrafted:oak_chair",
+      "title": "Somewhere to sit",
+      "description": "A chair, a table, a shelf for the pot. The room starts to feel like it's mine.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "handcrafted:*",
+          "count": 3
+        }
+      ]
+    },
+    "ruins": {
+      "parent": "awake",
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:cracked_stone_bricks",
+      "title": "Someone was here first",
+      "description": "A house with no roof, a mill with no sails, rails that end in grass. People lived here, and they left in a hurry.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": [
+                      "create_ltab:ruins",
+                      "create_ltab:oak_house",
+                      "create_ltab:birch_structures",
+                      "create_ltab:spruce_structures",
+                      "create_ltab:plains_small",
+                      "create_ltab:railroad",
+                      "create_ltab:quarry",
+                      "create_ltab:big_windmill",
+                      "create_ltab:dark_forest_house",
+                      "create_ltab:cherry_house",
+                      "create_ltab:sand_house",
+                      "create_ltab:snow_fort",
+                      "create_ltab:cave_ruins",
+                      "create_ltab:mangrove_structures",
+                      "create_ltab:jungle_well"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
         }
       ]
     }

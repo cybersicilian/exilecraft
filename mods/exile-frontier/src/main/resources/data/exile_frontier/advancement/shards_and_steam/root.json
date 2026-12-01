@@ -27,8 +27,13 @@
           "exile_frontier:tolling_ring/press",
           "exile_frontier:tolling_ring/crushing",
           "exile_frontier:tolling_ring/wire",
+          "exile_frontier:tolling_ring/pipes",
           "exile_frontier:tolling_ring/cart",
           "exile_frontier:tolling_ring/concrete",
+          "exile_frontier:tolling_ring/stove",
+          "exile_frontier:tolling_ring/market",
+          "exile_frontier:tolling_ring/brew",
+          "exile_frontier:tolling_ring/delve",
           "exile_frontier:tolling_ring/night_bells",
           "exile_frontier:tolling_ring/ring_falls"
         ],

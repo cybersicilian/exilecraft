@@ -252,6 +252,111 @@
         }
       ]
     },
+    "machine_kitchen": {
+      "after": [
+        "splinter_core"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "create:spout",
+      "title": "A kitchen that runs itself",
+      "description": "A mixer stirs, a spout pours, a belt carries the cups away. One kitchen like this could feed a town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:spout"
+        },
+        {
+          "kind": "have",
+          "match": "createcafe:*tea*|create_confectionery:*_bucket"
+        }
+      ]
+    },
+    "mellarium": {
+      "parent": "machine_kitchen",
+      "required": false,
+      "icon": "complicated_bees:comb",
+      "title": "Weather in a box",
+      "description": "The bees want it warmer, wetter, stranger than it is here. A bronze hive with its own climate gives them what they want.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "complicated_bees:mellarium_*"
+        }
+      ]
+    },
+    "novice": {
+      "after": [
+        "splinter_core"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "ars_nouveau:novice_spell_book",
+      "title": "Words of my own",
+      "description": "Other people's spells come written down. Glyphs learned one at a time, strung into a sentence, make a spell nobody else has.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ars_nouveau:novice_spell_book"
+        }
+      ]
+    },
+    "vault": {
+      "parent": "drawers",
+      "required": false,
+      "icon": "create:item_vault",
+      "title": "Room for everything",
+      "description": "Drawers are for the things I reach for. For the rest, a big iron vault that a funnel can fill.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:item_vault"
+        }
+      ]
+    },
+    "jungle_temple": {
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:mossy_cobblestone",
+      "title": "Under the vines",
+      "description": "Mossy stone in the jungle, stairs going down, and every third step a trap that still works.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "betterjungletemples:jungle_temple"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "magnetic": {
+      "parent": "magnet",
+      "required": false,
+      "hidden": true,
+      "icon": "alexscaves:scarlet_neodymium_ingot",
+      "title": "Where iron floats",
+      "description": "Down here, iron tugs at my belt. Red and blue stone hum against each other, and loose metal hangs in the air.",
+      "criteria": [
+        {
+          "kind": "biome",
+          "match": "alexscaves:magnetic_caves"
+        }
+      ]
+    },
     "monument": {
       "after": [
         "splinter_core"
@@ -276,7 +381,9 @@
         "bronze",
         "facade",
         "computer",
-        "wheels"
+        "wheels",
+        "machine_kitchen",
+        "novice"
       ],
       "frame": "challenge",
       "exists": [

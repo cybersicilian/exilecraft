@@ -297,6 +297,126 @@
         }
       ]
     },
+    "feast": {
+      "after": [
+        "bellbronze"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "farmersdelight:roast_chicken_block",
+      "title": "A table for everyone",
+      "description": "A whole roast set on the table, carved for whoever sits down. Everyone who eats it works a little better tomorrow.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:roast_chicken_block|farmersdelight:stuffed_pumpkin_block|farmersdelight:honey_glazed_ham_block|farmersdelight:shepherds_pie_block|farmersdelight:rice_roll_medley_block"
+        }
+      ]
+    },
+    "deed": {
+      "parent": "feast",
+      "required": false,
+      "icon": "exile_commons:outpost_deed",
+      "title": "A place kept for me",
+      "description": "A town that trusts me will keep a far camp standing while I'm away, if I pay its upkeep.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_commons:outpost_deed"
+        }
+      ]
+    },
+    "quicksilver": {
+      "parent": "grey_metals",
+      "required": true,
+      "icon": "chemlib:mercury",
+      "title": "Quicksilver",
+      "description": "Red ore roasted in the retort sweats a metal that runs like water. A drop of it makes a brew work the moment it's drunk.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "chemlib:mercury"
+        }
+      ]
+    },
+    "tome": {
+      "parent": "quicksilver",
+      "required": false,
+      "icon": "irons_spellbooks:iron_spell_book",
+      "title": "Pages to keep",
+      "description": "A scroll burns up when I read it. Bound in iron, a page stays, and I can cast it again tomorrow.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_spellbooks:iron_spell_book"
+        }
+      ]
+    },
+    "islands": {
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:sand",
+      "title": "Out past the shelf",
+      "description": "Far out where the water goes dark there's land nobody drew on a map: palms, crabs, birds that never learned to fly.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": [
+                      "spawn:tropical_island",
+                      "spawn:sandy_island",
+                      "spawn:cold_island",
+                      "spawn:dodo_island",
+                      "spawn:tide_pool"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "mage_tower": {
+      "required": false,
+      "hidden": true,
+      "icon": "irons_spellbooks:scroll",
+      "title": "Someone else's spells",
+      "description": "A tower on the hill with lights in it at night. Whoever lives there reads the same kind of scrolls I do, and doesn't want visitors.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": [
+                      "irons_spellbooks:mountain_tower",
+                      "irons_spellbooks:evoker_fort",
+                      "irons_spellbooks:mangrove_hut",
+                      "irons_spellbooks:ice_spider_den",
+                      "irons_spellbooks:impaled_icebreaker"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
     "matriarch": {
       "parent": "steam",
       "after": [
@@ -304,7 +424,9 @@
         "arm",
         "grey_metals",
         "heart_of_the_sea",
-        "deep_map"
+        "deep_map",
+        "feast",
+        "quicksilver"
       ],
       "frame": "challenge",
       "exists": [

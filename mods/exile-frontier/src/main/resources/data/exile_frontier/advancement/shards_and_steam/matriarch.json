@@ -37,7 +37,9 @@
           "exile_frontier:shards_and_steam/arm",
           "exile_frontier:shards_and_steam/grey_metals",
           "exile_frontier:shards_and_steam/heart_of_the_sea",
-          "exile_frontier:shards_and_steam/deep_map"
+          "exile_frontier:shards_and_steam/deep_map",
+          "exile_frontier:shards_and_steam/feast",
+          "exile_frontier:shards_and_steam/quicksilver"
         ],
         "any": false
       }

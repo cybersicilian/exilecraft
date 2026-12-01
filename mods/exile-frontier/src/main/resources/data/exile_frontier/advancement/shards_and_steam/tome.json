@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/quicksilver",
+  "display": {
+    "icon": {
+      "id": "irons_spellbooks:iron_spell_book"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.tome"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.tome.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "irons_spellbooks:iron_spell_book",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_confectionery"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createcafe"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/root",
+  "display": {
+    "icon": {
+      "id": "create:spout"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.machine_kitchen"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.machine_kitchen.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create:spout",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "createcafe:*tea*|create_confectionery:*_bucket",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/splinter_core"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

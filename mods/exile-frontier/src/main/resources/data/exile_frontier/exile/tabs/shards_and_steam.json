@@ -19,6 +19,12 @@
     "exile_frontier:shards_and_steam/raid",
     "exile_frontier:shards_and_steam/graft",
     "exile_frontier:shards_and_steam/gravebell",
+    "exile_frontier:shards_and_steam/feast",
+    "exile_frontier:shards_and_steam/deed",
+    "exile_frontier:shards_and_steam/quicksilver",
+    "exile_frontier:shards_and_steam/tome",
+    "exile_frontier:shards_and_steam/islands",
+    "exile_frontier:shards_and_steam/mage_tower",
     "exile_frontier:shards_and_steam/matriarch"
   ],
   "required": [
@@ -29,6 +35,8 @@
     "exile_frontier:shards_and_steam/grey_metals",
     "exile_frontier:shards_and_steam/deep_map",
     "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "exile_frontier:shards_and_steam/feast",
+    "exile_frontier:shards_and_steam/quicksilver",
     "exile_frontier:shards_and_steam/matriarch"
   ],
   "notes": {},

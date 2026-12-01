@@ -196,7 +196,7 @@
     },
     "pipes": {
       "parent": "press",
-      "required": false,
+      "required": true,
       "icon": "create:mechanical_pump",
       "title": "Pipes and pumps",
       "description": "Buckets are slow and I keep spilling them. Pipes, and something to push liquid through them, would fill a tank while I do something else.",
@@ -365,8 +365,15 @@
                   "location": {
                     "structures": [
                       "nova_structures:tavern_acacia",
+                      "nova_structures:tavern_birch",
+                      "nova_structures:tavern_cherry",
                       "nova_structures:tavern_dark_oak",
+                      "nova_structures:tavern_desert",
+                      "nova_structures:tavern_jungle",
+                      "nova_structures:tavern_mangrove",
+                      "nova_structures:tavern_oak",
                       "nova_structures:tavern_snowy",
+                      "nova_structures:tavern_spruce",
                       "nova_structures:tavern_swamp"
                     ]
                   }
@@ -420,12 +427,116 @@
         }
       ]
     },
+    "stove": {
+      "after": [
+        "exile_core:landfall/table"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "farmersdelight:stove",
+      "title": "A proper stove",
+      "description": "A fire on the ground burns half of what I cook. Iron over a firebox, a pot on top, and stew that doesn't taste of ash.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "farmersdelight:stove"
+        },
+        {
+          "kind": "have",
+          "match": "farmersdelight:cooking_pot"
+        }
+      ]
+    },
+    "market": {
+      "parent": "stove",
+      "required": true,
+      "icon": "exile_commons:copper_coin",
+      "title": "Market day",
+      "description": "A town has stalls, and people at them who want what I have. A fair trade is worth more than a long walk.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_commons:trade"
+        }
+      ]
+    },
+    "brew": {
+      "parent": "stove",
+      "required": true,
+      "icon": "exile_core:draught",
+      "title": "Something in the pot",
+      "description": "Water, a pinch of this, a handful of that, stirred over the fire until the colour turns. It does something when I drink it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:brew"
+        }
+      ]
+    },
+    "delve": {
+      "after": [
+        "exile_core:landfall/turning"
+      ],
+      "frame": "goal",
+      "required": true,
+      "any": true,
+      "icon": "minecraft:rail",
+      "title": "Under every ring",
+      "description": "Timber props and rails going down into the dark. Someone dug for something here, and left their tools and their dead behind.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "#bettermineshafts:better_mineshafts"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": [
+                      "betterdungeons:skeleton_dungeon",
+                      "betterdungeons:zombie_dungeon",
+                      "betterdungeons:spider_dungeon",
+                      "betterdungeons:small_dungeon"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
     "night_bells": {
       "after": [
         "smeltery",
         "crushing",
         "wire",
-        "concrete"
+        "concrete",
+        "pipes",
+        "stove",
+        "market",
+        "brew",
+        "delve"
       ],
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Bells at night",

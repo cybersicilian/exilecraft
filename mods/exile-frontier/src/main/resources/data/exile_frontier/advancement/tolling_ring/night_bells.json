@@ -30,7 +30,12 @@
           "exile_frontier:tolling_ring/smeltery",
           "exile_frontier:tolling_ring/crushing",
           "exile_frontier:tolling_ring/wire",
-          "exile_frontier:tolling_ring/concrete"
+          "exile_frontier:tolling_ring/concrete",
+          "exile_frontier:tolling_ring/pipes",
+          "exile_frontier:tolling_ring/stove",
+          "exile_frontier:tolling_ring/market",
+          "exile_frontier:tolling_ring/brew",
+          "exile_frontier:tolling_ring/delve"
         ],
         "any": false
       }

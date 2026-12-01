@@ -4144,7 +4144,7 @@ The five items #168 still held after a023aba3, each decided lean (small, plugs i
 
 Ian: "let's deepen Acts 0 - 3". Map: [acts/acts-1-3.md](acts/acts-1-3.md). Calls made with sensible defaults:
 
-1. **Act tabs carry the spine, trade tabs the trades.** Required act nodes come from each act's ladder cells for
+1. ~~**Act tabs carry the spine, trade tabs the trades.**~~ Superseded the same day (below). Required act nodes come from each act's ladder cells for
    Make, Power, Store, Move, Build, Explore and Fight; Survive, Settle and most of Magic stay in the Kitchen, Commons,
    Apiary, Spellcraft and Glyphcraft tabs, which already record them. One verb, one node, one toast.
 2. **Required nodes are solo-doable.** Nothing required needs a one-per-town act (the charter), so a player joining a
@@ -4184,3 +4184,18 @@ Ian answered the content pass's question cards on 1 Dec 2026.
    **Fur-lined** (the wearer can't freeze, which is also how Exile Core's whiteout tells who is kept warm), from
    `#exile_tinkers:furs` (Naturalist's fur, Garnished's polar bear hide) at the assembly bench, Act 1, Tailoring 5.
    Meadow's four fur pieces point at it.
+
+## Every pillar moves in every act (2026-12-01, supersedes call 1 above)
+
+Ian: "Acts shouldn't just be combat, but represent progression in most, if not all, of the pillars." Map and table:
+[acts/acts-1-3.md](acts/acts-1-3.md) § Pillars by act.
+
+1. **Each act tab gets a node for every pillar its ladder cells build**, even where a trade tab records the same
+   craft: the act node asks for the act's step (Act 1 stove and pot, Act 2 feast, Act 3 machine kitchen), and the trade
+   tab keeps its own depth.
+2. **Required unless it's a long chain or shared.** Required: Act 0 sown crops, petals, leather and the paraglider;
+   Act 1 stove, a market trade, a brew, a mineshaft or dungeon, pipes and tanks; Act 2 feast and quicksilver; Act 3
+   machine kitchen and the novice spell book. Optional: Act 0 ruins, the outpost deed, the mellarium, subterranodon
+   flight, the bit printer (long chains, or the first hour's free ranging).
+3. **Structures by `location` on ids read from the mod jars**, so finding a mineshaft, tavern, ruin, island, mage
+   tower or jungle temple can count. Acts 4-10 get the same pass in #1376.

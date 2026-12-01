@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/feast",
+  "display": {
+    "icon": {
+      "id": "exile_commons:outpost_deed"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.deed"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.deed.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_commons:outpost_deed",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

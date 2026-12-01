@@ -22,10 +22,10 @@ shafts.
 | --- | --- | --- | --- | --- |
 | 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, bandage |
 | 2. Hand tools | a station, cordage, an edge, a bound tool | first hour | stump, twist, edge, bound | spear, mortar |
-| 3. Camp | fire, food, storage, a roof | first day and night | fire, keep, hunt, table, roof | dry, glide, ride, dressed |
+| 3. Camp | fire, food, storage, a roof, a field, a glider | first day and night | fire, keep, hunt, table, roof, sown, petals, dry, glide | ride, dressed, furnished |
 | 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist |
 | 5. First machine | the wheel turns | days 3 to 5 | **turning** (capstone) | flour, windmill |
-| Anywhere | ranging out | | | camp, lore, hum |
+| Anywhere | ranging out | | | camp, lore, hum, ruins |
 
 Target times are pacing goals, not measurements (#164).
 
@@ -43,9 +43,9 @@ all of them. In Better Advancements (key L) the columns read left to right:
 | 3 | stump (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
 | 4 | twist, edge, bound, *spear*, *mortar* |
 | 5 | fire (head: Camp) |
-| 6 | keep, roof, hunt, table |
-| 7 | charcoal (head: Kiln and casting), *dry*, *ride* |
-| 8 | clay, copper, *glide*, *dressed*, *bellows* |
+| 6 | keep, roof, hunt, table, sown, petals, *furnished* |
+| 7 | charcoal (head: Kiln and casting), dry, *ride* |
+| 8 | clay, copper, glide, *dressed*, *bellows* |
 | 9 | *shingles*, *salt*, *chemist* (under clay) |
 | 10 | **turning** (capstone) |
 | 11 | *flour*, *windmill* |
@@ -64,6 +64,10 @@ flowchart LR
   fire --> hunt[The hunt]
   fire --> table[Eat well]
   table --> charcoal{{Charcoal}}
+  fire --> sown[Something growing]
+  fire --> petals[Petals that glow]
+  sown --> charcoal
+  petals --> charcoal
   charcoal --> clay{{Clay}}
   charcoal --> copper{{Copper}}
   copper --> turning((The wheel turns))
@@ -73,10 +77,13 @@ flowchart LR
   first_night -.-> bandage[Patched up]:::side
   awake -.-> grave[Back for my things]:::side
   awake -.-> camp[A cold camp]:::side
+  awake -.-> ruins[Someone was here first]:::side
+  roof -.-> furnished[Somewhere to sit]:::side
   camp -.-> lore[Someone wrote it down]:::side
   camp -.-> hum[A shard that hums]:::side
-  hunt -.-> dry[Hide to leather]:::side
-  dry -.-> glide[Off the edge]:::side
+  hunt --> dry[Hide to leather]
+  dry --> glide[Off the edge]
+  glide --> turning
   dry -.-> dressed[Dressed for the road]:::side
   hunt -.-> ride[In the saddle]:::side
   stump -.-> spear[A longer reach]:::side
@@ -109,18 +116,22 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | roof | fire | keep | task | yes | a room the home score counts |
 | hunt | fire | | task | yes | kill 2 grazers; 2 rawhide strips; a hide sack |
 | table | fire | | task | yes | eat 3 times; a clay cooking pot |
-| charcoal | table | keep, roof, hunt | goal | yes | place a charcoal pit or pile; hold charcoal |
+| charcoal | table | keep, roof, hunt, sown, petals | goal | yes | place a charcoal pit or pile; hold charcoal |
 | clay | charcoal | | goal | yes | clay, unfired ware, a pit kiln, a fired vessel |
 | copper | charcoal | clay | goal | yes | copper ore, a crucible, a mould, a cast pickaxe |
-| **turning** | copper | clay | **challenge** | yes | andesite alloy; place a water wheel; place a millstone |
+| **turning** | copper | clay, glide | **challenge** | yes | andesite alloy; place a water wheel; place a millstone |
 | first_kill | first_night | | task | no | kill a zombie, husk, skeleton, stray, spider or creeper |
 | bandage | first_night | | task | no | treat a hurt limb |
 | grave | awake | | task, hidden | no | recover your grave |
 | camp | awake | | task, hidden | no | stand in a cold camp |
 | lore | camp | | task, hidden | no | hold an Old Book |
 | hum | camp | | task | no | hold an amethyst shard |
-| dry | hunt | | goal | no | a drying rack; leather |
-| glide | dry | | task | no | a paraglider |
+| dry | hunt | | goal | yes | a drying rack; leather |
+| sown | fire | | task | yes | plant 4 crops |
+| petals | fire | | task | yes | 4 mystical petals |
+| furnished | roof | | task | no | place 3 Handcrafted furniture pieces |
+| ruins | awake | | task, hidden | no | stand in a Create LTAB ruin |
+| glide | dry | | task | yes | a paraglider |
 | dressed | dry | | task | no | any piece of Travelers' armour |
 | ride | hunt | | task, hidden | no | ride a horse; a copper horn |
 | spear | stump | | task | no | a spear |
@@ -132,7 +143,7 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | flour | turning | | task | no | wheat flour |
 | windmill | turning | | task | no | place a windmill bearing |
 
-16 required, 19 optional: every stage has at least one (#1331). Acts 1-3 were deepened to match on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
+20 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
 
 ## Act 1, rebuilt to end on the Ring
 

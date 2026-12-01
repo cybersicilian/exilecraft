@@ -23,6 +23,8 @@
     "exile_core:landfall/dry",
     "exile_core:landfall/glide",
     "exile_core:landfall/ride",
+    "exile_core:landfall/sown",
+    "exile_core:landfall/petals",
     "exile_core:landfall/charcoal",
     "exile_core:landfall/clay",
     "exile_core:landfall/copper",
@@ -36,7 +38,9 @@
     "exile_core:landfall/flour",
     "exile_core:landfall/windmill",
     "exile_core:landfall/blood_moon",
-    "exile_core:landfall/dressed"
+    "exile_core:landfall/dressed",
+    "exile_core:landfall/furnished",
+    "exile_core:landfall/ruins"
   ],
   "required": [
     "exile_core:landfall/awake",
@@ -51,6 +55,10 @@
     "exile_core:landfall/roof",
     "exile_core:landfall/hunt",
     "exile_core:landfall/table",
+    "exile_core:landfall/dry",
+    "exile_core:landfall/glide",
+    "exile_core:landfall/sown",
+    "exile_core:landfall/petals",
     "exile_core:landfall/charcoal",
     "exile_core:landfall/clay",
     "exile_core:landfall/copper",

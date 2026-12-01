@@ -1,0 +1,47 @@
+{
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:sand"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.islands"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.islands.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": [
+                  "spawn:tropical_island",
+                  "spawn:sandy_island",
+                  "spawn:cold_island",
+                  "spawn:dodo_island",
+                  "spawn:tide_pool"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -17,6 +17,12 @@
     "exile_frontier:first_spark/frozen_sea",
     "exile_frontier:first_spark/cumulonimbus",
     "exile_frontier:first_spark/brood_mother",
+    "exile_frontier:first_spark/machine_kitchen",
+    "exile_frontier:first_spark/mellarium",
+    "exile_frontier:first_spark/novice",
+    "exile_frontier:first_spark/vault",
+    "exile_frontier:first_spark/jungle_temple",
+    "exile_frontier:first_spark/magnetic",
     "exile_frontier:first_spark/monument",
     "exile_frontier:first_spark/mossback"
   ],
@@ -28,6 +34,8 @@
     "exile_frontier:first_spark/computer",
     "exile_frontier:first_spark/drawers",
     "exile_frontier:first_spark/wheels",
+    "exile_frontier:first_spark/machine_kitchen",
+    "exile_frontier:first_spark/novice",
     "exile_frontier:first_spark/monument",
     "exile_frontier:first_spark/mossback"
   ],
