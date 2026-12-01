@@ -325,7 +325,7 @@ create_enchantment_industry,create_enchantment_industry:infused_dragon_breath_bu
 create_enchantment_industry,create_enchantment_industry:ender_woven_bag,Ender Woven Bag,block,8,"ender lead, precision mechanism",,,,keep,none,,carries up to 6 mobs
 create_enchantment_industry,mechanic:deployer_xp,Deployer and crushing-wheel XP,mechanic,-,removed,,,,cut,config,Liquid Resonance from machines,deployerKillDropXp/MineDropXp/CollectXp/MendItem and crushingWheelKillDropXp false
 create_enchantment_industry,mechanic:bulk_salvaging,Bulk salvaging (fan through infused dragon's breath),mechanic,8,dragon's breath,,,,keep,none,,
-create_enchantment_industry,recipe:create_enchantment_industry:grinding/*,Grinding XP items into fluid,recipe,-,removed,,,,cut,datapack,create_enchantment_industry:mixing/liquid_resonance,experience nuggets and blocks are cut (create-core asked)
+create_enchantment_industry,recipe:create_enchantment_industry:grinding/*,Grinding XP items into fluid,recipe,-,removed,,,,cut,datapack,create_enchantment_industry:experience (the interim mixing/liquid_resonance recipe),experience nuggets and blocks are cut (create-core asked)
 patchouli,patchouli:*,Patchouli guide books,item,0,-,,,,hide,datapack,The Ledger (#51),Rule 4: guide books hidden; Iron's patchouli_drop tag emptied
 patchouli,mechanic:patchouli,Patchouli (book library),mechanic,0,-,,,,keep,none,,library other mods need
 guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's in-game guide

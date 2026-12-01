@@ -199,7 +199,7 @@ R(q,'quark:carrot_crate','Quark carrot crate','block','-','Cut: one crate per cr
 R(q,'quark:beetroot_crate','Quark beetroot crate','block','-','Cut: one crate per crop',change='cut',mech='config',rep='farmersdelight:beetroot_crate')
 R(q,'quark:iron_ladder','Quark iron ladder','block','-','Cut: one iron ladder',change='cut',mech='config',rep='twilightforest:iron_ladder',notes='Twilight\'s is made in the overworld from iron bars and nuggets (Act 1)')
 R(q,'recipe:quark:tweaks/crafting/utility/misc/dispenser_bow','Dispenser from a bow','recipe','-','Removed: uses a vanilla bow',change='cut',mech='datapack',rep='the vanilla dispenser recipe')
-R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diamond or emerald','recipe','-','Removed: emeralds and Act 6 diamonds',change='cut',mech='datapack',rep='recipe:quark:oddities/crafting/tiny_potato_heart')
+R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diamond or emerald','recipe','-','Removed: emeralds and Act 6 diamonds',change='cut',mech='datapack',rep='quark:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays)')
 # mobs
 R(q,'mob:quark:crab','Crab','mob',0,'Beaches',notes='Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)')
 R(q,'mob:quark:shiba','Shiba','mob',0,'Mountains; tamed with bones',notes='Pet: fetches items')

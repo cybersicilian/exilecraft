@@ -1586,3 +1586,21 @@ Tailoring's room around the vanilla loom (docs/workshops.md § Workshops today).
 5. **Tests** (`TextileRoomGameTest`, not run: agent test runs are on hold): the room joins by tag around the loom;
    dyeing at a vat in the room pays Tailoring, a vat with no loom or a water cauldron pays nothing. The vat case needs
    Amendments: run with `-PwithAmendments` (new flag: Amendments, Moonlight). The mixin itself is seen only in the pack.
+
+## Merge owners rowed; alchemy tools and the draught row (#1318; lane ledger78)
+
+1. **A glob row is an owner's row.** Of the 751 `replaced_by` ids with no row of their own, 697 are covered by another
+   row, mostly a mod or family glob (`chipped:*`, `minecraft:cherry_*`, `tconstruct:*`) that gives the act, station and skill Exile Core's
+   tables carry, so they stay on their fallback rather than gaining copies of it. `tools/progression/merge_owners.py`
+   counts an owner as rowed when any row covers it (its own, a glob or tag, the same id under a kind prefix such as
+   `fluid:` or `recipe:`, a README station, or a namespace or prefix owner some row starts with); build.py --check
+   prints a NOTE for each one left, now none.
+2. **Wrong owner ids fixed to the real ones**: Create's funnel, press, sandpaper and smart (content) observer, Botania's
+   flügel tiara, the water wheel for "Create kinetics", the biomass mush, End platinum ore, the accessory-pool
+   mechanic rows, the crafting stumps' tag, the outpost deed for "keeping", the raw hide, Quark's tiny potato.
+3. **Coins by the act table's coin column**: copper Act 0, silver Act 2, gold Act 5, the diamond chip Act 8 (the table
+   still names it platinum); piles share their coin's act. The coin die is Act 1 (iron), its strikes gated by Smithing
+   30/50/70 from `money.json`.
+4. **Draughts start at Act 0**: the clay cauldron bottles the water map's middle draughts; the bench only finishes. The
+   coating row names the iron cauldron (only the oil map holds coatings).
+5. **The keystone herbs and blooms** are #1310's rows (lane herbs75), not this lane's.

@@ -222,7 +222,7 @@ for t, rep, note in (("ritual_binding", "nothing (familiars are cut)", "Made fam
                      ("ritual_burrowing", "create:mechanical_drill", "Digs shafts to bedrock: a machine's job"),
                      ("ritual_challenge", "vanilla raids (bad omen)", "Raids on demand for totems; needed an emerald block"),
                      ("ritual_disintegration", "Exile Core skill XP; Resonance", "Turns mobs into XP gems (no vanilla XP; a mob grinder)"),
-                     ("ritual_flight", "botania:flight_tiara (Act 9)", "Flight waits for Act 9"),
+                     ("ritual_flight", "botania:flugel_tiara (Act 9)", "Flight waits for Act 9"),
                      ("ritual_harvest", "create:mechanical_harvester", "Auto-harvest: a machine's job"),
                      ("ritual_overgrowth", "botania:agricarnation", "Bonemeals the area: repeats Grow and the Agricarnation")):
     if t in RITUAL_ROADS:
@@ -318,7 +318,7 @@ for i, n in (("amulet_of_mana_boost", "Amulet of Mana Boost"), ("amulet_of_mana_
     cut(i, n, "item", "Channeling's flat bonus; Iron's ward rings", "Number-only accessory (magic-roots Accessories)")
 cut("dull_trinket", "Dull Trinket", "item", "Iron's ward rings", "Base for the cut amulets")
 cut("mundane_belt", "Mundane Belt", "item", "nothing (its belts are cut)", "Base for the cut belts")
-cut("belt_of_levitation", "Belt of Levitation", "item", "botania:flight_tiara (Act 9)", "Hovering is flight; flight waits for Act 9")
+cut("belt_of_levitation", "Belt of Levitation", "item", "botania:flugel_tiara (Act 9)", "Hovering is flight; flight waits for Act 9")
 cut("belt_of_unstable_gifts", "Belt of Unstable Gifts", "item", ALCH, "Random potion buffs; needed a brewing stand")
 cut("alchemists_crown", "Alchemist's Crown", "item", ALCH, "Shows potion details; potions aren't brewed")
 cut("void_jar", "Void Jar", "item", "sophisticatedbackpacks:void_upgrade", "Voids pickups: the backpack's void upgrade does it")

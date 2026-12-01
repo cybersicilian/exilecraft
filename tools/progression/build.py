@@ -16,6 +16,8 @@ index) and the rows are validated.
 Only --write writes files; every other run is a report that names how many generated files a --write would change.
 --check exits non-zero on any invalid row, and on a stale output that needs no index (cuts.md, the mob level bands,
 the map): those can't drift from one content index to another, so a stale one is a ledger edit nobody regenerated. --coverage prints the ids no row covers (for one family, or all).
+With an index, every merge owner (a cut, merge or hide row's replaced_by id) that no row covers prints as a NOTE
+(merge_owners.py, #1318): the act tools would read it as Act 0.
 --verify (needs --index) exits non-zero when a committed output differs from what a regeneration would write, naming
 the files (a hand merge or a ledger edit nobody regenerated). tools/progression/regen.sh runs them.
 A partial index (index_pack.sh's missing.txt names pack jars it could not index) keeps what the committed outputs hold
@@ -334,6 +336,10 @@ def main(argv):
             if "--coverage" in argv and want is None:
                 print(f"-- (no family)/{ns}: {n} ids, {len(miss)} uncovered; list it under a family in docs/progression/README.md")
         write_text(cov_path, "\n".join(lines) + "\n")
+        # an owner (replaced_by) no row covers reads as Act 0 to every act tool: name each, so none hides (#1318)
+        import merge_owners
+        for o, rs in merge_owners.unrowed(rows, per_id):
+            print(f"NOTE merge owner {o} has no row: named by {len(rs)} row(s), first {rs[0]['_family']}.csv:{rs[0]['_line']}")
         if idx["missing"]:
             print(f"partial index: it lacks {len(idx['missing'])} pack jars ({', '.join(idx['missing'])}); what their "
                   "mods' glob rows generated before is kept as committed, not checked")

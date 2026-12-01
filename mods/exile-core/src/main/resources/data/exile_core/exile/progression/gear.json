@@ -1986,9 +1986,47 @@
       "station": "exile_core:crafting_stump"
     },
     {
+      "id": "exile_tinkers:divine_boots",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:divine_chestplate",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:divine_helmet",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:divine_leggings",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:fallen_sticks",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:gunsmith_vise",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing"
     },
     {
       "id": "exile_tinkers:knapping_surface",
@@ -2054,6 +2092,22 @@
       "id": "exile_tinkers:rawhide_strip",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:spear",
+      "act": 0,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "tconstruct:tinker_station"
+    },
+    {
+      "id": "exile_tinkers:warhammer",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "tconstruct:tinker_station"
     },
     {
       "id": "exile_tinkers:wing_membrane",

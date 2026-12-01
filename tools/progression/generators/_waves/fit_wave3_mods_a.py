@@ -79,7 +79,7 @@ def fit_ars_creo(d, idx):
                 notes="Keep. Verb: a moving contraption casts: a drill train's turret breaks or harvests as it goes, "
                 "jars on board feed it, a brazier rides along. Its display sources show jar and turret state on "
                 "Create display boards. Reachable with the first turret (Act 3); it adds no item to gate"),
-            cut_row(AC, f"{AC}:starbuncle_wheel", "Starbuncle Wheel", "block", "create:kinetics (water wheels, "
+            cut_row(AC, f"{AC}:starbuncle_wheel", "Starbuncle Wheel", "block", "create:water_wheel (Create kinetics: water wheels, "
                     "windmills, engines)", "rule 1: a second rotation source (a starbuncle running a wheel); "
                     "Create's own generators make rotation")]
     W.write_rules(AC, remove=[f"{AC}:starbuncle_wheel"], outputs_=[f"{AC}:starbuncle_wheel"])
@@ -255,7 +255,7 @@ CODEX = ("Ars' scribe's table", "codex pages are loot from its cut structures")
 AA_CUT = {  # exact path, or a suffix starting with "_": (replaced_by, why)
     "glyph_mark": TRAVEL, "glyph_recall": TRAVEL, "unstable_reliquary": TRAVEL, "exploration_warp_scroll": TRAVEL,
     "nexus_warp_scroll": TRAVEL, "warp_nexus": TRAVEL, "warp_index": REMOTE, "stabilized_warp_index": REMOTE,
-    "ritual_chunk_loading": ("exile_commons:keeping (Outpost Deeds)", "the pack's one chunk loader is paid upkeep"),
+    "ritual_chunk_loading": ("exile_commons:outpost_deed (chunk keeping)", "the pack's one chunk loader is paid upkeep"),
     "ritual_locate_structure": ("exile:survey_desk maps", "Exploration's maps find places"),
     "wayfinder": ("exile:survey_desk maps", "a structure compass; Exploration's maps find places"),
     "xp_jar": ("Resonance (Liquid Resonance)", "rule 8: no vanilla XP"),
