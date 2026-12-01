@@ -3,7 +3,7 @@
 One page for all of the night's chats. `HANDOFF.md` stays the entry point and links here. The paste-ready prompt for
 the next agent is [MASTER-PROMPT.md](MASTER-PROMPT.md).
 
-**Snapshot:** `main` at `521b92d1` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:15 MST. Every SHA
+**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the repository, folder and journal project keep the name friendsgiving-mc-27 for now. Every SHA
 the night's chats reported (about 40) was checked with `git merge-base --is-ancestor` and is on `origin/main`.
 
 ## Ian's goals tonight
@@ -15,10 +15,19 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
    **Cut Resource Nodes.** Keep Satiscraftory, with its infinite ore patches tweaked. That chat owns the work and is
    waiting on Ian's answer about Satiscraftory's nodes (finite, nest-guarded, real ore under the miner, or infinite
    but slow) and the pressurizer (move it to Satiscraftory, or cut it).
-3. Optimise FPS substantially: an agent lane measures with `tours/perf.json` and fixes the biggest costs (results go
-   into [performance.md](../performance.md)).
+3. Optimise FPS substantially. Three fixes landed (`a0c2954f`), compiled but **not measured**, because the game-slot
+   hold went on during the baseline run (checkpoint `h-0fea2d`; numbers and the steps to measure are in
+   [performance.md](../performance.md) § Results):
+   - Create Cosmonautics' sun texture redraws five times a second, not every tick (22% of the render thread).
+   - Resting butterflies search for a perch once a second, not every tick (8% of the server tick).
+   - Contextual keys compile each pattern once (1.6% of the render thread).
+   The biggest lever left: Auto gives M-series Max Macs Ultra with shaders at full Retina resolution (`ultra_max_pixels`
+   is 0). `/graphics high` in game is the quick fix; a cap in `profiles.json` is the lasting one. Server costs left:
+   Snow Under Trees (4.8%), Enhanced Celestials' spawn hooks (3.4%), Sable (6.1%). #1317 (serial world generation) is
+   untouched. Follow-ups: [#1332](https://github.com/cybersicilian/exilecraft/issues/1332) (measure, cap Ultra) and
+   [#1333](https://github.com/cybersicilian/exilecraft/issues/1333) (remaining tick costs).
 4. Put everything together so Ian can play and playtest: `pack/tools/install-instance.sh` refreshes the
-   "Friendsgiving 2027 · everything (test)" launcher profile from `main`.
+   "Friendsgiving 2027 · everything (test)" launcher profile from `main`. Done, and rerun after each landing.
 
 ## Play and playtest
 
@@ -43,10 +52,13 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 |---|---|---|
 | Drop MineTorio and re-point the biter raids | Running; nothing landed yet | **Ian:** Satiscraftory node model and the pressurizer (see goal 2). Then it narrows MineTorio as Ian chose and cuts Resource Nodes. |
 | Block lag performance optimization | Landed: More Culling lazy shapes, TemplateExpiry and the DFU trim (0 full GCs at join, was 40-104; idle live set 7.40 → 5.78 GB), #1319 and #1320 fixes (`bd1bc15d`). Checkpoint `h-cf3a10` | [#1317](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1317): world generation is serial, so flight over new terrain stalls. The FPS goal moved to an agent lane (goal 3). |
-| Dynamic trees everywhere | Running; `claude/dt-everywhere` (11 commits) was being boot-checked before landing | Land after its boot; dt-orchard, dt-otherworlds and dt-overworld are contained in it, so delete them afterwards. #812, #1023, #1235. |
+| Dynamic trees everywhere | Landed (`8771d8ea`, `811767f8`); dt-orchard, dt-overworld and dt-otherworlds merged in, worktrees removed; `h-82995c` | Not booted. #1305-#1308, #1311-#1314, #1316 open; #1023, #1235, #1315 closed. |
 | Open GitHub issues (issue sweep) | About 40 lanes landed, compile-only; `h-3fa9ae` | Lanes herbs75 (#1310), vessels76 (#1097), rooms77 (#1187, #1188) and ledger78 (#1318) may still run in `fg27-build/issue-sweep/`. Ian's list: [sweep-1130-for-ian.md](sweep-1130-for-ian.md). |
-| Cryochamber ancient devices | Running; nothing committed (`claude/wake-devices`, dirty) | Two lore devices in Wake Hall: a bestiary and boss progress. |
-| Act 0 node map and capstone | Researching (an amethyst act mismatch); untracked `docs/progression/acts/` in the shared checkout | All of it. |
+| Cryochamber ancient devices | Landed: the Specimen Glass shows and opens the Bestiary, and the Reckoning Board lights a tube per act as bosses fall (#1323) | Client look. |
+| Act 0 node map and capstone | Landed: Landfall ends on its capstone, and amethyst comes from Act 0 by three roads (`9433130e`, #1321) | Handoff reply pending. |
+| Exilecraft rebrand | Landed: rebrand `0935df88`, animated logo `85d5e5f9`; `h-36ab07` | **Ian:** check the title and loading screens (APNG logo), and decide whether to rename the repository, folder and journal project too. |
+| Launcher version update and testing | No changes; installed the test profile from `9433130e` | Nothing. |
+| Alchemy map, Glowing mushroom biome, Map view design feedback | Started after the survey | Handoff replies pending. |
 | Game performance profiling and auto-detect | Stopped mid-loop; found #1297 | The keep-list fix for #1297 sits uncommitted in `fg27-build/fps-tour` (CutIds `keep`, unload.py, a partly bisected `enabled` list). Resume: boot until pruning loads, then restore `enabled`. |
 | Progression system rework | Stopped mid-task; seven triggers landed (#907) | Ordeals `03ec5ee3` unmerged on `claude/progression-systems`, plus 22 uncommitted files (salting, tree nodes) in `fg27-build/progression-systems`. #907 open. |
 | Modpack progression cleanup | Cut-id filter landed (`aa4daead`, `186df285`, `b724798d`) | Its "enable all 120" caused #1297 (see above). |
@@ -75,11 +87,8 @@ Horizons, FFAPI, Krypton Reno, Fast Item Frames, the registry crash and the titl
 
 | Branch | Verdict |
 |---|---|
-| `claude/dt-everywhere` | Lands after its boot (owner: Dynamic trees everywhere). |
-| `claude/dt-orchard`, `dt-otherworlds`, `dt-overworld` | Contained in dt-everywhere; delete after it lands. |
 | `claude/progression-systems` | WIP (Ordeals, #907); land after review and a compile. |
 | `perf/fps-tour` (dirty, 0 ahead) | Holds #1297's uncommitted keep-list fix. |
-| `claude/wake-devices` (dirty) | The Cryochamber chat's work in progress. |
 | `sweep/herbs75` and the other `sweep/*` lanes | Issue-sweep lanes, possibly live. |
 | `claude/jars-697`, `worktree-agent-a1f8396a8f8486c49`, `worktree-agent-adcc4457956c812fe` | Codex-preserved WIP marked "not for landing" (#697, compression audit, storehouse test); checkpoints h-52d7d6, h-c32bcf, h-41382d. |
 | `fix/client-heap-8g`, `claude/gun-forms`, `alchemy-scatter-wip`, `wip/spellcraft-528`, `wip/lensclient-rename-old`, `rung5-fix` | Superseded: the same work is on main under other SHAs. Safe to delete once Ian agrees. |
@@ -97,3 +106,6 @@ the 30 Nov landings. Check before resuming one.
 5. What "Pangeo" is.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
+8. Rename the repository, folder and journal project to Exilecraft, or keep friendsgiving-mc-27.
+9. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
+   keep list and the unbooted landings all wait on it.

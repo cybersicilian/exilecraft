@@ -36,10 +36,10 @@ agents work in this repository at once.
   `pass_handoff` if you're stopping unfinished), and update MASTER-HANDOFF.md's row for your work.
 
 **Where things stand (30 Nov night):**
-- `main` loads, with cut-id pruning off (`pack/config/exile_compat/unload.json` `enabled: []`) because pruning all
+- The pack is branded Exilecraft. `main` loads, with cut-id pruning off (`pack/config/exile_compat/unload.json` `enabled: []`) because pruning all
   120 mods crashed mod loading (#1297). The keep-list fix sits uncommitted in `~/Documents/Projects/fg27-build/fps-tour`.
-- 8 GB smoothness is measured: 0 full GCs at join, 5.78 GB idle live set (docs/memory-budget.md). An FPS pass is
-  under way or landed; see docs/performance.md for its numbers. World generation is serial and stalls fast flight
+- 8 GB smoothness is measured: 0 full GCs at join, 5.78 GB idle live set (docs/memory-budget.md). Three FPS fixes
+  landed unmeasured (docs/performance.md § Results); measuring them is open, as is capping Ultra on Retina screens. World generation is serial and stalls fast flight
   (#1317).
 - MineTorio stays, narrowed: bot network, turrets, walls, radar and artillery come back; the biters are played up for
   horror. Resource Nodes is being cut and Satiscraftory's ore patches tweaked. The "Drop MineTorio and re-point the
@@ -57,5 +57,6 @@ agents work in this repository at once.
 3. [#1317](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1317): world generation throughput.
 4. The top of HANDOFF.md's Triage for agents (#1251, #1092/#1093, #1097, #277, #1100, ...), skipping anything another
    chat has claimed.
-5. Unmerged work listed in MASTER-HANDOFF.md § Branches not on main: land what's ready after a compile, and leave
+5. When the game-slot hold is lifted: measure the FPS pass (docs/performance.md § Results, checkpoint `h-0fea2d`).
+6. Unmerged work listed in MASTER-HANDOFF.md § Branches not on main: land what's ready after a compile, and leave
    WIP that's marked "not for landing" to its checkpoint.
