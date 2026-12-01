@@ -2,7 +2,7 @@
   "skill": "looting",
   "area": "odd",
   "discovered": "New skill: Looting. Finders keepers.",
-  "trained_by": "searching a fallen foe: sneak-use the spot where a raider, illager, pirate or other armed humanoid you or your group killed fell, within 30 seconds (each player keeps its last few kill spots in a short list, checked on use and never ticked). The search rolls that family's pockets table: coin, ammunition, a key, a scrap of a rumour. Not containers (Rummaging), not the living (Pickpocketing), not graves (Grave Robbing). Searching a townsperson you killed reports THEFT on top of the MURDER.",
+  "trained_by": "searching a fallen foe: sneak-use the spot where a raider, illager, pirate or other armed humanoid you or your group killed fell, within 30 seconds (each player keeps its last few kill spots in a short list, checked on use and never ticked). Hold the search a moment (a second and a half); it rolls that family's pockets table, the one Pickpocketing fills its pockets from (ammunition, coin, a scrap), else its drops once more. Not containers (Rummaging), not the living (Pickpocketing), not graves (Grave Robbing). Searching a townsperson you killed reports THEFT on top of the MURDER.",
   "stations": "None",
   "root": {
     "name": "Looting",
@@ -23,15 +23,15 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Turn Out Their Pockets: a search always finds the coin the foe carried"
+      "text": "Turn Out Their Pockets: a search also takes what its pockets still held, what no pickpocket lifted, coin and all"
     },
     {
       "level": 45,
-      "text": "Strip the Fallen: take the foe's weapon or one worn piece whole, at its wear, instead of the pocket roll"
+      "text": "Strip the Fallen: search a body once more and take its weapon or one worn piece whole, at its wear"
     },
     {
       "level": 70,
-      "text": "Battlefield: after a raid or invasion, every raider that fell within 32 blocks can be searched for five minutes"
+      "text": "Battlefield: after a raid or invasion, every raider that fell within 32 blocks of you can be searched for five minutes, whoever felled it"
     },
     {
       "level": 99,
@@ -52,13 +52,13 @@
         {
           "id": "keys_and_notes",
           "name": "Keys and Notes",
-          "text": "a fallen captain always carries its camp's key or a rumour",
+          "text": "a fallen captain always carries a map to a hostile camp",
           "level": 30
         },
         {
           "id": "ammo_belt",
           "name": "Ammo Belt",
-          "text": "ammunition the foe carried that fits your weapon goes straight to your quiver or pouch",
+          "text": "ammunition you find tops up the quiver or pouch slot already holding it",
           "level": 50
         },
         {

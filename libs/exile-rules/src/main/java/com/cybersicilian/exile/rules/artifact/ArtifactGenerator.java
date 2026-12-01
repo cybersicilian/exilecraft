@@ -18,7 +18,8 @@ import java.util.SplittableRandom;
  * <p>Stats stay inside the band of the request's act, never above: its level is in {@link Scaling#ACT_BANDS}, its
  * rarity is what that level allows, its materials open no later than its act, a legendary has fewer modifier slots
  * than a crafted tool, and an accessory rolls the pack's own accessory affixes at a tier no higher than its rarity.
- * The main material's signature verb is always its trait (rule 11), a verb and never a number of points (rule 2).
+ * The main material's signature verb, worded for the form's family, is its trait (rule 11), a verb and never a number
+ * of points (rule 2); where the role has no wording for that family, the trait is the form's own verb.
  */
 public final class ArtifactGenerator {
     /** A crafted Tinkers tool's upgrade slots; a legendary always has fewer. */
@@ -45,8 +46,7 @@ public final class ArtifactGenerator {
     public static Artifact generate(ArtifactRequest req, List<ArtifactMaterial> table, Set<String> taken) {
         SplittableRandom rng = new SplittableRandom(req.seed());
         String id = "artifact_" + Long.toUnsignedString(rng.nextLong(), 36);
-        ArtifactForm[] forms = ArtifactForm.values();
-        ArtifactForm form = req.form().orElseGet(() -> forms[rng.nextInt(forms.length)]);
+        ArtifactForm form = req.form().orElseGet(() -> ArtifactForm.byWeight(rng.nextInt(ArtifactForm.TOTAL_WEIGHT)));
 
         int[] band = Scaling.ACT_BANDS[req.act()];
         int level = band[0] + rng.nextInt(band[1] - band[0] + 1);
@@ -54,8 +54,7 @@ public final class ArtifactGenerator {
 
         List<Artifact.PartMaterial> materials = materials(form, req.act(), table, rng);
         ArtifactMaterial main = materials.get(0).material();
-        Artifact.Trait trait =
-                new Artifact.Trait("artifact_" + main.trait(), main.id(), main.word() + ": " + main.role());
+        Artifact.Trait trait = trait(form, main);
 
         String name = ArtifactNames.coin(new SplittableRandom(rng.nextLong()), taken);
         String epithet = ArtifactNames.epithet(main, form, req.house(), req.life());
@@ -65,6 +64,17 @@ public final class ArtifactGenerator {
         ArtRecipe art = ArtRecipe.of(form, materials, motif(form, req.life()), rng.nextInt(4), wear(req.life()));
         return new Artifact(id, form, req.act(), level, rarity, materials, name, epithet, title, trait, stats, history,
                 art);
+    }
+
+    /**
+     * The trait a main material gives a form (#1425): the material's role as worded for the form's family, or, where
+     * the role has no wording there (leather on a book), the form's own verb. Never another family's words.
+     */
+    public static Artifact.Trait trait(ArtifactForm form, ArtifactMaterial main) {
+        return main.use(form.family)
+                .map(use -> new Artifact.Trait("artifact_" + main.trait(), main.id(), main.word() + ": " + use))
+                .orElseGet(() -> new Artifact.Trait("artifact_" + form.verb.id(), main.id(),
+                        main.word() + " " + form.noun + ": " + form.verb.text()));
     }
 
     /** One material per part, main part first, each open by the act; a gem only sometimes. */
@@ -111,8 +121,9 @@ public final class ArtifactGenerator {
             }
             case REGALIA -> {
                 AccessoryAffix a = form.affixes.get(rng.nextInt(form.affixes.size()));
-                String text = capital(form.verb.text()) + ". Its " + main.word().toLowerCase(Locale.ROOT)
-                        + " lends it " + main.role() + ".";
+                String text = capital(form.verb.text()) + "." + main.use(form.family)
+                        .map(use -> " Its " + main.word().toLowerCase(Locale.ROOT) + " lends it " + use + ".")
+                        .orElse("");
                 yield new Artifact.Regalia(form.verb, text, new Artifact.Affix(a, PASSIVE_TIER, form.id()));
             }
         };

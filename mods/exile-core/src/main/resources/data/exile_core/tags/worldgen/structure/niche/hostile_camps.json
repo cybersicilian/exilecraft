@@ -18,7 +18,10 @@
       "id": "minecraft:pillager_outpost_swamp",
       "required": false
     },
-    "minecraft:woodland_mansion",
+    {
+      "id": "minecraft:woodland_mansion",
+      "required": false
+    },
     "minecraft:bastion_remnant",
     {
       "id": "nova_structures:illager_camp",

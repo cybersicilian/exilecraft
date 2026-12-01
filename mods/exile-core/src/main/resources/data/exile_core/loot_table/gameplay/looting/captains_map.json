@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "functions": [
+            {
+              "function": "minecraft:exploration_map",
+              "destination": "exile_core:niche/hostile_camps",
+              "decoration": "minecraft:red_x",
+              "zoom": 2,
+              "search_radius": 32,
+              "skip_existing_chunks": true
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": { "translate": "filled_map.exile_core.captains_map" },
+              "target": "item_name"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

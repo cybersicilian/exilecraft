@@ -60,6 +60,12 @@ public sealed interface RealmEvent {
 
     enum Why { CEDED, LIEGE_TOOK, ESCHEAT, ELECTED }
 
+    /** What an heirloom was commissioned to mark. */
+    enum Occasion { CORONATION, VICTORY, WEDDING, FOUNDING }
+
+    /** How an heirloom left its house: a peace term, a sack, its house's end, or a mishap (fire, flood, a wreck). */
+    enum Loss { SURRENDERED, PLUNDERED, EXTINCTION, MISHAP }
+
     record HoldingDrift(HoldingId id, int opinion, int lowSeasons, int outgrowSeasons) {}
 
     record HeatDrift(GrudgeId id, int heat) {}
@@ -131,9 +137,11 @@ public sealed interface RealmEvent {
 
     record HamletFounded(Head head, LandId land, int site, Holding barony) implements RealmEvent {}
 
-    record ArtifactMade(Head head, Artifact artifact) implements RealmEvent {}
+    /** An heirloom commissioned for an occasion; with the world seed it is all {@code calc.Heirlooms} needs. */
+    record ArtifactMade(Head head, Artifact artifact, Occasion occasion) implements RealmEvent {}
 
-    record ArtifactMoved(Head head, ArtifactId artifact, Optional<HouseId> to, Optional<LandId> lostAt) implements RealmEvent {}
+    record ArtifactMoved(Head head, ArtifactId artifact, Optional<HouseId> to, Optional<LandId> lostAt,
+                         Loss how) implements RealmEvent {}
 
     record EpithetEarned(Head head, PersonId person, String epithet) implements RealmEvent {}
 

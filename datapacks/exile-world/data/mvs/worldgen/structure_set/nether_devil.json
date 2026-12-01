@@ -1,0 +1,51 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (finite discs): 4.6 placement attempts expected in its area at spacing 64, so 5 guaranteed copies spread evenly over 150 to 1,122 blocks. Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mvs"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "mvs:nether_devil",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 513238798,
+    "spread": "even",
+    "inner_radius": 150,
+    "outer_radius": 1122,
+    "count": 5,
+    "guaranteed_within": 1250,
+    "min_spacing": 528,
+    "steer_radius": 32,
+    "preferred_biomes": [
+      "incendium:ash_barrens",
+      "incendium:infernal_dunes",
+      "incendium:inverted_forest",
+      "incendium:quartz_flats",
+      "incendium:toxic_heap",
+      "incendium:volcanic_deltas",
+      "incendium:weeping_valley",
+      "incendium:withered_forest",
+      "minecraft:basalt_deltas",
+      "minecraft:crimson_forest",
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:warped_forest"
+    ]
+  },
+  "_original": {
+    "source": "jar:MoogsVoyagerStructures-universal-1.21-5.1.3.jar",
+    "placement": {
+      "type": "moogs_structures:advanced_random_spread",
+      "salt": 513238798,
+      "spacing": 64,
+      "separation": 16,
+      "min_distance_from_world_origin": 150
+    }
+  }
+}

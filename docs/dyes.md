@@ -52,12 +52,19 @@ cochineal from the prickly pear you farm for fruit.
 
 ## Dye slots
 
-Five dye slots, one per worn row: head, chest, legs, feet and cape. The four body slots sit in a column between the
-player preview and the vanity column (the preview narrows to make room), the cape's dye slot left of the cape. A dye in
-a row colours whatever is drawn in that row: the vanity item if there is one, else the armour; the cape row colours
-the cloak. A slot takes any of the 16 plain dyes (drawn as a tint) or a wearable dye. Dyes are not used up. Everyone
-who can see the wearer sees the dyes (they travel with the vanity payload). Shift-clicking a dye from the bag puts it in
-the first empty dye slot. Dye slots for other gear (the paraglider, Accessories slots, mounts and pets) come later
+Five dye slots, one per worn row: head, chest, legs, feet and cape, each beside its vanity place in every inventory
+(#1564). In the survival inventory they stand in a two-column strip right of the panel, each vanity place beside its
+armour row with its dye on its right, the cape's pair last. With a backpack worn the same strip holds the four body
+rows beside the body band, and the cape's pair sits in the band's free row under the crafting arrow and result. On
+vanilla's inventory screen (rarely shown now) the four body slots sit in a column between the player preview and the
+vanity column (the preview narrows to make room), the cape's dye slot left of the cape, and the recipe-book button
+that stood over it is gone (EMI is the recipe viewer). A dye in a row colours whatever is drawn in that row: the
+vanity item if there is one, else the armour; the cape row colours the cloak. A slot takes any of the 16 plain dyes
+(drawn as a tint) or a wearable dye. Dyes are not used up. Everyone who can see the wearer sees the dyes (they travel
+with the vanity payload). Shift-clicking a dye from the bag puts one in the first empty dye slot. The dyes are kept in
+the vanity attachment after the five places (saves from before load as they were), and their slots follow the vanity
+slots in each inventory menu, after the menu's own, so none of its indices move. Dye slots for other gear (the
+paraglider, Accessories slots, mounts and pets) come later
 ([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)).
 
 ## Wearable dyes
@@ -81,7 +88,7 @@ glass bottle; any recipe made with a dye already trains Dyeing.
 | --- | --- | --- |
 | glow | lit at full bright, breathing | Firefly Glow (firefly goop and wispbell), Echo (the Warden's catalyst) |
 | flow | its palette flowing over the piece | Comb Jelly (rainbow jelly), Aurora (rimebloom) |
-| ember | flame noise rising, lit | Cinderweave (cinderbloom), Soulflame (soulwick) |
+| ember | flame noise rising, lit | Cinderweave (ashpetal), Soulflame (soulwick) |
 | stars | drifting stars on dark | Star Shoal (cosmic cod), Voidmaw (the Void Worm's eye) |
 | phase | see-through, flickering | Wraithveil (phantom membrane) |
 | shade | near black with a rim of colour | Bogshade (nightsedge), Withered (a Nether Star makes four) |
@@ -111,7 +118,7 @@ tag moves (rule 9: no hole).
 | Frontier (Act 3) | Mirage Lily (Saltcrust Flats), Dunebell (Stormglass Erg), Weepwort (Sinkwater Karst), Ochrebloom (Banded Scarps) |
 | Hardlands (Act 5) | Rimebloom (Smokewater Hollows), Brimstone Thistle (fumarole fields) |
 | Outlands (Act 7) | Ghostbriar (Stonewood Barrens), Nightglory (the alpha islands) |
-| Nether (Act 4) | Cinderbloom (basalt deltas), Soulwick (soul sand valley) |
+| Nether (Act 4) | Ashpetal (basalt deltas), Soulwick (soul sand valley) |
 | End (Act 8) | Starwort (End highlands) |
 
 The Dyer (the townsfolk trade, #1525) buys rare dye plants and sells effect dyes from them, as Terraria's dye trader
@@ -153,15 +160,26 @@ Terraria's painter does.
 
 ## Drawing
 
-A dyed piece is drawn by one core shader with a program switch. It reads the piece's own texture, takes its luminance,
-and maps it through the dye's program and palette, so shading and detail survive. Palettes and the program come from
-the kind; the time uniform animates flow, ember, stars, ooze, drift and frost; the view direction drives lustre,
-sheen and frost glints; a status dye's colour is worked out on the client from the wearer's state each frame (health,
-height, time of day, the climate's warmth, speed) and passed as the vertex colour. Render types are cached per
-texture and kind. The armour layer and the cloak layer both route through it, and any armour model that draws through
-the layer's buffer (Tinkers' included) is caught by wrapping the buffer for that piece. With an Iris shader pack in use,
-custom core shaders are not safe, so a dyed piece falls back to a plain tint of the kind's first colour (animated and
-glowing looks need shaders off). Build and checks: [#1535](https://github.com/cybersicilian/exilecraft/issues/1535).
+A dyed piece is drawn by one core shader, `exile_core:rendertype_dyed_armor`, with a program switch. It reads the
+piece's own texture, takes its luminance, and maps it through the dye's program and palette (up to eight colours), so
+shading and detail survive; patterns (flow, ember, stars, ooze, drift, frost glints) are worked in the texture's own
+pixels, so they stay pixel art. The time uniform animates flow, ember, stars, phase, ooze, drift and frost; the view
+direction drives lustre, sheen, shade's rim, phase's edges and frost glints; glow, ember and stars ignore the light.
+Looks whose colour is per vertex share one shader path: a plain dye's colour, a blend's colour by height (each vertex
+taken back to the wearer's model space: feet to head on the body, top to hem on the cloak), and a status dye's colour,
+worked out on the client from the wearer's state each frame (health, height between the world floor, sea level and
+build height, time of day, warmth, speed) and passed as the vertex colour. Warmth is Exile's outdoor reading from the
+biome and altitude (the client has no climate of its own). Render types are cached per original render type and look,
+so the same texture and look batch together.
+
+The armour layer and the cloak layer draw a dyed row through a buffer source that hands out the dyed copy of any
+textured entity render type it is asked for (same texture, blending, depth and layering), so vanilla armour, its trims
+and any armour model drawn through the layer's buffer are dyed; the enchantment glint is left alone. Tinkers'
+Construct draws its armour through a buffer it captured from the render event, not the layer's, so that captured buffer
+is pointed at the dyed one while the row draws. With an Iris shader pack in use (or if the dye shader fails to load),
+custom core shaders are not safe, so a dyed piece falls back to the vanilla render type tinted with the kind's first
+colour (a blend and a status dye keep their colours; animated and glowing looks need shaders off). Build and checks:
+[#1535](https://github.com/cybersicilian/exilecraft/issues/1535).
 
 ## Where the work is
 

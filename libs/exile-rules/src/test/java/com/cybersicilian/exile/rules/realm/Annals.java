@@ -1,15 +1,18 @@
 package com.cybersicilian.exile.rules.realm;
 
+import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
 import com.cybersicilian.exile.rules.realm.model.DeJure;
+import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.*;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
-import com.cybersicilian.exile.rules.realm.people.Culture;
+import com.cybersicilian.exile.rules.realm.model.War;
 import com.cybersicilian.exile.rules.realm.world.Land;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,64 +20,98 @@ import java.util.Optional;
 
 /**
  * Renders realm events as plain dated chronicle lines, the way a test (or a debug command) reads history. It learns
- * names as it goes: people from genesis and births, houses from genesis and raisings, holdings from their lands.
+ * names as it goes: people from genesis and births, houses from genesis and raisings, holdings from their lands (by
+ * the lands' display names), wars from their declaring, heirlooms from their commissioning. A siege that holds
+ * season after season is told once, when its town falls or its war ends.
  */
 final class Annals {
     private static final String[] SEASONS = {"spring", "summer", "autumn", "winter"};
+    private static final String[] MISHAPS = {"was lost to fire", "was lost in a flood", "went down with a ship",
+            "was lost on the road"};
     private final TurnConfig c;
     private final Map<Integer, Person> people = new HashMap<>();
     private final Map<Integer, House> houses = new HashMap<>();
     private final Map<Integer, String> holdings = new HashMap<>();
     private final Map<Integer, String> lands = new HashMap<>();
-    private final DeJure dj;
+    private final Map<Integer, War> wars = new HashMap<>();
+    private final Map<Integer, Integer> held = new HashMap<>();
+    private final Map<Integer, LandId> siegedAt = new HashMap<>();
+    private final Map<Integer, String> heirlooms = new HashMap<>();
+    private final Map<Integer, HouseId> keepers = new HashMap<>();
     private final int yearZero;
 
     Annals(RealmState genesis, List<Land> landList, TurnConfig c, int yearZero) {
         this.c = c;
-        this.dj = genesis.deJure();
         this.yearZero = yearZero;
+        DeJure dj = genesis.deJure();
         genesis.people().forEach(p -> people.put(p.id().v(), p));
         genesis.houses().forEach(h -> houses.put(h.id().v(), h));
-        landList.forEach(l -> lands.put(l.id().v(), l.regionKey().replace("region_", "Vale ")));
-        genesis.holdings().forEach(h -> holdings.put(h.id().v(), "the " + culture(h.culture()).names().barony()
-                + " of " + lands.get(h.lands().get(0).v())));
+        landList.forEach(l -> lands.put(l.id().v(), l.name()));
+        genesis.holdings().forEach(this::name);
         dj.duchies().forEach((id, ls) -> holdings.put(id.v(), "the Duchy of " + lands.get(ls.get(0).v())));
         dj.kingdoms().forEach((id, ds) -> holdings.put(id.v(), "the Kingdom of "
                 + lands.get(dj.duchies().get(ds.get(0)).get(0).v())));
     }
 
-    private Culture culture(CultureId id) {
-        return c.culture(id);
+    /** Names a holding by its people's word for its rank and its first land (a higher title keeps its de jure land). */
+    private void name(Holding h) {
+        String place = h.lands().isEmpty() ? holdings.getOrDefault(h.id().v(), "the Realm of the Wilds")
+                .replaceFirst("^the [^ ]+( [^ ]+)? of ", "") : lands.get(h.lands().get(0).v());
+        holdings.put(h.id().v(), "the " + c.culture(h.culture()).names().title(h.rank()) + " of " + place);
     }
 
     String date(int turn) {
         return String.format("Year %4d, %-6s", yearZero + turn / 4, SEASONS[Math.floorMod(turn, 4)]);
     }
 
+    /** A person's name and ordinal, without house or epithet: {@code Kestra II}. */
+    String bare(PersonId id) {
+        Person p = people.get(id.v());
+        if (p == null || p.given().isEmpty()) return "someone";
+        return p.given() + (p.ordinal() > 1 ? " " + roman(p.ordinal()) : "");
+    }
+
     String who(PersonId id) {
         Person p = people.get(id.v());
         if (p == null) return "someone";
-        String name = p.given().isEmpty() ? "someone" : p.given();
-        return name + " of " + house(p.house()) + p.epithetKey().map(e -> " " + e.replace("epithet.", "")
-                .replace('_', ' ')).orElse("");
+        return bare(id) + " of " + house(p.house()) + p.epithetKey().map(e -> " " + epithet(e)).orElse("");
     }
 
+    /** A house's own name: {@code Coldwater}, {@code the Ashen Choir}. */
     String house(HouseId id) {
-        String[] key = houses.get(id.v()).nameKey().replace("house.", "").split("\\.");
-        return key.length == 1 ? key[0] : key[0] + " the " + ordinal(Integer.parseInt(key[1]));
+        return houses.get(id.v()).nameKey().replaceFirst("^house\\.", "");
     }
 
-    private static String ordinal(int n) {
-        return n + (n % 100 / 10 == 1 ? "th" : switch (n % 10) {
-            case 1 -> "st";
-            case 2 -> "nd";
-            case 3 -> "rd";
-            default -> "th";
-        });
+    /** A house as a sentence names it: {@code House Coldwater}, or {@code the Ashen Choir} as it stands. */
+    String styled(HouseId id) {
+        String n = house(id);
+        return n.startsWith("the ") ? n : "House " + n;
+    }
+
+    static String epithet(String key) {
+        String[] w = key.replace("epithet.", "").split("_");
+        StringBuilder b = new StringBuilder();
+        for (String s : w) {
+            if (!b.isEmpty()) b.append(' ');
+            b.append(s.equals("the") || s.equals("of") ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1));
+        }
+        return b.toString();
+    }
+
+    static String roman(int n) {
+        String[] r = {"X", "IX", "V", "IV", "I"};
+        int[] v = {10, 9, 5, 4, 1};
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < v.length; i++) while (n >= v[i]) { b.append(r[i]); n -= v[i]; }
+        return b.toString();
     }
 
     String holding(HoldingId id) {
         return holdings.getOrDefault(id.v(), "a holding");
+    }
+
+    String land(LandId id) {
+        return lands.getOrDefault(id.v(), "the wilds");
     }
 
     /** Learns from the event, then renders it, or returns empty for quiet events. */
@@ -82,12 +119,17 @@ final class Annals {
         learn(e);
         if (e.salience() < 30) return Optional.empty();
         String text = switch (e) {
-            case PersonDied d -> who(d.person()) + " died (" + d.death().name().toLowerCase() + ")";
+            case PersonDied d -> who(d.person()) + switch (d.death()) {
+                case AGE -> " died of old age";
+                case PLAGUE -> " died of plague";
+                case STARFALL -> " was killed by the Starfall";
+                case WAR -> " fell in battle";
+            };
             case Married m -> who(m.a()) + " wed " + who(m.b());
             case HeirSucceeded h -> who(h.heir()) + " succeeded to " + holding(h.holding())
                     + (h.viaMarriage() ? ", by marriage" : "") + (h.legitimacy() < 100 ? ", doubted" : "");
             case TitleSplit t -> holding(t.holding()) + " was split off to " + who(t.heir());
-            case Contested ct -> "House " + house(ct.claimant()) + " contested " + who(ct.heir()) + "'s right to "
+            case Contested ct -> styled(ct.claimant()) + " contested " + who(ct.heir()) + "'s right to "
                     + holding(ct.holding());
             case FactionFormed f -> f.members().size() + " vassals of " + holding(f.liege()) + " banded together";
             case DemandGranted d -> holding(d.liege()) + " lowered its tithe";
@@ -95,36 +137,121 @@ final class Annals {
             case Revolted r -> holding(r.rebel()) + " rose against " + holding(r.oldLiege())
                     + r.newLiege().map(n -> " and swore to " + holding(n)).orElse(" and went free");
             case SworeFealty f -> holding(f.vassal()) + " swore fealty to " + holding(f.liege());
-            case PactBroken p -> "House " + house(p.breaker()) + " broke faith with House " + house(p.other());
-            case WarDeclared w -> "House " + house(w.war().attacker()) + " made war on House "
-                    + house(w.war().defender()) + " over " + holding(w.war().goal()) + " ("
-                    + w.war().casus().name().toLowerCase() + ")";
-            case SiegeSettled s -> "the siege at " + lands.get(e.where().v()) + " ended: "
-                    + s.outcome().name().toLowerCase() + (s.dead() > 0 ? ", " + s.dead() + " dead" : "");
-            case PeaceMade p -> "peace (" + p.winner().name().toLowerCase() + "): " + p.terms();
-            case Witnessed w -> "House " + house(w.witness()) + " of the Starwatch witnessed the peace";
+            case PactBroken p -> styled(p.breaker()) + " broke faith with " + styled(p.other());
+            case WarDeclared w -> styled(w.war().attacker()) + " made war on " + styled(w.war().defender()) + " "
+                    + casus(w.war().casus(), holding(w.war().goal()));
+            case SiegeSettled s -> siege(s);
+            case PeaceMade p -> peace(p);
+            case Witnessed w -> styled(w.witness()) + " of the Starwatch witnessed the peace";
             case HoldingChangedHands h -> holding(h.holding()) + " passed to "
-                    + h.holder().map(this::who).orElse("no one") + " (" + h.why().name().toLowerCase() + ")";
+                    + h.holder().map(this::who).orElse("no one") + switch (h.why()) {
+                        case CEDED -> " by treaty";
+                        case LIEGE_TOOK -> ", its liege";
+                        case ESCHEAT -> ", a reeve of the land";
+                        case ELECTED -> " by election";
+                    };
             case Usurped u -> who(u.title().holder().get()) + (u.from().isPresent() ? " usurped " : " raised ")
                     + holding(u.title().id());
             case Elevated el -> holding(el.holding()) + " rose to independence"
                     + el.created().map(t -> " as " + holding(t.id())).orElse("");
             case Dissolved d -> holding(d.holding()) + " dissolved";
-            case HamletFounded f -> who(f.barony().holder().get()) + " founded a hamlet at " + lands.get(f.land().v());
-            case ArtifactMade a -> who(a.artifact().maker()) + " had a " + a.artifact().form().name().toLowerCase()
-                    + " made of " + a.artifact().materialTag();
-            case ArtifactMoved m -> "an heirloom " + m.to().map(h -> "passed to House " + house(h)).orElse("was lost");
-            case EpithetEarned ep -> who(ep.person()) + " was named " + ep.epithet().replace("epithet.", "")
-                    .replace('_', ' ');
-            case HouseEnded h -> "House " + house(h.house()) + " ended";
-            case HouseRaised r -> "House " + house(r.house().id()) + " rose from a reeve's family";
-            case GrudgeSworn g -> "House " + house(g.grudge().holder()) + " swore a grudge ("
-                    + g.grudge().tag().name().toLowerCase() + ") against House " + house(g.grudge().against());
+            case HamletFounded f -> who(f.barony().holder().get()) + " founded a hamlet at " + land(f.land());
+            case ArtifactMade a -> who(a.artifact().maker()) + " had " + heirlooms.get(a.artifact().id().v())
+                    + " made " + switch (a.occasion()) {
+                        case CORONATION -> "for a coronation";
+                        case VICTORY -> "for a victory";
+                        case WEDDING -> "for a wedding";
+                        case FOUNDING -> "for the founding of " + land(e.where());
+                    };
+            case ArtifactMoved m -> moved(m);
+            case EpithetEarned ep -> bare(ep.person()) + " of " + house(people.get(ep.person().v()).house())
+                    + " was named " + epithet(ep.epithet());
+            case HouseEnded h -> styled(h.house()) + " ended";
+            case HouseRaised r -> styled(r.house().id()) + " rose from a reeve's family at " + land(e.where());
+            case GrudgeSworn g -> styled(g.grudge().holder()) + " swore a grudge ("
+                    + g.grudge().tag().name().toLowerCase().replace('_', ' ') + ") against "
+                    + styled(g.grudge().against());
             case GrudgeSettled g -> "an old grudge was settled";
-            case PactMade p -> "Houses " + house(p.pact().a()) + " and " + house(p.pact().b()) + " allied";
+            case PactMade p -> styled(p.pact().a()) + " and " + styled(p.pact().b()) + " allied";
             default -> e.key().value();
         };
-        return Optional.of(date(e.turn()) + " | " + text);
+        return text.isEmpty() ? Optional.empty() : Optional.of(date(e.turn()) + " | " + text);
+    }
+
+    private static String casus(War.Casus casus, String goal) {
+        return switch (casus) {
+            case CLAIM -> "to press its claim on " + goal;
+            case CONTEST -> "contesting " + goal;
+            case REVOLT -> "to bring " + goal + " back to heel";
+            case CONQUEST -> "to take " + goal;
+            case HOSTILITY -> "over old hatreds, for " + goal;
+        };
+    }
+
+    /** A held siege is counted, not told; a fall is told with the seasons it took. */
+    private String siege(SiegeSettled s) {
+        int w = s.war().v();
+        if (s.outcome() == Outcome.HELD) {
+            held.merge(w, 1, Integer::sum);
+            siegedAt.put(w, s.where());
+            return "";
+        }
+        int seasons = held.getOrDefault(w, 0) + 1;
+        held.remove(w);
+        siegedAt.remove(w);
+        War war = wars.get(w);
+        String by = war == null ? "its besiegers" : styled(war.attacker());
+        String how = switch (s.outcome()) {
+            case SACKED -> " was sacked by ";
+            case RAZED -> " was razed by ";
+            default -> " fell to ";
+        };
+        return land(s.where()) + how + by + (seasons > 1 ? " after a siege of " + seasons + " seasons" : "")
+                + (s.dead() > 0 ? ", " + s.dead() + " dead" : "");
+    }
+
+    private String peace(PeaceMade p) {
+        War w = wars.remove(p.war().v());
+        int seasons = held.getOrDefault(p.war().v(), 0);
+        String siege = seasons > 0 ? "after " + seasons + (seasons == 1 ? " season" : " seasons") + " of siege at "
+                + land(siegedAt.get(p.war().v())) + ", " : "";
+        held.remove(p.war().v());
+        siegedAt.remove(p.war().v());
+        if (w == null) return "";
+        if (p.winner() == Side.NONE) {
+            return siege + "the war of " + styled(w.attacker()) + " on " + styled(w.defender())
+                    + " ended in a white peace";
+        }
+        boolean attackerWon = p.winner() == Side.ATTACKER;
+        HouseId winner = attackerWon ? w.attacker() : w.defender();
+        HouseId loser = attackerWon ? w.defender() : w.attacker();
+        List<String> gave = new ArrayList<>();
+        for (Term t : p.terms()) {
+            switch (t) {
+                case CEDE -> gave.add("ceded " + holding(w.goal()));
+                case TRIBUTE -> gave.add("paid tribute");
+                case ARTIFACT -> gave.add("gave up an heirloom");
+                default -> { }
+            }
+        }
+        if (gave.isEmpty()) return siege + styled(winner) + " won its war with " + styled(loser);
+        String terms = gave.size() == 1 ? gave.get(0)
+                : String.join(", ", gave.subList(0, gave.size() - 1)) + " and " + gave.get(gave.size() - 1);
+        return siege + styled(loser) + " made peace: it " + terms + " to " + styled(winner);
+    }
+
+    private String moved(ArtifactMoved m) {
+        String it = heirlooms.getOrDefault(m.artifact().v(), "an heirloom");
+        HouseId from = keepers.get(m.artifact().v());
+        m.to().ifPresentOrElse(h -> keepers.put(m.artifact().v(), h), () -> keepers.remove(m.artifact().v()));
+        return switch (m.how()) {
+            case SURRENDERED -> it + " passed to " + m.to().map(this::styled).orElse("no one");
+            case PLUNDERED -> m.to().map(h -> styled(h) + " carried off " + it)
+                    .orElse(it + " was lost in the sack of " + land(m.where()));
+            case EXTINCTION -> (from == null ? "its house" : styled(from)) + " ended" + m.to()
+                    .map(h -> ", and " + it + " passed to " + styled(h)).orElse(", and " + it + " was lost");
+            case MISHAP -> it + " " + MISHAPS[Math.floorMod(m.artifact().v(), MISHAPS.length)];
+        };
     }
 
     private void learn(RealmEvent e) {
@@ -134,9 +261,18 @@ final class Annals {
                 houses.put(r.house().id().v(), r.house());
                 people.put(r.founder().id().v(), r.founder());
             }
-            case HamletFounded f -> holdings.put(f.barony().id().v(), "the " + culture(f.barony().culture()).names()
-                    .barony() + " of " + lands.get(f.land().v()));
+            case HamletFounded f -> name(f.barony());
+            case Usurped u -> name(u.title());
+            case Elevated el -> el.created().ifPresent(this::name);
+            case WarDeclared w -> wars.put(w.war().id().v(), w.war());
             case EpithetEarned ep -> people.computeIfPresent(ep.person().v(), (k, p) -> p.withEpithet(ep.epithet()));
+            case ArtifactMade a -> {
+                Person maker = people.get(a.artifact().maker().v());
+                HouseId h = a.artifact().holder().orElse(maker.house());
+                keepers.put(a.artifact().id().v(), h);
+                heirlooms.put(a.artifact().id().v(), Heirlooms.generate(a.artifact(), c.seed(), bare(maker.id()),
+                        house(h), -(yearZero + e.turn() / 4)).title());
+            }
             default -> { }
         }
     }

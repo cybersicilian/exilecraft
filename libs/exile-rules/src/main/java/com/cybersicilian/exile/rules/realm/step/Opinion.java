@@ -33,7 +33,7 @@ final class Opinion {
             if (l.holder().isEmpty() || l.holder().equals(v.holder())) continue;
             int target = target(ix, v, l);
             int o = Math.max(-100, Math.min(100, v.opinion() + (target - v.opinion()) * x.t.opinionPct() / 100));
-            int low = o <= -50 ? v.lowSeasons() + 1 : 0;
+            int low = o <= x.t.lowOpinion() ? v.lowSeasons() + 1 : 0;
             boolean outgrown = ix.own(v) * 2 > ix.own(l) * 3 && o < 0;
             int grow = outgrown ? v.outgrowSeasons() + 1 : 0;
             if (o != v.opinion() || low != v.lowSeasons() || grow != v.outgrowSeasons()) {

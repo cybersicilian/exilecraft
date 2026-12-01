@@ -1,12 +1,37 @@
 {
+  "_comment": "Biomes placed by their own rules that cross every ring (Ian, 2026-12-01: 'Biomes can cross rings too; it's just that they should be seeded according to biome'). RingBiomeSource.classify passes them as it passes oceans, rivers, beaches and caves, so whatever seeds them decides where they are: Alex's Caves its cave biomes by its own rarity, stony shores and Spawn's islands by the coast.",
   "values": [
-    {"id": "#c:is_stony_shores", "required": false},
-    {"id": "#spawn:is_island", "required": false},
-    {"id": "alexscaves:magnetic_caves", "required": false},
-    {"id": "alexscaves:primordial_caves", "required": false},
-    {"id": "alexscaves:candy_cavity", "required": false},
-    {"id": "alexscaves:abyssal_chasm", "required": false},
-    {"id": "alexscaves:toxic_caves", "required": false},
-    {"id": "alexscaves:forlorn_hollows", "required": false}
+    {
+      "id": "#c:is_stony_shores",
+      "required": false
+    },
+    {
+      "id": "#spawn:is_island",
+      "required": false
+    },
+    {
+      "id": "alexscaves:magnetic_caves",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primordial_caves",
+      "required": false
+    },
+    {
+      "id": "alexscaves:candy_cavity",
+      "required": false
+    },
+    {
+      "id": "alexscaves:abyssal_chasm",
+      "required": false
+    },
+    {
+      "id": "alexscaves:toxic_caves",
+      "required": false
+    },
+    {
+      "id": "alexscaves:forlorn_hollows",
+      "required": false
+    }
   ]
 }

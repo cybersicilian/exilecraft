@@ -1,6 +1,8 @@
 package com.cybersicilian.exile.rules.realm;
 
 import com.cybersicilian.exile.rules.realm.event.Head;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.TitheMoved;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.WarDeclared;
 import com.cybersicilian.exile.rules.realm.history.History;
@@ -15,8 +17,12 @@ import com.cybersicilian.exile.rules.realm.world.TownView;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import static com.cybersicilian.exile.rules.realm.RealmFixture.*;
@@ -78,11 +84,97 @@ class RealmLawsTest {
     }
 
     @Test
-    void houseKeysWalkOnThenTakeACadetNumber() {
-        RankNames n = new RankNames("b", "d", "k", "br", "dr", "kr", List.of("Ash"), List.of("Elm", "Oak"));
+    void houseKeysWalkOnThenCoinNamesNeverNumbers() {
+        RankNames n = new RankNames("b", "d", "k", "br", "dr", "kr", List.of("Ash", "Bryn", "Cole"),
+                List.of("Elm", "Oak"), List.of("Hart", "Fen"), List.of("moor", "dale"));
         assertEquals("house.Oak", n.houseKey(1, Set.of()));
         assertEquals("house.Elm", n.houseKey(1, Set.of("house.Oak")));
-        assertEquals("house.Oak.2", n.houseKey(1, Set.of("house.Oak", "house.Elm")));
-        assertEquals("Ash", n.givenAt(-7));
+        Set<String> used = new HashSet<>(Set.of("house.Oak", "house.Elm"));
+        for (int i = 0; i < 12; i++) {
+            String k = n.houseKey(i, used);
+            assertTrue(used.add(k), "a fresh name " + k);
+            assertFalse(k.matches(".*\\d.*"), "no number in " + k);
+        }
+        assertTrue(used.containsAll(Set.of("house.Hartmoor", "house.Hartdale", "house.Fenmoor", "house.Fendale")),
+                "every coined pair before a joined name: " + used);
+        assertTrue(used.stream().anyMatch(k -> k.contains("-")), "then two lines joined: " + used);
+        assertEquals("Ash", n.givenAt(-6));
+        assertEquals("Cole", n.givenFree(0, Set.of("Ash", "Bryn"), Set.of()), "walks past the living");
+        assertEquals("Cole", n.givenFree(0, Set.of(), Set.of("Ash", "Bryn")), "a fresh name before an old one");
+        assertEquals("Ash", n.givenFree(0, Set.of("Bryn", "Cole"), Set.of("Ash")), "an old name before a living one");
+    }
+
+    /**
+     * Across many seeds, no one weds within their house, a parent, child, grandparent, grandchild or sibling, someone
+     * with a living spouse, or someone of their own given name; and no two living members of a house share a name
+     * and ordinal (a reused name always carries the next ordinal).
+     */
+    @Test
+    void marriagesAndNamesKeepTheirLaws() {
+        int weddings = 0;
+        int regnal = 0;
+        for (long seed = 1; seed <= 8; seed++) {
+            RealmFixture.Setup f = RealmFixture.setup(seed, 40);
+            Map<Integer, Person> known = new HashMap<>();
+            f.genesis().people().forEach(p -> known.put(p.id().v(), p));
+            Map<Integer, Integer> spouse = new HashMap<>();
+            f.genesis().people().forEach(p -> p.spouse().ifPresent(s -> spouse.put(p.id().v(), s.v())));
+            Set<Integer> dead = new HashSet<>();
+            long at = seed;
+            int[] counts = new int[2];
+            History.run(f.genesis(), f.world(), f.config(), 300, (r, w) -> {
+                for (RealmEvent e : r.events()) {
+                    switch (e) {
+                        case PersonBorn b -> known.put(b.person().id().v(), b.person());
+                        case HouseRaised h -> known.put(h.founder().id().v(), h.founder());
+                        case PersonDied d -> dead.add(d.person().v());
+                        case Married m -> {
+                            Person a = known.get(m.a().v());
+                            Person b = known.get(m.b().v());
+                            String why = "seed " + at + ": " + a.given() + " (" + a.id().v() + ") wed " + b.given()
+                                    + " (" + b.id().v() + ")";
+                            assertNotEquals(a.house(), b.house(), "one house, " + why);
+                            assertNotEquals(a.given(), b.given(), "one name, " + why);
+                            assertFalse(kin(known, a, b) || kin(known, b, a), "close kin, " + why);
+                            for (Person p : List.of(a, b)) {
+                                Integer s = spouse.get(p.id().v());
+                                assertTrue(s == null || dead.contains(s), "a living spouse, " + why);
+                            }
+                            spouse.put(a.id().v(), b.id().v());
+                            spouse.put(b.id().v(), a.id().v());
+                            counts[0]++;
+                        }
+                        default -> { }
+                    }
+                }
+                Map<String, Person> living = new HashMap<>();
+                for (Person p : r.next().people()) {
+                    if (!p.alive()) continue;
+                    if (p.ordinal() > 1 && r.baseTurn() % 40 == 0) counts[1]++;
+                    Person twin = living.put(p.house().v() + "/" + p.given() + "/" + p.ordinal(), p);
+                    assertNull(twin, "seed " + at + ": two living " + p.given() + " " + p.ordinal()
+                            + " in one house at turn " + r.baseTurn());
+                }
+            });
+            weddings += counts[0];
+            regnal += counts[1];
+        }
+        assertTrue(weddings >= 100, "many weddings checked: " + weddings);
+        assertTrue(regnal > 0, "some regnal names: " + regnal);
+    }
+
+    /** {@code b} is {@code a}'s parent, grandparent or sibling. */
+    private static boolean kin(Map<Integer, Person> known, Person a, Person b) {
+        List<Integer> parents = new ArrayList<>();
+        for (Optional<PersonId> p : List.of(a.father(), a.mother())) p.ifPresent(x -> parents.add(x.v()));
+        if (parents.contains(b.id().v())) return true;
+        for (int p : parents) {
+            Person pp = known.get(p);
+            if (pp == null) continue;
+            if (pp.father().map(PersonId::v).equals(Optional.of(b.id().v()))
+                    || pp.mother().map(PersonId::v).equals(Optional.of(b.id().v()))) return true;
+        }
+        return (a.father().isPresent() && a.father().equals(b.father()))
+                || (a.mother().isPresent() && a.mother().equals(b.mother()));
     }
 }

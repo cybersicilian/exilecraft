@@ -2,7 +2,7 @@
   "skill": "grave_robbing",
   "area": "odd",
   "discovered": "New skill: Grave Robbing. Respect the dead. Rob them anyway.",
-  "trained_by": "taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests, the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A friend's GraveStone grave stays Undertaking's. A town's grave reports VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too.",
+  "trained_by": "taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests, the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A friend's GraveStone grave stays Undertaking's. A town's grave reports VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too. One time in three, less the bonus, a robbed grave wakes its dead beside it: a husk in the desert, a stray in the cold, else a zombie or a skeleton.",
   "stations": "None",
   "root": {
     "name": "Grave Robbing",
@@ -23,7 +23,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Fresh Earth: see which graves hold goods"
+      "text": "Fresh Earth: opening a grave marks the others near that still hold goods (a puff of dust)"
     },
     {
       "level": 45,
@@ -31,7 +31,7 @@
     },
     {
       "level": 70,
-      "text": "Hush Now: a grave you rob doesn't wake its occupant"
+      "text": "Hush Now: what a grave you rob wakes stays down"
     },
     {
       "level": 99,
@@ -46,7 +46,7 @@
         {
           "id": "quiet_spade",
           "name": "Quiet Spade",
-          "text": "digging in a graveyard makes no sound",
+          "text": "digging or brushing in a crypt makes no vibration",
           "level": 15
         },
         {
@@ -70,7 +70,7 @@
         {
           "id": "let_them_lie",
           "name": "Let Them Lie",
-          "text": "crypt undead don't rise while you dig",
+          "text": "a crypt's spawners raise nothing while you're near",
           "level": 90
         }
       ]

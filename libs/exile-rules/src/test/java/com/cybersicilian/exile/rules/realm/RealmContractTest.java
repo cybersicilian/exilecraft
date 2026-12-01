@@ -72,9 +72,17 @@ class RealmContractTest {
             holdings.add(h);
         }
         tree.put("holdings", holdings);
+        List<Object> people = new ArrayList<>();
+        for (Object o : (List<Object>) tree.get("people")) {
+            Map<String, Object> p = new LinkedHashMap<>((Map<String, Object>) o);
+            p.remove("ordinal");
+            people.add(p);
+        }
+        tree.put("people", people);
         RealmState migrated = RealmCodec.decode(tree);
         assertEquals(RealmVersion.CURRENT, migrated.version());
         assertEquals(s.holdings().size(), migrated.holdings().size());
+        assertTrue(migrated.people().stream().allMatch(p -> p.ordinal() == 1), "a version-1 person was the first");
         List<Object> shuffled = new ArrayList<>(holdings);
         java.util.Collections.reverse(shuffled);
         tree.put("holdings", shuffled);

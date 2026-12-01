@@ -12,23 +12,28 @@ Tables:
   (`exile_core:hunt`, `breed`, `shear`, `mend`, `horn`, `charge`, `enchant`) are fired by `event/SkillActs` (#548).
   Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 70 in all, training 68 of the 76) are fired
   by `event/NicheActs` (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid
-  from `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point (pickpocketing's `pickpocket` and `plant`, #1430; landfill,
-  clay forming, kilns, the home rescan's `house/HomeCollections`, Talk, quick stack); Curios supplies worn
-  accessories (`NicheActs.provideWornAccessory`). `event/NicheMakes` covers making, reading and trading (stonecutter,
-  loom, smoker and other menus through `mixin/CraftedByActMixin`; dye crafts; books, with `NicheMakes.firstTime` for
-  "never before" lists; piglin barters, `mixin/PiglinBarterMixin`; keg and barrel batches via `Vessels.batchDone`'s
-  act). `event/NicheMods` covers other mods with no compile dependency (#1000): Lootr's looted stat, `#exile_core:hats`
-  on the head or Curios head slot, GraveStone graves (`#exile_core:niche/graves`), Lili's Pottery glaze, and entry
-  points that `@Pseudo` mixins (`MelodyPlayMixin`, `CreateTrainStopMixin`), Exile Commons' `ExposureSurveys` and
-  Exile Legends' `RoadsManager.arrive` call. Programming keeps who wrote each CC: Tweaked program in
+  from `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point
+  (pickpocketing's `pickpocket` and `plant`, #1430; landfill, clay forming, kilns, the home rescan's
+  `house/HomeCollections`, Talk, quick stack); Curios supplies worn accessories (`NicheActs.provideWornAccessory`).
+  `event/NicheMakes` covers making, reading and trading (stonecutter, loom, smoker and other menus through
+  `mixin/CraftedByActMixin`; dye crafts; books, with `NicheMakes.firstTime` for "never before" lists; piglin barters,
+  `mixin/PiglinBarterMixin`; keg and barrel batches via `Vessels.batchDone`'s act). `event/NicheMods` covers other
+  mods with no compile dependency (#1000): Lootr's looted stat, `#exile_core:hats` on the head or Curios head slot,
+  GraveStone graves (`#exile_core:niche/graves`), Lili's Pottery glaze, and entry points that `@Pseudo` mixins
+  (`MelodyPlayMixin`, `CreateTrainStopMixin`), Exile Commons' `ExposureSurveys` and Exile Legends'
+  `RoadsManager.arrive` call. Programming keeps who wrote each CC: Tweaked program in
   `compat/computercraft/ProgramAuthors` (saved data; `mixin/compat/computercraft/FsApiMixin` on `fs.open`, `move` and
-  `copy`). Still without a hook: #1008. `event/CrimeActs` fires the five crime acts that need no law (#1501,
-  `act_xp/crime.json`): `loot_body` (a `#exile_core:niche/searchable` kill kept 30 s with its pockets rolled, then
-  a sneak-use by it), `plunder` and `grave_rob` (goods carried off from a container in a
-  `#exile_core:niche/hostile_camps` or `niche/crypts` structure, judged when its menu closes, once per container
-  per player; Legends' raid leaders' camps through `CrimeActs.provideLeaderCamps`), `arson` (a fire set in a
-  hostile camp, or in a room `CrimeAccess.ownerOf` gives someone else, which reports `ARSON`) and `bounty` (Legends'
-  `RaidManager.onDeath`, the kill that drops a raid leader's trophy).
+  `copy`). Still without a hook: #1008. `event/CrimeActs` names the five crime acts that need no law (#1501,
+  `act_xp/crime.json`) and `crime/` fires them and their unlocks and perks: `loot_body` (`crime/Looting`: a
+  `#exile_core:niche/searchable` kill, a boss or a raider kept until searched, then a held sneak-use by it; it rolls
+  Pickpocketing's pockets table), `plunder` and `grave_rob` (`crime/Stores`: goods carried off from a container in a
+  `#exile_core:niche/hostile_camps` or `niche/crypts` structure, judged when its menu closes, once per container per
+  player; Weigh the Hoard on a left click, Strongbox through `compat/CarryOnCompat`, the store bonuses through
+  `skills/ChestFinds`; a robbed grave's dead in `crime/Graves`), `arson` (`crime/Arson`: a fire set in a hostile camp,
+  or in a room `CrimeAccess.ownerOf` gives someone else, which reports `ARSON`) and `bounty` (Legends'
+  `RaidManager.onDeath`, the kill that drops a raid leader's trophy). Legends feeds Core through
+  `CrimeActs.provideLeaderCamps` and `provideRaiders`, and asks `CrimeActs.pinned` before a leader escapes (No
+  Escape).
 - `tags/item/weapons/{blades,blunt,polearms}.json` (all train Warrior; the kind picks Warrior's moves),
   `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
   (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a

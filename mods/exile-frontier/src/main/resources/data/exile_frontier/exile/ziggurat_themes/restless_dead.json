@@ -1,0 +1,24 @@
+{
+  "min_floor": 1,
+  "max_floor": 27,
+  "weight": 12,
+  "monsters": [
+    {
+      "entity": "minecraft:husk",
+      "weight": 4
+    },
+    {
+      "entity": "minecraft:zombie",
+      "weight": 2
+    },
+    {
+      "entity": "minecraft:skeleton",
+      "weight": 3
+    },
+    {
+      "entity": "minecraft:stray",
+      "weight": 1
+    }
+  ],
+  "champion": "minecraft:wither_skeleton"
+}

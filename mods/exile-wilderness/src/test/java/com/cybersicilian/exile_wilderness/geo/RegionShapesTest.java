@@ -199,7 +199,9 @@ class RegionShapesTest {
      * roundness 0.76-0.79 with at most 2% of regions under 0.55, and 29-40% of the regions by the river (23-36% by the
      * ridge) reach across it. The new layout, kept in one piece by RegionClaims, measures CV 0.61-0.80, roundness
      * 0.65-0.72 with 9-17% under 0.55, at most 8% across the river and at most 4% across the ridge. (Before stray
-     * pieces were handed on, split regions counted as ragged and roundness read 0.64-0.70.) Each bound sits between
+     * pieces were handed on, split regions counted as ragged and roundness read 0.64-0.70.) Folding slivers under
+     * three cells (RegionSlivers) took seeds 1, 42, 777 to CV 0.57-0.64, roundness 0.69-0.72 with 9-10% under 0.55,
+     * at most 9% across the river and 5% across the ridge. Each bound sits between
      * the two with margin, so a regression to lattice-like regions fails while seed noise does not.
      */
 
@@ -212,8 +214,23 @@ class RegionShapesTest {
             assertTrue(cv >= 0.5 && cv >= 2.5 * was, "seed " + seed + ": CV " + cv + " vs old " + was);
             int min = now.values().stream().mapToInt(Set::size).min().orElseThrow();
             int max = now.values().stream().mapToInt(Set::size).max().orElseThrow();
-            // From a one-cell sliver (a tenth of a square kilometre) to a plain of twenty cells and more.
-            assertTrue(min <= 2 && max >= 20, "seed " + seed + ": sizes " + min + ".." + max);
+            // From a narrow valley of a few cells (a third of a square kilometre) to a plain of twenty cells and more.
+            assertTrue(min <= 2 * RegionSlivers.MIN_CELLS && max >= 20, "seed " + seed + ": sizes " + min + ".." + max);
+        }
+    }
+
+    @Test
+    void noLandRegionIsASliver() {
+        // Where claims meet along the river and the ridge they leave strips a cell or two across; RegionSlivers folds
+        // each into a neighbour, so no barony is smaller than RegionSlivers.MIN_CELLS.
+        Terrain t = country();
+        for (long seed : SEEDS) {
+            current(seed, t).forEach((k, cells) -> {
+                long land = cells.stream().filter(c -> t.ground(Seeded.unpackX(c) * CELL + CELL / 2,
+                        Seeded.unpackZ(c) * CELL + CELL / 2) != Ground.OCEAN).count();
+                assertTrue(land * 2 <= cells.size() || cells.size() >= RegionSlivers.MIN_CELLS,
+                        "seed " + seed + ": region " + k + " has " + cells.size() + " cells");
+            });
         }
     }
 

@@ -199,7 +199,7 @@
                 "entity": "this",
                 "predicate": {
                   "location": {
-                    "structures": "#minecraft:eye_of_ender_located"
+                    "structures": "exile_wilderness:sealed_gate"
                   }
                 }
               }

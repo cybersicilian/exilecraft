@@ -242,6 +242,35 @@ final class RegionGrowth {
     }
 
     /**
+     * Whether water or a steep rise parts two points: walking the straight line between them tile by tile, the
+     * going turns wet or dry (a river, a shore) or a dry step climbs steeper than FLAT, the tolls step() charges.
+     */
+    boolean parted(double ax, double az, double bx, double bz) {
+        int n = Math.max(1, (int) Math.ceil(2 * Math.hypot(bx - ax, bz - az) / tile));
+        int px = tileOf(ax);
+        int pz = tileOf(az);
+        int prev = probe(px, pz);
+        for (int s = 1; s <= n; s++) {
+            int tx = tileOf(ax + (bx - ax) * s / n);
+            int tz = tileOf(az + (bz - az) * s / n);
+            if (tx == px && tz == pz) {
+                continue;
+            }
+            int here = probe(tx, tz);
+            if (wet(prev) != wet(here)) {
+                return true;
+            }
+            if (!wet(prev) && Math.abs((prev >> 8) - (here >> 8)) / (Math.hypot(tx - px, tz - pz) * tile) > FLAT) {
+                return true;
+            }
+            px = tx;
+            pz = tz;
+            prev = here;
+        }
+        return false;
+    }
+
+    /**
      * A packed coordinate pair as a map key whose hash spreads: a plain pack hashes to x ^ z, which piles every
      * diagonal of a grid into one bucket. Multiplying by an odd constant is one-to-one, so keys stay distinct.
      */

@@ -22,6 +22,9 @@ public enum LandmarkKind {
     /** Replaces the ruined portal: an Artificer attempt to open the way below without the Foundry, which failed. */
     FAILED_GATE("failed_gate", LandmarkNames.Culture.ARTIFICER, List.of("The Failed Gate of %s", "%s Gate", "The Broken Gate at %s"),
             10, 8, 14, 0, FailedGateBuilder::build),
+    /** Replaces the stronghold: an Artificer vault under a gatehouse, holding the one ring of frames that opens on the End. */
+    SEALED_GATE("sealed_gate", LandmarkNames.Culture.ARTIFICER, List.of("The Sealed Gate of %s", "%s Vault", "The Sealed Gate at %s"),
+            14, 18, 7, 0, SealedGateBuilder::build),
     /** Replaces the pillager outpost: a Hollowed watchtower, its sigil, its tents and its captive. */
     HOLLOWED_WATCH("hollowed_watch", LandmarkNames.Culture.HOLLOWED, List.of("%s Watch", "The Hollowed Watch at %s", "Watchtower of %s"),
             13, 10, 26, 0, HollowedWatchBuilder::build),

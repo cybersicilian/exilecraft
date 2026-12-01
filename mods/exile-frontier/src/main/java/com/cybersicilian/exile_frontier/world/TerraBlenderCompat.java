@@ -32,8 +32,11 @@ public final class TerraBlenderCompat {
         @Override
         public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
             // The Wilds grow where a sparse jungle would: hot, wet and at the jungle's edge.
-            addModifiedVanillaOverworldBiomes(mapper, builder ->
-                    builder.replaceBiome(Biomes.SPARSE_JUNGLE, FrontierBiomes.VERDIGRIS_WILDS));
+            // The Scintillant Sands take the desert's slots here; the ring layer keeps them to the Frontier ring.
+            addModifiedVanillaOverworldBiomes(mapper, builder -> {
+                builder.replaceBiome(Biomes.SPARSE_JUNGLE, FrontierBiomes.VERDIGRIS_WILDS);
+                builder.replaceBiome(Biomes.DESERT, FrontierBiomes.SCINTILLANT_SANDS);
+            });
         }
     }
 }

@@ -103,6 +103,21 @@ public final class Pickpocket {
         return Mark.OTHER;
     }
 
+    /**
+     * Turns out a fallen mark's pockets for {@code by} (Looting, #1501): whatever no pickpocket lifted, filled first
+     * when due, its coin included. Townsfolk, hostiles and bosses (a boss's one pocket, once); nothing for anyone else.
+     */
+    public static List<ItemStack> turnOut(ServerLevel level, LivingEntity fallen, ServerPlayer by) {
+        Mark kind = mark(fallen);
+        if (kind != Mark.TOWNSFOLK && kind != Mark.HOSTILE && kind != Mark.BOSS) return List.of();
+        return Pockets.empty(level, fallen, kind, by);
+    }
+
+    /** The loot table a mark's pockets fill from, {@code <namespace>:pickpocket/<path>} (empty when the pack has none). */
+    public static net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> pocketTable(LivingEntity mark) {
+        return Pockets.table(mark);
+    }
+
     public static int level(ServerPlayer p) {
         return Skill.byId(SKILL).map(s -> ExileSkills.level(p, s)).orElse(0);
     }

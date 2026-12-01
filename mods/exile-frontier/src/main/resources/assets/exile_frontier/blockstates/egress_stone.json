@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_frontier:block/egress_stone"
+    },
+    "lit=true": {
+      "model": "exile_frontier:block/egress_stone_lit"
+    }
+  }
+}

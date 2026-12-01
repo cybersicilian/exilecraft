@@ -1,0 +1,6 @@
+{
+  "parent": "exile_frontier:block/ziggurat_ward",
+  "textures": {
+    "ward": "exile_frontier:block/ziggurat_ward_cracked"
+  }
+}

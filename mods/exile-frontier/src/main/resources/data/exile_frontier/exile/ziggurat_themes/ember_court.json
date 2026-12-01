@@ -1,0 +1,20 @@
+{
+  "min_floor": 10,
+  "max_floor": 27,
+  "weight": 10,
+  "monsters": [
+    {
+      "entity": "minecraft:blaze",
+      "weight": 3
+    },
+    {
+      "entity": "minecraft:magma_cube",
+      "weight": 2
+    },
+    {
+      "entity": "minecraft:wither_skeleton",
+      "weight": 2
+    }
+  ],
+  "champion": "minecraft:blaze"
+}

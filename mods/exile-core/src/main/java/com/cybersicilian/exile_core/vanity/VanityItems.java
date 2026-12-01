@@ -9,8 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 
 /**
- * What a player wears for looks: one stack per {@link Place}. Shown over the real armour (and on the back) but never
- * worn: no armour, attributes or enchantments come from here. Kept through death, like the rest of Exile Core's data.
+ * What a player wears for looks: one stack per {@link Place}, then each place's row dye (docs/dyes.md). Shown over the
+ * real armour (and on the back) but never worn: no armour, attributes or enchantments come from here. Kept through
+ * death, like the rest of Exile Core's data. Saves from before the dyes hold the five places and load as they were.
  */
 public final class VanityItems implements INBTSerializable<CompoundTag> {
     /** The five places, in slot order. */
@@ -29,9 +30,18 @@ public final class VanityItems implements INBTSerializable<CompoundTag> {
         }
     }
 
-    private final NonNullList<ItemStack> stacks = NonNullList.withSize(Place.values().length, ItemStack.EMPTY);
+    /** The vanity places, and all stacks: the places, then their dyes in place order. */
+    public static final int PLACES = Place.values().length, SIZE = PLACES * 2;
+
+    private final NonNullList<ItemStack> stacks = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 
     public ItemStack get(Place p) { return stacks.get(p.ordinal()); }
+
+    /** The dye worn on row {@code p}, or empty. */
+    public ItemStack dye(Place p) { return stacks.get(dyeIndex(p)); }
+
+    /** Where row {@code p}'s dye is kept. */
+    public static int dyeIndex(Place p) { return PLACES + p.ordinal(); }
 
     public ItemStack get(int i) { return stacks.get(i); }
 

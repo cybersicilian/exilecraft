@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:dye_plant/mirage_lily",
+  "features": "exile_wilderness:dye_plant/mirage_lily",
+  "step": "vegetal_decoration"
+}

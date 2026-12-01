@@ -118,7 +118,6 @@ dependencies {
         localRuntime 'maven.modrinth:yungs-api:2prKITKh'
         localRuntime 'maven.modrinth:yungs-better-dungeons:D6aZn0Em'
         localRuntime 'maven.modrinth:yungs-better-mineshafts:Go3nbneL'
-        localRuntime 'maven.modrinth:yungs-better-strongholds:8U0dIfSM'
         localRuntime 'maven.modrinth:yungs-better-desert-temples:GQ9iNWkI'
         localRuntime 'maven.modrinth:yungs-better-jungle-temples:P00i2hJn'
         localRuntime 'maven.modrinth:yungs-better-ocean-monuments:yFjEcj2g'

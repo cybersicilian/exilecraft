@@ -38,6 +38,7 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        com.cybersicilian.exile_core.world.update.WorldUpdates.init(modBus);
         com.cybersicilian.exile_core.lore.LoreBooks.init(modBus);
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); e.register(com.cybersicilian.exile_core.body.continence.ContinenceGameTest.class); e.register(com.cybersicilian.exile_core.power.PowerGameTest.class); e.register(com.cybersicilian.exile_core.vanity.VanityGameTest.class); });
@@ -157,7 +158,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.event.NicheTicks());
         game.register(new com.cybersicilian.exile_core.event.NicheMakes());
         game.register(new com.cybersicilian.exile_core.event.NicheMods());
-        game.register(new com.cybersicilian.exile_core.event.CrimeActs());   // Looting, Plundering, Grave Robbing, Arson (#1501)
+        com.cybersicilian.exile_core.event.CrimeActs.init(game);   // the crime skills that need no law (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);

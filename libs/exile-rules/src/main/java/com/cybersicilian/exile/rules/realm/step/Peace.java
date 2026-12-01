@@ -108,7 +108,7 @@ final class Peace {
         if (winner == Side.NONE) witness.ifPresent(h -> x.emit(new Witnessed(x.head(30, where, List.of(pm.cause()), h.v()), w.id(), h)));
         if (winner == Side.NONE) return;
         prize.ifPresent(a -> x.emit(new ArtifactMoved(x.head(40, where, List.of(pm.cause()), a.id().v(), victor.v()),
-                a.id(), Optional.of(victor), Optional.empty())));
+                a.id(), Optional.of(victor), Optional.empty(), Loss.SURRENDERED)));
         for (Grudge g : ix.s.grudges()) {
             if (g.holder().equals(victor) && g.against().equals(loser)) {
                 x.emit(new GrudgeSettled(x.head(35, where, List.of(pm.cause(), g.cause()), victor.v(), loser.v()),

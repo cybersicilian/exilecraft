@@ -41,12 +41,14 @@ public final class ExileWilderness {
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         WildOres.bootstrap();
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
+        com.cybersicilian.exile_wilderness.world.drainage.Drainage.register(modBus); // streams, lakes and their way to the sea
         com.cybersicilian.exile_wilderness.world.landform.LandformSite.register(modBus); // named landform sites (#1038)
         WildBiomeSources.SOURCES.register(modBus);
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
@@ -63,6 +65,16 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
+        // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.EdgeWind::onPlayerTick);
+        // The Boundary Seas past the land's circle, and sailing over the square's edge to the opposite one (2026-12-01).
+        com.cybersicilian.exile_wilderness.world.sea.SeaContinents.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.sea.SeaWrap::onPlayerTick);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
@@ -87,6 +99,7 @@ public final class ExileWilderness {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(WildBlocks::addSignBlocks);
+        event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);

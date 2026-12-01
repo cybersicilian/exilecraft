@@ -15,9 +15,18 @@ import java.util.concurrent.ConcurrentHashMap;
  * uneven spacing (RegionSites), so regions run from sliver valleys and single-cell islands to broad plains. A cell
  * joins whichever site claims its centre and splits by ring, so a region is a clump of whole cells (its edge is
  * where the biomes change) and never crosses a ring border; RegionClaims keeps each clump in one piece, handing a
- * stray piece to the neighbour it touches. A region's terrain is read from probes over its own cells.
+ * stray piece to the neighbour it touches, and RegionSlivers folds any piece under three cells into the neighbour
+ * it shares the longest border with on its own side of water. A region's terrain is read from probes over its own
+ * cells.
  */
 public final class Regions {
+    /**
+     * The Boundary Seas (Ian, 2026-12-01): every cell past the land's circle is one region, one name, wherever you
+     * cross into it. Its key sits off the site lattice.
+     */
+    public static final Region.Key BOUNDARY_SEAS = new Region.Key(Integer.MIN_VALUE, Integer.MIN_VALUE, -1);
+    static final String BOUNDARY_SEAS_NAME = "the Boundary Seas";
+
     /** Ground for callers with no terrain: open and level everywhere, so growth is plain weighted distance. */
     private static final Terrain LEVEL = new Terrain() {
         @Override
@@ -48,7 +57,9 @@ public final class Regions {
     private final Map<Long, Region.Key> keys = new ConcurrentHashMap<>();
     private final Map<Long, Site> settled = new ConcurrentHashMap<>();
     private final Map<Long, Site> owners = new ConcurrentHashMap<>();
+    private final Map<Long, Region.Key> claimedKeys = new ConcurrentHashMap<>();
     private final RegionClaims claims;
+    private final RegionSlivers slivers;
 
     /** As below, on level open ground: sites still stand unevenly, but claims ignore the terrain. */
     public Regions(long seed, Cells cells, int size, int grid) {
@@ -67,6 +78,13 @@ public final class Regions {
         this.sites = new RegionSites(seed, size);
         this.growth = new RegionGrowth(seed, terrain, Math.max(16, size / 10), size * 5 / 2);
         this.claims = new RegionClaims(cells, growth, this::owner);
+        this.slivers = new RegionSlivers(cells, claims, growth, this::claimed, this::full);
+    }
+
+    /** Whether a cell lies in a home run already of full size, known from its own site's claim alone. */
+    private boolean full(long cell) {
+        Region.Key k = claimed(cell);
+        return claims.inHome(settledSite(k.sx(), k.sz()), cell, k.ring(), RegionSlivers.MIN_CELLS);
     }
 
     public Cells cells() {
@@ -93,13 +111,31 @@ public final class Regions {
         Region.Key k = keys.get(ck);
         if (k == null) {
             double[] c = cells.centre(cell);
-            int ring = cells.ringOf(cell);
-            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
-            k = new Region.Key(s.sx(), s.sz(), ring);
+            k = cells.boundarySea(c[0], c[1]) ? BOUNDARY_SEAS : slivers.resolve(cell);
             if (keys.size() > KEY_CACHE) {
                 keys.clear();
             }
             keys.put(ck, k);
+        }
+        return k;
+    }
+
+    /** The key the claimed layout gives a cell (RegionClaims), before slivers fold into their neighbours. */
+    private Region.Key claimed(long cell) {
+        long ck = spread(cell);
+        Region.Key k = claimedKeys.get(ck);
+        if (k == null) {
+            double[] c = cells.centre(cell);
+            if (cells.boundarySea(c[0], c[1])) {
+                return BOUNDARY_SEAS; // its own ring (-1), so no land sliver folds into it
+            }
+            int ring = cells.ringOf(cell);
+            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
+            k = new Region.Key(s.sx(), s.sz(), ring);
+            if (claimedKeys.size() > KEY_CACHE) {
+                claimedKeys.clear();
+            }
+            claimedKeys.put(ck, k);
         }
         return k;
     }
@@ -184,6 +220,13 @@ public final class Regions {
      * grid, or closer for a small region until there are grid of them, or all of them. Reads only its own land.
      */
     public List<Sample> samples(Region.Key key, Terrain terrain) {
+        if (key.equals(BOUNDARY_SEAS)) {
+            List<Sample> out = new ArrayList<>();
+            for (int[] p : cells.boundaryProbes()) {
+                out.add(new Sample(p[0], p[1], terrain.height(p[0], p[1]), terrain.ground(p[0], p[1])));
+            }
+            return out;
+        }
         Site site = settledSite(key.sx(), key.sz());
         List<Long> points = claims.points(site, key.ring());
         int stride = Math.max(1, (int) Math.round(2.0 * size / (grid - 1) / claims.pitch()));
@@ -213,6 +256,12 @@ public final class Regions {
 
     /** Builds a region: its kind from its terrain, its name in its ring's voice, and its highest point if high. */
     public Region build(Region.Key key, Terrain terrain, Voices voices) {
+        if (key.equals(BOUNDARY_SEAS)) {
+            int[][] probes = cells.boundaryProbes();
+            int[] at = probes.length == 0 ? new int[] {0, 0} : probes[0];
+            Voice voice = voices.forRing(cells.ringName(cells.ringCount()), seed);
+            return new Region(key, RegionKind.SEA, voice.id(), "Boundary", BOUNDARY_SEAS_NAME, at[0], at[1], null);
+        }
         List<Sample> samples = samples(key, terrain);
         RegionKind kind = RegionKind.classify(samples, terrain.seaLevel());
         long h = Seeded.hash(seed, key.sx(), key.sz(), 0x4E61 + key.ring() * 131);

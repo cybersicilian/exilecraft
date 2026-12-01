@@ -4932,3 +4932,95 @@ diversity of names." One engine names every person (docs/naming.md). Defaults ap
 4. **The Founding Record speaks in its factions' tongues:** the order's people take Artificer (some Starwatch) names
    and its posts, towers and workshops Artificer place names; survivors and their villages are Settler.
 5. **Coined words pass spelling rules and a deny list** (slurs and crude words) and are redrawn when they fail.
+
+## The Scintillant Sands and the ziggurat (2026-12-01)
+
+Ian, 1 Dec: a DCSS-like ziggurat in a twilight crystal desert, the **Scintillant Sands**; 27 floors, each smaller,
+harder and richer; leave when a floor is cleared (never to return, and the ruin can be demolished) or climb on; a
+death inside deletes everything carried and the ziggurat with it. Then: "it doesn't have to just be combat
+challenges. It can be parkour, puzzles, etc." Calls made with defaults (full design: `docs/ziggurat.md`):
+
+1. **The Sands are a Frontier-ring biome (Acts 3 to 4)**, guaranteed twice in the ring and taking some desert slots;
+   floor 1 is a fair Act 3 fight and the apex runs past Act 10 (Exile level 20 to 100). One line of
+   `rings/overworld.json` moves it.
+2. **One ziggurat per Sands patch, built in place from code** at the patch's deepest point when it is first entered,
+   not as a worldgen structure, so it sits at the true centre and works in old worlds.
+3. **Settle each piece (rule 1, one verb each).** Scintillant sand *glitters*: a look of sand, tagged as sand, not a
+   new material. Glimmer crystal *lights* the twilight (light 8, drops itself; no shard, so no material role to
+   collide with). The ziggurat's own blocks (seal, Egress Stone, ward, glyph tile, sinking sand, trial plate) are
+   structure-only: no loot, hidden from EMI, dragon- and wither-proof. The masonry is vanilla sandstone, so a spent
+   ruin demolishes into nothing of worth.
+4. **Three trials, from the seed**: combat (monsters and wards), parkour (stepping stones over sinking sand to a
+   plate) and glyphs (a Lights Out panel in the north wall). Floor 1 and the champion floors (9, 18, 27) always
+   fight; floors 2 to 4 show one of each; from 10 a floor stacks two, from 19 three; parkour only to floor 21, where
+   the rooms still fit a course. A floor clears when all its trials are done.
+5. **A parkour fall is a floor down, not a death**, since death costs everything: the player lands about six blocks
+   below and climbs back. Harder is wider gaps (1 to 3 blocks) and raised stones from floor 5.
+6. **Multiplayer**: the gate's ten seconds make the party; the Egress takes the whole party out; escaping another way
+   forsakes it (abandoned just the same); one death collapses it for everyone, the others put out alive.
+7. **Loot**: nine band tables (one a terrace) and an apex table of coins, crystals and the Frontier's metals; legendary
+   prefabs are a follow-up (see HANDOFF.md).
+
+## Crime skills: the five's unlocks and perks (#1501; 2026-12-01)
+
+Calls made with defaults while building Looting, Plundering, Grave Robbing, Arson and Bounty Hunting's unlocks, perks
+and bonuses (Core `crime/`; docs/progression/skills-niche-6.md carries the new wording):
+
+1. **One set of pockets.** A body's search rolls Pickpocketing's pockets table for its kind (`<ns>:pickpocket/<path>`),
+   else its own drops once more, and Turn Out Their Pockets (20) takes what its pockets still hold, so a foe you
+   lifted from first has less to find. Rule 1: one mod per job; a separate `pockets/` table set is dropped.
+2. **A search is held** for a second and a half (the client's repeated use, no tick), so `looting.search_time` and
+   Quick Hands have something to cut. Strip the Fallen (45) is a second search of the same body, not an "instead",
+   and never yields a cut item (`c:hidden_from_recipe_viewers`).
+3. **Keys and Notes carries a map**, not a key: no camp keys exist, and a vanilla explorer map to the nearest
+   `#exile_core:niche/hostile_camps` is the rumour made diegetic.
+4. **Ammo Belt tops up** the quiver or pouch slot already holding that ammunition; an empty slot never fills itself
+   (the ammo slots' own rule).
+5. **No sack yet.** Grab and Go tips a camp's store into your pack when you open it with a foe near; Divide the
+   Spoils splits plunder with groupmates within 16 blocks at the take, not "back at your seat". The Plunder Sack
+   (45) and its slow bonus wait on a tailored sack (#1552).
+6. **Plunder's bonus is more plunder in a store** (`plundering.plunder_store`, the chest-finds roll in a camp), not
+   coin value at market: marking plunder to price it would stop it stacking. Weigh the Hoard is a rap (left click)
+   that shows a dial of the store's worth, its loot rolled as opening would.
+7. **Strongbox is any camp store.** No strongbox block exists: at Plundering 70 a camp's container lifts whole
+   however heavy (Carry On), and the lift is the take.
+8. **A robbed grave wakes its dead** one time in three, less the bonus: the mechanic the wake bonus, Hush Now and
+   Restless Help all read. Hush Now keeps them down; Restless Help at night raises them on your side for a minute
+   (they glow; when the glow ends they crumble), Hush Now or not. Quiet Spade cancels vibrations in a crypt; Let
+   Them Lie stops a crypt's spawners while you're within 16 blocks.
+9. **Slow Burn is sneak-lit** and judged at the flame: a smouldering wisp (an area-effect cloud of smoke) burns out
+   in half a minute and sets the block alight, and the arson is reported then with whoever sees you then.
+10. **Strike Anywhere takes any tool** (`c:tools`) with flint in the off hand; "metal" isn't a tag the pack keeps.
+11. **Backdraft and Burn It Down never touch a player** (co-op). Pyromaniac checks every two seconds only for a
+    player with fires set in the last five minutes.
+12. **A named foe** is a hostile with a custom name (Legends' raid leaders). No Escape pins one for a minute after
+    your hit, and Legends keeps a pinned leader from fleeing at dawn or when its band breaks.
+13. **Gated, not cut:** the law-bound pieces stay on #1501 (Bounty Hunting's posters, Bring Them In, Manacles,
+    Retainer and bounty coin; Fill It In; Not Me); new items on #1552 (Firebomb and its radius, Fuse Trail, Plunder
+    Sack and its slow); Legends systems on #1553 (First Pick, Trophy, Dread Name, Heirloom, Barrow King,
+    Description, Stakeout, Trail).
+
+## Water drains to the Boundary Seas; Streams Reflowing replaced (#1578; 2026-12-01)
+
+Ian, 1 Dec: "all bodies of water to ultimately connect and flow out into the boundary sea, though streams are allowed
+to go underground", then "rework streams reflowing into this system". Calls made with defaults (design:
+`docs/worldgen.md` § Water):
+
+1. **One plan for the overworld's water, in Exile Wilderness.** Streams Reflowing planned streams per 768-block
+   watershed, so its lakes and dead ends never had to reach the sea; it left the pack and its two ledger rows are cuts
+   (`bosses.csv`). Its jobs (streams downhill, lakes at their own heights, a current to the sea, springs off) are the
+   drainage plan's (`nature.csv`, `mechanic:drainage`). One verb: *drain*.
+2. **Our own code, not a port.** Streams' jar is all rights reserved and forbids decompiling; it was written from its
+   public description and textbook hydrology (priority-flood, flow accumulation). If its author sends the source, it
+   may be read for ideas; the code stays ours.
+3. **Every water reaches the sea, by construction.** Each cell drains to the sea over its lowest pass; a basin either
+   holds a lake that spills over its brim or, when that would be deeper than 12 blocks or wider than 600 cells, a
+   shallower lake that drains under its rim. Shut-in sea-level water keeps sea level and drains under the land. A
+   stream more than 5 blocks under the ground runs in a tunnel with 2 blocks of air.
+4. **Streams by catchment**: 160 cells (32-block cells) of rain make a stream, less rain in dry climates; widths from
+   about 3 to 15 blocks. Tunable in `data/exile_wilderness/drainage/overworld.json` after the boot check (#1579).
+5. **Currents carry what floats** (items, mobs, empty boats, swimmers), not fish, and not yet a boat a player rides
+   (#1581). Lakes are still.
+6. **Fluids stay finite.** Streams are plain water and vanilla's springs stay off (moved from Streams' data pack).
+7. **Open:** microbiome pools join the plan (#1580); named streams, spring heads and river fish (#485, #1039,
+   #1582); generated outputs to regenerate (#1583).

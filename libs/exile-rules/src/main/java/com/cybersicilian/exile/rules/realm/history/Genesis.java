@@ -45,13 +45,14 @@ public final class Genesis {
             String key = cu.names().houseKey(pick, used);
             used.add(key);
             houses.add(new House(hid, cu.id(), key, Dice.hash(seed, hid.v(), 0, STEP), false, 0, 0));
+            Set<String> names = new HashSet<>();
             if (!cu.landed()) {
-                for (int i = 0; i < 3; i++) people.add(person(next, hid, -100 - 8 * i, i % 2 == 0, cu, seed));
+                for (int i = 0; i < 3; i++) people.add(person(next, hid, -100 - 8 * i, i % 2 == 0, cu, seed, names));
                 continue;
             }
             int age = 100 + Dice.pick(seed, 0, STEP, hid.v(), 2, 80);
-            Person ruler = person(next, hid, -age, Dice.roll(seed, 0, STEP, hid.v(), 3) < 0.5, cu, seed);
-            Person spouse = person(next, hid, -age + 8, ruler.sex() == Person.Sex.FEMALE, cu, seed);
+            Person ruler = person(next, hid, -age, Dice.roll(seed, 0, STEP, hid.v(), 3) < 0.5, cu, seed, names);
+            Person spouse = person(next, hid, -age + 8, ruler.sex() == Person.Sex.FEMALE, cu, seed, names);
             ruler = ruler.married(spouse.id());
             spouse = spouse.married(ruler.id());
             people.add(ruler);
@@ -61,8 +62,8 @@ public final class Genesis {
             int kids = 1 + Dice.pick(seed, 0, STEP, hid.v(), 4, 3);
             for (int k = 0; k < kids; k++) {
                 Person child = person(next, hid, -Math.max(4, age - 80 - 12 * k), Dice.roll(seed, k, STEP, hid.v(), 5) < 0.5,
-                        cu, seed);
-                people.add(new Person(child.id(), hid, child.given(), child.bornTurn(), 0, child.sex(),
+                        cu, seed, names);
+                people.add(new Person(child.id(), hid, child.given(), 1, child.bornTurn(), 0, child.sex(),
                         Optional.of(mother.id()), Optional.of(father.id()), Optional.empty(), child.traits(), List.of(),
                         Optional.empty()));
             }
@@ -73,7 +74,9 @@ public final class Genesis {
                 List.of(), List.of(), List.of(), List.of(), List.of(), dj).checkSorted();
     }
 
-    private static Person person(int[] next, HouseId house, int born, boolean female, Culture cu, long seed) {
+    /** A founding member, named apart from the rest of the house ({@code names} so far). */
+    private static Person person(int[] next, HouseId house, int born, boolean female, Culture cu, long seed,
+                                 Set<String> names) {
         PersonId id = new PersonId(next[0]++);
         Set<TraitTag> traits = EnumSet.noneOf(TraitTag.class);
         int total = cu.rulerTraitWeights().values().stream().mapToInt(Integer::intValue).sum();
@@ -87,8 +90,10 @@ public final class Genesis {
                 }
             }
         }
-        String given = cu.names().givenAt(Dice.pick(seed, 0, STEP, id.v(), 12, Math.max(1, cu.names().given().size())));
-        return new Person(id, house, given, born, 0, female ? Person.Sex.FEMALE : Person.Sex.MALE, Optional.empty(),
+        String given = cu.names().givenFree(Dice.pick(seed, 0, STEP, id.v(), 12,
+                Math.max(1, cu.names().given().size())), names, Set.of());
+        names.add(given);
+        return new Person(id, house, given, 1, born, 0, female ? Person.Sex.FEMALE : Person.Sex.MALE, Optional.empty(),
                 Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
     }
 

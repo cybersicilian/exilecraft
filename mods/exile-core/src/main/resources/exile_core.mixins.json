@@ -95,7 +95,12 @@
     "CheeseFormTakeMixin",
     "CookingPotHandUseMixin",
     "CreateStoreBlocksMixin",
-    "ToolboxBlocksMixin"
+    "ToolboxBlocksMixin",
+    "world.ChunkMapUpdateMixin",
+    "world.ChunkStorageScanMixin",
+    "world.ServerLevelUpdateMixin",
+    "world.EntitySectionsAccess",
+    "world.EntityStorageAccess"
   ],
   "client": [
     "AdvancementToastAccessor",
@@ -110,6 +115,10 @@
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
     "vanity.CreativeVanityMixin",
+    "vanity.ArmorLayerDyeMixin",
+    "vanity.InventoryScreenDyeMixin",
+    "vanity.CompositeRenderTypeAccessor",
+    "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
     "perf.QuietAmbientBiomeMixin"
   ],

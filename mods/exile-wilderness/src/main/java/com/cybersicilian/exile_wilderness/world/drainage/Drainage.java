@@ -1,0 +1,247 @@
+package com.cybersicilian.exile_wilderness.world.drainage;
+
+import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
+import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
+import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
+import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
+import com.google.gson.JsonParser;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ForkJoinPool;
+import java.util.stream.IntStream;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The overworld's water, from one plan (docs/worldgen.md, "Water"; Ian, 2026-12-01: "all bodies of water ultimately
+ * connect and flow out into the boundary sea, though streams are allowed to go underground"). The plan is read from
+ * the terrain noise on the first chunk that asks (the asker waits; the reading is cached in the level, so only a
+ * world's first start pays), then {@link DrainageFeature} carves each chunk's share and {@link Currents} carries what
+ * floats downstream. Streams, lakes, their outlets and the underground runs are all Exile Wilderness's own; it took
+ * Streams Reflowing's place in the pack.
+ */
+public final class Drainage {
+    static final ResourceLocation CONFIG = ExileWilderness.id("drainage/overworld.json");
+    /** Bump when the plan reads the land differently, so cached readings are dropped. */
+    private static final int VERSION = 1;
+
+    private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
+    public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);
+
+    /** The overworld's plan drawn at block scale, with how it was had. */
+    public record Planned(Channel channel, DrainageConfig config, long millis, boolean cached) {
+        public DrainagePlan plan() {
+            return channel.plan();
+        }
+    }
+
+    private static final Object LOCK = new Object();
+    private static volatile CompletableFuture<Optional<Planned>> pending;
+    private static volatile DrainageCache cache;
+
+    private Drainage() {
+    }
+
+    public static void register(IEventBus modBus) {
+        FEATURES.register(modBus);
+        NeoForge.EVENT_BUS.addListener(Drainage::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(Drainage::onStarted);
+        NeoForge.EVENT_BUS.addListener(Drainage::onStopped);
+        NeoForge.EVENT_BUS.addListener(Currents::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(DrainageCommands::register);
+    }
+
+    private static void onLevelLoad(LevelEvent.Load event) {
+        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+            cache = level.getDataStorage().computeIfAbsent(DrainageCache.FACTORY, DrainageCache.NAME);
+        }
+    }
+
+    /** Nothing generated before the server came up (an old world): start the plan now, off the server thread. */
+    private static void onStarted(ServerStartedEvent event) {
+        ServerLevel level = event.getServer().overworld();
+        if (level != null) {
+            start(level);
+        }
+    }
+
+    private static void onStopped(ServerStoppedEvent event) {
+        synchronized (LOCK) {
+            pending = null;
+            cache = null;
+        }
+    }
+
+    /** The overworld's plan, worked out on the first ask (the asker waits); null when drainage is off. */
+    static Planned plan(ServerLevel level) {
+        return start(level).join().orElse(null);
+    }
+
+    /** The plan if it is ready, without waiting; null while it is worked out or when drainage is off. */
+    public static Planned now() {
+        CompletableFuture<Optional<Planned>> f = pending;
+        return f != null && f.isDone() && !f.isCompletedExceptionally() ? f.join().orElse(null) : null;
+    }
+
+    /** True once a plan has been asked for and is still being worked out. */
+    static boolean working() {
+        CompletableFuture<Optional<Planned>> f = pending;
+        return f != null && !f.isDone();
+    }
+
+    private static CompletableFuture<Optional<Planned>> start(ServerLevel level) {
+        CompletableFuture<Optional<Planned>> f = pending;
+        if (f != null) {
+            return f;
+        }
+        synchronized (LOCK) {
+            if (pending == null) {
+                pending = CompletableFuture.supplyAsync(() -> compute(level), command -> {
+                    Thread t = new Thread(command, "Exile Wilderness drainage");
+                    t.setDaemon(true);
+                    t.start();
+                });
+            }
+            return pending;
+        }
+    }
+
+    private static Optional<Planned> compute(ServerLevel level) {
+        long t0 = System.nanoTime();
+        try {
+            MinecraftServer server = level.getServer();
+            String text = configText(server);
+            DrainageConfig config = text == null ? DrainageConfig.DEFAULT
+                    : DrainageConfig.parse(JsonParser.parseString(text).getAsJsonObject());
+            int radius = RingInstaller.borderRadius();
+            if (!config.enabled() || radius <= 0) {
+                ExileWilderness.LOGGER.info("Drainage: off ({}).", radius <= 0 ? "the overworld has no rings" : "disabled in " + CONFIG);
+                return Optional.empty();
+            }
+            long seed = server.getWorldData().worldGenOptions().seed();
+            ChunkGenerator generator = level.getChunkSource().getGenerator();
+            RandomState random = level.getChunkSource().randomState();
+            LandSurface land = LandSurface.of(generator, random, level);
+            DrainageGrid grid = DrainageGrid.around(radius, config.cell(), generator.getSeaLevel(), 2);
+            long key = key(seed, text, grid, land);
+            DrainageCache c = cache;
+            float[] rain;
+            boolean cached = c != null && c.holds(key, grid.cells());
+            if (cached) {
+                System.arraycopy(c.surface(), 0, grid.surface(), 0, grid.cells());
+                rain = c.rain();
+            } else {
+                rain = new float[grid.cells()];
+                read(grid, land, rain);
+                if (c != null) {
+                    c.store(key, grid.surface(), rain);
+                }
+            }
+            long read = System.nanoTime();
+            DrainagePlan plan = DrainagePlan.solve(grid, rain, config);
+            long ms = (System.nanoTime() - t0) / 1_000_000;
+            DrainagePlan.Stats s = plan.stats;
+            ExileWilderness.LOGGER.info("Drainage: {} cells of {} blocks {} in {} ms, solved in {} ms: {} stream cells, {} lakes over {} cells "
+                            + "({} drain underground below their brim), {} wet cells, {} of them under {}+ blocks of ground.",
+                    grid.cells(), grid.cell(), cached ? "loaded from the level" : "read from the terrain",
+                    (read - t0) / 1_000_000, (System.nanoTime() - read) / 1_000_000, s.streamCells(), s.lakes(),
+                    s.lakeCells(), s.sealedWaters(), s.wetCells(), s.buriedCells(), config.tunnelCover());
+            if (!cached) {
+                compare(grid, land);
+            }
+            return Optional.of(new Planned(new Channel(plan, seed), config, ms, cached));
+        } catch (RuntimeException ex) {
+            ExileWilderness.LOGGER.error("Drainage: the plan failed; the overworld keeps the terrain's own water.", ex);
+            return Optional.empty();
+        }
+    }
+
+    /** Reads every cell inside the circle (and a ring of sea past it) on all but two of the machine's cores. */
+    private static void read(DrainageGrid grid, LandSurface land, float[] rain) {
+        int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 2);
+        ForkJoinPool pool = new ForkJoinPool(threads);
+        try {
+            pool.submit(() -> IntStream.range(0, grid.cells()).parallel().forEach(k -> {
+                if (grid.sink(k)) {
+                    grid.surface()[k] = grid.seaLevel() - 20;
+                    rain[k] = 1;
+                    return;
+                }
+                int x = (int) grid.centre(grid.col(k));
+                int z = (int) grid.centre(grid.row(k));
+                grid.surface()[k] = land.surface(x, z);
+                rain[k] = land.rain(x, z);
+            })).join();
+        } finally {
+            pool.shutdown();
+        }
+    }
+
+    /** How far the smooth reading strays from the full terrain, on a few columns, for the log. */
+    private static void compare(DrainageGrid grid, LandSurface land) {
+        int n = 0;
+        long sum = 0;
+        int worst = 0;
+        int step = Math.max(1, grid.size() / 6);
+        for (int j = step / 2; j < grid.size(); j += step) {
+            for (int i = step / 2; i < grid.size(); i += step) {
+                int k = grid.index(i, j);
+                if (grid.sink(k)) {
+                    continue;
+                }
+                int d = Math.abs(grid.surface()[k] - land.baseHeight((int) grid.centre(i), (int) grid.centre(j)));
+                sum += d;
+                worst = Math.max(worst, d);
+                n++;
+            }
+        }
+        if (n > 0) {
+            ExileWilderness.LOGGER.info("Drainage: the smooth surface strays from the full terrain by {} blocks on average, {} at worst, over {} columns.",
+                    String.format("%.1f", (double) sum / n), worst, n);
+        }
+    }
+
+    /** What the cached reading depends on: the seed, the config, the grid and the terrain (read at a few columns). */
+    private static long key(long seed, String config, DrainageGrid grid, LandSurface land) {
+        long h = seed * 31 + VERSION;
+        h = h * 31 + (config == null ? 0 : config.hashCode());
+        h = h * 31 + grid.cells() * 7L + grid.cell();
+        for (int k = -2; k <= 2; k++) {
+            int x = k * grid.radius() / 3;
+            h = h * 31 + land.surface(x, -x / 2);
+            h = h * 31 + Float.floatToIntBits(land.rain(x / 2, x));
+        }
+        return h;
+    }
+
+    private static String configText(MinecraftServer server) {
+        Optional<Resource> res = server.getResourceManager().getResource(CONFIG);
+        if (res.isEmpty()) {
+            return null;
+        }
+        try (InputStream in = res.get().open()) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (java.io.IOException ex) {
+            ExileWilderness.LOGGER.warn("Drainage: can't read {}; using the defaults.", CONFIG, ex);
+            return null;
+        }
+    }
+}

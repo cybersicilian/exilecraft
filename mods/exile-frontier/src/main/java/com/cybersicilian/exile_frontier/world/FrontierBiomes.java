@@ -9,6 +9,9 @@ import net.minecraft.world.level.biome.Biome;
 public final class FrontierBiomes {
     public static final ResourceKey<Biome> VERDIGRIS_WILDS =
             ResourceKey.create(Registries.BIOME, ExileFrontier.id("verdigris_wilds"));
+    /** Violet, glittering dunes in eternal twilight, with the ziggurat at their heart (docs/ziggurat.md). */
+    public static final ResourceKey<Biome> SCINTILLANT_SANDS =
+            ResourceKey.create(Registries.BIOME, ExileFrontier.id("scintillant_sands"));
 
     private FrontierBiomes() {
     }

@@ -1,4 +1,5 @@
 {
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "betterwitchhuts"}],
   "_comment": "Switched off: rebuilt as an Exile Wilderness landmark (docs/worldgen.md, 'Vanilla structures, rebuilt').",
   "structures": [
     {

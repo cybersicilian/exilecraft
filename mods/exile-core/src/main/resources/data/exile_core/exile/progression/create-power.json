@@ -2721,19 +2721,13 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:utility_pole",
-      "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:utility_pole_top",
-      "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:valve_actuator",

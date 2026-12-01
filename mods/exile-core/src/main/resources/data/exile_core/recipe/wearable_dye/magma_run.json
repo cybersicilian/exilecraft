@@ -10,7 +10,7 @@
     },
     {
       "type": "neoforge:item_exists",
-      "item": "exile_wilderness:cinderbloom"
+      "item": "exile_wilderness:ashpetal"
     }
   ],
   "type": "minecraft:crafting_shapeless",
@@ -21,7 +21,7 @@
       "item": "minecraft:magma_cream"
     },
     {
-      "item": "exile_wilderness:cinderbloom"
+      "item": "exile_wilderness:ashpetal"
     },
     {
       "item": "minecraft:glass_bottle"

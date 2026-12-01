@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity.client;
 
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
+import com.cybersicilian.exile_core.vanity.dye.client.DyedBuffers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.PlayerModel;
@@ -22,7 +23,8 @@ import net.minecraft.world.item.Items;
 
 /**
  * Draws a worn cloak: the banner's flag, scaled to the cape's size, swinging with vanilla's cape motion. The banner's
- * colour and patterns are drawn as on a banner, so any banner design is a cloak design.
+ * colour and patterns are drawn as on a banner, so any banner design is a cloak design. The cape row's dye colours it
+ * ({@link DyedBuffers#cape}).
  */
 public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private final ModelPart flag;
@@ -39,6 +41,7 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
         if (cloak.isEmpty() || p.isInvisible()) return;
         ItemStack chest = Vanity.shown(p, EquipmentSlot.CHEST, p.getItemBySlot(EquipmentSlot.CHEST));
         if (chest.is(Items.ELYTRA)) return;
+        MultiBufferSource dyed = DyedBuffers.cape(buffer, pose, p);
         pose.pushPose();
         pose.translate(0.0F, 0.0F, 0.125F);
         swing(pose, p, partialTicks);
@@ -48,7 +51,7 @@ public final class CloakLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
         float z = armoured ? (crouching ? 0.3F : -1.1F) : (crouching ? 1.4F : 0.0F);
         pose.translate(0.0F, y / 16.0F, z / 16.0F);
         pose.scale(0.5F, 0.4F, 0.5F);
-        BannerRenderer.renderPatterns(pose, buffer, light, OverlayTexture.NO_OVERLAY, flag, ModelBakery.BANNER_BASE, true,
+        BannerRenderer.renderPatterns(pose, dyed, light, OverlayTexture.NO_OVERLAY, flag, ModelBakery.BANNER_BASE, true,
                 CloakItem.color(cloak), CloakItem.patterns(cloak));
         pose.popPose();
     }
