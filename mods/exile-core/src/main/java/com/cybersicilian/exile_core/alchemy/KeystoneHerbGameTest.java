@@ -63,7 +63,7 @@ public final class KeystoneHerbGameTest {
             level.setDayTime(6_000);   // noon: no full moon up
             h.assertTrue(KeystoneHerbBlock.refresh(level, at) == Bloom.BUD, "gravebell is in bud at noon");
             ServerPlayer p = SpellcraftTestKit.caster(h, "keystone-coax");
-            AlchemyEffects.applyOne(p, AlchemyTables.effect("coaxing_draught"), 1, AlchemyFinish.stats(List.of(), false), false, true);
+            AlchemyEffects.applyOne(p, AlchemyTables.effect("coaxing_draught"), 1, AlchemyFinish.stats(List.of(), false), false, false);   // drunk, not thrown
             h.assertTrue(bloom(h) == Bloom.COAXED, "a coaxing draught drunk beside it opens the gravebell");
             h.assertTrue(KeystoneHerbBlock.refresh(level, at) == Bloom.COAXED, "a coaxed flower stays open past its moment");
             h.assertTrue(KeystoneHerbBlock.pick(level, at), "the coaxed flower is picked");

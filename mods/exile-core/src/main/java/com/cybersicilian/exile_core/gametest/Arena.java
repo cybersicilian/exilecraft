@@ -85,20 +85,38 @@ public final class Arena {
     }
 
     /**
+     * Sets every block in the box from {@code a} to {@code b} (inclusive, relative) to air. The runner walls each template
+     * in barriers one block out (and roofs it unless the test has sky access), so a test that stands a player, aims a
+     * ray or places a block there on a 1-block template must clear that ground first.
+     */
+    public static void open(GameTestHelper helper, BlockPos a, BlockPos b) {
+        for (BlockPos p : BlockPos.betweenClosed(a, b)) helper.setBlock(p, Blocks.AIR);
+    }
+
+    /**
      * Runs {@code body} with the box {@code reach} blocks round the test's origin (heights -6 to 10) painted
      * {@code biome}, then paints the old biome back. Biomes are read from jittered 4-block cells, so paint well past
      * what the test reads.
      */
     public static void inBiome(GameTestHelper helper, ResourceKey<Biome> biome, int reach, Runnable body) {
+        Runnable restore = paintBiome(helper, biome, reach);
+        try {
+            body.run();
+        } finally {
+            restore.run();
+        }
+    }
+
+    /**
+     * As {@link #inBiome}, for a test that reads the biome over several ticks: paints it now and returns what paints the
+     * old biome back, for the test to run when it is done.
+     */
+    public static Runnable paintBiome(GameTestHelper helper, ResourceKey<Biome> biome, int reach) {
         ServerLevel level = helper.getLevel();
         BlockPos from = helper.absolutePos(new BlockPos(-reach, -6, -reach)), to = helper.absolutePos(new BlockPos(reach, 10, reach));
         Holder<Biome> before = level.getBiome(helper.absolutePos(new BlockPos(0, 2, 0)));
         FillBiomeCommand.fill(level, from, to, level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biome));
-        try {
-            body.run();
-        } finally {
-            FillBiomeCommand.fill(level, from, to, before);
-        }
+        return () -> FillBiomeCommand.fill(level, from, to, before);
     }
 
     /**
