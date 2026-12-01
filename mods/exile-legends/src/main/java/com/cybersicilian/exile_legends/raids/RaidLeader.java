@@ -20,6 +20,8 @@ public final class RaidLeader {
     public Status status = Status.RAIDING;
     public Trick trick = Trick.NONE;
     public int raidsLed;
+    /** The {@link RaidForce} its band comes from, by id; empty for the generic band. It keeps it when it returns. */
+    public String force = "";
     /** Lair position (block x/z) once it has escaped; meaningless before. */
     public int lairX, lairZ;
     public boolean hasLair;

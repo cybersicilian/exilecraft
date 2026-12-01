@@ -26,6 +26,8 @@ public final class RaidData extends SavedData {
         public final UUID town;
         public final String dimension;
         public final int centerX, centerY, centerZ;
+        /** Where the band marches: the centre, or the polluter for a force that goes for the smoke. */
+        public int targetX, targetY, targetZ;
         public final List<UUID> band = new ArrayList<>();
         public int bandTotal;
         public int bandDead;
@@ -39,6 +41,9 @@ public final class RaidData extends SavedData {
             this.centerX = x;
             this.centerY = y;
             this.centerZ = z;
+            this.targetX = x;
+            this.targetY = y;
+            this.targetZ = z;
         }
     }
 
@@ -71,6 +76,7 @@ public final class RaidData extends SavedData {
             c.putString("status", l.status.name());
             c.putString("trick", l.trick.id());
             c.putInt("raids", l.raidsLed);
+            c.putString("force", l.force);
             c.putBoolean("hasLair", l.hasLair);
             c.putBoolean("lairBuilt", l.lairBuilt);
             c.putInt("lairX", l.lairX);
@@ -94,6 +100,7 @@ public final class RaidData extends SavedData {
             a.putUUID("town", active.town);
             a.putString("dim", active.dimension);
             a.putIntArray("center", new int[] {active.centerX, active.centerY, active.centerZ});
+            a.putIntArray("target", new int[] {active.targetX, active.targetY, active.targetZ});
             a.putInt("total", active.bandTotal);
             a.putInt("dead", active.bandDead);
             a.putLong("start", active.startDay);
@@ -121,6 +128,7 @@ public final class RaidData extends SavedData {
             }
             l.trick = Trick.byId(c.getString("trick"));
             l.raidsLed = c.getInt("raids");
+            l.force = c.getString("force");
             l.hasLair = c.getBoolean("hasLair");
             l.lairBuilt = c.getBoolean("lairBuilt");
             l.lairX = c.getInt("lairX");
@@ -144,6 +152,12 @@ public final class RaidData extends SavedData {
             int[] c = a.getIntArray("center");
             if (c.length != 3) c = new int[3];
             Active act = new Active(a.getUUID("id"), a.getUUID("leader"), a.getUUID("town"), a.getString("dim"), c[0], c[1], c[2]);
+            int[] t = a.getIntArray("target");
+            if (t.length == 3) {
+                act.targetX = t[0];
+                act.targetY = t[1];
+                act.targetZ = t[2];
+            }
             act.bandTotal = a.getInt("total");
             act.bandDead = a.getInt("dead");
             act.startDay = a.getLong("start");

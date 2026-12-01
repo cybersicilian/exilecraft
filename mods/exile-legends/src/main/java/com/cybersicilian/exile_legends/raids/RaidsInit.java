@@ -16,6 +16,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -53,6 +54,7 @@ public final class RaidsInit {
         });
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(Names.INSTANCE));
+        game.addListener((AddReloadListenerEvent e) -> e.addListener(Forces.INSTANCE));
         game.addListener((RegisterCommandsEvent e) -> RaidManager.registerCommand(e.getDispatcher()));
         game.addListener(RaidManager::onServerTick);
         game.addListener(RaidManager::onDeath);
@@ -96,6 +98,41 @@ public final class RaidsInit {
 
         public List<String> seconds() {
             return seconds;
+        }
+    }
+
+    /**
+     * Raid forces: data/&lt;ns&gt;/legends/raid_forces/*.json ({@link RaidForce}). A file whose {@code requires} names a
+     * mod that isn't loaded is left out (MineTorio's biters wait for MineTorio); a broken file is logged and skipped.
+     */
+    public static final class Forces extends SimpleJsonResourceReloadListener {
+        public static final Forces INSTANCE = new Forces();
+        private volatile Map<String, RaidForce> byId = Map.of();
+
+        private Forces() {
+            super(new com.google.gson.Gson(), "legends/raid_forces");
+        }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            Map<String, RaidForce> next = new java.util.LinkedHashMap<>();
+            files.forEach((rl, json) -> {
+                try {
+                    RaidForce f = RaidForce.parse(rl.toString(), json.getAsJsonObject());
+                    if (f.requires().stream().allMatch(ModList.get()::isLoaded)) next.put(f.id(), f);
+                } catch (RuntimeException e) {
+                    ExileLegends.LOG.error("Raid force {} skipped: {}", rl, e.getMessage());
+                }
+            });
+            byId = Map.copyOf(next);
+        }
+
+        public java.util.Collection<RaidForce> all() {
+            return byId.values();
+        }
+
+        public java.util.Optional<RaidForce> get(String id) {
+            return java.util.Optional.ofNullable(byId.get(id));
         }
     }
 }
