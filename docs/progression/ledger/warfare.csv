@@ -128,7 +128,7 @@ superbwarfare,superbwarfare:he_bullet,Explosive Bullet,item,-,cut,,,,cut,datapac
 superbwarfare,superbwarfare:he_head,High Explosive Warhead,item,4,steel and explosives,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:head_seeker,Head Seeker,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:heal_clip,Heal Clip,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
-superbwarfare,superbwarfare:heavy_ammo,Heavy Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:heavy_ammo,Heavy Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: heavy machine-gun rounds for the speedboat, tanks and the HMG pickup (#1134); vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:heavy_armament_module,Heavy Armament Module,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:high_energy_explosives,High Energy Explosives,item,3,"gunpowder (chemistry), sugar, sand",,engineering,,keep,none,,the traps' charge
 superbwarfare,superbwarfare:high_impact_reserves,High Impact Reserves,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
@@ -272,7 +272,7 @@ superbwarfare,superbwarfare:reforging_table,Gun Reforge Table,block,-,cut,,,,cut
 superbwarfare,superbwarfare:regeneration,Regeneration,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:repair_tool,Repair Tool,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:rgo_grenade,RGO Grenade,item,-,cut,,,,cut,datapack,cgs:frag_grenade,"one grenade (CGS, Act 3)"
-superbwarfare,superbwarfare:rifle_ammo,Rifle Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:rifle_ammo,Rifle Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: rifle-calibre rounds for the vehicles' machine guns (LAV-25, Bradley, BMP-2, T-90A and others; #1134); vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:rifle_ammo_box,Rifle Ammo Box,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:riot_bullet,Riot Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:rpg,RPG-7,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
@@ -363,7 +363,7 @@ superbwarfare,superbwarfare:vehicle_deployer,Vehicle Deployer,block,9,its recipe
 superbwarfare,superbwarfare:vehicle_gun,Vehicle Gun,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
 superbwarfare,superbwarfare:vehicle_key,Vehicle Key,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:vehicle_reset_kit,Vehicle Reset Kit,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:vehicle_smoke_ammo,Vehicle Smoke Ammo,item,9,an M18,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
+superbwarfare,superbwarfare:vehicle_smoke_ammo,Vehicle Smoke Ammo,item,9,an M18,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: the tanks' smoke decoy launchers (T-90A, M1A2, ZTZ-99A and others); also folds back from an M18 (#1134)"
 superbwarfare,superbwarfare:virtual_blueprint_data_chip,Virtual Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:virtual_material_pack,Virtual Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:volt_overload,Volt Overload,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk

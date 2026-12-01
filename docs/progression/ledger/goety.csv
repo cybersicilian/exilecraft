@@ -480,3 +480,7 @@ goety,mob:goety:inferno,Inferno,mob,5,Summoned by Goety's hostile casters in the
 goety,mob:goety:tormentor,Tormentor,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Envioker's minion
 goety,mob:goety:irk,Irk,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Vizier's minion
 goety,mob:goety:haunted_armor,Haunted Armor,mob,5,Goety's crypts: their NBT pieces and spawners (natural spawns off),,,,loot,datapack,,"verb: drops Goety's ectoplasm (#1237): the spirit in the armour; a hostile crypt guard, not a summon"
+goety,goety:unholy_fabric,Unholy Fabric,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Made only for the unholy hat and robe (gear, cut, rule 6); its ritual is off. A prefab of the unholy set would bring it back (gear family, #1134)"
+goety,goety:spent_totem,Spent Totem of Souls,item,-,removed,,,,cut,datapack,"the body's Resonance bar (Exile Core's SoulEnergyMixin, #645)",What an emptied Totem of Souls (cut) leaves; refilling it is off (#1134)
+goety,goety:soul_transfer,Transfer Gem,item,-,removed,,,,cut,datapack,"the dark altar draws the caster's Resonance (Exile Core's DarkAltarSoulsMixin, #645)",Bound a cursed cage to its owner's Arca (recipe off); the altar no longer reads the cage (#1134)
+goety,goety:blast_fungus,Blast Fungus,item,5,Snap fungus around a ghast tear,,,,keep,none,,"verb: thrown, it bursts on impact (Goety's fungus grenade, #1134)"

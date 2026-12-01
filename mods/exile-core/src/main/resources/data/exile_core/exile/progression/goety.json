@@ -8300,13 +8300,13 @@
     },
     {
       "id": "goety:soul_transfer",
-      "act": 5,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:spent_totem",
-      "act": 5,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:spider_egg",
@@ -9016,8 +9016,8 @@
     },
     {
       "id": "goety:unholy_fabric",
-      "act": 5,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:unholy_hat",

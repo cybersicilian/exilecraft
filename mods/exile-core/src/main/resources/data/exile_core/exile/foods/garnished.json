@@ -2198,5 +2198,23 @@
     "tier": "complex",
     "group": "cooked",
     "table_effect": "taut_line"
+  },
+  "garnished:boarded_pulp": {
+    "calories": 150,
+    "carbs": 8,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "never"
+  },
+  "garnished:icy_mastic_chunk": {
+    "calories": 60,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "never"
   }
 }

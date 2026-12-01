@@ -70,7 +70,7 @@ neovitae,neovitae:essentia_vitae_bucket,Bucket of Essentia Vitae,item,5,bucket o
 neovitae,neovitae:essentia_vitae_block,Essentia Vitae,block,5,fluid block,,,,hide,none,,fluid block
 neovitae,neovitae:spikes,Spikes,block,3,iron bars in the mana pool,botania:mana_pool,,,recipe,datapack,,Mob blood for the altar
 neovitae,neovitae:blood_lantern,Blood Lantern,block,4,soul lantern in the mana pool,botania:mana_pool,,,recipe,datapack,,Wards passive spawns: a verb no lamp has
-neovitae,neovitae:blood_sweat_and_tears,"Music Disc (Blood, Sweat and Tears)",item,3,creeper disc in the mana pool,botania:mana_pool,,,recipe,datapack,,
+neovitae,neovitae:blood_sweat_and_tears,"Music Disc (Blood, Sweat and Tears)",item,3,creeper disc in the mana pool,botania:mana_pool,,,recipe,datapack,,verb: played: a music disc with its own jukebox song (#1134)
 neovitae,neovitae:tabula_rasa,Tabula Rasa (blank slate),item,3,deepslate in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,
 neovitae,neovitae:tabula_robur,Tabula Robur,item,3,Tabula Rasa in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,
 neovitae,neovitae:tabula_animata,Tabula Animata,item,3,Tabula Robur in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,

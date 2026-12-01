@@ -76,6 +76,10 @@ verbs are in [material-roles.md](material-roles.md) and the calls in `DESIGN-CAL
 
 ### 3. Broken chains: a step is missing (holes, rule 9)
 
+**Done (#1134, 30 Nov):** every item below has a consumer back, a `verb:` row for a use only code shows, or a cut
+row; the calls are in [design-calls-sweep-1130.md](design-calls-sweep-1130.md) § "Broken chains, settled". The table is
+the proposal as audited.
+
 | Item | What's missing | Proposed |
 | --- | --- | --- |
 | `create:crushed_raw_aluminum`, `crushed_raw_silver` | the washing or melting step for non-Create metals (asked of materials) | add the wash to nuggets, as Create's own metals have |

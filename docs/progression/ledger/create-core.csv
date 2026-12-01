@@ -66,8 +66,8 @@ create,create:crushed_raw_zinc,,item,1,Crushing wheels (Act 1) on zinc ore,creat
 create,create:crushed_raw_tin,,item,1,Crushing wheels (Act 1) on tin ore,create:crushing_wheel,engineering,5,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
 create,create:crushed_raw_gold,,item,2,Crushing wheels (Act 1) on gold ore,create:crushing_wheel,engineering,10,keep,none,,
 create,create:crushed_raw_lead,,item,2,Crushing wheels (Act 1) on lead ore,create:crushing_wheel,engineering,10,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
-create,create:crushed_raw_silver,,item,2,Crushing wheels (Act 1) on silver ore,create:crushing_wheel,engineering,10,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
-create,create:crushed_raw_aluminum,,item,3,Crushing wheels (Act 1) on aluminum ore,create:crushing_wheel,engineering,15,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
+create,create:crushed_raw_silver,,item,2,Crushing wheels (Act 1) on silver ore,create:crushing_wheel,engineering,10,keep,none,,Act of its metal; Create's compat recipes wash it to nuggets and smelt or blast it to the ingot (#1134)
+create,create:crushed_raw_aluminum,,item,3,Crushing wheels (Act 1) on aluminum ore,create:crushing_wheel,engineering,15,keep,none,,Act of its metal; Create's compat recipes wash it to nuggets and smelt or blast it to the ingot (#1134)
 create,create:crushed_raw_nickel,,item,7,Crushing wheels (Act 1) on nickel ore,create:crushing_wheel,engineering,46,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
 create,create:crushed_raw_platinum,,item,8,Crushing wheels (Act 1) on platinum ore,create:crushing_wheel,engineering,55,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
 create,create:crushed_raw_uranium,,item,8,Crushing wheels (Act 1) on uranium ore,create:crushing_wheel,engineering,55,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)
@@ -588,7 +588,7 @@ petrolsparts,petrolsparts:colossal_cogwheel,Colossal Cogwheel,item,2,Engineering
 petrolsparts,petrolsparts:corner_shaft,Corner Shaft,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 petrolsparts,petrolsparts:differential,Differential,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:friction_heater,Friction Heater,item,-,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,Rule 2 (#432): a heated basin with no new verb; its recipe is off
-petrolsparts,petrolsparts:high_friction_compound,High-Friction Compound,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
+petrolsparts,petrolsparts:high_friction_compound,High-Friction Compound,item,-,Not made,exile:engineering_bench,engineering,22,cut,datapack,create:blaze_burner,"Only fed the friction heater (cut, rule 2, #432); cut with it (#1134)"
 petrolsparts,petrolsparts:hydraulic_transmission,Hydraulic Transmission,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:large_coaxial_cogwheel,Large Coaxial Cogwheel,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:large_coaxial_gear,,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: exotic-gearing

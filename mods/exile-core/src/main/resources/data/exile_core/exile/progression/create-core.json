@@ -15557,8 +15557,8 @@
     },
     {
       "id": "petrolsparts:high_friction_compound",
-      "act": 4,
-      "change": "keep",
+      "act": -1,
+      "change": "cut",
       "skill": "engineering",
       "level": 22,
       "station": "exile:engineering_bench"

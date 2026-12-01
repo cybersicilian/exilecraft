@@ -1,0 +1,8 @@
+{
+  "skill": "fishing",
+  "level": 46,
+  "hard": true,
+  "recipes": [
+    "tide:obsidian_from_fragments"
+  ]
+}

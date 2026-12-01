@@ -176,7 +176,7 @@ createbigcannons,createbigcannons:shrapnel_shell*,Shrapnel Shell,item,4,Engineer
 createbigcannons,createbigcannons:fluid_shell*,Fluid Shell,item,4,Engineering 22; steel (Act 4),create:mechanical_crafter,engineering,22,recipe,datapack,,Iron ingots -> steel ingots: explosive and piercing shells open with steel
 createbigcannons,createbigcannons:*guncotton,Guncotton,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
 createbigcannons,createbigcannons:*nitro,Congealed and Hardened Nitro,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
-createbigcannons,createbigcannons:nitropowder,Nitropowder,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
+createbigcannons,createbigcannons:nitropowder,Nitropowder,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,"verb: fills big cartridges (Create Big Cannons' big_cartridge_filling, by hand or deployer, reads #createbigcannons:nitropowder; #1134)"
 createbigcannons,createbigcannons:proximity_fuze,Proximity Fuze,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
 createbigcannons,createbigcannons:inertia_fuze,Inertia Fuze,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
 createbigcannons,createbigcannons:delayed_inertia_fuze,Delayed Inertia Fuze,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,

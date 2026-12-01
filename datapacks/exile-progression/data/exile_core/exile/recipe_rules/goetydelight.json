@@ -4,7 +4,9 @@
     "goetydelight:dark_metal_block",
     "goetydelight:pithos",
     "goetydelight:ritual/echo_shard_ritual_craft*",
-    "goetydelight:ritual/soul_*",
+    "goetydelight:ritual/soul_affix",
+    "goetydelight:ritual/soul_healing",
+    "goetydelight:ritual/soul_mending",
     "goetydelight:brewing/*"
   ],
   "remove_types": [

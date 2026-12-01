@@ -427,12 +427,12 @@ mysticalagriculture,mysticalagriculture:supremium_block,Block of pure grist,bloc
 mysticalagriculture,mysticalagriculture:supremium_farmland,Pure grist farmland,block,8,Grist on farmland,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:prosperity_shard,Star grit,item,7,"Star grit (a Nether Star from the Wither, Act 7, crushed with certus quartz)",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:prosperity_block,Block of star grit,block,7,Nine star grit,,farming,46,keep,none,,
-mysticalagriculture,mysticalagriculture:prosperity_seed_base,Seed blank,item,7,Star grit around wheat seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:prosperity_seed_base,Seed blank,item,7,Star grit around wheat seeds,,farming,46,keep,none,,"verb: the centre of every resource seed's infusion at the Infusion Altar (recipes built in code, #1134)"
 mysticalagriculture,mysticalagriculture:inferium_seeds,Coarse grist seeds,item,7,Star grit and bone meal around wheat seeds,,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:infusion_altar,Infusion altar,block,7,"A Nether Star, steel and obsidian",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:infusion_pedestal,Infusion pedestal,block,7,"Star grit, steel and obsidian",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:wand,Altar striker,item,7,"Coarse grist, a stick and stone",,farming,46,keep,none,,
-mysticalagriculture,mysticalagriculture:*_agglomeratio,"Compounds (nature, dye, coral, honey...)",item,7,Grist of the crops they name,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:*_agglomeratio,"Compounds (nature, dye, coral, honey...)",item,7,Grist of the crops they name,,farming,46,keep,none,,"verb: the four-of-a-kind ring of its own crop's seed infusion at the Infusion Altar (Mystical Agriculture builds those recipes in code, #1134)"
 mysticalagriculture,mysticalagriculture:watering_can,Watering can,item,7,"Steel, a bowl and star grit",,farming,46,recipe,datapack,,
 mysticalagriculture,mysticalagriculture:fertilized_essence,Fertile grist,item,7,Dropped by ripe resource crops,,farming,46,keep,none,,
 mysticalagriculture,mysticalagriculture:mystical_fertilizer,Star fertilizer,item,7,Sifted grist; Farming 50,,farming,50,recipe,datapack,,The sifted grist verb

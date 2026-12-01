@@ -909,3 +909,33 @@ piece, and the other two need something placed on the Moon first. These are the 
    Cosmonautics' jetpack (one lava bucket of fuel, and it would take the first landing from the rocket). Cosmonautics
    moves any entity past Y 20,000 (`allowed_transfer: all`), so a later piece that can make the climb counts without
    a special case.
+
+## Broken chains, settled (#1134)
+Group 3 of the purpose audit. Each item got a consumer back, a `verb:` row for a use only code shows, or a cut row.
+Defaults taken without a card:
+
+1. **Already settled elsewhere:** crushed raw silver and aluminum wash to nuggets and smelt to the ingot by Create's own
+   compat recipes (no new step needed); latex has its rubber recipe (#54, #1258); the warped ender pearl is merged (#1237).
+2. **Grottol to diamond at Act 6:** a captured grottol mixed with sculk in a heated basin makes a diamond
+   (`mowziesmobs:grottol_in_sculk`). Furnaces can't take a skill gate, so the gate is the ingredient: sculk is the Deep
+   Dark's (Act 6). Mowzie's own smelt and blast stay off.
+3. **Obsidian from fragments at Act 7:** Tide's four-fragment recipe is back behind a hard Fishing 46 lock
+   (`exile_core/exile/recipe_skills/tide.json`). Hard, not soft, because lava fishing is renewable and rule 5 keeps
+   infinite sources out before Act 7; a botch chance would still leak obsidian early.
+4. **Mystical Agriculture:** its seed infusions are built in code, so the audit couldn't see the agglomeratios and the
+   seed blank feeding them; they are marked `verb:`. The nether compound's recipe had been cut by accident (the
+   generator's `soul` pattern caught soul sand), which left nether seeds with no way in; it is restored and the
+   generator's pattern now spares soul sand and soul soil. No infusion is cut: every seed they feed is kept.
+5. **Goety's Delight:** its `ritual/soul_*` rule had also caught the soul convergence room's two feast rituals; the rule
+   now names the three enchant rituals, and the feast is back. Its soul embryos come from the Warden (Act 6). The
+   parasitized warden lights the stuffed roasted warden feast (a ritual's activation item, which the checkers now count
+   as an input). The box of the dead is cut with the pithos shortcut it only fed (#680), and its crypt loot modifier is
+   off. Ian may want the two feasts' rows moved to Act 6 by a pacing move: their embryos and warden come from the Warden.
+6. **Goety:** the spent totem and the transfer gem go with the Totem of Souls and the Arca (the altar reads the caster's
+   Resonance, #645); unholy fabric is cut with the unholy hat and robe, and its apparatus recipe is gone. The blast
+   fungus is a thrown grenade (`verb:`).
+7. **Code-only uses, marked `verb:`:** nitropowder fills big cartridges (Create Big Cannons' filling recipe reads its
+   tag), the Neo Vitae disc plays its song, and Superb Warfare's rifle, heavy and smoke ammo load the kept vehicles.
+8. **Garnished:** boarded pulp and the icy mastic chunk are foods in their own right, not dish parts; each has a food row
+   (filler with no nutrients; a fast snack that heals and slows).
+9. **Cut:** petrolsparts' high-friction compound, which only fed the cut friction heater.

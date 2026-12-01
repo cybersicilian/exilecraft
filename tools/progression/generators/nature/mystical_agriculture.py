@@ -91,7 +91,8 @@ CUT_ID = re.compile(
     r"|^(augment|unattuned_augment|upgrade_base|tinkering_table|essence_vessel|cognizant_dust|enchanter|furnace"
     r"|seed_reprocessor|infusion_crystal|master_infusion_crystal|experience_capsule|experience_droplet|blank_skull"
     r"|blank_record|guide_book)$|^(prudentium|tertium|imperium|supremium)_growth_accelerator$|_augment$")
-CUT_PATH = re.compile(r"^(augment|gear|enchanter|soulium_spawner|souls)/|soul|guide_book|c:ores/(inferium|prosperity|soulium)")
+# soul sand and soul soil are Nether blocks, not MA souls: the nether compound takes soul sand (#1134)
+CUT_PATH = re.compile(r"^(augment|gear|enchanter|soulium_spawner|souls)/|soul(?!_s(and|oil))|guide_book|c:ores/(inferium|prosperity|soulium)")
 CUT_TYPES = {f"{NS}:{t}" for t in ("soul_extraction", "reprocessor", "enchanter", "soulium_spawner", "awakening")}
 CUT_GROUPS = [  # ledger rows for the cut ids, by glob
     ("*_sword", "Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",

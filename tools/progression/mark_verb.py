@@ -48,7 +48,7 @@ def main(argv):
             if VERB.match(old):  # replace the older verb, keep what followed it
                 old = old.split(";", 1)[1].strip() if ";" in old else ""
             r[note] = f"verb: {a.verb}" + (f"; {old}" if old else "")
-            lines[n] = line_of(r)
+            lines[n] = line_of(r) + ("\r" if lines[n].endswith("\r") else "")  # a CRLF line stays CRLF
             left.discard(i)
             print(f"{os.path.basename(f)}:{n + 1} {i}")
         if last:

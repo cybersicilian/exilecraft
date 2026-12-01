@@ -181,7 +181,8 @@ def load(idxdir):
 # addition, template), casting (cast) and CelesTech, whose keys are Spanish (entradas, salidas).
 OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
 IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
-           "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material")
+           "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material",
+           "activation_item")  # a Goety ritual takes its activation item
 
 
 def tag_key(tag):

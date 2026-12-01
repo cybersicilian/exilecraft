@@ -19275,11 +19275,8 @@
     },
     {
       "id": "goetydelight:gathering_soul_embryos",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "goetydelight:ghost_farmer_spawn_egg",
@@ -19578,11 +19575,8 @@
     },
     {
       "id": "goetydelight:parasitized_warden",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "goetydelight:poached_nether_wart_egg",
@@ -19963,11 +19957,8 @@
     },
     {
       "id": "goetydelight:the_box_of_the_dead",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goetydelight:toxic_meal",

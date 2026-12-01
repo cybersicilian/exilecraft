@@ -25046,6 +25046,14 @@
       "required": false
     },
     {
+      "id": "goety:soul_transfer",
+      "required": false
+    },
+    {
+      "id": "goety:spent_totem",
+      "required": false
+    },
+    {
       "id": "goety:spider_servant_spawn_egg",
       "required": false
     },
@@ -25187,6 +25195,10 @@
     },
     {
       "id": "goety:twilight_goat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "goety:unholy_fabric",
       "required": false
     },
     {
@@ -25715,6 +25727,10 @@
     },
     {
       "id": "goetydelight:spectre_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:the_box_of_the_dead",
       "required": false
     },
     {
@@ -43907,6 +43923,10 @@
     },
     {
       "id": "petrolsparts:friction_heater",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:high_friction_compound",
       "required": false
     },
     {

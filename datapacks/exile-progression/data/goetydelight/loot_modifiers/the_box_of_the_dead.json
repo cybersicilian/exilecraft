@@ -1,0 +1,13 @@
+{
+  "type": "goety:add_loot",
+  "chance": 0.0,
+  "replace": false,
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "count": 1,
+  "item": "goetydelight:the_box_of_the_dead"
+}
