@@ -27,8 +27,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * Faction recruits (#1282, docs/mob-uses-and-factions.md § 4): a town allied with a faction may enlist its fighters
  * (the faction file's {@link Faction.Recruits}) as Exile Command units. A player sneaks and hands one a want; that is
- * its first day's upkeep. After that it eats one of the faction's wants a day from the stores near it, else near the
- * town's hall, instead of a wage. Three dry days in a row and it goes home; so it does at once if the town falls
+ * its first day's upkeep. After that it eats one of the faction's wants a day instead of a wage: from its squad's
+ * supply crate once a commander puts it in a squad that has one, else from the stores near it, else near the town's
+ * hall. Three dry days in a row and it goes home; so it does at once if the town falls
  * below allied. It is marked {@link FactionHooks#ROLE} {@code recruit}, so a player killing it costs the town
  * {@code RECRUIT_KILLED}. Needs Exile Command; without it no one enlists.
  */
@@ -128,9 +129,14 @@ public final class Enlistment {
         else Cue.say(mob, Component.translatable("exile_legends.recruit.unpaid", DRY_DAYS - dry));
     }
 
-    /** Takes one of the faction's wants from the stores near the recruit, else near the town's hall. */
+    /**
+     * Takes one of the faction's wants from the recruit's squad's supply crate (Exile Command squads, #1049) when its
+     * squad has one, else from the stores near the recruit, else near the town's hall.
+     */
     static boolean upkeep(ServerLevel level, PathfinderMob mob, SettlementData.Town town, Faction f) {
         Predicate<ItemStack> want = s -> FactionHooks.wanted(f, s);
+        Optional<ItemStack> fromCrate = CommandUnits.fromSquadCrate(level, mob, want);
+        if (fromCrate.isPresent()) return !fromCrate.get().isEmpty();
         StockpileAccess stores = ExileServices.stockpiles();
         return !stores.takeNear(level, mob.blockPosition(), STORES, want, 1, false).isEmpty()
                 || !stores.takeNear(level, town.center, STORES, want, 1, false).isEmpty();

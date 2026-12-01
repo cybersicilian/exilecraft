@@ -56,6 +56,7 @@ public final class Sessions {
     public static void open(ServerPlayer player, BlockPos post) {
         Session s = track(player.getUUID(), player.level().dimension(), post, CommandConfig.sightRange());
         PacketDistributor.sendToPlayer(player, new CommandNetwork.OpenView(post, s.range(), PostRules.territory(player.serverLevel(), post)));
+        com.cybersicilian.exile_command.squad.SquadSync.send(player, s);
     }
 
     /** Every open session, by player; read-only. */

@@ -24,6 +24,14 @@ public final class Wages {
         return Math.max(MIN, Math.round(dayValue));
     }
 
+    /**
+     * A squad soldier's daily wage (Exile Command, #1049): the station wage their trade would earn them, at a
+     * soldier's {@code rate} (a config value; 1 pays a day at their trade), never less than {@link #MIN}.
+     */
+    public static long soldier(long stationWage, double rate) {
+        return Math.max(MIN, Math.round(stationWage * Math.max(0, rate)));
+    }
+
     /** What a payday came to. */
     public enum Outcome {
         /** Paid for today (now, or earlier today). */

@@ -8,18 +8,23 @@ import com.cybersicilian.exile_core.work.StationWork;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Workables;
+import com.cybersicilian.exile_core.work.WorkCrateBlock;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
+import com.cybersicilian.exile_core.work.WorkRegistry;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.WorkMark;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -117,6 +122,28 @@ public final class CoreWork {
             out.add(new Crate(c.getBlockPos(), c.mark() == WorkMark.OUT, !c.isEmpty(), sample, held));
         }
         return out;
+    }
+
+    /** Whether the block is a Work Crate chalked "in" (a squad's supply crate, #1049); the client asks it too. */
+    public static boolean isInCrate(BlockGetter level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(WorkRegistry.WORK_CRATE.get()) && state.getValue(WorkCrateBlock.MARK) == WorkMark.IN;
+    }
+
+    /** A loaded in crate's slots, as a worker reaches them; empty when there is none there now. */
+    public static Optional<IItemHandler> purse(ServerLevel level, BlockPos crate) {
+        if (!level.isLoaded(crate) || !(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c) || c.mark() != WorkMark.IN) {
+            return Optional.empty();
+        }
+        return Optional.of(c.worker());
+    }
+
+    /** Takes up to {@code amount} matching items out of a crate's slots; empty if none. */
+    public static ItemStack take(IItemHandler crate, Predicate<ItemStack> what, int amount) {
+        for (int i = 0; i < crate.getSlots(); i++) {
+            if (!crate.getStackInSlot(i).isEmpty() && what.test(crate.getStackInSlot(i))) return crate.extractItem(i, amount, false);
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Takes the first stack out of a crate (a hauler's armful), past the lid's rules as a worker would. */

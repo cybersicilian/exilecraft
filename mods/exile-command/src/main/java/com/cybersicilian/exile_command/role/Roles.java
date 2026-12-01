@@ -48,8 +48,9 @@ public final class Roles {
         RoleGoal.attach(mob);
     }
 
-    /** Ends an {@link #enlist}: no post orders it again, its order and role go, and it is its own mob again. */
+    /** Ends an {@link #enlist}: no post orders it again, its order, role and squad go, and it is its own mob again. */
     public static void discharge(PathfinderMob mob) {
+        if (mob.getServer() != null) com.cybersicilian.exile_command.squad.SquadData.get(mob.getServer()).leave(mob.getUUID());
         mob.getPersistentData().remove(ENLISTED);
         mob.getPersistentData().remove(HINT);
         mob.removeData(CommandRegistries.ORDER);

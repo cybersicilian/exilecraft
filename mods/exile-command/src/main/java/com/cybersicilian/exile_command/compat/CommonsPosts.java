@@ -26,6 +26,11 @@ public final class CommonsPosts {
                 .map(t -> new Territory(t.center.getX(), t.center.getZ(), SettlementData.TOWN_RADIUS));
     }
 
+    /** The id of the town the post stands in, which keys its squads (#1049). */
+    public static Optional<java.util.UUID> town(ServerLevel level, BlockPos post) {
+        return SettlementData.get(level.getServer()).townAt(level, post).map(t -> t.settlement.id);
+    }
+
     public static Optional<Component> problem(ServerLevel level, BlockPos post) {
         if (SettlementData.get(level.getServer()).townAt(level, post).isEmpty()) {
             return Optional.of(Component.translatable("message.exile_command.no_town"));

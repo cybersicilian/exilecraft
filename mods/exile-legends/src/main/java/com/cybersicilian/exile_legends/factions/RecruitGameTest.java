@@ -1,11 +1,19 @@
 package com.cybersicilian.exile_legends.factions;
 
 import com.cybersicilian.exile.rules.FactionStanding;
+import com.cybersicilian.exile.rules.command.Squads;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_command.squad.SquadData;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.work.WorkCrateBlock;
+import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
+import com.cybersicilian.exile_core.work.WorkMark;
+import com.cybersicilian.exile_core.work.WorkRegistry;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
+import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,7 +33,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * #1282: at allied standing a faction's fighter is enlisted by a sneaking player's want, becomes an Exile Command unit,
- * eats a want a day from the stores, goes home unfed or once the town falls below allied, and a player killing it
+ * eats a want a day from the stores (its squad's crate once it is in a squad with one, #1049), goes home unfed or once the town falls below allied, and a player killing it
  * costs the town {@code RECRUIT_KILLED}. Runs on the first faction with recruits whose mod is loaded (the Deep Ones'
  * knights with Alex's Caves).
  */
@@ -82,6 +90,31 @@ public final class RecruitGameTest {
         while (standings.tier(id, s.f()) == FactionStanding.Tier.ALLIED) standings.apply(id, s.f(), FactionStanding.Event.MEMBER_KILLED, day++);
         Enlistment.serve(level, s.recruit(), day);
         if (Roles.unit(s.recruit()) || standings.recruits(id, s.f()) != 0) { h.fail("falling below allied should release it"); return; }
+        h.succeed();
+    }
+
+    /** In a squad with a supply crate (Exile Command, #1049), a recruit eats its want from the crate, not the stores. */
+    @GameTest(template = "empty", batch = "exile_legends_recruits")
+    public static void aRecruitInASquadEatsFromItsSquadsCrate(GameTestHelper h) {
+        Setup s = enlisted(h, "Cratewick");
+        if (s == null) return;
+        ServerLevel level = h.getLevel();
+        BarrelBlockEntity stores = barrel(h, new BlockPos(2, 2, 1), s.want().copyWithCount(1));
+        BlockPos at = new BlockPos(0, 2, 1);
+        h.setBlock(at, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.IN));
+        WorkCrateBlockEntity crate = (WorkCrateBlockEntity) h.getBlockEntity(at);
+        crate.worker().setStackInSlot(0, s.want().copyWithCount(1));
+        SquadData data = SquadData.get(level.getServer());
+        UUID key = UUID.randomUUID();
+        Squads squads = data.squads(key);
+        squads.assign(1, List.of(s.recruit().getUUID()), u -> true);
+        squads.supply(1, OptionalLong.of(h.absolutePos(at).asLong()));
+        Enlistment.serve(level, s.recruit(), s.day() + 1);
+        boolean ateFromCrate = crate.worker().getStackInSlot(0).isEmpty() && !stores.getItem(0).isEmpty();
+        squads.disband(1);
+        data.tidy();
+        if (!ateFromCrate) { h.fail("a squad recruit should eat from its squad's crate and leave the stores alone"); return; }
+        if (s.recruit().getPersistentData().getInt(Enlistment.DRY) != 0) { h.fail("fed from the crate, it has no dry days"); return; }
         h.succeed();
     }
 

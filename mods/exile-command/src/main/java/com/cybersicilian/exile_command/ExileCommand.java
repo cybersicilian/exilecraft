@@ -34,6 +34,7 @@ public final class ExileCommand {
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         Sessions.registerEvents(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_command.squad.SquadsInit.init(modBus, NeoForge.EVENT_BUS);
     }
 
     public static ResourceLocation id(String path) {

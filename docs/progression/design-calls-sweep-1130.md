@@ -1328,3 +1328,34 @@ Defaults taken for the Deep's last two designed roads (gear and knowledge); neit
    log or leaves ever exist. Twilight Delight's grid recipe for raw ironwood (liveroot, iron ingot, gold nugget) is
    removed: it skipped Twilight Forest's own at the forge.
 5. **Twilight Delight's ice creams stay hidden** for now: re-routing them onto the ice bucket is Ian's call (#1302).
+
+## Squads with upkeep (#1049)
+
+Defaults taken building docs/invasions-and-command.md § "From Villager Recruits" (DESIGN-CALLS § "command post: from
+Villager Recruits", calls 3 and 4); Ian to confirm.
+
+1. **Refill keeps the unseen.** Ctrl+N on an existing squad makes the members the commander can see exactly the
+   selection; members out of sight (away, unloaded) stay, since nobody could have left them out. A unit is in one
+   squad at a time: joining one leaves any other, in any town.
+2. **An emptied squad stays.** A squad whose last member died or left keeps its number, name and crate until it is
+   disbanded or refilled. Disband takes two clicks (it loses the name and crate); split, merge and rename take one.
+3. **Split and merge.** Split sends the 2nd, 4th, … members to the first free number, named "<old name> <n>", drawing
+   on the same crate; it needs two members and a free number. Merge keeps the target's name and crate, or takes the
+   other's crate when the target had none.
+4. **The soldier's rate is a share of the station wage.** A soldier draws `Wages.soldier(station wage, soldierRate)`,
+   the wage its trade would earn it at a station times `soldierRate` (server config, default 1.0), at least a copper,
+   into the town's treasury as a station worker's does.
+5. **With no crate, both food and wage come from the stores.** The design names the stores near home for food; the
+   wage follows it (good coins from the stores within 24 blocks of home, change put back), so a squad without a crate
+   isn't unpaid by default. With a crate set, only the crate is used; a crate that is gone or no longer chalked "in"
+   counts as no crate.
+6. **Who owes upkeep.** Only Commons townspeople. Golems, tamed mobs and units another mod enlisted
+   (`exile_command.enlisted`: Legends' faction recruits, which are fed their faction's wants by Legends) cost nothing
+   here. Days a soldier spends unloaded aren't charged, as with recruits.
+7. **Leaving.** A soldier says so on each dry day ("N more like this"), and on the third unfed or unpaid day in a row
+   says why and leaves the squad; its standing order ends, so it goes back to its role. A member that dies or is
+   discarded leaves its squad; one that unloads stays.
+8. **Recruits switch to the crate (#1282).** A recruit in a squad with a supply crate eats its faction's want from that
+   crate (only); out of a squad, or with no crate, from the stores as before. This replaces call 5 of "Faction
+   recruits (#1282)" above once squads exist.
+9. **Without Commons** each dimension is one town for squads, as posts then act everywhere.

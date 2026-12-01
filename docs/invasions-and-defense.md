@@ -316,8 +316,8 @@ biters (default). A war banner still stops a force's bands at a wary or hostile 
 wants. It enlists as an Exile Command unit (`exile_command.enlisted`): the town's posts order it, it guards until given
 another role, and the town's golems and guards don't take it for a monster. Each day it eats one of the wants from the
 stores within 24 blocks of it, else of the town's hall; after three dry days in a row, or as soon as the town falls
-below allied, it goes home, its own mob again. Squads and their supply crates (#1049) aren't built; when they are, a
-recruit's upkeep comes from its squad's crate.
+below allied, it goes home, its own mob again. Once a commander puts it in a squad with a supply crate (#1049), its
+want comes from that crate instead of the stores.
 
 **The Chronicle** already records wins and losses; each invasion gets its own lines in
 `legends/chronicle/invasions.json`.
