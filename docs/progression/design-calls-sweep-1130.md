@@ -1463,3 +1463,14 @@ from Villager Recruits"). Numbers are in `exile-rules` `command/Volley` and `com
 9. **No on-screen text.** F and B arm as A and P do (the existing armed line names the order); a refused volley or
    wall knocks at the spot; the order's spot or facing is drawn as a line from the unit like a path. The key help
    line is unchanged; the keys are in the README table.
+
+## Chemist's lab block art (#1189)
+
+1. **The four lab appliances face whoever places them** (`ApplianceBlock.FACING`, new): the tub's tap, the roasting
+   hearth's ash-pit mouth, the cupel hearth's tuyere and the retort's beak and receiver are on the front. The bench is
+   symmetric and has no facing. Existing placed appliances load facing north.
+2. **No lit or done block states.** The appliances show work and done through #1156's renderer and #1161's particles;
+   the models are drawn cold (ash, charcoal, no glow) and keep the centre and the space over it clear for those.
+3. **Lye gets its own ramp** (`palette.json` `lye`): tea-brown with an olive cast, darker than wood.
+4. **The retort's shape grows to cover its receiver** (box 1-15 by 0-12, any facing), since the receiver sits beside
+   the bulb.
