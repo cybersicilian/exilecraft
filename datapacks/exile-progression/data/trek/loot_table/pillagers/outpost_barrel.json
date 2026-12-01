@@ -152,11 +152,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "rolls": {
@@ -411,11 +406,6 @@
           ],
           "name": "minecraft:sea_pickle",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "rolls": {
@@ -671,11 +661,6 @@
           ],
           "name": "minecraft:sea_pickle",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "rolls": {
@@ -968,11 +953,6 @@
           ],
           "name": "minecraft:sea_pickle",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "rolls": {
@@ -1295,11 +1275,6 @@
           ],
           "name": "minecraft:sea_pickle",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "rolls": {

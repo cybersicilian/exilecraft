@@ -41,21 +41,6 @@
                         "function": "minecraft:set_count",
                         "count": {
                           "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 4.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
                           "min": 1.5,
                           "max": 4.0
                         },
@@ -193,21 +178,6 @@
                         "function": "minecraft:set_count",
                         "count": {
                           "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 4.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
                           "min": 1.5,
                           "max": 4.0
                         },
@@ -337,21 +307,6 @@
                       }
                     ],
                     "name": "minecraft:flower_pot"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 4.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",
@@ -522,21 +477,6 @@
                       }
                     ],
                     "name": "minecraft:flower_pot"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 4.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",
@@ -736,21 +676,6 @@
                       }
                     ],
                     "name": "minecraft:flower_pot"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 4.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",

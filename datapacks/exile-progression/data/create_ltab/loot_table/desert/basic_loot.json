@@ -61,21 +61,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 8,
-          "quality": -2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 0,
-                "max": 12
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 2,
           "functions": [
@@ -216,22 +201,6 @@
             }
           ],
           "conditions": []
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 4,
-          "quality": 0,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 8
-              }
-            }
-          ],
-          "conditions": []
         }
       ],
       "conditions": [
@@ -317,21 +286,6 @@
           "type": "minecraft:item",
           "name": "minecraft:clay_ball",
           "weight": 4,
-          "quality": -2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 0,
-                "max": 12
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 8,
           "quality": -2,
           "functions": [
             {
@@ -485,22 +439,6 @@
             }
           ],
           "conditions": []
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 4,
-          "quality": 0,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 8
-              }
-            }
-          ],
-          "conditions": []
         }
       ],
       "conditions": [
@@ -619,21 +557,6 @@
           "type": "minecraft:item",
           "name": "minecraft:clay_ball",
           "weight": 4,
-          "quality": -2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 0,
-                "max": 12
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 8,
           "quality": -2,
           "functions": [
             {
@@ -787,22 +710,6 @@
             }
           ],
           "conditions": []
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 4,
-          "quality": 0,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 8
-              }
-            }
-          ],
-          "conditions": []
         }
       ],
       "conditions": [
@@ -921,21 +828,6 @@
           "type": "minecraft:item",
           "name": "minecraft:clay_ball",
           "weight": 4,
-          "quality": -2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 0,
-                "max": 12
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 8,
           "quality": -2,
           "functions": [
             {
@@ -1084,22 +976,6 @@
               "count": {
                 "min": 3,
                 "max": 9
-              }
-            }
-          ],
-          "conditions": []
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 4,
-          "quality": 0,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 8
               }
             }
           ],
@@ -1263,21 +1139,6 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 8,
-          "quality": -2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 0,
-                "max": 12
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:gems/certus_quartz",
           "expand": true,
@@ -1415,22 +1276,6 @@
               "count": {
                 "min": 3,
                 "max": 9
-              }
-            }
-          ],
-          "conditions": []
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 4,
-          "quality": 0,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 8
               }
             }
           ],

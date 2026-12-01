@@ -101,22 +101,6 @@
           "weight": 20
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 16
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 3
@@ -346,22 +330,6 @@
           "name": "minecraft:bone",
           "type": "minecraft:item",
           "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 16
         },
         {
           "name": "minecraft:saddle",
@@ -629,22 +597,6 @@
           "weight": 20
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 16
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 3
@@ -908,22 +860,6 @@
           "name": "minecraft:bone",
           "type": "minecraft:item",
           "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 16
         },
         {
           "name": "minecraft:saddle",
@@ -1217,22 +1153,6 @@
           "name": "minecraft:bone",
           "type": "minecraft:item",
           "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 16
         },
         {
           "name": "minecraft:saddle",

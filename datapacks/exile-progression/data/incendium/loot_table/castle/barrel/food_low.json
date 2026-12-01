@@ -63,20 +63,6 @@
           "functions": [
             {
               "count": {
-                "max": 4,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 1
-        },
-        {
-          "functions": [
-            {
-              "count": {
                 "max": 7,
                 "min": 3
               },

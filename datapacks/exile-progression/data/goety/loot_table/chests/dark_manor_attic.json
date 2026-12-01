@@ -28,22 +28,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 20,
           "functions": [
@@ -278,22 +262,6 @@
             }
           ],
           "name": "minecraft:string",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb",
           "weight": 20
         },
         {
@@ -533,22 +501,6 @@
             }
           ],
           "name": "minecraft:string",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb",
           "weight": 20
         },
         {
@@ -821,22 +773,6 @@
             }
           ],
           "name": "minecraft:string",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb",
           "weight": 20
         },
         {
@@ -1138,22 +1074,6 @@
             }
           ],
           "name": "minecraft:string",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb",
           "weight": 20
         },
         {

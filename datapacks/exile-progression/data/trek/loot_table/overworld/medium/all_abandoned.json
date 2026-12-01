@@ -62,11 +62,6 @@
           "weight": 3
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 2
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
@@ -287,11 +282,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
           "weight": 3,
           "functions": [
@@ -507,11 +497,6 @@
         {
           "type": "minecraft:empty",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -763,11 +748,6 @@
         {
           "type": "minecraft:empty",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -1047,11 +1027,6 @@
         {
           "type": "minecraft:empty",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 2
         },
         {
           "type": "minecraft:item",

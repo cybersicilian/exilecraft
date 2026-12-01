@@ -207,11 +207,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 10
         },
@@ -533,11 +528,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 10
         },
@@ -848,11 +838,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",
@@ -1167,11 +1152,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:glass_bottle",
           "weight": 10
         },
@@ -1481,11 +1461,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",

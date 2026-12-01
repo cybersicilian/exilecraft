@@ -60,11 +60,6 @@
           "weight": 2
         },
         {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
           "name": "exile_commons:gold_coin",
           "type": "minecraft:item",
           "functions": [
@@ -210,11 +205,6 @@
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
         },
         {
           "name": "exile_commons:gold_coin",
@@ -396,11 +386,6 @@
           "weight": 2
         },
         {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
           "name": "exile_commons:gold_coin",
           "type": "minecraft:item",
           "functions": [
@@ -578,11 +563,6 @@
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
         },
         {
           "name": "exile_commons:gold_coin",
@@ -791,11 +771,6 @@
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
         },
         {
           "name": "exile_commons:gold_coin",

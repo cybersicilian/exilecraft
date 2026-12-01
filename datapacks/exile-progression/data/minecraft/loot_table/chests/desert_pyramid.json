@@ -102,22 +102,6 @@
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 25
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 20
@@ -252,39 +236,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:sand",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -463,22 +415,6 @@
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 25
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 20
@@ -613,39 +549,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:sand",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -857,22 +761,6 @@
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 25
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 20
@@ -1007,39 +895,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:sand",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1251,22 +1107,6 @@
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 25
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 20
@@ -1400,39 +1240,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:sand",
           "type": "minecraft:item",
           "weight": 10
         }
@@ -1673,22 +1481,6 @@
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 25
-        },
-        {
           "name": "minecraft:saddle",
           "type": "minecraft:item",
           "weight": 20
@@ -1823,39 +1615,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:sand",
           "type": "minecraft:item",
           "weight": 10
         }

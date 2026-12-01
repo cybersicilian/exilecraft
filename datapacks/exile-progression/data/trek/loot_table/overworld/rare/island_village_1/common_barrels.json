@@ -78,11 +78,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 9
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:ink_sac",
           "weight": 6,
           "functions": [
@@ -253,11 +248,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 9
         },
         {
           "type": "minecraft:item",
@@ -463,11 +453,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 9
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:ink_sac",
           "weight": 6,
           "functions": [
@@ -667,11 +652,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 9
         },
         {
           "type": "minecraft:item",
@@ -903,11 +883,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 9
         },
         {
           "type": "minecraft:item",

@@ -139,20 +139,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "functions": [
             {
@@ -356,20 +342,6 @@
             }
           ],
           "name": "minecraft:paper"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -581,20 +553,6 @@
             }
           ],
           "name": "minecraft:paper"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -838,20 +796,6 @@
             }
           ],
           "name": "minecraft:paper"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -1125,20 +1069,6 @@
             }
           ],
           "name": "minecraft:paper"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",

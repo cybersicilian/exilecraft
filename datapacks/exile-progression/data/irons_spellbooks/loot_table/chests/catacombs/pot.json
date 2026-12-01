@@ -53,20 +53,6 @@
           "name": "minecraft:bone"
         },
         {
-          "weight": 4,
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "min": 1,
-                "max": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
@@ -174,20 +160,6 @@
           "name": "minecraft:bone"
         },
         {
-          "weight": 4,
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "min": 1,
-                "max": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/zinc",
           "expand": true,
@@ -293,20 +265,6 @@
             }
           ],
           "name": "minecraft:bone"
-        },
-        {
-          "weight": 4,
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "min": 1,
-                "max": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:tag",
@@ -447,20 +405,6 @@
             }
           ],
           "name": "minecraft:bone"
-        },
-        {
-          "weight": 4,
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "min": 1,
-                "max": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "weight": 1,
@@ -628,20 +572,6 @@
             }
           ],
           "name": "minecraft:bone"
-        },
-        {
-          "weight": 4,
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "min": 1,
-                "max": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "weight": 1,

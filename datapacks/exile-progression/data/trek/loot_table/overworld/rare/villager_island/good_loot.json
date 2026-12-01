@@ -182,20 +182,6 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:empty",
           "weight": 2
         }
@@ -497,20 +483,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 1,
           "functions": [
             {
@@ -867,20 +839,6 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:empty",
           "weight": 2
         }
@@ -1211,20 +1169,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 1,
           "functions": [
             {
@@ -1595,20 +1539,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 1,
           "functions": [
             {

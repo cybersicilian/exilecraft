@@ -86,22 +86,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 4
         }
       ],
       "rolls": {
@@ -232,22 +216,6 @@
           ],
           "name": "minecraft:packed_ice",
           "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 4
         }
       ],
       "rolls": {
@@ -411,22 +379,6 @@
           ],
           "name": "minecraft:packed_ice",
           "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 4
         }
       ],
       "rolls": {
@@ -590,22 +542,6 @@
           ],
           "name": "minecraft:packed_ice",
           "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 4
         }
       ],
       "rolls": {
@@ -798,22 +734,6 @@
           ],
           "name": "minecraft:packed_ice",
           "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 4
         }
       ],
       "rolls": {

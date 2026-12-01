@@ -10,40 +10,12 @@
           "functions": [
             {
               "add": true,
-              "count": 2.0,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "weight": 100
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": true,
               "count": 3.0,
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:iron_nugget",
           "weight": 70
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": true,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobblestone",
-          "weight": 60
         },
         {
           "type": "minecraft:item",

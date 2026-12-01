@@ -38,20 +38,6 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "weight": 3,
-          "name": "minecraft:poppy",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
@@ -164,20 +150,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 3,
-          "name": "minecraft:poppy",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "weight": 1,
           "name": "minecraft:amethyst_shard",
           "functions": [
@@ -281,20 +253,6 @@
               "count": {
                 "min": 0,
                 "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
-          "name": "minecraft:poppy",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
               }
             }
           ]
@@ -437,20 +395,6 @@
               "count": {
                 "min": 0,
                 "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
-          "name": "minecraft:poppy",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
               }
             }
           ]
@@ -622,20 +566,6 @@
               "count": {
                 "min": 0,
                 "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
-          "name": "minecraft:poppy",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
               }
             }
           ]

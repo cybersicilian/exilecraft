@@ -8,7 +8,7 @@
 # runs build.py on it. Without --check it rewrites the generated files (the
 # hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md, and Artifacts' loot held to
 # the acts by tools/accessories/gen_artifact_loot.py), rebuilds cut vanilla gear in loot as Tinkers gear
-# (scrub_gear_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
+# (scrub_gear_loot.py), drops loot the purpose audit finds no job for (scrub_purposeless_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
 # (recipe_rules.py), regenerates the shared-tag gap-fill pack (tools/tags/audit_tags.py), writes Every Compat's
 # blacklist of out-of-progression woods and entry sets and lists jars outside progression (unload.py, #1105), and
 # confirms a second pass would change
@@ -42,6 +42,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
+  python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --check || status=1
@@ -51,6 +52,7 @@ python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay:
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/scrub_gear_loot.py --run "$RUN"
+python3 tools/progression/scrub_purposeless_loot.py --run "$RUN"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write

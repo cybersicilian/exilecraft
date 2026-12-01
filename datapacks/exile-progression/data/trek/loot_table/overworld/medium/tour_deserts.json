@@ -7,11 +7,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 1,
           "functions": [
@@ -153,11 +148,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 1,
           "functions": [
@@ -297,11 +287,6 @@
     {
       "rolls": 5,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:bone",
@@ -473,11 +458,6 @@
     {
       "rolls": 5,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:bone",
@@ -677,11 +657,6 @@
     {
       "rolls": 5,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:bone",

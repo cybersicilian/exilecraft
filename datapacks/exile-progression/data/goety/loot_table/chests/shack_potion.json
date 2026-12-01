@@ -83,22 +83,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "functions": [
             {
@@ -323,22 +307,6 @@
       "bonus_rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 2
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/brass",
           "expand": true,
@@ -561,22 +529,6 @@
       "rolls": 1,
       "bonus_rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 2
-        },
         {
           "type": "minecraft:tag",
           "name": "c:ingots/bronze",
@@ -830,22 +782,6 @@
       "rolls": 1,
       "bonus_rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 2
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:glowstone_dust",
@@ -1128,22 +1064,6 @@
       "rolls": 1,
       "bonus_rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "weight": 2
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:glowstone_dust",

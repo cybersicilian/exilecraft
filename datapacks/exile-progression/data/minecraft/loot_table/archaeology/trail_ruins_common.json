@@ -141,10 +141,6 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:dead_bush",
-          "type": "minecraft:item"
-        },
-        {
           "name": "minecraft:flower_pot",
           "type": "minecraft:item"
         },
@@ -297,10 +293,6 @@
         },
         {
           "name": "minecraft:beetroot_seeds",
-          "type": "minecraft:item"
-        },
-        {
-          "name": "minecraft:dead_bush",
           "type": "minecraft:item"
         },
         {

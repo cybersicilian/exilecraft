@@ -125,22 +125,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 3,
           "functions": [
@@ -359,22 +343,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:dead_bush",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:lantern",
           "weight": 3
         },
@@ -569,22 +537,6 @@
           ],
           "name": "minecraft:cactus",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -831,22 +783,6 @@
           ],
           "name": "minecraft:cactus",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -1122,22 +1058,6 @@
           ],
           "name": "minecraft:cactus",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 3
         },
         {
           "type": "minecraft:item",

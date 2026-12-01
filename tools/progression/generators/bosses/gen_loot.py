@@ -284,8 +284,29 @@ POTIONS = {"minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_p
 def rewrite_table(tbl, ctx):
     tbl = copy.deepcopy(tbl)
     for pool in tbl.get("pools", []):
-        pool["entries"] = [rewrite_entry(e, ctx) for e in pool.get("entries", [])]
+        pool["entries"] = [rewrite_entry(e, ctx) for e in pool.get("entries", []) if not purposeless(e, ctx)]
+    tbl["pools"] = [p for p in tbl.get("pools", []) if p.get("entries")]
     return tbl
+
+# Loot with no purpose goes (Ian, 2026-12-01): items the purpose audit flags and no ledger row keeps
+# (tools/progression/purpose_flags.json, written by check_purpose.py; scrub_purposeless_loot.py does the other tables).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import scrub_purposeless_loot as _spl  # noqa: E402
+NO_PURPOSE = _spl.purposeless()
+FILLER = _spl.filler()  # found-loot filler goes from container tables only (loot_filler.json)
+
+def purposeless(e, ctx):
+    t = e.get("type", "").replace("minecraft:", "")
+    if t in ("alternatives", "group", "sequence"):
+        e["children"] = [c for c in e.get("children", []) if not purposeless(c, ctx)]
+        return not e["children"]
+    if t == "item" and norm(e.get("name", "")) in NO_PURPOSE:
+        ctx.changes.append("no purpose " + norm(e["name"]))
+        return True
+    if t == "item" and norm(e.get("name", "")) in FILLER and "entities/" not in ctx.table:
+        ctx.changes.append("filler " + norm(e["name"]))
+        return True
+    return False
 
 # ---------------------------------------------------------------- which act each table sits at
 RULES = [  # (glob, act) first match wins

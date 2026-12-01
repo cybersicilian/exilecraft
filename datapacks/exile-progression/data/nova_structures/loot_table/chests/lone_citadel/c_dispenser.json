@@ -13,10 +13,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:snowball"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:egg"
         },
         {
@@ -91,10 +87,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball"
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:egg"
@@ -172,10 +164,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball"
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:egg"
@@ -285,10 +273,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball"
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:egg"
@@ -426,10 +410,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball"
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:egg"

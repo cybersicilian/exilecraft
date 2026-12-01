@@ -86,10 +86,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,
@@ -187,10 +183,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,
@@ -287,10 +279,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,
@@ -387,10 +375,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,

@@ -81,5 +81,6 @@
   "block.exile_wilderness.foxfire_cap": "Foxfire Cap",
   "item.exile_wilderness.glowworm": "Glowworm",
   "item.exile_wilderness.glowworm_spawn_egg": "Glowworm Spawn Egg",
-  "entity.exile_wilderness.glowworm": "Glowworm"
+  "entity.exile_wilderness.glowworm": "Glowworm",
+  "block.exile_wilderness.log_strap": "Log Strap"
 }

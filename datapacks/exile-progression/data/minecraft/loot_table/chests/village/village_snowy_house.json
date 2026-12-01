@@ -12,11 +12,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
@@ -93,22 +88,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 4.0,
                 "min": 1.0
               },
@@ -169,11 +148,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:blue_ice"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -253,22 +227,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 4.0,
                 "min": 1.0
               },
@@ -329,11 +287,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:blue_ice"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -405,22 +358,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -525,11 +462,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
@@ -597,22 +529,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -746,11 +662,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
@@ -819,22 +730,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 10
         },
         {
           "type": "minecraft:item",

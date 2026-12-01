@@ -25,21 +25,6 @@
           ]
         },
         {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 8.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ]
-        },
-        {
           "name": "minecraft:quartz",
           "type": "minecraft:item",
           "weight": 5,
@@ -365,21 +350,6 @@
               "count": {
                 "min": 1.0,
                 "max": 9.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ]
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 5.0,
                 "type": "minecraft:uniform"
               }
             }

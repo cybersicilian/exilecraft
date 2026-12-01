@@ -20,22 +20,6 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:gravel",
-          "weight": 5
-        },
-        {
           "type": "minecraft:loot_table",
           "value": "minecraft:gameplay/fishing/junk",
           "weight": 5
@@ -206,22 +190,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "weight": 3,
           "functions": [
@@ -288,22 +256,6 @@
         },
         {
           "type": "minecraft:empty",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:gravel",
           "weight": 5
         },
         {
@@ -478,22 +430,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "weight": 3,
           "functions": [
@@ -560,22 +496,6 @@
         },
         {
           "type": "minecraft:empty",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:gravel",
           "weight": 5
         },
         {
@@ -746,22 +666,6 @@
             }
           ],
           "name": "minecraft:cooked_cod",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
           "weight": 3
         },
         {
@@ -835,22 +739,6 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:gravel",
-          "weight": 5
-        },
-        {
           "type": "minecraft:loot_table",
           "value": "minecraft:gameplay/fishing/junk",
           "weight": 5
@@ -1018,22 +906,6 @@
             }
           ],
           "name": "minecraft:cooked_cod",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
           "weight": 3
         },
         {
@@ -1106,22 +978,6 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:gravel",
-          "weight": 5
-        },
-        {
           "type": "minecraft:loot_table",
           "value": "minecraft:gameplay/fishing/junk",
           "weight": 5
@@ -1289,22 +1145,6 @@
             }
           ],
           "name": "minecraft:cooked_cod",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
           "weight": 3
         },
         {

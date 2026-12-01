@@ -41,11 +41,6 @@
           "weight": 5
         },
         {
-          "name": "minecraft:stick",
-          "type": "item",
-          "weight": 3
-        },
-        {
           "functions": [
             {
               "count": {
@@ -102,25 +97,6 @@
           "name": "alexsmobs:maggot",
           "type": "item",
           "weight": 14
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:sand",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "name": "minecraft:cobweb",
-          "type": "item",
-          "weight": 3
         }
       ],
       "name": "trader_elephant_chest",

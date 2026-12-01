@@ -368,20 +368,6 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "weight": 9,
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
@@ -810,20 +796,6 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "weight": 9,
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/brass",
           "expand": true,
@@ -1244,20 +1216,6 @@
               "count": {
                 "min": 1,
                 "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 9,
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
               }
             }
           ]
@@ -1710,20 +1668,6 @@
               "count": {
                 "min": 1,
                 "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 9,
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
               }
             }
           ]
@@ -2205,20 +2149,6 @@
               "count": {
                 "min": 1,
                 "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 9,
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
               }
             }
           ]

@@ -50,49 +50,6 @@
       ]
     },
     {
-      "rolls": {
-        "min": 6,
-        "max": 12
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
       "rolls": 1,
       "entries": [
         {
@@ -182,49 +139,6 @@
       ]
     },
     {
-      "rolls": {
-        "min": 6,
-        "max": 12
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
       "rolls": 1,
       "entries": [
         {
@@ -300,49 +214,6 @@
         {
           "type": "minecraft:empty",
           "weight": 2
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 6,
-        "max": 12
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
         }
       ],
       "conditions": [
@@ -463,49 +334,6 @@
         {
           "type": "minecraft:empty",
           "weight": 2
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "hardlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 6,
-        "max": 12
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
         }
       ],
       "conditions": [
@@ -656,49 +484,6 @@
         {
           "type": "minecraft:empty",
           "weight": 2
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 6,
-        "max": 12
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
         }
       ],
       "conditions": [

@@ -113,20 +113,6 @@
         },
         {
           "type": "item",
-          "name": "minecraft:cobblestone",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 4,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "item",
           "name": "minecraft:coal",
           "weight": 45,
           "functions": [
@@ -332,20 +318,6 @@
               "count": {
                 "min": 1,
                 "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "name": "minecraft:cobblestone",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 4,
-                "max": 8
               }
             }
           ]
@@ -598,20 +570,6 @@
         },
         {
           "type": "item",
-          "name": "minecraft:cobblestone",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 4,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "item",
           "name": "minecraft:coal",
           "weight": 45,
           "functions": [
@@ -852,20 +810,6 @@
               "count": {
                 "min": 1,
                 "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "name": "minecraft:cobblestone",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 4,
-                "max": 8
               }
             }
           ]
@@ -1140,20 +1084,6 @@
               "count": {
                 "min": 1,
                 "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "name": "minecraft:cobblestone",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 4,
-                "max": 8
               }
             }
           ]

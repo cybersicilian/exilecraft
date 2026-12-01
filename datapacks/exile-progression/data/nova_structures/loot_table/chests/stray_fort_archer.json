@@ -121,20 +121,6 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2,
-                "max": 3
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
                 "max": 4
               },
               "add": false
@@ -296,20 +282,6 @@
               "function": "minecraft:set_count",
               "count": {
                 "min": 2,
-                "max": 3
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
                 "max": 4
               },
               "add": false
@@ -463,20 +435,6 @@
             }
           ],
           "name": "minecraft:flint"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -670,20 +628,6 @@
             }
           ],
           "name": "minecraft:flint"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -907,20 +851,6 @@
             }
           ],
           "name": "minecraft:flint"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",

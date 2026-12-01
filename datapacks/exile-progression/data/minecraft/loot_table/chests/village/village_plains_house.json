@@ -21,15 +21,6 @@
           ]
         },
         {
-          "name": "minecraft:dandelion",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "name": "minecraft:poppy",
-          "type": "minecraft:item"
-        },
-        {
           "functions": [
             {
               "add": false,
@@ -181,15 +172,6 @@
           "type": "minecraft:item"
         },
         {
-          "name": "minecraft:dandelion",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "name": "minecraft:poppy",
-          "type": "minecraft:item"
-        },
-        {
           "functions": [
             {
               "add": false,
@@ -338,15 +320,6 @@
             }
           ],
           "name": "minecraft:iron_nugget",
-          "type": "minecraft:item"
-        },
-        {
-          "name": "minecraft:dandelion",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "name": "minecraft:poppy",
           "type": "minecraft:item"
         },
         {
@@ -531,15 +504,6 @@
             }
           ],
           "name": "minecraft:iron_nugget",
-          "type": "minecraft:item"
-        },
-        {
-          "name": "minecraft:dandelion",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "name": "minecraft:poppy",
           "type": "minecraft:item"
         },
         {
@@ -753,15 +717,6 @@
             }
           ],
           "name": "minecraft:iron_nugget",
-          "type": "minecraft:item"
-        },
-        {
-          "name": "minecraft:dandelion",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "name": "minecraft:poppy",
           "type": "minecraft:item"
         },
         {

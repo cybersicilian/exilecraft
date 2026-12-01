@@ -147,21 +147,6 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 3
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobbled_deepslate",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 5,
                 "min": 3
               },
@@ -458,21 +443,6 @@
             {
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 3
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobbled_deepslate",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 5,
                 "min": 3
               },
@@ -760,21 +730,6 @@
           ],
           "name": "minecraft:deepslate_lapis_ore",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 3
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobbled_deepslate",
-          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -1098,21 +1053,6 @@
           ],
           "name": "minecraft:deepslate_lapis_ore",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 3
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobbled_deepslate",
-          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -1464,21 +1404,6 @@
           ],
           "name": "minecraft:deepslate_lapis_ore",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 3
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobbled_deepslate",
-          "weight": 3
         },
         {
           "type": "minecraft:item",

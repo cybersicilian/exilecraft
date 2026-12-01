@@ -12,22 +12,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:sand"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "weight": 10,
           "functions": [
@@ -135,22 +119,6 @@
             }
           ],
           "name": "minecraft:string"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 4.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:rotten_flesh"
         },
         {
           "type": "minecraft:item",
@@ -265,22 +233,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:sand"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:silver_coin",
           "weight": 10,
           "functions": [
@@ -389,22 +341,6 @@
             }
           ],
           "name": "minecraft:string"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 4.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:rotten_flesh"
         },
         {
           "type": "minecraft:item",
@@ -552,22 +488,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:sand"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:silver_coin",
           "weight": 10,
           "functions": [
@@ -676,22 +596,6 @@
             }
           ],
           "name": "minecraft:string"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 4.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:rotten_flesh"
         },
         {
           "type": "minecraft:item",
@@ -839,22 +743,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:sand"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:gold_coin",
           "weight": 10,
           "functions": [
@@ -963,22 +851,6 @@
             }
           ],
           "name": "minecraft:string"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 4.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:rotten_flesh"
         },
         {
           "type": "minecraft:item",
@@ -1154,22 +1026,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 8.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:sand"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:gold_coin",
           "weight": 10,
           "functions": [
@@ -1278,22 +1134,6 @@
             }
           ],
           "name": "minecraft:string"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 4.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:rotten_flesh"
         },
         {
           "type": "minecraft:item",

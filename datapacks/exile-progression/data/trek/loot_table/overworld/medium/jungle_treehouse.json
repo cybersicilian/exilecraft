@@ -59,20 +59,6 @@
               "count": 3
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:vine",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 4
-              }
-            }
-          ]
         }
       ],
       "conditions": [
@@ -170,20 +156,6 @@
               "count": 3
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:vine",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 4
-              }
-            }
-          ]
         }
       ],
       "conditions": [
@@ -279,20 +251,6 @@
             {
               "function": "minecraft:set_count",
               "count": 3
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:vine",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 4
-              }
             }
           ]
         }
@@ -423,20 +381,6 @@
             {
               "function": "minecraft:set_count",
               "count": 3
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:vine",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 4
-              }
             }
           ]
         }
@@ -596,20 +540,6 @@
             {
               "function": "minecraft:set_count",
               "count": 3
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:vine",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3,
-                "max": 4
-              }
             }
           ]
         }

@@ -68,22 +68,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "functions": [
             {
@@ -206,22 +190,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "functions": [
             {
@@ -341,22 +309,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -512,22 +464,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -712,22 +648,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dead_bush",
-          "weight": 2
         },
         {
           "type": "minecraft:item",

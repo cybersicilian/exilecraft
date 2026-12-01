@@ -20,11 +20,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:leather",
           "weight": 2
         },
@@ -93,11 +88,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 3
         },
         {
@@ -171,11 +161,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 3
         },
         {
@@ -280,11 +265,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 3
         },
         {
@@ -418,11 +398,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:salmon",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 3
         },
         {

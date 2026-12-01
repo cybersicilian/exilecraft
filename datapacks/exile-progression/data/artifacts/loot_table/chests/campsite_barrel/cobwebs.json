@@ -12,36 +12,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 16.0,
                 "min": 6.0
               },
@@ -101,36 +71,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 16.0,
                 "min": 6.0
               },
@@ -175,36 +115,6 @@
           "condition": "exile_wilderness:ring",
           "rings": [
             "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
           ],
           "default": false
         }
@@ -297,36 +207,6 @@
           "condition": "exile_wilderness:ring",
           "rings": [
             "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "hardlands"
           ],
           "default": false
         }
@@ -448,36 +328,6 @@
           "condition": "exile_wilderness:ring",
           "rings": [
             "hardlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cobweb"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
           ],
           "default": false
         }

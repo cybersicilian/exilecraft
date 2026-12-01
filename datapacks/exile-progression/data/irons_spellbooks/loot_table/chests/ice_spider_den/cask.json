@@ -89,33 +89,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 15,
-                "max": 25
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "functions": [
             {
@@ -226,33 +199,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 15,
-                "max": 25
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "functions": [
             {
@@ -343,33 +289,6 @@
               "count": {
                 "min": 5,
                 "max": 16
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 15,
-                "max": 25
               }
             }
           ]
@@ -513,33 +432,6 @@
               "count": {
                 "min": 5,
                 "max": 16
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "hardlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 15,
-                "max": 25
               }
             }
           ]
@@ -712,33 +604,6 @@
               "count": {
                 "min": 5,
                 "max": 16
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:ice",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 15,
-                "max": 25
               }
             }
           ]

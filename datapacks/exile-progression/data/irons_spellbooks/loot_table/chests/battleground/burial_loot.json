@@ -9,11 +9,6 @@
           "weight": 5
         },
         {
-          "name": "minecraft:cobweb",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
           "functions": [
             {
               "count": {
@@ -197,11 +192,6 @@
       "entries": [
         {
           "name": "minecraft:bone",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
-          "name": "minecraft:cobweb",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -391,11 +381,6 @@
       "entries": [
         {
           "name": "minecraft:bone",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
-          "name": "minecraft:cobweb",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -618,11 +603,6 @@
       "entries": [
         {
           "name": "minecraft:bone",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
-          "name": "minecraft:cobweb",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -867,11 +847,6 @@
       "entries": [
         {
           "name": "minecraft:bone",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
-          "name": "minecraft:cobweb",
           "type": "minecraft:item",
           "weight": 5
         },

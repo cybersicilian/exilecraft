@@ -160,11 +160,6 @@
           "name": "c:nuggets/copper",
           "expand": true,
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 10
         }
       ],
       "rolls": 1.0,
@@ -330,11 +325,6 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 10
         }
       ],
       "rolls": 1.0,
@@ -499,11 +489,6 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 10
         }
       ],
       "rolls": 1.0,
@@ -665,11 +650,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
           "weight": 10
         }
       ],
@@ -834,11 +814,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
           "weight": 10
         }
       ],

@@ -105,20 +105,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:bread",
           "weight": 1,
           "functions": [
@@ -757,20 +743,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
           "weight": 3,
           "functions": [
             {
@@ -1470,20 +1442,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:bread",
           "weight": 1,
           "functions": [
@@ -2155,20 +2113,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
           "weight": 3,
           "functions": [
             {
@@ -2879,20 +2823,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
           "weight": 3,
           "functions": [
             {

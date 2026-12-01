@@ -47,10 +47,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "effects": [
@@ -160,10 +156,6 @@
           "type": "minecraft:tag",
           "name": "c:ingots/silver",
           "expand": true
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -279,10 +271,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "effects": [
@@ -391,10 +379,6 @@
           "type": "minecraft:tag",
           "name": "c:ingots/steel",
           "expand": true
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -507,10 +491,6 @@
           "type": "minecraft:tag",
           "name": "c:gems/diamond",
           "expand": true
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",

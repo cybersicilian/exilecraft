@@ -7,34 +7,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 1,
           "functions": [
@@ -151,20 +123,6 @@
     {
       "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_lore",
-              "lore": [
-                "burger"
-              ],
-              "mode": "append"
-            }
-          ]
-        },
         {
           "type": "minecraft:empty",
           "weight": 15
@@ -299,34 +257,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 1,
           "functions": [
@@ -442,20 +372,6 @@
     {
       "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_lore",
-              "lore": [
-                "burger"
-              ],
-              "mode": "append"
-            }
-          ]
-        },
         {
           "type": "minecraft:empty",
           "weight": 15
@@ -588,34 +504,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 1,
           "functions": [
@@ -731,20 +619,6 @@
     {
       "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_lore",
-              "lore": [
-                "burger"
-              ],
-              "mode": "append"
-            }
-          ]
-        },
         {
           "type": "minecraft:empty",
           "weight": 15
@@ -910,34 +784,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "hardlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 1,
           "functions": [
@@ -1053,20 +899,6 @@
     {
       "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_lore",
-              "lore": [
-                "burger"
-              ],
-              "mode": "append"
-            }
-          ]
-        },
         {
           "type": "minecraft:empty",
           "weight": 15
@@ -1261,34 +1093,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:sand",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 1,
           "functions": [
@@ -1404,20 +1208,6 @@
     {
       "rolls": 1,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_lore",
-              "lore": [
-                "burger"
-              ],
-              "mode": "append"
-            }
-          ]
-        },
         {
           "type": "minecraft:empty",
           "weight": 15

@@ -7,34 +7,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 1,
           "functions": [
@@ -158,34 +130,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:sweet_berries",
           "weight": 1,
           "functions": [
@@ -303,34 +247,6 @@
     {
       "rolls": 5,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:sweet_berries",
@@ -483,34 +399,6 @@
     {
       "rolls": 5,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:sweet_berries",
@@ -691,34 +579,6 @@
     {
       "rolls": 5,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snowball",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:snow_block",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:sweet_berries",

@@ -63,22 +63,6 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 2.0
-              },
-              "add": false
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
           "name": "minecraft:flint",
           "functions": [
             {

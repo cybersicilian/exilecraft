@@ -27,11 +27,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stone",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:stone_bricks",
           "weight": 2
         },
@@ -142,11 +137,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stone",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:stone_bricks",
           "weight": 2
         },
@@ -254,11 +244,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:flower_pot"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone",
-          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -402,11 +387,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:flower_pot"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone",
-          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -579,11 +559,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:flower_pot"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stone",
-          "weight": 2
         },
         {
           "type": "minecraft:item",

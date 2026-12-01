@@ -118,21 +118,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "functions": [
             {
@@ -212,21 +197,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -402,21 +372,6 @@
           "name": "minecraft:apple"
         },
         {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/silver",
           "expand": true,
@@ -498,21 +453,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -721,21 +661,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:obsidian",
           "functions": [
             {
@@ -814,21 +739,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -1037,21 +947,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:netherite_scrap",
           "functions": [
             {
@@ -1130,21 +1025,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -1381,21 +1261,6 @@
           "name": "minecraft:apple"
         },
         {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2.0,
-                "max": 4.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:gems/certus_quartz",
           "expand": true,
@@ -1477,21 +1342,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 3.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",

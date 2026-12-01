@@ -21,21 +21,6 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:cobblestone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 32
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 20,
           "name": "minecraft:stone_bricks",
           "functions": [
             {
@@ -112,21 +97,6 @@
           "type": "minecraft:item",
           "weight": 10,
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -232,21 +202,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 6,
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "weight": 5,
           "name": "minecraft:string",
           "functions": [
@@ -339,11 +294,6 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:poisonous_potato"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
           "name": "minecraft:bone_meal"
         },
         {
@@ -373,21 +323,6 @@
         {
           "type": "minecraft:empty",
           "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 20,
-          "name": "minecraft:cobblestone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 32
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -468,21 +403,6 @@
           "type": "minecraft:item",
           "weight": 10,
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -589,21 +509,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 6,
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "weight": 5,
           "name": "minecraft:string",
           "functions": [
@@ -696,11 +601,6 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:poisonous_potato"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
           "name": "minecraft:bone_meal"
         },
         {
@@ -729,21 +629,6 @@
         {
           "type": "minecraft:empty",
           "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 20,
-          "name": "minecraft:cobblestone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 32
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -824,21 +709,6 @@
           "type": "minecraft:item",
           "weight": 10,
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -943,21 +813,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 6,
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "weight": 5,
           "name": "minecraft:string",
           "functions": [
@@ -1049,11 +904,6 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:poisonous_potato"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
           "name": "minecraft:bone_meal"
         },
         {
@@ -1082,21 +932,6 @@
         {
           "type": "minecraft:empty",
           "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 20,
-          "name": "minecraft:cobblestone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 32
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -1177,21 +1012,6 @@
           "type": "minecraft:item",
           "weight": 10,
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -1295,21 +1115,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 6,
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "weight": 5,
           "name": "minecraft:string",
           "functions": [
@@ -1401,11 +1206,6 @@
         {
           "type": "minecraft:item",
           "weight": 3,
-          "name": "minecraft:poisonous_potato"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
           "name": "minecraft:bone_meal"
         },
         {
@@ -1434,21 +1234,6 @@
         {
           "type": "minecraft:empty",
           "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 20,
-          "name": "minecraft:cobblestone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 32
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -1529,21 +1314,6 @@
           "type": "minecraft:item",
           "weight": 10,
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 10,
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -1648,21 +1418,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 6,
-          "name": "minecraft:stick",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "weight": 5,
           "name": "minecraft:string",
           "functions": [
@@ -1750,11 +1505,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 3,
-          "name": "minecraft:poisonous_potato"
         },
         {
           "type": "minecraft:item",

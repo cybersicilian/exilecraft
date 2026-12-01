@@ -32,19 +32,9 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 2
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 2
         }
       ],
@@ -171,17 +161,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 2
         }
       ],
@@ -309,17 +289,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 2
         }
       ],
@@ -478,17 +448,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 2
         }
       ],
@@ -675,17 +635,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
           "weight": 2
         }
       ],

@@ -274,10 +274,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "conditions": [
@@ -588,10 +584,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "conditions": [
@@ -898,10 +890,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "conditions": [
@@ -1233,10 +1221,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "conditions": [
@@ -1597,10 +1581,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         }
       ],
       "conditions": [

@@ -80,19 +80,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "functions": [
             {
@@ -234,19 +221,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:slime_ball",
           "functions": [
             {
@@ -385,19 +359,6 @@
     {
       "rolls": 3,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:slime_ball",
@@ -570,19 +531,6 @@
     {
       "rolls": 3,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:slime_ball",
@@ -784,19 +732,6 @@
     {
       "rolls": 3,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 3
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:slime_ball",

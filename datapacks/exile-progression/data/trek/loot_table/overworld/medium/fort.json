@@ -40,11 +40,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:gunpowder",
           "weight": 1
         }
@@ -186,11 +181,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:gunpowder",
           "weight": 1
         }
@@ -326,11 +316,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tnt",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
           "weight": 1
         },
         {
@@ -503,11 +488,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tnt",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
           "weight": 1
         },
         {
@@ -708,11 +688,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tnt",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
           "weight": 1
         },
         {

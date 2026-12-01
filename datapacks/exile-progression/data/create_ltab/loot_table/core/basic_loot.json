@@ -12,22 +12,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 4,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": false
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:string",
           "weight": 4,
           "quality": 0,
@@ -252,22 +236,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 4,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": false
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:string",
           "weight": 4,
           "quality": 0,
@@ -490,22 +458,6 @@
       },
       "bonus_rolls": 0.2,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 4,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": false
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
@@ -761,22 +713,6 @@
       },
       "bonus_rolls": 0.2,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 4,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": false
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
@@ -1061,22 +997,6 @@
       },
       "bonus_rolls": 0.2,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 4,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": false
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:string",

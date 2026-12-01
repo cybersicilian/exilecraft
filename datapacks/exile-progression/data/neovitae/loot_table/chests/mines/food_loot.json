@@ -380,22 +380,6 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 11.0,
-                "min": 7.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 6
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
                 "max": 7.0,
                 "min": 4.0
               },
@@ -915,22 +899,6 @@
           ],
           "name": "minecraft:name_tag",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 11.0,
-                "min": 7.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 6
         },
         {
           "type": "minecraft:item",
@@ -1461,22 +1429,6 @@
           ],
           "name": "minecraft:name_tag",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 11.0,
-                "min": 7.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 6
         },
         {
           "type": "minecraft:item",
@@ -2041,22 +1993,6 @@
           ],
           "name": "minecraft:name_tag",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 11.0,
-                "min": 7.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 6
         },
         {
           "type": "minecraft:item",
@@ -2648,22 +2584,6 @@
           ],
           "name": "minecraft:name_tag",
           "weight": 3
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 11.0,
-                "min": 7.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "weight": 6
         },
         {
           "type": "minecraft:item",

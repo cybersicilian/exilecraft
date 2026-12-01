@@ -86,34 +86,6 @@
           ]
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "item",
-          "weight": 15
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
@@ -359,34 +331,6 @@
               }
             }
           ]
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "item",
-          "weight": 15
         },
         {
           "type": "minecraft:tag",
@@ -669,34 +613,6 @@
           ]
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "item",
-          "weight": 15
-        },
-        {
           "type": "minecraft:item",
           "name": "minecraft:obsidian",
           "weight": 7
@@ -973,34 +889,6 @@
               }
             }
           ]
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "item",
-          "weight": 15
         },
         {
           "type": "minecraft:item",
@@ -1301,34 +1189,6 @@
           "name": "alexscaves:cinder_brick",
           "type": "item",
           "weight": 50
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "item",
-          "weight": 15
         },
         {
           "name": "alexscaves:waste_drum",

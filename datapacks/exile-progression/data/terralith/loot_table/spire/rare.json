@@ -6,20 +6,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "max": 7,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snow_block",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "weight": 3,
           "functions": [
@@ -64,20 +50,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 5
         }
       ],
       "rolls": 3,
@@ -334,20 +306,6 @@
           "functions": [
             {
               "count": {
-                "max": 7,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snow_block",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
                 "max": 2,
                 "min": 1
               },
@@ -384,20 +342,6 @@
           ],
           "name": "minecraft:blue_ice",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 5
         }
       ],
       "rolls": 3,
@@ -660,20 +604,6 @@
           "functions": [
             {
               "count": {
-                "max": 7,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snow_block",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
                 "max": 2,
                 "min": 1
               },
@@ -710,20 +640,6 @@
           ],
           "name": "minecraft:blue_ice",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 5
         }
       ],
       "rolls": 3,
@@ -1023,20 +939,6 @@
           "functions": [
             {
               "count": {
-                "max": 7,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snow_block",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
                 "max": 2,
                 "min": 1
               },
@@ -1073,20 +975,6 @@
           ],
           "name": "minecraft:blue_ice",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 5
         }
       ],
       "rolls": 3,
@@ -1414,20 +1302,6 @@
           "functions": [
             {
               "count": {
-                "max": 7,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snow_block",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
                 "max": 2,
                 "min": 1
               },
@@ -1464,20 +1338,6 @@
           ],
           "name": "minecraft:blue_ice",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:snowball",
-          "weight": 5
         }
       ],
       "rolls": 3,

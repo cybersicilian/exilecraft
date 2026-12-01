@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "exile_core:cordage"
+    },
+    {
+      "tag": "exile_core:cordage"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "exile_wilderness:log_strap"
+  }
+}

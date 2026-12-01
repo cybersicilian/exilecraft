@@ -4548,3 +4548,32 @@ Exile Core installs the real `Sight` (`stealth/WorldSight`, maths in exile-rules
    sees a hider (crouched, or with the perk), only they hear their own heart jump. No gauge, no text.
 6. **Stealth Strike and Vanish** have their API (`Stealth.full/spend/vanish`; a Vanish makes Sight report the player unseen
    for 3 s) but no throw code yet: #1446.
+
+## Loot with no purpose goes; log straps for rails on logs (#1451; 2026-12-01)
+
+Ian, 1 Dec: "loot that doesn't have a purpose or progression should go away", and where structures use a rail as a
+strap on logs, a strap block takes its place so rails turn up only where the player wants them.
+
+- **Loot with no purpose.** The purpose audit (`tools/progression/check_purpose.py`) already decides which live items
+  have no job (no recipe takes them, no use tag, no system reads them, no `verb:` ledger note). It now writes that list
+  to `tools/progression/purpose_flags.json`, and loot stops rolling those items: `scrub_purposeless_loot.py` (a
+  regen.sh post-pass beside `scrub_gear_loot.py`) removes their entries from every effective chest, archaeology, mob and
+  gameplay table, and `gen_loot`'s shared rules (so `structure_loot.py` and the boss generators) drop them on rebuild.
+  The entry is removed, not emptied, so the pool's other entries take its share; an emptied pool goes. Kept on
+  purpose: an item whose ledger row is an explicit `keep` (someone settled it: give the row a `verb:` note), block
+  tables (a block breaking is not loot) and mob-equipment tables. A flagged item that should drop gets its use or a
+  `verb:` note, and the next audit run puts it back.
+- **Found-loot filler goes too.** The audit flagged nothing still in loot (its five loot-only items are explicit
+  keeps), so the junk players actually meet is filler: things the world hands out anywhere. `tools/progression/loot_filler.json`
+  lists them with a reason each (cobblestone, cobbled deepslate, stone, dirt, sand, red sand, gravel, netherrack, snow
+  block, snowball, ice, dead bush, poppy, dandelion, vine, cobweb, stick, rotten flesh, poisonous potato), and they
+  leave container tables only (chests, barrels, archaeology, pots, supply crates): 280 tables, four of them our own
+  mods' (fixed at the source). Mob drops keep them. Books from stripped enchanted books, name tags, saddles, music discs
+  and seeds stay: each has a use a player wants from a chest. Add an id to the list to cut more ([#1451](https://github.com/cybersicilian/exilecraft/issues/1451)).
+- **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
+  sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
+  (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
+  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
+  Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
+  loot tables are left alone: they are mining loot with a use.

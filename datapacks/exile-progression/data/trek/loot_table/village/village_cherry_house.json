@@ -27,11 +27,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:dandelion",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:honey_bottle",
           "weight": 3,
           "functions": [
@@ -196,11 +191,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:dandelion",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:honey_bottle",
           "weight": 3,
           "functions": [
@@ -360,11 +350,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dandelion",
-          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -560,11 +545,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dandelion",
-          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -789,11 +769,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dandelion",
-          "weight": 1
         },
         {
           "type": "minecraft:item",

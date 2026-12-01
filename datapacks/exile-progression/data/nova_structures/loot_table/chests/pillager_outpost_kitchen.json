@@ -30,11 +30,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:baked_potato",
           "weight": 5,
           "functions": [
@@ -244,11 +239,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:baked_potato",
           "weight": 5,
           "functions": [
@@ -455,11 +445,6 @@
               "add": false
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -702,11 +687,6 @@
               "add": false
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 3
         },
         {
           "type": "minecraft:item",
@@ -978,11 +958,6 @@
               "add": false
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 3
         },
         {
           "type": "minecraft:item",

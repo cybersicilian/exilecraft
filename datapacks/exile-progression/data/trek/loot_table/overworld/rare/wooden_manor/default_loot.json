@@ -37,11 +37,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 2
         }
       ],
       "conditions": [
@@ -247,11 +242,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 2
         }
       ],
       "conditions": [
@@ -487,11 +477,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 2
         }
       ],
       "conditions": [
@@ -727,11 +712,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 2
         }
       ],
       "conditions": [
@@ -996,11 +976,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 2
         }
       ],
       "conditions": [

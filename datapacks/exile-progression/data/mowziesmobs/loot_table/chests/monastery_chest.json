@@ -57,22 +57,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 32,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "weight": 1,
-              "count": {
-                "min": 1.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stone"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 20,
           "functions": [
             {
@@ -151,21 +135,6 @@
           "type": "minecraft:item",
           "weight": 4,
           "name": "minecraft:mushroom_stew"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 2.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -385,22 +354,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 32,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "weight": 1,
-              "count": {
-                "min": 1.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stone"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 20,
           "functions": [
             {
@@ -479,21 +432,6 @@
           "type": "minecraft:item",
           "weight": 4,
           "name": "minecraft:mushroom_stew"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 2.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -747,22 +685,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 32,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "weight": 1,
-              "count": {
-                "min": 1.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stone"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 20,
           "functions": [
             {
@@ -841,21 +763,6 @@
           "type": "minecraft:item",
           "weight": 4,
           "name": "minecraft:mushroom_stew"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 2.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -1108,22 +1015,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 32,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "weight": 1,
-              "count": {
-                "min": 1.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stone"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 20,
           "functions": [
             {
@@ -1202,21 +1093,6 @@
           "type": "minecraft:item",
           "weight": 4,
           "name": "minecraft:mushroom_stew"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 2.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -1499,22 +1375,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 32,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "weight": 1,
-              "count": {
-                "min": 1.0,
-                "max": 6.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:stone"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 20,
           "functions": [
             {
@@ -1593,21 +1453,6 @@
           "type": "minecraft:item",
           "weight": 4,
           "name": "minecraft:mushroom_stew"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 12,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1.0,
-                "max": 2.0,
-                "type": "minecraft:uniform"
-              }
-            }
-          ],
-          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",

@@ -17,21 +17,6 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "create:andesite_alloy",
           "functions": [
             {
@@ -169,10 +154,6 @@
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,
@@ -192,21 +173,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:tag",
@@ -348,10 +314,6 @@
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,
@@ -371,21 +333,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -527,10 +474,6 @@
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,
@@ -550,21 +493,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:honey_bottle"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -706,10 +634,6 @@
         },
         {
           "type": "minecraft:empty"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb"
         }
       ],
       "rolls": 1.0,

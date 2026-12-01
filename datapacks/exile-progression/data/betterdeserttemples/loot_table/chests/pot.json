@@ -28,22 +28,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:dirt"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "weight": 5,
           "functions": [
@@ -183,22 +167,6 @@
             }
           ],
           "name": "minecraft:terracotta"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:dirt"
         },
         {
           "type": "minecraft:item",
@@ -378,22 +346,6 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:dirt"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:silver_coin",
           "weight": 5,
           "functions": [
@@ -567,22 +519,6 @@
             }
           ],
           "name": "minecraft:terracotta"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:dirt"
         },
         {
           "type": "minecraft:item",
@@ -788,22 +724,6 @@
             }
           ],
           "name": "minecraft:terracotta"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6.0,
-                "max": 12.0
-              },
-              "add": false
-            }
-          ],
-          "name": "minecraft:dirt"
         },
         {
           "type": "minecraft:item",

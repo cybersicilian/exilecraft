@@ -81,11 +81,6 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
           "name": "minecraft:brown_mushroom"
         },
         {
@@ -207,11 +202,6 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
           "name": "minecraft:brown_mushroom"
         },
         {
@@ -328,11 +318,6 @@
           "type": "minecraft:item",
           "weight": 2,
           "name": "minecraft:gunpowder"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -485,11 +470,6 @@
           "type": "minecraft:item",
           "weight": 2,
           "name": "minecraft:gunpowder"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -671,11 +651,6 @@
           "type": "minecraft:item",
           "weight": 2,
           "name": "minecraft:gunpowder"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",

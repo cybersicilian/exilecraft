@@ -59,22 +59,6 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "minecraft:item",
-          "weight": 7
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
                 "max": 8.0,
                 "min": 4.0,
                 "type": "minecraft:uniform"
@@ -177,22 +161,6 @@
           "name": "minecraft:coal",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "functions": [
@@ -413,22 +381,6 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "minecraft:item",
-          "weight": 7
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
                 "max": 8.0,
                 "min": 4.0,
                 "type": "minecraft:uniform"
@@ -531,22 +483,6 @@
           "name": "minecraft:coal",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "functions": [
@@ -770,22 +706,6 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "minecraft:item",
-          "weight": 7
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
                 "max": 8.0,
                 "min": 4.0,
                 "type": "minecraft:uniform"
@@ -888,22 +808,6 @@
           "name": "minecraft:coal",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "functions": [
@@ -1156,22 +1060,6 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "minecraft:item",
-          "weight": 7
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
                 "max": 8.0,
                 "min": 4.0,
                 "type": "minecraft:uniform"
@@ -1274,22 +1162,6 @@
           "name": "minecraft:coal",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "functions": [
@@ -1570,22 +1442,6 @@
             {
               "add": false,
               "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:poisonous_potato",
-          "type": "minecraft:item",
-          "weight": 7
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
                 "max": 8.0,
                 "min": 4.0,
                 "type": "minecraft:uniform"
@@ -1688,22 +1544,6 @@
           "name": "minecraft:coal",
           "type": "minecraft:item",
           "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 24.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "functions": [

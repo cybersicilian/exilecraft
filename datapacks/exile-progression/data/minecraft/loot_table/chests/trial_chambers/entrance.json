@@ -17,22 +17,6 @@
           ]
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
@@ -128,22 +112,6 @@
               "count": 1
             }
           ]
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "tconstruct:small_axe_head_cast",
@@ -275,22 +243,6 @@
           "type": "minecraft:item"
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 10
@@ -418,22 +370,6 @@
           ],
           "name": "minecraft:trial_key",
           "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "tconstruct:small_axe_head_cast",
@@ -591,22 +527,6 @@
           ],
           "name": "minecraft:trial_key",
           "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "tconstruct:small_axe_head_cast",

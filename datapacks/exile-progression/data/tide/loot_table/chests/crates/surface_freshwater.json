@@ -41,33 +41,6 @@
           "weight": 25
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": true,
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 0.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:stick",
-          "weight": 80
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 90
-        },
-        {
           "type": "minecraft:tag",
           "functions": [
             {

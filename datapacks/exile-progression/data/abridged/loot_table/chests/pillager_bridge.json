@@ -50,20 +50,6 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:cobbled_deepslate",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
           "name": "minecraft:deepslate_bricks",
           "functions": [
             {
@@ -301,20 +287,6 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "minecraft:cobbled_deepslate",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 2,
           "name": "minecraft:deepslate_bricks",
           "functions": [
             {
@@ -546,20 +518,6 @@
         "max": 4
       },
       "entries": [
-        {
-          "type": "minecraft:item",
-          "weight": 2,
-          "name": "minecraft:cobbled_deepslate",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "weight": 2,
@@ -826,20 +784,6 @@
         "max": 4
       },
       "entries": [
-        {
-          "type": "minecraft:item",
-          "weight": 2,
-          "name": "minecraft:cobbled_deepslate",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "weight": 2,
@@ -1136,20 +1080,6 @@
         "max": 4
       },
       "entries": [
-        {
-          "type": "minecraft:item",
-          "weight": 2,
-          "name": "minecraft:cobbled_deepslate",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "weight": 2,

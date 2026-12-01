@@ -74,58 +74,6 @@
         "min": 1,
         "max": 2
       },
-      "bonus_rolls": -0.2,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3,
-          "quality": 0,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 2,
-          "quality": -1,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 1,
-        "max": 2
-      },
       "bonus_rolls": 0,
       "entries": [
         {
@@ -143,12 +91,6 @@
               "add": true
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "quality": -1
         },
         {
           "type": "minecraft:item",
@@ -280,58 +222,6 @@
         "min": 1,
         "max": 2
       },
-      "bonus_rolls": -0.2,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3,
-          "quality": 0,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 2,
-          "quality": -1,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 1,
-        "max": 2
-      },
       "bonus_rolls": 0,
       "entries": [
         {
@@ -349,12 +239,6 @@
               "add": true
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "quality": -1
         },
         {
           "type": "minecraft:item",
@@ -486,58 +370,6 @@
         "min": 1,
         "max": 2
       },
-      "bonus_rolls": -0.2,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3,
-          "quality": 0,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 2,
-          "quality": -1,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 1,
-        "max": 2
-      },
       "bonus_rolls": 0,
       "entries": [
         {
@@ -555,12 +387,6 @@
               "add": true
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "quality": -1
         },
         {
           "type": "minecraft:item",
@@ -725,58 +551,6 @@
         "min": 1,
         "max": 2
       },
-      "bonus_rolls": -0.2,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3,
-          "quality": 0,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 2,
-          "quality": -1,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "hardlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 1,
-        "max": 2
-      },
       "bonus_rolls": 0,
       "entries": [
         {
@@ -794,12 +568,6 @@
               "add": true
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "quality": -1
         },
         {
           "type": "minecraft:item",
@@ -993,58 +761,6 @@
         "min": 1,
         "max": 2
       },
-      "bonus_rolls": -0.2,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 3,
-          "quality": 0,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 2,
-          "quality": -1,
-          "conditions": [],
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              },
-              "add": true
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": {
-        "min": 1,
-        "max": 2
-      },
       "bonus_rolls": 0,
       "entries": [
         {
@@ -1062,12 +778,6 @@
               "add": true
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 1,
-          "quality": -1
         },
         {
           "type": "minecraft:item",

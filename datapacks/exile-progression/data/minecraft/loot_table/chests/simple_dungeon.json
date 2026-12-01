@@ -314,22 +314,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
           "type": "minecraft:item",
           "weight": 10
@@ -687,22 +671,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:string",
           "type": "minecraft:item",
           "weight": 10
@@ -1044,22 +1012,6 @@
             }
           ],
           "name": "minecraft:gunpowder",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1448,22 +1400,6 @@
             }
           ],
           "name": "minecraft:gunpowder",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
           "type": "minecraft:item",
           "weight": 10
         },
@@ -1882,22 +1818,6 @@
             }
           ],
           "name": "minecraft:gunpowder",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:rotten_flesh",
           "type": "minecraft:item",
           "weight": 10
         },

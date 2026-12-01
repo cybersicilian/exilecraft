@@ -61,10 +61,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 2,
           "name": "minecraft:mushroom_stew"
         },
@@ -269,10 +265,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
-        },
-        {
-          "type": "minecraft:item",
           "weight": 2,
           "name": "minecraft:mushroom_stew"
         },
@@ -474,10 +466,6 @@
             }
           ],
           "name": "minecraft:potato"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         },
         {
           "type": "minecraft:item",
@@ -715,10 +703,6 @@
             }
           ],
           "name": "minecraft:potato"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         },
         {
           "type": "minecraft:item",
@@ -985,10 +969,6 @@
             }
           ],
           "name": "minecraft:potato"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:poisonous_potato"
         },
         {
           "type": "minecraft:item",

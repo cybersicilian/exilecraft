@@ -210,20 +210,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 2,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:oak_planks",
           "weight": 1,
           "functions": [
@@ -556,20 +542,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 2,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:oak_planks",
           "weight": 1,
           "functions": [
@@ -896,20 +868,6 @@
         "max": 3
       },
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 2,
-                "max": 8
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:oak_planks",
@@ -1271,20 +1229,6 @@
         "max": 3
       },
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 2,
-                "max": 8
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:oak_planks",
@@ -1675,20 +1619,6 @@
         "max": 3
       },
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobblestone",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 2,
-                "max": 8
-              }
-            }
-          ]
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:oak_planks",

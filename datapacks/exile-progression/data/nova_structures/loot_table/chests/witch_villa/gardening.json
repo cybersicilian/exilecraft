@@ -160,21 +160,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:vine"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:bone_meal"
         },
         {
@@ -502,21 +487,6 @@
             }
           ],
           "name": "minecraft:lily_pad"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:vine"
         },
         {
           "type": "minecraft:item",
@@ -859,21 +829,6 @@
             }
           ],
           "name": "minecraft:lily_pad"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:vine"
         },
         {
           "type": "minecraft:item",
@@ -1249,21 +1204,6 @@
             }
           ],
           "name": "minecraft:lily_pad"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:vine"
         },
         {
           "type": "minecraft:item",
@@ -1667,21 +1607,6 @@
             }
           ],
           "name": "minecraft:lily_pad"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:vine"
         },
         {
           "type": "minecraft:item",

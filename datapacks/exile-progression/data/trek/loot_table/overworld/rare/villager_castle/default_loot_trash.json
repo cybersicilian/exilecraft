@@ -7,11 +7,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:string",
           "weight": 2,
           "functions": [
@@ -81,11 +76,6 @@
     {
       "rolls": 3,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 1
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
@@ -192,11 +182,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:string",
           "weight": 2,
           "functions": [
@@ -299,11 +284,6 @@
     {
       "rolls": 3,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 1
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
@@ -437,11 +417,6 @@
     {
       "rolls": 3,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "weight": 1
-        },
         {
           "type": "minecraft:item",
           "name": "minecraft:string",

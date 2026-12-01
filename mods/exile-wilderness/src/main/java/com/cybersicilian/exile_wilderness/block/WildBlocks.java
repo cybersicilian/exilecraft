@@ -23,12 +23,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -104,6 +107,11 @@ public final class WildBlocks {
             () -> new LeavesBlock(copy(Blocks.SPRUCE_LEAVES)));
     public static final DeferredBlock<RedwoodSaplingBlock> REDWOOD_SAPLING = block("redwood_sapling",
             () -> new RedwoodSaplingBlock(copy(Blocks.SPRUCE_SAPLING)));
+
+    /** Cords lashed over a woodpile; stands in for the rails structures lay on logs as straps (LogStrapBlock). */
+    public static final DeferredBlock<LogStrapBlock> LOG_STRAP = block("log_strap",
+            () -> new LogStrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noCollission().strength(0.2F)
+                    .sound(SoundType.WOOL).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     private static <B extends Block> DeferredBlock<B> block(String name, Supplier<B> factory) {
         DeferredBlock<B> b = BLOCKS.register(name, factory);

@@ -78,10 +78,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "weight": 2,
           "functions": [
@@ -228,10 +224,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick"
-        },
-        {
-          "type": "minecraft:item",
           "name": "exile_commons:copper_coin",
           "weight": 2,
           "functions": [
@@ -375,10 +367,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -558,10 +546,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",
@@ -770,10 +754,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick"
         },
         {
           "type": "minecraft:item",

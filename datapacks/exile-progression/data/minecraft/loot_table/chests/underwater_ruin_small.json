@@ -28,11 +28,6 @@
           "weight": 2
         },
         {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
           "name": "exile_commons:copper_coin",
           "type": "minecraft:item",
           "functions": [
@@ -163,11 +158,6 @@
           "name": "c:ingots/zinc",
           "expand": true,
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "exile_commons:copper_coin",
@@ -314,11 +304,6 @@
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "exile_commons:copper_coin",
@@ -495,11 +480,6 @@
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "exile_commons:copper_coin",
@@ -705,11 +685,6 @@
           "name": "tconstruct:small_axe_head_cast",
           "type": "minecraft:item",
           "weight": 2
-        },
-        {
-          "name": "minecraft:rotten_flesh",
-          "type": "minecraft:item",
-          "weight": 5
         },
         {
           "name": "exile_commons:copper_coin",

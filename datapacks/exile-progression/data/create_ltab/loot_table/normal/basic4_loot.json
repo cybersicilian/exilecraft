@@ -82,21 +82,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 3,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 4,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:wheat",
           "weight": 1,
           "quality": 0,
@@ -227,21 +212,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 3,
-          "quality": -1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 4,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:wheat",
           "weight": 1,
           "quality": 0,
@@ -360,21 +330,6 @@
           "name": "minecraft:bread",
           "weight": 3,
           "quality": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 4,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 3,
-          "quality": -1,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -538,21 +493,6 @@
           "name": "minecraft:bread",
           "weight": 3,
           "quality": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 4,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 3,
-          "quality": -1,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -745,21 +685,6 @@
           "name": "minecraft:bread",
           "weight": 3,
           "quality": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 4,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 3,
-          "quality": -1,
           "functions": [
             {
               "function": "minecraft:set_count",

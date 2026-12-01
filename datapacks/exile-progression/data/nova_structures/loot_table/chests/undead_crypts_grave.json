@@ -174,22 +174,6 @@
                       }
                     ],
                     "name": "minecraft:coal"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 3.0,
-                          "max": 7.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:stick"
                   }
                 ]
               },
@@ -212,22 +196,6 @@
                       }
                     ],
                     "name": "minecraft:bone"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 6.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",
@@ -562,22 +530,6 @@
                       }
                     ],
                     "name": "minecraft:coal"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 3.0,
-                          "max": 7.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:stick"
                   }
                 ]
               },
@@ -600,22 +552,6 @@
                       }
                     ],
                     "name": "minecraft:bone"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 6.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",
@@ -951,22 +887,6 @@
                       }
                     ],
                     "name": "minecraft:coal"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 3.0,
-                          "max": 7.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:stick"
                   }
                 ]
               },
@@ -989,22 +909,6 @@
                       }
                     ],
                     "name": "minecraft:bone"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 6.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",
@@ -1372,22 +1276,6 @@
                       }
                     ],
                     "name": "minecraft:coal"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 3.0,
-                          "max": 7.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:stick"
                   }
                 ]
               },
@@ -1410,22 +1298,6 @@
                       }
                     ],
                     "name": "minecraft:bone"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 6.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",
@@ -1822,22 +1694,6 @@
                       }
                     ],
                     "name": "minecraft:coal"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 3.0,
-                          "max": 7.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:stick"
                   }
                 ]
               },
@@ -1860,22 +1716,6 @@
                       }
                     ],
                     "name": "minecraft:bone"
-                  },
-                  {
-                    "type": "minecraft:item",
-                    "weight": 5,
-                    "functions": [
-                      {
-                        "function": "minecraft:set_count",
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "min": 1.0,
-                          "max": 6.0
-                        },
-                        "add": false
-                      }
-                    ],
-                    "name": "minecraft:rotten_flesh"
                   },
                   {
                     "type": "minecraft:item",

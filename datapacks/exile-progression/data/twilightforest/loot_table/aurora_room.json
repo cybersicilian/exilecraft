@@ -63,21 +63,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ice",
-          "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 4.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:packed_ice",
           "type": "minecraft:item"
         }
