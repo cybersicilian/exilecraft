@@ -3,7 +3,7 @@
 One page for all of the night's chats. `HANDOFF.md` stays the entry point and links here. The paste-ready prompt for
 the next agent is [MASTER-PROMPT.md](MASTER-PROMPT.md).
 
-**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the GitHub repository is now `cybersicilian/exilecraft`; the local folder and journal project keep the name friendsgiving-mc-27 for now. Every SHA
+**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the GitHub repository is `cybersicilian/exilecraft` (old links redirect; wiki at cybersicilian.github.io/exilecraft/), the checkout is `~/Documents/Projects/exilecraft` (`friendsgiving-mc-27` is a symlink to it), and the journal project keeps the id friendsgiving-mc-27 with aliases @exilecraft and @bc27. Every SHA
 the night's chats reported (about 40) was checked with `git merge-base --is-ancestor` and is on `origin/main`.
 
 ## Ian's goals tonight
@@ -110,5 +110,5 @@ the 30 Nov landings. Check before resuming one.
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
 8. The Act 0 chat's question (it may be answered already: f8d53120 "Landfall is a proper node sequence in game" is in flight): what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
 9. Rename the repository, folder and journal project to Exilecraft, or keep exilecraft.
-10. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
+9. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
    keep list and the unbooted landings all wait on it.
