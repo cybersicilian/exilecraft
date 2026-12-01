@@ -97,9 +97,21 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
     /** Random columns tried per withering chunk and step. */
     public int witherColumns() { return witherColumns; }
 
-    /** What this block withers into, or null if it doesn't. */
+    /**
+     * What this block withers into, or null if it doesn't. Properties both blocks share (a leaf's distance, persistent
+     * and waterlogged) carry over, so a withered crown stays put rather than decaying at once from its default state.
+     */
     @Nullable
-    public BlockState withered(BlockState state) { return withered.get(state.getBlock()); }
+    public BlockState withered(BlockState state) {
+        BlockState dead = withered.get(state.getBlock());
+        if (dead == null) return null;
+        for (Property<?> p : state.getProperties()) dead = copy(state, dead, p);
+        return dead;
+    }
+
+    private static <T extends Comparable<T>> BlockState copy(BlockState from, BlockState to, Property<T> p) {
+        return to.hasProperty(p) ? to.setValue(p, from.getValue(p)) : to;
+    }
 
     /** Air per minute absorbed by a surface with no row, and by a chunk never sampled. */
     public double absorbDefault() { return absorbDefault; }
