@@ -1,0 +1,20 @@
+{
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "farmers_spell:foodgeist_cheese"
+    },
+    {
+      "tag": "c:foods/dough"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmers_spell:dragon_pizza"
+  },
+  "type": "farmers_spell:alchemist_cooking"
+}

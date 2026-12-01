@@ -188,7 +188,7 @@ public final class Ledger {
         for (Ids.PersonId id : d.folded()) {
             Person p = people.remove(id.v());
             if (p == null) continue;
-            lineages.put(id.v(), new Lineage(p.id(), p.house(), p.given(), p.bornTurn(), p.diedTurn(),
+            lineages.put(id.v(), new Lineage(p.id(), p.house(), p.given(), p.ordinal(), p.bornTurn(), p.diedTurn(),
                     p.father().or(p::mother)));
         }
     }

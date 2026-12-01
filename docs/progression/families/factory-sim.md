@@ -208,8 +208,13 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 - Evolution grows with time, pollution and nests killed. With its pollution off, #1115 drives raid pressure from
   Exile Core's cumulative air instead (Ian: raids only; it never scales invasion groups). Its own evolution still
   picks what its nests spawn, which nothing here touches.
-- Seven biter drops have no use yet ("no use yet" in its guide). Their jobs are
-  for #1133 (orphaned mob drops become alchemy ingredients or Tinkers modifiers). The Queen's heart and the Overmind's ganglion go to the bosses family.
+- Seven biter drops had no use ("no use yet" in its guide). Since 2026-12-01 (#1403, toward #1133) each is an
+  alchemy ingredient: `datapacks/exile-progression/data/minetorio/exile/alchemy_ingredients/biter_parts.json` walks
+  the acid gland to Rot Oil, the flyer stinger to Sting Oil, the pincer claw to Hooked Oil, the charger horn to
+  Shatter Oil, the plasma bladder to Fire Oil, the digging claw to the Quarry Draught and the tanker plate to Iron.
+  The walks are defaults, and each ingredient still needs its name in Exile Core's lang
+  (`exile_core.alchemy.ingredient.<key>`). The Queen's heart and the Overmind's ganglion are hidden until the bosses
+  family gives each its rung or core: both always drop, in MineTorio's code.
 - The recipes are defaults picked by material role. The materials family may revise them, and the decor family may
   fold the floors into a Chipped group.
 - Hand crafting is bound to G, and its key may clash (contextual keys, Exile Core's `exile_keys`).

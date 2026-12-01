@@ -239,7 +239,7 @@ botania,botania:petal_pouch,Petal Pouch,item,3,a flower pouch and mana powder,,,
 botania,botania:pasture_seeds,Pasture Seeds,item,3,grass in a pool,botania:mana_pool,farming,15,keep,datapack,,
 botania,botania:*_pasture_seeds,Grass seed variants,item,3,pasture seeds and a catalyst item,,farming,15,keep,datapack,,
 botania,botania:boreal_seeds,Boreal Seeds,item,3,a dead bush in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:infestation_spores,Infestation Spores,item,3,a mushroom in a pool,botania:mana_pool,,,keep,datapack,,
+botania,botania:infestation_spores,Infestation Spores,item,3,a mushroom in a pool,botania:mana_pool,,,keep,datapack,,"verb: sown: turns the dirt or grass it is used on, and the patch around it, to mycelium (GrassSeedsItem)"
 botania,botania:mana_in_a_bottle*,Mana in a Bottle,item,3,a glass bottle in a pool,botania:mana_pool,,,keep,datapack,,A random-effect drink
 botania,botania:biscuit_of_totality,Biscuit of Totality,item,3,a cookie in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:phantom_ink,Phantom Ink,item,3,a mana pearl and dye,,,,keep,datapack,,verb: applied: hides a block's face (code)
@@ -281,8 +281,8 @@ botania,botania:messenger_lens,Lens: Messenger,item,-,removed,,,,cut,datapack,si
 botania,botania:paintslinger_lens,Lens: Paintslinger,item,-,removed,,,,cut,datapack,dyeing by hand,A lens that makes the carrier a tool (magic-roots.md: one job per verb)
 botania,botania:celebratory_lens,Lens: Celebratory,item,-,removed,,,,cut,datapack,fireworks,A lens that makes the carrier a tool (magic-roots.md: one job per verb)
 botania,botania:storm_lens,Lens: Storm,item,8,-,,,,hide,datapack,,No recipe; used by the manastorm
-botania,botania:composite_lens,Composite lens (two glued lenses),item,6,two lenses and a lens clip,,,,keep,none,,
-botania,botania:lens_clip,Lens Clip,item,6,dreamwood,,,,keep,datapack,,Glues two lenses
+botania,botania:composite_lens,Composite lens (two glued lenses),item,6,two lenses and a slime ball or honey bottle (#botania:lens_glue),,,,keep,none,,
+botania,botania:lens_clip,Lens Clip,item,-,removed,,,,cut,datapack,"Tinkers tools, weapons and armour (gear family); the metal stays as a material","Only ever fitted to the cut Mana Blaster (ManaBlasterClipRecipe); lenses are glued with slime or honey, not this (#1403)"
 botania,botania:livingwood_twig,Livingwood Twig,item,3,livingwood,,,,keep,datapack,,
 botania,botania:dreamwood_twig,Dreamwood Twig,item,6,dreamwood,,,,keep,datapack,,
 botania,botania:flugel_tiara,Flügel Tiara,item,9,"gaia spirits, prometheum (Act 9), feathers, pure ender essence",,agility,65,recipe,datapack,,Flight waits for Act 9 (rule 6)
@@ -401,7 +401,7 @@ botania,botania:elucidator,"Easter-egg item (no name, no recipe)",item,3,-,,,,hi
 botania,botania:totalbiscuit,"Easter-egg item (no name, no recipe)",item,3,-,,,,hide,datapack,,No recipe or loot
 botania,mob:botania:gaia_guardian,Gaia Guardian,boss,8,"the Gaia ritual (gaia pylons with platinum, a beacon)",,channeling,55,gate,datapack,,"Normal and hard (Gaia II, a gaia ingot). Spawned mobs drop no equipment (config data)"
 botania,mob:botania:pixie,Pixie,mob,8,the Gaia Guardian's fight,,,,keep,none,,Its fairy-ring source is cut
-botania,mob:botania:pink_wither,Pink Wither,mob,8,The Pinkinator on a Wither,,,,keep,none,,
+botania,mob:botania:pink_wither,Pink Wither,mob,8,The Pinkinator on a Wither,,,,keep,none,,"verb: made, not met: the Pinkinator (hard Gaia drop) turns a summoned Wither into this harmless pink one, a keepsake that drops nothing"
 botania,mob:botania:mana_burst,mana_burst (entity),mob,3,its item,,,,keep,none,,
 botania,mob:botania:thrown_item,thrown_item (entity),mob,3,its item,,,,keep,none,,
 botania,mob:botania:manastorm_epicenter,manastorm_epicenter (entity),mob,8,its item,,,,keep,none,,

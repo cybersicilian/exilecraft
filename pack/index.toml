@@ -338,7 +338,7 @@ hash = "4fbcd18d2faa55227c1f5b82737f3bb13cf99a8a3b994eae11026dcb0e1905da"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "9bdb5a4d9b1f849e6c582330adaa5dfaf65944a28a7d31989fd5853a19cf0705"
+hash = "5f64c71a253e6f34dd1692f7b5f18d05e3d42ee8789e1f016f8c02c96fc7fbe9"
 
 [[files]]
 file = "config/exposure-server.toml"

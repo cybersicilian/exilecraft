@@ -12,6 +12,12 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:paint",
+      "act": 0,
+      "change": "hook",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:wearable_dye",
       "act": 0,
       "change": "hook",

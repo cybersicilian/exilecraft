@@ -4,7 +4,7 @@
 
 **Built (2026-12-01):** the five that need no law train from their acts: Looting, Plundering, Grave Robbing, Arson
 and Bounty Hunting (Exile Core `event/CrimeActs`, `exile/act_xp/crime.json`; Legends credits Bounty Hunting and
-names its raid leaders' camps). Their unlocks, perks and bonus stats, and the other eleven, are still to build.
+names its raid leaders' camps). Their unlocks, perks and bonus stats followed the same day (`crime/`: Looting, Stores, Graves, Arson, Bounty), except the pieces that wait on something the pack doesn't have yet: the law's board, ownership and jail (#1427) for Bounty Hunting's posters, Bring Them In, Manacles, Retainer and bounty coin, Grave Robbing's Fill It In and Arson's Not Me; the still's ethanol and a tailored sack for Firebomb, Fuse Trail and Plunder Sack, with their bonuses ([#1552](https://github.com/cybersicilian/exilecraft/issues/1552)); and Legends' factions, sieges and artifacts for First Pick, Trophy, Dread Name, Heirloom, Barrow King, Trail, Stakeout and Description ([#1553](https://github.com/cybersicilian/exilecraft/issues/1553)). The other eleven skills wait on the law.
 
 Ian, 2026-12-01: "Let's imagine some more skills to add! Looting, Plundering, Arson, various crime related ones."
 The rules, format, bar and touchstone (Dungeon Crawler Carl) are the same as [wave 1](skills-niche.md). Each skill
@@ -37,18 +37,19 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 
 - **Line:** "New skill: Looting. Finders keepers."
 - **Trained by:** searching a fallen foe: sneak-use the spot where a raider, illager, pirate or other armed humanoid
-  you or your group killed fell, within 30 seconds (each player keeps its last few kill spots in a short list,
-  checked on use and never ticked). The search rolls that family's pockets table: coin, ammunition, a key, a scrap
-  of a rumour. Not containers (Rummaging), not the living (Pickpocketing), not graves (Grave Robbing). Searching a
-  townsperson you killed reports THEFT on top of the MURDER.
-- **Unlocks:** 20 Turn Out Their Pockets: a search always finds the coin the foe carried. 45 Strip the Fallen: take
-  the foe's weapon or one worn piece whole, at its wear, instead of the pocket roll. 70 Battlefield: after a raid or
-  invasion, every raider that fell within 32 blocks can be searched for five minutes. 99 Boss Pockets: a boss's body
-  can be searched once, for one more roll of its drops.
+  you or your group killed fell, within 30 seconds (each player keeps its last few kill spots in a short list, checked
+  on use and never ticked). Hold the search a moment (a second and a half); it rolls that family's pockets table, the
+  one Pickpocketing fills its pockets from (ammunition, coin, a scrap), else its drops once more. Not containers
+  (Rummaging), not the living (Pickpocketing), not graves (Grave Robbing). Searching a townsperson you killed reports
+  THEFT on top of the MURDER.
+- **Unlocks:** 20 Turn Out Their Pockets: a search also takes what its pockets still held, what no pickpocket lifted,
+  coin and all. 45 Strip the Fallen: search a body once more and take its weapon or one worn piece whole, at its wear.
+  70 Battlefield: after a raid or invasion, every raider that fell within 32 blocks of you can be searched for five
+  minutes, whoever felled it. 99 Boss Pockets: a boss's body can be searched once, for one more roll of its drops.
 - **Branch, Scavenger:** 15 Quick Hands (a search takes half the time) · 30 Keys and Notes (a fallen captain always
-  carries its camp's key or a rumour) · 50 Ammo Belt (ammunition the foe carried that fits your weapon goes straight
-  to your quiver or pouch) · 70 Share the Spoils (a search rolls once more for each groupmate within 8 blocks, each
-  roll to its own player) · 90 Vulture (the first body after each fight gives its best roll).
+  carries a map to a hostile camp) · 50 Ammo Belt (ammunition you find tops up the quiver or pouch slot already
+  holding it) · 70 Share the Spoils (a search rolls once more for each groupmate within 8 blocks, each roll to its own
+  player) · 90 Vulture (the first body after each fight gives its best roll).
 - **Bonus:** +30% pocket rolls; −50% search time.
 
 ### Plundering
@@ -59,16 +60,17 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   container whose owner is a hostile faction or a holding at war with your house (`ownerOf` and the war table, read
   once at the take), more for its coin value. Lawful in war. The same take from a holding at peace is THEFT and
   trains Burglary instead. A Lootr chest in a camp trains Rummaging as well.
-- **Unlocks:** 20 Weigh the Hoard: see a store's worth in coin before you open it. 45 Plunder Sack: a sack (made at
-  the tailor's) that holds a chest's worth and slows you while it's full. 70 Strongbox: a camp's or ship's strongbox
-  can be carried off whole in your arms (Carry On's carry) and opened at home. 99 First Pick: when your side wins a
-  siege you fought in, you take the town's best stack before the off-screen sack takes the rest.
-- **Branch, Raider:** 15 Grab and Go (shift-click empties a container into your sack while foes are near) · 30 Load
-  Up (plunder taken beside your cart, boat or pack animal goes straight into it) · 50 Divide the Spoils (back at your
-  seat, a sack splits evenly into your groupmates' storage) · 70 Trophy (take a camp's or ship's banner; while it
-  hangs in your hall, that faction raids your town less) · 90 Dread Name (a faction you've plundered three times
-  abandons a camp when you ride up, leaving its stores).
-- **Bonus:** +30% coin value of plunder at market; −30% slow from a full sack.
+- **Unlocks:** 20 Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it.
+  45 Plunder Sack: a sack (made at the tailor's) that holds a chest's worth and slows you while it's full. 70
+  Strongbox: a camp's or ship's store lifts whole in your arms however heavy (Carry On's carry), to open at home; the
+  lift is plunder. 99 First Pick: when your side wins a siege you fought in, you take the town's best stack before the
+  off-screen sack takes the rest.
+- **Branch, Raider:** 15 Grab and Go (open a camp's store with foes near and what fits tips straight into your pack) ·
+  30 Load Up (plunder taken beside your chest boat, chest minecart or pack animal goes straight into it) · 50 Divide
+  the Spoils (plunder you carry off splits evenly with groupmates within 16 blocks) · 70 Trophy (take a camp's or
+  ship's banner; while it hangs in your hall, that faction raids your town less) · 90 Dread Name (a faction you've
+  plundered three times abandons a camp when you ride up, leaving its stores).
+- **Bonus:** +30% plunder in a store; −30% slow from a full sack.
 
 ### Highway Robbery
 
@@ -123,15 +125,16 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Trained by:** taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests (D&T's crypts and
   graveyards, Trek's graveyard and pyramids, the desert pyramid, YUNG's zombie dungeon: `#exile_core:niche/crypts`),
   the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A
-  friend's GraveStone grave stays Undertaking's. A town's grave reports
-  VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too.
-- **Unlocks:** 20 Fresh Earth: see which graves hold goods. 45 Heirloom: an old grave can hold a lost artifact (R9).
-  70 Hush Now: a grave you rob doesn't wake its occupant. 99 Barrow King: a crypt's master tomb opens without waking
-  its guardians.
-- **Branch, Resurrection Man:** 15 Quiet Spade (digging in a graveyard makes no sound) · 30 Witching Hour (grave
-  goods roll better after midnight) · 50 Fill It In (a grave you fill back in looks untouched: no grudge, no report)
-  · 70 Restless Help (a grave you rob at night raises its occupant to fight beside you for a minute) · 90 Let Them
-  Lie (crypt undead don't rise while you dig).
+  friend's GraveStone grave stays Undertaking's. A town's grave reports VANDALISM, and the dead's kin hold a grudge. A
+  cursed grave good trains Cursed too. One time in three, less the bonus, a robbed grave wakes its dead beside it: a
+  husk in the desert, a stray in the cold, else a zombie or a skeleton.
+- **Unlocks:** 20 Fresh Earth: opening a grave marks the others near that still hold goods (a puff of dust). 45
+  Heirloom: an old grave can hold a lost artifact (R9). 70 Hush Now: what a grave you rob wakes stays down. 99 Barrow
+  King: a crypt's master tomb opens without waking its guardians.
+- **Branch, Resurrection Man:** 15 Quiet Spade (digging or brushing in a crypt makes no vibration) · 30 Witching Hour
+  (grave goods roll better after midnight) · 50 Fill It In (a grave you fill back in looks untouched: no grudge, no
+  report) · 70 Restless Help (a grave you rob at night raises its occupant to fight beside you for a minute) · 90 Let
+  Them Lie (a crypt's spawners raise nothing while you're near).
 - **Bonus:** +30% grave goods; −50% chance a robbed grave wakes its dead.
 
 ## Fire
@@ -144,14 +147,16 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   impact, with `ownerOf` or a structure lookup; the room's size read once at the lighting, more for bigger rooms).
   Your own builds don't count; that's just a fire. An owned room reports ARSON (a new kind, below); a hostile camp is
   no crime. Nothing here changes fire spread, which is vanilla's random tick and fires no event.
-- **Unlocks:** 20 Slow Burn: a fire you set smoulders for half a minute before it flames (one scheduled tick), time
-  to walk off; a witness who arrives after can't name you. 45 Firebomb: a bottle of the still's ethanol with a rag,
-  lit and thrown, sets a 3x3 alight where it breaks. 70 Smoke Them Out: anything inside a room you set alight runs
-  for the nearest door. 99 Pyromaniac: standing by a fire you set heals you slowly (on the stamina tick).
-- **Branch, Firebug:** 15 Strike Anywhere (strike a spark with any flint and any metal tool) · 30 Fuse Trail (pour
-  ethanol in a line; light one end and the flame runs along it) · 50 Backdraft (open a door on a burning room and a
-  gout of flame hits whatever stands before it) · 70 Not Me (only the room you lit counts against you, not what it
-  spreads to) · 90 Burn It Down (a hostile camp you set alight breaks: its fighters flee and its banner drops).
+- **Unlocks:** 20 Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames,
+  time to walk off; it's judged at the flame, so a witness who arrives after can't name you. 45 Firebomb: a bottle of
+  the still's ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks. 70 Smoke Them Out: anything
+  inside a room you set alight runs for the nearest door. 99 Pyromaniac: standing by a fire you set heals you slowly
+  (half a heart every two seconds).
+- **Branch, Firebug:** 15 Strike Anywhere (flint in one hand and any tool in the other strikes a spark) · 30 Fuse
+  Trail (pour ethanol in a line; light one end and the flame runs along it) · 50 Backdraft (open a door on a burning
+  room and a gout of flame hits whatever stands before it, never a player) · 70 Not Me (only the room you lit counts
+  against you, not what it spreads to) · 90 Burn It Down (a hostile camp you set alight breaks: its fighters flee and
+  its banner drops).
 - **Bonus:** −50% fire damage to you; +30% firebomb radius.
 
 ## The trade

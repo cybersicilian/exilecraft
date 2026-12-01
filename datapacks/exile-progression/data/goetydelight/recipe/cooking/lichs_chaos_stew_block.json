@@ -1,0 +1,32 @@
+{
+  "container": {
+    "id": "farmersdelight:cooking_pot"
+  },
+  "cookingtime": 800,
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "item": "goety:undeath_potion"
+    },
+    {
+      "item": "goety:chorus_sapling"
+    },
+    {
+      "item": "goety:forbidden_scroll"
+    },
+    {
+      "item": "goety:heart_of_the_night"
+    },
+    {
+      "item": "goety:void_bottle"
+    },
+    {
+      "item": "goety:hunger_core"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "goetydelight:lichs_chaos_stew_block"
+  },
+  "type": "farmersdelight:cooking"
+}

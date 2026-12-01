@@ -111,3 +111,10 @@ All 21 ids have rows (8 in `ledger/fishing.csv`; the five older rows rewritten).
 `exile_core:fishing/<water>` tag, in sea water catches none of the sea fish, and pays no Fishing XP. If the fake player
 is not gated (Core's gate skips it, or Tide's net context passes no player), add a rule in `skills/Fishing.java`:
 a `FakePlayer` may fish river and lake only.
+
+## Purpose audit, 1 Dec 2026 (#1403)
+
+The fishing rows the audit flagged were all Better Fish Tanks': its tank decor (made at the aquarist table in code and
+set in a tank's decoration slots), the four fish food containers (a tank's food slot), the glass container the table
+fills, and the fish bag. Each row now starts with `verb:`. No Tide or Fish of Thieves item was flagged. The guardian
+fruit tree has a structure row: it is where guardian fruit grows.

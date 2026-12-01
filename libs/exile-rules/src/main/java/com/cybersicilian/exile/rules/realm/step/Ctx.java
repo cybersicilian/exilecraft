@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.ClaimGained;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.GrudgeSworn;
+import com.cybersicilian.exile.rules.realm.history.Lineage;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
@@ -18,14 +19,19 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * One step's view of the season: the frozen state's index, the config, an id counter continuing from
@@ -40,6 +46,7 @@ public final class Ctx {
     public final List<RealmEvent> prior;
     private final Purses purses;
     private final List<RealmEvent> out = new ArrayList<>();
+    private final Map<Integer, List<Name>> named = new HashMap<>();
     private long next;
 
     /**
@@ -108,9 +115,31 @@ public final class Ctx {
         return Dice.pick(c.seed(), turn, step.ordinal(), subject, salt, n);
     }
 
-    /** A seeded given name from the people's stock, for a person born or raised this season. */
-    public String given(Culture cu, long subject) {
-        return cu.names().givenAt(pick(subject, 8, Math.max(1, cu.names().given().size())));
+    /** A given name and which bearer of it in the house this is (1 the first). */
+    public record Name(String given, int ordinal) {
+    }
+
+    /**
+     * A name for someone born or raised into {@code house} this step: never one a living member bears (nor one given
+     * earlier this step). A {@code regnal} name (a dead ancestor of the house) is taken first when one is free; else a
+     * seeded name the house has never borne; else the next bearer of an old one. The ordinal counts the bearers.
+     */
+    public Name name(Culture cu, HouseId house, long subject, List<String> regnal) {
+        List<Name> here = named.computeIfAbsent(house.v(), k -> new ArrayList<>());
+        Set<String> living = new HashSet<>();
+        ix.members(house).forEach(p -> living.add(p.given()));
+        Map<String, Integer> borne = new HashMap<>();
+        for (Person p : ix.s.people()) if (p.house().equals(house)) borne.merge(p.given(), p.ordinal(), Math::max);
+        for (Lineage l : ix.s.lineages()) if (l.house().equals(house)) borne.merge(l.given(), l.ordinal(), Math::max);
+        for (Name n : here) {
+            living.add(n.given());
+            borne.merge(n.given(), n.ordinal(), Math::max);
+        }
+        String g = regnal.stream().filter(r -> !living.contains(r)).findFirst().orElseGet(() -> cu.names()
+                .givenFree(pick(subject, 8, Math.max(1, cu.names().given().size())), living, borne.keySet()));
+        Name n = new Name(g, borne.getOrDefault(g, 0) + 1);
+        here.add(n);
+        return n;
     }
 
     public boolean player(HouseId h) {

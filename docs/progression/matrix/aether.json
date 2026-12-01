@@ -38,7 +38,8 @@
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "the ores in holystone, golden oak for amber"},
             {"from": "botania:infusion", "via": "power", "what": "gravitite ore infused into enchanted gravitite (the Altar's job)"},
-            {"from": "tconstruct:tools", "via": "material", "what": "zanite and gravitite heads at the part builder"}
+            {"from": "tconstruct:tools", "via": "material", "what": "zanite and gravitite heads at the part builder"},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "ambrosium, zanite, golden amber, icestone and gravitite grow as resource crops (Act 8)", "optional": true}
           ]},
         "husbandry": {"name": "Moas and the Incubator; flying cows, phygs, sheepuff", "pillar": "move", "act": 5,
           "role": "The moa is the Act 5-6 mount that glides and jumps in the air, hatched only in the Incubator from eggs found in the Aether.",
@@ -52,7 +53,8 @@
           "leaf": "decor: rooms count it, nothing is made from it",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "felled and quarried there"},
-            {"from": "exile_core:stations", "via": "gate", "what": "carpentry bench and masonry table"}
+            {"from": "exile_core:stations", "via": "gate", "what": "carpentry bench and masonry table"},
+            {"from": "ascended_quark:blocks", "via": "part", "what": "its vertical slabs turn back into the Aether's slabs"}
           ]}
       }
     },
@@ -84,6 +86,7 @@
     "integrated_api": "Library for Integrated Aether's structures; no content of its own.",
     "accessories": "Embedded in the Aether for its accessory slots; every Aether accessory is cut and its tab hidden (accessories are Curios).",
     "cumulus_menus": "Embedded in the Aether: its title-screen menus.",
-    "nitrogen_internals": "Embedded in the Aether: its shared library."
+    "nitrogen_internals": "Embedded in the Aether: its shared library.",
+    "deep_aether": "Not in the pack: only ids named by Integrated Aether's and Ascended Quark's optional data; all hidden."
   }
 }

@@ -531,7 +531,8 @@ share a plan but never the same ruin. Each copy picks the highest dry ground nea
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
 brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
 The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
-"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, and its
+"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, named
+by Exile Core's name engine in the same culture (`docs/naming.md`), and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
 (`exile_wilderness:landmarks` in persistent data: name, kind, position, day). That record is what the map and the
@@ -663,10 +664,14 @@ from the seed alone, so nothing is saved and every player sees the same map.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
     "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
-  - *One naming table.* Landmark names and their founders and keepers come from `voices.json` too: a landmark's
-    name is its culture's `place` word, a person its `person` form ("{given} {place}"; "{given} the {epithet}" for
-    the Hollowed). `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server. A datapack's
-    copy renames the land, not the landmarks.
+  - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
+    word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy
+    renames the land, not the landmarks. People are named by one engine for the whole pack, Exile Core's
+    (`docs/naming.md`, #1541): a landmark's founder and keeper are its culture's `person` form there (the culture ids
+    are the same in both tables: settler, starwatch, artificer, hollowed), drawn from the landmark's seed, so they
+    sound like the townsfolk, merchants and raid chiefs of the same people. Core's `PeopleNames` answers from its jar
+    before any reload, so worldgen threads draw from it too. Commons' `TownNames` fallback is the Settler `place` part
+    of the same engine. Exile Wilderness therefore requires Exile Core.
 - **Players see it.**
   - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
     rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no

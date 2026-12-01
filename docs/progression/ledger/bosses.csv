@@ -67,15 +67,14 @@ mowziesmobs,mob:mowziesmobs:umvuthana,Umvuthana,mob,5,Umvuthana Grove; level ban
 mowziesmobs,mob:mowziesmobs:umvuthana_raptor,Umvuthana Raptor,mob,5,grove; level band 36-45,,,,keep,datapack,,drops:
 mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level band 36-45,,,,keep,datapack,,drops:
 mowziesmobs,mob:mowziesmobs:bluff,Bluff,mob,5,Monastery; level band 36-45,,,,keep,datapack,,drops: Bluff Rod
-mowziesmobs,mob:mowziesmobs:elokosa,Elokosa,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: moon paws
-mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops:
+mowziesmobs,mob:mowziesmobs:elokosa_follower_howler,Elokosa (pack follower),mob,3,jungle; level band 20-28,,,,keep,datapack,,"verb: hunted for moon paws: the pack's followers roll mowziesmobs:entities/elokosa (EntityElokosa.getDefaultLootTable), a paw charm by form and moon phase; drops: moon paws (mowziesmobs:entities/elokosa). Was mob:mowziesmobs:elokosa, an id the jar does not register: its entities are elokosa_howler and elokosa_follower_howler (#1403)"
+mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,"verb: hunted for moon paws: the pack leader rolls mowziesmobs:entities/elokosa as its followers do (EntityElokosa.getDefaultLootTable), a paw charm by form and moon phase; drops: moon paws"
 mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,verb: boss lair: the Ferrous Wroughtnaut's chamber (built in code)
 mowziesmobs,structure:mowziesmobs:frostmaw_spawn,Frostmaw Spawn,structure,5,Hardlands snow,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:umvuthana_grove,Umvuthana Grove,structure,5,Hardlands savannas,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:monastery,Monastery,structure,5,Hardlands peaks,,,,worldgen,config,,
 mowziesmobs,loot:mowziesmobs:*,Mowzie's chests and drops,loot,5,per boss and mob,,,,loot,datapack,,gear and masks removed; bosses drop act materials and coins
 mowziesmobs,mechanic:suns_blessing,The Sun's Blessing (Umvuthi's trade),mechanic,5,7 gold coins to Umvuthi,,,,config,config,,"a verb (solar beam), not gear: it stays"
-incendium,dimension:minecraft:the_nether,The reworked Nether (Incendium biomes),dimension,4,the Descent under the Sunken Foundry (Act 4); Nether portals off,,,,keep,none,,world generation owns terrain (#41)
 incendium,structure:incendium:piglin_village,Piglin village (crimson village),structure,4,Nether,,,,keep,none,,
 incendium,structure:incendium:pipeline,Pipeline,structure,4,Nether,,,,keep,none,,
 incendium,structure:incendium:quartz_kitchen,Quartz Kitchen,structure,4,"Nether, quartz flats",,,,keep,none,,
@@ -89,12 +88,11 @@ incendium,mob:incendium:hovering_inferno,The Hovering Inferno,miniboss,6,Forbidd
 incendium,loot:incendium:artifact/*,Incendium artifacts,loot,5,"named vanilla weapons, tools, armor, elytra",,,,loot,datapack,,"every gear artifact replaced by cobalt, netherite scrap or steel; potions, banners and the scroll stay"
 incendium,loot:incendium:*,"Incendium chests, barrels and mob drops",loot,4,"Act 4 (villages, pipeline, kitchens), Act 5 (labs, reactor, sanctum, castle, treasure)",,,,loot,datapack,,armor-stand tables emptied
 incendium,recipe:incendium:upgrade_elytra,Elytra upgrade,recipe,-,removed,,,,cut,datapack,Exile Tinkers wings (gear family),
-incendium,mechanic:incendium_vanilla_overrides,"Incendium's minecraft: overrides (Wither, ghast and log loot; redstone recipes)",mechanic,4,vanilla family's files,,,,hook,datapack,vanilla family overrides,the Wither's loot drops a named netherite sword: the vanilla family's minecraft:entities/wither must replace it
+incendium,mechanic:incendium_vanilla_overrides,"Incendium's minecraft: overrides (Wither, ghast and log loot; redstone recipes)",mechanic,4,vanilla family's files,,,,hook,datapack,vanilla family overrides,the Wither's loot drops a named netherite sword: the vanilla family's minecraft:entities/wither must replace it; #114
 incendium,incendium:biome/*,Incendium biome names (lang ids),mechanic,4,the reworked Nether,,,,keep,none,,names only; not items
 create_ltab,create_ltab:*_map,LTAB treasure maps (named vanilla maps),item,1,LTAB loot,,,,keep,none,,names only: they point to LTAB structures; the Ledger map takes over later (#51)
-create_ltab,create_ltab:potion_of_luck*,LTAB Luck IV potion names,item,2,the LTAB mixing recipe,,,,hook,datapack,alchemy flasks (magic/vanilla family),goes with recipe:create:potion_of_luck1
+create_ltab,create_ltab:potion_of_luck*,LTAB Luck IV potion names,item,2,the LTAB mixing recipe,,,,hook,datapack,alchemy flasks (magic/vanilla family),goes with recipe:create:potion_of_luck1; #114
 amplified_nether,dimension:amplified_nether,A 256-high Nether,dimension,4,with Incendium,,,,keep,none,,world generation (#41)
-nullscape,dimension:minecraft:the_end,The outer End (Nullscape),dimension,8,the Ender Dragon (Act 8),,,,keep,none,,world generation
 nullscape,structure:nullscape:dragon_skeleton,Dragon skeleton,structure,8,outer End,,,,keep,none,,no loot
 nullscape,structure:nullscape:rift,Rift,structure,8,outer End,,,,keep,none,,no loot
 terralith,mechanic:terralith_biomes,Terralith biomes,mechanic,0,the act rings (world generation),,,,keep,none,,ring review in families/bosses.md
@@ -110,14 +108,14 @@ create_ltab,structure:create_ltab:the_bunker,The Bunker,structure,-,Not generate
 create_ltab,structure:create_ltab:not__junos_house,Juno's house,structure,-,Not generated,,,,cut,datapack,"the LTAB structures kept, the Artificer ruins and adopted landmarks","#40: the author's in-joke house (green concrete), in concentric rings around spawn. Structure set frequency 0 (datapacks/exile-progression/data/create_ltab/worldgen/structure_set)"
 create_ltab,structure:create_ltab:nether_roof_house,Nether roof house,structure,-,Not generated,,,,cut,datapack,"the LTAB structures kept, the Artificer ruins and adopted landmarks","#40: a cottage on the Nether roof, above the bedrock ceiling. Structure set frequency 0 (datapacks/exile-progression/data/create_ltab/worldgen/structure_set)"
 create_ltab,loot:create_ltab:*,LTAB loot,loot,0,"Act 0 (basic), 1 (rare, snow, water), 2 (legend, pillage), 3 (desert), 4 (Nether)",,,,loot,datapack,,"trims, enchanted books and emeralds gone; Create parts stay"
-create_ltab,recipe:create:potion_of_luck1,LTAB Luck IV potion (create:mixing),recipe,2,in create's namespace,,,,hook,datapack,alchemy flasks (magic/vanilla family),request: create-core family removes it (Luck IV inflates loot)
+create_ltab,recipe:create:potion_of_luck1,LTAB Luck IV potion (create:mixing),recipe,2,in create's namespace,,,,hook,datapack,alchemy flasks (magic/vanilla family),request: create-core family removes it (Luck IV inflates loot); #114
 lootr,lootr:*,"Lootr chests, barrels, shulkers, pots, suspicious blocks",block,0,replace generated containers,,,,hide,datapack,,per-player loot: friends never race for a chest; not craftable
 lootr,lootr:trophy,Lootr trophy,item,0,opening many Lootr chests,,,,keep,none,,
 lootr,mechanic:lootr_per_player_loot,Per-player loot,mechanic,0,every loot chest,,,,keep,none,,team_loot off: each player rolls their own
 lootr,loot:lootr:chests/elytra,End-ship elytra frame,loot,8,End city ships,,,,loot,datapack,,"elytra cut (#936): a wing membrane, platinum, a shulker shell or phantom membranes"
 immersive_portals_core,immersive_portals:*,"Immersive Portals items (wand, command stick, helper)",item,-,creative and admin tools,,,,cut,config,the Descent doorway only (#48),portal wand off in survival
 immersive_portals_core,immersive_portals:nether_portal_block,Immersive nether portal block,block,-,Nether portals are off,,,,cut,config,the Descent (Frontier),
-immersive_portals_core,mechanic:descent_doorway,See-through Descent doorway,mechanic,4,the Keeper falls (Act 4),,,,hook,fork,,"#48 (Frontier); config keeps vanilla portal modes, no mirrors, no datapack portals; boot conflict with Sable #107"
+immersive_portals_core,mechanic:descent_doorway,See-through Descent doorway,mechanic,-,Cut: Immersive Portals left the pack,,,,cut,none,"exile_frontier's Descent, a plain passage (#48)","Immersive Portals left the pack on 30 Nov (#1228), so there is no see-through doorway to wait for; #48 (Frontier); config keeps vanilla portal modes, no mirrors, no datapack portals; boot conflict with Sable #107"
 betterdungeons,structure:betterdungeons:*,Dungeons (skeleton,structure,1,"Dungeons (skeleton, zombie, spider, small) under every ring",,,,loot,datapack,,loot capped at Act 1; spawners stay (Core: unattended kills drop basic loot only)
 betterdungeons,loot:betterdungeons:*,Dungeons (skeleton loot,loot,1,"Dungeons (skeleton, zombie, spider, small) under every ring",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
 bettermineshafts,structure:bettermineshafts:*,Mineshafts under every ring,structure,1,Mineshafts under every ring,,,,loot,datapack,,verb: loot: chest minecarts with mineshaft loot (built in code); uses vanilla's mineshaft table (vanilla family); ore deposits off by config
@@ -136,8 +134,8 @@ betterfortresses,loot:betterfortresses:*,Nether fortresses loot,loot,4,Nether fo
 betterendisland,structure:betterendisland:*,The End's main island and the Dragon's tower,structure,8,The End's main island and the Dragon's tower,,,,keep,none,,no loot of its own
 yungsextras,structure:yungsextras:*,Desert wells,structure,3,"Desert wells, swamp and desert decorations",,,,loot,datapack,,emeralds to coins
 yungsextras,loot:yungsextras:*,Desert wells loot,loot,3,"Desert wells, swamp and desert decorations",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
-irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,the phylactery re-summons him; Catacombs throne room (min ring Hardlands); level band 36-45,,,,hook,datapack,,"drops: necrotic bone (Tinkers material) 4-8, gold coins 8-14, arcane essence; core and trophy part are hooks. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md"
-irons_spellbooks,mob:irons_spellbooks:fire_boss,Echo of Tyros,boss,5,"the Cinderous Soulcaller; the Citadel, Nether (bastion biomes); level band 36-45",,,,hook,datapack,,"drops: blazing bone (Tinkers material) 4-8, pyrium (trophy metal) 2-4, cinder essence (interim core), gold coins 8-14, Signet of the Betrayer. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md"
+irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,the phylactery re-summons him; Catacombs throne room (min ring Hardlands); level band 36-45,,,,hook,datapack,,"drops: necrotic bone (Tinkers material) 4-8, gold coins 8-14, arcane essence; core and trophy part are hooks. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md; blood school; loot: no gear, inks and scrolls capped to Act 5 (magic's duplicate row folded in here, #1403)"
+irons_spellbooks,mob:irons_spellbooks:fire_boss,Echo of Tyros,boss,5,"the Cinderous Soulcaller; the Citadel, Nether (bastion biomes); level band 36-45",,,,hook,datapack,,"drops: blazing bone (Tinkers material) 4-8, pyrium (trophy metal) 2-4, cinder essence (interim core), gold coins 8-14, Signet of the Betrayer. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md; fire school; loot: no gear, inks and scrolls capped to Act 5 (magic's duplicate row folded in here, #1403)"
 bettermineshafts,config:bettermineshafts:ore_deposits,Mineshaft ore deposits,config,-,off,,,,cut,config,datapacks/exile-ores (the one ore distribution),
 explorify,structure:explorify:badlands_pyramid,Badlands pyramid,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:reliquary,a desert pyramid: the Reliquary rebuilt it (#157)
 explorify,structure:explorify:black_spiral,Black spiral,structure,4,"Nether, levels 28-36",,,,keep,none,,
@@ -146,8 +144,8 @@ explorify,structure:explorify:dark_forest_settlement,Dark forest settlement,stru
 explorify,structure:explorify:desert_shrine,Desert shrine,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 explorify,structure:explorify:end_shipwreck,End shipwreck,structure,-,End,,,,cut,datapack,structure:nova_structures:end_ship,an End wreck: D&T's End ship
 explorify,structure:explorify:farmstead,Farmstead,structure,0,"from wake, levels 1-5",,,,keep,none,,
-explorify,structure:explorify:guide_post_cold,Guide post cold,structure,0,"from wake, levels 1-5",,,,keep,none,,
-explorify,structure:explorify:guide_post_warm,Guide post warm,structure,3,"from frontier, levels 20-28",,,,keep,none,,
+explorify,structure:explorify:guide_post_cold,Guide post cold,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: landmark: a tall cobblestone guide post with campfires at its top, seen from afar (no chest)"
+explorify,structure:explorify:guide_post_warm,Guide post warm,structure,3,"from frontier, levels 20-28",,,,keep,none,,"verb: landmark: a tall cobblestone guide post with campfires at its top, seen from afar (no chest)"
 explorify,structure:explorify:mangrove_hut,Mangrove hut,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:hedge_hut,a witch hut: the Hedge House rebuilt the swamp hut (#157)
 explorify,structure:explorify:mausoleum,Mausoleum,structure,-,from wake,,,,cut,datapack,structure:nova_structures:undead_crypt,a crypt: D&T's crypts
 explorify,structure:explorify:ruins,Ruins,structure,3,"from frontier, levels 20-28",,,,keep,none,,
@@ -162,7 +160,7 @@ explorify,structure:explorify:tavern,Tavern,structure,-,from wake,,,,cut,datapac
 explorify,structure:explorify:watchtower/plains,Watchtower plains,structure,-,from wake,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 explorify,structure:explorify:watchtower/savanna,Watchtower savanna,structure,-,from settling,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 explorify,structure:explorify:watchtower/taiga,Watchtower taiga,structure,-,from settling,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
-mvs,structure:mvs:acacia_log_pile,Acacia log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:acacia_log_pile,Acacia log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
 mvs,structure:mvs:acacia_tree,Acacia tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:acacia_well,Acacia well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:azelea_house,Azelea house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -171,11 +169,11 @@ mvs,structure:mvs:beach_bar,Beach bar,structure,5,"from hardlands, levels 36-45"
 mvs,structure:mvs:bee_dome,Bee dome,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:apiary,an apiary: our wayside Apiary
 mvs,structure:mvs:bench,Bench,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:big_oak_tree,Big oak tree,structure,-,from wake,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
-mvs,structure:mvs:birch_log_pile,Birch log pile,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:birch_log_pile,Birch log pile,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
 mvs,structure:mvs:birch_tree,Birch tree,structure,-,from wake,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:birch_well,Birch well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:blue_stall,Blue stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:boulder,Boulder,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:boulder,Boulder,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:campsite,Campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:cart,Cart,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:cartographer_tower,Cartographer tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -184,7 +182,7 @@ mvs,structure:mvs:cathedral,Cathedral,structure,3,"from wake, levels 1-5",,,,kee
 mvs,structure:mvs:cherry_tree,Cherry tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:crimson_enchanting_table,Crimson enchanting table,structure,-,Nether,,,,cut,datapack,structure:incendium:*,"a shrine to the enchanting table, which the pack holds back (hook)"
 mvs,structure:mvs:crystal,Crystal,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-mvs,structure:mvs:dark_oak_log_pile,Dark oak log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:dark_oak_log_pile,Dark oak log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
 mvs,structure:mvs:dark_oak_tree,Dark oak tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:dark_oak_well,Dark oak well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:dead_tree_acacia,Dead tree acacia,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
@@ -197,11 +195,11 @@ mvs,structure:mvs:dead_tree_oak,Dead tree oak,structure,-,from wake,,,,cut,datap
 mvs,structure:mvs:dead_tree_spruce,Dead tree spruce,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:deepslate_house,Deepslate house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:desert_house,Desert house,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-mvs,structure:mvs:desert_pump,Desert pump,structure,3,"from frontier, levels 20-28",,,,keep,none,,
+mvs,structure:mvs:desert_pump,Desert pump,structure,3,"from frontier, levels 20-28",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:desert_well,Desert well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:diorite_and_deepslate_house,Diorite and deepslate house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:diorite_tower,Diorite tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-mvs,structure:mvs:duck,Duck,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:duck,Duck,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:fire_camp,Fire camp,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:floating_islands,Floating islands,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
 mvs,structure:mvs:flower_hole,Flower hole,structure,0,"from wake, levels 1-5",,,,keep,none,,
@@ -211,38 +209,38 @@ mvs,structure:mvs:haystack,Haystack,structure,0,"from wake, levels 1-5",,,,keep,
 mvs,structure:mvs:horse_campsite,Horse campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:horse_pen,Horse pen,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:house,House,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:jungle_log_pile,Jungle log pile,structure,3,"from frontier, levels 20-28",,,,keep,none,,
+mvs,structure:mvs:jungle_log_pile,Jungle log pile,structure,3,"from frontier, levels 20-28",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
 mvs,structure:mvs:jungle_palm_tree,Jungle palm tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:jungle_tower,Jungle tower,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 mvs,structure:mvs:jungle_tree,Jungle tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:jungle_well,Jungle well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:lamp_chest,Lamp chest,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+mvs,structure:mvs:lamp_chest,Lamp chest,structure,1,"from wake, levels 1-5",,,,keep,none,,"verb: wayside find: a lamp post and a chest with fixed contents (four bread and a charcoal), not a loot table; paced: wayside-structures"
 mvs,structure:mvs:large_cart_1,Large cart 1,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:large_cart_2,Large cart 2,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:large_floating_island,Large floating island,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
-mvs,structure:mvs:large_mushroom,Large mushroom,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
+mvs,structure:mvs:large_mushroom,Large mushroom,structure,5,"from hardlands, levels 36-45",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:large_warped_tower,Large warped tower,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
-mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a reading corner whose lectern and shelves hold blank books (fixed contents, no loot table)"
 mvs,structure:mvs:lil_house,Lil house,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:log_ruin,Log ruin,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:medium_bamboo_cart,Medium bamboo cart,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 mvs,structure:mvs:medium_igloo_1,Medium igloo 1,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:medium_igloo_2,Medium igloo 2,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
-mvs,structure:mvs:medium_oak_lantern,Medium oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:medium_oak_lantern,Medium oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:mine_with_campsite,Mine with campsite,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:mud_brick_house_1,Mud brick house 1,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:mushroom_pond,Mushroom pond,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:mushroom_statue,Mushroom statue,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
+mvs,structure:mvs:mushroom_statue,Mushroom statue,structure,5,"from hardlands, levels 36-45",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:mushroom_well,Mushroom well,structure,-,from hardlands,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:nether_devil,Nether devil,structure,4,"Nether, levels 28-36",,,,keep,none,,
-mvs,structure:mvs:nether_well,Nether well,structure,4,"Nether, levels 28-36",,,,keep,none,,
-mvs,structure:mvs:oak_log_pile,Oak log pile,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:nether_devil,Nether devil,structure,4,"Nether, levels 28-36",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
+mvs,structure:mvs:nether_well,Nether well,structure,4,"Nether, levels 28-36",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
+mvs,structure:mvs:oak_log_pile,Oak log pile,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
 mvs,structure:mvs:oak_tree,Oak tree,structure,-,from wake,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:oak_well,Oak well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:ocean_tower,Ocean tower,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 mvs,structure:mvs:orange_stall,Orange stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:out_house,Out house,structure,1,"from settling, levels 5-12",,,,keep,none,,
-mvs,structure:mvs:paths,Paths,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:paths,Paths,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:pile,Pile,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:pink_stall,Pink stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:prismarine_house_1,Prismarine house 1,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
@@ -252,45 +250,45 @@ mvs,structure:mvs:rare_well,Rare well,structure,-,from wake,,,,cut,datapack,stru
 mvs,structure:mvs:red_stall,Red stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:red_tower,Red tower,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:rocky_well,Rocky well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:ruined_beacon,Ruined beacon,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
+mvs,structure:mvs:ruined_beacon,Ruined beacon,structure,1,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly); paced: wayside-structures"
 mvs,structure:mvs:shed,Shed,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:small_acacia_lantern,Small acacia lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,
-mvs,structure:mvs:small_bamboo_lantern,Small bamboo lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-mvs,structure:mvs:small_birch_lantern,Small birch lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:small_campfire_lantern,Small campfire lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:small_cherry_lantern,Small cherry lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,
+mvs,structure:mvs:small_acacia_lantern,Small acacia lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_bamboo_lantern,Small bamboo lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_birch_lantern,Small birch lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_campfire_lantern,Small campfire lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_cherry_lantern,Small cherry lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_copper_well,Small copper well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:small_dark_oak_lantern,Small dark oak lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:small_dark_oak_lantern,Small dark oak lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_igloo,Small igloo,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
-mvs,structure:mvs:small_jungle_lantern,Small jungle lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-mvs,structure:mvs:small_mangrove_lantern,Small mangrove lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-mvs,structure:mvs:small_oak_lantern,Small oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:small_jungle_lantern,Small jungle lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_mangrove_lantern,Small mangrove lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_oak_lantern,Small oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_oak_pond,Small oak pond,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:small_pillager_tower,Small pillager tower,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:hollowed_watch,a pillager outpost: the Hollowed Watch rebuilt it (#157)
 mvs,structure:mvs:small_ruin,Small ruin,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:small_ship,Small ship,structure,-,from hardlands,,,,cut,datapack,structure:minecraft:shipwreck,a wreck: vanilla shipwrecks (adopted)
-mvs,structure:mvs:small_spruce_lantern,Small spruce lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:small_spruce_lantern,Small spruce lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_swamp_house,Small swamp house,structure,1,"from settling, levels 5-12",,,,keep,none,,
 mvs,structure:mvs:small_tower_well,Small tower well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:small_well,Small well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:snowy_dog_hut,Snowy dog hut,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:snowy_fossil,Snowy fossil,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:snowy_fossil,Snowy fossil,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:snowy_well,Snowy well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:spruce_log_pile,Spruce log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:spruce_log_pile,Spruce log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
 mvs,structure:mvs:spruce_tree,Spruce tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:spruce_well,Spruce well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:statue_ruins,Statue ruins,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-mvs,structure:mvs:stone_fountain,Stone fountain,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:statue_ruins,Statue ruins,structure,1,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a small ruin whose barrel stands empty (no loot table); paced: wayside-structures
+mvs,structure:mvs:stone_fountain,Stone fountain,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:stone_pillars,Stone pillars,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:stone_rock,Stone rock,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:stone_rock,Stone rock,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:sunzi_gate,Sunzi gate,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:tall_house,Tall house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-mvs,structure:mvs:tree_monument,Tree monument,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:villager_statue,Villager statue,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:tree_monument,Tree monument,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
+mvs,structure:mvs:villager_statue,Villager statue,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:warped_house,Warped house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:well,Well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:wheat_grain_bin,Wheat grain bin,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:windmill,Windmill,structure,0,"from wake, levels 1-5",,,,keep,none,,
+mvs,structure:mvs:windmill,Windmill,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a small ruin whose barrel stands empty (no loot table)
 mvs,structure:mvs:wooden_wheat_farm,Wooden wheat farm,structure,0,"from wake, levels 1-5",,,,keep,none,,
 abridged,structure:abridged:*,"Bridges over creeks, rivers and canyons",structure,0,"Bridges over creeks, rivers and canyons",,,,keep,none,,replaces YUNG's Bridges; placement on Tectonic terrain to check (#596)
 abridged,loot:abridged:chests/pillager_bridge,Pillager bridge chest,loot,1,Pillager-held canyon bridges,,,,loot,datapack,,"rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to copper coins, book unenchanted (#596)"
@@ -505,8 +503,8 @@ legendary_monsters,structure:legendary_monsters:shulker_tower,Shulker Tower,stru
 legendary_monsters,structure:legendary_monsters:space_station,Space Station,structure,8,the End (mod's biomes),,,,keep,none,,
 legendary_monsters,loot:legendary_monsters:*,Legendary Monsters loot tables,loot,2,LM structures and mobs,,,,loot,datapack,,"hand-written by tools/progression/generators/bosses/legendary_monsters.py: act materials, coins, discs"
 legendary_monsters,config:legendary_monsters:projectile_immunity,Projectile immunity,config,2,off for every LM mob,,,,config,config,,pack/config/legendary_monsters-common.toml: ranged players are not shut out (BRIEF rule 4)
-legendary_monsters,mechanic:legendary_monsters:stratling_trades,Stratling trades,mechanic,3,Cloudy Temple,,,,hook,core-hook,,"hardcoded trades give diamond, emerald block, enchanted books, Cloud Rod and a disc: Exile Core hook to replace or block them"
-additionalstructures,structure:additionalstructures:*,Additional Structures,structure,1,"200+ overworld structures (Ian, 2026-11-29); chests use vanilla loot tables, which the progression pack already remaps",,,,hook,datapack,,"#589: Exile Lens tour (boot test deferred to #632), spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names (landmarks/adopted.json, #158) and ring placement"
+legendary_monsters,mechanic:legendary_monsters:stratling_trades,Stratling trades,mechanic,3,Cloudy Temple,,,,hook,core-hook,,"hardcoded trades give diamond, emerald block, enchanted books, Cloud Rod and a disc: Exile Core hook to replace or block them; #114"
+additionalstructures,structure:additionalstructures:*,Additional Structures,structure,1,"200+ overworld structures (Ian, 2026-11-29); chests use vanilla loot tables, which the progression pack already remaps",,,,hook,datapack,,"verb: set dressing and small ruins: logs, fallen trees, boulders, bushes, bones, boats, flotsam, totems, statues, pillar and wall ruins scattered through the overworld, Nether and End, most with no chest; its dungeons, tombs and altars roll the remapped vanilla tables; #589: Exile Lens tour (boot test deferred to #632), spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names (landmarks/adopted.json, #158) and ring placement"
 trek,structure:trek:overworld/*,Trek's overworld structures,structure,1,Wherever their biome is; rarer ones hold later loot,,,,loot,datapack,,"On trial (#573): Act 1 tables, rare Act 2, very rare Act 3; each goes through the adoption tour (#158)"
 trek,structure:trek:nether/*,Trek's Nether structures,structure,4,The Nether (Act 4),,,,loot,datapack,,
 trek,structure:trek:end/*,Trek's End structures,structure,7,The End (Act 7),,,,loot,datapack,,
@@ -518,7 +516,7 @@ nova_structures,structure:nova_structures:badlands_miner_outpost,Badlands miner 
 nova_structures,structure:nova_structures:bunker,Bunker,structure,1,"under water or ground, every ring, levels 5-12",,,,loot,datapack,,"water or underground: every ring, act held by its loot (DESIGN-CALLS); templates still place cut stations and blocks (#620); Lens tour deferred to #632"
 nova_structures,structure:nova_structures:conduit_ruin,Conduit ruin,structure,1,"under water or ground, every ring, levels 5-12",,,,loot,datapack,,"water or underground: every ring, act held by its loot (DESIGN-CALLS); templates still place cut stations and blocks (#620); Lens tour deferred to #632"
 nova_structures,structure:nova_structures:creeping_crypt,Creeping crypt,structure,2,"Settling ring and out, levels 12-20",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/creeping_crypt (7 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
-nova_structures,structure:nova_structures:deepslate_camp,Deepslate camp,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)"
+nova_structures,structure:nova_structures:deepslate_camp,Deepslate camp,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3); #114"
 nova_structures,structure:nova_structures:desert_ruins,Desert ruins,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:end_castle,End castle,structure,8,"End, levels 65-75",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:end_lighthouse,End lighthouse,structure,8,"End, levels 65-75",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632
@@ -553,7 +551,7 @@ nova_structures,structure:nova_structures:remnant_big_remnant,Remnant big remnan
 nova_structures,structure:nova_structures:remnant_big_remnant_2,Remnant big remnant 2,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_big_remnant_3,Remnant big remnant 3,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_birch_graveyard,Remnant birch graveyard,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
-nova_structures,structure:nova_structures:remnant_bridge_remnant,Remnant bridge remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_bridge_remnant,Remnant bridge remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,"verb: set dressing: an abandoned remnant (a broken bridge, a mud-brick builder's house, a woodland hut) with beds and cold furnaces, no chest; villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages"
 nova_structures,structure:nova_structures:remnant_bunny_base,Remnant bunny base,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_classic_village,Remnant classic village,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_desert_remnant,Remnant desert remnant,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
@@ -563,14 +561,14 @@ nova_structures,structure:nova_structures:remnant_graveyard,Remnant graveyard,st
 nova_structures,structure:nova_structures:remnant_medium_remnant,Remnant medium remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_medium_remnant_2,Remnant medium remnant 2,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_miner_hut,Remnant miner hut,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
-nova_structures,structure:nova_structures:remnant_mud_brick_constructor,Remnant mud brick constructor,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
+nova_structures,structure:nova_structures:remnant_mud_brick_constructor,Remnant mud brick constructor,structure,3,"from the Frontier ring, levels 20-28",,,,loot,datapack,,"verb: set dressing: an abandoned remnant (a broken bridge, a mud-brick builder's house, a woodland hut) with beds and cold furnaces, no chest; villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632"
 nova_structures,structure:nova_structures:remnant_ominous_shop,Remnant ominous shop,structure,2,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_ruin_farmer,Remnant ruin farmer,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_ruin_smith,Remnant ruin smith,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_sawmill,Remnant sawmill,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_school_remnant,Remnant school remnant,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:remnant_taiga_castle,Remnant taiga castle,structure,3,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: landmark-structures
-nova_structures,structure:nova_structures:remnant_woodland_hud,Remnant woodland hud,structure,2,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: remnant-villages
+nova_structures,structure:nova_structures:remnant_woodland_hud,Remnant woodland hud,structure,2,"from the Settling ring, levels 5-12",,,,loot,datapack,,"verb: set dressing: an abandoned remnant (a broken bridge, a mud-brick builder's house, a woodland hut) with beds and cold furnaces, no chest; villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: remnant-villages"
 nova_structures,structure:nova_structures:remnant_zombie_horse_ranch,Remnant zombie horse ranch,structure,2,"from the Wake ring, levels 1-5",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: wayside-structures; paced: remnant-villages
 nova_structures,structure:nova_structures:ruin_town,Ruin town,structure,3,"from the Wake ring, levels 1-5",,,,loot,datapack,,templates still place cut stations and blocks (#620); Lens tour deferred to #632; paced: landmark-structures
 nova_structures,structure:nova_structures:shrine_combat_tier_1,Shrine combat tier 1,structure,1,"Settling ring and out, levels 5-12",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/shrine_combat_tier_1 (73 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
@@ -597,8 +595,8 @@ nova_structures,structure:nova_structures:tavern_spruce,Tavern spruce,structure,
 nova_structures,structure:nova_structures:tavern_swamp,Tavern swamp,structure,1,"from the Settling ring, levels 5-12",,,,loot,datapack,,villagers sell for emeralds until Commons trades reach them (#619); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:toxic_lair,Toxic lair,structure,3,"Frontier ring and out, levels 20-28",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/toxic_lair (1 biomes); templates still place cut stations and blocks (#620); Lens tour deferred to #632
 nova_structures,structure:nova_structures:trident_trial_monument,Trident trial monument,structure,3,"under water or ground, every ring, levels 20-28",,,,loot,datapack,,"water or underground: every ring, act held by its loot (DESIGN-CALLS); templates still place cut stations and blocks (#620); Lens tour deferred to #632"
-nova_structures,structure:nova_structures:undead_crypt,Undead crypt,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)"
-nova_structures,structure:nova_structures:underground_house,Underground house,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)"
+nova_structures,structure:nova_structures:undead_crypt,Undead crypt,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3); #114"
+nova_structures,structure:nova_structures:underground_house,Underground house,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3); #114"
 nova_structures,structure:nova_structures:village_birch,Village birch,structure,-,from the Wake ring,,,,cut,datapack,structure:minecraft:village_plains,"villages are Commons' (#44, #131): exile-world's villages set lists only vanilla's until settlements generate"
 nova_structures,structure:nova_structures:village_jungle,Village jungle,structure,-,from the Frontier ring,,,,cut,datapack,structure:minecraft:village_plains,"villages are Commons' (#44, #131): exile-world's villages set lists only vanilla's until settlements generate"
 nova_structures,structure:nova_structures:village_swamp,Village swamp,structure,-,from the Settling ring,,,,cut,datapack,structure:minecraft:village_plains,"villages are Commons' (#44, #131): exile-world's villages set lists only vanilla's until settlements generate"
@@ -624,20 +622,20 @@ trek,structure:trek:monster_room/upper/default,Monster room upper default,struct
 trek,structure:trek:monster_room/upper/dripstone,Monster room upper dripstone,structure,-,from wake,,,,cut,datapack,structure:betterdungeons:*,spawner rooms: YUNG's Better Dungeons (Trek also zeroes vanilla's monster_room features)
 trek,structure:trek:monster_room/upper/lush,Monster room upper lush,structure,-,from wake,,,,cut,datapack,structure:betterdungeons:*,spawner rooms: YUNG's Better Dungeons (Trek also zeroes vanilla's monster_room features)
 trek,structure:trek:monster_room/upper/oak,Monster room upper oak,structure,-,from wake,,,,cut,datapack,structure:betterdungeons:*,spawner rooms: YUNG's Better Dungeons (Trek also zeroes vanilla's monster_room features)
-trek,structure:trek:nether/common/nether_pillar,Nether pillar,structure,4,"Nether, levels 28-36",,,,keep,none,,no structure set: never generates
+trek,structure:trek:nether/common/nether_pillar,Nether pillar,structure,4,"Nether, levels 28-36",,,,hide,none,,"in no structure set, so it never generates (rule 9: nothing to replace)"
 trek,structure:trek:nether/medium/overworld_leak_1,Overworld leak 1,structure,4,"Nether, levels 28-36",,,,keep,none,,no structure set: never generates
 trek,structure:trek:nether/medium/overworld_leak_2,Overworld leak 2,structure,4,"Nether, levels 28-36",,,,keep,none,,no structure set: never generates
-trek,structure:trek:overworld/common/cooking_pork,Cooking pork,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/common/cooking_pork,Cooking pork,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
 trek,structure:trek:overworld/common/elven_pillars,Elven pillars,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/common/frozen_remains,Frozen remains,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/common/frozen_remains,Frozen remains,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
 trek,structure:trek:overworld/common/mushroom_house,Mushroom house,structure,1,"from settling, levels 5-12",,,,keep,none,,
 trek,structure:trek:overworld/common/ruins,Ruins,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/common/small_desert_ruins,Small desert ruins,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-trek,structure:trek:overworld/common/small_swamp_ruins,Small swamp ruins,structure,1,"from settling, levels 5-12",,,,keep,none,,
+trek,structure:trek:overworld/common/small_desert_ruins,Small desert ruins,structure,3,"from frontier, levels 20-28",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
+trek,structure:trek:overworld/common/small_swamp_ruins,Small swamp ruins,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
 trek,structure:trek:overworld/common/smoldering_altar,Smoldering altar,structure,1,"from settling, levels 5-12",,,,keep,none,,
 trek,structure:trek:overworld/common/strange_stone,Strange stone,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/common/termite_hill,Termite hill,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/common/two_woods,Two woods,structure,0,"from wake, levels 1-5",,,,keep,none,,
+trek,structure:trek:overworld/common/termite_hill,Termite hill,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
+trek,structure:trek:overworld/common/two_woods,Two woods,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
 trek,structure:trek:overworld/common/well,Well,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 trek,structure:trek:overworld/common/well_pillager_small,Well pillager small,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 trek,structure:trek:overworld/medium/all_abandoned,All abandoned,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -711,7 +709,7 @@ trek,structure:trek:overworld/medium/tour,Tour,structure,-,from wake,,,,cut,data
 trek,structure:trek:overworld/medium/tour_desert,Tour desert,structure,-,from frontier,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 trek,structure:trek:overworld/medium/tower,Tower,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/tower_of_ice,Tower of ice,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-trek,structure:trek:overworld/medium/underwater_sword,Underwater sword,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)
+trek,structure:trek:overworld/medium/underwater_sword,Underwater sword,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3); #114"
 trek,structure:trek:overworld/medium/wandering_trader_dark_oak,Wandering trader dark oak,structure,1,"from settling, levels 5-12",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
 trek,structure:trek:overworld/medium/wandering_trader_oak,Wandering trader oak,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
 trek,structure:trek:overworld/medium/wandering_trader_spruce,Wandering trader spruce,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
@@ -758,8 +756,8 @@ trek,mechanic:trek:trader_camps,Trek trader camps and trading posts,mechanic,0,"
 trek,mechanic:trek:monster_room_features,Trek zeroes vanilla monster rooms,mechanic,1,"minecraft:monster_room(_deep) placed features, count 0",,,,keep,none,,"vanilla dungeons off; YUNG's Better Dungeons are the pack's dungeons, so no change"
 nova_structures,mechanic:nova_structures:load_functions,"D&T tick functions (allay to vex, withering)",mechanic,1,#minecraft:load and its tick,,,,keep,none,,merges with exile-world's load tag; both run
 nova_structures,enchantment:nova_structures:*,"D&T enchantments (ghasted, gravity, outreach, photosynthesis, wax wings, antidote, traveler and mob-only ones)",enchantment,3,only from D&T loot and mobs,,,,hide,datapack,,"their loot books are now plain books and the pack's replace:true enchantment tags drop them; mob-only ones (boss_behaviour, shulker_boss, wither_coated) still work; gear family asked for Tinkers modifiers"
-nova_structures,mechanic:structure_placed_blocks,Cut blocks and fixed gear placed by structure templates,mechanic,0,all four structure mods,,,,hook,core-hook,,"templates place crafting tables, furnaces, brewing stands, enchanting tables, emerald blocks and armour stands or item frames holding vanilla gear; needs a structure-template pass (Core) or processor lists"
-exile_frontier,exile_frontier:cracked_tuning_fork,Cracked Tuning Fork,item,1,"Copper ingots, a brass ingot and an amethyst shard (iron without Create): made at the end of Act 1, after the smeltery and the press",exile:crafting_stump,,,recipe,datapack,,"Struck at night under open sky it calls the Tolling Ring, whose fall ends Act 1; recipe uses #c: tags (rule 7)"
+nova_structures,mechanic:structure_placed_blocks,Cut blocks and fixed gear placed by structure templates,mechanic,0,all four structure mods,,,,hook,core-hook,,"templates place crafting tables, furnaces, brewing stands, enchanting tables, emerald blocks and armour stands or item frames holding vanilla gear; needs a structure-template pass (Core) or processor lists; #114"
+exile_frontier,exile_frontier:cracked_tuning_fork,Cracked Tuning Fork,item,1,"Copper ingots, a brass ingot and an amethyst shard (iron without Create): made at the end of Act 1, after the smeltery and the press",exile:crafting_stump,,,recipe,datapack,,"verb: struck: at night under open sky it calls the Tolling Ring, Act 1's boss; Struck at night under open sky it calls the Tolling Ring, whose fall ends Act 1; recipe uses #c: tags (rule 7)"
 exile_frontier,mob:exile_frontier:tolling_ring,The Tolling Ring,boss,1,a Cracked Tuning Fork struck at night under open sky; level band 5-12,,,,keep,none,,"drops: Tuned Core (core), 6-12 bellbronze ingots, 3-6 bell shards; sets boss/tolling_ring; the lead chapter tolling_ring (exile/leads); plan docs/bosses/01-tolling-ring.md, fight rework #561"
 exile_frontier,mob:exile_frontier:foundry_keeper,The Foundry Keeper,boss,4,talk to the bound Archivist in the Archive at night; it wakes at its casting bench in the Foundry hall; level band 28-36,,,,keep,none,,"drops: Keeper's Crucible (core: the metal of the Kindled Crucible that summons the Slag Regent), 8-14 scorchsteel ingots, 3-6 gold ingots; sets boss/foundry_keeper, which frees the Archivist and the Mechanist and unseals the Descent; plan docs/bosses/06-foundry-keeper.md, fight rework #561"
 nova_structures,loot:minecraft:chests/illager_mansion/*,"Dungeons and Taverns' new minecraft: tables (manor, its fortress pieces, jungle and swamp houses, ruins)",loot,1,by the ring each chest stands in,,,,loot,datapack,,"19 new paths, none colliding with the vanilla family's tables; graded by structure_loot.py (its Nether glob takes nether_fortress/*)"
@@ -856,7 +854,7 @@ exile_frontier,exile_frontier:tuned_core,Tuned Core,item,1,The Tolling Ring's bo
 exile_frontier,exile_frontier:keepers_crucible,Keeper's Crucible,block,4,The Foundry Keeper's boss core: every fighter in the kill gets one (boss shares),,,,keep,none,,verb: lets a smeltery alloy: set into or against a Tinkers smeltery (or by an alloyer); with magma cream it becomes the Kindled Crucible; the iron backpack takes one
 exile_frontier,exile_frontier:scorchsteel_ingot,Scorchsteel Ingot,item,4,The Foundry Keeper drops 8-14; the Foundry's lower chests and vaults,,,,keep,none,,"verb: a Tinkers head material, Scorching: harder on what burns; tossed into a flower-ringed pool it opens the Twilight Forest; five accessory combinations take it"
 exile_frontier,exile_frontier:kindled_crucible,Kindled Crucible,item,5,"A Keeper's Crucible (Act 4's drop), four magma cream and a cobalt ingot (#c:ingots/cobalt, Act 5) on the stump",,,,recipe,datapack,,"verb: calls the Slag Regent: used within 48 blocks of the Nether landing, it relights the cold great furnace; the cobalt makes the fight end Act 5 instead of opening it (#1326)"
-exile_frontier,exile_frontier:regents_ember,Regent's Ember,item,5,The Slag Regent's boss core: every fighter in the kill gets one (boss shares),,,,keep,none,,verb: fires cobalt into Cinderite: the Ember and four cobalt ingots on the stump make four Cinderite ingots (exile_frontier:cinderite_ingot_from_ember, #1337). Create's superheat is the blaze cake's (Act 4), so the Ember gates no heat
+exile_frontier,exile_frontier:regents_ember,Regent's Ember,item,5,The Slag Regent's boss core: every fighter in the kill gets one (boss shares),,,,keep,none,,"verb: fires cobalt into Cinderite: the Ember and four cobalt ingots on the stump make four Cinderite ingots (exile_frontier:cinderite_ingot_from_ember, #1337). Create's superheat is the blaze cake's (Act 4), so the Ember gates no heat"
 exile_frontier,exile_frontier:cinderite_ingot,Cinderite Ingot,item,5,The Slag Regent drops 4-7; a Regent's Ember fires four cobalt ingots into four on the stump,,,,keep,none,,"verb: cuts Foundry stone: Exile Tinkers' cinderite (head, handle, binding; forged at a seething blaze) is in #exile_tinkers:foundry_breakers, and its trait Slagcutter cuts that stone faster than cobalt and its alloys, which only pass the line (#65, #1337); Mystical Agriculture's seed takes it too"
 exile_frontier,exile_frontier:storm_lens,Storm Lens,item,5,"Glass, three cobalt ingots (#c:ingots/cobalt, Act 5) and a lightning rod on the stump; the Gale Orrery is an Act 5 fight",,,,recipe,datapack,,"verb: calls the Gale Orrery: held to a lightning rod above y 140 in a thunderstorm; cobalt, not copper (an Act 0 metal), so the fight ends Act 5 instead of opening it (#1326)"
 exile_frontier,exile_frontier:orrery_gimbal,Orrery Gimbal,item,5,The Gale Orrery's boss core: every fighter in the kill gets one (boss shares),,,,keep,none,,"verb: opens wings: the Tinkers wings modifier takes one, with a wing membrane and two phantom membranes (in place of the two cobalt ingots, #1337); the Aether's lock shows it"
@@ -865,4 +863,26 @@ exile_frontier,exile_frontier:gale_orrery_spawn_egg,Gale Orrery Spawn Egg,item,0
 exile_frontier,exile_frontier:resident_spawn_egg,Town Folk Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 exile_frontier,exile_frontier:slag_regent_spawn_egg,Slag Regent Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 exile_frontier,exile_frontier:tolling_ring_spawn_egg,Tolling Ring Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
+mes,structure:mes:enderbloom_grove,Moog's End Structures (25 sets),structure,8,"The outer End (Act 8), on Nullscape's islands",,,,worldgen,datapack,,"verb: set dressing: an outer End landmark with no loot (a grove of enderblooms, a ring of spikes)"
+mes,structure:mes:enderpin_spikes,Moog's End Structures (25 sets),structure,8,"The outer End (Act 8), on Nullscape's islands",,,,worldgen,datapack,,"verb: set dressing: an outer End landmark with no loot (a grove of enderblooms, a ring of spikes)"
+mes,structure:mes:astral_hideaway,Moog's End Structures (25 sets),structure,8,"The outer End (Act 8), on Nullscape's islands",,,,worldgen,datapack,,"verb: landmark: an outer End hideout and shrine whose chests and lecterns stand empty (no loot table, no book: #1403 open item)"
+mes,structure:mes:manuscript_shrine,Moog's End Structures (25 sets),structure,8,"The outer End (Act 8), on Nullscape's islands",,,,worldgen,datapack,,"verb: landmark: an outer End hideout and shrine whose chests and lecterns stand empty (no loot table, no book: #1403 open item)"
+create_ltab,structure:create_ltab:cave_ruins,Let The Adventure Begin structures,structure,0,Create ruins in the Wake to Frontier rings,,,,keep,none,,"verb: salvage site: a dripstone-cave mining rig of five mechanical drills, gearboxes and a rope pulley, with pots of crushed raw copper and iron and a blast furnace holding iron (fixed contents, no loot table)"
+create_ltab,structure:create_ltab:jungle_well,Let The Adventure Begin structures,structure,0,Create ruins in the Wake to Frontier rings,,,,keep,none,,"verb: salvage site: a deep jungle well with two mechanical pumps, hose pulleys, pipes and hand cranks to take (no chest)"
+additionalstructures,structure:additionalstructures:well_*,Wells,structure,-,Not generated,,,,cut,datapack,structure:exile_wilderness:old_well,"a well: our wayside Old Well does the job; rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:camp_*,Camps,structure,-,Not generated,,,,cut,datapack,structure:exile_wilderness:cold_camp,"a campsite: our wayside Cold Camp; rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:pyramid_1,Pyramid 1,structure,-,Not generated,,,,cut,datapack,structure:exile_wilderness:reliquary,"a small desert pyramid: the Reliquary rebuilt it (#157); rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:pyramid_2,Pyramid 2,structure,-,Not generated,,,,cut,datapack,structure:exile_wilderness:reliquary,"a small desert pyramid: the Reliquary rebuilt it (#157); rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:palm_*,Palms,structure,-,Not generated,,,,cut,datapack,mod:dynamictrees,"a static tree: Dynamic Trees owns trees, palms included (nature family, #812); rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:dead_tree_*,Dead trees,structure,-,Not generated,,,,cut,datapack,mod:dynamictrees,"a static tree: Dynamic Trees owns trees (nature family); rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:cactus_*,Cacti,structure,-,Not generated,,,,cut,datapack,mod:dynamictrees,"a static cactus: Dynamic Trees Plus grows cacti (nature family); rule 1, one structure per job, as Moog's, Trek's and D&T's were (families/bosses.md); set at frequency 0 (#1403)"
+additionalstructures,structure:additionalstructures:tomb_4,Tomb 4,structure,1,Not generated: no structure set lists it,,,,hide,none,,"in no structure set, so it never generates (the tombs set lists tomb_1 to tomb_3 and the desert tombs)"
 underground_bunkers,structure:underground_bunkers:underground_bunker,Underground bunker (Buried Vault),structure,3,"from frontier, levels 20-28",,,,worldgen,datapack,,"Keep. Verb: a buried vault to break into, at y -20 under the Frontier and out (held by RingStructures, #618): corridors, catwalks, spawner rooms, TNT traps and lever doors. Thinned to 48/24 chunks; black concrete out of its palette; chests by structure_loot.py at Act 3, the treasure room Act 4. Adopted as an Artificer vault. In-world checks #1466"
+exile_frontier,structure:exile_frontier:ziggurat,The Ziggurat,structure,3,"one per Scintillant Sands patch, raised in code at its heart; Exile level 20 at floor 1 to 100 at the apex",,,,keep,none,,"verb: a 27-floor roguelike climb of combat, parkour and glyph trials; leave when a floor is clear (abandoned for good) or climb on; a death inside deletes the inventory and collapses it (docs/ziggurat.md)"
+exile_frontier,loot:exile_frontier:chests/ziggurat/*,Ziggurat reward chests,loot,3,"a cleared floor's chest by its Egress Stone: band 1 to 9 by terrace, apex table on floor 27",,,,loot,datapack,,"coins, glimmer crystals, amethyst, gold, bellbronze; diamond from band 2, scorchsteel from 3, cinderite and foundry_vault from 5; no vanilla gear; emptied when the ziggurat is abandoned"
+exile_frontier,exile_frontier:ziggurat_seal,Ziggurat Seal,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
+exile_frontier,exile_frontier:egress_stone,Egress Stone,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
+exile_frontier,exile_frontier:ziggurat_ward,Ziggurat Ward,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
+exile_frontier,exile_frontier:glyph_tile,Glyph Tile,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
+exile_frontier,exile_frontier:sinking_sand,Sinking Sand,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
+exile_frontier,exile_frontier:trial_plate,Trial Plate,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"

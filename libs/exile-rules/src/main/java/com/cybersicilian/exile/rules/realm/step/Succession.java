@@ -20,7 +20,8 @@ import java.util.Set;
 /**
  * Step 5: each title whose holder died passes by the dead holder's people's law (see {@link Heirs}). Passed-over kin
  * keep a claim; an ambitious claimant strong enough contests with a war. A title with no heir goes to the liege, or
- * a reeve's family takes the seat; a higher title with no heir dissolves. A house with nobody left ends.
+ * a reeve's family takes the seat; a higher title with no heir dissolves. A house with nobody left ends; its
+ * heirlooms stay in the hall of whoever took its seat, else they are lost.
  */
 final class Succession {
     private Succession() {
@@ -144,13 +145,12 @@ final class Succession {
                     liegeHolder, h.liege(), 0, h.titheRatePermille(), 60, Why.LIEGE_TOOK));
         } else if (h.rank() == Rank.BARONY) {
             Culture cu = ix.culture(h.culture());
-            String key = cu.names().houseKey(x.pick(h.id().v(), 3, Math.max(1, cu.names().houses().size())),
-                    houseKeys(x));
+            String key = cu.names().houseKey(x.pick(h.id().v(), 3, 1 << 16), houseKeys(x));
             House house = new House(new HouseId(x.newId()), cu.id(), key,
                     Double.doubleToLongBits(x.roll(h.id().v(), 4)), false, x.turn, 0);
             Person.Sex sex = x.roll(h.id().v(), 5) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
             PersonId fid = new PersonId(x.newId());
-            Person founder = new Person(fid, house.id(), x.given(cu, fid.v()),
+            Person founder = new Person(fid, house.id(), x.name(cu, house.id(), fid.v(), List.of()).given(), 1,
                     x.turn - x.t.adultTurns() - x.pick(h.id().v(), 6, 40), 0, sex, Optional.empty(), Optional.empty(),
                     Optional.empty(), EnumSet.of(Vitals.rolled(x, cu, h.id().v())), List.of(), Optional.empty());
             x.emit(new HouseRaised(x.head(40, seat, house.id().v(), founder.id().v()), house, founder));
@@ -181,15 +181,64 @@ final class Succession {
         Index ix = x.ix;
         Set<Integer> raised = new HashSet<>();
         for (var e : x.events()) if (e instanceof HouseRaised r) raised.add(r.house().id().v());
-        for (House h : ix.s.houses()) {
-            if (!h.living() || h.player() || raised.contains(h.id().v()) || !ix.members(h.id()).isEmpty()) continue;
+        List<House> ending = ix.s.houses().stream().filter(h -> h.living() && !h.player()
+                && !raised.contains(h.id().v()) && ix.members(h.id()).isEmpty()).toList();
+        for (House h : ending) {
             LandId home = Vitals.home(ix, h.id());
             HouseEnded end = x.emit(new HouseEnded(x.head(45, home, h.id().v()), h.id()));
+            Set<HouseId> gone = new HashSet<>();
+            ending.forEach(o -> gone.add(o.id()));
+            Optional<HouseId> seatHeir = ix.s.holdings().stream()
+                    .filter(held -> ix.houseOf(held).equals(Optional.of(h.id())))
+                    .sorted(Comparator.comparing(Holding::rank).reversed().thenComparing(Holding::id))
+                    .map(held -> seatTakenBy(x, held)).flatMap(Optional::stream).findFirst()
+                    .or(() -> kinHouse(ix, h))
+                    .filter(k -> !gone.contains(k) && (raised.contains(k.v()) || ix.house(k).living()));
             for (Artifact a : ix.s.artifacts()) {
                 if (!a.holder().equals(Optional.of(h.id()))) continue;
-                x.emit(new ArtifactMoved(x.head(40, home, List.of(end.cause()), a.id().v()), a.id(),
-                        Optional.empty(), home.equals(LandId.NONE) ? Optional.empty() : Optional.of(home)));
+                x.emit(new ArtifactMoved(x.head(40, home, List.of(end.cause()), a.id().v()), a.id(), seatHeir,
+                        home.equals(LandId.NONE) || seatHeir.isPresent() ? Optional.empty() : Optional.of(home),
+                        Loss.EXTINCTION));
             }
         }
+    }
+
+    /**
+     * Where an ended house's heirlooms go: the house that took its seat this step (its liege, or a reeve's family),
+     * else the house its latest members married into or were born of; with neither, they are lost.
+     */
+    private static Optional<HouseId> seatTakenBy(Ctx x, Holding seat) {
+        for (int i = x.events().size() - 1; i >= 0; i--) {
+            switch (x.events().get(i)) {
+                case HeirSucceeded s when s.holding().equals(seat.id()) -> {
+                    return Optional.of(s.heirHouse());
+                }
+                case HoldingChangedHands c when c.holding().equals(seat.id()) -> {
+                    return c.holder().flatMap(p -> houseOf(x, p));
+                }
+                default -> { }
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<HouseId> kinHouse(Index ix, House ended) {
+        List<Person> line = ix.s.people().stream().filter(p -> p.house().equals(ended.id())).toList();
+        for (int i = line.size() - 1; i >= 0; i--) {
+            Person p = line.get(i);
+            for (Optional<PersonId> k : List.of(p.spouse(), p.mother(), p.father())) {
+                Optional<HouseId> h = k.map(ix::person).map(Person::house).filter(o -> !o.equals(ended.id()))
+                        .filter(o -> ix.house(o).living());
+                if (h.isPresent()) return h;
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<HouseId> houseOf(Ctx x, PersonId p) {
+        Person known = x.ix.person(p);
+        if (known != null) return Optional.of(known.house());
+        return x.events().stream().filter(HouseRaised.class::isInstance).map(HouseRaised.class::cast)
+                .filter(r -> r.founder().id().equals(p)).map(r -> r.house().id()).findFirst();
     }
 }

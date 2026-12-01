@@ -600,6 +600,20 @@
   "exile_core.alchemy.ingredient.egg": "Egg",
   "exile_core.alchemy.ingredient.iodine": "Iodine",
   "exile_core.alchemy.ingredient.firework_star": "Firework star",
+  "exile_core.alchemy.ingredient.autumn_crocus": "Autumn crocus",
+  "exile_core.alchemy.ingredient.mint": "Mint",
+  "exile_core.alchemy.ingredient.agave": "Agave",
+  "exile_core.alchemy.ingredient.foxfire": "Foxfire",
+  "exile_core.alchemy.ingredient.carbuncle_flesh": "Carbuncle flesh",
+  "exile_core.alchemy.ingredient.composer_organ": "Composer organ",
+  "exile_core.alchemy.ingredient.porcelain_shard": "Porcelain shard",
+  "exile_core.alchemy.ingredient.acid_gland": "Acid gland",
+  "exile_core.alchemy.ingredient.flyer_stinger": "Flyer stinger",
+  "exile_core.alchemy.ingredient.pincer_claw": "Pincer claw",
+  "exile_core.alchemy.ingredient.charger_horn": "Charger horn",
+  "exile_core.alchemy.ingredient.digging_claw": "Digging claw",
+  "exile_core.alchemy.ingredient.tanker_plate": "Tanker plate",
+  "exile_core.alchemy.ingredient.plasma_bladder": "Plasma bladder",
   "exile_core.alchemy.ingredient.mandrake": "Mandrake",
   "exile_core.alchemy.ingredient.sunfire_tomato": "Sunfire tomato",
   "exile_core.alchemy.ingredient.chillberries": "Chillberries",
@@ -3996,5 +4010,6 @@
   "block.exile_core.hay_hybrid_birds_swan_nest": "Hay Nest of Swan Eggs",
   "block.exile_core.twig_hybrid_birds_swan_nest": "Twig Nest of Swan Eggs",
   "block.exile_core.hay_hybrid_birds_turkey_nest": "Hay Nest of Turkey Eggs",
-  "block.exile_core.twig_hybrid_birds_turkey_nest": "Twig Nest of Turkey Eggs"
+  "block.exile_core.twig_hybrid_birds_turkey_nest": "Twig Nest of Turkey Eggs",
+  "filled_map.exile_core.captains_map": "Captain's Map"
 }

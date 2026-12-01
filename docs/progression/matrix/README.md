@@ -67,11 +67,11 @@ Use these when you link to a hub; the family that owns the mod uses the same ids
 | Mod | Subsystems |
 | --- | --- |
 | `minecraft` | `terrain` (stone, clay, sand, flint, ores in the world), `wood`, `farming` (crops, animals), `mobs`, `nether`, `end` |
-| `exile_core` | `skills`, `stations`, `body`, `food`, `fire`, `pottery`, `alchemy`, `stockpiles`, `ledger`, `hints`, `wiring`, `congruency`, `finite`, `home`, `kits`, `climate` |
+| `exile_core` | `skills`, `stations`, `body`, `food`, `fire`, `pottery`, `alchemy`, `chemistry`, `taxonomy`, `stockpiles`, `ledger`, `hints`, `wiring`, `congruency`, `finite`, `home`, `kits`, `climate` |
 | `exile_commons` | `towns`, `market`, `keeping` |
 | `exile_frontier` | `bosses`, `foundry`, `biomes`, `residents`, `bestiary` |
 | `exile_legends` | `chronicle`, `folk`, `raids`, `roads`, `hazards`, `calling` |
-| `exile_tinkers` | `bridge`, `modifiers`, `act0_tools` |
+| `exile_tinkers` | `bridge`, `modifiers`, `act0_tools`, `assembly`, `molten` |
 | `create` | `kinetics`, `processing`, `fluids`, `logistics`, `trains` |
 | `createaddition` | `power` |
 | `tconstruct` | `smeltery`, `tools` |

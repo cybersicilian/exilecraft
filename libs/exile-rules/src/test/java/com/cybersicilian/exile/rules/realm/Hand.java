@@ -29,7 +29,7 @@ final class Hand {
             List<LandId> nb = new ArrayList<>();
             if (i > 0) nb.add(new LandId(i - 1));
             if (i < landCount - 1) nb.add(new LandId(i + 1));
-            lands.add(new Land(new LandId(i), "region_" + i, 1, "plain", 40, nb, List.of()));
+            lands.add(new Land(new LandId(i), "region_" + i, "Testmoor " + i, 1, "plain", 40, nb, List.of()));
         }
     }
 
@@ -41,7 +41,7 @@ final class Hand {
 
     Person person(HouseId house, int bornTurn, Person.Sex sex, Person mother, Person father, TraitTag... traits) {
         PersonId id = new PersonId(next++);
-        Person p = new Person(id, house, "Test" + id.v(), bornTurn, 0, sex,
+        Person p = new Person(id, house, "Test" + id.v(), 1, bornTurn, 0, sex,
                 Optional.ofNullable(mother).map(Person::id), Optional.ofNullable(father).map(Person::id),
                 Optional.empty(), traits.length == 0 ? Set.of() : EnumSet.copyOf(Arrays.asList(traits)), List.of(),
                 Optional.empty());

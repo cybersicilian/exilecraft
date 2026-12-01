@@ -13,10 +13,12 @@ import java.util.Set;
 /**
  * A named member of a house. {@code given} is the entry the core picked from its people's
  * {@code RankNames.given()} at birth (a plain word or lang key; "" only for records older than names), stored so
- * every reader (Chronicle, rumours, the Archive, the simulation server) renders the same name forever. Ages count in
- * turns (seasons); {@code diedTurn} 0 means living.
+ * every reader (Chronicle, rumours, the Archive, the simulation server) renders the same name forever.
+ * {@code ordinal} is which bearer of that name in the house this is (1 for the first; a second Kestra of the house,
+ * named for her grandmother, is 2 and renders "Kestra II"); it belongs to the person, never to the house. Ages count
+ * in turns (seasons); {@code diedTurn} 0 means living.
  */
-public record Person(PersonId id, HouseId house, String given, int bornTurn, int diedTurn, Sex sex,
+public record Person(PersonId id, HouseId house, String given, int ordinal, int bornTurn, int diedTurn, Sex sex,
                      Optional<PersonId> mother, Optional<PersonId> father, Optional<PersonId> spouse,
                      Set<TraitTag> traits, List<String> deeds, Optional<String> epithetKey) {
     public enum Sex { FEMALE, MALE }
@@ -25,6 +27,7 @@ public record Person(PersonId id, HouseId house, String given, int bornTurn, int
         traits = traits.isEmpty() ? EnumSet.noneOf(TraitTag.class) : EnumSet.copyOf(traits);
         deeds = List.copyOf(deeds);
         given = given == null ? "" : given;
+        ordinal = Math.max(1, ordinal);
     }
 
     public boolean alive() {
@@ -40,22 +43,24 @@ public record Person(PersonId id, HouseId house, String given, int bornTurn, int
     }
 
     public Person died(int turn) {
-        return new Person(id, house, given, bornTurn, turn, sex, mother, father, spouse, traits, deeds, epithetKey);
+        return new Person(id, house, given, ordinal, bornTurn, turn, sex, mother, father, spouse, traits, deeds,
+                epithetKey);
     }
 
     public Person married(PersonId to) {
-        return new Person(id, house, given, bornTurn, diedTurn, sex, mother, father, Optional.of(to), traits, deeds,
-                epithetKey);
+        return new Person(id, house, given, ordinal, bornTurn, diedTurn, sex, mother, father, Optional.of(to), traits,
+                deeds, epithetKey);
     }
 
     public Person withDeed(String deed) {
         List<String> d = new ArrayList<>(deeds);
         d.add(deed);
-        return new Person(id, house, given, bornTurn, diedTurn, sex, mother, father, spouse, traits, d, epithetKey);
+        return new Person(id, house, given, ordinal, bornTurn, diedTurn, sex, mother, father, spouse, traits, d,
+                epithetKey);
     }
 
     public Person withEpithet(String key) {
-        return new Person(id, house, given, bornTurn, diedTurn, sex, mother, father, spouse, traits, deeds,
+        return new Person(id, house, given, ordinal, bornTurn, diedTurn, sex, mother, father, spouse, traits, deeds,
                 Optional.of(key));
     }
 

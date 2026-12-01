@@ -92,6 +92,20 @@ def load(idxdir):
                 tags[t] = vals
             else:
                 tags[t] |= vals
+        # our fluid tags too: a recipe that asks for #c:molten_adamant is no hole when our data pack or Exile Tinkers
+        # fills the tag (only the jars' fluid tags were read, so every pour into our own molten metals read as empty)
+        for p in glob.glob(os.path.join(base, "*/tags/fluid/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/fluids/**/*.json"), recursive=True):
+            rel = os.path.relpath(p, base).split(os.sep)
+            t = rel[0] + ":fluid/" + "/".join(rel[3:])[:-5]
+            try:
+                j = json.load(open(p))
+            except Exception:
+                continue
+            vals = set(x if isinstance(x, str) else x.get("id", "") for x in j.get("values", []))
+            if j.get("replace"):
+                tags[t] = vals
+            else:
+                tags[t] |= vals
     # data pack recipes
     touched, disabled = {}, set()
     for p in glob.glob(os.path.join(DP, "*/recipe/**/*.json"), recursive=True):
@@ -108,7 +122,8 @@ def load(idxdir):
             recipes[r] = j
             touched[r] = j
     rules = recipe_rules.load()
-    disabled |= rules.remove.exact     # removed by a rule, whether or not the index knows the recipe
+    # removed by a rule, whether or not the index knows the recipe; a keep wins, as it does in Core's RecipeRules
+    disabled |= {r for r in rules.remove.exact if not rules.keep.matches(r)}
     for r in rules.drop(recipes):
         disabled.add(r)
         touched.pop(r, None)
@@ -147,6 +162,8 @@ def load(idxdir):
             for m in d.get("mods", []):
                 if m.get("id"):
                     mods.add(m["id"])
+            if not d.get("mods"):  # a source folder of ours (no mods.toml): its registered namespaces are its mods
+                mods.update(i.split(":")[0] for i in d.get("items", []) + d.get("blocks", []) if ":" in i)
             for sub in d.get("jarjar", {}).values():
                 mw(sub)
         mw(d)
@@ -198,7 +215,8 @@ def load(idxdir):
 OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
 IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
            "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material",
-           "activation_item")  # a Goety ritual takes its activation item
+           "activation_item",  # a Goety ritual takes its activation item
+           "offerings", "center")  # Hexalia's ritual table: what is offered round the centre item
 
 
 def tag_key(tag):
@@ -224,6 +242,8 @@ def recipe_io(j, world):
             for k, v in o.items():
                 if k in ("neoforge:conditions", "conditions", "type"):
                     continue
+                if k in ("item", "id") and isinstance(v, str):
+                    continue  # read above: walking into it again counted {"result": {"id": x}} twice
                 rec(v, k if k in OUT_KEYS + IN_KEYS else key)
         elif isinstance(o, list):
             for v in o:

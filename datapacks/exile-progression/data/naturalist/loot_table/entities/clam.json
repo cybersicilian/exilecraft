@@ -1,0 +1,32 @@
+{
+  "_comment": "Fauna family (#1403): Naturalist's clam is the duplicate animal (its spawn is removed; Spawn's clam is the pack's). Its table gave naturalist:clam_meat, which the ledger hides, so a clam from a spawn egg gives the pack's clam instead. Counts as Naturalist's.",
+  "random_sequence": "naturalist:entities/clam",
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "spawn:clam",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1.0
+            },
+            {
+              "function": "minecraft:enchanted_count_increase",
+              "enchantment": "minecraft:looting",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

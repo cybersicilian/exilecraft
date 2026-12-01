@@ -13,7 +13,7 @@ eternalnether,eternalnether:gilded_netherite_shield,Gilded Netherite Shield,item
 eternalnether,eternalnether:gilded_netherite_shield_blocking,,item,4,not offered,,,,hide,none,,Model state
 eternalnether,mob:eternalnether:corpor,Corpor,mob,4,Catacombs,,,,loot,datapack,,drops: no gear
 eternalnether,mob:eternalnether:piglin_hunter,Piglin Hunter,mob,4,"Piglin Manors, crimson forests",,,,loot,datapack,,drops: no gear
-eternalnether,mob:eternalnether:piglin_prisoner,Piglin Prisoner,mob,4,Catacomb cells: free one,,,,loot,datapack,,drops: no gear
+eternalnether,mob:eternalnether:piglin_prisoner,Piglin Prisoner,mob,4,Catacomb cells: free one,,,,loot,datapack,,verb: rescued: offer gold through its catacomb cell and it follows its rescuer and fights beside them (PiglinPrisoner.rescue); drops: no gear
 eternalnether,mob:eternalnether:warped_enderman,Warped Enderman,mob,5,"the Citadel only, warped forests; Enderman Overhaul owns the biome's endermen (#647)",,,,loot,datapack,,verb: drops ender pearls (#1237; its warped pearl is merged into the pearl); drops: no gear
 eternalnether,mob:eternalnether:wex,Wex,mob,4,Catacombs and YUNG's fortresses,,,,loot,datapack,,drops: no gear
 eternalnether,mob:eternalnether:wither_skeleton_horse,Withered Skeleton Horse,mob,4,ridden by the Wither Skeleton Knights,,,,loot,datapack,,drops: no gear

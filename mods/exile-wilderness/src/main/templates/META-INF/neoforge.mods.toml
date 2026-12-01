@@ -34,6 +34,14 @@ file="META-INF/accesstransformer.cfg"
     ordering="NONE"
     side="BOTH"
 
+# Landmark founders and keepers are named by Exile Core's name engine (docs/naming.md).
+[[dependencies.${mod_id}]]
+    modId="exile_core"
+    type="required"
+    versionRange="[0.1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[dependencies.${mod_id}]]
     modId="terrablender"
     type="optional"

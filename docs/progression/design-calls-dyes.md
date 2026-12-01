@@ -36,3 +36,25 @@ below took the sensible default (rule 10); Ian can overturn any of them.
     made with a dye). They move to the textile room's dye vat when #1188 builds it. Why: no hole while the vat waits.
 11. **Shader packs get a tint.** Under Iris a dyed piece draws as a plain tint of its first colour; the animated looks
     need shaders off. Why: custom core shaders under a shader pack can draw nothing or crash; a tint is safe.
+
+## Paint (Ian, 2026-12-01: "Can we also extend this to paint as well?")
+
+12. **Paint is Terraria's, held to the every-mod rule.** Ian's rule from the frameworks audit stands: "if you're going
+    to support painting, it should be supported by every mod consistently". So paint tints any placed block of any mod,
+    and it is built only once a spike ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554)) shows that
+    every way a block is drawn can take the tint (the vanilla and Sodium meshers, block entity renderers, Create's
+    Flywheel parts). If one path can't, Ian decides between paint on every block but those and no paint.
+    `mechanic:in_world_painting` moves from cut to hook; the partial systems stay off.
+13. **Sixteen colours, as a tint.** Paint uses the 16 plain colours only (no colour beyond the 16 comes back), drawn
+    over the block's texture. It does not replace the crafted dyed variants: wool, concrete and glass keep theirs, and
+    paint covers what has no dyed form. Why: rule 3 keeps every 16-colour set whole, and a tint adds a verb (colour a
+    build in place) without a 17th colour.
+14. **Two coats, no paint effects.** Glow Coat (Terraria's illuminant: full bright, no light) and Ghost Coat (Terraria's
+    echo: hidden unless you hold a wrench or wear goggles, the facade rule) each add a verb. Terraria's shadow and
+    negative paints are only colours or need a terrain shader, and animated looks on terrain would cost every chunk
+    mesh, so they stay on what you wear (lean).
+15. **Binders from both kingdoms.** An egg (tempera), honeycomb (beeswax) or the kitchen's plant oil binds a paint, so
+    paint joins the plant and animal overlap with no new item.
+16. **One pot is brush, roller and sprayer.** Use paints a block, sneak-use paints the nine in the clicked face, a pot
+    in the off hand paints what you place, and soap scrapes it off. Why: fewer clicks, and three tools would be three
+    items for one verb. Breaking a block loses its paint (it drops plain).

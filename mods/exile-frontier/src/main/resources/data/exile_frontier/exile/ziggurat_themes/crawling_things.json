@@ -1,0 +1,20 @@
+{
+  "min_floor": 1,
+  "max_floor": 15,
+  "weight": 10,
+  "monsters": [
+    {
+      "entity": "minecraft:spider",
+      "weight": 4
+    },
+    {
+      "entity": "minecraft:cave_spider",
+      "weight": 3
+    },
+    {
+      "entity": "minecraft:silverfish",
+      "weight": 2
+    }
+  ],
+  "champion": "minecraft:spider"
+}

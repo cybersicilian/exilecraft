@@ -516,3 +516,30 @@ the structure's own vaults); exploration maps stay. No new coin pools.
   lands.
 - Trek's many snowy and icy pieces resolve to Wake through broad biome tags (Terralith shrublands); kept at Act 0
   (default) rather than floored to Hardlands. The Lens survey decides.
+
+## 2026-12-01: weave pass, the purpose audit's structures (#1403)
+
+The purpose audit (`tools/progression/check_purpose.py`) listed 177 structures of this family with no job. All are
+settled in `ledger/bosses.csv`:
+
+- **Scenery on purpose** (`verb:` on the row): Moog's log piles, lantern posts, boulders, statues and follies (35),
+  Explorify's two guide posts, six common Trek scraps, three D&T remnants, Create LTAB's cave rig and jungle well
+  (salvage sites: their Create parts are Act 0 to 1), four of Moog's End landmarks, and Additional Structures as a
+  whole on its glob row (124 of its 198 hold no chest; the hook #589 stays). `docs/worldgen.md` "Storytelling through
+  the world" wants this set dressing.
+- **Additional Structures duplicates cut** (rule 1, one structure per job, as the 29 Nov pass cut the same kinds
+  from Moog's, Trek, Explorify and D&T): its wells (to our Old Well), camps (Cold Camp), the two small pyramids (the
+  Reliquary) and its static palms, dead trees and cacti (Dynamic Trees). Each set is at frequency 0 in
+  `datapacks/exile-progression/data/additionalstructures/worldgen/structure_set/` (`wells`, `camps`, `pyramids`,
+  `trees`). Not booted.
+- **Never generated** (`hide`): `additionalstructures:tomb_4` and `trek:nether/common/nether_pillar` are in no
+  structure set.
+- **Mowzie's Elokosa**: the jar registers `elokosa_howler` and `elokosa_follower_howler`; the ledger's
+  `mob:mowziesmobs:elokosa` named neither, so the follower had no level band. The row is now the follower's. Both
+  roll `mowziesmobs:entities/elokosa` (the moon paws).
+
+Open, for an issue each: fixed chest contents that the loot rules can't reach (Goety's Royal Tribute holds a
+`minecraft:diamond_hoe`; Moog's lamp chest holds bread and charcoal), Moog's End Manuscript Shrine and Astral
+Hideaway with empty chests and bare lecterns, and the same-kind pairs still standing (Additional Structures' villager
+statues, rocks, fossils, log scraps and Nether pillars beside Moog's and Trek's; its `meteor` beside Frontier's
+craters): #589's tour decides those.

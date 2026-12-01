@@ -1310,7 +1310,8 @@
   "new_items": {
     "_note": "Items this roster needs that the pack does not have yet; the checker accepts these ids without an index entry.",
     "exile_wilderness:cochineal": "scale insects brushed off Blooming Nature's prickly pear cactus (a chance when it is broken or harvested); a red dyestuff",
-    "exile_core:wearable_dye": "the one wearable dye item: a vial whose kind (exile_core:dye_kind) or blend colours are a data component"
+    "exile_core:wearable_dye": "the one wearable dye item: a vial whose kind (exile_core:dye_kind) or blend colours are a data component",
+    "exile_core:paint": "the one paint item: a pot of paint whose colour or coat is a data component (exile_core:paint), 32 uses"
   },
   "slots": {
     "rows": [
@@ -1323,6 +1324,58 @@
     "accepts": "any of the 16 plain dyes (tint) or a wearable dye",
     "shows": "the dye in a row colours whatever is drawn in that row: the vanity item if there is one, else the armour; the cape row colours the cloak",
     "consumed": false
+  },
+  "paint": {
+    "_note": "Terraria's paint: a tint of the 16 colours and two coats on any placed block of any mod (docs/dyes.md \u00a7 Paint). Built only when every way a block is drawn can take it (#1554); the build is #1555.",
+    "item": "exile_core:paint",
+    "uses": 32,
+    "binders": [
+      {
+        "item": "minecraft:egg",
+        "kingdom": "animal",
+        "what": "egg tempera"
+      },
+      {
+        "item": "minecraft:honeycomb",
+        "kingdom": "animal",
+        "what": "beeswax, as in encaustic"
+      },
+      {
+        "item": "culturaldelights:cooking_oil",
+        "kingdom": "plant",
+        "what": "the kitchen's one plant oil, a drying oil"
+      }
+    ],
+    "binder_tag": "exile_core:paint_binders",
+    "colours": "each of the 16 plain dyes, drawn as a multiply by its texture diffuse colour",
+    "coats": [
+      {
+        "id": "glow_coat",
+        "name": "Glow Coat",
+        "act": 1,
+        "sources": [
+          "minecraft:glow_ink_sac",
+          "minecraft:glow_berries"
+        ],
+        "does": "the block is drawn at full brightness in the dark; it gives no light (Terraria's illuminant coating)"
+      },
+      {
+        "id": "ghost_coat",
+        "name": "Ghost Coat",
+        "act": 0,
+        "sources": [
+          "minecraft:phantom_membrane"
+        ],
+        "does": "the block is not drawn unless you hold a wrench or wear goggles, as wires behind facades; you still bump into it (Terraria's echo coating)"
+      }
+    ],
+    "use": {
+      "pot": "use on a block: paints it, one use",
+      "roller": "sneak-use: the block and its eight neighbours in the clicked face's plane, one use each",
+      "sprayer": "a pot in the off hand paints every block you place",
+      "scraper": "soap used on a painted block clears its paint and coats"
+    },
+    "holds": "one colour and either or both coats per block; lost when the block is broken or replaced, kept through state changes (a door opening)"
   },
   "rare_plants_note": "Each plant grows only in its biome tag exile_wilderness:dye_plant/<id>, which lists biomes that exist now. A plant whose planned pack biome is not built yet lives in its stand-ins (rule 9) and moves when the biome lands (docs/biomes.md)."
 }

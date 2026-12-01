@@ -18,7 +18,7 @@ import java.util.List;
  * @param name      its own name ({@code Belarth})
  * @param epithet   what it is known as ({@code the Silver Crown of Ashford})
  * @param title     the name as shown ({@code Belarth, the Silver Crown of Ashford}), within the anvil's limit
- * @param trait     its artifact trait: always its main material's role
+ * @param trait     its artifact trait: its main material's role worded for its form, else its form's verb
  * @param stats     what it does, by its form's kind
  * @param history   its history, one sentence per event, oldest first
  * @param art       the parts its sprite is assembled from
@@ -38,11 +38,12 @@ public record Artifact(String id, ArtifactForm form, int act, int level, Scaling
     public record PartMaterial(Part part, ArtifactMaterial material) {}
 
     /**
-     * The artifact trait, from the main material's signature role (rule 11).
+     * The artifact trait (#1425): the main material's signature role as worded for the form's family (rule 11), or
+     * the form's own verb where that role has no wording there.
      *
-     * @param id       {@code artifact_} plus the material's trait id
-     * @param material the material it comes from
-     * @param text     a line that carries the material's role
+     * @param id       {@code artifact_} plus the material's trait id, or plus the form's verb id on the fallback
+     * @param material the main material
+     * @param text     a line that carries the role's wording, or the form's verb
      */
     public record Trait(String id, String material, String text) {}
 

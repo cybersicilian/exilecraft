@@ -22,7 +22,8 @@ import java.util.Set;
 
 /**
  * Step 7: unmarried adult heirs, highest rank first, seek a match: score = R + 15·claimGain + 10/(1 + rankGap), wed at
- * 40 or better on a coin flip. A marriage between houses brings an alliance, a claim on the other's seat, and an end
+ * 40 or better on a coin flip, never within one house, close kin (parent, grandparent, sibling) or one given name.
+ * A marriage between houses brings an alliance, a claim on the other's seat, and an end
  * to the grudges between them.
  */
 final class Matchmaking {
@@ -43,7 +44,7 @@ final class Matchmaking {
             Optional<PlayerOrder> order = x.order(a.house(), PlayerOrder.Kind.MARRY);
             if (x.player(a.house()) && order.isEmpty()) continue;
             for (Person b : free) {
-                if (b.sex() == a.sex() || b.house().equals(a.house()) || wed.contains(b.id().v())) continue;
+                if (b.sex() == a.sex() || wed.contains(b.id().v()) || !mayWed(ix, a, b)) continue;
                 if (!ca.marries(ix.cultureOf(b.house())) || x.rel().atWar(a.house(), b.house())) continue;
                 if (x.player(b.house())) continue;
                 if (order.isPresent() && order.get().target() != b.id().v()) continue;
@@ -83,6 +84,11 @@ final class Matchmaking {
                 x.emit(new GrudgeSettled(x.head(35, where, List.of(m.cause(), g.cause()), ha.v(), hb.v()), g.id()));
             }
         }
+    }
+
+    /** Not close kin, not of one house, and not of one given name (no Kestra weds a Kestra). */
+    static boolean mayWed(Index ix, Person a, Person b) {
+        return !a.given().equals(b.given()) && !ix.closeKin(a, b);
     }
 
     private static boolean single(Index ix, Person p, Ctx x) {

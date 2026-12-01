@@ -10,7 +10,13 @@ import com.cybersicilian.exile_core.api.CrimeAccess;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.crime.Arson;
+import com.cybersicilian.exile_core.crime.CrimePerksGameTest;
+import com.cybersicilian.exile_core.crime.Looting;
+import com.cybersicilian.exile_core.crime.Stores;
 import com.cybersicilian.exile_core.event.CrimeActs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -41,13 +47,22 @@ public final class CrimeSkillsGameTest {
         return p;
     }
 
-    @GameTest(template = "empty")
+    /** A search is held, so the XP is read once it finishes rather than by {@code gains}' fixed delay. */
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void searchingAFoeYouFelledTrainsLooting(GameTestHelper helper) {
-        gains(helper, "cr_loot", skill("looting"), 1, p -> {
+        ServerPlayer p = MockPlayers.join(helper, "cr_loot");
+        long before = ExileXp.of(p).xp(skill("looting"));
+        helper.runAfterDelay(1, () -> {
+            p.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5)));
             Pillager dead = foe(helper);
             ServerLevel level = helper.getLevel();
-            CrimeActs.fell(level, dead, level.damageSources().playerAttack(p), p);
-            if (!CrimeActs.search(p, level, dead.blockPosition().below())) helper.fail("no body to search");
+            Looting.fell(level, dead, level.damageSources().playerAttack(p), p);
+            CrimePerksGameTest.hold(helper, p, dead.blockPosition().below(), () -> {
+                long after = ExileXp.of(p).xp(skill("looting"));
+                MockPlayers.leave(p);
+                if (after <= before) helper.fail("looting gained no XP (" + before + " -> " + after + ")");
+                else helper.succeed();
+            });
         });
     }
 
@@ -57,9 +72,9 @@ public final class CrimeSkillsGameTest {
         helper.runAfterDelay(1, () -> {
             Pillager dead = foe(helper);
             ServerLevel level = helper.getLevel();
-            CrimeActs.fell(level, dead, level.damageSources().playerAttack(killer), killer);
-            boolean stranger = CrimeActs.search(other, level, dead.blockPosition().below());
-            boolean own = CrimeActs.search(killer, level, dead.blockPosition().below());
+            Looting.fell(level, dead, level.damageSources().playerAttack(killer), killer);
+            boolean stranger = Looting.search(other, level, dead.blockPosition().below());
+            boolean own = Looting.search(killer, level, dead.blockPosition().below());
             MockPlayers.leave(killer);
             MockPlayers.leave(other);
             if (stranger) helper.fail("a player outside the killer's side searched the body");
@@ -72,7 +87,7 @@ public final class CrimeSkillsGameTest {
         gains(helper, name, skill(skill), 1, p -> {
             BlockPos chest = helper.absolutePos(new BlockPos(2, 2, 2));
             helper.getLevel().setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
-            CrimeActs.carriedOff(p, helper.getLevel(), chest, act, 16);
+            Stores.carriedOff(p, helper.getLevel(), chest, act, List.of(new ItemStack(Items.BONE, 16)));
         });
     }
 
@@ -92,9 +107,9 @@ public final class CrimeSkillsGameTest {
         helper.runAfterDelay(1, () -> {
             BlockPos chest = helper.absolutePos(new BlockPos(2, 2, 2));
             helper.getLevel().setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
-            CrimeActs.carriedOff(p, helper.getLevel(), chest, CrimeActs.PLUNDER, 16);
+            Stores.carriedOff(p, helper.getLevel(), chest, CrimeActs.PLUNDER, List.of(new ItemStack(Items.BONE, 16)));
             long once = ExileXp.of(p).xp(skill("plundering"));
-            CrimeActs.carriedOff(p, helper.getLevel(), chest, CrimeActs.PLUNDER, 16);
+            Stores.carriedOff(p, helper.getLevel(), chest, CrimeActs.PLUNDER, List.of(new ItemStack(Items.BONE, 16)));
             long twice = ExileXp.of(p).xp(skill("plundering"));
             MockPlayers.leave(p);
             if (once <= 0 || twice != once) helper.fail("plunder XP " + once + " then " + twice);
@@ -121,7 +136,7 @@ public final class CrimeSkillsGameTest {
             helper.getLevel().setBlockAndUpdate(planks, Blocks.OAK_PLANKS.defaultBlockState());
             ExileServices.installCrimes(law);
             try {
-                CrimeActs.setAlight(p, helper.getLevel(), planks);
+                Arson.setAlight(p, helper.getLevel(), planks);
             } finally {
                 ExileServices.installCrimes(was);
             }
@@ -135,7 +150,7 @@ public final class CrimeSkillsGameTest {
         helper.runAfterDelay(1, () -> {
             BlockPos planks = helper.absolutePos(new BlockPos(2, 2, 2));
             helper.getLevel().setBlockAndUpdate(planks, Blocks.OAK_PLANKS.defaultBlockState());
-            boolean arson = CrimeActs.setAlight(p, helper.getLevel(), planks);
+            boolean arson = Arson.setAlight(p, helper.getLevel(), planks);
             MockPlayers.leave(p);
             if (arson) helper.fail("a fire in the open counted as arson");
             else helper.succeed();

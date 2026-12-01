@@ -1,0 +1,24 @@
+{
+  "min_floor": 4,
+  "max_floor": 27,
+  "weight": 10,
+  "monsters": [
+    {
+      "entity": "minecraft:vindicator",
+      "weight": 3
+    },
+    {
+      "entity": "minecraft:pillager",
+      "weight": 3
+    },
+    {
+      "entity": "minecraft:witch",
+      "weight": 1
+    },
+    {
+      "entity": "minecraft:evoker",
+      "weight": 1
+    }
+  ],
+  "champion": "minecraft:evoker"
+}

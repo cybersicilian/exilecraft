@@ -105,6 +105,7 @@
         "minecraft:jungle",
         "minecraft:sparse_jungle",
         "exile_frontier:verdigris_wilds",
+        "exile_frontier:scintillant_sands",
         "minecraft:mangrove_swamp",
         "minecraft:desert",
         "minecraft:badlands",
@@ -137,6 +138,7 @@
       ],
       "guaranteed": [
         "exile_frontier:verdigris_wilds",
+        "exile_frontier:scintillant_sands",
         "exile_wilderness:redwood_grove",
         "minecraft:jungle",
         "minecraft:mangrove_swamp",

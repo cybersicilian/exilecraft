@@ -9,7 +9,9 @@
           "role": "A side dimension opened by tossing a Scorchsteel ingot into a flower-ringed pool after the Foundry Keeper falls; its zones open in order (surface, swamp and dark forest, snow and glacier, highlands) and hold hollow hills, mazes and camps with finite ore stalactites.",
           "takes": [
             {"from": "exile_frontier:bosses", "via": "gate", "what": "the Foundry Keeper slain, and its Scorchsteel opens the portal"},
-            {"from": "minecraft:mobs", "via": "gate", "what": "the Warden slain for the Act 6 zones, the Wither for the Act 7 zones"}
+            {"from": "minecraft:mobs", "via": "gate", "what": "the Warden slain for the Act 6 zones, the Wither for the Act 7 zones"},
+            {"from": "twilightdelight:dishes", "via": "part", "what": "its fiddlehead clumps, mushgloom colonies and torchberry crates cut back to Twilight's own; raw cuts cook into meef stroganoff"},
+            {"from": "farmersdelight:crops", "via": "material", "what": "onion in meef stroganoff; a rotten tomato in Twilight Delight's cooked transformation powder"}
           ]},
         "bosses": {"name": "The boss ladder: Naga to Snow Queen", "pillar": "fight", "act": 4,
           "role": "Eight bosses from the Naga (level 26) to the Snow Queen (46), each unlocking the next zone; they run beside Acts 4-7 and drop the metals, essences and trophies of their act.",
@@ -24,7 +26,8 @@
             {"from": "twilightforest:bosses", "via": "drop", "what": "fiery blood from the Hydra, carminite from the Ur-Ghast"},
             {"from": "tconstruct:foundry", "via": "fluid", "what": "fiery liquid cast over iron on the Tinkers casting table"},
             {"from": "exile_core:stations", "via": "gate", "what": "wrought iron and the carminite builder at the forge and engineering bench"},
-            {"from": "create:contraptions", "via": "part", "what": "the carminite builder is a deployer", "items": ["create:deployer", "twilightforest:carminite_builder"]}
+            {"from": "create:contraptions", "via": "part", "what": "the carminite builder is a deployer", "items": ["create:deployer", "twilightforest:carminite_builder"]},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "ironwood, steeleaf, knightmetal and fiery grow as resource crops (Acts 7-8)", "optional": true}
           ]},
         "woods": {"name": "Twilight woods and stone decor", "pillar": "build", "act": 4,
           "role": "Seven Twilight wood sets (twilight oak, canopy, darkwood, time, trans, mine, sort) and the dimension's stone, felled block by block and finite like any wood.",

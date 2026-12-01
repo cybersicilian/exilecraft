@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.realm.calc;
 
 import com.cybersicilian.exile.rules.realm.TurnConfig;
+import com.cybersicilian.exile.rules.realm.history.Lineage;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
@@ -20,6 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * Read-only lookups over one frozen state and world: who holds what, who is whose vassal and child, which towns lie
@@ -47,6 +49,7 @@ public final class Index {
     private List<Holding> tops;
     private Map<Integer, List<Holding>> realms;
     private Relations relations;
+    private Map<Integer, Lineage> folded;
 
     public Index(RealmState s, WorldView w, Geo geo, TurnConfig c) {
         this.s = s;
@@ -225,6 +228,30 @@ public final class Index {
     }
 
     public List<Person> members(HouseId h) { return members.getOrDefault(h.v(), List.of()); }
+
+    /** A person's known parents, living, dead or folded into the lineage (which keeps one). */
+    public List<PersonId> parents(PersonId id) {
+        Person p = person(id);
+        if (p != null) return Stream.of(p.father(), p.mother()).flatMap(Optional::stream).toList();
+        if (folded == null) {
+            folded = new HashMap<>();
+            for (Lineage l : s.lineages()) folded.put(l.id().v(), l);
+        }
+        Lineage l = folded.get(id.v());
+        return l == null ? List.of() : l.parent().stream().toList();
+    }
+
+    /**
+     * Too close to wed: the same house, parent and child, grandparent and grandchild, or children of a shared parent.
+     */
+    public boolean closeKin(Person a, Person b) {
+        if (a.house().equals(b.house())) return true;
+        List<PersonId> pa = parents(a.id());
+        List<PersonId> pb = parents(b.id());
+        if (pa.contains(b.id()) || pb.contains(a.id()) || pa.stream().anyMatch(pb::contains)) return true;
+        return pa.stream().anyMatch(p -> parents(p).contains(b.id())) || pb.stream().anyMatch(p -> parents(p)
+                .contains(a.id()));
+    }
 
     public boolean adult(Person p) { return p.age(turn()) >= c.tuning().adultTurns(); }
 

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
@@ -14,7 +15,8 @@ import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
  * A town's name from where it stands, when a world-generation mod offers one: Exile Wilderness sends its settlement
  * namer over IMC ("settlement_names": level, position -> names best first), so a village on the Ashbourne becomes
  * Ashford, the name its discovery title already shows. Without it, or when every offered name is taken, TownNames
- * picks as before. IMC keeps Commons free of the world-generation mod at compile time.
+ * picks a Settler place name from Exile Core's name engine (docs/naming.md). IMC keeps Commons free of the
+ * world-generation mod at compile time.
  */
 public final class PlaceNamer {
     private static volatile BiFunction<ServerLevel, BlockPos, List<String>> namer;
@@ -46,6 +48,6 @@ public final class PlaceNamer {
                 // A namer that fails must not stop a town being founded.
             }
         }
-        return TownNames.pick(level.getSeed() ^ center.asLong(), taken);
+        return TownNames.pick(PeopleNames.peoples(), level.getSeed() ^ center.asLong(), taken);
     }
 }

@@ -337,7 +337,7 @@
     {
       "id": "apotheosis:lucky_foot",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "apotheosis:luminous_crystal_shard",
@@ -1129,10 +1129,7 @@
     {
       "id": "creategoggles:modifier_remover",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "creategoggles:module_goggle_unit",

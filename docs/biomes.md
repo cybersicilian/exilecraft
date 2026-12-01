@@ -12,8 +12,8 @@ Draft for Ian, 2026-11-29. Ian wants "quite a bit of biome variety". It comes fr
 
 Biomes O' Plenty and Oh The Biomes We've Gone were read as a catalogue of *kinds* of place (wetlands, moors, salt
 country, karst, hot springs, petrified forests), not as content: no name, block, texture or layout comes from either
-mod, and none repeats a Terralith biome. Exile Frontier's own (Verdigris Wilds now; the Dissonance and the Starfall
-craters planned) and the redwood grove are not repeated here.
+mod, and none repeats a Terralith biome. Exile Frontier's own (Verdigris Wilds and the Scintillant Sands now; the Dissonance and
+the Starfall craters planned) and the redwood grove are not repeated here.
 
 ## Terralith biomes moved inward
 
@@ -155,6 +155,19 @@ Mushroom fields are retired from the overworld (the ring data's `retired` list):
 climate's nearest land biome. The hollows carry `c:is_mushroom`, so mushroom content keyed to it (Tide's mushroom fish,
 mushroom creepers) follows them underground. Data: `mods/exile-wilderness/tools/gen_hollows.py`; art:
 `tools/textures/designs_hollows.py` (families `foxfire_hollows`, `spore_cow`).
+
+## The Scintillant Sands: the ziggurat's desert (built 2026-12-01)
+
+Ian (2026-12-01): a desert with a mystical dune interior, crystals and glitter, in eternal twilight, with a haunted
+27-floor ziggurat at its centre. Exile Frontier's biome `exile_frontier:scintillant_sands`, in the Frontier ring
+(Acts 3 to 4), guaranteed twice there. Full design: `docs/ziggurat.md`.
+
+| Piece | What it does | Plugs into |
+| --- | --- | --- |
+| **Scintillant sand** | Violet sand heaped into dunes, glittering; tagged as sand | Glass and anything sand does |
+| **Glimmer crystals** (light 8) | Found lights on the dunes in the twilight | Lighting; the gem work may adopt them |
+| **Eternal twilight** | The client draws the sky and light at dusk inside the biome; the server's day goes on | The ziggurat's mood |
+| **The ziggurat** | A 27-floor run of combat, parkour and glyph trials, one per patch at its heart | Loot bands 1 to 9, Exile levels 20 to 100 |
 
 ## Microbiomes: small places inside the biomes
 

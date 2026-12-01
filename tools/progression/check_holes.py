@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Find holes the ledger and data pack leave: recipes the pack offers that can't be made, and cut things still made.
 
-    python3 tools/progression/check_holes.py [--index DIR] [--family FAMILY] [--out FILE]
+    python3 tools/progression/check_holes.py [--index DIR] [--family FAMILY] [--out FILE] [--check]
+
+--check exits 1 when anything is found (regen.sh --check runs it).
 
 Effective recipes = every jar's recipes (content index), minus the data pack's disabled ones, plus its new or replaced
 ones. Reports, per family (by recipe namespace):
@@ -24,7 +26,12 @@ import world
 FLUID_KEYS = {"fluid", "fluids", "base_fluid", "fluid_ingredient", "fluid_input", "input_fluid", "fluid_output",
               "output_fluid", "fluid_result"}
 # keys that name something other than items: a structure or structure tag (Ars Additions' locate recipes)
-NOT_ITEM_KEYS = {"neoforge:conditions", "conditions", "type", "structure"}
+# or an entity or entity tag (Goety's rituals, Superb Warfare's vehicle bench, whose result is the vehicle)
+# or a block tag (the Aether's placement bans: "bypass")
+NOT_ITEM_KEYS = {"neoforge:conditions", "conditions", "type", "structure", "entity", "entity_to_convert",
+                 "entity_to_sacrifice", "entity_to_convert_into", "bypass"}
+# recipe types whose bare-string result is a Tinkers modifier or material id, not an item
+ID_RESULT = re.compile(r"tconstruct:.*(modifier|material)")
 
 
 def swapped():
@@ -63,7 +70,9 @@ def main(argv):
     def scan(o, rid, out_ids, in_ids, key=None, fluid=False):
         if isinstance(o, dict):
             # a fluid stack: an amount beside the fluid itself (items count with "count"; {"amount", "ingredient"} wraps items)
-            fluid = fluid or "amount" in o and any(k in o for k in ("fluid", "id", "tag", "FluidName"))
+            # or AE2's transform circumstance: {"type": "fluid", "tag": ...}
+            fluid = fluid or "amount" in o and any(k in o for k in ("fluid", "id", "tag", "FluidName")) \
+                or o.get("type") == "fluid"
             if "tag" in o and isinstance(o["tag"], str) and key != "result":
                 full = fluid_tag_full(tag_key(o["tag"], "fluid")) if fluid else resolve(tag_key(o["tag"], "item"))
                 if not full:
@@ -93,7 +102,9 @@ def main(argv):
         if fam_only and fam != fam_only:
             continue
         outs, ins = [], []
-        scan({k: v for k, v in j.items() if k != "id"}, rid, outs, ins)  # a recipe's own top-level id names no item
+        named = ID_RESULT.match(str(j.get("type", "")))  # its result names a modifier or material
+        scan({k: v for k, v in j.items() if k != "id" and not (named and k in ("result", "output") and isinstance(v, str))},
+             rid, outs, ins)  # a recipe's own top-level id names no item
         for o, _ in outs:
             if o in cut:
                 problems[fam].append(f"cut-made {rid} -> {o} (cut by {cut[o]})")
@@ -121,6 +132,9 @@ def main(argv):
     if "--out" in argv:
         open(argv[argv.index("--out") + 1], "w").write(text)
     print("\n".join(l for l in out if l.startswith("## ")))
+    if "--check" in argv and out:   # regen.sh --check: a new hole fails (TIGHTENING phase 0, #1403)
+        print(f"{sum(1 for l in out if not l.startswith('## '))} holes: python3 tools/progression/check_holes.py --out FILE lists them")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main(sys.argv[1:])

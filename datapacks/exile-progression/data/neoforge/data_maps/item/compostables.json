@@ -1,0 +1,38 @@
+{
+  "replace": false,
+  "values": {
+    "friendsandfoes:buttercup": {
+      "chance": 0.65
+    },
+    "garnished:galactic_cane": {
+      "chance": 0.5
+    },
+    "garnished:voltaic_sea_grass": {
+      "chance": 0.3
+    },
+    "creeperoverhaul:tiny_cactus": {
+      "chance": 0.5
+    },
+    "quark:glow_shroom": {
+      "chance": 0.65
+    },
+    "rocketnautics:lunar_moss_scraggly": {
+      "chance": 0.3
+    },
+    "rocketnautics:lunar_moss_short": {
+      "chance": 0.3
+    },
+    "rocketnautics:lunar_moss_stiff": {
+      "chance": 0.3
+    },
+    "mowziesmobs:foliaath_seed": {
+      "chance": 0.3
+    },
+    "oritech:wither_crop_block": {
+      "chance": 0.65
+    },
+    "ars_nouveau:lava_lily": {
+      "chance": 0.65
+    }
+  }
+}

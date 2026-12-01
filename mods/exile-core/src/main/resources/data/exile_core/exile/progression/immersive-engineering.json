@@ -1520,6 +1520,11 @@
       "change": "cut"
     },
     {
+      "id": "immersiveengineering:ingot_copper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "immersiveengineering:ingot_electrum",
       "act": 2,
       "change": "merge"
@@ -1626,6 +1631,11 @@
       "change": "hide"
     },
     {
+      "id": "immersiveengineering:map_orevein",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "immersiveengineering:metal_barrel",
       "act": -1,
       "change": "cut"
@@ -1727,6 +1737,11 @@
       "id": "immersiveengineering:nugget_electrum",
       "act": 2,
       "change": "merge"
+    },
+    {
+      "id": "immersiveengineering:nugget_iron",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "immersiveengineering:nugget_lead",
