@@ -1,0 +1,8 @@
+{
+  "type": "exile_core:species",
+  "config": {
+    "species": "dynamictrees:jungle",
+    "radius": 4,
+    "fallback": "minecraft:jungle_tree_no_vine"
+  }
+}

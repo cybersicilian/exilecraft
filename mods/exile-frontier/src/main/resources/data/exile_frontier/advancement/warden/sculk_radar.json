@@ -8,7 +8,7 @@
   "parent": "exile_frontier:warden/deep_dark",
   "display": {
     "icon": {
-      "id": "create_things_and_misc:radar"
+      "id": "create_things_and_misc:vibration_mechanism"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.sculk_radar"
@@ -25,8 +25,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "create_things_and_misc:radar",
+        "trigger": "craft",
+        "match": "create_things_and_misc:vibration_mechanism",
         "count": 1
       }
     }

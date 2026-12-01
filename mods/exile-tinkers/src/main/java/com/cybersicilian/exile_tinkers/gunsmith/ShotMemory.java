@@ -7,6 +7,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -78,6 +79,16 @@ public final class ShotMemory {
         }
         return new GunForm.Shot(shooter.isCrouching(), shooter.isSprinting(), !shooter.onGround(),
                 shooter.getHealth() / Math.max(1F, shooter.getMaxHealth()), sinceShot, lately, sinceKill, roundsLeft);
+    }
+
+    /**
+     * What this shot changes on {@code gun} beyond the always-on effects already baked in at build
+     * ({@link GunForm#beyondIdle}); empty for a gun with no build. For gun mods that read their numbers at build time
+     * and offer a per-shot hook for only some stats (NTGL, #727).
+     */
+    public static Map<GunForm.Stat, GunForm.Change> beyondBuild(LivingEntity shooter, ItemStack gun, int roundsLeft) {
+        GunBuild build = gun.get(Gunsmith.GUN_BUILD.get());
+        return build == null ? Map.of() : GunForm.beyondIdle(build.effects(), shot(shooter, roundsLeft));
     }
 
     private static void trim(Memory m, long now) {

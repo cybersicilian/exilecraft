@@ -213,7 +213,7 @@ RING_OF_ACT = {0: "wake", 1: "settling", 2: "settling", 3: "frontier", 4: "front
                7: "outlands", 8: "outlands", 9: "outlands"}
 RING_ORDER = ["wake", "settling", "frontier", "hardlands", "outlands"]
 DEPOSIT_FROM = "frontier"   # never nearer spawn than this
-DEPOSIT_RARITY = 128        # one try per 128 chunks for each ore
+DEPOSIT_RARITY = 64         # one try per 64 chunks for each ore (Ian, 2026-11-30: "Deposits commoner"; was 128)
 DEPOSIT_VEINS = {"type": "minecraft:uniform", "min_inclusive": 4, "max_inclusive": 6}
 DEPOSIT_SIZE, DEPOSIT_SPREAD = 24, 6
 DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "lapis", "diamond", "nickel"]

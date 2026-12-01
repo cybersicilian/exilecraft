@@ -1537,11 +1537,8 @@
     },
     {
       "id": "quark:blackstone_furnace",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:blackstone_vertical_slab",
@@ -2725,11 +2722,8 @@
     },
     {
       "id": "quark:deepslate_furnace",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:deepslate_tile_vertical_slab",

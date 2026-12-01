@@ -1,0 +1,15 @@
+{
+  "family": "exile_core:greenheart",
+  "leaves_properties": "exile_core:earth_slime",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "tconstruct:earth_slime_sapling",
+  "lang_overrides": {
+    "species": "Greenheart",
+    "seed": "Greenheart Seed"
+  },
+  "tapering": 0.3,
+  "signal_energy": 10.0,
+  "growth_rate": 0.8,
+  "climate_tolerance": 1.0
+}

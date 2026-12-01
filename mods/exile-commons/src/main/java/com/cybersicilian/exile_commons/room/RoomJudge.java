@@ -162,8 +162,8 @@ public final class RoomJudge {
                     Map<String, Set<String>> schema = new HashMap<>();
                     schema.put("type", allowed);
                     schema.put("second", allowed);
-                    schema.put("reason", Set.of());
-                    schema.put("name", Set.of());
+                    // No free-text fields: System One answers choices only, and a room's name and reason are the
+                    // rules' (#79). A judge that does return them is still read by validate().
                     CompletableFuture<Optional<Map<String, String>>> ask = pics.isEmpty()
                             ? judge.ask(QUESTION, summary, schema)
                             : judge.ask(QUESTION, summary, schema, pics);

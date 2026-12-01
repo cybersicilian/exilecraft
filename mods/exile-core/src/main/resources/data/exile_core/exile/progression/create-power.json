@@ -461,11 +461,8 @@
     },
     {
       "id": "createaddition:barbed_wire",
-      "act": 3,
-      "change": "keep",
-      "skill": "construction",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:bioethanol",

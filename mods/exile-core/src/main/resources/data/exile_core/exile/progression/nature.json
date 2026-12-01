@@ -8545,6 +8545,18 @@
       "level": 1
     },
     {
+      "id": "exile_core:blood_mushroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:bloodshroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:blue_archwood_seed",
       "act": 0,
       "change": "keep",
@@ -8621,6 +8633,12 @@
     {
       "id": "exile_core:echo_seed",
       "act": 6,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:enderbark_seed",
+      "act": 8,
       "change": "keep",
       "skill": "farming"
     },
@@ -8729,6 +8747,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:greenheart_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:grongle_bush_seed",
       "act": 4,
       "change": "keep",
@@ -8743,6 +8767,24 @@
     {
       "id": "exile_core:hazelnut_seed",
       "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:ichorshroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:indigo_mushroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:ink_mushroom_seed",
+      "act": 4,
       "change": "keep",
       "skill": "farming"
     },
@@ -8796,6 +8838,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:mushgloom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:nightlace",
       "act": 1,
       "change": "keep",
@@ -8842,6 +8890,12 @@
     {
       "id": "exile_core:pistachio_seed",
       "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:puff_mushroom_seed",
+      "act": 4,
       "change": "keep",
       "skill": "farming"
     },
@@ -8915,6 +8969,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:slime_skyroot_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:smogstem_bush_seed",
       "act": 4,
       "change": "keep",
@@ -8972,6 +9032,12 @@
     },
     {
       "id": "exile_core:twilight_swamp_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:veil_mushroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
@@ -13266,24 +13332,18 @@
     },
     {
       "id": "mysticalagriculture:pyrium_crop",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:pyrium_essence",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:pyrium_seeds",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:quartz_enriched_iron_crop",

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "tconstruct",
+  "common_species": "exile_core:greenheart",
+  "common_leaves": "exile_core:earth_slime",
+  "primitive_log": "tconstruct:greenheart_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Greenheart Tree"
+  },
+  "primitive_stripped_log": "tconstruct:stripped_greenheart_log"
+}

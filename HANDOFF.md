@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 01:31 MST, by codex-mcp-client: Recovered progression event milestones and food salting, merged main and synchronized generated advancement data (#907). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 01:36 MST, by codex-mcp-client: Resolved the origin/main merge, preserving the blood moon and main's eight additional Landfall milestones and regenerating advancement data (#907). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -58,6 +58,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-01: Merged origin/main into the recovered progression branch, retaining the blood moon alongside main’s eight additional Landfall milestones; advancement data regenerated and checked (#907).
 
 2026-12-01: **Progression event and food salting work recovered** ([#907](https://github.com/cybersicilian/friendsgiving-mc-27/issues/907)). Salt preserves raw meat and fish; farming, salting, blood moon, storm night and Hollowed Muster milestones use their event triggers. Merged main and regenerated advancement outputs; runtime verification remains under #907 because the game-slot hold is present.
 
@@ -246,11 +248,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 20:12 MST** · local-agent-mode-eng-journal · `h-150f2a` — Act 0 node map (docs/progression/acts/act-0-landfall.md) wired into the Landfall tab: the act ends on the capstone Copper sings (crafting the Cracked Tuning Fork, challenge frame), Act 1's first node is the fork's strike (new hint exile_frontier:fork_struck),… **Next:** At #1251's boot: a fresh world reaches act 1 only after Copper sings; the challenge toast and bell; the Peddler sells amethyst; a cold camp chest holds one shard; striking the fork earns Bells at nig… **Issues:** opened #1321; closed #1321.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 01:36 MST** · codex-mcp-client · `h-562361` — Resolved the origin/main merge, preserving the blood moon and main's eight additional Landfall milestones and regenerating advancement data (#907). **Next:** Runtime verification remains under #907 when the game-slot hold is lifted.
 - **2026-12-01 01:31 MST** · codex-mcp-client · `h-52ae6f` — Recovered progression event milestones and food salting, merged main and synchronized generated advancement data (#907). **Next:** Verify salting and event milestones in game under #907 once Ian lifts the game-slot hold.
 - **2026-11-30 21:43 MST** · local-agent-mode-eng-journal · `h-8e6424` — Act 0's knife-handle loop fixed (987f0cc9): a bare knapped blade (#exile_tinkers:bare_blades) is a knife on its own, so it cuts fibre and whittles the first handle, and wears out after 96 cuts. **Next:** Ian boots: whittle a stick with a bare knife blade; check the ghost part reads (size/height in TargetGhost) on knapping, carving, anvil. **Issues:** opened #1356; closed #1356.
 - **2026-11-30 20:46 MST** · local-agent-mode-eng-journal · `h-8b1b20` — Merged every finished branch onto main: only claude/progression-systems' Ordeals commit (#907) was missing (18c890d9, compiled, pushed). **Next:** Ian boots fg27-test-all.
 - **2026-11-30 20:18 MST** · local-agent-mode-eng-journal · `h-59bc46` — The atlas opens (3eadee26, #520 step 7 screen). **Next:** Ian checks the atlas screen in game.
-- **2026-11-30 20:02 MST** · local-agent-mode-eng-journal · `h-20853d` — The Wake Hall has two ancient devices by the south door, paired with the wake log and the Resonance panel. **Next:** #1323: look at both devices in a client (four checks in the issue). **Issues:** opened #1323.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

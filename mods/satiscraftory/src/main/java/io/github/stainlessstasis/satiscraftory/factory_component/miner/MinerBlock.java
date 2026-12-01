@@ -31,6 +31,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+
 public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> {
     public static final MultiblockShape MULTIBLOCK_SHAPE = new MultiblockShape(3, 7, 8, new BlockPos(1, 0, 0), MultiblockUnfilledSets.MINER);
 
@@ -58,7 +60,7 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
         BlockPos drill = MinerBlockEntity.drillHead(context.getClickedPos(), state.getValue(BlockStateProperties.HORIZONTAL_FACING));
         GroundScan.Result scan = GroundScan.scan(level, drill);
         if (!scan.minable()) {
-            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".miner.too_lean", scan.ore(), OreRichness.MIN_ORE);
+            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".miner.too_lean", scan.mostOre(), OreRichness.MIN_ORE);
             return null;
         }
         if (minerReadingNear(level, drill)) {
@@ -68,16 +70,28 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
         return state;
     }
 
-    /** Tells the placer what the scan found and what it is worth. */
+    /** Tells the placer what the scan found and what it is worth (scanned as the miner loaded). */
     @Override
     public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
                             @Nullable LivingEntity placer, @NotNull ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!(level instanceof ServerLevel) || !(placer instanceof Player player)) return;
-        if (!(level.getBlockEntity(pos) instanceof MinerBlockEntity miner) || miner.getOreKind() == null) return;
-        int ore = miner.getOreCount(); // scanned as the miner loaded
-        player.displayClientMessage(Component.translatable(Satiscraftory.MODID + ".miner.scan", ore,
-                miner.getOreKind(), Math.round(OreRichness.itemsPerMinute(ore))), true);
+        if (level.getBlockEntity(pos) instanceof MinerBlockEntity miner) player.displayClientMessage(oreLine(miner), true);
+    }
+
+    /**
+     * The miner's pick, for the actionbar: "{@code <ore>: N ore, R/min (i of n)}", and a hint to switch when the
+     * ground offers more than one kind; lean ground gives the too-lean line.
+     */
+    static Component oreLine(MinerBlockEntity miner) {
+        String kind = miner.getOreKind();
+        int ore = miner.getOreCount();
+        if (kind == null) return Component.translatable(Satiscraftory.MODID + ".miner.too_lean", ore, OreRichness.MIN_ORE);
+        List<String> offered = miner.offered();
+        Component line = Component.translatable(Satiscraftory.MODID + ".miner.ore_choice", kind, ore,
+                Math.round(OreRichness.itemsPerMinute(ore)), offered.indexOf(kind) + 1, offered.size());
+        return offered.size() < 2 ? line
+                : line.copy().append(Component.translatable(Satiscraftory.MODID + ".miner.switch_hint"));
     }
 
     /** Whether a loaded miner's column overlaps the one centred on {@code drill}: one miner to a patch of ground. */
@@ -117,6 +131,13 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
 
         if (player.getMainHandItem().getItem() instanceof PowerLinkItem) {
             return InteractionResult.PASS;
+        }
+
+        // Player picks the ore (#1271): sneak-use (an empty hand, so the block is used) moves to the next kind found.
+        if (player.isSecondaryUseActive() && level instanceof ServerLevel serverLevel) {
+            minerBE.cycleOre(serverLevel);
+            player.displayClientMessage(oreLine(minerBE), true);
+            return InteractionResult.CONSUME;
         }
 
         MenuDataProvider.open(player, minerBE); // 1.21.1 port: extra menu data goes through the opener

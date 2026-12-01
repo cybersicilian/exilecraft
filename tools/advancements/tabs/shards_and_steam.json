@@ -147,6 +147,58 @@
           "match": "exile_frontier:splinter_matriarch"
         }
       ]
+    },
+    "cupel": {
+      "parent": "grey_metals",
+      "required": false,
+      "icon": "exile_core:cupel_hearth",
+      "title": "Silver from lead",
+      "description": "Lead burned off in a bone-ash cup leaves a bead of silver behind. The old assayers knew.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:cupel_hearth"
+        }
+      ]
+    },
+    "resonance": {
+      "parent": "bellbronze",
+      "required": false,
+      "icon": "exile_core:resonance_cell",
+      "title": "Stored resonance",
+      "description": "The bronze hums when struck. A cell of it holds the hum, the way a jar holds water.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:resonance_cell"
+        }
+      ]
+    },
+    "graft": {
+      "required": false,
+      "icon": "exile_core:peach_seed",
+      "title": "A tree that comes true",
+      "description": "A seed never grows its parent. A cutting bound onto living wood does.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:bayberry_seed|exile_core:durian_seed|exile_core:fig_seed|exile_core:hawberry_seed|exile_core:kiwi_seed|exile_core:lychee_seed|exile_core:mango_seed|exile_core:mangosteen_seed|exile_core:orange_seed|exile_core:peach_seed|exile_core:pear_seed|exile_core:persimmon_seed"
+        }
+      ]
+    },
+    "gravebell": {
+      "hidden": true,
+      "required": false,
+      "icon": "exile_core:gravebell_bloom",
+      "title": "It rings for the dead",
+      "description": "It grows only where something was buried, and opens only under a full moon.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:gravebell_bloom"
+        }
+      ]
     }
   }
 }

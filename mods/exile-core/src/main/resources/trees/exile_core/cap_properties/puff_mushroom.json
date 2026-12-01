@@ -1,0 +1,5 @@
+{
+  "only_if_loaded": "undergarden",
+  "primitive_cap": "undergarden:puff_mushroom_cap",
+  "mushroom_item": "undergarden:puff_mushroom"
+}

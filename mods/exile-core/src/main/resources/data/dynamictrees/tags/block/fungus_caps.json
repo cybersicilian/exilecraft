@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:blood_mushroom_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:indigo_mushroom_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:ink_mushroom_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:mushgloom_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:puff_mushroom_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:veil_mushroom_sapling",
+      "required": false
+    }
+  ]
+}

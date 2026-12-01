@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:landfall/stump",
+  "display": {
+    "icon": {
+      "id": "exile_core:mortar_and_pestle"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.mortar"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.mortar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:mortar_and_pestle",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/stump"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

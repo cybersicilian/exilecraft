@@ -51,7 +51,7 @@ public final class ResourceScannerHUD implements LayeredDraw.Layer {
         if (player == null || mc.level == null || !(player.getMainHandItem().getItem() instanceof ResourceScannerItem)) return;
         if (!ClientResourceScanState.isActive()) return;
 
-        ResourceScanMap.render(graphics, player, mc.getWindow().getGuiScaledWidth());
+        if (!ScanMinimapTint.minimapShown()) ResourceScanMap.render(graphics, player, mc.getWindow().getGuiScaledWidth());
         var results = ClientResourceScanState.getMarkers();
         if (results != trackedResults) {
             trackedResults = results;

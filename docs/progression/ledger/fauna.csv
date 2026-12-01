@@ -543,7 +543,7 @@ alexsmobs,recipe:alexsmobs:flint_n_steel_dropbear_claw,Flint and steel from a dr
 alexsmobs,alexsmobs:chorus_on_a_stick,Chorus on a Stick,item,8,A rod from #c:tools/fishing_rod (Tinkers' rod) and chorus fruit,exile:workbench,construction,55,recipe,datapack,,The vanilla rod is cut (gear)
 alexsmobs,recipe:alexsmobs:frontier_cap*,Frontiersman's cap,recipe,1,"Bear fur, a raccoon tail and tanned leather (#c:leathers)",,,,recipe,datapack,,Was a leather helmet (cut); the cap is vanity only
 friendsandfoes,recipe:friendsandfoes:trident,Trident from barnacle teeth,recipe,-,Removed,,,,cut,datapack,tconstruct:javelin,Made the cut vanilla trident; barnacle tooth as a Tinkers input is a gear request
-naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,hybrid_birds:cooked_duck,Its duck never spawns
+naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,duckling:cooked_duck,Its duck never spawns
 naturalist,recipe:naturalist:cake,Cake with a duck egg,recipe,-,Removed,,,,cut,datapack,minecraft:cake,Needed the cut duck egg
 naturalist,recipe:naturalist:pumpkin_pie,Pumpkin pie with a duck egg,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,Needed the cut duck egg
 crittersandcompanions,recipe:crittersandcompanions:slime_ball_from_snail_slime_bottle,Slime ball from snail slime,recipe,-,Removed,,,,cut,datapack,minecraft:slime_ball,Its snail never spawns

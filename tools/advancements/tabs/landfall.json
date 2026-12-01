@@ -560,6 +560,113 @@
         }
       ]
     },
+    "spear": {
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_tinkers:spear",
+      "title": "A longer reach",
+      "description": "A blade on a long shaft keeps whatever I'm fighting further from me. Worth the extra stick.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_tinkers:spear"
+        }
+      ]
+    },
+    "mortar": {
+      "parent": "stump",
+      "required": false,
+      "icon": "exile_core:mortar_and_pestle",
+      "title": "Ground fine",
+      "description": "A hollowed stone and a round one. Seeds, salt and leaves all give up more once they're crushed.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:mortar_and_pestle"
+        }
+      ]
+    },
+    "bellows": {
+      "parent": "charcoal",
+      "required": false,
+      "icon": "exile_core:bellows",
+      "title": "More air",
+      "description": "Charcoal glows; charcoal with air forced through it roars. A bag of hide and two boards would do it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:bellows"
+        }
+      ]
+    },
+    "shingles": {
+      "parent": "clay",
+      "required": false,
+      "icon": "exile_core:roof_shingles",
+      "title": "Fired shingles",
+      "description": "Thatch leaks and burns. Clay, fired flat and laid in rows, would keep the rain off for years.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:roof_shingles"
+        }
+      ]
+    },
+    "salt": {
+      "parent": "clay",
+      "required": false,
+      "icon": "exile_core:salt_pan",
+      "title": "Salt from the sea",
+      "description": "A shallow clay pan of seawater, left in the sun. What dries out keeps meat through the winter.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:salt_pan"
+        }
+      ]
+    },
+    "chemist": {
+      "parent": "clay",
+      "required": false,
+      "icon": "exile_core:chemists_bench",
+      "title": "What it's made of",
+      "description": "Every stone I break has something else locked inside it. A bench to work it out at, and the patience to look.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:chemists_bench"
+        }
+      ]
+    },
+    "flour": {
+      "parent": "turning",
+      "required": false,
+      "icon": "create:wheat_flour",
+      "title": "Ground by the river",
+      "description": "The river turns the stone so I don't have to. Grain in, flour out, all day.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:wheat_flour"
+        }
+      ]
+    },
+    "windmill": {
+      "parent": "turning",
+      "required": false,
+      "icon": "create:windmill_bearing",
+      "title": "Wind, too",
+      "description": "No river up on the hill, but there's always wind. Sails on a bearing would turn the same shafts.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:windmill_bearing"
+        }
+      ]
+    },
     "blood_moon": {
       "parent": "first_night",
       "required": false,

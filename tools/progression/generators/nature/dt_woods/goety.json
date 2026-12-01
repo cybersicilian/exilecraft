@@ -79,7 +79,7 @@
       }
     },
     "windswept": {
-      "family": "windswept",
+      "family": "windswept", "jo_codes": "dynamictrees:acacia",
       "leaves": "windswept",
       "sapling": "goety:windswept_sapling",
       "name": "Windswept Tree",

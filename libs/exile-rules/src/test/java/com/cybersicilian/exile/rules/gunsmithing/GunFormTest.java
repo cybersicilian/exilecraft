@@ -44,6 +44,21 @@ class GunFormTest {
     }
 
     @Test
+    void beyondIdleIsOnlyWhatTheShotAddsOverTheBuild() {
+        List<Effect> kickwell = List.of(
+                new Effect(When.ALWAYS, Stat.DAMAGE, Op.MULTIPLY, 1.25),
+                new Effect(When.ALWAYS, Stat.SPREAD, Op.MULTIPLY, 1.4),
+                new Effect(When.AIRBORNE, Stat.DAMAGE, Op.MULTIPLY, 1.6),
+                new Effect(When.AIRBORNE, Stat.PROJECTILES, Op.ADD, 1));
+        assertTrue(GunForm.beyondIdle(kickwell, Shot.IDLE).isEmpty());
+        Map<Stat, Change> air = GunForm.beyondIdle(kickwell, shot(false, false, true, 1, 0, 0, 999, 9));
+        assertEquals(1.6, air.get(Stat.DAMAGE).multiply(), 1e-9);
+        assertEquals(0.0, air.get(Stat.DAMAGE).add(), 1e-9);
+        assertEquals(1.0, air.get(Stat.PROJECTILES).add(), 1e-9);
+        assertFalse(air.containsKey(Stat.SPREAD));
+    }
+
+    @Test
     void effectsThatHoldCombineMultipliersAndAdds() {
         List<Effect> effects = List.of(
                 new Effect(When.ALWAYS, Stat.DAMAGE, Op.MULTIPLY, 1.5),

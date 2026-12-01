@@ -436,7 +436,7 @@
       ],
       "min_y": 0,
       "max_y": 192,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -449,7 +449,7 @@
       ],
       "min_y": -16,
       "max_y": 112,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -462,7 +462,7 @@
       ],
       "min_y": -24,
       "max_y": 72,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -475,7 +475,7 @@
       ],
       "min_y": -16,
       "max_y": 64,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": "create"
     },
     {
@@ -488,7 +488,7 @@
       ],
       "min_y": -64,
       "max_y": 16,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -500,7 +500,7 @@
       ],
       "min_y": -16,
       "max_y": 80,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": "exile_wilderness"
     },
     {
@@ -513,7 +513,7 @@
       ],
       "min_y": -64,
       "max_y": 32,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -526,7 +526,7 @@
       ],
       "min_y": -64,
       "max_y": 32,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -538,7 +538,7 @@
       ],
       "min_y": -64,
       "max_y": -40,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": null
     },
     {
@@ -551,7 +551,7 @@
       ],
       "min_y": -64,
       "max_y": 40,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": "oritech"
     },
     {
@@ -564,7 +564,7 @@
       ],
       "min_y": -16,
       "max_y": 64,
-      "rarity": 128,
+      "rarity": 64,
       "requires_mod": "tfmg"
     }
   ],

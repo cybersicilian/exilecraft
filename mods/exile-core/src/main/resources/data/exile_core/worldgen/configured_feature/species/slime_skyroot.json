@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:slime_skyroot",
+    "radius": 3,
+    "fallback": "tconstruct:sky_slime_island_tree"
+  }
+}

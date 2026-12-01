@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:bloodshroom",
+    "radius": 4,
+    "fallback": "tconstruct:blood_slime_island_fungus"
+  }
+}

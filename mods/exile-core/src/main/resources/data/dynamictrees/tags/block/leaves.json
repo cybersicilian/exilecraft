@@ -70,11 +70,19 @@
       "required": false
     },
     {
+      "id": "exile_core:earth_slime_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:ebony_leaves",
       "required": false
     },
     {
       "id": "exile_core:echo_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:ender_slime_leaves",
       "required": false
     },
     {
@@ -219,6 +227,10 @@
     },
     {
       "id": "exile_core:rubber_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:sky_slime_leaves",
       "required": false
     },
     {
