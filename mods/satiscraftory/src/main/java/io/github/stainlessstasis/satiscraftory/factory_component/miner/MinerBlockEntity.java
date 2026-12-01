@@ -18,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -31,7 +32,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -45,6 +45,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_X;
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y;
@@ -58,9 +60,10 @@ public class MinerBlockEntity extends ProducerBlockEntity
     /** A loaded miner reads its ground again this often (a day), so ground a player has dug out counts. */
     private static final int RESCAN_INTERVAL_TICKS = 24000;
 
-    private @Nullable String oreKind = null;
-    private int oreCount = 0;
-    private @Nullable ResourceLocation oreBlockId = null;
+    /** The last scan of the ground, cached so the miner keeps its pace unloaded; null until the first scan. */
+    private @Nullable GroundScan.Result scan = null;
+    /** The kind the player picked (#1271, "Player picks the ore"); null mines the commonest. */
+    private @Nullable String chosenKind = null;
     private long lastScanTick = 0L;
 
     public final MinerAnimationStates animationStates = new MinerAnimationStates();
@@ -97,7 +100,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
     public void onLoad() {
         super.onLoad();
         if (level instanceof ServerLevel serverLevel) {
-            if (oreBlockId == null) scanGround(serverLevel);
+            if (scan == null) scanGround(serverLevel);
             else applyScan(serverLevel);
             registerPowerConsumer(serverLevel);
         }
@@ -125,40 +128,61 @@ public class MinerBlockEntity extends ProducerBlockEntity
      */
     GroundScan.Result scanGround(ServerLevel level) {
         GroundScan.Result result = GroundScan.scan(level, drillHead());
-        oreKind = result.kind();
-        oreCount = result.ore();
-        oreBlockId = result.block() == null ? BuiltInRegistries.BLOCK.getKey(Blocks.STONE) : BuiltInRegistries.BLOCK.getKey(result.block());
+        scan = result;
         lastScanTick = level.getGameTime();
         setChanged();
         applyScan(level);
         return result;
     }
 
-    /** Sets the producer's item and pace from the cached scan; ground too lean to mine idles it. */
+    /** Sets the producer's item and pace from the cached scan and the player's pick; lean ground idles it. */
     private void applyScan(ServerLevel level) {
         Producer producer = getFactoryComponent();
         if (producer == null) return;
-        if (oreKind == null || !OreRichness.minable(oreCount) || oreBlockId == null) {
+        GroundScan.Vein vein = vein();
+        if (vein == null) {
             producer.setActive(false);
         } else {
-            producer.setItemId(GroundScan.yieldOf(level, BuiltInRegistries.BLOCK.get(oreBlockId), drillHead()));
-            producer.setInterval(OreRichness.intervalTicks(oreCount));
+            producer.setItemId(GroundScan.yieldOf(level, BuiltInRegistries.BLOCK.get(vein.block()), drillHead()));
+            producer.setInterval(OreRichness.intervalTicks(vein.ore()));
             producer.setActive(true);
         }
         syncToClients();
     }
 
+    /** Switches to the next kind the ground offers (sneak-use); returns the kind now mined, null if none. */
+    public @Nullable String cycleOre(ServerLevel level) {
+        chosenKind = OreChoice.next(offered(), getOreKind());
+        setChanged();
+        applyScan(level);
+        return chosenKind;
+    }
+
+    /** The kinds worth mining here, commonest first. */
+    public List<String> offered() {
+        return scan == null ? List.of() : scan.offered();
+    }
+
+    /** The kind mined: the player's pick while the ground offers it, else the commonest; null on lean ground. */
     public @Nullable String getOreKind() {
-        return oreKind;
+        return OreChoice.resolve(offered(), chosenKind);
     }
 
+    /** The mined kind's ore count; on lean ground, the commonest kind's (for the too-lean message). */
     public int getOreCount() {
-        return oreCount;
+        GroundScan.Vein vein = vein();
+        return vein != null ? vein.ore() : scan == null ? 0 : scan.mostOre();
     }
 
-    /** The ore block the scan found most of (drill particles). */
+    /** The ore block mined (drill particles). */
     public @Nullable ResourceLocation getOreBlockId() {
-        return oreBlockId;
+        GroundScan.Vein vein = vein();
+        return vein == null ? null : vein.block();
+    }
+
+    private @Nullable GroundScan.Vein vein() {
+        String kind = getOreKind();
+        return kind == null || scan == null ? null : scan.veins().get(kind);
     }
 
     @Override
@@ -270,12 +294,18 @@ public class MinerBlockEntity extends ProducerBlockEntity
     protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         ValueOutput output = new ValueOutput(tag, registries);
-        if (oreBlockId != null) {
-            output.putString("OreBlock", oreBlockId.toString());
-            output.putString("OreKind", oreKind == null ? "" : oreKind);
-            output.putInt("OreCount", oreCount);
+        if (scan != null) {
+            CompoundTag veins = new CompoundTag();
+            scan.veins().forEach((kind, vein) -> {
+                CompoundTag entry = new CompoundTag();
+                entry.putInt("Ore", vein.ore());
+                entry.putString("Block", vein.block().toString());
+                veins.put(kind, entry);
+            });
+            tag.put("Veins", veins);
             output.putLong("LastScan", lastScanTick);
         }
+        if (chosenKind != null) output.putString("ChosenOre", chosenKind);
         output.putBoolean("IsBlocked", bufferFullDebouncer.get());
         output.putBoolean("IsPowered", isPowered);
     }
@@ -284,14 +314,19 @@ public class MinerBlockEntity extends ProducerBlockEntity
     protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         ValueInput input = new ValueInput(tag, registries);
-        String oreBlock = input.getStringOr("OreBlock", "");
-        if (!oreBlock.isEmpty()) {
-            oreBlockId = ResourceLocation.parse(oreBlock);
-            String kind = input.getStringOr("OreKind", "");
-            oreKind = kind.isEmpty() ? null : kind;
-            oreCount = input.getIntOr("OreCount", 0);
+        scan = null; // a miner saved before the ore pick has no veins and rescans as it loads
+        if (tag.contains("Veins", Tag.TAG_COMPOUND)) {
+            CompoundTag veins = tag.getCompound("Veins");
+            Map<String, GroundScan.Vein> read = new TreeMap<>();
+            for (String kind : veins.getAllKeys()) {
+                CompoundTag entry = veins.getCompound(kind);
+                read.put(kind, new GroundScan.Vein(entry.getInt("Ore"), ResourceLocation.parse(entry.getString("Block"))));
+            }
+            scan = new GroundScan.Result(read);
             lastScanTick = input.getLongOr("LastScan", 0L);
         }
+        String chosen = input.getStringOr("ChosenOre", "");
+        chosenKind = chosen.isEmpty() ? null : chosen;
         bufferFullDebouncer.restore(input.getBooleanOr("IsBlocked", false));
         isPowered = input.getBooleanOr("IsPowered", false);
         previousPowered = isPowered;

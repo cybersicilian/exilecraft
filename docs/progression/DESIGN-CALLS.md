@@ -3911,3 +3911,17 @@ Answered by question card; built where data, in lanes where code.
    sounds and hunt stay.
 7. **Miners never drain** (#1271), as built. **The player picks the ore** (its own section). **Deposits commoner:**
    one chunk in 64 per ore (was 128).
+
+## Satiscraftory miners: the player picks the ore (2026-11-30)
+
+Ian, on the miners that read real ore (#1271): "Player picks the ore", not the commonest kind under the drill.
+
+1. **What is offered.** The scan keeps every kind it counts under the drill; a kind with at least 6 blocks is offered,
+   commonest first (`factory_component/miner/OreChoice`). Placing is refused only when no kind reaches 6.
+2. **How the player picks.** Sneak-use on the miner with an empty hand moves to the next offered kind, wrapping round;
+   the actionbar reads "<ore>: N ore, R/min (i of n)". Placing shows the same line, with a hint to switch when more
+   than one kind is offered. No new screen: one click per kind.
+3. **Defaults and memory.** A new miner mines the commonest, as before. The pick is saved on the miner, drives the
+   unloaded producer, and survives the daily rescan; if the ground stops offering it, the miner falls back to the
+   commonest (and returns to the pick if it comes back). Each kind's own count sets its pace. The ground still never
+   drains, and one miner still reads a patch.
