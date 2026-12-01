@@ -3515,6 +3515,48 @@
    "feeds": []
   },
   {
+   "id": "dropthemeat:meat",
+   "family": "food",
+   "mod": "dropthemeat",
+   "modName": "Drop the Meat (extended to the pack's animals)",
+   "name": "Meat from every animal",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Every animal you kill feeds you: vanilla animals drop their own meat, every pack animal with none drops the butchery cut of its kind, and the meats break into Farmer's Delight's cuts on the cutting board.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:taxonomy",
+     "via": "gate",
+     "what": "Systema class and order pick the cut",
+     "known": false,
+     "optional": false
+    },
+    {
+     "from": "amcdelight:butchery",
+     "via": "part",
+     "what": "the five cuts (game, predator, small game, fowl, reptile)",
+     "known": false,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "part",
+     "what": "cutting board: minced beef, mutton chops, chicken cuts",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "dtquark:trees",
    "family": "nature",
    "mod": "dtquark",
@@ -4336,6 +4378,11 @@
      "to": "exile_scp:gut",
      "via": "material",
      "what": "raw meat, bones and rot as its feed"
+    },
+    {
+     "to": "dropthemeat:meat",
+     "via": "hook",
+     "what": "calories and spoilage"
     },
     {
      "to": "farmersdelight:kitchen",
@@ -7076,6 +7123,11 @@
      "what": "the pot cooks its dishes; campfires heat the keg"
     },
     {
+     "to": "dropthemeat:meat",
+     "via": "part",
+     "what": "cutting board: minced beef, mutton chops, chicken cuts"
+    },
+    {
      "to": "seeddelight:forage",
      "via": "part",
      "what": "the cutting board and cooking pot"
@@ -7614,6 +7666,41 @@
      "via": "hook",
      "what": "calories and spoilage",
      "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "hexalia:herbcraft",
+   "family": "magic",
+   "mod": "hexalia",
+   "modName": "Hexalia (herbcraft)",
+   "name": "Herbcraft",
+   "pillar": "make",
+   "act": 0,
+   "role": "Folk magic from wild herbs: ground at the mortar, burnt in pairs at the censer, offered at the ritual table. Its herbs are Alchemy ingredients; its brews are Alchemy brews.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:alchemy",
+     "via": "part",
+     "what": "herbs walk the map; Hexalia's effects are brews",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:chemists_bench",
+     "via": "part",
+     "what": "element nodes take the lab's sulfur, sea salt, saltpeter, quicklime",
+     "known": false,
+     "optional": false
+    },
+    {
+     "from": "butterflies:silk",
+     "via": "part",
+     "what": "silk for the cobweb and the silk idol",
+     "known": false,
      "optional": false
     }
    ],
@@ -12976,6 +13063,11 @@
      "what": "brass sheet and a spout"
     },
     {
+     "to": "molten_metals:pour",
+     "via": "gate",
+     "what": "the heated mixer, the spout, the fan's splashing and the item drain"
+    },
+    {
      "to": "chemlib:elements",
      "via": "gate",
      "what": "the millstone and mixer recipes that make tin oxide, salt (from water) and lye (from ash)"
@@ -14212,6 +14304,11 @@
      "to": "exile_core:racks",
      "via": "host",
      "what": "brews stacked on the shelf and stood on surfaces (#686)"
+    },
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "herbs walk the map; Hexalia's effects are brews"
     }
    ]
   },
@@ -14968,6 +15065,48 @@
    ]
   },
   {
+   "id": "molten_metals:pour",
+   "family": "materials",
+   "mod": "molten_metals",
+   "modName": "Create: Molten Metals (NeoForge port)",
+   "name": "Create's melt and pour",
+   "pillar": "make",
+   "act": 1,
+   "role": "Every metal the pack melts (30) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "tconstruct:smeltery",
+     "via": "fluid",
+     "what": "the one molten fluid per metal (#c:molten_*), and its units",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "gate",
+     "what": "the heated mixer, the spout, the fan's splashing and the item drain",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createbigcannons:artillery",
+     "via": "fluid",
+     "what": "molten cast iron and nethersteel, which Tinkers has no fluid for",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "oritech:machines",
+     "via": "fluid",
+     "what": "molten adamant, energite and duratium (Act 7-8)",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "mowziesmobs:creatures",
    "family": "bosses",
    "mod": "mowziesmobs",
@@ -15618,6 +15757,11 @@
      "to": "irons_artifice:guns",
      "via": "material",
      "what": "cast metals for barrels and cores"
+    },
+    {
+     "to": "molten_metals:pour",
+     "via": "fluid",
+     "what": "the one molten fluid per metal (#c:molten_*), and its units"
     },
     {
      "to": "tfmg:industry",
@@ -18720,7 +18864,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "molten_metals:pour",
+     "via": "fluid",
+     "what": "molten cast iron and nethersteel, which Tinkers has no fluid for"
+    }
+   ]
   },
   {
    "id": "createbigcannons:munitions",
@@ -24021,6 +24171,11 @@
      "what": "the structure assembler runs on an Oritech motor (weave)"
     },
     {
+     "to": "molten_metals:pour",
+     "via": "fluid",
+     "what": "molten adamant, energite and duratium (Act 7-8)"
+    },
+    {
      "to": "mysticalagradditions:insanium",
      "via": "material",
      "what": "a Prometheum ingot per Insanium"
@@ -27460,32 +27615,32 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 479,
-   "links": 1448,
-   "mods": 240
+   "subsystems": 482,
+   "links": 1455,
+   "mods": 243
   },
   "ledger": {
-   "rows": 22925,
+   "rows": 23390,
    "byChange": {
-    "keep": 10599,
-    "loot": 525,
-    "cut": 5457,
-    "hide": 2346,
+    "keep": 10872,
+    "loot": 526,
+    "cut": 5557,
+    "hide": 2365,
     "hook": 546,
-    "merge": 842,
+    "merge": 848,
     "retag": 50,
-    "recipe": 1479,
+    "recipe": 1544,
     "config": 85,
     "gate": 839,
-    "worldgen": 157
+    "worldgen": 158
    },
    "byActChange": {
     "1": {
-     "keep": 2009,
+     "keep": 2034,
      "hook": 81,
      "merge": 218,
      "hide": 400,
-     "recipe": 353,
+     "recipe": 372,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -27497,7 +27652,7 @@
      "loot": 67,
      "merge": 71,
      "keep": 1158,
-     "recipe": 107,
+     "recipe": 117,
      "hook": 33,
      "hide": 38,
      "worldgen": 14,
@@ -27508,8 +27663,8 @@
     "4": {
      "loot": 142,
      "merge": 88,
-     "recipe": 185,
-     "keep": 1004,
+     "recipe": 189,
+     "keep": 1011,
      "worldgen": 13,
      "hook": 29,
      "hide": 92,
@@ -27519,10 +27674,10 @@
     },
     "5": {
      "loot": 85,
-     "keep": 646,
+     "keep": 648,
      "hide": 150,
      "retag": 3,
-     "recipe": 59,
+     "recipe": 75,
      "config": 13,
      "gate": 85,
      "hook": 36,
@@ -27532,7 +27687,7 @@
     "8": {
      "loot": 25,
      "keep": 407,
-     "recipe": 42,
+     "recipe": 48,
      "gate": 141,
      "hide": 138,
      "worldgen": 19,
@@ -27543,14 +27698,16 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5445
+     "cut": 5545,
+     "hide": 19,
+     "merge": 6
     },
     "0": {
      "hide": 1147,
      "hook": 67,
-     "keep": 3537,
+     "keep": 3769,
      "merge": 192,
-     "loot": 49,
+     "loot": 50,
      "config": 23,
      "recipe": 409,
      "cut": 4,
@@ -27559,14 +27716,14 @@
      "worldgen": 37
     },
     "3": {
-     "keep": 1000,
+     "keep": 1007,
      "merge": 59,
      "hook": 32,
-     "recipe": 144,
+     "recipe": 148,
      "gate": 112,
      "hide": 203,
      "loot": 40,
-     "worldgen": 17,
+     "worldgen": 18,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -27587,7 +27744,7 @@
      "keep": 375,
      "loot": 35,
      "hide": 131,
-     "recipe": 84,
+     "recipe": 90,
      "worldgen": 4,
      "gate": 46,
      "config": 1,
@@ -27650,7 +27807,7 @@
     "bosses": {
      "5": 113,
      "0": 115,
-     "3": 93,
+     "3": 94,
      "1": 123,
      "6": 8,
      "4": 51,
@@ -27734,7 +27891,7 @@
      "2": 1
     },
     "fauna": {
-     "0": 271,
+     "0": 274,
      "1": 138,
      "5": 29,
      "3": 134,
@@ -27759,15 +27916,15 @@
      "9": 1
     },
     "food": {
-     "1": 361,
-     "3": 510,
-     "0": 455,
-     "4": 110,
+     "1": 379,
+     "3": 516,
+     "0": 474,
+     "4": 116,
      "8": 64,
      "2": 555,
      "6": 37,
      "7": 1,
-     "5": 79,
+     "5": 81,
      "9": 1
     },
     "frameworks": {
@@ -27780,7 +27937,7 @@
     },
     "gear": {
      "1": 156,
-     "0": 285,
+     "0": 303,
      "4": 82,
      "8": 39,
      "3": 53,
@@ -27837,30 +27994,30 @@
      "6": 1
     },
     "magic": {
-     "1": 60,
+     "1": 70,
      "2": 40,
      "8": 10,
      "5": 51,
-     "0": 10,
+     "0": 23,
      "6": 7,
-     "3": 9,
+     "3": 10,
      "7": 3,
-     "4": 13,
+     "4": 14,
      "9": 1
     },
     "materials": {
      "0": 44,
-     "3": 36,
+     "3": 40,
      "9": 39,
-     "7": 42,
-     "8": 19,
-     "5": 11,
-     "2": 38,
-     "1": 114,
-     "4": 26
+     "7": 48,
+     "8": 25,
+     "5": 27,
+     "2": 48,
+     "1": 130,
+     "4": 30
     },
     "nature": {
-     "0": 266,
+     "0": 446,
      "4": 48,
      "1": 100,
      "8": 216,

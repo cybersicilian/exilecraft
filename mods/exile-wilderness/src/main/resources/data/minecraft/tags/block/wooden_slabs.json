@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_slab"
+    "exile_wilderness:redwood_slab",
+    "exile_wilderness:pear_slab",
+    "exile_wilderness:peach_slab",
+    "exile_wilderness:hawthorn_slab",
+    "exile_wilderness:lychee_slab",
+    "exile_wilderness:mango_slab",
+    "exile_wilderness:mangosteen_slab",
+    "exile_wilderness:durian_slab",
+    "exile_wilderness:bayberry_slab",
+    "exile_wilderness:fig_slab"
   ]
 }

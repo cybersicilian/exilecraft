@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "exile_core:cinnamon_seed",
+              "name": "exile_core:wild_lychee_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

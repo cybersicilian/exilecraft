@@ -1057,7 +1057,8 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
 2. **Grafting is the way to a fruit tree.** A fruit tree drops its rootstock's seed, never its own (a grafted tree
    doesn't come true from seed). The tree's own seed is grafted at the workbench: the scion (the tree's leaves, taken
-   with shears or Silk Touch), the Dynamic Trees seed of its rootstock (a pack wood, item 8; was oak, birch, spruce or jungle)
+   with shears or Silk Touch), the Dynamic Trees seed of its rootstock (its own wood's wild stock or its kin's wood, item 8; was oak, birch,
+   spruce or jungle)
    and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
    Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
 3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
@@ -1083,15 +1084,17 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
 7. **Create Cafe's teas come back** for durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple. Their
    fruit tags (`c:fruits/<fruit>`, `c:foods/<fruit>`) now hold Fruits Delight's fruit. Its blueberries join
    `c:foods/blueberry` beside Twilight Forest's and Create Stats'.
-8. **Ian, 1 Dec 2026: fruit trees synergize with other trunks; no vanilla trunks.** Each fruit tree is a species of a
-   pack wood's family and grafts on that wood's seed: botanical kin where the pack has one (peach on almond and mango on
-   cashew, both on Garnished's nut trunk; orange on lemon; persimmon on ebony, one genus; durian on baobab, one family;
-   bayberry on chestnut, one order), else a wood of its climate (pear on aspen, lychee on cinnamon, mangosteen on rubber,
-   fig on avocado, hawberry on alpine birch, kiwi on maple). It drops its rootstock's seed, so every orchard keeps a
-   second mod's tree in use. Fish of Thieves' island mango grows on the nut trunk like the grafted mango, and the Twilight
-   Forest's red and brown canopy mushrooms on the mushgloom's stem, not vanilla's mushroom stem. All the fruit trees
-   take the orchard shape (Dynamic Trees' apple oak codes). `dt_woods/fruitsdelight.json`, the graft recipes and
-   `fit_fruits_delight.py`'s TREES agree.
+8. **Ian, 1 Dec 2026: fruit trees synergize with other trunks; no vanilla trunks; and "make a new wood for each of
+   them where necessary" (#1458).** A fruit tree grows on its rootstock's wood and is grafted on its rootstock's seed.
+   Where the pack has the fruit's own genus, that wood is the stock: orange on lemon, persimmon on ebony. Kiwi, a vine
+   with no timber, stays on maple. Every other fruit has its own Exile Wilderness wood, a whole family like the
+   redwood's (log to chest boat, crate, crafting stump, Every Compat's sets): pear, peach, hawthorn (the hawberry),
+   lychee, mango, mangosteen, durian, bayberry and fig. Each wood's Dynamic Trees family grows a wild stock ("Wild
+   Pear": the fruit's leaves, no fruit) from its own seed; the fruit tree drops that seed, so a wild fruit tree gives
+   both the scion and the stock, and an orchard is also a woodlot. Fish of Thieves' island mango grows on mango wood.
+   The Twilight Forest's red and brown canopy mushrooms grow on the mushgloom's stem, not vanilla's. All the fruit trees
+   take the orchard shape (Dynamic Trees' apple oak codes). Woods: `tools/wood/gen_woods.py` (WoodSet in Exile
+   Wilderness); trees: `dt_woods/fruit_woods.json`; grafts: `fit_fruits_delight.py`'s TREES and the graft recipes.
 8. **Orchardist branch** (`perk-trees-30.md`): Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft. Windbreak
    is cut (no storm strips fruit), and so is Heritage Tree (grafting already grows true).
 9. **Picking trains Farming; grafting is a Farming craft** (#696). Fruit picked from leaves and ripe bushes pays Farming

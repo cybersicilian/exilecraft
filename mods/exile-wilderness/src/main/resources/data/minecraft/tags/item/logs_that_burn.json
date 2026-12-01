@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "#exile_wilderness:redwood_logs"
+    "#exile_wilderness:redwood_logs",
+    "#exile_wilderness:pear_logs",
+    "#exile_wilderness:peach_logs",
+    "#exile_wilderness:hawthorn_logs",
+    "#exile_wilderness:lychee_logs",
+    "#exile_wilderness:mango_logs",
+    "#exile_wilderness:mangosteen_logs",
+    "#exile_wilderness:durian_logs",
+    "#exile_wilderness:bayberry_logs",
+    "#exile_wilderness:fig_logs"
   ]
 }

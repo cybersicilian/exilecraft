@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_chest_boat"
+    "exile_wilderness:redwood_chest_boat",
+    "exile_wilderness:pear_chest_boat",
+    "exile_wilderness:peach_chest_boat",
+    "exile_wilderness:hawthorn_chest_boat",
+    "exile_wilderness:lychee_chest_boat",
+    "exile_wilderness:mango_chest_boat",
+    "exile_wilderness:mangosteen_chest_boat",
+    "exile_wilderness:durian_chest_boat",
+    "exile_wilderness:bayberry_chest_boat",
+    "exile_wilderness:fig_chest_boat"
   ]
 }

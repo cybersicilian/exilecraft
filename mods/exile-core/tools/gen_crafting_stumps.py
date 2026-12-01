@@ -16,7 +16,8 @@ read from its log's model in the mod's jar, as the vanilla stumps wear vanilla's
 Writes, under mods/exile-core/src/main/resources: the blockstate, block and item models, loot table and stump_logs tag
 of each stump, the crafting_stumps block and item tags, lang names in en_us.json; and the Java list
 crafting/PackWoodStumps.java that CraftingRegistry registers from. Ledger rows: --ledger prints them (act = the log's).
-A new vanilla-style wood: add it to CORE here and to CraftingRegistry.WOODS.
+A new vanilla-style wood: add it to CORE here and to CraftingRegistry.WOODS (Exile Wilderness's come from
+tools/wood/gen_woods.py).
 """
 from __future__ import annotations
 
@@ -48,8 +49,11 @@ CORE = {
     "crimson": ("minecraft:crimson_stems", V + "crimson_stem", V + "crimson_stem_top", "Crimson"),
     "warped": ("minecraft:warped_stems", V + "warped_stem", V + "warped_stem_top", "Warped"),
     "bamboo": ("minecraft:bamboo_blocks", V + "bamboo_block", V + "bamboo_block_top", "Bamboo"),
-    "redwood": ("exile_wilderness:redwood_logs", W + "redwood_log", W + "redwood_log_top", "Redwood"),
 }
+# Exile Wilderness's woods (WoodSet: the redwood and the fruit woods, #1458), from its one table.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "tools/wood"))
+from gen_woods import WOODS as WILD  # noqa: E402
+CORE.update({w: (f"exile_wilderness:{w}_logs", W + f"{w}_log", W + f"{w}_log_top", n) for w, n in WILD.items()})
 LOG_FORMS = ("{w}_log", "{w}_stem", "{w}_wood", "{w}_hyphae",
              "stripped_{w}_log", "stripped_{w}_stem", "stripped_{w}_wood", "stripped_{w}_hyphae")
 
@@ -199,7 +203,7 @@ def main() -> int:
         return 0
     write_shared_model()
     for wood, (tag, side, end, _) in CORE.items():
-        write_stump(wood, side, end, [{"id": "#" + tag, "required": False} if wood == "redwood" else "#" + tag])
+        write_stump(wood, side, end, [{"id": "#" + tag, "required": False} if wood in WILD else "#" + tag])
     for c in pack:
         write_stump(c["id"], c["side"], c["end"], [{"id": b, "required": False} for b in c["logs"]])
     ids = [f"exile_core:{w}_crafting_stump" for w in [*CORE, *(c["id"] for c in pack)]]

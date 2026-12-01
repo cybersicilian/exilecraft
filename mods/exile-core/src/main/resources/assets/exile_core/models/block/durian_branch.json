@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "exile_wilderness:block/durian_log",
+    "rings": "exile_wilderness:block/durian_log_top"
+  }
+}

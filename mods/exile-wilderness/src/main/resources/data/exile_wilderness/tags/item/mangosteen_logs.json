@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:mangosteen_log",
+    "exile_wilderness:stripped_mangosteen_log",
+    "exile_wilderness:mangosteen_wood",
+    "exile_wilderness:stripped_mangosteen_wood"
+  ]
+}
