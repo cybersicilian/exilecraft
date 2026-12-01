@@ -18891,7 +18891,7 @@
    "name": "Electric Heater",
    "pillar": "power",
    "act": 3,
-   "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; never a boiler heater.",
+   "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; a laser beam on it gives Superheated (#1344); never a boiler heater.",
    "gap": "",
    "takes": [
     {
@@ -18900,6 +18900,13 @@
      "what": "25 FE/t (a burner's 50 kW) while its heat is used",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)",
+     "known": true,
+     "optional": true
     },
     {
      "from": "createaddition:rolling",
@@ -23832,6 +23839,11 @@
      "what": "refined diesel from Oritech's refinery (ruling R1)"
     },
     {
+     "to": "exile_core:heater",
+     "via": "power",
+     "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)"
+    },
+    {
      "to": "satiscraftory:lanes",
      "via": "material",
      "what": "plastic in every lane belt"
@@ -27311,13 +27323,17 @@
  "stats": {
   "matrix": {
    "subsystems": 476,
-   "links": 1439,
+   "links": 1440,
    "mods": 236
   },
   "ledger": {
    "rows": 22325,
    "byChange": {
     "keep": 10344,
+
+   "rows": 22266,
+   "byChange": {
+    "keep": 10285,
     "loot": 525,
     "cut": 5331,
     "hide": 2153,
@@ -27433,7 +27449,7 @@
      "config": 1
     },
     "7": {
-     "keep": 372,
+     "keep": 373,
      "loot": 35,
      "hide": 127,
      "recipe": 84,
@@ -27548,7 +27564,7 @@
      "0": 3,
      "6": 1,
      "4": 19,
-     "7": 14
+     "7": 15
     },
     "decor": {
      "0": 1191,

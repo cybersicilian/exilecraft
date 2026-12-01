@@ -3875,6 +3875,7 @@
 ["create-power","exile_core:geothermal_vent","Geothermal Vent","block",7,"worldgen: the Nether, and the deep dark from the Outlands ring out; a few a region, unbreakable and unmovable","keep","","","",""],
 ["create-power","exile_core:vent_cap","Vent Cap","block",7,"Engineering 46; steel and copper plates and a nickel ingot","recipe","engineering","46","exile:engineering_bench",""],
 ["create-power","exile_core:electric_heater","Electric Heater","block",3,"Engineering 15; copper plates, two copper spools and fireproof bricks","recipe","engineering","15","exile:workbench",""],
+["create-power","mechanic:electric_heater_beam","A beam on the Electric Heater","mechanic",7,"An Enderic Laser (Act 7) aimed at an electric heater","keep","","","",""],
 ["create-power","recipe:createaddition:rolling/*","Rolling rods and wires","recipe",1,"Rolling mill","keep","engineering","5","createaddition:rolling_mill",""],
 ["create-power","mechanic:ca_fe_network","The FE network (connectors and spools)","mechanic",3,"First electricity at Act 3 (the Mossback Engine)","config","engineering","15","",""],
 ["create-power","create_new_age:*_energiser","Basic, Advanced, Reinforced Energiser","block",null,"Cut: second charging machine; tiers are numbers","cut","","","","createaddition:tesla_coil"],

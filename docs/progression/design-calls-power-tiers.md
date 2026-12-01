@@ -53,8 +53,8 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 
 | Line | Rotation (Create) | Electricity | Laser | Status |
 | --- | --- | --- | --- | --- |
-| **Heat a basin** (mixing, alloying) | Burner: coal for Heated (Act 1), blaze cake for Superheated (Act 4) | **Electric Heater** under the same basin: Heated from a wire, no fuel (Act 3; step 2) | **Beam on the heater**: Superheated with no cake (Act 7; step 2) | new (calls 1, 2) |
-| **Bulk-cook items in passing** | Fan through fire or lava: smoking, blasting (Act 1) | The Electric Heater in the fan's path counts as a blasting source (Act 3; step 2) | none: the fan stays the bulk cooker | new (call 1) |
+| **Heat a basin** (mixing, alloying) | Burner: coal for Heated (Act 1), blaze cake for Superheated (Act 4) | **Electric Heater** under the same basin: Heated from a wire, no fuel (Act 3; step 2) | **Beam on the heater**: Superheated with no cake (Act 7; step 2) | built (calls 1, 2; #1343, #1344) |
+| **Bulk-cook items in passing** | Fan through fire or lava: smoking, blasting (Act 1) | The Electric Heater in the fan's path counts as a blasting source (Act 3; step 2) | none: the fan stays the bulk cooker | built (call 1; #1343) |
 | **Cut and engrave precisely** | the press shapes, the saw cuts planks | none | **Beam processing**: an item on a depot or belt in a beam's path is cut or engraved (Act 7) | new (call 3) |
 | **Crush and refine ore** | Crushing wheels and fan washing, about 1.75 per ore (Act 1) | Oritech's pulverizer, centrifuge and foundry, 2.5 per ore plus a side metal on the acid leach; they slot into the same belt line (Act 7; step 3) | The Atomic Forge's laser-only recipes (Act 8) | built; audit the faces (call 6) |
 | **Autocraft** | Mechanical crafters run patterns the player has learned (Act 1) | AE2's molecular assembler runs the same learned patterns (one pattern system, Act 7; step 3), then the Assembler Matrix (Act 8) | none | built |

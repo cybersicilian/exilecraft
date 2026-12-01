@@ -2055,3 +2055,24 @@ Ian chose the word **power** (30 Nov). Defaults taken for the pack-wide sweep:
    one handler. Sap keeps its role: it boils into the pack's one maple syrup. Sappy maple logs stay as Autumnity's
    placed-log route.
 
+## A beam on the Electric Heater (#1344; lane heater105)
+
+Call 2 of [design-calls-power-tiers.md](design-calls-power-tiers.md): the beam's heat-at-a-point verb on the heater
+from #1343. Code: `power.ElectricHeaterBlockEntity`; rates in exile-rules `units.ElectricHeat`, beside `LaserPower`.
+
+1. **The beam's own road, not the wire's.** The heater joins `#oritech:laser_powered`. Its FE face answers no null
+   side, so the laser finds no energy store and hands the beam to Oritech's `BeamSinks`, which fills the heater's
+   `BeamCharge` (the quantum link's charge, reused). While the charge covers 100 FE a tick and something uses the
+   heat, it is Superheated (Create's SEETHING) and draws 100 FE/t from the charge; the wire rests meanwhile.
+2. **100 FE/t (200 kW):** inside one stock Enderic Laser (128 FE/t, 256 kW), so one emitter does it, and a laser slowed
+   by addons or shared by mirrors may not. The charge holds 20 ticks (2,000 FE), so Superheated ends within a second of
+   the beam (the quantum link's 100-tick charge would have held it five).
+3. **Act 7 by its parts.** The heater stays an Act 3 block; the beam is the gate (the laser is Act 7). A mechanic row
+   (`mechanic:electric_heater_beam`) records it in the ledger. Blaze cakes stay the Act 4 road.
+4. **Still never a boiler heater**, at SEETHING too (`itNeverHeatsABoiler` covers every heat).
+5. **Feedback** (Cues, no text): going Superheated, a higher fire-charge puff and soul flames; while it lasts,
+   soul-blue flames over the grille and the blue-white coil texture.
+6. **Tests:** exile-rules `ElectricHeatTest` (passes); GameTests in `compat.ElectricHeaterGameTest` (not run: agent test
+   runs are on hold), with a stand-in beam of 128 FE a tick into the charge, as Oritech's sink gives it:
+   `aBeamOnAHeaterUnderABasinMeltsCobblestone`, `aWiredHeaterNeverMeltsCobblestone`,
+   `itIsSuperheatedOnlyWhileABeamFeedsIt`. A run with a real laser needs Oritech in the dev run.
