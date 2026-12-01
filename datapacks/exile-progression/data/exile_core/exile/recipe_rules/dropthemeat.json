@@ -1,0 +1,18 @@
+{
+  "remove_outputs": [
+    "dropthemeat:cooked_frog",
+    "dropthemeat:cooked_golem_nugget",
+    "dropthemeat:cooked_iron_golem",
+    "dropthemeat:cooked_monster_meat",
+    "dropthemeat:cooked_red_meat",
+    "dropthemeat:cooked_squid",
+    "dropthemeat:cooked_white_meat",
+    "dropthemeat:frozen_golem_nugget",
+    "dropthemeat:raw_frog",
+    "dropthemeat:raw_iron_golem",
+    "dropthemeat:raw_monster_meat",
+    "dropthemeat:raw_red_meat",
+    "dropthemeat:raw_squid",
+    "dropthemeat:raw_white_meat"
+  ]
+}

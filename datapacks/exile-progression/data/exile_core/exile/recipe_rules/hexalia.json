@@ -1,0 +1,53 @@
+{
+  "remove": [
+    "hexalia:bloomwrap_*",
+    "hexalia:brew_of_*",
+    "hexalia:cinderhew_from_ritual_table",
+    "hexalia:kelpweave_blade_from_ritual_table",
+    "hexalia:moonweave_*",
+    "hexalia:rootshaper_from_ritual_table",
+    "hexalia:silkweave_*",
+    "hexalia:summon_silk_moth"
+  ],
+  "remove_outputs": [
+    "hexalia:bloomwrap_boots",
+    "hexalia:bloomwrap_hat",
+    "hexalia:bloomwrap_leggings",
+    "hexalia:bloomwrap_robes",
+    "hexalia:bogshade_boots",
+    "hexalia:brambleguard_salve",
+    "hexalia:brew_of_arachnid_grace",
+    "hexalia:brew_of_bloodlust",
+    "hexalia:brew_of_daybloom",
+    "hexalia:brew_of_gravebloom",
+    "hexalia:brew_of_hollow_silence",
+    "hexalia:brew_of_homestead",
+    "hexalia:brew_of_siphon",
+    "hexalia:brew_of_slimewalker",
+    "hexalia:brew_of_spikeskin",
+    "hexalia:briar_sickle",
+    "hexalia:cinderhew",
+    "hexalia:ghostveil",
+    "hexalia:kelpweave_blade",
+    "hexalia:ladle",
+    "hexalia:menders_salve",
+    "hexalia:moonweave_bindings",
+    "hexalia:moonweave_footwraps",
+    "hexalia:moonweave_hood",
+    "hexalia:moonweave_mantle",
+    "hexalia:nesting_block",
+    "hexalia:rootshaper",
+    "hexalia:rustic_bottle",
+    "hexalia:silk_fiber",
+    "hexalia:silkweave_bindings",
+    "hexalia:silkweave_footwraps",
+    "hexalia:silkweave_hood",
+    "hexalia:silkweave_mantle",
+    "hexalia:silkworm",
+    "hexalia:small_cauldron",
+    "hexalia:thornbow"
+  ],
+  "remove_types": [
+    "hexalia:small_cauldron"
+  ]
+}

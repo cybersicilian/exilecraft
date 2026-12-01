@@ -305,6 +305,10 @@ file = "config/drippyloadingscreen/options.txt"
 hash = "473320dd51cd0337c49cd73a56c709b58113630ebcac74f78709050649c3bf86"
 
 [[files]]
+file = "config/dropthemeat-common.toml"
+hash = "e4e680ebdf5ea38575f64ce32f655f8132dba9a5d9fbfba13e7ef6d1c6e93473"
+
+[[files]]
 file = "config/dynamictrees-common.toml"
 hash = "6cb62d9431d9a5ed243713da1d31481bbdeeec5e2aae652519432b8b1688c775"
 
@@ -1419,6 +1423,11 @@ hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
 metafile = true
 
 [[files]]
+file = "mods/dropthemeat.pw.toml"
+hash = "bde20c7452b5a848cc0f589c7115783cf96af1018c0a5f490b12f53490620abe"
+metafile = true
+
+[[files]]
 file = "mods/duckling.pw.toml"
 hash = "476221491bda103461f62cee975c913f96498e39ad21b68007272d667e9eb6d5"
 metafile = true
@@ -1741,6 +1750,11 @@ metafile = true
 [[files]]
 file = "mods/healing-campfire.pw.toml"
 hash = "40d864c1d08edc2cc41ad9e58803c22e23f20309932b4ac0726e0a99348cbe9d"
+metafile = true
+
+[[files]]
+file = "mods/hexalia.pw.toml"
+hash = "3bc8e83b932b51c32a0023741ab96b6c99c6c004f93094a1388bf5e872a1d10d"
 metafile = true
 
 [[files]]

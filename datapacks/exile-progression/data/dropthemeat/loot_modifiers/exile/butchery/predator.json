@@ -1,0 +1,55 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "enderzoology:entities/dire_wolf"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/bear"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/black_bear"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/lion"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "naturalist:entities/tiger"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "quark:entities/foxhound"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "twilightforest:entities/hostile_wolf"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "twilightforest:entities/mist_wolf"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "twilightforest:entities/winter_wolf"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "wildernature:entities/dog"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "wildernature:entities/swift_fox"
+        }
+      ]
+    }
+  ],
+  "table": "dropthemeat:exile/butchery/predator"
+}
