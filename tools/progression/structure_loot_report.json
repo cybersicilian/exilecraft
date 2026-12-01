@@ -1,8 +1,8 @@
 {
  "summary": {
-  "tables": 1099,
+  "tables": 1102,
   "by_place": {
-   "overworld": 860,
+   "overworld": 863,
    "the Aether": 59,
    "the End": 44,
    "the Nether": 86,
@@ -10,7 +10,7 @@
    "the Twilight Forest": 44
   },
   "hand_made_bases": 74,
-  "graded_by_ring": 804
+  "graded_by_ring": 807
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -21595,6 +21595,78 @@
    "changes": [
     "emerald->coin",
     "late minecraft:gold_ingot"
+   ]
+  },
+  "underground_bunkers:chests/underground_bunker/underground_bunker_normal": {
+   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 3,
+   "acts": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_sword",
+    "late minecraft:diamond",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget"
+   ]
+  },
+  "underground_bunkers:chests/underground_bunker/underground_bunker_supply": {
+   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 3,
+   "acts": [
+    0,
+    2,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:flint_and_steel",
+    "late minecraft:diamond",
+    "late minecraft:iron_ingot",
+    "late minecraft:slime_ball",
+    "late minecraft:spruce_planks"
+   ]
+  },
+  "underground_bunkers:chests/underground_bunker/underground_bunker_treasure": {
+   "from": "UndergroundBunkers-1.0.4-1.21.x-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 4,
+   "acts": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "changes": [
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_leggings",
+    "late minecraft:diamond",
+    "late minecraft:gold_block",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot"
    ]
   }
  }

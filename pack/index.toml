@@ -2634,6 +2634,11 @@ hash = "05f280748ecd74aea874048cc874bf2b6867b3040c35ba3498fb1182025c3115"
 metafile = true
 
 [[files]]
+file = "mods/underground-bunkers.pw.toml"
+hash = "cc5cc5b5929b6f0dce6262c5bb9ab2e451289505bcabf1b5eb997fc4fb55b8f3"
+metafile = true
+
+[[files]]
 file = "mods/variants-and-ventures.pw.toml"
 hash = "43617b75841f752c123f45701c7f3d6f99275815f13e821c4fe14dd62ce8154e"
 metafile = true
