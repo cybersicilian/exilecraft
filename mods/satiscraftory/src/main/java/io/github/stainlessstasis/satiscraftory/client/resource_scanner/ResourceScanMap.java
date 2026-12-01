@@ -13,8 +13,8 @@ import java.util.Arrays;
 /**
  * The scanner's map filter (#1271): the last scan's ore counts drawn top-down, one square per chunk, north up, in the
  * top right corner while the scanner is held. Darker is leaner; amber is the scan's richest ground; faint grey is
- * ground the scan could not read (not loaded). A white dot is you. The pack has no world-map mod with an overlay
- * API (the Wilderness minimap has none yet), so the scanner draws its own.
+ * ground the scan could not read (not loaded). A white dot is you. When Exile Wilderness's minimap is showing (an
+ * atlas is carried), the same filter tints that map instead ({@link ScanMinimapTint}, #1329) and this one steps aside.
  */
 final class ResourceScanMap {
     private static final int TARGET_SIZE = 66;
@@ -49,7 +49,7 @@ final class ResourceScanMap {
         }
     }
 
-    private static int color(int shade) {
+    static int color(int shade) {
         if (shade == RichnessMap.UNKNOWN) return UNKNOWN_COLOR;
         if (shade == 0) return NONE_COLOR;
         float t = (float) shade / (RichnessMap.SHADES - 1);

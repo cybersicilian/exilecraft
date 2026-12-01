@@ -38,9 +38,11 @@ public final class Minimap {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (mc.options.hideGui || player == null || mc.level == null) {
+            MinimapTints.shown(false);
             return;
         }
         ItemStack atlas = AtlasFinder.find(player);
+        MinimapTints.shown(!atlas.isEmpty());
         if (atlas.isEmpty()) {
             return;
         }
@@ -74,6 +76,7 @@ public final class Minimap {
                 pose.popPose();
             }
             g.flush();
+            MinimapTints.draw(g, x0, y0, SIZE, px, pz, perBlock); // other mods' layers, e.g. the scanner's richness
         } finally {
             MapLabels.quiet = false;
             g.disableScissor();

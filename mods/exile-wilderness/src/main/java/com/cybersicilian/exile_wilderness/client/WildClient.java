@@ -8,6 +8,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -36,6 +37,12 @@ public final class WildClient {
     static void guiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.BOSS_OVERLAY, CompassBar.LAYER, CompassBar::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, Minimap.LAYER, Minimap::render);
+    }
+
+    /** Other mods' tint layers for the minimap (MinimapTints, #1329). */
+    @SubscribeEvent
+    static void imc(InterModProcessEvent event) {
+        MinimapTints.onImc(event);
     }
 
     /** Place names on maps, lettered in their own styles. */

@@ -127,7 +127,9 @@ Client side:
   common tags (a kind whose every block is hidden from recipe viewers is left out), and a scan counts that ore in
   every loaded chunk within `resourceScannerRange` (at most 16 chunks) from section palettes; the HUD draws the counts
   as a top-down map (`ResourceScanMap`) and marks chunks with at least twice the median (`RichnessMap`) on its bearing
-  bar. `/findnode` is gone. A filter on the Wilderness minimap is #1329.
+  bar. `/findnode` is gone. With Exile Wilderness's minimap showing (an atlas carried), the result tints the
+  minimap's chunks instead and the corner map steps aside (`ScanMinimapTint`, over IMC `minimap_tint` /
+  `minimap_shown` with JDK types only, so neither mod compiles against the other; #1329, compiled, unrun).
 
 ## Updating from upstream
 
