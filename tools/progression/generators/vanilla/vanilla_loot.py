@@ -13,6 +13,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import copy, json, os, re, sys
+import coin_worth  # noqa: E402  (money by worth; an emerald is 100 copper)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 IDX = _IDX + "/"
@@ -167,12 +168,6 @@ SUB = {
     "minecraft:golden_horse_armor": [(1, "minecraft:iron_horse_armor"), (0, "minecraft:leather_horse_armor")],
     "minecraft:diamond_horse_armor": [(2, "minecraft:golden_horse_armor"), (1, "minecraft:iron_horse_armor"), (0, "minecraft:leather_horse_armor")],
 }
-def coin_item(coin):
-    """The item for a coin kind: the top coin is the diamond chip (Ian, 2026-11-29), the rest are coins."""
-    return "exile_commons:diamond_chip" if coin == "diamond" else f"exile_commons:{coin}_coin"
-
-
-COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold", 8: "diamond"}
 STATS = {"removed_gear": 0, "emerald": 0, "xp": 0, "book": 0, "potion": 0, "downgraded": 0}
 ENCHANT_FUNCS = {"minecraft:enchant_randomly", "minecraft:enchant_with_levels", "minecraft:set_enchantments"}
 
@@ -265,12 +260,9 @@ def fix_entry(e, act):
         e["name"] = c
         return e
     if name in ("minecraft:emerald", "minecraft:emerald_block"):
-        STATS["emerald"] += 1
-        coin = COIN[min(act, 8)]
-        factor = 10 if coin == "copper" else 1
-        if name.endswith("block"):
-            factor = 90 if coin == "copper" else 3
-        return dict(e, name=coin_item(coin), functions=scale_count(clean_funcs(fs), factor))
+        STATS["emerald"] += 1  # what a merchant pays, 100 copper an emerald, at every act (Ian, 2026-12-01)
+        out = coin_worth.emerald(dict(e, functions=clean_funcs(fs)))
+        return out if out is not None else coin_worth.money(coin_worth.EMERALDS[name])
     if name == "minecraft:experience_bottle":
         STATS["xp"] += 1
         return dict(e, name="exile_commons:copper_coin", functions=scale_count(clean_funcs(fs), 3))
@@ -329,22 +321,8 @@ def fix_table(t, act):
 
 
 def coin_pools(act):
-    lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80), 8: (40, 90)}[min(act, 8)]
-
-    def pool(coin, a, b, chance=None):
-        p = {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": coin_item(coin),
-             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": float(a), "max": float(b)}}]}]}
-        if chance:
-            p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance}]
-        return p
-    ps = [pool("copper", lo, hi)]
-    if act >= 2:
-        ps.append(pool("silver", 1, 1 + act // 2, chance=min(0.2 + 0.1 * act, 0.8)))
-    if act >= 5:
-        ps.append(pool("gold", 1, 1 + (act - 5) // 2, chance=0.1 + 0.05 * (act - 5)))
-    if act >= 8:
-        ps.append(pool("diamond", 1, 1, chance=0.1))
-    return ps
+    """The vanilla family's chest money by its act, by worth (coin_worth.chest_pools; coins are not tied to the act)."""
+    return coin_worth.chest_pools(act)
 
 
 def write(path, obj):

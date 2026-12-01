@@ -5,161 +5,240 @@
       "daily_use": 0.5,
       "food": true,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/grain"
+      "tag": "exile_commons:commodities/grain",
+      "kind": "staple"
     },
     "produce": {
       "base_value": 3,
       "daily_use": 0.3,
       "food": true,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/produce"
+      "tag": "exile_commons:commodities/produce",
+      "kind": "staple"
     },
     "meat": {
       "base_value": 6,
       "daily_use": 0.2,
       "food": true,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/meat"
+      "tag": "exile_commons:commodities/meat",
+      "kind": "staple"
     },
     "fish": {
       "base_value": 5,
       "daily_use": 0.2,
       "food": true,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/fish"
+      "tag": "exile_commons:commodities/fish",
+      "kind": "regional"
     },
     "meals": {
       "base_value": 15,
       "daily_use": 0.5,
       "food": true,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/meals"
+      "tag": "exile_commons:commodities/meals",
+      "kind": "crafted"
     },
     "wool": {
       "base_value": 4,
       "daily_use": 0.05,
       "food": false,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/wool"
+      "tag": "exile_commons:commodities/wool",
+      "kind": "regional"
     },
     "timber": {
       "base_value": 3,
       "daily_use": 0.3,
       "food": false,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/timber"
+      "tag": "exile_commons:commodities/timber",
+      "kind": "staple"
     },
     "stone": {
       "base_value": 2,
       "daily_use": 0.3,
       "food": false,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/stone"
+      "tag": "exile_commons:commodities/stone",
+      "kind": "staple"
     },
     "ore": {
       "base_value": 8,
       "daily_use": 0.1,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/ore"
+      "tag": "exile_commons:commodities/ore",
+      "kind": "regional"
     },
     "ingots": {
       "base_value": 25,
       "daily_use": 0.1,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/ingots"
+      "tag": "exile_commons:commodities/ingots",
+      "kind": "crafted"
     },
     "cloth": {
       "base_value": 12,
       "daily_use": 0.05,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/cloth"
+      "tag": "exile_commons:commodities/cloth",
+      "kind": "staple"
     },
     "glass": {
       "base_value": 6,
       "daily_use": 0.05,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/glass"
+      "tag": "exile_commons:commodities/glass",
+      "kind": "crafted"
     },
     "fuel": {
       "base_value": 4,
       "daily_use": 0.2,
       "food": false,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/fuel"
+      "tag": "exile_commons:commodities/fuel",
+      "kind": "staple"
     },
     "tools": {
       "base_value": 60,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/tools"
+      "tag": "exile_commons:commodities/tools",
+      "kind": "crafted"
     },
     "furniture": {
       "base_value": 80,
       "daily_use": 0.01,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/furniture"
+      "tag": "exile_commons:commodities/furniture",
+      "kind": "crafted"
     },
     "create_parts": {
       "base_value": 120,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "town",
-      "tag": "exile_commons:commodities/create_parts"
+      "tag": "exile_commons:commodities/create_parts",
+      "kind": "crafted"
     },
     "armor_parts": {
       "base_value": 150,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "town",
-      "tag": "exile_commons:commodities/armor_parts"
+      "tag": "exile_commons:commodities/armor_parts",
+      "kind": "crafted"
     },
     "blade_parts": {
       "base_value": 150,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "town",
-      "tag": "exile_commons:commodities/blade_parts"
+      "tag": "exile_commons:commodities/blade_parts",
+      "kind": "crafted"
     },
     "arrow_parts": {
       "base_value": 30,
       "daily_use": 0.05,
       "food": false,
       "min_tier": "hamlet",
-      "tag": "exile_commons:commodities/arrow_parts"
+      "tag": "exile_commons:commodities/arrow_parts",
+      "kind": "crafted"
     },
     "flasks": {
       "base_value": 200,
       "daily_use": 0.01,
       "food": false,
       "min_tier": "town",
-      "tag": "exile_commons:commodities/flasks"
+      "tag": "exile_commons:commodities/flasks",
+      "kind": "crafted"
     },
     "paper": {
       "base_value": 5,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/paper"
+      "tag": "exile_commons:commodities/paper",
+      "kind": "crafted"
     },
     "deeds": {
       "base_value": 2000,
       "daily_use": 0,
       "food": false,
       "min_tier": "village",
-      "tag": "exile_commons:commodities/deeds"
+      "tag": "exile_commons:commodities/deeds",
+      "kind": "crafted"
     },
     "resonance_goods": {
       "base_value": 1000,
       "daily_use": 0.01,
       "food": false,
       "min_tier": "city",
-      "tag": "exile_commons:commodities/resonance_goods"
+      "tag": "exile_commons:commodities/resonance_goods",
+      "kind": "crafted"
+    },
+    "salt": {
+      "base_value": 3,
+      "daily_use": 0.05,
+      "food": false,
+      "min_tier": "hamlet",
+      "kind": "staple",
+      "tag": "exile_commons:commodities/salt"
+    },
+    "hides": {
+      "base_value": 5,
+      "daily_use": 0.03,
+      "food": false,
+      "min_tier": "hamlet",
+      "kind": "regional",
+      "tag": "exile_commons:commodities/hides"
+    },
+    "gems": {
+      "base_value": 40,
+      "daily_use": 0.005,
+      "food": false,
+      "min_tier": "town",
+      "kind": "regional",
+      "tag": "exile_commons:commodities/gems"
+    },
+    "dyes": {
+      "base_value": 4,
+      "daily_use": 0.02,
+      "food": false,
+      "min_tier": "village",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/dyes"
+    },
+    "books": {
+      "base_value": 30,
+      "daily_use": 0.005,
+      "food": false,
+      "min_tier": "town",
+      "kind": "crafted",
+      "tag": "exile_commons:commodities/books"
+    },
+    "abyssal_goods": {
+      "base_value": 90,
+      "daily_use": 0.005,
+      "food": false,
+      "min_tier": "town",
+      "kind": "peoples",
+      "tag": "exile_commons:commodities/abyssal_goods"
+    },
+    "grove_goods": {
+      "base_value": 70,
+      "daily_use": 0.005,
+      "food": false,
+      "min_tier": "town",
+      "kind": "peoples",
+      "tag": "exile_commons:commodities/grove_goods"
     }
   },
   "professions": {

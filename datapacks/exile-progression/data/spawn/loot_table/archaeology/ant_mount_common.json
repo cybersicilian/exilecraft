@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands/outlands Act 5).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier/hardlands/outlands Act 3).",
   "type": "minecraft:archaeology",
   "random_sequence": "spawn:archaeology/ant_mount_common",
   "pools": [
@@ -7,19 +7,9 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -86,10 +76,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,
@@ -107,19 +93,9 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -187,10 +163,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,
@@ -208,19 +180,9 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -287,10 +249,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
         }
       ],
       "rolls": 1.0,
@@ -298,106 +256,7 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "spawn:fallen_leaves",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:clay",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:string",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:leather",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:brown_dye",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:red_mushroom",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:brown_mushroom",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:potato",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:wheat_seeds",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:oak_hanging_sign"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_nugget"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:coal"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:beetroot_seeds"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dead_bush"
-        }
-      ],
-      "rolls": 1.0,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
+            "frontier",
             "hardlands",
             "outlands"
           ],

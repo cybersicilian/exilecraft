@@ -102,6 +102,7 @@ public final class Deck {
             return switch (c.get()) {
                 case Card.Payload p -> Optional.of(new Shot.Leaf(p));
                 case DeckCard d -> deck(d);
+                case LogicCard l -> logic(l);
             };
         }
 
@@ -126,6 +127,18 @@ public final class Deck {
                 }
                 case FAN -> unit(true).map(Shot.Fanned::new);
                 case DIVIDE -> unit(true).map(s -> new Shot.Divided(3, s));
+            };
+        }
+
+        private Optional<Shot> logic(LogicCard l) {
+            return switch (l.kind()) {
+                case BRANCH -> {
+                    Optional<Shot> then = unit(true);
+                    Optional<Shot> otherwise = unit(true);
+                    yield then.map(t -> new Shot.Branch(l, t, otherwise));
+                }
+                case SEEK -> unit(true).map(t -> new Shot.Seek(l, t));
+                case REPEAT -> unit(true).map(t -> new Shot.Repeat(l, t));
             };
         }
 

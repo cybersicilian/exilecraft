@@ -4,7 +4,7 @@ A book is a title, an author, a lore line and a list of (page title, page body).
 <prefix>.<n>.title and <prefix>.<n>, and the book stack refers to them, so editing the text and rebuilding updates
 books players already hold (the page count is fixed when a book is made).
 
-Used by gen_survivalist_guide.py (a starter kit) and gen_bug_bible.py (a crafting result).
+Used by gen_survivalist_guide.py (a library shelf) and gen_bug_bible.py (a crafting result and a library shelf).
 """
 import json
 import sys
@@ -44,7 +44,7 @@ class Book:
         return out
 
     def stack(self) -> dict:
-        """The book as an item stack JSON (as starter kits and recipe results take it)."""
+        """The book as an item stack JSON (as library shelves, starter kits and recipe results take it)."""
         pages = []
         for n in range(1, len(self.pages) + 1):
             page = ["", {"translate": f"{self.prefix}.{n}.title", "bold": True}, "\n\n",

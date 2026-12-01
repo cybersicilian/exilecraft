@@ -11062,18 +11062,6 @@
       "required": false
     },
     {
-      "id": "chemlib:osmium_ingot",
-      "required": false
-    },
-    {
-      "id": "chemlib:osmium_metal_block",
-      "required": false
-    },
-    {
-      "id": "chemlib:osmium_nugget",
-      "required": false
-    },
-    {
       "id": "chemlib:osmium_plate",
       "required": false
     },
@@ -52818,14 +52806,6 @@
       "required": false
     },
     {
-      "id": "tconstruct:molten_aluminum_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_aluminum_fluid",
-      "required": false
-    },
-    {
       "id": "tconstruct:molten_bendalloy_bucket",
       "required": false
     },
@@ -52906,14 +52886,6 @@
       "required": false
     },
     {
-      "id": "tconstruct:molten_osmium_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_osmium_fluid",
-      "required": false
-    },
-    {
       "id": "tconstruct:molten_pewter_bucket",
       "required": false
     },
@@ -52963,14 +52935,6 @@
     },
     {
       "id": "tconstruct:molten_steeleaf",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_tungsten_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_tungsten_fluid",
       "required": false
     },
     {

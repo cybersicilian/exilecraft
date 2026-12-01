@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fruitsdelight:block/kiwi_leaves",
-    "log": "minecraft:block/jungle_log"
+    "log": "autumnity:block/maple_log"
   }
 }

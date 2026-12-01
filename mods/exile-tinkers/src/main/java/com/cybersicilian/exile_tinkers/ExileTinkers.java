@@ -35,6 +35,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
+        com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
+        com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);

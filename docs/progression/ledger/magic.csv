@@ -332,3 +332,70 @@ patchouli,mechanic:patchouli,Patchouli (book library),mechanic,0,-,,,,keep,none,
 guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's in-game guide
 patchouli,patchouli:pamphlet,Pamphlet,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
 patchouli,patchouli:test_completion,Test Completion,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
+hexalia,hexalia:*,,item,1,"Herbcraft: Hexalia's own recipes (mortar and pestle, ritual table, censer)",,,,keep,none,,"Catch-all; rows below override. Verb: herbcraft (grind, burn in pairs, offer)"
+hexalia,hexalia:mandrake,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:sunfire_tomato,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:chillberries,,item,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:witchweed,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:spirit_bloom,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:ghost_fern,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:dreamshroom,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:siren_kelp,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:lotus_flower,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:celestial_bloom,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:saltsprout,,block,0,Found wild (Hexalia's worldgen),,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:rabbage,,item,1,Ritual table: rabbage seeds,,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:galeberries,,item,4,"Celestial infusion: glow berries, glowstone, a feather",,foraging,1,keep,none,,Keep: an Alchemy ingredient with its own path (alchemy_hexalia.py)
+hexalia,hexalia:mortar_and_pestle,Mortar and Pestle,block,0,A bowl and stone,,alchemy,1,keep,none,,"Keep. Verb: grind herbs into powders and pastes (and saltsprout into salt, which Almost Unified makes ChemLib's)"
+hexalia,hexalia:censer,Censer,block,1,"Bricks, coal and logs",,foraging,5,keep,none,,Keep. Verb: burn two herbs for an area effect where it stands (ten pairs)
+hexalia,hexalia:ritual_table,Ritual Table,block,1,Deepslate and moss,,arcana,5,keep,none,,"Keep. Verb: offer at the table for enchanted plants, the four element nodes and the celestial infusions (Act 4: glowstone and quartz)"
+hexalia,hexalia:athame,Athame,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:athame,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:mutavis,Mutavis,item,1,"Mortar: resin, slime and a crushed herb",,,,keep,none,,"Keep. Verb: turn one block into its kin (stone, dirt, ice and plant mutations)"
+hexalia,hexalia:fire_node,Fire Node,item,1,Ritual table: its two offerings and chemlib:sulfur_dust,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the fire element. Takes the Chemist's lab sulfur salt (brimstone, roasted from pyrite on the hearth): chemistry feeds magic"
+hexalia,hexalia:water_node,Water Node,item,1,Ritual table: its two offerings and exile_core:sea_salt,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the water element. Takes the Chemist's lab sodium salt (the sea's salt, from the salt pan): chemistry feeds magic"
+hexalia,hexalia:air_node,Air Node,item,1,Ritual table: its two offerings and exile_core:saltpeter,hexalia:ritual_table,arcana,5,recipe,datapack,,Keep: the air element. Takes the Chemist's lab nitrogen salt (air is four-fifths nitrogen; saltpeter is leached from manure): chemistry feeds magic
+hexalia,hexalia:earth_node,Earth Node,item,1,Ritual table: its two offerings and chemlib:calcium_oxide_dust,hexalia:ritual_table,arcana,5,recipe,datapack,,"Keep: the earth element. Takes the Chemist's lab calcium salt (quicklime, burnt from limestone on the hearth): chemistry feeds magic"
+hexalia,hexalia:small_cauldron,Small Cauldron,block,-,Cut,,,,cut,datapack,exile:alchemy_bench,One brewing job: the Alchemy bench. Its brews' effects are Alchemy brews (alchemy_hexalia.py)
+hexalia,hexalia:ladle,Ladle,item,-,Cut,,,,cut,datapack,exile:alchemy_bench,The small cauldron's tool
+hexalia,hexalia:rustic_bottle,Rustic Bottle,item,-,Cut,,,,cut,datapack,exile_core:draught,The small cauldron's bottle
+hexalia,hexalia:brew_of_arachnid_grace,Brew of Arachnid Grace,item,-,Cut,,,,cut,datapack,exile_core alchemy: arachnid_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_bloodlust,Brew of Bloodlust,item,-,Cut,,,,cut,datapack,"exile_core alchemy: brawn, leech",Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_daybloom,Brew of Daybloom,item,-,Cut,,,,cut,datapack,exile_core alchemy: daybloom_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_gravebloom,Brew of Gravebloom,item,-,Cut,,,,cut,datapack,exile_core alchemy: gravebloom_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_hollow_silence,Brew of Hollow Silence,item,-,Cut,,,,cut,datapack,exile_core alchemy: hollow_silence_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_homestead,Brew of Homestead,item,-,Cut,,,,cut,datapack,exile_core alchemy: homing_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_siphon,Brew of Siphon,item,-,Cut,,,,cut,datapack,"exile_core alchemy: quarry_draught, magnet_draught",Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_slimewalker,Brew of Slimewalker,item,-,Cut,,,,cut,datapack,exile_core alchemy: slimewalker_draught,Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:brew_of_spikeskin,Brew of Spikeskin,item,-,Cut,,,,cut,datapack,"exile_core alchemy: bramble, iron",Merged into the Alchemy roster (one brewing job)
+hexalia,hexalia:menders_salve,Mender's Salve,item,-,Cut,,,,cut,datapack,"exile_core alchemy: mending, life_flask_1",Healing is the flasks' job
+hexalia,hexalia:brambleguard_salve,Brambleguard Salve,item,-,Cut,,,,cut,datapack,exile_core alchemy: briarward,Its effect is the Briarward flask
+hexalia,hexalia:silk_fiber,Silk Fiber,item,-,Cut,,,,cut,datapack,butterflies:silk,Butterflies owns the silk moth (one mod per animal)
+hexalia,hexalia:silkworm,Silkworm,item,-,Cut,,,,cut,datapack,butterflies:silk,Butterflies owns the silk moth
+hexalia,hexalia:nesting_block,Nesting Block,block,-,Cut,,,,cut,datapack,butterflies (its own breeding),Silk moth husbandry
+hexalia,hexalia:bottled_moth,Bottled Silk Moth,item,-,Cut,,,,cut,datapack,butterflies bottled moths,Silk moth
+hexalia,hexalia:silkworm_cocoon,Silkworm Cocoon,block,-,Cut,,,,cut,datapack,butterflies cocoons,Silk moth
+hexalia,hexalia:silk_moth_spawn_egg,Silk Moth Spawn Egg,item,-,Cut,,,,cut,datapack,butterflies,Silk moth
+hexalia,mob:hexalia:silk_moth,Silk Moth (Hexalia),mob,-,Cut,,,,cut,datapack,butterflies silk moth,Spawn modifier off; its summoning ritual removed
+hexalia,hexalia:lavender,Lavender (Hexalia),block,-,Cut,,,,cut,datapack,herbalbrews:lavender,Herbal Brews owns lavender; worldgen modifier off
+hexalia,hexalia:potted_lavender,Potted Lavender (Hexalia),block,-,Cut,,,,cut,datapack,herbalbrews:potted_lavender,With it
+hexalia,hexalia:briar_sickle,Briar Sickle,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:briar_sickle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:kelpweave_blade,Kelpweave Blade,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:kelpweave_blade,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:cinderhew,Cinderhew,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:cinderhew,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:rootshaper,Rootshaper Pickaxe,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:rootshaper,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:thornbow,Thornbow,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:thornbow,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bogshade_boots,Bogshade Boots,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bogshade_boots,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:ghostveil,Ghostveil,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:ghostveil,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_hat,Bloomwrap Hat,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_hat,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_robes,Bloomwrap Robes,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_robes,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_leggings,Bloomwrap Leggings,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_leggings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:bloomwrap_boots,Bloomwrap Boots,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:bloomwrap_boots,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_hood,Silkweave Hood,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_mantle,Silkweave Mantle,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_bindings,Silkweave Bindings,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:silkweave_footwraps,Silkweave Footwraps,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:silkweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_hood,Moonweave Hood,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_hood,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_mantle,Moonweave Mantle,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_mantle,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_bindings,Moonweave Bindings,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_bindings,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,hexalia:moonweave_footwraps,Moonweave Footwraps,item,-,Not offered: see replaced_by,,,,merge,datapack,exile_tinkers:moonweave_footwraps,"Rule 6, #1497: merged into its Tinkers prefab"
+hexalia,mob:hexalia:cacofey,Cacofey,mob,3,Jungle spirit; tamed with galeberries,,,,keep,none,,Keep: a jungle familiar summoned at the ritual table
+hexalia,structure:hexalia:herbalist_hut,Herbalist Hut,structure,1,Swamps,,,,keep,none,,Keep: where Hexalia's herbs and the Verdant Grimoire are first found

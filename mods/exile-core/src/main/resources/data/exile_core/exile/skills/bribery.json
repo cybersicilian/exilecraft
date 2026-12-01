@@ -1,0 +1,79 @@
+{
+  "skill": "bribery",
+  "area": "odd",
+  "discovered": "New skill: Bribery. This conversation never happened.",
+  "trained_by": "a bribe taken: coins handed to a witness before they report, to a guard instead of a fine, or to a toll keeper or official (give-to-entity with coins while a report or charge is pending; R10 already lets a bribed witness stay quiet). Coins change hands; none are made.",
+  "stations": "None",
+  "root": {
+    "name": "Bribery",
+    "text": "Free: names Bribery as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "bribery.coin_bribe_needs",
+      "at99": 0.3,
+      "text": "less coin a bribe needs"
+    },
+    {
+      "stat": "bribery.chance_bribe_taken",
+      "at99": 0.3,
+      "text": "chance a bribe is taken"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Read the Room: see what a witness or guard would take"
+    },
+    {
+      "level": 45,
+      "text": "Grease: a guard settles your fine for half, into its own pocket"
+    },
+    {
+      "level": 70,
+      "text": "On the Payroll: a guard you've bribed three times looks away from your crimes for a week"
+    },
+    {
+      "level": 99,
+      "text": "Friends in High Places: a bribed steward or reeve carries your pardon petition through at the next court day (R2)"
+    }
+  ],
+  "branches": [
+    {
+      "id": "palm_greaser",
+      "name": "Palm Greaser",
+      "nodes": [
+        {
+          "id": "no_hard_feelings",
+          "name": "No Hard Feelings",
+          "text": "a refused bribe doesn't make things worse",
+          "level": 15
+        },
+        {
+          "id": "iou",
+          "name": "IOU",
+          "text": "bribe on credit; pay within a week or the mark doubles",
+          "level": 30
+        },
+        {
+          "id": "hush_money",
+          "name": "Hush Money",
+          "text": "one bribe quiets every witness to the same crime",
+          "level": 50
+        },
+        {
+          "id": "wave_through",
+          "name": "Wave Through",
+          "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
+          "level": 70
+        },
+        {
+          "id": "bought",
+          "name": "Bought",
+          "text": "a guard captain you own sends the patrols elsewhere when you ask",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

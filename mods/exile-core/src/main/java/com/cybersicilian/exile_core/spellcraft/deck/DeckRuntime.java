@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.Deck;
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
+import com.cybersicilian.exile.rules.spellcraft.LogicCard;
 import com.cybersicilian.exile.rules.spellcraft.Shot;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.spellcraft.CircleGate;
@@ -35,7 +36,7 @@ import org.joml.Vector3f;
  * {@link Deck} decide what one cast sends out, checks its circle against Channeling, spends found cards' charges, and
  * walks the {@link Shot} tree, handing each payload to its mod's {@link CardSource} with the right {@link Origin}.
  * Projectiles a payload spawns are caught as they join the level, moved to the origin, and followed by {@link Follows}
- * for Trigger, Timer and Expiry. Mod-agnostic: Iron's and Ars plug in through {@link #source}.
+ * for Trigger, Timer and Expiry, and by {@link Logic} for Branch, Seek and Repeat. Mod-agnostic: Iron's and Ars plug in through {@link #source}.
  */
 public final class DeckRuntime {
     private DeckRuntime() {}
@@ -51,6 +52,8 @@ public final class DeckRuntime {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(DeckRuntime::joined);
         Follows.init();
+        Logic.init();
+        LogicCardWriting.init();
         CardRefill.init();
     }
 
@@ -59,10 +62,12 @@ public final class DeckRuntime {
 
     // ------------------------------------------------------------------ reading cards
 
-    /** What the rules see of a stack: a deck card, a mod's payload card, or nothing. */
+    /** What the rules see of a stack: a deck card, a logic card, a mod's payload card, or nothing. */
     public static Optional<Card> card(ItemStack s) {
         DeckCard kind = s.get(DeckItems.KIND.get());
         if (kind != null) return Optional.of(kind);
+        LogicCard logic = s.get(DeckItems.LOGIC.get());
+        if (logic != null) return Optional.of(logic);
         for (CardSource src : SOURCES) {
             Optional<Card.Payload> p = src.read(s);
             if (p.isPresent()) return Optional.of(p.get());
@@ -179,6 +184,9 @@ public final class DeckRuntime {
                 out.addAll(carried);
                 Follows.track(c, carried.isEmpty() ? null : carried.get(0), f.when(), f.then(), from, strength);
             }
+            case Shot.Branch b -> out.addAll(Logic.branch(c, b, from, strength));
+            case Shot.Seek k -> out.addAll(Logic.seek(c, k, from, strength));
+            case Shot.Repeat r -> out.addAll(Logic.repeat(c, r, from, strength));
         }
         return out;
     }
@@ -191,6 +199,10 @@ public final class DeckRuntime {
     /** A divided cast's strength, for its spells' damage: on projectiles it spawned, and while it is being fired. */
     private static final Map<Entity, Float> STRENGTH = new WeakHashMap<>();
     private static float firing = 1f;
+    /** How many cards have fizzled since the server started: a Repeat stops when one of its plays fizzles. */
+    private static int fizzles;
+
+    static int fizzles() { return fizzles; }
 
     private static List<Projectile> fire(ServerPlayer p, ItemStack card, Origin from, float strength) {
         Optional<CardSource> src = sourceOf(card);
@@ -203,7 +215,7 @@ public final class DeckRuntime {
         catchingFor = p;
         firing = strength;
         try {
-            src.get().fire(p, card, from);
+            if (!src.get().fire(p, card, from)) fizzles++;
         } finally {
             catching = outerCatch;
             catchingFor = outerFor;

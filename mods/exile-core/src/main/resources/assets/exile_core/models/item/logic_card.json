@@ -1,0 +1,404 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/logic_card"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exile_core:logic": 0
+      },
+      "model": "exile_core:item/logic_card/branch_foe"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 1
+      },
+      "model": "exile_core:item/logic_card/branch_foe_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 2
+      },
+      "model": "exile_core:item/logic_card/branch_ally"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 3
+      },
+      "model": "exile_core:item/logic_card/branch_ally_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 4
+      },
+      "model": "exile_core:item/logic_card/branch_player"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 5
+      },
+      "model": "exile_core:item/logic_card/branch_player_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 6
+      },
+      "model": "exile_core:item/logic_card/branch_undead"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 7
+      },
+      "model": "exile_core:item/logic_card/branch_undead_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 8
+      },
+      "model": "exile_core:item/logic_card/branch_arthropod"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 9
+      },
+      "model": "exile_core:item/logic_card/branch_arthropod_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 10
+      },
+      "model": "exile_core:item/logic_card/branch_wounded"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 11
+      },
+      "model": "exile_core:item/logic_card/branch_wounded_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 12
+      },
+      "model": "exile_core:item/logic_card/branch_stained"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 13
+      },
+      "model": "exile_core:item/logic_card/branch_stained_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 14
+      },
+      "model": "exile_core:item/logic_card/branch_ore"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 15
+      },
+      "model": "exile_core:item/logic_card/branch_ore_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 16
+      },
+      "model": "exile_core:item/logic_card/branch_log"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 17
+      },
+      "model": "exile_core:item/logic_card/branch_log_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 18
+      },
+      "model": "exile_core:item/logic_card/branch_ripe_crop"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 19
+      },
+      "model": "exile_core:item/logic_card/branch_ripe_crop_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 20
+      },
+      "model": "exile_core:item/logic_card/branch_liquid"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 21
+      },
+      "model": "exile_core:item/logic_card/branch_liquid_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 22
+      },
+      "model": "exile_core:item/logic_card/seek_foe"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 23
+      },
+      "model": "exile_core:item/logic_card/seek_foe_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 24
+      },
+      "model": "exile_core:item/logic_card/seek_ally"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 25
+      },
+      "model": "exile_core:item/logic_card/seek_ally_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 26
+      },
+      "model": "exile_core:item/logic_card/seek_player"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 27
+      },
+      "model": "exile_core:item/logic_card/seek_player_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 28
+      },
+      "model": "exile_core:item/logic_card/seek_undead"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 29
+      },
+      "model": "exile_core:item/logic_card/seek_undead_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 30
+      },
+      "model": "exile_core:item/logic_card/seek_arthropod"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 31
+      },
+      "model": "exile_core:item/logic_card/seek_arthropod_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 32
+      },
+      "model": "exile_core:item/logic_card/seek_wounded"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 33
+      },
+      "model": "exile_core:item/logic_card/seek_wounded_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 34
+      },
+      "model": "exile_core:item/logic_card/seek_stained"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 35
+      },
+      "model": "exile_core:item/logic_card/seek_stained_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 36
+      },
+      "model": "exile_core:item/logic_card/seek_ore"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 37
+      },
+      "model": "exile_core:item/logic_card/seek_ore_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 38
+      },
+      "model": "exile_core:item/logic_card/seek_log"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 39
+      },
+      "model": "exile_core:item/logic_card/seek_log_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 40
+      },
+      "model": "exile_core:item/logic_card/seek_ripe_crop"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 41
+      },
+      "model": "exile_core:item/logic_card/seek_ripe_crop_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 42
+      },
+      "model": "exile_core:item/logic_card/seek_liquid"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 43
+      },
+      "model": "exile_core:item/logic_card/seek_liquid_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 44
+      },
+      "model": "exile_core:item/logic_card/repeat_foe"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 45
+      },
+      "model": "exile_core:item/logic_card/repeat_foe_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 46
+      },
+      "model": "exile_core:item/logic_card/repeat_ally"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 47
+      },
+      "model": "exile_core:item/logic_card/repeat_ally_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 48
+      },
+      "model": "exile_core:item/logic_card/repeat_player"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 49
+      },
+      "model": "exile_core:item/logic_card/repeat_player_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 50
+      },
+      "model": "exile_core:item/logic_card/repeat_undead"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 51
+      },
+      "model": "exile_core:item/logic_card/repeat_undead_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 52
+      },
+      "model": "exile_core:item/logic_card/repeat_arthropod"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 53
+      },
+      "model": "exile_core:item/logic_card/repeat_arthropod_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 54
+      },
+      "model": "exile_core:item/logic_card/repeat_wounded"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 55
+      },
+      "model": "exile_core:item/logic_card/repeat_wounded_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 56
+      },
+      "model": "exile_core:item/logic_card/repeat_stained"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 57
+      },
+      "model": "exile_core:item/logic_card/repeat_stained_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 58
+      },
+      "model": "exile_core:item/logic_card/repeat_ore"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 59
+      },
+      "model": "exile_core:item/logic_card/repeat_ore_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 60
+      },
+      "model": "exile_core:item/logic_card/repeat_log"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 61
+      },
+      "model": "exile_core:item/logic_card/repeat_log_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 62
+      },
+      "model": "exile_core:item/logic_card/repeat_ripe_crop"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 63
+      },
+      "model": "exile_core:item/logic_card/repeat_ripe_crop_not"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 64
+      },
+      "model": "exile_core:item/logic_card/repeat_liquid"
+    },
+    {
+      "predicate": {
+        "exile_core:logic": 65
+      },
+      "model": "exile_core:item/logic_card/repeat_liquid_not"
+    }
+  ]
+}

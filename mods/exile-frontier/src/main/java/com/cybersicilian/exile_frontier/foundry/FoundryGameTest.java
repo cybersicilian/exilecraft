@@ -13,7 +13,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -105,6 +107,32 @@ public final class FoundryGameTest {
             TestPlayers.remove(player);
             helper.succeed();
         });
+    }
+
+    /** The library in front of the Wake Hall holds four copies of every shelved book this game has. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void libraryHoldsFourOfEveryGuide(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        int y = cryo.pods().get(0).at().getY() - 1; // a sleeper stands one above the hall floor
+        List<ItemStack> books = LibraryShelves.INSTANCE.books(level.registryAccess());
+        helper.assertTrue(books.size() >= 2, "only " + books.size() + " books to shelve (the pack's own guides are two)");
+        for (ItemStack book : books) {
+            int copies = 0;
+            for (WakeLibrary.Spot spot : WakeLibrary.spots(y)) {
+                if (level.getBlockEntity(spot.at()) instanceof Container shelf) {
+                    for (int i = 0; i < shelf.getContainerSize(); i++) {
+                        if (ItemStack.isSameItemSameComponents(shelf.getItem(i), book)) {
+                            copies += shelf.getItem(i).getCount();
+                        }
+                    }
+                }
+            }
+            helper.assertTrue(copies == WakeLibrary.COPIES,
+                    "the library has " + copies + " copies of " + book.getHoverName().getString());
+        }
+        helper.succeed();
     }
 
     private static List<FoundryKeeperEntity> keepers(ServerLevel level, BlockPos at) {

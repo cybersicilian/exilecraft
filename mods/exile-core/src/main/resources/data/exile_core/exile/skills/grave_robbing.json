@@ -1,0 +1,79 @@
+{
+  "skill": "grave_robbing",
+  "area": "odd",
+  "discovered": "New skill: Grave Robbing. Respect the dead. Rob them anyway.",
+  "trained_by": "taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests, the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A friend's GraveStone grave stays Undertaking's. A town's grave reports VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too.",
+  "stations": "None",
+  "root": {
+    "name": "Grave Robbing",
+    "text": "Free: names Grave Robbing as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "grave_robbing.grave_goods",
+      "at99": 0.3,
+      "text": "grave goods"
+    },
+    {
+      "stat": "grave_robbing.chance_robbed_grave",
+      "at99": 0.5,
+      "text": "less chance a robbed grave wakes its dead"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Fresh Earth: see which graves hold goods"
+    },
+    {
+      "level": 45,
+      "text": "Heirloom: an old grave can hold a lost artifact (R9)"
+    },
+    {
+      "level": 70,
+      "text": "Hush Now: a grave you rob doesn't wake its occupant"
+    },
+    {
+      "level": 99,
+      "text": "Barrow King: a crypt's master tomb opens without waking its guardians"
+    }
+  ],
+  "branches": [
+    {
+      "id": "resurrection_man",
+      "name": "Resurrection Man",
+      "nodes": [
+        {
+          "id": "quiet_spade",
+          "name": "Quiet Spade",
+          "text": "digging in a graveyard makes no sound",
+          "level": 15
+        },
+        {
+          "id": "witching_hour",
+          "name": "Witching Hour",
+          "text": "grave goods roll better after midnight",
+          "level": 30
+        },
+        {
+          "id": "fill_it_in",
+          "name": "Fill It In",
+          "text": "a grave you fill back in looks untouched: no grudge, no report",
+          "level": 50
+        },
+        {
+          "id": "restless_help",
+          "name": "Restless Help",
+          "text": "a grave you rob at night raises its occupant to fight beside you for a minute",
+          "level": 70
+        },
+        {
+          "id": "let_them_lie",
+          "name": "Let Them Lie",
+          "text": "crypt undead don't rise while you dig",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

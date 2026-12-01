@@ -2,6 +2,15 @@
   "replace": false,
   "values": [
     "exile_wilderness:redwood_fence",
+    "exile_wilderness:pear_fence",
+    "exile_wilderness:peach_fence",
+    "exile_wilderness:hawthorn_fence",
+    "exile_wilderness:lychee_fence",
+    "exile_wilderness:mango_fence",
+    "exile_wilderness:mangosteen_fence",
+    "exile_wilderness:durian_fence",
+    "exile_wilderness:bayberry_fence",
+    "exile_wilderness:fig_fence",
     "exile_wilderness:wattle_fence"
   ]
 }

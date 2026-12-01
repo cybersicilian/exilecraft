@@ -4,19 +4,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 8.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 200,
+            "max": 800
+          },
           "weight": 15
         },
         {

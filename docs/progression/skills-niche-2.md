@@ -150,7 +150,7 @@ on dishes and beds, which nothing carries yet.
 - **Branch, Paparazzi:** 15 Candid (a photo doesn't alert what you shoot) · 30 Long Lens (read a far structure's name
   through the lens) · 50 Spirit Photography (a photo shows ghosts and invisible things nearby) · 70 Postcard (send a
   photo to an ally and its place marks their map) · 90 Photo Finish (a print of a boss you beat sells to any town for a
-  fortune in its act's coin).
+  fortune in coin).
 - **Bonus:** +30% shots per film roll; +50% flash range.
 
 ### Licking

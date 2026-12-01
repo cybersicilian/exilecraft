@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -46,7 +45,6 @@ public final class PlaceDiscovery {
     private static final int PEAK_REACH = 24;
 
     private static final Map<UUID, Here> HERE = new ConcurrentHashMap<>();
-    private static final Map<Long, CompletableFuture<String>> VILLAGES = new ConcurrentHashMap<>();
 
     private PlaceDiscovery() {
     }
@@ -167,17 +165,15 @@ public final class PlaceDiscovery {
         if (!start.isValid()) {
             return;
         }
-        long chunk = start.getChunkPos().toLong();
-        String key = "village@" + chunk;
+        String key = "village@" + start.getChunkPos().toLong();
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         if (all.contains(key)) {
             return;
         }
         BlockPos at = start.getChunkPos().getMiddleBlockPosition(pos.getY());
-        String name = VILLAGES.computeIfAbsent(chunk, c -> CompletableFuture.supplyAsync(() -> {
-            List<String> names = g.settlementNames(at.getX(), at.getZ());
-            return names.isEmpty() ? null : names.get(0);
-        }, Places.work()).exceptionally(t -> null)).getNow(null);
+        // The same names a town founded here takes (Places.settlementNames), worked out once off the server thread.
+        List<String> names = g.settlementNamesNow(at.getX(), at.getZ());
+        String name = names.isEmpty() ? null : names.get(0);
         if (name == null) {
             return; // still working it out; the next check announces it
         }

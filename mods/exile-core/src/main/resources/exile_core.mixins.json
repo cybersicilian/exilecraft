@@ -109,7 +109,8 @@
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
     "vanity.CreativeVanityMixin",
-    "elytra.LocalPlayerBackFlightMixin"
+    "elytra.LocalPlayerBackFlightMixin",
+    "perf.QuietAmbientBiomeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

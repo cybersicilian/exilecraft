@@ -29,6 +29,14 @@ ${mod_name}, made in Modlab.
     ordering="NONE"
     side="BOTH"
 
+# playerAnimator plays techniques (technique/, #1457): a use-key action's full-body animation, timed to its effect.
+[[dependencies.${mod_id}]]
+    modId="playeranimator"
+    type="required"
+    versionRange="[2.0.4,)"
+    ordering="NONE"
+    side="BOTH"
+
 # First Aid New holds part health; Exile Core's body adds penalties, treatments, sickness and the HUD on top.
 [[dependencies.${mod_id}]]
     modId="firstaid"

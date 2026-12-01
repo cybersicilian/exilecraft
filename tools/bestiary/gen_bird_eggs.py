@@ -31,7 +31,12 @@ TAX = RES / "data/exile_core/exile/taxonomy"
 # Egg items the birds' own mods ship (checked in their 1.21.1 jars, 2026-12-01).
 EXISTING = {
     "minecraft:chicken": "minecraft:egg",
-    "autumnity:turkey": "autumnity:turkey_egg",
+    # Hybrid Birds owns the turkey; Autumnity's turkey egg is cut (ledger nature.csv), so its turkeys are kin.
+    "hybrid_birds:goose": "hybrid_birds:goose_egg",
+    "hybrid_birds:guinea_fowl": "hybrid_birds:guinea_fowl_egg",
+    "hybrid_birds:peacock": "hybrid_birds:peacock_egg",
+    "hybrid_birds:swan": "hybrid_birds:swan_egg",
+    "hybrid_birds:turkey": "hybrid_birds:turkey_egg",
     "alexsmobs:emu": "alexsmobs:emu_egg",
     "duckling:duck": "duckling:duck_egg",
     "enderzoology:owl": "enderzoology:owl_egg",
@@ -41,10 +46,13 @@ EXISTING = {
     "spawn:booby": "spawn:booby_egg",
     "species:birt": "species:birt_egg",
 }
+# Birds whose own mod already hatches them some other way; a nest would be a second road to the same job.
+HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)"}
 # Eggs Incubation nests itself (its chicken, Environmental's duck and Autumnity's turkey nests).
 INCUBATION_NESTS = {"minecraft:egg", "environmental:duck_egg", "autumnity:turkey_egg"}
 # A common name where the entity's path is not one.
-NAMES = {"naturalist:bird": "cardinal", "twilightforest:tiny_bird": "sparrow", "alexsmobs:seagull": "gull"}
+NAMES = {"naturalist:bird": "cardinal", "twilightforest:tiny_bird": "sparrow", "alexsmobs:seagull": "gull",
+         "hybrid_birds:seagull": "gull"}
 
 # Shells: base colour, mark colour, pattern, size. Real eggs of the species; invented birds by their lore.
 SHELLS = {
@@ -70,11 +78,21 @@ SHELLS = {
     "cassowary": ("#7fae4a", None, "plain", "large"),
     "dodo": ("#f0ecdf", None, "plain", "large"),
     "quackling": ("#c9dcc4", None, "plain", "normal"),
+    "albatross": ("#f1eee6", "#a8735a", "speckled", "large"),
+    "pelican": ("#f0eee8", None, "plain", "large"),
+    "puffin": ("#f3f1ea", "#b9a6a9", "speckled", "normal"),
+    "shima_enaga": ("#f6f2ec", "#c0715a", "speckled", "tiny"),
+    "cockatrice": ("#d9d2e6", "#7a4f9a", "spotted", "large"),
     # Nest-only textures for eggs other mods draw, matched to their item art.
     "alexsmobs_emu": ("#139ead", "#077082", "plain", "large"),
     "duckling_duck": ("#b99a72", "#665046", "speckled", "normal"),
     "enderzoology_owl": ("#c6df9b", "#677451", "speckled", "normal"),
     "friendsandfoes_penguin": ("#dcdbca", "#52514c", "plain", "large"),
+    "hybrid_birds_goose": ("#f6fbff", None, "plain", "large"),
+    "hybrid_birds_guinea_fowl": ("#e1c5a8", "#977e69", "speckled", "normal"),
+    "hybrid_birds_peacock": ("#e7e4d5", None, "plain", "large"),
+    "hybrid_birds_swan": ("#e0ecea", None, "plain", "large"),
+    "hybrid_birds_turkey": ("#ffe6d2", "#997f69", "speckled", "normal"),
     "naturalist_duck": ("#92d3a9", "#4e815b", "plain", "normal"),
     "naturalist_ostrich": ("#f9eec7", "#b8ae84", "plain", "large"),
     "spawn_booby": ("#94c5b6", "#4f6c60", "plain", "normal"),
@@ -109,7 +127,7 @@ def birds():
     for f in sorted((TAX / "species").glob("*.json")):
         for path, name in json.loads(f.read_text()).items():
             genus = name.split()[0]
-            if genus in genera and genera[genus][1] == "Aves":
+            if genus in genera and genera[genus][1] == "Aves" and f"{f.stem}:{path}" not in HATCHED_ELSEWHERE:
                 out[f"{f.stem}:{path}"] = " ".join(name.split()[:2])
     return out
 
@@ -231,7 +249,8 @@ def files():
         for n, parent in enumerate(COUNTS, 1):
             out[f"assets/exile_core/models/block/nest_eggs/{key}_{n}.json"] = j({
                 "parent": f"incubation:block/{parent}", "textures": {"eggs": f"exile_core:block/nest_eggs/{key}"}})
-        egg_name = lang.get(f"item.exile_core.{egg.split(':')[1]}") or title(key.split("_", 1)[1] if "_" in key and not egg.startswith("exile_core:") else key) + " Egg"
+        # another mod's egg is named from its own path: the key's namespace prefix may itself hold underscores
+        egg_name = lang.get(f"item.exile_core.{egg.split(':')[1]}") or title(key if egg.startswith("exile_core:") else egg.split(":")[1].removesuffix("_egg")) + " Egg"
         for kind, tag in (("hay", hay), ("twig", twig)):
             block = f"{kind}_{key}_nest"
             tag.append({"id": f"exile_core:{block}", "required": False})

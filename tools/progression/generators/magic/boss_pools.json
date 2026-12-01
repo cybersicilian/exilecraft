@@ -24,17 +24,12 @@
         "rolls": 1,
         "entries": [
           {
-            "type": "minecraft:item",
-            "name": "exile_commons:gold_coin",
-            "functions": [
-              {
-                "function": "minecraft:set_count",
-                "count": {
-                  "min": 8,
-                  "max": 14
-                }
-              }
-            ]
+            "type": "exile_commons:coins",
+            "value": {
+              "type": "minecraft:uniform",
+              "min": 80000,
+              "max": 140000
+            }
           }
         ]
       }
@@ -62,17 +57,12 @@
         "rolls": 1,
         "entries": [
           {
-            "type": "minecraft:item",
-            "name": "exile_commons:gold_coin",
-            "functions": [
-              {
-                "function": "minecraft:set_count",
-                "count": {
-                  "min": 8,
-                  "max": 14
-                }
-              }
-            ]
+            "type": "exile_commons:coins",
+            "value": {
+              "type": "minecraft:uniform",
+              "min": 80000,
+              "max": 140000
+            }
           }
         ]
       }

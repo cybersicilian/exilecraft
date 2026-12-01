@@ -10,7 +10,8 @@
     "RingStructureMixin",
     "RingStructureCheckMixin",
     "SporeCowMixin",
-    "SporeCowShearMixin"
+    "SporeCowShearMixin",
+    "LogStrapTemplateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

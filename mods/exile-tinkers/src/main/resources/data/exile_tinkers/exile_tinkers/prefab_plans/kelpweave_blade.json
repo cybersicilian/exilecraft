@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:kelpweave_blade",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:water_node"
+    },
+    {
+      "item": "hexalia:siren_paste"
+    },
+    {
+      "item": "hexalia:siren_kelp"
+    }
+  ]
+}

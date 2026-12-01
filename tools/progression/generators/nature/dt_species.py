@@ -45,7 +45,7 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  unless extra turns generate_seed off. A mushroom names cap (ours, or a full id such as
                  dynamictreesplus:red_mushroom) instead of leaves: it is a dynamictreesplus:mushroom species, its
                  sapling a small cap (Dynamic Trees+'s mushroom_round), its sapling and seed in #fungus_caps; mod?
-                 guards a species on another pack's family. Its family is a dynamictreesplus:mushroom (type, and stick
+                 guards a species whose mod is not its family's (another pack's family, or a fruit tree on our wood). Its family is a dynamictreesplus:mushroom (type, and stick
                  air in extra), with bark? and rings? when the stem's blockstate is a multipart
   caps.<id>:     primitive (the huge mushroom block), item (what a broken cap drops), mod?, extra?, drops? (loot entries
                  added to the felled caps' table): a Dynamic Trees+ cap, blocks <id>_cap and <id>_cap_center drawn
@@ -53,9 +53,12 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
   soils.<id>:    primitive, acceptable? (default ["dirt_like"]), extra?: a modded ground trees root in (a rooty block)
   fruits.<id>:   item, sprite? (default the item's own), extra?: a Dynamic Trees fruit block <id>_fruit hanging under
                  the leaves, four ages, the item when ripe (like dynamictrees:apple)
-  pods.<id>:     item?, ages (one per age: null, or {texture, uv, size} a flat patch on the bark), minimum_radius?,
+  pods.<id>:     name? (default the item's, else the id's), item?, ages (one per age: null, or {texture, uv, size} a flat patch on the bark), minimum_radius?,
                  extra?: a Dynamic Trees pod block <id> on thick trunks (like cocoa); no item means no loot
   files.<path>:  any extra file, written as is (palm fronds' models and the like)
+Every block and item Dynamic Trees registers from these files is named in exile_core's en_us.json (Dynamic Trees
+names none at run time; its lang_overrides only feed its own data generation): branches and saplings by the family's
+and species' name, leaves, caps, soils and fruit by their primitive's own name.
 Exit 1 with --check when a written file would change (CI: the table and the resources must agree).
 """
 import argparse, glob, json, os, re, sys, zipfile
@@ -168,6 +171,23 @@ class Jars:
                 if (n.startswith("assets/") and n.endswith(".json")) or (n.startswith("trees/") and n.endswith(".txt")):
                     self.files.setdefault(n, (z, n))
         self.missing, self.no_codes = [], []
+        self.lang = {}   # our mods' sources first (the pack run's jars may be stale), then the jars
+        for p in sorted(glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/lang/en_us.json"))):
+            self.lang.update(json.load(open(p)))
+        for n, (z, _) in self.files.items():
+            if n.endswith("/lang/en_us.json"):
+                try:
+                    for k, v in json.loads(z.read(n)).items():
+                        self.lang.setdefault(k, v)
+                except ValueError:
+                    pass
+
+    def name(self, rid, kind="block"):
+        """An id's English name: its own mod's (block, else item), else the id in title case."""
+        ns, path = rid.split(":", 1)
+        kinds = (kind, "item" if kind == "block" else "block")
+        hit = next((self.lang[k] for k in (f"{t}.{ns}.{path}" for t in kinds) if k in self.lang), None)
+        return hit or path.replace("_", " ").title()
 
     def jo_codes(self, species):
         """A species' JoCodes from the jars (trees/<ns>/jo_codes/<path>.txt), without roots codes; None when absent.
@@ -323,6 +343,11 @@ def build(woods, jars):
     def put(path, obj):
         out[path] = obj
 
+    lang = {}   # every block and item Dynamic Trees registers from these files: it names none of them itself
+
+    def named(kind, rid, text):
+        lang[f"{kind}.{NS}.{rid}"] = text
+
     fams, leaves, species = woods.get("families", {}), woods.get("leaves", {}), woods.get("species", {})
     caps = woods.get("caps", {})
     tags = {k: [] for k in ("block/leaves", "block/saplings", "block/branches_that_burn", "block/rooty_soil",
@@ -345,6 +370,11 @@ def build(woods, jars):
             fam["generate_stripped_branch"] = False
         fam.update(f.get("extra", {}))
         put(f"trees/{NS}/families/{fid}.json", {k: v for k, v in fam.items() if v is not None})
+        named("block", f"{fid}_branch", f["name"])
+        if f.get("stripped_log"):
+            named("block", f"stripped_{fid}_branch", "Stripped " + f["name"])
+        if fam.get("generate_surface_root"):
+            named("block", f"{fid}_root", re.sub(r" Tree$", "", f["name"]) + " Roots")
         bark, rings = jars.log_textures(f["log"])
         bark, rings = f.get("bark", bark), f.get("rings", rings)   # a multipart stem's faces aren't its first model
         variants = [("", f["log"], bark, rings)]
@@ -380,6 +410,9 @@ def build(woods, jars):
     leaf_models, log_of = {}, {s["leaves"]: log_of_species(s) for s in species.values() if "leaves" in s}
     seed_of = {sp["leaves"]: sp["seed_drop"] for sp in species.values() if "seed_drop" in sp and "leaves" in sp}
     cap_faces = {cid: cap_files(cid, c, jars, put) for cid, c in sorted(caps.items())}
+    for cid, c in caps.items():
+        for block in (f"{cid}_cap", f"{cid}_cap_center"):
+            named("block", block, jars.name(c["primitive"]))
     for lid, l in sorted(leaves.items()):
         props = {"primitive_leaves": l["primitive"]}
         if l.get("type"):
@@ -387,6 +420,7 @@ def build(woods, jars):
         mod = l.get("mod") or l["primitive"].split(":")[0]
         props = {"only_if_loaded": mod, **props, **l.get("extra", {})}
         put(f"trees/{NS}/leaves_properties/{lid}.json", props)
+        named("block", f"{lid}_{'wart' if l.get('type') == WART else 'leaves'}", jars.name(l["primitive"]))
         model = l.get("model") or jars.state_model(l["primitive"])
         leaf_models[lid] = (model, jars.leaves_texture(model, l["primitive"]))
         model = model or l["primitive"].replace(":", ":block/", 1)
@@ -415,8 +449,8 @@ def build(woods, jars):
         ours = ":" not in s["family"]   # else another pack's family (dynamictrees:oak): guard on the leaves' mod
         log, cap = log_of_species(s), s.get("cap")
         crown = ("cap_properties", cap) if cap else ("leaves_properties", s["leaves"])
-        if ours:
-            sp = {}
+        if ours:   # mod? guards a species of another pack's wood on ours (a fruit tree on its rootstock)
+            sp = {"only_if_loaded": s["mod"]} if s.get("mod") else {}
         elif s.get("mod") or cap:
             sp = {"only_if_loaded": s.get("mod") or (caps.get(cap) or {}).get("mod") or ref(cap).split(":")[0]}
         else:
@@ -437,6 +471,9 @@ def build(woods, jars):
         if s.get("season"):
             sp["seasonal_offsets"] = {"fruiting": {"temperate": SEASON[s["season"]], "cold": SEASON[s["season"]]}}
         put(f"trees/{NS}/species/{sid}.json", sp)
+        named("species", sid, s["name"])
+        named("item", f"{sid}_seed", sp["lang_overrides"]["seed"])
+        named("block", f"{sid}_sapling", sp["lang_overrides"]["seed"] if cap else re.sub(r" Tree$", "", s["name"]) + " Sapling")
         codes = jars.jo_codes(s.get("jo_codes") or default_jo_codes(s))
         if codes:
             put(f"trees/{NS}/jo_codes/{sid}.txt", codes)
@@ -468,6 +505,7 @@ def build(woods, jars):
         props = {"only_if_loaded": o["primitive"].split(":")[0], "primitive_soil": o["primitive"],
                  "acceptable_soils": o.get("acceptable", ["dirt_like"]), **o.get("extra", {})}
         put(f"trees/{NS}/soil_properties/{oid}.json", props)
+        named("block", f"rooty_{oid}", "Rooty " + jars.name(o["primitive"]))
         put(f"assets/{NS}/blockstates/rooty_{oid}.json", {"multipart": [
             {"apply": {"model": jars.state_model(o["primitive"]) or o["primitive"].replace(":", ":block/", 1)}},
             {"apply": {"model": "dynamictrees:block/roots"}}]})
@@ -476,6 +514,7 @@ def build(woods, jars):
     for fid, fr in sorted(woods.get("fruits", {}).items()):
         block, (ns, name) = f"{fid}_fruit", fr["item"].split(":", 1)
         # Dynamic Trees checks only_if_loaded for every registry entry (JsonRegistryResourceLoader.prepareJson), fruits too (#1315).
+        named("block", block, jars.name(fr["item"], "item"))
         put(f"trees/{NS}/fruits/{fid}.json", {"only_if_loaded": fr.get("mod") or ns, "block_registry_name": block,
                                               "item_stack": fr["item"], "block_shapes": [
             {"function": "fruit", "parameters": {"width": w, "height": h, "stem_length": st}} for w, h, st in FRUIT_SIZES],
@@ -497,6 +536,7 @@ def build(woods, jars):
         sides = {"south": 0, "west": 90, "north": 180, "east": 270}
         shape = {"function": "pod", "parameters": {"width": 4, "height": 5, "stem_length": 4, "side_offset": 5}}
         mod = pd.get("mod") or (pd["item"] if pd.get("item") else next(g["texture"] for g in ages if g)).split(":")[0]
+        named("block", pid, pd.get("name") or (jars.name(pd["item"], "item") if pd.get("item") else pid.replace("_", " ").title()))
         put(f"trees/{NS}/pods/{pid}.json", {"only_if_loaded": mod, "block_registry_name": pid,
                                             **({"item_stack": pd["item"]} if pd.get("item") else {}),
                                             "max_age": len(ages) - 1, "minimum_radius": low, "block_shapes": {
@@ -519,7 +559,7 @@ def build(woods, jars):
                                                    "values": [{"id": v, "required": False} for v in sorted(values)]})
     for path, obj in woods.get("files", {}).items():
         put(path, obj)
-    return out
+    return out, lang
 
 
 def main():
@@ -537,8 +577,15 @@ def main():
                 sys.exit(f"{os.path.basename(path)}: {section} already declared: {', '.join(sorted(clash))}")
             woods[section].update(entries)
     jars = Jars(a.run)
-    out = build(woods, jars)
+    out, lang = build(woods, jars)
     stale = []
+    lang_path = os.path.join(RES, f"assets/{NS}/lang/en_us.json")   # shared: only our keys change, in place or appended
+    shared = json.load(open(lang_path))
+    if any(shared.get(k) != v for k, v in lang.items()):
+        stale.append(os.path.relpath(lang_path, RES))
+        if not a.check:
+            shared.update(lang)
+            open(lang_path, "w").write(json.dumps(shared, indent=2, ensure_ascii=False) + "\n")
     for path, obj in sorted(out.items()):
         full = os.path.join(RES, path)
         text = obj if isinstance(obj, str) else json.dumps(obj, indent=2) + "\n"
@@ -552,7 +599,7 @@ def main():
         print("no blockstate in the pack run for:", ", ".join(sorted(set(jars.missing))), file=sys.stderr)
     if jars.no_codes:   # #1370: a species without JoCodes never grows in world generation
         print("species without JoCodes:", ", ".join(sorted(jars.no_codes)), file=sys.stderr)
-    print(f"{len(out)} files, {len(stale)} {'stale' if a.check else 'written'}")
+    print(f"{len(out)} files, {len(lang)} names, {len(stale)} {'stale' if a.check else 'written'}")
     sys.exit(1 if a.check and (stale or jars.no_codes) else 0)
 
 

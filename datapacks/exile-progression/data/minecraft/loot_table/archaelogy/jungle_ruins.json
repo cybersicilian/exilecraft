@@ -87,19 +87,9 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 10
         },
         {
           "type": "minecraft:tag",
@@ -204,11 +194,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",
@@ -412,19 +397,9 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -530,11 +505,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",
@@ -732,19 +702,9 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -848,11 +808,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",
@@ -1049,19 +1004,9 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -1164,11 +1109,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",
@@ -1365,19 +1305,9 @@
           "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -1481,11 +1411,6 @@
           "type": "minecraft:item",
           "name": "minecraft:bone",
           "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 20
         },
         {
           "type": "minecraft:item",

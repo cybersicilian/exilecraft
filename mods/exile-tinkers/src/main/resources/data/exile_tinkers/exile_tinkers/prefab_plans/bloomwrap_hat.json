@@ -1,0 +1,23 @@
+{
+  "output": "exile_tinkers:bloomwrap_hat",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:earth_node"
+    },
+    {
+      "item": "minecraft:moss_block"
+    },
+    {
+      "item": "hexalia:rabbage"
+    },
+    {
+      "item": "butterflies:silk"
+    }
+  ]
+}

@@ -67,6 +67,7 @@ public final class DailyTick {
                 }
             });
         }
+        if (server.getTickCount() % 1200 == 600) RoadWorks.tend(server, data); // roads pave as their chunks load
         long day = server.overworld().getDayTime() / 24000L;
         if (data.lastDay() < 0) {
             data.setLastDay(day);
@@ -103,6 +104,7 @@ public final class DailyTick {
             ensureTownClaim(server, data, town, day);
         }
         data.stepLinks();
+        RoadWorks.tend(server, data);
         upkeep(server, data);
         economyDay(server, data, day);
         data.setDirty();
@@ -291,7 +293,7 @@ public final class DailyTick {
         }
     }
 
-    private static java.util.Optional<ServerLevel> level(MinecraftServer server, String dimension) {
+    static java.util.Optional<ServerLevel> level(MinecraftServer server, String dimension) {
         if (dimension == null) {
             return java.util.Optional.of(server.overworld());
         }

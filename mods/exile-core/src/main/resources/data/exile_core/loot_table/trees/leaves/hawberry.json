@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dynamictrees:spruce_seed",
+          "name": "exile_core:wild_hawthorn_seed",
           "conditions": [
             {
               "condition": "minecraft:survives_explosion"

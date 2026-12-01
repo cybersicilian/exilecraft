@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:albatross_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:bald_eagle_egg",
       "required": false
     },
@@ -15,6 +19,10 @@
     },
     {
       "id": "exile_core:cassowary_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:cockatrice_egg",
       "required": false
     },
     {
@@ -42,11 +50,19 @@
       "required": false
     },
     {
+      "id": "exile_core:pelican_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:penguin_egg",
       "required": false
     },
     {
       "id": "exile_core:potoo_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:puffin_egg",
       "required": false
     },
     {
@@ -59,6 +75,10 @@
     },
     {
       "id": "exile_core:roadrunner_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:shima_enaga_egg",
       "required": false
     },
     {

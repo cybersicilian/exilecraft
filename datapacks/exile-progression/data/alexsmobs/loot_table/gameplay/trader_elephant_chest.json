@@ -3,17 +3,12 @@
     {
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 10,
-                "min": 0
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "exile_commons:copper_coin",
-          "type": "item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 0,
+            "max": 100
+          },
           "weight": 1
         }
       ],
@@ -39,11 +34,6 @@
           "name": "alexsmobs:acacia_blossom",
           "type": "item",
           "weight": 5
-        },
-        {
-          "name": "minecraft:stick",
-          "type": "item",
-          "weight": 3
         },
         {
           "functions": [
@@ -102,25 +92,6 @@
           "name": "alexsmobs:maggot",
           "type": "item",
           "weight": 14
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:sand",
-          "type": "item",
-          "weight": 20
-        },
-        {
-          "name": "minecraft:cobweb",
-          "type": "item",
-          "weight": 3
         }
       ],
       "name": "trader_elephant_chest",

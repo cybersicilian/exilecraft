@@ -1,0 +1,12 @@
+{
+  "remove": [
+    "molten_metals:ceramic_ingot_mold",
+    "molten_metals:crushing/*",
+    "molten_metals:emptying/*",
+    "molten_metals:filling/*",
+    "molten_metals:mixing/*",
+    "molten_metals:slag_*",
+    "molten_metals:splashing/*",
+    "molten_metals:unfired_ceramic_ingot_mold"
+  ]
+}

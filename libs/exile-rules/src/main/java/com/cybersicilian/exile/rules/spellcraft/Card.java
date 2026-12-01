@@ -5,10 +5,11 @@ import java.util.Set;
 
 /**
  * One slot's worth of magic in a deck (docs/progression/spellcraft.md, Cards and decks). A card is either a
- * {@link Payload}, which makes a spell go off, or a {@link DeckCard}, which changes how the payloads after it go off.
+ * {@link Payload}, which makes a spell go off, a {@link DeckCard}, which changes how the payloads after it go off, or a
+ * {@link LogicCard}, which decides whether and from where they go off.
  * Cards carry only what the rules need; the spell itself (an Ars sentence, an Iron's spell id) stays with Exile Core.
  */
-public sealed interface Card permits Card.Payload, DeckCard {
+public sealed interface Card permits Card.Payload, DeckCard, LogicCard {
 
     /** A card that makes something go off when it's played. */
     sealed interface Payload extends Card permits Sentence, Named, Flask {

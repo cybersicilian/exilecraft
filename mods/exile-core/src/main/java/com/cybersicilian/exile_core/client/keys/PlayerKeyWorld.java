@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.keys.IdPattern;
 import com.cybersicilian.exile.rules.keys.KeyWorld;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.Map;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -24,6 +25,12 @@ final class PlayerKeyWorld implements KeyWorld {
     private static final EquipmentSlot[] ARMOUR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final Map<String, TagKey<Item>> ITEM_TAGS = new HashMap<>();
     private static final Map<String, TagKey<EntityType<?>>> ENTITY_TAGS = new HashMap<>();
+    /**
+     * Each item's answer per pattern. Contextual keys test the held and worn items against every rule each tick, and
+     * the answer depends only on the item (its id and tags), so it is worked out once per item and pattern instead of
+     * building the id string and a regex matcher every time. Forgotten when tags or rules reload.
+     */
+    private static final Map<Item, Map<IdPattern, Boolean>> ITEM_MATCHES = new IdentityHashMap<>();
 
     private final Minecraft mc;
     private final Map<String, KeyMapping> byName;
@@ -85,9 +92,22 @@ final class PlayerKeyWorld implements KeyWorld {
                 : InputConstants.isKeyDown(window, key.getValue());
     }
 
+    /** Drops the remembered item answers (tags or rules changed). */
+    static void forgetItems() {
+        ITEM_MATCHES.clear();
+    }
+
     private static boolean is(ItemStack stack, IdPattern items) {
         if (stack.isEmpty()) return false;
-        return items.matches(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
-                t -> stack.is(ITEM_TAGS.computeIfAbsent(t, n -> TagKey.create(Registries.ITEM, ResourceLocation.parse(n)))));
+        Item item = stack.getItem();
+        Map<IdPattern, Boolean> known = ITEM_MATCHES.get(item);
+        if (known == null) ITEM_MATCHES.put(item, known = new IdentityHashMap<>());
+        Boolean answer = known.get(items);
+        if (answer == null) {
+            answer = items.matches(BuiltInRegistries.ITEM.getKey(item).toString(),
+                    t -> stack.is(ITEM_TAGS.computeIfAbsent(t, n -> TagKey.create(Registries.ITEM, ResourceLocation.parse(n)))));
+            known.put(items, answer);
+        }
+        return answer;
     }
 }

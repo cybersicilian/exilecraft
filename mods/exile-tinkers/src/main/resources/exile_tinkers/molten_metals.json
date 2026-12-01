@@ -1,0 +1,14 @@
+{
+  "_comment": "Exile Tinkers' molten metals (#1494): one Tinkers-style molten fluid per metal that has an ingot and no molten fluid of its own. MoltenMetals.java registers one fluid per row at start-up; mods/exile-tinkers/tools/gen_molten.py writes their assets, tags and smeltery recipes from this table. metal: the #c:ingots/<metal> name; act: the ingot's act; temperature: the smeltery's melting heat in degrees C (Tinkers' scale: bronze 700, steel and cobalt 950, netherite 1250); color: the tint on Tinkers' molten texture.",
+  "metals": [
+    {"metal": "bellbronze", "act": 1, "temperature": 700, "color": "E0A050"},
+    {"metal": "froststeel", "act": 4, "temperature": 950, "color": "A8C8F0"},
+    {"metal": "manasteel", "act": 4, "temperature": 850, "color": "70A0FF"},
+    {"metal": "scorchsteel", "act": 4, "temperature": 950, "color": "E8602C"},
+    {"metal": "cinderite", "act": 5, "temperature": 1050, "color": "D04830"},
+    {"metal": "forgotten_metal", "act": 5, "temperature": 950, "color": "50D8A8"},
+    {"metal": "elementium", "act": 6, "temperature": 900, "color": "F080D0"},
+    {"metal": "terrasteel", "act": 6, "temperature": 1000, "color": "70E070"},
+    {"metal": "enderite", "act": 8, "temperature": 1250, "color": "7A68D8"}
+  ]
+}

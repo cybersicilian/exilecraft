@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/bayberry_planks",
+    "top": "exile_wilderness:block/bayberry_planks",
+    "side": "exile_wilderness:block/bayberry_planks"
+  }
+}

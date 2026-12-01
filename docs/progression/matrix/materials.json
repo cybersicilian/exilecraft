@@ -2,6 +2,42 @@
   "family": "materials",
   "about": "The pack's materials: one item per element and alloy (ChemLib, Alloyed, TFMG's cast iron and coke), Act 1 heavy-industry stock, and the three late renewable sources (Diamond & Factory, the Mechanical Extruder, Ore Excavation). This family owns every #c: material tag and the Almost Unified config.",
   "mods": {
+    "molten_metals": {
+      "name": "Create: Molten Metals (NeoForge port)",
+      "subsystems": {
+        "pour": {
+          "name": "Create's melt and pour",
+          "pillar": "make",
+          "act": 1,
+          "role": "Every metal the pack melts (42) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 10 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
+          "takes": [
+            {
+              "from": "tconstruct:smeltery",
+              "via": "fluid",
+              "what": "the one molten fluid per metal (#c:molten_*), and its units"
+            },
+            {
+              "from": "create:processing",
+              "via": "gate",
+              "what": "the heated mixer, the spout, the fan's splashing and the item drain"
+            },
+            {
+              "from": "createbigcannons:artillery",
+              "via": "fluid",
+              "what": "molten cast iron and nethersteel, which Tinkers has no fluid for",
+              "optional": true
+            },
+            {
+              "from": "oritech:machines",
+              "via": "fluid",
+              "what": "molten adamant, energite and duratium (Act 7-8)",
+              "optional": true
+            }
+          ],
+          "leaf": "make: ingots; its molten fluids feed Tinkers' casting and Big Cannons' casts"
+        }
+      }
+    },
     "chemlib": {
       "name": "ChemLib",
       "subsystems": {

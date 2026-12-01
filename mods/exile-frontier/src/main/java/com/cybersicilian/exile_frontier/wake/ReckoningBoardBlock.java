@@ -25,9 +25,9 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * The Reckoning Board in the Wake Hall's wall, across the door from the Resonance panel: the Archon's tally of the
- * war plan, a brass plate of ten Resonance tubes, one per act. An act's tube glows faintly once one of its bosses has
- * fallen and burns full when all of them have, so a glance across the hall says how far the group has come. Use it
- * to read the plate's engraving: each rung's boss by name once it has fallen or is the next to face, the rest still
+ * war plan, a deepslate tablet carved as a dial with ten Resonance studs round a copper boss, one per act, act 1 at
+ * the top and on clockwise. An act's stud glows faintly once one of its bosses has fallen and burns full when all of
+ * them have, so a glance across the hall says how far the group has come. Use it to read the tablet's engraving: each rung's boss by name once it has fallen or is the next to face, the rest still
  * dark ({@link BossLadder}). Part of the hall: unbreakable.
  */
 public class ReckoningBoardBlock extends BaseEntityBlock {

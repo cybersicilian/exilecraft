@@ -12,6 +12,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `map/`: the progression map, one page showing acts, bosses, classes, magic, materials, the matrix's subsystems and links, the weave and a ledger search. `python3 tools/progression/progression_map.py` regenerates its data from the files here (`--check` fails when stale; `build.py --write` writes it too and `build.py --check` fails when it is stale, as CI runs, #1294); serve the folder (`progression-map` in `.claude/launch.json`) to view it. Published: https://claude.ai/artifact/PmKgtEUTLQWFDaAyuYXzqU
 - `ladder/<pillar>.json`: the tier ladder, one cell per pillar and act (0 to 10): the new verb, the materials that do it (each for its role), the gate and the subsystems that deliver it, with a status (built, wired, designed). `tools/progression/check_ladder.py` fails on an empty cell or a live material with no job, and writes `ladder.md`. Schema in `ladder/README.md`.
 - `terraria/`: the Terraria audit (2026-11-30, #1183): every boss, biome, event, item family, NPC and mechanic of Terraria and its biggest mods, sorted by the verb it gives against what the pack already has, how the arc lines up with our acts, the narrative fit, and the build list with its issues.
+- `gems.json`: the gem roster (Ian, 2026-12-01: every socket gem is a mineral; the system is [docs/gemstones.md](../gemstones.md)): each gem's home, act, rough, cut and its one verb. `tools/progression/check_gems.py` checks it (one verb per gem, every Apotheosis gem mapped) and writes `gems.md`; CI runs it with `--check`.
 - `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
 - `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
@@ -60,19 +61,19 @@ single rows wherever an item has its own place on the ladder.
 An act ends on its boss (Ian, 2026-11-30): the kill is the act tab's last required node, and the boss's drop opens
 the next act, so "Opens with" is the previous act's boss drop. Each boss's summoner takes its own act's materials.
 
-| Act | Name | Age | Opens with | Materials | Coin | Default skill level |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | Copper | 1 |
-| 1 | The Tolling Ring | Brass Age | The wheel turns (Act 0's capstone: the first water wheel and millstone) | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | Copper | 5 |
-| 2 | Splinter Matriarch | Silver Age | Bellbronze and the Tuned Core (the Tolling Ring's drop) | Shardglass, lead, silver, rose gold, electrum | Silver | 10 |
-| 3 | Mossback Engine | Electric Age | the Splinter Core (the Splinter Matriarch's drop) | Verdigris, bronze, Resonium (refined), amethyst bronze | Silver | 15 |
-| 4 | Foundry Keeper | Steel Age | the Gearwork Heart (the Mossback Engine's drop) | Nether metals, steel, Scorchsteel, obsidian, blaze heat | Silver | 22 |
-| 5 | Overworld bosses | Alloy Age | Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop) | cobalt, Nether alloys, netherite, manyullyn, hepatizon | Gold | 30 |
-| 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | Gold | 38 |
-| 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
-| 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | Platinum | 55 |
-| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | Platinum | 65 |
-| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
+| Act | Name | Age | Opens with | Materials | Default skill level |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | 1 |
+| 1 | The Tolling Ring | Brass Age | The wheel turns (Act 0's capstone: the first water wheel and millstone) | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | 5 |
+| 2 | Splinter Matriarch | Silver Age | Bellbronze and the Tuned Core (the Tolling Ring's drop) | Shardglass, lead, silver, rose gold, electrum | 10 |
+| 3 | Mossback Engine | Electric Age | the Splinter Core (the Splinter Matriarch's drop) | Verdigris, bronze, Resonium (refined), amethyst bronze | 15 |
+| 4 | Foundry Keeper | Steel Age | the Gearwork Heart (the Mossback Engine's drop) | Nether metals, steel, Scorchsteel, obsidian, blaze heat | 22 |
+| 5 | Overworld bosses | Alloy Age | Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop) | cobalt, Nether alloys, netherite, manyullyn, hepatizon | 30 |
+| 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | 38 |
+| 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | 46 |
+| 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | 55 |
+| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | 65 |
+| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | 75 |
 
 Power is a ladder of three grids: Create rotation from Act 0, electricity (Crafts and Additions, the energy wires) from
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
@@ -97,6 +98,14 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 
 ## Rules every family follows
 
+- **Coins are one money, not an act's tier** (Ian, 2026-12-01: "coins should not be directly tied to the act"; #1500).
+  Copper, silver, gold and the diamond chip are four sizes of one amount (100 of one make the next; the purse holds it
+  in copper). No coin belongs to an act, opens anything or prices anything as "the act's coin": a payment is a worth,
+  and the coins it comes in fall out of how much it is. Loot names money by worth with `exile_commons:coins` (a value
+  in copper, paid as the fewest coins; `tools/progression/coin_worth.py` converts a coin item entry, and regeneration
+  runs it), mob drops split their copper the same way, and fees name one coin for every act. How much a source pays
+  may still grow with its danger (a deeper ring's chest, a later boss), never which coin it pays. An emerald in loot
+  pays 100 copper at every act, what a merchant pays for one.
 - **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
 1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
    same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's
@@ -111,7 +120,8 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
-   benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them).
+   benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
+   a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).
 5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
    generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
 6. **No vanilla gear.** Tools, weapons and armor are Tinkers with Apotheosis, or **prefabs and legendaries** (Ian,
@@ -289,7 +299,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass, createhorsepower |
 | `immersive-engineering` | immersiveengineering; Acts 3 to 6: overhead wire, coke oven, blast furnace (the one steel), core samples and the excavator; the rest cut (DESIGN-CALLS § Immersive Engineering, #329) |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
-| `vehicles` | aeronautics, sable, aero_player_tilt, aero_cam_sync, createtranscontinental, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
+| `vehicles` | aeronautics, sable, aero_player_tilt, aero_cam_sync, createtranscontinental (cut), simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
 | `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight, trailandtales_delight, twilightdelight, displaydelight; Trail&Tales cooks the 1.20 finds at Act 1, Twilight Delight the Twilight Forest's larder from Act 4 (#1296) |
 | `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies|

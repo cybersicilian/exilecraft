@@ -1,0 +1,105 @@
+{
+  "parent": "molten_metals:block/mold",
+  "textures": {
+    "mold": "molten_metals:block/ingot_mold",
+    "fill": "exile_tinkers:item/mold_fill",
+    "particle": "molten_metals:block/ingot_mold"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        3
+      ],
+      "to": [
+        11,
+        4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            12,
+            16,
+            16
+          ],
+          "texture": "#mold"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            10,
+            16
+          ],
+          "texture": "#mold"
+        },
+        "south": {
+          "uv": [
+            10,
+            12,
+            16,
+            16
+          ],
+          "texture": "#mold"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            10,
+            16
+          ],
+          "texture": "#mold"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10,
+            6
+          ],
+          "texture": "#mold",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            10,
+            12
+          ],
+          "texture": "#mold",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        4.01,
+        3
+      ],
+      "to": [
+        11,
+        4.01,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            10,
+            6
+          ],
+          "texture": "#fill",
+          "rotation": 90,
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tconstruct:infinity",
+      "ammo": "minecraft:arrow",
+      "check_standard_arrows": false,
+      "durability_usage": 1
+    },
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "hexalia:bleeding",
+      "hooks": [
+        "tconstruct:projectile_hit"
+      ],
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 120.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Wave 1201-a fit (tools/progression/generators/_waves/fit_wave_1201_a.py; design-calls-mod-wave-1201-a.md): thinned from 25/20 to 48/24 chunks (finite early, sparse structures).",
+  "structures": [
+    {
+      "structure": "underground_bunkers:underground_bunker",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 734441625,
+    "spacing": 48,
+    "separation": 24,
+    "type": "minecraft:random_spread"
+  }
+}

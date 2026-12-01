@@ -87,7 +87,7 @@ final class ChartSpread {
     }
 
     private static int wrap(GuiGraphics g, Font font, Component c, int x, int y, int colour) {
-        for (FormattedCharSequence line : font.split(c, PAGE_W - 6)) {
+        for (FormattedCharSequence line : font.split(c, pageW() - 6)) {
             g.drawString(font, line, x, y, colour, false);
             y += 10;
         }

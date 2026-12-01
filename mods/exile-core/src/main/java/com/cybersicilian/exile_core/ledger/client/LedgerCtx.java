@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAGE_W;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.pageW;
 
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
@@ -16,14 +16,14 @@ import net.minecraft.network.chat.Component;
  */
 record LedgerCtx(GuiGraphics g, Font font, LedgerView view, int lx, int rx, int top, int bottom, int mouseX, int mouseY,
                  BestiaryPage.Hot hot, BiConsumer<Ledger.Action, String> send) {
-    /** The width a page writes in. */
-    static final int W = PAGE_W - 6;
+    /** The width a page writes in: its column less a small margin. */
+    static int w() { return pageW() - 6; }
 
     void text(Component c, int x, int y, int colour) { LedgerInk.text(g, font, c, x, y, colour); }
 
     void right(String s, int xRight, int y, int colour) { LedgerInk.right(g, font, s, xRight, y, colour); }
 
-    int wrap(Component c, int x, int y, int colour) { return LedgerInk.wrap(g, font, c, x, y, W, colour); }
+    int wrap(Component c, int x, int y, int colour) { return LedgerInk.wrap(g, font, c, x, y, w(), colour); }
 
     void header(Component c, int x) { LedgerInk.header(g, font, c, x, top); }
 

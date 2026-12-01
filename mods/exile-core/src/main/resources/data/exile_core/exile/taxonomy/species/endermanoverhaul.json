@@ -1,4 +1,5 @@
 {
+  "axolotl_pet_enderman": "Transitor longipes",
   "badlands_enderman": "Transitor longipes rubescens",
   "cave_enderman": "Transitor longipes cavernicola",
   "coral_enderman": "Transitor longipes corallinus",
@@ -8,9 +9,11 @@
   "end_enderman": "Transitor longipes abyssalis",
   "end_islands_enderman": "Transitor longipes insularis",
   "flower_fields_enderman": "Transitor longipes floralis",
+  "hammerhead_pet_enderman": "Transitor longipes",
   "ice_spikes_enderman": "Transitor longipes glacialis",
   "mushroom_fields_enderman": "Transitor longipes fungicola",
   "nether_wastes_enderman": "Transitor longipes infernalis",
+  "pet_enderman": "Transitor longipes",
   "savanna_enderman": "Transitor longipes savannae",
   "scarab": "Scarabaeus transitorius",
   "snowy_enderman": "Transitor longipes nivalis",

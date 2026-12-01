@@ -1170,6 +1170,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:arcana_bench",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arolla_pine_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1662,6 +1667,11 @@
     {
       "id": "exile_core:livingwood_crate",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:logic_card",
+      "act": 6,
       "change": "keep"
     },
     {
@@ -5675,12 +5685,12 @@
     {
       "id": "tconstruct:molten_aluminum_bucket",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_aluminum_fluid",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_amethyst_bronze_bucket",
@@ -6014,13 +6024,13 @@
     },
     {
       "id": "tconstruct:molten_osmium_bucket",
-      "act": 9,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_osmium_fluid",
-      "act": 9,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_pewter_bucket",
@@ -6190,12 +6200,12 @@
     {
       "id": "tconstruct:molten_tungsten_bucket",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_tungsten_fluid",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_uranium_bucket",

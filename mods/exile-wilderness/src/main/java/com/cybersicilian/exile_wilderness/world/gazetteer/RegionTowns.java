@@ -1,0 +1,85 @@
+package com.cybersicilian.exile_wilderness.world.gazetteer;
+
+import com.cybersicilian.exile_wilderness.ExileWilderness;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
+
+/**
+ * The towns in a region, from whichever mod keeps towns. Exile Commons hands over its reader over IMC
+ * ("region_towns"), so neither mod needs the other to build. The contract, in JDK types only:
+ * {@code BiFunction<ServerPlayer, Predicate<BlockPos>, List<Map<String, Object>>>}: for the asking player, every town
+ * whose centre passes the test, one map per town with the keys of {@link Town#from}. This class turns those maps into
+ * typed rows at the border and drops any it can't read, so a changed sender can only lose rows, never crash the atlas.
+ * Without a sender, a region has no towns.
+ */
+public final class RegionTowns {
+    private static volatile BiFunction<ServerPlayer, Predicate<BlockPos>, List<Map<String, Object>>> reader;
+
+    private RegionTowns() {
+    }
+
+    /**
+     * One town as the gazetteer shows it. Figures are as of the town's last daily step.
+     *
+     * @param wealth     its treasury, already written in coins by the sender
+     * @param foodDays   days of food in its stock at its people's use
+     * @param mood       its people's average mood, 0 to 100
+     * @param standing   the asking player's standing with its people, -100 to 100
+     * @param acquainted whether the sender knows the player has dealt with it (an account, a standing)
+     */
+    public record Town(String name, String tier, int population, String wealth, double foodDays, double mood,
+                       double standing, boolean acquainted, int x, int z) {
+        /**
+         * Reads one sender row. Keys: name, tier (String); population, x, z (Number); wealth (String); food_days,
+         * mood, standing (Number); acquainted (Boolean). Null when a key is missing or of the wrong type.
+         */
+        static Town from(Map<String, Object> row) {
+            if (row.get("name") instanceof String name && row.get("tier") instanceof String tier
+                    && row.get("population") instanceof Number pop && row.get("wealth") instanceof String wealth
+                    && row.get("food_days") instanceof Number food && row.get("mood") instanceof Number mood
+                    && row.get("standing") instanceof Number standing
+                    && row.get("acquainted") instanceof Boolean acquainted
+                    && row.get("x") instanceof Number x && row.get("z") instanceof Number z) {
+                return new Town(name, tier, pop.intValue(), wealth, food.doubleValue(), mood.doubleValue(),
+                        standing.doubleValue(), acquainted, x.intValue(), z.intValue());
+            }
+            return null;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void onImc(InterModProcessEvent event) {
+        event.getIMCStream("region_towns"::equals).forEach(m -> {
+            if (m.messageSupplier().get() instanceof BiFunction<?, ?, ?> f) {
+                reader = (BiFunction<ServerPlayer, Predicate<BlockPos>, List<Map<String, Object>>>) f;
+                ExileWilderness.LOGGER.info("Gazetteer: towns come from {}", m.senderModId());
+            }
+        });
+    }
+
+    /** The towns whose centres pass the test, for this player. Call on the server thread. */
+    static List<Town> in(ServerPlayer player, Predicate<BlockPos> inRegion) {
+        var f = reader;
+        if (f == null) {
+            return List.of();
+        }
+        List<Town> out = new ArrayList<>();
+        try {
+            for (Map<String, Object> row : f.apply(player, inRegion)) {
+                Town t = Town.from(row);
+                if (t != null) {
+                    out.add(t);
+                }
+            }
+        } catch (RuntimeException e) {
+            ExileWilderness.LOGGER.warn("Gazetteer: the town reader failed", e);
+        }
+        return out;
+    }
+}

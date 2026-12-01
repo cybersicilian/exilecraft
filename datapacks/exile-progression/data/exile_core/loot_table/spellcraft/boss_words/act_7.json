@@ -327,6 +327,60 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:logic_card",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:logic_card": {
+                  "kind": "branch",
+                  "check": "foe",
+                  "inverted": false,
+                  "count": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:logic_card",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:logic_card": {
+                  "kind": "seek",
+                  "check": "foe",
+                  "inverted": false,
+                  "count": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:logic_card",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exile_core:logic_card": {
+                  "kind": "repeat",
+                  "check": "foe",
+                  "inverted": false,
+                  "count": 2
+                }
+              }
+            }
+          ]
         }
       ]
     }

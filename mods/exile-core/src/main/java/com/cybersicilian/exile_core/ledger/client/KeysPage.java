@@ -44,7 +44,7 @@ final class KeysPage {
         y += 18;
         Component find = filter.isEmpty() ? tr("settings.keys_find") : Component.literal(filter + "_");
         c.text(find, x, y, filter.isEmpty() ? FADED : INK);
-        c.g().fill(x, y + 9, x + LedgerCtx.W, y + 10, PAPER_EDGE);
+        c.g().fill(x, y + 9, x + LedgerCtx.w(), y + 10, PAPER_EDGE);
         listTop = y + 13;
         resetY = c.bottom() - 9;
         listBottom = resetY - 3;
@@ -67,16 +67,16 @@ final class KeysPage {
             }
             KeyMapping k = (KeyMapping) rows.get(i);
             lines.add(new Line(k, ry));
-            boolean hover = c.mouseX() >= x && c.mouseX() < x + LedgerCtx.W && c.mouseY() >= ry - 1 && c.mouseY() < ry + ROW - 1;
+            boolean hover = c.mouseX() >= x && c.mouseX() < x + LedgerCtx.w() && c.mouseY() >= ry - 1 && c.mouseY() < ry + ROW - 1;
             Component keyText = k == choosing ? Component.literal("> ? <") : k.getTranslatedKeyMessage();
             int colour = k == choosing ? GOLD : clash(k) ? RED_INK : k.isDefault() ? INK : 0xFF3E6A2A;
             String keyStr = c.font().plainSubstrByWidth(keyText.getString(), 54);
             int kw = c.font().width(keyStr);
-            c.text(Component.literal(c.font().plainSubstrByWidth(Component.translatable(k.getName()).getString(), LedgerCtx.W - kw - 8)),
+            c.text(Component.literal(c.font().plainSubstrByWidth(Component.translatable(k.getName()).getString(), LedgerCtx.w() - kw - 8)),
                     x + 3, ry, INK);
-            c.right(keyStr, x + LedgerCtx.W, ry, hover ? GOLD : colour);
-            if (hover) c.g().fill(x + LedgerCtx.W - kw, ry + 8, x + LedgerCtx.W, ry + 9, GOLD);
-            c.hot().add(x, ry - 1, LedgerCtx.W, ROW - 1, null, List.of(Component.translatable(k.getName()),
+            c.right(keyStr, x + LedgerCtx.w(), ry, hover ? GOLD : colour);
+            if (hover) c.g().fill(x + LedgerCtx.w() - kw, ry + 8, x + LedgerCtx.w(), ry + 9, GOLD);
+            c.hot().add(x, ry - 1, LedgerCtx.w(), ROW - 1, null, List.of(Component.translatable(k.getName()),
                     tr(clash(k) ? "settings.key_clash" : "settings.key_tip").copy().withStyle(clash(k) ? ChatFormatting.RED : ChatFormatting.GRAY)));
         }
         if (rows.size() > visible) {   // where in the list: a pencil mark in the margin
@@ -119,7 +119,7 @@ final class KeysPage {
             return true;
         }
         for (Line l : lines) {
-            if (mx < x || mx >= x + LedgerCtx.W || my < l.y - 1 || my >= l.y + ROW - 1) continue;
+            if (mx < x || mx >= x + LedgerCtx.w() || my < l.y - 1 || my >= l.y + ROW - 1) continue;
             if (button == 1) {
                 l.key.setToDefault();
                 done();
@@ -132,7 +132,7 @@ final class KeysPage {
     }
 
     boolean scrolled(double mx, double my, double dy) {
-        if (mx < x - 6 || mx >= x + LedgerCtx.W + 4 || my < listTop || my >= listBottom) return false;
+        if (mx < x - 6 || mx >= x + LedgerCtx.w() + 4 || my < listTop || my >= listBottom) return false;
         scroll -= (int) Math.signum(dy) * 3;
         return true;
     }

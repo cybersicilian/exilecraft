@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/cinderite"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/cinderite"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_cinderite"
+  },
+  "temperature": 1050,
+  "time": 23
+}

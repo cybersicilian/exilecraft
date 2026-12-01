@@ -45,6 +45,12 @@ final class RelayPylonBuilder {
             long seed = rnd.nextLong();
             int px = (int) Math.round(home[0] * t);
             int pz = (int) Math.round(home[1] * t);
+            // Its farthest reach: the arm (2), a toppled shaft (height + 2), the weathering round it. Wholly outside
+            // this chunk it lays nothing here, so it skips its ground reads (its own draws are made, above).
+            int far = height + 3;
+            if (!pl.touches(px - far, pz - far, px + far, pz + far)) {
+                continue;
+            }
             if (pl.waterOver(px, pz) > 0) {
                 continue; // the line crossed water here; the pylon went with the bank
             }

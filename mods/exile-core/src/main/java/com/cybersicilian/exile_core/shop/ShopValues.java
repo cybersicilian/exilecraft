@@ -70,6 +70,21 @@ public final class ShopValues {
         return paid > 0 || market ? Optional.of(new Quote(paid, market)) : Optional.empty();
     }
 
+    /**
+     * What a stack is worth in copper away from any counter: coins at face value, else the first registered
+     * {@link Buyer}'s quote (Exile Commons' market), else 0. Pickpocketing reports a lift's value with it (#1430).
+     */
+    public static long appraise(ServerPlayer player, ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        long coin = Purse.value(stack);
+        if (coin > 0) return coin * stack.getCount();
+        for (Buyer b : BUYERS) {
+            Optional<Quote> q = b.quote(player, stack.copy());
+            if (q.isPresent()) return q.get().copper();
+        }
+        return 0;
+    }
+
     /** Sells what the merchant will take from the stack (shrinking it) and returns the copper paid to the purse. */
     public static long sell(ServerPlayer player, MerchantMenu m, ItemStack stack) {
         if (stack.isEmpty()) return 0;
