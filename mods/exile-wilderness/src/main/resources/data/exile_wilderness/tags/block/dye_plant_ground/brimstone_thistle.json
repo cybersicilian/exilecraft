@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:base_stone_overworld",
+    "minecraft:gravel",
+    "minecraft:cobbled_deepslate",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:blackstone"
+  ]
+}

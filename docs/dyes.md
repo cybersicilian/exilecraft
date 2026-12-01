@@ -83,7 +83,7 @@ glass bottle; any recipe made with a dye already trains Dyeing.
 | --- | --- | --- |
 | glow | lit at full bright, breathing | Firefly Glow (firefly goop and wispbell), Echo (the Warden's catalyst) |
 | flow | its palette flowing over the piece | Comb Jelly (rainbow jelly), Aurora (rimebloom) |
-| ember | flame noise rising, lit | Cinderweave (cinderbloom), Soulflame (soulwick) |
+| ember | flame noise rising, lit | Cinderweave (ashpetal), Soulflame (soulwick) |
 | stars | drifting stars on dark | Star Shoal (cosmic cod), Voidmaw (the Void Worm's eye) |
 | phase | see-through, flickering | Wraithveil (phantom membrane) |
 | shade | near black with a rim of colour | Bogshade (nightsedge), Withered (a Nether Star makes four) |
@@ -113,7 +113,7 @@ tag moves (rule 9: no hole).
 | Frontier (Act 3) | Mirage Lily (Saltcrust Flats), Dunebell (Stormglass Erg), Weepwort (Sinkwater Karst), Ochrebloom (Banded Scarps) |
 | Hardlands (Act 5) | Rimebloom (Smokewater Hollows), Brimstone Thistle (fumarole fields) |
 | Outlands (Act 7) | Ghostbriar (Stonewood Barrens), Nightglory (the alpha islands) |
-| Nether (Act 4) | Cinderbloom (basalt deltas), Soulwick (soul sand valley) |
+| Nether (Act 4) | Ashpetal (basalt deltas), Soulwick (soul sand valley) |
 | End (Act 8) | Starwort (End highlands) |
 
 The Dyer (the townsfolk trade, #1525) buys rare dye plants and sells effect dyes from them, as Terraria's dye trader

@@ -41,6 +41,7 @@ public final class ExileWilderness {
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         WildOres.bootstrap();
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
@@ -97,6 +98,7 @@ public final class ExileWilderness {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(WildBlocks::addSignBlocks);
+        event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);

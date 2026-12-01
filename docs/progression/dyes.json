@@ -456,7 +456,7 @@
       ],
       "source": [
         "minecraft:magma_cream",
-        "exile_wilderness:cinderbloom"
+        "exile_wilderness:ashpetal"
       ],
       "act": 4,
       "look": "molten orange running through black crust"
@@ -501,7 +501,7 @@
         "ffb000"
       ],
       "source": [
-        "exile_wilderness:cinderbloom"
+        "exile_wilderness:ashpetal"
       ],
       "act": 4,
       "look": "red and gold flame licking up the piece"
@@ -1264,8 +1264,8 @@
       ]
     },
     {
-      "id": "cinderbloom",
-      "name": "Cinderbloom",
+      "id": "ashpetal",
+      "name": "Ashpetal",
       "home": "basalt deltas",
       "biomes": [
         "minecraft:basalt_deltas"

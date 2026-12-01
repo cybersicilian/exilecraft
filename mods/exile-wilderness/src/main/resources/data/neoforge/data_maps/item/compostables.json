@@ -1,0 +1,59 @@
+{
+  "replace": false,
+  "values": {
+    "exile_wilderness:pearlrush": {
+      "chance": 0.65
+    },
+    "exile_wilderness:gildleaf": {
+      "chance": 0.65
+    },
+    "exile_wilderness:four_oclock": {
+      "chance": 0.65
+    },
+    "exile_wilderness:wispbell": {
+      "chance": 0.65
+    },
+    "exile_wilderness:nightsedge": {
+      "chance": 0.65
+    },
+    "exile_wilderness:prismheath": {
+      "chance": 0.65
+    },
+    "exile_wilderness:duskthorn": {
+      "chance": 0.65
+    },
+    "exile_wilderness:mirage_lily": {
+      "chance": 0.65
+    },
+    "exile_wilderness:dunebell": {
+      "chance": 0.65
+    },
+    "exile_wilderness:weepwort": {
+      "chance": 0.65
+    },
+    "exile_wilderness:ochrebloom": {
+      "chance": 0.65
+    },
+    "exile_wilderness:rimebloom": {
+      "chance": 0.65
+    },
+    "exile_wilderness:brimstone_thistle": {
+      "chance": 0.65
+    },
+    "exile_wilderness:ghostbriar": {
+      "chance": 0.65
+    },
+    "exile_wilderness:nightglory": {
+      "chance": 0.65
+    },
+    "exile_wilderness:soulwick": {
+      "chance": 0.65
+    },
+    "exile_wilderness:starwort": {
+      "chance": 0.65
+    },
+    "exile_wilderness:ashpetal": {
+      "chance": 0.65
+    }
+  }
+}
