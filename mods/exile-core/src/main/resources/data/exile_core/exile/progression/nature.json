@@ -8545,6 +8545,12 @@
       "level": 1
     },
     {
+      "id": "exile_core:blood_mushroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:bloodshroom_seed",
       "act": 4,
       "change": "keep",
@@ -8771,6 +8777,18 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:indigo_mushroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:ink_mushroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:larch_seed",
       "act": 0,
       "change": "keep",
@@ -8816,6 +8834,12 @@
     {
       "id": "exile_core:meadow_pine_seed",
       "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:mushgloom_seed",
+      "act": 4,
       "change": "keep",
       "skill": "farming"
     },
@@ -8866,6 +8890,12 @@
     {
       "id": "exile_core:pistachio_seed",
       "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:puff_mushroom_seed",
+      "act": 4,
       "change": "keep",
       "skill": "farming"
     },
@@ -9002,6 +9032,12 @@
     },
     {
       "id": "exile_core:twilight_swamp_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:veil_mushroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"

@@ -1,0 +1,32 @@
+{
+  "type": "dynamictreesplus:mushroom",
+  "family": "exile_core:veil_mushroom",
+  "cap_properties": "exile_core:veil_mushroom",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "undergarden:veil_mushroom",
+  "lang_overrides": {
+    "species": "Huge Veil Mushroom",
+    "seed": "Veil Mushroom Spores"
+  },
+  "tapering": 0,
+  "signal_energy": 10,
+  "growth_rate": 1.2,
+  "soil_longevity": 3,
+  "climate_tolerance": 1.0,
+  "max_light_for_planting": 16,
+  "mushroom_shape_kit": {
+    "name": "dynamictreesplus:bell",
+    "properties": {
+      "max_cap_age": 2,
+      "max_age_curve_factor": 0.6
+    }
+  },
+  "acceptable_soils": [
+    "fungus_like",
+    "dirt_like"
+  ],
+  "features": [
+    "bottom_flare"
+  ]
+}

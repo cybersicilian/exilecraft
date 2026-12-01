@@ -40,7 +40,14 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  JoCodes, read from the pack run's jars, this one grows from in world generation: Dynamic Trees
                  generates nothing for a species without codes; roots codes, lines starting *, are left out), extra?.
                  Every species gets a seed and sapling (Dynamic Trees gives them only to a family's common species)
-                 unless extra turns generate_seed off
+                 unless extra turns generate_seed off. A mushroom names cap (ours, or a full id such as
+                 dynamictreesplus:red_mushroom) instead of leaves: it is a dynamictreesplus:mushroom species, its
+                 sapling a small cap (Dynamic Trees+'s mushroom_round), its sapling and seed in #fungus_caps; mod?
+                 guards a species on another pack's family. Its family is a dynamictreesplus:mushroom (type, and stick
+                 air in extra), with bark? and rings? when the stem's blockstate is a multipart
+  caps.<id>:     primitive (the huge mushroom block), item (what a broken cap drops), mod?, extra?, drops? (loot entries
+                 added to the felled caps' table): a Dynamic Trees+ cap, blocks <id>_cap and <id>_cap_center drawn
+                 from the primitive's blockstate, with Dynamic Trees+'s red mushroom loot
   soils.<id>:    primitive, acceptable? (default ["dirt_like"]), extra?: a modded ground trees root in (a rooty block)
   fruits.<id>:   item, sprite? (default the item's own), extra?: a Dynamic Trees fruit block <id>_fruit hanging under
                  the leaves, four ages, the item when ripe (like dynamictrees:apple)
@@ -223,6 +230,53 @@ def palm_leaves(lid, primitive_model, frond, core):
              "when": {"OR": [{"direction": "0", "distance": "1|2"}, {"distance": "5|6|7"}]}}]}}
 
 
+AGES = "1|2|3|4|5|6|7|8"
+SILK = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
+    {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
+
+
+def cap_files(cid, c, jars, put):
+    """A Dynamic Trees+ cap: its properties, the cap and cap-centre blockstates drawn from the primitive huge mushroom
+    block's (a six-face multipart, like vanilla's, or one model), and Dynamic Trees+'s red mushroom loot. Returns the
+    cap's outside texture (the sapling's cap)."""
+    prim, item = c["primitive"], c["item"]
+    put(f"trees/{NS}/cap_properties/{cid}.json", {"only_if_loaded": c.get("mod") or prim.split(":")[0],
+                                                   "primitive_cap": prim, "mushroom_item": item, **c.get("extra", {})})
+    state = jars.json(prim, "blockstates") or {}
+    face = {json.dumps(p.get("when"), sort_keys=True): (p["apply"][0] if isinstance(p["apply"], list) else p["apply"])["model"]
+            for p in state.get("multipart", [])}
+    outside, inside = face.get('{"north": "true"}'), face.get('{"north": "false"}')
+    if outside and inside:
+        tex = lambda m: (lambda t: t.get("texture") or t.get("all") or next(iter(t.values()), m))(jars.model(m))
+        out_tex, in_tex = tex(outside), tex(inside)
+        age0 = f"{NS}:block/mushroom/{cid}_cap_center_age0"
+        put(f"assets/{NS}/models/block/mushroom/{cid}_cap_center_age0.json", {
+            "parent": "minecraft:block/cube_bottom_top", "textures": {"bottom": in_tex, "side": out_tex, "top": out_tex}})
+        put(f"assets/{NS}/blockstates/{cid}_cap.json", state)
+        put(f"assets/{NS}/blockstates/{cid}_cap_center.json", {"multipart": [
+            {"apply": {"model": age0}, "when": {"age": "0"}},
+            {"apply": {"model": outside, "uvlock": True, "x": 270}, "when": {"age": AGES}},
+            *[{"apply": {"model": inside, **rot}, "when": {"age": AGES}}
+              for rot in ({}, {"y": 90}, {"y": 180}, {"y": 270}, {"x": 90})]]})
+    else:   # one model for every face (the Undergarden's caps)
+        model = jars.state_model(prim) or prim.replace(":", ":block/", 1)
+        t = jars.model(model)
+        out_tex = t.get("all") or t.get("texture") or next(iter(t.values()), model)
+        for name in (f"{cid}_cap", f"{cid}_cap_center"):
+            put(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": model}}})
+    kept = {"type": "minecraft:item", "name": prim, "conditions": [SILK]}
+    put(f"data/{NS}/loot_table/blocks/{cid}_cap.json", table(f"blocks/{cid}_cap", pool({"type": "minecraft:alternatives", "children": [
+        kept, {"type": "minecraft:item", "name": item, "functions": [
+            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": -6.0, "max": 2.0}, "add": False},
+            {"function": "minecraft:limit_count", "limit": {"min": 0.0}}, {"function": "minecraft:explosion_decay"}]}]})))
+    felled = pool({"type": "minecraft:alternatives", "children": [kept, {"type": "minecraft:item", "name": item}]},
+                  conditions=[{"condition": "minecraft:table_bonus", "enchantment": "minecraft:silk_touch",
+                               "chances": [0.2, 0.2333333, 0.2666666, 0.3]}])
+    put(f"data/{NS}/loot_table/trees/mushroom_caps/{cid}.json", table(f"trees/mushroom_caps/{cid}", felled,
+                                                                       *[pool(e) for e in c.get("drops", [])]))
+    return (out_tex,)
+
+
 def ref(rid):
     """Our id for a bare name, or the full id as given (another pack's leaves)."""
     return rid if ":" in rid else f"{NS}:{rid}"
@@ -235,18 +289,20 @@ def build(woods, jars):
         out[path] = obj
 
     fams, leaves, species = woods.get("families", {}), woods.get("leaves", {}), woods.get("species", {})
+    caps = woods.get("caps", {})
     tags = {k: [] for k in ("block/leaves", "block/saplings", "block/branches_that_burn", "block/rooty_soil",
                             "block/stripped_branches_that_burn", "item/seeds", "item/branches_that_burn",
                             "block/fungus_branches", "block/stripped_fungus_branches", "item/fungus_branches",
-                            "block/wart_blocks")}
+                            "block/wart_blocks", "block/fungus_caps", "item/fungus_caps")}
     for fid, f in sorted(fams.items()):
         mine = [s for s, sp in sorted(species.items()) if sp["family"] == fid]   # the family's namesake, else the first
         common = f.get("common") or (fid if fid in mine else next(iter(mine), None))
         fam = {"only_if_loaded": f["mod"]} if f.get("mod") else {}
         if f.get("type"):
             fam["type"] = f["type"]
-        fam.update({"common_species": f"{NS}:{common}",
-                    "common_leaves": ref(species[common]["leaves"]) if common else None,
+        crown = ("common_cap", species[common]["cap"]) if common and species[common].get("cap") else \
+            ("common_leaves", species[common]["leaves"] if common else None)
+        fam.update({"common_species": f"{NS}:{common}", crown[0]: ref(crown[1]) if crown[1] else None,
                     "primitive_log": f["log"], "max_branch_radius": 8, "lang_overrides": {"branch": f["name"]}})
         if f.get("stripped_log"):
             fam["primitive_stripped_log"] = f["stripped_log"]
@@ -255,6 +311,7 @@ def build(woods, jars):
         fam.update(f.get("extra", {}))
         put(f"trees/{NS}/families/{fid}.json", {k: v for k, v in fam.items() if v is not None})
         bark, rings = jars.log_textures(f["log"])
+        bark, rings = f.get("bark", bark), f.get("rings", rings)   # a multipart stem's faces aren't its first model
         variants = [("", f["log"], bark, rings)]
         if f.get("stripped_log"):
             sb, sr = jars.log_textures(f["stripped_log"])
@@ -278,15 +335,16 @@ def build(woods, jars):
             f"trees/branches/{fid}",
             pool({"type": "minecraft:item", "name": f.get("log_item", f["log"]), "functions": [
                 {"function": "dynamictrees:multiply_logs_count"}, {"function": "minecraft:explosion_decay"}]}),
-            pool({"type": "minecraft:item", "name": "minecraft:stick", "functions": [
-                {"function": "dynamictrees:multiply_sticks_count"}, {"function": "minecraft:explosion_decay"}]}),
+            *([] if fam.get("stick") == "air" else [pool({"type": "minecraft:item", "name": "minecraft:stick", "functions": [
+                {"function": "dynamictrees:multiply_sticks_count"}, {"function": "minecraft:explosion_decay"}]})]),
             *[pool(e) for e in f.get("drops", [])]))
 
     def log_of_species(s):   # ours, or another pack's family (dynamictrees:oak), which names its log
         return fams[s["family"]]["log"] if ":" not in s["family"] else s.get("log", "minecraft:%s_log" % s["family"].split(":")[1])
 
-    leaf_models, log_of = {}, {s["leaves"]: log_of_species(s) for s in species.values()}
-    seed_of = {sp["leaves"]: sp["seed_drop"] for sp in species.values() if "seed_drop" in sp}
+    leaf_models, log_of = {}, {s["leaves"]: log_of_species(s) for s in species.values() if "leaves" in s}
+    seed_of = {sp["leaves"]: sp["seed_drop"] for sp in species.values() if "seed_drop" in sp and "leaves" in sp}
+    cap_faces = {cid: cap_files(cid, c, jars, put) for cid, c in sorted(caps.items())}
     for lid, l in sorted(leaves.items()):
         props = {"primitive_leaves": l["primitive"]}
         if l.get("type"):
@@ -320,9 +378,17 @@ def build(woods, jars):
 
     for sid, s in sorted(species.items()):
         ours = ":" not in s["family"]   # else another pack's family (dynamictrees:oak): guard on the leaves' mod
-        log = log_of_species(s)
-        sp = {} if ours else {"only_if_loaded": leaves[s["leaves"]].get("mod") or leaves[s["leaves"]]["primitive"].split(":")[0]}
-        sp.update({"family": f"{NS}:{s['family']}" if ours else s["family"], "leaves_properties": ref(s["leaves"]),
+        log, cap = log_of_species(s), s.get("cap")
+        crown = ("cap_properties", cap) if cap else ("leaves_properties", s["leaves"])
+        if ours:
+            sp = {}
+        elif s.get("mod") or cap:
+            sp = {"only_if_loaded": s.get("mod") or (caps.get(cap) or {}).get("mod") or ref(cap).split(":")[0]}
+        else:
+            sp = {"only_if_loaded": leaves[s["leaves"]].get("mod") or leaves[s["leaves"]]["primitive"].split(":")[0]}
+        if cap:
+            sp["type"] = "dynamictreesplus:mushroom"
+        sp.update({"family": f"{NS}:{s['family']}" if ours else s["family"], crown[0]: ref(crown[1]),
                    "generate_seed": True, "generate_sapling": True})
         if s.get("sapling"):
             sp["primitive_sapling"] = s["sapling"]
@@ -341,12 +407,16 @@ def build(woods, jars):
             put(f"trees/{NS}/jo_codes/{sid}.txt", codes)
         if not sp["generate_seed"]:
             continue
-        bark, _ = jars.log_textures(log)
-        leaf_tex = leaf_models[s["leaves"]][1] if s["leaves"] in leaf_models else bark
+        bark = fams[s["family"]].get("bark") if ours else None
+        bark = bark or jars.log_textures(log)[0]
+        if cap:   # a mushroom's sapling is a small cap on a stem, as Dynamic Trees+'s
+            textures, parent = {"cap": cap_faces.get(cap, (bark,))[0], "stem": bark}, "dynamictrees:block/smartmodel/mushroom_round"
+        else:
+            textures = {"leaves": leaf_models[s["leaves"]][1] if s["leaves"] in leaf_models else bark, "log": bark}
+            parent = "dynamictrees:block/smartmodel/sapling"
         put(f"assets/{NS}/blockstates/{sid}_sapling.json", {"variants": {"": {"model": f"{NS}:block/saplings/{sid}"}}})
-        put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": s.get("sapling_model", "dynamictrees:block/smartmodel/sapling"),
-                                                               "render_type": "minecraft:cutout_mipped",
-                                                               "textures": {"leaves": leaf_tex, "log": bark}})
+        put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": s.get("sapling_model", parent),
+                                                               "render_type": "minecraft:cutout_mipped", "textures": textures})
         put(f"assets/{NS}/models/item/{sid}_seed.json", {"parent": "dynamictrees:item/standard_seed",
                                                           "textures": {"layer0": jars.sprite(s["sapling"]) if s.get("sapling")
                                                                        else "dynamictrees:item/oak_seed"}})
@@ -354,8 +424,8 @@ def build(woods, jars):
         put(f"data/{NS}/loot_table/trees/voluntary/{sid}.json", table(f"trees/voluntary/{sid}", *([pool(
             {"type": "minecraft:item", "name": drop,
              "conditions": [{"condition": "dynamictrees:voluntary_seed_drop_chance", "rarity": 1.0}]})] if drop else [])))
-        tags["block/saplings"].append(f"{NS}:{sid}_sapling")
-        tags["item/seeds"].append(f"{NS}:{sid}_seed")
+        tags["block/fungus_caps" if cap else "block/saplings"].append(f"{NS}:{sid}_sapling")   # as Dynamic Trees+ files
+        tags["item/fungus_caps" if cap else "item/seeds"].append(f"{NS}:{sid}_seed")            # its mushrooms
 
     for oid, o in sorted(woods.get("soils", {}).items()):
         props = {"only_if_loaded": o["primitive"].split(":")[0], "primitive_soil": o["primitive"],

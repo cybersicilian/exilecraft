@@ -3708,15 +3708,29 @@ Ian: "dynamic trees EVERYWHERE", the Twilight Forest, the Aether, the Undergarde
 2. **Golden oak keeps the Aether's felling:** its branches drop skyroot logs and, felled with a golden amber
    harvester, 1-2 golden amber a log. The harvester tag holds only cut axes (#1307).
 3. **Kept static, each with a reason:** the magic trees (never generate; each grows a core block a branch cannot
-   host); huge mushrooms in TF and the Undergarden (mushrooms, not wood, as everywhere outside Dynamic Trees+'s two
-   biomes; #1306); the Aether's holiday tree (seasonal, presents), crystal island tree and gold dungeon golden oaks
-   (built by their feature or dungeon); TF hollow stumps (a log decoration); Tinkers' slime island trees (placed by the
-   island structure, which no biome rule reaches; #1305). The tree-typed ones are in
-   `#dynamictrees:feature_canceller_exclusions`.
+   host); the Aether's holiday tree (seasonal, presents), crystal island tree and gold dungeon golden oaks
+   (built by their feature or dungeon); TF hollow stumps (a log decoration). The tree-typed ones are in
+   `#dynamictrees:feature_canceller_exclusions`. No longer static (2026-12-01): Tinkers' slime and clay island trees
+   (#1305) and the huge mushrooms of TF and the Undergarden (#1306), below.
 4. **Checked by** `tools/pack-audit/static_trees.py`, which now audits the Twilight Forest, Aether, Undergarden and
    Otherside biomes too, counts trunk-provider giants as trees, and follows inline placed features to their configured
    trees (it had missed the Aether's skyroot that way). Playtest points (TF structures, the dark forest canopy,
    densities): #1308.
+5. **A structure's or a mod's own tree feature can name a species** (#1305): Exile Core's feature type
+   `exile_core:species` grows one named Dynamic Trees species from its JoCodes. The six Tinkers island structures
+   are overridden to name them (greenheart, slimy skyroot, enderbark, bloodshroom; Dynamic Trees' oak, birch, spruce,
+   acacia and jungle on the clay island); planted slime saplings turn into the species, ichor saplings into the
+   ichorshroom. Enderbark is a plain tree on mangrove's branch codes (no aerial-roots system); sky slime vines are not
+   hung. Lean: the island structures stay Tinkers', only their trees change.
+6. **Huge mushrooms are Dynamic Trees+ mushrooms** (#1306): the Undergarden's blood, ink, puff, veil and indigo (a
+   family per stem, a cap per cap block) and TF's mushgloom are Exile Core species; TF's red and brown canopy
+   mushrooms are Exile Core species on Dynamic Trees+'s mushroom family and caps, rooting in grass and stone too.
+   Their configured features are overridden to `exile_core:species` rather than removed, so each mod's own placement
+   (cave layers, biomes, troll caves) stays; a `spacing` of 3 keeps eight-a-layer placements from growing into each
+   other. The static growths: the engorged blood caps' blood globules move to felled blood caps (one cap in five,
+   2-6, the static odds); seeping ink and the veil's drapes, decoration with no use, no longer generate.
+7. **Found on the way:** none of Exile Core's earlier species shipped JoCodes, so Dynamic Trees' world generation
+   grew none of them (#1370). `dt_species.py` now takes `jo_codes` per species.
 ## MineTorio's bot network and base defence return (2026-11-30)
 
 Ian kept MineTorio, narrowed: "keep the biter raids and nests, especially played up for horror, and parts of the

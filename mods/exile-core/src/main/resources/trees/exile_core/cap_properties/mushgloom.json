@@ -1,0 +1,5 @@
+{
+  "only_if_loaded": "twilightforest",
+  "primitive_cap": "twilightforest:huge_mushgloom",
+  "mushroom_item": "twilightforest:mushgloom"
+}
