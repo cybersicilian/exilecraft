@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
+import com.cybersicilian.exile_core.ui.client.SketchFrame;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
@@ -26,8 +27,8 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * The Bestiary spread of the Ledger (design bible: "Combat skills, the bestiary and the map"). The left page lists the
  * creatures you have studied, then a locked row for each other creature this world can hold (creatures that can never
- * spawn here have no row), with studied of total in the header; the right page is the selected one, showing only what its stage has revealed. Until the
- * sketches land (#14) the creature itself is drawn where the sketch will be. Drawn by {@code LedgerScreen} inside its
+ * spawn here have no row), with studied of total in the header; the right page is the selected one, showing only what its stage has revealed. The
+ * creature is drawn as a hand sketch in the page's ink ({@link SketchFrame}), still turning to follow the mouse. Drawn by {@code LedgerScreen} inside its
  * book, with its colours and its hotspots.
  */
 public final class BestiaryPage {
@@ -102,7 +103,7 @@ public final class BestiaryPage {
         if (p.stage() < p.stages()) wrap(g, font, Component.translatable("exile_core.ledger.bestiary.more"), x, y + 3, w, FADED);
     }
 
-    /** The creature itself, standing where its sketch will hang. Skipped if it cannot be made or drawn. */
+    /** The creature itself, drawn as a pencil sketch in the page's ink ({@link SketchFrame}). Skipped if it cannot be made or drawn. */
     private void sketch(GuiGraphics g, BestiaryView.Page p, int x, int y, int size, int mouseX, int mouseY) {
         if (!p.shows(Field.SKETCH) || Minecraft.getInstance().level == null) return;
         try {
@@ -120,8 +121,8 @@ public final class BestiaryPage {
             int sx = Math.round(tx + x * k), sy = Math.round(ty + y * k), ss = Math.round(size * k);
             g.pose().pushPose();
             g.pose().setIdentity();
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, sx, sy, sx + ss, sy + ss, Math.round(scale * k), 0.0625f,
-                    tx + mouseX * k, ty + mouseY * k, living);
+            SketchFrame.draw(g, sx, sy, ss, ss, INK, k, page -> InventoryScreen.renderEntityInInventoryFollowsMouse(page,
+                    sx, sy, sx + ss, sy + ss, Math.round(scale * k), 0.0625f, tx + mouseX * k, ty + mouseY * k, living));
             g.pose().popPose();
         } catch (RuntimeException unrenderable) {
             model = null;
