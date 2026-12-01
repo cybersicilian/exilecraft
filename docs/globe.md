@@ -146,9 +146,30 @@ the mod is absent.
 | Crossing: the server moves a player when their eyes cross the plane, keeping speed and heading turned by the window's Turn. The client skips the loading screen and draws the far box until the chunks arrive. Items and mobs cross by plain teleport | No cross-dimension entity tracking |
 | No global hooks: no raycast or entity-tracking overwrites, no Sable patches | What sank Immersive Portals |
 
-**Riskiest first (the spike):** whether our own mesh draws correctly inside a stencil with Sodium, and with Iris and
-a shaderpack (otherwise: an unshaded draw or a glow while shaders are on), and whether a dimension-changing crossing
-can hide the loading screen.
+**The spike (#1571, `mods/exile-portals-spike`): go, with changes.**
+
+- **With Sodium, the stencil window works.** It costs 0.1 ms GPU and 0.5 ms CPU for an 83k-quad box. A crossing
+  skips the loading screen and draws the far box until the player's section compiles, about 230 ms later. The scene is
+  the same on both sides, so the only artefact is one hitch at the level switch.
+- **With Iris and Exile Lantern, the stencil still works, but the pack lights the far side by the near world's
+  rules.** A sky-less cave seen from the overworld goes soot-black, and drawing it costs about 1 ms GPU. The unshaded
+  draw beats the glow as the fallback: GLOW is invisible under the pack's composite.
+
+What #1572 takes from the spike:
+
+1. **The far world's lightmap** goes with every window.
+2. **Under shaders, an unshaded far image** is composited after the pack. It must keep the held item in front.
+   STENCIL comes back once Exile Lantern can light window geometry by the far world's rules (#1601).
+3. **The far mesh is culled** to the view through the window.
+4. **Remeshing is per section.** The spike's whole-box rebuild took 426 ms.
+5. **Meshes are built in the active renderer's vertex format.** Iris swaps in its 52-byte terrain format inside
+   world passes.
+6. **Sounds carry across the crossing.** `Minecraft.setLevel` stops them all.
+7. **The client predicts the camera dip** through the plane.
+
+**The one blocker is crossing with shaders on.** Iris destroys and recompiles its whole pipeline on every dimension
+change, 2.3 to 3 s on Ian's Mac. It does this even when `dimension.properties` maps both worlds to one folder, and no
+screen trick hides it. The way out is Ian's call (#1611).
 
 **Consumers:** the Descent and Ascent; the seams, the Core's floor and the Rising; realm portals (the Twilight Forest
 pool and the other realm gates); the ziggurat's lit Egress Stone, which shows the foot. Factory doors keep their
@@ -156,7 +177,8 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 
 ## Phases
 
-1. #1571 Exile Portals spike, a remote-volume window under Sodium and Iris.
+1. #1571 Exile Portals spike, a remote-volume window under Sodium and Iris. Done 2026-12-01: go, with changes
+   (§ Exile Portals).
 2. #1572 Exile Portals: windows, far-side sync, render and crossing.
 3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
 4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
