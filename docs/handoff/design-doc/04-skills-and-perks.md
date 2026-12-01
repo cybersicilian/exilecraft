@@ -49,7 +49,7 @@ Implants and augments write stats, never skill levels.
 
 ## Character level, perks, attributes and feats
 
-**One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1 to 100. It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
+**One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1 to 999 (Ian, 1 Dec 2026). It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
 
 **Discovery first (Ian, 2026-11-29).** Players never see the skill list or the perk trees. A skill is written into the Ledger the first time it gains XP (a background's head start counts), with its level, its bonuses now and the unlocks already reached; the perks you kept or glimpsed are listed on its page. Everything below is the hidden rulebook, not a screen.
 

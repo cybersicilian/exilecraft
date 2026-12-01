@@ -35,7 +35,9 @@ class ProgressTest {
             assertEquals(CharacterLevel.xpForLevel(l) + CharacterLevel.costToNext(l), CharacterLevel.xpForLevel(l + 1), 1e-9);
             assertEquals(l, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(l)));
         }
-        assertTrue(CharacterLevel.levelForXp(1e9) > 100, "no cap at 100");
+        assertEquals(998, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(999) - 0.5));
+        assertEquals(999, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(999)));
+        assertEquals(999, CharacterLevel.levelForXp(1e12), "capped at 999");
         assertEquals(149, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(150) - 0.5));
         assertEquals(12, Feats.earned(125));
     }

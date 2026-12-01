@@ -126,7 +126,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         c.putInt("level", level);
         c.putDouble("xp", p.characterXp());
         c.putDouble("from", CharacterLevel.xpForLevel(level));
-        c.putDouble("to", CharacterLevel.xpForLevel(level + 1));
+        c.putDouble("to", CharacterLevel.isMax(level) ? CharacterLevel.xpForLevel(level) : CharacterLevel.xpForLevel(level + 1));
         c.putInt("drafts", p.draftsPending());
         int[] attrs = new int[Attribute.values().length];
         for (Attribute a : Attribute.values()) attrs[a.ordinal()] = p.attribute(a);
