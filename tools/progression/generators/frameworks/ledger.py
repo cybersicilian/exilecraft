@@ -207,8 +207,8 @@ row(F, "mechanic:rare_dye_plants", "Rare dye plants", "mechanic", 0,
 row(F, "exile_core:paint", "Paint", "item", 0,
     "A dye (or a coat's source), a binder (egg, honeycomb or plant oil) and a glass bottle", "hook",
     mechanism="core-hook", station="exile:workbench",
-    notes="#1555: one pot, colour or coat in the exile_core:paint component, 32 uses; use paints a block, sneak-use "
-          "nine, a pot in the off hand paints what you place. Waits on the coverage spike #1554")
+    notes="verb: used on a block: paints it; #1555: one pot, colour or coat in the exile_core:paint component, 32 "
+          "uses; sneak-use paints nine, a pot in the off hand paints what you place. Waits on the coverage spike #1554")
 
 
 if __name__ == "__main__":
