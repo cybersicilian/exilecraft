@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 21:27 MST, by local-agent-mode-eng-journal: Handoff refreshed to 1 Dec ~21:30 MST: HANDOFF.md Current state (master-handoff entry rewritten to now: test profile at e715274c, pruning off until #1297, FPS pass unmeasured, the night's compile-only landings), Triage… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 21:43 MST, by local-agent-mode-eng-journal: Act 0's knife-handle loop fixed (987f0cc9): a bare knapped blade (#exile_tinkers:bare_blades) is a knife on its own, so it cuts fibre and whittles the first handle, and wears out after 96 cuts. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -242,9 +242,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 20:12 MST** · local-agent-mode-eng-journal · `h-150f2a` — Act 0 node map (docs/progression/acts/act-0-landfall.md) wired into the Landfall tab: the act ends on the capstone Copper sings (crafting the Cracked Tuning Fork, challenge frame), Act 1's first node is the fork's strike (new hint exile_frontier:fork_struck),… **Next:** At #1251's boot: a fresh world reaches act 1 only after Copper sings; the challenge toast and bell; the Peddler sells amethyst; a cold camp chest holds one shard; striking the fork earns Bells at nig… **Issues:** opened #1321; closed #1321.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-30 21:27 MST** · local-agent-mode-eng-journal · `h-f1f675` — Handoff refreshed to 1 Dec ~21:30 MST: HANDOFF.md Current state (master-handoff entry rewritten to now: test profile at e715274c, pruning off until #1297, FPS pass unmeasured, the night's compile-only landings), Triage (closed #632/#704/#1120/#1279/#1318/#132… **Next:** Ian plays (#1354); agents fix what he reports first. **Issues:** opened #1354.
-- **2026-11-30 21:12 MST** · local-agent-mode-eng-journal · `h-394b90` — The Sunken Foundry no longer litters spawn with drops (88e56a37). **Next:** Ian checks a fresh world's spawn for loose items.
-- **2026-11-30 21:06 MST** · local-agent-mode-eng-journal · `h-f689b5` — Alchemy in 3D: position alone decides what brews (no reagent keys, no far-element gate); nodes are fields that blend weaker effects where they overlap; ten core ingredients with one even leg each; gen_alchemy.py places brews in 3D (tools/alchemy_place.py), re… **Next:** Ian runs AlchemyDepthGameTest and ChemistryReagentsGameTest and looks at a blended brew in game (#1350). **Issues:** opened #1350.
+- **2026-11-30 21:43 MST** · local-agent-mode-eng-journal · `h-8e6424` — Act 0's knife-handle loop fixed (987f0cc9): a bare knapped blade (#exile_tinkers:bare_blades) is a knife on its own, so it cuts fibre and whittles the first handle, and wears out after 96 cuts. **Next:** Ian boots: whittle a stick with a bare knife blade; check the ghost part reads (size/height in TargetGhost) on knapping, carving, anvil. **Issues:** opened #1356; closed #1356.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
