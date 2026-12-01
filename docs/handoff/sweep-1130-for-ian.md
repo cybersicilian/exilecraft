@@ -40,6 +40,7 @@ Run through the game slot (`-I tools/game-slot/game-slot.init.gradle`). An issue
 | #1184 apothecary | 5e020ed9 | `-PwithTwilight` for the rack test | `ApothecaryGameTest.theRoomJoinsByTagAroundTheCauldron`, `aRepeatTakesItsMakingsOffTheShelves`, `herbsDriedInTheRoomPayAlchemy` |
 | #1301 wire socket modes | 14f655ab | | `WireGameTest.aSocketShowsItsSidesMode`; click a wired side's modes with a wrench in hand |
 | #1303 overclock mark | 544539f1 | `-PwithIntegratedFarming` | `MachineWrenchGameTest.anOverclockedMachineShowsItsStrain`; a cog past 256 RPM, under, stopped |
+| #1219 3D brew map | d58810c8 | | `AlchemyDepthGameTest` (5: `reagentsWalkOnlyVertically`, `everyNodeSitsAtItsReagentsDepthWithinItsMap`, `everyNodeCanStillBeBrewed`, `anOldRememberedRecipeIsReSolvedOnLogin`, `aLoneReagentRisesOverTheCentre`), `ChemistryReagentsGameTest.elementSaltsAlsoRiseOrSink`; screenshots of a raised node, a sunk node and an overlap |
 | also | | | `RememberedBrewsGameTest` (4), `CooksTableWorkGameTest.aTownspersonCooksFromCrateToCrate`, `AlchemyBaseFillGameTest`, `StumpWoodsGameTest`, `SkillsGameTest` |
 
 Looks in game: the rod holder's tilt and the legend map icon (#1152, #1153); the grottol mix, Goety's Delight
@@ -55,6 +56,8 @@ feasts and Tide's Fishing 46 lock (#1134); AE2 spatial IO and an Outpost Deed on
 - Tide's info overlay puts depth numbers on the HUD ("-57 m, Deep band 4", #1299): a second exception beside the compass bar, or a wordless gauge?
 - #1302: Twilight Delight's 13 ice creams stay hidden, or move onto Trail&Tales' ice bucket?
 - #1296 Terra Curio: keep its 94 stat-only accessories cut, or bring some back as prefabs (you once asked for 150+ Terraria accessories)? Builder accessories: keep or cut? Trail&Tales' curd block as a second cheese? Ironwood: cut, or gate at Act 7?
+
+- #1219 call 1 (reagents walk only vertically, the default): the six fantasy reagents no longer carry a brew 18 units out to their far regions, so herbs must steer there (7-10 additions); and quicklime, magnetite and mercury no longer move across the plan, so #1122's fog patches for calcium, iron and mercury clear only the already-clear centre. Keep it, or keep reagents' outward legs and add the vertical one (one function, `roster_path` in gen_alchemy.py)?
 
 ## Defaults to confirm or change
 
