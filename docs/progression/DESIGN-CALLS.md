@@ -3625,6 +3625,13 @@ populators in `trees/exile_core/world_gen/default.json`):
    woods (the End) get no species. Species' birted birch becomes Dynamic Trees' birch, so wild birches no longer carry
    birt dwellings (follow-up). Fish of Thieves' banana and mango are fruit plants, the orchard's. Blooming Nature's
    river trees are not replaced: Dynamic Trees leaves rivers bare.
+5. **One chestnut tree** (rule 1). Blooming Nature's chestnut and Garnished's chestnut nut tree were two chestnut
+   trees; Blooming Nature's is the one. Its leaves bear Garnished's chestnuts (one leaf in four, as Garnished's own
+   per-nut trees), and Garnished's chestnut sapling (a planted cracked chestnut) grows it. Garnished's other eight nuts
+   keep their own species on the nut wood.
+6. **One in-game check for every world.** `StaticTreesGameTest` now covers the Twilight Forest, the Aether, the
+   Undergarden and the Otherside beside the overworld, and nothing is tracked as waiting any more (Autumnity's maple
+   is a species, #1023).
 
 ## Dynamic Trees in the other dimensions (#812, 30 Nov 2026)
 
