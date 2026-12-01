@@ -2029,3 +2029,19 @@ Create's own heat property); rates in exile-rules `units.ElectricHeat`.
    `aWiredHeaterUnderABasinMixesBrass`, `anUnwiredHeaterMixesNothing`, `aFanThroughAWiredHeaterBlasts`,
    `itNeverHeatsABoiler`.
 9. **create-core hook 1** (the coal burner's look) is not touched: the heater is its own block, not a burner reskin.
+
+## Power, not redstone signals, in every mod's text (#1352; lane smalls104)
+
+Ian chose the word **power** (30 Nov). Defaults taken for the pack-wide sweep:
+
+1. **A generator, not hand edits:** `tools/lang/power_words.py` reads every installed jar's `en_us.json` and guide-book
+   files (IE's manual, AE2's guide, Patchouli books) and writes only what changes into Exile Core's built-in top pack
+   `resourcepacks/power_words`. `--check` fails on a stale file or on any string still saying redstone
+   signal/pulse/control/power or signal strength.
+2. **Wording:** "a redstone signal" becomes "power" ("emits power", "with power", "Power: Inverted"); "a redstone
+   pulse" "a pulse of power"; "redstone control" "power control"; "powered by redstone" "powered"; "signal strength"
+   "power level". Block and item names (Redstone Link, Redstone Relay, Redstone Comparator, Redstone Root) stay.
+3. **One owner per key:** the one_resonance namespaces (Botania, Ars Nouveau, Neo Vitae, Iron's Spells, Apotheosis)
+   get the same rules inside `one_resonance.py`, plus the hand-written strings from 67b3a001
+   (`tools/lang/power_words_hand.json`), so the two top packs never override the same key. Ars Nouveau's Redstone
+   Signal glyph reads **Power Source**.

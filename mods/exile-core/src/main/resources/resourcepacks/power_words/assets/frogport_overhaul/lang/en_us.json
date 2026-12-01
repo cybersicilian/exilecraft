@@ -1,0 +1,6 @@
+{
+  "frogport_overhaul.gui.redstone_control": "Power Control",
+  "frogport_overhaul.redstone.action.ignore.description": "Power does not override the manual Frogport mode.",
+  "frogport_overhaul.redstone.title": "Frogport Power Control",
+  "frogport_overhaul.tooltip.disabled_by_redstone": "Disabled by Power"
+}
