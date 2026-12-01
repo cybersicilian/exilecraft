@@ -5,7 +5,7 @@
       "modid": "enhancedcelestials"
     }
   ],
-  "parent": "exile_core:landfall/fire",
+  "parent": "exile_core:landfall/first_night",
   "display": {
     "icon": {
       "id": "minecraft:clock"
@@ -34,7 +34,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/fire"
+          "exile_core:landfall/first_night"
         ],
         "any": false
       }

@@ -561,7 +561,7 @@
       ]
     },
     "blood_moon": {
-      "parent": "fire",
+      "parent": "first_night",
       "required": false,
       "icon": "minecraft:clock",
       "title": "The red moon",
