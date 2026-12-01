@@ -75,6 +75,8 @@ public final class RaidsInit {
         game.addListener(RaidManager::onServerTick);
         game.addListener(ForceHabits::onServerTick);
         game.addListener(RaidManager::onDeath);
+        // Plundering and Arson read a leader's camp as a hostile camp (#1501).
+        com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidManager::inLeaderCamp);
         game.addListener(RaidManager::onIncomingDamage);
         game.addListener(RaidManager::onJoin);
         // Invasions: the Terraria-style event above a band (docs/invasions-and-command.md).

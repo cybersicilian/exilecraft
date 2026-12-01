@@ -122,7 +122,7 @@ final class SettingsPages {
                         y += 13;
                     }
                 }
-                case Opt(OptionInstance<?> op) -> y = ink.draw(c, op, x, y, LedgerCtx.W);
+                case Opt(OptionInstance<?> op) -> y = ink.draw(c, op, x, y, LedgerCtx.w());
                 case Profile() -> y = profile(c, x, y);
                 case Link(String key, Function<Screen, Screen> to) -> {
                     Component text = tr("settings.link." + key);

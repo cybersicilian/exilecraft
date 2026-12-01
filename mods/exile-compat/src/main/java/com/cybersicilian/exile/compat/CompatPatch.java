@@ -112,17 +112,17 @@ public enum CompatPatch {
      */
     BUTTERFLY_REST_SEARCH(Set.of("RestSearchDelayMixin", "MoveToBlockGoalAccess"), Set.of(), Mods.BUTTERFLIES),
     /**
-     * Superb Warfare's camera trace runs every fifth tick unless one of its items or vehicles is in use, and its "is the
-     * parachute open" answer is kept for the tick on the client ({@code superbwarfare.OverlayTraceRateMixin},
-     * {@code superbwarfare.ParachuteOpenCacheMixin}; FPS pass of 1 Dec, #1333).
-     */
-    /**
      * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
      * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
      * FPS pass of 1 Dec, #1333).
      */
     RAILWAYS_TEMPLATE_FIX_SKIP("RailwaysTemplateFixSkipMixin", null, Mods.RAILWAYS),
     BREWIN_TEMPLATE_FIX_SKIP("BrewinTemplateFixSkipMixin", null, Mods.BREWIN_AND_CHEWIN),
+    /**
+     * Superb Warfare's camera trace runs every fifth tick unless one of its items or vehicles is in use, and its "is the
+     * parachute open" answer is kept for the tick on the client ({@code superbwarfare.OverlayTraceRateMixin},
+     * {@code superbwarfare.ParachuteOpenCacheMixin}; FPS pass of 1 Dec, #1333).
+     */
     SUPERB_WARFARE_CLIENT_COSTS(Set.of("OverlayTraceRateMixin", "ParachuteOpenCacheMixin"), Set.of(),
             Mods.SUPERB_WARFARE),
     /**
@@ -131,6 +131,17 @@ public enum CompatPatch {
      * ({@code terracurio.DemonHeartSlotGuardMixin}, 1 Dec 2026).
      */
     TERRA_CURIO_DEMON_HEART("DemonHeartSlotGuardMixin", null, Mods.TERRA_CURIO),
+    /**
+     * ParCool x Sable looks up ParCool's action methods by reflection once per class and name instead of on every action
+     * tick, where each miss threw an exception: the largest allocator on the render thread, 4-8%
+     * ({@code parcoolxsable.MethodLookupCacheMixin}, FPS pass of 1 Dec, #1333).
+     */
+    PARCOOL_X_SABLE_METHOD_CACHE("MethodLookupCacheMixin", null, Mods.PARCOOL_X_SABLE),
+    /**
+     * Iron's Spells' curio checks (the invisibility ring, asked per entity per frame) are kept for the entity's tick on
+     * the client ({@code ironsspellbooks.CurioEquippedCacheMixin}, FPS pass of 1 Dec, #1333).
+     */
+    IRONS_CURIO_EQUIPPED_CACHE("CurioEquippedCacheMixin", null, Mods.IRONS_SPELLBOOKS),
     /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
@@ -227,6 +238,8 @@ public enum CompatPatch {
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
         public static final String TERRA_CURIO = "terra_curio";
+        public static final String PARCOOL_X_SABLE = "parcoolxsable";
+        public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
 
         private Mods() {
         }

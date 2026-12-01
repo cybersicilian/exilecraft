@@ -15,8 +15,8 @@ Writes, under mods/exile-core/src/main/resources: textures/block/crate/<id>_{sid
 item models, loot table, recipe (two planks over a plank and cordage, behind neoforge:item_exists on the planks), the
 block tag exile_core:pack_wood_crates (which the storage tags include), lang names in en_us.json; and the Java list
 storage/PackWoodCrates.java that StorageRegistry registers from. Ledger rows: --ledger prints them (act = the planks').
-Redwood's crate (OWN: a core wood whose planks are in our source, not a jar) gets its textures and model here too; its
-recipe and loot stay hand-written.
+Exile Wilderness's woods (OWN: core woods whose planks are in our source, not a jar) get their textures and model here
+too; the redwood's recipe, loot and name stay hand-written, and the fruit woods' are the redwood's with the name swapped.
 """
 from __future__ import annotations
 
@@ -51,7 +51,20 @@ PROGRESSION = os.path.join(D, "exile/progression")
 TAG = "pack_wood_crates"
 GONE = {"cut", "merge", "hide"}
 # Core woods whose planks are ours, not in a pack jar: their crates are drawn here too, from the planks in source (#1253).
-OWN = {"redwood": os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/assets/exile_wilderness/textures/block/redwood_planks.png")}
+sys.path.insert(0, os.path.join(ROOT, "tools/wood"))
+from gen_woods import WOODS as WILD  # noqa: E402  (Exile Wilderness's woods: the redwood and the fruit woods, #1458)
+OWN = {w: os.path.join(ROOT, f"mods/exile-wilderness/src/main/resources/assets/exile_wilderness/textures/block/{w}_planks.png")
+       for w in WILD}
+
+
+def own_files(wood: str) -> dict[str, str]:
+    """An Exile Wilderness wood's crate files and name, the redwood's (hand-written) with the name swapped."""
+    out = {}
+    for rel in ("assets/exile_core/blockstates/{w}_crate.json", "assets/exile_core/models/item/{w}_crate.json",
+                "data/exile_core/loot_table/blocks/{w}_crate.json", "data/exile_core/recipe/{w}_crate.json"):
+        text = open(os.path.join(RES, rel.format(w="redwood"))).read()
+        out[rel.format(w=wood)] = text.replace("redwood", wood)
+    return out
 
 # --- the design: 16x16 stamps; a character names a shade of the wood's ramp (0 darkest .. 6 lightest) ---
 KEY = {  # char -> (shade, noisy)
@@ -281,6 +294,10 @@ def main() -> int:
     missing = []
     for wood, planks in OWN.items():
         draw_crate(wood, Image.open(planks))
+        if wood != "redwood":
+            for rel, text in own_files(wood).items():
+                os.makedirs(os.path.dirname(os.path.join(RES, rel)), exist_ok=True)
+                open(os.path.join(RES, rel), "w").write(text)
     for c in cs:
         img = planks_texture(assets, c["planks"])
         if img is None:
@@ -294,7 +311,8 @@ def main() -> int:
     write_json(os.path.join(D, "tags/block", TAG + ".json"),
                {"replace": False, "values": [f"exile_core:{c['id']}_crate" for c in cs]})
     write_java(cs)
-    write_lang({f"block.exile_core.{c['id']}_crate": names[c["id"]] for c in cs})
+    write_lang({f"block.exile_core.{w}_crate": f"{n} Crate" for w, n in WILD.items() if w != "redwood"}
+               | {f"block.exile_core.{c['id']}_crate": names[c["id"]] for c in cs})
     print(f"{len(cs)} pack wood crates written")
     return 0
 

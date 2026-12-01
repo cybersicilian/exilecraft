@@ -101,6 +101,7 @@
     "trek:overworld/rare/villager_castle": "frontier",
     "trek:overworld/rare/villager_fortress": "frontier",
     "trek:overworld/rare/wooden_manor": "frontier",
-    "trek:overworld/very_rare/farm_island": "frontier"
+    "trek:overworld/very_rare/farm_island": "frontier",
+    "underground_bunkers:underground_bunker": "frontier"
   }
 }

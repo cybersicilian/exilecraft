@@ -78,7 +78,7 @@
     "exile_wilderness": 0
   },
   "art": {
-    "exile_commons:gold_coin": {
+    "exile_commons:sapphire_bead": {
       "image": "../encyclopedia/plates/gold-coin.jpg",
       "caption": "Approved concept: gear-tooth rim and a fallen star."
     },
@@ -409,7 +409,7 @@
       "as": "minecraft:wither"
     },
     "exile_commons:coin_shot": {
-      "item": "exile_commons:copper_coin"
+      "item": "exile_commons:garnet_bead"
     },
     "exile_legends:peddler": {
       "face": "exile_frontier:entity/resident/peddler"
@@ -885,8 +885,8 @@
       "ids": [
         "exile_commons:*_coin",
         "exile_commons:*_coin_pile",
-        "exile_commons:diamond_chip",
-        "exile_commons:diamond_chip_pile"
+        "exile_commons:diamond_bead",
+        "exile_commons:diamond_bead_pile"
       ],
       "order": [
         "copper",

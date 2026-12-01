@@ -6,15 +6,15 @@
   "reach": 4,
   "cell_costs": {
     "3": {
-      "tag": "exile_core:coins/copper",
+      "tag": "exile_core:coins/garnet",
       "count": 3
     },
     "4": {
-      "tag": "exile_core:coins/silver",
+      "tag": "exile_core:coins/topaz",
       "count": 2
     },
     "5": {
-      "tag": "exile_core:coins/gold",
+      "tag": "exile_core:coins/sapphire",
       "count": 2
     }
   },

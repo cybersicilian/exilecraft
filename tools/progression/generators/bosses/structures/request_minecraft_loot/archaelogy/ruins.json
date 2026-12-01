@@ -25,15 +25,9 @@
           "weight": 2
         },
         {
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 10,
+          "weight": 8
         },
         {
           "name": "minecraft:copper_ingot",

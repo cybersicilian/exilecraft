@@ -1,0 +1,14 @@
+{
+  "output": "exile_tinkers:athame",
+  "act": 0,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle"
+  ],
+  "fittings": [
+    {
+      "tag": "hexalia:herbs"
+    }
+  ]
+}

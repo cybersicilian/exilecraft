@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_wall_sign"
+    "exile_wilderness:redwood_wall_sign",
+    "exile_wilderness:pear_wall_sign",
+    "exile_wilderness:peach_wall_sign",
+    "exile_wilderness:hawthorn_wall_sign",
+    "exile_wilderness:lychee_wall_sign",
+    "exile_wilderness:mango_wall_sign",
+    "exile_wilderness:mangosteen_wall_sign",
+    "exile_wilderness:durian_wall_sign",
+    "exile_wilderness:bayberry_wall_sign",
+    "exile_wilderness:fig_wall_sign"
   ]
 }

@@ -3,7 +3,7 @@ package com.cybersicilian.exile_core.bestiary.client;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAGE_W;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.pageW;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
@@ -46,7 +46,7 @@ public final class BestiaryPage {
     public void draw(GuiGraphics g, Font font, BestiaryView view, int mouseX, int mouseY, int lx, int rx, int top, int bottom, Hot hot) {
         header(g, font, Component.translatable("exile_core.ledger.tab.bestiary"), lx, top);
         String count = view.pages().size() + "/" + view.total();
-        g.drawString(font, count, lx + PAGE_W - 6 - font.width(count), top + 3, FADED, false);
+        g.drawString(font, count, lx + pageW() - 6 - font.width(count), top + 3, FADED, false);
         if (view.pages().isEmpty()) {
             wrap(g, font, Component.translatable("exile_core.ledger.bestiary.empty"), lx, top + 20, FADED);
             return;
@@ -68,8 +68,8 @@ public final class BestiaryPage {
             boolean on = p == open;
             g.drawString(font, (on ? "> " : "  ") + name.getString(), lx, y, on ? GOLD : INK, false);
             String progress = p.stage() + "/" + p.stages();
-            g.drawString(font, progress, lx + PAGE_W - 6 - font.width(progress), y, p.stage() >= p.stages() ? GOLD : FADED, false);
-            hot.add(lx, y - 1, PAGE_W - 6, 10, () -> selected = p.entity(), null);
+            g.drawString(font, progress, lx + pageW() - 6 - font.width(progress), y, p.stage() >= p.stages() ? GOLD : FADED, false);
+            hot.add(lx, y - 1, pageW() - 6, 10, () -> selected = p.entity(), null);
             y += 11;
         }
         if (offset > 0) hot.add(lx, bottom - 10, 40, 10, () -> offset = Math.max(0, offset - rows), null);
@@ -82,12 +82,12 @@ public final class BestiaryPage {
     private void detail(GuiGraphics g, Font font, BestiaryView.Page p, int mouseX, int mouseY, int x, int top) {
         header(g, font, name(p), x, top);
         int y = top + 20;
-        sketch(g, p, x + PAGE_W - 6 - 44, y, 44, mouseX, mouseY);
+        sketch(g, p, x + pageW() - 6 - 44, y, 44, mouseX, mouseY);
         line(g, font, Component.translatable("exile_core.ledger.bestiary.kind." + p.kind()), x, y, FADED);
         y += 10;
         line(g, font, Component.translatable("exile_core.ledger.bestiary.studies", p.studies(), p.stage(), p.stages()), x, y, FADED);
         y += 14;
-        int w = PAGE_W - 6;
+        int w = pageW() - 6;
         if (p.shows(Field.LEVEL)) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.level", p.level()), x, y, w, INK);
         if (p.shows(Field.HEALTH) && p.health() > 0) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.health", p.health()), x, y, w, INK);
         if (p.shows(Field.HABITAT)) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.habitat", words(p.habitat())), x, y, w, INK);
@@ -157,12 +157,12 @@ public final class BestiaryPage {
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, c, 0, 0, INK, false);
         g.pose().popPose();
-        g.fill(x, y + 13, x + PAGE_W - 6, y + 14, PAPER_EDGE);
+        g.fill(x, y + 13, x + pageW() - 6, y + 14, PAPER_EDGE);
     }
 
     private static void line(GuiGraphics g, Font font, Component c, int x, int y, int colour) { g.drawString(font, c, x, y, colour, false); }
 
-    private static void wrap(GuiGraphics g, Font font, Component c, int x, int y, int colour) { wrap(g, font, c, x, y, PAGE_W - 6, colour); }
+    private static void wrap(GuiGraphics g, Font font, Component c, int x, int y, int colour) { wrap(g, font, c, x, y, pageW() - 6, colour); }
 
     private static int wrap(GuiGraphics g, Font font, Component c, int x, int y, int w, int colour) {
         for (FormattedCharSequence l : font.split(c, w)) {

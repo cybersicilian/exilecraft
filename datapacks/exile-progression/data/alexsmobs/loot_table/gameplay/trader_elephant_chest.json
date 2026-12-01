@@ -3,17 +3,12 @@
     {
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 10,
-                "min": 0
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "exile_commons:copper_coin",
-          "type": "item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 0,
+            "max": 100
+          },
           "weight": 1
         }
       ],

@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:rubber_seed",
+          "name": "exile_core:wild_mangosteen_seed",
           "conditions": [
             {
               "condition": "minecraft:survives_explosion"

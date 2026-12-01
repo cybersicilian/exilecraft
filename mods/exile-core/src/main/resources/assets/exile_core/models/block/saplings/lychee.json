@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fruitsdelight:block/lychee_leaves",
-    "log": "expandeddelight:block/cinnamon_log"
+    "log": "exile_wilderness:block/lychee_log"
   }
 }

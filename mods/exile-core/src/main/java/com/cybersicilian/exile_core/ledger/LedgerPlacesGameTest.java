@@ -13,8 +13,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Places page reads Exile Wilderness' landmark record by its key alone (#348): newest first, the same through
- * the page packet, and each new discovery noted once (none for the places already known when the Ledger first looks).
+ * The Places page reads Exile Wilderness' landmark and land records by their keys alone (#348): buildings and land
+ * together, newest first, the same through the page packet, and each new discovery noted once (none for the places already known when the Ledger first looks).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -29,13 +29,16 @@ public final class LedgerPlacesGameTest {
         ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), READER);
         CompoundTag data = player.getPersistentData();
         data.remove(LedgerPlaces.KEY);
+        data.remove(LedgerPlaces.LAND);
         data.remove(LedgerPlaces.KNOWN);
-        put(player, "a", "Harrow Observatory", "observatory", 2);
-        put(player, "b", "Ancient city of Vel", "minecraft:ancient_city", 9);
+        put(player, LedgerPlaces.KEY, "a", "Harrow Observatory", "observatory", 2);
+        put(player, LedgerPlaces.KEY, "b", "Ancient city of Vel", "minecraft:ancient_city", 9);
+        put(player, LedgerPlaces.LAND, "region:0,0,0", "Hazelwynd Fell", "region/fells", 5);
 
         List<LedgerPlaces.Place> places = LedgerPlaces.of(player);
-        if (places.size() != 2 || !places.get(0).name().equals("Ancient city of Vel") || places.get(1).day() != 2) {
-            helper.fail("Places should be newest first, got " + places);
+        if (places.size() != 3 || !places.get(0).name().equals("Ancient city of Vel")
+                || !places.get(1).kind().equals("region/fells") || places.get(2).day() != 2) {
+            helper.fail("Buildings and land should list together, newest first, got " + places);
             return;
         }
         if (!LedgerPlaces.read(LedgerPlaces.write(player)).equals(places)) {
@@ -46,7 +49,7 @@ public final class LedgerPlacesGameTest {
             helper.fail("Places known before the Ledger first looked should not be noted");
             return;
         }
-        put(player, "c", "Mill Well", "old_well", 11);
+        put(player, LedgerPlaces.LAND, "site:96,-32", "Hazel Tor", "site/tor", 11);
         if (!LedgerPlaces.watch(player)) {
             helper.fail("A newly discovered place should be noted in the Ledger");
             return;
@@ -55,9 +58,9 @@ public final class LedgerPlacesGameTest {
         else helper.succeed();
     }
 
-    /** The shape LandmarkDiscovery.record writes. */
-    private static void put(ServerPlayer player, String key, String name, String kind, long day) {
-        CompoundTag all = player.getPersistentData().getCompound(LedgerPlaces.KEY);
+    /** The shape LandmarkDiscovery.record and PlaceDiscovery write. */
+    private static void put(ServerPlayer player, String record, String key, String name, String kind, long day) {
+        CompoundTag all = player.getPersistentData().getCompound(record);
         CompoundTag e = new CompoundTag();
         e.putString("name", name);
         e.putString("kind", kind);
@@ -66,6 +69,6 @@ public final class LedgerPlacesGameTest {
         e.putInt("z", -40);
         e.putLong("day", day);
         all.put(key, e);
-        player.getPersistentData().put(LedgerPlaces.KEY, all);
+        player.getPersistentData().put(record, all);
     }
 }

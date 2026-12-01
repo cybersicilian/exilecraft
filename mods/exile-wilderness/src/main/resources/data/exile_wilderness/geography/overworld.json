@@ -1,5 +1,5 @@
 {
-  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells round sites region_size blocks apart, never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
+  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells claimed by sites grown over the terrain (geo/Regions: claims cross open ground cheaply and stop at water and steep rises); region_size is the mean site spacing, sites standing from half to one and a half of it apart; never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
   "region_size": 960,
   "region_grid": 9,
   "water_step": 8,
@@ -71,7 +71,7 @@
     ]
   },
   "discovery_xp": {
-    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks); refine with a census. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
+    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each); refine with a census. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
     "level_99_xp": 13034431,
     "budget_multiple": 2.0,
     "first_bonus": 0.5,
@@ -100,6 +100,10 @@
       "landmark": {
         "weight": 6,
         "per_km2": 0.2
+      },
+      "site": {
+        "weight": 0.1,
+        "per_km2": 20
       }
     }
   }

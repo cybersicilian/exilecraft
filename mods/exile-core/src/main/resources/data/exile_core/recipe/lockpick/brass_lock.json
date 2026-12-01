@@ -1,0 +1,14 @@
+{
+  "_comment": "Lockpicking (#1431): a tumbler lock, brass's precision mechanism. A shackle of the metal's nuggets over its ingot body (docs/progression/material-roles.md).",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N N",
+    "NIN"
+  ],
+  "key": {
+    "N": { "tag": "c:nuggets/brass" },
+    "I": { "tag": "c:ingots/brass" }
+  },
+  "result": { "id": "exile_core:brass_lock", "count": 1 }
+}

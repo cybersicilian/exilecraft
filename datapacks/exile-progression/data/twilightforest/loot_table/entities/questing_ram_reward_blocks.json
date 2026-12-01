@@ -54,18 +54,8 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6,
-                "max": 12
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900
         }
       ],
       "rolls": 1.0
@@ -74,18 +64,8 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 6,
-                "max": 12
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900
         }
       ],
       "rolls": 1.0

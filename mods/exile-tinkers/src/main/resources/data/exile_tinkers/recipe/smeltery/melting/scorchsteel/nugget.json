@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/scorchsteel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/scorchsteel"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_scorchsteel"
+  },
+  "temperature": 950,
+  "time": 22
+}

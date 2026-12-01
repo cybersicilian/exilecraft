@@ -199,8 +199,10 @@ for f, a in [("molten_copper", 1), ("molten_iron", 1), ("molten_zinc", 1), ("mol
     R(T, f"tconstruct:{f}_[bf]*", f.replace("_", " ").title(), "fluid", a, "Melted in the smeltery" if a < 4 else "Melted in the foundry", "keep")
 R(T, "tconstruct:molten_steeleaf", "Molten Steeleaf", "fluid", 5, "Twilight", "keep")
 R(T, "tconstruct:molten_pig_iron_*", "Molten Pig Iron", "fluid", 1, "Cast iron's melt is c:molten_cast_iron now", "hide", replaced_by="c:molten_cast_iron")
-for f in ("aluminum", "bendalloy", "cadmium", "chromium", "constantan", "duralumin", "enderium", "invar", "knightslime", "lumium",
-          "nicrosil", "osmium", "pewter", "refined_glowstone", "refined_obsidian", "signalum", "soulsteel", "tungsten"):
+for f, a in (("aluminum", 9), ("osmium", 8), ("tungsten", 9)):  # pack metals: their fluids melt and cast (#1494)
+    R(T, f"tconstruct:molten_{f}_*", f"Molten {f.title()}", "fluid", a, "Melted in the foundry", "keep")
+for f in ("bendalloy", "cadmium", "chromium", "constantan", "duralumin", "enderium", "invar", "knightslime", "lumium",
+          "nicrosil", "pewter", "refined_glowstone", "refined_obsidian", "signalum", "soulsteel"):
     R(T, f"tconstruct:molten_{f}_*", f"Molten {f.replace('_', ' ').title()}", "fluid", 9, "A metal the pack doesn't have", "hide", notes="no alloy or ore makes it")
 R(T, "tconstruct:potion_bucket", "Potion Bucket", "fluid", 3, "Potion fluids are mixed in Create basins (alchemy)", "keep")
 

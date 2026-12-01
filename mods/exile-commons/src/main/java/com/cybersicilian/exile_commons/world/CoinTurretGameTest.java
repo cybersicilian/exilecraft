@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The coin turret (#505): Core's turret with Commons' coin shot. A chest of copper coins beside it feeds it; it shoots a
+ * The coin turret (#505): Core's turret with Commons' coin shot. A chest of garnet beads beside it feeds it; it shoots a
  * hostile, and each shot spends a coin. Laid out as Core's TurretGameTest, in a batch of its own.
  */
 @GameTestHolder(ExileCommons.MOD_ID)
@@ -34,7 +34,7 @@ public final class CoinTurretGameTest {
         h.setBlock(TURRET, DefenseRegistry.COIN_TURRET.get());
         h.setBlock(CHEST, Blocks.CHEST);
         ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(CHEST);
-        chest.setItem(0, new ItemStack(CommonsRegistries.COPPER_COIN.get(), COINS));
+        chest.setItem(0, new ItemStack(CommonsRegistries.GARNET_BEAD.get(), COINS));
         Spider spider = h.spawn(EntityType.SPIDER, TARGET);
         spider.setNoAi(true);
         h.succeedWhen(() -> {

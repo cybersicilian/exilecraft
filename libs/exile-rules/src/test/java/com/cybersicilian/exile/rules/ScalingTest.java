@@ -64,9 +64,6 @@ class ScalingTest {
         Coins.Purse p = Coins.split(1_234_567);
         assertEquals(new Coins.Purse(1, 23, 45, 67), p);
         assertEquals(1_234_567, p.totalCopper());
-        assertEquals("copper", Coins.topCoinForAct(0));
-        assertEquals("silver", Coins.topCoinForAct(4));
-        assertEquals("diamond", Coins.topCoinForAct(10));
         assertEquals(18, Inventory.slotsForAct(0));
         assertEquals(27, Inventory.slotsForAct(3));
         assertEquals(54, Inventory.slotsForAct(9));

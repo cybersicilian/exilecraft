@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fruitsdelight:block/mangosteen_leaves",
-    "log": "exile_wilderness:block/rubber_log"
+    "log": "exile_wilderness:block/mangosteen_log"
   }
 }

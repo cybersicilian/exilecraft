@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:peach_log",
+    "exile_wilderness:stripped_peach_log",
+    "exile_wilderness:peach_wood",
+    "exile_wilderness:stripped_peach_wood"
+  ]
+}

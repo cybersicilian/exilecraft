@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:baobab_seed",
+          "name": "exile_core:wild_durian_seed",
           "conditions": [
             {
               "condition": "minecraft:survives_explosion"

@@ -109,7 +109,7 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     /** Rewrites the offers in place; returns how many changed or went. Stock, uses, XP and demand are kept. */
     public static int convert(MerchantOffers offers, @Nullable EntityType<?> merchant) {
         Map<Item, Long> rates = ratesFor(merchant);
-        if (Purse.coin(Purse.Kind.COPPER, 1).isEmpty() || rates.isEmpty()) return 0;
+        if (Purse.coin(Purse.Kind.GARNET, 1).isEmpty() || rates.isEmpty()) return 0;
         int changed = 0;
         for (int i = offers.size() - 1; i >= 0; i--) {
             MerchantOffer o = offers.get(i);

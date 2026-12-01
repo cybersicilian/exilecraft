@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "front": "exile_frontier:block/reckoning_board",
-    "side": "exile_frontier:block/cryopod_frame",
-    "top": "exile_frontier:block/cryopod_frame"
+    "side": "minecraft:block/polished_deepslate",
+    "top": "minecraft:block/polished_deepslate"
   }
 }

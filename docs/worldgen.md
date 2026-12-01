@@ -578,10 +578,32 @@ alive, and have villages, landmarks, etc., key off of terrain and the names. Riv
 The land itself is named: regions, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
 from the seed alone, so nothing is saved and every player sees the same map.
 
-- **Regions.** A region is a clump of the ring layout's cells round a site, with sites about 960 blocks apart. Its edge
-  is where the biomes change, and it never crosses a ring. Its kind is read from a 9 by 9 grid of probes over it
-  (biome and land height): sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or
-  downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
+- **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
+  and it never crosses a ring. The regions are irregular on purpose (#1420), so they can carry baronies
+  (docs/realms.md):
+  - *Uneven sites.* Sites stand in slots 480 blocks apart, three by three to a block; each block keeps one site for
+    certain and its other slots fill by a slow seeded density field, so sites run from 480 to about 1,440 blocks
+    apart (mean near `region_size`, 960). Each site also draws a reach weight (0.75 to 1.35).
+  - *Grown over the terrain.* Each site's claim spreads over a 96-block tile grid (`geo/RegionGrowth`, a Dijkstra
+    to 2,400 blocks): open ground is cheap, wood, snow, marsh and peaks dearer, with a seeded roughness on top so
+    borders wander even on a plain. Stepping onto water costs as much as 16 tiles of walking and coming ashore from
+    the sea twice that; a slope steeper than 0.15 costs more the steeper it gets. So claims run along valleys and
+    plains and stop at rivers, shores and ridges. A cell joins the site that claims its centre most cheaply.
+  - *One piece.* Weighted claims can cut a site's land in two, so `geo/RegionClaims` keeps each region whole: a
+    site's region is the run of its cells (4-connected, per ring) that holds its cheapest one, and any stray run goes
+    whole to the cheapest neighbour whose region it touches. `RegionShapesTest` checks every region is one piece.
+  - *What comes out.* On the test country (`RegionShapesTest`) areas run from one cell to forty, with a size spread
+    (CV) of 0.6 to 0.8 against the old fixed lattice's 0.2; about one region in eight is long or ragged; and at most 8%
+    of regions by a river (none or nearly none by a ridge) reach across it, against a third before. Sites step onto
+    dry ground when their slot has any, so islands and coasts get their own regions, and a sea's claim keeps to sea.
+  - *Cost.* The first key in new country reads the terrain round the sites that could claim it and its owner's
+    neighbours (60 to 150 thousand reads on the test country); building the region then probes only its own cells
+    (under 40 thousand, peak climb included). `RegionCostTest` holds both to a budget. Server-thread callers (map
+    inking, a player walking, Exile Commons naming a town) use `Geography.keyNow`, `regionNow` and
+    `settlementNamesNow`, which answer from the cache or queue the work.
+
+  Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
+  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
   Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
 - **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from
@@ -613,6 +635,11 @@ from the seed alone, so nothing is saved and every player sees the same map.
   - Places nest. A landmark, village, peak or river lies in a region: its record keeps the region (`in`), and the
     location tag names the innermost place first ("Hazelwyndcombe", with "Hazelwynd Fell" beneath).
   - Climbing within 24 blocks of a region's peak finds the peak.
+  - **Landforms** (#1038). Walking onto a named microbiome (a tor, crater lake, kettle pond, warm spring, sinkhole,
+    cinder cone and the rest; not a deadfall) finds it: "Hazelwynd Tor", "Bramley Tarn". The landform records its site
+    on its chunk as it generates (`world/landform/LandformSite`); `Geography.siteName` names it in its region's voice
+    from `voices.json` (a form per kind). On the location tag it is the innermost place unless a landmark or village is
+    nearer in. `docs/biomes.md` "Names".
   - **Discovered by.** The first player on the server to find a place is written down
     (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
     it, the location tag says "Discovered by" them under the place's name.
@@ -628,7 +655,9 @@ from the seed alone, so nothing is saved and every player sees the same map.
       meals, home and calories apply as to every XP award. Without Core, places are still named and credited.
   - Regions, rivers and lakes are recorded on the player in `exile_wilderness:places` (key: name, kind, x, y, z, day;
     the same shape as the landmark record). Villages go into `exile_wilderness:landmarks` with kind `village`.
-  - The map (#130) and the survey map (#239) read these records.
+  - The map (#130) and the survey map (#239) read these records, and so does the Ledger's Places page, which lists the
+    land (`exile_wilderness:places`) beside the buildings (`exile_wilderness:landmarks`), newest first, each with the
+    region it lies in. Maps letter found landforms (`Label.SITE`) beside the villages and landmarks.
 - **Checking it.** `/exile_wilderness places [radius]` lists the region and river you are on, what a village here
   would be called, every region round you with its kind, ring, voice and peak, and every river and lake. It works
   this out off the server thread and writes it to the log too. On server start, the places within 1,000 blocks of
@@ -652,7 +681,9 @@ from the seed alone, so nothing is saved and every player sees the same map.
   to `libs/exile-rules` when Wilderness takes Core as a dependency.
 
 **On screen** (Ian, 2026-11-29: "a location tag at the top next to a compass bar"). `client/CompassBar`:
-- While you carry anything tagged `exile_wilderness:shows_compass_bar` (the compasses), a strip across the top of the
+- While you carry anything tagged `exile_wilderness:shows_compass_bar` (vanilla's compasses and the pack's brass
+  compass, `#exile_core:survey/compass`; until 2026-12-01 only vanilla's, so carrying the brass compass
+  showed nothing), a strip across the top of the
   screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
   landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
 - Under it, the location tag names where you are, innermost first, with the region and the water beneath, and

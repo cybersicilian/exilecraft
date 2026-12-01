@@ -37,6 +37,8 @@
     {
       "id": "tconstruct:minotaur_axe",
       "required": false
-    }
+    },
+    "exile_tinkers:throwing_knife",
+    "exile_tinkers:chakram"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/terrasteel"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 199,
+  "fluid": {
+    "amount": 810,
+    "tag": "c:molten_terrasteel"
+  },
+  "result": {
+    "tag": "c:storage_blocks/terrasteel"
+  }
+}

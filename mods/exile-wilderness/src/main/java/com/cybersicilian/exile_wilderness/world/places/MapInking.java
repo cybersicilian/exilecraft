@@ -41,10 +41,13 @@ public final class MapInking {
         boolean border = false;
         Geography g = Places.of(server);
         if (g != null) {
-            Region.Key k = g.regions().keyAt(x, z);
-            Region.Key kw = g.regions().keyAt(x - bpp, z);
-            Region.Key kn = g.regions().keyAt(x, z - bpp);
-            border = MapInk.border(k, kw, kn, k.ring(), kw.ring(), kn.ring(), parity);
+            // Never wait on the server thread: a border not yet worked out is inked on a later pass.
+            Region.Key k = g.keyNow(x, z).orElse(null);
+            Region.Key kw = g.keyNow(x - bpp, z).orElse(null);
+            Region.Key kn = g.keyNow(x, z - bpp).orElse(null);
+            if (k != null && kw != null && kn != null) {
+                border = MapInk.border(k, kw, kn, k.ring(), kw.ring(), kn.ring(), parity);
+            }
         }
         MapInk.Shade shade = MapInk.land(here, west, north, bpp, parity, border);
         return (byte) (colour << 2 | shade.ordinal());

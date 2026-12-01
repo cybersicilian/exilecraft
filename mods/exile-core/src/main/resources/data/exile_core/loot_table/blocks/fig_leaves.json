@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "exile_core:avocado_seed",
+              "name": "exile_core:wild_fig_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

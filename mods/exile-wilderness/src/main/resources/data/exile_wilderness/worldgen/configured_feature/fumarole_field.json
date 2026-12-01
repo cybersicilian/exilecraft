@@ -37,6 +37,7 @@
         "Name": "exile_wilderness:fumarole"
       }
     },
-    "inner_chance": 0.06
+    "inner_chance": 0.06,
+    "site": "fumarole_field"
   }
 }

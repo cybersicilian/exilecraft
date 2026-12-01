@@ -2,7 +2,7 @@
   "pillar": "explore",
   "acts": {
     "0": {
-      "verb": "Range the rings: the overworld's biomes, Create ruins, old railway lines and per-player loot, in a finite world whose sources run dry so you have to move on.",
+      "verb": "Range the rings: the overworld's biomes, Create ruins and per-player loot, in a finite world whose sources run dry so you have to move on.",
       "materials": [],
       "gate": "Landfall (start)",
       "by": [
@@ -10,7 +10,6 @@
         "tectonic:terrain",
         "minecraft:structures",
         "create_ltab:ruins",
-        "createtranscontinental:network",
         "lootr:per_player_loot",
         "exile_core:finite"
       ],

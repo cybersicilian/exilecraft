@@ -35,6 +35,8 @@ public final class CombatEvents {
     static final TagKey<Item> BLADES = tag("blades");
     static final TagKey<Item> BLUNT = tag("blunt");
     static final TagKey<Item> POLEARMS = tag("polearms");
+    /** Whips (#542): their cracks command constructs, so a whip hit trains Summoning, not Warrior. */
+    static final TagKey<Item> WHIPS = tag("whips");
     /** Firearms in hand: their shots train Gunnery, not Archery. */
     static final TagKey<Item> GUNS = tag("guns");
     /** Thrown weapons (the trident, a Tinkers javelin, thrown knives) train Throwing. */
@@ -88,8 +90,9 @@ public final class CombatEvents {
         return classOf(attacker.getMainHandItem());
     }
 
-    /** Warrior for any melee weapon, else null (bare hands and tools train nothing). */
+    /** Summoning for a whip, Warrior for any other melee weapon, else null (bare hands and tools train nothing). */
     public static Skill classOf(ItemStack weapon) {
+        if (weapon.is(WHIPS)) return Skill.SUMMONING;
         return meleeKind(weapon) == null ? null : Skill.WARRIOR;
     }
 

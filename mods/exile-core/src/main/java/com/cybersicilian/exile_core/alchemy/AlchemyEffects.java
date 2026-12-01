@@ -20,6 +20,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -106,13 +110,28 @@ public final class AlchemyEffects {
         applyOne(target, spec, grade, stats, masterwork, 1, thrown);
     }
 
+    /** Armour that lengthens the brews its wearer takes when all four pieces are worn (Hexalia's Moonweave, #1497). */
+    public static final TagKey<Item> LENGTHENS_BREWS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "lengthens_brews"));
+    /** How much longer a full {@link #LENGTHENS_BREWS} set makes a brew last (Hexalia's own figure). */
+    static final double WORN_LASTING = 1.5;
+
+    /** {@link #WORN_LASTING} when every armour slot holds a {@link #LENGTHENS_BREWS} piece, else 1. */
+    static double wornLasting(LivingEntity target) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot.isArmor() && !target.getItemBySlot(slot).is(LENGTHENS_BREWS)) return 1;
+        }
+        return WORN_LASTING;
+    }
+
     /** One effect of a vial; {@code lasting} is the brewer's lengthening ({@link AlchemyComponents.Brew#lasting}). */
     static void applyOne(LivingEntity target, AlchemyTables.EffectSpec spec, int grade, AlchemyFinish.Stats stats,
                          boolean masterwork, double lasting, boolean thrown) {
         Level level = target.level();
         long now = level.getGameTime();
         double str = stats.strengthMult();
-        int ticks = spec.seconds() > 0 ? AlchemyPotency.durationTicks(spec.seconds(), stats.durationMult(), masterwork, lasting, CFG) : 0;
+        int ticks = spec.seconds() > 0 ? AlchemyPotency.durationTicks(spec.seconds(), stats.durationMult(), masterwork,
+                lasting * wornLasting(target), CFG) : 0;
         ServerPlayer player = target instanceof ServerPlayer sp ? sp : null;
         boolean recorded = false;
 

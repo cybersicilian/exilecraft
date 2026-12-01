@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "exile_commons:copper_coin"
+      "id": "exile_commons:garnet_bead"
     },
     "title": {
       "translate": "exile_commons.adv.commons.root"
@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "exile_commons:copper_coin|exile_commons:charter",
+        "match": "exile_commons:garnet_bead|exile_commons:charter",
         "count": 1
       }
     }

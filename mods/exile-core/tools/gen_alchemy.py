@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alchemy_more  # noqa: E402  the second wave of brews and the extra bases
+import alchemy_hexalia  # noqa: E402  Hexalia's herbs and its brews' effects (wave 1201-c)
 import alchemy_place  # noqa: E402  3D placement and the route checks
 
 OUT = sys.argv[1]  # mods/exile-core/src/main/resources
@@ -68,6 +69,9 @@ ING = {
     "ember_pepper": (["minecraft:nether_wart"], [(2, -0.5), (-0.5, -0.5)], None, "Ember pepper"),
     "lava_eel_fire_oil": (["minecraft:magma_cream"], [(-2, -0.5)], None, "Lava eel fire oil"),
     "blaze_powder": (["minecraft:blaze_powder"], [(-1.5, -1.5)], None, "Blaze powder"),
+    # a star shell climbs and bursts toward the fire quarter (236 degrees): four, fully ground, land on starfire, the
+    # resonant map's second road into Pyrrhium's region beside the fire charge (Ian, #1415)
+    "firework_star": (["minecraft:firework_star"], [(-4.06, -2.74)], None, "Firework star"),
     "polar_bear_fat": (["naturalist:fat", "minecraft:snowball"], [(-1.5, 1.5)], None, "Polar bear fat"),
     "lichen": (["minecraft:hanging_roots"], [(-0.5, -1.5)], None, "Lichen"),
     # poisons
@@ -96,7 +100,7 @@ ING = {
     "raw_meat": (["naturalist:venison", "naturalist:bushmeat", "naturalist:mammoth_meat", "alexsmobs:kangaroo_meat", "alexsmobs:moose_ribs", "minecraft:beef", "minecraft:porkchop", "minecraft:mutton"], [(1, -1)], None, "Raw meat"),
     "goat_milk": (["minecraft:milk_bucket"], [(0, 1)], None, "Goat milk"),
     "magnetite_dust": (["chemlib:iron_oxide_dust"], [(1, 0.5)], None, "Magnetite dust"),  # black iron oxide (#1127)
-    "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Four-leaf clover"),
+    "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Torchflower"),
     "gold_dust": (["minecraft:gold_nugget"], [(1, 0)], None, "Gold dust"),
     "dyes": (["#c:dyes"], [(0.5, 0.5)], None, "Dye"),
     "shardglass_dust": (["minecraft:echo_shard"], [(-1, -2)], None, "Shardglass dust"),
@@ -163,6 +167,7 @@ RISE = {
 SALT_RISE = {
     "charcoal": 2.0, "phosphorus": 3.0, "potash": 1.0, "sulfur": 1.0,
     "green_vitriol": -1.5, "verdigris": -2.0, "litharge": -4.0,
+    "firework_star": 1.25,  # not a salt: the star shell keeps its heading and climbs a little with each one (#1415)
 }
 
 
@@ -283,6 +288,8 @@ eff("festival_oil", C, 1, ["dyes", "sugar"], "Festival oil", "Hits burst into co
 
 WAVE1 = set(E)  # the first roster: its nodes stay where players learned them; only later waves are nudged
 alchemy_more.add(eff, ING)
+SETTLED = set(E)  # every node placed before the Hexalia wave keeps its spot; that wave settles around them
+alchemy_hexalia.add(eff, ING, set(E))
 BASES = alchemy_more.BASES
 
 # ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)
@@ -368,7 +375,7 @@ REAGENT_ACT = {
     "bone_ash": 0, "quicklime": 0, "magnetite_dust": 0, "iodine": 2, "mercury": 2, "silver_dust": 2, "gold_dust": 2,
     "arsenic": 2, "shardglass_dust": 4, "prismium_reagent": 7, "pyrrhium_reagent": 7, "fulgurium_reagent": 7,
     "resonium_reagent": 7, "tensium_reagent": 7, "nullium_reagent": 7,
-    "charcoal": 0, "sulfur": 0, "potash": 0, "green_vitriol": 0, "phosphorus": 2, "litharge": 2, "verdigris": 3,
+    "charcoal": 0, "sulfur": 0, "potash": 0, "green_vitriol": 0, "phosphorus": 2, "litharge": 2, "verdigris": 3, "firework_star": 1,
 }
 PALETTE = {r: (RISE[r], a) for r, a in REAGENT_ACT.items() if r in RISE and not r.endswith("_reagent")}
 
@@ -396,7 +403,7 @@ def curdles_for(m):
 
 
 pos, chosen = {}, {}
-order = sorted(E, key=lambda i: (E[i]["act"], list(E).index(i)))
+order = sorted(E, key=lambda i: (i not in SETTLED, E[i]["act"], list(E).index(i)))
 groups = {"inner": [i for i in order if map_of(i) in ("water", "tincture", "resonant")],
           "oil": [i for i in order if map_of(i) == "oil"], **{b: [i for i in order if map_of(i) == b] for b in BASES}}
 for ids in groups.values():
@@ -532,7 +539,7 @@ write("alchemy_ingredients/roster.json", dict(
     salts={
         "sea_salt": dict(items=["exile_core:sea_salt", "chemlib:sodium_chloride_dust"], degrees=15),
         "rock_salt": dict(items=["exile_core:rock_salt"], degrees=-15),
-        "saltpeter": dict(items=["exile_core:saltpeter"], degrees=45),
+        "saltpeter": dict(items=["#c:dusts/saltpeter"], degrees=45),
         "alum": dict(items=["exile_core:alum"], degrees=-45),
     }))
 

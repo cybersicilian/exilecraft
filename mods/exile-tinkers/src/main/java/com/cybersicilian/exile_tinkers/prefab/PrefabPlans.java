@@ -38,20 +38,23 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
  *
  * <pre>{@code {"output": "exile_tinkers:divine_helmet", "act": 4, "skill": "smithing",
  *  "parts": ["tconstruct:helmet_plating", "tconstruct:maille"],
- *  "fittings": [{"tag": "c:ingots/gold"}, {"tag": "c:ingots/gold"}]}}</pre>
+ *  "fittings": [{"tag": "c:ingots/gold"}, {"tag": "c:ingots/gold"}],
+ *  "technique": "exile_tinkers:celestial_solaris"}}</pre>
  *
  * The output is any Tinkers item ({@link IModifiable}); each laid part gives the material at its index in the output's
  * tool definition, so {@code parts} follows that definition's order. Fittings are consumed but not graded, and they
  * carry the act ({@code act} is for the ledger and viewers). The finished piece takes the grade, temper and fit
  * modifiers of any Tinkers tool ({@link ForgedTools#apply}). A plan whose output, parts or fittings don't resolve is
- * skipped, so a plan for an absent mod's set costs nothing.
+ * skipped, so a plan for an absent mod's set costs nothing. {@code technique} (optional) names the Exile Core technique
+ * ({@code data/<ns>/exile/techniques}, {@code docs/techniques.md}) the piece's born skill plays; its use-key hook
+ * reads it with {@link #techniqueFor} and passes it to {@code Techniques.play} (the celestial prefabs, #1454).
  */
 public final class PrefabPlans extends SimpleJsonResourceReloadListener implements PlanSource {
     public static final PrefabPlans INSTANCE = new PrefabPlans();
 
     /** A prefab plan as data. */
     public record Spec(ResourceLocation id, IModifiable output, int act, Skill skill, List<IMaterialItem> parts,
-                       List<Ingredient> fittings) {
+                       List<Ingredient> fittings, Optional<ResourceLocation> technique) {
     }
 
     private volatile List<Spec> specs = List.of();
@@ -62,6 +65,12 @@ public final class PrefabPlans extends SimpleJsonResourceReloadListener implemen
 
     public List<Spec> specs() {
         return specs;
+    }
+
+    /** The technique a prefab of this item plays for its born skill, if its plan names one. */
+    public static Optional<ResourceLocation> techniqueFor(Item item) {
+        return INSTANCE.specs.stream().filter(s -> s.output().asItem() == item)
+                .flatMap(s -> s.technique().stream()).findFirst();
     }
 
     @Override
@@ -100,7 +109,9 @@ public final class PrefabPlans extends SimpleJsonResourceReloadListener implemen
         Skill skill = json.has("skill") ? Skill.byId(json.get("skill").getAsString()).orElse(Skill.SMITHING)
                 : Skill.SMITHING;
         return Optional.of(new Spec(id, modifiable, json.has("act") ? json.get("act").getAsInt() : 0, skill,
-                List.copyOf(parts), List.copyOf(fittings)));
+                List.copyOf(parts), List.copyOf(fittings),
+                json.has("technique") ? Optional.of(ResourceLocation.parse(json.get("technique").getAsString()))
+                        : Optional.empty()));
     }
 
     private static Optional<Item> item(String id) {

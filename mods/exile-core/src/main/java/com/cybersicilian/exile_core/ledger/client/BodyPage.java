@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.W;
+import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
@@ -30,7 +30,7 @@ final class BodyPage {
         if (!s.present()) {
             c.wrap(tr("no_limbs"), x, y, FADED);
         } else {
-            int scale = 4, ox = x + (W - 16 * scale) / 2, oy = y + 4;
+            int scale = 4, ox = x + (w() - 16 * scale) / 2, oy = y + 4;
             for (BodyPart part : BodyPart.values()) {
                 int[] b = BOXES[part.ordinal()];
                 int px = ox + b[0] * scale, py = oy + b[1] * scale, w = b[2] * scale, h = b[3] * scale;
@@ -58,7 +58,7 @@ final class BodyPage {
             if ((s.sick() & (1 << k.ordinal())) == 0) continue;
             any = true;
             c.text(Component.translatable("exile_core.body.sickness." + k.id()), x, y, RED_INK);
-            y = LedgerInk.wrap(g, c.font(), tr("cure." + k.cure.name().toLowerCase(Locale.ROOT)), x + 4, y + 10, W - 4, FADED) + 2;
+            y = LedgerInk.wrap(g, c.font(), tr("cure." + k.cure.name().toLowerCase(Locale.ROOT)), x + 4, y + 10, w() - 4, FADED) + 2;
         }
         if (!any) y = c.wrap(tr("not_sick"), x, y, FADED) + 2;
         if (s.noSprint()) c.wrap(tr("no_sprint"), x, y + 2, RED_INK);

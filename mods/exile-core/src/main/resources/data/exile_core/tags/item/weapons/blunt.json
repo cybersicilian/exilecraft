@@ -16,6 +16,8 @@
     {
       "id": "tconstruct:battlesign",
       "required": false
-    }
+    },
+    "exile_tinkers:quarterstaff",
+    "exile_tinkers:mace"
   ]
 }

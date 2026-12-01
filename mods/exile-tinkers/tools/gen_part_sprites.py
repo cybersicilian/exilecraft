@@ -21,6 +21,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_material_parts import RES, STOPS, recolour  # noqa: E402
 from tinkers_sprites import jar as find_jar  # noqa: E402
+import class_tool_art  # noqa: E402
 
 TEX = os.path.join(RES, "exile_tinkers/textures/item")
 # base sprite (under textures/item, without .png) -> the stat type of the part it draws
@@ -32,6 +33,8 @@ for size in ("", "large/"):
     for part, stat in (("head", "head"), ("head_broken", "head"), ("front", "head"), ("front_broken", "head"),
                        ("back", "head"), ("back_broken", "head"), ("handle", "handle")):
         BASES[f"tool/warhammer/{size}{part}"] = stat
+for part, stat in class_tool_art.STATS.items():  # the class tools (#542)
+    BASES[f"tool/{part}"] = stat
 for part, stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
     BASES[f"gun/{part}"] = stat
 

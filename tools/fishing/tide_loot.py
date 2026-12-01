@@ -4,7 +4,7 @@
 Each of Tide's own tables (mods/tide/src/generated-1.21.1/resources/data/tide/loot_table/) gets an act from where it is
 fished (depth and medium), then the vanilla family's rewrite (tools/progression/generators/vanilla/vanilla_loot.py):
 vanilla gear becomes Tinkers casts, enchanted books plain books, emeralds coins, out-of-act materials this act's.
-Crates and the fishing boat, which are chests, also get the act's coin pools. Fishy notes are cut (ledger fishing.csv),
+Crates and the fishing boat, which are chests, also get the act's money pools (paid by worth). Fishy notes are cut (ledger fishing.csv),
 so they leave the crates. Tables that come out unchanged are not written.
 
 Writes datapacks/exile-progression/data/tide/loot_table/. Run from anywhere: python3 tools/fishing/tide_loot.py

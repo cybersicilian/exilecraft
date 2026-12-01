@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAGE_W;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.pageW;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
 
@@ -48,7 +48,7 @@ final class LedgerInk {
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, c, 0, 0, INK, false);
         g.pose().popPose();
-        g.fill(x, y + 13, x + PAGE_W - 6, y + 14, PAPER_EDGE);
+        g.fill(x, y + 13, x + pageW() - 6, y + 14, PAPER_EDGE);
     }
 
     static void bar(GuiGraphics g, int x, int y, int w, int h, float f, int colour) {

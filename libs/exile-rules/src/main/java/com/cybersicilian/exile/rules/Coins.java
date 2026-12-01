@@ -1,10 +1,14 @@
 package com.cybersicilian.exile.rules;
 
-/** Terraria-style coins: 100 copper = 1 silver, 100 silver = 1 gold, 100 gold = 1 diamond chip (the top coin; Ian 2026-11-29: diamond chips, not platinum). */
+/** Terraria-style money in four sizes, each 100 of the one below: 100 garnets = 1 topaz, 100 topaz = 1 sapphire,
+ * 100 sapphires = 1 diamond. The pieces are gems sealed in glass beads (Ian, 2026-12-01: "four currency tiers, each
+ * represented by gems rather than metal coins"); they were the copper, silver and gold coins and the diamond chip, and
+ * amounts are still counted in the smallest piece under the old name, copper. No piece belongs to an act
+ * (Ian, 2026-12-01); a payment's pieces fall out of its amount. */
 public final class Coins {
-    public record Purse(long diamond, int gold, int silver, int copper) {
+    public record Purse(long diamond, int sapphire, int topaz, int garnet) {
         public long totalCopper() {
-            return ((diamond * 100 + gold) * 100 + silver) * 100 + copper;
+            return ((diamond * 100 + sapphire) * 100 + topaz) * 100 + garnet;
         }
     }
 
@@ -18,13 +22,5 @@ public final class Coins {
         rest /= 100;
         int g = (int) (rest % 100);
         return new Purse(rest / 100, g, s, c);
-    }
-
-    /** The top coin each act trades in (design bible: progression map). */
-    public static String topCoinForAct(int act) {
-        if (act <= 1) return "copper";
-        if (act <= 4) return "silver";
-        if (act <= 7) return "gold";
-        return "diamond";
     }
 }

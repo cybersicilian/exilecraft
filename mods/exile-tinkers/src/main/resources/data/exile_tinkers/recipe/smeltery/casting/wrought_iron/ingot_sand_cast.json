@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/wrought_iron"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/single_use/ingot"
+  },
+  "cast_consumed": true,
+  "cooling_time": 62,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_wrought_iron"
+  },
+  "result": {
+    "tag": "c:ingots/wrought_iron"
+  }
+}

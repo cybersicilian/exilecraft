@@ -5,22 +5,18 @@
       "bonus_rolls": 1.0,
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 200
+          },
           "conditions": [
             {
               "condition": "minecraft:killed_by_player"
             }
           ],
           "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            },
             {
               "count": {
                 "type": "minecraft:uniform",
@@ -30,8 +26,7 @@
               "enchantment": "minecraft:looting",
               "function": "minecraft:enchanted_count_increase"
             }
-          ],
-          "name": "exile_commons:copper_coin"
+          ]
         },
         {
           "type": "minecraft:item",

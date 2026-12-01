@@ -47,6 +47,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
+        com.cybersicilian.exile_wilderness.world.landform.LandformSite.register(modBus); // named landform sites (#1038)
         WildBiomeSources.SOURCES.register(modBus);
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
@@ -71,6 +72,8 @@ public final class ExileWilderness {
         modBus.addListener(Places::enqueueImc);
         modBus.addListener(Discoveries::onImc);
         modBus.addListener(PlaceSync::register);
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer::register); // the atlas's region entries (#1452)
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns::onImc);
         PlaceMaps.TYPES.register(modBus);
         Atlases.register(modBus);
         NeoForge.EVENT_BUS.addListener(PlaceMaps::onPlayerTick);

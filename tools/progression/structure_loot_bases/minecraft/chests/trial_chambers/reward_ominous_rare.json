@@ -4,15 +4,9 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "exile_commons:gold_coin",
-          "type": "minecraft:item",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900,
+          "weight": 5
         },
         {
           "name": "minecraft:iron_block",

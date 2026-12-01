@@ -45,14 +45,16 @@ FD, CF, DT = "fruitsdelight", "createcafe", "dynamictrees"
 GEAR = "Tinkers + Apotheosis (gear family)"
 GRAFT_ACT, GRAFT_LEVEL = 2, fk.LEVEL[2]
 
-# fruit tree -> (rootstock: the pack wood's Dynamic Trees species whose seed is grafted and whose trunk it grows on,
-# season it sets fruit in: compat/sereneseasons/SeasonCompat). Ian, 1 Dec 2026: no vanilla trunks; kin where the pack has it
+# fruit tree -> (rootstock: the Dynamic Trees species whose seed is grafted and whose wood it grows on, season it sets
+# fruit in: compat/sereneseasons/SeasonCompat). Ian, 1 Dec 2026: no vanilla trunks, and a wood of its own where the
+# pack has none of its kin (#1458): a wild stock of Exile Wilderness's fruit woods (dt_woods/fruit_woods.json); orange
+# and persimmon on their genus's wood, kiwi (a vine) on maple
 TREES = {
-    "pear": ("aspen", "spring"), "peach": ("almond", "spring"),
-    "lychee": ("cinnamon", "summer"), "mango": ("cashew", "summer"), "mangosteen": ("rubber", "summer"),
-    "bayberry": ("chestnut", "summer"), "durian": ("baobab", "summer"),
-    "orange": ("lemon", "autumn"), "fig": ("avocado", "autumn"),
-    "hawberry": ("alpine_birch", "winter"), "persimmon": ("ebony", "winter"), "kiwi": ("maple", "winter"),
+    "pear": ("wild_pear", "spring"), "peach": ("wild_peach", "spring"),
+    "lychee": ("wild_lychee", "summer"), "mango": ("wild_mango", "summer"), "mangosteen": ("wild_mangosteen", "summer"),
+    "bayberry": ("wild_bayberry", "summer"), "durian": ("wild_durian", "summer"),
+    "orange": ("lemon", "autumn"), "fig": ("wild_fig", "autumn"),
+    "hawberry": ("wild_hawthorn", "winter"), "persimmon": ("ebony", "winter"), "kiwi": ("maple", "winter"),
 }
 BUSHES = {"blueberry": "spring", "lemon": "summer"}
 CROPS = {"hamimelon": "summer", "pineapple": "summer"}  # melon and pineapple: Serene Seasons summer_crops
@@ -200,7 +202,7 @@ def rows_for(d, made):
         elif p.endswith("_sapling") and f in TREES:
             wood, season = TREES[f]
             out.append(row(i, nm(i), kind, GRAFT_ACT,
-                           f"Grafted: {f} leaves on a {wood} seed (exile_core:{wood}_seed), with straw; Farming {GRAFT_LEVEL}",
+                           f"Grafted: {f} leaves on a {wood.replace('_', ' ')} seed (exile_core:{wood}_seed), with straw; Farming {GRAFT_LEVEL}",
                            "exile:workbench", "farming", GRAFT_LEVEL, "recipe", "datapack",
                            notes=f"Sets fruit in {season}. Leaves drop none; a chest find"
                                  + (" or the sniffer" if f == "durian" else "") + " is the other way"))

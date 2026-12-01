@@ -2,9 +2,9 @@ package com.cybersicilian.exile.compat.numismatics;
 
 /**
  * Create: Numismatics' six denominations, revalued in the pack's copper (#507). Numismatics counts every amount in its
- * smallest coin, the spur; with these values a spur is one copper, so its prices, balances and depositors all read in
- * copper, and the six price rows of its screens are one copper, ten copper, one silver, ten silver, one gold and ten
- * gold (128 of each at most, so a price runs to 14 platinum).
+ * smallest coin, the spur; with these values a spur is one copper (a garnet bead), so its prices, balances and
+ * depositors all read in garnets, and the six price rows of its screens are one garnet, ten garnets, one topaz, ten
+ * topaz, one sapphire and ten sapphires (128 of each at most, so a price runs to 14 diamonds).
  *
  * <p>No Minecraft or Numismatics types here: {@code CoinMixin} reads it while Numismatics' {@code Coin} enum is still
  * initialising.
@@ -20,7 +20,7 @@ public final class Denominations {
         return COPPER[ordinal];
     }
 
-    /** The pack coin a denomination is shown as: 0 copper, 1 silver, 2 gold (Core's {@code Purse.Kind} order). */
+    /** The pack bead a denomination is shown as: 0 garnet, 1 topaz, 2 sapphire (Core's {@code Purse.Kind} order). */
     public static int coinKind(int ordinal) {
         return ordinal / 2;
     }

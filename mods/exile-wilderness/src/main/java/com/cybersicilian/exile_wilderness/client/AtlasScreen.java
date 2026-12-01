@@ -2,6 +2,8 @@ package com.cybersicilian.exile_wilderness.client;
 
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
+import com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer;
+import com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The atlas, opened: a book lying open on a two-page spread, with every map it holds for this dimension laid edge to
@@ -30,6 +33,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
  *
  * Drag to pan, scroll to zoom about the cursor, Space to find yourself; the inventory key or Escape closes it. The
  * server sends every map of a held atlas (see {@code AtlasTicker}), so far sheets fill in a moment after opening.
+ *
+ * Click a charted region and the plate folds onto the left page while the right page shows the region's gazetteer
+ * entry ({@link GazetteerPage}, #1452); click another region to turn to its entry, or click the entry to lay the plate back across both.
  */
 public final class AtlasScreen extends Screen {
     /** GUI pixels per block; powers of two keep the map's pixels square and crisp. */
@@ -47,12 +53,22 @@ public final class AtlasScreen extends Screen {
     private static final int INK = 0xFF2A1A0C;
     private static final int RED_INK = 0xFFA8322A;
     private static final int FADED_INK = 0xFF6A5638;
+    /** A press that moves less than this many pixels before release is a click, not a drag. */
+    private static final double CLICK_SLOP = 3;
+    /** How long to wait for an entry before a new click may ask again, in milliseconds. */
+    private static final long ASK_TIMEOUT = 5000;
 
     private final InteractionHand hand;
     private int zoom = START_ZOOM;
     /** The block at the centre of the plate. */
     private double cx;
     private double cz;
+    /** Whether the right page shows a gazetteer entry, and when it was last asked for (0 once answered). */
+    private boolean entry;
+    private long askedAt;
+    private double pressX;
+    private double pressY;
+    private GazetteerPage page;
 
     private AtlasScreen(InteractionHand hand, double x, double z) {
         super(Component.translatable("item.exile_wilderness.atlas"));
@@ -82,6 +98,17 @@ public final class AtlasScreen extends Screen {
     }
 
     @Override
+    protected void init() {
+        page = new GazetteerPage(font);
+    }
+
+    @Override
+    public void onClose() {
+        RegionReport.clear();
+        super.onClose();
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }
@@ -97,10 +124,16 @@ public final class AtlasScreen extends Screen {
         return new int[] {x0, y0, x0 + w, y0 + h};
     }
 
-    /** The plate (the map's frame) inside the pages. */
+    /** The plate (the map's frame) inside the pages: both of them, or the left alone while an entry is open. */
     private int[] plate() {
         int[] b = book();
-        return new int[] {b[0] + 14, b[1] + 13, b[2] - 14, b[3] - 15};
+        return new int[] {b[0] + 14, b[1] + 13, entry ? (b[0] + b[2]) / 2 - 10 : b[2] - 14, b[3] - 15};
+    }
+
+    /** The right page's writing area, for the gazetteer entry. */
+    private int[] entryBox() {
+        int[] b = book();
+        return new int[] {(b[0] + b[2]) / 2 + 12, b[1] + 14, b[2] - 14, b[3] - 14};
     }
 
     private float ppb() {
@@ -132,7 +165,15 @@ public final class AtlasScreen extends Screen {
         drawNames(g, p, sheets);
         drawYou(g, p, partialTick);
         g.disableScissor();
-        drawGutter(g, b, p);
+        if (entry) {
+            RegionReport r = RegionReport.latest();
+            if (r != null) {
+                askedAt = 0;
+            }
+            page.draw(g, entryBox(), r);
+        } else {
+            drawGutter(g, b, p);
+        }
         drawNeatline(g, p);
         drawRose(g, p[2] - 20, p[1] + 22);
         drawScaleBar(g, p);
@@ -378,6 +419,81 @@ public final class AtlasScreen extends Screen {
     }
 
     // ---- input ----
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        pressX = mouseX;
+        pressY = mouseY;
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (button != 0 || Math.abs(mouseX - pressX) > CLICK_SLOP || Math.abs(mouseY - pressY) > CLICK_SLOP) {
+            return super.mouseReleased(mouseX, mouseY, button);
+        }
+        int[] e = entryBox();
+        if (entry && mouseX >= e[0] - 8 && mouseX <= e[2] && mouseY >= e[1] && mouseY <= e[3]) {
+            close();
+            return true;
+        }
+        int[] p = plate();
+        if (mouseX < p[0] || mouseX > p[2] || mouseY < p[1] || mouseY > p[3]) {
+            return super.mouseReleased(mouseX, mouseY, button);
+        }
+        if (askedAt != 0 && System.currentTimeMillis() - askedAt < ASK_TIMEOUT) {
+            return true; // still surveying the last one
+        }
+        int bx = Mth.floor(cx + (mouseX - (p[0] + p[2]) / 2.0) / ppb());
+        int bz = Mth.floor(cz + (mouseY - (p[1] + p[3]) / 2.0) / ppb());
+        if (charted(bx, bz)) {
+            double keepX = cx + (mouseX - (p[0] + p[2]) / 2.0) / ppb(); // the clicked point stays under the cursor
+            entry = true;
+            int[] q = plate();
+            cx = keepX - (mouseX - (q[0] + q[2]) / 2.0) / ppb();
+            RegionReport.clear();
+            askedAt = System.currentTimeMillis();
+            PacketDistributor.sendToServer(new Gazetteer.Ask(bx, bz));
+        }
+        return true;
+    }
+
+    /** Lays the plate back across both pages, keeping the map's middle where it was on screen. */
+    private void close() {
+        int[] p = plate();
+        double left = cx - ((p[0] + p[2]) / 2.0 - p[0]) / ppb();
+        entry = false;
+        int[] q = plate();
+        cx = left + ((q[0] + q[2]) / 2.0 - q[0]) / ppb();
+        RegionReport.clear();
+        askedAt = 0;
+    }
+
+    /** Whether any map in the atlas has drawn the ground at this block. */
+    private boolean charted(int x, int z) {
+        ItemStack atlas = atlas();
+        if (atlas.isEmpty() || minecraft == null || minecraft.level == null) {
+            return false;
+        }
+        String dim = minecraft.level.dimension().location().toString();
+        for (AtlasContents.Sheet s : AtlasItem.contents(atlas).maps()) {
+            int half = s.half();
+            if (!s.dimension().equals(dim) || Math.abs(x - s.x()) >= half || Math.abs(z - s.z()) >= half) {
+                continue;
+            }
+            MapItemSavedData data = minecraft.level.getMapData(new MapId(s.id()));
+            if (data == null) {
+                continue;
+            }
+            int scale = 1 << s.scale();
+            int px = (x - (s.x() - half)) / scale;
+            int pz = (z - (s.z() - half)) / scale;
+            if (px >= 0 && px < 128 && pz >= 0 && pz < 128 && data.colors[px + pz * 128] != 0) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {

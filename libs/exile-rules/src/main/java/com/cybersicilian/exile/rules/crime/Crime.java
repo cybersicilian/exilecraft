@@ -10,7 +10,7 @@ import java.util.UUID;
  * @param kind        what was done
  * @param offender    who did it (a player or any entity's UUID)
  * @param victim      the person or owner wronged (a townsperson, a settlement, a house), when there is one
- * @param valueCopper what was taken or broken, in copper coins at the local price (0 when nothing was)
+ * @param valueCopper what was taken or broken, in copper (garnet beads) at the local price (0 when nothing was)
  */
 public record Crime(CrimeKind kind, UUID offender, Optional<UUID> victim, long valueCopper) {
     public Crime {

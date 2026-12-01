@@ -66,14 +66,13 @@ The trade screen says what they're waiting for. On top of market price and mood,
 
 **Growth and migration.** A settlement grows by one villager when it has two days of food surplus, a free valid room and mood above content. Every few days, its unhappiest villager may leave for a neighbor with better mood and pay, and is seen walking the road. Neighbors trade surpluses and swap people along links that the townspeople build themselves (Ian, 28 Nov 2026). Abandoned, unfed settlements shrink and can die out.
 
-**Roads, rivers and rails, built by the towns.** Links form on their own between towns that trade or swap people, and get better as the towns' tech rises. Builders walk out and lay a link block by block from one town toward the other, paying for materials from its stockpile, so you can watch a road grow across the map.
+**Roads, rivers and trains, built by the towns.** Links form on their own between towns that trade or swap people, and get better as the towns' tech rises. Builders lay a road block by block from one town toward the other, paying for stone from its stockpile, so you can watch a road grow across the map. Roads are Via Romana roads (Ian, 1 Dec 2026): a finished town road is charted with a signpost at each town, so players fast-travel between towns along it; traders and refugees walk the road's line; and a road a player builds and charts between two towns becomes their road at once. Towns no longer lay minecart rails.
 
 | Link | Needs (both towns) | Built by | Reach | Cargo a day | Lost on the way |
 | --- | --- | --- | --- | --- | --- |
 | Trail | Nothing; it wears in where people walk | Nobody | 384 blocks | 8 | 15% |
 | Road | Village | Builders, with stone | 768 blocks | 32 | 5% |
 | River boats | Village, a dock at each end, a river between | Opens once docks exist | 1,024 blocks | 48 | 5% |
-| Rail | Town, Act 3 | Builders, with ingots and timber | 1,536 blocks | 96 | 2% |
 | Create train | City, Act 5, a station at each end | Builders, with ingots and Create parts | 4,096 blocks | 256 | none |
 
 The weaker town sets the best link a pair can have. Carts, boats and trains on these links are the pack's one vehicle family, shared with the main plan's vehicles. Players can build or improve a link themselves, and the towns use it.
