@@ -8327,11 +8327,11 @@
     },
     {
       "id": "create_things_and_misc:radar",
-      "act": 6,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 38,
-      "station": "exile:engineering_bench"
+      "level": 22,
+      "station": "exile:workbench"
     },
     {
       "id": "create_things_and_misc:ramboutan_sail",

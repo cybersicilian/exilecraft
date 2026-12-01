@@ -1129,10 +1129,7 @@
     {
       "id": "minetorio:radar",
       "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "minetorio:rail",

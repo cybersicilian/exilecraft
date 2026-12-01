@@ -3,8 +3,8 @@
   "accept_mirrored": true,
   "category": "misc",
   "key": {
-    "C": {
-      "item": "create:cogwheel"
+    "D": {
+      "item": "create:display_board"
     },
     "I": {
       "tag": "c:plates/iron"
@@ -20,13 +20,12 @@
     }
   },
   "pattern": [
-    "IIII",
-    "WQQW",
-    " TC "
+    "IQQI",
+    "WTDW"
   ],
   "result": {
     "count": 1,
-    "id": "minetorio:radar"
+    "id": "create_things_and_misc:radar"
   },
   "show_notification": false,
   "neoforge:conditions": [
@@ -36,7 +35,7 @@
     },
     {
       "type": "neoforge:mod_loaded",
-      "modid": "minetorio"
+      "modid": "create_things_and_misc"
     }
   ]
 }

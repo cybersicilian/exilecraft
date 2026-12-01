@@ -41,14 +41,14 @@
     "sculk_radar": {
       "parent": "deep_dark",
       "required": false,
-      "icon": "create_things_and_misc:radar",
+      "icon": "create_things_and_misc:vibration_mechanism",
       "title": "Listening back",
-      "description": "The sculk hears every step. Built into a dish of my own, a piece of it could tell me what's moving before it reaches me.",
+      "description": "The sculk hears every step. Tuned into a mechanism of my own, a piece of it could turn whatever moves into a signal.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
-          "match": "create_things_and_misc:radar"
+          "trigger": "craft",
+          "match": "create_things_and_misc:vibration_mechanism"
         }
       ]
     },
