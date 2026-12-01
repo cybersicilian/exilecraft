@@ -382,6 +382,12 @@
       "station": "brewinandchewin:keg"
     },
     {
+      "id": "exile_core:alchemy_bench",
+      "act": 0,
+      "change": "keep",
+      "skill": "alchemy"
+    },
+    {
       "id": "exile_core:brine",
       "act": 1,
       "change": "keep",
@@ -393,6 +399,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:cauldron",
+      "act": 1,
+      "change": "keep",
+      "skill": "alchemy",
+      "level": 5,
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_core:coating",
       "act": 1,
       "change": "keep"
@@ -401,6 +415,13 @@
       "id": "exile_core:draught",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:flask",
+      "act": 1,
+      "change": "keep",
+      "skill": "alchemy",
+      "station": "exile_core:cauldron"
     }
   ]
 }

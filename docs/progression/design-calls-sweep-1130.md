@@ -1484,3 +1484,14 @@ third-party bosses are tuned against), through a `RangedAttribute` accessor (`He
 Bosses keep their designed health rather than being rebalanced under 1024. Everything in our mods that reads max health
 takes a ratio or scales with it; Commons' coin drops (about a copper per two health) now follow a boss's real
 health past 1024 too.
+
+## Exile Core's merge owners get ledger rows; vanilla's cauldron merge rolls in loot (#1309)
+
+1. **Five Exile Core owners had no row** and read as Act 0: the cauldron (Act 1, seven iron at the Forge, Alchemy 5,
+   as vanilla's row says), the alchemy bench (Act 0: bottles, glass and planks), the flask (Act 1: a flask body
+   dipped at the iron cauldron, since the clay cauldron makes only draughts), the bandage (Act 0: paper and string)
+   and the melon juice fluid (Act 1, as Farmer's Delight's melon juice). The `exile_core:combo/*` and
+   `exile_core:crafting_stump` owners are an accessory-combo id and a station kind, not items, so they get no row.
+2. **`minecraft` joins `LOOT_MERGE_MODS`.** Its one item merge is the cauldron, and the owner is the same act (1), so
+   the toxic archaeology site and Trek's tower roll the Exile Core cauldron in rings 1 and up; ring 0 still swaps it
+   for the act's materials.

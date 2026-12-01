@@ -5085,6 +5085,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:melon_juice",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:space_ration",
       "act": 9,
       "change": "keep",

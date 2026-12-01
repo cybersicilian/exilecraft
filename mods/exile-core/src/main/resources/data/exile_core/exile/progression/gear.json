@@ -1220,6 +1220,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:bandage",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:baobab_crafting_stump",
       "act": 0,
       "change": "keep"

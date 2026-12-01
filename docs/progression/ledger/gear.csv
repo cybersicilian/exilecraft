@@ -663,6 +663,7 @@ bettercombat,mechanic:bettercombat:combat,Directional swings and combos,mechanic
 firstaid,mechanic:firstaid:body,Body parts (First Aid New),mechanic,0,"The body system (#80): only the torso is fatal, max health uncapped and unscaled, no sleep healing, Core applies the injury penalties",,,,config,config,,
 firstaid,firstaid:bandage,Bandage (First Aid),item,-,Second bandage,,,,cut,datapack,exile_core:bandage,
 firstaid,firstaid:plaster,Plaster,item,-,Second bandage,,,,cut,datapack,exile_core:bandage,
+exile_core,exile_core:bandage,Bandage,item,0,"Two paper and a string, two to a craft",,,,keep,none,,"verb: binds a wounded limb (TreatmentItem, Treatment.BANDAGE); First Aid's bandage and plaster are cut for it (#1309)"
 firstaid,firstaid:painkillers,Painkillers,item,1,"Poppy, sugar, paper; until Core's draughts treat pain",exile:alchemy_bench,alchemy,5,hook,core-hook,exile_core:draught (restorative) once ExileBody.treat reads flasks (#80),
 firstaid,firstaid:morphine,Morphine,item,2,Fermented spider eyes,exile:alchemy_bench,alchemy,10,hook,core-hook,exile_core:draught (#80),
 firstaid,firstaid:morphine_injector,Morphine Injector,item,2,Iron and morphine,exile:alchemy_bench,alchemy,10,hook,core-hook,exile_core:draught (#80),
