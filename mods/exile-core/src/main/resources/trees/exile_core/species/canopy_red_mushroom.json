@@ -1,0 +1,39 @@
+{
+  "only_if_loaded": "twilightforest",
+  "type": "dynamictreesplus:mushroom",
+  "family": "dynamictreesplus:mushroom",
+  "cap_properties": "dynamictreesplus:red_mushroom",
+  "generate_seed": false,
+  "generate_sapling": false,
+  "lang_overrides": {
+    "species": "Red Canopy Mushroom",
+    "seed": "Red Canopy Mushroom Seed"
+  },
+  "tapering": 0,
+  "signal_energy": 14,
+  "growth_rate": 1.2,
+  "soil_longevity": 3,
+  "max_branch_radius": 24,
+  "climate_tolerance": 1.0,
+  "mushroom_shape_kit": {
+    "name": "dynamictreesplus:bell",
+    "properties": {
+      "max_cap_age": 8,
+      "max_age_curve_factor": 0.4
+    }
+  },
+  "acceptable_soils": [
+    "fungus_like",
+    "dirt_like",
+    "stone_like"
+  ],
+  "features": [
+    "bottom_flare",
+    {
+      "name": "mound",
+      "properties": {
+        "mound_cutoff_radius": 999
+      }
+    }
+  ]
+}

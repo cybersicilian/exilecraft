@@ -20,7 +20,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `alloyed:alloys` | `chemlib:elements` | tin for bronze | `alloyed:mixing/bronze_ingot` (Act 1 into Act 3) |
 | OK | `apotheosis:affixes` | `tconstruct:tools` | the salvaging table takes a Tinkers pick head and small axe head | 4 recipes, e.g. `tconstruct:kama`, `tconstruct:pick_head`, `tconstruct:small_axe_head` |
 | OK | `apotheosis:gems` | `tconstruct:tools` | the gem cutting table takes a kama (was shears) | 4 recipes, e.g. `tconstruct:kama`, `tconstruct:pick_head`, `tconstruct:small_axe_head` |
-| OK | `ars_additions:ender_jar` | `ars_nouveau:source` | a Source jar is its base | 18 recipes, e.g. `ars_nouveau:smooth_sourcestone`, `ars_nouveau:source_jar`, `ars_nouveau:sourcestone` |
+| OK | `ars_additions:ender_jar` | `ars_nouveau:source` | a Source jar is its base | 20 recipes, e.g. `#c:gems/source`, `ars_nouveau:purple_archwood_log`, `ars_nouveau:smooth_sourcestone` |
 | OK | `ars_nouveau:glyphs` | `create:contraptions` | glyphs are built from Create parts: mechanical piston (Gust), deployer (Place Block), funnel (Toss), content observer (item detector) | `ars_nouveau:glyph_place_block` (Act 1 into Act 3) |
 | OK | `autumnity:pumpkins` | `minecraft:redstone` | a redstone torch (Act 1) | 32 recipes, e.g. `minecraft:book`, `minecraft:bowl`, `minecraft:carved_pumpkin` |
 | OK | `bellsandwhistles:train_dressing` | `create:processing` | brass and andesite alloy | 60 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
@@ -108,10 +108,10 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `garnished:kitchen` | `farmersdelight:kitchen` | apple cider, cooked rice | `garnished:integration/glow_ink_roll` (Act 1 into Act 3) |
 | OK | `gnkinetics:gears` | `create:kinetics` | Create shafts and cogwheels | `gnkinetics:crafting/cogstone` (Act 0 into Act 0) |
 | OK | `interiors:seats` | `create:kinetics` | a Create seat in each colour | 64 recipes, e.g. `create:black_seat`, `create:blue_seat`, `create:brown_seat` |
-| OK | `irons_spellbooks:scribing` | `chemlib:elements` | silver in uncommon ink | 11 recipes, e.g. `#c:ingots/silver` |
+| OK | `irons_spellbooks:scribing` | `chemlib:elements` | silver in uncommon ink | 12 recipes, e.g. `#c:ingots/silver`, `chemlib:iron_ii_sulfate_dust` |
 | OK | `irons_spellbooks:scribing` | `create:processing` | brass sheets in the inscription table and scroll forge; every ink is a Create mixing recipe (heated from uncommon, superheated from epic) | 4 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass` |
-| OK | `irons_spellbooks:spells` | `chemlib:elements` | silver in the Ironbound Tome (the Field tome stand-in); cobalt and platinum rebind the Grimoire and Codex | 11 recipes, e.g. `#c:ingots/silver` |
-| OK | `irons_spellbooks:wards` | `chemlib:elements` | silver in the five crafted ward rings | 11 recipes, e.g. `#c:ingots/silver` |
+| OK | `irons_spellbooks:spells` | `chemlib:elements` | silver in the Ironbound Tome (the Field tome stand-in); cobalt and platinum rebind the Grimoire and Codex | 12 recipes, e.g. `#c:ingots/silver`, `chemlib:iron_ii_sulfate_dust` |
+| OK | `irons_spellbooks:wards` | `chemlib:elements` | silver in the five crafted ward rings | 12 recipes, e.g. `#c:ingots/silver`, `chemlib:iron_ii_sulfate_dust` |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 2 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 52 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
@@ -135,7 +135,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `oritech:machines` | `createbiomass:biofuel` | bio-pellets for biopolymer (one biomass line) | 1 recipes, e.g. `createbiomass:bio_pellet` |
 | OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 68 recipes, e.g. `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper` |
 | OK | `pantographsandwires:catenary` | `create:processing` | andesite alloy and cogwheels | 22 recipes, e.g. `#c:nuggets/zinc`, `#c:plates/iron`, `create:andesite_alloy` |
-| OK | `petrolsparts:friction_heater` | `create:processing` | powdered obsidian in the high-friction compound | `petrolsparts:compacting/high_friction_compound` (Act 4 into Act 4) |
 | OK | `petrolsparts:gearing` | `create:kinetics` | Create shafts | `petrolsparts:cutting/shaft_half_from_shaft` (Act 0 into Act 0) |
 | OK | `railways:trains` | `create:trains` | railway casing, track and Create train parts | 336 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/zinc` |
 | OK | `railways:trains` | `framedblocks:shapes` | a framed panel | 2 recipes, e.g. `framedblocks:framed_panel` |
@@ -156,6 +155,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `tfmg:industry` | `create:processing` | the coke oven is Create industrial iron (weave) | `tfmg:crafting/materials/coke_oven` (Act 1 into Act 1) |
 | OK | `tfmg:industry` | `tconstruct:smeltery` | cast iron is poured into Tinkers casts (the Act 1 sand cast) | `tconstruct:smeltery/casting/metal/pig_iron/ingot_sand_cast` (Act 1 into Act 1) |
 | OK | `twilightforest:materials` | `create:contraptions` | the carminite builder is a deployer | `twilightforest:carminite_builder` (Act 1 into Act 6) |
+| UNCHECKED | `exile_core:heater` | `createaddition:rolling` | two copper spools, the coil | our mods' recipes are not indexed |
+| UNCHECKED | `exile_core:heater` | `tfmg:industry` | fireproof bricks, the lining | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
 | UNCHECKED | `tconstruct:tools` | `exile_tinkers:act0_tools` | cordage, bark and rawhide bindings as Act 0 materials | our mods' recipes are not indexed |
 

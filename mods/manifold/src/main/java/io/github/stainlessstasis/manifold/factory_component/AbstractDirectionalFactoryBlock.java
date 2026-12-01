@@ -4,7 +4,7 @@ import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.multiblock.Multiblock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockPlacement;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockShape;
-import io.github.stainlessstasis.manifold.util.MessageUtil;
+import io.github.stainlessstasis.manifold.util.Cues;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -31,9 +31,9 @@ public abstract class AbstractDirectionalFactoryBlock extends AbstractFactoryBlo
 
         if (this instanceof Multiblock<?> multiblock) {
             if (!multiblock.isMultiblockPlacementValid(context, facing)) {
-                MultiblockShape shape = multiblock.getMultiblockShape();
-                MessageUtil.warnPlayer(context, Manifold.MODID + ".invalid_multiblock_placement",
-                        shape.width(), shape.depth(), shape.height());
+                if (!context.getLevel().isClientSide() && context.getPlayer() != null) {
+                    Cues.no(context.getPlayer(), context.getClickedPos()); // not enough room: the knock where it would stand
+                }
                 return null;
             }
         }

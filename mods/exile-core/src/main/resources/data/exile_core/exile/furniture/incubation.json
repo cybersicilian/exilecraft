@@ -1,0 +1,14 @@
+{
+  "incubation:chicken_egg_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "incubation:turtle_egg_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  }
+}

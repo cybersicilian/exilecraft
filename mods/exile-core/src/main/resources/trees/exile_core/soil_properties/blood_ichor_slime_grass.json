@@ -1,0 +1,8 @@
+{
+  "only_if_loaded": "tconstruct",
+  "primitive_soil": "tconstruct:blood_ichor_slime_grass",
+  "acceptable_soils": [
+    "dirt_like",
+    "fungus_like"
+  ]
+}

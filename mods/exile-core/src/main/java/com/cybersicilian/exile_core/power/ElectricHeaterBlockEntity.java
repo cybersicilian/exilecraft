@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.power;
 
 import com.cybersicilian.exile.rules.units.ElectricHeat;
 import com.cybersicilian.exile.rules.units.ElectricHeat.Heat;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.simibubi.create.content.kinetics.fan.AirCurrent;
@@ -24,9 +25,11 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The heater's works. Wires push FE into a small buffer on any side; each second it looks for a user (a basin on top,
  * or a turning fan whose air passes through it), and while it has one and the buffer covers a tick's draw it is
- * Heated and draws {@link ElectricHeat#WIRE_FE_PER_TICK}. With no user it draws nothing and goes cold.
+ * Heated and draws {@link ElectricHeat#WIRE_FE_PER_TICK}. A laser beam fills its {@link BeamCharge} instead (#1344):
+ * while that covers {@link ElectricHeat#BEAM_FE_PER_TICK} it is Superheated, draws on the charge and rests the wire.
+ * With no user it draws nothing and goes cold.
  */
-@KeepsState.Exempt("Its buffer is one second of current in passing; it has no settings.")
+@KeepsState.Exempt("Its buffer and beam charge are a second of current in passing; it has no settings.")
 public class ElectricHeaterBlockEntity extends BlockEntity {
     private int stored;
     private boolean used;
@@ -52,9 +55,19 @@ public class ElectricHeaterBlockEntity extends BlockEntity {
             lookIn = ElectricHeat.LOOK_EVERY;
             used = used(level, worldPosition);
         }
-        Heat heat = ElectricHeat.heat(used, stored);
+        Heat heat = ElectricHeat.heat(used, stored, BeamCharge.get(this));
         stored -= ElectricHeat.draw(heat);
-        show(level, heat == Heat.HEATED ? HeatLevel.KINDLED : HeatLevel.NONE);
+        BeamCharge.drain(this, ElectricHeat.beamDraw(heat));
+        show(level, switch (heat) {
+            case SUPERHEATED -> HeatLevel.SEETHING;
+            case HEATED -> HeatLevel.KINDLED;
+            case COLD -> HeatLevel.NONE;
+        });
+    }
+
+    /** A beam lands (Oritech's laser, through {@code BeamSinks}): its FE fills the charge; returns what it took. */
+    public long beam(long fe) {
+        return BeamCharge.fill(this, fe, ElectricHeat.BEAM_CHARGE_FE);
     }
 
     /** Whether anything uses heat from a heater at {@code pos}: a basin on top, or a turning fan's air through it. */

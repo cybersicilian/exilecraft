@@ -371,7 +371,7 @@ give less per recipe (eight grist: 6, 4, 2, 1 from fine to insanium; three sifte
 | --- | --- | --- |
 | Sifted (2) | 7 | andesite alloy, salt |
 | Fine (3) | 7 | cast iron, bellbronze, scarlet and azure neodymium, cloggrum |
-| Bolted (4) | 8 | froststeel, utherium, regalium, rogdorium, scorchsteel, forgotten metal, cinderite, zanite, ambrosium, golden amber, icestone, jade, cursed metal, pyrium, nethersteel, lithium |
+| Bolted (4) | 8 | froststeel, utherium, regalium, rogdorium, scorchsteel, forgotten metal, cinderite, zanite, ambrosium, golden amber, icestone, jade, cursed metal, nethersteel, lithium |
 | Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, shadow steel, duratium |
 | Insanium (6, Agradditions) | 9 | titanium, tungsten, prometheum |
 

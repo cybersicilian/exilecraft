@@ -227,7 +227,6 @@ copycats,copycats:copycat_shaft,,block,1,"Zinc (Act 1) with the Create part, Eng
 copycats,copycats:copycat_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
 copycats,copycats:copycat_glass_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
 copycats,copycats:copycat_ghost_block,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",minecraft:stonecutter,construction,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:copycat_base,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
 copycats,copycats:wrapped_copycat,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
 copycats,recipe:copycats:crafting/copycat_*,,recipe,1,Zinc by tag,,,,recipe,datapack,,create:zinc_ingot -> #c:ingots/zinc (rule 7)
 everycomp,everycomp:all_woods,,item,0,Creative tab icon,,,,hide,datapack,,
@@ -264,8 +263,6 @@ createdeco,createdeco:industrial_iron_coinstack,Industrial Iron Coin Stack,block
 createdeco,createdeco:netherite_coin,Netherite Coin,item,-,Merged into the diamond chip,,,,cut,datapack,exile_commons:diamond_chip,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
 createdeco,createdeco:netherite_coinstack,Netherite Coin Stack,block,-,Merged into the diamond chip pile,,,,cut,datapack,exile_commons:diamond_chip_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
 createdeco,recipe:createdeco:pressing/coins/*,Coin pressing,recipe,-,"Removed: coins can't be made (Ian, 2026-11-29); coins come only from loot, townsfolk trade and bounties",,,,cut,datapack,coins from loot and townsfolk trade,
-createdeco,createdeco:netherite_nugget,,item,5,Netherite (Act 5),,,,keep,none,,Request materials: one netherite nugget item (#c:nuggets/netherite)
-createdeco,createdeco:zinc_sheet,,item,1,Zinc pressed in a Create press (Act 1),create:mechanical_press,engineering,5,keep,none,,Request materials: tag #c:plates/zinc
 createdeco,createdeco:industrial_iron_*,,block,1,"Industrial iron decor (Create's industrial iron block, Act 1)",exile:masonry_table,construction,5,gate,none,,
 createdeco,createdeco:industrial_iron_ingot,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:ingots/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
 createdeco,createdeco:industrial_iron_nugget,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:nuggets/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
@@ -475,14 +472,11 @@ dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one as
 dndesires,recipe:dndesires:mixing/asphalt,Asphalt mix,recipe,-,Off: its recipe,,,,cut,datapack,createdieselgenerators:asphalt_block,Rule 1 (#432): Diesel's crude-oil asphalt is the one mix; D&D's colours take it through #dndesires:asphalts
 dndesires,dndesires:asphalt,Asphalt (plain),block,-,"Cut: Diesel's asphalt block is the plain asphalt; washing a coloured D&D asphalt gives Diesel's block",,,,cut,datapack,createdieselgenerators:asphalt_block,"Rule 1 (#861): with D&D's mix off the plain block came only from undyeing; splashing/undye/asphalt now gives Diesel's block and the dye-blowing sets take it"
 dndesires,dndesires:*bore_block*,,block,1,Needs andesite alloy and iron,exile:workbench,engineering,5,gate,none,,
-dndesires,dndesires:cog_crank,,block,0,Needs a hand crank and a cogwheel,exile:workbench,engineering,1,keep,none,,
-dndesires,dndesires:large_cog_crank,,block,0,Needs a hand crank and a large cogwheel,exile:workbench,engineering,1,keep,none,,
 dndesires,dndesires:inverse_gearshift,,block,1,Needs a gearshift,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:omni_gearbox,,block,1,Needs brass casing,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:omni_speed_controller,,block,2,Needs a speed controller,exile:workbench,engineering,10,gate,none,,
 dndesires,dndesires:multimeter,,block,1,Needs a speedometer and a stressometer,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:fluid_gauge,,block,1,Needs copper,exile:workbench,engineering,5,keep,none,,paced: material-acts
-dndesires,dndesires:fluid_hatch,,block,0,Needs copper,exile:workbench,engineering,1,keep,none,,
 dndesires,dndesires:roll_table,,block,1,Needs iron and a depot,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:overburden_casing,,block,1,Needs andesite casing and iron,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:industrial_casing,,block,1,Needs copper casing and zinc,exile:workbench,engineering,5,gate,none,,

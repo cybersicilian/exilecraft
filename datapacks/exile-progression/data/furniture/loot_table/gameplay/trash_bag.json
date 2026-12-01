@@ -224,21 +224,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fishing_rod",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.05,
-                "max": 0.3
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:paper",
           "weight": 18,
           "functions": [

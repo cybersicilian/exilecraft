@@ -112,6 +112,44 @@ synchronously, so the server waited for the whole neighbourhood to generate. A p
 unloaded chunks; a `/tp` or pearl into ungenerated land would stall the same way. Read the tour's legs after the first
 with that in mind, or run them over pregenerated land.
 
+## Played saves (#1358, 30 Nov 2026, night)
+
+Ian's played save ("Iacta", about 20 dimensions visited) sat at 6.2 to 6.5 GB after every collection
+(`fg27-build/perf-run/live-1130/live.jfr`), against 5.78 GB for the fresh-world idle above. No histogram of that save
+exists yet, so the cuts below rest on the 5.78 GB histogram (`fg27-build/smooth8g-run/run-full/histo-idle.txt`) and the
+live JFR. Compiled, not booted (the game-slot hold was on); the savings are estimates to confirm with
+`jcmd <pid> GC.class_histogram` in a played world.
+
+| Cut | Where | Holder | Expected saving |
+|---|---|---|---|
+| EMI shares each tag's stacks across recipes | Exile Compat `EMI_SHARED_TAG_STACKS` (`emi.SharedTagStacks`) | `ItemEmiStack` 6.26 M, 300 MB | about 250 to 300 MB: one list per tag instead of one per ingredient (the stacks left are recipe outputs and plain item lists) |
+| G1 string deduplication | `-XX:+UseStringDeduplication` (launch flags) | `String` 7.87 M (189 MB) and most of `byte[]` (1.07 GB) | not measured; equal strings that survive a few collections share one `byte[]`. `-Xlog:stringdedup` in the GC log reports the bytes saved |
+| Soft caches let go sooner | `-XX:SoftRefLRUPolicyMSPerMB=100` (launch flags; default 1000) | ModernFix's on-demand models, other soft caches (up to 950,000 soft references per collection) | not measured; a soft reference unused for 100 ms per free MB is cleared (200 s with 2 GB free, 50 s with 500 MB), so a heap near the cap drops caches untouched for a minute or two instead of half an hour. Models dropped this way are rebaked when next drawn |
+
+How the EMI cut works: EMI resolved a recipe ingredient to a tag (`#minecraft:planks`, `#minecraft:logs` and so on, large
+with Every Compat's woods) and then built a fresh list of fresh stacks for the whole tag for that one recipe
+(`EmiTags.getValues`, from every `TagEmiIngredient`). The values of a tag are the same everywhere, so the first list is
+kept per tag and cleared on EMI's reload. EMI's stacks are mutable; the two EMI code paths that mark a tag's stacks for one
+recipe (damaged-tool remainders and world-interaction catalysts) get their own copies. AE2's inscriber, Botania's runic
+altar and Ars Nouveau's imbuement mark stacks too, but only of single items, which EMI copies rather than shares.
+
+The launch flags are in `pack/tools/boot-test.sh` and `pack/tools/client-launch.py` (`JVM_FLAGS`), and
+`pack/README.md` tells players to add them in their launcher; a .mrpack cannot carry them.
+
+The garbage side of the same JFR (about 0.46 GB a second after dropping each thread's first sample, which JFR weights with
+the thread's whole history and which first made Curios, Lithium's fluid spread and Create: Transcontinental look like the
+top sites) is spread out: vanilla world generation and lighting about half, CelesTech's sky sprites 4% (#1362),
+`CallbackInfoReturnable` 9% over many injects. No single site is worth a patch the way Gears n' Kinetics was.
+
+What else holds memory, and where it is tracked:
+- Block states, about 1 GB for 2.28 M states: the cuts left would remove content, so they are Ian's call (#1360:
+  Diagonal Fences 225 K states, Quark's vanilla posts 131 K, more Every Compat, Bakery's 25,728-state cooking pot).
+- Mixin and ASM data kept after launch, about 130 MB, and eager entity renderers: ModernFix options that need a boot to
+  try (#1361).
+- GeckoLib (74 MB) and AzureLib (81 MB) each keep every geo model and animation of their mods for the session
+  (`GeoVertex` 2.4 M between them). Two copies of one job; no option shrinks them.
+- `Object[]` 523 MB and `int[]` 427 MB: not yet attributed; a heap dump of a played save names their owners (#1358).
+
 ## What keeps it inside
 
 - ModernFix, FerriteCore, Lithium, Entity Culling and ImmediatelyFast are in the pack (`pack/ROSTER.md`,

@@ -97,9 +97,10 @@
             {"from": "minecraft:redstone", "via": "hook", "what": "a redstone signal into a wire tile stops it taking energy in"}
           ]},
         "heater": {"name": "Electric Heater", "pillar": "power", "act": 3,
-          "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; never a boiler heater.",
+          "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; a laser beam on it gives Superheated (#1344); never a boiler heater.",
           "takes": [
             {"from": "exile_core:wiring", "via": "power", "what": "25 FE/t (a burner's 50 kW) while its heat is used"},
+            {"from": "oritech:machines", "via": "power", "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)", "optional": true},
             {"from": "createaddition:rolling", "via": "part", "what": "two copper spools, the coil"},
             {"from": "tfmg:industry", "via": "part", "what": "fireproof bricks, the lining"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench (ring 4)"},

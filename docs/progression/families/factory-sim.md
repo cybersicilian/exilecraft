@@ -27,11 +27,15 @@ no special node blocks: ore is the world's ore.
 
 - **A miner reads the ground (#1271).** Its resource scanner counts ore blocks by kind (`#c:ores/<kind>`, so every
   mod's ores count) in a 13 by 13 column under its drill head, down to the bottom of the world
-  (`factory_component/miner/GroundScan`). The commonest kind is its output (the ore block's own drop, raw ore or gem),
-  and the count sets its pace (`OreRichness`): one item a minute per 3 ore blocks, at most 120 a minute (Satisfactory's
-  Mk1 on a pure node); under 6 ore the ground is too lean and placing is refused with the count. Ordinary iron ground
-  gives about 15 a minute; a deposit 60-120. One miner to a patch: a column another miner reads is refused. It removes
-  nothing; it scans when placed and again once a day while loaded, and runs unloaded on the engine at the cached pace.
+  (`factory_component/miner/GroundScan`). **The player picks the ore**: every kind with at least 6 blocks is offered,
+  commonest first, and sneak-use on the miner with an empty hand moves to the next (`OreChoice`; the actionbar reads
+  "iron: 45 ore, 15/min (1 of 3)"). A new miner mines the commonest; the pick is saved, holds through rescans, and falls
+  back to the commonest if the ground stops offering it. The output is the picked kind's ore block's own drop (raw ore
+  or gem), and that kind's count sets the pace (`OreRichness`): one item a minute per 3 ore blocks, at most 120 a
+  minute (Satisfactory's Mk1 on a pure node); placing is refused with the count only when no kind reaches 6. Ordinary
+  iron ground gives about 15 a minute; a deposit 60-120. One miner to a patch: a column another miner reads is refused.
+  It removes nothing; it scans when placed and again once a day while loaded, and runs unloaded on the engine at the
+  cached pace of the picked kind.
 - **Rich deposits, far out (#1271).** `datapacks/exile-ores` (`gen_ores.py`, `ore_table.json` key `deposits`) places
   `exile_ores:deposit_<ore>` for coal, copper, iron, zinc, redstone, tin, gold, lapis, diamond, nickel and lead: one
   chunk in 128 for each ore, held by `exile_wilderness:ring` to the Frontier ring or beyond (diamond the Hardlands,
@@ -63,7 +67,7 @@ empty.
 | --- | --- | --- | --- |
 | Resource scanner | Keep (counts one kind of ore per loaded chunk and draws a richness map; its shader is adapted from Scannable, credited) | 1 | knowledge: read the ground |
 | Build gun | Keep (places a crafted building from your inventory at reach, lays lane belts in a line; demolish refunds the building) | 2 | build: place at range |
-| Miner on rich ground | Keep: reads the real ore under it and mines the commonest kind at a pace set by the count (built, #1271) | 6 | tech: simulated extraction |
+| Miner on rich ground | Keep: reads the real ore under it and mines the kind the player picks (sneak-use cycles; the commonest by default) at a pace set by its count (built, #1271) | 6 | tech: simulated extraction |
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
@@ -95,7 +99,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | **Numeric signals**: arithmetic, decider and constant combinators, red and green wire, display panel, speaker | Kept as the numeric road beside the four boolean wire colours (#22) and CC: Tweaked's programs; a spike checks they read Create and engine containers | 4 |
 | **Combat drone capsules** (defender, distractor, destroyer) | Kept as Summoning's tech road | 5-7 |
 | **Spidertron** and its remote | Kept as the late legged vehicle | 9 |
-| **Base defence** (2026-11-30, Ian): stone walls and gates, gun turret with firearm and piercing magazines, land mines, repair packs, radar, flamethrower turret, laser turret, artillery turret with its shells and remote | Kept as the biters' counterpart: MineTorio's biters land their structure damage only on its walls, gates and machines, which crack and are mended (repair pack, construction robot), never razed. Each keeps one verb beside the pack's other defences (below) | 3-7 |
+| **Base defence** (2026-11-30, Ian): stone walls and gates, gun turret with firearm and piercing magazines, land mines, repair packs, flamethrower turret, laser turret, artillery turret with its shells and remote | Kept as the biters' counterpart: MineTorio's biters land their structure damage only on its walls, gates and machines, which crack and are mended (repair pack, construction robot), never razed. Each keeps one verb beside the pack's other defences (below) | 3-7 |
 | **The bot network** (2026-11-30, Ian): roboport, logistic and construction robots, the five logistic chests | Kept as the flying road: robots carry items between chests and mend biter damage anywhere in a roboport's square, with no track. Blueprints and planners stay cut, so construction robots repair; they don't build | 6 |
 | **Withered leaves** | Exile Core's air withers leaves into MineTorio's withered leaf blocks (its own tree-killing off); built, see below | 3 |
 | **Production and pollution stats** | Reimplemented from engine rates as the Ledger planner (#22) | 1 |
@@ -106,7 +110,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | --- | --- |
 | Belts, underground belts, splitters, inserters | Create (0-6), lane belts (7+) |
 | Rails, trains, stops, signals, wagons | Create trains, Steam 'n' Rails |
-| Blueprints, planners, ghosts, the flying robot frame, personal roboports | Create schematics, Schematic Energistics; the robots' own recipes carry their body; armor is gear (rule 6) |
+| The upgrade planner, the flying robot frame, personal roboports | nothing left to upgrade; the robots' own recipes carry their body; armor is gear (rule 6) |
 | Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech (its big solar panel is the solar road), the energy wires, FE breakers (#1117). Every MineTorio machine takes FE straight into its own side, so no pole is needed; a pole would also give FE out, a second wireless carrier beside the wires |
 | Pumpjack, refinery, chemical plant, barrels, oil, sulfur, plastic | Oritech's refinery and oil springs, TFMG |
 | Drills, furnaces, ore patches and deposits, offshore pump | Satiscraftory miners on rich deposits (#1271), Create, the ore table; infinite water waits for Act 7 |
@@ -130,7 +134,7 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | 1 | The lab and brass kits; resource scanner (ore richness map); the planner |
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
-| 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar |
+| 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |
 | 5 | Worms, chargers and burrowers; defender capsules; the flamethrower turret (light oil from biodiesel), piercing magazines |
 | 6 | Bombardiers; miner on rich ground (deposits from the Frontier out), container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, the five logistic chests, the laser turret |
 | 7 | Lane belts, splitters, mergers, constructor; biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
@@ -266,9 +270,7 @@ checked with `ModList`), so the pack runs the same without it.
   Only through earth (`#exile_legends:burrowable`), never through MineTorio's concrete, even buried two blocks under
   (`#exile_legends:stops_burrowers`); with nowhere open they march in. Concrete stays the counter, as it stops the
   marching burrowers' own tunnels.
-- **The dread dimension.** The pack data pack overrides MineTorio's dimension type
-  (`datapacks/exile-progression/data/minetorio/dimension_type/biter_dimension.json`) with `fixed_time` 18000: always
-  midnight. Its effects id, which MineTorio never registered, is now the hive's (`raids/client/DreadSky`): no clouds,
+- **The dread dimension.** Its day turns normally (Ian, #1328: no midnight pin, so solar panels work there). Its effects id, which MineTorio never registered, is now the hive's (`raids/client/DreadSky`): no clouds,
   thick fog solid at 40 blocks, the colour of old blood, and biter and worm calls all round. The hive hunts
   (`raids/DreadHunt`): after two minutes inside, a Queen or Overmind (`#exile_legends:hunters`) with nothing to fight
   that hears the player (48 blocks, growing 8 a minute to 160; half while crouching) screeches and comes for them.
@@ -295,7 +297,7 @@ rule (`recipe_rules/progression/minetorio.json`, 218 to 197 removals) and set in
 
 **How they run (read from the jar with `javap`).** Every MineTorio machine block registers NeoForge's item, fluid and
 energy capabilities (`registry/ModCapabilities`). The energy side only takes FE (`ElectricBuffer$1`), so the pack's
-energy wires power the radar, roboport, laser turret and dimension gate straight into their side, and no pole comes
+energy wires power the roboport, laser turret and dimension gate straight into their side, and no pole comes
 back (a pole also gives FE out: a second wireless FE carrier). `joulesPerFe = 100` makes one FE 100 J, the pack's unit.
 Gun and artillery turrets take ammo through their item handler (hand, hopper, Create funnel, logistic robot). Biters'
 structure damage (`biter/StructureDamage`) lands only on MineTorio walls, gates, poles and machines, which crack and
@@ -308,16 +310,17 @@ are mended by a repair pack or a construction robot.
 | Firearm magazine | 3 | Workbench, Engineering 15 | Feed a turret (lead bullets, lead's role) | - | The gun line's cartridges feed hand guns only |
 | Land mine | 3 | Workbench, Engineering 15 | Mine the ground biters walk: only a hostile sets it off | - | Claymore: directional, the gate trap |
 | Repair pack | 3 | Workbench, Construction 15 | Mend a cracked wall or machine | - | - |
-| Radar | 4 | Workbench (4x3), Engineering 22 | See the nests before the raid: marks every nest within 7 chunks | 300 kW, 150 FE/t | Worn radar (enemies near you), Create Things and Misc's radar (a contraption's targets) |
+| Radar | 4 | Cut 2026-11-30: merged into Create Things and Misc's radar | Its verb, finding the nests, is that radar's now: a pulse points at the 3 nearest nests within 7 chunks (cue marks and dials) and charts them on MineTorio's map (Exile Core `pollution/NestRadar`) | none (handheld) | The pack's one radar (DESIGN-CALLS "One radar") |
 | Flamethrower turret | 5 | Engineering bench (5x3), Engineering 30 | Burn a band, not a target | MineTorio light oil (biodiesel and slime in a heated mixer, Act 5) or crude oil (the pack's crude, Act 7) by pipe | No other area turret |
 | Piercing magazine | 5 | Workbench, Engineering 30 | Pierce a big biter's flat armour | - | - |
 | Roboport, logistic and construction robots, five logistic chests | 6 | Engineering bench (5x3) for the port, workbench for the rest, Engineering 38 | Fly items and mends anywhere in a square, with no track | 50 kW idle, recharge up to 4 MW (2,000 FE/t) | Create packages and frogports (addressed, along chains), AE2 (stored as data) |
 | Laser turret | 6 | Engineering bench (5x3), Engineering 38 | Turn the grid into a wall's guns | 8,000 FE a shot from a 2 MJ store | Guardian beam turrets |
 | Artillery turret, shell, remote | 7 | Engineering bench (5x3) for the turret, Engineering 46 | Clear nests from home: fires by itself at nests and worms out to 224 blocks | Shells by item handler; no power | Create Big Cannons (you build and aim), Superb Warfare's mortar (over the wall) |
+| Blueprint, book, deconstruction planner, copy and cut-paste tools (Ian, #1336) | 6 | Workbench, Engineering 38 | Have the bots build, tear down or move a layout | Construction robots and the logistic network's chests | Create schematics and the schematicannon (you place the cannon and feed it) |
+| Uranium magazine (Ian, #1336) | 8 | Workbench, Engineering 55 | Stop a behemoth | Item handler | Piercing magazine (Act 5) |
 
 **Still cut.** Electric poles and substations (the wires carry FE), the flying robot frame (the robots' recipes carry
-their body: propellers, a lithium cell, a precision mechanism), blueprints, planners and personal roboports (construction
-robots repair only), uranium rounds (a number), hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
+their body: propellers, a lithium cell, a precision mechanism), the upgrade planner and personal roboports, hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
 MineTorio's oil fluids stay unpumped; the two mixing recipes are their only source.
 
 **Not verified in game** (the game-slot hold): every line of #1335.

@@ -54,6 +54,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_enderbark_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_fan_palm_branch",
       "required": false
     },
@@ -71,6 +75,10 @@
     },
     {
       "id": "exile_core:stripped_green_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_greenheart_branch",
       "required": false
     },
     {
@@ -115,6 +123,10 @@
     },
     {
       "id": "exile_core:stripped_skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_slime_skyroot_branch",
       "required": false
     },
     {

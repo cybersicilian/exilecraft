@@ -1,5 +1,7 @@
 package io.github.stainlessstasis.manifold.factory_component.producer;
 
+import io.github.stainlessstasis.manifold.util.Cues;
+
 import io.github.stainlessstasis.manifold.factory_component.AbstractDirectionalFactoryBlock;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
@@ -7,10 +9,8 @@ import io.github.stainlessstasis.manifold.registry.ManifoldBlockEntities;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -85,12 +85,12 @@ public class ProducerBlock extends AbstractDirectionalFactoryBlock {
             } else {
                 producer.setInterval(producer.getInterval() + 1);
             }
-            player.displayClientMessage(Component.literal("Set producer interval to "+producer.getInterval()), true);
+            Cues.stepped(player, (int) producer.getInterval()); // creative tuning: the click's pitch steps with it
             return InteractionResult.SUCCESS;
         } else {
             Item item = heldItem.getItem();
             producer.setItemId(item);
-            player.displayClientMessage(Component.literal("Set producer item to "+ ItemUtils.idOf(item)), true);
+            Cues.stepped(player, 0);
         }
 
         return InteractionResult.PASS;

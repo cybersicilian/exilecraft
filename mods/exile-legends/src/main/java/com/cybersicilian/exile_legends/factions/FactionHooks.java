@@ -108,6 +108,17 @@ public final class FactionHooks {
         Cue.done(level, member.blockPosition());
     }
 
+    /**
+     * A member's barter went through (Alex's Caves' Deep Ones at an altar, mixin/compat/alexscaves, #1285): a trade,
+     * so the nearest town in this dimension stands better, as for a gift. {@code player} may be null (unknown placer).
+     */
+    public static void onBarter(ServerLevel level, Entity member, UUID player) {
+        Optional<Faction> faction = open(member);
+        if (faction.isEmpty()) return;
+        Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).nearest(level, member.blockPosition(), Double.MAX_VALUE);
+        town.ifPresent(t -> step(level, t, faction.get(), FactionStanding.Event.TRADE, player == null ? List.of() : List.of(player)));
+    }
+
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
         if (!(dead.level() instanceof ServerLevel level)) return;

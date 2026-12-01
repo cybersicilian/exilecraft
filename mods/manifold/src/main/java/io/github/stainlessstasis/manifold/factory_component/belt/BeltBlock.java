@@ -1,5 +1,7 @@
 package io.github.stainlessstasis.manifold.factory_component.belt;
 
+import io.github.stainlessstasis.manifold.util.Cues;
+
 import io.github.stainlessstasis.manifold.factory_component.AbstractFactoryBlock;
 import io.github.stainlessstasis.manifold.factory_component.Laneable;
 import io.github.stainlessstasis.manifold.factory.FactoryLinking;
@@ -10,7 +12,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -88,7 +89,7 @@ public class BeltBlock extends AbstractFactoryBlock implements Laneable {
         if (level instanceof ServerLevel serverLevel) {
             boolean reversed = state.getValue(REVERSED);
             serverLevel.setBlock(pos, state.setValue(REVERSED, !reversed), Block.UPDATE_ALL);
-            player.displayClientMessage(Component.literal(state.getValue(SHAPE) + " "+!reversed), true);
+            Cues.stepped(player, reversed ? 0 : 1); // creative: which way it runs is seen on the belt
             if (serverLevel.getBlockEntity(pos) instanceof BeltBlockEntity beltBE) {
                 beltBE.relink(FactoryNetwork.get(serverLevel));
             }

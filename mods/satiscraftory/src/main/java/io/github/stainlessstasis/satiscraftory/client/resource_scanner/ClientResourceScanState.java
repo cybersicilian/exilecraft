@@ -13,7 +13,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** The last resource scan on this client: its richness map and the rich chunks marked on the bearing bar (#1271). */
+/**
+ * The last resource scan on this client (#1271): its richness map, drawn on the scanner's tube (ScannerDeviceScreen),
+ * and the rich chunks blipped on the bearing bar.
+ */
 public final class ClientResourceScanState {
     public static final int RESULT_LIFETIME_TICKS = 20 * 120; // how long results stay visible before the bar stops showing them
     public static final double PING_SPEED_BLOCKS_PER_TICK = 300d / 20d;
@@ -23,6 +26,7 @@ public final class ClientResourceScanState {
     private static volatile int[] counts = new int[0];
     private static volatile List<BlockPos> markers = List.of();
     private static volatile long receivedAtTick = -1;
+    private static volatile long receivedAtMillis = -1;
     private static volatile double originX = 0;
     private static volatile double originZ = 0;
 
@@ -40,6 +44,7 @@ public final class ClientResourceScanState {
 
         ClientLevel level = Minecraft.getInstance().level;
         receivedAtTick = level != null ? level.getGameTime() : 0;
+        receivedAtMillis = System.currentTimeMillis();
 
         LocalPlayer player = Minecraft.getInstance().player;
         originX = player != null ? player.getX() : 0;
@@ -70,6 +75,11 @@ public final class ClientResourceScanState {
     /** The rich chunks' centres, richest first. */
     public static List<BlockPos> getMarkers() {
         return markers;
+    }
+
+    /** Wall-clock time the last scan came in: the tube's sweep ring and the device's sweep lamp. */
+    public static long getReceivedAtMillis() {
+        return receivedAtMillis;
     }
 
     public static long getReceivedAtTick() {

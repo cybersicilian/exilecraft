@@ -8438,6 +8438,18 @@
       "required": false
     },
     {
+      "id": "candlelight:chefs_boots",
+      "required": false
+    },
+    {
+      "id": "candlelight:chefs_jacket",
+      "required": false
+    },
+    {
+      "id": "candlelight:chefs_pants",
+      "required": false
+    },
+    {
       "id": "candlelight:cooking_hat",
       "required": false
     },
@@ -15119,6 +15131,10 @@
     },
     {
       "id": "createaddition:accumulator",
+      "required": false
+    },
+    {
+      "id": "createaddition:barbed_wire",
       "required": false
     },
     {
@@ -23506,6 +23522,46 @@
       "required": false
     },
     {
+      "id": "furniture:dark_cherry_bench",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_cabinet",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_clock",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_desk",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_desk_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_dresser",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_mirror",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_shutter",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_cherry_wardrobe",
+      "required": false
+    },
+    {
       "id": "garnished:aeternium_hatchet",
       "required": false
     },
@@ -25935,6 +25991,42 @@
     },
     {
       "id": "hearth_and_timber:aged_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_beam",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_board",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_pillar",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_railing",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_shingles",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_support",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:dark_cherry_window_casing",
       "required": false
     },
     {
@@ -34438,6 +34530,22 @@
       "required": false
     },
     {
+      "id": "meadow:fur_boots",
+      "required": false
+    },
+    {
+      "id": "meadow:fur_chestplate",
+      "required": false
+    },
+    {
+      "id": "meadow:fur_helmet",
+      "required": false
+    },
+    {
+      "id": "meadow:fur_leggings",
+      "required": false
+    },
+    {
       "id": "meadow:goat_cheese_slice",
       "required": false
     },
@@ -35962,14 +36070,6 @@
       "required": false
     },
     {
-      "id": "minetorio:blueprint",
-      "required": false
-    },
-    {
-      "id": "minetorio:blueprint_book",
-      "required": false
-    },
-    {
       "id": "minetorio:boiler",
       "required": false
     },
@@ -36054,23 +36154,11 @@
       "required": false
     },
     {
-      "id": "minetorio:copy_paste_tool",
-      "required": false
-    },
-    {
       "id": "minetorio:crude_oil_barrel",
       "required": false
     },
     {
       "id": "minetorio:crude_oil_deposit",
-      "required": false
-    },
-    {
-      "id": "minetorio:cut_paste_tool",
-      "required": false
-    },
-    {
-      "id": "minetorio:deconstruction_planner",
       "required": false
     },
     {
@@ -36446,6 +36534,10 @@
       "required": false
     },
     {
+      "id": "minetorio:radar",
+      "required": false
+    },
+    {
       "id": "minetorio:rail",
       "required": false
     },
@@ -36667,10 +36759,6 @@
     },
     {
       "id": "minetorio:uranium_ore_deposit",
-      "required": false
-    },
-    {
-      "id": "minetorio:uranium_rounds_magazine",
       "required": false
     },
     {
@@ -39203,6 +39291,18 @@
     },
     {
       "id": "mysticalagriculture:pulsating_alloy_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_seeds",
       "required": false
     },
     {
@@ -44086,6 +44186,10 @@
       "required": false
     },
     {
+      "id": "quark:blackstone_furnace",
+      "required": false
+    },
+    {
       "id": "quark:blossom_chest",
       "required": false
     },
@@ -44171,6 +44275,10 @@
     },
     {
       "id": "quark:dark_oak_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:deepslate_furnace",
       "required": false
     },
     {
@@ -50942,6 +51050,10 @@
       "required": false
     },
     {
+      "id": "terra_curio:radar",
+      "required": false
+    },
+    {
       "id": "terra_curio:ranger_emblem",
       "required": false
     },
@@ -56774,6 +56886,14 @@
       "required": false
     },
     {
+      "id": "wildernature:bison_horn",
+      "required": false
+    },
+    {
+      "id": "wildernature:bison_meat",
+      "required": false
+    },
+    {
       "id": "wildernature:bison_spawn_egg",
       "required": false
     },
@@ -56818,7 +56938,15 @@
       "required": false
     },
     {
+      "id": "wildernature:cooked_bison_meat",
+      "required": false
+    },
+    {
       "id": "wildernature:cooked_turkey_meat",
+      "required": false
+    },
+    {
+      "id": "wildernature:cooked_venison",
       "required": false
     },
     {
@@ -56938,6 +57066,10 @@
       "required": false
     },
     {
+      "id": "wildernature:tooting_bison_horn",
+      "required": false
+    },
+    {
       "id": "wildernature:tracking_order",
       "required": false
     },
@@ -56951,6 +57083,10 @@
     },
     {
       "id": "wildernature:turkey_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:venison",
       "required": false
     },
     {

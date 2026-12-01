@@ -39,9 +39,8 @@
       "description": "Meat turns before I can eat it all. There's a pale crust in the rock that tastes of the sea; rubbed in, it might buy me days.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "exile_core:rock_salt",
-          "count": 4
+          "kind": "hint",
+          "trigger": "exile_core:salted"
         }
       ]
     },

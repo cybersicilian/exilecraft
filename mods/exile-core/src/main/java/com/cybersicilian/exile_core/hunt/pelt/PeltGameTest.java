@@ -109,10 +109,10 @@ public final class PeltGameTest {
         }
 
         // Salted: one pelt and one salt, the species kept.
-        Optional<Item> salt = BuiltInRegistries.ITEM.getTag(PeltSaltRecipe.SALT).flatMap(t -> t.stream().map(h -> h.value()).findFirst());
+        Optional<Item> salt = BuiltInRegistries.ITEM.getTag(SaltRecipe.SALT).flatMap(t -> t.stream().map(h -> h.value()).findFirst());
         ItemStack salted;
         if (salt.isPresent()) {
-            salted = new PeltSaltRecipe(CraftingBookCategory.MISC).assemble(CraftingInput.of(2, 1, List.of(pelt.copy(), new ItemStack(salt.get()))), level.registryAccess());
+            salted = new SaltRecipe(CraftingBookCategory.MISC).assemble(CraftingInput.of(2, 1, List.of(pelt.copy(), new ItemStack(salt.get()))), level.registryAccess());
             helper.assertTrue(salted.has(Pelts.SALTED.get()) && species.equals(salted.get(Pelts.SPECIES.get())), "salting should keep the species, got " + salted.getComponents());
         } else {
             salted = pelt.copy();

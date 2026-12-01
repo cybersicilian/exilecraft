@@ -2661,7 +2661,7 @@
     {
       "id": "terra_curio:radar",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "terra_curio:ranger_emblem",

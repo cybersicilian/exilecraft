@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_helmet",
+          "name": "tconstruct:travelers_helmet",
           "weight": 6,
           "functions": [
             {
@@ -17,18 +17,23 @@
               }
             },
             {
-              "function": "enchant_with_levels",
-              "treasure": true,
-              "levels": {
-                "min": 0,
-                "max": 1
-              }
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:copper"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_chestplate",
+          "name": "tconstruct:travelers_chestplate",
           "weight": 6,
           "functions": [
             {
@@ -39,18 +44,23 @@
               }
             },
             {
-              "function": "enchant_with_levels",
-              "treasure": true,
-              "levels": {
-                "min": 0,
-                "max": 1
-              }
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:copper"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_leggings",
+          "name": "tconstruct:travelers_leggings",
           "weight": 6,
           "functions": [
             {
@@ -61,18 +71,23 @@
               }
             },
             {
-              "function": "enchant_with_levels",
-              "treasure": true,
-              "levels": {
-                "min": 0,
-                "max": 1
-              }
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:copper"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:leather_boots",
+          "name": "tconstruct:travelers_boots",
           "weight": 6,
           "functions": [
             {
@@ -83,12 +98,17 @@
               }
             },
             {
-              "function": "enchant_with_levels",
-              "treasure": true,
-              "levels": {
-                "min": 0,
-                "max": 1
-              }
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:copper"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
             }
           ]
         },
@@ -108,7 +128,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_axe",
+          "name": "tconstruct:hand_axe",
           "weight": 3,
           "functions": [
             {
@@ -117,12 +137,29 @@
                 "min": 1,
                 "max": 1
               }
+            },
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_pickaxe",
+          "name": "tconstruct:pickaxe",
           "weight": 3,
           "functions": [
             {
@@ -131,6 +168,23 @@
                 "min": 1,
                 "max": 1
               }
+            },
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
             }
           ]
         }

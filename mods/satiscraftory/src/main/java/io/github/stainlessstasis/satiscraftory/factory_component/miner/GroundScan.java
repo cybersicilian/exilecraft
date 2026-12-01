@@ -9,32 +9,51 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * A miner's resource scanner (#1271): it reads the real ground in a column under its drill head, {@link #RADIUS}
  * blocks each way and down to the bottom of the world, and counts ore blocks by kind ({@link OreKinds}). The miner
- * removes nothing; it mines the commonest kind at the pace {@link OreRichness} gives that count.
+ * removes nothing; it mines the kind the player picks ({@link OreChoice}, the commonest by default) at the pace
+ * {@link OreRichness} gives that kind's count.
  */
 public final class GroundScan {
     public static final int RADIUS = 6;
 
-    /** What the ground under a miner holds: its commonest kind (null for none), that kind's count and commonest block. */
-    public record Result(@Nullable String kind, int ore, @Nullable Block block) {
-        public static final Result NONE = new Result(null, 0, null);
+    /** One kind of ore under the drill: how many blocks, and the block there is most of (its yield and particles). */
+    public record Vein(int ore, ResourceLocation block) {}
+
+    /** What the ground under a miner holds, by kind. */
+    public record Result(Map<String, Vein> veins) {
+        public static final Result NONE = new Result(Map.of());
+
+        public List<String> offered() {
+            return OreChoice.offered(counts());
+        }
 
         public boolean minable() {
-            return kind != null && OreRichness.minable(ore);
+            return !offered().isEmpty();
+        }
+
+        /** The count of the commonest kind, for the too-lean message. */
+        public int mostOre() {
+            return veins.values().stream().mapToInt(Vein::ore).max().orElse(0);
+        }
+
+        private Map<String, Integer> counts() {
+            Map<String, Integer> counts = new HashMap<>();
+            veins.forEach((kind, vein) -> counts.put(kind, vein.ore()));
+            return counts;
         }
     }
 
     private GroundScan() {}
 
     public static Result scan(LevelReader level, BlockPos drillHead) {
-        Map<String, Integer> byKind = new HashMap<>();
         Map<String, Map<Block, Integer>> blocks = new HashMap<>();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
@@ -43,18 +62,23 @@ public final class GroundScan {
                     BlockState state = level.getBlockState(pos.set(drillHead.getX() + dx, y, drillHead.getZ() + dz));
                     String kind = OreKinds.kindOf(state);
                     if (kind == null) continue;
-                    byKind.merge(kind, 1, Integer::sum);
                     blocks.computeIfAbsent(kind, k -> new HashMap<>()).merge(state.getBlock(), 1, Integer::sum);
                 }
             }
         }
-        OreRichness.Dominant dominant = OreRichness.dominant(byKind);
-        if (dominant.kind() == null) return Result.NONE;
-        Block block = blocks.get(dominant.kind()).entrySet().stream()
+        Map<String, Vein> veins = new TreeMap<>();
+        blocks.forEach((kind, byBlock) -> veins.put(kind, new Vein(
+                byBlock.values().stream().mapToInt(Integer::intValue).sum(),
+                BuiltInRegistries.BLOCK.getKey(commonest(byBlock)))));
+        return new Result(veins);
+    }
+
+    /** The block there is most of; ties go to the first id in name order, so a scan always picks the same. */
+    private static Block commonest(Map<Block, Integer> byBlock) {
+        return byBlock.entrySet().stream()
                 .max(Map.Entry.<Block, Integer>comparingByValue()
                         .thenComparing(e -> BuiltInRegistries.BLOCK.getKey(e.getKey()).toString(), (a, b) -> b.compareTo(a)))
-                .map(Map.Entry::getKey).orElse(null);
-        return new Result(dominant.kind(), dominant.count(), block);
+                .map(Map.Entry::getKey).orElseThrow();
     }
 
     /** What mining the block yields: its loot without a tool (raw ore, coal, gems), else the block's own item. */

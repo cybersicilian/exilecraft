@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.power;
 
+import com.cybersicilian.exile.rules.units.ElectricHeat;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -35,13 +38,14 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Electric Heater (docs/progression/design-calls-power-tiers.md call 1, #1343): it goes where a Create burner goes
- * and takes the fuel out of a heat line. FE from a wire on any side gives Heated while a basin above it or a fan's
- * air through it uses the heat ({@link ElectricHeaterBlockEntity}; rates in exile-rules
- * {@link com.cybersicilian.exile.rules.units.ElectricHeat}). It carries Create's own {@link BlazeBurnerBlock#HEAT_LEVEL},
- * so the basin and the fan read it with no mixin; its tags make it a blasting catalyst Create's air passes through. It
- * is never a boiler heater: it stays out of Create's {@code BoilerHeater} registry, so the motor stays the one way from
- * FE to rotation (rule 5).
+ * The Electric Heater (docs/progression/design-calls-power-tiers.md calls 1 and 2, #1343, #1344): it goes where a
+ * Create burner goes and takes the fuel out of a heat line. FE from a wire on any side gives Heated while a basin above
+ * it or a fan's air through it uses the heat ({@link ElectricHeaterBlockEntity}; rates in exile-rules
+ * {@link ElectricHeat}). It carries Create's own {@link BlazeBurnerBlock#HEAT_LEVEL}, so the basin and the fan read it
+ * with no mixin; its tags make it a blasting catalyst Create's air passes through. A laser beam on it gives
+ * Superheated: it is in {@code #oritech:laser_powered}, and the beam reaches its {@link BeamCharge} through Oritech's
+ * beam sinks. It is never a boiler heater, at any heat: it stays out of Create's {@code BoilerHeater} registry, so the
+ * motor stays the one way from FE to rotation (rule 5).
  *
  * <p>Create's property means this class loads only with Create: {@code compat.CreateCompat} calls {@link #init}.
  */
@@ -70,6 +74,8 @@ public final class ElectricHeater extends BaseEntityBlock {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        BeamCharge.register();
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> BeamCharge.registerSink(BLOCK.get(), ElectricHeat.BEAM_CHARGE_FE)));
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BE.get(), ElectricHeaterBlockEntity::energyFace));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {

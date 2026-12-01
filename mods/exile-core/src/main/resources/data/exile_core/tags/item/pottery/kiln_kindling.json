@@ -1,10 +1,6 @@
 {
   "values": [
     {
-      "id": "exile_core:dry_grass",
-      "required": false
-    },
-    {
       "id": "farmersdelight:straw",
       "required": false
     },

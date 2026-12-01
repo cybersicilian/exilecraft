@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "undergarden:block/indigo_mushroom_stem",
+    "rings": "undergarden:block/indigo_mushroom_stem"
+  }
+}

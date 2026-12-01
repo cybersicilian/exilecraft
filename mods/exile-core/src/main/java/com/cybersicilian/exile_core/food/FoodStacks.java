@@ -38,6 +38,16 @@ public final class FoodStacks {
         return f == null ? Spoilage.Shelf.NEVER : PaceTable.current().shelf(f.shelf());
     }
 
+    /** Salt ({@code Pelts.SALTED}, from {@code SaltRecipe}) keeps a food this many times as long. */
+    public static final double SALT_KEEPS = 3;
+
+    /** The shelf of this stack: its food's, lengthened when it is salted. */
+    public static Spoilage.Shelf shelf(ItemStack stack, Food f) {
+        Spoilage.Shelf s = shelf(f);
+        if (!s.rots() || !stack.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) return s;
+        return new Spoilage.Shelf(s.freshDays() * SALT_KEEPS, s.rotDays() * SALT_KEEPS, true);
+    }
+
     /** Stamps a dish just made: today's batch day, the cook's grade and Cooking level. */
     public static ItemStack stampCooked(ItemStack stack, Level level, int grade, int cookLevel) {
         Food f = food(stack);
@@ -62,7 +72,7 @@ public final class FoodStacks {
             Food f = food(stack);
             if (f == null) continue;
             FoodStamp s = stack.get(ExileFood.STAMP.get());
-            Spoilage.Shelf shelf = shelf(f);
+            Spoilage.Shelf shelf = shelf(stack, f);
             if (s == null) {
                 if (shelf.neverSpoils()) continue;
                 stack.set(ExileFood.STAMP.get(), FoodStamp.of(today, 0, 0, shelf));

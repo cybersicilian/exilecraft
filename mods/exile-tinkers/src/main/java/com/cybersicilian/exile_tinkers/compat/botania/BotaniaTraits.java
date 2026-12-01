@@ -54,7 +54,7 @@ public final class BotaniaTraits {
         event.registerStatic(PIXIE_KIN, new PixieKin());
     }
 
-    /** Manasteel: each point of wear is paid with mana from a tablet or ring you carry, while it lasts. */
+    /** Manasteel: each point of wear is paid from the body's Resonance bar (Botania's mana items read it, #383), while it lasts. */
     static final class Manaborne extends NoLevelsModifier implements ToolDamageModifierHook {
         @Override
         protected void registerHooks(ModuleHookMap.Builder hookBuilder) {

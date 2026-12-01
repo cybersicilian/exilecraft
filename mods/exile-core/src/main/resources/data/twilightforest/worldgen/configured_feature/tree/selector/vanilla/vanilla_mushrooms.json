@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "minecraft:random_boolean_selector",
+  "config": {
+    "feature_true": {
+      "feature": {
+        "type": "exile_core:species",
+        "config": {
+          "species": "exile_core:canopy_red_mushroom",
+          "radius": 4,
+          "spacing": 3
+        }
+      },
+      "placement": []
+    },
+    "feature_false": {
+      "feature": {
+        "type": "exile_core:species",
+        "config": {
+          "species": "exile_core:canopy_brown_mushroom",
+          "radius": 4,
+          "spacing": 3
+        }
+      },
+      "placement": []
+    }
+  }
+}

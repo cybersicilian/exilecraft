@@ -187,6 +187,20 @@
         }
       ],
       "parent": "lens"
+    },
+    "storm_night": {
+      "parent": "orrery",
+      "required": false,
+      "icon": "minecraft:lightning_rod",
+      "title": "A storm night",
+      "description": "Thunder from dusk on, the sky white every few breaths and the rain sideways. Sit it out until the light comes back, and nothing after will seem as loud.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_core:storm_night"
+        }
+      ]
     }
   }
 }

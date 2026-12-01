@@ -7102,27 +7102,18 @@
     },
     {
       "id": "candlelight:chefs_boots",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:chefs_jacket",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:chefs_pants",
-      "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:chicken_alfredo",
@@ -9782,83 +9773,53 @@
     },
     {
       "id": "furniture:dark_cherry_bench",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_cabinet",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_clock",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_desk",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_desk_chair",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_dresser",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_grandfather_clock",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_mirror",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_shutter",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_cherry_wardrobe",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "furniture:dark_oak_clock",
@@ -11982,75 +11943,48 @@
     },
     {
       "id": "hearth_and_timber:dark_cherry_beam",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_board",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_pillar",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_railing",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_shingle_slab",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_shingle_stairs",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_shingles",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_support",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_cherry_window_casing",
-      "act": 2,
-      "change": "keep",
-      "skill": "construction",
-      "level": 10,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "hearth_and_timber:dark_oak_beam",
@@ -15425,35 +15359,23 @@
     },
     {
       "id": "meadow:fur_boots",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:fur_chestplate",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:fur_helmet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:fur_leggings",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "meadow:furnace_cobblestone",
@@ -16619,16 +16541,12 @@
     {
       "id": "wildernature:bison_horn",
       "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "wildernature:bison_meat",
       "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "wildernature:bison_spawn_egg",
@@ -16709,9 +16627,7 @@
     {
       "id": "wildernature:cooked_bison_meat",
       "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "wildernature:cooked_cassowary_meat",
@@ -16722,10 +16638,8 @@
     },
     {
       "id": "wildernature:cooked_venison",
-      "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "wildernature:deer_spawn_egg",
@@ -16931,9 +16845,7 @@
     {
       "id": "wildernature:tooting_bison_horn",
       "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "wildernature:tracking_order",
@@ -16956,10 +16868,8 @@
     },
     {
       "id": "wildernature:venison",
-      "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "wildernature:woodmeal",

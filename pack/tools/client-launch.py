@@ -65,6 +65,10 @@ def flatten(args):
     return out
 
 
+# The pack's JVM flags beside -Xmx; pack/README.md tells players to add the same ones in their launcher.
+JVM_FLAGS = ["-XX:ReservedCodeCacheSize=512m", "-XX:+UseStringDeduplication", "-XX:SoftRefLRUPolicyMSPerMB=100"]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("game_dir")
@@ -137,8 +141,9 @@ def main():
     game = [fill(x) for x in flatten(van["arguments"]["game"]) + flatten(neo["arguments"]["game"])]
     extra = a.extra[1:] if a.extra[:1] == ["--"] else a.extra
     # 240 MB (the default) fills in this pack, and a full code cache forces a GC every few seconds and drops compiled
-    # code (#1332).
-    cmd = [a.java, f"-Xmx{a.xmx}", "-XX:ReservedCodeCacheSize=512m"] + jvm + [neo["mainClass"]] + game + extra
+    # code (#1332). G1 shares the bytes of equal strings, and soft caches go after 100 ms per free MB unused instead of a
+    # second, so a full heap lets go of what was not used for a few minutes (#1358, docs/memory-budget.md).
+    cmd = [a.java, f"-Xmx{a.xmx}"] + JVM_FLAGS + jvm + [neo["mainClass"]] + game + extra
     print("\n".join(cmd))
 
 

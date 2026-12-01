@@ -89,7 +89,7 @@
       }
     },
     "alpine_birch": {
-      "family": "alpine_birch",
+      "family": "alpine_birch", "jo_codes": "dynamictrees:tall_birch",
       "leaves": "alpine_birch",
       "sapling": "meadow:alpine_birch_sapling",
       "name": "Alpine Birch",

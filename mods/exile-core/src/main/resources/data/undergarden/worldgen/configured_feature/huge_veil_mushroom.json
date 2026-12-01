@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:veil_mushroom",
+    "radius": 4,
+    "spacing": 3
+  }
+}

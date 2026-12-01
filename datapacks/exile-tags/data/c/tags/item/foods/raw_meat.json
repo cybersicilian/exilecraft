@@ -8,10 +8,6 @@
     {
       "id": "hybrid_birds:turkey",
       "required": false
-    },
-    {
-      "id": "wildernature:venison",
-      "required": false
     }
   ]
 }

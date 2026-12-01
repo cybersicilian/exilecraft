@@ -1,5 +1,5 @@
 {
-  "_comment": "The Twilight Forest's static trees, removed so its woods grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Many are its own feature types (dark canopy, mega oak, mega canopy, winter tree), which no Dynamic Trees canceller recognises, so they are named here. Kept: the huge mushrooms (vanilla_mushrooms, the canopy mushrooms, mushglooms), fallen logs and hollow stumps; the magic trees never generate.",
+  "_comment": "The Twilight Forest's static trees, removed so its woods grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Many are its own feature types (dark canopy, mega oak, mega canopy, winter tree), which no Dynamic Trees canceller recognises, so they are named here. Not removed: the huge mushrooms (vanilla_mushrooms, the canopy mushrooms, mushglooms, the troll caves'), whose configured features are overridden instead to grow Dynamic Trees+ mushrooms (#1306; data/twilightforest/worldgen/configured_feature), so the Twilight Forest's own placement stays. Kept: fallen logs and hollow stumps; the magic trees never generate.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

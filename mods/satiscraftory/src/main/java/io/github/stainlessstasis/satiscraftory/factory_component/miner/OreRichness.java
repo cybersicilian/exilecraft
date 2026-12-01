@@ -42,6 +42,11 @@ public final class OreRichness {
         return minable(ore) ? Math.min(MAX_ITEMS_PER_MINUTE, (double) ore / ORE_PER_ITEM_PER_MINUTE) : 0;
     }
 
+    /** The pace as a share of the cap (0..1): how far a sample window's needle and the placement dial swing. */
+    public static double rateShare(int ore) {
+        return itemsPerMinute(ore) / MAX_ITEMS_PER_MINUTE;
+    }
+
     /** Ticks between items, at least 1; 0 for ground too lean to mine. */
     public static long intervalTicks(int ore) {
         double perMinute = itemsPerMinute(ore);
