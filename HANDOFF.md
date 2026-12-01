@@ -97,7 +97,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
-- Human (Ian): play the "everything (test)" profile; agents fix what he reports first (crash reports and logs in `fg27-build/instances/fg27-test-all`).
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play the "everything (test)" profile; agents fix what he reports first (crash reports and logs in `fg27-build/instances/fg27-test-all`).
 - Agents: [#1316](https://github.com/cybersicilian/exilecraft/issues/1316) small: ledger rows for the Dynamic Trees seeds Exile Core adds.
 - Agents: [#1305](https://github.com/cybersicilian/exilecraft/issues/1305) medium: Tinkers' slime island trees as Dynamic Trees species; [#1306](https://github.com/cybersicilian/exilecraft/issues/1306) the huge mushrooms as DT+ mushroom species.
 - Human (Ian): [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) small: playtest look at the Twilight Forest with Dynamic Trees (structures, dark forest canopy); [#1313](https://github.com/cybersicilian/exilecraft/issues/1313) frond art for the four palms.
