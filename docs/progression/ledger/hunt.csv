@@ -96,4 +96,8 @@ monsterexpansion,monsterexpansion:kobeko_gold_*,Gold Kobeko armor,item,2,Crafted
 monsterexpansion,monsterexpansion:kobeko_diamond_*,Diamond Kobeko armor,item,4,Crafted,,,,keep,none,,pet armor (rule 6 is player gear)
 monsterexpansion,monsterexpansion:kobeko_netherite_*,Netherite Kobeko armor,item,5,Crafted,,,,keep,none,,pet armor (rule 6 is player gear)
 monsterexpansion,monsterexpansion:arborix_*_cosmetic_*,Arborix cosmetics,item,2,Found or crafted,,,,keep,none,,
+monsterexpansion,monsterexpansion:great_sword,Greatsword,item,0,Creative only upstream,,,,hide,datapack,,
+monsterexpansion,monsterexpansion:test_sword,Test sword,item,0,Developer item,,,,hide,datapack,,
+monsterexpansion,monsterexpansion:entity_marker,Entity marker,block,0,Technical: becomes the monster at an anchor,,,,hide,none,,
+monsterexpansion,mob:monsterexpansion:*,"Monster attack entities (orbs, globs, mines, markers, shockwaves, flash arrows)",mob,2,Technical: thrown by monsters and weapons,,,,keep,none,,
 monsterexpansion,monsterexpansion:*,Monster Expansion (anything not listed),item,2,Settling ring,,,,keep,none,,catch-all
