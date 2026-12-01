@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.WildBiomes;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
+import com.cybersicilian.exile_wilderness.world.sea.SeaWiring;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -37,10 +40,17 @@ public final class RingInstaller {
     private static final double VANILLA_BORDER = 5.0E7;
     /** world_border from the ring data, read at level load and applied once the server has started. */
     private static volatile int borderRadius;
+    /** boundary_sea from the ring data (the Boundary Seas past the land's circle), or NONE. */
+    private static volatile BoundarySea sea = BoundarySea.NONE;
 
     /** The overworld border's radius round the Foundry from the ring data (0 before it's read, or with none). */
     public static int borderRadius() {
         return borderRadius;
+    }
+
+    /** The overworld's Boundary Seas from the ring data (NONE before it's read, or with none). */
+    public static BoundarySea sea() {
+        return sea;
     }
 
     private RingInstaller() {
@@ -61,7 +71,8 @@ public final class RingInstaller {
         if (generator.getBiomeSource() instanceof RingBiomeSource existing) {
             rings = existing;
         } else {
-            rings = new RingBiomeSource(generator.getBiomeSource(), seed);
+            rings = new RingBiomeSource(generator.getBiomeSource(), seed, server.registryAccess()
+                    .registryOrThrow(Registries.BIOME).getHolder(WildBiomes.BOUNDARY_SEA).orElse(null));
             generator.biomeSource = rings;
         }
         RingStructures.load(server.getResourceManager());
@@ -82,8 +93,10 @@ public final class RingInstaller {
                         resolve(biomes, r.getAsJsonArray("guaranteed"), rings)));
             }
             borderRadius = intOr(json, "world_border", 0);
-            boolean voidBeyond = json.has("void_beyond_border") && json.get("void_beyond_border").getAsBoolean();
-            rings.setVoidRadius(voidBeyond ? borderRadius : 0);
+            sea = json.has("boundary_sea") ? BoundarySea.parse(json.getAsJsonObject("boundary_sea"), borderRadius)
+                    : BoundarySea.NONE;
+            rings.setSea(sea);
+            SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
             RingLayout layout = new RingLayout(rings.seed,
                     intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
                     intOr(json, "anchors_per_biome", 2), list);
@@ -96,6 +109,7 @@ public final class RingInstaller {
             if (cache.holds(key)) {
                 rings.setNiches(cache.niches(biomes));
                 int forced = cache.anchorsInto(layout, biomes);
+                layout.setSea(sea);
                 rings.setLayout(layout);
                 ExileWilderness.LOGGER.info("Overworld rings: {} niches and {} anchor cells ({} forced) loaded from the level in {} ms.",
                         rings.niches().size(), layout.anchors.size(), forced, (System.nanoTime() - t0) / 1_000_000);
@@ -134,6 +148,7 @@ public final class RingInstaller {
                         RingBiomeSource.keyName(a.biome()), best == null ? "none" : RingBiomeSource.keyName(best),
                         String.format("%.2f", bestD), ClimateMatch.FITS, rings.niches().containsKey(a.biome()) ? "seen on the map" : "never seen on the map");
             }
+            layout.setSea(sea);
             rings.setLayout(layout);
             cache.store(key, rings.niches(), layout);
             ExileWilderness.LOGGER.info("Overworld rings: {} rings to {} blocks, {} anchor cells ({} forced) sited from {} cells in {} ms, cell size {}.",
@@ -187,20 +202,24 @@ public final class RingInstaller {
 
     /**
      * Runs once the server has started, after vanilla has applied the saved border: a world whose border is still
-     * vanilla's (about 30 million blocks out) gets a square border of world_border blocks round the Foundry. A border
-     * someone has already set is left alone, so /worldborder changes stick.
+     * vanilla's (about 30 million blocks out) gets a square border round the Foundry. With the Boundary Seas it stands
+     * the sea's margin past the wrap, so its wall is never seen (SeaWrap turns players back first); without them it is
+     * world_border each way. A border someone has already set is left alone, so /worldborder changes stick, except the
+     * land-sized one an earlier build set, which the sea outgrows.
      */
     public static void onServerStarted(ServerStartedEvent event) {
         if (borderRadius <= 0) {
             return;
         }
         WorldBorder border = event.getServer().overworld().getWorldBorder();
-        if (border.getSize() < VANILLA_BORDER) {
+        boolean outgrown = sea.on() && Math.abs(border.getSize() - borderRadius * 2.0) < 1;
+        if (border.getSize() < VANILLA_BORDER && !outgrown) {
             return;
         }
         border.setCenter(0, 0);
-        border.setSize(borderRadius * 2.0);
-        ExileWilderness.LOGGER.info("Overworld rings: world border set to {} blocks round the Foundry.", borderRadius);
+        border.setSize(sea.on() ? sea.borderSize() : borderRadius * 2.0);
+        ExileWilderness.LOGGER.info("Overworld rings: world border set to {} blocks each way round the Foundry.",
+                (int) (border.getSize() / 2));
     }
 
     private static int intOr(JsonObject o, String key, int def) {

@@ -11,10 +11,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The wind at the world's edge: a player past a disc border (DiscBorder) is blown back toward the centre, harder the
- * farther out, with a gust and its sound, instead of meeting vanilla's square wall far off in the void. Vehicles are
- * blown with their riders. Spectators drift free. The border's own damage (through the disc distance) still applies to
- * anyone who lingers outside.
+ * The wind at a dimension's edge: a player past a disc border (DiscBorder) is blown back toward the centre, harder the
+ * farther out, with a gust and its sound, instead of meeting vanilla's square wall. Vehicles are blown with their
+ * riders. Spectators drift free. The border's own damage (through the disc distance) still applies to anyone who
+ * lingers outside. The overworld has no disc border while the Boundary Seas are on: its edge is a sea that wraps
+ * (world/sea/SeaWrap), so no wind blows there.
  */
 public final class EdgeWind {
     /** Ticks between checks. */

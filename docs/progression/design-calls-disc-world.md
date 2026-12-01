@@ -3,6 +3,30 @@
 Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over its file budget. The system is
 [docs/worldgen.md](../worldgen.md) § "The world in rings".
 
+## The Boundary Seas (Ian, 2026-12-01)
+
+"Add a 16 border radius of ocean around the edge of the world that wraps around to the ocean on the other side so you
+can circumnavigate. We'll call this area the Boundary Seas and it doesn't have to be perfectly circular as long as it
+allows wrapping and the only region that's not circular is the boundary sea." Width: **16 chunks** (256 blocks at the
+narrowest), chosen on a question card. This supersedes defaults 5 and 6 below for the overworld; the other dimensions
+keep their discs, wind and all.
+
+Defaults applied under that call (rule 10):
+
+1. **The wrap is a square (a torus).** The land is still the disc of radius 10,000; the sea fills out to the square of
+   half-side 10,256, and crossing an edge brings you in at the opposite edge on the same line, still moving. A circle
+   can't wrap onto itself without a mirror flip, so the square is the shape Ian allowed. Its corners are four wide
+   seas (about 4,100 blocks across on the diagonals) joined by 256-block straits.
+2. **The coast falls over 512 blocks.** Continentalness eases to deep ocean (-0.47) from 9,488 to the circle, so the
+   land runs down to a real shore and no Tectonic island rises past it. Wired in code at level load (`SeaWiring`),
+   not by overriding Tectonic's files, which could lose the load order.
+3. **One biome, one region.** The water past the circle is the Boundary Seas biome (deep ocean's features, darker
+   water) and every cell there is one named region, "the Boundary Seas", for discovery and the location line.
+4. **Ocean structures may generate there** (shipwrecks, monuments, ruins), as in any deep ocean.
+5. **Only players and what they ride wrap.** A boat or mount goes with its riders; dropped items, mobs and empty
+   boats drift on into the open sea past the line. Vanilla's border stands 1,024 blocks past the wrap, never seen.
+6. **Other dimensions scale from the land** (2 × 10,000), not from vanilla's now larger square.
+
 ## Ian's calls (2026-12-01)
 
 Asked after "can we optimize details about the world since we know it is a finite scope? (radius 10,000)", answered
@@ -31,14 +55,14 @@ with four lines:
 3. **Eyes of ender fly to the nearest Sealed Gate.** The `eye_of_ender_located` tag names it, and `LandmarkLocate`
    (a mixin on vanilla's structure search, which knows only rings and random spread) answers for landmark placement,
    so `/locate`, explorer maps and every landmark become findable as well.
-4. **The disc is the circle inscribed in vanilla's border.** Vanilla's square stays as the backstop and the wall a
+4. **The disc is the circle inscribed in vanilla's border.** *(Overworld superseded: the land's radius is `world_border` and vanilla's square stands past the wrap.)* Vanilla's square stays as the backstop and the wall a
    client draws (in the void); every question vanilla asks the border answers for the circle (`DiscBorder`). So
    `/worldborder` still works, and the disc follows it. Options were a separate radius (two borders to keep in step)
    or a border mod (Chunky Border: another jar, enforcement by teleport, and vanilla's own checks still square).
-5. **The edge is a wind, not a wall.** Past the circle a player is blown back toward the centre, harder the farther
+5. **The edge is a wind, not a wall.** *(Overworld superseded by the Boundary Seas; other dimensions still.)* Past the circle a player is blown back toward the centre, harder the farther
    out, with a gust and its sound; a player who steps off the void edge is caught and set back on land. Diegetic, and
    no wall to draw. Border damage still applies to anyone who lingers.
-6. **The edge is a true circle.** In a chunk the edge runs through, the columns past it are emptied after the noise
+6. **The edge is a true circle.** *(Superseded by the Boundary Seas: `VoidCut` is gone.)* In a chunk the edge runs through, the columns past it are emptied after the noise
    fill (`VoidCut`), not left as a staircase of whole chunks.
 7. **The server's pregen is a circle round the Foundry** (radius 1,728, the same 37,000 chunks as the old square,
    worked from the centre out). The host's own world still has no pregen; that was a proposal Ian didn't take up.

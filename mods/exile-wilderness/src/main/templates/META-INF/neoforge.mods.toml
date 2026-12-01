@@ -16,7 +16,7 @@ The world generation thread's content: redwood groves and giant redwoods first; 
 # Opens BlockEntityType.validBlocks so redwood signs use the vanilla sign block entities and renderers.
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"
-# The void beyond the world border (world/rings/VoidEdge).
+# The Boundary Seas' coast (SeaHolderMixin), the disc border and landmark locating.
 [[mixins]]
     config="exile_wilderness.mixins.json"
 
