@@ -2,12 +2,8 @@
   "buildingItemId": "satiscraftory:belt_mk1",
   "inputs": [
     {
-      "amount": 1,
-      "tag": "c:plates/plastic"
-    },
-    {
-      "amount": 1,
-      "tag": "c:plates/steel"
+      "amount": 16,
+      "itemId": "satiscraftory:belt_mk1"
     }
   ]
 }

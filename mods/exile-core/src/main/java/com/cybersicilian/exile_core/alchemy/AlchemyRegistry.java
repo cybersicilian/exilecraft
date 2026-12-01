@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.resources.ResourceLocation;
 import com.mojang.serialization.Codec;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -102,6 +105,27 @@ public final class AlchemyRegistry {
     public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");
     /** Brushed from a living gilded critter (critters/GiltBrushing, #488); the Gilded finish. */
     public static final DeferredItem<Item> GILT = ITEMS.registerSimpleItem("gilt");
+
+    /**
+     * The seven keystone herbs (#1310): each a plant ({@code exile_core:<herb>}, replanted from its item) whose flower
+     * opens only at its moment, and the picked flower ({@code exile_core:<herb>_bloom}), the cauldron's ingredient.
+     * Flickerroot glows faintly while open, so a cave of it blinks.
+     */
+    public static final Map<KeystoneHerbBlock.Herb, DeferredBlock<KeystoneHerbBlock>> HERBS = new EnumMap<>(KeystoneHerbBlock.Herb.class);
+    public static final Map<KeystoneHerbBlock.Herb, DeferredItem<Item>> HERB_BLOOMS = new EnumMap<>(KeystoneHerbBlock.Herb.class);
+
+    static {
+        for (KeystoneHerbBlock.Herb h : KeystoneHerbBlock.Herb.values()) {
+            int glow = h == KeystoneHerbBlock.Herb.FLICKERROOT ? 6 : 0;
+            DeferredBlock<KeystoneHerbBlock> b = BLOCKS.registerBlock(h.getSerializedName(), p -> new KeystoneHerbBlock(h, p),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().randomTicks()
+                            .sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)
+                            .lightLevel(s -> s.getValue(KeystoneHerbBlock.BLOOM).open() ? glow : 0));
+            HERBS.put(h, b);
+            ITEMS.registerSimpleBlockItem(b);
+            HERB_BLOOMS.put(h, ITEMS.registerSimpleItem(h.getSerializedName() + "_bloom"));
+        }
+    }
 
     // --- attachment ---
     /** The player's alchemy: Ledger, used elements, active brews. Kept through death; active brews end at death. */

@@ -10,7 +10,7 @@
       "translate": "exile_core.adv.alchemy.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/mud_bricks.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/alchemy.png",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false

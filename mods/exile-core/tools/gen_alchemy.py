@@ -24,16 +24,16 @@ OUT = sys.argv[1]  # mods/exile-core/src/main/resources
 DATA = os.path.join(OUT, "data/exile_core/exile")
 
 # ---------------------------------------------------------------- ingredients
-# id: (placeholder items, legs, element, display name)
+# id: (items, legs, element, display name); items are vanilla placeholders unless the pack has its own
 ING = {
     # keystone herbs
-    "sunwort": (["minecraft:dandelion"], [(0, 3), (1.5, 0.5)], None, "Sunwort"),
-    "nightlace": (["minecraft:blue_orchid"], [(2.5, 0), (0.8, 0.8), (-0.3, 1.0)], None, "Nightlace"),
-    "flickerroot": (["minecraft:glow_lichen"], [(1, 0.7), (1, -1.4), (1, 1.4), (1, -0.7)], None, "Flickerroot"),
-    "rainleaf": (["minecraft:fern"], [(0, 5)], None, "Rainleaf"),
-    "frostspine": (["minecraft:azure_bluet"], [(0, 3), (0.7, -0.5), (0.3, -1)], None, "Frostspine"),
-    "gravebell": (["minecraft:wither_rose"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
-    "cinderbloom": (["minecraft:crimson_fungus"], [(-3, 0)], None, "Cinderbloom"),
+    "sunwort": (["exile_core:sunwort_bloom"], [(0, 3), (1.5, 0.5)], None, "Sunwort"),
+    "nightlace": (["exile_core:nightlace_bloom"], [(2.5, 0), (0.8, 0.8), (-0.3, 1.0)], None, "Nightlace"),
+    "flickerroot": (["exile_core:flickerroot_bloom"], [(1, 0.7), (1, -1.4), (1, 1.4), (1, -0.7)], None, "Flickerroot"),
+    "rainleaf": (["exile_core:rainleaf_bloom"], [(0, 5)], None, "Rainleaf"),
+    "frostspine": (["exile_core:frostspine_bloom"], [(0, 3), (0.7, -0.5), (0.3, -1)], None, "Frostspine"),
+    "gravebell": (["exile_core:gravebell_bloom"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
+    "cinderbloom": (["exile_core:cinderbloom_bloom"], [(-3, 0)], None, "Cinderbloom"),
     "yarrow": (["minecraft:oxeye_daisy"], [(0, 2), (0.3, 0.5)], None, "Yarrow"),
     "meadowsweet": (["minecraft:lily_of_the_valley"], [(0, 1.5), (-0.8, 0.3)], None, "Meadowsweet"),
     # movement and the body

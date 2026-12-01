@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,15 +15,21 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -31,7 +38,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A workshop appliance Core makes (docs/workshops-in-the-world.md): the table reads it by its tags, and it holds the
  * batch it works (#1156). Use it with a batch in to work a stroke (#1158: bare hands, or the workshop's tool for a
  * harder one); use it when it is done to take the products. Its {@link Look} is how it shows that it is working and
- * that it is done (#1161).
+ * that it is done (#1161). It faces whoever placed it (#1189: the tub's tap, the hearth's ash-pit mouth, the cupel
+ * hearth's tuyere and the retort's beak are drawn on its front); its shape is the same whichever way it faces.
  */
 public final class ApplianceBlock extends BaseEntityBlock {
     /**
@@ -44,6 +52,7 @@ public final class ApplianceBlock extends BaseEntityBlock {
                 SoundEvents.BREWING_STAND_BREW, SoundEvents.WOOD_HIT);
     }
 
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final MapCodec<ApplianceBlock> CODEC = simpleCodec(p -> new ApplianceBlock(box(0, 0, 0, 16, 16, 16), Look.PLAIN, p));
 
     private final VoxelShape shape;
@@ -53,7 +62,22 @@ public final class ApplianceBlock extends BaseEntityBlock {
         super(props);
         this.shape = shape;
         this.look = look;
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rot) { return state.setValue(FACING, rot.rotate(state.getValue(FACING))); }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) { return state.rotate(mirror.getRotation(state.getValue(FACING))); }
 
     public Look look() { return look; }
 

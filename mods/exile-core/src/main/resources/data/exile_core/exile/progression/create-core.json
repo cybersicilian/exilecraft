@@ -14295,6 +14295,82 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_commons:charter",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:coin_cannon",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:coin_die",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing"
+    },
+    {
+      "id": "exile_commons:copper_coin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:copper_coin_pile",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:diamond_chip",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:diamond_chip_pile",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:gold_coin",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:gold_coin_pile",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:market_stall",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:outpost_deed",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:silver_coin",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:silver_coin_pile",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:town_ledger",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:trade_post",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "extendedwrenches:extended_wrench",
       "act": -1,
       "change": "cut"

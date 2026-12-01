@@ -69,6 +69,10 @@
   "biome.exile_wilderness.hazel_coppice": "Hazel Coppice",
   "item.exile_wilderness.atlas": "Atlas",
   "item.exile_wilderness.atlas.contents": "%s maps, %s blank sheets",
+  "screen.exile_wilderness.atlas.held": "%s maps here · %s blank sheets",
+  "screen.exile_wilderness.atlas.blocks": "%s blocks",
+  "screen.exile_wilderness.atlas.empty": "No maps of this land yet. Drop a filled map or paper on the atlas in your inventory, and carry it.",
+  "screen.exile_wilderness.atlas.hint": "Drag to pan · Scroll to zoom · Space finds you",
   "curios.identifier.atlas": "Atlas",
   "exile_wilderness.discovered_by": "Discovered by %s",
   "exile_wilderness.place_in": "%s in %s"

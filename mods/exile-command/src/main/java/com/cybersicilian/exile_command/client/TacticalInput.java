@@ -34,17 +34,19 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * The view's mouse and keys. Left drag selects (shift adds), double click selects a kind, right click moves or
- * attacks (shift queues the move), A or P arms attack-move or patrol for the next left click, V steps the
+ * attacks (shift queues the move), A or P arms attack-move or patrol for the next left click, F or B a volley or a
+ * shield wall (#1048, square to the way the camera looks), V steps the
  * selection's stance, H holds, R releases, period finds the next idle unit, Ctrl-A selects all in sight, Ctrl and
  * a digit makes or refills that squad, the digit selects it (twice turns to it), Tab shows the roster.
  */
 final class TacticalInput {
-    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F, WORK_MARK = 0xFF9FFF7F;
+    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F, WORK_MARK = 0xFF9FFF7F,
+            VOLLEY_MARK = 0xFFFF9F40, WALL_MARK = 0xFFB8C4FF;
     private static final double CLICK_SLOP = 4, TURN_PER_PIXEL = 0.3, GRAB_PER_PIXEL = 0.004;
     private static final long DOUBLE_CLICK_MS = 300;
 
     private final TacticalScreen screen;
-    /** ATTACK_MOVE or PATROL while waiting for the click that places it. */
+    /** ATTACK_MOVE, PATROL, VOLLEY or SHIELD_WALL while waiting for the click that places it. */
     @Nullable OrderKind armed;
     @Nullable double[] dragStart;
     private double rightTravel;
@@ -103,6 +105,8 @@ final class TacticalInput {
                 else arm(OrderKind.ATTACK_MOVE);
             }
             case GLFW.GLFW_KEY_P -> arm(OrderKind.PATROL);
+            case GLFW.GLFW_KEY_F -> arm(OrderKind.VOLLEY);
+            case GLFW.GLFW_KEY_B -> arm(OrderKind.SHIELD_WALL);
             case GLFW.GLFW_KEY_V -> stance();
             case GLFW.GLFW_KEY_PERIOD -> nextIdle();
             case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
@@ -277,16 +281,28 @@ final class TacticalInput {
         }
     }
 
-    /** Sends a ground order (move, attack-move, patrol) to the block under the cursor. */
+    /**
+     * Sends a ground order (move, attack-move, patrol, volley, shield wall) to the block under the cursor. A drill
+     * order off the town's land goes to the server anyway, which refuses it with a knock out at the spot (no text).
+     */
     private void place(OrderKind kind, double x, double y) {
         BlockPos at = groundAt(x, y);
         if (at == null || screen.selected.isEmpty()) return;
-        if (!screen.land.contains(at.getX() + 0.5, at.getZ() + 0.5)) {
+        boolean onLand = screen.land.contains(at.getX() + 0.5, at.getZ() + 0.5);
+        boolean drill = kind == OrderKind.VOLLEY || kind == OrderKind.SHIELD_WALL;
+        if (!onLand && !drill) {
             screen.toast(Component.translatable("message.exile_command.outside_town"));
             return;
         }
-        send(kind, at, -1, Screen.hasShiftDown() && kind != OrderKind.PATROL, Stance.DEFENSIVE);
-        int color = kind == OrderKind.ATTACK_MOVE ? ATTACK_MARK : kind == OrderKind.PATROL ? PATROL_MARK : MOVE_MARK;
+        send(kind, at, -1, Screen.hasShiftDown() && (kind == OrderKind.MOVE || kind == OrderKind.ATTACK_MOVE), Stance.DEFENSIVE);
+        if (!onLand) return;
+        int color = switch (kind) {
+            case ATTACK_MOVE -> ATTACK_MARK;
+            case PATROL -> PATROL_MARK;
+            case VOLLEY -> VOLLEY_MARK;
+            case SHIELD_WALL -> WALL_MARK;
+            default -> MOVE_MARK;
+        };
         screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), color);
     }
 
@@ -302,7 +318,8 @@ final class TacticalInput {
 
     private void send(OrderKind kind, BlockPos target, int entity, boolean queue, Stance stance) {
         if (screen.selected.isEmpty() || Minecraft.getInstance().getConnection() == null) return;
-        PacketDistributor.sendToServer(new CommandNetwork.Command(List.copyOf(screen.selected), kind, target, entity, queue, stance));
+        PacketDistributor.sendToServer(new CommandNetwork.Command(List.copyOf(screen.selected), kind, target, entity, queue, stance,
+                Direction.fromYRot(TacticalView.yaw())));
     }
 
     /** The nearest of {@code candidates} under screen point (x, y). */

@@ -16,7 +16,7 @@
       "translate": "exile_core.adv.apiary.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/honeycomb_block.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/apiary.png",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false

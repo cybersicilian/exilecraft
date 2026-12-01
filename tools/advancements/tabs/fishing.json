@@ -4,7 +4,7 @@
   "title": "Fishing",
   "description": "A line in the water and a long wait. Every river has its own fish.",
   "icon": "tconstruct:fishing_rod",
-  "background": "minecraft:textures/block/prismarine_bricks.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/fishing.png",
   "opens": [
     {
       "kind": "have",

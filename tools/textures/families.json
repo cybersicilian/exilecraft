@@ -53,7 +53,8 @@
   {"glob": "mods/exile-core/*/textures/block/charcoal_pile.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-core/*/textures/block/crafting_stump_inlay.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-compat/*/textures/block/snuffed/**", "by": "tools/extinguish/gen_snuffed.py (#639): each burning block's own texture with its flame charred, so it keeps that block's UV layout"},
-  {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"}
+  {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"},
+  {"glob": "mods/exile-core/*/textures/block/herb/*.png", "by": "tools/textures/keystone_herbs.py (#1310): the keystone herbs in bud and bloom"}
  ],
  "families": [
   {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:#exile_frontier:foundry_breakers", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [

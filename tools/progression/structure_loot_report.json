@@ -11657,17 +11657,18 @@
     "gear minecraft:fishing_rod",
     "gear minecraft:wooden_hoe",
     "gear minecraft:wooden_shovel",
+    "late exile_core:cauldron",
     "late minecraft:angler_pottery_sherd",
     "late minecraft:archer_pottery_sherd",
     "late minecraft:brewer_pottery_sherd",
-    "late minecraft:cauldron",
     "late minecraft:explorer_pottery_sherd",
     "late minecraft:friend_pottery_sherd",
     "late minecraft:heartbreak_pottery_sherd",
     "late minecraft:mud",
     "late minecraft:skull_pottery_sherd",
     "late minecraft:spruce_boat",
-    "late minecraft:spruce_planks"
+    "late minecraft:spruce_planks",
+    "merge minecraft:cauldron"
    ]
   },
   "nova_structures:archaelogy/conduit_ruin": {
@@ -19739,10 +19740,11 @@
    ],
    "changes": [
     "emerald->coin",
+    "late exile_core:cauldron",
     "late minecraft:bucket",
-    "late minecraft:cauldron",
     "late minecraft:diamond",
-    "late minecraft:iron_ingot"
+    "late minecraft:iron_ingot",
+    "merge minecraft:cauldron"
    ]
   },
   "trek:overworld/medium/tower_of_ice": {

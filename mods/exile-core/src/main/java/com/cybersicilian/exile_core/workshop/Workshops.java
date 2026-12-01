@@ -58,9 +58,10 @@ public final class Workshops {
     public static final DeferredBlock<ApplianceBlock> ROASTING_HEARTH = appliance("roasting_hearth", MapColor.STONE, SoundType.STONE,
             Block.box(0, 0, 0, 16, 8, 16), new ApplianceBlock.Look(ParticleTypes.SMOKE, ParticleTypes.LAVA,
                     SoundEvents.FIRE_EXTINGUISH, SoundEvents.GRAVEL_HIT));
-    /** Distil and sublime: cinnabar to quicksilver, bone ash to phosphorus. Done: beads in the receiver. */
+    /** Distil and sublime: cinnabar to quicksilver, bone ash to phosphorus. Done: beads in the receiver. Its shape covers
+     *  the receiver beside the bulb whichever way it faces. */
     public static final DeferredBlock<ApplianceBlock> RETORT = appliance("retort", MapColor.COLOR_LIGHT_GRAY, SoundType.GLASS,
-            Block.box(3, 0, 3, 13, 14, 13), new ApplianceBlock.Look(ParticleTypes.CLOUD, ParticleTypes.DRIPPING_DRIPSTONE_WATER,
+            Block.box(1, 0, 1, 15, 12, 15), new ApplianceBlock.Look(ParticleTypes.CLOUD, ParticleTypes.DRIPPING_DRIPSTONE_WATER,
                     SoundEvents.BOTTLE_FILL, SoundEvents.GLASS_HIT));
     /** Cupel: lead on bone ash gives silver. Done: the silver flashes as the last lead goes. */
     public static final DeferredBlock<ApplianceBlock> CUPEL_HEARTH = appliance("cupel_hearth", MapColor.TERRACOTTA_WHITE, SoundType.STONE,

@@ -425,7 +425,7 @@ r(CEI, "mechanic:deployer_xp", "Deployer and crushing-wheel XP", "mechanic", "-"
   rep="Liquid Resonance from machines", notes="deployerKillDropXp/MineDropXp/CollectXp/MendItem and crushingWheelKillDropXp false")
 r(CEI, "mechanic:bulk_salvaging", "Bulk salvaging (fan through infused dragon's breath)", "mechanic", 8, "dragon's breath", "keep", mech="none")
 r(CEI, "recipe:create_enchantment_industry:grinding/*", "Grinding XP items into fluid", "recipe", "-", "", "cut", mech="datapack",
-  rep="create_enchantment_industry:mixing/liquid_resonance", notes="experience nuggets and blocks are cut (create-core asked)")
+  rep="create_enchantment_industry:experience (the interim mixing/liquid_resonance recipe)", notes="experience nuggets and blocks are cut (create-core asked)")
 
 # ======================================================================= Patchouli, GuideME
 r("patchouli", "patchouli:*", "Patchouli guide books", "item", 0, "-", "hide", mech="datapack", rep="The Ledger (#51)",

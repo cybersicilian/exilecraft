@@ -2,20 +2,8 @@
   "buildingItemId": "manifold:machine",
   "inputs": [
     {
-      "amount": 8,
-      "tag": "c:plates/nickel"
-    },
-    {
-      "amount": 4,
-      "tag": "c:silicon"
-    },
-    {
-      "amount": 2,
-      "tag": "c:gems/certus_quartz"
-    },
-    {
-      "amount": 8,
-      "tag": "c:wires/copper"
+      "amount": 1,
+      "itemId": "manifold:machine"
     }
   ]
 }

@@ -31,5 +31,13 @@
   ],
   "dislikes": [
     "#c:is_snowy"
+  ],
+  "wares": [
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1,
+      "copper": 16,
+      "per_day": 2
+    }
   ]
 }

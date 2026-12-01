@@ -68,6 +68,9 @@ the player is in one. Tracked in [#262](https://github.com/cybersicilian/friends
 
 ## Act 0: Landfall (`exile_core:landfall`, 13 have, 7 new)
 
+**2026-11-30:** superseded by the node map in [progression/acts/act-0-landfall.md](progression/acts/act-0-landfall.md):
+the closer is now the capstone `copper_sings` (the Cracked Tuning Fork), not Copper.
+
 Opener: waking in the pod. Closer: Copper (casting), which opens the Tolling Ring.
 
 | Lead | After | Steps | Opens | Status |

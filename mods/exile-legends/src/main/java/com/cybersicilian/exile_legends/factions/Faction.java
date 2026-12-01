@@ -35,9 +35,16 @@ public record Faction(String id, String name, List<String> requires, List<String
      * A friendly town's resident from this faction (docs/mob-uses-and-factions.md § 4): one of its members, living as
      * the Commons specialist {@code resident} names ({@code data/<ns>/exile/townsfolk/<path>.json}: its name, its
      * shop of the faction's goods, its arrival kind {@code faction}), and doing an extra town {@code role} if one is
-     * given (an Exile Command role, e.g. {@code medic}; empty for none).
+     * given (an Exile Command role, e.g. {@code medic}; empty for none). A {@code work} names a town job of Legends'
+     * own instead of a shop: {@link #DELVE} (the kobold delver works the town's Resource Node, {@link Delvers}).
      */
-    public record Envoy(String entity, String resident, String role) {
+    public record Envoy(String entity, String resident, String role, String work) {
+        /** The kobold delver's work (#1283): it draws from the nearest Resource Node into the town's storage. */
+        public static final String DELVE = "delve";
+
+        public boolean delves() {
+            return DELVE.equals(work);
+        }
     }
 
     /**
@@ -88,7 +95,9 @@ public record Faction(String id, String name, List<String> requires, List<String
         String entity = e.has("entity") ? e.get("entity").getAsString() : "";
         if (!members.contains(entity)) throw new IllegalArgumentException(id + ": the envoy must be a member, not " + entity);
         if (!e.has("resident")) throw new IllegalArgumentException(id + ": the envoy needs a resident (its townsfolk file)");
-        return Optional.of(new Envoy(entity, e.get("resident").getAsString(), e.has("role") ? e.get("role").getAsString() : ""));
+        String work = e.has("work") ? e.get("work").getAsString() : "";
+        if (!work.isEmpty() && !Envoy.DELVE.equals(work)) throw new IllegalArgumentException(id + ": no envoy work called " + work);
+        return Optional.of(new Envoy(entity, e.get("resident").getAsString(), e.has("role") ? e.get("role").getAsString() : "", work));
     }
 
     private static List<String> strings(JsonObject o, String key) {

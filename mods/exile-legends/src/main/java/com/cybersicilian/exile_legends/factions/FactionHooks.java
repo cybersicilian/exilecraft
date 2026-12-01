@@ -56,6 +56,7 @@ public final class FactionHooks {
         game.addListener(FactionHooks::onChangeTarget);
         Envoys.register();
         Enlistment.register(game);
+        if (net.neoforged.fml.ModList.get().isLoaded("jd_resource_nodes")) Delvers.register(game);   // #1283
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */

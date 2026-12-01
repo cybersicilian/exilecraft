@@ -8509,10 +8509,52 @@
       "level": 1
     },
     {
+      "id": "exile_core:cinderbloom",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cinderbloom_bloom",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:flickerroot",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:flickerroot_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
       "id": "exile_core:fossil",
       "act": 0,
       "change": "keep",
       "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:frostspine",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:frostspine_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
       "level": 1
     },
     {
@@ -8523,10 +8565,38 @@
       "level": 1
     },
     {
+      "id": "exile_core:gravebell",
+      "act": 2,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:gravebell_bloom",
+      "act": 2,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
       "id": "exile_core:malachite",
       "act": 0,
       "change": "keep",
       "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:nightlace",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:nightlace_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
       "level": 1
     },
     {
@@ -8544,9 +8614,37 @@
       "level": 1
     },
     {
+      "id": "exile_core:rainleaf",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:rainleaf_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
       "id": "exile_core:rubber_seed",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_core:sunwort",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:sunwort_bloom",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
     },
     {
       "id": "exile_genomics:breeders_loupe",

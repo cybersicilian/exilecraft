@@ -1,0 +1,34 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "satiscraftory:screws"
+    }
+  },
+  "pattern": [
+    "SXSXS",
+    "SE ES",
+    "SXSXS",
+    "  R  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "satiscraftory:miner_mk1"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "satiscraftory"
+    }
+  ]
+}

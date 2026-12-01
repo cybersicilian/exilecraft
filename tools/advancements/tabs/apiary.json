@@ -4,7 +4,7 @@
   "title": "The Apiary",
   "description": "A wild bee in a scoop. Kept, crossed and housed, a hive gives more than honey.",
   "icon": "complicated_bees:princess",
-  "background": "minecraft:textures/block/honeycomb_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/apiary.png",
   "opens": [
     {
       "kind": "have",

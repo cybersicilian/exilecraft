@@ -1,5 +1,5 @@
 {
-  "_note": "The 30-skill layout's new jobs (#548), fired by event/SkillActs and mixin/EnchantActMixin. XP is xp + per_level x the act's level: a mend's effect amplifier, a horn call's hostiles in earshot (up to 4), an enchant's levels. A \"skill\" may be a list, so a niche skill can share an act.",
+  "_note": "The 30-skill layout's new jobs (#548), fired by event/SkillActs and mixin/EnchantActMixin (exile_core:dye_vat by mixin/DyeVatMixin: dyeing at a dye vat in a textile room, #1188). XP is xp + per_level x the act's level: a mend's effect amplifier, a horn call's hostiles in earshot (up to 4), an enchant's levels. A \"skill\" may be a list, so a niche skill can share an act.",
   "exile_core:hunt": { "skill": "hunting", "xp": 6 },
   "exile_core:breed": { "skill": "husbandry", "xp": 8 },
   "exile_core:shear": { "skill": "husbandry", "xp": 3 },
@@ -10,5 +10,6 @@
   "exile_core:charge": { "skill": "siegecraft", "xp": 4 },
   "exile_core:enchant": { "skill": "enchanting", "xp": 3, "per_level": 2 },
   "exile_core:drive": { "skill": ["exploration", "engineering"], "xp": 4 },
-  "exile_core:minion_kill": { "skill": "summoning", "xp": 4 }
+  "exile_core:minion_kill": { "skill": "summoning", "xp": 4 },
+  "exile_core:dye_vat": { "skill": "tailoring", "xp": 2 }
 }

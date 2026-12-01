@@ -5,7 +5,7 @@
   "title": "Heat and Storm",
   "description": "Its gimbal still turns. With it, I could stay in the air.",
   "icon": "exile_frontier:kindled_crucible",
-  "background": "minecraft:textures/block/basalt_side.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
   "nodes": {
     "regent": {
       "after": [

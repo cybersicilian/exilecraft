@@ -1438,3 +1438,188 @@ issue's defaults are taken for the rest:
    placeholder items (`gen_alchemy.py` `ING`: dandelion, blue orchid, fern and so on) with no bloom condition. Rewriting
    it to grow plants would duplicate bone meal and the hive draught's bees, so it waits for herb blocks that bloom,
    tracked in #1310; brewed meanwhile, it cues a refusal.
+
+## Volley and shield wall orders (#1048)
+
+Defaults applied for the two drill orders taken from Villager Recruits (Ian's call: `DESIGN-CALLS.md` § "command post:
+from Villager Recruits"). Numbers are in `exile-rules` `command/Volley` and `command/ShieldWall`.
+
+1. **Archers loose together on one beat.** Every volleying unit looses on the same tick, every 30 ticks (a skeleton's
+   pace and the shot cooldown ordered archers already have), so a line fires as one. No draw-up delay.
+2. **A high arc, no lower than 45 degrees, up to 88.** The arc is solved by flying an arrow as Minecraft does (speed
+   1.6, drag 0.99, gravity 0.05) and taking the steep solution, so arrows drop over a wall; a spot under 3 blocks off
+   gets the 88-degree arc and lands a little past it. Scatter is inaccuracy 6, a few blocks of rain.
+3. **Reach 24 blocks; further out the archer walks nearer first**, then stands. Any projectile weapon counts (bow,
+   crossbow, modded bows). Units with none hold where they stand; a volley with no archer selected is refused
+   (knock at the spot).
+4. **Arrows are the mob's own, as `Combat`'s shots are** (call 5 of the Recruits section): free and unpickable.
+5. **The wall snaps to the nearest compass direction** of the camera's facing, so the line sits on the block grid and
+   shields face a block face. Bearers stand shoulder to shoulder (1 block apart); the rest hold in ranks 1 block
+   behind, each as wide as the wall, centred. They hold with their own stance, so archers behind a wall shoot over it.
+6. **Wall bearers only block; they don't strike or chase.** A blocking mob already knocks a melee attacker back.
+7. **A wall shield wears as a player's does** (1 plus the blow, for blows of 3 or more), since a mob's shield
+   otherwise never wears; a broken shield breaks that unit out of the wall into a hold.
+8. **A wall needs a shield.** With no shield bearer selected it is refused.
+9. **No on-screen text.** F and B arm as A and P do (the existing armed line names the order); a refused volley or
+   wall knocks at the spot; the order's spot or facing is drawn as a line from the unit like a path. The key help
+   line is unchanged; the keys are in the README table.
+
+## Chemist's lab block art (#1189)
+
+1. **The four lab appliances face whoever places them** (`ApplianceBlock.FACING`, new): the tub's tap, the roasting
+   hearth's ash-pit mouth, the cupel hearth's tuyere and the retort's beak and receiver are on the front. The bench is
+   symmetric and has no facing. Existing placed appliances load facing north.
+2. **No lit or done block states.** The appliances show work and done through #1156's renderer and #1161's particles;
+   the models are drawn cold (ash, charcoal, no glow) and keep the centre and the space over it clear for those.
+3. **Lye gets its own ramp** (`palette.json` `lye`): tea-brown with an olive cast, darker than wood.
+4. **The retort's shape grows to cover its receiver** (box 1-15 by 0-12, any facing), since the receiver sits beside
+   the bulb.
+
+## Max health ceiling raised to a million (#1020)
+Vanilla clamps `generic.max_health` at 1024, and nothing in the pack lifted it: Apothic Attributes 2.11.0 has no
+attribute-range mixin or config, and AttributeFix is not in the pack. So the Slag Regent fought at 1024 instead of 1400,
+and party scaling flattened every boss past 1024 (the Gale Orrery for four, 1560; invasion leaders at x3). Exile Core now
+raises the ceiling at mod construction to `Scaling.MAX_HEALTH_CEILING`, 1,000,000 (AttributeFix's value, which
+third-party bosses are tuned against), through a `RangedAttribute` accessor (`HealthCeiling`); it only ever raises it.
+Bosses keep their designed health rather than being rebalanced under 1024. Everything in our mods that reads max health
+takes a ratio or scales with it; Commons' coin drops (about a copper per two health) now follow a boss's real
+health past 1024 too.
+
+## Exile Core's merge owners get ledger rows; vanilla's cauldron merge rolls in loot (#1309)
+
+1. **Five Exile Core owners had no row** and read as Act 0: the cauldron (Act 1, seven iron at the Forge, Alchemy 5,
+   as vanilla's row says), the alchemy bench (Act 0: bottles, glass and planks), the flask (Act 1: a flask body
+   dipped at the iron cauldron, since the clay cauldron makes only draughts), the bandage (Act 0: paper and string)
+   and the melon juice fluid (Act 1, as Farmer's Delight's melon juice). The `exile_core:combo/*` and
+   `exile_core:crafting_stump` owners are an accessory-combo id and a station kind, not items, so they get no row.
+2. **`minecraft` joins `LOOT_MERGE_MODS`.** Its one item merge is the cauldron, and the owner is the same act (1), so
+   the toxic archaeology site and Trek's tower roll the Exile Core cauldron in rings 1 and up; ring 0 still swaps it
+   for the act's materials.
+
+## Keystone herb blocks, first slice (#1310, #1029; lane herbs71)
+
+1. **Moments (defaults, `libs/exile-rules` `alchemy/KeystoneBloom`).** Sunwort: 10:30-13:30, no rain, open sky. Nightlace:
+   19:00-05:00. Flickerroot: open three minutes, closed three, each plant on its own rhythm. Rainleaf: while the world's
+   weather is rain, so it opens in deserts and savanna where no drop falls. Frostspine: 05:00-09:00 where the open air
+   reads 4 °C or less (taiga and snow; temperate winters with Serene Seasons). Gravebell: night at full moon. Cinderbloom:
+   Overworld day (the Nether keeps that clock) with lava within 2 blocks.
+2. **Picking.** Use on an open flower drops its bloom (`exile_core:<herb>_bloom`, the ingredient) and leaves the plant
+   spent until its moment passes and comes again: one bloom per plant per moment. Breaking gives the plant back (and the
+   bloom if open). Bone meal sets a new plant beside it. Soils are block tags `exile_core:keystone_soil/<herb>`.
+3. **Coax.** Drunk, it opens every keystone herb within the instant radius; thrown, those where it lands. A coaxed flower
+   stays open until picked.
+4. **Placeholder art** (vanilla flower and bush textures, as the rockhounding specimens did) until the herbs are drawn.
+   The alchemy roster still takes the vanilla placeholder items, because the herbs have no worldgen yet.
+
+## In-world vessels: stir or take back (#1097)
+
+An empty hand on a pot both took back the last ingredient (#704) and, by the vessel rule, stirs. Default: on the fire
+(Farmer's Delight's own heat reading) with nothing finished to take, it stirs (a sound and splashes, nothing moves);
+off the fire it takes the last ingredient back. No recipe asks for stirs yet ("some recipes may ask for stirs" stays
+open).
+
+## Keystone herbs in the world (#1310; lane herbs75)
+
+1. **Where they grow (defaults; biome tags `exile_core:keystone_herb/<herb>`, so a pack can widen one without code).**
+   Sunwort: plains and floral biomes (`#c:is_plains`, `#c:is_floral`), a patch in one chunk of three, since the life
+   flask needs it at Act 0. Nightlace: swamps and jungles, one in four. Rainleaf: deserts and savanna, one in five.
+   Frostspine: snowy biomes and taiga, one in four. Gravebell: `#c:is_spooky` (dark forest) one in six, a stand-in until
+   the Dissonance exists (Ian's call). Flickerroot: lush caves, small clusters on moss found by scanning down from the
+   cave air. Cinderbloom: the Nether, single plants placed only where lava is within 2 blocks (one up or down), as its
+   moment needs.
+2. **The cauldron takes the blooms.** `gen_alchemy.py` `ING` now lists `exile_core:<herb>_bloom` for the seven
+   keystone herbs (paths unchanged), so the vanilla stand-ins (dandelion, blue orchid, glow lichen, fern, azure bluet,
+   wither rose, crimson fungus) are plain flowers again. Yarrow and meadowsweet keep their vanilla items: they are
+   secondaries, not keystones.
+3. **Systema names** (`tools/bestiary/flora.csv`): sunwort *Hypericum meridianum*, nightlace *Nyctanthes reticulata*,
+   flickerroot *Lucirhiza intermittens* (the glowing plants' Lucifloraceae), rainleaf *Pluviophylla deserti*, frostspine
+   *Cryacantha matutina*, gravebell *Campanula sepulcralis*, cinderbloom *Cinerianthus lavicola* (the Nether's
+   Pyrophytaceae). Ledger rows in `nature.csv`, farming 1, at the design doc's acts (sunwort 0; nightlace, flickerroot,
+   rainleaf, frostspine 1; gravebell 2; cinderbloom 4).
+4. **Drawn, not placeholders** (`tools/textures/keystone_herbs.py`): each herb in bud and in bloom on vanilla's cross
+   model, told apart by habit (sunwort's golden stars over paired leaves, nightlace's lace umbels, flickerroot's low
+   rosette of glowing orbs with pale roots, rainleaf's cupped leaves, frostspine's frost-tipped spines and thistle head,
+   gravebell's arched stem of hanging bells, cinderbloom's charred stem and flame petals), plus the picked bloom as a
+   cut sprig. A spent plant shows its bud; the plant's item shows the bud, as vanilla's flowers show their block.
+   Petal ramps are new palette.json materials; stems are the shared foliage ramp (cinderbloom's the Nether's cinderite).
+
+## The carpenter's shop (#1187; lane rooms77)
+Construction's room around Chipped's carpenter's table (docs/workshops.md § Workshops today). Defaults taken without a card:
+
+1. **Chipped's carpenter's table is the hub; there is no carpenter's table of Core's.** As the apothecary: the room is
+   scanned from any block (`CarpenterShop.room`), so it needs no new block, ledger row or claimed recipes. The domain
+   file `exile/workshops/carpenter.json` holds only the skill (Construction) and the 48-block cap.
+2. **Who joins, by tag** (`exile_core:workshop/carpenter/*`): `bench` (`chipped:carpenters_table`), `grid` (every
+   crafting stump and the workbench, where furniture is made today), `storage` (the shared `workshop/storage` list).
+   Let's Do Meadow's woodcutter stays cut (a wood stonecutter: Chipped's benches do it). No sawhorse, lathe or glue pot:
+   each would be a new block and a new requirement, which the guard forbids; they are Ian's to add later.
+3. **The one verb: the shop's shelves feed the grid.** At a stump or workbench whose room has a carpenter's table, the
+   recipe rack also reads every shelf of the room, however far along the wall, besides the storage in the station's
+   reach (`RecipeRack.sources`; each container once). The Cooking for Blockheads rule, for the furniture maker who
+   needs planks, slabs, wool and dye from a wall of chests.
+4. **No recipes move.** Furniture stays assigned where it is (the stump by default, the workbench by ring); the stump
+   keeps `minecraft:planks` (the Act 0 guard). The rack and the stations are unchanged outside a shop.
+5. **Construction is paid as before:** the stump and workbench pay Construction per ingredient (`exile/stations`). The
+   shop adds no XP of its own (lean: one verb per room).
+6. **No ledger row; baseline untouched.** `check_workshops.py` counts workshop recipes only, and the shop has none.
+7. **Tests** (`CarpenterShopGameTest`, not run: agent test runs are on hold): the room joins by tag around the table;
+   in a shop, the stump lays sticks out from a barrel past its reach, and without the table it can't. The table cases
+   need Chipped: run with `-PwithChipped` (new flag: Chipped, Resourceful Lib, Athena).
+
+## The textile room (#1188; lane rooms77)
+Tailoring's room around the vanilla loom (docs/workshops.md § Workshops today). Defaults taken without a card:
+
+1. **The vanilla loom is the hub; there is no textile table.** As the apothecary and the carpenter's shop: the room is
+   scanned from any block (`TextileRoom.room`); `exile/workshops/textile.json` holds only the skill (Tailoring) and the
+   48-block cap. The loom already pays Tailoring per pattern woven (#829); that is unchanged.
+2. **Who joins, by tag** (`exile_core:workshop/textile/*`): `loom` (`minecraft:loom`), `vat` (Amendments'
+   `dye_cauldron`, the dye vat: it already shows its colour), `bench` (Chipped's loom table, Let's Do's sewing kit),
+   `storage` (the shared list). No spinning wheel (none in the pack), no mordants, no drying line: each would be a new
+   block or requirement, which the guard forbids; they are Ian's to add later.
+3. **The one verb: dyeing in the room trains Tailoring.** An item dyed by hand at a dye vat (Amendments' cauldron hand
+   crafting that crafted something) in a room with a loom pays the act `exile_core:dye_vat`, Tailoring 2 (the loom's
+   pattern pays 3). One payment per dip, whatever the stack, so a stack of wool is not 64 payments; each dip uses up dyed
+   water, so it can't be farmed for free. Mixing dye into water pays nothing. A vat outside a textile room pays
+   nothing. Amendments isn't a compile dependency: `mixin/DyeVatMixin` is a pseudo mixin on its
+   `CommonCauldronCode.attemptPlayerCrafting`, `require = 0`.
+4. **No recipes move; no ledger row; baseline untouched.** Cloth, carpets and banners stay where they are.
+5. **Tests** (`TextileRoomGameTest`, not run: agent test runs are on hold): the room joins by tag around the loom;
+   dyeing at a vat in the room pays Tailoring, a vat with no loom or a water cauldron pays nothing. The vat case needs
+   Amendments: run with `-PwithAmendments` (new flag: Amendments, Moonlight). The mixin itself is seen only in the pack.
+
+## Merge owners rowed; alchemy tools and the draught row (#1318; lane ledger78)
+
+1. **A glob row is an owner's row.** Of the 751 `replaced_by` ids with no row of their own, 697 are covered by another
+   row, mostly a mod or family glob (`chipped:*`, `minecraft:cherry_*`, `tconstruct:*`) that gives the act, station and skill Exile Core's
+   tables carry, so they stay on their fallback rather than gaining copies of it. `tools/progression/merge_owners.py`
+   counts an owner as rowed when any row covers it (its own, a glob or tag, the same id under a kind prefix such as
+   `fluid:` or `recipe:`, a README station, or a namespace or prefix owner some row starts with); build.py --check
+   prints a NOTE for each one left, now none.
+2. **Wrong owner ids fixed to the real ones**: Create's funnel, press, sandpaper and smart (content) observer, Botania's
+   flügel tiara, the water wheel for "Create kinetics", the biomass mush, End platinum ore, the accessory-pool
+   mechanic rows, the crafting stumps' tag, the outpost deed for "keeping", the raw hide, Quark's tiny potato.
+3. **Coins by the act table's coin column**: copper Act 0, silver Act 2, gold Act 5, the diamond chip Act 8 (the table
+   still names it platinum); piles share their coin's act. The coin die is Act 1 (iron), its strikes gated by Smithing
+   30/50/70 from `money.json`.
+4. **Draughts start at Act 0**: the clay cauldron bottles the water map's middle draughts; the bench only finishes. The
+   coating row names the iron cauldron (only the oil map holds coatings).
+5. **The keystone herbs and blooms** are #1310's rows (lane herbs75), not this lane's.
+
+## The kobold delver (#1283; lane delver80)
+
+Defaults taken for the kobolds' friendly resident (docs/mob-uses-and-factions.md § 4); Ian to confirm.
+
+1. **The delver is the kobolds' envoy with a job instead of a shop.** `legends/factions/kobolds.json` names
+   `"envoy": {"entity": "mobs_of_mythology:kobold", "resident": "exile_legends:kobold_delver", "work": "delve"}`; it
+   arrives as the other envoys do (friendly or allied, a free bedroom, the next dawn) in its own kobold body. Its
+   townsfolk file has no wares: digging is its one verb. Using it makes it say which node it digs and how far off.
+2. **Once a day it digs the town's nearest Resource Node**: the nearest loaded, unspent node within the town's ground
+   (96 blocks of its centre, the node index of #1271), 4 harvests at the node's purity (impure 4, normal 8, pure 16
+   raw ore a day), straight into the town's storage (Commons `TownStock`, the same stores shops and upkeep use). A
+   day's hand digging, well under a Satiscraftory miner.
+3. **The node carries the strain**, as after 4 hand harvests (`NodeStrainAccess.addStrain`), and only for what fit in
+   the stores; so a delver wears a normal node out in 40 days and the pressurizer (Act 7) keeps it alive, as for any
+   other harvester. No node near, a spent node or full stores: no ore that day (full stores: it says so).
+4. **It stops while the town is hostile** with the warrens, as an envoy's shop shuts; it stays housed.
+5. **No upkeep.** A resident is housed and fed as a townsperson; recruits' wants-as-upkeep (#1282) are for fighters.
+6. **It digs while its body is loaded** (the town is), as recruits are served; no catch-up for days unloaded.

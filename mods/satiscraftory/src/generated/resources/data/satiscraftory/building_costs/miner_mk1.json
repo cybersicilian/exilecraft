@@ -2,16 +2,8 @@
   "buildingItemId": "satiscraftory:miner_mk1",
   "inputs": [
     {
-      "amount": 10,
-      "tag": "c:plates/steel"
-    },
-    {
-      "amount": 16,
-      "itemId": "satiscraftory:screws"
-    },
-    {
-      "amount": 2,
-      "itemId": "minecraft:echo_shard"
+      "amount": 1,
+      "itemId": "satiscraftory:miner_mk1"
     }
   ]
 }

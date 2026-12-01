@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SRRRS",
+    "S C S",
+    "SRRRS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "manifold:container"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "manifold"
+    }
+  ]
+}

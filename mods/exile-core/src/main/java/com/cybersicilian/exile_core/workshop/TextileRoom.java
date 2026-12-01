@@ -1,0 +1,46 @@
+package com.cybersicilian.exile_core.workshop;
+
+import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ActXpTable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * The textile room (#1188, docs/workshops.md): Tailoring's room, with the vanilla loom as its hub and no table. The
+ * loom is worked as before (each pattern woven pays Tailoring, {@code mixin/LoomResultMixin}); the room is what touches
+ * it, or touches a block that does, by the workshop tags {@code exile_core:workshop/textile/*}: Amendments' dye
+ * cauldron ({@value #VAT}), Chipped's loom table and Let's Do's sewing kit, and storage. The room's one help: an item
+ * dyed by hand at a dye vat in a room with a loom pays Tailoring XP ({@code mixin/DyeVatMixin}, the act
+ * {@code exile_core:dye_vat}). Mixing dye into the water pays nothing; only dyeing a thing does.
+ */
+public final class TextileRoom {
+    public static final String DOMAIN = "textile";
+    public static final String LOOM = "loom", VAT = "vat";
+    public static final TagKey<Block> VATS =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/textile/" + VAT));
+    /** The act_xp row a dyeing in the room pays. */
+    public static final ResourceLocation DYE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dye_vat");
+
+    private TextileRoom() {}
+
+    /** The room around {@code at}, a loom or any block of the room. */
+    public static Workshop.Layout room(Level level, BlockPos at) {
+        return WorkshopScanner.room(level, at, DOMAIN);
+    }
+
+    /**
+     * {@code p} dyed something by hand at {@code vat} (a block in {@code state}): a dye vat in a room with a loom pays
+     * the {@link #DYE} act. Returns whether it paid.
+     */
+    public static boolean dyed(ServerPlayer p, Level level, BlockPos vat, BlockState state) {
+        if (!state.is(VATS) || !room(level, vat).has(LOOM)) return false;
+        return ActXpTable.award(p, DYE, null, 0) > 0;
+    }
+}

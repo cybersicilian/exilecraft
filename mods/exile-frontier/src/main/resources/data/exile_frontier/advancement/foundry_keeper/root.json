@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.foundry_keeper.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/polished_blackstone_bricks.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -265,7 +266,8 @@ public final class RecipeRack {
 
     /**
      * The player's own inventory, then every container within the station's reach (grown by the storage ladder,
-     * {@code NearbyReach}; a double chest once), then the
+     * {@code NearbyReach}) and, at a stump or workbench in a carpenter's shop, every shelf of the shop
+     * ({@link CarpenterShop}, #1187), each once (a double chest once), then the
      * packs of pack animals within it, then the stockpiles there, top layer first (#270): the same storage
      * {@code NearbyStorage} reads, so there is one craft-from-nearby rule.
      */
@@ -277,10 +279,14 @@ public final class RecipeRack {
                 com.cybersicilian.exile_core.storage.nearby.NearbyReach.INSTANCE.at(level, pos));
         List<IItemHandler> out = new ArrayList<>();
         out.add(new PlayerMainInvWrapper(player.getInventory()));
-        Set<BlockPos> skip = new HashSet<>();
+        Set<BlockPos> places = new LinkedHashSet<>();
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
-            if (q.equals(pos) || skip.contains(q) || level.getBlockEntity(q) == null) continue;
-            BlockPos at = q.immutable();
+            if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());
+        }
+        places.addAll(CarpenterShop.shelves(level, pos));   // a shop's shelves, however far along the room (#1187)
+        Set<BlockPos> skip = new HashSet<>();
+        for (BlockPos at : places) {
+            if (skip.contains(at)) continue;
             BlockState state = level.getBlockState(at);
             if (state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
                 skip.add(at.relative(ChestBlock.getConnectedDirection(state)));

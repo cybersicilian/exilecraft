@@ -5,7 +5,7 @@
   "title": "The Foundry Keeper",
   "description": "The Keeper is scrap and the Foundry's heart is cold. Below it, the way to the heat.",
   "icon": "exile_frontier:keepers_crucible",
-  "background": "minecraft:textures/block/polished_blackstone_bricks.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "nodes": {
     "sealed_door": {
       "hidden": true,

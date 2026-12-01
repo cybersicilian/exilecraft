@@ -5149,6 +5149,11 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:melon_juice",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:orange_seed",
       "act": 2,
       "change": "recipe",

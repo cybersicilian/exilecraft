@@ -5,27 +5,19 @@
   "title": "The Tolling Ring",
   "description": "The bells are quiet. Bellbronze holds a note, and a tuned core hums when I hold it.",
   "icon": "exile_frontier:bell_shard",
-  "background": "minecraft:textures/block/amethyst_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
   "nodes": {
     "night_bells": {
       "after": [
-        "exile_core:landfall/copper"
+        "exile_core:landfall/copper_sings"
       ],
-      "icon": "create:andesite_alloy",
+      "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Bells at night",
-      "description": "On clear nights there's ringing from somewhere high and far, like a service no one remembers. A fork of copper, struck right, might answer it.",
+      "description": "On clear nights there's ringing from somewhere high and far, like a service no one remembers. Struck under the open sky, the fork answers it.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "create:andesite_alloy"
-        },
-        {
-          "kind": "have",
-          "match": "minecraft:amethyst_shard"
-        },
-        {
-          "kind": "have",
-          "match": "exile_frontier:cracked_tuning_fork"
+          "kind": "hint",
+          "trigger": "exile_frontier:fork_struck"
         }
       ]
     },

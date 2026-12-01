@@ -2712,6 +2712,13 @@ written at every server start) names the cost per mod. Defaults applied; each is
     `DfuCacheTrim`): templates go two minutes after their last use, and DFU's rewrite and memo caches are emptied
     once the server has started and then every minute (they refill at about 180,000 rewrites a minute while old
     templates are upgraded). Together they took the in-world live set from 7.40 GB to 5.95 GB.
+13. **A dedicated server pregenerates around spawn through Chunky** (Exile Core `SpawnPregen`, #1317). World
+    generation in 1.21.1 runs through one serial queue, so fast flight and teleports into new land outrun it and the
+    server waits on each missing chunk. Of #1317's three roads, pregeneration needs nothing new (Chunky ships
+    server-side) and fits the group's one shared world: the first start queues 1,536 blocks around spawn (about
+    37,000 chunks), later starts resume it. Singleplayer is left alone. A parallel chunk system (Moonrise or a C2ME
+    port) stays in #1317 for later, because it needs a compat pass over the pack's ChunkMap mixins. Undo: delete
+    `exile_spawn_pregen` from the world folder to queue it again, or drop the `init` call.
 
 ## Ship and rail mods (30 Nov 2026)
 
@@ -3579,6 +3586,24 @@ progression system." Guide: [advancements.md](advancements.md).
    residents, invasions #422) are left out until it lands. `ender_dragon/eyes` checks standing in a stronghold
    (vanilla's `follow_ender_eye` is stripped). An advancement the server doesn't know (its mod missing) never blocks
    an `after` or an act's opening, as a missing lead never blocked.
+- **Tab grounds are ours, one family.** Ian, 30 Nov 2026: the advancement composition was "hideous color pairing"
+   (vanilla block textures as tab backgrounds: honeycomb, redstone, purpur, prismarine, amethyst, bookshelf). Every tab
+   now has a generated 16x16 ground at one lightness and low saturation (acts L 0.20 S 0.16 speckled stone, trades
+   L 0.24 S 0.20 grained hide); the hue alone marks the tab. Palette in `tools/advancements/grounds.py`.
+
+## Act 0's capstone and amethyst from Act 0 (#1321, 30 Nov 2026)
+
+Ian asked for a node map of Act 0's core steps ending in a first capstone
+([acts/act-0-landfall.md](acts/act-0-landfall.md)).
+
+1. **The capstone is the Cracked Tuning Fork** (`copper_sings`, challenge frame): copper casting, andesite alloy and a
+   shard that hums, the act's three threads. Act 1 opens when it is earned; the Tolling Ring tab's first node is the
+   strike (`exile_frontier:fork_struck`). Default applied: challenge frames cover act capstones as well as bosses.
+2. **Amethyst shards from Act 0, by three roads** (Ian: fixes 1 and 2 "both, but I'd also like to be able to trade
+   for it"): one in every cold camp pack, geode shards and clusters at Act 0 (Mining 1), and the Peddler's wares.
+   Defaults applied: one shard per camp, 16 copper each, two a day at the Peddler; budding amethyst and amethyst
+   blocks stay Act 2.
+3. **`turning` is required.** The first machine is part of Landfall, since the fork needs andesite alloy.
 
 ## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 
@@ -3609,6 +3634,10 @@ this". Defaults, built:
    (after the Wither, pressure 0.25) is their invasion. Worms (stationary nests) and flyers (Storm Night's verb) are
    left out. Leaves wither at pressure 0.5, and withered leaves absorb 0.4 air a minute against living leaves' 1.5,
    so a dying forest stops cleaning the air. The three lines are defaults to tune in play (#1146).
+8. **Engine buildings are crafted, not conjured** (Ian, 2026-11-30: "move the Factorio stuff into the normal
+   crafting"). The build gun no longer turns raw materials into a building: each building has a bench recipe in its
+   act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
+   lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
 
 
 ## The overworld's wild woods are Dynamic Trees (#812, #581; 30 Nov 2026)

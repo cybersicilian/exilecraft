@@ -83,6 +83,10 @@ dependencies {
     // behind ModList.isLoaded.
     compileOnly "com.cybersicilian.exile_command:exile_command:0.1.0"
     localRuntime "com.cybersicilian.exile_command:exile_command:0.1.0"
+    // Resource Nodes (mods/resource-nodes) is optional: the kobold delver digs the town's node through its api package
+    // (factions/Delvers, #1283), registered behind ModList.isLoaded.
+    compileOnly "com.jamming_dino.jd_resource_nodes:jd_resource_nodes:1.1.1-fg.1"
+    localRuntime "com.jamming_dino.jd_resource_nodes:jd_resource_nodes:1.1.1-fg.1"
 
     // Plain JUnit for the legends logic (chronicle, memories, the record), which has no Minecraft types.
     // The townsfolk, dead and reeve rules build on Commons' pure town and economy types.

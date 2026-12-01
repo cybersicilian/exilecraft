@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.warden.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false

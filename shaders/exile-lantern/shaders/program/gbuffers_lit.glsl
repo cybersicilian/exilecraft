@@ -91,7 +91,8 @@ void main() {
         vec4 nm = textureGrad(normals, texUV, dx, dy);
         bool useMap = hasNormalMap(nm) && nm.a < 0.999;
         bool generated = false;
-  #ifdef GENERATED_DEPTH // #ifdef so Iris lists the toggle (it ignores #if defined)
+  // A bare "#ifdef NAME" line so Iris lists the toggle (it ignores "#if defined" and an #ifdef with a trailing comment).
+  #ifdef GENERATED_DEPTH
     #if PBR_MODE > 1
         generated = !hasNormalMap(nm);
     #endif

@@ -140,9 +140,9 @@ public final class AlchemyEffects {
                     countsTolerance(spec, stats, thrown), true));
             recorded = true;
         }
-        // a thrown tree tonic pours where it splashes (BrewItem.throwBrew), not round whoever stood in the splash; a form
-        // is only ever taken by drinking it: a thrown Sanguine draught never turns the player it splashes
-        if (spec.instant() != null && !(thrown && (TreeTonics.is(spec.instant())
+        // a thrown tree tonic or coaxing draught pours where it splashes (BrewItem.throwBrew), not round whoever stood in
+        // the splash; a form is only ever taken by drinking it: a thrown Sanguine draught never turns the player it splashes
+        if (spec.instant() != null && !(thrown && (TreeTonics.is(spec.instant()) || KeystoneHerbBlock.COAX.equals(spec.instant())
                 || com.cybersicilian.exile_core.forms.Forms.givesForm(spec.instant())))) {
             instant(player, spec.instant(), grade);
         }
