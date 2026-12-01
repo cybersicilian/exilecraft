@@ -5,7 +5,7 @@
 
 Safe to re-run; it needs no index (Hexalia 1.3.8.3's ids are listed here, from its lang file and recipes). Writes:
   - recipe rules: the small cauldron, its brews, ladle and bottle, the two salves, the silk moth line and the gear
-    (weapons, tools and armour: the athame is the Exile Tinkers athame prefab, the rest are cut to free Tinkers builds, #1497) are removed;
+    (weapons, tools and armour: all 20 are Exile Tinkers prefabs, #1497) are removed;
   - rewritten Hexalia recipes: the four element nodes each take the Chemist's lab salt of their element, and silk
     recipes take Butterflies' silk;
   - two Hexalia biome modifiers off (lavender: Herbal Brews owns it; silk moths: Butterflies owns them);
@@ -27,40 +27,40 @@ REPORT = os.path.join(HERE, "fit_wave_1201_c_hexalia.json")
 SILK = "butterflies:silk"
 BREWS = ["arachnid_grace", "bloodlust", "daybloom", "gravebloom", "hollow_silence", "homestead", "siphon",
          "slimewalker", "spikeskin"]
-# Hexalia's gear under rule 6 (Ian, 1 Dec 2026, #1497: "Tinkers prefabs"). A piece stays as a prefab only for a verb
-# no free Tinkers build has (DESIGN-CALLS gear call 10); the rest are cut to the free build that already does it.
-# id -> (name, replaced_by, why)
-PREFAB = "exile_tinkers:athame"
-_ARMOUR = {"bloomwrap": ("tconstruct:plate_armor (Thorns, Knockback Resistance)",
-                         "Bloomwrap: reflects 15% of a blow and takes 20% off knockback. Numbers Tinkers' Thorns and "
-                         "Knockback Resistance already give any armour"),
-           "silkweave": ("immersive_armors robe prefab: Spellward (#1007); tconstruct Magic Protection",
-                         "Silkweave: magic resistance only, the robe prefab's Spellward and Tinkers' Magic Protection"),
-           "moonweave": ("immersive_armors robe prefab: Spellward (#1007); the brewer's alchemy.brew_strength (#744)",
-                         "Moonweave: magic resistance and a full-set 1.5x brew length. Both numbers: Spellward wards "
-                         "magic, and a skilled brewer's lasting already lengthens brews (#744)")}
-_PIECES = {"bloomwrap": ("hat", "robes", "leggings", "boots"),
-           "silkweave": ("hood", "mantle", "bindings", "footwraps"), "moonweave": ("hood", "mantle", "bindings", "footwraps")}
+# Hexalia's gear under rule 6 (Ian, 1 Dec 2026, #1497): "all 20 pieces become Tinkers prefabs", even where a free
+# Tinkers build overlaps. Each is exile_tinkers:<id>, built on the assembly bench, drawn with Hexalia's own model, born
+# with traits that carry its gimmick (mods/exile-tinkers/tools/gen_hexalia_prefabs.py writes its data).
+# id -> (name, act, Tinkers base, born traits, assembly-bench inputs, skill)
+_TOOL = "smithing"
+_WEAR = "tailoring"
 GEAR = {
-    "athame": ("Athame", PREFAB, "Merged into the athame prefab: a Tinkers dagger born with Ritual Edge (bleed resin, "
-               "cut lotus, carve the brazier), modifiable and graded"),
-    "briar_sickle": ("Briar Sickle", "tconstruct:kama", "Shears and clears plants in an area: Tinkers' kama"),
-    "kelpweave_blade": ("Kelpweave Blade", "tconstruct:javelin (Riptide)", "A riptide lunge in water or rain and "
-                        "mending when wet: the javelin's Riptide owns the lunge; mending is a number"),
-    "cinderhew": ("Cinderhew", "tconstruct:throwing_axe (Fiery)", "A throwable axe that burns: Tinkers' throwing axe "
-                  "with Fiery"),
-    "rootshaper": ("Rootshaper Pickaxe", "tconstruct:pickadze (Expanded)", "Pick and shovel in one with a 3x3 mode: "
-                   "Tinkers' pickadze, Expanded and FTB Ultimine"),
-    "thornbow": ("Thornbow", "tconstruct:longbow (Serrated, Crystalshot)", "Arrowless shots that bleed: any bow with "
-                 "Crystalshot (amethyst) and Serrated (shark tooth) does both"),
-    "bogshade_boots": ("Bogshade Boots", "tconstruct:plate_boots (Depth Strider, Soul Speed)",
-                       "Wades shallow water and soul sand at full stride: Depth Strider and Soul Speed"),
-    "ghostveil": ("Ghostveil", "exile_core stealth (Sight, the Rogue's Stealth meter)", "Mobs lose you at range: "
-                  "going unseen is Exile Core's Sight and the Rogue's Stealth, as the gleaner's cowl was cut for"),
+    "athame": ("Athame", 0, "dagger", "Ritual Edge (bleed resin, cut lotus, carve the brazier), off-hand attack",
+               "a small blade, a tool handle and a wild herb", _TOOL),
+    "briar_sickle": ("Briar Sickle", 1, "kama", "tilling, shears, harvest and Expanded: a wider swathe",
+                     "kama parts, an earth node and a rabbage", _TOOL),
+    "kelpweave_blade": ("Kelpweave Blade", 1, "sword", "Tide Lunge: a riptide lunge and mending, when wet",
+                        "sword parts, a water node, siren paste and siren kelp", _TOOL),
+    "cinderhew": ("Cinderhew", 1, "hand axe", "Fiery and Throwing: a burning axe that can be thrown",
+                  "hand axe parts, a fire node, a sunfire tomato and tree resin", _TOOL),
+    "rootshaper": ("Rootshaper Pickaxe", 1, "pickadze", "pathing and Expanded: pick and shovel breaking 3x3",
+                   "pickadze parts, an earth node, dream paste and tree resin", _TOOL),
+    "thornbow": ("Thornbow", 1, "longbow", "Thornshot: no arrows, and its shots make foes bleed",
+                 "longbow parts, an earth node, a rabbage and witchweed", _TOOL),
+    "bogshade_boots": ("Bogshade Boots", 1, "plate boots", "Depth Strider and Soul Speed: full stride through bog",
+                       "plating, maille, a water node, kelp and silk", _WEAR),
+    "ghostveil": ("Ghostveil", 1, "plate chestplate", "Veiled: mobs notice you at two-fifths their range",
+                  "plating, maille, two ghost ferns and silk", _WEAR),
 }
-for _set, _parts in _PIECES.items():
+_SETS = {"bloomwrap": (("hat", "robes", "leggings", "boots"), 1, "Thorns and Knockback Resistance: blows reflect, "
+                       "knockback eases", "plating, maille, an earth node, moss, a rabbage and silk"),
+         "silkweave": (("hood", "mantle", "bindings", "footwraps"), 1, "Magic Protection: the spellward cloth",
+                       "plating, maille, two silk and wool"),
+         "moonweave": (("hood", "mantle", "bindings", "footwraps"), 4, "Magic Protection and Moonwoven: the full set "
+                       "makes every brew last half again as long", "plating, maille, a celestial crystal, a phantom "
+                       "membrane and silk")}
+for _set, (_parts, _act, _traits, _inputs) in _SETS.items():
     for _p in _parts:
-        GEAR[f"{_set}_{_p}"] = (f"{_set.title()} {_p.title()}", *_ARMOUR[_set])
+        GEAR[f"{_set}_{_p}"] = (f"{_set.title()} {_p.title()}", _act, "plate armour", _traits, _inputs, _WEAR)
 # element node -> (the lab salt of its element, the element, why)
 NODES = {"fire": ("chemlib:sulfur_dust", "sulfur", "brimstone, roasted from pyrite on the hearth"),
          "water": ("exile_core:sea_salt", "sodium", "the sea's salt, from the salt pan"),
@@ -158,9 +158,9 @@ def rows():
           C(NS, f"{NS}:lavender", "Lavender (Hexalia)", "block", "herbalbrews:lavender",
             "Herbal Brews owns lavender; worldgen modifier off"),
           C(NS, f"{NS}:potted_lavender", "Potted Lavender (Hexalia)", "block", "herbalbrews:potted_lavender", "With it")]
-    for g, (name, rb, why) in GEAR.items():
-        m.append(R(NS, f"{NS}:{g}", name, "item", "-", "Not offered: see replaced_by", change="merge" if rb == PREFAB
-                   else "cut", mech="datapack", rb=rb, notes=f"Rule 6, #1497: {why}"))
+    for g, (name, *_) in GEAR.items():
+        m.append(R(NS, f"{NS}:{g}", name, "item", "-", "Not offered: see replaced_by", change="merge",
+                   mech="datapack", rb=f"exile_tinkers:{g}", notes="Rule 6, #1497: merged into its Tinkers prefab"))
     m += [R(NS, "mob:hexalia:cacofey", "Cacofey", "mob", 3, "Jungle spirit; tamed with galeberries", notes="Keep: "
             "a jungle familiar summoned at the ritual table"),
           R(NS, "structure:hexalia:herbalist_hut", "Herbalist Hut", "structure", 1, "Swamps",
@@ -168,11 +168,11 @@ def rows():
     food = [R(NS, f"{NS}:{f}", "", "item", 4 if f.startswith("galeberr") else 1 if f in ("rabbage", "mandrake_stew")
               else 0, "Hexalia crop or dish", station="" if kc < 100 else "exile:kitchen", skill="cooking",
               level=1 if kc < 100 else 5, notes=f"Food row: {kc} kcal") for f, kc in FOODS.items()]
-    gear = [R("exile_tinkers", PREFAB, "Athame", "item", 0, "Prefab (#1497): a small blade, a tool handle and a wild "
-              "herb (#hexalia:herbs) on the assembly bench", station="exile_tinkers:assembly", skill="smithing", level=1,
-              notes="verb: herbcraft's cutting (Ritual Edge): bleeds tree resin from dark oak, cottonwood and willow, "
-                    "cuts lotus blossoms, carves planks into the ritual brazier; a Tinkers dagger, modifiable and graded "
-                    "like any Tinkers piece; replaces Hexalia's athame (hidden, merged here)")]
+    gear = [R("exile_tinkers", f"exile_tinkers:{g}", name, "item", act, f"Prefab (#1497): {inputs} on the assembly "
+              "bench", station="exile_tinkers:assembly", skill=skill, level=1 if act < 2 else 20,
+              notes=f"verb: {traits}; a Tinkers {base}, modifiable and graded like any Tinkers piece, fewer slots; "
+                    f"draws Hexalia's {name.lower()} (hidden, merged here)")
+            for g, (name, act, base, traits, inputs, skill) in GEAR.items()]
     upsert(os.path.join(w.LEDGER, "magic.csv"), m)
     upsert(os.path.join(w.LEDGER, "food.csv"), food)
     upsert(os.path.join(w.LEDGER, "gear.csv"), gear)
@@ -190,7 +190,8 @@ def write_matrix():
          w.take("exile_core:chemists_bench", "part", "element nodes take the lab's sulfur, sea salt, saltpeter, "
                 "quicklime"),
          w.take("butterflies:silk", "part", "silk for the cobweb and the silk idol"),
-         w.take(PREFAB, "part", "the athame prefab bleeds resin, cuts lotus and carves the ritual brazier")],
+         w.take("exile_tinkers:assembly", "part", "Hexalia's gear: twenty Tinkers prefabs built from its nodes, herbs and "
+                "silk (the athame bleeds resin and carves the ritual brazier)")],
         leaf="Ends in the Alchemy bench and the ritual table's plants")}})
 
 

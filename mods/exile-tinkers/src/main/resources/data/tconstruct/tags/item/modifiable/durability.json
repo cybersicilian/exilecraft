@@ -10,6 +10,25 @@
     "exile_tinkers:fur_chestplate",
     "exile_tinkers:fur_leggings",
     "exile_tinkers:fur_boots",
-    "exile_tinkers:athame"
+    "exile_tinkers:athame",
+    "exile_tinkers:briar_sickle",
+    "exile_tinkers:kelpweave_blade",
+    "exile_tinkers:cinderhew",
+    "exile_tinkers:rootshaper",
+    "exile_tinkers:thornbow",
+    "exile_tinkers:bloomwrap_hat",
+    "exile_tinkers:bloomwrap_robes",
+    "exile_tinkers:bloomwrap_leggings",
+    "exile_tinkers:bloomwrap_boots",
+    "exile_tinkers:silkweave_hood",
+    "exile_tinkers:silkweave_mantle",
+    "exile_tinkers:silkweave_bindings",
+    "exile_tinkers:silkweave_footwraps",
+    "exile_tinkers:moonweave_hood",
+    "exile_tinkers:moonweave_mantle",
+    "exile_tinkers:moonweave_bindings",
+    "exile_tinkers:moonweave_footwraps",
+    "exile_tinkers:bogshade_boots",
+    "exile_tinkers:ghostveil"
   ]
 }

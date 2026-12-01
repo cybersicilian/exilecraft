@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:ghostveil",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:ghost_fern"
+    },
+    {
+      "item": "hexalia:ghost_fern"
+    },
+    {
+      "item": "butterflies:silk"
+    }
+  ]
+}
