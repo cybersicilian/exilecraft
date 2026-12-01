@@ -44,7 +44,7 @@ public final class ShopGameTest {
     private static final long DIAMOND = 50;
     private static volatile boolean buyerRegistered;
 
-    /** Marks the test's stand-in forgeries, which the purse refuses as Exile Commons refuses its forged coins. */
+    /** Marks the test's stand-in forgeries, which the purse refuses. */
     private static final String FORGED = "exile_core_test_forged";
 
     static {

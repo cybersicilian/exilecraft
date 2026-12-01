@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * A trader takes no coin the purse refuses ({@link Purse#refuse}: Exile Commons' forged coins). A trade's price
- * ignores components, so a forged coin is otherwise as good as a real one in a payment slot (#506). Every merchant
+ * A trader takes no coin the purse refuses ({@link Purse#refuse}). A trade's price
+ * ignores components, so a refused coin is otherwise as good as a real one in a payment slot (#506). Every merchant
  * check goes through here: a payment that satisfies an offer, filling the slots from the inventory, the shop's
  * "can afford" count.
  */

@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
-import com.cybersicilian.exile_commons.economy.Forgery;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.PriceLevel;
 import com.cybersicilian.exile_commons.economy.Tier;
@@ -58,7 +57,7 @@ class InflationTest {
         assertEquals(1.0, e.day(P, town, 1).level(), 1e-9);
         WorldEconomy.Report r = null;
         for (int d = 2; d < 40; d++) {
-            e.see(player, 50_000, 1, d); // a hundredfold, as if from forgery; online, so seen each day
+            e.see(player, 50_000, 1, d); // a hundredfold, as if from a windfall; online, so seen each day
             r = e.day(P, town, d);
         }
         assertTrue(r.level() > 2.5, "price level should climb toward its 4x cap: " + r.level());
@@ -82,27 +81,5 @@ class InflationTest {
         double[] md = e.moneyAndDemand(P, new WorldEconomy.Census(10, 20), P.activeDays() + 1);
         assertEquals(10, md[0]);
         assertEquals(20, md[1]);
-    }
-
-    @Test
-    void forgeryIsGatedBySmithingAndImprovesWithIt() {
-        Forgery.Params f = Forgery.Params.DEFAULTS;
-        Forgery.Blank silver = Forgery.DEFAULT_BLANKS.get(Coins.Kind.SILVER);
-        assertTrue(Forgery.quality(f, silver, silver.minSmithing() - 1).isEmpty());
-        assertEquals(50, Forgery.quality(f, silver, silver.minSmithing()).orElseThrow());
-        assertEquals(100, Forgery.quality(f, silver, 99).orElseThrow());
-        assertEquals(Forgery.DEFAULT_BLANKS.get(Coins.Kind.GOLD), Forgery.blankFor(Forgery.DEFAULT_BLANKS, "c:ingots/brass").orElseThrow());
-    }
-
-    @Test
-    void goodForgeriesAndTradeSkillPassMoreOftenButBigHandfulsDrawScrutiny() {
-        Forgery.Params f = Forgery.Params.DEFAULTS;
-        double crude = Forgery.catchChance(f, 50, 1, 1);
-        double fine = Forgery.catchChance(f, 95, 1, 1);
-        double fineTrader = Forgery.catchChance(f, 95, 99, 1);
-        assertTrue(crude > fine && fine > fineTrader);
-        assertEquals(f.floorChance(), Forgery.catchChance(f, 100, 99, 1), 1e-9); // never perfectly safe
-        assertTrue(Forgery.catchChance(f, 95, 1, 64) > fine * 3);
-        assertEquals(0, Forgery.catchChance(f, 50, 1, 0));
     }
 }

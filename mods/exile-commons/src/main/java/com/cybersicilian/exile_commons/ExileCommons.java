@@ -65,8 +65,6 @@ public final class ExileCommons {
                 e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.BossKills::onDeath); // killed/<mod> flags
-        // Forged coins stay items: the purse won't take them, so they must be passed at a Town Ledger.
-        com.cybersicilian.exile_core.purse.Purse.refuse(CommonsRegistries::forged);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
         com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant
 

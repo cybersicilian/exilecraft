@@ -4133,3 +4133,15 @@ The five items #168 still held after a023aba3, each decided lean (small, plugs i
    `ExileHints.fire` call of their own: picking up a knapping stone and a tool head (`first_knap_stone`,
    `first_tool_head`), placing a campfire (`first_campfire`, which the bow drill lights) and picking up unfired clay
    (`first_unfired`). Every id in `exile/hints/first_steps.json` matches a registered item, block or tag.
+
+## Ian's calls on the content-pass questions (2026-12-01)
+
+Ian answered the content pass's question cards on 1 Dec 2026.
+
+1. **The Coin Die is cut, and forged coins with it (#1359).** Ian picked "cut the coin die entirely" over keeping
+   forgery as the coin rule's one exception or making forged coins unspendable. README rule "Coins can't be made" now
+   names it. Gone from Exile Commons: `CoinDieItem`, `economy/Forgery`, the `exile_commons:forged` data component,
+   the Ledger's pass-or-catch, the server's forgery totals (`/commons economy` no longer prints them), the
+   `forgery` block of `money.json`, the `COUNTERFEIT` relationship event, the recipe, model, texture and lang. Core's
+   `Purse.refuse` stays as a general hook (no consumer today; its GameTest uses its own stand-in), so a later refused
+   coin needs no new code. The ledger row goes, since the item no longer exists.

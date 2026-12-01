@@ -40,7 +40,7 @@ public final class CommonsCommands {
                 .then(Commands.literal("step").requires(s -> s.hasPermission(2)).executes(CommonsCommands::step)));
     }
 
-    /** The server's money: price level, where it is heading, the census behind it and what forgery has passed. */
+    /** The server's money: price level, where it is heading, and the census behind it. */
     private static int economy(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
         SettlementData data = SettlementData.get(src.getServer());
@@ -55,8 +55,7 @@ public final class CommonsCommands {
         src.sendSuccess(() -> Component.translatable("command.exile_commons.economy",
                 String.format(java.util.Locale.ROOT, f, e.level()), String.format(java.util.Locale.ROOT, f, target),
                 String.format(java.util.Locale.ROOT, "%+.1f", (e.level() / weekAgo - 1) * 100),
-                Coins.format(Math.round(md[0])), Coins.format(Math.round(md[1])),
-                Coins.format(e.forgedPassed()), Coins.format(e.forgedCaught())), false);
+                Coins.format(Math.round(md[0])), Coins.format(Math.round(md[1]))), false);
         return 1;
     }
 

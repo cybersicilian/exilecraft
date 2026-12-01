@@ -147,7 +147,7 @@ public final class Payroll {
             CoinItem coin = CommonsRegistries.coin(kind);
             while (got < wage) {
                 int want = (int) Math.min(64, (wage - got + kind.value - 1) / kind.value);
-                ItemStack t = stores.takeNear(level, near, radius, s -> s.is(coin) && !CommonsRegistries.forged(s), want, false);
+                ItemStack t = stores.takeNear(level, near, radius, s -> s.is(coin), want, false);
                 if (t.isEmpty()) break;
                 taken.add(t);
                 got += kind.value * t.getCount();
@@ -179,7 +179,7 @@ public final class Payroll {
         long have = 0;
         for (int i = 0; i < supply.getSlots(); i++) {
             ItemStack s = supply.getStackInSlot(i);
-            if (s.getItem() instanceof CoinItem coin && !CommonsRegistries.forged(s)) {
+            if (s.getItem() instanceof CoinItem coin) {
                 slots.add(i);
                 have += coin.kind.value * s.getCount();
             }

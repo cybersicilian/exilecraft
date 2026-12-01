@@ -187,7 +187,7 @@ Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Empl
   a day takes the wage. A day counts from sunrise (`dayTime / 24000`). Coins that arrive later the same day still pay
   for it, so stocking a crate late doesn't lose the day. A failed payday counts toward quitting once a day, however
   often it is tried (`Wages.Account.settle`, unit-tested).
-- Coins are taken smallest first, and only good ones (forged coins are left in the crate). The change goes back into
+- Coins are taken smallest first. The change goes back into
   the in crates as the fewest coins. A townsperson no town has on its books works unpaid, since nobody could pay them.
 - While hired they are left out of the job market, the watch and their trade's daily output, and `FolkDay`'s
   work-phase leash points at the station.

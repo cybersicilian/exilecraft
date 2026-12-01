@@ -19,8 +19,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
- * The Coin Cannon: shoots money. Each shot fires one coin, from a coin stack in the off hand when there is one
- * (forged coins too: a way to be rid of them), else the smallest coin the purse holds. The metal sets the damage,
+ * The Coin Cannon: shoots money. Each shot fires one coin, from a coin stack in the off hand when there is one else the smallest coin the purse holds. The metal sets the damage,
  * and the coin is spent, so the cannon is a sink that pulls the price level down as it is used.
  */
 public class CoinCannonItem extends Item {
