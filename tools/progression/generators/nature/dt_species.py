@@ -3,7 +3,8 @@
 
     python3 tools/progression/generators/nature/dt_species.py [--run PACK_RUN] [--check]
 
-Reads dt_woods.json beside this file (the one declaration: families, leaves and species) and writes, under
+Reads dt_woods/*.json beside this file (the one declaration, a file per wood mod: families, leaves and species; ids
+are unique across files) and writes, under
 mods/exile-core/src/main/resources:
 
     trees/exile_core/{families,leaves_properties,species}/*.json      what Dynamic Trees builds the blocks from
@@ -16,7 +17,7 @@ model gives bark and rings, the primitive leaves' blockstate gives the leaves mo
 gives the seed sprite. A wood whose mod has no jar there is written with the conventional paths and reported.
 World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept: they are choices per biome.
 
-dt_woods.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
+dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
   families.<id>: mod, log, stripped_log?, type?, burns? (default true), name (the branch's name), extra?
   leaves.<id>:   primitive, type?, extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin)
   species.<id>:  family, leaves, sapling?, name, seed_name?, extra?
@@ -237,10 +238,18 @@ def build(woods, jars):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default=os.path.join(ROOT, "pack-run"))
+    ap.add_argument("--run", default=os.path.join(ROOT, "pack-run"), help="a pack run with client/mods (worktrees: the main checkout's)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    woods = json.load(open(os.path.join(HERE, "dt_woods.json")))
+    woods = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "dt_woods", "*.json"))):
+        for section, entries in json.load(open(path)).items():
+            if section.startswith("_"):
+                continue
+            clash = set(entries) & set(woods.setdefault(section, {}))
+            if clash:
+                sys.exit(f"{os.path.basename(path)}: {section} already declared: {', '.join(sorted(clash))}")
+            woods[section].update(entries)
     jars = Jars(a.run)
     out = build(woods, jars)
     stale = []
