@@ -766,3 +766,11 @@ Defaults for the 14th invasion (`legends/invasions/drowned_muster.json`):
    stay empty.
 7. **Four waves**: five deep ones; then deep ones and two knights; then knights and a mage; then three knights and two
    mages among the deep ones. Group sizes scale with players watching as every invasion's do.
+
+## Verdigris is a pigment (#1288)
+Verdigris dust (`chemlib:copper_carbonate_dust`, crushed from patina copper, #427) had no reader until verdigris alloy
+lands (#934). Default taken: it is the blue-green pigment it was historically, so one dust makes one cyan dye on the
+crafting table (`minecraft:recipe/cyan_dye_from_verdigris`), the way lapis makes blue. It plugs into the one colour
+framework (the 16 vanilla dyes), and through cyan dye into glazes (glazed terracotta, Lili's Pottery) and the Alchemy
+tab's dyes ingredient. Not a fungicide (the pack has no crop disease) nor a patina step (a placed-copper verb would be
+new code for a builder's shortcut). The alloy stays its gear role (Sunfed) with #934.
