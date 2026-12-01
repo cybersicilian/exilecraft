@@ -113,7 +113,16 @@ public final class BestiaryPage {
             }
             if (!(model instanceof LivingEntity living)) return;
             int scale = (int) (size * 0.8f / Math.max(1f, Math.max(living.getBbHeight(), living.getBbWidth())));
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, x, y, x + size, y + size, scale, 0.0625f, mouseX, mouseY, living);
+            // the Ledger draws scaled up, but a scissor box is in screen space: map the box and the mouse out of the
+            // page's pose and draw the creature unscaled there, at the scaled size
+            org.joml.Matrix4f m = g.pose().last().pose();
+            float k = m.m00(), tx = m.m30(), ty = m.m31();
+            int sx = Math.round(tx + x * k), sy = Math.round(ty + y * k), ss = Math.round(size * k);
+            g.pose().pushPose();
+            g.pose().setIdentity();
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, sx, sy, sx + ss, sy + ss, Math.round(scale * k), 0.0625f,
+                    tx + mouseX * k, ty + mouseY * k, living);
+            g.pose().popPose();
         } catch (RuntimeException unrenderable) {
             model = null;
         }

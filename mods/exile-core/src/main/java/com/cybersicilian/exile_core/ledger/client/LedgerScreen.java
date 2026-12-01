@@ -34,7 +34,8 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * The Ledger, held open in front of you (#51; Design tab: the Ledger holds every progression surface). A leather
- * book with parchment pages, drawn over the world (no dimming, the game keeps running). Cloth bookmarks down the
+ * book with parchment pages, drawn over the world (no dimming, the game keeps running) and scaled up to fill the
+ * screen in whole screen pixels, so its ink stays sharp; tooltips are drawn afterwards at the screen's own size. Cloth bookmarks down the
  * fore-edge, in four bundles (you, your skills, what you have found, your crafts), turn the spreads; the scroll wheel
  * and the arrow keys step through them. A bookmark shows only once its spread has something on it (a skill area once
  * you train a skill there, Fish once you land one, and so on), so an early book is short. One bookmark, the Tree, is
@@ -98,6 +99,8 @@ public final class LedgerScreen extends Screen {
     private final BrewsPage brewsPage = new BrewsPage();
     private final ChartSpread chartSpread = new ChartSpread();
     private int left, top, ribbonW;
+    /** How much larger than its drawn size the book stands, so it fills the screen (snapped to whole pixels). */
+    private float k = 1f;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
     LedgerScreen(LedgerView view) {
@@ -112,8 +115,12 @@ public final class LedgerScreen extends Screen {
         ribbonW = 0;
         for (Spread s : Spread.values()) ribbonW = Math.max(ribbonW, font.width(label(s)) + 10);
         int whole = BW + ribbonW - TUCK;
-        left = Math.max(2, (width - whole) / 2);
-        top = Math.max(6, height - BH - 10);
+        float fit = Math.min((width - 8) / (float) whole, (height - 8) / (float) BH);
+        double gui = minecraft.getWindow().getGuiScale();
+        float crisp = (float) (Math.floor(fit * gui) / gui);   // whole screen pixels per book pixel keep the ink sharp
+        k = crisp > 0 ? crisp : fit;
+        left = Math.round((width / k - whole) / 2);
+        top = Math.round((height / k - BH) / 2);
     }
 
     @Override
@@ -176,15 +183,25 @@ public final class LedgerScreen extends Screen {
 
     // ---- The book --------------------------------------------------------------------------------------------
 
+    /** The book is drawn at {@link #k} times its size; everything inside works in the book's own units. */
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g, mouseX, mouseY, partialTick);
+        g.pose().pushPose();
+        g.pose().scale(k, k, 1f);
+        List<Component> tip = book(g, (int) (mouseX / k), (int) (mouseY / k));
+        g.pose().popPose();
+        if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
+    }
+
+    /** Draws the book and returns the tooltip under the mouse, which is drawn afterwards at the screen's own size. */
+    private List<Component> book(GuiGraphics g, int mouseX, int mouseY) {
         hotspots.clear();
         cover(g);
         ribbons(g);
         if (view == null) {
             g.drawCenteredString(font, tr("opening"), left + BW / 2, top + BH / 2, FADED);
-            return;
+            return null;
         }
         LedgerCtx c = new LedgerCtx(g, font, view, lp(), rp(), pageTop(), pageBottom(), mouseX, mouseY, this::hot, this::send);
         switch (spread) {
@@ -209,10 +226,10 @@ public final class LedgerScreen extends Screen {
         for (Hotspot h : hotspots) {
             if (h.in(mouseX, mouseY)) {
                 if (h.click != null) g.fill(h.x, h.y + h.h - 1, h.x + h.w, h.y + h.h, 0x553A2A1A);
-                if (h.tip != null && !h.tip.isEmpty()) g.renderComponentTooltip(font, h.tip, mouseX, mouseY);
-                break;
+                return h.tip;
             }
         }
+        return null;
     }
 
     private void cover(GuiGraphics g) {
@@ -509,7 +526,8 @@ public final class LedgerScreen extends Screen {
     // ---- Input -----------------------------------------------------------------------------------------------
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(double screenX, double screenY, int button) {
+        double mouseX = screenX / k, mouseY = screenY / k;
         if (button == 1 && open != null) {   // right-click closes the stars, back to the area
             turnTo(spread, null);
             return true;
@@ -520,7 +538,7 @@ public final class LedgerScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(screenX, screenY, button);
     }
 
     @Override
