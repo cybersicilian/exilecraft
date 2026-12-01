@@ -4046,3 +4046,16 @@ runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-Pwith
 3. **Food effects need nothing per mod.** None of the three registers its own effect; their dishes apply Farmer's
    Delight's Comfort and Nourishment, which Exile Core's `FoodEvents.onEat` strips from every food it tables, and
    vanilla effects as Farmer's Delight's own dishes do.
+
+## Jev judge: choices only, and a refused-images retry is a paid call (#79; 2026-12-01)
+
+1. **Rooms ask Jev for choices only.** TypeSafe System One answers choice questions, so Commons' `RoomJudge` no
+   longer lists the free-text `name` and `reason` fields it was never sent. A room's reason is the rules' (the
+   fixture that typed it); rooms get no generated names. If a judge that answers free text returns them anyway,
+   `RoomJudge.validate` still reads and trims them.
+2. **The text-only retry after refused images stays on the budget.** When System One turns room pictures down
+   (HTTP 400, 413, 415 or 422), `JevJudge` asks once more without them, and that second request takes a call from
+   the daily budget like any other. The budget caps HTTP calls (what the key is billed for), not questions, and a
+   free retry would let a misconfigured image path spend twice the cap.
+3. **Left for a human with the server key:** the live check of image part names, rejection codes and compression
+   against the endpoint (#79 item 5). Agents never handle the key.
