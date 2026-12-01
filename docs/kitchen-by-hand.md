@@ -27,7 +27,7 @@ of appliances you can see and use.
 | Knead dough | Prep Table (flour and water laid out) | Core | Built: Create's crafting dough is the table's |
 | Roll dough flat | Ube's Delight baking mat with the wooden rolling pin | Ube's Delight | Kept by #598; joins the kitchen as `prep`; Cooking XP still to hook; Bakery's second pin is settled in #579 |
 | Cut | Farmer's Delight cutting board with the Tinkers dagger | Farmer's Delight | Already in-world; Cooking XP still to hook |
-| Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); Garnished nuts shelled (#709); chili, cinnamon or ginger to spice mix, the Act 5 curries' seasoning (#1373) |
+| Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); Garnished nuts shelled (#709); chili, cinnamon or ginger to spice mix, the Act 2 curries' seasoning (#1373) |
 | Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
 | Press cheese | Meadow's cheese form | Meadow | Joins the kitchen as `dairy`; one cheese (DESIGN-CALLS food item 4, #580) |
 | Cure meat with salt | Larder | **Core gap** | Issue |

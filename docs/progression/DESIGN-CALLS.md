@@ -4418,7 +4418,7 @@ Left as issues, with defaults written in each: one kitchen (#1384), late-tech ti
 material-role collisions and metal gates (#1386), pack-material and element-name leftovers (#1387), blocked recipes
 (#1388), the curve (#1389), problems short of roads (#1390), emeralds in treasure pools and chicken boxes (#1391).
 
-## Spice mix, the Act 5 spice kitchen's intermediate (#1373; 2026-12-01)
+## Spice mix, an Act 2 kitchen intermediate (#1373; 2026-12-01)
 
 1. **A new Exile Core item, not Barbeque's Delight's powders.** Its cumin, pepper and chili powders only change a
    skewer's mob effect, which Core strips, and stay hidden. `exile_core:spice_mix` is one item. Its verb is
@@ -4454,3 +4454,9 @@ Incubation's nests extended from chickens to every bird in the Systema (class Av
    its species and spends the feeding. Birds that take no food (the parrot) lay but don't hatch.
 5. **Nests are block states,** as Incubation's are: `exile_core:{hay,twig}_<egg>_nest` have no item, drop the empty
    nest, and sit in `#incubation:hay_nests`/`twig_nests` (so hoes mine them). One ledger row covers them.
+
+**Ian's answers (2026-12-01), replacing call 3.** *Spice mix earlier:* the spice mix and the three curries are Act 2,
+Cooking 15 (spice mix Cooking 10 at the Prep Table), so no curry leaves its act. The chili, cinnamon and ginger it grinds
+are Act 0 wild crops. The Prep Table's pestle stays the hand road and Create's millstone the later automation road.
+*Spiced at the smokehouse:* the unspiced early sausages and smoked meats stay as they are; once the Act 5 smokehouse
+exists, it adds spiced sausage and smoked-meat variants that take spice mix. The smokehouse doesn't exist yet: #1402.
