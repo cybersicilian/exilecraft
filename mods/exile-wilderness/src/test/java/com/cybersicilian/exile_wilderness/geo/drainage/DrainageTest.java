@@ -11,9 +11,9 @@ import java.util.function.IntBinaryOperator;
 import org.junit.jupiter.api.Test;
 
 class DrainageTest {
-    private static final int SEA = 63;
+    static final int SEA = 63;
 
-    private static DrainageGrid grid(int radius, int cell, IntBinaryOperator surface) {
+    static DrainageGrid grid(int radius, int cell, IntBinaryOperator surface) {
         DrainageGrid g = DrainageGrid.around(radius, cell, SEA, 2);
         for (int j = 0; j < g.size(); j++) {
             for (int i = 0; i < g.size(); i++) {
@@ -24,7 +24,7 @@ class DrainageTest {
         return g;
     }
 
-    private static DrainageConfig config(double streamArea, int lakeMaxDepth) {
+    static DrainageConfig config(double streamArea, int lakeMaxDepth) {
         DrainageConfig d = DrainageConfig.DEFAULT;
         return new DrainageConfig(true, 16, streamArea, d.dryFloor(), d.lakeDepth(), d.lakeCells(), lakeMaxDepth,
                 d.lakeMaxCells(), d.minHalf(), d.widthScale(), d.maxHalf(), d.tunnelCover(), d.headroom(), d.jitter(),

@@ -11,7 +11,9 @@ import java.util.Arrays;
  *
  * <ul>
  *   <li><b>Streams</b>: rain falls on every cell (less in dry climates) and gathers downstream; a cell whose catchment
- *   reaches {@code streamArea} carries a stream, wider the more it carries.</li>
+ *   reaches {@code streamArea} carries a stream, wider the more it carries. On a sphere's map each cell's rain counts
+ *   the ground it stands for ({@link DrainageGrid#area}), so a catchment near the rim isn't swollen by the map's
+ *   stretch and rivers there come out as big as their land (#1616).</li>
  *   <li><b>Lakes</b>: a basin (cells the flood had to fill) holds a lake when a stream runs through it or it is deep
  *   and wide enough, standing at its brim unless that is more than {@code lakeMaxDepth} over its floor or would cover
  *   more than {@code lakeMaxCells}. Sea-level water shut in by land stays at sea level. Each lake drains out at one
@@ -34,14 +36,18 @@ public final class DrainagePlan {
     private final int[] level;
     /** A lake's water top over the cells of its basin, else DRY. */
     private final int[] lake;
+    /** Every cell the flood reached, each before the cell it drains to (heads first). */
+    private final int[] heads;
     /** Counts for the log and the info command. */
     public final Stats stats;
 
-    public record Stats(int streamCells, int lakes, int lakeCells, int wetCells, int buriedCells, int sealedWaters) {
+    /** The counts, and the length of all the streams in blocks of ground (on the ball, on a sphere's map). */
+    public record Stats(int streamCells, int lakes, int lakeCells, int wetCells, int buriedCells, int sealedWaters,
+                        double streamLength) {
     }
 
     private DrainagePlan(DrainageGrid grid, DrainageConfig config, int[] parent, int[] fill, float[] catchment,
-                         int[] level, int[] lake, Stats stats) {
+                         int[] level, int[] lake, int[] heads, Stats stats) {
         this.grid = grid;
         this.config = config;
         this.parent = parent;
@@ -49,6 +55,7 @@ public final class DrainagePlan {
         this.catchment = catchment;
         this.level = level;
         this.lake = lake;
+        this.heads = heads;
         this.stats = stats;
     }
 
@@ -62,6 +69,7 @@ public final class DrainagePlan {
         int[] fill = flood.fill();
         int[] order = flood.order();
         int sea = g.seaLevel() - 1;
+        float[] fall = rainfall(g, rain, c);
 
         float[] acc = new float[n];
         for (int k = order.length - 1; k >= 0; k--) {
@@ -69,7 +77,7 @@ public final class DrainagePlan {
             if (parent[cell] == PriorityFlood.SEA) {
                 continue;
             }
-            acc[cell] += rain == null ? 1f : (float) Math.max(c.dryFloor(), rain[cell]);
+            acc[cell] += fall[cell];
             acc[parent[cell]] += acc[cell];
         }
 
@@ -104,7 +112,7 @@ public final class DrainagePlan {
             if (parent[cell] == PriorityFlood.SEA) {
                 continue;
             }
-            acc[cell] += rain == null ? 1f : (float) Math.max(c.dryFloor(), rain[cell]);
+            acc[cell] += fall[cell];
             acc[parent[cell]] += acc[cell];
         }
 
@@ -117,6 +125,7 @@ public final class DrainagePlan {
         int lakeCells = 0;
         int wet = 0;
         int buried = 0;
+        double streamLength = 0;
         for (int cell : heads) {
             if (parent[cell] == PriorityFlood.SEA || fill[cell] <= sea) {
                 continue; // open sea, or water already level with it
@@ -131,6 +140,7 @@ public final class DrainagePlan {
             wet++;
             if (stream) {
                 streams++;
+                streamLength += g.step(cell, parent[cell]);
             }
             if (flooded) {
                 lakeCells++;
@@ -141,8 +151,21 @@ public final class DrainagePlan {
             inflow[p] = Math.min(inflow[p], top);
             fed[p] = true;
         }
-        return new DrainagePlan(g, c, parent, fill, acc, level, lake,
-                new Stats(streams, lakes, lakeCells, wet, buried, sealed));
+        return new DrainagePlan(g, c, parent, fill, acc, level, lake, heads,
+                new Stats(streams, lakes, lakeCells, wet, buried, sealed, streamLength));
+    }
+
+    /**
+     * The rain each cell adds to its catchment, in cells of full rain on the ground: its share of rain (never below
+     * the dry floor; full without a rain map) times the ground it stands for.
+     */
+    private static float[] rainfall(DrainageGrid g, float[] rain, DrainageConfig c) {
+        float[] fall = new float[g.cells()];
+        for (int k = 0; k < fall.length; k++) {
+            double share = rain == null ? 1 : Math.max(c.dryFloor(), rain[k]);
+            fall[k] = (float) (g.sphere() > 0 ? share * g.area(k) : share);
+        }
+        return fall;
     }
 
     private static boolean inBasin(DrainageGrid g, int[] fill, int k) {
@@ -255,6 +278,50 @@ public final class DrainagePlan {
             steps++;
         }
         return steps;
+    }
+
+    /** Blocks of ground walked from here to the sea along the parents, measured on the ball on a sphere's map. */
+    public double distanceToSea(int cell) {
+        double blocks = 0;
+        int steps = 0;
+        for (int c = cell; !sea(c) && steps++ <= grid.cells(); c = parent[c]) {
+            blocks += grid.step(c, parent[c]);
+        }
+        return blocks;
+    }
+
+    /** True where a stream runs: catchment enough for one, short of the sea. */
+    public boolean stream(int cell) {
+        return catchment[cell] >= config.streamArea() && !sea(cell);
+    }
+
+    /**
+     * Each stream cell's Strahler order (0 off the streams): 1 at a head, rising by one where two streams of the same
+     * order meet. How big a river system grows: on a sphere's map it falls off toward the rim with the ground (#1616).
+     */
+    public int[] orders() {
+        int n = grid.cells();
+        int[] order = new int[n];
+        int[] best = new int[n];
+        int[] ties = new int[n];
+        for (int cell : heads) {
+            if (!stream(cell)) {
+                continue;
+            }
+            int o = best[cell] == 0 ? 1 : ties[cell] >= 2 ? best[cell] + 1 : best[cell];
+            order[cell] = o;
+            int p = parent[cell];
+            if (p < 0 || !stream(p)) {
+                continue;
+            }
+            if (o > best[p]) {
+                best[p] = o;
+                ties[p] = 1;
+            } else if (o == best[p]) {
+                ties[p]++;
+            }
+        }
+        return order;
     }
 
     /** The grid's level array, for persisting alongside the surface (tests compare plans). */

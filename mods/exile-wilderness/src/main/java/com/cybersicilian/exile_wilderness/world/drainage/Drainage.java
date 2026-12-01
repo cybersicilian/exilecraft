@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.world.globe.Globes;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.google.gson.JsonParser;
 import java.io.InputStream;
@@ -140,7 +141,9 @@ public final class Drainage {
             ChunkGenerator generator = level.getChunkSource().getGenerator();
             RandomState random = level.getChunkSource().randomState();
             LandSurface land = LandSurface.of(generator, random, level);
-            DrainageGrid grid = DrainageGrid.around(radius, config.cell(), generator.getSeaLevel(), 2);
+            // Read as the sphere's map, so rain counts the ground each cell stands for (#1616).
+            DrainageGrid grid = DrainageGrid.around(radius, config.cell(), generator.getSeaLevel(), 2)
+                    .onSphere(Globes.radius(Level.OVERWORLD));
             long key = key(seed, text, grid, land);
             DrainageCache c = cache;
             float[] rain;
