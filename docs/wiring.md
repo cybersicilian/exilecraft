@@ -22,7 +22,13 @@ Tables:
   points that `@Pseudo` mixins (`MelodyPlayMixin`, `CreateTrainStopMixin`), Exile Commons' `ExposureSurveys` and
   Exile Legends' `RoadsManager.arrive` call. Programming keeps who wrote each CC: Tweaked program in
   `compat/computercraft/ProgramAuthors` (saved data; `mixin/compat/computercraft/FsApiMixin` on `fs.open`, `move` and
-  `copy`). Still without a hook: #1008.
+  `copy`). Still without a hook: #1008. `event/CrimeActs` fires the five crime acts that need no law (#1501,
+  `act_xp/crime.json`): `loot_body` (a `#exile_core:niche/searchable` kill kept 30 s with its pockets rolled, then
+  a sneak-use by it), `plunder` and `grave_rob` (goods carried off from a container in a
+  `#exile_core:niche/hostile_camps` or `niche/crypts` structure, judged when its menu closes, once per container
+  per player; Legends' raid leaders' camps through `CrimeActs.provideLeaderCamps`), `arson` (a fire set in a
+  hostile camp, or in a room `CrimeAccess.ownerOf` gives someone else, which reports `ARSON`) and `bounty` (Legends'
+  `RaidManager.onDeath`, the kill that drops a raid leader's trophy).
 - `tags/item/weapons/{blades,blunt,polearms}.json` (all train Warrior; the kind picks Warrior's moves),
   `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
   (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a

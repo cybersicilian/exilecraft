@@ -1,0 +1,79 @@
+{
+  "skill": "doing_time",
+  "area": "odd",
+  "discovered": "New skill: Doing Time. You've learned a lot in here.",
+  "trained_by": "serving a sentence in a town's jail cell (each in-game hour served, read off the sentence timer the law keeps) and breaking out of one before it ends.",
+  "stations": "None",
+  "root": {
+    "name": "Doing Time",
+    "text": "Free: names Doing Time as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "doing_time.sentence_length",
+      "at99": 0.3,
+      "text": "less sentence length"
+    },
+    {
+      "stat": "doing_time.dig_speed_improvised",
+      "at99": 0.3,
+      "text": "dig speed with improvised tools"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Model Prisoner: good behaviour cuts your sentence by a third"
+    },
+    {
+      "level": 45,
+      "text": "Shiv: make a crude blade from a cell's spoon and bed frame (trains Improvised Weapons too)"
+    },
+    {
+      "level": 70,
+      "text": "Tunnel: a spoon digs through a cell's wall, slowly, a block a night"
+    },
+    {
+      "level": 99,
+      "text": "Escape Artist: no cell holds you past one night"
+    }
+  ],
+  "branches": [
+    {
+      "id": "old_lag",
+      "name": "Old Lag",
+      "nodes": [
+        {
+          "id": "commissary",
+          "name": "Commissary",
+          "text": "buy food and a pillow from the jailer",
+          "level": 15
+        },
+        {
+          "id": "cellmate",
+          "name": "Cellmate",
+          "text": "the prisoner in the next cell tells you a rumour",
+          "level": 30
+        },
+        {
+          "id": "yard_rules",
+          "name": "Yard Rules",
+          "text": "fellow prisoners side with you in a fight",
+          "level": 50
+        },
+        {
+          "id": "file_in_a_cake",
+          "name": "File in a Cake",
+          "text": "a groupmate can bake you a way out",
+          "level": 70
+        },
+        {
+          "id": "connections",
+          "name": "Connections",
+          "text": "on release, the underworld has work for you: a fence's job on the board",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

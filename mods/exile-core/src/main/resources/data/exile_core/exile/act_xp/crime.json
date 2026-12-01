@@ -1,0 +1,8 @@
+{
+  "_comment": "Crime niche skills that need no law (#1501, docs/progression/skills-niche-6.md), fired by event/CrimeActs. Plunder and grave goods: level is the items carried off by eights (at most 8). Bounty: level is the raids the leader led before it was hunted down.",
+  "exile_core:loot_body": { "skill": "looting", "xp": 4 },
+  "exile_core:plunder": { "skill": "plundering", "xp": 3, "per_level": 1 },
+  "exile_core:grave_rob": { "skill": "grave_robbing", "xp": 5, "per_level": 1 },
+  "exile_core:arson": { "skill": "arson", "xp": 4 },
+  "exile_core:bounty": { "skill": "bounty_hunting", "xp": 10, "per_level": 6 }
+}

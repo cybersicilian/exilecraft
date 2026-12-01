@@ -157,6 +157,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.event.NicheTicks());
         game.register(new com.cybersicilian.exile_core.event.NicheMakes());
         game.register(new com.cybersicilian.exile_core.event.NicheMods());
+        game.register(new com.cybersicilian.exile_core.event.CrimeActs());   // Looting, Plundering, Grave Robbing, Arson (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);

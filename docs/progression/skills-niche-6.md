@@ -2,6 +2,10 @@
 
 **Kept (Ian, 2026-12-01):** all sixteen below, and the two new crime kinds by default. Building them is [#1501](https://github.com/cybersicilian/exilecraft/issues/1501).
 
+**Built (2026-12-01):** the five that need no law train from their acts: Looting, Plundering, Grave Robbing, Arson
+and Bounty Hunting (Exile Core `event/CrimeActs`, `exile/act_xp/crime.json`; Legends credits Bounty Hunting and
+names its raid leaders' camps). Their unlocks, perks and bonus stats, and the other eleven, are still to build.
+
 Ian, 2026-12-01: "Let's imagine some more skills to add! Looting, Plundering, Arson, various crime related ones."
 The rules, format, bar and touchstone (Dungeon Crawler Carl) are the same as [wave 1](skills-niche.md). Each skill
 has a discovery line, an action and the event that trains it, unlocks at 20, 45, 70 and 99, one branch of five verbs
@@ -116,9 +120,10 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 ### Grave Robbing
 
 - **Line:** "New skill: Grave Robbing. Respect the dead. Rob them anyway."
-- **Trained by:** digging up a burial that isn't a friend's: a grave in a crypt or barrow (D&T's crypt, the
-  Hollowed's crypts), or a townsperson's grave in a town's graveyard if Commons buries its dead (a shovel on a grave
-  block, with a structure or room lookup). A friend's GraveStone grave stays Undertaking's. A town's grave reports
+- **Trained by:** taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests (D&T's crypts and
+  graveyards, Trek's graveyard and pyramids, the desert pyramid, YUNG's zombie dungeon: `#exile_core:niche/crypts`),
+  the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A
+  friend's GraveStone grave stays Undertaking's. A town's grave reports
   VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too.
 - **Unlocks:** 20 Fresh Earth: see which graves hold goods. 45 Heirloom: an old grave can hold a lost artifact (R9).
   70 Hush Now: a grave you rob doesn't wake its occupant. 99 Barrow King: a crypt's master tomb opens without waking
@@ -148,8 +153,6 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   gout of flame hits whatever stands before it) · 70 Not Me (only the room you lit counts against you, not what it
   spreads to) · 90 Burn It Down (a hostile camp you set alight breaks: its fighters flee and its banner drops).
 - **Bonus:** −50% fire damage to you; +30% firebomb radius.
-
-Firemaking stays the lawful hearth (campfires, torches, taming a blaze); Pyrotechnics stays fireworks.
 
 ## The trade
 
@@ -280,9 +283,9 @@ Firemaking stays the lawful hearth (campfires, torches, taming a blaze); Pyrotec
 ### Bounty Hunting
 
 - **Line:** "New skill: Bounty Hunting. Dead or alive. Alive pays better."
-- **Trained by:** claiming a bounty at a town's board: a wanted poster for a named raider (Legends' raider who
-  escapes and comes back), a faction captain or a Wreckers captain. One small addition: those named foes get posters
-  on the board. Never players.
+- **Trained by:** hunting down a named raid leader (Legends' raider who escapes and comes back; the kill that drops
+  its trophy), more for each time it escaped. When the law's board (#1427) carries wanted posters for raid leaders,
+  faction captains and Wreckers captains, claiming one trains it too. Never players.
 - **Unlocks:** 20 Wanted: take a poster and its target shows on your map once you're within 128 blocks. 45 Bring
   Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty. 70 Trail: a named
   foe that escapes you leaves a trail back to its camp. 99 Most Wanted: a realm's most dangerous named foe gets a
@@ -301,8 +304,8 @@ Firemaking stays the lawful hearth (campfires, torches, taming a blaze); Pyrotec
   doc drops "or burning". A death in the fire is MURDER as well.
 - **FRAUD (severity 2).** Forged papers and dodged tolls and tithes (Forgery, Tax Evasion).
 
-Both are one line each in `libs/exile-rules` `crime/CrimeKind.java`, and each holding's charter weighs them like the
-rest (R10).
+Both are in `libs/exile-rules` `crime/CrimeKind.java` (added 2026-12-01 with the first five; Arson reports ARSON), and
+each holding's charter weighs them like the rest (R10).
 
 ## What builds first
 

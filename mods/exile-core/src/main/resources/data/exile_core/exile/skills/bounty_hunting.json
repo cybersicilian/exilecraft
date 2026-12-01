@@ -1,0 +1,79 @@
+{
+  "skill": "bounty_hunting",
+  "area": "odd",
+  "discovered": "New skill: Bounty Hunting. Dead or alive. Alive pays better.",
+  "trained_by": "hunting down a named raid leader (Legends' raider who escapes and comes back; the kill that drops its trophy), more for each time it escaped. When the law's board (#1427) carries wanted posters for raid leaders, faction captains and Wreckers captains, claiming one trains it too. Never players.",
+  "stations": "None",
+  "root": {
+    "name": "Bounty Hunting",
+    "text": "Free: names Bounty Hunting as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "bounty_hunting.bounty_coin",
+      "at99": 0.3,
+      "text": "bounty coin"
+    },
+    {
+      "stat": "bounty_hunting.damage_named_foes",
+      "at99": 0.3,
+      "text": "less damage from named foes"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Wanted: take a poster and its target shows on your map once you're within 128 blocks"
+    },
+    {
+      "level": 45,
+      "text": "Bring Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty"
+    },
+    {
+      "level": 70,
+      "text": "Trail: a named foe that escapes you leaves a trail back to its camp"
+    },
+    {
+      "level": 99,
+      "text": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title (R8)"
+    }
+  ],
+  "branches": [
+    {
+      "id": "manhunter",
+      "name": "Manhunter",
+      "nodes": [
+        {
+          "id": "description",
+          "name": "Description",
+          "text": "you know a named foe on sight in a crowd or warband",
+          "level": 15
+        },
+        {
+          "id": "manacles",
+          "name": "Manacles",
+          "text": "smithed cuffs hold a bound foe; it can't slip away",
+          "level": 30
+        },
+        {
+          "id": "stakeout",
+          "name": "Stakeout",
+          "text": "wait by a camp's road at dusk and its captain rides out",
+          "level": 50
+        },
+        {
+          "id": "no_escape",
+          "name": "No Escape",
+          "text": "a named foe you've hit can't flee the fight",
+          "level": 70
+        },
+        {
+          "id": "retainer",
+          "name": "Retainer",
+          "text": "a town whose bounties you've cleared pays you weekly to keep its roads",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}
