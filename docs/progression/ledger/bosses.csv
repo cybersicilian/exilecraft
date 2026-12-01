@@ -58,7 +58,7 @@ mowziesmobs,mowziesmobs:grottol,Grottol,item,1,creative,,,,hide,datapack,,
 mowziesmobs,mob:mowziesmobs:ferrous_wroughtnaut,Ferrous Wroughtnaut,miniboss,4,"wakes when its chamber is entered; Wrought Chamber, under the Frontier and Hardlands rings; level band 28-36",,,,loot,datapack,,"drops: steel and iron, silver coins (core: hook)"
 mowziesmobs,mob:mowziesmobs:frostmaw,Frostmaw,boss,5,wake it; sleeps in the Hardlands ring's open snow; level band 36-45,,,,loot,datapack,,"drops: cobalt, blue ice, gold coins, disc (core: hook)"
 mowziesmobs,mob:mowziesmobs:umvuthi,"Umvuthi, the Sunbird",boss,5,"enter the grove; or trade 7 gold coins for the Sun's Blessing; Umvuthana Grove, Hardlands savannas; level band 36-45",,,,loot,datapack,,"drops: gold, cobalt, gold coins (core: hook)"
-mowziesmobs,mob:mowziesmobs:sculptor,"Tongbi, the Sculptor",boss,5,bring a Bluff Rod and climb his trial; Monastery on the Hardlands peaks; level band 36-45,,,,loot,datapack,,"drops: cobalt, amethyst, gold coins (core: hook)"
+mowziesmobs,mob:mowziesmobs:sculptor,"Tongbi, the Sculptor",boss,6,bring a Bluff Rod and climb his trial; Monastery on the Hardlands peaks; level band 45-55,,,,loot,datapack,,"drops: cobalt, amethyst, gold coins (core: hook); paced: sculptor"
 mowziesmobs,mob:mowziesmobs:naga,Naga,miniboss,3,coastal cliffs (ring-agnostic); level band 20-28,,,,loot,datapack,,drops: Naga Fang
 mowziesmobs,mob:mowziesmobs:foliaath,Foliaath,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: seed
 mowziesmobs,mob:mowziesmobs:grottol,Grottol,mob,1,caves; level band 5-12,,,,loot,datapack,,drops: raw iron (was a diamond)
@@ -72,7 +72,7 @@ mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level ba
 mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,verb: boss lair: the Ferrous Wroughtnaut's chamber (built in code)
 mowziesmobs,structure:mowziesmobs:frostmaw_spawn,Frostmaw Spawn,structure,5,Hardlands snow,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:umvuthana_grove,Umvuthana Grove,structure,5,Hardlands savannas,,,,worldgen,config,,
-mowziesmobs,structure:mowziesmobs:monastery,Monastery,structure,5,Hardlands peaks,,,,worldgen,config,,
+mowziesmobs,structure:mowziesmobs:monastery,Monastery,structure,6,Hardlands peaks,,,,worldgen,config,,paced: sculptor
 mowziesmobs,loot:mowziesmobs:*,Mowzie's chests and drops,loot,5,per boss and mob,,,,loot,datapack,,gear and masks removed; bosses drop act materials and coins
 mowziesmobs,mechanic:suns_blessing,The Sun's Blessing (Umvuthi's trade),mechanic,5,7 gold coins to Umvuthi,,,,config,config,,"a verb (solar beam), not gear: it stays"
 incendium,structure:incendium:piglin_village,Piglin village (crimson village),structure,4,Nether,,,,keep,none,,
@@ -140,7 +140,7 @@ bettermineshafts,config:bettermineshafts:ore_deposits,Mineshaft ore deposits,con
 explorify,structure:explorify:badlands_pyramid,Badlands pyramid,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:reliquary,a desert pyramid: the Reliquary rebuilt it (#157)
 explorify,structure:explorify:black_spiral,Black spiral,structure,4,"Nether, levels 28-36",,,,keep,none,,
 explorify,structure:explorify:campsite,Campsite,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
-explorify,structure:explorify:dark_forest_settlement,Dark forest settlement,structure,1,"from settling, levels 5-12",,,,keep,none,,
+explorify,structure:explorify:dark_forest_settlement,Dark forest settlement,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 explorify,structure:explorify:desert_shrine,Desert shrine,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 explorify,structure:explorify:end_shipwreck,End shipwreck,structure,-,End,,,,cut,datapack,structure:nova_structures:end_ship,an End wreck: D&T's End ship
 explorify,structure:explorify:farmstead,Farmstead,structure,0,"from wake, levels 1-5",,,,keep,none,,
@@ -150,17 +150,17 @@ explorify,structure:explorify:mangrove_hut,Mangrove hut,structure,-,from frontie
 explorify,structure:explorify:mausoleum,Mausoleum,structure,-,from wake,,,,cut,datapack,structure:nova_structures:undead_crypt,a crypt: D&T's crypts
 explorify,structure:explorify:ruins,Ruins,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 explorify,structure:explorify:supply_cache/birch,Supply cache birch,structure,0,"from wake, levels 1-5",,,,keep,none,,
-explorify,structure:explorify:supply_cache/dark,Supply cache dark,structure,1,"from settling, levels 5-12",,,,keep,none,,
+explorify,structure:explorify:supply_cache/dark,Supply cache dark,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 explorify,structure:explorify:supply_cache/desert,Supply cache desert,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 explorify,structure:explorify:supply_cache/forest,Supply cache forest,structure,0,"from wake, levels 1-5",,,,keep,none,,
 explorify,structure:explorify:supply_cache/jungle,Supply cache jungle,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 explorify,structure:explorify:supply_cache/mangrove,Supply cache mangrove,structure,3,"from frontier, levels 20-28",,,,keep,none,,
-explorify,structure:explorify:supply_cache/taiga,Supply cache taiga,structure,1,"from settling, levels 5-12",,,,keep,none,,
+explorify,structure:explorify:supply_cache/taiga,Supply cache taiga,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 explorify,structure:explorify:tavern,Tavern,structure,-,from wake,,,,cut,datapack,structure:nova_structures:tavern_*,a tavern: D&T's eleven taverns
 explorify,structure:explorify:watchtower/plains,Watchtower plains,structure,-,from wake,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 explorify,structure:explorify:watchtower/savanna,Watchtower savanna,structure,-,from settling,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 explorify,structure:explorify:watchtower/taiga,Watchtower taiga,structure,-,from settling,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
-mvs,structure:mvs:acacia_log_pile,Acacia log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
+mvs,structure:mvs:acacia_log_pile,Acacia log pile,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest); paced: settling-structures"
 mvs,structure:mvs:acacia_tree,Acacia tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:acacia_well,Acacia well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:azelea_house,Azelea house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -173,7 +173,7 @@ mvs,structure:mvs:birch_log_pile,Birch log pile,structure,0,"from wake, levels 1
 mvs,structure:mvs:birch_tree,Birch tree,structure,-,from wake,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:birch_well,Birch well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:blue_stall,Blue stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:boulder,Boulder,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
+mvs,structure:mvs:boulder,Boulder,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly); paced: settling-structures"
 mvs,structure:mvs:campsite,Campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:cart,Cart,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:cartographer_tower,Cartographer tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -182,7 +182,7 @@ mvs,structure:mvs:cathedral,Cathedral,structure,3,"from wake, levels 1-5",,,,kee
 mvs,structure:mvs:cherry_tree,Cherry tree,structure,-,from frontier,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:crimson_enchanting_table,Crimson enchanting table,structure,-,Nether,,,,cut,datapack,structure:incendium:*,"a shrine to the enchanting table, which the pack holds back (hook)"
 mvs,structure:mvs:crystal,Crystal,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-mvs,structure:mvs:dark_oak_log_pile,Dark oak log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
+mvs,structure:mvs:dark_oak_log_pile,Dark oak log pile,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest); paced: settling-structures"
 mvs,structure:mvs:dark_oak_tree,Dark oak tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:dark_oak_well,Dark oak well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:dead_tree_acacia,Dead tree acacia,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
@@ -203,7 +203,7 @@ mvs,structure:mvs:duck,Duck,structure,0,"from wake, levels 1-5",,,,keep,none,,"v
 mvs,structure:mvs:fire_camp,Fire camp,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
 mvs,structure:mvs:floating_islands,Floating islands,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
 mvs,structure:mvs:flower_hole,Flower hole,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:fox_hut,Fox hut,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:fox_hut,Fox hut,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 mvs,structure:mvs:gallows,Gallows,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:haystack,Haystack,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:horse_campsite,Horse campsite,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
@@ -220,7 +220,7 @@ mvs,structure:mvs:large_cart_2,Large cart 2,structure,0,"from wake, levels 1-5",
 mvs,structure:mvs:large_floating_island,Large floating island,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
 mvs,structure:mvs:large_mushroom,Large mushroom,structure,5,"from hardlands, levels 36-45",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:large_warped_tower,Large warped tower,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
-mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a reading corner whose lectern and shelves hold blank books (fixed contents, no loot table)"
+mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a reading corner whose lectern and shelves hold blank books (fixed contents, no loot table); paced: settling-structures"
 mvs,structure:mvs:lil_house,Lil house,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:log_ruin,Log ruin,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:medium_bamboo_cart,Medium bamboo cart,structure,3,"from frontier, levels 20-28",,,,keep,none,,
@@ -228,7 +228,7 @@ mvs,structure:mvs:medium_igloo_1,Medium igloo 1,structure,-,from wake,,,,cut,dat
 mvs,structure:mvs:medium_igloo_2,Medium igloo 2,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:medium_oak_lantern,Medium oak lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:mine_with_campsite,Mine with campsite,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-mvs,structure:mvs:mud_brick_house_1,Mud brick house 1,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:mud_brick_house_1,Mud brick house 1,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 mvs,structure:mvs:mushroom_pond,Mushroom pond,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:mushroom_statue,Mushroom statue,structure,5,"from hardlands, levels 36-45",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:mushroom_well,Mushroom well,structure,-,from hardlands,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
@@ -239,7 +239,7 @@ mvs,structure:mvs:oak_tree,Oak tree,structure,-,from wake,,,,cut,datapack,mod:dy
 mvs,structure:mvs:oak_well,Oak well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:ocean_tower,Ocean tower,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 mvs,structure:mvs:orange_stall,Orange stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:out_house,Out house,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:out_house,Out house,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 mvs,structure:mvs:paths,Paths,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:pile,Pile,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:pink_stall,Pink stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
@@ -248,17 +248,17 @@ mvs,structure:mvs:prismarine_house_2,Prismarine house 2,structure,5,"from hardla
 mvs,structure:mvs:railway,Railway,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:rare_well,Rare well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:red_stall,Red stall,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:red_tower,Red tower,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:red_tower,Red tower,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 mvs,structure:mvs:rocky_well,Rocky well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:ruined_beacon,Ruined beacon,structure,1,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly); paced: wayside-structures"
 mvs,structure:mvs:shed,Shed,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:small_acacia_lantern,Small acacia lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_acacia_lantern,Small acacia lantern,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest); paced: settling-structures
 mvs,structure:mvs:small_bamboo_lantern,Small bamboo lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_birch_lantern,Small birch lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_campfire_lantern,Small campfire lantern,structure,0,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_cherry_lantern,Small cherry lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_copper_well,Small copper well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:small_dark_oak_lantern,Small dark oak lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
+mvs,structure:mvs:small_dark_oak_lantern,Small dark oak lantern,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest); paced: settling-structures
 mvs,structure:mvs:small_igloo,Small igloo,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:trapper_lodge,an igloo: the Trapper's Lodge rebuilt it (#157)
 mvs,structure:mvs:small_jungle_lantern,Small jungle lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
 mvs,structure:mvs:small_mangrove_lantern,Small mangrove lantern,structure,3,"from frontier, levels 20-28",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
@@ -267,20 +267,20 @@ mvs,structure:mvs:small_oak_pond,Small oak pond,structure,0,"from wake, levels 1
 mvs,structure:mvs:small_pillager_tower,Small pillager tower,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:hollowed_watch,a pillager outpost: the Hollowed Watch rebuilt it (#157)
 mvs,structure:mvs:small_ruin,Small ruin,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:small_ship,Small ship,structure,-,from hardlands,,,,cut,datapack,structure:minecraft:shipwreck,a wreck: vanilla shipwrecks (adopted)
-mvs,structure:mvs:small_spruce_lantern,Small spruce lantern,structure,1,"from settling, levels 5-12",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest)
-mvs,structure:mvs:small_swamp_house,Small swamp house,structure,1,"from settling, levels 5-12",,,,keep,none,,
+mvs,structure:mvs:small_spruce_lantern,Small spruce lantern,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,verb: set dressing: a wayside lantern post in its biome's wood (no chest); paced: settling-structures
+mvs,structure:mvs:small_swamp_house,Small swamp house,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 mvs,structure:mvs:small_tower_well,Small tower well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:small_well,Small well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:snowy_dog_hut,Snowy dog hut,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:snowy_fossil,Snowy fossil,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:snowy_well,Snowy well,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
-mvs,structure:mvs:spruce_log_pile,Spruce log pile,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest)"
+mvs,structure:mvs:spruce_log_pile,Spruce log pile,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a pile of its biome's logs round a campfire, a woodcutter's leftovers (no chest); paced: settling-structures"
 mvs,structure:mvs:spruce_tree,Spruce tree,structure,-,from settling,,,,cut,datapack,mod:dynamictrees,a static tree: Dynamic Trees owns trees (nature family)
 mvs,structure:mvs:spruce_well,Spruce well,structure,-,from settling,,,,cut,datapack,structure:exile_wilderness:old_well,a well: our wayside Old Well does the job (one structure per job)
 mvs,structure:mvs:statue_ruins,Statue ruins,structure,1,"from wake, levels 1-5",,,,keep,none,,verb: set dressing: a small ruin whose barrel stands empty (no loot table); paced: wayside-structures
 mvs,structure:mvs:stone_fountain,Stone fountain,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:stone_pillars,Stone pillars,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:stone_rock,Stone rock,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
+mvs,structure:mvs:stone_rock,Stone rock,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly); paced: settling-structures"
 mvs,structure:mvs:sunzi_gate,Sunzi gate,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:tall_house,Tall house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:tree_monument,Tree monument,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
@@ -628,11 +628,11 @@ trek,structure:trek:nether/medium/overworld_leak_2,Overworld leak 2,structure,4,
 trek,structure:trek:overworld/common/cooking_pork,Cooking pork,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
 trek,structure:trek:overworld/common/elven_pillars,Elven pillars,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/common/frozen_remains,Frozen remains,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
-trek,structure:trek:overworld/common/mushroom_house,Mushroom house,structure,1,"from settling, levels 5-12",,,,keep,none,,
+trek,structure:trek:overworld/common/mushroom_house,Mushroom house,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 trek,structure:trek:overworld/common/ruins,Ruins,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/common/small_desert_ruins,Small desert ruins,structure,3,"from frontier, levels 20-28",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
-trek,structure:trek:overworld/common/small_swamp_ruins,Small swamp ruins,structure,1,"from settling, levels 5-12",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
-trek,structure:trek:overworld/common/smoldering_altar,Smoldering altar,structure,1,"from settling, levels 5-12",,,,keep,none,,
+trek,structure:trek:overworld/common/small_swamp_ruins,Small swamp ruins,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs); paced: settling-structures"
+trek,structure:trek:overworld/common/smoldering_altar,Smoldering altar,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 trek,structure:trek:overworld/common/strange_stone,Strange stone,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/common/termite_hill,Termite hill,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
 trek,structure:trek:overworld/common/two_woods,Two woods,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a common Trek scrap with no chest (a spit over a campfire, frozen bones, a small ruin, a termite hill, two logs)"
@@ -662,7 +662,7 @@ trek,structure:trek:overworld/medium/desert_ranch,Desert ranch,structure,3,"from
 trek,structure:trek:overworld/medium/destroyed_house,Destroyed house,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/dirt_hut,Dirt hut,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/enchanter,Enchanter,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-trek,structure:trek:overworld/medium/explorer_cabin,Explorer cabin,structure,1,"from settling, levels 5-12",,,,keep,none,,
+trek,structure:trek:overworld/medium/explorer_cabin,Explorer cabin,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 trek,structure:trek:overworld/medium/farm,Farm,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/farm_pillager,Farm pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/fort,Fort,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -686,7 +686,7 @@ trek,structure:trek:overworld/medium/pillager_weapons,Pillager weapons,structure
 trek,structure:trek:overworld/medium/plains_cottage,Plains cottage,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/railroad,Railroad,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/ritual,Ritual,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
-trek,structure:trek:overworld/medium/ruine_bateaux,Ruine bateaux,structure,1,"from settling, levels 5-12",,,,keep,none,,
+trek,structure:trek:overworld/medium/ruine_bateaux,Ruine bateaux,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 trek,structure:trek:overworld/medium/ruine_cabane,Ruine cabane,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/ruine_tour,Ruine tour,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/ship_pillager,Ship pillager,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
@@ -710,7 +710,7 @@ trek,structure:trek:overworld/medium/tour_desert,Tour desert,structure,-,from fr
 trek,structure:trek:overworld/medium/tower,Tower,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/tower_of_ice,Tower of ice,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 trek,structure:trek:overworld/medium/underwater_sword,Underwater sword,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,"oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3); #114"
-trek,structure:trek:overworld/medium/wandering_trader_dark_oak,Wandering trader dark oak,structure,1,"from settling, levels 5-12",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
+trek,structure:trek:overworld/medium/wandering_trader_dark_oak,Wandering trader dark oak,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: settling-structures
 trek,structure:trek:overworld/medium/wandering_trader_oak,Wandering trader oak,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
 trek,structure:trek:overworld/medium/wandering_trader_spruce,Wandering trader spruce,structure,1,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row); paced: wayside-structures
 trek,structure:trek:overworld/medium/water_reservoir_pillager,Water reservoir pillager,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures

@@ -741,9 +741,9 @@
    "material": "Tin",
    "act": 1,
    "acts": "1",
-   "role": "Solder: the join in the processing unit, computers' plates and the tin can; bronze's other half",
+   "role": "Solder and plating: the join in the processing unit, computers' plates and the tin can; bronze's other half. Tin keeps rust off only as a coat on another metal, never as a part of its own (C16)",
    "where": "machine",
-   "status": "ok (C10g applied)"
+   "status": "ok (C10g, C16 applied)"
   },
   {
    "material": "Redstone",
@@ -781,9 +781,9 @@
    "material": "Lead",
    "act": 2,
    "acts": "2",
-   "role": "Mass (Tinkers' Heavy). Seals: the lead sheath on energy wire, the lead-acid battery, lead lining against radiation",
+   "role": "Mass (Tinkers' Heavy), and what stands still: counterweights, the lead sheath on energy wire, lead lining against radiation, and the lead-acid battery, storage that stays where it is built (C15)",
    "where": "gear, world",
-   "status": "ok (C1 applied)"
+   "status": "ok (C1, C15 applied)"
   },
   {
    "material": "Silver",
@@ -845,9 +845,9 @@
    "material": "Bronze",
    "act": 3,
    "acts": "3",
-   "role": "Never corrodes: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net)",
+   "role": "Never corrodes, in its own right: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net, watering can)",
    "where": "gear, machine",
-   "status": "ok (C2 applied)"
+   "status": "ok (C2, C16 applied)"
   },
   {
    "material": "Verdigris alloy",
@@ -885,9 +885,9 @@
    "material": "Lapis",
    "act": 3,
    "acts": "3",
-   "role": "Ultramarine: the blue pigment of rare ink and glazes; synthetic ultramarine from Act 7 (#1527)",
+   "role": "Ultramarine: the blue pigment of ink (rare ink, scribing); synthetic ultramarine from Act 7 (#1527). Glaze is cobalt's (C12)",
    "where": "magic",
-   "status": "ok (its Luck modifier is re-cut in silver, C4 and #1083)"
+   "status": "ok (C12 applied; its Luck modifier is re-cut in silver, C4 and #1083)"
   },
   {
    "material": "Neodymium",
@@ -1013,9 +1013,9 @@
    "material": "Cobalt",
    "act": 5,
    "acts": "5",
-   "role": "Light, fast heads",
-   "where": "gear",
-   "status": "ok"
+   "role": "Light, fast heads. As an ingredient, cobalt blue: the glaze fired onto ceramics and stained glass, and light heat-proof parts. Ink is lapis's (C12)",
+   "where": "gear, world",
+   "status": "ok (C12 applied)"
   },
   {
    "material": "Cinderite",
@@ -1024,6 +1024,14 @@
    "role": "Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337)",
    "where": "gear",
    "status": "ok"
+  },
+  {
+   "material": "Pyrium (Iron's Spellbooks)",
+   "act": 5,
+   "acts": "5",
+   "role": "The trophy metal: proof of the Echo of Tyros, found only in his citadel's vault and drops, cast into his statue and the disc \"Flame Still Burns\". No gear, no crop, no nugget or block (DESIGN-CALLS, the mithril and pyrium call, #545); it melts and casts as ingots only",
+   "where": "world",
+   "status": "ok (#1386); the gear ledger's `mod_metals` hook still names it as a future Tinkers material, which would need a trait"
   },
   {
    "material": "Manyullyn",
@@ -1058,6 +1066,14 @@
    "status": "ok (C3 applied)"
   },
   {
+   "material": "Ichor slime",
+   "act": 4,
+   "acts": "4",
+   "role": "Overslime its own way, Godspeed (Tinkers' own, on the slime stat), and arrowheads that Rebound and Bounce. Its crystal is the reagent of Tinkers' force modifiers (Strength, Power, Bonking, Boundless) and the ichor staff. From the blood slime island on the Nether ceiling",
+   "where": "gear",
+   "status": "ok (C3 applied; checked against the NeoTinkers 3.12.1 jar, 2026-12-01)"
+  },
+  {
    "material": "Knightmetal (Twilight)",
    "act": 5,
    "acts": "5",
@@ -1072,6 +1088,14 @@
    "role": "Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers",
    "where": "gear",
    "status": "ok (C5 applied)"
+  },
+  {
+   "material": "Carminite (Twilight)",
+   "act": 6,
+   "acts": "6",
+   "role": "Matter that comes and goes: the Carminite Builder lays bridge blocks that vanish behind you, and a golem with the carminite upgrade phases out, unseen and unhurt, for a few seconds after a hit. Borer essence, redstone and a ghast tear, in the Dark Tower",
+   "where": "machine, gear",
+   "status": "ok (#1386)"
   },
   {
    "material": "Zanite (Aether)",
@@ -1229,9 +1253,9 @@
    "material": "Diamond",
    "act": 6,
    "acts": "6",
-   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7",
+   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7. Bits are tungsten's (C14)",
    "where": "machine",
-   "status": "ok (C9 applied)"
+   "status": "ok (C9, C14 applied; the Bedrock Extractor's bit is C14's open move)"
   },
   {
    "material": "Emerald",
@@ -1357,9 +1381,9 @@
    "material": "Graphite",
    "act": 1,
    "acts": "1",
-   "role": "Electrical contacts: the brushes in Crafts & Additions' alternator and electric motor (#429); pantograph contacts",
+   "role": "Contacts that wear: the brushes in Crafts & Additions' alternator and electric motor (#429), pantograph strips, arc electrodes (the foundry, the plasma arc furnace)",
    "where": "machine",
-   "status": "ok (C6 a)"
+   "status": "ok (C6 a, C13 applied)"
   },
   {
    "material": "Refined radiance, shadow steel",
@@ -1381,9 +1405,9 @@
    "material": "Platinum",
    "act": 8,
    "acts": "8",
-   "role": "Catalysts",
+   "role": "Catalysts: the surface a reaction runs on and is not used up (electrolyzer cells, condensers, the atomic forge), and so the one metal a body tolerates (implants). Contacts that wear are graphite's (C13)",
    "where": "machine, alchemy",
-   "status": "ok (its coin role is gone)"
+   "status": "ok (C13 applied; its coin role is gone)"
   },
   {
    "material": "Osmium",
@@ -1410,12 +1434,20 @@
    "status": "ok (C2 applied)"
   },
   {
+   "material": "Overcharged crystal (Oritech)",
+   "act": 8,
+   "acts": "8",
+   "role": "The overcharge: more charge than a cell holds, in one crystal, spent whole to force a change (two make Prometheum at the atomic forge; one seeds a budding amethyst in the assembler; two crown the Ultimate addon). Collided from fluix and energite dust, or built from an advanced battery, amethyst and superconductor",
+   "where": "machine",
+   "status": "C18: 18 tier I implants and the Bedrock Extractor take it as Act 8's gate"
+  },
+  {
    "material": "Lithium",
    "act": 5,
    "acts": "5-9",
-   "role": "The light cell: the advanced battery (portable power)",
+   "role": "The light cell, power that is carried or worn: the advanced battery, the vehicles' battery pack, the holotablet, the robots (C15)",
    "where": "machine",
-   "status": "ok (C6 applied)"
+   "status": "ok (C6, C15 applied)"
   },
   {
    "material": "Aluminium",
@@ -1429,9 +1461,9 @@
    "material": "Tungsten",
    "act": 9,
    "acts": "9",
-   "role": "Carbide: drill bits. Drill carbide is its form (Superb Warfare's cemented carbide)",
+   "role": "Carbide: every bit that bites rock, drill and quarry alike. Drill carbide is its form (Superb Warfare's cemented carbide). No recipe takes it yet (C14)",
    "where": "machine",
-   "status": "ok (C8 applied)"
+   "status": "ok (C8, C14 applied)"
   },
   {
    "material": "Engine bronze, gunmetal, drill carbide",
@@ -1464,6 +1496,22 @@
    "role": "Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores",
    "where": "machine",
    "status": "ok (C9 applied)"
+  },
+  {
+   "material": "Starlight crystal (CelesTech)",
+   "act": 9,
+   "acts": "9",
+   "role": "Stardust's richest source: one collided with charged certus gives four stardust for the condenser (stellar slag gives one and presolar grain two: three finds of one job, so they have no rows). A space find, never made",
+   "where": "machine",
+   "status": "C18: 20 tier II and III implants take it as Act 9's gate"
+  },
+  {
+   "material": "Pulsing crystal (CelesTech)",
+   "act": 9,
+   "acts": "9",
+   "role": "The pulse of a variable star: the condenser's seed for the Cepheid variable's nebula core, and nothing else. A space find, never made",
+   "where": "machine",
+   "status": "ok (#1386)"
   },
   {
    "material": "Tensium, Pyrrhium, Fulgurium, Prismium, Nullium",
@@ -21189,6 +21237,38 @@
    ]
   },
   {
+   "id": "betteroceanmonuments:monuments",
+   "family": "bosses",
+   "mod": "betteroceanmonuments",
+   "modName": "YUNG's Better Ocean Monuments",
+   "name": "Ocean monuments",
+   "pillar": "explore",
+   "act": 3,
+   "role": "Deep-ocean monuments where the Elder Guardian is an Act 3 boss (vanilla.csv); their chests keep prismarine and sponges.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "tectonic:terrain",
+     "via": "place",
+     "what": "deep oceans",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "lootr:per_player_loot",
+     "via": "host",
+     "what": "monument chests"
+    },
+    {
+     "to": "apothic_enchanting:enchanting",
+     "via": "drop",
+     "what": "prismarine and pufferfish for seashelves"
+    }
+   ]
+  },
+  {
    "id": "botania:apothecary",
    "family": "botania",
    "mod": "botania",
@@ -25688,38 +25768,6 @@
     }
    ],
    "feeds": []
-  },
-  {
-   "id": "betteroceanmonuments:monuments",
-   "family": "bosses",
-   "mod": "betteroceanmonuments",
-   "modName": "YUNG's Better Ocean Monuments",
-   "name": "Ocean monuments",
-   "pillar": "explore",
-   "act": 5,
-   "role": "Deep-ocean monuments where the Elder Guardian is an Act 5 boss; their chests keep prismarine and sponges.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "tectonic:terrain",
-     "via": "place",
-     "what": "deep oceans",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "lootr:per_player_loot",
-     "via": "host",
-     "what": "monument chests"
-    },
-    {
-     "to": "apothic_enchanting:enchanting",
-     "via": "drop",
-     "what": "prismarine and pufferfish for seashelves"
-    }
-   ]
   },
   {
    "id": "create:trains",
@@ -31141,7 +31189,7 @@
     "also": null
    },
    "7": {
-    "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines for the Create floor.",
+    "verb": "Throw power as light: the Enderic Laser turns FE into a beam that mirrors bend across a base to laser-only machines, the third grid, beside diesel engines for the Create floor.",
     "materials": [
      "energite",
      "copper"
@@ -31349,11 +31397,11 @@
     "also": null
    },
    "6": {
-    "verb": "Let the pack work for you: advanced backpack upgrades act on their own, swapping to the right tool, eating when you are hungry and smoking the food you pick up.",
+    "verb": "Open: Store brings nothing new at the Warden's act. The advanced backpack upgrades this cell held were folded into the plain ones (Ian, #1369), which open at Acts 1-3.",
     "materials": [],
     "gate": "The Warden",
-    "status": "built",
-    "issue": null,
+    "status": "designed",
+    "issue": "#1589",
     "also": null
    },
    "7": {
@@ -31803,51 +31851,51 @@
    "mods": 262
   },
   "ledger": {
-   "rows": 23738,
+   "rows": 23674,
    "byChange": {
-    "keep": 11040,
+    "keep": 10916,
     "loot": 529,
-    "cut": 5597,
-    "hide": 2395,
-    "hook": 574,
-    "merge": 875,
+    "cut": 5634,
+    "hide": 2328,
+    "hook": 558,
+    "merge": 890,
     "retag": 50,
-    "recipe": 1609,
-    "config": 85,
-    "gate": 830,
-    "worldgen": 154
+    "recipe": 1693,
+    "config": 86,
+    "gate": 835,
+    "worldgen": 155
    },
    "byActChange": {
     "1": {
-     "keep": 2087,
+     "keep": 2043,
      "hook": 74,
-     "merge": 234,
+     "merge": 231,
      "hide": 408,
-     "recipe": 374,
+     "recipe": 386,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
-     "gate": 72,
+     "gate": 70,
      "config": 4,
      "cut": 1
     },
     "2": {
      "loot": 68,
-     "merge": 74,
-     "keep": 1186,
+     "merge": 79,
+     "keep": 1143,
      "hook": 38,
      "recipe": 118,
      "hide": 40,
      "worldgen": 15,
      "config": 13,
-     "gate": 47,
+     "gate": 45,
      "retag": 1
     },
     "4": {
      "loot": 140,
      "merge": 93,
-     "recipe": 201,
-     "keep": 1030,
+     "recipe": 210,
+     "keep": 1025,
      "worldgen": 14,
      "hook": 29,
      "cut": 3,
@@ -31857,23 +31905,23 @@
      "retag": 1
     },
     "5": {
-     "loot": 84,
-     "keep": 675,
+     "loot": 81,
+     "keep": 671,
      "hide": 151,
      "retag": 3,
      "recipe": 90,
      "config": 13,
      "gate": 85,
      "hook": 37,
-     "worldgen": 21,
+     "worldgen": 20,
      "merge": 23
     },
     "8": {
      "loot": 26,
-     "keep": 421,
-     "recipe": 56,
-     "gate": 142,
-     "hide": 138,
+     "keep": 419,
+     "recipe": 54,
+     "gate": 150,
+     "hide": 140,
      "worldgen": 23,
      "config": 6,
      "merge": 78,
@@ -31882,28 +31930,28 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5582
+     "cut": 5619
     },
     "0": {
-     "hide": 1168,
+     "hide": 1097,
      "hook": 74,
-     "keep": 3781,
-     "merge": 199,
+     "keep": 3754,
+     "merge": 212,
      "loot": 51,
-     "config": 23,
-     "recipe": 410,
+     "config": 24,
+     "recipe": 475,
      "cut": 4,
      "gate": 9,
      "retag": 14,
-     "worldgen": 25
+     "worldgen": 26
     },
     "3": {
-     "keep": 1012,
+     "keep": 1010,
      "merge": 60,
      "hook": 47,
-     "recipe": 149,
+     "recipe": 150,
      "gate": 112,
-     "hide": 209,
+     "hide": 211,
      "loot": 43,
      "worldgen": 19,
      "config": 10,
@@ -31911,11 +31959,11 @@
      "retag": 10
     },
     "6": {
-     "keep": 302,
+     "keep": 303,
      "retag": 1,
-     "loot": 28,
+     "loot": 31,
      "recipe": 50,
-     "worldgen": 6,
+     "worldgen": 7,
      "hide": 7,
      "gate": 22,
      "hook": 18,
@@ -31923,12 +31971,12 @@
      "config": 1
     },
     "7": {
-     "keep": 376,
+     "keep": 378,
      "loot": 35,
      "hide": 136,
      "recipe": 100,
      "worldgen": 4,
-     "gate": 46,
+     "gate": 47,
      "config": 1,
      "cut": 2,
      "merge": 82,
@@ -31936,8 +31984,8 @@
      "retag": 4
     },
     "9": {
-     "hook": 74,
-     "recipe": 43,
+     "hook": 66,
+     "recipe": 42,
      "keep": 151,
      "retag": 1,
      "hide": 43,
@@ -31945,7 +31993,7 @@
      "merge": 31
     },
     "10": {
-     "hook": 65,
+     "hook": 57,
      "gate": 38,
      "hide": 1,
      "keep": 19,
@@ -31992,13 +32040,13 @@
      "7": 1
     },
     "bosses": {
-     "5": 113,
-     "0": 117,
+     "5": 111,
+     "0": 115,
      "3": 102,
-     "1": 124,
-     "6": 8,
+     "1": 101,
+     "6": 10,
      "4": 49,
-     "2": 46,
+     "2": 69,
      "8": 34,
      "7": 20,
      "9": 6,
@@ -32006,18 +32054,18 @@
     },
     "botania": {
      "3": 83,
-     "8": 37,
+     "8": 36,
      "7": 3,
      "0": 26,
      "4": 64,
-     "6": 47,
+     "6": 46,
      "1": 1,
      "9": 1
     },
     "brewing": {
-     "1": 31,
+     "1": 29,
      "4": 9,
-     "2": 1,
+     "2": 11,
      "7": 1,
      "0": 9
     },
@@ -32026,18 +32074,18 @@
      "4": 7
     },
     "create-core": {
-     "0": 164,
-     "1": 305,
-     "2": 160,
-     "4": 107,
-     "5": 35,
-     "3": 12,
+     "0": 162,
+     "1": 297,
+     "2": 107,
+     "4": 105,
+     "5": 31,
+     "3": 8,
      "7": 13,
      "8": 8,
-     "6": 4
+     "6": 6
     },
     "create-power": {
-     "3": 46,
+     "3": 45,
      "5": 3,
      "1": 51,
      "2": 7,
@@ -32047,14 +32095,14 @@
      "7": 15
     },
     "decor": {
-     "0": 1190,
-     "2": 27,
-     "4": 307,
+     "0": 1184,
+     "2": 25,
+     "4": 316,
      "5": 29,
-     "1": 793,
-     "3": 36,
+     "1": 791,
+     "3": 42,
      "6": 1,
-     "8": 16
+     "8": 17
     },
     "depths": {
      "3": 59,
@@ -32073,12 +32121,12 @@
      "3": 24,
      "0": 10,
      "5": 15,
-     "8": 5,
-     "9": 3,
+     "8": 4,
+     "9": 2,
      "2": 1
     },
     "fauna": {
-     "0": 278,
+     "0": 277,
      "1": 138,
      "5": 30,
      "3": 136,
@@ -32103,12 +32151,12 @@
      "9": 1
     },
     "food": {
-     "1": 379,
+     "1": 375,
      "3": 516,
      "0": 473,
      "4": 111,
      "8": 64,
-     "2": 555,
+     "2": 558,
      "6": 37,
      "7": 1,
      "5": 88,
@@ -32136,10 +32184,10 @@
      "10": 1
     },
     "goety": {
-     "5": 229,
+     "5": 227,
      "8": 18,
      "3": 5,
-     "6": 57,
+     "6": 59,
      "7": 8,
      "9": 1,
      "2": 1
@@ -32174,19 +32222,19 @@
      "8": 9
     },
     "late-tech": {
-     "7": 144,
-     "8": 236,
-     "9": 205,
+     "7": 145,
+     "8": 244,
+     "9": 197,
      "0": 1,
-     "10": 56
+     "10": 48
     },
     "letsdo": {
-     "0": 1521,
-     "1": 398,
-     "4": 15,
-     "2": 149,
+     "0": 1514,
+     "1": 400,
+     "4": 12,
+     "2": 130,
      "3": 64,
-     "8": 3,
+     "8": 2,
      "6": 1
     },
     "lockpicking": {
@@ -32218,11 +32266,11 @@
      "6": 4
     },
     "nature": {
-     "0": 449,
+     "0": 450,
      "4": 50,
      "1": 104,
      "8": 214,
-     "2": 46,
+     "2": 44,
      "3": 30,
      "7": 226,
      "5": 12,
@@ -32251,7 +32299,7 @@
      "5": 1
     },
     "storage": {
-     "7": 104,
+     "7": 106,
      "1": 30,
      "0": 13,
      "8": 44,
@@ -32275,7 +32323,7 @@
      "0": 1
     },
     "vanilla": {
-     "0": 357,
+     "0": 356,
      "1": 240,
      "4": 76,
      "3": 40,

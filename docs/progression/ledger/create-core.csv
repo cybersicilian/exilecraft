@@ -615,7 +615,7 @@ create_things_and_misc,create_things_and_misc:brass_brick_slab,Brass Bricks Slab
 create_things_and_misc,create_things_and_misc:brass_brick_stairs,Brass Bricks Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_bricks,Brass Bricks,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_casing_trapdoor,Brass Casing Trapdoor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:brass_speaker,Brass Speaker,item,5,Engineering 30; its recipe's materials (Act 5),exile:engineering_bench,engineering,30,keep,none,,paced: material-acts
+create_things_and_misc,create_things_and_misc:brass_speaker,Brass Speaker,item,6,Engineering 38; its recipe's materials (Act 6),exile:engineering_bench,engineering,38,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:brass_sticky_launcher,Brass Sticky Launcher,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: blaze-balloon
 create_things_and_misc,create_things_and_misc:brass_tiles,Brass Tiles,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_tiles_slab,Brass Tiles Slab,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
@@ -693,7 +693,7 @@ create_things_and_misc,create_things_and_misc:crimson_sail,,item,4,Engineering 2
 create_things_and_misc,create_things_and_misc:warped_sail,,item,4,Engineering 22; Warped planks (Nether),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:vibration_mechanism,,item,6,Engineering 38; Amethyst and sculk (Act 6),exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:incomplete_vibration_mechanism,,item,6,Engineering 38; ,exile:engineering_bench,engineering,38,keep,none,,
-create_things_and_misc,create_things_and_misc:brass_speaker,,item,5,Engineering 30; Vibration mechanism,exile:engineering_bench,engineering,30,keep,none,,paced: material-acts
+create_things_and_misc,create_things_and_misc:brass_speaker,,item,6,Engineering 38; Vibration mechanism,exile:engineering_bench,engineering,38,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:*sing*,,item,4,Engineering 22; Train signs (decor),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:train_buffer,,item,4,Engineering 22; Train decor,exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:train_stop,,item,4,Not offered: see replaced_by,,,,merge,datapack,railways:buffer,Wave 3: Steam 'n' Rails' buffers (every style) do the job

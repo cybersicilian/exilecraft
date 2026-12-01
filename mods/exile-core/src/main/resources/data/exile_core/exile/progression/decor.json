@@ -43629,10 +43629,7 @@
     {
       "id": "chipped:smooth_stone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:smooth_stone_column",
@@ -60049,19 +60046,13 @@
     },
     {
       "id": "createdeco:industrial_iron_coin",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:industrial_iron_coinstack",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:industrial_iron_door",
@@ -64553,13 +64544,19 @@
     },
     {
       "id": "createframed:rose_quartz_window",
-      "act": 1,
-      "change": "hide"
+      "act": 4,
+      "change": "gate",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createframed:rose_quartz_window_pane",
-      "act": 1,
-      "change": "hide"
+      "act": 4,
+      "change": "gate",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createframed:rose_stained_framed_glass",
@@ -100933,10 +100930,10 @@
     {
       "id": "dustydecorations:cod_barrel",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:cod_wicker_basket",
@@ -101662,10 +101659,7 @@
     {
       "id": "dustydecorations:life_preserver",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:light_blue_cushion",
@@ -102459,10 +102453,10 @@
     {
       "id": "dustydecorations:salmon_barrel",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:salmon_wicker_basket",
@@ -102735,66 +102729,42 @@
     {
       "id": "dustydecorations:snowy_cobblestone",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_cobblestone_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_cobblestone_stairs",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_cobblestone_wall",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_stone_brick_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_stone_brick_stairs",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_stone_brick_wall",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:snowy_stone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:soul_wallpaper",
@@ -122461,17 +122431,26 @@
     {
       "id": "mcwpaths:andesite_basket_weave_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_clover_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_crystal_floor_path",
@@ -122484,27 +122463,42 @@
     {
       "id": "mcwpaths:andesite_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_diamond_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_dumble_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_flagstone_path",
@@ -122517,22 +122511,34 @@
     {
       "id": "mcwpaths:andesite_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_honeycomb_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_running_bond_path",
@@ -122545,17 +122551,26 @@
     {
       "id": "mcwpaths:andesite_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_square_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_strewn_rocky_path",
@@ -122568,7 +122583,10 @@
     {
       "id": "mcwpaths:andesite_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_windmill_weave_path",
@@ -122581,12 +122599,18 @@
     {
       "id": "mcwpaths:andesite_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:andesite_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:bamboo_planks_path",
@@ -122606,18 +122630,27 @@
     },
     {
       "id": "mcwpaths:blackstone_basket_weave_paving",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_clover_paving",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_crystal_floor",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_crystal_floor_path",
@@ -122629,28 +122662,43 @@
     },
     {
       "id": "mcwpaths:blackstone_crystal_floor_slab",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_crystal_floor_stairs",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_diamond_paving",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_dumble_paving",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_flagstone",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_flagstone_path",
@@ -122662,23 +122710,35 @@
     },
     {
       "id": "mcwpaths:blackstone_flagstone_slab",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_flagstone_stairs",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_honeycomb_paving",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_running_bond",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_running_bond_path",
@@ -122690,18 +122750,27 @@
     },
     {
       "id": "mcwpaths:blackstone_running_bond_slab",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_running_bond_stairs",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_square_paving",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_strewn_rocky_path",
@@ -122713,8 +122782,11 @@
     },
     {
       "id": "mcwpaths:blackstone_windmill_weave",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_windmill_weave_path",
@@ -122726,13 +122798,19 @@
     },
     {
       "id": "mcwpaths:blackstone_windmill_weave_slab",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:blackstone_windmill_weave_stairs",
-      "act": 0,
-      "change": "hide"
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:brick_basket_weave_paving",
@@ -123177,66 +123255,66 @@
     {
       "id": "mcwpaths:dark_prismarine_basket_weave_paving",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_clover_paving",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_crystal_floor",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_crystal_floor_path",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_crystal_floor_slab",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_crystal_floor_stairs",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_diamond_paving",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_dumble_paving",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_flagstone",
@@ -123273,105 +123351,114 @@
     {
       "id": "mcwpaths:dark_prismarine_honeycomb_paving",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_running_bond",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_running_bond_path",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_running_bond_slab",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_running_bond_stairs",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_square_paving",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_strewn_rocky_path",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_windmill_weave",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_windmill_weave_path",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_windmill_weave_slab",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dark_prismarine_windmill_weave_stairs",
       "act": 3,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_basket_weave_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_clover_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_crystal_floor_path",
@@ -123384,27 +123471,42 @@
     {
       "id": "mcwpaths:deepslate_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_diamond_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_dumble_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_flagstone_path",
@@ -123417,22 +123519,34 @@
     {
       "id": "mcwpaths:deepslate_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_honeycomb_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_running_bond_path",
@@ -123445,17 +123559,26 @@
     {
       "id": "mcwpaths:deepslate_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_square_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_strewn_rocky_path",
@@ -123468,7 +123591,10 @@
     {
       "id": "mcwpaths:deepslate_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_windmill_weave_path",
@@ -123481,27 +123607,42 @@
     {
       "id": "mcwpaths:deepslate_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:deepslate_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_basket_weave_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_clover_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_crystal_floor_path",
@@ -123514,27 +123655,42 @@
     {
       "id": "mcwpaths:diorite_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_diamond_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_dumble_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_flagstone_path",
@@ -123547,22 +123703,34 @@
     {
       "id": "mcwpaths:diorite_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_honeycomb_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_running_bond_path",
@@ -123575,17 +123743,26 @@
     {
       "id": "mcwpaths:diorite_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_square_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_strewn_rocky_path",
@@ -123598,7 +123775,10 @@
     {
       "id": "mcwpaths:diorite_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_windmill_weave_path",
@@ -123611,12 +123791,18 @@
     {
       "id": "mcwpaths:diorite_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:diorite_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:dirt_path_block",
@@ -123629,17 +123815,26 @@
     {
       "id": "mcwpaths:granite_basket_weave_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_clover_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_crystal_floor_path",
@@ -123652,27 +123847,42 @@
     {
       "id": "mcwpaths:granite_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_diamond_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_dumble_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_flagstone_path",
@@ -123685,22 +123895,34 @@
     {
       "id": "mcwpaths:granite_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_honeycomb_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_running_bond_path",
@@ -123713,17 +123935,26 @@
     {
       "id": "mcwpaths:granite_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_square_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_strewn_rocky_path",
@@ -123736,7 +123967,10 @@
     {
       "id": "mcwpaths:granite_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_windmill_weave_path",
@@ -123749,12 +123983,18 @@
     {
       "id": "mcwpaths:granite_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:granite_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:gravel_path_block",
@@ -124175,17 +124415,26 @@
     {
       "id": "mcwpaths:red_sandstone_basket_weave_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_clover_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_crystal_floor_path",
@@ -124198,27 +124447,42 @@
     {
       "id": "mcwpaths:red_sandstone_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_diamond_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_dumble_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_flagstone_path",
@@ -124231,22 +124495,34 @@
     {
       "id": "mcwpaths:red_sandstone_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_honeycomb_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_running_bond_path",
@@ -124259,17 +124535,26 @@
     {
       "id": "mcwpaths:red_sandstone_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_square_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_strewn_rocky_path",
@@ -124282,7 +124567,10 @@
     {
       "id": "mcwpaths:red_sandstone_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_windmill_weave_path",
@@ -124295,12 +124583,18 @@
     {
       "id": "mcwpaths:red_sandstone_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:red_sandstone_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sand_path_block",
@@ -124313,17 +124607,26 @@
     {
       "id": "mcwpaths:sandstone_basket_weave_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_clover_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_crystal_floor_path",
@@ -124336,27 +124639,42 @@
     {
       "id": "mcwpaths:sandstone_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_diamond_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_dumble_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_flagstone_path",
@@ -124369,22 +124687,34 @@
     {
       "id": "mcwpaths:sandstone_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_honeycomb_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_running_bond_path",
@@ -124397,17 +124727,26 @@
     {
       "id": "mcwpaths:sandstone_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_square_paving",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_strewn_rocky_path",
@@ -124420,7 +124759,10 @@
     {
       "id": "mcwpaths:sandstone_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_windmill_weave_path",
@@ -124433,12 +124775,18 @@
     {
       "id": "mcwpaths:sandstone_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:sandstone_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:spruce_planks_path",
@@ -124451,7 +124799,10 @@
     {
       "id": "mcwpaths:stone_crystal_floor",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_crystal_floor_path",
@@ -124464,17 +124815,26 @@
     {
       "id": "mcwpaths:stone_crystal_floor_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_crystal_floor_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_flagstone",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_flagstone_path",
@@ -124487,17 +124847,26 @@
     {
       "id": "mcwpaths:stone_flagstone_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_flagstone_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_running_bond",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_running_bond_path",
@@ -124510,12 +124879,18 @@
     {
       "id": "mcwpaths:stone_running_bond_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_running_bond_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_strewn_rocky_path",
@@ -124528,7 +124903,10 @@
     {
       "id": "mcwpaths:stone_windmill_weave",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_windmill_weave_path",
@@ -124541,12 +124919,18 @@
     {
       "id": "mcwpaths:stone_windmill_weave_slab",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:stone_windmill_weave_stairs",
       "act": 0,
-      "change": "hide"
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:warped_planks_path",
@@ -136658,10 +137042,7 @@
     {
       "id": "stoneworks:cracked_end_stone_bricks",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "hide"
     },
     {
       "id": "stoneworks:cracked_end_stone_tiles",
@@ -136698,10 +137079,7 @@
     {
       "id": "stoneworks:cracked_prismarine_bricks",
       "act": 3,
-      "change": "keep",
-      "skill": "construction",
-      "level": 15,
-      "station": "exile:masonry_table"
+      "change": "hide"
     },
     {
       "id": "stoneworks:cracked_prismarine_tiles",
@@ -138827,10 +139205,7 @@
     {
       "id": "stoneworks:prismarine_brick_wall",
       "act": 3,
-      "change": "keep",
-      "skill": "construction",
-      "level": 15,
-      "station": "exile:masonry_table"
+      "change": "hide"
     },
     {
       "id": "stoneworks:prismarine_bricks",
@@ -140346,26 +140721,17 @@
     {
       "id": "terramity:stone_tile_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "terramity:stone_tile_stairs",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "terramity:stone_tiles",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     }
   ]
 }

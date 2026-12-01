@@ -419,9 +419,9 @@ goety,mob:goety:ender_keeper,Ender Keeper,boss,8,"the Final Terminal, outer End 
 goety,mob:goety:heresiarch,Heresiarch,boss,6,"the Black Assembly, Hardlands ring; level band 45-55",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:hostile_redstone_monstrosity,Redstone Monstrosity,boss,6,"the Ominous Blacksmith, Hardlands mountains (mini)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:hurricane,Hurricane,boss,6,"the Wind Shrine, Hardlands and Outlands mountains (mini)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
-goety,mob:goety:malghast,Malghast,boss,5,Nether wastes (mini),,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
+goety,mob:goety:malghast,Malghast,boss,6,Nether wastes (mini),,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566); paced: goety-second-lords
 goety,mob:goety:obsidian_monolith,Obsidian Monolith,boss,5,raised by the Vizier's waves (mini),,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
-goety,mob:goety:skull_lord,Skull Lord,boss,5,"the Crypt's boss wing, Hardlands ring; level band 36-45",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
+goety,mob:goety:skull_lord,Skull Lord,boss,6,"the Crypt's boss wing, Hardlands ring; level band 45-55",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566); paced: goety-second-lords
 goety,mob:goety:vizier,Vizier,boss,5,Illager raids and the Sorcerous Keep (Hardlands ring); level band 36-45,,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:wither_necromancer,Wither Necromancer,mob,7,"Nether fortresses, after the Wither (elite)",,,,loot,datapack,,drops: no gear; coins by worth; first-kill core is the bosses family's (#566)
 goety,mob:goety:*_servant,Servants,mob,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,retag,datapack,,"#exile_command:commandable, so the Command Post orders them too"

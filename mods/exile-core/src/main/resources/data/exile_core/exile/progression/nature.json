@@ -10923,6 +10923,16 @@
       "skill": "farming"
     },
     {
+      "id": "exile_frontier:glimmer_crystal",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:scintillant_sand",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_genomics:breeders_loupe",
       "act": 1,
       "change": "keep",

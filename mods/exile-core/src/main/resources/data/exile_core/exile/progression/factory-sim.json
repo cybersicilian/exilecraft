@@ -1614,19 +1614,13 @@
     },
     {
       "id": "satiscraftory:belt_mk2",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "satiscraftory:belt_mk3",
-      "act": 9,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 65,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "satiscraftory:biomass_burner",
