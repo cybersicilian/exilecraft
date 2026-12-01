@@ -118,7 +118,7 @@ public final class ContainerTank implements IFluidHandler, EdgeStore {
 
     @Override
     public boolean isFluidValid(int tank, @NotNull FluidStack stack) {
-        return stack.isComponentsPatchEmpty() && roomFor(idOf(stack)) > 0;
+        return !stack.isEmpty() && stack.isComponentsPatchEmpty() && roomFor(idOf(stack)) > 0;
     }
 
     @Override
