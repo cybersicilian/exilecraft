@@ -1604,3 +1604,22 @@ Tailoring's room around the vanilla loom (docs/workshops.md § Workshops today).
 4. **Draughts start at Act 0**: the clay cauldron bottles the water map's middle draughts; the bench only finishes. The
    coating row names the iron cauldron (only the oil map holds coatings).
 5. **The keystone herbs and blooms** are #1310's rows (lane herbs75), not this lane's.
+
+## The kobold delver (#1283; lane delver80)
+
+Defaults taken for the kobolds' friendly resident (docs/mob-uses-and-factions.md § 4); Ian to confirm.
+
+1. **The delver is the kobolds' envoy with a job instead of a shop.** `legends/factions/kobolds.json` names
+   `"envoy": {"entity": "mobs_of_mythology:kobold", "resident": "exile_legends:kobold_delver", "work": "delve"}`; it
+   arrives as the other envoys do (friendly or allied, a free bedroom, the next dawn) in its own kobold body. Its
+   townsfolk file has no wares: digging is its one verb. Using it makes it say which node it digs and how far off.
+2. **Once a day it digs the town's nearest Resource Node**: the nearest loaded, unspent node within the town's ground
+   (96 blocks of its centre, the node index of #1271), 4 harvests at the node's purity (impure 4, normal 8, pure 16
+   raw ore a day), straight into the town's storage (Commons `TownStock`, the same stores shops and upkeep use). A
+   day's hand digging, well under a Satiscraftory miner.
+3. **The node carries the strain**, as after 4 hand harvests (`NodeStrainAccess.addStrain`), and only for what fit in
+   the stores; so a delver wears a normal node out in 40 days and the pressurizer (Act 7) keeps it alive, as for any
+   other harvester. No node near, a spent node or full stores: no ore that day (full stores: it says so).
+4. **It stops while the town is hostile** with the warrens, as an envoy's shop shuts; it stays housed.
+5. **No upkeep.** A resident is housed and fed as a townsperson; recruits' wants-as-upkeep (#1282) are for fighters.
+6. **It digs while its body is loaded** (the town is), as recruits are served; no catch-up for days unloaded.
