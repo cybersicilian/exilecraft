@@ -652,10 +652,10 @@
     },
     {
       "id": "amcdelight:tiger_curry",
-      "act": 2,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {
@@ -3759,10 +3759,10 @@
     },
     {
       "id": "culturaldelights:cinnamon_mint_curry",
-      "act": 2,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {
@@ -4445,10 +4445,10 @@
     },
     {
       "id": "culturaldelights:spicy_curry",
-      "act": 2,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {
@@ -5782,7 +5782,7 @@
     },
     {
       "id": "displaydelight:ctd_spicy_curry",
-      "act": 2,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
       "level": 1
@@ -7604,6 +7604,14 @@
       "skill": "cooking",
       "level": 65,
       "station": "exile:kitchen"
+    },
+    {
+      "id": "exile_core:spice_mix",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile_core:prep_table"
     },
     {
       "id": "expandeddelight:apple_juice",

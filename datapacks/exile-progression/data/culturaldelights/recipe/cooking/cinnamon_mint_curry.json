@@ -11,7 +11,7 @@
       "tag": "c:crops/rice"
     },
     {
-      "tag": "c:crops/corn"
+      "item": "exile_core:spice_mix"
     },
     {
       "tag": "c:foods/raw_chicken"

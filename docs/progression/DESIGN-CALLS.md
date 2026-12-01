@@ -4417,3 +4417,20 @@ form, workshops, furniture) were already clean. Defaults applied, each reversibl
 Left as issues, with defaults written in each: one kitchen (#1384), late-tech tiers and third machines (#1385),
 material-role collisions and metal gates (#1386), pack-material and element-name leftovers (#1387), blocked recipes
 (#1388), the curve (#1389), problems short of roads (#1390), emeralds in treasure pools and chicken boxes (#1391).
+
+## Spice mix, the Act 5 spice kitchen's intermediate (#1373; 2026-12-01)
+
+1. **A new Exile Core item, not Barbeque's Delight's powders.** Its cumin, pepper and chili powders only change a
+   skewer's mob effect, which Core strips, and stay hidden. `exile_core:spice_mix` is one item. Its verb is
+   **season**: the spiced dishes take it. The art is a heap of ground spice with pepper and seed flecks
+   (`core_items_art.py`, new `spice` ramp in `palette.json`).
+2. **One input, either route.** Handwork and the millstone each take one ingredient, so the recipe reads
+   `#exile_core:spices` (chili pepper, cinnamon, ginger): 5 pestle strokes on the Prep Table make one, and Create's
+   millstone makes one plus a 25% second. The design doc's "peppers, seeds, herbs" mix is one tag, not a three-slot
+   recipe. The Ember pepper (design doc, Nether) does not exist yet. When it does, it joins the tag.
+3. **The curries move to Act 5, the spice kitchen (design doc: spiced dishes are Act 5). Sausages and smoked meats
+   stay as they are.** The spicy curry's blaze powder or ginger, and the cinnamon mint curry's corn, become spice mix;
+   the tiger curry adds it. Cooking 30, like the other Act 5 kitchen rows. The sausages (bratwurst at Act 1, Cultural
+   Delights' at Act 2) and the smoked ham (Act 0) feed the early kitchen. Making them wait for an Act 5 item would leave
+   a hole, so they stay unspiced. The gate is soft (rule 12): the pestle works at any act, and the ledger's act and
+   level are where the dish belongs.
