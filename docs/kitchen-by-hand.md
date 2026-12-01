@@ -29,7 +29,7 @@ of appliances you can see and use.
 | Cut | Farmer's Delight cutting board with the Tinkers dagger | Farmer's Delight | Already in-world; Cooking XP still to hook |
 | Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); Garnished nuts shelled (#709); chili, cinnamon or ginger to spice mix, the Act 2 curries' seasoning (#1373) |
 | Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
-| Press cheese | Meadow's cheese form | Meadow | Joins the kitchen as `dairy`; one cheese (DESIGN-CALLS food item 4, #580) |
+| Make cheese | Expanded Delight's cheese cask | Expanded Delight | The kitchen's `dairy`: milk in, a wheel out by hand; the one cheese maker (DESIGN-CALLS food item 4 cut Meadow's cheese form for it; #1384) |
 | Cure meat with salt | Larder | **Core gap** | Issue |
 | Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579 |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
@@ -108,8 +108,8 @@ Defaults applied under the wire-in pass; each names its option.
    mortar stays hidden (rule 1: one mortar).
 4. **Ring 3 at the Prep Table costs copper, as on the stump**, not a Cooking-level gate like the Cook's Table's ring. One
    grid rule for every grid station. Option: tie the ring to Cooking level.
-5. **Stations, mods first.** Stir and butter: Farm & Charm's crafting bowl. Cheese: Meadow's cheese form (new `dairy`
-   kitchen kind). Smoking: the Smoker mod's smoking station. Drying: Twilight Forest's drying rack. Cutting: Farmer's
+5. **Stations, mods first.** Stir and butter: Farm & Charm's crafting bowl. Cheese: Expanded Delight's cheese cask (the `dairy`
+   kitchen kind; Meadow's cheese form is cut, #1384). Smoking: the Smoker mod's smoking station. Drying: Twilight Forest's drying rack. Cutting: Farmer's
    Delight's board. Core builds only the larder for salt curing (#706) and the ice box and cold room (#84). A separate
    churn is not built: the crafting bowl's butter is the churn's job (rule 1). Option: a Core churn if Ian wants butter
    as its own block.

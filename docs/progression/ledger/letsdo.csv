@@ -1278,16 +1278,6 @@ furniture,furniture:cypress_grandfather_clock,Cypress Grandfather Clock,block,2,
 furniture,furniture:cypress_mirror,Cypress Mirror,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:cypress_shutter,Cypress Shutter,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 furniture,furniture:cypress_wardrobe,Cypress Wardrobe,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-furniture,furniture:dark_cherry_bench,Dark Cherry Bench,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_cabinet,Dark Cherry Cabinet,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_clock,Dark Cherry Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_desk,Dark Cherry Desk,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_desk_chair,Dark Cherry Desk Chair,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_dresser,Dark Cherry Dresser,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_grandfather_clock,Dark Cherry Grandfather Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_mirror,Dark Cherry Mirror,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_shutter,Dark Cherry Shutter,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_wardrobe,Dark Cherry Wardrobe,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:dark_oak_clock,Dark Oak Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:dark_oak_grandfather_clock,Dark Oak Grandfather Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:dark_oak_mirror,Dark Oak Mirror,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
@@ -1553,15 +1543,6 @@ hearth_and_timber,hearth_and_timber:cypress_shingle_stairs,Cypress Shingle Stair
 hearth_and_timber,hearth_and_timber:cypress_shingles,Cypress Shingles,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:cypress_support,Cypress Support,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:cypress_window_casing,Cypress Window Casing,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-hearth_and_timber,hearth_and_timber:dark_cherry_beam,Dark Cherry Beam,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_board,Dark Cherry Board,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_pillar,Dark Cherry Pillar,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_railing,Dark Cherry Railing,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_shingle_slab,Dark Cherry Shingle Slab,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_shingle_stairs,Dark Cherry Shingle Stairs,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_shingles,Dark Cherry Shingles,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_support,Dark Cherry Support,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_window_casing,Dark Cherry Window Casing,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 hearth_and_timber,hearth_and_timber:dark_oak_beam,Dark Oak Beam,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 hearth_and_timber,hearth_and_timber:dark_oak_board,Dark Oak Board,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 hearth_and_timber,hearth_and_timber:dark_oak_pillar,Dark Oak Pillar,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
@@ -2154,8 +2135,6 @@ meadow,meadow:yellow_pine_sapling,Yellow Pine Sapling,block,0,"Act 0 carpentry b
 smoker,smoker:smoking_station,Smoking Station,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: smoking with a chosen wood, which flavours the food's effect"
 wildernature,wildernature:beaver_dam,Beaver Dam,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:beaver_spawn_egg,Beaver Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
-wildernature,wildernature:bison_horn,Bison Horn,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:bison_meat,Bison Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:bison_spawn_egg,Bison Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:bison_trophy,Bison Trophy,block,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:blunderbuss,Blunderbuss,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
@@ -2170,9 +2149,7 @@ wildernature,wildernature:cassowary_meat,Cassowary Meat,item,0,"Act 0 fields, Ex
 wildernature,wildernature:cassowary_spawn_egg,Cassowary Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:cod_catcher_banner,Cod-Catcher Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:cod_catcher_wall_banner,Cod-Catcher Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
-wildernature,wildernature:cooked_bison_meat,Cooked Bison Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:cooked_cassowary_meat,Cooked Cassowary Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:cooked_venison,Cooked Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:deer_spawn_egg,Deer Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:deer_trophy,Deer Trophy,block,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:diamond_ammunition,Diamond Ammunition,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
@@ -2210,11 +2187,9 @@ wildernature,wildernature:termite_mound,Termite Mound,block,0,"Act 0 fields, Exp
 wildernature,wildernature:termite_mound_storage,Termite Mound,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:termite_spawn_egg,Termite Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:thick_leather,Thick Leather,item,0,Merged into minecraft:leather,,,,merge,datapack,minecraft:leather,Recipes off; recipes that took it take the pack's item
-wildernature,wildernature:tooting_bison_horn,Tooting Bison Horn,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:tracking_order,Tracking Order,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:truffle,Truffle,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:truffle_bag,Truffle Bag,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:venison,Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,"verb: fuel: a small furnace fuel (125 ticks, set in WilderNature's code) that termites gather into their mound"
 wok_and_bowl,wok_and_bowl:bamboo_steamer,Bamboo Steamer,item,-,Cut,,,,cut,datapack,kaleidoscope_cookery:steamer,"One steamer: its dumplings, buns and rice steam in Kaleidoscope's"
 wok_and_bowl,wok_and_bowl:beef_stir_fry,Beef Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok

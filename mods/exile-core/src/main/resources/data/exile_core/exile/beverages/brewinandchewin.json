@@ -74,12 +74,6 @@
     "mb": 250,
     "container": "brewinandchewin:tankard"
   },
-  "brewinandchewin:unripe_flaxen_cheese_wheel": {
-    "fluid": "brewinandchewin:flaxen_cheese",
-    "mb": 1000,
-    "container": "minecraft:honeycomb",
-    "drain": false
-  },
   "brewinandchewin:unripe_scarlet_cheese_wheel": {
     "fluid": "brewinandchewin:scarlet_cheese",
     "mb": 1000,

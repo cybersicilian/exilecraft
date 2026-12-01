@@ -79,7 +79,6 @@ complicated_bees,complicated_bees:ambrosia,Ambrosia,item,3,"Honey, pollen and ro
 complicated_bees,complicated_bees:apiary,Apiary,block,2,"Planks, Shardglass (glass panes until c:gems/shardglass has an item), silver and a comb; the Royal Comb from the Thrummother when Frontier lands",exile:carpentry_bench,farming,10,recipe,datapack,,Breeding opens at Act 2 (design). Frames show through a Shardglass window (R9 tag)
 complicated_bees,mechanic:apiary_royal_comb_gate,Apiary opened by the Royal Comb,mechanic,2,"The Thrummother, Waxen Hollow",,,,hook,core-hook,Exile Frontier's Royal Comb drop (#54),Until Frontier ships it the silver recipe gates the apiary
 complicated_bees,complicated_bees:frame,Frame,item,2,Sticks and string,,farming,10,keep,none,,
-complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Royal jelly,,farming,15,keep,none,,
 complicated_bees,complicated_bees:restrictive_frame,Restrictive frame,item,2,Chain,,farming,15,keep,none,,
 complicated_bees,complicated_bees:cold_frame,Icy frame,item,2,Blue ice,,farming,15,keep,none,,Climate frame: shifts the hive's temperature
 complicated_bees,complicated_bees:dry_frame,Dry frame,item,2,Sand,,farming,15,keep,none,,
@@ -88,7 +87,6 @@ complicated_bees,complicated_bees:hot_frame,Hot frame,item,4,Nether brick and ma
 complicated_bees,complicated_bees:twisting_frame,Twisting frame,item,4,Soul sand,,farming,22,keep,none,,
 complicated_bees,complicated_bees:deadly_frame,Deadly frame,item,4,"Obsidian, crying obsidian, a skull",,farming,22,keep,none,,
 complicated_bees,complicated_bees:basic_upgrade,Basic upgrade,item,2,Propolis and planks,,farming,10,keep,none,,"Each upgrade must be a verb in the fork (where or how bees work), not only a rate"
-complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:royal_upgrade,Royal upgrade,item,3,"Basic upgrade, royal jelly",,farming,15,keep,none,,
 complicated_bees,complicated_bees:twisted_upgrade,Twisted upgrade,item,4,"Shroomlight, soul fire base",,farming,22,keep,none,,
 complicated_bees,complicated_bees:withered_upgrade,Withered upgrade,item,7,A Nether Star,,farming,46,keep,none,,

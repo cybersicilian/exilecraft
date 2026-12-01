@@ -215,33 +215,6 @@
     "tier": "cooked",
     "group": "preserved"
   },
-  "brewinandchewin:unripe_flaxen_cheese_wheel": {
-    "calories": 1200,
-    "carbs": 6,
-    "protein": 36,
-    "fat": 30,
-    "vitamins": 4,
-    "tier": "raw",
-    "group": "preserved"
-  },
-  "brewinandchewin:flaxen_cheese_wheel": {
-    "calories": 1200,
-    "carbs": 4,
-    "protein": 24,
-    "fat": 32,
-    "vitamins": 4,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "brewinandchewin:flaxen_cheese_wedge": {
-    "calories": 300,
-    "carbs": 1,
-    "protein": 6,
-    "fat": 8,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "brewinandchewin:unripe_scarlet_cheese_wheel": {
     "calories": 1200,
     "carbs": 6,
