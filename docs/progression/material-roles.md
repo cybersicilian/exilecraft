@@ -76,7 +76,7 @@ have a row here.
 | Rose gold | 2 | Luck on drops: Tinkers' Luck is its trait; the Luck modifier is made with silver (#1083) | gear | ok (C4 applied) |
 | Electrum | 2 | Carries Resonance: contacts in Resonance parts. The fuses left it for copper (C6) | magic | ok (C6 applied) |
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
-| Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); grows faster under AE2's growth accelerator from Act 7 (#1527) | machine, gear | ok |
+| Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7) | machine, gear | ok |
 | Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
 | Bronze | 3 | Never corrodes: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net) | gear, machine | ok (C2 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
@@ -127,9 +127,11 @@ have a row here.
 | Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
 | Reinforced echo shard (Deeper and Darker) | 6 | None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed | - | cut for resonarium's Sonic Ward (#347) |
 | Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7 | machine | ok (C9 applied) |
-| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds ([gemstones.md](../gemstones.md)). Grown by flux from beryl and chromium from Act 8 (#1527). Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
-| Ruby (red corundum) | 2 | The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8 (#1527). Also the Warlord socket gem | machine, gear | ok (Ian, 2026-12-01) |
+| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds ([gemstones.md](../gemstones.md)). Grown by flux from beryl and chromium from Act 7 (#1527). Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
+| Ruby (red corundum) | 2 | The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 7, doped with chromium oxide from nickel ore (#1527). Also the Warlord socket gem | machine, gear | ok (Ian, 2026-12-01) |
 | Sapphire (blue corundum) | 2 | The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem | machine, gear | ok (Ian, 2026-12-01) |
+| Chromium oxide | 7 | The dopant: a pinch turns grown corundum into ruby and grown beryl into emerald. Washed out of nickel ore's chromite (#1527) | machine | ok (Ian, 2026-12-01) |
+| Alumina | 7 | The gem lab's feed: alum spun clean and calcined, grown into corundum, pressed into jade, fired into ultramarine (#1527). Not aluminium metal (Act 9) | machine | ok (Ian, 2026-12-01) |
 | Corundum, the other seven colours | 2 | Socket gems only, one verb each (padparadscha, yellow, green, indigo, violet, white and black star sapphire, [gems.md](gems.md)); the crystal blocks, panes and lamps are decor | gear, world | ok (Ian, 2026-12-01) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
 | Certus quartz | 7 | Stores Resonance charge | magic | ok |

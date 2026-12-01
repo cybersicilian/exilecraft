@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "chemlib:aluminum_hydroxide_dust"
+  },
+  "result": {
+    "id": "chemlib:aluminum_oxide_dust",
+    "count": 1
+  }
+}

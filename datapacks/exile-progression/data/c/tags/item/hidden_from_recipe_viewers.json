@@ -9226,10 +9226,6 @@
       "required": false
     },
     {
-      "id": "chemlib:aluminum_hydroxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:aluminum_nitrate",
       "required": false
     },
@@ -9239,10 +9235,6 @@
     },
     {
       "id": "chemlib:aluminum_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:aluminum_oxide_dust",
       "required": false
     },
     {
@@ -9891,10 +9883,6 @@
     },
     {
       "id": "chemlib:chromium_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:chromium_oxide_dust",
       "required": false
     },
     {
