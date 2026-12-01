@@ -2,6 +2,8 @@ package com.cybersicilian.exile_wilderness.world.globe;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.SeamBlocks;
+import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,7 +30,9 @@ import org.jetbrains.annotations.Nullable;
 public final class GlobeLayers {
     public static final ResourceKey<Level> UNDERGARDEN = dimension(ResourceLocation.parse("undergarden:undergarden"));
     public static final ResourceKey<Level> CORE = dimension(ExileWilderness.id("core"));
-    /** The Core's disc: 1:16 of the overworld's 10,000 (Ian, 2026-12-01). */
+    /** The Core's scale: 1:16 of the overworld (Ian, 2026-12-01). */
+    public static final double CORE_SCALE = 1.0 / 16;
+    /** The Core's disc when the overworld has no sphere (no Boundary Seas): 1:16 of 10,000. */
     public static final double CORE_RADIUS = 625;
     /** How many layers at a floor or roof may hold bedrock (vanilla's gradient is five). */
     static final int BAND = 6;
@@ -49,6 +53,15 @@ public final class GlobeLayers {
             new Layer(CORE, new Floor(CORE, 1, true, SeamBlocks.CORE_SEAM), Blocks.STONE::defaultBlockState));
 
     private GlobeLayers() {
+    }
+
+    /**
+     * The Core's disc: 1:16 of the overworld's pole distance (pi x 3,189 / 16, about 626), the radius its border is
+     * scaled to, so the turn through the centre meets the rim exactly; CORE_RADIUS without the Boundary Seas.
+     */
+    public static double coreRadius() {
+        BoundarySea sea = RingInstaller.sea();
+        return sea.on() ? sea.pole() * CORE_SCALE : CORE_RADIUS;
     }
 
     /** The layer this dimension is, or null for one outside the globe's stack. */

@@ -26,10 +26,11 @@ public final class Geography {
     /**
      * Tuning, from geography/overworld.json: region_size (blocks between region sites), region_grid (probes per
      * side), water_step (grid of the river and lake trace), river_cap and lake_cap (most samples a trace takes; a
-     * still-water run past lake_cap is open sea), and landmark_titles (landmark kind -> title patterns).
+     * still-water run past lake_cap is open sea), landmark_titles (landmark kind -> title patterns), sea_shape (how a
+     * sea region's shape is read: SeaShape) and landmass (how land is traced and sized: Landmass.Config).
      */
     public record Config(int regionSize, int regionGrid, int waterStep, int riverCap, int lakeCap,
-                         Map<String, List<String>> landmarkTitles) {
+                         Map<String, List<String>> landmarkTitles, SeaShape seaShape, Landmass.Config land) {
         public static Config parse(JsonObject o) {
             Map<String, List<String>> titles = new LinkedHashMap<>();
             if (o.has("landmark_titles")) {
@@ -40,7 +41,8 @@ public final class Geography {
                 }
             }
             return new Config(intOr(o, "region_size", 960), intOr(o, "region_grid", 9), intOr(o, "water_step", 8),
-                    intOr(o, "river_cap", 20000), intOr(o, "lake_cap", 2500), Map.copyOf(titles));
+                    intOr(o, "river_cap", 20000), intOr(o, "lake_cap", 2500), Map.copyOf(titles),
+                    SeaShape.parse(o.getAsJsonObject("sea_shape")), Landmass.Config.parse(o.getAsJsonObject("landmass")));
         }
 
         private static int intOr(JsonObject o, String k, int d) {
@@ -57,6 +59,7 @@ public final class Geography {
     private final Config config;
     private final Executor executor;
     private final WaterIndex water;
+    private final LandIndex land;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
     private final Set<Long> pendingKeys = ConcurrentHashMap.newKeySet();
     private final Map<Long, CompletableFuture<List<String>>> namesCache = new ConcurrentHashMap<>();
@@ -70,6 +73,11 @@ public final class Geography {
         this.config = config;
         this.executor = executor;
         this.water = new WaterIndex(seed, cells, terrain, voices, config, executor);
+        this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor);
+    }
+
+    public Config config() {
+        return config;
     }
 
     public Regions regions() {
@@ -141,7 +149,7 @@ public final class Geography {
         }
         ex.execute(() -> {
             try {
-                made.complete(regions.build(key, terrain, voices));
+                made.complete(regions.build(key, terrain, voices, config.seaShape()));
             } catch (Throwable t) {
                 regionCache.remove(key, made);
                 made.completeExceptionally(t);
@@ -163,6 +171,21 @@ public final class Geography {
     /** The nearest river or lake of that kind within radius blocks, or null. */
     public WaterBody nearest(int x, int z, WaterBody.Kind kind, int radius) {
         return water.near(x, z, kind, radius);
+    }
+
+    /** The piece of land (an island, a land) at (x, z), or null on the sea: traced here if need be. */
+    public Landmass landAt(int x, int z) {
+        return land.at(x, z, true);
+    }
+
+    /** As landAt, but never waits: empty while a trace is under way, and on the sea. */
+    public Optional<Landmass> landNow(int x, int z) {
+        return Optional.ofNullable(land.at(x, z, false));
+    }
+
+    /** Every piece of land with a coarse sample within radius of (cx, cz), nearest first: for maps and tours. */
+    public List<Landmass> landWithin(int cx, int cz, int radius) {
+        return land.within(cx, cz, radius);
     }
 
     /** The ground here, as the terrain reads it. */
@@ -190,7 +213,7 @@ public final class Geography {
         }
         Voice voice = voices.get(region.voice());
         String form = switch (region.kind()) {
-            case COAST, SEA -> "settlement_coast";
+            case COAST, SEA, BAY, STRAIT, DEEPS -> "settlement_coast";
             case RANGE, FELLS -> "settlement_high";
             case WOOD -> "settlement_wood";
             case MARSH -> "settlement_marsh";
@@ -268,8 +291,8 @@ public final class Geography {
 
     /**
      * A landmark's title from its site, or null when its kind has no sited titles. Patterns take {region} (its name),
-     * {on} (the region kind's preposition), {peak}, {river} (a river within 64 blocks), {stem} and {name} (the
-     * landmark's own culture name); a pattern whose places aren't there is skipped.
+     * {on} (the region kind's preposition), {peak}, {river} (a river within 64 blocks), {land} (the island or land it
+     * stands on), {stem} and {name} (the landmark's own culture name); a pattern whose places aren't there is skipped.
      */
     public String landmarkTitle(String kind, int x, int z, String ownName, long h) {
         return landmarkTitle(kind, x, z, Map.of("name", ownName == null ? "" : ownName), h);
@@ -297,6 +320,12 @@ public final class Geography {
         tokens.putIfAbsent("name", region.stem());
         if (region.peak() != null) {
             tokens.put("peak", region.peak().name());
+        }
+        if (patterns.stream().anyMatch(p -> p.contains("{land}"))) { // traced only when a pattern asks
+            Landmass l = landAt(x, z);
+            if (l != null) {
+                tokens.put("land", l.name());
+            }
         }
         if (patterns.stream().anyMatch(p -> p.contains("{river}"))) {
             WaterBody river = nearest(x, z, WaterBody.Kind.RIVER, 64);

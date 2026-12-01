@@ -42,7 +42,7 @@ hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
 
 [[files]]
 file = "config/aether-server.toml"
-hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
+hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
 file = "config/alexscaves-general.toml"

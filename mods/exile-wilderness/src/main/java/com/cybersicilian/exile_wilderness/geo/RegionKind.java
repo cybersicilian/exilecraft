@@ -6,12 +6,20 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * What a region is, read off its terrain: a sea, a coast, a mountain range, fells (high rough ground), snowfields,
- * barrens, marsh, a river vale, a forest tract, or open downs. The id is the voice form a region's name uses; "on"
- * is the word a landmark title uses for standing there ("The Observatory on the Greywether Fells").
+ * What a region is, read off its terrain: a sea (or, by its shape, a bay, a strait or the open deeps: SeaShape), a
+ * coast, a mountain range, fells (high rough ground), snowfields, barrens, marsh, a river vale, a forest tract, or open
+ * downs. The id is the voice form a region's name uses; "on" is the word a landmark title uses for standing there
+ * ("The Observatory on the Greywether Fells").
  */
 public enum RegionKind {
+    /** Water among land, open on several sides: "the Marl Sea", "Rush Water". */
     SEA("sea", "on", "Sea"),
+    /** Water held by land on most sides, open one way: "Kettle Bay", "the Gulf of Oris". */
+    BAY("bay", "on", "Bay"),
+    /** A narrow water between two shores, open at both ends: "the Wether Sound", "Fretum Corant". */
+    STRAIT("strait", "on", "Strait"),
+    /** Open water with no land in reach: "the Crow Deeps", "Oceanus Velix". */
+    DEEPS("deeps", "on", "Open sea"),
     COAST("coast", "on", "Coast"),
     RANGE("range", "in", "Mountains"),
     FELLS("fells", "on", "Fells"),
@@ -32,13 +40,19 @@ public enum RegionKind {
         this.label = label;
     }
 
+    /** Whether a region of this kind is open water (a sea of some shape). */
+    public boolean water() {
+        return this == SEA || this == BAY || this == STRAIT || this == DEEPS;
+    }
+
     /** Whether a region of this kind is high enough to name its highest point. */
     public boolean high() {
         return this == RANGE || this == FELLS;
     }
 
     /**
-     * The kind from a region's samples. Order matters: water first (a sea or a coast is what you see), then height
+     * The kind from a region's samples (a sea comes out as SEA; its shape is read after, by SeaShape). Order matters:
+     * water first (a sea or a coast is what you see), then height
      * (a range or fells), then the climate's ground (snow, dry, marsh), then rivers (a vale), then cover.
      */
     public static RegionKind classify(List<Sample> samples, int seaLevel) {
