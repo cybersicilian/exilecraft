@@ -4307,3 +4307,24 @@ Rows per level, Acts 0-10: before 369, 261, 150, 147, 105, 86, 39, 43, 53, 32, 5
 (cosmetic, and wood is Act 0's), and the dimension content already paced by its bosses and dungeons. Acts 6-10 are thin
 because their content is not built yet, not because it sits early: #1092 (Act 6) and #1380 (Acts 7, 9, 10). The
 Rustic Delight pepper colours are a merge candidate, #1381.
+
+## ParCool moves train Agility (#1377; 2026-12-01)
+
+Options were (a) pay only the moves that open above Agility 1, (b) pay every action with a cooldown, (c) a data table
+keyed by action id. **Applied: (c) with a cooldown** (the issue's default). `act_xp/parcool.json` pays each action's
+row when the server starts it (`compat/movement/ParCoolTraining`), at most once per action per player per 5 s. Rows
+scale with the move's unlock level: 2-4 XP for Act 0 moves (breakfall, dodge, climb up, vault), 6 for wall runs,
+slides and ziplines, 8 for wall and long jumps, 10 for the grapple. Toggles and holds (crawl, fast run, super sprint,
+fast swim, hang on, hang down, hide in block) have no row, so sprinting or crawling never trains it. `Agility.moved`
+and its flat `xpPerMove` stay for a movement mod without a table.
+
+## First runs for the mechanical crafter and recipe-less machines (#1378; 2026-12-01)
+
+The issue's default was to pay the crafter and drop the other `first_run` values. **Applied instead: every one pays**,
+because each had a hook that costs nothing per tick once paid. The mechanical crafter pays its first run of each
+recipe like the processing machines. The Oritech accelerator turned out to have recipes (particle collision), so it
+pays per recipe too. The machines with no recipes pay one first run, the first time they do their job, under the
+pseudo recipe `exile_core:first_run/<namespace>/<block>`: the arm's first drop-off, the blaze burner's first real fuel,
+the large water wheel first turned by water, the steam engine's shaft first turning, the schematicannon's first shot,
+the particle collector's first hit and the reactor's first power. A hook on a ticking path keeps a per-block-entity
+flag, so after paying it is one boolean check; if the owner is offline it tries again later.

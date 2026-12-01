@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.ExileCore;
 import java.lang.reflect.Method;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -20,7 +21,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * recipe's identity in the server's {@link RecipeManager}, indexed once per reload. Callers, all mixins under
  * {@code mixin/compat}: Create's processing recipes as they roll their results while a Create machine ticks
  * ({@code create.SmartTickerMixin}, {@code create.ProcessingOutputMixin}), AE2's inscriber and charger, and the Oritech
- * fork's {@code MachineBlockEntity.craftItem}. Server thread only.
+ * fork's {@code MachineBlockEntity.craftItem} and particle accelerator. Create's mechanical crafter hands over the
+ * matched {@link RecipeHolder} itself ({@link #rolled(RecipeHolder)}). Machines with no recipes (Create's arm, blaze
+ * burner, water wheels, steam engine, schematicannon; Oritech's particle collector and reactor) pay once, the first
+ * time they do their job, under the pseudo recipe {@code exile_core:first_run/<namespace>/<block>} ({@link #worked},
+ * #1378). Server thread only.
  */
 public final class MachineRuns {
     private static final ThreadLocal<BlockEntity> TICKING = new ThreadLocal<>();
@@ -48,6 +53,36 @@ public final class MachineRuns {
     public static void rolled(Recipe<?> recipe) {
         BlockEntity be = TICKING.get();
         if (be != null) ran(be, recipe);
+    }
+
+    /** A crafter-style machine matched {@code holder} on this thread: credited to the machine ticking now, if any. */
+    public static void rolled(RecipeHolder<?> holder) {
+        BlockEntity be = TICKING.get();
+        if (be != null) ranHolder(be, holder);
+    }
+
+    /** The machine {@code be} finished the recipe {@code holder} names: its owner's first run of it pays. */
+    public static void ranHolder(BlockEntity be, @Nullable RecipeHolder<?> holder) {
+        if (holder == null || !(be.getLevel() instanceof ServerLevel level)) return;
+        BlockEntity owned = owned(level, be);
+        if (owned != null) MachineBuilding.firstRun(level, owned.getBlockPos(), holder.id());
+    }
+
+    /**
+     * A machine with no recipes did its job (#1378): its owner's one first run of it pays, under
+     * {@code exile_core:first_run/<namespace>/<block>}. Returns whether nothing is left to try on this block entity
+     * (paid, owned by nobody, or not a server machine), so a hook on a ticking path can stop calling; false while the
+     * owner is offline.
+     */
+    public static boolean worked(BlockEntity be) {
+        if (!(be.getLevel() instanceof ServerLevel level)) return true;
+        BlockEntity owned = owned(level, be);
+        if (owned == null) return true;
+        if (level.getServer().getPlayerList().getPlayer(owned.getData(CompatAttachments.MACHINE_OWNER)) == null) return false;
+        ResourceLocation block = BuiltInRegistries.BLOCK.getKey(owned.getBlockState().getBlock());
+        MachineBuilding.firstRun(level, owned.getBlockPos(), ResourceLocation.fromNamespaceAndPath(
+                ExileCore.MODID, "first_run/" + block.getNamespace() + "/" + block.getPath()));
+        return true;
     }
 
     /** The machine {@code be} finished {@code recipe}: its owner's first run of it pays. */
