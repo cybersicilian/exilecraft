@@ -409,6 +409,7 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
 | Scholar | `scholar` | 1.2.11 | GPL-3.0-only | Both sides (Ian, 2026-11-29). Two-page book editing and reading, formatting, dyed books, mobs that sometimes carry a book. No items or recipes of its own; kept as shipped |
+| FastServerPings (our port) | — (built from `mods/fast-server-pings`) | 1.1.5 (upstream a6b10ad) | MIT | Client only (Ian, 2026-12-01; the pack is played mostly multiplayer): server-list pings on their own Netty pipeline, every server at once instead of five at a time, entries fill in on the status before the pong, a refresh within 15 s shows the last result while it re-pings. Three upstream bugs fixed; ViaFabricPlus bridge and benchmark command dropped; FORK.md. In-game checks #1467 |
 
 ## Feel and animation (client only)
 
@@ -592,7 +593,6 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
 | Convenient Name Tags | Fabric only, stops at 1.20.1 (Apache-2.0) | Asked for 2026-11-29: renaming a name tag from the hand becomes an Exile Core feature (#897) |
 | Trackwork | Forge 1.18.2 and 1.20.1 only, and built on Valkyrien Skies 2, which the pack doesn't use | Out (asked for 2026-11-29): Create Aeronautics bundles Offroad (wheels and suspension on Sable), which does the job |
-| Fast Server Pings | Modrinth's builds are Fabric only, for 1.21.11 and 26.x (no 1.21.1 build on any loader) | Asked for 2026-12-01; the pack is played mostly multiplayer, so it is being ported to NeoForge 1.21.1 ([#1467](https://github.com/cybersicilian/exilecraft/issues/1467)) |
 
 ## Not added on purpose
 
