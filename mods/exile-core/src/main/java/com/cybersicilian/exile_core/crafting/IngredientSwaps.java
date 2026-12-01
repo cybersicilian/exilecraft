@@ -104,12 +104,21 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
                 if (cut == null) continue;
                 Ingredient to = resolved.computeIfAbsent(cut, c -> target(table.get(c)));
                 if (to == null) continue;
+                boolean set = false;
                 try {
                     list.set(i, to);
+                    // Stonecutting, smelting and other single-ingredient recipes hand out a fresh list on every call,
+                    // so the set above lands on a copy: look again before counting it (#1624).
+                    NonNullList<Ingredient> after = recipe.getIngredients();
+                    set = i < after.size() && after.get(i) == to;
+                } catch (RuntimeException ex) {
+                    set = false;
+                }
+                if (set) {
                     changed++;
-                } catch (UnsupportedOperationException ex) {
-                    ExileCore.LOGGER.warn("Recipe {} asks for the cut {} but its ingredients can't be re-pointed", holder.id(),
-                            BuiltInRegistries.ITEM.getKey(cut));
+                } else {
+                    ExileCore.LOGGER.warn("Recipe {} asks for the cut {} but its ingredients can't be re-pointed: give it"
+                            + " an override", holder.id(), BuiltInRegistries.ITEM.getKey(cut));
                 }
             }
         }
