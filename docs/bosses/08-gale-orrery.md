@@ -3,6 +3,10 @@
 **Rung / act / level band:** rung 5 / Act 5 / 36–45 (the Orrery is level 42). **Fight:** 4 minutes, 2 phases (a
 third in Dissonant). **Status:** built (#181); this plan gives it a real model and rebuilds the fight around its verb.
 **Signature verb:** find the lee: read which way the next gust will blow, and put something solid between you and it.
+**Lever (a condition, #1130):** you are in lee when the wind's ray to you is blocked. A crag, a planet, the boss, a
+storm pin, a wall you build, a Create sail, a golem or servant or friend standing upwind all block it; heavy armour or
+the anchor draught's weight (knockback resistance) takes off up to 80% of a shove on top. **Built (#1130):** `Lee` in
+exile-rules and `GaleOrreryEntity.inLee`: every gust, the sweeping one and Hollow's aimed one, checks the ray.
 
 No other boss on the ladder asks this. Bracing (crouching) is the fallback and works against most gusts, but the
 Orrery's best attacks ignore bracing. Only lee saves you then: shelter on the side of a rock, a pin, a planet or the
@@ -138,7 +142,7 @@ they throw you into: a **wall slam** (15%, if you are moving faster than 0.8 blo
 **Shove rules (one `WindField`):** unbraced, a gust pushes you 8–10 blocks. Braced (crouching on the ground) ×0.3,
 about 2.5 blocks. In lee ×0.1. Braced in lee, nothing. **Lee** means a ray cast upwind 3 blocks from your chest (feet
 + 0.9) hits a solid block, a storm pin, an embedded planet or the Orrery's body. During the Great Gale the ray runs 10
-blocks.
+blocks. Bodies count too: anything at least half a block wide (not items, orbs or projectiles) the ray passes through.
 
 **Grace (no stun-lock):** after any damaging hit, a player has 20 ticks in which no attack damages them and gusts move
 them at half strength. After the rim catch they have 40 ticks. An Adrenaline dodge (Dissonant, Hollow) also gives 20
@@ -245,7 +249,8 @@ minions: the wind is the crowd.
     straight up, once per 200 ticks, with no fall damage from that launch.
 - **Hollow:** the rim draft seals, and the Orrery learns **"brace too long and it aims at you"**. A player who stays
   still on the ground for 60 ticks gets an aimed gust: a 25-tick wind line from the Orrery to them, with its own low
-  flap. The aimed gust ignores bracing but not lee. Built today with a 15-tick tell that also ignores lee; both change.
+  flap. The aimed gust ignores bracing but not lee. Built today with a 15-tick tell; lee shelters from it since #1130, and the
+  tell still changes to 25.
 
 ## Drops
 
@@ -323,6 +328,9 @@ them):
   Adrenaline. Exile Body routes a wall slam to the limb that hit and the rim buffet to the legs.
 
 **GameTests** (`GaleOrreryGameTest`; they run under the game slot):
+
+0. Written for #1130 (not yet run): `BossLeverGameTest.orreryGustBlockedByAWallOrABody`, a placed wall upwind cuts
+   the shove to ×0.1, so does an iron golem standing upwind, and nothing downwind does.
 
 1. An unbraced player is shoved at least 6 blocks; braced at most 3; in lee at most 1; braced in lee 0. In a Ring jet
    lane a braced player is thrown; one behind a pin in the lane is not; one beside the lane is not moved.

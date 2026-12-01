@@ -5,6 +5,12 @@
 real model on `claude/frontier-art-14`).
 **Signature verb:** quench it: read its heat, and when it glows white, drop cold water on it so thermal shock cracks
 the iron.
+**Lever (a condition, #1130):** the Keeper is quenched when water, or anything cold, reaches it while it glows white.
+It never asks how the cold got there: a sluice, a bucket filled at the quench basins, a Create pipe or spout, an Ars
+water glyph, an Iron's frost spell, ice or snow under its feet, powder snow, a snowball. What counts is data: the
+`exile_frontier:quenching` fluid, block and damage type tags. **Built (#1130):** the heat meter, white heat, quench,
+steam, brittle and blowout (`ThermalShock` in exile-rules, `ColdContact`, `FoundryKeeperEntity`); the sluices, the
+renderer's heat tint and the rest of this plan are still to build.
 
 ## Who it is
 
@@ -38,7 +44,10 @@ all at once. The crew knew that, and they hung the sluices.
     aimed throw. In P1 that is a hot ingot, with the same tell as a cast copy. No perch in the hall is safe.
   - Blocks placed mid-fight glow, then melt to air after 100 ticks. The first time this happens, the group is told
     "Nothing but Foundry stone holds in this heat."
-  - Placed water hisses away at once. The sluices are the only quench.
+  - Water and cold are the lever, not cheese (#1130): any cold that reaches the Keeper counts, and it boils off
+    whatever touched it, so each douse costs the group a bucket, a spell or a block of ice. A pipe left running steams
+    it every second and keeps it from ever glowing white, which also denies the group the brittle window: a trade,
+    not a skip. Cheese is leaving the fight (perching out of reach, digging out), and the rules above answer that.
   - Digging: the walls and floor are Foundry stone (about an hour a block before cobalt), so nothing changes there.
 - **Hollow** seals the stair at the ceiling and floor with Keeper's Seal blocks until the fight ends (#183).
 - **Fight end.** On death or reset, every temporary block (molten tiles, cast ridges, the melted channel) is put
@@ -129,9 +138,11 @@ land. If it is quenched mid-tell, the tell fizzles out visibly and hits nobody.
 **Heat (every phase).** Each pour adds 25 heat (a double pour 30), and it gains 1 heat a second (2 in P2). At 100 it
 is **white-hot** for up to 300 ticks: the glow goes white, sparks fall, a kettle whistle loops, it takes ×0.5
 damage, and it pours every 70 ticks instead of 110.
-- **Quenched** (a sluice dumps while heat ≥ 80): a 30-tick stagger, then **brittle** for 200 ticks. Brittle means
-  ×1.6 damage taken, no pours and no heat gain. Heat resets to 0.
-- A dump below 80 heat only steams: heat -20, no brittle.
+- **Quenched** (cold reaches it while heat ≥ 80: a sluice dumps, or any other road): a 30-tick stagger, then
+  **brittle** for 200 ticks. Brittle means ×1.6 damage taken, no pours and no heat gain. Heat resets to 0.
+- Cold below 80 heat only steams: heat -20, no brittle. Cold counts once a second at most.
+- The glow is the tell: flames off its shoulders from 80 heat (quench now), white sparks and a kettle whistle at
+  white heat, a spark ring at 6 blocks while it plants for a blowout.
 - Not quenched in 300 ticks: **Blowout**, and heat resets to 40.
 
 ### Phase 1: working heat (100% to 50%)
@@ -320,7 +331,9 @@ it):
 **GameTests.**
 - `keeper_tells_meet_floor` (every attack ≥ 16 ticks from event to damage).
 - `keeper_pour_stops_at_ridge`.
-- `keeper_quench_needs_white_heat` (80 gives brittle, 50 only steams).
+- `keeper_quench_needs_white_heat` (80 gives brittle, 50 only steams). Written for #1130 (not yet run):
+  `BossLeverGameTest.keeperQuenchedByPouredWater` (a bucket's water, no sluice) and
+  `keeperSteamedByIceBelowTheGlow` (ice under it at 50 heat).
 - `keeper_blowout_after_300`.
 - `keeper_grab_released_by_arm_hits` (and the grace).
 - `keeper_casting_invulnerable_and_channel_restored`.

@@ -172,6 +172,7 @@ public final class Recurrence extends SavedData {
             keeper.setArena(arena);
         } else if (mob instanceof SlagRegentEntity regent) {
             regent.setArena(arena);
+            regent.flues().build(level, arena); // its lever comes with it (#1130); the stacks crumble when it falls
         }
         mob.getPersistentData().putBoolean(TAG, true);
         mob.setPersistenceRequired();

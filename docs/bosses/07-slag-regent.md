@@ -6,6 +6,14 @@ phases (3 in Dissonant). **Status:** built (stand-in fight and Blaze look, PR #1
 fight's middle and gives it its real model.
 **Signature verb:** choke its draught: crank the court's four flue dampers shut while it stokes them open; starved
 of air it gutters, and only then does it really bleed.
+**Lever (a condition, #1130):** a flue is choked when its top has no open air: its damper shut, or anything solid
+spanning the top of the stack. The wheel by hand is one road; redstone or a Create contraption on the damper, a block,
+slab or sail laid over the stack, or a summoned servant on the wheel are others, and the Regent never asks which.
+**Built (#1130), a stand-in until the court is built:** `Draught` in exile-rules, `RegentFlues` and `RegentDraught`.
+The summon stamps four 3-tall forge-pillar stacks at (±7, ±7) from where it stands, each topped with a crimson
+trapdoor for its damper (shut by hand, by redstone or by a machine). Draught, gutter, backdraft and stoke run as below,
+except that Stoke is a 20-tick tell (a line of flame from the Regent to the flue) and the flue blows open from where
+it stands, with no walk. The stacks crumble when it dies.
 
 ## Who it is
 
@@ -45,7 +53,9 @@ takes no damage and deals none). The boss bar appears when it stands. This repla
 - **Pillaring:** anyone more than 3 blocks above the floor for 60 ticks (the top of a stack counts) gets a magma
   column: 10 ticks of bubbling under them, then a 2×2 column to 3 blocks above them (20%, launch). This is the built
   Hollow counter, made the standing rule.
-- **Placed blocks** inside the wall glow at once and slump to nothing after 20 ticks, with a hiss.
+- **Placed blocks** inside the wall glow at once and slump to nothing after 20 ticks, with a hiss, except on top of a
+  stack: a cap over a flue is the lever (#1130), and the Regent answers it the way it answers a shut damper, by
+  stoking it off. That is creativity inside the arena at its honest cost; cheese is leaving the fight.
 - **Fire resistance doesn't trivialise it:** its hits use a new damage type `exile_frontier:slag`, not in
   `#is_fire`; the burning a hit leaves is ordinary fire, which fire resistance does stop.
 - **Wipe or walk-off:** no player within 64 blocks for 600 ticks and it walks back into the furnace. The court
@@ -339,6 +349,8 @@ Exile Core's per-limb health and Adrenaline.
    means the same thing.
 
 **GameTests** (`RegentGameTest`):
+- Written for #1130 (not yet run): `BossLeverGameTest.regentChokedByACappedStack`, a block over an open damper chokes
+  that flue, shutting the last gutters it at ×2, and the backdraft blows the cap off and the damper open.
 - Draught: with 4, 3, 2 and 1 dampers open the same hit deals ×0.35, ×0.5, ×0.7 and ×0.9; shutting the last one
   gutters it for 100 ticks at ×2 and clears one plate bit.
 - Cranking scales: one player shuts a damper in 120 ticks at four in range, two players on it in 60; a hit pauses

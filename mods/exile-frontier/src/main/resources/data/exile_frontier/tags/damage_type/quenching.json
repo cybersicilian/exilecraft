@@ -1,0 +1,6 @@
+{
+  "values": [
+    "#minecraft:is_freezing",
+    {"id": "irons_spellbooks:ice_magic", "required": false}
+  ]
+}

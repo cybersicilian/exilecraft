@@ -26,6 +26,18 @@
       ]
     },
     {
+      "id": "keeper-quench",
+      "act": 4,
+      "problem": "Break the Foundry Keeper (quench it at white heat).",
+      "test": "water or anything cold reaches it while it glows white (the exile_frontier:quenching fluid, block and damage type tags)",
+      "roads": [
+        {"lens": "fight", "how": "Fill a bucket at the hall's quench basins, douse it when it glows white, and fight the brittle window.", "verb": "douse it, then strike it brittle", "by": ["exile_frontier:bosses", "tconstruct:tools"], "status": "built"},
+        {"lens": "tech", "how": "A Create pipe or spout run into the hall puts water on it from a distance.", "verb": "plumb cold onto it", "by": ["create:fluids"], "status": "built"},
+        {"lens": "magic", "how": "An Ars water glyph or freeze, or an Iron's ice spell, at white heat.", "verb": "cast cold on it", "by": ["ars_nouveau:glyphs", "irons_spellbooks:spells"], "status": "built"},
+        {"lens": "build", "how": "Ice, snow or powder snow carried down and laid where it walks.", "verb": "lay cold in its path", "by": ["minecraft:building"], "status": "built"}
+      ]
+    },
+    {
       "id": "act5-bosses",
       "act": 5,
       "problem": "Break the Slag Regent (choke its flues) and the Gale Orrery (find the lee).",
@@ -33,8 +45,9 @@
       "roads": [
         {"lens": "fight", "how": "Melee and ranged Tinkers builds and guns, pulling the lever by hand.", "verb": "fight while working the lever", "by": ["exile_frontier:bosses", "tconstruct:tools"], "status": "built"},
         {"lens": "magic", "how": "Spells from range while the group works the lever.", "verb": "cast from range while others work it", "by": ["irons_spellbooks:spells"], "status": "built"},
-        {"lens": "summon", "how": "Goety's servants hold the boss's attention or man a damper wheel.", "verb": "command servants to hold or crank", "by": ["goety:necromancy"], "status": "designed", "issue": "#1130"},
-        {"lens": "tech", "how": "A Create contraption or redstone on the dampers, a sail or wall for a lee, a cannon hauled into the arena.", "verb": "rig the dampers with machines", "by": ["create:contraptions", "createbigcannons:artillery"], "status": "designed", "issue": "#1130"}
+        {"lens": "summon", "how": "Goety's servants hold the boss's attention, or stand upwind as a body to shelter behind (the lee ray counts any body).", "verb": "command servants to hold or shelter", "by": ["goety:necromancy"], "status": "built"},
+        {"lens": "tech", "how": "A Create contraption or redstone on the dampers, a sail or wall for a lee, a cannon hauled into the arena.", "verb": "rig the dampers with machines", "by": ["create:contraptions", "createbigcannons:artillery"], "status": "built"},
+        {"lens": "build", "how": "Lay any block or slab over a flue stack to choke it; build a windbreak upwind for lee.", "verb": "cap a stack, raise a windbreak", "by": ["minecraft:building"], "status": "built"}
       ]
     },
     {

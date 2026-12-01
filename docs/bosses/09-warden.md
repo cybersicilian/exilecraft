@@ -4,6 +4,9 @@
 2 phases (Dissonant adds a third). **Status:** new (vanilla mob, reworked into a Frontier boss).
 **Signature verb:** pass the noise. It is blind and hunts the loudest sound, so the group decides who is loud and
 who goes silent, and hands its attention from player to player.
+**Lever (a condition, #1130):** the noise that reaches it picks its target (How it hears, below). Anything that
+changes what reaches it counts: sneaking, a decoy (a thrown projectile, the bell, a brass speaker), the Hushed
+modifier, wool underfoot, soundproof glass between you and it.
 
 ## Who it is
 
@@ -39,8 +42,9 @@ hears what you do." Ring the Sculk Tuning Bell and you are telling it the city i
     tell, honest, vanilla's own move.
   - *Placed blocks:* placing a block is loud (+40 noise). Every block placed in the arena during the fight turns to
     sculk vein and drops nothing 200 ticks later ("the city takes it back").
-  - *Wool and carpet:* vanilla's vibration occlusion is ignored inside the arena. The Warden hears the floor itself, so
-    a carpeted plaza is not a silent one. The bestiary says so.
+  - *Wool and carpet:* a road, not a skip (#1130). Standing on wool halves a player's step and landing noise, and
+    noise that passes through wool or soundproof glass on its way to the Warden is halved. Placing them is as loud
+    as any placed block (+40) and the city takes them back in 200 ticks, so a carpeted plaza is not a silent one.
 - **Hollow** seals the arena: a sculk veil (barrier blocks dressed as sculk vein, removed after) stands at radius 23.
 
 ## Model

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile.rules.boss.Draught;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,6 +22,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -46,6 +48,11 @@ import net.minecraft.world.phys.Vec3;
  * a gap. Phase two (half health): it sheds its slag crust (much less armour, much faster) and starts lobbing
  * molten globs that leave fire for a few seconds. It won't leave its forge; drag it more than 32 blocks and it
  * walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
+ *
+ * <p>Its lever is its draught ({@link RegentDraught}, #1130): it breathes through flue stacks, and takes only a third of
+ * each hit while all of them draw. <b>A flue is choked when its top has no open air</b>, so a shut damper, a block or
+ * a sail over the stack, redstone or a contraption all count. Choke them all and it gutters, taking double, until a
+ * backdraft blows them open; it stokes a choked flue open every fifteen seconds.
  *
  * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: waves come in pairs, one
  * from the Regent and one from behind you. In a Hollow world it learns to answer pillaring: anyone who keeps more
@@ -76,6 +83,7 @@ public class SlagRegentEntity extends FrontierBoss {
     private static final int ERUPT_WARNING = 10;
 
     private final BossArena arena = new BossArena(LEASH);
+    private final RegentDraught draught = new RegentDraught();
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
@@ -148,6 +156,26 @@ public class SlagRegentEntity extends FrontierBoss {
         arena.setCentre(center);
     }
 
+    /** The flue stacks it breathes through. */
+    public RegentFlues flues() {
+        return draught.flues();
+    }
+
+    /** The draught rule, for tests. */
+    Draught draught() {
+        return draught.rule();
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        return super.hurt(source, (float) (amount * draught.damageTaken()));
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        return !draught.stands() && super.doHurtTarget(target); // guttering or drawing breath, it swings at nobody
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -155,9 +183,18 @@ public class SlagRegentEntity extends FrontierBoss {
         if (tickCount % 10 == 0) {
             putOutFires(level, false);
         }
+        draught.tick(this, level);
+        if (draught.stands()) {
+            getNavigation().stop();
+            waves.clear();
+            return;
+        }
 
         if (arena.pullHome(this)) {
-            // Out of its forge: it goes home and cools.
+            // Out of its forge: it goes home, throws its dampers open and cools.
+            if (tickCount % 20 == 0) {
+                draught.openAll(level);
+            }
             waves.clear();
             eruptions.clear();
             aboveTicks.clear();
@@ -420,6 +457,7 @@ public class SlagRegentEntity extends FrontierBoss {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             putOutFires(server, true);
+            draught.flues().crumble(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
             server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1.5, getZ(), 60, 1.5, 1.5, 1.5, 0.2);
@@ -432,6 +470,7 @@ public class SlagRegentEntity extends FrontierBoss {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
+        draught.save(tag);
         // The globs' fire is saved so it still goes out after a reload; the game time is absolute.
         long[] firePos = new long[fires.size()];
         long[] fireUntil = new long[fires.size()];
@@ -449,6 +488,7 @@ public class SlagRegentEntity extends FrontierBoss {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
+        draught.load(tag);
         if (phase() >= 2) {
             shedCrust();
         }

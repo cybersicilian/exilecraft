@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile.rules.boss.Lee;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -19,14 +20,21 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -37,7 +45,9 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>Phase one: it orbits high over its target and its rings sweep gusts. A gust is telegraphed a second early (a
  * stream of wind through everyone in reach, showing which way it will blow); when it lands it shoves everyone hard
- * sideways, meant to throw people off the peak. Crouching on the ground braces against most of it. Phase two (half
+ * sideways, meant to throw people off the peak. Crouching on the ground braces against most of it, and lee shelters
+ * you from nearly all of it ({@link Lee}, #1130): <b>you are in lee when the wind's ray to you is blocked</b>, by a
+ * crag, a wall you built, a sail, a planet, the boss or a friend. Phase two (half
  * health): two planets break into orbit around it, and it takes a fifth of the damage until both are knocked out.
  * It passes through walls, and when the thunderstorm ends it flees and is gone. Its death sets the
  * {@code boss/gale_orrery} world flag.
@@ -200,19 +210,57 @@ public class GaleOrreryEntity extends FrontierBoss {
         playSound(SoundEvents.PHANTOM_SWOOP, 5.0F, 0.5F);
         double strength = phase() == 1 ? 1.4 : 1.8;
         for (Player p : playersInReach()) {
-            shove(level, p, gustDir, strength);
+            shove(level, p, gustDir, strength, false);
         }
     }
 
-    /** Pushes one player along {@code dir}. Crouching on the ground braces against most of it. */
-    private void shove(ServerLevel level, Player p, Vec3 dir, double strength) {
-        double s = p.onGround() && p.isShiftKeyDown() ? strength * 0.3 : strength;
-        p.setDeltaMovement(p.getDeltaMovement().add(dir.x * s, 0.35, dir.z * s));
+    /**
+     * Pushes one player along {@code dir}. Crouching on the ground braces against most of it, unless the gust ignores
+     * bracing; lee shelters from nearly all of it; weight (knockback resistance) takes off its share.
+     */
+    private void shove(ServerLevel level, Player p, Vec3 dir, double strength, boolean ignoresBrace) {
+        double share = shoveShare(p, dir, ignoresBrace);
+        if (share <= 0.0) {
+            return;
+        }
+        double s = strength * share;
+        p.setDeltaMovement(p.getDeltaMovement().add(dir.x * s, 0.35 * share, dir.z * s)); // the lift falls with the shove
         if (p instanceof ServerPlayer) {
             p.hurtMarked = true; // makes the server send the new motion to the player's client
         }
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
         level.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.5, p.getZ(), 0, dir.x, 0.1, dir.z, 0.8);
+    }
+
+    /** The share of a gust along {@code dir} that reaches {@code p}: bracing, lee and weight, by the {@link Lee} rule. */
+    double shoveShare(Player p, Vec3 dir, boolean ignoresBrace) {
+        double weight = p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        return Lee.shove(p.onGround() && p.isShiftKeyDown(), inLee(p, dir), ignoresBrace, weight);
+    }
+
+    /**
+     * Whether {@code p} is in lee of a wind blowing along {@code dir}: a ray from their chest, {@link Lee#RAY} blocks
+     * upwind, meets a solid block or a body big enough to stand behind (a planet, the Orrery, a contraption, a servant,
+     * another player). Items, orbs and projectiles don't count.
+     */
+    boolean inLee(Player p, Vec3 dir) {
+        Vec3 from = p.position().add(0, p.getBbHeight() * 0.6, 0);
+        Vec3 to = from.subtract(dir.normalize().scale(Lee.RAY));
+        if (level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType()
+                == HitResult.Type.BLOCK) {
+            return true;
+        }
+        for (Entity e : level().getEntities(p, new AABB(from, to).inflate(1.0), GaleOrreryEntity::shelters)) {
+            if (e.getBoundingBox().clip(from, to).isPresent()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean shelters(Entity e) {
+        return !(e instanceof ItemEntity || e instanceof ExperienceOrb || e instanceof Projectile) && !e.isSpectator()
+                && e.getBbWidth() >= 0.5F;
     }
 
     /** Dissonant: every so often, mark a spot under a player and bring lightning down on it a moment later. */
@@ -274,13 +322,9 @@ public class GaleOrreryEntity extends FrontierBoss {
             int left = e.getValue() - 1;
             if (left <= 0) {
                 it.remove();
-                // Aimed gusts ignore the brace: that is the point of them.
-                p.setDeltaMovement(p.getDeltaMovement().add(dir.x * 2.0, 0.4, dir.z * 2.0));
-                if (p instanceof ServerPlayer) {
-                    p.hurtMarked = true;
-                }
+                // Aimed gusts ignore the brace, that is the point of them; lee still shelters.
+                shove(level, p, dir, 2.0, true);
                 playSound(SoundEvents.PHANTOM_SWOOP, 5.0F, 0.7F);
-                level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
             } else {
                 e.setValue(left);
                 // A line of wind from the Orrery down to the player it has picked out.

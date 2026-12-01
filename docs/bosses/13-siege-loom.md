@@ -5,6 +5,9 @@ monster level 80 (band 75 to 85). **Fight:** 4 minutes target (3 for a skilled g
 (3 in Dissonant). **Status:** new (only the name existed; no issue yet).
 **Signature verb:** edit its pattern: plug the holes in each punched card it hangs before the reader takes it up,
 choosing what it weaves, and feed it a blank to jam it.
+**Lever (a condition, #1130):** a hole is plugged when something fills it before the reader takes the card up; it
+weaves only the holes left open. A player's hand is one road; a Create deployer aimed at the card, a summoned servant
+told to use it, or a thrown blank (jam) are others. The card checks its holes, not who filled them.
 
 Siblings: the Cannon Walker makes distance the danger (get under the guns); the Drill Abbot is baited into stone (bait
 the bore). The Loom is the only boss that shows its next move as an object the group can change. Its walls and cells are

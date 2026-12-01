@@ -6,6 +6,9 @@ levels 75–85. **Fight:** 4 minutes (3.5 for a skilled group, 5 for a scraping 
 **Signature verb:** dig in: the spoil deck is the one arena floor on the ladder built to be dug, so cut a trench down
 to the plate across the Abbot's Undercut; the plume breaks into the open trench, the drill stalls in the floor, and
 the gearbox opens.
+**Lever (a condition, #1130):** the drill stalls when the plume meets open space across its Undercut, i.e. the spoil
+above the plate is gone on its line. A pickaxe and shovel are one road; a Create drill contraption, explosives or
+artillery, or a breaking spell are others. The deck records removed spoil, not who removed it.
 
 ## Who it is
 

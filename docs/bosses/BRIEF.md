@@ -60,7 +60,10 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
    - The boss may do things the player never sees (the Hollow counter, quiet tuning for group size, an arena that
      steers it), as long as nothing reads as cheating from the player's side.
 5. **Arenas can't be cheesed.** Each fight has an arena rule: a leash (as the built bosses do), an answer to
-   pillaring and digging in, and what happens to blocks placed mid-fight. Hollow mode seals the arena.
+   pillaring and digging in, and what happens to blocks placed mid-fight. Hollow mode seals the arena. The rule
+   separates **cheese** (skipping the fight: pillaring out of reach, digging out, killing from outside the leash) from
+   **creativity** (a pack system used inside the arena at its honest cost: a cannon you hauled in, a contraption on a
+   damper, a servant on a wheel, a bucket on white-hot iron), and allows the second (#1130).
 6. **Resonance modes.** Standard is the fight as written. Dissonant adds a third phase at a quarter health with new
    attacks (Reach bosses and the Hollow Star already have three phases: Dissonant changes or adds one) and one
    Dissonant-only Tinkers modifier drop. Hollow learns one counter per fight: name it ("stand still and it pours

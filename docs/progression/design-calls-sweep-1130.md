@@ -774,3 +774,36 @@ crafting table (`minecraft:recipe/cyan_dye_from_verdigris`), the way lapis makes
 framework (the 16 vanilla dyes), and through cyan dye into glazes (glazed terracotta, Lili's Pottery) and the Alchemy
 tab's dyes ingredient. Not a fungicide (the pack has no crop disease) nor a patina step (a placed-copper verb would be
 new code for a builder's shortcut). The alloy stays its gear role (Sunfed) with #934.
+
+## Boss levers test a condition (#1130)
+
+Defaults taken while coding the three built bosses' levers as conditions; Ian to confirm.
+
+1. **What counts as cold for the Keeper is data.** The `exile_frontier:quenching` tags: fluids `#minecraft:water`;
+   blocks `#minecraft:ice` and `#minecraft:snow`; damage types `#minecraft:is_freezing` (with Ars's frost) and Iron's
+   `ice_magic`. Rain, freezing ticks (powder snow, frost spells) and a snowball hit count too. Every cold contact is
+   equal: timing (white heat or not) is the lesson, not how much water. Rime oil isn't wired; it would count if its hits
+   freeze.
+2. **Cold boils off and counts once a second.** The Keeper turns the water, ice or snow it touches to steam, so a
+   bucket is one douse; a running pipe steams it every 20 ticks and keeps it from glowing white, which also costs the
+   group the brittle window. The plan's "placed water hisses away, the sluices are the only quench" is dropped.
+3. **The Keeper's glow is particles until the renderer tints it.** Flames from 80 heat (quenchable), white sparks and a
+   flute "kettle" whistle at white heat, a spark ring at 6 blocks while it plants. Heat is synced (`heatLevel()`) for
+   the art branch's tint. Blowout: 14 damage and 3 s burning inside 6 blocks, heat to 40.
+4. **The Regent's stacks are a stand-in.** Until the Regent's Forge court is built, the summon (and a Recurrence
+   re-fight) stamps four 3-tall forge-pillar stacks at (±7, ±7), each topped with a crimson trapdoor as its damper:
+   flipped by hand, by redstone or by a machine, and the top is in reach from the ground. Corners with no floor get no
+   stack; fewer stacks read the plan's table by share. Stacks crumble when the Regent dies and are reused if a fight
+   ends without a death. A flue is choked when its vent or the cell above is spanned by a collision shape across both
+   horizontal axes (a block, slab, shut trapdoor or flat sail).
+5. **Stoke without the walk.** The stand-in Regent stokes from where it stands: a 20-tick tell (a bellow and a line of
+   flame to the flue), then the flue blows open (a damper flips up, a cap drops as an item). Backdraft: 18 damage
+   within 8 blocks, 8 within 3 of each stack's foot, after a 40-tick draw with a flame ring at 8 blocks. The plan's
+   held crank (120 ticks) waits for the damper wheel block.
+6. **Lee counts bodies, and weight helps.** The lee ray (3 blocks upwind from the chest) is blocked by any solid block
+   or any entity at least half a block wide except items, orbs and projectiles, so a golem, servant, friend or
+   contraption is shelter. Knockback resistance takes off its share of a shove, capped at 80%. Hollow's aimed gust now
+   respects lee (the plan's intent); the lift of a gust falls with its shove.
+7. **The Warden's wool.** The plan ignored vibration occlusion in its arena; under rule 13 wool and soundproof glass
+   halve the noise that passes through them and wool underfoot halves step noise, while placing them stays loud and
+   temporary (docs only; the Warden fight isn't built).

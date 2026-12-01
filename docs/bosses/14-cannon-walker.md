@@ -4,6 +4,9 @@
 target (3 to 5), 2 phases (3 in Dissonant). **Status:** new.
 **Signature verb:** get under the guns: it is deadly at range and cannot fire inside its own dead zone, so the group
 crosses open ground from cover to cover, reading each ranging bracket, to fight it at its feet.
+**Lever (a condition, #1130):** a target inside the guns' minimum range (10 blocks from its centre for the Long Gun),
+or out of their line of fire, cannot be shot. Running cover to cover is one road; a tunnel dug under the open ground,
+a flier or jetpack over it, a contraption or wall carried as moving cover are others.
 
 Siblings: the Siege Loom cuts the arena with walls you sever, the Drill Abbot moves the fight down tunnels. The
 Walker is the only boss where distance is the danger and closing in is the answer. Nobody else on the ladder asks the

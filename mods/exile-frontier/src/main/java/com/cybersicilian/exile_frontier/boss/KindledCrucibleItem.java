@@ -62,6 +62,7 @@ public class KindledCrucibleItem extends Item {
                 * Mth.RAD_TO_DEG) - 90.0F;
         regent.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0.0F);
         regent.setArena(at);
+        regent.flues().build(server, at); // the stacks it breathes through (#1130), until the court is built
         regent.setTarget(player);
         server.addFreshEntity(regent);
 

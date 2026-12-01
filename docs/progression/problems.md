@@ -5,14 +5,15 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-16 problems, 57 roads: 29 built, 3 wired, 25 designed, 0 hole. 0 errors, 0 notes against the principle.
+17 problems, 62 roads: 36 built, 3 wired, 23 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
 | Act | Problem | Lenses (have/aim) | Built roads | Gap |
 | --- | --- | --- | --- | --- |
+| 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
-| 5 | act5-bosses | fight, magic, summon, tech (4/2) | 2 of 4 |  |
+| 5 | act5-bosses | build, fight, magic, summon, tech (5/2) | 5 of 5 |  |
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 5 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
@@ -45,6 +46,19 @@ not the answers: anything that meets a problem's test solves it.
 | people | towns, trade, residents |
 | knowledge | scouting, instruments, maps |
 
+## Act 4: keeper-quench
+
+Break the Foundry Keeper (quench it at white heat).
+
+**Test:** water or anything cold reaches it while it glows white (the exile_frontier:quenching fluid, block and damage type tags)
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | douse it, then strike it brittle | Fill a bucket at the hall's quench basins, douse it when it glows white, and fight the brittle window. | `exile_frontier:bosses`, `tconstruct:tools` | ● built |
+| tech | plumb cold onto it | A Create pipe or spout run into the hall puts water on it from a distance. | `create:fluids` | ● built |
+| magic | cast cold on it | An Ars water glyph or freeze, or an Iron's ice spell, at white heat. | `ars_nouveau:glyphs`, `irons_spellbooks:spells` | ● built |
+| build | lay cold in its path | Ice, snow or powder snow carried down and laid where it walks. | `minecraft:building` | ● built |
+
 ## Act 4: nether-heat
 
 Survive the Nether: its heat and the lava sea between you and anything worth having.
@@ -68,8 +82,9 @@ Break the Slag Regent (choke its flues) and the Gale Orrery (find the lee).
 | --- | --- | --- | --- | --- |
 | fight | fight while working the lever | Melee and ranged Tinkers builds and guns, pulling the lever by hand. | `exile_frontier:bosses`, `tconstruct:tools` | ● built |
 | magic | cast from range while others work it | Spells from range while the group works the lever. | `irons_spellbooks:spells` | ● built |
-| summon | command servants to hold or crank | Goety's servants hold the boss's attention or man a damper wheel. | `goety:necromancy` | ○ designed #1130 |
-| tech | rig the dampers with machines | A Create contraption or redstone on the dampers, a sail or wall for a lee, a cannon hauled into the arena. | `create:contraptions`, `createbigcannons:artillery` | ○ designed #1130 |
+| summon | command servants to hold or shelter | Goety's servants hold the boss's attention, or stand upwind as a body to shelter behind (the lee ray counts any body). | `goety:necromancy` | ● built |
+| tech | rig the dampers with machines | A Create contraption or redstone on the dampers, a sail or wall for a lee, a cannon hauled into the arena. | `create:contraptions`, `createbigcannons:artillery` | ● built |
+| build | cap a stack, raise a windbreak | Lay any block or slab over a flue stack to choke it; build a windbreak upwind for lee. | `minecraft:building` | ● built |
 
 ## Act 5: aether-fall
 
