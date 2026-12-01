@@ -2,7 +2,6 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,14 +19,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Keeper's Crucible metal, rekindled with magma cream. Used in the Nether near the landing, it calls the Slag
+ * Keeper's Crucible metal, rekindled with magma cream. Used in the Nether under the Foundry, it calls the Slag
  * Regent. One is used up per summon.
  *
- * <p>The design has it poured into the landing's cold great furnace; the landing has no furnace yet, so for now
- * using it anywhere within {@link #LANDING_REACH} blocks of the landing stands in for that.
+ * <p>The design has it poured into a cold great furnace that isn't built yet, so for now using it anywhere within
+ * {@link #AXIS_REACH} blocks of the Nether's centre column stands in for that. The column is the polar axis under
+ * the Descent ({@code docs/globe.md}): older worlds' Nether landing stands on it, and digging down through the
+ * Undergarden's landing reaches it.
  */
 public class KindledCrucibleItem extends Item {
-    static final double LANDING_REACH = 48.0;
+    /** Blocks out from the Nether's centre column (x 0, z 0), at any height. */
+    static final double AXIS_REACH = 48.0;
     private static final double SUMMON_DISTANCE = 8.0;
 
     public KindledCrucibleItem(Properties properties) {
@@ -44,8 +46,7 @@ public class KindledCrucibleItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
-        BlockPos landing = FoundryData.get(server.getServer()).netherLanding();
-        if (landing != null && !player.blockPosition().closerThan(landing, LANDING_REACH)) {
+        if (player.getX() * player.getX() + player.getZ() * player.getZ() > AXIS_REACH * AXIS_REACH) {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }

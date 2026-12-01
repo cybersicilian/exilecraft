@@ -30,25 +30,25 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The fall into hell. With a see-through portal mod installed (Exile Core's {@link SeeThroughPortals}), opening
- * the Descent gate breaks the dais floor open: a 3x3 hole that shows the Nether far below. Step in and you drop out
- * of the Nether's sky down a shaft onto the landing, unhurt. Without one, the gate stays a plain teleport
- * ({@link DescentGateBlock}).
+ * The fall into the layer below ({@link Below}: the Undergarden, or the Nether on a server without it). With a
+ * see-through portal mod installed (Exile Core's {@link SeeThroughPortals}), opening the Descent gate breaks the dais
+ * floor open: a 3x3 hole that shows the layer far below. Step in and you drop out of its roof down a shaft onto the
+ * landing, unhurt. Without one, the gate stays a plain teleport ({@link DescentGateBlock}).
  *
  * <p>Geometry: the hole is centred on the gate, its plane level with the dais. Under it a pit three deep (so a
- * player's eyes, not just their feet, cross the plane). In the Nether the shaft is a 3x3 column one block east of the
+ * player's eyes, not just their feet, cross the plane). Below, the shaft is a 3x3 column one block east of the
  * landing's centre, from the landing's roof up to {@link #DROP} blocks above its floor, lined only where it cuts
  * through lava or gravel so that open caverns stay open to the view. Anything that lands in the column takes no fall
  * damage. Feedback is sound and particles only.
  *
- * <p>The way back is a window only (#294): at the top of the shaft, under the blackstone plug, a reverse portal faces
+ * <p>The way back is a window only (#294): at the top of the shaft, under the deepslate plug, a reverse portal faces
  * down and shows the Descent chamber's ceiling far above, so from the landing you can see which way home is. It
- * carries nothing, so blazes and ghast fireballs rising up the shaft stop at the plug. Worlds whose Descent opened
+ * carries nothing, so anything flying up the shaft stops at the plug. Worlds whose Descent opened
  * before this have no window until the floor is opened again.
  */
 public final class DescentDrop {
     /**
-     * How far above the landing's floor you come out: a second and a half of falling. Deeper and the Nether's fog
+     * How far above the landing's floor you come out: a second and a half of falling. Deeper and the layer's dark
      * swallows the glow you look down at through the hole.
      */
     static final int DROP = 28;
@@ -58,32 +58,36 @@ public final class DescentDrop {
     private static final int HALF = 1;
     /** Pit depth under the plane, so a crouching player's eyes still cross it. */
     private static final int PIT = 3;
+    /** The landing pad, the glow you look down at through the hole: lit copper bulbs, Artificer work. */
+    static final BlockState PAD = FoundryBuilder.litBulb(Blocks.WAXED_COPPER_BULB);
+    /** The odd light in the shaft's rock wall. */
+    private static final BlockState WALL_LIGHT = FoundryBuilder.litBulb(Blocks.WAXED_WEATHERED_COPPER_BULB);
     /** Players in free fall down the shaft, for the trail and the landing. */
     private static final Set<UUID> FALLING = new HashSet<>();
 
     private DescentDrop() {
     }
 
-    /** The column's centre in the Nether, one block east of the landing's centre (where the teleport sets you). */
+    /** The column's centre below, one block east of the landing's centre (where the teleport sets you). */
     static BlockPos column(BlockPos landing) {
         return landing.offset(1, 0, 0);
     }
 
-    static int exitY(ServerLevel nether, BlockPos landing) {
-        return Math.min(landing.getY() + DROP, nether.getMinBuildHeight() + nether.getLogicalHeight() - 8);
+    static int exitY(ServerLevel below, BlockPos landing) {
+        return Math.min(landing.getY() + DROP, below.getMinBuildHeight() + below.getLogicalHeight() - 8);
     }
 
     /**
-     * Breaks the floor open under the gate and links it to the Nether's sky. Returns false (and leaves the gate as it
-     * was) when the portal can't be made, so the caller can fall back to the teleport.
+     * Breaks the floor open under the gate and links it to the roof of the layer below. Returns false (and leaves the
+     * gate as it was) when the portal can't be made, so the caller can fall back to the teleport.
      */
-    static boolean open(ServerLevel overworld, BlockPos gate, ServerLevel nether, BlockPos landing,
+    static boolean open(ServerLevel overworld, BlockPos gate, ServerLevel below, BlockPos landing,
                         FoundryData town, SeeThroughPortals portals) {
-        Vec3 destination = buildShaft(nether, landing);
+        Vec3 destination = buildShaft(below, landing);
         carvePit(overworld, gate);
         try {
             portals.open(new SeeThroughPortals.Link(overworld, SeeThroughPortals.Face.floor(new Vec3(gate.getX() + 0.5,
-                    gate.getY(), gate.getZ() + 0.5), 2 * HALF + 1, 2 * HALF + 1), Level.NETHER, destination,
+                    gate.getY(), gate.getZ() + 0.5), 2 * HALF + 1, 2 * HALF + 1), below.dimension(), destination,
                     SeeThroughPortals.Turn.NONE, true, false, TAG, List.of(), false));
         } catch (RuntimeException error) {
             ExileFrontier.LOG.error("Couldn't open the Descent portal; the gate stays a teleport", error);
@@ -91,51 +95,52 @@ public final class DescentDrop {
             return false;
         }
         town.setDescentOpen(true);
-        ExileFrontier.LOG.info("The Descent floor opened at {}, falling to {} in the Nether", gate, destination);
+        ExileFrontier.LOG.info("The Descent floor opened at {}, falling to {} in {}", gate, destination,
+                below.dimension().location());
         openingEffects(overworld, gate);
         return true;
     }
 
-    /** The Nether side: the shaft above the landing. Returns where the portal lets you out. */
-    static Vec3 buildShaft(ServerLevel nether, BlockPos landing) {
+    /** The side below: the shaft above the landing. Returns where the portal lets you out. */
+    static Vec3 buildShaft(ServerLevel below, BlockPos landing) {
         BlockPos c = column(landing);
         int roof = landing.getY() + 5;
-        int exit = exitY(nether, landing);
+        int exit = exitY(below, landing);
         for (int y = roof; y <= exit + 2; y++) {
             for (int dx = -2; dx <= 2; dx++) {
                 for (int dz = -2; dz <= 2; dz++) {
                     BlockPos p = new BlockPos(c.getX() + dx, y, c.getZ() + dz);
                     boolean inside = Math.abs(dx) <= HALF && Math.abs(dz) <= HALF;
                     if (inside) {
-                        nether.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                        below.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
                     } else if (y > roof) {
-                        lineWall(nether, p, y, dx, dz);
+                        lineWall(below, p, y, dx, dz);
                     }
                 }
             }
         }
-        // A plug of blackstone over the exit, so nothing pours in from above: the underside of the Foundry.
+        // A plug of deepslate masonry over the exit, so nothing pours in from above: the underside of the Foundry.
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
-                BlockState plug = dx == 0 && dz == 0 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState()
-                        : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-                nether.setBlock(new BlockPos(c.getX() + dx, exit + 3, c.getZ() + dz), plug, Block.UPDATE_CLIENTS);
+                BlockState plug = dx == 0 && dz == 0 ? Blocks.CHISELED_DEEPSLATE.defaultBlockState()
+                        : Blocks.DEEPSLATE_BRICKS.defaultBlockState();
+                below.setBlock(new BlockPos(c.getX() + dx, exit + 3, c.getZ() + dz), plug, Block.UPDATE_CLIENTS);
             }
         }
-        // Where you land: a pad of shroomlight in the floor, the glow you see from the top.
+        // Where you land: a pad of lit copper bulbs in the floor, the glow you see from the top.
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-HALF, -1, -HALF), c.offset(HALF, -1, HALF))) {
-            nether.setBlock(p, Blocks.SHROOMLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+            below.setBlock(p, PAD, Block.UPDATE_CLIENTS);
         }
         return new Vec3(c.getX() + 0.5, exit, c.getZ() + 0.5);
     }
 
-    /** Lines the shaft where it would leak (lava, gravel); leaves open air open and rock as rock, lit now and then. */
-    private static void lineWall(ServerLevel nether, BlockPos p, int y, int dx, int dz) {
-        BlockState was = nether.getBlockState(p);
+    /** Lines the shaft where it would leak (fluid, gravel); leaves open air open and rock as rock, lit now and then. */
+    private static void lineWall(ServerLevel below, BlockPos p, int y, int dx, int dz) {
+        BlockState was = below.getBlockState(p);
         if (!was.getFluidState().isEmpty() || was.getBlock() instanceof FallingBlock) {
-            nether.setBlock(p, Blocks.POLISHED_BASALT.defaultBlockState(), Block.UPDATE_CLIENTS);
+            below.setBlock(p, Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
         } else if (!was.isAir() && Math.floorMod(y, 8) == 0 && (dx == 0 || dz == 0)) {
-            nether.setBlock(p, Blocks.SHROOMLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+            below.setBlock(p, WALL_LIGHT, Block.UPDATE_CLIENTS);
         }
     }
 
@@ -194,14 +199,19 @@ public final class DescentDrop {
         overworld.setBlock(gate, FrontierRegistries.DESCENT_GATE.get().defaultBlockState(), Block.UPDATE_ALL);
     }
 
-    /** A world whose Descent was opened with a portal mod that is now gone gets its gate back. */
+    /**
+     * A world whose Descent was opened with a portal mod that is now gone, or onto a layer it no longer opens onto (the
+     * Nether, before #1573), gets its gate back; opening it again links the new landing.
+     */
     @SubscribeEvent
     public static void serverStarted(ServerStartedEvent event) {
         FoundryData town = FoundryData.get(event.getServer());
-        if (town.descentOpen() && SeeThroughPortals.get().isEmpty()) {
+        boolean stale = town.landingDimension() != Below.dimension(event.getServer());
+        if (town.descentOpen() && (SeeThroughPortals.get().isEmpty() || stale)) {
             close(event.getServer().overworld(), town.descentPos());
             town.setDescentOpen(false);
-            ExileFrontier.LOG.info("No see-through portal mod: the Descent floor is closed again and its gate restored");
+            ExileFrontier.LOG.info("The Descent floor is closed again and its gate restored ({})",
+                    stale ? "it opened onto another layer" : "no see-through portal mod");
         }
     }
 
@@ -250,16 +260,15 @@ public final class DescentDrop {
         }
     }
 
-    /** In the Nether: notice a player dropping out of the hole in the sky and trail smoke behind them. */
+    /** Below: notice a player dropping out of the hole in the roof and trail smoke behind them. */
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel nether)
-                || nether.dimension() != Level.NETHER) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel below)) {
             return;
         }
-        BlockPos landing = FoundryData.get(nether.getServer()).netherLanding();
+        BlockPos landing = landingHere(below);
         boolean falling = FALLING.contains(player.getUUID());
-        if (landing == null || !inColumn(player, nether, landing) || player.onGround()) {
+        if (landing == null || !inColumn(player, below, landing) || player.onGround()) {
             if (falling) {
                 FALLING.remove(player.getUUID());
             }
@@ -267,18 +276,18 @@ public final class DescentDrop {
         }
         if (!falling && player.getY() > landing.getY() + 8 && player.getDeltaMovement().y < 0) {
             FALLING.add(player.getUUID());
-            nether.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE,
+            below.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE,
                     SoundSource.PLAYERS, 1.0F, 0.5F);
-            nether.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX(), player.getY() + 2, player.getZ(), 20,
+            below.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX(), player.getY() + 2, player.getZ(), 20,
                     0.6, 0.4, 0.6, 0.02);
-            ServerLevel overworld = nether.getServer().overworld();
-            BlockPos gate = FoundryData.get(nether.getServer()).descentPos();
+            ServerLevel overworld = below.getServer().overworld();
+            BlockPos gate = FoundryData.get(below.getServer()).descentPos();
             overworld.playSound(null, gate, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8F, 0.6F);
         } else if (falling && player.tickCount % 2 == 0) {
-            nether.sendParticles(ParticleTypes.SMOKE, player.getX(), player.getY() + 1.8, player.getZ(), 3,
+            below.sendParticles(ParticleTypes.SMOKE, player.getX(), player.getY() + 1.8, player.getZ(), 3,
                     0.25, 0.3, 0.25, 0.01);
             if (player.getRandom().nextInt(4) == 0) {
-                nether.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 1,
+                below.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 1,
                         0.3, 0.3, 0.3, 0.0);
             }
         }
@@ -288,40 +297,43 @@ public final class DescentDrop {
     @SubscribeEvent
     public static void fall(LivingFallEvent event) {
         Entity entity = event.getEntity();
-        if (!(entity.level() instanceof ServerLevel nether) || nether.dimension() != Level.NETHER) {
+        if (!(entity.level() instanceof ServerLevel below)) {
             return;
         }
-        BlockPos landing = FoundryData.get(nether.getServer()).netherLanding();
-        if (landing == null || !inColumn(entity, nether, landing)) {
+        BlockPos landing = landingHere(below);
+        if (landing == null || !inColumn(entity, below, landing)) {
             return;
         }
         event.setCanceled(true);
         FALLING.remove(entity.getUUID());
         if (event.getDistance() > 4.0F) {
-            landingEffects(nether, entity, event.getDistance());
+            landingEffects(below, entity, event.getDistance());
         }
     }
 
-    private static void landingEffects(ServerLevel nether, Entity entity, float distance) {
+    private static void landingEffects(ServerLevel below, Entity entity, float distance) {
         float weight = Math.min(1.0F, distance / DROP);
-        nether.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.MACE_SMASH_GROUND_HEAVY,
+        below.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.MACE_SMASH_GROUND_HEAVY,
                 entity instanceof Player ? SoundSource.PLAYERS : SoundSource.NEUTRAL, 0.6F + 0.6F * weight, 0.7F);
-        nether.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,
-                Blocks.POLISHED_BLACKSTONE.defaultBlockState()), entity.getX(), entity.getY() + 0.1, entity.getZ(),
+        below.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,
+                Blocks.POLISHED_DEEPSLATE.defaultBlockState()), entity.getX(), entity.getY() + 0.1, entity.getZ(),
                 (int) (20 + 40 * weight), 1.0, 0.05, 1.0, 0.15);
-        nether.sendParticles(ParticleTypes.LARGE_SMOKE, entity.getX(), entity.getY() + 0.2, entity.getZ(),
+        below.sendParticles(ParticleTypes.LARGE_SMOKE, entity.getX(), entity.getY() + 0.2, entity.getZ(),
                 (int) (8 + 16 * weight), 0.9, 0.1, 0.9, 0.04);
-        nether.sendParticles(ParticleTypes.LAVA, entity.getX(), entity.getY() + 0.2, entity.getZ(), 4, 0.6, 0.1,
-                0.6, 0.0);
+    }
+
+    /** The current landing when this level is the layer it's in ({@link Below}), else null. */
+    private static BlockPos landingHere(ServerLevel level) {
+        return Below.is(level) ? FoundryData.get(level.getServer()).landingIn(level.dimension()) : null;
     }
 
     /** Inside the drop column, from the landing's floor to the exit. */
-    private static boolean inColumn(Entity entity, ServerLevel nether, BlockPos landing) {
+    private static boolean inColumn(Entity entity, ServerLevel below, BlockPos landing) {
         BlockPos c = column(landing);
         double dx = entity.getX() - (c.getX() + 0.5);
         double dz = entity.getZ() - (c.getZ() + 0.5);
         double y = entity.getY();
         return Math.abs(dx) <= HALF + 0.5 && Math.abs(dz) <= HALF + 0.5 && y >= landing.getY() - 1
-                && y <= exitY(nether, landing) + 3;
+                && y <= exitY(below, landing) + 3;
     }
 }
