@@ -134,6 +134,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
         com.cybersicilian.exile_core.pollution.PollutionRegistry.init(modBus, container);
         com.cybersicilian.exile_core.boost.MachineBoosts.init(modBus);   // drive shards and echo cores (#1116)
+        com.cybersicilian.exile_core.technique.Techniques.init(modBus);   // timed player animations (#1457)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.technique.client.TechniqueClient.init();
         com.cybersicilian.exile_core.stealth.Stealth.init(modBus);   // the real Sight and the Rogue's Stealth (#1429)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.stealth.client.StealthClient.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.stealth.StealthGameTest.class));
