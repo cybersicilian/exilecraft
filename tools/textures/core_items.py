@@ -297,7 +297,7 @@ def sprites() -> dict[str, Canvas]:
 
 
 COMPARE = {
-    "alum": "quartz", "rock_salt": "quartz", "sea_salt": "sugar", "saltpeter": "gunpowder", "rot": "rotten_flesh",
+    "alum": "quartz", "rock_salt": "quartz", "sea_salt": "sugar", "spice_mix": "redstone", "saltpeter": "gunpowder", "rot": "rotten_flesh",
     "bandage": "paper", "splint": "stick", "recipe_card": "paper", "ladle": "bowl", "mortar_and_pestle": "bowl",
     "bellows": "leather", "clay_cooking_pot": "brick", "cloak_clasp": "gold_nugget",
 }

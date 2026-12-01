@@ -90,21 +90,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 4,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:brown_wool",
           "weight": 2,
           "functions": [
@@ -125,18 +110,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 6.0
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 2,
+            "max": 6
+          }
         }
       ]
     }

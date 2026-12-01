@@ -226,6 +226,10 @@
       "required": false
     },
     {
+      "id": "exile_core:redwood_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:rotten_leaves",
       "required": false
     },

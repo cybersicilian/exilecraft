@@ -11,6 +11,9 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
  * {@value #DARK} or less, mobs notice them only at a quarter of their usual range, as a creeper head hides its wearer
  * from creepers, but from everything and only in the dark. Hushed hides your sound; this hides your shape. One shrouded
  * piece is enough. The modifier itself is data ({@code tinkering/modifiers/shrouded.json}, no modules).
+ *
+ * <p>Veiled, the ghostveil prefab's born trait (Hexalia, #1497), is the same lever in any light: mobs notice the
+ * wearer only at {@value #VEIL_SEEN} of their range, so they lose a veiled player who keeps their distance.
  */
 public final class Shrouded {
     public static final ModifierId SHROUDED = new ModifierId(ExileTinkers.id("shrouded"));
@@ -18,6 +21,9 @@ public final class Shrouded {
     static final int DARK = 7;
     /** How far a mob sees a shrouded wearer in the dark, as a share of its usual range. */
     static final double SEEN = 0.25;
+    public static final ModifierId VEILED = new ModifierId(ExileTinkers.id("veiled"));
+    /** How far a mob sees a veiled wearer, in any light. */
+    static final double VEIL_SEEN = 0.4;
 
     private Shrouded() {
     }
@@ -29,6 +35,9 @@ public final class Shrouded {
     static void onVisibility(LivingEvent.LivingVisibilityEvent event) {
         if (hidden(event.getEntity())) {
             event.modifyVisibility(SEEN);
+        }
+        if (Worn.any(event.getEntity(), VEILED)) {
+            event.modifyVisibility(VEIL_SEEN);
         }
     }
 

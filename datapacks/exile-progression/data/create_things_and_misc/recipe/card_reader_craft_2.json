@@ -1,13 +1,13 @@
 {
   "key": {
     "0": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "1": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "2": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "3": {
       "item": "minecraft:stone"
@@ -19,13 +19,13 @@
       "item": "minecraft:stone"
     },
     "6": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "7": {
       "item": "minecraft:dried_kelp"
     },
     "8": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     }
   },
   "pattern": [

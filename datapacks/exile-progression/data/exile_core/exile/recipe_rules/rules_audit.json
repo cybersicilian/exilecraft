@@ -1,0 +1,8 @@
+{
+  "_comment": "Content-rules audit, 2026-12-01: goety's apparatus recipe grows budding amethyst (infinite amethyst at Act 5, rule 5; geodes only). Modular Golems' and Twilight Delight's books craft Patchouli guide books, which are hidden (rule 4: the Ledger replaces guide books).",
+  "remove": [
+    "goety:apparatus/budding_amethyst",
+    "modulargolems:book",
+    "twilightdelight:patchouli_book"
+  ]
+}

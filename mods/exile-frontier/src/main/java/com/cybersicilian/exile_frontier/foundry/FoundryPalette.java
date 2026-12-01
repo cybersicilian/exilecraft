@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +42,7 @@ final class FoundryPalette {
         return h;
     }
 
-    /** Foundry stone (deepslate look): the Archive, the shaft and the upper labyrinth. */
+    /** Foundry stone (deepslate look), clean-cut. */
     static final Mix DEEPSLATE_WALL = new Mix()
             .add(FrontierRegistries.FOUNDRY_BRICKS.get(), 10).add(FrontierRegistries.CRACKED_FOUNDRY_BRICKS.get(), 4)
             .add(FrontierRegistries.FOUNDRY_TILES.get(), 3).add(FrontierRegistries.CRACKED_FOUNDRY_TILES.get(), 1)
@@ -50,9 +51,30 @@ final class FoundryPalette {
     static final Mix BLACKSTONE_WALL = new Mix()
             .add(FrontierRegistries.FORGE_BRICKS.get(), 10).add(FrontierRegistries.CRACKED_FORGE_BRICKS.get(), 4)
             .add(FrontierRegistries.FORGE_STONE.get(), 3);
-    static final Mix GATEHOUSE_WALL = new Mix()
-            .add(Blocks.STONE_BRICKS, 10).add(Blocks.CRACKED_STONE_BRICKS, 3).add(Blocks.MOSSY_STONE_BRICKS, 3)
-            .add(Blocks.TUFF_BRICKS, 2);
+    /** Old Foundry stone for the prison levels (the stair, the Archive, the first maze layer): cracked and damp. */
+    static final Mix CRYPT_WALL = new Mix()
+            .add(FrontierRegistries.FOUNDRY_BRICKS.get(), 9).add(FrontierRegistries.CRACKED_FOUNDRY_BRICKS.get(), 5)
+            .add(FrontierRegistries.MOSSY_FOUNDRY_BRICKS.get(), 3).add(FrontierRegistries.FOUNDRY_TILES.get(), 2)
+            .add(FrontierRegistries.COBBLED_FOUNDRY_STONE.get(), 1);
+    /** The same stone just under the surface, where the wet gets in: more moss. */
+    static final Mix DAMP_WALL = new Mix()
+            .add(FrontierRegistries.MOSSY_FOUNDRY_BRICKS.get(), 6).add(FrontierRegistries.FOUNDRY_BRICKS.get(), 5)
+            .add(FrontierRegistries.CRACKED_FOUNDRY_BRICKS.get(), 4).add(FrontierRegistries.COBBLED_FOUNDRY_STONE.get(), 2);
+    /** Worn floor flags: polished and tiled, broken in places. */
+    static final Mix CRYPT_FLOOR = new Mix()
+            .add(FrontierRegistries.POLISHED_FOUNDRY_STONE.get(), 4).add(FrontierRegistries.FOUNDRY_TILES.get(), 4)
+            .add(FrontierRegistries.CRACKED_FOUNDRY_TILES.get(), 3).add(FrontierRegistries.COBBLED_FOUNDRY_STONE.get(), 1);
+    /** The Wake Hall is vanilla stone, so it can be worked: an old barrow of brick gone green and cracked. */
+    static final Mix BARROW_WALL = new Mix()
+            .add(Blocks.STONE_BRICKS, 6).add(Blocks.CRACKED_STONE_BRICKS, 4).add(Blocks.MOSSY_STONE_BRICKS, 4)
+            .add(Blocks.MOSSY_COBBLESTONE, 1).add(Blocks.TUFF_BRICKS, 1);
+    static final Mix BARROW_FLOOR = new Mix()
+            .add(Blocks.DEEPSLATE_TILES, 4).add(Blocks.CRACKED_DEEPSLATE_TILES, 3).add(Blocks.POLISHED_DEEPSLATE, 3)
+            .add(Blocks.DEEPSLATE_BRICKS, 2).add(Blocks.COBBLED_DEEPSLATE, 1);
+    /** The worn ground round the barrow's walls. */
+    static final Mix APRON = new Mix()
+            .add(Blocks.MOSSY_COBBLESTONE, 3).add(Blocks.COBBLESTONE, 2).add(Blocks.COARSE_DIRT, 2)
+            .add(Blocks.MOSS_BLOCK, 1).add(Blocks.GRAVEL, 1);
     static final Mix RUBBLE = new Mix()
             .add(Blocks.COBBLED_DEEPSLATE, 4).add(Blocks.TUFF, 2).add(Blocks.GRAVEL, 1);
 
@@ -81,6 +103,15 @@ final class FoundryPalette {
             return Blocks.WAXED_WEATHERED_COPPER_GRATE;
         }
         return Blocks.WAXED_OXIDIZED_COPPER_GRATE;
+    }
+
+    /**
+     * A Foundry stone shape by id, such as {@code foundry_brick_stairs} or {@code polished_foundry_stone_wall}
+     * ({@code FrontierRegistries.foundryShapes}). They are Foundry stone too, so steps and cornices are as hard as
+     * the walls.
+     */
+    static Block shape(String id) {
+        return BuiltInRegistries.BLOCK.get(ExileFrontier.id(id));
     }
 
     /** Create's brass casing when Create is installed (the pack's brass), else waxed cut copper. */

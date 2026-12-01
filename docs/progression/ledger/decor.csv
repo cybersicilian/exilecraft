@@ -2447,3 +2447,25 @@ exile_legends,mob:exile_legends:rat,,mob,0,Settlements with open food stores,,,,
 exile_legends,mob:exile_legends:shade,,mob,1,"Towns at night, after a death left unburied",,,,keep,none,,"verb: haunt: an unburied townsperson's shade, wandering the town at night until its body is buried"
 exile_legends,mob:exile_legends:wanderer,,mob,2,The deep (below y 0): one lair per wanderer,,,,keep,none,,"verb: hunt: one named monster of the deep per lair, wakes when a player comes near, slain once and written in the Chronicle"
 exile_ramps,exile_ramps:ramp,Ramp,block,0,Two matching stairs anywhere in the grid make one ramp of their material,,,,keep,none,,"verb: a smooth four-block slope mounts, carts and walkers ride up, with hip and valley corners; every stairs block has its ramp"
+fishofthieves,fishofthieves:great_mouth_pottery_sherd,Great Mouth Pottery Sherd,item,1,Archaeology (Fish of Thieves adds them to suspicious-block loot),,exploration,5,keep,none,,"verb: decorate: a pattern for a decorated pot, as vanilla sherds"
+fishofthieves,fishofthieves:kraken_pottery_sherd,Kraken Pottery Sherd,item,1,Archaeology (Fish of Thieves adds them to suspicious-block loot),,exploration,5,keep,none,,"verb: decorate: a pattern for a decorated pot, as vanilla sherds"
+fishofthieves,fishofthieves:megalodon_pottery_sherd,Megalodon Pottery Sherd,item,1,Archaeology (Fish of Thieves adds them to suspicious-block loot),,exploration,5,keep,none,,"verb: decorate: a pattern for a decorated pot, as vanilla sherds"
+fishofthieves,fishofthieves:stormfish_pottery_sherd,Stormfish Pottery Sherd,item,1,Archaeology (Fish of Thieves adds them to suspicious-block loot),,exploration,5,keep,none,,"verb: decorate: a pattern for a decorated pot, as vanilla sherds"
+terramity,terramity:*igneostone*,Igneostone family,item,2,"Mined in the Scorched Caves (Act 2), or cobblestone and netherrack; masonry table for cut forms",exile:masonry_table,construction,10,keep,none,,verb: build: the Scorched Caves' stone
+terramity,terramity:*moonstone*,Moonstone family,item,3,Found in Terramity's structures until the Moondrill Cannon ports (#668 S1b); masonry table for cut forms,exile:masonry_table,construction,15,keep,none,,verb: build: the moon-quarried stone; the Moondrill Cannon is its one source once ported
+terramity,terramity:*reinforced*,Reinforced blackstone family,item,4,Blackstone and polished blackstone (Act 4); masonry table for cut forms,exile:masonry_table,construction,22,keep,none,,verb: build: a Nether building stone
+terramity,terramity:stone_tile*,Stone tiles,item,0,Stone at the masonry table,exile:masonry_table,construction,1,keep,none,,verb: build: tiled stone
+terramity,terramity:*dungeon*,Dungeon blocks,item,5,Not a building set: the Trial Spire's unbreakable walls (#668 S5),,,,hide,none,,Unbreakable as upstream; structure-only
+terramity,terramity:amethyst_block,Polished Block of Amethyst,block,1,Nine amethyst shards,,,,keep,none,,"verb: build: polished amethyst, the port's stand-in for cut gem blocks"
+terramity,terramity:chthonic_crystal_block,Block of Chthonic Crystal,block,4,The Chthonian breach (structure only until #668 S7),,,,keep,none,,verb: light: a glowing crystal block
+terramity,terramity:brimslag,Brimslag,block,5,The Chthonian breach; a diamond-tier pick,,,,keep,none,,verb: build: a hard slag stone
+terramity,terramity:accursed_lamp,Accursed Lamp,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,verb: light: a lamp
+terramity,terramity:chthonic_lamp,Chthonic Lamp,block,4,The Chthonian breach (recipe pending #668),,,,keep,none,,verb: light: a lamp
+terramity,terramity:omen_lamp,Omen Lamp,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,verb: light: a lamp
+terramity,terramity:soul_lamp,Soul Lamp,block,4,Terramity's structures (recipe pending #668),,,,keep,none,,verb: light: a soul-fire lamp
+terramity,terramity:one_way_stone,One-Way Window,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,"verb: pass: solid from one side, walk-through from the other"
+terramity,terramity:permeable_one_way_stone,Permeable One-Way Window,block,3,Terramity's structures (recipe pending #668),,,,keep,none,,verb: pass: the see-through one-way stone
+terramity,terramity:fairy_dust,Fairy Dust,item,1,Shed by a kept fairy every 5 to 10 minutes (caught in a jar),,,,keep,none,,verb: glow: the reagent fairies give; makes fairystone
+terramity,terramity:fairystone,Fairystone,block,1,Eight stone around fairy dust,,,,keep,none,,verb: light: a softly glowing stone
+terramity,terramity:grate,Grate,block,-,Cut: Quark's grate,,,,cut,datapack,quark:grate,"Rule 1: Quark's grate (forge, Smithing 5) is the pack's iron grate; its recipe also took plain iron ingots (rule 7). Kept in Terramity's structures as placed"
+terramity,terramity:blank_void,Blank Void,block,0,Technical: a structure filler block,,,,hide,none,,Technical: a structure filler block

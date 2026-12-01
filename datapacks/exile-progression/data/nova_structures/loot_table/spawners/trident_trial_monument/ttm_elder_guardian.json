@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands/outlands Act 5).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier/hardlands/outlands Act 3).",
   "type": "minecraft:chest",
   "functions": [
     {
@@ -28,19 +28,13 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 200,
+            "max": 400
+          },
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -63,18 +57,8 @@
           "name": "create:andesite_alloy"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900
         },
         {
           "type": "minecraft:tag",
@@ -132,19 +116,13 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 200,
+            "max": 400
+          },
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -167,18 +145,8 @@
           "name": "minecraft:iron_block"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900
         },
         {
           "type": "minecraft:tag",
@@ -236,125 +204,16 @@
           "weight": 2
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 10.0,
-                "min": 5.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:cooked_salmon",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:iron_block"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:heart_of_the_sea"
-        }
-      ],
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "nova_structures:keys/trident_trial_boss_key"
-        }
-      ],
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 5.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:copper_ingot",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 200,
+            "max": 400
+          },
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
@@ -374,18 +233,8 @@
           "name": "minecraft:iron_block"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900
         },
         {
           "type": "minecraft:item",
@@ -397,6 +246,7 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
+            "frontier",
             "hardlands",
             "outlands"
           ],
@@ -417,6 +267,7 @@
         {
           "condition": "exile_wilderness:ring",
           "rings": [
+            "frontier",
             "hardlands",
             "outlands"
           ],

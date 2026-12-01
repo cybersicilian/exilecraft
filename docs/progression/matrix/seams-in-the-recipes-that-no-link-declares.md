@@ -18,17 +18,17 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | createcasing | createdeco | 47 | `#c:plates/andesite_alloy` |
 | botania | mysticalagriculture | 40 | `mysticalagriculture:elementium_essence`, `mysticalagriculture:gaia_spirit_essence`, `mysticalagriculture:manasteel_essence`, `mysticalagriculture:mystical_flower_essence` |
 | kaleidoscope_cookery | farm_and_charm | 40 | `#c:crops/lettuce` |
+| farmersdelight | dropthemeat | 34 | `dropthemeat:raw_allay`, `dropthemeat:raw_armadillo`, `dropthemeat:raw_axolotl`, `dropthemeat:raw_bat` |
 | exile_core | farm_and_charm | 32 | `#c:butter`, `farm_and_charm:wild_nettle`, `farm_and_charm:yeast` |
 | createframed | alexscaves | 32 | `alexscaves:radon_lamp_black`, `alexscaves:radon_lamp_blue`, `alexscaves:radon_lamp_brown`, `alexscaves:radon_lamp_cyan` |
 | furniture | meadow | 30 | `meadow:chambray_wool`, `meadow:jacquard_wool`, `meadow:linen`, `meadow:pine_planks` |
 | immersiveengineering | chemlib | 29 | `#c:ingots/aluminum`, `#c:plates/aluminum`, `#c:plates/lead`, `#c:plates/nickel` |
 | farmersdelight | delightfulcreators | 28 | `delightfulcreators:incomplete_apple_pie`, `delightfulcreators:incomplete_bacon_and_eggs`, `delightfulcreators:incomplete_bacon_sandwich`, `delightfulcreators:incomplete_chicken_sandwich` |
 | create | deeperdarker | 24 | `deeperdarker:gloomslate_copper_ore`, `deeperdarker:gloomslate_gold_ore`, `deeperdarker:gloomslate_iron_ore`, `deeperdarker:sculk_stone_copper_ore` |
-| exile_core | dynamictrees | 24 | `dynamictrees:birch_seed`, `dynamictrees:jungle_seed`, `dynamictrees:oak_seed`, `dynamictrees:spruce_seed` |
-| culturaldelights | farm_and_charm | 24 | `#c:butter`, `#c:crops/corn`, `#culturaldelights:corn_kernels` |
 | exile_core | bloomingnature | 22 | `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks`, `bloomingnature:chestnut_planks` |
 | createdeco | createcasing | 22 | `#c:plates/industrial_iron` |
 | createdeco | chemlib | 22 | `#c:plates/zinc` |
+| culturaldelights | farm_and_charm | 22 | `#c:butter`, `#c:crops/corn`, `#culturaldelights:corn_kernels` |
 | mcwholidays | alpinewhispers | 22 | `alpinewhispers:garland` |
 | everycomp | bloomingnature | 22 | `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks`, `bloomingnature:chestnut_planks` |
 | rocketnautics | chemlib | 21 | `#c:ingots/titanium`, `#c:plates/aluminum`, `#c:plates/nickel`, `#c:plates/titanium` |
@@ -131,7 +131,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | naturalist | accdelight | 4 | `accdelight:gloom_cut`, `accdelight:vesper_strips` |
 | amcdelight | naturalist | 4 | `naturalist:fat` |
 | celestech | tfmg | 4 | `tfmg:fireproof_bricks` |
-| complicated_bees | tconstruct | 4 | `#c:ingots/amethyst_bronze`, `#c:ingots/cobalt` |
 | rocketnautics | ae2 | 4 | `#c:silicon` |
 | exile_core | exile_tinkers | 4 | `#exile_core:bark_strips` |
 | exile_core | botania | 4 | `botania:dreamwood_planks`, `botania:livingwood_planks` |
@@ -183,6 +182,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `blueprint` | nature | Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden. |
 | `codxlib` | fauna | Library for Alex's Mobs. |
 | `coroutil` | nature | Library for Weather, Storms & Tornadoes. |
+| `cosycritters` | fauna | Client only: ambient particles (birds, moths, tiny spiders), no items, mobs or recipes. Its tells are in the ledger's mechanic rows (docs/progression/design-calls-mod-wave-1201-b.md). |
 | `create_better_motors` | create-power | All content cut: stat tiers of the Crafts & Additions motor and alternator plus an off-table ore. |
 | `create_mixed_casing` | create-core | All content cut: merged into Create Encased (wave 3, design call 9). |
 | `create_power_loader` | create-core | All content cut (#72): chunk keeping is Exile Commons' towns and Outpost Deeds; Create trains run through unloaded chunks without a loader. |
@@ -197,6 +197,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `createornithopterglider` | vehicles | Cut (Ian, 2026-11-29: "Paraglider early, cut glider"): Paragliders is the one glider. |
 | `createschematicchecker` | create-core | QoL: compares a placed build with its schematic; no content of its own. |
 | `createtrackmap` | vehicles | A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items. |
+| `createtranscontinental` | vehicles | Cut 2026-12-01 (Ian: get rid of the infinite railway): roads (Via Romana) are the world's travel network; players lay railways with Create. |
 | `creatingspace` | late-tech | Dropped from the pack (hook 11, #120): design call 1 gives space to Cosmonautics and CelesTech. |
 | `cucumber` | nature | Library for Mystical Agriculture. |
 | `cumulus_menus` | aether | Embedded in the Aether: its title-screen menus. |

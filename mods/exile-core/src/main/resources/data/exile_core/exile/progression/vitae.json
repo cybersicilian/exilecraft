@@ -2969,11 +2969,8 @@
     },
     {
       "id": "neovitae:sigil_magnetism",
-      "act": 5,
-      "change": "recipe",
-      "skill": "arcana",
-      "level": 30,
-      "station": "ars_nouveau:enchanting_apparatus"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:sigil_necromancy",

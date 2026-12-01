@@ -1,10 +1,4 @@
 {
-  "amendments:ceiling_banner": {
-    "category": "decor",
-    "value": 1,
-    "room": "any",
-    "act": 0
-  },
   "amendments:ceiling_banner_black": {
     "category": "decor",
     "value": 1,

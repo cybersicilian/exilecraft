@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dynamictrees:spruce_seed",
+          "name": "exile_core:wild_bayberry_seed",
           "conditions": [
             {
               "condition": "dynamictrees:voluntary_seed_drop_chance",

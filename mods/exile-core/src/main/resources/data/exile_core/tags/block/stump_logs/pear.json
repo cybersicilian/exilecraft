@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#exile_wilderness:pear_logs",
+      "required": false
+    }
+  ]
+}

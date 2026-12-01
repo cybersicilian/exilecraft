@@ -1892,6 +1892,146 @@
         "mercury"
       ]
     },
+    "arachnid_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "mob_effect": "hexalia:arachnid_grace",
+      "act": 1,
+      "ingredients": [
+        "ghost_fern",
+        "tree_resin",
+        "magnetite_dust"
+      ]
+    },
+    "daybloom_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "mob_effect": "hexalia:daybloom",
+      "act": 1,
+      "ingredients": [
+        "sunfire_tomato",
+        "spirit_bloom",
+        "magnetite_dust"
+      ]
+    },
+    "gravebloom_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "hexalia:gravebloom",
+      "act": 2,
+      "ingredients": [
+        "witchweed",
+        "spirit_bloom",
+        "magnetite_dust"
+      ]
+    },
+    "hollow_silence_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "hexalia:hollow_silence",
+      "act": 4,
+      "ingredients": [
+        "ghost_fern",
+        "chillberries",
+        "mercury"
+      ]
+    },
+    "slimewalker_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "mob_effect": "hexalia:slimewalker",
+      "act": 1,
+      "ingredients": [
+        "chillberries",
+        "tree_resin",
+        "bone_ash"
+      ]
+    },
+    "briarward": {
+      "kind": "flask",
+      "mob_effect": "hexalia:brambleguard",
+      "seconds": 20,
+      "charges": 3,
+      "act": 3,
+      "ingredients": [
+        "rabbage",
+        "tree_resin",
+        "mercury",
+        "red_cap",
+        "rotten_flesh"
+      ]
+    },
+    "siren_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "attribute": {
+        "id": "minecraft:player.submerged_mining_speed",
+        "amount": 0.8,
+        "operation": "add_value"
+      },
+      "act": 2,
+      "ingredients": [
+        "siren_kelp",
+        "kelp",
+        "bone_ash"
+      ]
+    },
+    "bracing_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "attribute": {
+        "id": "minecraft:generic.explosion_knockback_resistance",
+        "amount": 1.0,
+        "operation": "add_value"
+      },
+      "act": 3,
+      "ingredients": [
+        "rabbage",
+        "mandrake",
+        "gold_dust"
+      ]
+    },
+    "reaper": {
+      "kind": "flask",
+      "attribute": {
+        "id": "minecraft:player.sweeping_damage_ratio",
+        "amount": 1.0,
+        "operation": "add_value"
+      },
+      "seconds": 20,
+      "charges": 3,
+      "act": 3,
+      "ingredients": [
+        "mandrake",
+        "cactus",
+        "bone_ash"
+      ]
+    },
+    "witchlight_curse": {
+      "kind": "draught",
+      "seconds": 30,
+      "mob_effect": "minecraft:glowing",
+      "act": 5,
+      "ingredients": [
+        "celestial_crystal",
+        "gravebell",
+        "bone_ash"
+      ]
+    },
+    "thorn_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "mob_effect": "hexalia:bleeding",
+        "seconds": 6
+      },
+      "act": 2,
+      "ingredients": [
+        "witchweed",
+        "cactus",
+        "bone_ash"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

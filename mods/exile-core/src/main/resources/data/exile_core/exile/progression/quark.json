@@ -705,11 +705,8 @@
     },
     {
       "id": "quark:acacia_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:acacia_slab",
@@ -1288,11 +1285,8 @@
     },
     {
       "id": "quark:bamboo_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:bamboo_vertical_slab",
@@ -1356,11 +1350,8 @@
     },
     {
       "id": "quark:birch_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:birch_slab",
@@ -2182,11 +2173,8 @@
     },
     {
       "id": "quark:cherry_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:cherry_slab",
@@ -2674,11 +2662,8 @@
     },
     {
       "id": "quark:dark_oak_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:dark_oak_slab",
@@ -3865,11 +3850,8 @@
     },
     {
       "id": "quark:jungle_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:jungle_slab",
@@ -4428,11 +4410,8 @@
     },
     {
       "id": "quark:mangrove_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:mangrove_vertical_slab",
@@ -4845,11 +4824,8 @@
     },
     {
       "id": "quark:oak_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:oak_slab",
@@ -6803,11 +6779,8 @@
     },
     {
       "id": "quark:spruce_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:spruce_slab",
@@ -6882,11 +6855,8 @@
     },
     {
       "id": "quark:stripped_acacia_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_ancient_log",
@@ -6938,19 +6908,13 @@
     },
     {
       "id": "quark:stripped_bamboo_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_birch_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_blossom_log",
@@ -6978,11 +6942,8 @@
     },
     {
       "id": "quark:stripped_cherry_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_crimson_post",
@@ -6994,43 +6955,28 @@
     },
     {
       "id": "quark:stripped_dark_oak_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_jungle_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_mangrove_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_oak_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_spruce_post",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:stripped_warped_post",

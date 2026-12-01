@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "createpropulsion:raw_platinum_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 9,
+      "id": "createpropulsion:crushed_raw_platinum"
+    }
+  ],
+  "processingTime": 250
+}

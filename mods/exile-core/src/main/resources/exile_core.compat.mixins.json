@@ -45,10 +45,18 @@
     "create.KineticStressMixin",
     "create.SmartTickerMixin",
     "create.ProcessingOutputMixin",
+    "create.CrafterFirstRunMixin",
+    "create.ArmFirstWorkMixin",
+    "create.BlazeBurnerFirstWorkMixin",
+    "create.WaterWheelFirstWorkMixin",
+    "create.SteamEngineFirstWorkMixin",
+    "create.SchematicannonFirstWorkMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
     "oritech.OilSpringSeepMixin",
     "oritech.OritechFirstRunMixin",
+    "oritech.AcceleratorFirstRunMixin",
+    "oritech.OritechFirstWorkMixin",
     "irons.PortalFrameCrossingMixin"
   ],
   "client": [

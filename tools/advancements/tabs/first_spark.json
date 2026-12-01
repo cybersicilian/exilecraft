@@ -130,12 +130,21 @@
       "frame": "goal",
       "icon": "storagedrawers:oak_full_drawers_1",
       "title": "Drawers",
-      "description": "My stockpiles sprawl. Brass slides and a little Resonium in the joints would make drawers that know how much they hold, and a controller to reach them all.",
+      "description": "My stockpiles sprawl. Brass slides and a little Resonium in the joints would make drawers that know how much they hold.",
       "criteria": [
         {
           "kind": "have",
           "match": "storagedrawers:*_full_drawers_1"
-        },
+        }
+      ]
+    },
+    "drawer_controller": {
+      "parent": "drawers",
+      "frame": "goal",
+      "icon": "storagedrawers:controller",
+      "title": "One face for every drawer",
+      "description": "A wall of drawers is still a wall to walk along. A controller among them would take what I hand it and put it where it goes.",
+      "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
@@ -377,6 +386,7 @@
       "after": [
         "spark",
         "drawers",
+        "drawer_controller",
         "monument",
         "bronze",
         "facade",

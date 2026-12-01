@@ -1,0 +1,74 @@
+{
+  "hexalia:chillberries": {
+    "calories": 60,
+    "carbs": 12,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "hexalia:galeberries": {
+    "calories": 60,
+    "carbs": 12,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "hexalia:sunfire_tomato": {
+    "calories": 70,
+    "carbs": 14,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "hexalia:rabbage": {
+    "calories": 50,
+    "carbs": 10,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "hexalia:chillberry_pie": {
+    "calories": 480,
+    "carbs": 80,
+    "protein": 12,
+    "fat": 12,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "hexalia:galeberries_cookie": {
+    "calories": 160,
+    "carbs": 26,
+    "protein": 4,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "hexalia:mandrake_stew": {
+    "calories": 420,
+    "carbs": 70,
+    "protein": 10,
+    "fat": 10,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "hexalia:spicy_sandwich": {
+    "calories": 520,
+    "carbs": 86,
+    "protein": 13,
+    "fat": 13,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  }
+}

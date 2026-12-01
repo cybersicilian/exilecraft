@@ -15,20 +15,27 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -46,6 +53,10 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * <p>The founding rule (#367): trophies already hanging when a town is founded around them ward it from that day.
  * Founding looks once at the block entities of the town's loaded chunks ({@link #mountHanging}); heads and banners
  * are block entities, so it never reads the town's blocks one by one. Nothing ticks.
+ *
+ * <p>Stands (#367): a trophy held by a pedestal, statue or mannequin ({@code #exile_core:hunt/trophy_stands}) is
+ * mounted where the stand is. Stands take their item by a right click or through their own menu, so using one looks
+ * at it again the tick after, and again when its menu closes ({@link #recheck}).
  */
 public final class TrophyWard {
     /** A town that wards a species: enough to test a spawn position against its bounds. */
@@ -97,7 +108,7 @@ public final class TrophyWard {
     public static Optional<SettlementData.Town> mount(ServerLevel level, BlockPos pos, @Nullable ServerPlayer by) {
         Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, pos);
         if (species.isEmpty()) return Optional.empty();
-        boolean wards = HuntTrophies.wards(level.getBlockState(pos)); // a pelt rug only exhibits (#1236)
+        boolean wards = HuntTrophies.wardsAt(level, pos); // a pelt rug only exhibits (#1236)
         SettlementData data = SettlementData.get(level.getServer());
         Optional<SettlementData.Town> town = data.townAt(level, pos);
         town.ifPresent(t -> {
@@ -126,7 +137,7 @@ public final class TrophyWard {
                 for (BlockPos p : List.copyOf(level.getChunk(cx, cz).getBlockEntities().keySet())) {
                     if (!TownGround.inColumn(c.getX(), c.getZ(), p.getX(), p.getZ())) continue;
                     Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, p);
-                    if (species.isEmpty() || !HuntTrophies.wards(level.getBlockState(p))) continue;
+                    if (species.isEmpty() || !HuntTrophies.wardsAt(level, p)) continue;
                     town.settlement.ward.mount(species.get().toString(), pos(p));
                     n++;
                 }
@@ -136,9 +147,53 @@ public final class TrophyWard {
         return n;
     }
 
+    // --- stands ---
+
+    /** The stand a player last used, looked at again when the menu it opened closes. */
+    private record Used(ServerLevel level, BlockPos pos) {}
+
+    private static final Map<UUID, Used> usedStands = new ConcurrentHashMap<>();
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onUseStand(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer player)) return;
+        BlockState state = level.getBlockState(e.getPos());
+        if (!state.is(HuntTrophies.STANDS)) return;
+        BlockPos pos = lowerHalf(state, e.getPos());
+        usedStands.put(player.getUUID(), new Used(level, pos));
+        MinecraftServer server = level.getServer();
+        server.tell(new TickTask(server.getTickCount(), () -> recheck(level, pos, player)));
+    }
+
+    @SubscribeEvent
+    public static void onMenuClosed(PlayerContainerEvent.Close e) {
+        Used used = usedStands.remove(e.getEntity().getUUID());
+        if (used != null && e.getEntity() instanceof ServerPlayer p) recheck(used.level(), used.pos(), p);
+    }
+
+    /**
+     * Looks again at the stand (or any trophy block) at {@code pos}: mounts the trophy it now holds, or takes down the
+     * one it no longer does. Nothing happens when it still holds what was mounted.
+     */
+    public static void recheck(ServerLevel level, BlockPos pos, @Nullable ServerPlayer by) {
+        Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, pos);
+        SettlementData data = SettlementData.get(level.getServer());
+        Optional<String> was = data.townAt(level, pos).flatMap(t -> t.settlement.ward.at(pos(pos)));
+        if (species.map(ResourceLocation::toString).equals(was)) return;
+        if (was.isPresent()) takeDown(level, List.of(pos));
+        if (species.isPresent()) mount(level, pos, by);
+    }
+
+    /** A two-block stand (a mannequin) keeps its items in its lower half. */
+    private static BlockPos lowerHalf(BlockState state, BlockPos pos) {
+        return state.getValues().containsValue(DoubleBlockHalf.UPPER) ? pos.below() : pos;
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent e) {
-        if (e.getLevel() instanceof ServerLevel level) takeDown(level, List.of(e.getPos()));
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        BlockPos lower = lowerHalf(e.getState(), e.getPos());
+        takeDown(level, lower.equals(e.getPos()) ? List.of(e.getPos()) : List.of(e.getPos(), lower));
     }
 
     @SubscribeEvent
@@ -212,6 +267,7 @@ public final class TrophyWard {
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent e) {
         index = Map.of();
+        usedStands.clear();
     }
 
     /** For tests and commands: rebuild from the server's settlements now. */

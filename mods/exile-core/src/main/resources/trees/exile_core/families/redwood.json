@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:redwood",
+  "common_leaves": "exile_core:redwood",
+  "primitive_log": "exile_wilderness:redwood_log",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Redwood"
+  },
+  "primitive_stripped_log": "exile_wilderness:stripped_redwood_log",
+  "generate_surface_root": true
+}

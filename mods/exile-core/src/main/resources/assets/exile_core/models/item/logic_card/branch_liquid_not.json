@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/logic_card",
+    "layer1": "exile_core:item/logic_card/kind_branch",
+    "layer2": "exile_core:item/logic_card/check_liquid",
+    "layer3": "exile_core:item/logic_card/not"
+  }
+}

@@ -108,15 +108,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 9,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 300,
+          "weight": 9
         },
         {
           "type": "minecraft:empty",
@@ -264,15 +258,9 @@
           "weight": 9
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 9,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 300,
+          "weight": 9
         },
         {
           "type": "minecraft:empty",
@@ -419,15 +407,9 @@
           "weight": 9
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 9,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 300,
+          "weight": 9
         },
         {
           "type": "minecraft:empty",
@@ -573,15 +555,9 @@
           "weight": 9
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 9,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 300,
+          "weight": 9
         },
         {
           "type": "minecraft:empty",
@@ -728,15 +704,9 @@
           "weight": 9
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 9,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 3
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 300,
+          "weight": 9
         },
         {
           "type": "minecraft:empty",

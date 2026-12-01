@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "#c:crops/chili_pepper", "required": false},
+    {"id": "#c:dusts/cinnamon", "required": false},
+    {"id": "#c:crops/ginger", "required": false}
+  ]
+}

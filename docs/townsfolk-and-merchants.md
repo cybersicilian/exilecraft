@@ -5,14 +5,21 @@ How the people in towns and on the roads look, live and trade (2026-11-29). Code
 
 ## Looks
 
-Every townsperson and traveller is drawn by Commons' `client/FolkRenderer` as layers on a player model: a body (skin
-tone, eye colour, sex), an outfit for their trade, and hair in a tinted colour, plus anything carried on the back.
-The layers come from data, `assets/<ns>/exile_looks/*.json` (merged across mods), and the choice comes from the
-person's UUID, so the same person always looks the same and nothing is saved for it.
+Every townsperson and traveller is drawn by Commons' `client/FolkRenderer` on a player model: a body (skin tone, eye
+colour, sex), an outfit for their trade, hair in a tinted colour and their village's accent, plus anything carried on
+the back. The layers come from data, `assets/<ns>/exile_looks/*.json` (merged across mods), and the choice comes from
+the person's UUID, so the same person always looks the same and nothing is saved for it.
+
+The layers are baked into one texture per look on the client (`client/LookBaker`), so each person is one draw. They
+used to be cutout layers drawn over the body on the same geometry, which depended on draw order: ImmediatelyFast's
+batching (in the pack) draws translucent types last, so the bare body was painted over the clothes and every
+townsperson, summoned or not, showed naked (fixed 2026-12-01). A baked look is released a minute after its last
+wearer was drawn.
 
 - Half are women (`Looks.female(UUID)`): slim arms, their own faces, given names from the women's list.
 - 6 skin tones × 3 eye colours × 2 sexes, 10 hairstyles (beards only on men), 8 hair colours by weight.
-- Outfits for common folk (6), the pack's trades, every vanilla trade, two guards, and the three road roles.
+- Outfits for common folk (6), every trade (one each, two for the guard), and the three road roles. A trade with
+  no outfit of its own wears common clothes, so a summoned townsperson (no trade) is dressed too.
 - Specialists (mender, mechanist, peddler, wayfinder, archivist) keep finished skins from Frontier.
 
 The art is generated, not hand-drawn: `python3 tools/skins/build.py` writes every texture and the two looks tables;
@@ -87,7 +94,6 @@ so the existing walker machinery shows them when a player is near, and nothing t
 
 ## Not done
 
-- Not yet seen in a client with the pack (#25): looks, the day, sleeping, guards fighting, merchants at a square.
-- Villager biome types (desert, snow, taiga...) do not yet change outfits.
+- Not yet seen in a client with the pack (#25): the day, sleeping, guards fighting, merchants at a square.
 - Specialists have no personal names.
 - Specialists' own verbs (#702, #724) and the core trades' product collisions (#701).

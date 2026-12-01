@@ -342,7 +342,7 @@ def ledger_rows(d, cuts, crafted):
             rows.append(cut(i, name_of(d, i), kind, rep, why))
     for m, (act, gate, kind) in sorted(BOSSES.items()):
         rows.append(row(f"mob:{NS}:{m}", name_of(d, f"{NS}:{m}"), kind, act, gate, change="loot", mech="datapack",
-                        notes="drops: no gear; coins by act; first-kill core is the bosses family's (#566)"))
+                        notes="drops: no gear; coins by worth; first-kill core is the bosses family's (#566)"))
     rows.append(row(f"mob:{NS}:*_servant", "Servants", "mob", 5, NECRO, ALTAR, "summoning", 30, change="retag", mech="datapack",
                     notes="#exile_command:commandable, so the Command Post orders them too"))
     rows.append(row(f"mob:{NS}:*", "Goety's hostile mobs", "mob", 5, "In their structures only: natural spawns off",

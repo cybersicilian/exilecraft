@@ -49,15 +49,21 @@ float albedoHeight(vec2 uv, vec4 sprite) {
 }
 
 // Generated relief normal (tangent space) from the albedo's light and dark texels.
+// Three taps (this texel, the next across, the next down): a forward difference, a quarter cheaper than a
+// central one. The step is one texel rather than two, so the gain doubles to keep the old depth.
 vec3 generatedNormal(vec2 uv, vec4 sprite, float strength) {
     vec2 t = 1.0 / vec2(atlasSize);
-    float l = albedoHeight(uv - vec2(t.x, 0.0), sprite);
+    float c = albedoHeight(uv, sprite);
     float r = albedoHeight(uv + vec2(t.x, 0.0), sprite);
-    float d = albedoHeight(uv - vec2(0.0, t.y), sprite);
     float u = albedoHeight(uv + vec2(0.0, t.y), sprite);
-    vec2 g = vec2(l - r, d - u) * 1.6 * strength * NORMAL_STRENGTH;
+    vec2 g = vec2(c - r, c - u) * 3.2 * strength * NORMAL_STRENGTH;
     return normalize(vec3(g, 1.0));
 }
+
+// Generated relief is texel-scale: past about 32 blocks a texel is under a pixel and the relief only shimmers
+// (and its full-resolution taps thrash the texture cache), so it fades out there and is skipped beyond.
+#define GENERATED_RELIEF_FAR 40.0
+float generatedReliefFade(float dist) { return 1.0 - smoothstep(GENERATED_RELIEF_FAR * 0.6, GENERATED_RELIEF_FAR, dist); }
 
 bool hasNormalMap(vec4 n) { return !(abs(n.r - 0.5) < 0.01 && abs(n.g - 0.5) < 0.01 && n.a > 0.99) && (n.r + n.g) > 0.0; }
 bool hasSpecularMap(vec4 s) { return (s.r + s.g + s.b) > 0.0 || (s.a > 0.0 && s.a < 0.999); }
@@ -83,7 +89,8 @@ vec2 parallax(vec2 uv, vec4 sprite, vec3 tangentView, bool useMap, float strengt
 }
 #endif
 
-Material readMaterial(int mat, vec3 albedo, vec2 uv, vec4 sprite, mat3 tbn, bool allowGenerated) {
+// generatedFade: how much generated relief a surface without a normal map may get (0 none, 1 full).
+Material readMaterial(int mat, vec3 albedo, vec2 uv, vec4 sprite, mat3 tbn, float generatedFade) {
     Material m;
     m.sss = 0.0; m.emission = 0.0; m.ao = 1.0;
     vec3 tn = vec3(0.0, 0.0, 1.0);
@@ -96,8 +103,8 @@ Material readMaterial(int mat, vec3 albedo, vec2 uv, vec4 sprite, mat3 tbn, bool
         m.ao = nm.b;
     }
   #if PBR_MODE > 1
-    else if (allowGenerated) {
-        float rs = reliefStrength(mat);
+    else if (generatedFade > 0.0) {
+        float rs = reliefStrength(mat) * generatedFade;
         if (rs > 0.0) tn = generatedNormal(uv, sprite, rs);
     }
   #endif

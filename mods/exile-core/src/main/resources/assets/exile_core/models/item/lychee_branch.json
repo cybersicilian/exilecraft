@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "exile_wilderness:block/lychee_log",
+    "rings": "exile_wilderness:block/lychee_log_top"
+  }
+}

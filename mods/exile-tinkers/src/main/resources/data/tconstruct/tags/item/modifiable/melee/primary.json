@@ -1,6 +1,14 @@
 {
   "values": [
     "exile_tinkers:spear",
-    "exile_tinkers:warhammer"
+    "exile_tinkers:warhammer",
+    "exile_tinkers:athame",
+    "exile_tinkers:kelpweave_blade",
+    "exile_tinkers:cinderhew",
+    "exile_tinkers:quarterstaff",
+    "exile_tinkers:mace",
+    "exile_tinkers:throwing_knife",
+    "exile_tinkers:chakram",
+    "exile_tinkers:whip"
   ]
 }

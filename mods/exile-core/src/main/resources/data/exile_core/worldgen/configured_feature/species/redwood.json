@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:redwood",
+    "radius": 4,
+    "fallback": "exile_wilderness:redwood_young"
+  }
+}

@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "neovitae:sigil_divination|neovitae:sigil_frost|neovitae:sigil_magnetism",
+        "match": "neovitae:sigil_divination|neovitae:sigil_frost",
         "count": 1
       }
     }

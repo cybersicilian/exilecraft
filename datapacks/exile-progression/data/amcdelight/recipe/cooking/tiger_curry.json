@@ -1,0 +1,29 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "amcdelight:cooked_predator_cut"
+    },
+    {
+      "item": "exile_core:spice_mix"
+    },
+    {
+      "item": "farmersdelight:onion"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 300,
+  "experience": 0.0,
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "amcdelight:tiger_curry"
+  }
+}

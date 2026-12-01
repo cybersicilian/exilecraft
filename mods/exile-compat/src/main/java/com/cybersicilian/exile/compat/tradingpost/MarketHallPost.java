@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.world.MarketHalls;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.shop.MerchantCoins;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
@@ -60,13 +62,17 @@ public final class MarketHallPost {
         RoomsAt.typeAt(level, event.getPos()).filter(t -> t == RoomType.MARKET_HALL).ifPresent(t -> MarketHalls.record(level, event.getPos()));
     }
 
-    /** The merchants the post found, less those not standing in its hall. */
+    /**
+     * The merchants the post found, less those not standing in its hall. Each one kept has its offers priced in coins
+     * first (rule 8): {@link MerchantCoins} converts on a click, and a merchant nobody has clicked would otherwise show
+     * the post its emerald offers.
+     */
     public static List<Entity> inHall(List<Entity> traders) {
         RoomsAt.Room hall = HALL.get();
         HALL.remove();
-        if (hall == null) return traders;
         List<Entity> kept = new ArrayList<>(traders);
-        kept.removeIf(e -> !hall.holds(e));
+        if (hall != null) kept.removeIf(e -> !hall.holds(e));
+        for (Entity e : kept) if (e instanceof Merchant m) MerchantCoins.convert(m.getOffers(), e.getType());
         return kept;
     }
 }

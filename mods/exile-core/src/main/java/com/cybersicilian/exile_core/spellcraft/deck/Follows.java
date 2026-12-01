@@ -117,12 +117,17 @@ public final class Follows {
 
     /** What the caster's line from {@code from} strikes within {@link #REACH}: an entity, a block, or the end of it. */
     static Origin reach(ServerLevel level, DeckRuntime.Cast cast, Origin from) {
+        return reach(level, cast.caster(), from, ClipContext.Fluid.NONE);
+    }
+
+    /** The same line, stopping at liquids too when {@code fluid} says so (a logic card's check can read them). */
+    static Origin reach(ServerLevel level, net.minecraft.server.level.ServerPlayer caster, Origin from,
+                        ClipContext.Fluid fluid) {
         Vec3 start = from.pos(), end = start.add(from.dir().scale(REACH));
-        BlockHitResult block = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
-                cast.caster()));
+        BlockHitResult block = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, fluid, caster));
         Vec3 stop = block.getType() == HitResult.Type.MISS ? end : block.getLocation();
-        EntityHitResult entity = ProjectileUtil.getEntityHitResult(level, cast.caster(), start, stop,
-                new AABB(start, stop).inflate(1), e -> e.isPickable() && e != cast.caster());
+        EntityHitResult entity = ProjectileUtil.getEntityHitResult(level, caster, start, stop,
+                new AABB(start, stop).inflate(1), e -> e.isPickable() && e != caster);
         if (entity != null) return Origin.at(entity.getLocation(), from.dir(), Optional.of(entity));
         if (block.getType() == HitResult.Type.MISS) return Origin.at(end, from.dir(), Optional.empty());
         return Origin.at(block.getLocation().subtract(from.dir().scale(0.3)), from.dir(), Optional.of(block));

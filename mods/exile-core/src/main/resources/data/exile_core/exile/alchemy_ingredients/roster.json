@@ -431,6 +431,22 @@
         ]
       ]
     },
+    "firework_star": {
+      "items": [
+        "minecraft:firework_star"
+      ],
+      "path": [
+        [
+          -4.06,
+          -2.74
+        ],
+        [
+          0,
+          0,
+          1.25
+        ]
+      ]
+    },
     "polar_bear_fat": {
       "items": [
         "naturalist:fat",
@@ -1383,6 +1399,202 @@
           1
         ]
       ]
+    },
+    "mandrake": {
+      "items": [
+        "hexalia:mandrake"
+      ],
+      "path": [
+        [
+          0.5,
+          -1.5
+        ],
+        [
+          1,
+          -0.5
+        ]
+      ]
+    },
+    "sunfire_tomato": {
+      "items": [
+        "hexalia:sunfire_tomato"
+      ],
+      "path": [
+        [
+          2,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "chillberries": {
+      "items": [
+        "hexalia:chillberries"
+      ],
+      "path": [
+        [
+          -1,
+          1.5
+        ],
+        [
+          -0.5,
+          0
+        ]
+      ]
+    },
+    "galeberries": {
+      "items": [
+        "hexalia:galeberries"
+      ],
+      "path": [
+        [
+          0.5,
+          2
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "rabbage": {
+      "items": [
+        "hexalia:rabbage"
+      ],
+      "path": [
+        [
+          0.5,
+          1
+        ],
+        [
+          0.5,
+          -1
+        ]
+      ]
+    },
+    "witchweed": {
+      "items": [
+        "hexalia:witchweed"
+      ],
+      "path": [
+        [
+          -0.5,
+          -2
+        ],
+        [
+          -0.5,
+          0
+        ]
+      ]
+    },
+    "spirit_bloom": {
+      "items": [
+        "hexalia:spirit_powder",
+        "hexalia:spirit_bloom"
+      ],
+      "path": [
+        [
+          -1.5,
+          1
+        ],
+        [
+          -0.5,
+          1
+        ]
+      ]
+    },
+    "ghost_fern": {
+      "items": [
+        "hexalia:ghost_powder",
+        "hexalia:ghost_fern"
+      ],
+      "path": [
+        [
+          -2,
+          -0.5
+        ],
+        [
+          0,
+          -0.5
+        ]
+      ]
+    },
+    "dreamshroom": {
+      "items": [
+        "hexalia:dream_paste",
+        "hexalia:dreamshroom"
+      ],
+      "path": [
+        [
+          1,
+          2.5
+        ]
+      ]
+    },
+    "siren_kelp": {
+      "items": [
+        "hexalia:siren_paste",
+        "hexalia:siren_kelp"
+      ],
+      "path": [
+        [
+          -1.5,
+          2
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ]
+    },
+    "lotus": {
+      "items": [
+        "hexalia:lotus_blossom",
+        "hexalia:lotus_flower"
+      ],
+      "path": [
+        [
+          0,
+          2.5
+        ],
+        [
+          -0.5,
+          0
+        ]
+      ]
+    },
+    "tree_resin": {
+      "items": [
+        "hexalia:tree_resin"
+      ],
+      "path": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ]
+    },
+    "celestial_crystal": {
+      "items": [
+        "hexalia:celestial_crystal"
+      ],
+      "path": [
+        [
+          0.5,
+          1.5
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     }
   },
   "salts": {
@@ -1401,7 +1613,7 @@
     },
     "saltpeter": {
       "items": [
-        "exile_core:saltpeter"
+        "#c:dusts/saltpeter"
       ],
       "degrees": 45
     },

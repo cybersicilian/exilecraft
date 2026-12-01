@@ -16,6 +16,7 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, re, fnmatch, copy, sys
+import coin_worth  # noqa: E402  (money by worth; an emerald is 100 copper)
 
 REPO = _REPO
 DP = os.path.join(REPO, "datapacks/exile-progression/data")
@@ -82,7 +83,7 @@ GUIDE_BOOKS = set("""alexscaves:cave_book alexscaves:cave_codex aether:book_of_l
 mobs_of_mythology:mythical_guide_book tconstruct:encyclopedia tconstruct:materials_and_you tconstruct:puny_smelting
 tconstruct:mighty_smelting tconstruct:fantastic_foundry tconstruct:tinkers_gadgetry apotheosis:book
 parcool:parcool_guide ae2:guide""".split())
-EMERALD = {"emerald": (1, 3), "emerald_block": (3, 6), "emerald_ore": (1, 2), "deepslate_emerald_ore": (1, 2)}
+EMERALD = {"emerald", "emerald_block", "emerald_ore", "deepslate_emerald_ore"}  # coins at 100 copper an emerald (coin_worth)
 
 VANILLA_GEAR_RE = re.compile(r"^(wooden|stone|iron|golden|diamond|netherite|leather|chainmail|turtle)_(sword|axe|pickaxe|shovel|hoe|helmet|chestplate|leggings|boots|horse_armor)$")
 VANILLA_GEAR = {"fishing_rod", "bow", "crossbow", "trident", "shield", "mace", "elytra", "netherite_upgrade_smithing_template", "turtle_helmet", "wolf_armor",
@@ -248,10 +249,9 @@ def rewrite_entry(e, ctx):
         ctx.k += 1; ctx.changes.append("gear " + i)
         return sig_entry(ctx.act, w, ctx.k, (1, 2))
     if ns == "minecraft" and p in EMERALD:
-        ctx.changes.append("emerald->coin")
-        lo, hi = EMERALD[p]
-        if c: lo, hi = max(lo, c[0]), max(hi, c[1])
-        return mk("item", coin(ctx.act), w, (lo, min(hi, 12)))
+        ctx.changes.append("emerald->coin")  # what a merchant pays, at every act (Ian, 2026-12-01)
+        lo, hi = c or (1, 1)
+        return coin_worth.money(lo * coin_worth.EMERALDS[i], hi * coin_worth.EMERALDS[i], w)
     if (ns == "minecraft" and p in CUT_ITEMS) or i in GUIDE_BOOKS:
         ctx.changes.append("cut " + i)
         return {"type": "minecraft:empty", **({"weight": w} if w is not None else {})}
@@ -284,8 +284,29 @@ POTIONS = {"minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_p
 def rewrite_table(tbl, ctx):
     tbl = copy.deepcopy(tbl)
     for pool in tbl.get("pools", []):
-        pool["entries"] = [rewrite_entry(e, ctx) for e in pool.get("entries", [])]
+        pool["entries"] = [rewrite_entry(e, ctx) for e in pool.get("entries", []) if not purposeless(e, ctx)]
+    tbl["pools"] = [p for p in tbl.get("pools", []) if p.get("entries")]
     return tbl
+
+# Loot with no purpose goes (Ian, 2026-12-01): items the purpose audit flags and no ledger row keeps
+# (tools/progression/purpose_flags.json, written by check_purpose.py; scrub_purposeless_loot.py does the other tables).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import scrub_purposeless_loot as _spl  # noqa: E402
+NO_PURPOSE = _spl.purposeless()
+FILLER = _spl.filler()  # found-loot filler goes from container tables only (loot_filler.json)
+
+def purposeless(e, ctx):
+    t = e.get("type", "").replace("minecraft:", "")
+    if t in ("alternatives", "group", "sequence"):
+        e["children"] = [c for c in e.get("children", []) if not purposeless(c, ctx)]
+        return not e["children"]
+    if t == "item" and norm(e.get("name", "")) in NO_PURPOSE:
+        ctx.changes.append("no purpose " + norm(e["name"]))
+        return True
+    if t == "item" and norm(e.get("name", "")) in FILLER and "entities/" not in ctx.table:
+        ctx.changes.append("filler " + norm(e["name"]))
+        return True
+    return False
 
 # ---------------------------------------------------------------- which act each table sits at
 RULES = [  # (glob, act) first match wins
@@ -338,7 +359,7 @@ def boss(entries_core, act, coin_lo, coin_hi, extra=()):
     return {"type": "minecraft:entity", "pools": pools}
 
 CUSTOM = {
-    # Cataclysm bosses: the core (their signature material) + coins of the act; weapons and armor gone (rule 6)
+    # Cataclysm bosses: the core (their signature material) + coins (paid by worth); weapons and armor gone (rule 6)
     "cataclysm:entities/netherite_monstrosity": boss([it("cataclysm:monstrous_horn"), it("cataclysm:lava_power_cell", 1, 2),
         it("minecraft:netherite_scrap", 2, 4), it("cataclysm:music_disc_netherite_monstrosity")], 5, 8, 14),
     "cataclysm:entities/ancient_remnant": boss([it("cataclysm:sandstorm_in_a_bottle"), it("cataclysm:remnant_skull"),

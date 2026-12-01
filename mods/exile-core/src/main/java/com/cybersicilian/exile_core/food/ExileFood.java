@@ -72,6 +72,9 @@ public final class ExileFood {
     public static final DeferredItem<Item> SPACE_RATION = ITEMS.registerSimpleItem("space_ration", new Item.Properties()
             .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(8).saturationModifier(0.6f).build()));
 
+    /** The spice kitchen's intermediate (#1373): spices ground under the pestle on the Prep Table, milled by Create. */
+    public static final DeferredItem<Item> SPICE_MIX = ITEMS.registerSimpleItem("spice_mix", new Item.Properties());
+
     public static final DeferredBlock<CooksTableBlock> COOKS_TABLE = BLOCKS.registerBlock("cooks_table", CooksTableBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
     public static final DeferredItem<BlockItem> COOKS_TABLE_ITEM = ITEMS.registerSimpleBlockItem(COOKS_TABLE);
@@ -92,7 +95,10 @@ public final class ExileFood {
         Beverages.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(COOKS_TABLE_ITEM.get());
-            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(ROT.get());
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                e.accept(ROT.get());
+                e.accept(SPICE_MIX.get());
+            }
             if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) e.accept(SPACE_RATION.get());
         });
         if (FMLEnvironment.dist == Dist.CLIENT) FoodClient.init(modBus);

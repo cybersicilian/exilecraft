@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:silkweave_bindings",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "butterflies:silk"
+    },
+    {
+      "item": "butterflies:silk"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ]
+}

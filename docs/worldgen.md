@@ -578,10 +578,32 @@ alive, and have villages, landmarks, etc., key off of terrain and the names. Riv
 The land itself is named: regions, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
 from the seed alone, so nothing is saved and every player sees the same map.
 
-- **Regions.** A region is a clump of the ring layout's cells round a site, with sites about 960 blocks apart. Its edge
-  is where the biomes change, and it never crosses a ring. Its kind is read from a 9 by 9 grid of probes over it
-  (biome and land height): sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or
-  downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
+- **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
+  and it never crosses a ring. The regions are irregular on purpose (#1420), so they can carry baronies
+  (docs/realms.md):
+  - *Uneven sites.* Sites stand in slots 480 blocks apart, three by three to a block; each block keeps one site for
+    certain and its other slots fill by a slow seeded density field, so sites run from 480 to about 1,440 blocks
+    apart (mean near `region_size`, 960). Each site also draws a reach weight (0.75 to 1.35).
+  - *Grown over the terrain.* Each site's claim spreads over a 96-block tile grid (`geo/RegionGrowth`, a Dijkstra
+    to 2,400 blocks): open ground is cheap, wood, snow, marsh and peaks dearer, with a seeded roughness on top so
+    borders wander even on a plain. Stepping onto water costs as much as 16 tiles of walking and coming ashore from
+    the sea twice that; a slope steeper than 0.15 costs more the steeper it gets. So claims run along valleys and
+    plains and stop at rivers, shores and ridges. A cell joins the site that claims its centre most cheaply.
+  - *One piece.* Weighted claims can cut a site's land in two, so `geo/RegionClaims` keeps each region whole: a
+    site's region is the run of its cells (4-connected, per ring) that holds its cheapest one, and any stray run goes
+    whole to the cheapest neighbour whose region it touches. `RegionShapesTest` checks every region is one piece.
+  - *What comes out.* On the test country (`RegionShapesTest`) areas run from one cell to forty, with a size spread
+    (CV) of 0.6 to 0.8 against the old fixed lattice's 0.2; about one region in eight is long or ragged; and at most 8%
+    of regions by a river (none or nearly none by a ridge) reach across it, against a third before. Sites step onto
+    dry ground when their slot has any, so islands and coasts get their own regions, and a sea's claim keeps to sea.
+  - *Cost.* The first key in new country reads the terrain round the sites that could claim it and its owner's
+    neighbours (60 to 150 thousand reads on the test country); building the region then probes only its own cells
+    (under 40 thousand, peak climb included). `RegionCostTest` holds both to a budget. Server-thread callers (map
+    inking, a player walking, Exile Commons naming a town) use `Geography.keyNow`, `regionNow` and
+    `settlementNamesNow`, which answer from the cache or queue the work.
+
+  Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
+  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
   Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
 - **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from

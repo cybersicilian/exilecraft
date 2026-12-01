@@ -57,7 +57,7 @@ templates belong to the gear family, so this ledger has no rows for them.
     the trident (tough-handle cast) and armor (plating casts).
   - Flint and steel becomes flint.
   - Horse armor stays, at the act's own metal.
-  - Emeralds become coins: copper ×10 at Acts 0-1, silver from Act 2, gold from Act 5, platinum at Act 8. Loot pays
+  - Emeralds become coins at 100 copper an emerald, 900 a block, at every act (`coin_worth.py`). Loot pays
     money, and emerald is not money; emeralds come from mountain ore.
   - XP bottles become copper coins.
   - Enchanted books become plain books, and enchantments are stripped from everything else.

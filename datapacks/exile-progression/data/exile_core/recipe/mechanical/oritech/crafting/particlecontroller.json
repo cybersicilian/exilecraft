@@ -16,7 +16,7 @@
       "item": "oritech:accelerator_motor"
     },
     "f": {
-      "item": "oritech:duratium_ingot"
+      "tag": "c:ingots/duratium"
     },
     "s": {
       "item": "oritech:flux_gate"

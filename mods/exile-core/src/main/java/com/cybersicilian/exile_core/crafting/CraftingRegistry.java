@@ -48,7 +48,8 @@ public final class CraftingRegistry {
      * absent; its source, a crafting mat laid on a log ({@link CraftingMatItem}), reads {@code exile_core:stump_logs/<wood>}.
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
-            "cherry", "crimson", "warped", "bamboo", "redwood");
+            "cherry", "crimson", "warped", "bamboo", "redwood",
+            "pear", "peach", "hawthorn", "lychee", "mango", "mangosteen", "durian", "bayberry", "fig");  // Exile Wilderness's fruit woods (#1458): tools/wood/gen_woods.py WOODS
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
@@ -80,7 +81,8 @@ public final class CraftingRegistry {
 
     /**
      * The grid stations after the stump (design: Crafting, The grid): workbench 4x4 (Act 1), engineering bench 5x5
-     * (Act 4), grand assembly table 6x6 (Act 7). Each is a {@link CraftingStumpBlock} of its {@link StationKind}.
+     * (Act 4), grand assembly table 6x6 (Act 7); and the Arcana bench, the study's 3x3 for magic (Act 1). Each is a
+     * {@link CraftingStumpBlock} of its {@link StationKind}.
      */
     /** The crafting mat: a bark strip in your own grid, laid on a log to make the stump ({@link CraftingMatItem}). */
     public static final DeferredItem<CraftingMatItem> CRAFTING_MAT = ITEMS.registerItem("crafting_mat", CraftingMatItem::new);
@@ -92,6 +94,7 @@ public final class CraftingRegistry {
         station(StationKind.WORKBENCH, MapColor.WOOD, SoundType.WOOD, 2.5f);
         station(StationKind.ENGINEERING_BENCH, MapColor.METAL, SoundType.COPPER, 3.5f);
         station(StationKind.GRAND_ASSEMBLY_TABLE, MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.0f);
+        station(StationKind.ARCANA_BENCH, MapColor.COLOR_BROWN, SoundType.WOOD, 2.5f);
     }
 
     private static void station(StationKind kind, MapColor color, SoundType sound, float strength) {
@@ -143,7 +146,7 @@ public final class CraftingRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);
                         })));
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         IngredientSwaps.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));

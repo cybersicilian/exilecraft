@@ -1,0 +1,6 @@
+{
+  "loader": "dynamictrees:surface_root",
+  "textures": {
+    "bark": "exile_wilderness:block/redwood_log"
+  }
+}

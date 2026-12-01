@@ -1,0 +1,21 @@
+{
+  "output": "exile_tinkers:cinderhew",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_axe_head",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:fire_node"
+    },
+    {
+      "item": "hexalia:sunfire_tomato"
+    },
+    {
+      "item": "hexalia:tree_resin"
+    }
+  ]
+}

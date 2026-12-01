@@ -1,0 +1,34 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "exile_tinkers:filled_ingot_mold",
+      "components": {
+        "exile_tinkers:mold_fluid": "exile_tinkers:molten_shadow_steel"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "create:shadow_steel"
+    },
+    {
+      "id": "molten_metals:ingot_mold"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "molten_metals"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

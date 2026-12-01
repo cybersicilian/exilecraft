@@ -3175,11 +3175,8 @@
     },
     {
       "id": "extendedae:ex_interface",
-      "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": 7,
+      "change": "merge"
     },
     {
       "id": "extendedae:ex_interface_part",
@@ -3212,11 +3209,8 @@
     },
     {
       "id": "extendedae:ex_pattern_provider",
-      "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": 7,
+      "change": "merge"
     },
     {
       "id": "extendedae:ex_pattern_provider_part",
@@ -4069,6 +4063,30 @@
       "change": "hide"
     },
     {
+      "id": "merequester:requester",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "merequester:requester_terminal",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "merequester:wireless_requester_terminal",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "schematicenergistics:cannon_interface",
       "act": 8,
       "change": "keep",
@@ -4189,11 +4207,8 @@
     },
     {
       "id": "sophisticatedbackpacks:auto_smoking_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:backpack",

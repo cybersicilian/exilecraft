@@ -40,6 +40,21 @@ public final class TinkersModifiers {
     public static final ModifierId BURROWING = new ModifierId(ExileTinkers.id("burrowing"));
     public static final ModifierId ABYSSAL_SIGHT = new ModifierId(ExileTinkers.id("abyssal_sight"));
     public static final ModifierId ECHOLOCATION = new ModifierId(ExileTinkers.id("echolocation"));
+    /** The athame prefab's born trait (Hexalia, #1497): bleeds resin, cuts lotus, carves the ritual brazier. */
+    public static final ModifierId RITUAL_EDGE = new ModifierId(ExileTinkers.id("ritual_edge"));
+    /** The kelpweave blade prefab's born trait (Hexalia, #1497): a riptide lunge when wet, and mending when wet. */
+    public static final ModifierId TIDE_LUNGE = new ModifierId(ExileTinkers.id("tide_lunge"));
+    /** Hexalia prefabs' data traits (#1497): the thornbow's arrowless bleeding shots, the Moonweave set's longer brews
+     * (read by Exile Core through #exile_core:lengthens_brews). */
+    public static final ModifierId THORNSHOT = new ModifierId(ExileTinkers.id("thornshot"));
+    public static final ModifierId MOONWOVEN = new ModifierId(ExileTinkers.id("moonwoven"));
+    /** The class tool types' born verbs (#542, classtools/): the sling's slinging, the mace's denting, the whip's
+     * marking, the Brass horn's call and the Lute's song. */
+    public static final ModifierId SLINGING = new ModifierId(ExileTinkers.id("slinging"));
+    public static final ModifierId DENTING = new ModifierId(ExileTinkers.id("denting"));
+    public static final ModifierId MARKING = new ModifierId(ExileTinkers.id("marking"));
+    public static final ModifierId CALL = new ModifierId(ExileTinkers.id("call"));
+    public static final ModifierId SONG = new ModifierId(ExileTinkers.id("song"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -67,6 +82,13 @@ public final class TinkersModifiers {
         event.registerStatic(BURROWING, new BurrowingModifier());
         event.registerStatic(ABYSSAL_SIGHT, new AbyssalSightModifier());
         event.registerStatic(ECHOLOCATION, new EcholocationModifier());
+        event.registerStatic(RITUAL_EDGE, new RitualEdgeModifier());
+        event.registerStatic(TIDE_LUNGE, new TideLungeModifier());
+        event.registerStatic(SLINGING, new com.cybersicilian.exile_tinkers.classtools.SlingingModifier());
+        event.registerStatic(DENTING, new com.cybersicilian.exile_tinkers.classtools.DentingModifier());
+        event.registerStatic(MARKING, new com.cybersicilian.exile_tinkers.classtools.MarkingModifier());
+        event.registerStatic(CALL, new com.cybersicilian.exile_tinkers.classtools.CallModifier());
+        event.registerStatic(SONG, new com.cybersicilian.exile_tinkers.classtools.SongModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }
@@ -79,6 +101,9 @@ public final class TinkersModifiers {
         event.registerExpected(Kindling.KINDLING);
         event.registerExpected(Hushed.HUSHED);
         event.registerExpected(Shrouded.SHROUDED);
+        event.registerExpected(Shrouded.VEILED);
+        event.registerExpected(THORNSHOT);
+        event.registerExpected(MOONWOVEN);
         event.registerExpected(SonicWard.SONIC_WARD);
         event.registerExpected(LeadLining.LEAD_LINED);
         event.registerExpected(FurLining.FUR_LINED);

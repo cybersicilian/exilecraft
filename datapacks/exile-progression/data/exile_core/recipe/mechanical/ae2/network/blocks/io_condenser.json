@@ -4,7 +4,7 @@
   "category": "misc",
   "key": {
     "M": {
-      "item": "oritech:duratium_ingot"
+      "tag": "c:ingots/duratium"
     },
     "a": {
       "tag": "c:ingots/platinum"

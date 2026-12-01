@@ -1,0 +1,12 @@
+{
+  "_comment": "Cut parts that live recipes of other mods still asked for, found by the content-rules audit (2026-12-01, check_holes.py): each takes the ledger's replaced_by. Tools as ingredients become their Tinkers replacement (rule 6).",
+  "swaps": {
+    "minecraft:shears": "tconstruct:kama",
+    "minecraft:iron_hoe": "tconstruct:kama",
+    "minecraft:shield": "tconstruct:travelers_shield",
+    "minecraft:leather_chestplate": "tconstruct:travelers_chestplate",
+    "farmersdelight:iron_knife": "tconstruct:dagger",
+    "irons_spellbooks:arcane_ingot": "#c:ingots/electrum",
+    "fishofthieves:fish_bone": "dustydecorations:fish_bones"
+  }
+}

@@ -41,6 +41,7 @@ public final class ExileCommons {
         modBus.addListener(RoomViewNetwork::register);
         com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
+        modBus.addListener(com.cybersicilian.exile_commons.compat.RegionTowns::enqueue); // towns for the atlas's region entries (#1452)
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
                 event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent event) ->
@@ -51,11 +52,13 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
         if (net.neoforged.fml.ModList.get().isLoaded("exposure")) com.cybersicilian.exile_commons.compat.ExposureSurveys.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("via_romana")) com.cybersicilian.exile_commons.compat.ViaRomanaRoads.init();
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
         com.cybersicilian.exile_commons.world.ResidentBodies.init(NeoForge.EVENT_BUS); // specialists in other mods' bodies (#1281)
         com.cybersicilian.exile_commons.world.TrophyWard.init();
+        com.cybersicilian.exile_commons.pickpocket.PickpocketGrudge.init();   // a caught pickpocket is grudged (#1430)
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
         // Core's coin turret fires our coins as Coin Cannon shots (#505).

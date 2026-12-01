@@ -5,7 +5,7 @@
       "item": "minecraft:target"
     },
     {
-      "item": "ars_nouveau:source_gem"
+      "tag": "c:gems/source"
     }
   ],
   "output": {

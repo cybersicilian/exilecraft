@@ -229,6 +229,73 @@ def mason(L: Layer, s: int):
     hat(L, "cap", "slate", s + 4)
 
 
+# ---- trades that make what the town market had nobody to make (2026-12-01)
+
+def woodcutter(L: Layer, s: int):
+    trousers(L, "brown", s, knees=True)
+    shirt(L, "red", s + 1, sleeves="rolled", collar="open")
+    checks(L, BODY, "soot", 2)  # a felling plaid
+    belt(L, "dark_leather", row=8, buckle="iron")
+    gloves(L, "leather", s + 2, rows=3)
+    boots(L, "dark_leather", s + 3, height=5)
+    hat(L, "cap", "moss", s + 4)
+
+
+def gardener(L: Layer, s: int):
+    trousers(L, "moss", s, knees=True)
+    shirt(L, "linen", s + 1, sleeves="rolled", collar="round")
+    apron(L, "green", s + 2, top=4, to=7, bib=False, pocket=True)
+    gloves(L, "leather", s + 3, rows=2)
+    boots(L, "brown", s + 4, height=3)
+    grime(L, s + 5, boxes=LEGS)
+    hat(L, "kerchief", "moss", s + 6)
+
+
+def hunter(L: Layer, s: int):
+    trousers(L, "leather", s)
+    shirt(L, "moss", s + 1, sleeves="long", collar="round")
+    vest(L, "brown", s + 2, to=9)  # a buckskin jerkin, worn open
+    strap(L, "dark_leather")  # the quiver's
+    belt(L, "dark_leather", row=8, pouches="leather", buckle="iron")
+    boots(L, "dark_leather", s + 3, height=6)
+    hat(L, "hood", "green", s + 4)
+
+
+def salter(L: Layer, s: int):
+    trousers(L, "wool", s)
+    shirt(L, "white", s + 1, sleeves="rolled", collar="round")
+    apron(L, "linen", s + 2, top=2, to=8, pocket=False)
+    boots(L, "soot", s + 3, height=6)  # waders for the pans
+    hat(L, "kerchief", "blue", s + 4)
+
+
+def dyer(L: Layer, s: int):
+    trousers(L, "navy", s)
+    shirt(L, "cream", s + 1, sleeves="rolled", collar="v")
+    apron(L, "leather", s + 2, top=3, to=8, pocket=False)
+    gloves(L, "plum", s + 3, rows=4)  # hands stained to the wrist
+    boots(L, "dark_leather", s + 4, height=3)
+    hat(L, "kerchief", "madder", s + 5)
+
+
+def glassblower(L: Layer, s: int):
+    trousers(L, "slate", s)
+    shirt(L, "teal", s + 1, sleeves="rolled", collar="open")
+    apron(L, "leather", s + 2, top=1, to=8, pocket=False)
+    gloves(L, "dark_leather", s + 3, rows=3)
+    boots(L, "dark_leather", s + 4, height=3)
+    goggles(L, row=2)
+
+
+def brewer(L: Layer, s: int):
+    trousers(L, "brown", s)
+    shirt(L, "oat", s + 1, sleeves="rolled", collar="round")
+    vest(L, "moss", s + 2, to=7, closed=True)
+    apron(L, "cream", s + 3, top=6, to=10, bib=False, pocket=False)
+    boots(L, "leather", s + 4, height=3)
+    hat(L, "cap", "brown", s + 5)
+
+
 # ---- the town watch
 
 def guard(L: Layer, s: int):
@@ -336,7 +403,8 @@ TOWNSFOLK = {
          ("commoner_smock", (3, 0)), ("commoner_dress", (3, 0)), ("commoner_kirtle", (3, 1))],
     **{p: [(p, BOTH)] for p in ("farmer", "herder", "fisher", "cook", "miner", "smith", "mechanic", "builder",
                                 "scribe", "shepherd", "butcher", "tailor", "cartographer", "cleric", "fletcher",
-                                "toolsmith", "armorer", "weaponsmith", "mason")},
+                                "toolsmith", "armorer", "weaponsmith", "mason", "woodcutter", "gardener", "hunter",
+                                "salter", "dyer", "glassblower", "brewer")},
     "guard": [("guard", BOTH), ("guard_mail", BOTH)],
 }
 # role -> [(outfit, weights)], Legends
@@ -345,7 +413,8 @@ TRAVELLERS = {r: [(r, BOTH)] for r in ("merchant", "refugee", "pilgrim")}
 OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerkin, commoner_smock, commoner_dress,
                                    commoner_kirtle, farmer, herder, fisher, cook, miner, smith, mechanic, builder,
                                    scribe, shepherd, butcher, tailor, cartographer, cleric, fletcher, toolsmith, armorer,
-                                   weaponsmith, mason, guard, guard_mail, merchant, refugee, pilgrim)}
+                                   weaponsmith, mason, woodcutter, gardener, hunter, salter, dyer, glassblower,
+                                   brewer, guard, guard_mail, merchant, refugee, pilgrim)}
 
 HAIR_WEIGHTS = {"cropped": (0, 3), "parted": (1, 2), "bob": (3, 0), "long": (3, 1), "tied": (2, 1), "curly": (2, 2),
                 "balding": (0, 1), "braid": (3, 0), "bun": (2, 0), "cropped_beard": (0, 3)}

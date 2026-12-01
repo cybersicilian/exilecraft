@@ -125,6 +125,8 @@ dependencies {
     // sampling (electricity.CameraTextures, mixin/electricity, #1265).
     compileOnly 'curse.maven:create-advanced-electricity-1743391:9482843'
     compileOnly "maven.modrinth:numismatics:${numismatics_version}"
+    // Curios API, for the Terra Curio Demon Heart guard (terracurio.DemonHeartSlotGuardMixin)
+    compileOnly "maven.modrinth:curios:9.6.1+1.21.1"
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"
     compileOnly fileTree(layout.buildDirectory.dir('create-libraries')) { builtBy extractCreateLibraries }

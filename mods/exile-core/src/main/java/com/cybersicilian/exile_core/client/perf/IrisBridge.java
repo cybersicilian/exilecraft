@@ -25,6 +25,11 @@ import net.minecraft.client.Minecraft;
 final class IrisBridge {
     private IrisBridge() {}
 
+    /** Iris's shader pack screen, coming back to {@code parent}. */
+    static net.minecraft.client.gui.screens.Screen screen(net.minecraft.client.gui.screens.Screen parent) {
+        return IrisApi.getInstance().openMainIrisScreenObj(parent) instanceof net.minecraft.client.gui.screens.Screen s ? s : null;
+    }
+
     static boolean shadersOn() {
         return IrisApi.getInstance().getConfig().areShadersEnabled();
     }

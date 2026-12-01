@@ -1,0 +1,79 @@
+{
+  "skill": "burglary",
+  "area": "odd",
+  "discovered": "New skill: Burglary. Wipe your feet.",
+  "trained_by": "taking an owned item from an owned room or container with nobody seeing. Lockpicking gets you in; Burglary is the taking and the getting out. Seen, it reports THEFT.",
+  "stations": "None",
+  "root": {
+    "name": "Burglary",
+    "text": "Free: names Burglary as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "burglary.detection_range_inside",
+      "at99": 0.3,
+      "text": "less detection range inside owned rooms"
+    },
+    {
+      "stat": "burglary.noise_doors_containers",
+      "at99": 0.3,
+      "text": "less noise from doors and containers you open"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Case the Joint: look at a house from outside and learn its owners' hours (when they sleep, work and go out)"
+    },
+    {
+      "level": 45,
+      "text": "Soft Soles: inside an owned room your steps make no sound and wake no sleeper"
+    },
+    {
+      "level": 70,
+      "text": "Clean Getaway: leave by a window and the theft can't be pinned on you unless someone saw you inside"
+    },
+    {
+      "level": 99,
+      "text": "Heist: once a season, a house's treasury strongbox in its hall can be cracked while its guards walk their rounds"
+    }
+  ],
+  "branches": [
+    {
+      "id": "cat_burglar",
+      "name": "Cat Burglar",
+      "nodes": [
+        {
+          "id": "soft_landing",
+          "name": "Soft Landing",
+          "text": "a drop of four blocks makes no noise and does no harm",
+          "level": 15
+        },
+        {
+          "id": "make_yourself_at_home",
+          "name": "Make Yourself at Home",
+          "text": "eat from a stranger's larder and nap in their bed, unnoticed",
+          "level": 30
+        },
+        {
+          "id": "swap",
+          "name": "Swap",
+          "text": "leave a worthless copy where the item was; the owner notices a day late",
+          "level": 50
+        },
+        {
+          "id": "window_work",
+          "name": "Window Work",
+          "text": "lift a pane out and set it back without a trace",
+          "level": 70
+        },
+        {
+          "id": "ghost",
+          "name": "Ghost",
+          "text": "a room you leave unseen shows nothing missing until the next dawn",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

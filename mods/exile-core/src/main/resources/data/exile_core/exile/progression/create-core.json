@@ -4881,10 +4881,10 @@
     },
     {
       "id": "create:rose_quartz_tiles",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -5355,10 +5355,10 @@
     },
     {
       "id": "create:small_rose_quartz_tiles",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -6448,10 +6448,10 @@
     },
     {
       "id": "create_connected:cross_connector",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -7058,10 +7058,10 @@
     },
     {
       "id": "create_connected:parallel_gearbox",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -7097,18 +7097,18 @@
     },
     {
       "id": "create_connected:shear_pin",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "create_connected:six_way_gearbox",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -7118,18 +7118,18 @@
     },
     {
       "id": "create_connected:vertical_parallel_gearbox",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "create_connected:vertical_six_way_gearbox",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -7926,10 +7926,10 @@
     },
     {
       "id": "create_things_and_misc:acacia_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -7942,18 +7942,18 @@
     },
     {
       "id": "create_things_and_misc:bamboo_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "create_things_and_misc:birch_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8018,10 +8018,10 @@
     },
     {
       "id": "create_things_and_misc:brass_sticky_launcher",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -8082,10 +8082,10 @@
     },
     {
       "id": "create_things_and_misc:cherry_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8121,10 +8121,10 @@
     },
     {
       "id": "create_things_and_misc:dark_oak_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8245,10 +8245,10 @@
     },
     {
       "id": "create_things_and_misc:jungle_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8261,10 +8261,10 @@
     },
     {
       "id": "create_things_and_misc:mangrove_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8295,10 +8295,10 @@
     },
     {
       "id": "create_things_and_misc:oak_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8364,10 +8364,10 @@
     },
     {
       "id": "create_things_and_misc:rose_quartz_sheet",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -8390,34 +8390,34 @@
     },
     {
       "id": "create_things_and_misc:speed_100",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "create_things_and_misc:speed_25",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "create_things_and_misc:speed_50",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "create_things_and_misc:speed_75",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -8473,10 +8473,10 @@
     },
     {
       "id": "create_things_and_misc:spruce_sail",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14316,22 +14316,22 @@
     },
     {
       "id": "exile_commons:diamond_chip",
-      "act": 8,
+      "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_commons:diamond_chip_pile",
-      "act": 8,
+      "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_commons:gold_coin",
-      "act": 5,
+      "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_commons:gold_coin_pile",
-      "act": 5,
+      "act": 0,
       "change": "keep"
     },
     {
@@ -14346,12 +14346,12 @@
     },
     {
       "id": "exile_commons:silver_coin",
-      "act": 2,
+      "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_commons:silver_coin_pile",
-      "act": 2,
+      "act": 0,
       "change": "keep"
     },
     {
@@ -14440,10 +14440,10 @@
     },
     {
       "id": "gnkinetics:cogstone",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14461,10 +14461,10 @@
     },
     {
       "id": "gnkinetics:hollow_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14477,10 +14477,10 @@
     },
     {
       "id": "gnkinetics:hollow_large_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14572,18 +14572,18 @@
     },
     {
       "id": "gnkinetics:shaftless_cogstone",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "gnkinetics:shaftless_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14604,10 +14604,10 @@
     },
     {
       "id": "gnkinetics:shaftless_large_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14628,10 +14628,10 @@
     },
     {
       "id": "gnkinetics:shaftless_tiny_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -14644,10 +14644,10 @@
     },
     {
       "id": "gnkinetics:tiny_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -15382,146 +15382,146 @@
     },
     {
       "id": "petrolsparts:andesite_encased_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_bevel_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_corner_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_separate_shaft_halves_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_single_shaft_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_straight_corner_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:bevel_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/dual",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/dual/andesite",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/dual/brass",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/single/andesite",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/encased/single/brass",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/diagonal/single",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/corner",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/corner_and_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/four",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/four_and_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/opposite",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/opposite_and_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/single_and_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/single_axis",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/three",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "petrolsparts:bevel_cogwheel/orthogonal/three_and_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -15531,10 +15531,10 @@
     },
     {
       "id": "petrolsparts:brass_encased_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -15555,18 +15555,18 @@
     },
     {
       "id": "petrolsparts:brass_encased_separate_shaft_halves_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:brass_encased_single_shaft_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -15701,18 +15701,18 @@
     },
     {
       "id": "petrolsparts:separate_shaft_halves_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:shaft_half",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -15722,18 +15722,18 @@
     },
     {
       "id": "petrolsparts:single_shaft_assemblage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:straight_corner_shaft",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     }
   ]

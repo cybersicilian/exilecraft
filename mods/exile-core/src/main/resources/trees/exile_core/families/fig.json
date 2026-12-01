@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:wild_fig",
+  "common_leaves": "exile_core:fig",
+  "primitive_log": "exile_wilderness:fig_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Fig Tree"
+  },
+  "primitive_stripped_log": "exile_wilderness:stripped_fig_log"
+}

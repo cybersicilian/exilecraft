@@ -1,0 +1,8 @@
+{
+  "_comment": "Oritech parts cut by the content-rules audit (2026-12-01) that Oritech's own recipes still ask for: the pole and the unstable container take the one placed battery, the solar panel the alternator that turns the replacement engine's rotation into power.",
+  "swaps": {
+    "oritech:small_storage_block": "createaddition:modular_accumulator",
+    "oritech:large_storage_block": "createaddition:modular_accumulator",
+    "oritech:basic_generator_block": "createaddition:alternator"
+  }
+}

@@ -100,7 +100,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `dndesires:stirling_engine` | `create:processing` | brass and zinc | 18 recipes, e.g. `#c:ingots/zinc`, `#c:plates/brass`, `#c:plates/iron` |
 | OK | `expandeddelight:pantry` | `farmersdelight:kitchen` | the pot and board | 20 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/pasta` |
 | OK | `exposure:photography` | `create:processing` | sequenced assembly develops film faster | 2 recipes, e.g. `#c:ingots/brass` |
-| OK | `extendedae:addons` | `ae2:network` | interfaces, pattern providers, cables and processors | 96 recipes, e.g. `#ae2:all_certus_quartz`, `#ae2:all_quartz_dust`, `#ae2:glass_cable` |
+| OK | `extendedae:addons` | `ae2:network` | interfaces, pattern providers, cables and processors | 92 recipes, e.g. `#ae2:all_certus_quartz`, `#ae2:all_quartz_dust`, `#ae2:glass_cable` |
 | OK | `extendedae:addons` | `create:kinetics` | a mechanical piston in the extended machines | 8 recipes, e.g. `create:mechanical_piston` |
 | OK | `farmers_spell:gluttony` | `farmersdelight:kitchen` | the cooking pot, dough and sauces | 26 recipes, e.g. `#c:crops/onion`, `#c:storage_blocks/onion`, `farmersdelight:apple_cider` |
 | OK | `garnished:kitchen` | `chemlib:elements` | salt (#c:dusts/sodium_chloride) | 32 recipes, e.g. `#c:dusts/sodium_chloride` |
@@ -133,7 +133,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `oritech:machines` | `create:processing` | Create's precision mechanism is the motor's gearing (weave) | `oritech:assembler/motor` (Act 2 into Act 7) |
 | OK | `oritech:machines` | `createaddition:power` | every coil is wound from a Crafts & Additions copper spool (weave) | `oritech:assembler/magnet` (Act 3 into Act 7) |
 | OK | `oritech:machines` | `createbiomass:biofuel` | bio-pellets for biopolymer (one biomass line) | 1 recipes, e.g. `createbiomass:bio_pellet` |
-| OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 68 recipes, e.g. `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper` |
+| OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 60 recipes, e.g. `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper` |
 | OK | `pantographsandwires:catenary` | `create:processing` | andesite alloy and cogwheels | 22 recipes, e.g. `#c:nuggets/zinc`, `#c:plates/iron`, `create:andesite_alloy` |
 | OK | `petrolsparts:gearing` | `create:kinetics` | Create shafts | `petrolsparts:cutting/shaft_half_from_shaft` (Act 0 into Act 1) |
 | OK | `railways:trains` | `create:trains` | railway casing, track and Create train parts | 336 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/zinc` |
@@ -155,9 +155,11 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `tfmg:industry` | `create:processing` | the coke oven is Create industrial iron (weave) | `tfmg:crafting/materials/coke_oven` (Act 1 into Act 1) |
 | OK | `tfmg:industry` | `tconstruct:smeltery` | cast iron is poured into Tinkers casts (the Act 1 sand cast) | `tconstruct:smeltery/casting/metal/pig_iron/ingot_sand_cast` (Act 1 into Act 1) |
 | OK | `twilightforest:materials` | `create:contraptions` | the carminite builder is a deployer | `twilightforest:carminite_builder` (Act 1 into Act 6) |
+| UNCHECKED | `dropthemeat:meat` | `farmersdelight:kitchen` | cutting board: minced beef, mutton chops, chicken cuts | `dropthemeat` is not in the content index |
 | UNCHECKED | `exile_core:heater` | `createaddition:rolling` | two copper spools, the coil | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `tfmg:industry` | fireproof bricks, the lining | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
+| UNCHECKED | `hexalia:herbcraft` | `exile_core:alchemy` | herbs walk the map; Hexalia's effects are brews | our mods' recipes are not indexed |
 | UNCHECKED | `tconstruct:tools` | `exile_tinkers:act0_tools` | cordage, bark and rawhide bindings as Act 0 materials | our mods' recipes are not indexed |
 
 ## Known gaps (each owned by an issue)

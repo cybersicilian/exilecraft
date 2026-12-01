@@ -499,6 +499,8 @@ public final class RaidManager {
                 trophy.set(RaidsInit.TROPHY.get(), new RaiderTrophyItem.Trophy(l.name, l.townName, l.trick.id(),
                         ChronicleData.day(level.getServer())));
                 dead.spawnAtLocation(trophy);
+                // Bounty Hunting (#1501): each escape it made raises the bounty; one run to ground at its lair escaped.
+                com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
             }
             ChronicleData.record(level, atLair ? "raid_leader_ended" : "raid_leader_slain", dead.blockPosition(),
                     Map.of("who", l.name, "by", who, "town", l.townName), people, true);
@@ -510,6 +512,26 @@ public final class RaidManager {
             data.active.bandDead++;
             data.setDirty();
         }
+    }
+
+    /** How far from a lair's middle its camp reaches (the camp is a ring of radius ~3; its guards keep within 12). */
+    static final int CAMP_REACH = 8;
+
+    /**
+     * Whether {@code pos} lies in a raid leader's built camp (for Core's Plundering and Arson, #1501): within
+     * {@link #CAMP_REACH} of a built lair, in its town's dimension. The camp stays a camp after its leader falls.
+     */
+    public static boolean inLeaderCamp(ServerLevel level, BlockPos pos) {
+        RaidData data = RaidData.get(level.getServer());
+        String dim = level.dimension().location().toString();
+        for (RaidLeader l : data.leaders.values()) {
+            if (!l.hasLair || !l.lairBuilt) continue;
+            double dx = pos.getX() - l.lairX, dz = pos.getZ() - l.lairZ;
+            if (dx * dx + dz * dz > CAMP_REACH * CAMP_REACH) continue;
+            String lairDim = SettlementData.get(level.getServer()).town(l.town).map(t -> t.dimension).orElse("minecraft:overworld");
+            if (lairDim.equals(dim)) return true;
+        }
+        return false;
     }
 
     /** Whether an entity is a band member or a band's leader. */

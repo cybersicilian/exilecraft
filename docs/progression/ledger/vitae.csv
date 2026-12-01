@@ -78,7 +78,7 @@ neovitae,neovitae:tabula_robur,Tabula Robur,item,3,Tabula Rasa in the mana pool,
 neovitae,neovitae:tabula_animata,Tabula Animata,item,3,Tabula Robur in the mana pool,botania:mana_pool,arcana,15,recipe,datapack,,
 neovitae,neovitae:sigil_divination,Divination Sigil,item,5,"slate, redstone, a blood vial (blood focus)",ars_nouveau:enchanting_apparatus,arcana,30,recipe,datapack,,Reads the altar and network; no drain
 neovitae,neovitae:sigil_frost,Sigil of the Frost Walker,item,5,"slate, ice, blood and ice foci",ars_nouveau:enchanting_apparatus,arcana,30,recipe,datapack,,Held toggle: water walking (ice school)
-neovitae,neovitae:sigil_magnetism,Sigil of Magnetism,item,5,"slate, gold, iron, blood focus",ars_nouveau:enchanting_apparatus,arcana,30,recipe,datapack,,Held toggle
+neovitae,neovitae:sigil_magnetism,Sigil of Magnetism,item,-,none,,,,cut,datapack,sophisticatedbackpacks:magnet_upgrade,"Rule 1 (audit 2026-12-01): a held toggle that pulls items, the backpack magnet's verb; AE2's magnet card stays (it pulls into the network)"
 neovitae,neovitae:sigil_void,Void Sigil,item,-,"slate, bucket, string, blood focus",ars_nouveau:enchanting_apparatus,arcana,30,cut,datapack,ars_nouveau:glyph_evaporate,Rule 1 (#432): the Evaporate glyph voids fluids from Act 3
 neovitae,neovitae:sigil_suppression,Sigil of Suppression,item,7,"Evaporate glyph, certus quartz, blood focus",ars_nouveau:enchanting_apparatus,arcana,46,recipe,datapack,,Held toggle: parts fluids around you. Takes the Evaporate glyph where the cut void sigil was (#432)
 neovitae,neovitae:spectral_block,Spectral Block,block,7,placed by the suppression sigil,,,,hide,none,,technical

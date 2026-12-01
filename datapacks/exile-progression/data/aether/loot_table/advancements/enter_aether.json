@@ -1,22 +1,6 @@
 {
-  "pools": [
-    {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "aether:config_enabled",
-          "config": "[Gameplay, Gives starting loot on entry]"
-        }
-      ],
-      "entries": [
-        {
-          "name": "aether:book_of_lore",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": 1.0
-    }
-  ],
+  "pools": [],
   "random_sequence": "aether:advancements/enter_aether",
-  "type": "minecraft:advancement_reward"
+  "type": "minecraft:advancement_reward",
+  "_comment": "Emptied (rule 4, 2026-12-01): the Book of Lore is hidden; the Ledger replaces guide books, whatever the startup-loot config key reads"
 }

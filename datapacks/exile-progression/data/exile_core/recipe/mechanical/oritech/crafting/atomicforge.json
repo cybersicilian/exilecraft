@@ -22,7 +22,7 @@
       "tag": "c:plates/plastic"
     },
     "s": {
-      "item": "oritech:duratium_ingot"
+      "tag": "c:ingots/duratium"
     }
   },
   "pattern": [

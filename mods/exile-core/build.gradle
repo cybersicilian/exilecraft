@@ -61,6 +61,7 @@ neoForge {
                 withChemLib: ['chemlib'],
                 withAe2: ['ae2', 'guideme'],
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
+                withIncubation: ['incubation', 'blueprint'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -129,6 +130,14 @@ tasks.register('createPonder', Copy) {
 }
 
 dependencies {
+    // Incubation 5.0.2 (project A4Xrv60A) and Blueprint 8.2.0 (VsM5EDoI), as pinned: every bird nests (#599,
+    // compat/incubation). In the dev run only with -PwithIncubation (runs BirdNestGameTest).
+    compileOnly 'maven.modrinth:A4Xrv60A:4iwA7bGH'
+    compileOnly 'maven.modrinth:VsM5EDoI:FHOjk8Ez'
+    if (project.hasProperty('withIncubation')) {
+        localRuntime 'maven.modrinth:A4Xrv60A:4iwA7bGH'
+        localRuntime 'maven.modrinth:VsM5EDoI:FHOjk8Ez'
+    }
     // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
     if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
     // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.
@@ -165,6 +174,9 @@ dependencies {
         localRuntime 'maven.modrinth:lhGA9TYQ:xGfBrBzj'
     }
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
+    // Jade 15.10.6 (project nvQzSEkH, version eYz2YBGT; CC BY-NC-SA 4.0): the Systema's Latin line on the look-at panel.
+    // Soft: only compat/jade names its classes, and Jade alone loads its @WailaPlugin. Same version as pack/mods/jade.pw.toml.
+    compileOnly 'maven.modrinth:nvQzSEkH:eYz2YBGT'
     // First Aid New 1.3.6+neoforge1.21.1 (project yNbhkSj2, version WLe7DUE0; API LGPL-2.1, mod GPL-3.0).
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
@@ -276,7 +288,10 @@ dependencies {
     localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
     // Iron's development-runtime companions, also pinned to the pack.
     localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
-    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA' // playerAnimator
+    // playerAnimator 2.0.4+1.21.1 (project gedNE4y2, version HJZB6bmA; MIT), as pack/mods/playeranimator.pw.toml (side
+    // both; Better Combat needs it too). Required: techniques (technique/, #1457) play its animations on the client.
+    compileOnly 'maven.modrinth:gedNE4y2:HJZB6bmA'
+    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA'
     // Curios (declared above, for the ammo slots) also lets the inventory screen show accessory slots.
     // Sophisticated Backpacks 3.26.23 and Core 1.5.43 (the pack's pins): the worn pack's rows show in the inventory.
     compileOnly 'maven.modrinth:TyCTlI4b:8YikAvYD'

@@ -4,15 +4,9 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100,
+          "weight": 2
         },
         {
           "name": "minecraft:wheat",

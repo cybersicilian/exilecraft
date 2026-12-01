@@ -80,6 +80,10 @@ dependencies {
     // Exposure 1.9.21 NeoForge (version tjX0GpFW; MIT): survey photos (#459). Soft: only compat/ExposureSurveys
     // names its classes, behind ModList.isLoaded("exposure"). Same version as pack/mods/exposure.pw.toml.
     compileOnly 'maven.modrinth:exposure:tjX0GpFW'
+    // Via Romana 2.2.3 NeoForge (version I7nIGnGB; Responsive Source License, modpack use allowed): the road network
+    // (Ian, 1 Dec 2026). Soft: only compat/ViaRomanaRoads names its classes, behind ModList.isLoaded("via_romana").
+    // Same version as pack/mods/via-romana.pw.toml. Data Anchor and fastutil come with it for compiling.
+    compileOnly 'maven.modrinth:via-romana:I7nIGnGB'
 
     // Plain JUnit for the economy logic, which has no Minecraft types in it.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'

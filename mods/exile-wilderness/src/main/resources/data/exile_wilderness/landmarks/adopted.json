@@ -1082,6 +1082,14 @@
         "The Witch's Cottage of %s"
       ],
       "label": "Maple Hut"
+    },
+    "underground_bunkers:underground_bunker": {
+      "culture": "artificer",
+      "titles": [
+        "The Sealed Vault of %s",
+        "%s Vault"
+      ],
+      "label": "Buried Vault"
     }
   }
 }

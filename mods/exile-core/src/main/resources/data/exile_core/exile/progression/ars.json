@@ -4285,6 +4285,51 @@
       "change": "hide"
     },
     {
+      "id": "sauce:anima_essence",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:glyph_test",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:source_fluid_block",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:source_fluid_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:source_jar_core",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:source_jar_frame",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:source_jar_valve",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "sauce:star_hat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "starbunclemania:star_battery",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "toomanyglyphs:glyph_chaining",
       "act": 5,
       "change": "gate",

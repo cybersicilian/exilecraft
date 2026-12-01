@@ -188,7 +188,17 @@ off-ladder guardian, "tip the scales": a warden on a balance, beaten by loading 
 
 ## Sketch 2: making the Sunken Foundry read as a dungeon
 
-The goal: the Archive and Keeper's Hall already read well. The labyrinth should read as a prison and catacomb built
+**Built 2026-12-01 (Ian: "the top layer doesn't look very dungeonesque", then "both, but also the cryochamber,
+and the descent").** The top of the Foundry now reads as a dungeon: the Wake Hall is a barrow half sunk in earth,
+its pods in arched bays under soul flames (`WakeHall.java`); the stair is a catacomb well with burial niches,
+barred slots onto sealed cells, and light in pools (`FoundryStair.java`); the Archive is a vaulted crypt library,
+a nave between arcades, shelf-stack aisles with carrels, and a cell block round the Archivist
+(`FoundryArchive.java`); the labyrinth's top layer is the Keeper's prison: lined walls, ribbed corridors, and the
+cells, ossuary, archive-stacks and warders' kinds below, candle-lit (`LabyrinthCarver.line`, `LabyrinthRooms`).
+Both builder classes were split under 600 lines on the way. Still open under #1198: long and sloping halls, the
+atrium, traps, the portcullis, rosters by room kind, Lootr chests, and the deeper layers.
+
+The goal: the Keeper's Hall already reads well. The labyrinth should read as a prison and catacomb built
 by the order's crew, with long halls and drops, not as a mine.
 
 **Palette** (`FoundryPalette.java`).

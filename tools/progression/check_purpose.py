@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Find content that is in the pack but has no purpose: items, blocks, mobs and structures with no job.
 
-    python3 tools/progression/check_purpose.py [--index DIR] [--out FILE] [--json FILE]
+    python3 tools/progression/check_purpose.py [--index DIR] [--out FILE] [--json FILE] [--flags FILE]
+
+With --out it also writes purpose_flags.json beside this file (or --flags FILE): each flagged item's why and ledger
+change. scrub_purposeless_loot.py and structure_loot.py read it, so loot never rolls an item with no purpose.
 
 An item is live when the ledger doesn't cut, hide or merge it and a mod names it as an item (an `item.` lang entry, so
 model-only variants such as `minecraft:clock_07` don't count). Blocks (and `block.` names) are left out of the item
@@ -336,6 +339,11 @@ def main(argv):
         json.dump(dict(items=res["items"], verified=res["verified"], blocks=strip(res["blocks"]),
                        mobs=strip(res["mobs"]), structures=strip(res["structures"])),
                   open(argv[argv.index("--json") + 1], "w"), indent=1)
+    if "--out" in argv or "--flags" in argv:
+        flags = argv[argv.index("--flags") + 1] if "--flags" in argv else os.path.join(os.path.dirname(__file__), "purpose_flags.json")
+        with open(flags, "w") as f:
+            json.dump({i: {"why": v["why"], "change": v["change"]} for i, v in sorted(res["items"].items())}, f, indent=1)
+            f.write("\n")
     if "--out" in argv:
         open(argv[argv.index("--out") + 1], "w").write(text)
     else:

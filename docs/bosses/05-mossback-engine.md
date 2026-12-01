@@ -1,6 +1,6 @@
 # The Mossback Engine
 
-**Rung / act / level band:** rung 3, Act 3, levels 20-28 (silver coin). **Fight:** 2.5 to 3 minutes, 2 phases
+**Rung / act / level band:** rung 3, Act 3, levels 20-28. **Fight:** 2.5 to 3 minutes, 2 phases
 (a third in Dissonant). **Status:** drafted (First wave, #13; no code yet).
 **Signature verb:** lead its roll: aim the Engine's rolling charge so it mows the cogvines flat and breaks itself on the
 shrine's piers.

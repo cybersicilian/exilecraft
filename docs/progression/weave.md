@@ -85,9 +85,9 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 | TFMG | 17 |  | · |  |  |  |  |  |  |  |  |
 | Diesel Generators | 38 | 2 | 12 | · |  | 10 |  |  |  |  |  |
 | Create: New Age |  |  |  |  | · |  |  |  |  |  |  |
-| Oritech | 68 | 30 | 8 |  |  | · | 22 | 2 |  |  |  |
+| Oritech | 60 | 24 | 8 |  |  | · | 20 | 2 |  |  |  |
 | AE2 | 10 | 8 |  |  |  | 36 | · | 2 |  |  |  |
-| CelesTech | 12 |  | 4 |  |  | 54 | 17 | · | 4 |  |  |
+| CelesTech | 12 |  | 4 |  |  | 110 | 17 | · | 4 |  |  |
 | Cosmonautics | 23 |  |  |  |  |  | 4 | 8 | · |  |  |
 | Create Simulated | 74 |  |  |  |  |  |  |  |  | · |  |
 | Create Aeronautics | 19 |  |  |  |  |  |  |  |  | 8 | · |
@@ -101,7 +101,7 @@ These take no part from any other industry mod: Create: New Age.
 - AE2 ← CelesTech: `celestech:quantum_circuit`
 - AE2 ← Create: `create:mechanical_piston`, `create:mechanical_press`, `create:precision_mechanism`
 - AE2 ← Crafts & Additions: `#c:wires/copper`, `createaddition:capacitor`
-- AE2 ← Oritech: `#c:ingots/prometheum`, `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:magnetic_coil`, `oritech:superconductor`
+- AE2 ← Oritech: `#c:ingots/duratium`, `#c:ingots/prometheum`, `#c:plates/plastic`, `oritech:magnetic_coil`, `oritech:superconductor`
 - Create Aeronautics ← Create: `#c:plates/brass`, `#c:plates/iron`, `create:andesite_alloy`, `create:brass_casing`, `create:cogwheel`, `create:electron_tube`
 - Create Aeronautics ← Create Simulated: `simulated:gyroscopic_mechanism`
 - CelesTech ← AE2: `#celestech:materiales/silicio`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor`

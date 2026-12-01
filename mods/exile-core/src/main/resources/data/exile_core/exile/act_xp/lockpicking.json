@@ -1,0 +1,4 @@
+{
+  "_comment": "Lockpicking (#1431): one pick that opens a lock; level is the lock tier plus one (iron 1, brass 2, steel 3).",
+  "exile_core:pick_lock": { "skill": "lockpicking", "xp": 4, "per_level": 6 }
+}

@@ -67,7 +67,7 @@
     {
       "id": "shops",
       "to": 2,
-      "why": "A player's own shop opens with silver coinage (Act 2), next to the bank terminal and salepoint already there.",
+      "why": "A player's own shop opens at Act 2, once town trade has grown past the stall, next to the bank terminal and salepoint already there.",
       "rows": [
         {"family": "create-core", "item": "^numismatics:(vendor|andesite_depositor|\\*id_card)$", "from": [1]}
       ],
@@ -300,6 +300,30 @@
       "rows": [
         {"family": "letsdo"}, {"family": "food"}, {"family": "decor"}, {"family": "create-core"},
         {"family": "create-power"}, {"family": "gear", "mod": "^exile_core$"}
+      ]
+    },
+    {
+      "id": "train-signage",
+      "to": 5,
+      "why": "Train signs and tickets belong with the trains they serve (track and stations open at Act 5); at Act 1 they were orphans (rules audit 2026-12-01).",
+      "rows": [
+        {"family": "create-core", "from": [1], "item": "^create_things_and_misc:(train_sing.*|ticket|empty_ticket)$"}
+      ]
+    },
+    {
+      "id": "rose-quartz-sheet",
+      "to": 4,
+      "why": "Rose quartz opens at Act 4; its sheet and tiles sat at Act 1, before their own material (rules audit 2026-12-01).",
+      "rows": [
+        {"family": "create-core", "from": [1, 2, 3], "item": "^(create_things_and_misc:rose_quartz_sheet|create:(small_)?rose_quartz_tiles)$"}
+      ]
+    },
+    {
+      "id": "blaze-balloon",
+      "to": 4,
+      "why": "The blaze balloon and the brass sticky launcher burn blaze heat and take brass, both Act 4; at Act 1 they sat before their materials (rules audit 2026-12-01).",
+      "rows": [
+        {"family": "create-core", "from": [1, 2, 3], "item": "^create_things_and_misc:(blaze_ballon.*|brass_sticky_launcher)$"}
       ]
     }
   ]

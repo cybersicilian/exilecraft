@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
+import com.cybersicilian.exile_core.hunt.TrophyStands;
 import com.mojang.authlib.GameProfile;
 import java.util.Set;
 import java.util.UUID;
@@ -14,11 +15,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
@@ -55,6 +58,51 @@ public final class TrophyWardGameTest {
         level.removeBlock(at, false);
         TrophyWard.refresh(level.getServer());
         if (!warded) helper.fail("A stray trophy hanging before the town was founded should ward it");
+        else helper.succeed();
+    }
+
+    /**
+     * #367: a stand's trophy is read whatever the stand's mod: a container directly (a decorated pot standing in for
+     * Supplementaries' pedestal), anything else through its saved items (a lectern standing in for a mannequin).
+     */
+    @GameTest(template = "empty")
+    public static void aStandsTrophyIsReadFromItsContainerOrItsSave(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos potAt = helper.absolutePos(new BlockPos(1, 2, 1)), lecternAt = helper.absolutePos(new BlockPos(3, 2, 1));
+        level.setBlockAndUpdate(potAt, Blocks.DECORATED_POT.defaultBlockState());
+        level.setBlockAndUpdate(lecternAt, Blocks.LECTERN.defaultBlockState());
+        ItemStack trophy = new ItemStack(Items.WHITE_BANNER);
+        trophy.set(HuntTrophies.TROPHY.get(), ZOMBIE);
+        ((Container) level.getBlockEntity(potAt)).setItem(0, trophy.copy());
+        ((LecternBlockEntity) level.getBlockEntity(lecternAt)).setBook(trophy.copy());
+        ResourceLocation inPot = HuntTrophies.species(TrophyStands.held(level.getBlockEntity(potAt))).orElse(null);
+        ResourceLocation onLectern = HuntTrophies.species(TrophyStands.held(level.getBlockEntity(lecternAt))).orElse(null);
+        if (!ZOMBIE.equals(inPot)) helper.fail("A container stand's trophy should read as a zombie, was " + inPot);
+        else if (!ZOMBIE.equals(onLectern)) helper.fail("A saved stand's trophy should read as a zombie, was " + onLectern);
+        else if (HuntTrophies.mountedAt(level, potAt).isPresent()) helper.fail("A pot is not a trophy stand: it mounts nothing");
+        else helper.succeed();
+    }
+
+    /** #367: a trophy that appears or goes without a place or break event (a stand used) is found by a recheck. */
+    @GameTest(template = "empty")
+    public static void aRecheckMountsAndTakesDownWhatAStandHolds(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, at, "Stand Test");
+        String dim = level.dimension().location().toString();
+        level.setBlockAndUpdate(at, Blocks.ZOMBIE_HEAD.defaultBlockState());
+        ItemStack trophy = new ItemStack(Items.ZOMBIE_HEAD);
+        trophy.set(HuntTrophies.TROPHY.get(), ZOMBIE);
+        level.getBlockEntity(at).applyComponentsFromItemStack(trophy);
+        TrophyWard.recheck(level, at, null);
+        boolean mounted = TrophyWard.blocks(EntityType.ZOMBIE, dim, at.offset(20, 0, 0));
+        level.removeBlock(at, false);
+        TrophyWard.recheck(level, at, null);
+        boolean lifted = !TrophyWard.blocks(EntityType.ZOMBIE, dim, at.offset(20, 0, 0));
+        town.settlement.ward.unmount(new com.cybersicilian.exile.rules.Pos(at.getX(), at.getY(), at.getZ()));
+        TrophyWard.refresh(level.getServer());
+        if (!mounted) helper.fail("A recheck should mount the trophy it finds");
+        else if (!lifted) helper.fail("A recheck should take down a trophy that is gone");
         else helper.succeed();
     }
 

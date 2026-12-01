@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes Exile Core's niche skill tables (#836, #894, #903, #904, #905) from docs/progression/skills-niche*.md.
+"""Writes Exile Core's niche skill tables (#836, #894, #903, #904, #905, #1501) from docs/progression/skills-niche*.md.
 
 Each "### Name" section with a "- **Line:**" bullet becomes data/exile_core/exile/skills/<id>.json in the Odd jobs
 area: the discovery line, what trains it, four fixed unlocks (20, 45, 70, 99), one branch of five perks (15 to 90)
@@ -20,7 +20,8 @@ from gen_skills_30 import dump, figure, snake  # noqa: E402  (shared helpers)
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = [ROOT / "docs/progression" / f for f in
-        ("skills-niche.md", "skills-niche-2.md", "skills-niche-3.md", "skills-niche-4.md", "skills-niche-5.md")]
+        ("skills-niche.md", "skills-niche-2.md", "skills-niche-3.md", "skills-niche-4.md", "skills-niche-5.md",
+         "skills-niche-6.md")]
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/skills"
 UNLOCK_LEVELS = [20, 45, 70, 99]
 NODE_LEVELS = [15, 30, 50, 70, 90]

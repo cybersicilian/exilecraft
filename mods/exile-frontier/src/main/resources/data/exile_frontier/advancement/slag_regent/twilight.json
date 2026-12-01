@@ -8,7 +8,7 @@
   "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
-      "id": "twilightforest:naga_scale"
+      "id": "twilightforest:twilight_oak_sapling"
     },
     "title": {
       "translate": "exile_frontier.adv.slag_regent.twilight"
@@ -16,23 +16,16 @@
     "description": {
       "translate": "exile_frontier.adv.slag_regent.twilight.desc"
     },
-    "frame": "challenge",
+    "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": true
+    "announce_to_chat": false,
+    "hidden": false
   },
   "criteria": {
     "c0": {
       "trigger": "exile_core:where",
       "conditions": {
         "dimension": "twilightforest:twilight_forest"
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:slain",
-      "conditions": {
-        "match": "twilightforest:naga",
-        "count": 1
       }
     },
     "after": {
@@ -48,9 +41,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

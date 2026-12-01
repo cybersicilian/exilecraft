@@ -57,6 +57,11 @@ public final class ApothecaryGameTest {
         return p;
     }
 
+    /** Alchemy XP earned so far, with the fraction still carried toward the next whole point. */
+    private static double trained(ServerPlayer p) {
+        return ExileXp.of(p).xp(Skill.ALCHEMY) + ExileXp.of(p).xpCarry().carried(Skill.ALCHEMY);
+    }
+
     @GameTest(template = "empty")
     public static void theRoomJoinsByTagAroundTheCauldron(GameTestHelper h) {
         h.setBlock(POT, AlchemyRegistry.CAULDRON.get());
@@ -83,9 +88,10 @@ public final class ApothecaryGameTest {
         ((Container) h.getBlockEntity(POT.east())).setItem(0, new ItemStack(f.item(), f.n()));
         h.assertTrue(be.repeat(p, f.card()) == null, "the cauldron reaches the shelf touching it");
         h.assertTrue(((Container) h.getBlockEntity(POT.east())).getItem(0).isEmpty(), "the makings came off the shelf");
-        long before = ExileXp.of(p).xp(Skill.ALCHEMY);
+        // a repeat pays a recipe card's share, often under one XP: what it earns may wait in the carry
+        double before = trained(p);
         h.assertFalse(be.bottle(p).isEmpty(), "the repeat bottles");
-        h.assertTrue(ExileXp.of(p).xp(Skill.ALCHEMY) > before, "the bottled repeat trains Alchemy");
+        h.assertTrue(trained(p) > before, "the bottled repeat trains Alchemy: " + before + " -> " + trained(p) + " for " + f.effects());
         MockPlayers.leave(p);
         h.succeed();
     }

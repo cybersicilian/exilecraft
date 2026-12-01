@@ -57,11 +57,11 @@
   "cook": {
     "poi": [
       "minecraft:butcher",
-      "vinery:winemaker_poi"
+      "kaleidoscope_cookery:stove"
     ],
     "held": "minecraft:bread",
     "villagers": [
-      "vinery:winemaker"
+      "kaleidoscope_cookery:chef"
     ]
   },
   "butcher": {
@@ -270,5 +270,103 @@
     "held": "minecraft:iron_sword",
     "villagers": [],
     "duty": true
+  },
+  "woodcutter": {
+    "poi": [
+      "exile_commons:woodcutter"
+    ],
+    "held": "minecraft:oak_log",
+    "likes": [
+      "#minecraft:is_forest",
+      "builder"
+    ],
+    "dislikes": [
+      "#c:is_desert"
+    ]
+  },
+  "gardener": {
+    "poi": [
+      "minecraft:farmer"
+    ],
+    "held": "minecraft:carrot",
+    "villagers": [
+      "friendsandfoes:beekeeper"
+    ],
+    "likes": [
+      "cook",
+      "exile_frontier:herbalist"
+    ],
+    "dislikes": [
+      "#c:is_snowy"
+    ]
+  },
+  "hunter": {
+    "poi": [
+      "minecraft:fletcher"
+    ],
+    "held": "minecraft:leather",
+    "likes": [
+      "#minecraft:is_forest",
+      "fletcher"
+    ],
+    "dislikes": [
+      "shepherd"
+    ]
+  },
+  "salter": {
+    "poi": [
+      "exile_commons:salter"
+    ],
+    "held": "exile_core:sea_salt",
+    "likes": [
+      "#minecraft:is_beach",
+      "fisher"
+    ],
+    "dislikes": [
+      "#c:is_swamp"
+    ]
+  },
+  "dyer": {
+    "poi": [
+      "exile_commons:tailor"
+    ],
+    "held": "minecraft:red_dye",
+    "likes": [
+      "tailor",
+      "gardener"
+    ],
+    "dislikes": [
+      "butcher"
+    ]
+  },
+  "glassblower": {
+    "poi": [
+      "exile_commons:glassblower"
+    ],
+    "held": "minecraft:glass",
+    "likes": [
+      "cleric",
+      "#c:is_desert"
+    ],
+    "dislikes": [
+      "mason"
+    ]
+  },
+  "brewer": {
+    "poi": [
+      "exile_commons:brewer",
+      "vinery:winemaker_poi"
+    ],
+    "held": "brewinandchewin:beer",
+    "villagers": [
+      "vinery:winemaker"
+    ],
+    "likes": [
+      "cook",
+      "farmer"
+    ],
+    "dislikes": [
+      "cleric"
+    ]
   }
 }

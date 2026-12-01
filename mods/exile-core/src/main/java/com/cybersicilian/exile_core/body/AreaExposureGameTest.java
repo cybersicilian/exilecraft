@@ -109,6 +109,9 @@ public final class AreaExposureGameTest {
         var pollution = com.cybersicilian.exile_core.api.ExileServices.pollution();
         double added = 0;
         com.cybersicilian.exile_core.world.weather.Sky.summonThunder(level, at);
+        // vanilla's sky fades a summoned storm in over ticks; this test reads it at once
+        level.setRainLevel(1);
+        level.setThunderLevel(1);
         helper.assertFalse(AreaExposure.in(bare, rain), "a storm over clean air is only rain");
         for (int i = 0; i < 64 && pollution.pressure(level, at, 0) < rain.where().area().minPollution() * 2; i++) {
             pollution.addAir(level, at, 1000);
@@ -120,10 +123,14 @@ public final class AreaExposureGameTest {
             helper.assertFalse(AreaExposure.in(bare, rain), "glass overhead keeps it off");
             helper.setBlock(new BlockPos(1, 5, 1), Blocks.AIR);
             com.cybersicilian.exile_core.world.weather.Sky.clearStorms(level, at);
+            level.setRainLevel(0);
+            level.setThunderLevel(0);
             helper.assertFalse(AreaExposure.in(bare, rain), "no storm, no sour rain");
         } finally {
             pollution.addAir(level, at, -added);
             com.cybersicilian.exile_core.world.weather.Sky.clearStorms(level, at);
+            level.setRainLevel(0);
+            level.setThunderLevel(0);
         }
         helper.succeed();
     }

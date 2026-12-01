@@ -464,7 +464,7 @@ minecraft,minecraft:enchanted_book,Enchanted Book,item,6,Only from the bridged t
 minecraft,minecraft:experience_bottle,Bottle o' Enchanting,item,-,No vanilla XP,,,,cut,datapack,exile_core skill XP; Resonance,Removed from loot (coins instead); other mods' recipes that use it are their families'
 minecraft,minecraft:knowledge_book,Knowledge Book,item,0,Creative only,,,,hide,none,,Recipe cards replace it (#20)
 minecraft,minecraft:firework_rocket,Firework Rocket,item,1,Paper and gunpowder,exile:alchemy_bench,alchemy,5,keep,none,,
-minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,,
+minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,"verb: alchemy reagent that carries the brew toward the fire quarter and up (gen_alchemy.py); four land on starfire, its second road beside the fire charge (#1415)"
 minecraft,minecraft:fire_charge,Fire Charge,item,4,"Blaze powder, coal and gunpowder",exile:alchemy_bench,alchemy,22,keep,none,,
 minecraft,minecraft:snowball,Snowball,item,0,Snow,,,,keep,none,,
 minecraft,minecraft:egg,Egg,item,0,Chickens,,farming,1,keep,none,,
@@ -861,3 +861,4 @@ minecraft,mechanic:exile_power,Signals need power,mechanic,1,Switches and sensor
 exile_core,exile_core:kiln_hatch,Kiln Hatch,block,1,"Bricks and an iron ingot: the iron-hinged door of a built kiln (any closed box of brick, 1 to 5 blocks inside)",,construction,,keep,none,,"docs/progression/vanilla-rework.md s1, #410; replaces the furnace for firing; glazes fire only here"
 exile_core,exile_core:blast_furnace,Blast Furnace Hearth,block,1,"Bricks round a copper ingot, under a walled brick shaft 3 to 8 tall; coke, ore and bellows",,smithing,,keep,none,,"docs/progression/vanilla-rework.md s2, #411; the only ore smelter; Hot at white heat (Heat.at)"
 minecraft,recipe:minecraft:leather,Leather from rabbit hide,recipe,-,Cut: hides are tanned on the drying rack,,,,cut,datapack,exile_core:raw_hide (four rabbit hides on the stump: recipe exile_core:raw_hide_from_rabbit_hide),Naturalist's 2x2 at the vanilla id
+tradingpost,tradingpost:trading_post,Trading Post,block,2,"Planks, sticks and a book and quill; works only inside a Market Hall",,,,keep,datapack,,"verb: trade with the whole square at once. Kept by Ian, 2026-11-29 (DESIGN-CALLS: Fuzs' Trading Post): reaches Commons shopkeepers and road peddlers in the same Market Hall (exile-compat MarketHallPost), priced in coins; offers are converted on listing (rule 8, 2026-12-01)"

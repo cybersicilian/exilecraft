@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_stairs"
+    "exile_wilderness:redwood_stairs",
+    "exile_wilderness:pear_stairs",
+    "exile_wilderness:peach_stairs",
+    "exile_wilderness:hawthorn_stairs",
+    "exile_wilderness:lychee_stairs",
+    "exile_wilderness:mango_stairs",
+    "exile_wilderness:mangosteen_stairs",
+    "exile_wilderness:durian_stairs",
+    "exile_wilderness:bayberry_stairs",
+    "exile_wilderness:fig_stairs"
   ]
 }

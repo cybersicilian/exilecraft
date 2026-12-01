@@ -1057,7 +1057,8 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
 2. **Grafting is the way to a fruit tree.** A fruit tree drops its rootstock's seed, never its own (a grafted tree
    doesn't come true from seed). The tree's own seed is grafted at the workbench: the scion (the tree's leaves, taken
-   with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak, birch, spruce or jungle)
+   with shears or Silk Touch), the Dynamic Trees seed of its rootstock (its own wood's wild stock or its kin's wood, item 8; was oak, birch,
+   spruce or jungle)
    and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
    Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
 3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
@@ -1083,6 +1084,17 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
 7. **Create Cafe's teas come back** for durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple. Their
    fruit tags (`c:fruits/<fruit>`, `c:foods/<fruit>`) now hold Fruits Delight's fruit. Its blueberries join
    `c:foods/blueberry` beside Twilight Forest's and Create Stats'.
+8. **Ian, 1 Dec 2026: fruit trees synergize with other trunks; no vanilla trunks; and "make a new wood for each of
+   them where necessary" (#1458).** A fruit tree grows on its rootstock's wood and is grafted on its rootstock's seed.
+   Where the pack has the fruit's own genus, that wood is the stock: orange on lemon, persimmon on ebony. Kiwi, a vine
+   with no timber, stays on maple. Every other fruit has its own Exile Wilderness wood, a whole family like the
+   redwood's (log to chest boat, crate, crafting stump, Every Compat's sets): pear, peach, hawthorn (the hawberry),
+   lychee, mango, mangosteen, durian, bayberry and fig. Each wood's Dynamic Trees family grows a wild stock ("Wild
+   Pear": the fruit's leaves, no fruit) from its own seed; the fruit tree drops that seed, so a wild fruit tree gives
+   both the scion and the stock, and an orchard is also a woodlot. Fish of Thieves' island mango grows on mango wood.
+   The Twilight Forest's red and brown canopy mushrooms grow on the mushgloom's stem, not vanilla's. All the fruit trees
+   take the orchard shape (Dynamic Trees' apple oak codes). Woods: `tools/wood/gen_woods.py` (WoodSet in Exile
+   Wilderness); trees: `dt_woods/fruit_woods.json`; grafts: `fit_fruits_delight.py`'s TREES and the graft recipes.
 8. **Orchardist branch** (`perk-trees-30.md`): Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft. Windbreak
    is cut (no storm strips fruit), and so is Heritage Tree (grafting already grows true).
 9. **Picking trains Farming; grafting is a Farming craft** (#696). Fruit picked from leaves and ripe bushes pays Farming
@@ -1649,6 +1661,31 @@ Defaults (rule 10; say if any should change):
 10. **Lili's Pottery keeps its wheel and kiln for glazed decor.** Whether its kiln should yield to Exile Core's kiln
     is open in #583. Smoker keeps its one block.
 11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
+
+Let's Do gear, the rest (#584, 2026-12-01; defaults, rule 10):
+
+12. **Lili's Lucky Lures keeps its fish dishes and the fish bag (nine fish packed as a block). Everything else yields to
+    Tide.** Lucky Lures has no fish of its own. Its four floating pools (ocean, river, books, debris) hand out vanilla
+    fish, enchanted books and junk to any rod, outside Tide's catch tables, so they never spawn
+    (`#exile_core:never_spawns`; no config exists) and their spawn items are cut. The soaked bag (a loot bag only the
+    cut net and pools gave) is cut. The fish trophy frame and hanging frame are cut for Tide's fish display, as the
+    fish plaques were. The redstone coil, a tesla that zaps fish, players or monsters, is a turret and a fish farm
+    outside Tide: cut. The elastic net and net fence are cut with the decor fish net that places them.
+13. **Curios: nothing to do.** Camping's back slot is the back slot Sophisticated Backpacks already uses. Beachparty's
+    feet slot and Candlelight's ring, necklace and head slots are taken off the player like every mod's per-kind slot
+    (`tools/accessories/gen_slots.py`), and their items fit the generic pool. Every Let's Do wearable that would sit
+    in an armour slot is cut (call 9).
+14. **Sleep: the tent and sleeping bag are an outpost bed, not a ward.** Sleeping in a bag never sets the spawn (the
+    home stays the house around your bed). Tents no longer keep monsters from spawning within 16 blocks (`tentSafeRange
+    = 0`): the town ward is the hunt trophy's, earned per species (#299). Monsters nearby keep you awake in a tent as
+    in a bed (`enableTentSleepNearMonsters = false`). The bag's Regeneration on lying down stays.
+15. **Legacy is out of the pack.** Its journal of firsts and its server milestones are a second achievement record:
+    the Ledger records (rule 4), and advancements, which its journeys trigger on, are gone (2026-11-30). Its titles
+    have nothing left to award them and no other job.
+
+**Ian's calls (2026-12-01), confirming 12 and 15.** Legacy stays removed ("Keep it removed"), titles included. The fish
+display is Tide's alone ("Tide's display only"): Lucky Lures' hanging frame stays cut with its trophy frame, not kept
+as an Act 0 rustic rack.
 
 ## decocraft: the ornament catalogue (#758)
 
@@ -2276,7 +2313,13 @@ cut or moved rows in the ledger; check_holes adds no hole.
 **Trophies already hanging when a town is founded ward it.** Founding looks once at the block entities of the town's
 loaded chunks (heads and banners are block entities, so no block-by-block scan; nothing ticks). They are not museum
 donations: only hanging one in a museum is. A trophy in a chunk not loaded at the founding still needs re-hanging.
-Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still open in #367.
+
+**A trophy held by a stand is mounted where the stand is.** Supplementaries' pedestal and statue and Mannequins'
+mannequin and statue are `#exile_core:hunt/trophy_stands`; a trophy one of them holds wards and exhibits like a placed
+head or banner, and counts at a founding. A stand is read without knowing its mod: a container directly, anything else
+through its saved items (Exile Core `hunt/TrophyStands`). Stands take items by a right click or their own menu, so
+using one looks at it again the tick after and when its menu closes (`TrophyWard.recheck`); breaking either half of a
+mannequin takes its trophy down. A pelt rug on a pedestal still only exhibits. Adding a stand is one tag line.
 
 ## Commons and Command, wave 3 (#909, #754, #898, #899, #486, #682)
 
@@ -2778,6 +2821,36 @@ written at every server start) names the cost per mod. Defaults applied; each is
 24. **Perf runs load the data packs a player has** (`pack/tools/boot-client.sh`): Exile Lens carries only exile-ores and
     exile-world, so test worlds lacked exile-progression and generated MineTorio's ore patches (5% of the worldgen
     workers) that the pack switches off. The client script now mirrors `datapacks/*` into Moonlight's global data packs.
+25. **Perf tours measure the pack, not a throttle** (`pack/tools/boot-client.sh`, Exile Lens, #1333). 9 of 12 stops of
+    the 1 Dec after-run sat at a flat ~14.8 fps median at any profile: the test window was unfocused. Tours write
+    `dynamic_fps.json` `{"enabled": false}` (`CLIENT_DYNFPS=1` keeps it); since that alone left the ~14.9 fps stops,
+    the cause was macOS App Nap, and Exile Lens now holds a latency-critical `NSProcessInfo` activity while it measures
+    (no focus taken). Each `@perf` row ends in `unfocused_pct`; a row above 0 needs a second look. The client script
+    also stops at once when NeoForge finds no display (two tours hung 45 minutes on its dialog).
+26. **G1 flags: held, not landed** (#1450). The 1 Dec JFRs show a 5.0-6.3 GB live set and two 1.0-1.1 s full GCs
+    a session after evacuation failures under G1's default 10% reserve. A set with a 15% reserve, a 50 ms goal and a
+    fixed pre-touched heap removed the full GCs in the tour, but medians sat near 50 fps at every profile where main
+    reached ~112, so players keep the current three flags until a flags-only A/B (#1450).
+27. **Optimization-mod configs** (#1333). Spark's background profiler is off (the pack forces its thread-dump `java`
+    engine, which stalls the JVM briefly all session; `/spark profiler` still works). ModernFix
+    `mixin.perf.faster_item_rendering` is on (GUI item panels; #1361's boot checks it). Dynamic FPS gets a first-launch
+    config (`defaultoptions/extra`): 10 fps unfocused instead of 1, 0 minimized, sound kept, no runtime native
+    download. The rest (Sodium, EntityCulling, ImmediatelyFast, MoreCulling, Lithium) are already best at defaults.
+    New mods to try are #1396; content-visible choices (Weather2 density, Clumps, Cull Leaves) are Ian's, #1397.
+28. **Our client costs** (exile-core, exile-commons, #1333). Vanilla's ambient-particle roll skips its zoomed biome
+    lookup where the chunk sections' biome palettes hold no biome with ambient particles (`QuietAmbientBiomeMixin`;
+    6% of the render thread idle). Contextual keys run their arbiter only when a binding changes. Folk keep their look
+    per entity. `Sky.precipitating` and the rain hook test storms before the biome. Same results everywhere. Auto
+    graphics now waits for the title screen: applying it from the first screen of `Minecraft.<init>` reached
+    FramedBlocks' model-cache hook before models were baked and crashed a fresh install's first launch.
+29. **Third-party client costs** (Exile Compat `PARCOOL_X_SABLE_METHOD_CACHE`, `IRONS_CURIO_EQUIPPED_CACHE`). ParCool x
+    Sable looked methods up by reflection, throwing on each miss, every tick (8% of the render thread idle): each
+    lookup now happens once. Iron's Spells' invisibility-ring check walked Curios for every entity drawn: kept per
+    tick on the client. Ars Nouveau's second sky pass is #1393. Undo: drop the enum entries.
+30. **Landmark and pylon worldgen** (exile-wilderness). `LandmarkStructure.findGenerationPoint` reads a height only
+    where it can change the pick (`SiteSearch`, 38% fewer scans; `SiteSearchTest` checks 4,000 terrains against the
+    old search: identical picks). Relay pylon lines skip pylons outside the chunk being built. MineTorio's resource
+    patches are the bigger worldgen cost (8-13%), #1392.
 
 ## Ship and rail mods (30 Nov 2026)
 
@@ -4245,9 +4318,14 @@ ancient), DT Terralith, DT Plus, and Exile Core's species from `tools/progressio
 4. **Kept static, reasons already recorded:** the Twilight Forest's magic trees (each grows a core block, above),
    Alex's Caves' pewen and thornwood (cave floors, no populator), Goety's haunted tree (leafless, sapling only) and
    chorus woods (the End), great and elder redwoods (Ian's split by size, #71).
-5. **Waiting on a follow-up, kept static meanwhile:** young and mature redwoods (#1374: the redwood sapling's square
-   growth and the grove's features need code, not only data) and Garnished's sepia fungus in soul sand valleys
-   (#1375: the first Nether species, with a soil and a Nether populator nobody has checked in game).
+5. **Waiting on a follow-up, kept static meanwhile:** Garnished's sepia fungus in soul sand valleys (#1375: the first
+   Nether species, with a soil and a Nether populator nobody has checked in game).
+6. **Young and mature redwoods are species (#1374, 2026-12-01).** `exile_core:redwood` (spruce's numbers, a little
+   taller) and `exile_core:mature_redwood` (mega spruce's thick trunk and JoCodes) on the redwood family and leaves.
+   The grove's populator grows them two to one, as its static features did; a single redwood sapling or a 3x3 square
+   grows them through `exile_core:species/redwood` and `species/mature_redwood` (5x5 and 7x7 still grow ours). Neither
+   species has a seed or sapling: the squares stay the one way to plant a redwood, so their leaves drop redwood
+   saplings and they do not claim the sapling as a primitive (Dynamic Trees would grow each sapling alone).
 
 ## Ingredient moves, the rest (#1083, 2026-12-01)
 
@@ -4302,3 +4380,451 @@ Rows per level, Acts 0-10: before 369, 261, 150, 147, 105, 86, 39, 43, 53, 32, 5
 (cosmetic, and wood is Act 0's), and the dimension content already paced by its bosses and dungeons. Acts 6-10 are thin
 because their content is not built yet, not because it sits early: #1092 (Act 6) and #1380 (Acts 7, 9, 10). The
 Rustic Delight pepper colours are a merge candidate, #1381.
+
+## ParCool moves train Agility (#1377; 2026-12-01)
+
+Options were (a) pay only the moves that open above Agility 1, (b) pay every action with a cooldown, (c) a data table
+keyed by action id. **Applied: (c) with a cooldown** (the issue's default). `act_xp/parcool.json` pays each action's
+row when the server starts it (`compat/movement/ParCoolTraining`), at most once per action per player per 5 s. Rows
+scale with the move's unlock level: 2-4 XP for Act 0 moves (breakfall, dodge, climb up, vault), 6 for wall runs,
+slides and ziplines, 8 for wall and long jumps, 10 for the grapple. Toggles and holds (crawl, fast run, super sprint,
+fast swim, hang on, hang down, hide in block) have no row, so sprinting or crawling never trains it. `Agility.moved`
+and its flat `xpPerMove` stay for a movement mod without a table.
+
+## First runs for the mechanical crafter and recipe-less machines (#1378; 2026-12-01)
+
+The issue's default was to pay the crafter and drop the other `first_run` values. **Applied instead: every one pays**,
+because each had a hook that costs nothing per tick once paid. The mechanical crafter pays its first run of each
+recipe like the processing machines. The Oritech accelerator turned out to have recipes (particle collision), so it
+pays per recipe too. The machines with no recipes pay one first run, the first time they do their job, under the
+pseudo recipe `exile_core:first_run/<namespace>/<block>`: the arm's first drop-off, the blaze burner's first real fuel,
+the large water wheel first turned by water, the steam engine's shaft first turning, the schematicannon's first shot,
+the particle collector's first hit and the reactor's first power. A hook on a ticking path keeps a per-block-entity
+flag, so after paying it is one boolean check; if the owner is offline it tries again later.
+
+## Unledgered mods fitted (2026-12-01)
+
+Coverage listed ten mods with ids and no ledger rows. `tools/progression/generators/_waves/fit_unplaced_1201.py`
+(stdlib, `python3 -I ... <index dir>`) writes their rows through `ledger_rows.upsert`, so it can be re-run. Each call
+below is the default taken (rule 10); the numbered follow-ups need issues.
+
+1. **Fish of Thieves' plaques and fish bone are cut** (rule 1). The 60 plaques (12 woods, plain and copper, iron,
+   golden and gilded frames) go to `tide:fish_display`, as Crabber's Delight's plaque did; the gilded frame also took an
+   emerald (rule 8). Its fish bone block goes to `dustydecorations:fish_bones`, the pack's fish-skeleton block (a
+   marine-fossil find). Follow-up: turn off its beach worldgen (biome modifier `add_fish_bone`) and the live-fish drop
+   (`entities/fish_bone_drop`).
+2. **Fish of Thieves' fish are kept, two roads.** The live fish swim in the world: a water bucket keeps one, colour
+   variant and all, for a Better Fish Tanks tank or a pond (the collecting verb), and killing one drops it raw. Tide's
+   rod catches them through the fork's `data/fishofthieves` fish data, and their baits (earthworms, grubs, leeches)
+   are Tide baits. Acts follow where each lives: open water Act 0; devilfish (cave water), battlegill (monuments,
+   outposts) and wrecker (shipwrecks) Act 1. The fish's colour-variant ids are item models, not items: hidden. Follow-up:
+   `tools/fishing/gen_fishing_data.py` reads only `data/tide`, so the FoT fish carry no Exile Core water tag and bite at
+   Fishing 1; giving them Tide's waters (salt water and caves to `fishing/sea`, Fishing 30; the stormfish to
+   `night_storm`, Fishing 75) gates the rod road like Tide's own fish, and their food rows are still to write.
+3. **One pineapple** (rule 1, as the mango, #1314). Fish of Thieves' pineapple, halves, crown, seeds and pineapple
+   blocks are `hook` rows onto Fruits Delight's pineapple and sapling. Follow-up: the wild pineapple patches' loot
+   drops Fruits Delight's fruit (or the patches go), then the rows become `merge`.
+4. **Two bananas, left for the owner.** Fish of Thieves' banana (a herb plant, kept static, #812) is kept; Oritech's
+   banana from jungle leaves is a second banana item. Default if asked: `oritech:banana` merges into
+   `fishofthieves:banana` (a plant you grow beats a leaf drop). Not changed here: that row is the late-tech family's.
+5. **Coconut palm wood is a pack wood**, placed like Blooming Nature's fan palm (Act 0 at the carpentry bench, hanging
+   signs Act 1). The static palm's trunk segments, its sapling (the species plants from `exile_core:coconut_palm_seed`)
+   and growth-stage blocks are hidden; its fronds and the island mango's leaves stay (the species' primitive leaves).
+   Follow-up (rule 3): no `exile_core:coconut_crate` or `coconut_crafting_stump` yet (#1024, #1025 cover every pack wood).
+   The pomegranate (the pack's only one), plumerias, monstera and red fern are kept; the guardian fruit and prismarized
+   logs are Act 3 (beside ocean monuments).
+6. **Display Delight keeps a plated dish at its dish's act.** 189 displays whose dish is in the pack and kept take that
+   dish's act; 7 whose dish is cut, hidden or merged are hidden; the 13 prefixes for mods the pack lacks (Abnormals,
+   Aquaculture, Alex's, Corn, Delightful, End's, Ender's, Festive, Farmer's Respite, Let's Do Meals, My Nether's,
+   Nether's and Pineapple Delight) are hidden by one glob each. The plates are Act 0; the bowl and showcases have no
+   recipe and are hidden.
+7. **Cyberspace at Act 7** (Ian, 2026-11-29): every part at the engineering bench, Engineering 46. Fabricator, the
+   formed Virtual Machine, its bounding box and the dimension's ground are hidden. Follow-ups: a recipe rule swapping
+   the synthetic capsule's emerald (rule 8); its polymer is a second plastic (`#c:plates/plastic`) and its graphite
+   should come from the pack's carbon (rule 7); its dimension behind Exile Core's dimension lock as the Aether's.
+8. **Terramity's port**, by family: igneostone Act 2 (the Scorched Caves), moonstone Act 3 (structures until the
+   Moondrill Cannon, #668 S1b), reinforced blackstone Act 4, stone tiles Act 0, fairy dust and fairystone Act 1 (kept
+   fairies). The dungeon blocks are hidden: unbreakable Trial Spire walls, not a building set. Lamps, one-way stones,
+   the chthonic crystal block and brimslag are kept at their structures' acts until #668 gives them recipes. The grate
+   is cut to `quark:grate` (rule 1; its recipe also took plain iron, rule 7).
+9. **Trading Post stays** (Ian's ruling of 2026-11-29 above: trade with the whole square at once, only inside a Market
+   Hall). Its recipe has no emerald; the merchants it lists have their offers converted to coins before it shows them
+   (`MarketHallPost.inHall`, 2026-12-01). The fit first cut it; that was reverted.
+10. **ME Requester is kept**, Act 7 (wireless terminal Act 9). Verb: keep stocked, many items from one terminal,
+    which AE2's level emitter and crafting card do only one item and one redstone line at a time.
+11. **Library and compat-only ids are hidden:** Sauce Library's test items (inside Not Enough Glyphs), Teal Lib's
+    mannequin (Mannequins' is the pack's), and ids that Deep Aether and Starbuncle Mania would own, named only by other
+    mods' optional data (neither mod is installed).
+
+## Content rules audit (2026-12-01)
+
+A pass over every family against README § "Rules every family follows", in part (each piece) and in aggregate (the
+curve, holes, roles). The mechanical checks (no vanilla gear, static trees, on-screen text, lang keys, ladder, problems
+form, workshops, furniture) were already clean. Defaults applied, each reversible from its ledger row:
+
+1. **One battery, one charger, one combustion engine (rule 1).** Oritech's small and large storage blocks, charger and
+   basic, lava and bio generators slipped through the `oritech:*` catch-all. Cut to the modular accumulator, the tesla
+   coil, Create's steam engine (lava is a fuel-table fuel) and Satiscraftory's biomass burner. CelesTech's energy bank
+   and charger re-point there. `ingredient_swaps/oritech.json` keeps Oritech's own pole, unstable container and solar
+   recipes whole.
+2. **Numbers-only tiers merged (rule 2):** Oritech machine cores 4-7 into the Advanced core; CelesTech fluid and gas
+   tanks 2-5 into tier 1 (which keeps its hook); ExtendedAE's pattern provider and interface into AE2's (as its drive
+   was), with MEGA's re-pointed; the large mellarium housing into the mellarium housing; the auto-smoking upgrade cut
+   (the last advanced backpack upgrade, #1369); the Sigil of Magnetism cut to the backpack magnet.
+3. **Cut tools as ingredients take their Tinkers replacement** (`ingredient_swaps/holes.json`): shears and the iron hoe
+   the kama, the shield the traveller's shield, the leather chestplate the traveller's chestplate, the iron knife the
+   dagger, the arcane ingot `#c:ingots/electrum`, Fish of Thieves' fish bone Dusty Decorations' fish bones.
+4. **Rule 8 leaks closed:** the treasure goblin and the galleon safe drop silver coins, IE's bulwark and fusilier copper
+   coins, not emeralds; XP bottles left the galleon safe and the critters' digging table; 20 crushing recipes (emerald
+   ore, Deeper Darker's ores, Create Propulsion's platinum) no longer make experience nuggets; the Trading Post converts
+   every hall merchant's offers to coins before listing them, not only on a click.
+5. **Rule 4/5:** Goety's apparatus no longer grows budding amethyst (geodes only); Modular Golems' and Twilight
+   Delight's books no longer craft Patchouli guides; the Aether's Book of Lore entry loot is empty whatever its config
+   key reads.
+6. **Rule 7:** our recipes name `#c:` tags for platinum, duratium, adamant, prometheum, brass, gold and copper plates,
+   source gem and scorchsteel; the alchemy roster's saltpeter reads `#c:dusts/saltpeter`, so unified saltpeter brews.
+7. **Pacing:** train signs and tickets to Act 5 with the trains, rose quartz sheet and tiles to Act 4 with rose quartz,
+   the blaze balloon and brass sticky launcher to Act 4 (pacing.json).
+8. **The Trading Post stays** (Ian, 2026-11-29). The unledgered-mods fit first cut it; reverted.
+
+Left as issues, with defaults written in each: one kitchen (#1384), late-tech tiers and third machines (#1385),
+material-role collisions and metal gates (#1386), pack-material and element-name leftovers (#1387), blocked recipes
+(#1388), the curve (#1389), problems short of roads (#1390), emeralds in treasure pools and chicken boxes (#1391).
+
+## Spice mix, an Act 2 kitchen intermediate (#1373; 2026-12-01)
+
+1. **A new Exile Core item, not Barbeque's Delight's powders.** Its cumin, pepper and chili powders only change a
+   skewer's mob effect, which Core strips, and stay hidden. `exile_core:spice_mix` is one item. Its verb is
+   **season**: the spiced dishes take it. The art is a heap of ground spice with pepper and seed flecks
+   (`core_items_art.py`, new `spice` ramp in `palette.json`).
+2. **One input, either route.** Handwork and the millstone each take one ingredient, so the recipe reads
+   `#exile_core:spices` (chili pepper, cinnamon, ginger): 5 pestle strokes on the Prep Table make one, and Create's
+   millstone makes one plus a 25% second. The design doc's "peppers, seeds, herbs" mix is one tag, not a three-slot
+   recipe. The Ember pepper (design doc, Nether) does not exist yet. When it does, it joins the tag.
+3. **The curries move to Act 5, the spice kitchen (design doc: spiced dishes are Act 5). Sausages and smoked meats
+   stay as they are.** The spicy curry's blaze powder or ginger, and the cinnamon mint curry's corn, become spice mix;
+   the tiger curry adds it. Cooking 30, like the other Act 5 kitchen rows. The sausages (bratwurst at Act 1, Cultural
+   Delights' at Act 2) and the smoked ham (Act 0) feed the early kitchen. Making them wait for an Act 5 item would leave
+   a hole, so they stay unspiced. The gate is soft (rule 12): the pestle works at any act, and the ledger's act and
+   level are where the dish belongs.
+
+## Every bird nests (#599; 2026-12-01)
+
+Incubation's nests extended from chickens to every bird in the Systema (class Aves, 32 entities today) by
+`compat/incubation/BirdNests`, from the plan `tools/bestiary/gen_bird_eggs.py` writes (`exile/nests/birds.json`).
+
+1. **No Animal mixin.** The issue's sketch made every `Animal` a Blueprint `EggLayer`; that makes every animal an egg
+   layer to any code that asks. Instead a bird gets Exile Core's own `NestGoal`, which does what Incubation's
+   `LayEggInNestGoal` does through Incubation's public nest API. Chickens and Autumnity's turkey (already `EggLayer`s)
+   keep Incubation's goal. Other animals get nothing.
+2. **Which egg.** The bird's mod's own egg where it ships one (10: chicken, Autumnity turkey, Alex's emu, both ducks,
+   Ender Zoology owl, Friends&Foes penguin, Naturalist ostrich, Spawn booby, Species birt); otherwise a kin's of the same
+   binomial (Naturalist's turkey lays Autumnity's turkey egg); otherwise an Exile Core egg drawn for the species
+   (Ian's card, 2026-11-29): 21 eggs, real shell colours and markings, invented birds by their lore (soul vulture
+   soul-cyan, sunbird gold). Naturalist's bird is the cardinal, Twilight's tiny bird the sparrow, Alex's seagull the gull.
+3. **Exile Core eggs are eggs.** Plain items in `#c:eggs`, so every egg recipe takes them; no throwing, no new food.
+4. **Nests hatch when the bird is fed.** A bird in love that reaches a nest of its own eggs hatches one into a chick of
+   its species and spends the feeding. Birds that take no food (the parrot) lay but don't hatch.
+5. **Nests are block states,** as Incubation's are: `exile_core:{hay,twig}_<egg>_nest` have no item, drop the empty
+   nest, and sit in `#incubation:hay_nests`/`twig_nests` (so hoes mine them). One ledger row covers them.
+
+**Ian's answers (2026-12-01), replacing call 3.** *Spice mix earlier:* the spice mix and the three curries are Act 2,
+Cooking 15 (spice mix Cooking 10 at the Prep Table), so no curry leaves its act. The chili, cinnamon and ginger it grinds
+are Act 0 wild crops. The Prep Table's pestle stays the hand road and Create's millstone the later automation road.
+*Spiced at the smokehouse:* the unspiced early sausages and smoked meats stay as they are; once the Act 5 smokehouse
+exists, it adds spiced sausage and smoked-meat variants that take spice mix. The smokehouse doesn't exist yet: #1402.
+
+## Finer advancements, Acts 2-10 and the trades (#1405; 2026-12-01)
+
+Ian: "plan out the advancements to be more granular as well". Plan: [acts/granular-plan.md](acts/granular-plan.md).
+His card answers: Acts 4-10 turn on 15+ required nodes each; trade tabs become full ladders (~130 nodes); nodes that
+bundle two verbs are split; nine new trade tabs (Husbandry, Foraging, Hunting, Smithing, Gunsmithing, Gemcutting,
+Mining, Engineering, Construction). Calls made with defaults:
+
+1. **Acts 2 and 3 go to 15 too**, so the required count doesn't step down after Act 1.
+2. ~~Misplaced nodes move to the ladder's act.~~ Withdrawn the same day (#1406): a ladder cell at act N is what the
+   act-N boss opens, so its nodes belong in the next tab, and every candidate (Nether, Twilight, Aether, ME network,
+   outer End) already sat there. A node goes in the tab where it is first doable.
+3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
+   plants.** One verb, one node, one tab.
+4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
+
+## Settings in the back of the Ledger (#1417; 2026-12-01)
+
+Ian: "full skeumorphize the settings page in game as well - maybe make it an extension of the Journal?" Calls made with
+defaults:
+
+1. **The back of the book, not more bookmarks.** One Settings bookmark turns the Ledger over. The back has its own
+   bookmarks (Sound, Sight, Keys, Chat, Comfort) and one back to the Ledger, so the front's fore-edge stays short.
+2. **The game's own options, drawn in ink.** Each page writes the game's `OptionInstance`s through their vanilla
+   buttons, which stay unseen. Nothing is re-implemented, so mods that change an option's behaviour still work.
+3. **Cross-references for what a page can't hold:** Sodium's full video settings, shaders, language, skins, mods and
+   the vanilla options screen (difficulty, online, resource packs, telemetry, credits). Each comes back to the book.
+4. **The pause menu's Options opens the book and keeps the game paused.** The title screen keeps vanilla's options,
+   because there is no world and no Ledger there yet.
+
+## Stealth: who notices whom (#1429; 2026-12-01)
+
+Exile Core installs the real `Sight` (`stealth/WorldSight`, maths in exile-rules `stealth/Notice`). Calls made with defaults:
+
+1. **Armour noise is worn armour value**, not a Tinkers material weight: Neo Tinkers has no weight stat, and armour value
+   already stands in for heft where Agility charges stamina for armour. Heavy plate clanks; a sprint in full plate is heard
+   behind you, a crouch in it is not.
+2. **Notice is the stronger of sight and hearing.** Sight needs light (block light, or the sky's by time of day, weather
+   and the moon's phase), the target inside a 60-degree clear view (a dim periphery to about 100 degrees, nothing behind),
+   and an open line (three lines to feet, middle and eyes; stone stops one, leaves and plants thin it, glass doesn't).
+   Darkness never hides someone within 1.5 blocks in front. Standing still makes no sound.
+3. **Watchers are hostiles, villagers and anything that talks** (Commons townsfolk). Animals don't tell on you.
+4. **The Rogue's Stealth meter moved to Throwing** with the Rogue branch (`throwing.stealth`): 10 s unseen fills it, being
+   seen drains it in 4 s, a hit empties it and holds it empty 5 s. The perk also muffles a crouch's footsteps further.
+5. **Feedback is felt, not read:** the meter is shadow closing in round the edge of the view; the moment a watcher plainly
+   sees a hider (crouched, or with the perk), only they hear their own heart jump. No gauge, no text.
+6. **Stealth Strike and Vanish** have their API (`Stealth.full/spend/vanish`; a Vanish makes Sight report the player unseen
+   for 3 s) but no throw code yet: #1446.
+
+## Loot with no purpose goes; log straps for rails on logs (#1451; 2026-12-01)
+
+Ian, 1 Dec: "loot that doesn't have a purpose or progression should go away", and where structures use a rail as a
+strap on logs, a strap block takes its place so rails turn up only where the player wants them.
+
+- **Loot with no purpose.** The purpose audit (`tools/progression/check_purpose.py`) already decides which live items
+  have no job (no recipe takes them, no use tag, no system reads them, no `verb:` ledger note). It now writes that list
+  to `tools/progression/purpose_flags.json`, and loot stops rolling those items: `scrub_purposeless_loot.py` (a
+  regen.sh post-pass beside `scrub_gear_loot.py`) removes their entries from every effective chest, archaeology, mob and
+  gameplay table, and `gen_loot`'s shared rules (so `structure_loot.py` and the boss generators) drop them on rebuild.
+  The entry is removed, not emptied, so the pool's other entries take its share; an emptied pool goes. Kept on
+  purpose: an item whose ledger row is an explicit `keep` (someone settled it: give the row a `verb:` note), block
+  tables (a block breaking is not loot) and mob-equipment tables. A flagged item that should drop gets its use or a
+  `verb:` note, and the next audit run puts it back.
+- **Found-loot filler goes too.** The audit flagged nothing still in loot (its five loot-only items are explicit
+  keeps), so the junk players actually meet is filler: things the world hands out anywhere. `tools/progression/loot_filler.json`
+  lists them with a reason each (cobblestone, cobbled deepslate, stone, dirt, sand, red sand, gravel, netherrack, snow
+  block, snowball, ice, dead bush, poppy, dandelion, vine, cobweb, stick, rotten flesh, poisonous potato), and they
+  leave container tables only (chests, barrels, archaeology, pots, supply crates): 280 tables, four of them our own
+  mods' (fixed at the source). Mob drops keep them. Books from stripped enchanted books, name tags, saddles, music discs
+  and seeds stay: each has a use a player wants from a chest. Add an id to the list to cut more ([#1451](https://github.com/cybersicilian/exilecraft/issues/1451)).
+- **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
+  sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
+  (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
+  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
+  Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
+  loot tables are left alone: they are mining loot with a use.
+
+## Via Romana is the road system; towns lay no rails (#1462; 2026-12-01)
+
+Ian: "ditch the rail track paths, and use [Via Romana] as the general road system, and for the emergent road system
+as well that traders follow." Calls made with defaults:
+
+1. **Rails out, trains stay.** The town link kind `RAIL` (towns laying minecart track at Act 3) is cut. Create trains
+   between cities with stations (`TRAIN`, Act 5) stay: they are a different system, and players build their own
+   railways with Create. Old saves read a rail link as a road. Rails no longer count as road blocks for Via Romana.
+2. **One road system for players and towns.** Players chart roads they built with Via Romana's charting map and
+   fast-travel only between signposts a charted road joins. A town's finished road is charted onto the same network
+   with a signpost at each town, so town roads are fast-travel roads too. A road a player charts between two towns
+   becomes those towns' road at once: building the road for them is one way to link two towns (many roads).
+3. **Roads are laid where you can see them.** Builders pave the link's route three blocks wide with Macaw's
+   cobblestone paving (stone, which they already pay for), only over soil, sand and gravel, in loaded chunks; gaps
+   fill when their chunks load. Routes are straight lines between town centres for now (#1463).
+4. **Traders walk the road.** Peddlers, merchants and refugees follow the link's route, out of sight and as walkers,
+   instead of the straight line.
+5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
+   stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+
+## Starfire's second road: the firework star (#1415; 2026-12-01)
+
+The resonant map's starfire node (x -16.33, y -10.94, z 5.0, in Pyrrhium's far region) could only be brewed with the
+fire charge (Pyrrhium reagent), against #1219's rule that two different reagents can make the same brew. Ian's call:
+"Add second reagent": starfire stays where it is and gets a second reagent road.
+
+1. **The reagent is the firework star** (`minecraft:firework_star`, kept, Act 1, gunpowder and a dye at the Alchemy
+   bench, Alchemy 5). A star shell is fire that climbs into the sky, so it fits starfire's name and fire quarter; its
+   name implies no element, so the chemistry rule doesn't apply. Magnesium (the white star of real pyrotechnics) was
+   passed over because the chemistry makes no magnesium item (every `chemlib:magnesium*` row is hidden); the fallen
+   star was passed over because it is already the mana flask's plan ingredient, and a vertical leg would move it.
+2. **Its verb: it carries the brew out toward the fire and up, a little at a time.** One leg of 4.9 units at bearing
+   236 (toward starfire), then a 1.25 rise. Four stars, fully ground, land on starfire; kindle and ashen take the same
+   road with an herb or two to finish. No other reagent both crosses the plan and rises in small, stackable steps: the
+   element reagents make the trip in one Act 7 item, the element salts drift a unit or two.
+3. **Kept out of the depth palette.** It is not offered to `gen_alchemy.py`'s auto-assigned depths (its heading would
+   drag a brew sideways), so no node moved; `REAGENT_ACT` lists it at Act 1 for the route check only.
+
+## Logic cards, not Hex Casting (#1477; 2026-12-01)
+
+Ian asked how Hex Casting would fit the spell system. Its one verb nothing in the pack has is spells that decide:
+branch, repeat, sense the world. Everything else repeats an owner: Ars' spell book composes, its glyphs already cover
+Hex's blink, impulse, break, place, water and lightning, Resonance is the one mana (Hex runs on amethyst "media"), and
+Flay Mind is villager-mind grinding. It is also only an alpha (`0.12.0-devel-pre`) on 1.21.1. Offered three roads
+(logic cards in our decks, a trimmed late-game Hex, pass); Ian: "Logic cards in decks".
+
+1. **Hex Casting is not adopted.** Don't propose it again for composition; a later addon or port is a new call.
+2. **Three logic cards**: Branch (Act 6), Seek (Act 6), Repeat (Act 7), each with one yes-or-no test written at the
+   Arcana bench. Spec in `spellcraft.md` § 2a. No variables or numbers: that depth stays CC: Tweaked's.
+3. **Defaults taken:** tests are a short fixed list (Foe, Ally, Player, Undead, Arthropod, Wounded, Stained, Block
+   tag), invertible; only cards that play are paid for; Repeat caps at 5 and pays each time; each logic card is +1
+   circle. A deck you wrote that branches or repeats trains Programming as well as Channeling (skills may be
+   asymmetric). A sentry with logic cards is the "spell circle"; no new block.
+## Lockpicking (#1431; 2026-12-01)
+
+Ian asked for lockpicking in its own session (realms § R10, epic #1418). Calls made with defaults:
+
+1. **Locks are chunk records, not block variants.** A lock on any door, trapdoor, fence gate or container is a record
+   on its chunk (`exile_core:locks` attachment), keyed by the door's lower half, so every wood and every modded
+   container takes one alike (consistency is mandatory). No lock is drawn on the block yet.
+2. **Three locks, one verb each, from metals whose role fits** (material-roles.md): iron, a warded lock (three pins,
+   never oversets); brass, a tumbler lock, its precision mechanism (five tight pins that can overset); steel, a
+   tempered lock with spool pins that give a false set and wear picks twice as fast. Recipes by `#c:` tag: a shackle of
+   the metal's nuggets over its ingot. The lockpick is two iron nuggets on a wooden rod and lasts 24 pin drops.
+3. **The pick is a pin-tumbler cross-section, played on the server.** One pin binds at a time; a lift that doesn't bind
+   springs back, the binding pin rises a notch and clicks home; running out of tension (the wrench bends) or an
+   overset drops every pin and wears the pick. The same lock always has the same pins (its seed), so practice pays.
+   No progress bar: the wrench's bend and the sounds are the readout.
+4. **A player's lock is never picked.** Only the owner and their scoreboard team get in, and only they can break it
+   (they get the lock back). Townsfolk locks (no player owner) shut from dusk (13000) to dawn (23000) and can be picked;
+   breaking a shut one reports `BREAK_IN`.
+5. **Lockpicking is a niche skill** (none of the 76 fit: Trapfinding is traps, Pickpocketing is pockets). Bonuses:
+   Steady Hand (+60% tension at 99) and Light Touch (-80% oversets). Unlocks: Bent Wire 20 (a broken pick leaves a
+   nugget), Spool Sense 45 (a false set grinds), Careful Hands 70 (half wear), Locksmith 99 (a picked lock stays open
+   until dawn). Nodes: Quiet Pick, Deft Wrench, Second Wind, Feather Touch, Slip Through. XP per opened lock, more for
+   brass and steel (`exile/act_xp/lockpicking.json`).
+6. **Crimes.** An opened owned lock reports `LOCKPICK` with `Sight` witnesses within 24 blocks; stepping through a picked
+   door (to its far side, or where the law says the owner's room is) reports `TRESPASS` once.
+7. **Breaking buildings is a crime** (Ian, 2026-12-01: "Breaking a building with a locked door you don't have access
+   to is a crime (breaking a building in general is a crime in a town, etc.)"). Breaking a wall, floor, roof or
+   furnishing of a building whose locked door keeps you out reports `BREAK_IN` against the lock's owner (the house
+   `HouseScan` finds behind the door, scanned once while whole); breaking any other block the law says someone else
+   owns (`CrimeAccess.ownerOf`, so a town's buildings once the law answers for them) reports `VANDALISM`. One report
+   per breaker, victim and kind per minute (break-in) or ten seconds (vandalism), so a wall is one crime. A player's
+   own locked door still can't be broken by a stranger, but their walls can: that is the break-in, and the law decides.
+8. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
+   `CrimeAccess.ownerOf` (the law's answer) or `Locks.fitTownLock` (the law fits them); noted on #1427.
+## Pickpocketing (#1430; 2026-12-01)
+
+Calls made with defaults while building the mechanic (Core `pickpocket/`, `PickpocketRules`):
+
+1. **Bystanders roll too.** Everyone `Sight.witnesses` lists rolls the same catch odds as the mark; a catch by a
+   bystander alone lets the lift through but is reported. Players never count as witnesses (co-op).
+2. **Every noticed lift is reported**, hostiles' included; the law (#1427) decides which victims count. A plant takes
+   nothing, so it is never reported, only grudged when the mark catches it.
+3. **Grudges come from the mark only**, scaled by `grudge_caught`; Innocent Face waives the grudge and the report once
+   a day.
+4. **Pockets are finite**: four, filled from `<ns>:pickpocket/<entity>` loot tables and topped up a day after the last
+   fill. Townsfolk carry a few copper coins among their things (coins enter from loot, rule 7); a boss's single
+   Master Thief pocket is one roll of its own drops and never refills.
+5. **Bump** lifts from any side at half the time; **Shadow** is ten seconds following a townsperson at 4-16 blocks,
+   then a minute unseen by them; **Reverse Pickpocket** plants `#exile_core:pickpocket/bombs` (TNT) lit, riding the foe.
+## Town trade with empty treasuries: the tab (#1422; 2026-12-01)
+
+Every town starts with no coins (`SettlementData.found`), and coins only reach a town from players. Priced trade on
+links (`economy.trade.TownTrade`) would then leave towns no player has spent in unable to feed each other, which the
+old free surplus transfer (`Transport.trade`, removed) used to do. Coins can't be made (rule 8), so a founding purse
+would need a coin source that doesn't exist yet.
+
+1. **Food and staples go on the tab.** When the buyer can't pay a unit's price in coin and the good is food or a
+   staple (`TownTrade.onCredit`), it still moves at the same price; the debt is written on the link
+   (`Transport.Link.owed`, saved with the links) instead of coins moving. Other goods are for coin only.
+2. **The debtor pays first.** Before each day's trade, the town that owes pays what its treasury can toward the tab,
+   coin from its treasury to the creditor's. No coins are made, and a seller only ever spares stock above its own
+   target, so the tab never starves the town that extends it.
+3. **No ceiling yet.** A town that stays short runs up its tab for as long as it lacks coins. The realms layer
+   (docs/realms.md R2 law, claims) may later read a large tab as a grievance or a claim; that is its call, not trade's.
+4. **Emeralds are never a good.** The gems commodity lists gem subtags one by one (diamond, amethyst, lapis, quartz,
+   ruby, sapphire) and leaves out `c:gems/emerald`; emerald ore is no source of the gems staple; and
+   `EconomyData.commodityFor` refuses emeralds whatever tag a pack adds them to.
+5. **Regional staples are rules only for now.** `RegionalStaples` (cheap staples from land, goods a town can't make)
+   is not yet called in game; wiring it in (land sampling, daily gather, `canMake` on production) is #1459.
+
+## No infinite railway; town roads meander (#1463; 2026-12-01)
+
+Ian: "Let's get rid of the infinite railway too, and let's also have roads meander around the terrain." Calls made
+with defaults:
+
+1. **Create: Transcontinental is cut** (reverses "Ship and rail mods (30 Nov 2026)" call 1). World generation no
+   longer lays Create track between nodes across the world. Roads are the world's travel network (Via Romana, #1462);
+   players lay their own railways with Create at Act 5. Its ledger row is a cut, its loot table and loot base are
+   gone, and it moves to the matrix's excluded list. Worlds generated with it keep the track already placed.
+2. **Town roads are planned on the terrain** (`town/RoutePlanner`): A* over 8-block cells, where a climb costs the
+   square of its rise (roads take valleys and go round hills) and a water cell costs about 50 blocks of road (roads
+   skirt lakes and cross rivers where they are narrow). The planner reads the terrain generator's base heights off the
+   server thread, so planning loads no chunks; player builds aren't seen, and paving skips what it can't pave.
+3. **They meander on flat land too**: the planned line swings sideways in long bends (about 160 blocks per bend, at
+   most 18 blocks or 5% of the road's length), fading to nothing at each town. A bend shrinks where it would reach
+   water or climb more than 3 blocks off the planned line.
+4. **Plank bridges where a road must cross water**: spruce planks at the water's surface, three wide. Via Romana
+   counts planks as road, so the road stays charted across. Macaw's Bridges stays a player's choice.
+
+## Coins are one money, not an act's tier (#1500; 2026-12-01)
+
+Ian, 1 Dec: "coins should not be directly tied to the act." Copper, silver, gold and the diamond chip were each "the
+act's coin" (copper 0-1, silver 2-4, gold 5-7, diamond chips 8+): a Coin column in the act table, loot that paid the
+act's coin, combination fees in the act's coin, ledger rows that put silver at Act 2 and gold at 5. The purse already
+held one amount and converted the coins on its own, so the tie said which coin, not how much. Applied (README rule
+"Coins are one money, not an act's tier"):
+
+1. **Loot pays a worth.** `exile_commons:coins` (Exile Commons' `CoinLoot`) is a loot entry with a `value` in copper
+   that pays the fewest coins, the way mob drops already split their copper. `tools/progression/coin_worth.py` turned
+   all 9,063 coin item entries in 1,096 tables into it at the same amount (a boss's "40-60 silver" is now
+   4,000-6,000 copper, so a few copper come with the silver). `fixup_datapack.py` and `structure_loot.py` run it and
+   `regen.sh --check` checks it, so no generator brings an act coin back. Coin piles' own block tables stay item drops.
+2. **Amounts may still grow with danger.** A deeper ring's chest and a later boss pay more.
+3. **An emerald in loot is 100 copper everywhere** (Ian, same day: "100 copper everywhere"), what a merchant pays for
+   one (`exile/merchant_coins/vanilla.json`; a block is 900). It had paid its act's coin (one copper at Act 0, one gold
+   at Act 5) or a family's own rate (ten copper, a gold coin). About 1,100 coin entries in about 290 tables that
+   started as an emerald were repriced (found by lining each table up with the mod's original in the content index,
+   and structure tables checked against a `structure_loot.py` rebuild, which merges ring groups that now pay the same,
+   and its saved bases repriced too); 9 raw emeralds
+   still left in loot (Terralith's barracks and fortified treasure, Furniture's trash bag, the Foundry vault, Terramity's
+   catacombs) and six tables with no override (Terralith's igloo and mage extras, Beach Party's seashells, Lili's
+   Lucky Lures' net, Wildernature's squirrel gifts, Deeper Darker's ancient vase) now pay coins. `coin_worth.py`
+   turns any emerald in a loot table into coins at this rate (not a block's own drops: an ore drops its emerald), and
+   the shared loot rules (`gen_loot.py`, `vanilla_loot.py`) use it. Apothic Enchanting's Boon of the Earth drops stay
+   as mined emeralds.
+4. **One combining fee.** Every accessory combination costs a silver coin plus its tier part (brass, electrum, bronze,
+   Scorchsteel, echo shard, platinum); the part carries the act. Before: a copper coin at Act 1 up to a diamond chip
+   at Act 8.
+5. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
+   encyclopedia, progression map) lose their Coin column, `Coins.topCoinForAct` is gone (nothing called it), and the
+   shop's pacing reason no longer leans on "silver coinage". Dated calls above that name an act's coin are history.
+
+## The Arcana bench is the study's table (#1185, #1499; 2026-12-01)
+
+Ian, offered three shapes for the Arcana bench (the station 91 ledger rows name, with no block behind it): "Study
+table". Calls made with defaults:
+
+1. **A 3x3 grid station that is the study's hub.** Its recipes are real crafting grids (Botania's spreader and pool,
+   Apothic's tomes, Ars' books and charms, Neo Vitae's, Iron's rings and tables), so the bench is a grid station
+   (`StationKind.ARCANA_BENCH`, not general: it never takes oversized recipes) rather than a workshop table with batch
+   appliances. It owns them by recipe id in `exile/stations/arcana_bench.json`, which
+   `tools/progression/station_recipes.py exile:arcana_bench` fills from the ledger's `station` column: 71 grid recipes
+   for 63 rows. The other 28 rows are made by altars, rituals, the apparatus or a casting basin and keep those.
+2. **Act 1, on the stump:** a book, a candle, three planks and two logs. Iron's inscription table and scroll forge
+   (Act 1) are its earliest recipes. It trains Arcana per ingredient (1.0, as the engineering bench).
+3. **The study is a room, the carpenter's shop's way.** Candles, the lectern, bookshelves, the writing desks (Iron's
+   inscription table and scroll forge, Ars' scribe's table) and shared chests join by the tags `workshop/arcana/*`;
+   the room's help is that the bench's rack reads every shelf in it. The rule is now general (`crafting/StationRooms`,
+   a workshop file's `grid_hub`): the carpenter's shop uses it too. Nothing in the room is required.
+4. **Later phases:** the bench's worktop writes logic-card tests and edits decks (#1499), then unravelling (#1028);
+   the study's candlelight and moon conditions (#1185) wait on recipes that want them.
+
+## No spawn guides; the Wake Hall's library keeps them (2026-12-01)
+
+Ian, 1 Dec: "Get rid of ALL guidebooks I spawn with please. In the cryochamber; there should be an antechamber called
+the "library" that has book piles with all the books (at least 4 copies of each)", then "let's make sure all books are
+placeable_books". Calls made with defaults:
+
+1. **Nothing is handed out on spawn.** Exile Core's Survivalist's Guide starter kit is gone (the kit mechanism stays,
+   with no kits) and Alex's Mobs' Animal Dictionary is off (`pack/config/amc.json`, `giveBookOnStartup: false`).
+2. **The library is the Wake Hall's antechamber**, in front of the south door: the crypt's skull portal is its inner
+   door, and the backs of the two south pods stand in its north end. Bookcases on three walls, two shelves, 44 pile
+   spots; each shelved book is one upright Supplementaries pile of four copies, so "at least four" is exactly four.
+   Order: the Survivalist's Guide, the Bug Collector's Bible, then the mods' guides (Tinkers' five and encyclopedia,
+   Alex's, Wilder Nature, the fish guides, Lexica Botania, Ars' notebook, Neo Vitae, IE, AE2, MineTorio, Alex's Caves,
+   Aether, ParCool, then ten Patchouli books). The list is data (`exile/library/*.json`), written by
+   `tools/guides/gen_library.py`; the spare shelf space is the players'. New worlds only: an old hall isn't rebuilt,
+   since the library would carve through whatever stands in front of its door.
+3. **Every book is placeable** (59 Supplementaries book types: guides, records, tomes, grimoires, Iron's spell books),
+   each with a fixed cover colour and no enchanting power. The pack's own and the mods' books set down only on a
+   sneak-use, so a plain use still opens them (`compat/books/SneakPlacedBooks`, the way Supplementaries treats vanilla's
+   written books). **Ars Nouveau's spell books are left out**: they cast on every use, sneaking too, so a sneak-cast at
+   the floor would drop the book instead.
+4. Rule 4's "guide books are hidden" still holds for recipes, loot and EMI; the library is where they turn up.

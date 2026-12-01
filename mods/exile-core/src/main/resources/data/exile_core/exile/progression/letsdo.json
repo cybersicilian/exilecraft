@@ -1398,10 +1398,10 @@
     },
     {
       "id": "beachparty:beach_ball",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1498,10 +1498,10 @@
     },
     {
       "id": "beachparty:coconut_hanging",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1582,50 +1582,50 @@
     },
     {
       "id": "beachparty:music_disc_beachparty",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "beachparty:music_disc_caribbean_beach",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "beachparty:music_disc_pridelands",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "beachparty:music_disc_vocalista",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "beachparty:music_disc_wild_veins",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "beachparty:overgrown_disc",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1646,10 +1646,10 @@
     },
     {
       "id": "beachparty:palm_boat",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1678,10 +1678,10 @@
     },
     {
       "id": "beachparty:palm_chest_boat",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1891,10 +1891,10 @@
     },
     {
       "id": "beachparty:radio",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1948,18 +1948,18 @@
     },
     {
       "id": "beachparty:sand_bucket_empty",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "beachparty:sand_bucket_filled",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1996,10 +1996,10 @@
     },
     {
       "id": "beachparty:seashell",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6284,10 +6284,10 @@
     },
     {
       "id": "brewery:dried_barley",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "brewery:dried_corn",
@@ -6298,10 +6298,10 @@
     },
     {
       "id": "brewery:dried_oat",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "brewery:dried_wheat",
@@ -8105,57 +8105,57 @@
     },
     {
       "id": "farm_and_charm:bacon_with_eggs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:baked_lamb_ham",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:baked_lamb_ham_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:barley",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:barley_ball",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:barley_crop",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:barley_patties_with_potatoes",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8175,10 +8175,10 @@
     },
     {
       "id": "farm_and_charm:beef_patty_with_vegetables",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8195,10 +8195,10 @@
     },
     {
       "id": "farm_and_charm:butter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8262,10 +8262,10 @@
     },
     {
       "id": "farm_and_charm:chicken_wrapped_in_bacon",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:compost",
@@ -8284,18 +8284,18 @@
     },
     {
       "id": "farm_and_charm:cooked_cod",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:cooked_lamb_ham",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8305,10 +8305,10 @@
     },
     {
       "id": "farm_and_charm:cooked_salmon",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8342,10 +8342,10 @@
     },
     {
       "id": "farm_and_charm:corn_crop",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8400,10 +8400,10 @@
     },
     {
       "id": "farm_and_charm:farmer_salad",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8416,34 +8416,34 @@
     },
     {
       "id": "farm_and_charm:farmers_bread_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:farmers_breakfast",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:farmers_breakfast_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:feather_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8475,26 +8475,26 @@
     },
     {
       "id": "farm_and_charm:goulash",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:grandmothers_strawberry_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:grandmothers_strawberry_cake_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8526,18 +8526,18 @@
     },
     {
       "id": "farm_and_charm:lamb_ham",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:lamb_with_corn",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8556,10 +8556,10 @@
     },
     {
       "id": "farm_and_charm:lettuce_crop",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8571,10 +8571,10 @@
     },
     {
       "id": "farm_and_charm:lettuce_tomato_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8605,18 +8605,18 @@
     },
     {
       "id": "farm_and_charm:nettle_tea_cup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:oat",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:oat_bag",
@@ -8627,18 +8627,18 @@
     },
     {
       "id": "farm_and_charm:oat_ball",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:oat_crop",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8660,10 +8660,10 @@
     },
     {
       "id": "farm_and_charm:oatmeal_with_strawberries",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8683,26 +8683,26 @@
     },
     {
       "id": "farm_and_charm:onion_soup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:packed_dirt",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:pasta_with_onion_sauce",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8729,26 +8729,26 @@
     },
     {
       "id": "farm_and_charm:potato_soup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:potato_with_roast_meat",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:potato_with_roast_meat_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8771,34 +8771,34 @@
     },
     {
       "id": "farm_and_charm:ribwort_tea_cup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:roasted_chicken",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:roasted_corn",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:roasted_corn_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8813,10 +8813,10 @@
     },
     {
       "id": "farm_and_charm:rope_knot",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8826,18 +8826,18 @@
     },
     {
       "id": "farm_and_charm:sausage_with_oat_patty",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:scarecrow",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:scarecrow_dungarees",
@@ -8865,18 +8865,18 @@
     },
     {
       "id": "farm_and_charm:simple_tomato_soup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:stable_floor",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:stove",
@@ -8909,10 +8909,10 @@
     },
     {
       "id": "farm_and_charm:strawberry_crop",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8932,50 +8932,50 @@
     },
     {
       "id": "farm_and_charm:strawberry_tea_cup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:stuffed_chicken",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:stuffed_chicken_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:stuffed_rabbit",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:stuffed_rabbit_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:sturdy_ladder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -9026,10 +9026,10 @@
     },
     {
       "id": "farm_and_charm:trampled_packed_dirt",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -9055,10 +9055,10 @@
     },
     {
       "id": "farm_and_charm:wheat_pile",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -9150,10 +9150,10 @@
     },
     {
       "id": "farm_and_charm:window_sill",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13452,26 +13452,26 @@
     },
     {
       "id": "herbalbrews:black_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:black_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:black_tea_leaf_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13494,10 +13494,10 @@
     },
     {
       "id": "herbalbrews:coffee_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13515,42 +13515,42 @@
     },
     {
       "id": "herbalbrews:dried_black_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:dried_green_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:dried_green_tea_leaf_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:dried_oolong_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:dried_out_green_tea_leaf_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13590,42 +13590,42 @@
     },
     {
       "id": "herbalbrews:green_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:green_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:green_tea_leaf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:green_tea_leaf_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:herbal_infusion",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13640,66 +13640,66 @@
     },
     {
       "id": "herbalbrews:hibiscus",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:hibiscus_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:hibiscus_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:jug",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:lavender",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:lavender_blossom",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:lavender_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:lavender_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13712,58 +13712,58 @@
     },
     {
       "id": "herbalbrews:milk_coffee_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:mixed_tea_leaf_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:oolong_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:oolong_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:oolong_tea_leaf_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:potted_hibiscus",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:potted_lavender",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13773,50 +13773,50 @@
     },
     {
       "id": "herbalbrews:potted_wild_rooibos",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:potted_wild_yerba_mate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:rooibos_leaf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:rooibos_plant",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:rooibos_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:rooibos_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13826,10 +13826,10 @@
     },
     {
       "id": "herbalbrews:tea_blossom",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13842,18 +13842,18 @@
     },
     {
       "id": "herbalbrews:tea_leaf_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:tea_plant",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13868,18 +13868,18 @@
     },
     {
       "id": "herbalbrews:wild_rooibos_plant",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:wild_yerba_mate_plant",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13889,34 +13889,34 @@
     },
     {
       "id": "herbalbrews:yerba_mate_leaf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:yerba_mate_plant",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:yerba_mate_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "herbalbrews:yerba_mate_tea_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13936,10 +13936,10 @@
     },
     {
       "id": "lilis_lucky_lures:cooked_cod_meal",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -13949,27 +13949,21 @@
     },
     {
       "id": "lilis_lucky_lures:elastic_fishing_net",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:fish_bag",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "lilis_lucky_lures:fish_fence",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:fish_net",
@@ -13978,11 +13972,8 @@
     },
     {
       "id": "lilis_lucky_lures:fish_net_fence",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:fish_trap",
@@ -13991,11 +13982,8 @@
     },
     {
       "id": "lilis_lucky_lures:fish_trophy_frame",
-      "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:fishing_net",
@@ -14009,35 +13997,26 @@
     },
     {
       "id": "lilis_lucky_lures:floating_books",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:floating_debris",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:grilled_tropical_fish",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "lilis_lucky_lures:hanging_frame",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:lilis_lucky_lures_banner",
@@ -14051,22 +14030,11 @@
     },
     {
       "id": "lilis_lucky_lures:ocean_fish_pool",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:puffer_plater",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "lilis_lucky_lures:redstone_coil",
       "act": 1,
       "change": "keep",
       "skill": "cooking",
@@ -14074,28 +14042,27 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "lilis_lucky_lures:redstone_coil",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "lilis_lucky_lures:river_fish_pool",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:salmon_rolls",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "lilis_lucky_lures:soaked_bag",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_lucky_lures:spear",
@@ -14104,26 +14071,26 @@
     },
     {
       "id": "lilis_lucky_lures:uncooked_cod_meal",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "lilis_lucky_lures:uncooked_puffer_plater",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "lilis_lucky_lures:uncooked_tropical_fish",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {

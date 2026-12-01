@@ -29,12 +29,13 @@ import net.minecraft.world.level.Level;
  * <p>{@code parts} name what is joined: an item id for a plain accessory, or a combination id for an accessory already
  * combined, so combinations chain. The first part is the host: the result is that accessory, with its own affixes,
  * gems and look, holding the others ({@link Fused}) and named for the combination. {@code cost} is ordinary
- * ingredients (currency and a part of the tier both came from), used up.
+ * ingredients, used up: a silver coin, the one combining fee at every act (coins are not tied to the act, Ian
+ * 2026-12-01), and a part of the tier the accessories came from.
  *
  * <pre>{@code
  * {"type": "exile_core:accessory_combo", "combo": "exile_core:combo/skyhopper",
  *  "parts": ["artifacts:bunny_hoppers", "artifacts:cloud_in_a_bottle"],
- *  "cost": [{"item": "exile_commons:copper_coin"}, {"tag": "c:plates/brass"}]}
+ *  "cost": [{"item": "exile_commons:silver_coin"}, {"tag": "c:plates/brass"}]}
  * }</pre>
  */
 public record AccessoryComboRecipe(ResourceLocation combo, List<ResourceLocation> parts, List<Ingredient> cost)

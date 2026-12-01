@@ -120,6 +120,12 @@ public enum CompatPatch {
     SUPERB_WARFARE_CLIENT_COSTS(Set.of("OverlayTraceRateMixin", "ParachuteOpenCacheMixin"), Set.of(),
             Mods.SUPERB_WARFARE),
     /**
+     * Terra Curio's Demon Heart skips its tooltip line and its use when the Curios {@code accessory} slot is missing, as
+     * it is in this pack; unguarded, typing in the creative search box crashed the game
+     * ({@code terracurio.DemonHeartSlotGuardMixin}, 1 Dec 2026).
+     */
+    TERRA_CURIO_DEMON_HEART("DemonHeartSlotGuardMixin", null, Mods.TERRA_CURIO),
+    /**
      * ParCool x Sable looks up ParCool's action methods by reflection once per class and name instead of on every action
      * tick, where each miss threw an exception: the largest allocator on the render thread, 4-8%
      * ({@code parcoolxsable.MethodLookupCacheMixin}, FPS pass of 1 Dec, #1333).
@@ -224,6 +230,7 @@ public enum CompatPatch {
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
+        public static final String TERRA_CURIO = "terra_curio";
         public static final String PARCOOL_X_SABLE = "parcoolxsable";
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
 

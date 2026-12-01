@@ -28,8 +28,10 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * Parkour Movement (or Simple Parkour as the fallback) drops its own points and tree and calls this instead:
  * {@link #allowed} before a move, {@link #maxStamina} and {@link #staminaCost} for its bar, {@link #moved} after a
  * move to train Agility. {@link AgilitySync} tells the client which moves are open (Jump Over Fences' hop, #670).
- * Numbers are in {@code config/exile_core-agility.toml}. Until the fork exists nothing in the
- * pack calls it but {@code /exile agility}, which shows a player's moves.
+ * Numbers are in {@code config/exile_core-agility.toml}. The pack's movement mod is ParCool, which reaches Agility
+ * through {@code compat/movement}: {@code ParCoolGate} for what opens, {@code ParCoolTraining} for the XP, paid per action
+ * from {@code act_xp/parcool.json} rather than through {@link #moved} (#1377), which stays the flat-rate door for a
+ * movement mod with no table. {@code /exile agility} shows a player's moves.
  */
 public final class Agility {
     static final RecordConfig<AgilityConfig> SETTINGS =
