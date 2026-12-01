@@ -48,6 +48,7 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 
 | Chat | State | Left / waiting |
 |---|---|---|
+| Master prompt 30 Nov (coordinator, 1 Dec) | Landed: #1357 (73aab94c), factory-sim calls (cebdf606..e9128621), 8 GB EMI cut (bc79d578), content unification (400ae885..b92be782) and Ian's four calls on it (a412b804, b78001ba, 2682fef5, 7a9279ac), about 20 issues closed by the sweep | #1360 cuts and live-set measurement (perf-8gb session); the sweep's 82 partly-done issues; **Ian:** #1328, #1336, #1278, #1170, #1171, #547, #576, #533, #1302, #1245, #1186, Pangeo, the spacing fix, deleting superseded branches; add the new JVM flags to his launcher profile. |
 | Drop MineTorio and re-point the biter raids | Landed (`h-16225f`): MineTorio stays, narrowed; biters played for horror (night waves in fog, creeping nests, erupting burrowers, a hive dimension; `940847ae`, #1327); bot network and base defence back (`5e185a34`, #1146); Resource Nodes cut, Satiscraftory miners and scanner read real ore with rich deposits far out (`e11740b0`, #1142, #1271); Resource Nodes' dependents moved to real ore (#1283, #1116) | #1335 in-game checks. **Ian:** [#1336](https://github.com/cybersicilian/exilecraft/issues/1336) (radar, poles, construction robots, magazines) and [#1328](https://github.com/cybersicilian/exilecraft/issues/1328) (what stops an eruption; always-night biter dimension). |
 | Block lag performance optimization | Landed: More Culling lazy shapes, TemplateExpiry and the DFU trim (0 full GCs at join, was 40-104; idle live set 7.40 → 5.78 GB), #1319 and #1320 fixes (`bd1bc15d`). Checkpoint `h-cf3a10` | [#1317](https://github.com/cybersicilian/exilecraft/issues/1317): world generation is serial, so flight over new terrain stalls. The FPS goal moved to an agent lane (goal 3). |
 | Dynamic trees everywhere | Landed (`8771d8ea`, `811767f8`); dt-orchard, dt-overworld and dt-otherworlds merged in, worktrees removed; `h-82995c` | Not booted. #1305-#1308, #1311-#1314, #1316 open; #1023, #1235, #1315 closed. |
@@ -112,5 +113,5 @@ the 30 Nov landings. Check before resuming one.
 5. What "Pangeo" is.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
-8. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement (#1332),
+8. ~~Lift the game-slot hold~~ (lifted 1 Dec): the FPS measurement (#1332),
    #1297's keep list and every unbooted landing wait on it.
