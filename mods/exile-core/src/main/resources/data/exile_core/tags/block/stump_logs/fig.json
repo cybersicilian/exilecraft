@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#exile_wilderness:fig_logs",
+      "required": false
+    }
+  ]
+}

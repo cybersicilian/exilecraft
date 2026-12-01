@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_boat"
+    "exile_wilderness:redwood_boat",
+    "exile_wilderness:pear_boat",
+    "exile_wilderness:peach_boat",
+    "exile_wilderness:hawthorn_boat",
+    "exile_wilderness:lychee_boat",
+    "exile_wilderness:mango_boat",
+    "exile_wilderness:mangosteen_boat",
+    "exile_wilderness:durian_boat",
+    "exile_wilderness:bayberry_boat",
+    "exile_wilderness:fig_boat"
   ]
 }

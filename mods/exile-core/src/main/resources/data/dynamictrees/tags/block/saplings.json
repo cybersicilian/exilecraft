@@ -306,6 +306,42 @@
       "required": false
     },
     {
+      "id": "exile_core:wild_bayberry_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_durian_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_fig_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_hawthorn_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_mango_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_mangosteen_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_peach_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_pear_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:windswept_sapling",
       "required": false
     },

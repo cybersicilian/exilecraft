@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:fig_log",
+    "exile_wilderness:stripped_fig_log",
+    "exile_wilderness:fig_wood",
+    "exile_wilderness:stripped_fig_wood"
+  ]
+}

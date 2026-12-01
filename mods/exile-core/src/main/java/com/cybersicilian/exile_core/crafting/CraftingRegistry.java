@@ -48,7 +48,8 @@ public final class CraftingRegistry {
      * absent; its source, a crafting mat laid on a log ({@link CraftingMatItem}), reads {@code exile_core:stump_logs/<wood>}.
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
-            "cherry", "crimson", "warped", "bamboo", "redwood");
+            "cherry", "crimson", "warped", "bamboo", "redwood",
+            "pear", "peach", "hawthorn", "lychee", "mango", "mangosteen", "durian", "bayberry", "fig");  // Exile Wilderness's fruit woods (#1458): tools/wood/gen_woods.py WOODS
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);

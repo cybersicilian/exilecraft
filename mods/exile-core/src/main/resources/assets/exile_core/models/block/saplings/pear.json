@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fruitsdelight:block/pear_leaves",
-    "log": "bloomingnature:block/aspen_log_side"
+    "log": "exile_wilderness:block/pear_log"
   }
 }
