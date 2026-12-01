@@ -3553,7 +3553,7 @@ progression system." Guide: [advancements.md](advancements.md).
    (vanilla's `follow_ender_eye` is stripped). An advancement the server doesn't know (its mod missing) never blocks
    an `after` or an act's opening, as a missing lead never blocked.
 
-## The factory engine's performance and units (#1143, #35, #1144; 30 Nov 2026)
+## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 
 Ian: "we'll need to figure out how to manage this though because I'm sure that these tech mods aren't optimized for
 this". Defaults, built:
@@ -3567,4 +3567,19 @@ this". Defaults, built:
    300 kW), beside the alternator's 144 kW. FE meets the grid at the grid interface, 1 FE/t = 2 kW.
 4. **Power reservation.** An engine machine reserves its draw while it is placed and linked, not only while it
    crafts, so a grid never flickers between powered and unpowered. Revisit if play shows idle draw matters.
+5. **Adapters group and never mint.** Foreign machines whose engine edges sit within 8 blocks of each other
+   (`adapterLineRadius`) replay as one line. A line replays only what it was measured doing, limited by its inputs:
+   one that gives the engine items must take items or FE from it, so a source with no engine input (a cobble
+   generator, a farm) never replays unloaded (#1144).
+6. **Nodes.** Each pack ore gets a Resource Nodes node in its act ring, one per ore at 1 in 256 chunks
+   (`datapacks/exile-ores`); lead's node is in the Settling (Act 2) with tin and gold. Upstream's ore replacement is
+   off. A Satiscraftory miner on a node runs at the node's refill rate, about 4 items a minute on a fresh normal node,
+   so a node is a slow, endless trickle rather than a mine; the pressurizer and purer nodes are the way up. **Ian's
+   call** if that feels too slow in play (#1221, #1141).
+7. **Biters come through our raids, not MineTorio's.** MineTorio's biters are a raid force (`raid_forces/biters.json`):
+   a town draws them at air pressure 0.1 or more once a nearby player reaches Act 3, and they march on the strongest
+   polluter within 4 chunks. Band size stays the raid pressure's; evolution is not a second multiplier. Smog Night
+   (after the Wither, pressure 0.25) is their invasion. Worms (stationary nests) and flyers (Storm Night's verb) are
+   left out. Leaves wither at pressure 0.5, and withered leaves absorb 0.4 air a minute against living leaves' 1.5,
+   so a dying forest stops cleaning the air. The three lines are defaults to tune in play (#1146).
 
