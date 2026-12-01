@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +43,9 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   <li><b>Overclock</b> (50): a wrench in the off hand (main hand empty) on a kinetic block marks it, one per player
  *       (a new mark moves it; the same block again clears it). Create's over-speed pop is skipped where the marked
  *       block is one of the two meeting, and its stress impact doubles (mixins under {@code mixin.compat.create}).
- *       Marking it hisses sparks; clearing it sighs smoke.</li>
+ *       Marking it hisses sparks; clearing it sighs smoke. Between toggles the mark shows on the machine itself
+ *       ({@link #secondly}, #1303): a spark now and then while it turns, sparks and a wisp of smoke while it turns past
+ *       the limit, nothing while it stands still.</li>
  * </ul>
  */
 public final class MachineWrench {
@@ -52,6 +55,9 @@ public final class MachineWrench {
     static final double REPAIR_XP = 2;
     /** How far from the spot a dropped part may lie and still be picked back up. */
     static final double PARTS_REACH = 4;
+
+    /** How far (blocks) from a player an overclocked machine's strain shows. */
+    static final int STRAIN_REACH = 24;
 
     /** What a put-back did. */
     public enum PutBack { NOTHING_BROKEN, PARTS_GONE, DONE }
@@ -152,6 +158,37 @@ public final class MachineWrench {
         if (clear) Cue.burst(level, at, SoundEvents.PISTON_CONTRACT, 0.6f, 0.7f, ParticleTypes.SMOKE, 6);
         else Cue.burst(level, at, SoundEvents.PISTON_EXTEND, 0.6f, 1.6f, ParticleTypes.ELECTRIC_SPARK, 10);
         return true;
+    }
+
+    /** How an overclocked machine shows its mark (#1303): not marked, standing still, turning, or past Create's limit. */
+    public enum Strain { NONE, STILL, TURNING, OVER }
+
+    /** The strain of the machine at {@code pos}: {@link Strain#NONE} unless it is a loaded, overclocked kinetic block. */
+    public static Strain strain(ServerLevel level, BlockPos pos) {
+        if (!level.isLoaded(pos) || !CreateBreaks.overclocked(level, pos) || !(level.getBlockEntity(pos) instanceof KineticBlockEntity k)) {
+            return Strain.NONE;
+        }
+        float speed = Math.abs(k.getSpeed());
+        if (speed == 0) return Strain.STILL;
+        return speed > AllConfigs.server().kinetics.maxRotationSpeed.get() ? Strain.OVER : Strain.TURNING;
+    }
+
+    /**
+     * Once a second per player ({@link Diagnose}'s tick): each overclocked machine within {@value #STRAIN_REACH} blocks
+     * shows its mark to them, from the marks the server already keeps, so nothing is sent per tick: a spark every other
+     * second or so while it turns, a shower of sparks and a wisp of smoke while it turns past the limit.
+     */
+    static void secondly(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        for (BlockPos pos : CreateBreaks.get(level).marks()) {
+            if (!pos.closerThan(p.blockPosition(), STRAIN_REACH)) continue;
+            Strain s = strain(level, pos);
+            if (s == Strain.NONE || s == Strain.STILL || s == Strain.TURNING && level.random.nextBoolean()) continue;
+            double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+            boolean over = s == Strain.OVER;
+            level.sendParticles(p, ParticleTypes.ELECTRIC_SPARK, false, x, y, z, over ? 4 : 1, 0.35, 0.35, 0.35, 0.05);
+            if (over) level.sendParticles(p, ParticleTypes.SMOKE, false, x, y + 0.45, z, 1, 0.15, 0.05, 0.15, 0.01);
+        }
     }
 
     /** Tells the block's network its stress impact changed (Overclock doubles it). */

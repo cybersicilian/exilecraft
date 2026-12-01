@@ -117,6 +117,31 @@ public final class MachineWrenchGameTest {
         }).thenSucceed();
     }
 
+    /** An overclocked cog shows its mark between toggles (#1303): past the limit at 512, turning at 128, still at 0; an unmarked one never. */
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH, timeoutTicks = 100)
+    public static void anOverclockedMachineShowsItsStrain(GameTestHelper h) {
+        rig(h);
+        ServerPlayer gears = mechanic(h, "strain_gears", MachineWrench.OVERCLOCK);
+        BlockPos small = h.absolutePos(SMALL), large = h.absolutePos(LARGE);
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            MachineWrench.toggleOverclock(gears, h.getLevel(), small);
+            if (MachineWrench.strain(h.getLevel(), small) != MachineWrench.Strain.STILL) { h.fail("a marked cog at rest is not still"); return; }
+            motor(h, 256);
+        }).thenIdle(5).thenExecute(() -> {
+            if (MachineWrench.strain(h.getLevel(), small) != MachineWrench.Strain.OVER) { h.fail("the marked cog at 512 RPM shows no over-speed"); return; }
+            if (MachineWrench.strain(h.getLevel(), large) != MachineWrench.Strain.NONE) { h.fail("the unmarked cog shows a mark"); return; }
+            if (!CreateBreaks.get(h.getLevel()).marks().contains(small)) h.fail("the mark is not listed for its look");
+            motor(h, 64);
+        }).thenIdle(5).thenExecute(() -> {
+            try {
+                if (MachineWrench.strain(h.getLevel(), small) != MachineWrench.Strain.TURNING) h.fail("the marked cog at 128 RPM is not turning");
+            } finally {
+                MachineWrench.toggleOverclock(gears, h.getLevel(), small);
+                MockPlayers.leave(gears);
+            }
+        }).thenSucceed();
+    }
+
     /** A thump with a blunt weapon puts a popped cog back by chance, picking up its part, and trains the skill. */
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
     public static void aThumpPutsAPoppedMachineBack(GameTestHelper h) {
