@@ -505,8 +505,9 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
   Chemist's Chart (#34) shows them by formula, and hook 2 now keys on the canonical material.
 - Dusts with no source are hidden too, for example calcium, cobalt and lead dust. Tinkers melting recipes for them
   stay, but they can never run.
-- Cadmium, chromium and osmium count as made only through Tinkers' casting into tags, and nothing in the pack makes
-  their molten metals. They stay hidden.
+- Cadmium and chromium count as made only through Tinkers' casting into tags, and nothing in the pack makes
+  their molten metals. They stay hidden. Osmium was hidden the same way until Ian gave it ingots (2026-12-01, #1494):
+  washing crushed raw platinum now gives a 1 in 4 osmium nugget, and its ingot, nugget and block are kept at Act 8.
 - Gunpowder needed `c:dusts/sulfur`. `tfmg:crushing/sulfur` now gives 1 `chemlib:sulfur_dust`, plus 50% for a second.
 
 **Merges (9 new):**

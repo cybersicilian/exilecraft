@@ -13,6 +13,10 @@
     {
       "chance": 0.5,
       "id": "minecraft:gold_nugget"
+    },
+    {
+      "chance": 0.25,
+      "id": "chemlib:osmium_nugget"
     }
   ]
 }

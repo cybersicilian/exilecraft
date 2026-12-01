@@ -48,6 +48,7 @@ public final class TinkersItems {
             .displayItems((params, out) -> {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
                 out.accept(WING_MEMBRANE.get());
+                com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })
             .build());
 

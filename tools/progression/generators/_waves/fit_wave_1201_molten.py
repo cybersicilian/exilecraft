@@ -15,14 +15,18 @@ The calls are in docs/progression/design-calls-mod-wave-1201-d.md. In short:
     #c:ingots|nuggets|storage_blocks/<metal> at Tinkers' units (90, 10, 810 mB); the pour reads #c:molten_<metal>.
   - Melt: Create's mixer over a heated basin, superheated from Act 4 (the heat ladder: steel melts superheated, as
     Big Cannons' basin melt already does). Ingots, nuggets and blocks only: raw ore stays the crusher's and the
-    smeltery's (ore doubling is theirs), and no fluid alloying (alloys are the mixer's item recipes and the smeltery's
-    Keeper's Crucible, #930).
+    smeltery's (ore doubling is theirs).
+  - Alloy (Ian, 2026-12-01: fluid alloying allowed, gated by act): every Tinkers alloy the pack keeps is also a Create
+    mixer recipe on the same fluids at Tinkers' ratios. Its heat is chosen so it never opens before the alloy's act:
+    heated (Act 1) when the alloy is below Act 4 and its inputs already arrive at its act, else superheated (Act 4);
+    an alloy whose inputs and superheat still come before its act gets no Create recipe (the smeltery's Keeper's
+    Crucible, #930, gates the smeltery's own alloying at Act 4).
   - Pour: a spout fills the port's iron ingot mold with 90 mB; the mold becomes Exile Tinkers' one filled ingot mold
     (exile_tinkers:filled_ingot_mold, the fluid in a component, tinted by dyed_color); fan splashing quenches it into
     the ingot and the mold comes back; an item drain empties it again.
   - Coverage: every metal with a #c:molten_<metal> tag (or a Tinkers ingot cast), a #c:ingots tag and a molten fluid
-    the ledgers keep. A metal with no kept molten fluid (aluminium, tungsten, osmium, the ChemLib-only elements,
-    Exile Tinkers' forged metals) is listed in the report, not covered (#1494). In-world checks: #1493.
+    the ledgers keep, Exile Tinkers' own molten metals among them (#1494). A metal with no kept molten fluid is
+    listed in the report with the reason. In-world checks: #1493.
 """
 import csv, glob, io, json, os, sys, zipfile
 
@@ -42,7 +46,7 @@ EXTRA = {"cast_iron": 1, "nethersteel": 5}
 # Oritech's molten metals share one texture tinted in code (mods/oritech FluidContent.java): their tints.
 TINTS = {"oritech:still_molten_adamant": 0x66A0CB, "oritech:still_molten_duratium": 0x412D5C,
          "oritech:still_molten_energite": 0xE04CFF, "oritech:still_molten_biosteel": 0x25582D}
-PREFER = ("tconstruct:", "createbigcannons:", "oritech:")  # whose fluid a melt makes, when a tag holds several
+PREFER = ("tconstruct:", ET + ":", "createbigcannons:", "oritech:")  # whose fluid a melt makes, when a tag holds several
 MERGED = {"pig_iron"}  # Tinkers' pig iron is cast iron now (gear ledger)
 # The port's fluids for metals the pack doesn't have (Etcetera's bismuth, Caverns & Chasms' necromium). Its mercury
 # recipes name a fluid it never registers; they go with the rest.
@@ -73,13 +77,14 @@ def load_tags(idx):
     return tags
 
 
-def ledger_fluids():
-    """Every molten fluid row in the ledgers: {fluid id: (act, change)} (rows name a fluid with a variant suffix)."""
+def ledger_fluids(molten_only=True):
+    """Every molten fluid row in the ledgers (every fluid row, molten or not, with molten_only False):
+    {fluid id: (act, change)} (rows name a fluid with a variant suffix)."""
     out = {}
     for f in sorted(glob.glob(os.path.join(w.LEDGER, "*.csv"))):
         for r in csv.DictReader(open(f, encoding="utf-8")):
             it = r["item"]
-            if "molten_" not in it or it.startswith(("recipe:", NS + ":")):
+            if ("molten_" not in it if molten_only else r["kind"] != "fluid") or it.startswith(("recipe:", NS + ":")):
                 continue
             for suffix in ("_[bf]*", "_*", "*", "_block", "_bucket", ""):
                 if it.endswith(suffix):
@@ -92,6 +97,8 @@ def canonical(members, tag):
     """Almost Unified's pick for a tag: its override, else the first mod in mod_priorities."""
     au = json.load(open(AU, encoding="utf-8"))
     items = sorted(m for m in members if m and not m.startswith("#"))
+    if len(items) == 1:
+        return items[0]  # one item: nothing to unify (the pack's own metals: Frontier's, Wilderness')
     want = au.get("priority_overrides", {}).get(tag)
     for mod in ([want] if want else []) + au["mod_priorities"]:
         hit = [i for i in items if i.split(":")[0] == mod]
@@ -114,6 +121,12 @@ def colour(z, png):
     raw = img.tobytes()
     px = [raw[i:i + 4] for i in range(0, len(raw), 4) if raw[i + 3] > 0]
     return sum((sum(p[i] for p in px) // len(px)) << (16 - 8 * i) for i in range(3))
+
+
+def et_tint(fluid):
+    """Exile Tinkers' molten metals tint Tinkers' grey molten texture: the colour is in their fluid texture file."""
+    tex = json.load(open(os.path.join(ET_RES, "mantle/fluid_texture", fluid.split(":")[1] + ".json"), encoding="utf-8"))
+    return int(tex["color"][2:], 16)
 
 
 def still_texture(z, fluid):
@@ -157,8 +170,77 @@ def metals(idx, tags, mods):
                         "ingot": canonical(ingots, f"c:ingots/{m}"),
                         "nugget": bool(tags.get(f"c:item/nuggets/{m}")),
                         "block": bool(tags.get(f"c:item/storage_blocks/{m}")),
-                        "rgb": TINTS.get(fluid) or colour(z, still_texture(z, fluid))})
+                        "rgb": TINTS.get(fluid) or (et_tint(fluid) if fluid.startswith(ET + ":")
+                                                    else colour(z, still_texture(z, fluid)))})
     return sorted(covered, key=lambda c: (c["act"], c["metal"])), uncovered
+
+
+# ------------------------------------------------------------------------------------------------------------- alloys
+def fluids_of(tags, tag, seen=()):
+    """The fluids in a fluid tag (nested tags followed)."""
+    ns, path = tag.split(":", 1)
+    out = []
+    for x in sorted(tags.get(f"{ns}:fluid/{path}", ())):
+        if x.startswith("#") and x[1:] not in seen:
+            out += fluids_of(tags, x[1:], seen + (tag,))
+        elif x and "flowing" not in x:
+            out.append(x)
+    return out
+
+
+def alloys(idx, tags, cov):
+    """Every Tinkers alloy the pack keeps whose result is a covered metal, as a Create mixer alloy gated by act.
+
+    The alloy's act is its result's (the coverage table). An input's act is the earliest act any kept fluid in its
+    tag has in the ledgers. Heated (Act 1) if the alloy is below Act 4 and its inputs arrive no earlier than it;
+    else superheated (Act 4); if the inputs and superheat both still come before the alloy's act, no Create recipe.
+    Returns (made, skipped)."""
+    tc = json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
+                       encoding="utf-8"))["recipes"]
+    removed = set(json.load(open(os.path.join(w.DP, "exile_core/exile/recipe_rules/progression/tconstruct.json"),
+                                 encoding="utf-8"))["remove"])
+    rows, by_fluid, by_tag = ledger_fluids(molten_only=False),{c["fluid"]: c for c in cov}, {c["tag"]: c for c in cov}
+    made, skipped = [], []
+    for rid, r in sorted(tc.items()):
+        if r.get("type") != "tconstruct:alloy" or rid in removed:
+            continue
+        res = r["result"]
+        metal = by_tag.get(res.get("tag")) or by_fluid.get(res.get("fluid"))
+        if not metal:
+            continue  # obsidian and other non-metal results: the smeltery's alone
+        ins, acts = [], []
+        for i in r["inputs"]:
+            # a Tinkers fluid tag the index doesn't list is named for its fluid (tconstruct:ichor, c:magma)
+            fl = (fluids_of(tags, i["tag"]) or [i["tag"], "tconstruct:" + i["tag"].split(":")[1]]) if "tag" in i \
+                else [i["fluid"]]
+            kept = [int(rows[f][0]) for f in fl if rows.get(f, ("", ""))[1] in ("keep", "merge")
+                    and rows[f][0].isdigit()] + ([by_tag[i["tag"]]["act"]] if i.get("tag") in by_tag else [])
+            if not kept:
+                skipped.append({"alloy": metal["metal"], "recipe": rid, "why": f"no kept fluid for {i}"})
+                break
+            acts.append(min(kept))
+            ins.append({"type": "neoforge:tag", "tag": i["tag"], "amount": i["amount"]} if "tag" in i else
+                       {"type": "neoforge:single", "fluid": i["fluid"], "amount": i["amount"]})
+        else:
+            act, inputs_at = metal["act"], max(acts)
+            heated = act < SUPERHEAT_ACT and inputs_at >= act
+            opens = max(inputs_at, 1 if heated else SUPERHEAT_ACT)
+            if opens < act:
+                skipped.append({"alloy": metal["metal"], "recipe": rid, "why": f"its inputs and superheat both "
+                                f"come by Act {opens}, before its Act {act}: the smeltery's alone (Keeper's Crucible)"})
+                continue
+            mods = {metal["fluid"].split(":")[0]} | {x["fluid"].split(":")[0] for x in ins if "fluid" in x}
+            made.append({"alloy": metal["metal"], "recipe": rid, "act": act, "opens": opens,
+                         "heat": "heated" if heated else "superheated", "inputs": ins,
+                         "result": {"id": metal["fluid"], "amount": res["amount"]}, "mods": sorted(mods)})
+    return made, skipped
+
+
+def write_alloys(made):
+    for a in made:
+        w.write(rp(f"alloying/{a['alloy']}"), {
+            "type": "create:mixing", "heat_requirement": a["heat"], "ingredients": a["inputs"],
+            "results": [a["result"]], "neoforge:conditions": COND(*a["mods"])})
 
 
 # ------------------------------------------------------------------------------------------------------------ recipes
@@ -197,7 +279,8 @@ def write_recipes(cov):
         "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["X X", "SSS"],
         "key": {"X": {"tag": "c:ingots/iron"}, "S": {"tag": "c:plates/iron"}},
         "result": {"count": 1, "id": MOLD}, "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": NS}]})
-    # the port's own recipes all go: its fluids, molds, slag and fluid alloying (our ids above don't match these)
+    # the port's own recipes all go: its fluids, molds, slag, and its alloying on its own 144 mB fluids (ours, on
+    # Tinkers' fluids, are alloying/*; our ids above don't match these)
     w.write_rules(NS, remove=[f"{NS}:{p}" for p in ("mixing/*", "filling/*", "splashing/*", "emptying/*",
                                                      "crushing/*", "slag_*", "ceramic_ingot_mold",
                                                      "unfired_ceramic_ingot_mold")])
@@ -236,6 +319,10 @@ def write_assets(jar):
 
 # ------------------------------------------------------------------------------------------------------------- ledger
 def port_items(jar):
+    if jar is None:  # no jar at hand: the port's items as the last run wrote them into the ledger
+        return {r["item"].split(":", 1)[1]: (r["name"], r["kind"]) for r in csv.DictReader(
+            open(os.path.join(w.LEDGER, "materials.csv"), encoding="utf-8"))
+            if r["mod"] == NS and r["item"].startswith(NS + ":") and r["item"] != MOLD}
     lang = json.loads(jar.read("assets/molten_metals/lang/en_us.json"))
     out = {}
     for k, v in lang.items():
@@ -245,7 +332,7 @@ def port_items(jar):
     return out
 
 
-def rows_for(cov, jar):
+def rows_for(cov, made, jar):
     items, rows = port_items(jar), []
     gate = dict(station="exile:workbench", skill="engineering", level=5)
     rows.append(w.row(NS, MOLD, "Ingot Mold", "block", 1, "Engineering 5; two iron ingots over three iron sheets",
@@ -268,6 +355,13 @@ def rows_for(cov, jar):
                           f"Spout: ingot mold + 90 mB #{c['tag']}; splashing quenches it into {c['ingot']}",
                           station="create:spout", change="recipe", mech="datapack",
                           notes="Create's pour; draining/" + m + " empties a filled mold back into the fluid"))
+    for a in made:
+        ins = " + ".join(f"{x['amount']} mB {'#' + x['tag'] if 'tag' in x else x['fluid']}" for x in a["inputs"])
+        rows.append(w.row(NS, f"recipe:{NS}:alloying/{a['alloy']}", f"Alloying {a['alloy'].replace('_', ' ')}",
+                          "recipe", a["opens"], f"{a['heat'].title()} mixer: {ins} to {a['result']['amount']} mB "
+                          f"{a['result']['id']}", station="create:mechanical_mixer", change="recipe", mech="datapack",
+                          notes=f"Tinkers' alloy {a['recipe']} on Create's mixer (Ian, 2026-12-01); its heat keeps it "
+                          f"from opening before the alloy's Act {a['act']}"))
     for path, (name, kind) in sorted(items.items()):
         i = f"{NS}:{path}"
         if i == MOLD or kind == "fluid" or path.endswith("_bucket") or (path.startswith("molten_")
@@ -313,12 +407,13 @@ def write_ledger(rows):
     w.WRITTEN.append(os.path.relpath(path, w.ROOT))
 
 
-def write_matrix(cov):
+def write_matrix(cov, made):
     w.write_matrix("materials", NS, {"name": "Create: Molten Metals (NeoForge port)", "subsystems": {"pour": w.sub(
         "Create's melt and pour", "make", 1,
         f"Every metal the pack melts ({len(cov)}) melts in a heated mixer (superheated from Act 4) into Tinkers' own "
         "fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the "
-        "smeltery's job, done on a belt.",
+        f"smeltery's job, done on a belt. {len(made)} Tinkers alloys mix from their fluids too, each at the heat that "
+        "keeps it at or after its act.",
         [w.take("tconstruct:smeltery", "fluid", "the one molten fluid per metal (#c:molten_*), and its units"),
          w.take("create:processing", "gate", "the heated mixer, the spout, the fan's splashing and the item drain"),
          w.take("createbigcannons:artillery", "fluid", "molten cast iron and nethersteel, which Tinkers has no fluid for",
@@ -331,15 +426,22 @@ def main(argv):
     if not all(a in argv for a in ("--index", "--mods", "--jar")):
         print(__doc__.strip().splitlines()[2].strip()); return 2
     arg = lambda k: argv[argv.index(k) + 1]  # noqa: E731
-    jar = zipfile.ZipFile(arg("--jar"))
+    # Without the jar (not installed), the mold art and the port's item rows stay as the last run wrote them.
+    jar = zipfile.ZipFile(arg("--jar")) if os.path.exists(arg("--jar")) else None
     w.WRITTEN.clear()
-    cov, unc = metals(arg("--index"), load_tags(arg("--index")), arg("--mods"))
+    tags = load_tags(arg("--index"))
+    cov, unc = metals(arg("--index"), tags, arg("--mods"))
+    made, skipped = alloys(arg("--index"), tags, cov)
     write_recipes(cov)
-    write_assets(jar)
-    write_ledger(rows_for(cov, jar))
-    write_matrix(cov)
-    json.dump({"covered": cov, "uncovered": unc, "written": sorted(set(w.WRITTEN))}, open(REPORT, "w"), indent=1)
-    print(json.dumps({"covered": len(cov), "uncovered": len(unc)}), "report", os.path.relpath(REPORT, w.ROOT))
+    write_alloys(made)
+    if jar:
+        write_assets(jar)
+    write_ledger(rows_for(cov, made, jar))
+    write_matrix(cov, made)
+    json.dump({"covered": cov, "uncovered": unc, "alloys": made, "alloys_skipped": skipped,
+               "written": sorted(set(w.WRITTEN))}, open(REPORT, "w"), indent=1)
+    print(json.dumps({"covered": len(cov), "uncovered": len(unc), "alloys": len(made), "skipped": len(skipped)}),
+          "report", os.path.relpath(REPORT, w.ROOT))
     return 0
 
 

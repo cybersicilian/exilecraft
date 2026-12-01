@@ -5685,12 +5685,12 @@
     {
       "id": "tconstruct:molten_aluminum_bucket",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_aluminum_fluid",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_amethyst_bronze_bucket",
@@ -6024,13 +6024,13 @@
     },
     {
       "id": "tconstruct:molten_osmium_bucket",
-      "act": 9,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_osmium_fluid",
-      "act": 9,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_pewter_bucket",
@@ -6200,12 +6200,12 @@
     {
       "id": "tconstruct:molten_tungsten_bucket",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_tungsten_fluid",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_uranium_bucket",

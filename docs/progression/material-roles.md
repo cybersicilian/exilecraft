@@ -137,10 +137,11 @@ Status key:
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
 | Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
+| Osmium | 8 | Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium | - | open: needs its verb |
 | Uranium | 8 | Fission fuel | world | ok |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
 | Lithium | 5-9 | The light cell: the advanced battery (portable power) | machine | ok (C6 applied) |
-| Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 | machine | ok |
+| Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 (its molten fluid, kept at Act 9 since #1494, casts ingots only, not parts) | machine | ok |
 | Tungsten | 9 | Carbide: drill bits. Drill carbide is its form (Superb Warfare's cemented carbide) | machine | ok (C8 applied) |
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels; gunmetal merged into it | machine | ok (C8 applied) |

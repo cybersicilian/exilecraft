@@ -9,7 +9,7 @@
           "name": "Create's melt and pour",
           "pillar": "make",
           "act": 1,
-          "role": "Every metal the pack melts (30) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt.",
+          "role": "Every metal the pack melts (42) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 10 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
           "takes": [
             {
               "from": "tconstruct:smeltery",
