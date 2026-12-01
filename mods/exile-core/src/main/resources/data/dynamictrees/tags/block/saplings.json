@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "exile_core:canopy_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:chestnut_sapling",
       "required": false
     },
@@ -34,11 +38,19 @@
       "required": false
     },
     {
+      "id": "exile_core:darkwood_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:date_palm_sapling",
       "required": false
     },
     {
       "id": "exile_core:ebony_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:echo_sapling",
       "required": false
     },
     {
@@ -50,6 +62,14 @@
       "required": false
     },
     {
+      "id": "exile_core:giant_canopy_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:giant_twilight_oak_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:goety_pine_sapling",
       "required": false
     },
@@ -58,11 +78,27 @@
       "required": false
     },
     {
+      "id": "exile_core:golden_oak_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:green_archwood_sapling",
       "required": false
     },
     {
+      "id": "exile_core:grongle_bush_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:large_twilight_oak_sapling",
       "required": false
     },
     {
@@ -90,6 +126,10 @@
       "required": false
     },
     {
+      "id": "exile_core:rainbow_oak_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:red_archwood_sapling",
       "required": false
     },
@@ -102,11 +142,39 @@
       "required": false
     },
     {
+      "id": "exile_core:skyroot_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_bush_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:swamp_cypress_sapling",
       "required": false
     },
     {
       "id": "exile_core:swamp_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_mangrove_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_swamp_oak_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:wigglewood_sapling",
       "required": false
     },
     {

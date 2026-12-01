@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_canopy_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_chestnut_branch",
       "required": false
     },
@@ -30,11 +34,19 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_darkwood_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_date_palm_branch",
       "required": false
     },
     {
       "id": "exile_core:stripped_ebony_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_echo_branch",
       "required": false
     },
     {
@@ -50,7 +62,15 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_golden_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_green_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_grongle_branch",
       "required": false
     },
     {
@@ -86,11 +106,31 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_smogstem_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_swamp_cypress_branch",
       "required": false
     },
     {
       "id": "exile_core:stripped_swamp_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_twilight_mangrove_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_twilight_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_wigglewood_branch",
       "required": false
     },
     {

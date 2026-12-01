@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "twilightforest",
+  "common_species": "exile_core:darkwood",
+  "common_leaves": "exile_core:darkwood",
+  "primitive_log": "twilightforest:dark_log",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Darkwood Tree"
+  },
+  "primitive_stripped_log": "twilightforest:stripped_dark_log",
+  "generate_surface_root": true
+}

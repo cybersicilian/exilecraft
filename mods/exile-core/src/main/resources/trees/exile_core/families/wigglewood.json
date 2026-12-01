@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "undergarden",
+  "common_species": "exile_core:wigglewood",
+  "common_leaves": "exile_core:wigglewood",
+  "primitive_log": "undergarden:wigglewood_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Wigglewood Tree"
+  },
+  "primitive_stripped_log": "undergarden:stripped_wigglewood_log"
+}

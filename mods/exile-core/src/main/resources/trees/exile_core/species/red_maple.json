@@ -1,6 +1,8 @@
 {
   "family": "exile_core:maple",
   "leaves_properties": "exile_core:red_maple",
+  "generate_seed": true,
+  "generate_sapling": true,
   "primitive_sapling": "autumnity:red_maple_sapling",
   "lang_overrides": {
     "species": "Red Maple",
