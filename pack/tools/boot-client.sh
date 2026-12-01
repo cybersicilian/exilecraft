@@ -115,7 +115,16 @@ rm -f boot-client.log
 echo "Booting the client in $GAME (log: $GAME/boot-client.log)"
 ( "${CMD[@]}" > boot-client.log 2>&1 ) &
 PID=$!
-( sleep "$TIMEOUT"; kill "$PID" 2>/dev/null ) &
+# With the display asleep (no monitor), NeoForge's early window shows an error dialog and waits forever: stop at once
+# instead of holding the game slot until the timeout (two 45-minute hangs on 1 Dec).
+( end=$((SECONDS + TIMEOUT))
+  while [ $SECONDS -lt $end ] && kill -0 "$PID" 2>/dev/null; do
+    if grep -q "Failed to find a primary monitor" boot-client.log 2>/dev/null; then
+      echo "No display (asleep or locked?): stopping the client" >&2; break
+    fi
+    sleep 5
+  done
+  kill "$PID" 2>/dev/null ) &
 TIMER=$!
 wait "$PID" || echo "Client exited with an error"
 kill "$TIMER" 2>/dev/null || true
