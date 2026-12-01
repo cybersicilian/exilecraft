@@ -59,7 +59,7 @@ the west, before long." Plain rain is never worth a warning, and a storm already
 
 ## Vanilla's rain under a local sky
 
-WS&T keeps vanilla's world-wide rain off. With WS&T loaded, Core answers vanilla's own rain questions from `Sky` (`mixin/weather`, [#481](https://github.com/cybersicilian/friendsgiving-mc-27/issues/481)).
+WS&T keeps vanilla's world-wide rain off. With WS&T loaded, Core answers vanilla's own rain questions from `Sky` (`mixin/weather`, [#481](https://github.com/cybersicilian/exilecraft/issues/481)).
 
 - **`Level.isRainingAt(pos)`** (server side): rain falls on a block when all of these hold:
   - a storm is precipitating over it
@@ -73,7 +73,7 @@ WS&T keeps vanilla's world-wide rain off. With WS&T loaded, Core answers vanilla
 - **Cauldrons:** vanilla's precipitation tick asks the positionless `isRaining()`. After it, the block on top of the column catches the rain or snow of the storm overhead (`Sky.catchPrecipitation`), so a cauldron under a storm fills and one under a clear sky doesn't. Snow cover is not added: that is WS&T's snow buildup, which the pack keeps off.
 - **Sleeping:** a bed by day under a thunderstorm (`Sky.thunderingAt` over the bed) lets you sleep and keeps you asleep, through NeoForge's `CanPlayerSleepEvent` and `CanContinueSleepingEvent` (`world/weather/StormSleep`). Monsters nearby still keep you up, as in vanilla.
 
-Both are [#510](https://github.com/cybersicilian/friendsgiving-mc-27/issues/510). `level.isRaining()` and `isThundering()` themselves are left alone, because `ServerLevel.advanceWeatherCycle` broadcasts rain to every client from them. So vanilla's own lightning and skeleton-horse traps stay off (WS&T strikes its own lightning), and any other mod that asks "is it raining at all" still hears no.
+Both are [#510](https://github.com/cybersicilian/exilecraft/issues/510). `level.isRaining()` and `isThundering()` themselves are left alone, because `ServerLevel.advanceWeatherCycle` broadcasts rain to every client from them. So vanilla's own lightning and skeleton-horse traps stay off (WS&T strikes its own lightning), and any other mod that asks "is it raining at all" still hears no.
 
 Without WS&T nothing changes, because `Sky.local()` is false. A re-entrant call (an engine asking vanilla back) gets vanilla's answer.
 
@@ -84,7 +84,7 @@ Core fires `WeatherEvents` as disasters happen:
 - a flood as it rises
 - a funnel once a second while it is on the ground, with its F scale
 
-Legends' `relief/ReliefHooks` listens. When one of these events falls inside a town (`SettlementData.townAt`, the town's 96-block radius), the town is struck. It can be struck by each kind only once every 6 days ([#482](https://github.com/cybersicilian/friendsgiving-mc-27/issues/482)). The numbers are in `relief/ReliefRules`.
+Legends' `relief/ReliefHooks` listens. When one of these events falls inside a town (`SettlementData.townAt`, the town's 96-block radius), the town is struck. It can be struck by each kind only once every 6 days ([#482](https://github.com/cybersicilian/exilecraft/issues/482)). The numbers are in `relief/ReliefRules`.
 
 **Stores spoil.**
 
@@ -151,5 +151,5 @@ clears it at the end.
 
 Nothing here has been seen in a client yet.
 
-- [#480](https://github.com/cybersicilian/friendsgiving-mc-27/issues/480): boot the pack with WS&T, a client tour of each storm kind, a spark profile to set the particle rates.
-- [#511](https://github.com/cybersicilian/friendsgiving-mc-27/issues/511): towns send relief to each other.
+- [#480](https://github.com/cybersicilian/exilecraft/issues/480): boot the pack with WS&T, a client tour of each storm kind, a spark profile to set the particle rates.
+- [#511](https://github.com/cybersicilian/exilecraft/issues/511): towns send relief to each other.

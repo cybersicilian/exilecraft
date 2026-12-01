@@ -16,6 +16,6 @@ Ian's rules (28 Nov 2026), now Design tab one-mod rules 4 to 6:
 
 - **No expository on-screen text; feedback is diegetic (Ian, 29 Nov 2026, universal).** "The text above the hotbar thing is ugly... a horribly expository way to share information." Show, don't tell: sounds, particles, ghosts of what's needed, the brass glance dial, block states, item wear; detail lives in the Ledger and tooltips. See [[diegetic-feedback]].
 
-**Why:** cohesion and depth over inflation. **How to apply:** check every new design or content row against these before adding it. Related: [[friendsgiving-mc-27]].
+**Why:** cohesion and depth over inflation. **How to apply:** check every new design or content row against these before adding it. Related: [[exilecraft]].
 
 Specific rulings (Act 0, state-keeping blocks, one handle, ghost slots, roped stockpiles, storage premium, fuel as energy, coins can't be made) are in [[design-rulings]].

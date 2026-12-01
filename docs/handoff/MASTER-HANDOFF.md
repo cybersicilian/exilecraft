@@ -3,7 +3,7 @@
 One page for all of the night's chats. `HANDOFF.md` stays the entry point and links here. The paste-ready prompt for
 the next agent is [MASTER-PROMPT.md](MASTER-PROMPT.md).
 
-**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the repository, folder and journal project keep the name friendsgiving-mc-27 for now. Every SHA
+**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the repository, folder and journal project keep the name exilecraft for now. Every SHA
 the night's chats reported (about 40) was checked with `git merge-base --is-ancestor` and is on `origin/main`.
 
 ## Ian's goals tonight
@@ -36,7 +36,7 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
   `config/` to `backups/` first and stamps `VERSION.txt`. Then start the "Friendsgiving 2027 · everything (test)"
   profile in the Minecraft launcher, which has an 8 GB heap with G1.
 - **Cut-id pruning is off** (`unload.json` `enabled: []`, 521b92d1). With all 120 mods' cut ids pruned, main failed
-  to load ([#1297](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1297)). Cut ids stay out of recipes and
+  to load ([#1297](https://github.com/cybersicilian/exilecraft/issues/1297)). Cut ids stay out of recipes and
   hidden; only their registration came back. This is the state every 8 GB measurement ran on.
 - What to look at in play is listed per issue: [sweep-1130-for-ian.md](sweep-1130-for-ian.md) has the unrun GameTests
   and the calls. The client checks waiting on a playtest are #1251 (the advancement tree and the new tab grounds),
@@ -51,7 +51,7 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 | Chat | State | Left / waiting |
 |---|---|---|
 | Drop MineTorio and re-point the biter raids | Running; nothing landed yet | **Ian:** Satiscraftory node model and the pressurizer (see goal 2). Then it narrows MineTorio as Ian chose and cuts Resource Nodes. |
-| Block lag performance optimization | Landed: More Culling lazy shapes, TemplateExpiry and the DFU trim (0 full GCs at join, was 40-104; idle live set 7.40 → 5.78 GB), #1319 and #1320 fixes (`bd1bc15d`). Checkpoint `h-cf3a10` | [#1317](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1317): world generation is serial, so flight over new terrain stalls. The FPS goal moved to an agent lane (goal 3). |
+| Block lag performance optimization | Landed: More Culling lazy shapes, TemplateExpiry and the DFU trim (0 full GCs at join, was 40-104; idle live set 7.40 → 5.78 GB), #1319 and #1320 fixes (`bd1bc15d`). Checkpoint `h-cf3a10` | [#1317](https://github.com/cybersicilian/exilecraft/issues/1317): world generation is serial, so flight over new terrain stalls. The FPS goal moved to an agent lane (goal 3). |
 | Dynamic trees everywhere | Landed (`8771d8ea`, `811767f8`); dt-orchard, dt-overworld and dt-otherworlds merged in, worktrees removed; `h-82995c` | Not booted. #1305-#1308, #1311-#1314, #1316 open; #1023, #1235, #1315 closed. |
 | Open GitHub issues (issue sweep) | About 40 lanes landed, compile-only; `h-3fa9ae` | Lanes herbs75 (#1310), vessels76 (#1097), rooms77 (#1187, #1188) and ledger78 (#1318) may still run in `fg27-build/issue-sweep/`. Ian's list: [sweep-1130-for-ian.md](sweep-1130-for-ian.md). |
 | Cryochamber ancient devices | Landed: the Specimen Glass shows and opens the Bestiary, and the Reckoning Board lights a tube per act as bosses fall (#1323) | Client look. |
@@ -68,9 +68,9 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 | Advancement composition color pairing | Landed: tab grounds (`3b1bcb97`, `h-cc596d`) | Look at it under #1251. |
 | Suno music track list | Scene player landed (`930adf7b`); five anchor tracks generated in PixelLab | **Ian:** pick a take of each of the five anchors, then the other 90 get generated (#1245). |
 | Spacing fix | Diagnosis only | **Ian:** the tooltip text on the left-column inventory tab, and whether E opened vanilla's inventory. |
-| Chemistry system integration (fork) | Six workshop changes landed (`46c6ab50`) | **Ian:** keep or drop the smithy ([#1186](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1186)). |
+| Chemistry system integration (fork) | Six workshop changes landed (`46c6ab50`) | **Ian:** keep or drop the smithy ([#1186](https://github.com/cybersicilian/exilecraft/issues/1186)). |
 | Pangeo content integration | Couldn't find Pangeo | **Ian:** what or where "Pangeo" is. |
-| Create mod compatibility review | `ac0c16a1` landed (#1054) | Unfinished: the Infinite Railways trial and Ian's "ditch vanilla villages, use Commons settlements" ([#1322](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1322)). |
+| Create mod compatibility review | `ac0c16a1` landed (#1054) | Unfinished: the Infinite Railways trial and Ian's "ditch vanilla villages, use Commons settlements" ([#1322](https://github.com/cybersicilian/exilecraft/issues/1322)). |
 | Satisfactory/Factorio progression integration | Factory engine landed | #1273 tests to run; #1141, #1144, #1146, #1221 and #1271 close after a boot. Resource Nodes now leaves (goal 2). |
 | Terraria content audit (both chats) | Audit and structures slice landed | #1163+ and #1196-#1198 unbuilt. |
 | Purpose audit, #1133, #1136, #347 | Landed | #1234, #1236-#1240 unbuilt. |
@@ -108,6 +108,6 @@ the 30 Nov landings. Check before resuming one.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
 8. The Act 0 chat's question: what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
-9. Rename the repository, folder and journal project to Exilecraft, or keep friendsgiving-mc-27.
+9. Rename the repository, folder and journal project to Exilecraft, or keep exilecraft.
 10. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
    keep list and the unbooted landings all wait on it.

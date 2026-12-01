@@ -29,7 +29,7 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class WikiLookup {
     /** The published wiki (tools/wiki/README.md, "Publish"). */
-    public static final String WIKI = "https://cybersicilian.github.io/friendsgiving-mc-27/";
+    public static final String WIKI = "https://cybersicilian.github.io/exilecraft/";
     static final KeyMapping KEY = new KeyMapping("key.exile_core.wiki", KeyConflictContext.GUI,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_I, "key.categories.exile_core");
 

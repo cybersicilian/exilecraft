@@ -10,7 +10,7 @@ It sits beside the repo's working handoff, [`HANDOFF.md`](../HANDOFF.md). That f
 
 | Thing | Where it lives | Moves with the account? |
 |---|---|---|
-| Code, data packs, configs, docs, tools | GitHub `cybersicilian/friendsgiving-mc-27` (public), branch `user/Ian` | Yes. It's on GitHub. |
+| Code, data packs, configs, docs, tools | GitHub `cybersicilian/exilecraft` (public), branch `user/Ian` | Yes. It's on GitHub. |
 | Design document (9 tabs) | Old artifact `Ujt8iJHEGp1DKJyh1uttep` (old account) | **No.** Archived in [`docs/handoff/design-doc/`](handoff/design-doc/) and rebuilt on 2026-11-29 as a Claude Doc in the new account: https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm |
 | Project memory (17 files) | claude.ai project memory | **No.** Copied verbatim: [`docs/handoff/memory/`](handoff/memory/) |
 | Project files (`/mnt/project-files`: art, gallery, act0 notes, alchemy handoff, wiki drafts) | claude.ai project files | **No.** Tarball copied to the Mac: `~/Documents/Projects/fg27-project-files-backup/project-files-2026-11-29.tgz` |
@@ -23,19 +23,19 @@ It sits beside the repo's working handoff, [`HANDOFF.md`](../HANDOFF.md). That f
 ## 1. Set up the new account (in order)
 
 1. **Create a claude.ai project** named "Exilecraft". Paste the project instructions from section 11.
-2. **Connect GitHub**: https://claude.ai/connect-github, then install the Claude GitHub App on `cybersicilian/friendsgiving-mc-27` (https://github.com/apps/claude/installations/select_target). Add the repo under Project settings → resources.
+2. **Connect GitHub**: https://claude.ai/connect-github, then install the Claude GitHub App on `cybersicilian/exilecraft` (https://github.com/apps/claude/installations/select_target). Add the repo under Project settings → resources.
 3. **Link the Mac.** Install the Claude desktop app signed in to the new account. In a thread, approve folder access to `~/Documents/Projects`. Approve Remote Control there too. Builds run through it.
-4. **Engineering Journal.** Make sure the eng-journal MCP (Composite, `~/Documents/Projects/composite`) is reachable from the desktop app. Journal project `friendsgiving-mc-27` (alias `@friendsgiving2027`), page "Exilecraft design log". Without the MCP, the same commands are `uv run --project ~/Documents/Projects/composite ej ...`.
+4. **Engineering Journal.** Make sure the eng-journal MCP (Composite, `~/Documents/Projects/composite`) is reachable from the desktop app. Journal project `exilecraft` (alias `@friendsgiving2027`), page "Exilecraft design log". Without the MCP, the same commands are `uv run --project ~/Documents/Projects/composite ej ...`.
 5. **Seed memory.** Paste section 12's index as the memory index. Then ask the first thread to write each file in `docs/handoff/memory/` into project memory verbatim (one file per subject; keep the `name:` slugs, since files link with `[[name]]`).
 6. **Done 2026-11-29:** https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm. **Rebuild the design document** as a Claude Doc with the same 9 tabs, from `docs/handoff/design-doc/`. `01-design.md`, `02-whats-in-the-pack.md` and `04-skills-and-perks.md` are clean Markdown. The other six are PDFs, each with a `.txt` text extraction beside it. Then apply the one known stale line: the Design tab still says "level bands 1-100". The character level has **no cap** (PR #237).
 7. **Restore project files.** Unpack the tarball from the Mac into the new project's files (`art/`, `act0/`, `handoff/` ...). The Art Gallery page source is `art/gallery/index.html`.
-8. **Republish pages** if you want them back as artifacts: the Art Gallery (from the tarball), The Artificer's Compendium (`tools/encyclopedia/`, PR #70), and the Starfall Wiki (`wiki/`; already live at https://cybersicilian.github.io/friendsgiving-mc-27/).
+8. **Republish pages** if you want them back as artifacts: the Art Gallery (from the tarball), The Artificer's Compendium (`tools/encyclopedia/`, PR #70), and the Starfall Wiki (`wiki/`; already live at https://cybersicilian.github.io/exilecraft/).
 9. **Open threads** using the starter prompts in section 13.
 
 ## 2. Links
 
-- Repo: https://github.com/cybersicilian/friendsgiving-mc-27. Public since 2026-11-29. Working branch `user/Ian`; agents branch `claude/...` and merge into `user/Ian`.
-- Wiki (GitHub Pages): https://cybersicilian.github.io/friendsgiving-mc-27/
+- Repo: https://github.com/cybersicilian/exilecraft. Public since 2026-11-29. Working branch `user/Ian`; agents branch `claude/...` and merge into `user/Ian`.
+- Wiki (GitHub Pages): https://cybersicilian.github.io/exilecraft/
 - Design document (rebuilt in the new account, 2026-11-29): https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm (tabs: Design, What's in the pack, Materials, Skills and perks, Flora fauna and food, Alchemy, Magic, Living world, By hand)
 - Old account's artifacts. They stop being reachable once that account goes. All have sources in the repo or the tarball.
   - Old design document: https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep (archived in `docs/handoff/design-doc/`)
@@ -180,7 +180,7 @@ Full wording is in `docs/handoff/memory/*.md` and in the root `HANDOFF.md` Decis
 The cloud can't reach maven.neoforged.net, Modrinth or CurseForge. Everything except `libs/exile-rules` tests is built **on the Mac through a Remote Control session**.
 
 - **Layout** (`~/Documents/Projects`):
-  - `friendsgiving-mc-27`: main checkout.
+  - `exilecraft`: main checkout.
   - `fg27-build/`: build worktrees, one per branch, plus `WORKER-BRIEF.md` for build workers.
   - `fg27-build/instances/fg27-first-look`: **the game instance**, shown in the launcher as "Exilecraft". The world is "Zazzle".
   - `friendsgiving-mc-27-pack/pack-run/`: used by the boot test.
@@ -292,7 +292,7 @@ By area:
 ## 11. Project instructions (paste into the new project)
 
 ```
-Exilecraft is a NeoForge 1.21.1 Minecraft mod pack for Ian's friend group. Repo: cybersicilian/friendsgiving-mc-27 (public). Always pull and merge into user/Ian unless told otherwise; agents work on claude/... branches.
+Exilecraft is a NeoForge 1.21.1 Minecraft mod pack for Ian's friend group. Repo: cybersicilian/exilecraft (public). Always pull and merge into user/Ian unless told otherwise; agents work on claude/... branches.
 
 Read HANDOFF.md at the repo root first and follow its handoff policy (AGENTS.md): keep HANDOFF.md current, every open piece of work gets a GitHub issue, use eng-journal fork_handoff / merge_handoff.
 
@@ -311,10 +311,10 @@ The design document is the source of truth for design: https://claude.ai/artifac
 
 Seed each file in [`docs/handoff/memory/`](handoff/memory/) as its own memory, verbatim. The index file is [`docs/handoff/memory/MEMORY.md`](handoff/memory/MEMORY.md). Paste its contents as the memory index. In the new project, update these lines:
 - the design doc, gallery and compendium links, to the new artifacts;
-- the line about the character level in `friendsgiving-mc-27.md` (already updated to no cap, 2026-11-29);
+- the line about the character level in `exilecraft.md` (already updated to no cap, 2026-11-29);
 - add a line: "Rebuild handoff: docs/HANDOFF-REBUILD.md (2026-11-29)."
 
-Files: `MEMORY.md`, `art-pipeline.md`, `art-pipeline-history.md`, `design-principles.md`, `design-rulings.md`, `diegetic-feedback.md`, `exile-core-implementation.md`, `friendsgiving-mc-27.md`, `ledger-ui.md`, `living-world.md`, `pack-manifest.md`, `progression-ledger.md`, `repo-visibility.md`, `shaders.md`, `terraria-track.md`, `villages-economy.md`, `worldgen.md`.
+Files: `MEMORY.md`, `art-pipeline.md`, `art-pipeline-history.md`, `design-principles.md`, `design-rulings.md`, `diegetic-feedback.md`, `exile-core-implementation.md`, `exilecraft.md`, `ledger-ui.md`, `living-world.md`, `pack-manifest.md`, `progression-ledger.md`, `repo-visibility.md`, `shaders.md`, `terraria-track.md`, `villages-economy.md`, `worldgen.md`.
 
 Some memory lines name old-account thread ids (`cmsg_...`). They are history only, and those threads won't exist in the new account.
 

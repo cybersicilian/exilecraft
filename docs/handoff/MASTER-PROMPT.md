@@ -1,7 +1,7 @@
 # Master prompt
 
 Paste everything below the line into a fresh agent (Claude Code, Codex, Gemini) opened in
-`~/Documents/Projects/friendsgiving-mc-27`. It works cold. Keep it current: whoever changes the picture below updates
+`~/Documents/Projects/exilecraft`. It works cold. Keep it current: whoever changes the picture below updates
 this file along with [MASTER-HANDOFF.md](MASTER-HANDOFF.md).
 
 ---
@@ -52,9 +52,9 @@ agents work in this repository at once.
 1. Bugs Ian reports from his playtest come first. Reproduce from his log or crash report in
    `fg27-build/instances/fg27-test-all/logs` and `crash-reports`, fix, land, and reinstall the instance only when he
    has closed the game.
-2. [#1297](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1297): finish the keep list so pruning comes
+2. [#1297](https://github.com/cybersicilian/exilecraft/issues/1297): finish the keep list so pruning comes
    back on (Ian's call: all 120 mods).
-3. [#1317](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1317): world generation throughput.
+3. [#1317](https://github.com/cybersicilian/exilecraft/issues/1317): world generation throughput.
 4. The top of HANDOFF.md's Triage for agents (#1251, #1092/#1093, #1097, #277, #1100, ...), skipping anything another
    chat has claimed.
 5. When the game-slot hold is lifted: measure the FPS pass (docs/performance.md § Results, checkpoint `h-0fea2d`).

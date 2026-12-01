@@ -68,7 +68,7 @@ than the plain part across the board (rule 2). The verbs are the houses' and the
 | Leeward | lock | Gale Orrery | Rounds barely drop and throw you back; in the air they split and seek | Find the lee. |
 
 Every relic echoes its boss's signature verb (jump the toll and stay down; quench it; choke the draught; find the lee).
-Later bosses get theirs as they are built ([#729](https://github.com/cybersicilian/friendsgiving-mc-27/issues/729)).
+Later bosses get theirs as they are built ([#729](https://github.com/cybersicilian/exilecraft/issues/729)).
 
 ## Where it lives
 
@@ -91,9 +91,9 @@ houses, forms and relics with data alone.
 
 - **Create: Gunsmithing guns take only the always-on part of a form.** NTGL reads a gun's numbers once, when it is
   built, so conditional signatures (every house) do nothing on a nailgun or gatling yet; their projectiles, ricochet
-  and the like are Iron's components with no NTGL counterpart ([#727](https://github.com/cybersicilian/friendsgiving-mc-27/issues/727)).
+  and the like are Iron's components with no NTGL counterpart ([#727](https://github.com/cybersicilian/exilecraft/issues/727)).
 - **One sprite per part.** Each form is cut or forged to its own shape, but the finished part still shows the plain
-  part's sprite, which bends "the pattern is the sprite" (gen_carving.py). Per-form part sprites: [#728](https://github.com/cybersicilian/friendsgiving-mc-27/issues/728).
+  part's sprite, which bends "the pattern is the sprite" (gen_carving.py). Per-form part sprites: [#728](https://github.com/cybersicilian/exilecraft/issues/728).
 - Houses are open from Act 1; they are sidegrades, so no act gate. Kills are seen on the server only, so the client
   never predicts Redhand. Salvaged parts record their Tinkers material as their metal.
-- Boot test deferred to [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632).
+- Boot test deferred to [#632](https://github.com/cybersicilian/exilecraft/issues/632).

@@ -116,8 +116,8 @@ Apotheosis sockets: Tinkers gear, guns, accessories and jewels.
 
 ## Work
 
-- [#683](https://github.com/cybersicilian/friendsgiving-mc-27/issues/683): lapidary wheel, rough stones, cut patterns and rarity upgrades on the wheel.
-- [#684](https://github.com/cybersicilian/friendsgiving-mc-27/issues/684): jewel parts, jewel plans, the ring, pendant and circlet, band traits, and gem bonuses for the accessory
+- [#683](https://github.com/cybersicilian/exilecraft/issues/683): lapidary wheel, rough stones, cut patterns and rarity upgrades on the wheel.
+- [#684](https://github.com/cybersicilian/exilecraft/issues/684): jewel parts, jewel plans, the ring, pendant and circlet, band traits, and gem bonuses for the accessory
   category.
-- [#685](https://github.com/cybersicilian/friendsgiving-mc-27/issues/685): setting and prying at the vise, sigils as fittings, refusing the smithing-table route, and cutting the
+- [#685](https://github.com/cybersicilian/exilecraft/issues/685): setting and prying at the vise, sigils as fittings, refusing the smithing-table route, and cutting the
   vials.

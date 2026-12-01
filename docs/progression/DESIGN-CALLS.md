@@ -3210,16 +3210,16 @@ have some of them be factions that tie into base defense and the empire building
 
 1. **Ian's call: factions turn friendly by reputation, not a truce.** Each town holds a standing with each invasion
    force, raised by trade and gifts of its wants, lowered by kills on the town's land. Friendly (25): no bands or
-   muster there, and a member moves in. Allied (60): its fighters can join squads, paid in its wants ([#1239](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1239)).
+   muster there, and a member moves in. Allied (60): its fighters can join squads, paid in its wants ([#1239](https://github.com/cybersicilian/exilecraft/issues/1239)).
 2. **Ian's call: all four friendly sides.** The Deep Ones, the Umvuthana, the kobolds, and the piglin prisoner as the
    Cinder Host's resident. The Hush, the Gleaning and the Cinder Host stay locked hostile (default).
 3. **Ian's call: the Drowned Muster** is the 14th invasion: Deep Ones from the water at seaside towns, Act 4
-   ([#1240](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1240)).
+   ([#1240](https://github.com/cybersicilian/exilecraft/issues/1240)).
 4. **Ian's call: pelts tan to leather or dry into rugs**; one rug tinted from the spawn egg for every species, and
-   own art for the big five (tiger, snow leopard, gorilla, elephant, rhinoceros) ([#1236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1236)).
+   own art for the big five (tiger, snow leopard, gorilla, elephant, rhinoceros) ([#1236](https://github.com/cybersicilian/exilecraft/issues/1236)).
 5. **Defaults:** drops reuse the mod's own item where one exists, new items only where none does (four: snapper scute,
-   basilisk eye, hanger silk, grave dust) ([#1237](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1237)); jobs only code shows get a `verb:` row after a check,
-   critters go to `#exile_core:gildable` ([#1238](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1238)); a dozen odd ones are left as leads (doc § 5).
+   basilisk eye, hanger silk, grave dust) ([#1237](https://github.com/cybersicilian/exilecraft/issues/1237)); jobs only code shows get a `verb:` row after a check,
+   critters go to `#exile_core:gildable` ([#1238](https://github.com/cybersicilian/exilecraft/issues/1238)); a dozen odd ones are left as leads (doc § 5).
 
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
@@ -3300,7 +3300,7 @@ we can save on those resources (and then everything that in turn generates from 
    cherry. Default: an original counts as out when cut, or hidden with a `replaced_by`. A hide with no replacement
    stays: Dynamic Trees branches are hidden because they are world blocks, and blacklisting them would strip
    dynamic trees from modded woods; Iron's wisewood is structure-only but obtainable, so its furniture stays.
-4. **Left for follow-ups** ([#1106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1106)): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
+4. **Left for follow-ups** ([#1106](https://github.com/cybersicilian/exilecraft/issues/1106)): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
    Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
    hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
    modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
@@ -3313,17 +3313,17 @@ we can save on those resources (and then everything that in turn generates from 
    `config/neovitae/materials.json` at mod construction, so its diamond, emerald, lapis, quartz and amethyst
    fragments, gravels and dusts (15 cut ids) are no longer registered. Its other materials stay, because its code
    holds them by name. Ender IO goes once Exile Core has its own wires: Ian chose "rebuild wires, drop it"
-   ([#1230](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1230)).
+   ([#1230](https://github.com/cybersicilian/exilecraft/issues/1230)).
 6. **What stays loaded, and why.** A code survey (javap) checked every other mod with a large cut set for a config
    switch that skips registration. None has one. Quark (Zeta registers disabled modules), Supplementaries and
    Amendments, Botania, Ars Nouveau, Copycats and Diesel Generators only hide content. Aether, Twilight Forest, TFMG,
    Immersive Engineering, Iron's Spells, Superb Warfare, Goety, Deeper Darker, Legendary Monsters, Oritech and Create
    Alloyed have no switch at all. Each also carries live progression content, so the jar stays, and their cut ids stay
    registered but hidden, with no recipe. The one code-only lever is a Mystical Agriculture plugin that stops
-   registering cut crops ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)). Railways'
+   registering cut crops ([#1231](https://github.com/cybersicilian/exilecraft/issues/1231)). Railways'
    compat tracks for absent mods are already unregistered (`registerMissingTracks = false`), so the census
    over-counts them. Macaw's classic trapdoor gap is now
-   [#1232](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1232).
+   [#1232](https://github.com/cybersicilian/exilecraft/issues/1232).
 7. **Cut ids in kept mods are not registered (Ian, 30 Nov 2026: "every kept mod", then "enable all 120 now").**
    Since no mod has a switch, Exile Compat refuses them itself (`UNLOAD_CUT_IDS`): a mixin on NeoForge's
    `RegisterEvent` skips every block and item the ledger cuts or merges in a namespace listed as enabled in
@@ -3332,7 +3332,7 @@ we can save on those resources (and then everything that in turn generates from 
    generates the lists (6,208 ids in 120 namespaces); `enabled` is kept by hand. It is in Exile Compat, not Exile Core,
    because it patches other mods (Ian). Hidden ids stay registered: they can be intermediates or world blocks. All 120
    are on untested, under the test hold: Ian's boot settles which come back out
-   ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)).
+   ([#1231](https://github.com/cybersicilian/exilecraft/issues/1231)).
 
 ## Terraria and its mods (audit, 30 Nov 2026, #1183)
 

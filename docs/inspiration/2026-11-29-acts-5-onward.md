@@ -189,5 +189,5 @@ the arena only; the Hollow Star; the Ledger ends.
 3. The Reach cards: are the four hazards and verbs right, and is the build order Stormwire, Kiln, Prism, Gearward?
 4. Anything here that is "too extra" to strike now.
 
-Verdicts go on [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533). Once he answers, each accepted row becomes an issue (or a box on an existing one: #181, #182, #381, #434, #461 to
+Verdicts go on [#533](https://github.com/cybersicilian/exilecraft/issues/533). Once he answers, each accepted row becomes an issue (or a box on an existing one: #181, #182, #381, #434, #461 to
 #464), and the **Rows** entries go into `docs/progression/matrix/*.json` so `check_matrix.py` shows the acts filled.

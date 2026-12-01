@@ -1,7 +1,7 @@
 # The Fold: a dungeon built on Immersive Portals
 
 Ian, 2026-11-29: "I definitely want some sort of dungeon or structure that uses immersive portals to make it extra
-fucky." This is the draft; [#681](https://github.com/cybersicilian/friendsgiving-mc-27/issues/681) tracks it. Calls that are Ian's are listed at the end and asked as cards.
+fucky." This is the draft; [#681](https://github.com/cybersicilian/exilecraft/issues/681) tracks it. Calls that are Ian's are listed at the end and asked as cards.
 
 ## The idea in one line
 
@@ -84,5 +84,5 @@ through any wall, and its shots (and yours) cross the room the long way.
 
 ## Tracking
 
-[#681](https://github.com/cybersicilian/friendsgiving-mc-27/issues/681) tracks this design. It links #293 (impossible rooms, shares the anchor), #295 (the map table, shares the scaled
+[#681](https://github.com/cybersicilian/exilecraft/issues/681) tracks this design. It links #293 (impossible rooms, shares the anchor), #295 (the map table, shares the scaled
 view) and #526 (see-through doorways for other mods). Boss tests are deferred to #632 like every other boot check.

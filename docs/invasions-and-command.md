@@ -157,7 +157,7 @@ Ian's calls:
 | Sieges won by holding ground | Not taken |
 | Emerald hiring, noble villagers, claims, factions, diplomacy | Not taken: emeralds are never money (rule 8), townspeople come from Commons, and the server is co-op |
 
-**Two new orders** ([#1048](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1048); `OrderKind` VOLLEY and SHIELD_WALL, added at the end of the enum):
+**Two new orders** ([#1048](https://github.com/cybersicilian/exilecraft/issues/1048); `OrderKind` VOLLEY and SHIELD_WALL, added at the end of the enum):
 
 - **Volley (F, then left click a spot).** Each selected unit holding a bow or crossbow fires at the spot in a high
   arc, once per shot cooldown, until it gets another order or is released. Arrows are paid for the same way
@@ -169,7 +169,7 @@ Ian's calls:
   chase. The others in the selection form up one block behind. A unit that drops its shield, or gets another order,
   breaks the wall.
 
-**Squads** ([#1049](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1049)) take the place of today's control groups, which live in the client and are lost when the view closes:
+**Squads** ([#1049](https://github.com/cybersicilian/exilecraft/issues/1049)) take the place of today's control groups, which live in the client and are lost when the view closes:
 
 - A squad has a name and its members' UUIDs, and is saved with the town, so every commander of that town sees the
   same squads. Ctrl+1-9 makes or refills a squad and 1-9 selects it, as before. Membership holds while units are

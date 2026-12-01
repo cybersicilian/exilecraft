@@ -158,7 +158,7 @@ def main() -> None:
     args = sys.argv[1:]
     mods = Path(args[args.index("--mods") + 1]) if "--mods" in args else REPO / "pack-run/client/mods"
     if not mods.is_dir():
-        mods = Path.home() / "Documents/Projects/friendsgiving-mc-27/pack-run/client/mods"
+        mods = Path.home() / "Documents/Projects/exilecraft/pack-run/client/mods"
     out, missing, rows = outputs(Sources(mods))
     if "--sheet" in args:
         contact_sheet(rows[:60], scale=3).save(args[args.index("--sheet") + 1])
