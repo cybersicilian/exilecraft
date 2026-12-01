@@ -138,7 +138,7 @@ public final class WorldMapCommand {
                     layers.add(new WorldMapPage.Layer(l.shell().name(), l.shell().dimension().location().toString(),
                             l.scale(), l.disc(), l.seaLevel(), l.minY(), l.maxY(), l.ceiling(), r));
                 }
-                WorldMapPlaces.Result sites = places == null ? null : places.run(pool, towns, progress);
+                WorldMapPlaces.Result sites = places == null ? null : places.run(pool, top, towns, progress);
                 WorldMapNames.Result names = geography == null ? null : WorldMapNames.run(geography, radius, pool, progress);
                 if (sites != null) {
                     int n = sites.at().length / 3;

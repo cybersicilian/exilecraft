@@ -42,20 +42,29 @@ public final class WorldMapNames {
             }
         }
         Map<String, Landmass> land = new LinkedHashMap<>();
+        int tiles = lands.size();
+        int done = 0;
         for (Future<List<Landmass>> f : lands) {
             for (Landmass l : f.get()) {
                 if (l.name() != null && !l.name().isBlank() && inside(l.x(), l.z(), radius)) {
                     land.putIfAbsent(l.key(), l);
                 }
             }
+            if (++done % Math.max(1, tiles / 5) == 0) {
+                progress.accept("World map: lands " + 100 * done / tiles + "%");
+            }
         }
         Map<Long, WaterBody> water = new LinkedHashMap<>();
+        done = 0;
         for (Future<List<WaterBody>> f : waters) {
             for (WaterBody w : f.get()) {
                 if (w.kind() != WaterBody.Kind.SEA && w.name() != null && !w.name().isBlank()
                         && inside(w.x(), w.z(), radius)) {
                     water.putIfAbsent(w.id(), w);
                 }
+            }
+            if (++done % Math.max(1, tiles / 5) == 0) {
+                progress.accept("World map: waters " + 100 * done / tiles + "%");
             }
         }
         List<Landmass> l = new ArrayList<>(land.values());

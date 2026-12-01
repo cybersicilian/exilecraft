@@ -2,7 +2,6 @@ package com.cybersicilian.exile_wilderness.world.worldmap;
 
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkPlacement;
-import com.cybersicilian.exile_wilderness.world.places.TerrainHeight;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.ArrayList;
@@ -35,8 +34,8 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import net.neoforged.fml.ModList;
 
 /**
- * Where the overworld's structures stand, predicted for the whole map without generating it: every structure set's
- * placement is replayed (random spread region by region, concentric rings, Exile's landmark circles), each placement
+ * Where the overworld's structures stand, predicted for the whole map without generating it, on the surface grid the
+ * map has already sampled (the height at a site is its nearest sample's): every structure set's placement is replayed (random spread region by region, concentric rings, Exile's landmark circles), each placement
  * chunk is tested as chunk generation tests it (frequency, exclusion zones), and the set's structure is chosen by
  * vanilla's weighted draw, each candidate kept only if the biome at the site is one it may stand in. Generation can
  * still turn a few down (a jigsaw that doesn't fit, a mod's own terrain check), so the sites are a forecast. Sorted
@@ -56,7 +55,6 @@ public final class WorldMapPlaces {
     private final ChunkGeneratorStructureState state;
     private final WorldMapSampler.Source src;
     private final int radius;
-    private final TerrainHeight land;
     private final Map<Holder<Structure>, Integer> kindIndex = new ConcurrentHashMap<>();
     private final List<Kind> kinds = new ArrayList<>();
 
@@ -64,10 +62,14 @@ public final class WorldMapPlaces {
         this.state = state;
         this.src = src;
         this.radius = radius;
-        this.land = new TerrainHeight(src.generator(), src.random(), src.heights());
     }
 
-    public Result run(ExecutorService pool, List<RegionTowns.Founded> towns, Consumer<String> progress) throws Exception {
+    /** The surface heights the sites stand on (the map's own grid); set before run. */
+    private WorldMapSampler.Result grid;
+
+    public Result run(ExecutorService pool, WorldMapSampler.Result surface, List<RegionTowns.Founded> towns,
+                      Consumer<String> progress) throws Exception {
+        this.grid = surface;
         List<Holder<StructureSet>> sets = state.possibleStructureSets();
         progress.accept("World map: forecasting " + sets.size() + " structure sets");
         Map<String, Integer> skipped = new TreeMap<>();
@@ -82,8 +84,12 @@ public final class WorldMapPlaces {
             }
         }
         List<int[]> all = new ArrayList<>();
+        int done = 0;
         for (Future<List<int[]>> f : jobs) {
             all.addAll(f.get());
+            if (++done % Math.max(1, jobs.size() / 10) == 0) {
+                progress.accept("World map: sites " + 100 * done / jobs.size() + "%");
+            }
         }
         all.sort(Comparator.<int[]>comparingInt(a -> a[2]).thenComparingInt(a -> a[0]).thenComparingInt(a -> a[1]));
         int[] at = new int[all.size() * 3];
@@ -139,7 +145,7 @@ public final class WorldMapPlaces {
     /** Vanilla's draw among a set's structures (ChunkGenerator.createStructures), the biome test standing in for generation. */
     private Holder<Structure> choose(List<StructureSet.StructureSelectionEntry> entries, ChunkPos c, int x, int z,
                                      BiomeSource source, Climate.Sampler climate) {
-        int y = land.at(x, z);
+        int y = heightAt(x, z);
         if (entries.size() == 1) {
             Holder<Structure> only = entries.get(0).structure();
             return fits(only.value(), x, y, z, source, climate) ? only : null;
@@ -169,6 +175,14 @@ public final class WorldMapPlaces {
             total -= e.weight();
         }
         return null;
+    }
+
+    /** The surface height at the grid sample nearest (x, z). */
+    private int heightAt(int x, int z) {
+        WorldMapSampler.Result g = grid;
+        int i = Math.clamp(Math.round((x - g.origin()) / (float) g.step()), 0, g.size() - 1);
+        int j = Math.clamp(Math.round((z - g.origin()) / (float) g.step()), 0, g.size() - 1);
+        return g.height()[j * g.size() + i];
     }
 
     /** The biome at the site's surface may hold it; an underground structure may stand in any biome below. */
