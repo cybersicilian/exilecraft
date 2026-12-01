@@ -3972,3 +3972,22 @@ the radars together please. Let's use Create Things and Misc's as the base."
    surveillance radar find stars (space, Act 9). Neither finds creatures or nests, so they stay as they are.
 
 In-game check: #1353.
+
+## Content unification pass (2026-11-30, the cut-part swap table)
+
+The pass (Ian: "make sure all the content coheres seamlessly with each other, and overall respects my content design
+demands") walked all 34 families. Calls taken as defaults:
+
+1. **Cut parts are swapped at load, not per recipe.** About fifteen kept recipes still asked for cut vanilla parts
+   (Simulated's portable engine and Superb Warfare's charging station a blast furnace; Superb Warfare's cannon core,
+   armament module, item interface and damage analyzer a piston, dispenser, dropper or observer; six Sophisticated
+   Backpacks upgrades a piston or sticky piston; Lili's kiln a furnace; Meadow's camera a redstone lamp; our arrow
+   turret a crossbow and fire control an observer; Candlelight's pot a wooden shovel; five Ars and Goety recipes an
+   arrow). The generators that once rewrote them are retired (#1293), so new mods and new overrides kept bringing
+   holes back. Exile Core's crafting-table swap (#170) became `IngredientSwaps`, read from
+   `exile/ingredient_swaps/vanilla.json`: the crafting table to the stumps, the redstone machines to Create's
+   (piston to mechanical piston, sticky piston to sticky mechanical piston, dispenser to deployer, dropper to andesite
+   funnel, observer to content observer, lamp to glowstone), the furnace to the kiln hatch, the blast furnace to
+   Exile Core's, the crossbow, bow and fishing rod to their Tinkers builds, the wooden shovel to a stick (it was only
+   ever a handle) and the arrow to `#minecraft:arrows` (any arrow, Tinkers' included). Data, so a family adds a row
+   when it cuts a part.
