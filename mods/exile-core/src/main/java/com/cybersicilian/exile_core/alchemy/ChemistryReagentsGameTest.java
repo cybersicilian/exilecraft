@@ -34,9 +34,12 @@ public final class ChemistryReagentsGameTest {
             "litharge", "chemlib:lead_oxide_dust", "phosphorus", "chemlib:phosphorus_dust",
             "verdigris", "chemlib:copper_carbonate_dust");
 
-    /** Element salt -> the property its path heads toward (fully ground, net). */
+    /**
+     * Element salt -> the property its path heads toward across the plan (fully ground, net). Bone ash, quicklime,
+     * magnetite and mercury are reagents now and walk only vertically (#1219, {@link AlchemyDepthGameTest}).
+     */
     private static final Map<String, AlchemyProperty> HEADINGS = Map.of(
-            "bone_ash", AlchemyProperty.RESTORATIVE, "green_vitriol", AlchemyProperty.RESTORATIVE,
+            "green_vitriol", AlchemyProperty.RESTORATIVE,
             "potash", AlchemyProperty.STIMULANT, "litharge", AlchemyProperty.TOXIC,
             "sulfur", AlchemyProperty.VOLATILE, "charcoal", AlchemyProperty.VOLATILE);
 
@@ -52,12 +55,25 @@ public final class ChemistryReagentsGameTest {
         h.succeed();
     }
 
+    /** #1219: each element salt also rises or sinks by density, so it moves the brew up or down as it steers. */
+    @GameTest(template = "empty")
+    public static void elementSaltsAlsoRiseOrSink(GameTestHelper h) {
+        Map<String, Integer> sign = Map.of("charcoal", 1, "phosphorus", 1, "potash", 1, "sulfur", 1,
+                "green_vitriol", -1, "verdigris", -1, "litharge", -1);
+        sign.forEach((id, s) -> {
+            AlchemyIngredient ing = AlchemyTables.ingredient(id);
+            h.assertTrue(ing != null && Math.signum(ing.rise()) == s, id + " should " + (s > 0 ? "rise" : "sink") + ", ends at "
+                    + (ing == null ? null : ing.end()));
+        });
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void elementSaltsHeadTowardTheirProperty(GameTestHelper h) {
         HEADINGS.forEach((id, prop) -> {
             AlchemyIngredient ing = AlchemyTables.ingredient(id);
             h.assertTrue(ing != null, "the roster has " + id);
-            Vec2 end = ing.end(), dir = prop.heading();
+            Vec2 end = ing.end().flat(), dir = prop.heading();
             double along = end.x() * dir.x() + end.y() * dir.y(), across = Math.abs(end.x() * dir.y() - end.y() * dir.x());
             h.assertTrue(along > 0 && along > across, id + " should end mostly " + prop.id() + ", ends at " + end);
         });

@@ -1371,3 +1371,45 @@ Sensible defaults, open to Ian on review:
 3. **An overclocked machine shows only while it turns.** A spark every other second or so under the limit; a shower of
    sparks and a wisp of smoke past it; nothing while it stands still. Sent once a second to players within 24 blocks
    (Diagnose's tick), from the marks the server already keeps; the gesture and the one-mark rule (#1274) are unchanged.
+
+## Depth in the cauldron: reagents move the brew up or down (#1219)
+
+Ian settled the shape (30 Nov): spheres may intersect when their reagents differ, a node catching only a brew that
+holds all of its reagents; curdles are spheres too and may be keyed to reagents; the cauldron itself shows depth. The
+issue's defaults are taken for the rest:
+
+1. **Reagents walk only vertically.** A reagent's path is one vertical leg (roster path `[0, 0, up]`), by the issue's
+   table: Resonium +7, Fulgurium +6, Pyrrhium +5, Prismium +4, shardglass +3, quicklime +2.5, bone ash +1.5; magnetite
+   -2.5, arsenic -3, silver -3.5, mercury -4.5, gold -5, Tensium -5, Nullium -7. Consequence worth Ian's eye: the six
+   fantasy reagents used to carry the marker 18 units out to their far regions; now herbs steer it there (the solver
+   reaches every far node at Alchemy 1 in 7 to 10 additions). The alternative (keep their horizontal legs, add the
+   vertical one) is a roster-only change in `gen_alchemy.py` (`roster_path`).
+2. **Every shipped node keeps its x, y; only z is added** (and `reagents`). The generator still places nodes by the
+   ingredients' old plan legs, so the regenerated maps differ from the shipped ones only by `z` and `reagents`. A node's
+   recipe keys may now stop short of it on the plan; the EMI page pencils the rest in as herb steering.
+3. **Catch is a sphere** of the node's catch radius, gated by its reagents: its recipe keys that rise or sink, plus its
+   far element's reagent. Its depth is what those add up to, fully ground (Round-trip draught: Nullium + Resonium, on the
+   surface).
+4. **Ladle** pulls toward the centre in 3D; **salt** turns about the vertical axis and leaves depth alone.
+5. **Overlap precedence:** the nearest qualifying centre catches; a curdle that spoils this brew beats any node (entering
+   it spoils); a keyed curdle spoils only brews holding all its keys, and dropping the key into a brew already inside the
+   patch curdles it there. Fog clears by x, y.
+6. **Depth clamps to half the inner radius** per base (water 5, oil 6, brine and milk 5, gravewater 7, tincture and
+   resonant 8; a map may set `depth`); the clay cauldron is narrower, not shallower. The marker rides the ceiling or
+   floor; reagents queued together still cancel, but one stirred out past the rim loses the excess. The generator
+   asserts every node fits its maps' range.
+7. **Old cards and remembered recipes are re-solved.** `AlchemySolver` (exile-rules) keeps a card that still makes its
+   effects and otherwise finds new steps: the node's reagents first, then the plain ingredient and grind that bring the
+   marker nearest, the card's own ingredients tried first. A remembered recipe is re-solved once on login (keeping its
+   key and bookmark); a card is re-solved when repeated at the pot.
+8. **Element salts rise or sink too** (the issue: "take a leg by the same density rule when they land"). They keep their
+   heading toward their property (#1127) and gain a vertical leg: charcoal +2, phosphorus +3, potash +1, sulfur +1, green
+   vitriol -1.5, verdigris -2, litharge -4. Bone ash, quicklime, magnetite and mercury, being in the reagent table, walk
+   only vertically, so the Chemist's fog patches for calcium, iron and mercury now clear the centre.
+9. **No content curdles added.** The generator takes `(x, y, r, z, [reagents])` for deep and keyed curdles; the shipped
+   ones stay on the surface, unkeyed (z 0). New brews placed after depth (`alchemy_more.DEEP`, empty) are placed in 3D:
+   they keep room only from nodes keyed to the same reagents and from curdles as spheres.
+10. **In game the cauldron shows depth, no gauge:** a lifted marker is a bright mote in a column of steam over the liquid
+    (`CauldronMapRenderer`), a sunk one a glint in the liquid, dimmer the deeper; the scheme gains a cutaway of the vessel
+    in section beside the plan (`SchemeCutaway`): steam, liquid line, stippled sediment, the marker and nearby nodes at
+    their depths, curdles as dark knots (faint when keyed to a reagent this brew lacks).

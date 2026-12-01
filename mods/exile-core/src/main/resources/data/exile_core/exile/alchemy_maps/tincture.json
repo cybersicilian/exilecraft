@@ -13,6 +13,7 @@
       "kind": "flask",
       "x": -0.45,
       "y": 8.99,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -21,6 +22,7 @@
       "kind": "draught",
       "x": 3.62,
       "y": 5.42,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -29,6 +31,7 @@
       "kind": "draught",
       "x": 2.76,
       "y": 3.45,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -37,6 +40,7 @@
       "kind": "draught",
       "x": 8.79,
       "y": 1.92,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -45,6 +49,7 @@
       "kind": "draught",
       "x": 7.47,
       "y": -2.7,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -53,6 +58,7 @@
       "kind": "draught",
       "x": 4.59,
       "y": -4.01,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -61,22 +67,31 @@
       "kind": "draught",
       "x": 3.83,
       "y": -2.04,
+      "z": 2.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "quicklime"
+      ]
     },
     {
       "id": "masons_draught",
       "kind": "draught",
       "x": 2.46,
       "y": 7.19,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "kelp_draught",
       "kind": "draught",
       "x": -3.1,
       "y": 8.45,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -85,6 +100,7 @@
       "kind": "draught",
       "x": 4.49,
       "y": 7.8,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -93,6 +109,7 @@
       "kind": "draught",
       "x": -3.31,
       "y": 1.85,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -101,6 +118,7 @@
       "kind": "draught",
       "x": -3.35,
       "y": 5.5,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -109,6 +127,7 @@
       "kind": "draught",
       "x": -1.92,
       "y": 0.04,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -117,14 +136,19 @@
       "kind": "draught",
       "x": 5.83,
       "y": -1.35,
+      "z": -2.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "magnetite_dust"
+      ]
     },
     {
       "id": "fondness_draught",
       "kind": "draught",
       "x": -1.05,
       "y": 1.96,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -133,14 +157,19 @@
       "kind": "draught",
       "x": -5.77,
       "y": 5.28,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "vigil_draught",
       "kind": "draught",
       "x": 6.75,
       "y": -4.68,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -149,6 +178,7 @@
       "kind": "draught",
       "x": 3.06,
       "y": -5.58,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -157,6 +187,7 @@
       "kind": "draught",
       "x": -0.09,
       "y": -6.75,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -165,14 +196,19 @@
       "kind": "draught",
       "x": 5.13,
       "y": -6.07,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "stillwing_draught",
       "kind": "draught",
       "x": -8.97,
       "y": -0.51,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -181,6 +217,7 @@
       "kind": "draught",
       "x": 2.07,
       "y": -7.49,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -189,6 +226,7 @@
       "kind": "draught",
       "x": 4.12,
       "y": -7.98,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -197,6 +235,7 @@
       "kind": "draught",
       "x": 0.47,
       "y": -8.94,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -205,6 +244,7 @@
       "kind": "flask",
       "x": 2.22,
       "y": 11.41,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -213,6 +253,7 @@
       "kind": "flask",
       "x": 4.13,
       "y": 12.32,
+      "z": 0,
       "radius": 0.9,
       "xp": 21
     },
@@ -221,6 +262,7 @@
       "kind": "flask",
       "x": 2.16,
       "y": 1.43,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -229,6 +271,7 @@
       "kind": "flask",
       "x": 5.69,
       "y": 6.08,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -237,6 +280,7 @@
       "kind": "flask",
       "x": 6.48,
       "y": 8.47,
+      "z": 0,
       "radius": 0.9,
       "xp": 24
     },
@@ -245,6 +289,7 @@
       "kind": "flask",
       "x": 7.32,
       "y": 4.74,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -253,6 +298,7 @@
       "kind": "flask",
       "x": 4.37,
       "y": 2.08,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -261,6 +307,7 @@
       "kind": "flask",
       "x": 7.98,
       "y": -0.01,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -269,14 +316,19 @@
       "kind": "flask",
       "x": 2.01,
       "y": -3.1,
+      "z": 2.5,
       "radius": 0.9,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "quicklime"
+      ]
     },
     {
       "id": "steadfast",
       "kind": "flask",
       "x": 3.78,
       "y": 0.06,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -285,6 +337,7 @@
       "kind": "flask",
       "x": 0.64,
       "y": 3.21,
+      "z": 0,
       "radius": 0.9,
       "xp": 9
     },
@@ -293,6 +346,7 @@
       "kind": "flask",
       "x": 2.16,
       "y": 9.31,
+      "z": 0,
       "radius": 0.9,
       "xp": 21
     },
@@ -301,6 +355,7 @@
       "kind": "flask",
       "x": -4.38,
       "y": 3.67,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -309,6 +364,7 @@
       "kind": "flask",
       "x": 5.2,
       "y": 4.02,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -317,6 +373,7 @@
       "kind": "flask",
       "x": 0.36,
       "y": 7.05,
+      "z": 0,
       "radius": 0.9,
       "xp": 9
     },
@@ -325,6 +382,7 @@
       "kind": "flask",
       "x": -2.21,
       "y": 3.72,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -333,6 +391,7 @@
       "kind": "flask",
       "x": -4.01,
       "y": -0.15,
+      "z": 0,
       "radius": 0.9,
       "xp": 24
     },
@@ -341,6 +400,7 @@
       "kind": "flask",
       "x": 0.33,
       "y": 0.38,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -349,6 +409,7 @@
       "kind": "flask",
       "x": 1.94,
       "y": -0.99,
+      "z": 0,
       "radius": 0.9,
       "xp": 9
     },
@@ -357,6 +418,7 @@
       "kind": "flask",
       "x": -6.08,
       "y": -0.56,
+      "z": 0,
       "radius": 0.9,
       "xp": 21
     },
@@ -365,6 +427,7 @@
       "kind": "draught",
       "x": 5.99,
       "y": 0.75,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -373,6 +436,7 @@
       "kind": "draught",
       "x": -3.05,
       "y": -2.12,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -381,6 +445,7 @@
       "kind": "draught",
       "x": -4.73,
       "y": 7.1,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -389,6 +454,7 @@
       "kind": "draught",
       "x": -5.43,
       "y": 1.44,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -397,6 +463,7 @@
       "kind": "draught",
       "x": 0.91,
       "y": -4.9,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -405,6 +472,7 @@
       "kind": "draught",
       "x": 6.83,
       "y": 2.68,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -413,6 +481,7 @@
       "kind": "draught",
       "x": -1.74,
       "y": 6.85,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -421,6 +490,7 @@
       "kind": "draught",
       "x": -0.79,
       "y": -3.65,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -429,6 +499,7 @@
       "kind": "draught",
       "x": -0.59,
       "y": 5.08,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -437,6 +508,7 @@
       "kind": "draught",
       "x": 1.53,
       "y": 5.16,
+      "z": 0,
       "radius": 0.9,
       "xp": 21
     },
@@ -445,6 +517,7 @@
       "kind": "draught",
       "x": -2.3,
       "y": -5.11,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -453,6 +526,7 @@
       "kind": "draught",
       "x": -0.54,
       "y": -1.56,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -461,6 +535,7 @@
       "kind": "draught",
       "x": -7.2,
       "y": -7.2,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -469,6 +544,7 @@
       "kind": "draught",
       "x": -6.72,
       "y": 3.15,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -477,14 +553,19 @@
       "kind": "draught",
       "x": -7.55,
       "y": 1.08,
+      "z": 2.5,
       "radius": 0.9,
-      "xp": 15
+      "xp": 15,
+      "reagents": [
+        "quicklime"
+      ]
     },
     {
       "id": "prowlers_draught",
       "kind": "draught",
       "x": 9.36,
       "y": 4.14,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -493,6 +574,7 @@
       "kind": "draught",
       "x": 4.25,
       "y": 9.99,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -501,6 +583,7 @@
       "kind": "draught",
       "x": -2.21,
       "y": 10.38,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -509,6 +592,7 @@
       "kind": "draught",
       "x": 7.92,
       "y": 6.77,
+      "z": 0,
       "radius": 0.9,
       "xp": 21
     },
@@ -517,14 +601,19 @@
       "kind": "draught",
       "x": 0.03,
       "y": 11.08,
+      "z": -2.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "magnetite_dust"
+      ]
     },
     {
       "id": "mothlight_draught",
       "kind": "draught",
       "x": -6.92,
       "y": 7.08,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -533,6 +622,7 @@
       "kind": "draught",
       "x": -4.9,
       "y": -7.75,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -541,6 +631,7 @@
       "kind": "draught",
       "x": -7.95,
       "y": 4.9,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -549,6 +640,7 @@
       "kind": "draught",
       "x": 10.14,
       "y": 0.3,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -557,6 +649,7 @@
       "kind": "draught",
       "x": 9.42,
       "y": -1.78,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -565,22 +658,31 @@
       "kind": "draught",
       "x": -5.18,
       "y": 9.25,
+      "z": 1.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "silvertongue_draught",
       "kind": "draught",
       "x": -8.86,
       "y": 2.78,
+      "z": -5.0,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "gold_dust"
+      ]
     },
     {
       "id": "scholars_draught",
       "kind": "draught",
       "x": 10.83,
       "y": 2.55,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -589,6 +691,7 @@
       "kind": "draught",
       "x": -4.28,
       "y": 11.18,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -597,6 +700,7 @@
       "kind": "flask",
       "x": 9.14,
       "y": -3.98,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -605,6 +709,7 @@
       "kind": "flask",
       "x": -9.06,
       "y": 6.69,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -613,6 +718,7 @@
       "kind": "flask",
       "x": -1.6,
       "y": -9.77,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -621,6 +727,7 @@
       "kind": "flask",
       "x": 10.0,
       "y": 6.19,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -629,6 +736,7 @@
       "kind": "flask",
       "x": 8.56,
       "y": 9.01,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -637,6 +745,7 @@
       "kind": "flask",
       "x": 7.3,
       "y": -6.72,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -645,6 +754,7 @@
       "kind": "flask",
       "x": 6.26,
       "y": -8.66,
+      "z": 0,
       "radius": 0.9,
       "xp": 21
     },
@@ -653,6 +763,7 @@
       "kind": "flask",
       "x": 2.6,
       "y": -9.54,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -661,14 +772,19 @@
       "kind": "flask",
       "x": -7.72,
       "y": -5.08,
+      "z": 2.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "quicklime"
+      ]
     },
     {
       "id": "focus",
       "kind": "flask",
       "x": -7.49,
       "y": 9.16,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -677,14 +793,19 @@
       "kind": "draught",
       "x": -9.9,
       "y": -2.52,
+      "z": 1.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "gigas_tonic",
       "kind": "draught",
       "x": 0.84,
       "y": 13.05,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -693,6 +814,7 @@
       "kind": "draught",
       "x": -10.37,
       "y": 1.17,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -701,6 +823,7 @@
       "kind": "draught",
       "x": 6.26,
       "y": 10.6,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -709,14 +832,19 @@
       "kind": "draught",
       "x": -1.68,
       "y": 12.46,
+      "z": 1.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "grafting_tonic",
       "kind": "draught",
       "x": -10.15,
       "y": 4.47,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -725,14 +853,19 @@
       "kind": "draught",
       "x": 0.97,
       "y": -11.04,
+      "z": 2.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "quicklime"
+      ]
     },
     {
       "id": "debarking_tonic",
       "kind": "draught",
       "x": 4.64,
       "y": -10.21,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -741,22 +874,31 @@
       "kind": "draught",
       "x": -6.32,
       "y": -9.31,
+      "z": -3.5,
       "radius": 0.9,
-      "xp": 12
+      "xp": 12,
+      "reagents": [
+        "silver_dust"
+      ]
     },
     {
       "id": "dawn_draught",
       "kind": "draught",
       "x": 8.39,
       "y": 11.11,
+      "z": -3.5,
       "radius": 0.9,
-      "xp": 21
+      "xp": 21,
+      "reagents": [
+        "silver_dust"
+      ]
     },
     {
       "id": "pheromone_draught",
       "kind": "draught",
       "x": -6.51,
       "y": 11.12,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -765,6 +907,7 @@
       "kind": "draught",
       "x": 11.55,
       "y": 4.59,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -773,6 +916,7 @@
       "kind": "draught",
       "x": -9.72,
       "y": 8.74,
+      "z": 0,
       "radius": 0.9,
       "xp": 12
     },
@@ -781,6 +925,7 @@
       "kind": "draught",
       "x": 9.4,
       "y": -6.09,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -789,6 +934,7 @@
       "kind": "draught",
       "x": -9.26,
       "y": -6.59,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     },
@@ -797,6 +943,7 @@
       "kind": "flask",
       "x": -11.28,
       "y": -0.82,
+      "z": 0,
       "radius": 0.9,
       "xp": 15
     },
@@ -805,6 +952,7 @@
       "kind": "flask",
       "x": 3.03,
       "y": -11.75,
+      "z": 0,
       "radius": 0.9,
       "xp": 18
     }
@@ -813,36 +961,43 @@
     {
       "x": -5,
       "y": -5,
+      "z": 0,
       "radius": 1.4
     },
     {
       "x": -2.5,
       "y": -7.5,
+      "z": 0,
       "radius": 1.1
     },
     {
       "x": -7.5,
       "y": -2.5,
+      "z": 0,
       "radius": 1.1
     },
     {
       "x": -10,
       "y": -10,
+      "z": 0,
       "radius": 1.8
     },
     {
       "x": -12,
       "y": -4.5,
+      "z": 0,
       "radius": 1.4
     },
     {
       "x": -4.5,
       "y": -12,
+      "z": 0,
       "radius": 1.4
     },
     {
       "x": -1.5,
       "y": -13.5,
+      "z": 0,
       "radius": 1.0
     }
   ],

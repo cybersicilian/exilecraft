@@ -4,7 +4,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
-import com.cybersicilian.exile.rules.alchemy.Vec2;
+import com.cybersicilian.exile.rules.alchemy.Vec3;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,8 +32,11 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The alchemy data tables (Alchemy tab), each a folder under {@code data/<ns>/exile/}:
  * <ul>
- *   <li>{@code alchemy_maps}: one map per base (file name is the map id): radii, fill items, nodes, curdles, far regions</li>
- *   <li>{@code alchemy_ingredients}: ingredient paths and the items that count as them; salts and their turn</li>
+ *   <li>{@code alchemy_maps}: one map per base (file name is the map id): radii, fill items, nodes, curdles, far regions.
+ *   Nodes and curdles carry an optional depth {@code z} and {@code reagents} they are keyed to (#1219); a map may set
+ *   its {@code depth} range (default half its inner radius)</li>
+ *   <li>{@code alchemy_ingredients}: ingredient paths and the items that count as them; salts and their turn. A path
+ *   leg is {@code [east, north]} or {@code [east, north, up]}</li>
  *   <li>{@code alchemy_effects}: what each brewed effect does when drunk, thrown or struck</li>
  *   <li>{@code alchemy_finishes}: the items that add each finish at the Alchemy bench</li>
  * </ul>
@@ -98,6 +102,13 @@ public final class AlchemyTables {
 
     public static Ingredient ingredientEntry(String id) { return INGREDIENTS.get(id); }
 
+    /** Every ingredient's rules by id, for the solver that re-solves old recipes (#1219). */
+    public static Map<String, AlchemyIngredient> ingredientRules() {
+        Map<String, AlchemyIngredient> out = new LinkedHashMap<>();
+        INGREDIENTS.forEach((id, i) -> out.put(id, i.rules()));
+        return out;
+    }
+
     public static EffectSpec effect(String id) { return EFFECTS.get(id); }
 
     public static Collection<EffectSpec> effects() { return List.copyOf(EFFECTS.values()); }
@@ -161,17 +172,16 @@ public final class AlchemyTables {
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "nodes", new JsonArray())) {
                     JsonObject n = e.getAsJsonObject();
                     nodes.add(new AlchemyMap.Node(GsonHelper.getAsString(n, "id"),
-                            BrewKind.byId(GsonHelper.getAsString(n, "kind")).orElseThrow(),
-                            new Vec2(GsonHelper.getAsDouble(n, "x"), GsonHelper.getAsDouble(n, "y")),
+                            BrewKind.byId(GsonHelper.getAsString(n, "kind")).orElseThrow(), point(n),
                             GsonHelper.getAsDouble(n, "radius", 1.0),
                             n.has("element") ? GsonHelper.getAsString(n, "element") : null,
-                            GsonHelper.getAsDouble(n, "xp", 6)));
+                            GsonHelper.getAsDouble(n, "xp", 6), Set.copyOf(strings(n, "reagents"))));
                 }
                 List<AlchemyMap.Curdle> curdles = new ArrayList<>();
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "curdles", new JsonArray())) {
                     JsonObject c = e.getAsJsonObject();
-                    curdles.add(new AlchemyMap.Curdle(new Vec2(GsonHelper.getAsDouble(c, "x"), GsonHelper.getAsDouble(c, "y")),
-                            GsonHelper.getAsDouble(c, "radius")));
+                    curdles.add(new AlchemyMap.Curdle(point(c), GsonHelper.getAsDouble(c, "radius"),
+                            Set.copyOf(strings(c, "reagents"))));
                 }
                 List<AlchemyMap.FarRegion> far = new ArrayList<>();
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "far_regions", new JsonArray())) {
@@ -181,13 +191,19 @@ public final class AlchemyTables {
                 }
                 double inner = GsonHelper.getAsDouble(o, "inner_radius");
                 AlchemyMap map = new AlchemyMap(id, GsonHelper.getAsString(o, "base", id), inner,
-                        GsonHelper.getAsDouble(o, "outer_radius", inner), nodes, curdles, far);
+                        GsonHelper.getAsDouble(o, "outer_radius", inner), GsonHelper.getAsDouble(o, "depth", inner / 2),
+                        nodes, curdles, far);
                 MAPS.put(id, new MapEntry(map, GsonHelper.getAsInt(o, "act", 0), strings(o, "fill")));
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad alchemy map {}: {}", file, ex.getMessage());
             }
         });
         ExileCore.LOGGER.info("Exile Core: {} alchemy maps", MAPS.size());
+    }
+
+    /** A node's or curdle's centre: x, y and its depth z (0, on the surface, when absent). */
+    private static Vec3 point(JsonObject o) {
+        return new Vec3(GsonHelper.getAsDouble(o, "x"), GsonHelper.getAsDouble(o, "y"), GsonHelper.getAsDouble(o, "z", 0));
     }
 
     private static void loadIngredients(Map<ResourceLocation, JsonElement> files) {
@@ -198,10 +214,10 @@ public final class AlchemyTables {
                 JsonObject root = json.getAsJsonObject();
                 for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(root, "ingredients", new JsonObject()).entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
-                    List<Vec2> legs = new ArrayList<>();
+                    List<Vec3> legs = new ArrayList<>();
                     for (JsonElement l : GsonHelper.getAsJsonArray(o, "path")) {
-                        JsonArray a = l.getAsJsonArray();
-                        legs.add(new Vec2(a.get(0).getAsDouble(), a.get(1).getAsDouble()));
+                        JsonArray a = l.getAsJsonArray();   // [east, north], or [east, north, up] for a reagent (#1219)
+                        legs.add(new Vec3(a.get(0).getAsDouble(), a.get(1).getAsDouble(), a.size() > 2 ? a.get(2).getAsDouble() : 0));
                     }
                     String element = o.has("element") ? GsonHelper.getAsString(o, "element") : null;
                     INGREDIENTS.put(e.getKey(), new Ingredient(new AlchemyIngredient(e.getKey(), legs, element), strings(o, "items")));

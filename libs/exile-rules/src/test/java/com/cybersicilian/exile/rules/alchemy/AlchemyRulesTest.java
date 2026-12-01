@@ -18,7 +18,7 @@ class AlchemyRulesTest {
         assertEquals(90, new Vec2(3, 0).bearing(), 1e-9);
         assertEquals(270, new Vec2(-3, 0).bearing(), 1e-9);
         assertEquals(new Vec2(0, 1), AlchemyProperty.RESTORATIVE.heading());
-        assertEquals(new Vec2(-2, 0), AlchemyProperty.VOLATILE.leg(2));
+        assertEquals(new Vec3(-2, 0, 0), AlchemyProperty.VOLATILE.leg(2));
         assertEquals(AlchemyProperty.TOXIC, AlchemyProperty.byId("Toxic").orElseThrow());
     }
 
@@ -175,10 +175,10 @@ class AlchemyRulesTest {
     @Test
     void curdleIntersectionFindsTheEntryPoint() {
         AlchemyMap.Curdle c = new AlchemyMap.Curdle(new Vec2(5, 0), 1);
-        assertEquals(0.4, c.firstHit(new Vec2(0, 0), new Vec2(10, 0)), 1e-9);
-        assertEquals(-1, c.firstHit(new Vec2(0, 0), new Vec2(3, 0)), 1e-9);
-        assertEquals(-1, c.firstHit(new Vec2(0, 1), new Vec2(10, 1)), 1e-9, "grazing the rim is safe");
-        assertEquals(0, c.firstHit(new Vec2(5, 0), new Vec2(10, 0)), 1e-9);
+        assertEquals(0.4, c.firstHit(new Vec3(0, 0, 0), new Vec3(10, 0, 0)), 1e-9);
+        assertEquals(-1, c.firstHit(new Vec3(0, 0, 0), new Vec3(3, 0, 0)), 1e-9);
+        assertEquals(-1, c.firstHit(new Vec3(0, 1, 0), new Vec3(10, 1, 0)), 1e-9, "grazing the rim is safe");
+        assertEquals(0, c.firstHit(new Vec3(5, 0, 0), new Vec3(10, 0, 0)), 1e-9);
     }
 
     @Test

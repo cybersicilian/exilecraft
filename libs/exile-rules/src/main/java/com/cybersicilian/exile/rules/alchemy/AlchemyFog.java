@@ -8,7 +8,8 @@ import java.util.Set;
  * Learning the map (Alchemy tab): the map is fogged at first and Alchemy levels clear it in rings (1, 20, 45, 70),
  * four equal bands of the inner map from the centre out. Each far region of the resonant base's outer ring clears
  * once you have used its fantasy element's reagent. First isolating an element at the Chemist's bench clears a patch of
- * the inner map around where its salt lands (chemistry-early.md §4.3, #1122), beside the rings.
+ * the inner map around where its salt lands (chemistry-early.md §4.3, #1122), beside the rings. Fog clears by plan
+ * position (x, y): depth (#1219) neither hides nor reveals.
  */
 public final class AlchemyFog {
     public static final int RINGS = 4;

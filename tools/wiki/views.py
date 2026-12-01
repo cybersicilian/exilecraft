@@ -343,11 +343,12 @@ class Site:
         return f'<div class="crumbs"><a href="index.html">Starfall Wiki</a>{"".join(" › " + x for x in parts)}</div>'
 
     def path_diagram(self, legs: list) -> str:
-        x = y = 0
+        x = y = z = 0
         pts = [(0, 0)]
-        for dx, dy in legs:
-            x, y = x + dx, y + dy
-            pts.append((x, y))
+        for leg in legs:  # [east, north] or [east, north, up] (#1219: reagents move the brew up or down)
+            x, y, z = x + leg[0], y + leg[1], z + (leg[2] if len(leg) > 2 else 0)
+            if leg[0] or leg[1]:
+                pts.append((x, y))
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         minx, maxx, miny, maxy = min(xs + [0]) - 1, max(xs + [0]) + 1, min(ys + [0]) - 1, max(ys + [0]) + 1
         w, h = maxx - minx, maxy - miny
@@ -356,7 +357,8 @@ class Site:
         def P(a: float, b: float) -> tuple[str, str]:
             return f"{(a - minx) * sc + 10:.1f}", f"{(maxy - b) * sc + 10:.1f}"
         s, e = P(0, 0), P(*pts[-1])
-        return (f'<h2>Path on the cauldron map</h2><p>Each ingredient moves the brew across the cauldron map. Its legs, east and north in map units:</p>'
+        depth = f' Fully ground it {"lifts" if z > 0 else "sinks"} the brew {abs(z):g} units.' if z else ""
+        return (f'<h2>Path on the cauldron map</h2><p>Each ingredient moves the brew across the cauldron map. Its legs, east and north in map units:{depth}</p>'
                 f'<svg class="path" viewBox="0 0 {w * sc + 20:.1f} {h * sc + 20:.1f}"><polyline points="{" ".join(",".join(P(*q)) for q in pts)}" '
                 f'fill="none" stroke="var(--res)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
                 f'<circle cx="{s[0]}" cy="{s[1]}" r="5" fill="var(--brass)"/><circle cx="{e[0]}" cy="{e[1]}" r="5" fill="var(--copper)"/></svg>')

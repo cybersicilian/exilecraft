@@ -42,13 +42,13 @@ class AlchemyCauldronTest {
     @Test
     void markerStartsAtCentreAndFollowsTheIngredientPath() {
         AlchemyCauldron c = fresh(1);
-        assertEquals(Vec2.ZERO, c.marker());
+        assertEquals(Vec3.ZERO, c.marker());
         c.add(NORTH5, 1);
         assertEquals(1, c.pendingPath().size());
         assertEquals(AlchemyCauldron.StirOutcome.MOVED, c.stir());
-        assertTrue(c.marker().near(new Vec2(0, 1), 1e-9));
+        assertTrue(c.marker().near(new Vec3(0, 1, 0), 1e-9));
         stirAll(c);
-        assertTrue(c.marker().near(new Vec2(0, 5), 1e-9));
+        assertTrue(c.marker().near(new Vec3(0, 5, 0), 1e-9));
         assertTrue(c.pendingPath().isEmpty());
         assertEquals(AlchemyCauldron.StirOutcome.NO_PATH, c.stir());
     }
@@ -58,9 +58,9 @@ class AlchemyCauldronTest {
         AlchemyCauldron c = fresh(1);
         c.add(NORTH5, 1);
         c.add(EAST5, 1);
-        assertEquals(new Vec2(5, 5), c.pendingPath().get(1));
+        assertEquals(new Vec3(5, 5, 0), c.pendingPath().get(1));
         c.stir(7);
-        assertTrue(c.marker().near(new Vec2(2, 5), 1e-9), "stir crosses from one path into the next");
+        assertTrue(c.marker().near(new Vec3(2, 5, 0), 1e-9), "stir crosses from one path into the next");
     }
 
     @Test
@@ -118,7 +118,7 @@ class AlchemyCauldronTest {
         c.heat();
         c.ladle();
         c.ladle();
-        c.add(new AlchemyIngredient("return", List.of(new Vec2(0, 2)), null), 1);
+        c.add(new AlchemyIngredient("return", List.of(new Vec3(0, 2, 0)), null), 1);
         stirAll(c);
         assertEquals(1, c.heat().progress());
     }
@@ -133,7 +133,7 @@ class AlchemyCauldronTest {
         assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome());
 
         AlchemyCauldron near = fresh(1);
-        near.add(new AlchemyIngredient("n", List.of(new Vec2(0.7, 5)), null), 1);
+        near.add(new AlchemyIngredient("n", List.of(new Vec3(0.7, 5, 0)), null), 1);
         stirAll(near);
         heatFull(near);
         AlchemyBrew.Effect e = near.result().orElseThrow().effects().get(0);
@@ -143,7 +143,7 @@ class AlchemyCauldronTest {
 
     @Test
     void wideCatchAtThirtyReachesFartherButGradesByTheBaseRadius() {
-        AlchemyIngredient off = new AlchemyIngredient("off", List.of(new Vec2(1.2, 5)), null);
+        AlchemyIngredient off = new AlchemyIngredient("off", List.of(new Vec3(1.2, 5, 0)), null);
         AlchemyCauldron low = fresh(29);
         low.add(off, 1);
         stirAll(low);
@@ -162,7 +162,7 @@ class AlchemyCauldronTest {
     /** Brews one landing {@code off} east of the north node (radius 1) by {@code brewer}; empty when it misses. */
     static java.util.Optional<AlchemyBrew> landOff(double off, AlchemySkill.Brewer brewer) {
         AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, brewer);
-        c.add(new AlchemyIngredient("off", List.of(new Vec2(off, 5)), null), 1);
+        c.add(new AlchemyIngredient("off", List.of(new Vec3(off, 5, 0)), null), 1);
         stirAll(c);
         heatFull(c);
         return c.result();
@@ -236,7 +236,7 @@ class AlchemyCauldronTest {
         assertEquals(2, c.landings().size());
         // Walk to the flask node: a draught brew can't take a flask effect.
         for (int i = 0; i < 20; i++) c.ladle();
-        assertEquals(Vec2.ZERO, c.marker());
+        assertEquals(Vec3.ZERO, c.marker());
         c.add(EAST5, 1);
         stirAll(c);
         assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome());
@@ -247,7 +247,7 @@ class AlchemyCauldronTest {
     void effectCapIsThreeOrFourWithCompoundLore() {
         AlchemyMap dense = new AlchemyMap("d", "water", 10, 10,
                 List.of(node("a", 0, 1), node("b", 0, 2), node("c", 0, 3), node("d", 0, 4)), List.of(), List.of());
-        AlchemyIngredient up1 = new AlchemyIngredient("up1", List.of(new Vec2(0, 1)), null);
+        AlchemyIngredient up1 = new AlchemyIngredient("up1", List.of(new Vec3(0, 1, 0)), null);
         for (boolean lore : new boolean[] {false, true}) {
             AlchemyCauldron c = new AlchemyCauldron(dense, CFG, new AlchemySkill.Brewer(1, false, false, lore));
             for (int i = 0; i < 4; i++) {
@@ -269,7 +269,7 @@ class AlchemyCauldronTest {
         c.add(SOUTHWEST, 1);
         stirAll(c);
         assertTrue(c.isSludge());
-        assertTrue(WATER.inCurdle(c.marker()) || c.marker().distance(new Vec2(-4, -4)) <= 1.5 + 1e-9);
+        assertTrue(WATER.inCurdle(c.marker()) || c.marker().distance(new Vec3(-4, -4, 0)) <= 1.5 + 1e-9);
         assertEquals(AlchemyCauldron.StirOutcome.SLUDGE, c.stir());
         assertFalse(c.add(NORTH5, 1));
         AlchemyBrew b = c.result().orElseThrow();
@@ -291,8 +291,8 @@ class AlchemyCauldronTest {
         c.add(EAST5, 1);
         c.stir(5);
         c.ladle();
-        assertTrue(c.marker().near(new Vec2(0, 4), 1e-9));
-        assertTrue(c.pendingPath().get(0).near(new Vec2(5, 4), 1e-9), "the queued path moves with the marker");
+        assertTrue(c.marker().near(new Vec3(0, 4, 0), 1e-9));
+        assertTrue(c.pendingPath().get(0).near(new Vec3(5, 4, 0), 1e-9), "the queued path moves with the marker");
         AlchemyCauldron centre = fresh(1);
         assertEquals(AlchemyCauldron.StirOutcome.NO_PATH, centre.ladle());
     }
@@ -303,10 +303,10 @@ class AlchemyCauldronTest {
         c.add(NORTH5, 1);
         c.add(NORTH3, 1);
         c.stir(5);
-        assertTrue(c.previewSalt(90).near(new Vec2(5, 0), 1e-9));
+        assertTrue(c.previewSalt(90).near(new Vec3(5, 0, 0), 1e-9));
         c.salt("sea_salt", 90);
-        assertTrue(c.marker().near(new Vec2(5, 0), 1e-9), "north turned 90 clockwise is east");
-        assertTrue(c.pendingPath().get(0).near(new Vec2(8, 0), 1e-9));
+        assertTrue(c.marker().near(new Vec3(5, 0, 0), 1e-9), "north turned 90 clockwise is east");
+        assertTrue(c.pendingPath().get(0).near(new Vec3(8, 0, 0), 1e-9));
         heatFull(c);
         assertEquals(BrewKind.FLASK, c.result().orElseThrow().kind());
     }
@@ -319,7 +319,7 @@ class AlchemyCauldronTest {
         assertFalse(c.isSludge());
         // Marker at (-1.4,-1.4) unground; walk it out so the arc sweeps the patch at radius ~5.66
         AlchemyCauldron far = fresh(1);
-        far.add(new AlchemyIngredient("e", List.of(new Vec2(5.66, 0)), null), 1);
+        far.add(new AlchemyIngredient("e", List.of(new Vec3(5.66, 0, 0)), null), 1);
         stirAll(far);
         far.salt("rock_salt", 180);
         assertTrue(far.isSludge(), "a half turn from east sweeps through the south-west patch");
@@ -328,11 +328,11 @@ class AlchemyCauldronTest {
     @Test
     void markerStopsAtTheMapEdge() {
         AlchemyCauldron c = fresh(1);
-        c.add(new AlchemyIngredient("long", List.of(new Vec2(0, 15)), null), 1);
+        c.add(new AlchemyIngredient("long", List.of(new Vec3(0, 15, 0)), null), 1);
         AlchemyCauldron.StirOutcome last = null;
         for (int i = 0; i < 30; i++) last = c.stir();
         assertEquals(AlchemyCauldron.StirOutcome.AT_EDGE, last);
-        assertEquals(10, c.marker().length(), 1e-9);
+        assertEquals(10, c.marker().flat().length(), 1e-9);
         c.ladle();
         assertEquals(9, c.marker().y(), 1e-9);
     }
@@ -437,6 +437,6 @@ class AlchemyCauldronTest {
         c.add(NORTH3, 1);
         stirAll(c);
         assertEquals(AlchemyCauldron.StirOutcome.AT_EDGE, c.stir());
-        assertTrue(c.marker().near(new Vec2(0, 6), 1e-9), "the marker stops at the clay rim, short of north_far");
+        assertTrue(c.marker().near(new Vec3(0, 6, 0), 1e-9), "the marker stops at the clay rim, short of north_far");
     }
 }

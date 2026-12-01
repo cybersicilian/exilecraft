@@ -60,6 +60,9 @@ D, F, C = "draught", "flask", "coating"
 # Brews added after their base's map shipped: on the extra bases they take free spots around the shipped nodes instead
 # of nudging them (gen_alchemy.py), so a player's learned map stays put.
 LATE = {"dread_curse", "wither_curse"}
+# Brews added since the maps took depth (#1219): placed last, in 3D, so a node keyed to other reagents may share a
+# shipped node's spot on the plan (the brew's reagents say which sphere it is in) and nothing shipped moves.
+DEEP = set()
 
 
 def att(id_, amount, op="add_value"):

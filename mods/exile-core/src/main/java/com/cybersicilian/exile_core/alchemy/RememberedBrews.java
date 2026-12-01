@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.alchemy;
 import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMemory;
 import com.cybersicilian.exile.rules.alchemy.AlchemyRecipeCard;
+import com.cybersicilian.exile.rules.alchemy.AlchemySolver;
 import com.cybersicilian.exile.rules.alchemy.AlchemyStep;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
@@ -63,7 +64,10 @@ public final class RememberedBrews {
                     latest = m;
                 })));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer p) sync(p);
+            if (e.getEntity() instanceof ServerPlayer p) {
+                resolve(p);
+                sync(p);
+            }
         });
     }
 
@@ -73,6 +77,29 @@ public final class RememberedBrews {
         CompoundTag t = new CompoundTag();
         t.put("r", write(of(p)));
         ToClient.send(p, new Sync(t));
+    }
+
+    /**
+     * Re-solves, once on login, each remembered recipe that no longer makes what it says (#1219, design call 7: paths
+     * changed when reagents began to move the brew up or down). The recipe keeps its key and bookmark; its accuracy is
+     * what the new steps land at. Returns how many were re-solved.
+     */
+    static int resolve(ServerPlayer p) {
+        AlchemyMemory m = of(p);
+        var brewer = AlchemyPlayers.brewer(p);
+        var ingredients = AlchemyTables.ingredientRules();
+        int changed = 0;
+        for (AlchemyMemory.Recipe r : m.all()) {
+            AlchemyTables.MapEntry entry = AlchemyTables.map(r.mapId());
+            if (entry == null) continue;
+            AlchemyRecipeCard card = AlchemySolver.resolve(r.card(), entry.map(), AlchemyEffects.CFG, brewer, ingredients);
+            if (card == r.card()) continue;
+            double acc = card.repeat(entry.map(), AlchemyEffects.CFG, brewer, ingredients::get).result()
+                    .map(AlchemyMemory::accuracy).orElse(r.accuracy());
+            m.restore(new AlchemyMemory.Recipe(card, acc, r.bookmarked()));
+            changed++;
+        }
+        return changed;
     }
 
     /** The first vial of a brew was bottled: remember it, or keep the better of the two. Trains nothing. */

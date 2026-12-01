@@ -13,6 +13,7 @@
       "kind": "flask",
       "x": -0.45,
       "y": 8.99,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -21,6 +22,7 @@
       "kind": "draught",
       "x": 3.62,
       "y": 5.42,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -29,6 +31,7 @@
       "kind": "draught",
       "x": 2.76,
       "y": 3.45,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -37,6 +40,7 @@
       "kind": "draught",
       "x": 8.79,
       "y": 1.92,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -45,6 +49,7 @@
       "kind": "draught",
       "x": 7.47,
       "y": -2.7,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -53,6 +58,7 @@
       "kind": "draught",
       "x": 4.59,
       "y": -4.01,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -61,22 +67,31 @@
       "kind": "draught",
       "x": 3.83,
       "y": -2.04,
+      "z": 2.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "quicklime"
+      ]
     },
     {
       "id": "masons_draught",
       "kind": "draught",
       "x": 2.46,
       "y": 7.19,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "kelp_draught",
       "kind": "draught",
       "x": -3.1,
       "y": 8.45,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -85,6 +100,7 @@
       "kind": "draught",
       "x": 4.49,
       "y": 7.8,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -93,6 +109,7 @@
       "kind": "draught",
       "x": -3.31,
       "y": 1.85,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -101,6 +118,7 @@
       "kind": "draught",
       "x": -3.35,
       "y": 5.5,
+      "z": 0,
       "radius": 1.0,
       "xp": 6
     },
@@ -109,6 +127,7 @@
       "kind": "draught",
       "x": -1.92,
       "y": 0.04,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -117,14 +136,19 @@
       "kind": "draught",
       "x": 5.83,
       "y": -1.35,
+      "z": -2.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "magnetite_dust"
+      ]
     },
     {
       "id": "fondness_draught",
       "kind": "draught",
       "x": -1.05,
       "y": 1.96,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -133,14 +157,19 @@
       "kind": "draught",
       "x": -5.77,
       "y": 5.28,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "vigil_draught",
       "kind": "draught",
       "x": 6.75,
       "y": -4.68,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -149,6 +178,7 @@
       "kind": "draught",
       "x": 3.06,
       "y": -5.58,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -157,6 +187,7 @@
       "kind": "draught",
       "x": -0.09,
       "y": -6.75,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -165,14 +196,19 @@
       "kind": "draught",
       "x": 5.13,
       "y": -6.07,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 9
+      "xp": 9,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "stillwing_draught",
       "kind": "draught",
       "x": -8.97,
       "y": -0.51,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -181,6 +217,7 @@
       "kind": "draught",
       "x": 2.07,
       "y": -7.49,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -189,6 +226,7 @@
       "kind": "draught",
       "x": 4.12,
       "y": -7.98,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     },
@@ -197,6 +235,7 @@
       "kind": "draught",
       "x": 0.47,
       "y": -8.94,
+      "z": 0,
       "radius": 1.0,
       "xp": 9
     }
@@ -205,16 +244,19 @@
     {
       "x": -5,
       "y": -5,
+      "z": 0,
       "radius": 1.4
     },
     {
       "x": -2.5,
       "y": -7.5,
+      "z": 0,
       "radius": 1.1
     },
     {
       "x": -7.5,
       "y": -2.5,
+      "z": 0,
       "radius": 1.1
     }
   ],
