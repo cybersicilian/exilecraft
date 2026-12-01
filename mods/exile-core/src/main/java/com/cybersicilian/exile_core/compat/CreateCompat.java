@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.simibubi.create.content.equipment.goggles.GogglesItem;
 import net.neoforged.bus.api.IEventBus;
 
 /**
  * Create (mod id {@code create}). Engineering: placing a machine from {@code machine_xp/create.json} pays its builder
  * (via {@link MachineBuilding}); zinc ore trains Mining ({@code skill_xp/create.json}); seats, toolboxes and the
  * schematic table are furniture ({@code furniture/create.json}). Deployers act as fake players and train nothing.
+ * Engineering's diagnose unlock ({@link Diagnose}) counts a held wrench as goggles, so Create's overlay reads machines.
  *
  * <p>TODO(first runs): Create fires no event when a machine finishes a recipe, and its API has no hook for it. The
  * press, mixer, millstone, crushing wheels, fan, spout, deployer and mechanical crafter should each call
@@ -16,7 +18,9 @@ import net.neoforged.bus.api.IEventBus;
 final class CreateCompat {
     private CreateCompat() {}
 
-    static void init(IEventBus game) {
+    static void init(IEventBus modBus, IEventBus game) {
+        Diagnose.init(modBus);
+        GogglesItem.addIsWearingPredicate(Diagnose::reads);
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }
 }
