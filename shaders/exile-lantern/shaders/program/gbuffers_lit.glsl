@@ -121,11 +121,11 @@ void main() {
     s.screen = gl_FragCoord.xy;
 
 #ifdef WORLD_SURFACE
-    bool allowGenerated = true;
+    float generatedFade = generatedReliefFade(length(playerPos));
 #else
-    bool allowGenerated = false; // entities and held items use real maps only
+    float generatedFade = 0.0; // entities and held items use real maps only
 #endif
-    Material mt = readMaterial(m, s.albedo, uv, sprite, tbn, allowGenerated);
+    Material mt = readMaterial(m, s.albedo, uv, sprite, tbn, generatedFade);
     s.shadeNormal = mt.normal;
     s.smoothness = mt.smoothness;
     s.f0 = mt.f0;

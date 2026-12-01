@@ -191,11 +191,9 @@ void main() {
         float depthIn = max(dist1 - dist0, 0.0);
         vec2 rcoord = coord + n.xy * 0.035 * saturate(depthIn / 6.0) / max(dist0 * 0.05, 1.0);
         float rd = texture(depthtex1, rcoord).r;
-        if (rd < d0) rcoord = coord; // never pull in what is above the water
+        if (rd < d0) { rcoord = coord; rd = d1; } // never pull in what is above the water
         base = texture(colortex0, rcoord).rgb;
-        vec3 rview = screenToView(vec3(rcoord, texture(depthtex1, rcoord).r));
-        float through = max(length(rview) - dist0, 0.0);
-        if (texture(depthtex1, rcoord).r >= 1.0) through = 64.0;
+        float through = rd >= 1.0 ? 64.0 : max(length(screenToView(vec3(rcoord, rd))) - dist0, 0.0);
         vec3 absorb = waterAbsorb(through);
         base = base * absorb + waterScatter(ds, pl, skyLight) * (1.0 - absorb);
     } else {

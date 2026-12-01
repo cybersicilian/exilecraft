@@ -32,7 +32,7 @@ vec3 sampleShadow(vec3 playerPos, vec3 worldNormal, float NdotL, vec2 screenCoor
     sp = distortShadow(sp) * 0.5 + 0.5;
     sp.z -= 0.00012;
 
-    float angle = hash12(screenCoord) * TAU; // fixed per pixel, so it reads as grain, not crawl
+    float angle = ign(screenCoord) * TAU; // fixed per pixel (no crawl), evenly spread so the penumbra reads smooth
     mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
     float radius = 1.2 / float(shadowMapResolution) * mix(1.0, 2.4, smoothstep(10.0, shadowDistance, dist));
 

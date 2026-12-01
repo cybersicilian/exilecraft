@@ -83,3 +83,5 @@ option.SOOT_FLOOR=Soot Blacks
 option.SOOT_FLOOR.comment=Blacks rest on soot; the pack never uses pure black.
 option.VIGNETTE=Page Edge
 option.PARCHMENT_GRAIN=Paper Grain
+option.SHARPEN=Sharpen
+option.SHARPEN.comment=Crisper far textures and fog-softened land; backs off on hard edges so outlines never ring. 0 off.
