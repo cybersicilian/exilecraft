@@ -53,6 +53,7 @@ neoForge {
             // leaves them out (#1064). Each flag's mod ids, as their jars' neoforge.mods.toml name them.
             def optional = [
                 withTide : ['tide'],
+                withAquamirae: ['aquamirae', 'fragmentum', 'geckolib'],
                 withMagic: ['botania', 'ars_nouveau', 'neovitae', 'patchouli', 'modonomicon', 'create',
                             'create_dragons_plus', 'create_enchantment_industry'],
                 withCelestech: ['celestech'],
@@ -209,6 +210,14 @@ dependencies {
     if (project.hasProperty('withTide')) {
         localRuntime files(project.withTide ?: '../tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar')
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+    }
+    // Aquamirae 7.2.13 (k23mNPhZ/lKu7coya; the Maze Mother and Captain Cornelia) with Fragmentum 5.4.0 (49C5QgTK/kCXNhuIV)
+    // and GeckoLib 4.9.5 (8BmcQJ2H/fTQxFFMT), as pinned in pack/mods/: in the dev run only with -PwithAquamirae, beside
+    // -PwithTide (runs BossCatchGameTest, #1165). Core names none of their classes; the boss catch is Tide data.
+    if (project.hasProperty('withAquamirae')) {
+        localRuntime 'maven.modrinth:k23mNPhZ:lKu7coya'
+        localRuntime 'maven.modrinth:49C5QgTK:kCXNhuIV'
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
     }
     // Create 6.0.10 (LNytGWDc/UjX6dr61; MIT) and Create: Integrated Farming 1.4.4 (9k1pAsfR/3WTN4xaW; LGPL-3.0-or-later), as
     // pinned in pack/mods/: the fishing net's Netter gates (#1062). Soft: only compat/cif and mixin/compat/cif name

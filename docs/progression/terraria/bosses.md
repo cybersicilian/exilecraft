@@ -213,6 +213,9 @@ no core, never a gate; drops per BRIEF rule 9).
    depth and plays the line. No new boss. The Enhanced Celestials blood
    moon, once it is the Dissonance surge, is the natural moon condition. Terraria shape: Duke Fishron, the Old Duke,
    the Blood Moon fishing minis.
+   **Built (#1165):** Tide fork change 11 (`CreatureCatchData`, `tide:bait`, `tide:fluid_volume`); Core's
+   `data/tide/fishing/creatures/`: the Maze Mother (esca, deep maze water), Cornelia (Ship Graveyard Echo, full-moon
+   nights), the Hullbreaker (lanternfish, the chasm's big water); defaults in `design-calls-sweep-1130.md`.
 4. **The Act 2 side boss sits in an Act 3 ring.** *Act 2, the Settling ring. Size S.* The Thrummother's Waxen
    Hollows place in "jungle and Verdigris Wilds climates" (`04` line 19), and `rings/overworld.json` holds every jungle
    and `verdigris_wilds` in the frontier ring (Acts 3-4). Add Settling sites: Heathmoor (heather honey and bees,

@@ -97,6 +97,19 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
     Another mod gets the roller by sending `"catch_roller"` a `Consumer<Function<LootParams, List<ItemStack>>>`.
     Exile Core's Night Lines (#1152) uses it.
 
+11. **Creatures on the line.** `data/fishing/CreatureCatchData` (new, `data/<ns>/fishing/creatures/`) is a catch that
+    spawns an entity at the bobber instead of an item (#1165): `entity`, `conditions`, `modifiers`, `weight`, `quality`,
+    `associated_mods` as crates have them, and `surface_ticks` (default 60). It joins the weighted pick with fish, loot
+    and crates. Two new conditions serve it and any fish: `tide:bait` (`items`: ids or `#tags` the rod's bait must hold,
+    the lure that calls it) and `tide:fluid_volume` (`min` blocks of the bobber's fluid within `radius` (4) and `depth`
+    (6) under the bobber). Fair by default: it bites only where its box fits in water at the bobber, and in at least
+    `CreatureCatchData.DEFAULT_ROOM` (200 blocks in 9 x 9 x 6) unless its file names its own `tide:fluid_volume`.
+    `TideFishingHook` gains a last `CatchType.CREATURE`: the bite is a heavy splash (let it go and the lure is kept);
+    reeled in, `CreatureSurfacing` drags the bobber under and boils the water for `surface_ticks`, then the creature
+    comes up at the bobber facing the angler and the lure is spent. `CreatureSurfacing.hook(Entity, ResourceLocation)`
+    hooks a named creature on a hook for GameTests. Hookless rolls (change 10) never pick a creature. Exile Core ships
+    the pack's three (the Maze Mother, Captain Cornelia, the Hullbreaker) and their lures' bait files.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

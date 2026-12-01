@@ -1,6 +1,7 @@
 package com.li64.tide.data;
 
 import com.li64.tide.data.fishing.CrateData;
+import com.li64.tide.data.fishing.CreatureCatchData;
 import com.li64.tide.data.fishing.FishingLootData;
 import com.li64.tide.data.loaders.AbstractDataLoader;
 import com.li64.tide.data.loaders.FishDataLoader;
@@ -22,6 +23,8 @@ public class TideData {
     public static FishDataLoader FISH = registerDataLoader(new FishDataLoader("fishing/fish"));
     public static LayeredDataLoader<FishingLootData> FISHING_LOOT = registerDataLoader(LayeredDataLoader.of("fishing/loot", FishingLootData.CODEC));
     public static LayeredDataLoader<CrateData> CRATES = registerDataLoader(LayeredDataLoader.of("fishing/crates", CrateData.CODEC));
+    // Friendsgiving fork (FORK.md, change 11): creatures fished up at the bobber.
+    public static LayeredDataLoader<CreatureCatchData> CREATURES = registerDataLoader(LayeredDataLoader.of("fishing/creatures", CreatureCatchData.CODEC));
     public static FlatDataLoader<BaitData> BAIT = registerDataLoader(FlatDataLoader.of("bait", BaitData.CODEC));
     public static FlatDataLoader<AccessoryData> ACCESSORIES = registerDataLoader(FlatDataLoader.of("rod_accessories", AccessoryData.CODEC));
 

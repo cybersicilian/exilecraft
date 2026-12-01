@@ -990,3 +990,28 @@ Defaults taken for `terraria/world-and-events.md` thin spot 3 (call 3 left at it
 5. **It pays in coin by wave**, since its answer is the whole defence, not one piece: a silver coin per invader,
    four more from the sixth wave, a gold coin from the eleventh (coins come from mob drops, README). After the
    Warden (`killed/minecraft:warden`, Act 6); after one ends it can't be rung again for three days.
+
+## The boss catch (#1165)
+Thin spot 3 (`terraria/bosses.md`), Ian's (a). Tide's fork gains a catch that spawns a creature at the bobber (FORK.md
+change 11) and two conditions, `tide:bait` (the lure) and `tide:fluid_volume` (the water body). Core ships the three
+files (`data/tide/fishing/creatures/`) and their lures' bait files. Defaults taken without a card:
+
+1. **One read each, plus a lure and a place.** The Maze Mother (Act 4) takes an **esca**, an anglerfish's own lure, in
+   Ice Maze water; her read is **depth** (300 water blocks in the 11 x 11 box 8 deep under the bobber). Captain
+   Cornelia (Act 5) takes a **Ship Graveyard Echo** in Ice Maze water; her read is the **moon**: night, full or nearly
+   full (phases 7, 0, 1). The Hullbreaker (Act 5) takes a **lanternfish**, the chasm's own fish, in the Abyssal Chasm;
+   its read is **size** (800 blocks in 13 x 13 x 10). The chasm is under the sea, so its road is an air pocket built
+   there over open chasm water (the `the-deep` problem's build road, used as a fishing hut).
+2. **Beside, not in place of, the Shell Horn.** The horn still calls Cornelia; the line is a second road.
+3. **Fair by default.** Any creature catch bites only where its body fits in water at the bobber, and in at least 200
+   water blocks (9 x 9 x 6) unless its file names its own volume, so never in a tiny pond. The bite is a heavy splash;
+   letting the line go slack lets it go and keeps the lure. Reeled in, the bobber is dragged under and the water boils
+   for 3 s (the Hullbreaker 4 s) before it comes up at the bobber facing the angler; the lure is spent only then.
+4. **Likely once set up.** Weight 300 against Tide's fish (85) and loot, so with the lure on in the right water most
+   bites are the boss; a fish that bites first still eats the lure, as bait is eaten.
+5. **No Fishing-level gate.** The lure, the place and the condition are the gate (soft gates). Boss catches give no
+   Fishing XP and post no catch event; the fight pays.
+6. **No moon condition from the blood moon yet.** Enhanced Celestials' blood moon is not the Dissonance surge yet;
+   when it is, its moon is the natural condition for a later catch (thin spot 7's Old Grouper).
+7. **Ledger and problems.** No ledger row changes (bait files are data, the bosses keep their rows); `problems.json`
+   has no reach-the-boss problem for these three, so no road was added.

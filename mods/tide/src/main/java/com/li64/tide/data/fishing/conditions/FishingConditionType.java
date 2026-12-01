@@ -27,6 +27,9 @@ public interface FishingConditionType<T extends FishingCondition> {
     FishingConditionType<BlockNearbyCondition> BLOCK_NEARBY = register("block_nearby", BlockNearbyCondition.CODEC);
     FishingConditionType<SeasonsCondition> SEASONS = register("seasons", SeasonsCondition.CODEC);
     FishingConditionType<EnchantmentsCondition> HAS_ENCHANTMENTS = register("has_enchantments", EnchantmentsCondition.CODEC);
+    // Friendsgiving fork (FORK.md, change 11): a lure, and room to fish up a creature.
+    FishingConditionType<BaitCondition> BAIT = register("bait", BaitCondition.CODEC);
+    FishingConditionType<FluidVolumeCondition> FLUID_VOLUME = register("fluid_volume", FluidVolumeCondition.CODEC);
 
     static void register() {
         Tide.LOG.info("Registering fishing conditions");
