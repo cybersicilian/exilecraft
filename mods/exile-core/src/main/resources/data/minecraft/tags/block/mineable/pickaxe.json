@@ -25,6 +25,7 @@
     "exile_core:breaker",
     "exile_core:retort",
     "exile_core:roasting_hearth",
-    "exile_core:cupel_hearth"
+    "exile_core:cupel_hearth",
+    "exile_core:vent_cap"
   ]
 }

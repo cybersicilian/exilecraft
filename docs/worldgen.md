@@ -134,6 +134,19 @@ drill carbide as boss and hangar loot only (Act 9); each Reach has one exotic fo
 glass, charged copper, starlit crystal; Act 10); and the maps and bosses give exotic materials that never generate in
 the world. Create: Ore Excavation's endless veins and the asteroid rockets mine only their own rung's metals.
 
+**Geothermal vents (#1118).** Exile Core's `exile_core:geothermal_vent`, Satisfactory's geyser as a site: a glowing
+fissure set into the floor that breathes steam, can't be broken, pushed or carried, and drops nothing. Placed by
+`data/exile_core/worldgen` (`simple_block`, scanning down from air onto `#exile_core:geothermal_vent_ground`, Nether stone
+or deepslate and sculk, never a structure's bricks) in `underground_decoration`:
+
+| Where | Rarity | Tries | Height | Ring |
+| --- | --- | --- | --- | --- |
+| Every Nether biome (`#minecraft:is_nether`) | 1 chunk in 16 | 4 | 8 above the floor to 16 below the roof | none (the Nether has no rings) |
+| The deep dark (`minecraft:deep_dark`) | 1 chunk in 4 | 4 | -60 to 0 | Outlands (Act 7) out |
+
+A vent does nothing alone: the Act 7 vent cap (nickel, engineering bench) set on it heats a Create boiler with no fuel,
+so Nether vents seen from Act 4 are a promise, like the deep diamond below.
+
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
 

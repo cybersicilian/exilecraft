@@ -1909,3 +1909,32 @@ column in [README.md](README.md) now reads as the previous act's boss drop.
    What's left is MineTorio, whose jar the sweep index lacks: a namespace a partial index has no ids for prints one
    NOTE. Without an index the checker runs its index-free half, now a CI step.
 
+## Geothermal vents (#1118; lane vents96)
+
+Satisfactory's geothermal generator on a geyser (`design-calls-factory-games.md` row 5, Act 7). Code: Exile Core
+`power.GeothermalVents`, `GeothermalVentBlock`, `VentCapBlock`; the boiler hook in `compat.CreateCompat`.
+
+1. **One verb: cap a vent.** A vent cap on a geothermal vent is a Create boiler heater as hot as a seething blaze
+   burner (heat 2) that never needs feeding; anywhere else it is a cold lid. No new generator: Create's boiler and
+   steam engine stay the one steam road (the ledger cut Oritech's steam engine and New Age's stirling engine for it),
+   so a vent gives rotation, and FE through the alternator, like any boiler. A 1x1 tank four high runs one engine at
+   level 1; a 2x2 two high (eight blocks) takes the cap's full heat.
+2. **Placement: a small vanilla feature, not a scan of real heat.** The leaner of the two roads (the coordinator's
+   course correction after Resource Nodes was cut): one `simple_block` feature scanning down onto Nether stone or deep
+   dark deepslate and sculk, about one site per 16 Nether chunks and four tries per deep-dark chunk in four. Reading
+   lava under the cap (as the miner reads ore) would need no worldgen, but lava is placeable, so the source would not
+   be site-bound, and it would compete with Create's passive lava heat. Vents are unbreakable and unmovable with no
+   drop, so each stays where the world put it: finite per region, endless per site.
+3. **Where the act gate sits.** The Nether (Act 4) has no rings, so its vents are found early; the cap (nickel, Act 7,
+   engineering bench, Engineering 46) is the gate (rule 5). Deep-dark vents also wait for the Outlands ring (Act 7).
+4. **No purity, no fluctuation.** Ian cut node purity (row 4), so every vent is the same. Satisfactory's geothermal
+   output swings; here a swing would stall a Create network that is built to the boiler's level, so heat stays steady.
+5. **Feedback** (Cues, no text): a cap set on a vent settles with a hiss and a gout of steam and then leaks steam from
+   its skirt; set anywhere else, the knock and a ghost of the vent it wants. An open vent breathes steam, hisses and
+   spits embers, and scalds a player standing on it without sneaking, as magma does.
+6. **Art** from the generators: the vent's top and side in `tools/textures/designs_wild.py` (family `geothermal`), the
+   cap in `fe_machines.py` (which also gets back its `housing` helper, lost when the node pressurizer was cut).
+7. **Tests** (not run: agent test runs are on hold): GameTests in `compat.VentCapGameTest` (batch
+   `exile_geothermal_vent`, needs Create: `-PwithIntegratedFarming`): `aCappedVentRunsASteamEngineWithNoFuel` (a
+   four-high tank on a capped vent, an engine and its shaft, water poured in each tick; the shaft turns) and
+   `aCapOffAVentIsCold` (the same on stone: heat -1, the shaft still after 300 ticks).

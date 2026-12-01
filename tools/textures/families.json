@@ -92,6 +92,10 @@
    {"out": "block/forge_pillar_top", "draw": "forge_pillar_top", "compare": "block/purpur_pillar_top"},
    {"out": "block/cut_forge_stone", "block": "cut_forge_stone", "draw": "cut_forge_stone", "compare": "block/smooth_stone", "role": "create_cut"}
   ]},
+  {"name": "geothermal", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/geothermal_vent", "draw": "geothermal_vent", "compare": "block/magma"},
+   {"out": "block/geothermal_vent_side", "draw": "geothermal_vent_side", "compare": "block/basalt_side"}
+  ]},
   {"name": "kilns", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "stone", "members": [
     {"out": "block/kiln_hatch_front", "draw": "kiln_hatch_front", "compare": "block/furnace_front"},
     {"out": "block/kiln_hatch_front_lit", "draw": "kiln_hatch_front_lit", "compare": "block/furnace_front_on", "glow_model": false},

@@ -1755,11 +1755,24 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:geothermal_vent",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:resonance_coil",
       "act": 7,
       "change": "keep",
       "skill": "engineering",
       "level": 46
+    },
+    {
+      "id": "exile_core:vent_cap",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a",

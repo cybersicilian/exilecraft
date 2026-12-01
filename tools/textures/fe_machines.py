@@ -9,6 +9,9 @@ helpers (plate, bands, rivet), so it sits with the steel family the laser grid a
 - Breaker (`exile_core:breaker`, #1117): a riveted steel box. The front is a sunk panel with a dark slot and a
   plastic handle in it, up when closed and down when tripped, under a sight window that shows green when it passes
   current and red when it has tripped; the top (line) and bottom (load) each carry one terminal bushing.
+- Vent cap (`exile_core:vent_cap`, #1118): a riveted steel hood. The sides are the breaker's vessel with three louvres
+  low down where the vent glows through; the top, where a boiler stands, a nickel heat plate in a copper flange; the
+  underside an open throat glowing ember.
 
     python3 tools/textures/fe_machines.py                # write the textures
     python3 tools/textures/fe_machines.py --sheet <png>  # also a review sheet: 8x, 3x3 tiled, the block beside vanilla
@@ -65,6 +68,19 @@ def decal(c: Canvas, art: list[str], x0: int, y0: int, legend: Legend) -> None:
         for dx, ch in enumerate(row):
             if ch != ".":
                 c.mat[y0 + dy, x0 + dx], c.idx[y0 + dy, x0 + dx] = legend[ch]
+
+
+def housing(seed: int) -> Canvas:
+    """A riveted steel vessel's side: a deep cap band, the body, a base band; lit top-left, the body a shade behind
+    the bands that hoop it. The breaker's sides and the vent cap's (restored: the node pressurizer that drew it first
+    was cut with Resource Nodes)."""
+    label, seam = bands([3, 11, 2])
+    c = plate("steel", label, seam, streaks(seed, 0, [3, 4, 5], [2, 6, 2], run=(3, 7)))
+    c.shift(label == 2, -1, 2, 6)
+    for x in (2, 7, 12):
+        rivet(c, x, 0)
+        rivet(c, x, 14)
+    return c
 
 
 # ---------------------------------------------------------------- grid interface (transformer)
@@ -173,6 +189,46 @@ def breaker_terminal(seed: int) -> Canvas:
     return c
 
 
+# ---------------------------------------------------------------- vent cap (#1118)
+
+def vent_cap_side() -> Canvas:
+    """The hood's side: the riveted vessel, with three louvres low in the body where the vent's glow shows through."""
+    c = housing(1541)
+    for x0 in (2, 7, 12):
+        slot = (XX >= x0) & (XX <= x0 + 2) & (YY >= 10) & (YY <= 11)
+        c.set(slot & (YY == 10), 0, "steel")  # the louvre's shadowed lip
+        c.set(slot & (YY == 11), 1, "ember")
+        c.set((XX >= x0) & (XX <= x0 + 2) & (YY == 12), 5, "steel")  # the lit sill under it
+    return c
+
+
+def vent_cap_top() -> Canvas:
+    """The hood's top, where the boiler stands: a riveted steel plate round a raised nickel heat plate in a copper
+    flange, lit from the top-left."""
+    label, seam = inset_panel(1)
+    c = plate("steel", label, seam, clumps(1551, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
+    for x, y in ((1, 1), (13, 1), (1, 13), (13, 13)):
+        rivet(c, x, y)
+    r = dist(7.5, 7.5)
+    lit_ring(c, (r < 5.0) & (r >= 3.8), "copper", 7.5, 7.5, 1, 3, 5)
+    c.set(r < 3.8, clumps(1553, [3, 4], [3, 2], grain=1), "nickel")
+    c.idx[(r < 3.8) & ((XX - 7.5) + (YY - 7.5) < -3.0)] = 5
+    return c
+
+
+def vent_cap_bottom() -> Canvas:
+    """The hood's underside, on the vent: a riveted plate round an open throat glowing ember."""
+    label, seam = inset_panel(2)
+    c = plate("steel", label, seam, clumps(1561, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
+    for x, y in ((1, 1), (12, 1), (1, 12), (12, 12)):
+        rivet(c, x, y)
+    r = dist(7.5, 7.5)
+    lit_ring(c, (r < 4.2) & (r >= 3.2), "steel", 7.5, 7.5, 1, 2, 4, sunk=True)
+    c.set(r < 3.2, 3, "ember")
+    c.idx[r < 1.6] = 4
+    return c
+
+
 DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
     "grid_interface_side": (MANIFOLD, grid_interface_side),
     "grid_interface_top": (MANIFOLD, grid_interface_top),
@@ -182,9 +238,12 @@ DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
     "breaker_side": (CORE, breaker_side),
     "breaker_top": (CORE, lambda: breaker_terminal(1521)),
     "breaker_bottom": (CORE, lambda: breaker_terminal(1531)),
+    "vent_cap_top": (CORE, vent_cap_top),
+    "vent_cap_side": (CORE, vent_cap_side),
+    "vent_cap_bottom": (CORE, vent_cap_bottom),
 }
 # name -> vanilla compare
-BLOCKS = {"grid_interface": "block/smithing_table", "breaker": "block/smoker"}
+BLOCKS = {"grid_interface": "block/smithing_table", "breaker": "block/smoker", "vent_cap": "block/blast_furnace"}
 
 
 # ---------------------------------------------------------------- review sheet
@@ -224,7 +283,7 @@ def sheet(made: dict[str, Image.Image], path: Path) -> None:
         for name, im in row:
             big = im if im.width == 128 else im.resize((128, 128), Image.NEAREST)
             out.alpha_composite(big, (x, y))
-            d.text((x, y + 130), name.replace("grid_interface_", "").replace("breaker_", ""),
+            d.text((x, y + 130), name.replace("grid_interface_", "").replace("breaker_", "").replace("vent_cap_", ""),
                    fill=(220, 220, 220, 255))
             x += 152
         x = 8

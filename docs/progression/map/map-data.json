@@ -27220,16 +27220,16 @@
    "mods": 236
   },
   "ledger": {
-   "rows": 22250,
+   "rows": 22252,
    "byChange": {
-    "keep": 10283,
+    "keep": 10284,
     "loot": 525,
     "cut": 5331,
     "hide": 2153,
     "hook": 534,
     "merge": 819,
     "retag": 50,
-    "recipe": 1489,
+    "recipe": 1490,
     "config": 85,
     "gate": 824,
     "worldgen": 157
@@ -27338,10 +27338,10 @@
      "config": 1
     },
     "7": {
-     "keep": 371,
+     "keep": 372,
      "loot": 35,
      "hide": 127,
-     "recipe": 83,
+     "recipe": 84,
      "worldgen": 4,
      "gate": 26,
      "config": 1,
@@ -27452,7 +27452,7 @@
      "0": 3,
      "6": 1,
      "4": 19,
-     "7": 12
+     "7": 14
     },
     "decor": {
      "0": 1191,
