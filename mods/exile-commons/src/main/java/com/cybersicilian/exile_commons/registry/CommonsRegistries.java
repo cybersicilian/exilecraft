@@ -68,26 +68,32 @@ public final class CommonsRegistries {
     public static final Supplier<BlockEntityType<TradePostBlockEntity>> TRADE_POST_ENTITY = BLOCK_ENTITIES.register("trade_post",
             () -> BlockEntityType.Builder.of(TradePostBlockEntity::new, TRADE_POST.get()).build(null));
 
-    // 100 of a coin make one of the next, so a stack of 100 is the most you'd ever hold of one kind.
-    public static final DeferredItem<CoinItem> COPPER_COIN = ITEMS.register("copper_coin",
-            () -> new CoinItem(Coins.Kind.COPPER, new Item.Properties().stacksTo(100)));
-    public static final DeferredItem<CoinItem> SILVER_COIN = ITEMS.register("silver_coin",
-            () -> new CoinItem(Coins.Kind.SILVER, new Item.Properties().stacksTo(100)));
-    public static final DeferredItem<CoinItem> GOLD_COIN = ITEMS.register("gold_coin",
-            () -> new CoinItem(Coins.Kind.GOLD, new Item.Properties().stacksTo(100).rarity(Rarity.UNCOMMON)));
-    // The top coin is a diamond chip, not a platinum coin (Ian, 2026-11-29); saves from before keep theirs (aliases).
-    public static final DeferredItem<CoinItem> DIAMOND_CHIP = ITEMS.register("diamond_chip",
+    // The money (Ian, 2026-12-01): four gems sealed in glass beads, not metal coins. 100 of a bead make one of the
+    // next, so a stack of 100 is the most you'd ever hold of one kind. The code keeps the word "coin" for the money.
+    public static final DeferredItem<CoinItem> GARNET_BEAD = ITEMS.register("garnet_bead",
+            () -> new CoinItem(Coins.Kind.GARNET, new Item.Properties().stacksTo(100)));
+    public static final DeferredItem<CoinItem> TOPAZ_BEAD = ITEMS.register("topaz_bead",
+            () -> new CoinItem(Coins.Kind.TOPAZ, new Item.Properties().stacksTo(100)));
+    public static final DeferredItem<CoinItem> SAPPHIRE_BEAD = ITEMS.register("sapphire_bead",
+            () -> new CoinItem(Coins.Kind.SAPPHIRE, new Item.Properties().stacksTo(100).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<CoinItem> DIAMOND_BEAD = ITEMS.register("diamond_bead",
             () -> new CoinItem(Coins.Kind.DIAMOND, new Item.Properties().stacksTo(100).rarity(Rarity.RARE)));
 
-    // Coin piles: a coin set down on a block (Create Deco's coin stacks, merged into the pack's four coins).
-    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> COPPER_COIN_PILE = pile("copper_coin_pile", Coins.Kind.COPPER, MapColor.COLOR_ORANGE);
-    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> SILVER_COIN_PILE = pile("silver_coin_pile", Coins.Kind.SILVER, MapColor.METAL);
-    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> GOLD_COIN_PILE = pile("gold_coin_pile", Coins.Kind.GOLD, MapColor.GOLD);
-    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> DIAMOND_CHIP_PILE = pile("diamond_chip_pile", Coins.Kind.DIAMOND, MapColor.DIAMOND);
+    // Bead piles: beads set down on a block (Create Deco's coin stacks, merged into the pack's four kinds). They glow.
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> GARNET_BEAD_PILE = pile("garnet_bead_pile", Coins.Kind.GARNET, MapColor.COLOR_RED);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> TOPAZ_BEAD_PILE = pile("topaz_bead_pile", Coins.Kind.TOPAZ, MapColor.COLOR_ORANGE);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> SAPPHIRE_BEAD_PILE = pile("sapphire_bead_pile", Coins.Kind.SAPPHIRE, MapColor.LAPIS);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> DIAMOND_BEAD_PILE = pile("diamond_bead_pile", Coins.Kind.DIAMOND, MapColor.DIAMOND);
 
     static {
-        ITEMS.addAlias(ExileCommons.id("platinum_coin"), ExileCommons.id("diamond_chip"));
-        BLOCKS.addAlias(ExileCommons.id("platinum_coin_pile"), ExileCommons.id("diamond_chip_pile"));
+        // Saves from before keep their money: each coin becomes the bead of the same worth (and the platinum coin,
+        // the diamond chip's name before 2026-11-29, the diamond bead).
+        String[][] renamed = {{"copper_coin", "garnet_bead"}, {"silver_coin", "topaz_bead"}, {"gold_coin", "sapphire_bead"},
+                {"diamond_chip", "diamond_bead"}, {"platinum_coin", "diamond_bead"}};
+        for (String[] r : renamed) {
+            ITEMS.addAlias(ExileCommons.id(r[0]), ExileCommons.id(r[1]));
+            BLOCKS.addAlias(ExileCommons.id(r[0] + "_pile"), ExileCommons.id(r[1] + "_pile"));
+        }
     }
 
     public static final DeferredItem<com.cybersicilian.exile_commons.world.CoinCannonItem> COIN_CANNON = ITEMS.register("coin_cannon",
@@ -112,27 +118,29 @@ public final class CommonsRegistries {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRADE_POST_ENTITY.get(), (post, side) -> post.items());
     }
 
+
     private static DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> pile(String name, Coins.Kind kind, MapColor color) {
         return BLOCKS.registerBlock(name, p -> new com.cybersicilian.exile_commons.world.CoinPileBlock(kind, p),
-                BlockBehaviour.Properties.of().mapColor(color).strength(0.3f).sound(SoundType.CHAIN).noOcclusion()
+                BlockBehaviour.Properties.of().mapColor(color).strength(0.3f).sound(SoundType.SMALL_AMETHYST_BUD).noOcclusion()
+                        .lightLevel(s -> com.cybersicilian.exile_commons.world.CoinPileBlock.light(s))
                         .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
     }
 
     public static com.cybersicilian.exile_commons.world.CoinPileBlock pile(Coins.Kind kind) {
         return switch (kind) {
-            case COPPER -> COPPER_COIN_PILE.get();
-            case SILVER -> SILVER_COIN_PILE.get();
-            case GOLD -> GOLD_COIN_PILE.get();
-            case DIAMOND -> DIAMOND_CHIP_PILE.get();
+            case GARNET -> GARNET_BEAD_PILE.get();
+            case TOPAZ -> TOPAZ_BEAD_PILE.get();
+            case SAPPHIRE -> SAPPHIRE_BEAD_PILE.get();
+            case DIAMOND -> DIAMOND_BEAD_PILE.get();
         };
     }
 
     public static CoinItem coin(Coins.Kind kind) {
         return switch (kind) {
-            case COPPER -> COPPER_COIN.get();
-            case SILVER -> SILVER_COIN.get();
-            case GOLD -> GOLD_COIN.get();
-            case DIAMOND -> DIAMOND_CHIP.get();
+            case GARNET -> GARNET_BEAD.get();
+            case TOPAZ -> TOPAZ_BEAD.get();
+            case SAPPHIRE -> SAPPHIRE_BEAD.get();
+            case DIAMOND -> DIAMOND_BEAD.get();
         };
     }
 
@@ -145,10 +153,10 @@ public final class CommonsRegistries {
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(COPPER_COIN.get());
-            event.accept(SILVER_COIN.get());
-            event.accept(GOLD_COIN.get());
-            event.accept(DIAMOND_CHIP.get());
+            event.accept(GARNET_BEAD.get());
+            event.accept(TOPAZ_BEAD.get());
+            event.accept(SAPPHIRE_BEAD.get());
+            event.accept(DIAMOND_BEAD.get());
             event.accept(OUTPOST_DEED.get());
         }
     }

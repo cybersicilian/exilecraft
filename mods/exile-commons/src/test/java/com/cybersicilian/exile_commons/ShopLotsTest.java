@@ -81,20 +81,20 @@ class ShopLotsTest {
 
     @Test
     void costsUseTheTwoLargestCoinsRoundedUp() {
-        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.COPPER, 37)), ShopLots.cost(37));
-        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.SILVER, 12), new ShopLots.Coin(Coins.Kind.COPPER, 34)),
+        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.GARNET, 37)), ShopLots.cost(37));
+        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.TOPAZ, 12), new ShopLots.Coin(Coins.Kind.GARNET, 34)),
                 ShopLots.cost(1234));
         // 1g 2s 5c: gold and silver, the five copper rounded up to a third silver.
-        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.GOLD, 1), new ShopLots.Coin(Coins.Kind.SILVER, 3)),
-                ShopLots.cost(Coins.GOLD + 205));
-        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.SILVER, 1)), ShopLots.cost(100));
+        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.SAPPHIRE, 1), new ShopLots.Coin(Coins.Kind.TOPAZ, 3)),
+                ShopLots.cost(Coins.SAPPHIRE + 205));
+        assertEquals(List.of(new ShopLots.Coin(Coins.Kind.TOPAZ, 1)), ShopLots.cost(100));
     }
 
     @Test
     void payoutsAreOneStackToTheNearestCoin() {
-        assertEquals(new ShopLots.Coin(Coins.Kind.COPPER, 100), ShopLots.payout(100));
-        assertEquals(new ShopLots.Coin(Coins.Kind.SILVER, 10), ShopLots.payout(1_040));
-        assertEquals(new ShopLots.Coin(Coins.Kind.SILVER, 11), ShopLots.payout(1_060));
-        assertEquals(new ShopLots.Coin(Coins.Kind.COPPER, 1), ShopLots.payout(0));
+        assertEquals(new ShopLots.Coin(Coins.Kind.GARNET, 100), ShopLots.payout(100));
+        assertEquals(new ShopLots.Coin(Coins.Kind.TOPAZ, 10), ShopLots.payout(1_040));
+        assertEquals(new ShopLots.Coin(Coins.Kind.TOPAZ, 11), ShopLots.payout(1_060));
+        assertEquals(new ShopLots.Coin(Coins.Kind.GARNET, 1), ShopLots.payout(0));
     }
 }

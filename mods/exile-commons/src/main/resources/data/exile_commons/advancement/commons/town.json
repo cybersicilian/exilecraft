@@ -2,7 +2,7 @@
   "parent": "exile_commons:commons/root",
   "display": {
     "icon": {
-      "id": "exile_commons:copper_coin"
+      "id": "exile_commons:garnet_bead"
     },
     "title": {
       "translate": "exile_commons.adv.commons.town"
@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "exile_commons:copper_coin",
+        "match": "exile_commons:garnet_bead",
         "count": 1
       }
     },

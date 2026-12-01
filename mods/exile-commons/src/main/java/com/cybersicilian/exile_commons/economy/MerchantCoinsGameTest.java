@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Exile Core's merchant hook (#640) with Commons' coins in the pack: another mod's emerald prices and emerald payouts
- * become coins at the data rate (an emerald is a silver coin), and stock and uses carry over.
+ * become coins at the data rate (an emerald is a topaz bead), and stock and uses carry over.
  */
 @GameTestHolder(ExileCommons.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -39,7 +39,7 @@ public final class MerchantCoinsGameTest {
                 "3 emeralds should cost 300 copper in coins, not " + ShopPrice.coins(buy));
         helper.assertTrue(buy.getResult().is(Items.COD) && buy.getMaxUses() == 12, "the goods and stock stay");
         helper.assertTrue(ShopPrice.buysFromPlayer(sell) && ShopPrice.payout(sell) == 100,
-                "an emerald payout should be a silver coin, not " + ShopPrice.payout(sell));
+                "an emerald payout should be a topaz bead, not " + ShopPrice.payout(sell));
         helper.assertTrue(offers.get(2) == untouched, "an offer with no emerald is left alone");
         helper.assertTrue(offers.stream().noneMatch(o -> o.getCostA().is(Items.EMERALD) || o.getResult().is(Items.EMERALD)),
                 "no emerald is left in the offers");

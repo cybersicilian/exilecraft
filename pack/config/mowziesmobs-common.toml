@@ -14,7 +14,7 @@
 
 [mobs.umvuthi]
 	# The Sun's Blessing is bought with coins, not gold blocks (rule 8: trades are coins), priced by worth.
-	trade_which_item = "exile_commons:gold_coin"
+	trade_which_item = "exile_commons:sapphire_bead"
 	trade_how_many = 7
 
 	[mobs.umvuthi.biome_config]

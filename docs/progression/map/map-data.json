@@ -15067,7 +15067,7 @@
    "name": "Create's melt and pour",
    "pillar": "make",
    "act": 1,
-   "role": "Every metal the pack melts (42) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 10 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
+   "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 12 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
    "gap": "",
    "takes": [
     {
@@ -27610,16 +27610,16 @@
    "mods": 242
   },
   "ledger": {
-   "rows": 23470,
+   "rows": 23505,
    "byChange": {
-    "keep": 10905,
+    "keep": 10916,
     "loot": 526,
     "cut": 5558,
     "hide": 2343,
     "hook": 560,
     "merge": 868,
     "retag": 50,
-    "recipe": 1578,
+    "recipe": 1602,
     "config": 85,
     "gate": 839,
     "worldgen": 158
@@ -27653,8 +27653,8 @@
     "4": {
      "loot": 142,
      "merge": 88,
-     "recipe": 197,
-     "keep": 1020,
+     "recipe": 201,
+     "keep": 1022,
      "worldgen": 13,
      "hook": 29,
      "hide": 92,
@@ -27664,10 +27664,10 @@
     },
     "5": {
      "loot": 85,
-     "keep": 648,
+     "keep": 651,
      "hide": 150,
      "retag": 3,
-     "recipe": 83,
+     "recipe": 90,
      "config": 13,
      "gate": 85,
      "hook": 36,
@@ -27676,8 +27676,8 @@
     },
     "8": {
      "loot": 25,
-     "keep": 410,
-     "recipe": 52,
+     "keep": 412,
+     "recipe": 56,
      "gate": 141,
      "hide": 138,
      "worldgen": 19,
@@ -27730,10 +27730,10 @@
      "config": 1
     },
     "7": {
-     "keep": 375,
+     "keep": 376,
      "loot": 35,
      "hide": 131,
-     "recipe": 90,
+     "recipe": 92,
      "worldgen": 4,
      "gate": 46,
      "config": 1,
@@ -27744,8 +27744,8 @@
     },
     "9": {
      "hook": 74,
-     "recipe": 36,
-     "keep": 148,
+     "recipe": 43,
+     "keep": 151,
      "retag": 1,
      "hide": 36,
      "gate": 142,
@@ -27927,14 +27927,14 @@
     "gear": {
      "1": 177,
      "0": 307,
-     "4": 90,
-     "8": 41,
+     "4": 92,
+     "8": 43,
      "3": 53,
      "2": 48,
-     "5": 48,
+     "5": 51,
      "6": 20,
-     "7": 7,
-     "9": 19,
+     "7": 8,
+     "9": 22,
      "10": 1
     },
     "goety": {
@@ -28001,13 +28001,13 @@
     "materials": {
      "0": 44,
      "3": 40,
-     "9": 43,
-     "7": 48,
-     "8": 32,
-     "5": 35,
+     "9": 50,
+     "7": 50,
+     "8": 36,
+     "5": 42,
      "2": 50,
      "1": 134,
-     "4": 38,
+     "4": 42,
      "6": 4
     },
     "nature": {

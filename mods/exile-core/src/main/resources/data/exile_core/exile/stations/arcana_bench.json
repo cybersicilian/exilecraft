@@ -6,7 +6,7 @@
   "reach": 4,
   "cell_costs": {
     "3": {
-      "tag": "exile_core:coins/copper",
+      "tag": "exile_core:coins/garnet",
       "count": 3
     }
   },

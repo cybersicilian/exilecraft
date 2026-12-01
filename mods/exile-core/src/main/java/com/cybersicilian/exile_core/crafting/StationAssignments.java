@@ -38,7 +38,7 @@ import net.minecraft.world.level.Level;
  * station, by mod and output tag, in one data file"), from {@code data/<ns>/exile/stations/*.json}, one file per
  * station:
  * <pre>{ "station": "exile_core:crafting_stump", "skill": "construction", "xp_per_ingredient": 0.5, "reach": 4,
- *   "cell_costs": { "3": { "tag": "exile_core:coins/copper", "count": 3 } }, "default": true,
+ *   "cell_costs": { "3": { "tag": "exile_core:coins/garnet", "count": 3 } }, "default": true,
  *   "recipes": ["minecraft:stick"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
  * {@code "output_food_tiers": ["campfire", "cooked", "complex"]} claims every recipe whose result has a food-table row
  * of one of those tiers (the kitchen's prep table takes the dishes this way, so a new food mod needs no station line).

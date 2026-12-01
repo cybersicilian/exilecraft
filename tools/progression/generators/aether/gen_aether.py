@@ -28,7 +28,7 @@ LEDGER = os.path.join(ROOT, "docs/progression/ledger/aether.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LEVEL = {5: 30, 6: 38, 7: 46}
 PORTAL = "The Aether: the glowstone portal carries only players who have killed the Gale Orrery (Exile Core dimension lock)"
-GOLD = "exile_commons:gold_coin"
+GOLD = "exile_commons:sapphire_bead"
 TINKERS = "Tinkers + Apotheosis (gear family)"
 ACCESSORY = "Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)"
 

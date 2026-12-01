@@ -236,7 +236,7 @@ def fix_entries(entries, act, tid):
             if nm in CUT or GEAR.match(nm) or (nm == "neovitae:mine_entrance_key" and act < 8):
                 continue
             if nm == "minecraft:emerald":
-                e["name"] = "exile_commons:diamond_chip" if act >= 8 else "exile_commons:gold_coin"
+                e["name"] = "exile_commons:diamond_bead" if act >= 8 else "exile_commons:sapphire_bead"
         out.append(e)
     return out
 

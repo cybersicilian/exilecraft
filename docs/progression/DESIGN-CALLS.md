@@ -4828,3 +4828,32 @@ placeable_books". Calls made with defaults:
    written books). **Ars Nouveau's spell books are left out**: they cast on every use, sneaking too, so a sneak-cast at
    the floor would drop the book instead.
 4. Rule 4's "guide books are hidden" still holds for recipes, loot and EMI; the library is where they turn up.
+
+## Money is four gem beads (#1523; 2026-12-01)
+
+Ian: "Let's have four currency tiers, each represented by gems rather than metal coins (thinking like Stormlight
+archive)." Calls made with defaults:
+
+1. **The four gems and their worths.** Garnet (1), topaz (100 garnets), sapphire (100 topaz), diamond (100
+   sapphires): `exile_commons:garnet_bead`, `topaz_bead`, `sapphire_bead`, `diamond_bead`. They take the copper,
+   silver and gold coins' and the diamond chip's places at the same worths, so no price, wage, fee or loot amount
+   changes. Diamond stays on top (Ian picked the diamond chip, 2026-11-29); the rest climb from a common gem to a
+   precious one, and each reads by colour (wine red, amber, blue, the pack's calm diamond). Emerald stays out (rule 8).
+   The Stormlight Archive's own words (spheres, chips, marks, broams) and its gem order are not used.
+2. **A gem sealed in a glass bead**, not a bare stone: the money is its own item, so a garnet mined or cut for a
+   socket (the gem roster, #683-#685) is never money, as copper ore was never a coin (rule: coins can't be made). Art
+   in `tools/textures/coins.py`: a cut gem in a pale glass shell with a glint; piles are heaped beads. New palette
+   ramps `garnet`, `topaz`, `sapphire` (`tools/textures/palette.json`), from the gem roster's colours.
+3. **Bead piles glow** (the Stormlight nod): light 2 for one bead up to 6 for a full pile of eight
+   (`CoinPileBlock.light`), below a torch. Piles and placing sound like small amethyst, not chain. Other way, if Ian
+   wants it plainer: no light.
+4. **Old saves keep their money.** Registry aliases turn `copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`
+   and `platinum_coin` (and their piles) into the beads of the same worth.
+5. **The code keeps the old words.** Money is still "coins" in code and data (`Coins`, `CoinItem`, `CoinPileBlock`,
+   the `exile_commons:coins` loot entry, `#exile_core:coins/<garnet|topaz|sapphire|diamond>`), and amounts are still
+   counted in the smallest piece under the name `copper` (fields, data, the loot entry's value), so no data schema
+   or other branch breaks. Player text says beads: the Bead Cannon and Bead Turret, the purse's short text "1s 20t 5g"
+   (sapphire, topaz, garnet; "d" diamond), Numismatics' denominations read Garnet, Ten Garnets, Topaz, Ten Topaz,
+   Sapphire, Ten Sapphires.
+6. Dated calls above that price things in copper, silver or gold coins or diamond chips mean the bead of the same
+   worth: copper is garnet, silver topaz, gold sapphire, the diamond chip the diamond bead.

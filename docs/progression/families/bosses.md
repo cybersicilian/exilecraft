@@ -227,12 +227,12 @@ Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, 
   the cores. Pools for magic to paste into `irons_spellbooks/loot_table/entities/`:
   - `dead_king.json`, add:
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:necrotic_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
-    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:sapphire_bead","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
     keep arcane essence. The core and the Tinkers trophy part wait on hook 1.
   - `fire_boss.json`, add:
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:blazing_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"irons_spellbooks:pyrium_ingot","functions":[{"function":"minecraft:set_count","count":{"min":2,"max":4}}]}]}`,
-    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:sapphire_bead","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
     keep `betrayer_signet`. No interim core: magic merged cinder essence into blaze powder in wave 3, and blaze powder is
     an Act 4 commodity, not a trophy, so Tyros's core waits on hook 1 (boss cores) like the Dead King's.
 - **Holes:** `check_holes.py --family bosses` reports zero.

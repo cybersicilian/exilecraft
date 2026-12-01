@@ -55,9 +55,9 @@ public final class Purse {
     public static final Supplier<AttachmentType<Long>> COPPER = TYPES.register("purse",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).copyOnDeath().build());
 
-    /** Coin kinds from smallest to largest, with their tags and value in copper. */
+    /** Money kinds (the four gem beads) from smallest to largest, with their tags and value in copper (garnets). */
     public enum Kind {
-        COPPER(1L), SILVER(100L), GOLD(10_000L), DIAMOND(1_000_000L);
+        GARNET(1L), TOPAZ(100L), SAPPHIRE(10_000L), DIAMOND(1_000_000L);
 
         public final long value;
         public final TagKey<Item> tag;
@@ -206,7 +206,7 @@ public final class Purse {
     public static java.util.List<ItemStack> asCoins(long copper) {
         java.util.List<ItemStack> out = new java.util.ArrayList<>();
         Coins.Purse p = Coins.split(copper);
-        long[] counts = {p.copper(), p.silver(), p.gold(), p.diamond()};
+        long[] counts = {p.garnet(), p.topaz(), p.sapphire(), p.diamond()};
         for (int i = 3; i >= 0; i--) {
             long n = counts[i];
             while (n > 0) {
