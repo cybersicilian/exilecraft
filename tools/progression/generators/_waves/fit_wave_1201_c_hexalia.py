@@ -127,7 +127,7 @@ def rows():
             notes="Keep. Verb: offer at the table for enchanted plants, the four element nodes and the celestial "
                   "infusions (Act 4: glowstone and quartz)"),
           R(NS, f"{NS}:mutavis", "Mutavis", "item", 1, "Mortar: resin, slime and a crushed herb",
-            notes="Keep. Verb: turn one block into its kin (stone, dirt, ice and plant mutations)")]
+            notes="verb: used on a block: turns it into its kin (stone, dirt, ice and plant mutations)")]
     for node, (salt, el, why) in NODES.items():
         m.append(R(NS, f"{NS}:{node}_node", f"{node.title()} Node", "item", 1,
                    f"Ritual table: its two offerings and {salt}", station="hexalia:ritual_table", skill="arcana",

@@ -80,12 +80,34 @@ class Ctx:
         seen = seen if seen is not None else set()
         seen.add(tid)
         out = set()
-        for m in world.ID.findall(json.dumps(self.tables.get(tid, {}))):
+        table = self.tables.get(tid, {})
+        for m in world.ID.findall(json.dumps(table)):
             if m in self.w.items:
                 out.add(m)
             elif m in self.tables and m not in seen:
                 out |= self.table_items(m, seen)
+        for e in entries(table):
+            if e.get("type") == "minecraft:tag" and isinstance(e.get("name"), str):
+                out |= self.w.resolve(world.tag_key(e["name"]))      # a tag entry drops any item of the tag
+            elif e.get("type") == COINS:
+                out |= {i for i in self.w.items if BEAD.match(i)}     # the coin entry pays in the gem beads (#1500)
         return out
+
+
+COINS = "exile_commons:coins"
+BEAD = re.compile(r"exile_commons:[a-z]+_bead$")
+
+
+def entries(o):
+    """Every loot entry (a dict with a `type`) in a loot table, at any depth."""
+    if isinstance(o, dict):
+        if isinstance(o.get("type"), str):
+            yield o
+        for v in o.values():
+            yield from entries(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from entries(v)
 
 
 def tokens(name):

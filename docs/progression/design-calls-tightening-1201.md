@@ -238,3 +238,23 @@ What each station does was read from its jar, which changed the job the issue de
 - **48 dead rows dropped** where a later row for the same id already won.
 - **Two ladder cells said what was cut**: Store 6 is open (#1589); Power 7 is the laser grid.
 - **big_recipes specs** match their written recipes again.
+- **Eleven materials had a role and no ladder cell**, so `check_ladder` failed. Each now sits in the cell that does
+  its job: ichor slime (Fight 4), pyrium the trophy metal (Fight 5), carminite (Build 6), the overcharged crystal
+  (Make 8), starlight and pulsing crystals (Power 9), the other corundum colours as socket gems (Fight 2, wired,
+  #1517), alumina and chromium oxide in the gem lab (Make 7), ruby and sapphire in the laser (Power 7, designed, #1516).
+- **Two more blind spots in the audits.** A loot table's tag entry and the coin entry (`exile_commons:coins`, #1500)
+  read as no drop, so three mobs that pay in beads and metal looked hollow; Superb Warfare's vehicle recipes list
+  their inputs as strings ("5 minecraft:iron_ingot"), so its battery looked unused. Both are read now.
+
+## Content that arrived between the passes
+
+53. **Hexalia's ancient seed is hidden.** Its only use was the centre of three ritual recipes, and those tools are now
+    Tinkers prefabs built from parts on the assembly bench (#1497); the pack's jungle temple chest does not hold it.
+    Alternative: add the seed to the three prefab plans as a fitting and put it in the jungle temple's chest, which
+    makes those three Act 1 tools wait on a find.
+54. **Hexalia's idols, sacs, heartseed and grimoire keep their own uses**, each checked in the mod's code: three idols
+    set the weather, the purity idol strips curses from held items, a sac bursts into an effect cloud, a heartseed
+    tames a tameable animal at once.
+55. **The Sealed Gate has a ledger row** (bosses, Act 4): it holds the End portal where the stronghold did.
+
+Monster Expansion's five boss structures and its matrix entry are left to its port (#1469).

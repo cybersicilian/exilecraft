@@ -886,3 +886,4 @@ exile_frontier,exile_frontier:ziggurat_ward,Ziggurat Ward,block,3,the ziggurat's
 exile_frontier,exile_frontier:glyph_tile,Glyph Tile,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
 exile_frontier,exile_frontier:sinking_sand,Sinking Sand,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
 exile_frontier,exile_frontier:trial_plate,Trial Plate,block,3,the ziggurat's own (structure only),,,,hide,datapack,,"no loot, dragon- and wither-proof, creative item only (docs/ziggurat.md)"
+exile_wilderness,structure:exile_wilderness:sealed_gate,Sealed Gate,structure,4,The Hardlands; an eye of ender flies to the nearest one; its frames take eyes from Act 8,,,,keep,none,,"verb: holds the End portal: a gatehouse over a stair to a vault of twelve frames, with the stronghold's corridor and library chests"

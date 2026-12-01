@@ -251,5 +251,12 @@ def recipe_io(j, world):
                 rec(v, key)
         elif isinstance(o, str) and key in ("result", "output") and ID.fullmatch(o):
             outs.append(o)
+        elif isinstance(o, str) and key == "inputs":
+            # Superb Warfare's vehicle assembling lists its inputs as strings: "5 minecraft:iron_ingot", "#minecraft:boats"
+            name = re.sub(r"^\d+\s+", "", o)
+            if name.startswith("#") and ID.fullmatch(name[1:]):
+                ins.append((name, world.resolve(tag_key(name[1:]))))
+            elif ID.fullmatch(name):
+                ins.append((name, {name}))
     rec(j)
     return outs, ins
