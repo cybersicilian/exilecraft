@@ -15,7 +15,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * uneven spacing (RegionSites), so regions run from sliver valleys and single-cell islands to broad plains. A cell
  * joins whichever site claims its centre and splits by ring, so a region is a clump of whole cells (its edge is
  * where the biomes change) and never crosses a ring border; RegionClaims keeps each clump in one piece, handing a
- * stray piece to the neighbour it touches. A region's terrain is read from probes over its own cells.
+ * stray piece to the neighbour it touches, and RegionSlivers folds any piece under three cells into the neighbour
+ * it shares the longest border with on its own side of water. A region's terrain is read from probes over its own
+ * cells.
  */
 public final class Regions {
     /** Ground for callers with no terrain: open and level everywhere, so growth is plain weighted distance. */
@@ -48,7 +50,9 @@ public final class Regions {
     private final Map<Long, Region.Key> keys = new ConcurrentHashMap<>();
     private final Map<Long, Site> settled = new ConcurrentHashMap<>();
     private final Map<Long, Site> owners = new ConcurrentHashMap<>();
+    private final Map<Long, Region.Key> claimedKeys = new ConcurrentHashMap<>();
     private final RegionClaims claims;
+    private final RegionSlivers slivers;
 
     /** As below, on level open ground: sites still stand unevenly, but claims ignore the terrain. */
     public Regions(long seed, Cells cells, int size, int grid) {
@@ -67,6 +71,13 @@ public final class Regions {
         this.sites = new RegionSites(seed, size);
         this.growth = new RegionGrowth(seed, terrain, Math.max(16, size / 10), size * 5 / 2);
         this.claims = new RegionClaims(cells, growth, this::owner);
+        this.slivers = new RegionSlivers(cells, claims, growth, this::claimed, this::full);
+    }
+
+    /** Whether a cell lies in a home run already of full size, known from its own site's claim alone. */
+    private boolean full(long cell) {
+        Region.Key k = claimed(cell);
+        return claims.inHome(settledSite(k.sx(), k.sz()), cell, k.ring(), RegionSlivers.MIN_CELLS);
     }
 
     public Cells cells() {
@@ -92,14 +103,28 @@ public final class Regions {
         long ck = spread(cell);
         Region.Key k = keys.get(ck);
         if (k == null) {
-            double[] c = cells.centre(cell);
-            int ring = cells.ringOf(cell);
-            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
-            k = new Region.Key(s.sx(), s.sz(), ring);
+            k = slivers.resolve(cell);
             if (keys.size() > KEY_CACHE) {
                 keys.clear();
             }
             keys.put(ck, k);
+        }
+        return k;
+    }
+
+    /** The key the claimed layout gives a cell (RegionClaims), before slivers fold into their neighbours. */
+    private Region.Key claimed(long cell) {
+        long ck = spread(cell);
+        Region.Key k = claimedKeys.get(ck);
+        if (k == null) {
+            double[] c = cells.centre(cell);
+            int ring = cells.ringOf(cell);
+            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
+            k = new Region.Key(s.sx(), s.sz(), ring);
+            if (claimedKeys.size() > KEY_CACHE) {
+                claimedKeys.clear();
+            }
+            claimedKeys.put(ck, k);
         }
         return k;
     }
