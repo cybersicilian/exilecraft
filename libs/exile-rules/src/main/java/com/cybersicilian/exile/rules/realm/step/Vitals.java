@@ -89,9 +89,32 @@ final class Vitals {
         traits.add(rolled(x, cu, m.id().v()));
         Person.Sex sex = x.roll(m.id().v(), 6) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
         PersonId cid = new PersonId(x.newId());
-        Person child = new Person(cid, house, x.given(cu, cid.v()), x.turn, 0, sex, Optional.of(m.id()),
+        Ctx.Name name = x.name(cu, house, cid.v(), regnal(x, house, m, f));
+        Person child = new Person(cid, house, name.given(), name.ordinal(), x.turn, 0, sex, Optional.of(m.id()),
                 Optional.of(f.id()), Optional.empty(), traits, List.of(), Optional.empty());
         x.emit(new PersonBorn(x.head(5, home(ix, house), child.id().v(), m.id().v(), f.id().v()), child));
+    }
+
+    /**
+     * A titled couple sometimes names a child for a dead parent or grandparent of the child's own house (a regnal
+     * name, which carries an ordinal); seeded, so the same season names the same way.
+     */
+    private static List<String> regnal(Ctx x, HouseId house, Person m, Person f) {
+        Index ix = x.ix;
+        boolean titled = !ix.heldBy(m.id()).isEmpty() || !ix.heldBy(f.id()).isEmpty();
+        if (!titled || x.roll(m.id().v(), 10) * 1000 >= x.t.regnalPermille()) return List.of();
+        List<String> out = new ArrayList<>();
+        for (Person parent : List.of(f, m)) {
+            for (Optional<PersonId> up : List.of(parent.father(), parent.mother())) {
+                Person a = up.map(ix::person).orElse(null);
+                if (a != null && !a.alive() && a.house().equals(house)) out.add(a.given());
+            }
+        }
+        if (out.isEmpty()) return out;
+        int k = x.pick(m.id().v(), 11, out.size());
+        List<String> rotated = new ArrayList<>(out.subList(k, out.size()));
+        rotated.addAll(out.subList(0, k));
+        return rotated;
     }
 
     /** A landless order (Starwatch) takes in a novice when it runs short of adults. */
@@ -104,7 +127,9 @@ final class Vitals {
         Set<TraitTag> traits = EnumSet.of(rolled(x, cu, h.id().v()));
         Person.Sex sex = x.roll(h.id().v(), 9) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
         PersonId pid = new PersonId(x.newId());
-        Person p = new Person(pid, h.id(), x.given(cu, pid.v()), x.turn - x.t.adultTurns(), 0, sex, Optional.empty(),
+        Ctx.Name name = x.name(cu, h.id(), pid.v(), List.of());
+        Person p = new Person(pid, h.id(), name.given(), name.ordinal(), x.turn - x.t.adultTurns(), 0, sex,
+                Optional.empty(),
                 Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
         x.emit(new PersonBorn(x.head(5, LandId.NONE, p.id().v(), h.id().v()), p));
     }

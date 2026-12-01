@@ -62,7 +62,8 @@ public final class RealmCodec {
 
     /**
      * Brings an old tree to {@link RealmVersion#CURRENT}. Version 0 predates elevation: its holdings lack
-     * {@code outgrowSeasons}, which starts at 0.
+     * {@code outgrowSeasons}, which starts at 0. Version 1 predates regnal names: its people and lineages lack
+     * {@code ordinal}, and each was the first of its name.
      */
     @SuppressWarnings("unchecked")
     public static Map<String, Object> migrate(Map<String, Object> tree) {
@@ -70,15 +71,23 @@ public final class RealmCodec {
         if (version > RealmVersion.CURRENT) throw new IllegalArgumentException("realm data from a newer version");
         Map<String, Object> t = new LinkedHashMap<>(tree);
         if (version < 1) {
-            List<Object> holdings = new ArrayList<>();
-            for (Object o : (List<Object>) t.get("holdings")) {
-                Map<String, Object> h = new LinkedHashMap<>((Map<String, Object>) o);
-                h.putIfAbsent("outgrowSeasons", 0);
-                holdings.add(h);
-            }
-            t.put("holdings", holdings);
+            t.put("holdings", withDefault(t.get("holdings"), "outgrowSeasons", 0));
+        }
+        if (version < 2) {
+            for (String list : List.of("people", "lineages")) t.put(list, withDefault(t.get(list), "ordinal", 1));
         }
         t.put("version", RealmVersion.CURRENT);
         return t;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Object> withDefault(Object rows, String field, Object value) {
+        List<Object> out = new ArrayList<>();
+        for (Object o : rows == null ? List.of() : (List<Object>) rows) {
+            Map<String, Object> m = new LinkedHashMap<>((Map<String, Object>) o);
+            m.putIfAbsent(field, value);
+            out.add(m);
+        }
+        return out;
     }
 }
