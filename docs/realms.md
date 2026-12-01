@@ -360,7 +360,11 @@ stolen. Its whereabouts are in the ledger, so a rumour can say where it is.
   - Regalia and relics (crowns, chalices, idols, banners, books): one verb, as the Calling's relic has (a chalice
     that purifies a brew, a banner that steadies a town's levies, a crown that a house's vassals answer to), plus a
     small passive.
-  - Its material's signature role (rule 11) always shows in its trait. Silver against the restless, for example.
+  - Its material's signature role (rule 11) shows in its trait, worded for the form's family (arms, armour,
+    accessory, regalia): silver strikes the restless harder on a blade, and none rises where a silver crown is kept.
+    Where a role has no wording for that family (leather's light armour on a book), the trait is the form's own verb
+    instead, so no book carries an armour trait and no crown a weapon's (#1425). Unasked forms roll by weight, so no
+    one relic crowds the ledger.
 - **Art: AI-drawn parts, assembled** (Ian, 2026-12-01). At build time, PixelLab draws a library of original parts
   in vanilla style for each form: bodies, heads and blades, grips, gems, engravings and wear. Each part is drawn per
   material, not recoloured (the block-art rule). At runtime an artifact assembles its sprite from its seed. Nothing
