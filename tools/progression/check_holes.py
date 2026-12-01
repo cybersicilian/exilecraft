@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Find holes the ledger and data pack leave: recipes the pack offers that can't be made, and cut things still made.
 
-    python3 tools/progression/check_holes.py [--index DIR] [--family FAMILY] [--out FILE]
+    python3 tools/progression/check_holes.py [--index DIR] [--family FAMILY] [--out FILE] [--check]
+
+--check exits 1 when anything is found (regen.sh --check runs it).
 
 Effective recipes = every jar's recipes (content index), minus the data pack's disabled ones, plus its new or replaced
 ones. Reports, per family (by recipe namespace):
@@ -130,6 +132,9 @@ def main(argv):
     if "--out" in argv:
         open(argv[argv.index("--out") + 1], "w").write(text)
     print("\n".join(l for l in out if l.startswith("## ")))
+    if "--check" in argv and out:   # regen.sh --check: a new hole fails (TIGHTENING phase 0, #1403)
+        print(f"{sum(1 for l in out if not l.startswith('## '))} holes: python3 tools/progression/check_holes.py --out FILE lists them")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main(sys.argv[1:])
