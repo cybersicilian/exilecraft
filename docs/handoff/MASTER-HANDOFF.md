@@ -55,10 +55,11 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 | Dynamic trees everywhere | Landed (`8771d8ea`, `811767f8`); dt-orchard, dt-overworld and dt-otherworlds merged in, worktrees removed; `h-82995c` | Not booted. #1305-#1308, #1311-#1314, #1316 open; #1023, #1235, #1315 closed. |
 | Open GitHub issues (issue sweep) | About 40 lanes landed, compile-only; `h-3fa9ae` | Lanes herbs75 (#1310), vessels76 (#1097), rooms77 (#1187, #1188) and ledger78 (#1318) may still run in `fg27-build/issue-sweep/`. Ian's list: [sweep-1130-for-ian.md](sweep-1130-for-ian.md). |
 | Cryochamber ancient devices | Landed: the Specimen Glass shows and opens the Bestiary, and the Reckoning Board lights a tube per act as bosses fall (#1323) | Client look. |
-| Act 0 node map and capstone | Landed: Landfall ends on its capstone, and amethyst comes from Act 0 by three roads (`9433130e`, #1321) | Handoff reply pending. |
+| Act 0 node map and capstone | Landed: Landfall ends on its capstone, amethyst comes from Act 0 by three roads, acts end on their bosses (`9433130e`, `65100d6d`, #1321); `h-150f2a`, `h-252a0a` | #1326 (act tabs 2-10 end on their bosses), #1331 (optional content for empty Act 0 stages and Acts 1-2). **Ian:** what "a proper node sequence in Minecraft" should change in the in-game Landfall tree. |
 | Exilecraft rebrand | Landed: rebrand `0935df88`, animated logo `85d5e5f9`; `h-36ab07` | **Ian:** check the title and loading screens (APNG logo), and decide whether to rename the repository, folder and journal project too. |
 | Launcher version update and testing | No changes; installed the test profile from `9433130e` | Nothing. |
-| Alchemy map, Glowing mushroom biome, Map view design feedback | Started after the survey | Handoff replies pending. |
+| Map view design feedback | Landed: the atlas opens as a stitched map book (#520), the typewriter slot and Create Aeronautics: Curios Compat cut (`3eadee26`, `2d0c6f43`); `h-502c9d` | #1330 client check; #520 still needs cartography-table merging and drawing by skill. |
+| Alchemy map, Glowing mushroom biome | Started after the survey | Handoff replies pending. |
 | Game performance profiling and auto-detect | Stopped mid-loop; found #1297 | The keep-list fix for #1297 sits uncommitted in `fg27-build/fps-tour` (CutIds `keep`, unload.py, a partly bisected `enabled` list). Resume: boot until pruning loads, then restore `enabled`. |
 | Progression system rework | Stopped mid-task; seven triggers landed (#907) | Ordeals `03ec5ee3` unmerged on `claude/progression-systems`, plus 22 uncommitted files (salting, tree nodes) in `fg27-build/progression-systems`. #907 open. |
 | Modpack progression cleanup | Cut-id filter landed (`aa4daead`, `186df285`, `b724798d`) | Its "enable all 120" caused #1297 (see above). |
@@ -106,6 +107,7 @@ the 30 Nov landings. Check before resuming one.
 5. What "Pangeo" is.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
-8. Rename the repository, folder and journal project to Exilecraft, or keep friendsgiving-mc-27.
-9. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
+8. The Act 0 chat's question: what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
+9. Rename the repository, folder and journal project to Exilecraft, or keep friendsgiving-mc-27.
+10. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
    keep list and the unbooted landings all wait on it.
