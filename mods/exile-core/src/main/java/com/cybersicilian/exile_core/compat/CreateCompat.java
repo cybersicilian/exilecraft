@@ -19,11 +19,10 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
  * Field Repair and Overclock ({@link MachineWrench}) and Percussive Maintenance's thump ({@link Thump}) work on the
  * machines Create pops ({@link CreateBreaks}).
  *
- * <p>TODO(first runs): Create fires no event when a machine finishes a recipe, and its API has no hook for it. The
- * press, mixer, millstone, crushing wheels, fan, spout, deployer and mechanical crafter should each call
- * {@link MachineBuilding#firstRun} with the recipe id when they finish one. That needs mixins into Create's processing
- * block entities (compileOnly against the Create jar), which belong in their own change. Until then Create machines pay
- * only for being built. See docs/wiring.md.
+ * <p>First runs (#81): every Create processing recipe rolls its results while its machine ticks, so the press, mixer,
+ * millstone, crushing wheels (through the controller between them), fan, spout and deployer report to
+ * {@link MachineRuns} from {@code mixin/compat/create/ProcessingOutputMixin}. The mechanical crafter assembles a
+ * crafting recipe instead and is not hooked yet.
  */
 final class CreateCompat {
     private CreateCompat() {}
@@ -51,6 +50,6 @@ final class CreateCompat {
             e.register(VentCapGameTest.class);
             e.register(ElectricHeaterGameTest.class);
         });
-        // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
+        // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
     }
 }

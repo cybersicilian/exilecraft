@@ -18,6 +18,8 @@
     "ae2.QuantumBridgeBeamMixin",
     "ae2.SpatialIOPortBeamMixin",
     "ae2.AssemblerStopSignalMixin",
+    "ae2.InscriberFirstRunMixin",
+    "ae2.ChargerFirstRunMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "goety.SoulEnergyMixin",
@@ -46,12 +48,14 @@
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
     "oritech.OilSpringSeepMixin",
+    "oritech.OritechFirstRunMixin",
     "irons.PortalFrameCrossingMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
-    "jumpoverfences.client.FenceHopMixin"
+    "jumpoverfences.client.FenceHopMixin",
+    "irons.client.SpellWheelKitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

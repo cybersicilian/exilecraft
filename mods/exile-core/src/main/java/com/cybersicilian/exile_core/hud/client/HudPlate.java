@@ -99,10 +99,23 @@ public final class HudPlate {
 
     record Row(ResourceLocation id, HudGauge.Reading reading) {}
 
+    /** A wing's box in GUI pixels: left edge, top, width. */
+    public record Bounds(int x, int y, int w) {}
+
+    /**
+     * Where the left wing stood last frame, so another mod's HUD piece can stand on it (Iron's spell bar, #340), or
+     * null while the plate is hidden (creative, spectator, F1, the Ledger open).
+     */
+    public static Bounds leftWing() {
+        return leftWing;
+    }
+
     static final List<Entry> GAUGES = new ArrayList<>(), VITALS = new ArrayList<>();
     static final Map<ResourceLocation, Float> SHOWN = new HashMap<>();
     static final ResourceLocation TAPE = id("tape");
     static long lastFrame;
+    /** The left wing, strip included, as drawn last frame; null while the plate is hidden. */
+    static Bounds leftWing;
     static int faceTick = -1;
     static HudFace face = HudFace.SLATE;
 
@@ -253,6 +266,7 @@ public final class HudPlate {
     static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
+        leftWing = null;
         if (p == null || mc.options.hideGui || mc.screen instanceof LedgerScreen) return;
         if (mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;   // creative and spectator
         long now = System.currentTimeMillis();
@@ -281,6 +295,7 @@ public final class HudPlate {
         f.overlay(g, lx + Bezel.INSET, y + Bezel.INSET, lw - Bezel.INSET * 2, innerH, now);
         Bezel.frame(g, lx, y, lw, h);
         if (leftStrip > 0) HudStrip.render(g, f, left.worn, stripRows, HudSide.LEFT, lx - 1 - leftStrip, y, leftStrip, h, now);
+        leftWing = new Bounds(lx - stripGap(leftStrip), y, lw + stripGap(leftStrip));
 
         int rw = FRAME + colW, rx = at.rightEdge(), rix = rx + Bezel.INSET, rox = rix + PAD;
         f.plate(g, rix, y + Bezel.INSET, rw - Bezel.INSET * 2, innerH, now);
