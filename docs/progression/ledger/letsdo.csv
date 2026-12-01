@@ -1064,7 +1064,7 @@ farm_and_charm,farm_and_charm:carrot_bag,Bag of Carrots,block,0,Merged into farm
 farm_and_charm,farm_and_charm:cat_food,Cat Food,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:cat_food_bag,Cat Food Bag,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:cattlegrid,Cattle Grid,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
-farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"verb: keep hens fed. Ian, 2026-12-01: husbandry, not a mob farm in a box (rule 5). Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:chicken_feed,Chicken Feed,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:chicken_fence,Chicken Fence,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:chicken_nest,Chicken Nest,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
