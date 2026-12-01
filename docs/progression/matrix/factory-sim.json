@@ -1,0 +1,174 @@
+{
+  "family": "factory-sim",
+  "about": "Manifold, the one factory simulation engine (docs/simulation-engine.md), and the three factory mods on it: Satiscraftory's simulated buildings, Resource Nodes' depleting nodes and MineTorio's biters, signals and expedition world (families/factory-sim.md, #1139).",
+  "mods": {
+    "manifold": {
+      "name": "Manifold",
+      "subsystems": {
+        "engine": {"name": "The factory simulation engine and its two clocks", "pillar": "make", "act": 0,
+          "role": "One world-wide graph runs every factory: a component in a loaded chunk ticks live, an unloaded one steps at its measured rate inside a 2 ms budget, so a factory keeps working while nobody is near it and no chunk is ever loaded; its pollution goes into Exile Core's air.",
+          "takes": [
+            {"from": "create:kinetics", "via": "hook", "what": "adapters (#1144): a Create, Oritech, IE or Crafts & Additions line behind a container or grid interface is counted while loaded and replays its measured rates unloaded"}
+          ]},
+        "container": {"name": "Container", "pillar": "store", "act": 6,
+          "role": "The engine's rate-limited edge to the world: chests, hoppers, Create funnels and AE2 move items in and out through its item handler, and a line behind it becomes an adapted component.",
+          "takes": [
+            {"from": "manifold:engine", "via": "hook", "what": "a component on the engine"},
+            {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials"},
+            {"from": "satiscraftory:miner", "via": "carry", "what": "a miner's output"},
+            {"from": "create:logistics", "via": "carry", "what": "Create funnels, chutes and belts move items in and out"},
+            {"from": "ae2:network", "via": "carry", "what": "an ME network touching it moves items in and out (Act 7+)"}
+          ]},
+        "machines": {"name": "Constructor", "pillar": "make", "act": 7,
+          "role": "The engine's machine: a recipe from pack data, power and pollution from machine-kind data; it makes while unloaded, which no live machine does.",
+          "takes": [
+            {"from": "manifold:engine", "via": "hook", "what": "a component on the engine"},
+            {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 7 materials"},
+            {"from": "satiscraftory:power", "via": "power", "what": "40 kW from the engine grid"},
+            {"from": "satiscraftory:lanes", "via": "carry", "what": "inputs and outputs on lane belts"},
+            {"from": "manifold:container", "via": "carry", "what": "inputs from a container"}
+          ]},
+        "grid_interface": {"name": "Grid interface", "pillar": "power", "act": 7,
+          "role": "The engine grid's FE edge (#35): watts in and out at 2,000 W per FE/t each way, so the engine grid and the Act 7 FE network feed each other, unloaded too.",
+          "takes": [
+            {"from": "satiscraftory:power", "via": "power", "what": "the engine grid's watts"},
+            {"from": "oritech:power", "via": "power", "what": "FE from the Act 7 network"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+          ]},
+        "research": {"name": "Research: labs, kits and the tech tree", "pillar": "make", "act": 1,
+          "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from lanes or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
+          "gap": "#1145",
+          "takes": [
+            {"from": "manifold:engine", "via": "hook", "what": "a lab is a consumer on the engine"}
+          ]}
+      }
+    },
+    "satiscraftory": {
+      "name": "Satiscraftory",
+      "subsystems": {
+        "scanner": {"name": "Resource scanner", "pillar": "explore", "act": 1,
+          "role": "Sweeps the ground for resource nodes and shows each one's purity (the V-key scanner is off).",
+          "leaf": "A view: it shows where nodes are and how pure.",
+          "takes": [
+            {"from": "jd_resource_nodes:nodes", "via": "place", "what": "the nodes it finds"},
+            {"from": "create:processing", "via": "material", "what": "brass and iron plates"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
+          ]},
+        "build_gun": {"name": "Build gun", "pillar": "build", "act": 2,
+          "role": "Places the engine's buildings at reach from your inventory for their building cost in each act's materials, and demolishes them for a refund; those costs are the engine's tier gate.",
+          "takes": [
+            {"from": "create:processing", "via": "material", "what": "brass and iron"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
+          ]},
+        "miner": {"name": "Miner on a node", "pillar": "make", "act": 6,
+          "role": "Mines a resource node into the engine at the node's own refill rate, unloaded too, and settles strain with it: simulated extraction, not a faster drill.",
+          "takes": [
+            {"from": "jd_resource_nodes:nodes", "via": "place", "what": "sits on a node, one miner per node"},
+            {"from": "manifold:engine", "via": "hook", "what": "runs on the measured clock while unloaded"},
+            {"from": "satiscraftory:power", "via": "power", "what": "50 kW from the engine grid"},
+            {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials: steel, screws, echo shards"}
+          ]},
+        "power": {"name": "Biomass burner, power poles and cable", "pillar": "power", "act": 6,
+          "role": "The engine's own grid in watts: the biomass burner burns the harvest, poles and cable carry it to miners and machines, loaded or not.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "organic fuels from the fuel table"},
+            {"from": "createaddition:rolling", "via": "material", "what": "copper wire in the cable and poles"},
+            {"from": "manifold:engine", "via": "hook", "what": "the engine's power grid"},
+            {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials"},
+            {"from": "manifold:grid_interface", "via": "power", "what": "FE from the Act 7 network", "optional": true}
+          ]},
+        "lanes": {"name": "Lane belts Mk1-3, splitters and mergers", "pillar": "store", "act": 7,
+          "role": "Simulated long-haul throughput from Act 7 (Create's belts before): two lanes at a measured rate that keep moving while unloaded; Manifold's splitters and mergers route them.",
+          "takes": [
+            {"from": "manifold:engine", "via": "hook", "what": "lanes are engine components"},
+            {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 7-9 materials"},
+            {"from": "oritech:machines", "via": "material", "what": "plastic in every lane belt"},
+            {"from": "satiscraftory:miner", "via": "carry", "what": "a miner's output"},
+            {"from": "manifold:machines", "via": "carry", "what": "a constructor's output"},
+            {"from": "manifold:container", "via": "carry", "what": "items from a container"}
+          ]}
+      }
+    },
+    "jd_resource_nodes": {
+      "name": "Resource Nodes",
+      "subsystems": {
+        "nodes": {"name": "Depleting resource nodes", "pillar": "explore", "act": 0,
+          "role": "Each ring's ores as nodes of three purities: a node's reserve depletes with strain, refills slower, then is spent, so an early node is a rich vein that ends (rule 5, finite early).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "pack and vanilla ores become nodes (tin, zinc, nickel, lead beside copper, iron and coal)"},
+            {"from": "exile_core:finite", "via": "hook", "what": "NodeStrain is the finite rule"},
+            {"from": "jd_resource_nodes:pressurizer", "via": "hook", "what": "strain relief from Act 7 makes a node infinite on power"}
+          ]},
+        "pressurizer": {"name": "Node pressurizer", "pillar": "make", "act": 7,
+          "role": "Burns power beside a node or spent node to take strain off: at its rated draw a node holds at its pure rate, so a node becomes infinite only by spending power.",
+          "takes": [
+            {"from": "jd_resource_nodes:nodes", "via": "place", "what": "sits beside the node it relieves"},
+            {"from": "oritech:power", "via": "power", "what": "FE at its rated draw"},
+            {"from": "oritech:machines", "via": "part", "what": "an Oritech motor drives its pump"},
+            {"from": "createaddition:power", "via": "part", "what": "Crafts & Additions capacitors"},
+            {"from": "create:fluids", "via": "part", "what": "a Create mechanical pump and pipes"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+          ]}
+      }
+    },
+    "minetorio": {
+      "name": "MineTorio",
+      "subsystems": {
+        "biters": {"name": "Biters, spitters, worms and their nests", "pillar": "fight", "act": 3,
+          "role": "The factory's enemy: nests that expand and send waves at polluted ground, sized by the world's cumulative pollution from small (Act 3) to behemoth (Act 7); where the air is bad, leaves wither too.",
+          "takes": [
+            {"from": "exile_legends:raids", "via": "hook", "what": "waves come through Exile Core's invasions, drawn by its air; Smog Night is theirs (#1115, #1146)"},
+            {"from": "exile_frontier:biomes", "via": "place", "what": "nests from the Frontier ring, 3,000 blocks out"}
+          ]},
+        "dimension": {"name": "The biter dimension, its gate, the Queen and the Overmind", "pillar": "explore", "act": 7,
+          "role": "An expedition world through a charged gate built from biter frames: four times the nests, rich nodes, the Queen (Act 7) and the Overmind (Act 8).",
+          "leaf": "An expedition world; the Queen's heart and the Overmind's ganglion are the bosses family's.",
+          "takes": [
+            {"from": "minetorio:biters", "via": "drop", "what": "nest horns, carapace and worm resin make the biter frame"},
+            {"from": "chemlib:elements", "via": "material", "what": "nickel and silicon in the gate"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+          ]},
+        "signals": {"name": "Combinators, circuit wire, display panel and speaker", "pillar": "power", "act": 4,
+          "role": "Numeric signals: arithmetic, decider and constant combinators on red and green wire, shown on a panel or sounded by a speaker; the number road beside redstone's on-off and CC: Tweaked's programs.",
+          "leaf": "Signals end in displays, speakers and the machines they switch.",
+          "takes": [
+            {"from": "minecraft:redstone", "via": "material", "what": "redstone, a comparator and a torch"},
+            {"from": "create:processing", "via": "material", "what": "electron tubes in the arithmetic and decider combinators"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
+          ]},
+        "capsules": {"name": "Combat drone capsules", "pillar": "fight", "act": 5,
+          "role": "Summoning's tech road: thrown drones that fight beside you, a defender (Act 5), a distractor that draws fire (Act 6) and destroyers that chase and explode (Act 7).",
+          "leaf": "Thrown drones, spent in the fight.",
+          "takes": [
+            {"from": "tconstruct:smeltery", "via": "material", "what": "cobalt in the defender"},
+            {"from": "create:processing", "via": "material", "what": "electron tubes and a precision mechanism"},
+            {"from": "oritech:machines", "via": "material", "what": "plastic in the destroyer", "optional": true},
+            {"from": "exile_core:skills", "via": "gate", "what": "Summoning 30, 38 and 46"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+          ]},
+        "spidertron": {"name": "Spidertron and its remote", "pillar": "move", "act": 9,
+          "role": "The late legged vehicle: a base-carrying mech that walks over any terrain, driven from afar by its remote.",
+          "leaf": "A vehicle.",
+          "takes": [
+            {"from": "chemlib:elements", "via": "material", "what": "aluminium plates, lithium and silicon"},
+            {"from": "oritech:machines", "via": "material", "what": "plastic"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the grand assembly table"}
+          ]},
+        "floors": {"name": "Paving floors: stone brick, concrete, refined concrete", "pillar": "build", "act": 0,
+          "role": "Floors that work: walkers move faster on them, no mob spawns on them, and burrowers can't dig under concrete (hazard concrete is a look).",
+          "leaf": "Walked on.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "material", "what": "stone"},
+            {"from": "minecraft:building", "via": "material", "what": "concrete"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in refined concrete (Act 4)", "optional": true},
+            {"from": "exile_core:stations", "via": "gate", "what": "the masonry table"}
+          ]}
+      }
+    }
+  }
+}

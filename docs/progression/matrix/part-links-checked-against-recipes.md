@@ -29,16 +29,17 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `brewinandchewin:keg` | `farmersdelight:crops` | crops and mushrooms as ingredients | 24 recipes, e.g. `#c:crops/tomato`, `#c:foods/cabbage`, `#c:foods/onion` |
 | OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 2 recipes, e.g. `create:brass_hand` |
 | OK | `celestech:implants` | `chemlib:elements` | iridium plates in the upper implant tables | `celestech:mesa/mesa_implantes_4` (Act 9 into Act 9) |
-| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 46 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
-| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 46 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 54 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 54 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
 | OK | `celestech:refining` | `create:kinetics` | a mechanical piston in the rolling mill and the resonant pulverizer | `celestech:mesa/compresor` (Act 0 into Act 8) |
 | OK | `celestech:refining` | `rocketnautics:titanium_ore` | raw titanium crushes to ilmenite dust (weave) | `celestech:crushing/raw_titanium` (Act 8 into Act 8) |
 | OK | `celestech:space` | `ae2:network` | and is driven by an AE2 engineering processor (weave) | `celestech:mesa/ensamblador_fabricador` (Act 7 into Act 8) |
 | OK | `celestech:space` | `oritech:machines` | the structure assembler runs on an Oritech motor (weave) | `celestech:mesa/ensamblador_fabricador` (Act 7 into Act 8) |
 | OK | `cgs:heavy_guns` | `create:processing` | precision mechanisms and pressed sheets | 33 recipes, e.g. `#c:nuggets/copper`, `#c:plates/brass`, `#c:plates/copper` |
+| OK | `clay:warband` | `irons_spellbooks:scribing` | common ink writes the word on the clay | 26 recipes, e.g. `irons_spellbooks:common_ink` |
 | OK | `complicated_bees:apiary` | `chemlib:elements` | silver (stand-in for the Royal Comb) | 8 recipes, e.g. `#c:ingots/silver` |
-| OK | `complicated_bees:apiary` | `create:processing` | brass for the analyzer | 12 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `#c:plates/copper` |
-| OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 8 recipes, e.g. `#c:ingots/steel`, `#c:plates/bronze`, `#c:plates/steel` |
+| OK | `complicated_bees:apiary` | `create:processing` | brass for the analyzer | 10 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `#c:plates/copper` |
+| OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 6 recipes, e.g. `#c:ingots/steel`, `#c:plates/bronze`, `#c:plates/steel` |
 | OK | `computercraft:colour` | `create:processing` | a precision mechanism | 36 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
 | OK | `computercraft:computers` | `create:processing` | an electron tube for the logic | 36 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
 | OK | `create:processing` | `tfmg:industry` | TFMG lead and nickel ores crushed into Create's crushed ores | `create:crushing/lead_ore` (Act 2 into Act 2) |
@@ -114,7 +115,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `irons_spellbooks:wards` | `chemlib:elements` | silver in the five crafted ward rings | 11 recipes, e.g. `#c:ingots/silver` |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 2 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
-| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 52 recipes, e.g. `#c:ingots/electrum`, `#c:wires/copper`, `#c:wires/electrum` |
+| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 52 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 86 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
 | OK | `megacells:bulk` | `ae2:certus` | charged certus in sky steel | `extendedae:assembler/sky_steel` (Act 7 into Act 8) |
 | OK | `megacells:bulk` | `ae2:meteorites` | sky stone in sky steel | `extendedae:assembler/sky_steel` (Act 1 into Act 8) |
@@ -132,7 +133,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `oritech:machines` | `create:processing` | Create's precision mechanism is the motor's gearing (weave) | `oritech:assembler/motor` (Act 2 into Act 7) |
 | OK | `oritech:machines` | `createaddition:power` | every coil is wound from a Crafts & Additions copper spool (weave) | `oritech:assembler/magnet` (Act 3 into Act 7) |
 | OK | `oritech:machines` | `createbiomass:biofuel` | bio-pellets for biopolymer (one biomass line) | 1 recipes, e.g. `createbiomass:bio_pellet` |
-| OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 66 recipes, e.g. `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper` |
+| OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 68 recipes, e.g. `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper` |
 | OK | `pantographsandwires:catenary` | `create:processing` | andesite alloy and cogwheels | 22 recipes, e.g. `#c:nuggets/zinc`, `#c:plates/iron`, `create:andesite_alloy` |
 | OK | `petrolsparts:friction_heater` | `create:processing` | powdered obsidian in the high-friction compound | `petrolsparts:compacting/high_friction_compound` (Act 4 into Act 4) |
 | OK | `petrolsparts:gearing` | `create:kinetics` | Create shafts | `petrolsparts:cutting/shaft_half_from_shaft` (Act 0 into Act 0) |
@@ -155,13 +156,16 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `tfmg:industry` | `create:processing` | the coke oven is Create industrial iron (weave) | `tfmg:crafting/materials/coke_oven` (Act 1 into Act 1) |
 | OK | `tfmg:industry` | `tconstruct:smeltery` | cast iron is poured into Tinkers casts (the Act 1 sand cast) | `tconstruct:smeltery/casting/metal/pig_iron/ingot_sand_cast` (Act 1 into Act 1) |
 | OK | `twilightforest:materials` | `create:contraptions` | the carminite builder is a deployer | `twilightforest:carminite_builder` (Act 1 into Act 6) |
-| UNCHECKED | `clay:warband` | `irons_spellbooks:scribing` | common ink writes the word on the clay | `clay` is not in the content index |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
+| UNCHECKED | `jd_resource_nodes:pressurizer` | `create:fluids` | a Create mechanical pump and pipes | `jd_resource_nodes` is not in the content index |
+| UNCHECKED | `jd_resource_nodes:pressurizer` | `createaddition:power` | Crafts & Additions capacitors | `jd_resource_nodes` is not in the content index |
+| UNCHECKED | `jd_resource_nodes:pressurizer` | `oritech:machines` | an Oritech motor drives its pump | `jd_resource_nodes` is not in the content index |
 | UNCHECKED | `tconstruct:tools` | `exile_tinkers:act0_tools` | cordage, bark and rawhide bindings as Act 0 materials | our mods' recipes are not indexed |
 
 ## Known gaps (each owned by an issue)
 
 - `additionalstructures:structures`: dead end: nothing takes from it and it is no leaf (#589)
+- `manifold:research`: dead end: nothing takes from it and it is no leaf (#1145)
 - `create_enchantment_industry:enchanting`: dead end: nothing takes from it and it is no leaf (#81)
 - `undergarden:catacombs`: dead end: nothing takes from it and it is no leaf (#616)
 - `undergarden:metals`: dead end: nothing takes from it and it is no leaf (#616)
