@@ -25,6 +25,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | farmersdelight | delightfulcreators | 28 | `delightfulcreators:incomplete_apple_pie`, `delightfulcreators:incomplete_bacon_and_eggs`, `delightfulcreators:incomplete_bacon_sandwich`, `delightfulcreators:incomplete_chicken_sandwich` |
 | create | deeperdarker | 24 | `deeperdarker:gloomslate_copper_ore`, `deeperdarker:gloomslate_gold_ore`, `deeperdarker:gloomslate_iron_ore`, `deeperdarker:sculk_stone_copper_ore` |
 | culturaldelights | farm_and_charm | 24 | `#c:butter`, `#c:crops/corn`, `#culturaldelights:corn_kernels` |
+| exile_core | bloomingnature | 22 | `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks`, `bloomingnature:chestnut_planks` |
 | createdeco | createcasing | 22 | `#c:plates/industrial_iron` |
 | createdeco | chemlib | 22 | `#c:plates/zinc` |
 | mcwholidays | alpinewhispers | 22 | `alpinewhispers:garland` |
@@ -45,6 +46,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | createpropulsion | simulated | 15 | `simulated:gyroscopic_mechanism`, `simulated:optical_sensor`, `simulated:redstone_accumulator`, `simulated:redstone_magnet` |
 | create | createframed | 14 | `#createframed:dyed_bound_cardboard_blocks`, `#createframed:dyed_cardboard_blocks`, `#createframed:horizontal_stained_framed_glass`, `#createframed:stained_framed_glass` |
 | tconstruct | mysticalagriculture | 14 | `mysticalagriculture:amethyst_bronze_essence`, `mysticalagriculture:cobalt_essence`, `mysticalagriculture:hepatizon_essence`, `mysticalagriculture:manyullyn_essence` |
+| exile_core | goety | 14 | `goety:chorus_planks`, `goety:corrupt_chorus_planks`, `goety:haunted_planks`, `goety:marsh_planks` |
 | candlelight | farm_and_charm | 14 | `#farm_and_charm:butter`, `#farm_and_charm:strawberry`, `farm_and_charm:lamb_ham` |
 | hearth_and_timber | alpinewhispers | 14 | `alpinewhispers:arolla_pine_planks`, `alpinewhispers:arolla_pine_slab`, `alpinewhispers:stripped_arolla_pine_log` |
 | hearth_and_timber | beachparty | 14 | `beachparty:palm_planks`, `beachparty:palm_slab`, `beachparty:stripped_palm_log` |
@@ -70,13 +72,13 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | createaddition | chemlib | 9 | `#c:ingots/silver`, `#c:plates/lead`, `#c:plates/zinc` |
 | create | simulated | 8 | `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail` |
 | extendedae | garnished | 8 | `#c:dusts/ender_pearl` |
+| exile_tinkers | deeperdarker | 8 | `deeperdarker:blooming_stem`, `deeperdarker:echo_log`, `deeperdarker:echo_wood`, `deeperdarker:resonarium` |
 | immersiveengineering | tfmg | 8 | `#c:rods/steel` |
 | mysticalagriculture | ae2 | 8 | `#c:gems/certus_quartz`, `#c:gems/fluix` |
 | tconstruct | alloyed | 8 | `#c:ingots/steel` |
 | twilightforest | mysticalagriculture | 8 | `mysticalagriculture:fiery_ingot_essence`, `mysticalagriculture:ironwood_essence`, `mysticalagriculture:knightmetal_essence`, `mysticalagriculture:steeleaf_essence` |
 | alexscaves | chemlib | 8 | `#c:dusts/sulfur`, `#c:plates/silver`, `#c:storage_blocks/uranium` |
-| create_new_age | chemlib | 8 | `#c:ingots/nickel`, `#c:plates/nickel` |
-| create_new_age | create | 8 | `#c:plates/copper`, `create:fluid_pipe` |
+| exile_core | tconstruct | 8 | `tconstruct:bloodshroom_planks`, `tconstruct:enderbark_planks`, `tconstruct:greenheart_planks`, `tconstruct:skyroot_planks` |
 | light_bulb_addon_create_crafts_and__addions | pantographsandwires | 8 | `#c:ingots/graphite` |
 | culturaldelights | brewinandchewin | 8 | `#culturaldelights:cheese_wedges` |
 | meadow | garnished | 8 | `#c:cheese` |
@@ -87,17 +89,17 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | everycomp | tconstruct | 8 | `tconstruct:bloodshroom_planks`, `tconstruct:enderbark_planks`, `tconstruct:greenheart_planks`, `tconstruct:skyroot_planks` |
 | farmersdelight | tfmg | 6 | `#c:ingots/cast_iron` |
 | farmersdelight | create | 6 | `create:dough`, `create:wheat_flour` |
-| exile_tinkers | deeperdarker | 6 | `deeperdarker:blooming_stem`, `deeperdarker:echo_log`, `deeperdarker:echo_wood` |
 | seeddelight | expandeddelight | 6 | `#c:foods/milk` |
 | naturalist | amcdelight | 6 | `amcdelight:blubber`, `amcdelight:game_cut`, `amcdelight:predator_cut` |
+| ars_nouveau | tconstruct | 6 | `#c:ingots/cobalt`, `tconstruct:pick_head`, `tconstruct:small_blade` |
+| exile_core | expandeddelight | 6 | `#c:dusts/cinnamon`, `expandeddelight:cinnamon_planks` |
 | exile_core | exile_wilderness | 6 | `#exile_wilderness:redwood_logs`, `exile_wilderness:redwood_planks`, `exile_wilderness:withy` |
-| exile_core | alloyed | 6 | `#c:ingots/steel`, `#c:plates/bronze` |
 | cgs | alloyed | 6 | `#c:nuggets/steel` |
 | culturaldelights | expandeddelight | 6 | `#c:dusts/cinnamon` |
+| brewery | farmersdelight | 6 | `#farm_and_charm:tomato`, `farmersdelight:chicken_cuts`, `farmersdelight:minced_beef` |
 | immersive_melodies | create | 6 | `#c:ingots/brass`, `#c:plates/brass`, `#c:storage_blocks/brass` |
 | legendary_monsters | chemlib | 6 | `#c:ingots/nickel` |
 | bakery | create | 6 | `create:wheat_flour` |
-| brewery | farmersdelight | 6 | `#farm_and_charm:tomato`, `farmersdelight:chicken_cuts`, `farmersdelight:minced_beef` |
 | wok_and_bowl | farm_and_charm | 6 | `farm_and_charm:lettuce`, `farm_and_charm:yeast` |
 | superbwarfare | createbigcannons | 6 | `#createbigcannons:big_cannon_propellant_bags`, `createbigcannons:ap_shot`, `createbigcannons:autocannon_cartridge`, `createbigcannons:he_shell` |
 | everycomp | quark | 6 | `quark:ancient_planks`, `quark:azalea_planks`, `quark:blossom_planks` |
@@ -110,7 +112,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | ae2 | garnished | 4 | `#c:dusts/ender_pearl` |
 | exile_tinkers | create | 4 | `#c:ingots/brass`, `#c:plates/iron` |
 | botania | alloyed | 4 | `#c:ingots/steel`, `#c:storage_blocks/steel` |
-| mysticalagriculture | chemlib | 4 | `#c:ingots/platinum` |
 | twilightforest | farmersdelight | 4 | `farmersdelight:onion`, `farmersdelight:rotten_tomato` |
 | alloyed | tconstruct | 4 | `#tconstruct:casts/multi_use/ingot`, `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/ingot`, `#tconstruct:casts/single_use/nugget` |
 | quark | supplementaries | 4 | `supplementaries:feather_block`, `supplementaries:soap` |
@@ -122,25 +123,30 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | celestech | tfmg | 4 | `tfmg:fireproof_bricks` |
 | complicated_bees | tconstruct | 4 | `#c:ingots/amethyst_bronze`, `#c:ingots/cobalt` |
 | rocketnautics | ae2 | 4 | `#c:silicon` |
-| exile_core | expandeddelight | 4 | `#c:dusts/cinnamon` |
-| exile_core | enderio | 4 | `enderio:conduit_binder` |
+| exile_core | exile_tinkers | 4 | `#exile_core:bark_strips` |
+| exile_core | alloyed | 4 | `#c:ingots/steel`, `#c:plates/bronze` |
+| exile_core | botania | 4 | `botania:dreamwood_planks`, `botania:livingwood_planks` |
+| exile_core | garnished | 4 | `garnished:nut_planks`, `garnished:sepia_planks` |
+| exile_core | alexscaves | 4 | `alexscaves:pewen_planks`, `alexscaves:thornwood_planks` |
 | chemlib | expandeddelight | 4 | `expandeddelight:salt_rock` |
 | aeronautics | alloyed | 4 | `#c:plates/steel` |
 | offroad | alloyed | 4 | `#c:plates/steel`, `#c:storage_blocks/steel` |
 | simulated | chemlib | 4 | `#c:plates/silver` |
 | light_bulb_addon_create_crafts_and__addions | createdieselgenerators | 4 | `createdieselgenerators:asphalt_block` |
 | create_connected | chemlib | 4 | `#c:ingots/lead` |
-| enderio | create | 4 | `#c:dusts/obsidian` |
+| brewery | garnished | 4 | `#farm_and_charm:flour` |
 | expandeddelight | chemlib | 4 | `#c:dusts/salt` |
 | irons_spellbooks | farmers_spell | 4 | `farmers_spell:foodgeist_seasoning`, `farmers_spell:wheat_book` |
 | irons_spellbooks | createaddition | 4 | `#c:ingots/electrum` |
 | garnished | expandeddelight | 4 | `expandeddelight:peanut` |
 | irons_artifice | alloyed | 4 | `#c:ingots/steel` |
 | irons_artifice | chemlib | 4 | `#c:ingots/lead` |
+| irons_artifice | create | 4 | `#c:ingots/brass` |
 | legendary_monsters | createaddition | 4 | `#c:ingots/electrum` |
-| brewery | garnished | 4 | `#farm_and_charm:flour` |
+| legendary_monsters | alexscaves | 4 | `alexscaves:scarlet_neodymium_ingot` |
 | mcwholidays | chipped | 4 | `chipped:orange_oak_leaves`, `chipped:red_oak_leaves` |
 | neovitae | create | 4 | `#c:ingots/brass`, `create:deployer` |
+| oritech | pantographsandwires | 4 | `#c:ingots/graphite` |
 | pantographsandwires | chemlib | 4 | `#c:ingots/nickel` |
 | petrolsparts | gnkinetics | 4 | `gnkinetics:shaftless_cogwheel`, `gnkinetics:shaftless_large_cogwheel` |
 | supplementaries | create | 4 | `#c:nuggets/copper`, `create:cardboard` |
@@ -148,6 +154,8 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | everycomp | botania | 4 | `botania:dreamwood_planks`, `botania:livingwood_planks` |
 | everycomp | garnished | 4 | `garnished:nut_planks`, `garnished:sepia_planks` |
 | everycomp | spawn | 4 | `spawn:date_planks`, `spawn:rotten_planks` |
+| exile_tinkers | alexscaves | 3 | `alexscaves:corrodent_teeth`, `alexscaves:heavyweight`, `alexscaves:shadow_silk` |
+| tconstruct | chemlib | 3 | `#c:ingots/silver`, `#c:storage_blocks/silver` |
 | chemlib | supplementaries | 3 | `#c:dusts/ash` |
 | cgs | chemlib | 3 | `#c:nuggets/lead` |
 
@@ -184,7 +192,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `cucumber` | nature | Library for Mystical Agriculture. |
 | `cumulus_menus` | aether | Embedded in the Aether: its title-screen menus. |
 | `curios` | storage | Library: the accessory and back slots (the backpack is worn there); no items of its own. |
-| `endercore` | wiring | Library for Ender IO; no content. |
 | `exile_compat` | exile | Mixin patches between other mods; no content. |
 | `exile_lens` | exile | Dev-only screenshot client; not in the pack. |
 | `extendedwrenches` | create-core | All content cut: a second wrench; Create's wrench is the one (wave 3). |

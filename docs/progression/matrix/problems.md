@@ -16,59 +16,59 @@ Subsystems per pillar and act.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Survive | 27 | 9 | 6 | 5 | 1 | 1 |  |  | 1 | 1 |  |  |
 | Settle | 20 | 9 | 6 | 1 | 1 |  |  |  |  | 1 |  |  |
-| Build | 42 | 15 |  | 4 | 2 | 6 |  | 1 | 1 | 1 |  |  |
-| Make | 9 | 14 | 2 | 5 | 7 | 1 | 1 | 6 | 4 | 2 |  |  |
-| Power | 4 | 9 | 1 | 6 | 2 |  |  | 5 | 1 | 1 | 1 |  |
-| Store | 6 | 2 |  | 4 | 2 |  |  | 2 | 1 | 2 |  |  |
-| Move | 8 | 1 | 1 | 8 | 8 | 8 |  |  | 2 | 2 |  |  |
+| Build | 43 | 15 | 1 | 4 | 2 | 6 |  | 1 | 1 | 1 |  |  |
+| Make | 10 | 15 | 2 | 5 | 7 | 1 | 2 | 8 | 4 | 2 |  |  |
+| Power | 4 | 9 | 1 | 5 | 3 |  | 1 | 6 | 1 | 1 | 1 |  |
+| Store | 6 | 2 |  | 4 | 2 |  | 1 | 3 | 1 | 2 |  |  |
+| Move | 8 | 1 | 1 | 8 | 8 | 8 |  |  | 2 | 3 |  |  |
 | Magic | 1 | 3 | 2 | 14 | 3 | 6 | 2 |  | 2 |  |  |  |
-| Fight | 11 | 15 | 5 | 5 | 3 | 5 | 1 | 1 | 2 | 1 | 1 |  |
-| Explore | 39 | 8 | 3 | 3 | 9 | 4 | 3 | 2 | 5 | 1 | 1 |  |
+| Fight | 11 | 15 | 5 | 6 | 3 | 6 | 1 | 1 | 2 | 1 | 1 |  |
+| Explore | 40 | 9 | 3 | 3 | 9 | 4 | 3 | 3 | 5 | 1 | 1 |  |
 
 ## Which family takes from which
 
 Declared links between families (row takes from column).
 
-| Takes from → | accessories | aether | ars | bosses | botania | brewing | computers | create-core | create-power | decor | depths | exile | fauna | fishing | food | gear | goety | guns | immersive-engineering | late-tech | letsdo | magic | materials | nature | nether | pastimes | quark | storage | twilight | undergarden | vanilla | vehicles | vitae | warfare | weathering | wiring |
+| Takes from → | accessories | aether | ars | bosses | botania | brewing | computers | create-core | create-power | decor | depths | exile | factory-sim | fauna | fishing | food | gear | goety | guns | immersive-engineering | late-tech | letsdo | magic | materials | nature | nether | pastimes | quark | storage | twilight | undergarden | vanilla | vehicles | vitae | warfare | weathering |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **accessories** | · |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
-| **aether** |  | · |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |  |  |  |  |
-| **ars** |  |  | · | 2 | 2 |  |  | 3 |  |  |  | 5 |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |  |  | 3 |  |  | 2 |  |  |  |  |  |
-| **bosses** |  |  |  | · |  |  |  |  |  |  | 1 | 5 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 7 |  |  |  |  |  |
-| **botania** |  |  | 2 | 1 | · |  |  | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  | 4 |  |  |  |  |  |
-| **brewing** |  |  |  |  |  | · |  |  |  |  |  | 5 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| **computers** |  |  |  |  |  |  | · | 7 | 3 |  |  | 6 |  |  |  | 1 |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **create-core** |  |  | 1 |  |  |  |  | · | 4 | 1 |  | 32 |  |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  | 15 |  |  |  |  |  |
-| **create-power** |  |  |  |  |  |  |  | 12 | · |  | 1 | 10 |  |  | 1 |  |  |  |  | 2 |  |  | 4 |  |  |  |  |  |  |  | 5 | 1 |  |  |  | 1 |
-| **decor** |  |  |  |  |  |  |  | 19 |  | · |  | 22 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 51 |  |  |  |  |  |
-| **depths** |  |  |  |  |  |  |  |  |  |  | · | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |
-| **exile** |  |  |  | 8 |  |  |  | 3 | 2 | 12 | 2 | · | 24 | 1 | 1 | 6 |  |  |  | 4 | 3 |  | 1 | 3 |  |  | 5 | 1 | 4 |  | 7 |  | 1 |  |  |  |
-| **fauna** |  |  |  | 10 |  |  |  |  |  |  |  | 5 | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |
-| **fishing** |  |  |  |  |  |  |  | 1 |  |  |  | 4 | 3 | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
-| **food** |  |  |  |  |  |  |  | 8 |  |  | 3 | 47 | 3 |  | · | 2 |  |  |  |  |  |  | 1 | 7 |  |  |  |  | 1 |  | 20 |  |  |  |  |  |
-| **gear** |  |  |  | 8 |  |  |  | 2 |  |  |  | 21 | 2 |  |  | · |  |  |  |  |  |  | 1 |  |  |  |  |  | 2 |  | 9 | 1 |  |  |  |  |
-| **goety** |  |  | 2 | 1 |  |  |  |  |  |  |  | 4 |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
-| **guns** |  |  |  |  |  |  |  | 1 |  |  |  | 6 |  |  |  | 1 |  | · |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
-| **immersive-engineering** |  |  |  |  |  |  |  |  | 3 |  |  | 6 |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| **late-tech** |  |  |  |  |  |  |  | 9 | 5 |  |  | 17 |  |  |  |  |  |  |  | · |  |  | 8 |  |  |  |  | 3 |  |  | 2 | 1 |  |  |  |  |
-| **letsdo** |  |  |  |  |  | 1 |  |  |  |  |  | 24 |  |  | 4 |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |
-| **magic** |  |  |  | 3 |  |  |  | 8 |  |  |  | 10 |  |  | 1 | 2 |  |  |  |  |  | · | 4 |  |  |  |  |  | 1 |  | 3 |  | 1 |  |  |  |
-| **materials** |  |  |  |  |  |  |  | 6 |  |  |  | 11 |  |  |  | 1 |  |  |  |  |  |  | · |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
-| **nature** |  |  |  | 4 |  |  |  | 2 | 1 |  |  | 10 |  |  |  |  |  |  |  | 1 |  |  | 2 | · |  |  |  |  |  |  | 10 |  |  |  |  |  |
-| **nether** |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |
-| **pastimes** |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | · |  |  |  |  | 1 |  |  |  |  |  |
-| **quark** |  |  |  |  |  |  |  |  |  |  |  | 4 | 4 |  |  |  |  |  |  |  |  |  | 1 | 2 |  |  | · |  |  |  | 24 |  |  |  |  |  |
-| **storage** |  |  |  |  |  |  |  | 6 | 1 |  |  | 13 |  |  |  |  |  |  |  | 4 |  |  | 3 |  |  |  |  | · |  |  | 2 |  |  |  |  |  |
-| **twilight** |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | · |  | 3 |  |  |  |  |  |
-| **undergarden** |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |  | · | 1 |  |  |  |  |  |
-| **vanilla** |  |  |  |  |  |  |  | 1 |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  | · |  |  |  |  |  |
-| **vehicles** |  |  |  | 2 |  |  |  | 25 | 1 | 1 |  | 40 |  |  | 1 | 3 |  |  |  | 4 |  |  | 5 |  |  |  | 1 |  | 2 |  | 11 | · |  |  |  |  |
-| **vitae** |  |  | 3 |  | 1 |  |  |  |  |  |  | 2 |  |  |  | 1 |  |  |  |  |  | 1 | 2 |  |  |  |  | 2 |  |  |  |  | · |  |  |  |
-| **warfare** |  |  |  |  |  |  |  | 1 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | · |  |  |
-| **weathering** |  |  |  |  |  |  |  |  |  | 3 |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 1 |  | 1 |  | 8 |  |  |  | · |  |
-| **wiring** |  |  |  |  |  |  |  |  | 2 |  |  | 4 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | · |
+| **accessories** | · |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |
+| **aether** |  | · |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |  |  |  |
+| **ars** |  |  | · | 2 | 2 |  |  | 3 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 1 | 3 |  |  |  |  | 3 |  |  | 2 |  |  |  |  |
+| **bosses** |  |  |  | · |  |  |  |  |  |  | 1 | 5 |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 7 |  |  |  |  |
+| **botania** |  |  | 2 | 1 | · |  |  | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  | 4 |  |  |  |  |
+| **brewing** |  |  |  |  |  | · |  |  |  |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
+| **computers** |  |  |  |  |  |  | · | 7 | 3 |  |  | 6 |  |  |  |  | 1 |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| **create-core** |  |  | 1 |  |  |  |  | · | 4 | 1 |  | 32 |  |  |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  | 15 |  |  |  |  |
+| **create-power** |  |  |  |  |  |  |  | 12 | · |  | 1 | 11 |  |  |  | 1 |  |  |  |  | 2 |  |  | 4 |  |  |  |  |  |  |  | 5 | 1 |  |  |  |
+| **decor** |  |  |  |  |  |  |  | 19 |  | · |  | 22 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 51 |  |  |  |  |
+| **depths** |  |  |  |  |  |  |  |  |  |  | · | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |
+| **exile** |  |  |  | 8 |  |  |  | 3 | 3 | 12 | 2 | · |  | 24 | 1 | 1 | 6 |  |  |  | 4 | 3 |  | 1 | 3 |  |  | 5 | 1 | 4 |  | 7 |  | 1 |  |  |
+| **factory-sim** |  |  |  |  |  |  |  | 7 | 2 |  |  | 18 | · |  |  |  | 1 |  |  |  | 6 |  |  | 3 |  |  |  |  | 1 |  |  | 5 |  |  |  |  |
+| **fauna** |  |  |  | 10 |  |  |  |  |  |  |  | 5 |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |
+| **fishing** |  |  |  |  |  |  |  | 1 |  |  |  | 4 |  | 3 | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |
+| **food** |  |  |  |  |  |  |  | 8 |  |  | 3 | 47 |  | 3 |  | · | 2 |  |  |  |  |  |  | 1 | 7 |  |  |  |  | 1 |  | 20 |  |  |  |  |
+| **gear** |  |  |  | 8 |  |  |  | 2 |  |  |  | 21 |  | 2 |  |  | · |  |  |  |  |  |  | 1 |  |  |  |  |  | 2 |  | 9 | 1 |  |  |  |
+| **goety** |  |  | 2 | 1 |  |  |  |  |  |  |  | 4 |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| **guns** |  |  |  |  |  |  |  | 1 |  |  |  | 6 |  |  |  |  | 1 |  | · |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |
+| **immersive-engineering** |  |  |  |  |  |  |  |  | 3 |  |  | 6 |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
+| **late-tech** |  |  |  |  |  |  |  | 9 | 5 |  |  | 17 |  |  |  |  |  |  |  |  | · |  |  | 8 |  |  |  |  | 3 |  |  | 2 | 1 |  |  |  |
+| **letsdo** |  |  |  |  |  | 1 |  |  |  |  |  | 24 |  |  |  | 4 |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |
+| **magic** |  |  |  | 3 |  |  |  | 8 |  |  |  | 10 |  |  |  | 1 | 2 |  |  |  |  |  | · | 4 |  |  |  |  |  | 1 |  | 3 |  | 1 |  |  |
+| **materials** |  |  |  |  |  |  |  | 6 |  |  |  | 11 |  |  |  |  | 1 |  |  |  |  |  |  | · |  |  |  |  |  |  |  | 2 |  |  |  |  |
+| **nature** |  |  |  | 4 |  |  |  | 2 | 1 |  |  | 10 |  |  |  |  |  |  |  |  | 1 |  |  | 2 | · |  |  |  |  |  |  | 10 |  |  |  |  |
+| **nether** |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |
+| **pastimes** |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | · |  |  |  |  | 1 |  |  |  |  |
+| **quark** |  |  |  |  |  |  |  |  |  |  |  | 4 |  | 4 |  |  |  |  |  |  |  |  |  | 1 | 2 |  |  | · |  |  |  | 24 |  |  |  |  |
+| **storage** |  |  |  |  |  |  |  | 6 | 1 |  |  | 13 |  |  |  |  |  |  |  |  | 4 |  |  | 3 |  |  |  |  | · |  |  | 2 |  |  |  |  |
+| **twilight** |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | · |  | 3 |  |  |  |  |
+| **undergarden** |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |  | · | 1 |  |  |  |  |
+| **vanilla** |  |  |  |  |  |  |  | 1 |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  | · |  |  |  |  |
+| **vehicles** |  |  |  | 2 |  |  |  | 25 | 1 | 1 |  | 40 |  |  |  | 1 | 3 |  |  |  | 4 |  |  | 5 |  |  |  | 1 |  | 2 |  | 11 | · |  |  |  |
+| **vitae** |  |  | 3 |  | 1 |  |  |  |  |  |  | 2 |  |  |  |  | 1 |  |  |  |  |  | 1 | 2 |  |  |  |  | 2 |  |  |  |  | · |  |  |
+| **warfare** |  |  |  |  |  |  |  | 1 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  | · |  |
+| **weathering** |  |  |  |  |  |  |  |  |  | 3 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
 
-Carriers: gate 358, material 234, part 207, place 156, host 140, hook 117, drop 74, power 58, fluid 16, carry 9, trade 8
+Carriers: gate 378, material 249, part 210, place 161, host 140, hook 126, drop 75, power 63, carry 17, fluid 16, trade 8
 
 ## Survive
 
@@ -84,7 +84,7 @@ Carriers: gate 358, material 234, part 207, place 156, host 140, hook 117, drop 
 | 0 | Exile Core | Hints (`exile_core:hints`) | Contextual first-time tips in the Ledger, fired by what the player touches. | `exile_core:ledger` (hook) | leaf |
 | 0 | Exile Core | Backgrounds and starter kits (`exile_core:kits`) | A background picks a starting kit and skill lean, so each player starts on a different verb. | root | leaf |
 | 0 | Exile Core | The Ledger (`exile_core:ledger`) | The one guide book: hints, the bestiary and recipes in one place; every mod's guide or quest book is hidden in its favour. | root | `exile_core:hints`; `exile_core:act_staging` |
-| 0 | Exile Core | Skills (21) (`exile_core:skills`) | Every verb levels a skill and every skill gates a tier: the one progression clock under all the mods. | root | `aether:dimension`; `createarscompact:sorcerer_burner`; `ars_nouveau:glyphs`; `brewinandchewin:keg`; `brewinandchewin:keg`; `cccbridge:bridge`; `computercraft:computers`; `computercraft:turtles`; `computercraft:colour`; `create:kinetics`; `create:processing`; `create:fluids`; `create:steam`; `create:contraptions`; `create:logistics`; `create:vaults`; `create:packages`; `create:trains`; `create:palette`; `create:signals`; `create_connected:kinetics`; `create_connected:storage`; `create_connected:controls`; `gnkinetics:gears`; `petrolsparts:gearing`; `createcasing:encased`; `createaddition:rolling`; `createaddition:power`; `light_bulb_addon_create_crafts_and__addions:fittings`; `light_bulb_addon_create_crafts_and__addions:high_voltage`; `createdieselgenerators:burner`; `createdieselgenerators:engines`; `create_new_age:solar`; `createhorsepower:horse_crank`; `chiselsandbits:bits`; `dndesires:fan_processing`; `bits_n_bobs:kinetic_extras`; `alexscaves:caves`; `alexscaves:tech`; `exile_core:stations`; `exile_core:alchemy`; `magnumtorch:ward_torch`; `animal_feeding_trough:trough`; `betterfishtanks:tanks`; `tide:fishing`; `seeddelight:forage`; `delightfulcreators:kitchen`; `farmersdelight:kitchen`; `farmersdelight:crops`; `farmersdelight:feasts`; `garnished:nuts`; `garnished:kitchen`; `garnished:far_cuisine`; `create_confectionery:chocolate`; `createcafe:crops`; `createcafe:drinks`; `rightclickharvest:harvest`; `expandeddelight:crops`; `expandeddelight:pantry`; `kaleidoscope_cookery:wok`; `vinery:vineyard`; `vinery:winery`; `culturaldelights:crops`; `culturaldelights:kitchen`; `culturaldelights:woods`; `tconstruct:tools`; `tconstruct:smeltery`; `apotheosis:affixes`; `apothic_enchanting:enchanting`; `parcool:moves`; `ftbultimine:veinmining`; `goety:necromancy`; `goety:altar`; `goety:spells`; `irons_artifice:guns`; `cgs:heavy_guns`; `immersiveengineering:wires`; `immersiveengineering:steelworks`; `immersiveengineering:excavation`; `oritech:machines`; `oritech:power`; `oritech:atomic`; `oritech:reactor`; `celestech:space`; `celestech:refining`; `celestech:stellar`; `celestech:implants`; `celestech:drones`; `rocketnautics:titanium_ore`; `rocketnautics:alloy`; `rocketnautics:rockets`; `farm_and_charm:crops`; `wildernature:wildlife`; `clay:warband`; `farmers_spell:gluttony`; `irons_spellbooks:spells`; `irons_spellbooks:scribing`; `irons_spellbooks:eldritch`; `irons_spellbooks:portals`; `create_enchantment_industry:enchanting`; `tfmg:industry`; `tfmg:concrete`; `tfmg:metalwork`; `alloyed:alloys`; `create_mechanical_extruder:extruder`; `mysticalagradditions:insanium`; `dynamictrees:trees`; `complicated_bees:bees`; `complicated_bees:mellarium`; `butterflies:bugs`; `mysticalagriculture:resource_crops`; `autumnity:maple`; `exposure:photography`; `immersive_melodies:instruments`; `schematicenergistics:cannon_interface`; `ae2:certus`; `ae2:network`; `ae2:spatial`; `extendedae:addons`; `megacells:bulk`; `storagedrawers:drawers`; `sophisticatedbackpacks:backpacks`; `minecraft:farming`; `minecraft:fishing`; `createpropulsion:thrusters`; `aeroworks:cockpit`; `create_hypertube:tubes`; `railways:trains`; `railways:locometal`; `create_train_parts:train_parts`; `bellsandwhistles:train_dressing`; `createrailwaysnavigator:navigator`; `pantographsandwires:catenary`; `pantographsandwires:masts`; `createbigcannons:artillery`; `creategbd:turrets`; `paraglider:glider`; `paraglider:shared_wheel`; `create_jetpack:jetpack`; `simulated:vehicles`; `simulated:sensors`; `simulated:autopilot`; `aeronautics:propellers`; `aeronautics:propellers`; `aeronautics:smart_propellers`; `aeronautics:airships`; `offroad:wheels`; `offroad:earthworks`; `horseman:riding`; `astikorcartsredux:carts`; `neovitae:blood`; `superbwarfare:fortifications`; `superbwarfare:emplacements`; `immersive_weathering:soils`; `enderio:conduits` |
+| 0 | Exile Core | Skills (21) (`exile_core:skills`) | Every verb levels a skill and every skill gates a tier: the one progression clock under all the mods. | root | `aether:dimension`; `createarscompact:sorcerer_burner`; `ars_nouveau:glyphs`; `brewinandchewin:keg`; `brewinandchewin:keg`; `cccbridge:bridge`; `computercraft:computers`; `computercraft:turtles`; `computercraft:colour`; `create:kinetics`; `create:processing`; `create:fluids`; `create:steam`; `create:contraptions`; `create:logistics`; `create:vaults`; `create:packages`; `create:trains`; `create:palette`; `create:signals`; `create_connected:kinetics`; `create_connected:storage`; `create_connected:controls`; `gnkinetics:gears`; `petrolsparts:gearing`; `createcasing:encased`; `createaddition:rolling`; `createaddition:power`; `light_bulb_addon_create_crafts_and__addions:fittings`; `light_bulb_addon_create_crafts_and__addions:high_voltage`; `createdieselgenerators:burner`; `createdieselgenerators:engines`; `create_new_age:solar`; `createhorsepower:horse_crank`; `chiselsandbits:bits`; `dndesires:fan_processing`; `bits_n_bobs:kinetic_extras`; `alexscaves:caves`; `alexscaves:tech`; `exile_core:stations`; `exile_core:alchemy`; `exile_core:wiring`; `manifold:grid_interface`; `jd_resource_nodes:pressurizer`; `minetorio:dimension`; `minetorio:signals`; `minetorio:capsules`; `minetorio:spidertron`; `magnumtorch:ward_torch`; `animal_feeding_trough:trough`; `betterfishtanks:tanks`; `tide:fishing`; `seeddelight:forage`; `delightfulcreators:kitchen`; `farmersdelight:kitchen`; `farmersdelight:crops`; `farmersdelight:feasts`; `garnished:nuts`; `garnished:kitchen`; `garnished:far_cuisine`; `create_confectionery:chocolate`; `createcafe:crops`; `createcafe:drinks`; `rightclickharvest:harvest`; `expandeddelight:crops`; `expandeddelight:pantry`; `kaleidoscope_cookery:wok`; `vinery:vineyard`; `vinery:winery`; `culturaldelights:crops`; `culturaldelights:kitchen`; `culturaldelights:woods`; `tconstruct:tools`; `tconstruct:smeltery`; `apotheosis:affixes`; `apothic_enchanting:enchanting`; `parcool:moves`; `ftbultimine:veinmining`; `goety:necromancy`; `goety:altar`; `goety:spells`; `irons_artifice:guns`; `cgs:heavy_guns`; `immersiveengineering:wires`; `immersiveengineering:steelworks`; `immersiveengineering:excavation`; `oritech:machines`; `oritech:power`; `oritech:atomic`; `oritech:reactor`; `celestech:space`; `celestech:refining`; `celestech:stellar`; `celestech:implants`; `celestech:drones`; `rocketnautics:titanium_ore`; `rocketnautics:alloy`; `rocketnautics:rockets`; `farm_and_charm:crops`; `wildernature:wildlife`; `clay:warband`; `farmers_spell:gluttony`; `irons_spellbooks:spells`; `irons_spellbooks:scribing`; `irons_spellbooks:eldritch`; `irons_spellbooks:portals`; `create_enchantment_industry:enchanting`; `tfmg:industry`; `tfmg:concrete`; `tfmg:metalwork`; `alloyed:alloys`; `create_mechanical_extruder:extruder`; `mysticalagradditions:insanium`; `dynamictrees:trees`; `complicated_bees:bees`; `complicated_bees:mellarium`; `butterflies:bugs`; `mysticalagriculture:resource_crops`; `autumnity:maple`; `exposure:photography`; `immersive_melodies:instruments`; `schematicenergistics:cannon_interface`; `ae2:certus`; `ae2:network`; `ae2:spatial`; `extendedae:addons`; `megacells:bulk`; `storagedrawers:drawers`; `sophisticatedbackpacks:backpacks`; `minecraft:farming`; `minecraft:fishing`; `createpropulsion:thrusters`; `aeroworks:cockpit`; `create_hypertube:tubes`; `railways:trains`; `railways:locometal`; `create_train_parts:train_parts`; `bellsandwhistles:train_dressing`; `createrailwaysnavigator:navigator`; `pantographsandwires:catenary`; `pantographsandwires:masts`; `createbigcannons:artillery`; `creategbd:turrets`; `paraglider:glider`; `paraglider:shared_wheel`; `create_jetpack:jetpack`; `simulated:vehicles`; `simulated:sensors`; `simulated:autopilot`; `aeronautics:propellers`; `aeronautics:propellers`; `aeronautics:smart_propellers`; `aeronautics:airships`; `offroad:wheels`; `offroad:earthworks`; `horseman:riding`; `astikorcartsredux:carts`; `neovitae:blood`; `superbwarfare:fortifications`; `superbwarfare:emplacements`; `immersive_weathering:soils` |
 | 0 | Exile Legends | Vermin, seeps and heat (`exile_legends:hazards`) | Rats at open food, seeps that flood tunnels, fire and lava that read a material heat table: the world pushes back on careless building. | `exile_core:food` (hook); `exile_core:fire` (hook) | leaf |
 | 0 | Let's Do Farm & Charm | Farmhouse dishes, the mincer and the crafting bowl (`farm_and_charm:kitchen`) | Hearty farmhouse cooking (goulash, lamb ham, farmer's breakfast) from its own grains and the mincer's meat. | `farm_and_charm:crops` (material); `farmersdelight:kitchen` (gate); `exile_core:stations` (gate); `exile_core:food` (hook) | leaf |
 | 0 | Farmer's Delight | The kitchen: cutting board, stove, cooking pot, skillet (`farmersdelight:kitchen`) | The pack's hand kitchen before Create: raw cuts on the cutting board at Act 0, then soups, salads, sandwiches and drinks in the pot and skillet at Act 1; every other food mod builds on its intermediates. | `farmersdelight:crops` (material); `minecraft:farming` (material); `minecraft:fishing` (material); `minecraft:workshop` (gate); `tconstruct:tools` (gate); `exile_core:stations` (gate); `exile_core:skills` (gate); `exile_core:food` (hook) | `brewinandchewin:keg`; `seeddelight:forage`; `delightfulcreators:kitchen`; `farmersdelight:feasts`; `garnished:kitchen`; `create_confectionery:chocolate`; `expandeddelight:salt`; `expandeddelight:pantry`; `kaleidoscope_cookery:wok`; `oceansdelight:dishes`; `amcdelight:dishes`; `accdelight:dishes`; `culturaldelights:kitchen`; `farm_and_charm:kitchen`; `herbalbrews:teas`; `candlelight:dining`; `farmers_spell:gluttony`; `paraglider:updrafts` |
