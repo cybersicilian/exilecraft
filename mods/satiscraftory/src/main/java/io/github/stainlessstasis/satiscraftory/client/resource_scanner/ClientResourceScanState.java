@@ -2,38 +2,48 @@ package io.github.stainlessstasis.satiscraftory.client.resource_scanner;
 
 import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
+import io.github.stainlessstasis.satiscraftory.resource_scan.RichnessMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+/** The last resource scan on this client: its richness map and the rich chunks marked on the bearing bar (#1271). */
 public final class ClientResourceScanState {
     public static final int RESULT_LIFETIME_TICKS = 20 * 120; // how long results stay visible before the bar stops showing them
     public static final double PING_SPEED_BLOCKS_PER_TICK = 300d / 20d;
+    private static final int MAX_MARKERS = 24;
 
-    private static volatile @Nullable ResourceLocation nodeTypeId = null;
-    private static volatile List<ResourceScanResultPacket.ScannedNode> results = List.of();
+    private static volatile @Nullable ResourceScanResultPacket scan = null;
+    private static volatile int[] counts = new int[0];
+    private static volatile List<BlockPos> markers = List.of();
     private static volatile long receivedAtTick = -1;
     private static volatile double originX = 0;
     private static volatile double originZ = 0;
 
     private ClientResourceScanState() {}
 
-    public static void setResults(ResourceLocation nodeTypeId, List<ResourceScanResultPacket.ScannedNode> results) {
-        ClientResourceScanState.nodeTypeId = nodeTypeId;
-        ClientResourceScanState.results = results;
+    public static void setResults(ResourceScanResultPacket packet) {
+        scan = packet;
+        counts = packet.counts().stream().mapToInt(Integer::intValue).toArray();
+        int side = 2 * packet.radius() + 1;
+        markers = RichnessMap.richCells(counts, MAX_MARKERS).stream()
+                .map(i -> new BlockPos(
+                        SectionPos.sectionToBlockCoord(packet.originChunkX() - packet.radius() + i % side, 8), 0,
+                        SectionPos.sectionToBlockCoord(packet.originChunkZ() - packet.radius() + i / side, 8)))
+                .toList();
 
         ClientLevel level = Minecraft.getInstance().level;
-        ClientResourceScanState.receivedAtTick = level != null ? level.getGameTime() : 0;
+        receivedAtTick = level != null ? level.getGameTime() : 0;
 
         LocalPlayer player = Minecraft.getInstance().player;
-        ClientResourceScanState.originX = player != null ? player.getX() : 0;
-        ClientResourceScanState.originZ = player != null ? player.getZ() : 0;
-
+        originX = player != null ? player.getX() : 0;
+        originZ = player != null ? player.getZ() : 0;
         if (player != null) {
             ScanEffectRenderer.INSTANCE.ping(player.position());
         }
@@ -42,17 +52,24 @@ public final class ClientResourceScanState {
     }
 
     public static void clear() {
-        nodeTypeId = null;
-        results = List.of();
+        scan = null;
+        counts = new int[0];
+        markers = List.of();
         receivedAtTick = -1;
     }
 
-    public static @Nullable ResourceLocation getNodeTypeId() {
-        return nodeTypeId;
+    public static @Nullable ResourceScanResultPacket getScan() {
+        return scan;
     }
 
-    public static List<ResourceScanResultPacket.ScannedNode> getResults() {
-        return results;
+    /** The scan's counts as ints, row by row from the north-west (RichnessMap.UNKNOWN for unloaded chunks). */
+    public static int[] getCounts() {
+        return counts;
+    }
+
+    /** The rich chunks' centres, richest first. */
+    public static List<BlockPos> getMarkers() {
+        return markers;
     }
 
     public static long getReceivedAtTick() {
@@ -60,19 +77,15 @@ public final class ClientResourceScanState {
     }
 
     public static boolean isActive() {
-        if (results.isEmpty()) return false;
-
+        if (scan == null) return false;
         var level = Minecraft.getInstance().level;
         if (level == null) return false;
-
         return level.getGameTime() - receivedAtTick <= RESULT_LIFETIME_TICKS;
     }
 
-    public static double getPingDelayTicks(ResourceScanResultPacket.ScannedNode node) {
-        double dx = (node.pos().getX() + 0.5) - originX;
-        double dz = (node.pos().getZ() + 0.5) - originZ;
-        double distance = Math.sqrt(dx * dx + dz * dz);
-        double ticks = distance / PING_SPEED_BLOCKS_PER_TICK;
-        return ticks + 15;
+    public static double getPingDelayTicks(BlockPos pos) {
+        double dx = (pos.getX() + 0.5) - originX;
+        double dz = (pos.getZ() + 0.5) - originZ;
+        return Math.sqrt(dx * dx + dz * dz) / PING_SPEED_BLOCKS_PER_TICK + 15;
     }
 }

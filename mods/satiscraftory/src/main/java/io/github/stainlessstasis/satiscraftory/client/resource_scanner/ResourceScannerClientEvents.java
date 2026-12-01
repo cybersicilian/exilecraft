@@ -1,11 +1,11 @@
 package io.github.stainlessstasis.satiscraftory.client.resource_scanner;
 
-import com.jamming_dino.jd_resource_nodes.api.NodeFinder;
 import io.github.stainlessstasis.manifold.client.radial_menu.RadialMenuOption;
 import io.github.stainlessstasis.manifold.client.radial_menu.RadialMenuScreen;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
+import io.github.stainlessstasis.satiscraftory.resource_scan.OreKinds;
 import io.github.stainlessstasis.satiscraftory.network.serverbound.SelectScanTargetPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -58,13 +58,13 @@ public final class ResourceScannerClientEvents {
     }
 
     private static void openRadialMenu() {
-        // Every kind of Resource Nodes node (#1271); the server gets the kind's yield as its id.
-        var options = NodeFinder.kinds().stream()
+        // Every kind of ore in the common tags (#c:ores/<kind>, #1271); the server gets the kind's name.
+        var options = OreKinds.kinds().stream()
                 .map(kind -> new RadialMenuOption<>(kind, kind.icon(), kind.icon().getHoverName()))
                 .toList();
 
-        RadialMenuScreen.open(options, (NodeFinder.Kind selected) ->
-                PacketDistributor.sendToServer(new SelectScanTargetPacket(selected.item()))
+        RadialMenuScreen.open(options, (OreKinds.Kind selected) ->
+                PacketDistributor.sendToServer(new SelectScanTargetPacket(selected.name()))
         );
     }
 }

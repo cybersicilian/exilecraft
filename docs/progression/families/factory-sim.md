@@ -9,51 +9,44 @@ to accommodate all of this". The engine is `docs/simulation-engine.md`; this pag
 | --- | --- | --- | --- | --- |
 | Manifold (engine) | `manifold` | port of 0.6.2-alpha (26.1.2) | MIT | `mods/manifold` |
 | Satiscraftory | `satiscraftory` | port of 0.6.2-alpha (26.1.2) | GPLv3 | `mods/satiscraftory` |
-| Resource Nodes | `jd_resource_nodes` | fork of 1.1.1 (NeoForge 1.21.1) | Apache-2.0 | `mods/resource-nodes` |
+| Resource Nodes (cut 2026-11-30) | `jd_resource_nodes` | was a fork of 1.1.1 | Apache-2.0 | removed |
 | MineTorio | `minetorio` | 1.21.1-0.1.0-beta.112 (CurseForge 1771001, file 9862268) | All Rights Reserved, closed | `pack/mods/minetorio.pw.toml` |
 
 Ledger: `ledger/factory-sim.csv`. The many-roads principle (README § Principles) is what lets these stand beside
 Create: each kept piece names its lens and its verb, and must play differently from the road it sits beside.
 
-## Resource Nodes: depleting throughput, purity, Act 7 remediation
+## Resource Nodes: cut (2026-11-30)
 
-Ian: throughput "should deplete" and "can be remediated with Act 7+ technology"; purity stays.
+Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have." Resource Nodes (our fork
+in `mods/resource-nodes`), its depleting nodes (`NodeStrain`), the node index, the configurator and the Act 7 node
+pressurizer left the pack, with its config, recipes and the `exile_ores:node_*` features (#1142, #1221 closed). Its
+ledger rows stay as cuts. Of Satiscraftory he said "I like that quite a bit and want to also preserve it, though the
+infinite ore patches will have to be tweaked", and asked for "resource scanners on [buildings] (and also as a map
+filter) that dictates throughput" and "some sort of world generation cue to indicate it far enough out". So there are
+no special node blocks: ore is the world's ore.
 
-- **Where.** Pack ores become nodes (Resource Nodes' custom node definitions, `pack/config/jd_resource_nodes.json`:
-  tin, zinc, nickel and lead; copper, iron and coal are built in), purity weights impure 60, normal 30, pure 10
-  (emerald nodes off: emeralds are a gem only). *Built 2026-11-30 (#1221), unrun:* each act ring's own ores, a node of
-  each ore every 250-odd blocks. `datapacks/exile-ores` (from `gen_ores.py`, `ore_table.json` key `nodes`) has one
-  placed feature per ore, `exile_ores:node_<ore>`: in one chunk in 256 the fork's `jd_resource_nodes:ore_node` turns one
-  block of that ore in the chunk into its node, held by `exile_wilderness:ring` to the ring of the ore's act and the
-  rings beyond (coal, copper: the Wake; iron, zinc, redstone, tin, gold, lead: the Settling; lapis: the Frontier;
-  diamond: the Hardlands; nickel: the Outlands), so no node of a later ring's ore forms nearer spawn. Nether quartz,
-  gold and debris nodes cover the Nether, which is its own act. Upstream's 1-in-1000 replacement everywhere is off
-  (`ore_replacement_enabled: false`). Ores without a node (echo, cobalt, titanium, spodumene, uranium, platinum,
-  enderite) stay plain ores.
-- **Depletion (the fork's one rule, `NodeStrain`).** A node has a reserve set by purity (impure 64 harvests, normal
-  160, pure 400; each harvest yields 1, 2 or 4 as the mod does). Each harvest adds strain, and the refill time
-  stretches with strain (`base × (1 + strain / reserve × 3)`); at the full reserve the node is **spent**: it stays
-  its base block and stops refilling. So an early node is a rich vein that slows, then ends (rule 5, finite early).
-- **Remediation is a condition: strain.** Anything that delivers strain relief through the node's API answers it
-  (README § Principles, open problems); the pressurizer is the first known road, and a ritual, a fertilizer or a
-  contraption can be another.
-- **Ledger.** Nodes are `worldgen` (Act 0), emerald nodes `cut`, the node configurator `hide` (an operator's tool), the
-  V-key scanner off by config. The pressurizer's own art is #1222. *Built 2026-11-30 (#1222), unrun:* a hand harvest
-  posts the ore's own break event, so it pays Mining XP (Exile Core's `#c:ores` row) as mining the ore does.
-- **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46 at the engineering bench,
-  a 5x3 recipe: an Oritech motor drives a Create pump, Crafts & Additions capacitors, pipes, copper wire, steel) sits beside a node or spent node and burns power to
-  take strain off: at its rated draw a node holds steady at its pure rate, so a node becomes infinite only by
-  spending power, from Act 7.
-- **Harvesters.** By hand and Create drills (Acts 0+, live), the Satiscraftory miner (Act 6, simulated). Mining a
-  node trains Mining like ore. *Built 2026-11-30 (#1141):* the miner mines as fast as its node refills (yield per
-  refill, stretched by strain, stopped when spent), runs on unloaded on the engine, and settles the strain with the
-  node through `NodeStrainAccess.addStrain` while both are loaded; one miner per node. Its edge over a drill is that
-  it is simulated (unloaded, lanes, the grid), not speed; a faster miner tier would be a design call.
-- **Scanner.** The mod's V-key scanner is off; Satiscraftory's resource scanner item finds nodes and shows purity
-  (Exploration). *Built 2026-11-30 (#1271), unrun:* the scanner's radial lists Resource Nodes' kinds of node and a scan
-  lists the nearest known nodes of one within its range; `/findnode <kind>` the five nearest. Both read the fork's
-  node index (`api/NodeFinder`): every node whose chunk has loaded, kept while unloaded; nothing loads or scans a
-  chunk. The pulse is #1224.
+- **A miner reads the ground (#1271).** Its resource scanner counts ore blocks by kind (`#c:ores/<kind>`, so every
+  mod's ores count) in a 13 by 13 column under its drill head, down to the bottom of the world
+  (`factory_component/miner/GroundScan`). The commonest kind is its output (the ore block's own drop, raw ore or gem),
+  and the count sets its pace (`OreRichness`): one item a minute per 3 ore blocks, at most 120 a minute (Satisfactory's
+  Mk1 on a pure node); under 6 ore the ground is too lean and placing is refused with the count. Ordinary iron ground
+  gives about 15 a minute; a deposit 60-120. One miner to a patch: a column another miner reads is refused. It removes
+  nothing; it scans when placed and again once a day while loaded, and runs unloaded on the engine at the cached pace.
+- **Rich deposits, far out (#1271).** `datapacks/exile-ores` (`gen_ores.py`, `ore_table.json` key `deposits`) places
+  `exile_ores:deposit_<ore>` for coal, copper, iron, zinc, redstone, tin, gold, lapis, diamond, nickel and lead: one
+  chunk in 128 for each ore, held by `exile_wilderness:ring` to the Frontier ring or beyond (diamond the Hardlands,
+  nickel the Outlands). Exile Wilderness's `exile_wilderness:deposit` feature puts 4-6 veins of the ore (size 24) at
+  its own depths, and on the ground above a **tell**: a boulder of the host rock (cobblestone and stone, or cobbled
+  deepslate and deepslate) with the ore showing through, sunk into the ground, so rich ground is read from the surface.
+  `check_datapacks.py` fails a deposit held nearer spawn than the Frontier. The Nether has none.
+- **The scanner is a map filter (#1271).** The resource scanner's radial lists the kinds of ore; a scan counts that
+  ore in every loaded chunk within 16 chunks from each section's palette (nothing loaded, nothing walked block by block)
+  and the HUD draws the counts top-down, north up (`ResourceScanMap`), and marks chunks with at least twice the median
+  on its bearing bar (`RichnessMap`). The pack has no world-map mod with an overlay API, so the scanner draws its own;
+  a filter on the Wilderness minimap is #1329.
+- **What is left of "finite early".** Hand and Create drills still mine the ore table's finite veins. The miner is Act
+  6 and endless on its patch, but a patch worth a miner is far out; whether a miner's ground should drain is Ian's
+  call (DESIGN-CALLS, "Resource Nodes cut").
 
 ## Satiscraftory: port and fold in
 
@@ -68,15 +61,15 @@ empty.
 
 | Piece | Verdict | Act | Lens and verb |
 | --- | --- | --- | --- |
-| Resource scanner | Keep (finds nodes and shows purity; its shader is adapted from Scannable, credited) | 1 | knowledge: sweep for nodes |
+| Resource scanner | Keep (counts one kind of ore per loaded chunk and draws a richness map; its shader is adapted from Scannable, credited) | 1 | knowledge: read the ground |
 | Build gun | Keep (places a crafted building from your inventory at reach, lays lane belts in a line; demolish refunds the building) | 2 | build: place at range |
-| Miner on a node | Keep, mines Resource Nodes' nodes into the engine (built: at the node's refill rate) | 6 | tech: simulated extraction |
+| Miner on rich ground | Keep: reads the real ore under it and mines the commonest kind at a pace set by the count (built, #1271) | 6 | tech: simulated extraction |
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
 | Lane belts, splitters, mergers | Keep (Ian: lanes from Act 7) | 7 | tech: simulated long-haul throughput |
 | Machine (constructor) | Keep, recipes from pack data; its recipe menu stays until stations pick recipes by out-crate sample (#693) | 7 | tech |
-| Its resource nodes | Merge into Resource Nodes (one node system). Built: its worldgen off, node blocks kept for old worlds (no items) | - | |
+| Its resource nodes | Cut: miners read real ore and deposits form far out (#1271). Its worldgen stays off; node blocks kept for old worlds (no items) | - | |
 | Its plates, rods, wire | Merge into `#c:plates/iron`, `#c:rods/iron`, `#c:plates/copper`, `#c:wires/copper` (built; Almost Unified folds and hides them) | - | |
 | Its screws, cable | Keep: screws (no live screw; `tfmg:screw` is cut) pay miner and belt Mk2 costs; the cable is the grid's power link | 6 | tech |
 | Its tier unlocks | Cut: research does it (below). Built: every building is in reach; the buildings' bench recipes in each act's materials are the gate | - | |
@@ -133,14 +126,14 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 
 | Act | New |
 | --- | --- |
-| 0 | Resource nodes in every ring (depleting); unloaded Create lines keep running at measured rates |
-| 1 | The lab and brass kits; resource scanner; the planner |
+| 0 | Unloaded Create lines keep running at measured rates |
+| 1 | The lab and brass kits; resource scanner (ore richness map); the planner |
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
 | 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar |
 | 5 | Worms, chargers and burrowers; defender capsules; the flamethrower turret (light oil from biodiesel), piercing magazines |
-| 6 | Bombardiers; miner on a node, container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, the five logistic chests, the laser turret |
-| 7 | Lane belts, splitters, mergers, constructor; node pressurizer (nodes become infinite on power); biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
+| 6 | Bombardiers; miner on rich ground (deposits from the Frontier out), container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, the five logistic chests, the laser turret |
+| 7 | Lane belts, splitters, mergers, constructor; biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
 | 8 | The overmind; seal kits |
 | 9 | Spidertron; orbit kits; factory halls run on the engine |
 
@@ -149,7 +142,7 @@ became a crowd or a valley.
 
 ## Open in this family
 
-Epic #1139: engine port #1140, Satiscraftory #1141, Resource Nodes #1142, two clocks #1143, adapters #1144, research #1145, MineTorio into the pack #1146, Flywheel #1147, ledger and pacing #1148. Related: #1115 (cumulative pollution sizes the biters), #1116 (echo cores), #1117, #1118, #22.
+Epic #1139: engine port #1140, Satiscraftory #1141, Resource Nodes #1142 (cut), miners on real ore and deposits #1271, the minimap filter #1329, two clocks #1143, adapters #1144, research #1145, MineTorio into the pack #1146, Flywheel #1147, ledger and pacing #1148. Related: #1115 (cumulative pollution sizes the biters), #1116 (echo cores), #1117, #1118, #22.
 
 ## Applied (2026-11-30, #1146, #1148)
 

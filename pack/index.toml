@@ -445,10 +445,6 @@ file = "config/irons_spellbooks-server.toml"
 hash = "ad90b5d685d49db989113e2481789e71a1bd0a277ab9cf5f9f86353974bb918d"
 
 [[files]]
-file = "config/jd_resource_nodes.json"
-hash = "da94cb2d6e1446145542712398329d7e2e6ca2f83c1919fa355b846fab01eae1"
-
-[[files]]
 file = "config/legendary_monsters-common.toml"
 hash = "ee05a06e6361dba3a44a547fba0ca084c5a2fcfa6a282c5a5747af00945db303"
 

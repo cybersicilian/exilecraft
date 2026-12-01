@@ -157,9 +157,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `tfmg:industry` | `tconstruct:smeltery` | cast iron is poured into Tinkers casts (the Act 1 sand cast) | `tconstruct:smeltery/casting/metal/pig_iron/ingot_sand_cast` (Act 1 into Act 1) |
 | OK | `twilightforest:materials` | `create:contraptions` | the carminite builder is a deployer | `twilightforest:carminite_builder` (Act 1 into Act 6) |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
-| UNCHECKED | `jd_resource_nodes:pressurizer` | `create:fluids` | a Create mechanical pump and pipes | `jd_resource_nodes` is not in the content index |
-| UNCHECKED | `jd_resource_nodes:pressurizer` | `createaddition:power` | Crafts & Additions capacitors | `jd_resource_nodes` is not in the content index |
-| UNCHECKED | `jd_resource_nodes:pressurizer` | `oritech:machines` | an Oritech motor drives its pump | `jd_resource_nodes` is not in the content index |
 | UNCHECKED | `tconstruct:tools` | `exile_tinkers:act0_tools` | cordage, bark and rawhide bindings as Act 0 materials | our mods' recipes are not indexed |
 
 ## Known gaps (each owned by an issue)

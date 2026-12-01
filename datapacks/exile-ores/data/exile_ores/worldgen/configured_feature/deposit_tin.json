@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "exile_wilderness:deposit",
+  "config": {
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:stone_ore_replaceables"
+        },
+        "state": {
+          "Name": "exile_wilderness:cassiterite_ore"
+        }
+      }
+    ],
+    "veins": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 6
+    },
+    "size": 24,
+    "spread": 6,
+    "min_y": -16,
+    "max_y": 80,
+    "tell_radius": 1,
+    "tell": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 5,
+          "data": {
+            "Name": "minecraft:cobblestone"
+          }
+        },
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:stone"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "exile_wilderness:cassiterite_ore"
+          }
+        }
+      ]
+    }
+  }
+}

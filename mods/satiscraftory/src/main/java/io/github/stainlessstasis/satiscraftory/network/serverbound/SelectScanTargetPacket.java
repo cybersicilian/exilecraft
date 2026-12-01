@@ -1,21 +1,22 @@
 package io.github.stainlessstasis.satiscraftory.network.serverbound;
 
-import com.jamming_dino.jd_resource_nodes.api.NodeFinder;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
+import io.github.stainlessstasis.satiscraftory.resource_scan.OreKinds;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
-public record SelectScanTargetPacket(ResourceLocation nodeTypeId) implements CustomPacketPayload {
+/** The kind of ore picked on the scanner's radial, by name ({@code iron} for {@code #c:ores/iron}, #1271). */
+public record SelectScanTargetPacket(String kind) implements CustomPacketPayload {
     public static final Type<SelectScanTargetPacket> TYPE = new Type<>(Satiscraftory.id("select_scan_target"));
 
     public static final StreamCodec<ByteBuf, SelectScanTargetPacket> STREAM_CODEC = StreamCodec.composite(
-            ResourceLocation.STREAM_CODEC, SelectScanTargetPacket::nodeTypeId,
+            ByteBufCodecs.STRING_UTF8, SelectScanTargetPacket::kind,
             SelectScanTargetPacket::new
     );
 
@@ -29,9 +30,7 @@ public record SelectScanTargetPacket(ResourceLocation nodeTypeId) implements Cus
 
         context.enqueueWork(() -> {
             if (!(player.getMainHandItem().getItem() instanceof ResourceScannerItem)) return;
-
-            // The target is a kind of Resource Nodes node, by what it yields (#1271).
-            NodeFinder.byItem(packet.nodeTypeId()).ifPresent(kind ->
+            OreKinds.byName(packet.kind()).ifPresent(kind ->
                     ResourceScannerItem.performScan(player, player.serverLevel(), kind));
         });
     }
