@@ -5,35 +5,15 @@
     "schematicenergistics": {
       "name": "Schematic Energistics",
       "subsystems": {
-        "cannon_interface": {
-          "name": "The Cannon Interface: the schematicannon fed by AE2",
-          "pillar": "build",
-          "act": 8,
+        "cannon_interface": {"name": "The Cannon Interface: the schematicannon fed by AE2", "pillar": "build", "act": 8,
           "role": "The schematicannon draws its blocks from the ME network and autocrafts the ones it lacks: late building on the one copy tool (Create's schematics) and the one storage network, with no second builder.",
+          "leaf": "a sink: it spends the network's stock on builds",
           "takes": [
-            {
-              "from": "ae2:network",
-              "via": "part",
-              "what": "an ME interface and an engineering processor in its recipes"
-            },
-            {
-              "from": "create:kinetics",
-              "via": "part",
-              "what": "brass casing, cogwheels and andesite alloy"
-            },
-            {
-              "from": "create:schematics",
-              "via": "host",
-              "what": "it feeds a schematicannon placed beside it"
-            },
-            {
-              "from": "exile_core:skills",
-              "via": "gate",
-              "what": "Engineering 55 (Act 8)"
-            }
-          ],
-          "leaf": "a sink: it spends the network's stock on builds"
-        }
+            {"from": "ae2:network", "via": "part", "what": "an ME interface and an engineering processor in its recipes"},
+            {"from": "create:kinetics", "via": "part", "what": "brass casing, cogwheels and andesite alloy"},
+            {"from": "create:schematics", "via": "host", "what": "it feeds a schematicannon placed beside it"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55 (Act 8)"}
+          ]}
       }
     },
     "ae2": {
@@ -49,7 +29,8 @@
           "takes": [
             {"from": "minecraft:bosses", "via": "drop", "what": "a Nether Star (the Wither) seeds the first budding certus"},
             {"from": "oritech:machines", "via": "part", "what": "the charger charges by induction through an Oritech coil (weave)", "items": ["oritech:magnetic_coil", "ae2:charger"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "certus, fluix and sky stone grow as resource crops"}
           ]},
         "network": {"name": "The ME network: processors, cells, buses, terminals, autocrafting", "pillar": "store", "act": 7,
           "role": "Networked storage and autocrafting: inscriber-printed processors, a controller built on a Nether Star, drives and cells (only the Resonium 4k cell holds placeable blocks), buses, terminals and the molecular assembler.",
@@ -74,7 +55,8 @@
             {"from": "oritech:atomic", "via": "part", "what": "prometheum in the quantum ring, spatial IO port and wireless receiver", "items": ["oritech:prometheum_ingot", "ae2:quantum_ring"]},
             {"from": "ae2:network", "via": "part", "what": "processors, energy cells and dense cable"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
-            {"from": "celestech:stellar", "via": "part", "what": "the quantum ring entangles through a CelesTech quantum circuit (weave, #759)", "items": ["celestech:quantum_circuit", "ae2:quantum_ring"]}
+            {"from": "celestech:stellar", "via": "part", "what": "the quantum ring entangles through a CelesTech quantum circuit (weave, #759)", "items": ["celestech:quantum_circuit", "ae2:quantum_ring"]},
+            {"from": "garnished:far_cuisine", "via": "material", "what": "ender pearl dust (#c:dusts/ender_pearl is Garnished's crushed ender pearl, milled on a millstone) in the wireless booster and the entangled singularity"}
           ]}
       }
     },
@@ -86,7 +68,8 @@
           "takes": [
             {"from": "ae2:network", "via": "part", "what": "interfaces, pattern providers, cables and processors"},
             {"from": "create:kinetics", "via": "part", "what": "a mechanical piston in the extended machines"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46; 55 for the machine frame"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46; 55 for the machine frame"},
+            {"from": "garnished:far_cuisine", "via": "material", "what": "ender pearl dust in the entro seed and the crystal fixer (Act 8)"}
           ]}
       }
     },
@@ -122,9 +105,9 @@
           "role": "The Act 3 stockpile wall: Resonium drawers that hold many of one item, with compacting, conversion and void, and a controller that makes the wall one stockpile.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "brass in the controller and controller IO", "items": ["create:brass_ingot", "storagedrawers:controller"]},
-            {"from": "alloyed:alloys", "via": "material", "what": "bronze in compacting drawers and density tier I; steel in tier II"},
             {"from": "exile_core:skills", "via": "gate", "what": "Construction 15 (and Resonium salts, Act 3, in every drawer)"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench"},
+            {"from": "oritech:atomic", "via": "material", "what": "prometheum in the top storage upgrade, by its non-locality role (C10e)", "optional": true}
           ]}
       }
     },
@@ -139,6 +122,20 @@
             {"from": "create:processing", "via": "material", "what": "brass in the backpack and the tool swapper"},
             {"from": "exile_core:skills", "via": "gate", "what": "Tailoring 5, rising with each tier"},
             {"from": "exile_core:stations", "via": "gate", "what": "the loom"}
+          ]}
+      }
+    },
+    "merequester": {
+      "name": "ME Requester",
+      "subsystems": {
+        "requester": {"name": "ME Requester and its terminals", "pillar": "store", "act": 7,
+          "role": "Keep stocked: a requester orders autocrafts whenever the network falls below the amount set per item, so a stock refills itself; one terminal sets every requester on the network, wireless at Act 9.",
+          "leaf": "A rule on the network: it only places crafting orders.",
+          "takes": [
+            {"from": "ae2:network", "via": "part", "what": "an ME interface, a crafting accelerator and an engineering processor; a logic processor and an illuminated panel in the terminal"},
+            {"from": "ae2:spatial", "via": "part", "what": "the wireless receiver in the wireless terminal (Act 9)", "optional": true},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46; 65 for the wireless terminal"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]}
       }
     }

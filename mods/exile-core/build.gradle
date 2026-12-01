@@ -290,8 +290,9 @@ dependencies {
     localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
     // playerAnimator 2.0.4+1.21.1 (project gedNE4y2, version HJZB6bmA; MIT), as pack/mods/playeranimator.pw.toml (side
     // both; Better Combat needs it too). Required: techniques (technique/, #1457) play its animations on the client.
-    compileOnly 'maven.modrinth:gedNE4y2:HJZB6bmA'
-    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA'
+    // `implementation`, not localRuntime: every dev run that loads Core (Commons, Frontier, Command, Lens with the
+    // Foundry...) gets it from Core's runtime variant, or FML refuses to load Core. Those builds need Modrinth's maven.
+    implementation 'maven.modrinth:gedNE4y2:HJZB6bmA'
     // Curios (declared above, for the ammo slots) also lets the inventory screen show accessory slots.
     // Sophisticated Backpacks 3.26.23 and Core 1.5.43 (the pack's pins): the worn pack's rows show in the inventory.
     compileOnly 'maven.modrinth:TyCTlI4b:8YikAvYD'

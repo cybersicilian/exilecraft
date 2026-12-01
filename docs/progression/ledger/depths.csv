@@ -83,7 +83,7 @@ aquamirae,structure:aquamirae:pirate_ship,Pirate Ship,structure,3,the Ice Maze (
 aquamirae,structure:aquamirae:pirate_outpost,Pirate Outpost,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,structure:aquamirae:shipwreck,Shipwreck,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,"verb: loot: vanilla shipwreck chests (minecraft:chests/shipwreck_supply, _map, _treasure); the vanilla shipwreck type placed in the Ice Maze"
 aquamirae,structure:aquamirae:surface/arch,Surface Arch,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
-aquamirae,structure:aquamirae:surface/spiral,Surface Spiral,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
+aquamirae,structure:aquamirae:surface/spiral,Surface Spiral,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,"verb: set dressing: a flat spiral of ice, packed ice and snow on the Ice Maze's surface (no chest)"
 aquamirae,structure:aquamirae:pirate_shelter,Pirate Shelter,structure,4,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,mechanic:aquamirae:ice_maze,The Ice Maze,mechanic,3,"deep frozen and deep cold oceans, which the biome modifier turns into the maze (aquamirae-common ice_maze_biomes, default kept)",,,,config,config,,"Acts 3-5 by depth: surface and ships (3), deep water, shelters and the Shipbreaker (4), Cornelia and the frozen chest (5)"
 aquamirae,recipe:aquamirae:rune_smithing,Rune smithing,recipe,-,removed with the rune,,,,cut,datapack,Tinkers modifiers (gear family),
@@ -268,9 +268,9 @@ alexscaves,alexscaves:ink_bomb,Ink Bomb,item,4,Deep One barter,,,,keep,none,,thr
 alexscaves,alexscaves:glow_ink_bomb,Glow Ink Bomb,item,4,Deep One mage barter,,,,keep,none,,thrown glowing: draws the Hullbreaker
 alexscaves,alexscaves:gazing_pearl,Gazing Pearl,item,4,Deep One barter,,,,keep,none,,shows the Deep Ones' mood
 alexscaves,alexscaves:abyssal_altar,Abyssal Altar,block,4,abyssmarine and pearls,exile:masonry_table,trade,22,keep,none,,the Deep Ones' offering altar: barter (Trade)
-alexscaves,alexscaves:enigmatic_engine,Enigmatic Engine,block,5,the Hullbreaker; abyssal ruins,,,,keep,none,,the submarine's core
+alexscaves,alexscaves:enigmatic_engine,Enigmatic Engine,block,5,the Hullbreaker; abyssal ruins,,,,keep,none,,verb: assembled: cased in #alexscaves:submarine_assembly_blocks and depth glass it becomes the chasm's submarine (EnigmaticEngineBlockEntity.attemptAssembly)
 alexscaves,alexscaves:pearl,,item,4,Abyssal Chasm,,,,keep,none,,
-alexscaves,alexscaves:submarine,Submarine,item,4,"repaired with copper in abyssal ruins, or built round an enigmatic engine (Act 5)",,engineering,22,keep,none,,the chasm's vehicle (design call with the vehicles family)
+alexscaves,alexscaves:submarine,Submarine,item,4,"Creative only: nothing makes or drops the item, which places a submarine",,,,hide,none,,"The vehicle is built in place, not crafted: an enigmatic engine cased in #alexscaves:submarine_assembly_blocks and depth glass becomes a submarine (EnigmaticEngineBlockEntity.attemptAssembly, Act 5), and wrecks in abyssal ruins are repaired with copper. A broken one drops copper ingots, never this item (#1403)"
 alexscaves,alexscaves:immortal_embryo,Immortal Embryo,item,5,the Hullbreaker,,,,keep,none,,the Tremorzilla egg
 alexscaves,alexscaves:gossamer_worm_bucket,Bucket of Gossamer Worm,item,4,bucket a Gossamer Worm,,,,keep,none,,
 alexscaves,alexscaves:lanternfish_bucket,Bucket of Lanternfish,item,4,bucket a Lanternfish,,fishing,22,keep,none,,Tide may add the cave fish to its catch tables (#322)
@@ -348,8 +348,8 @@ alexscaves,biome:alexscaves:toxic_caves,Toxic Caves,biome,5,Under any ring: cave
 alexscaves,mechanic:alexscaves:cave_biome_placement,Cave biome placement,mechanic,2,"alexscaves_biome_generation defaults kept: under the terrain, ring-agnostic like the Ice Maze",,,,keep,none,,"check against Tectonic, Terralith and Lithostitched in a test world (#574)"
 alexscaves,mechanic:alexscaves:nuke,Nuclear explosions,mechanic,8,"the nuclear bomb, Nucleepers, a critical nuclear furnace",,,,config,config,,nuke_max_block_explosion_resistance = 0: no blocks break; damage and Irradiated stay
 alexscaves,mechanic:alexscaves:tremorzilla_beam,Tremorzilla's beam,mechanic,8,a tamed or angered Tremorzilla,,,,config,config,,tremorzilla_beam_breaks_blocks = false
-alexscaves,mechanic:alexscaves:irradiated,Irradiated,mechanic,8,"uranium, waste, nukes, radgill",,,,hook,core-hook,Exile Core radiation hazard (late-tech #?: one radiation effect),"AC's Irradiated should be the effect Core's radiation hazard applies, so the pack has one radiation status"
-alexscaves,mechanic:alexscaves:edible_terrain,Eating candy blocks,mechanic,5,the Candy Cavity's blocks are eaten in place,,,,hook,core-hook,Exile Core food table (food family),block bites bypass the item food table; Core should read foods/alexscaves.json for them
+alexscaves,mechanic:alexscaves:irradiated,Irradiated,mechanic,8,"uranium, waste, nukes, radgill",,,,hook,core-hook,Exile Core radiation hazard (late-tech #?: one radiation effect),"AC's Irradiated should be the effect Core's radiation hazard applies, so the pack has one radiation status; #1169"
+alexscaves,mechanic:alexscaves:edible_terrain,Eating candy blocks,mechanic,5,the Candy Cavity's blocks are eaten in place,,,,hook,core-hook,Exile Core food table (food family),block bites bypass the item food table; Core should read foods/alexscaves.json for them; #1528
 alexscaves,mechanic:alexscaves:sugar_rush,Sugar Rush,mechanic,5,candy,,,,config,config,,sugar_rush_slows_time = false: it changed the server tick rate near the player
 alexscaves,mechanic:alexscaves:cabin_map_trades,Cabin maps from cartographers and wandering traders,mechanic,-,emerald trades,,,,cut,config,mineshaft chest cabin maps (kept),cartographers_sell_cabin_maps and wandering_traders_sell_cabin_maps false
 alexscaves,enchantment:alexscaves:*,Alex's Caves enchantments (60),enchantment,-,their gear is cut; out of loot by config,,,,cut,config,Tinkers modifiers (gear family),enchantments_in_loot = false; the vanilla family's replace:true enchanting tags leave them out
@@ -395,7 +395,7 @@ alexscaves,structure:alexscaves:cake_cave,Cake Cave,structure,5,the Candy Cavity
 alexscaves,structure:alexscaves:donut_arch,Donut Arch,structure,5,the Candy Cavity,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:gingerbread_town,Gingerbread Town,structure,5,the Candy Cavity,,,,keep,none,,
 alexscaves,structure:alexscaves:licowitch_tower,Licowitch Tower,structure,5,the Candy Cavity,,,,keep,none,,
-alexscaves,structure:alexscaves:soda_bottle,Soda Bottle,structure,5,the Candy Cavity,,,,keep,none,,
+alexscaves,structure:alexscaves:soda_bottle,Soda Bottle,structure,5,the Candy Cavity,,,,keep,none,,"verb: landmark and soda source: a giant sugar-glass bottle in the Candy Cavity that the mod fills with purple soda (SodaBottleProcessor), bottled and bucketed for the kitchen and soda rockets"
 alexscaves,structure:alexscaves:forlorn_bridge,Forlorn Bridge,structure,6,the Forlorn Hollows,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:forlorn_canyon,Forlorn Canyon,structure,6,the Forlorn Hollows,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:acid_pit,Acid Pit,structure,8,the Toxic Caves,,,,keep,none,,verb: terrain: part of its cave biome
@@ -503,3 +503,4 @@ alexscaves,alexscaves:holocoder*,,item,3,"a Notor gizmo, telecore and azure neod
 alexscaves,alexscaves:cave_map_filled,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)
 alexscaves,alexscaves:cave_map_inventory,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)
 alexscaves,alexscaves:cave_map_loading,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)
+deeperdarker,deeperdarker:dampens_vibrations,Dampens Vibrations,item,0,Not an item: a tooltip's lang key,,,,hide,none,,item.deeperdarker.dampens_vibrations is tooltip text: no model and no registered item

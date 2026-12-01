@@ -65,6 +65,14 @@ neoForge {
     }
 }
 
+repositories {
+    // Modrinth's maven, for Exile Core's runtime libraries (playerAnimator) in the dev run.
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }

@@ -138,6 +138,11 @@ dependencies {
     (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
     }
+    // A built jar carries none of its mod's dependencies, so Core's required playerAnimator (the pack's pin) comes
+    // here; the composite Core above brings it itself, and a -PlensPack install has it in its mods/.
+    if (!lensPack && (project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
+        localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA'
+    }
     // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from this composite) and
     // Immersive Portals with its Cloth Config, for tours of the Foundry and the Descent drop (tours/descent.json).
     if (project.hasProperty('lensWithFoundry')) {

@@ -1,0 +1,6 @@
+{
+  "_comment": "Weave pass, worlds lane, 2026-12-01 (#1403). botania:lens_clip: the Lens Clip is cut (its one use, ManaBlasterClipRecipe, fits it to the cut Mana Blaster; composite lenses are glued with #botania:lens_glue), so its recipe goes too.",
+  "remove": [
+    "botania:lens_clip"
+  ]
+}

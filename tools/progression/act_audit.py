@@ -40,6 +40,18 @@ def ledger_rows():
     return rows
 
 
+def hidden_ids():
+    """Exact ids whose winning row is cut, hidden or merged: they are not something a recipe can be made from, so
+    they must not fall to their mod's glob row (a merged tfmg:steel_ingot priced as tfmg:* at Act 1 made every
+    #c:ingots/steel recipe read as Act 1, #1403)."""
+    last = {}
+    for f in sorted(glob.glob(os.path.join(LEDGER, "*.csv"))):
+        for r in csv.DictReader(open(f, newline="", encoding="utf-8")):
+            if "*" not in r.get("item", ""):
+                last[r["item"]] = r.get("change")
+    return {i for i, c in last.items() if c in HIDDEN}
+
+
 def load_index(index):
     items, tags, recipes = set(), defaultdict(set), {}
     for f in glob.glob(os.path.join(index, "*.json")):
@@ -130,8 +142,9 @@ def audit(index, why=None, fam_only=None, mod_only=None):
             globs[it.split(":")[0]].append((it, int(r["act"])))
         elif ":" in it and not it.split(":")[0] in ("mob", "structure", "loot", "recipe", "mechanic"):
             act[it] = min(act.get(it, 99), int(r["act"]))
-    for it in items:  # glob rows cover the ids no exact row names
-        if it not in act:
+    gone = hidden_ids()
+    for it in items:  # glob rows cover the ids no exact row names (never one an exact row cuts, hides or merges)
+        if it not in act and it not in gone:
             for pat, a in globs.get(it.split(":")[0], ()):
                 if fnmatch.fnmatchcase(it, pat):
                     act[it] = a

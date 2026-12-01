@@ -10087,10 +10087,7 @@
     {
       "id": "supplementaries:soap_water",
       "act": 1,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 5,
-      "station": "exile:alchemy_bench"
+      "change": "hide"
     },
     {
       "id": "supplementaries:soul_jar",

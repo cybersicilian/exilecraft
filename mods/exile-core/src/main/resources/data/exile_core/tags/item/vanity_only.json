@@ -40,6 +40,10 @@
     {
       "id": "friendsandfoes:wildfire_crown",
       "required": false
+    },
+    {
+      "id": "vinery:straw_hat",
+      "required": false
     }
   ]
 }

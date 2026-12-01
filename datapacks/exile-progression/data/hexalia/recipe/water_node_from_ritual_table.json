@@ -12,7 +12,7 @@
       "item": "minecraft:ink_sac"
     },
     {
-      "item": "exile_core:sea_salt"
+      "item": "chemlib:sodium_chloride_dust"
     }
   ],
   "output": "hexalia:water_node",

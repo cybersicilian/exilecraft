@@ -27,6 +27,11 @@
       "change": "cut"
     },
     {
+      "id": "ars_additions:bound_wayfinder",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "ars_additions:codex_entry",
       "act": -1,
       "change": "cut"

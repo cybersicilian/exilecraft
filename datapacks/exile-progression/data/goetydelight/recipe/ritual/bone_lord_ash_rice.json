@@ -1,0 +1,40 @@
+{
+  "activation_item": {
+    "item": "minecraft:bone"
+  },
+  "craftType": "culinary",
+  "duration": 20,
+  "entity_to_sacrifice": {
+    "display_name": "entity.goety.bone_lord",
+    "tag": "goetydelight:bone_lord"
+  },
+  "ingredients": [
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    },
+    {
+      "item": "farmersdelight:cooking_pot"
+    }
+  ],
+  "result": {
+    "id": "goetydelight:bone_lord_ash_rice_block"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

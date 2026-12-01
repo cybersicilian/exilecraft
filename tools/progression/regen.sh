@@ -47,6 +47,8 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --check || status=1
+  python3 tools/progression/check_holes.py --index "$IDX" --check || status=1   # no recipe hole (#1403)
+  python3 tools/progression/check_foods.py --index "$IDX" --species > /dev/null || { echo "check_foods.py --species fails: a food row or a flora species under two systems" >&2; status=1; }
   exit $status
 fi
 python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay: generators may have written rows back

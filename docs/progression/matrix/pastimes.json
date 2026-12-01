@@ -27,7 +27,9 @@
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "wooden bodies"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench, exile:forge"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Summoning (the Bard)"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Summoning (the Bard)"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the piano, ender bass, handpan and vielle", "optional": true},
+            {"from": "create:processing", "via": "material", "what": "brass in the trumpet, triangle and handpan", "optional": true}
           ]}
       }
     }

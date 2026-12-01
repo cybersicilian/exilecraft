@@ -4099,6 +4099,11 @@
       "change": "hide"
     },
     {
+      "id": "createpropulsion:tab_icon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "createpropulsion:tempered_wing",
       "act": 0,
       "change": "hide"

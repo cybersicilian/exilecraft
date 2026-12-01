@@ -9,8 +9,9 @@ detail (what the audit saw). Passes read only the Ctx, so another checker can re
               bestiary, taming, system or verb job
   structures  a live structure whose chest loot (named in its pieces' NBT, followed through its jigsaw pools, or by a
               chest table named after it) holds only cut or flagged items ("hollow loot"), or with no loot, spawner,
-              map target, data reference or ledger job at all ("scenery"; "unseen" when no NBT piece is found because the
-              mod builds it in code)
+              map target, data reference or ledger job at all ("scenery"; "unseen" when the audit can't see inside:
+              no NBT piece is found because the mod builds it in code, or its pools name pieces the index lists but
+              no jar read holds, which are Minecraft's own and a jar inside a jar)
 
 A ledger row whose notes start with `verb:` names a verified job (check_purpose.verb_of); every pass skips it.
 """
@@ -68,6 +69,7 @@ class Ctx:
     structures: dict = field(default_factory=dict)  # structure id -> worldgen json
     pools: dict = field(default_factory=dict)       # template pool id -> json
     pieces: dict = field(default_factory=dict)      # structure piece (nbt) id -> namespaced strings inside it
+    unread: set = field(default_factory=set)        # pieces the index lists that no jar read holds: contents unknown
 
     def useful(self, i):
         """A drop or chest item that does something: kept, and not flagged by the item pass."""
@@ -107,7 +109,7 @@ def stems(name):
 
 
 CRAFTING = re.compile(r"crafting|shaped|shapeless|special|duplication|coloring|transform|attach|_add_|_remove_|upgrade")
-STATION = re.compile(r"(table|bench|station|furnace|oven|press|altar|crafter|mill|machine|forge|kiln|grinder|crusher|"
+STATION = re.compile(r"(table|bench|station|furnace|oven|press(?!ure)|altar|crafter|mill|machine|forge|kiln|grinder|crusher|"
                      r"infuser|smelter|assembl|anvil|cauldron|still|crucible|basin|mixer|kettle|pan$|pot$|stove|grill|"
                      r"roaster|trap$|foundry|caster|reactor|centrifuge|extractor|pedestal|apparatus|enchanter|loom|keg|"
                      r"barrel|fermenter|distiller|juicer|chamber|generator|engine|pool$|shipyard|"
@@ -247,8 +249,13 @@ STRUCT_JOB = re.compile(r"\b(boss|lore|gate[sd]?|key|portal|trader|village|quest
                         r"dungeon|arena|lair|shrine|altar|camp|merchant|spawner|loot|landmark)\b", re.I)
 
 
+CONTAINER = re.compile(r":(\w*chest|barrel|\w*shulker_box|decorated_pot|dispenser|dropper|hopper|suspicious_\w+|"
+                       r"(trial_)?spawner|vault|lectern|chiseled_bookshelf)$")
+
+
 def reach(c, sid, j):
-    """The structure's pieces: its jigsaw pools followed through the pieces' jigsaw blocks, else pieces named after it."""
+    """The structure's pieces: its jigsaw pools followed through the pieces' jigsaw blocks, else pieces named after it.
+    A piece in c.unread counts (it exists) but can't be followed or looked into."""
     todo = [v for v in re.findall(r'"start_pool":\s*"([^"]+)"', json.dumps(j))]
     seen, pieces = set(), set()
     while todo:
@@ -258,19 +265,20 @@ def reach(c, sid, j):
         seen.add(p)
         if p in c.pools:
             for loc in world.ID.findall(json.dumps(c.pools[p].get("elements", []))):
-                if loc in c.pieces and loc not in pieces:
+                if (loc in c.pieces or loc in c.unread) and loc not in pieces:
                     pieces.add(loc)
-                    todo += [x for x in c.pieces[loc] if x in c.pools]
+                    todo += [x for x in c.pieces.get(loc, ()) if x in c.pools]
     if not pieces:
         ns, path = sid.split(":", 1)
         leaf = path.rsplit("/", 1)[-1]
-        pieces = {p for p in c.pieces if p.startswith(ns + ":") and len(leaf) >= 4 and leaf in p.split(":", 1)[1]}
+        pieces = {p for p in set(c.pieces) | c.unread
+                  if p.startswith(ns + ":") and len(leaf) >= 4 and leaf in p.split(":", 1)[1]}
     return pieces
 
 
 def structure_loot(c, sid, pieces):
     """Loot tables the pieces name, and chest-like tables whose path names this structure (same namespace)."""
-    hits = {x for p in pieces for x in c.pieces[p] if x in c.tables or re.search(r":(chests|archaeology)/", x)}
+    hits = {x for p in pieces for x in c.pieces.get(p, ()) if x in c.tables or re.search(r":(chests|archaeology)/", x)}
     ns, path = sid.split(":", 1)
     names = {p for p in path.split("/") if p not in GENERIC and len(p) >= 4}
     for t in c.tables:
@@ -302,7 +310,7 @@ def structures(c):
         if any(c.useful(i) for i in loot) or len(known) < len(tables):  # a table we can't read: assume it holds loot
             continue
         mobs_in = set(re.findall(r'"type":\s*"([a-z0-9_.-]+:[a-z0-9_/.-]+)"', json.dumps(j.get("spawn_overrides", {}))))
-        mobs_in |= {x for p in pieces for x in c.pieces[p] & ents}
+        mobs_in |= {x for p in pieces for x in c.pieces.get(p, set()) & ents}
         spawns = sorted(m for m in mobs_in if live(mob_led.row(m)))
         refs = sorted(k for k in c.refs.get(sid, ()) if "/exile/" in k)
         # a mod-wide glob row ("chests use vanilla loot") says nothing about one log pile: only its own row counts
@@ -310,8 +318,18 @@ def structures(c):
         if known:
             out[sid] = dict(id=sid, why="hollow-loot", row=row, detail=", ".join(f"`{t}`" for t in known[:3]))
         elif not (spawns or refs or sid in mapped or STRUCT_JOB.search(text + " " + sid)):
-            # no piece found: the structure is built in code, so its chests and spawners are out of the audit's sight
-            out[sid] = dict(id=sid, why="scenery" if pieces else "unseen", row=row,
-                            detail=f"{len(pieces)} pieces, no chest, spawner, map or data job" if pieces else
-                            f"built in code ({j.get('type', '?')}): contents not visible")
+            blind = pieces & c.unread
+            if not pieces:  # the structure is built in code, so its chests and spawners are out of the audit's sight
+                pool = re.search(r'"start_pool":\s*"([^"]+)"', json.dumps(j))
+                detail = f"built in code ({j.get('type', '?')}): contents not visible" if not pool else \
+                    f"jigsaw from `{pool.group(1)}`: " + ("its pieces are not in the index" if pool.group(1) in c.pools
+                                                          else "the pool is not in the index")
+            elif blind:
+                detail = f"{len(blind)} of {len(pieces)} pieces not read (in the index, in no jar read)"
+            else:
+                # a container with no loot table is empty or hand-stocked: scenery, but named so it can be checked
+                boxes = sorted({x for p in pieces for x in c.pieces[p] if CONTAINER.search(x)})
+                detail = f"{len(pieces)} pieces, no chest loot, spawner, map or data job" + \
+                    (f"; holds {', '.join(boxes[:4])} with no loot table" if boxes else "")
+            out[sid] = dict(id=sid, why="unseen" if blind or not pieces else "scenery", row=row, detail=detail)
     return out

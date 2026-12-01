@@ -493,8 +493,8 @@ aether,mob:aether:aechor_plant,Aechor Plant,mob,5,The Aether; level band 36-45,,
 aether,mob:aether:blue_swet,Blue Swet,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
 aether,mob:aether:golden_swet,Golden Swet,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
 aether,mob:aether:cockatrice,Cockatrice,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:whirlwind,Whirlwind,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
-aether,mob:aether:evil_whirlwind,Evil Whirlwind,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
+aether,mob:aether:whirlwind,Whirlwind,mob,5,The Aether; level band 36-45,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds from aether:selectors/whirlwind_junk (PassiveWhirlwind); drops: no gear"
+aether,mob:aether:evil_whirlwind,Evil Whirlwind,mob,5,The Aether; level band 36-45,,,,loot,datapack,,"verb: weather hazard: lifts and throws whoever it touches, and spits finds and creepers from aether:selectors/evil_whirlwind_junk (EvilWhirlwind); drops: no gear"
 aether,mob:aether:zephyr,Zephyr,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
 aether,mob:aether:sentry,Sentry,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear
 aether,mob:aether:mimic,Mimic,mob,5,The Aether; level band 36-45,,,,loot,datapack,,drops: no gear

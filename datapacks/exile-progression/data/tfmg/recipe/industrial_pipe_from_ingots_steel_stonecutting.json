@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "tag": "c:ingots/cast_iron"
+  },
+  "result": {
+    "count": 8,
+    "id": "tfmg:industrial_pipe"
+  },
+  "type": "minecraft:stonecutting"
+}

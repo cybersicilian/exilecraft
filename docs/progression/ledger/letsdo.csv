@@ -1120,7 +1120,7 @@ farm_and_charm,farm_and_charm:minced_beef,Minced Beef,item,0,Merged into farmers
 farm_and_charm,farm_and_charm:mincer,Mincer,block,1,"Act 1 kitchen: iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,Verb: mincing meat and grinding grain; husbandry set (#21)
 farm_and_charm,farm_and_charm:netherite_cleaver,Netherite Cleaver,item,-,Cut,,,,cut,datapack,tconstruct:cleaver,Rule 6: tools and weapons are Tinkers
 farm_and_charm,farm_and_charm:nettle_tea,Nettle Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-farm_and_charm,farm_and_charm:nettle_tea_cup,Nettle Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:nettle_tea_cup,Nettle Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:oat,Oat,item,1,"Act 1 fields, Farming 5",,farming,5,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack; paced: material-acts"
 farm_and_charm,farm_and_charm:oat_bag,Oat Bag,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:oat_ball,Oat Bale,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1145,7 +1145,7 @@ farm_and_charm,farm_and_charm:potato_with_roast_meat_block,Potato with Roast Mea
 farm_and_charm,farm_and_charm:raw_pasta,Raw Pasta,item,0,Merged into farmersdelight:raw_pasta,,,,merge,datapack,farmersdelight:raw_pasta,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:recipe_unlocker,Recipe Unlocker,item,0,Not offered,,,,hide,datapack,,Recipe book helper; EMI and the Ledger show recipes
 farm_and_charm,farm_and_charm:ribwort_tea,Ribwort Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-farm_and_charm,farm_and_charm:ribwort_tea_cup,Ribwort Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:ribwort_tea_cup,Ribwort Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:roasted_chicken,Roasted Chicken,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:roasted_corn,Roasted Corn,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:roasted_corn_block,Roasted Corn,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1168,7 +1168,7 @@ farm_and_charm,farm_and_charm:strawberry_bag,Bag of Strawberries,block,0,"Act 0 
 farm_and_charm,farm_and_charm:strawberry_crop,Strawberry Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:strawberry_seeds,Strawberry Seeds,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:strawberry_tea,Strawberry Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-farm_and_charm,farm_and_charm:strawberry_tea_cup,Strawberry Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:strawberry_tea_cup,Strawberry Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:stuffed_chicken,Stuffed Chicken,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:stuffed_chicken_block,Stuffed Chicken,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:stuffed_rabbit,Stuffed Rabbit,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -2037,7 +2037,7 @@ meadow,meadow:mossy_limestone_bricks,Mossy Limestone Bricks,block,0,"Act 0 carpe
 meadow,meadow:oil_lantern,Oil Lantern,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 meadow,meadow:ornate_glass_window,Ornate Glass Window,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 meadow,meadow:ornate_glass_window_pane,Ornate Glass Window Pane,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
-meadow,meadow:photo,Photo,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+meadow,meadow:photo,Photo,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"verb: a picture the Meadow camera prints on paper. Placed, it hangs as a photo frame"
 meadow,meadow:photo_frame,Photo Frame,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:pine_beam,Pine Beam,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:pine_bench,Pine Bench,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -2181,7 +2181,7 @@ wildernature,wildernature:elephant_spawn_egg,Elephant Spawn Egg,item,0,Creative 
 wildernature,wildernature:elite_bounty,Elite Bounty,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:field_guide,Field Guide,item,0,Not offered,,,,hide,datapack,,Rule 4: the Ledger's bestiary is the guide
 wildernature,wildernature:field_notes,Field Notes,item,0,Not offered,,,,hide,datapack,,Rule 4: the Ledger's bestiary is the guide
-wildernature,wildernature:fish_oil,Fish Oil,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:fish_oil,Fish Oil,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,"verb: fuel: burns as long as coal (1600 ticks, set in WilderNature's code). Every gutted fish gives one with the Clean Gut perk (#exile_core:fishing/gut_yield)"
 wildernature,wildernature:flint_ammunition,Flint Ammunition,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
 wildernature,wildernature:fox_trapper_banner,Fox-Trapper Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:fox_trapper_wall_banner,Fox-Trapper Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
@@ -2215,7 +2215,7 @@ wildernature,wildernature:tracking_order,Tracking Order,item,-,Cut,,,,cut,datapa
 wildernature,wildernature:truffle,Truffle,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:truffle_bag,Truffle Bag,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:venison,Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,"verb: fuel: a small furnace fuel (125 ticks, set in WilderNature's code) that termites gather into their mound"
 wok_and_bowl,wok_and_bowl:bamboo_steamer,Bamboo Steamer,item,-,Cut,,,,cut,datapack,kaleidoscope_cookery:steamer,"One steamer: its dumplings, buns and rice steam in Kaleidoscope's"
 wok_and_bowl,wok_and_bowl:beef_stir_fry,Beef Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:broth,Broth,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2280,24 +2280,24 @@ alpinewhispers,mob:alpinewhispers:reindeer,Reindeer,mob,0,Act 0 wilds,,,,keep,no
 bloomingnature,mob:bloomingnature:wandering_gardener,Wandering Gardener,mob,-,Cut,,,,cut,core-hook,Exile Commons merchants (they replace wandering traders),"No config for it: #exile_core:never_spawns (Exile Core NeverSpawns, #716)"
 camping,mob:camping:mosquito_swarm,Mosquito Swarm,mob,0,Act 0 wilds,,,,keep,none,,Systema: Culex pipiens examen
 wildernature,mob:wildernature:beaver,Beaver,mob,0,Act 0 wilds,,,,keep,none,,Systema: Castor fiber
-wildernature,mob:wildernature:bison,Bison,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,alexsmobs:bison,
+wildernature,mob:wildernature:bison,Bison,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,alexsmobs:bison,bisonSpawnWeight = 0 in pack/config/wildernature-common.toml
 wildernature,mob:wildernature:boar,Boar,mob,0,Act 0 wilds,,,,keep,none,,Systema: Sus scrofa silvestris
 wildernature,mob:wildernature:cassowary,Cassowary,mob,0,Act 0 wilds,,,,keep,none,,Systema: Casuarius casuarius
-wildernature,mob:wildernature:deer,Deer,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:deer,
+wildernature,mob:wildernature:deer,Deer,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:deer,deerSpawnWeight = 0 in pack/config/wildernature-common.toml
 wildernature,mob:wildernature:dog,Dog,mob,0,Act 0 wilds,,,,keep,none,,Systema: Canis familiaris
-wildernature,mob:wildernature:elephant,Elephant,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:elephant,
-wildernature,mob:wildernature:giraffe,Giraffe,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:giraffe,
-wildernature,mob:wildernature:hedgehog,Hedgehog,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:hedgehog,
-wildernature,mob:wildernature:hippo,Hippo,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:hippo,
-wildernature,mob:wildernature:lion,Lion,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:lion,
-wildernature,mob:wildernature:lioness,Lioness,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:lion,
+wildernature,mob:wildernature:elephant,Elephant,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,alexsmobs:elephant,"elephantSpawnWeight = 0 in pack/config/wildernature-common.toml. Was replaced_by naturalist:elephant, whose own spawn is removed: Alex's elephant is the pack's (#1403)"
+wildernature,mob:wildernature:giraffe,Giraffe,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:giraffe,giraffeSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:hedgehog,Hedgehog,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:hedgehog,hedgehogSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:hippo,Hippo,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:hippo,hippoSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:lion,Lion,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:lion,lionSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:lioness,Lioness,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:lion,"Spawns only with the lion, whose weight is 0"
 wildernature,mob:wildernature:minisheep,Minisheep,mob,0,Act 0 wilds,,,,keep,none,,Systema: Ovis aries nana
-wildernature,mob:wildernature:raccoon,Raccoon,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,alexsmobs:raccoon,
-wildernature,mob:wildernature:scorpion,Scorpion,mob,0,Act 0 wilds,,,,keep,none,,Systema: Buthus occitanus
+wildernature,mob:wildernature:raccoon,Raccoon,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,alexsmobs:raccoon,raccoonSpawnWeight = 0 in pack/config/wildernature-common.toml. Its one drop was the cut loot bag
+wildernature,mob:wildernature:scorpion,Scorpion,mob,0,Act 0 wilds,,,,loot,datapack,,"verb: tamed: fed until it trusts a player, then a pet that stings with neurotoxin; Systema: Buthus occitanus. Drops the scorpion poison gland at Naturalist's scorpions' odds (loot: wildernature/loot_table/entities/scorpion.json, #1403)"
 wildernature,mob:wildernature:squirrel,Squirrel,mob,0,Act 0 wilds,,,,keep,none,,Systema: Sciurus vulgaris
 wildernature,mob:wildernature:swift_fox,Swift Fox,mob,0,Act 0 wilds,,,,keep,none,,Systema: Vulpes velox
-wildernature,mob:wildernature:termite,Termite,mob,0,Act 0 wilds,,,,keep,none,,Systema: Macrotermes bellicosus
-wildernature,mob:wildernature:turkey,Turkey,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,hybrid_birds:turkey,
+wildernature,mob:wildernature:termite,Termite,mob,0,Act 0 wilds,,,,keep,none,,verb: works a termite mound: carries woodmeal from infested rotten logs into the mound's store; Systema: Macrotermes bellicosus
+wildernature,mob:wildernature:turkey,Turkey,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,hybrid_birds:turkey,turkeySpawnWeight = 0 and wildernature/neoforge/biome_modifier/one_turkey.json (#657)
 lilis_lucky_lures,mob:lilis_lucky_lures:ocean_fish_pool,Ocean Fish Pool,mob,-,Cut,,,,cut,core-hook,Tide's catch tables,"No config for it (a ticking spawner): #exile_core:never_spawns (Exile Core NeverSpawns, #584)"
 lilis_lucky_lures,mob:lilis_lucky_lures:river_fish_pool,River Fish Pool,mob,-,Cut,,,,cut,core-hook,Tide's catch tables,"No config for it (a ticking spawner): #exile_core:never_spawns (Exile Core NeverSpawns, #584)"
 lilis_lucky_lures,mob:lilis_lucky_lures:floating_books,Floating Books,mob,-,Cut,,,,cut,core-hook,Tide's catch tables,"No config for it (a ticking spawner): #exile_core:never_spawns (Exile Core NeverSpawns, #584)"
@@ -2328,3 +2328,16 @@ wildernature,wildernature:bison_meat,Bison Meat,item,0,Nothing gives it,,,,hide,
 wildernature,wildernature:cooked_bison_meat,Cooked Bison Meat,item,0,Nothing gives it,,,,hide,datapack,,"WilderNature's bison no longer spawn (Alex's Mobs' bison replaces it) and no loot drops this: no source, hidden (content pass 2026-11-30)"
 wildernature,wildernature:bison_horn,Bison Horn,item,0,Nothing gives it,,,,hide,datapack,,"WilderNature's bison no longer spawn (Alex's Mobs' bison replaces it) and no loot drops this: no source, hidden (content pass 2026-11-30)"
 wildernature,wildernature:tooting_bison_horn,Tooting Bison Horn,item,0,Nothing gives it,,,,hide,datapack,,"WilderNature's bison no longer spawn (Alex's Mobs' bison replaces it) and no loot drops this: no source, hidden (content pass 2026-11-30)"
+bloomingnature,structure:bloomingnature:cottage,Cottage,structure,1,"Forests, 128 chunks apart",,,,keep,none,,verb: loot: a larch-and-travertine cottage with village shepherd and butcher chests
+bloomingnature,structure:bloomingnature:little_house,Little house,structure,0,Forests,,,,keep,none,,verb: scenery: a tiny fir hut with a door and no chest
+bloomingnature,structure:bloomingnature:tree_stump,Tree stump house,structure,0,Taiga,,,,keep,none,,"verb: shelter: a giant hollow fir stump furnished as a home, among its flowers (its chest has no loot table)"
+brewery,structure:brewery:brewfest_tent,Brewfest tent,structure,1,"Plains, 88 chunks apart",,,,keep,none,,"verb: village: a festival tent with brewer villagers, benches and beds, its cabinets stocked with beer and barley seed"
+meadow,structure:meadow:chalet,Chalet,structure,1,Biomes in #meadow:has_structure/chalet,,,,keep,none,,"verb: home: an alpine chalet furnished with Meadow's furniture, firewood and cheese on the shelf (no loot table); It places meadow:cookpot and meadow:cheese_form, which the ledger cuts, and merged cheese wheels: needs a processor that swaps them (#1403 open item)"
+meadow,structure:meadow:chapel,Chapel,structure,1,Biomes in #meadow:has_structure/chapel,,,,keep,none,,verb: lore: a limestone mountain chapel (no loot table: a little cheese is set in the piece)
+brewery,brewery:rope,Rope (hop trellis state name),item,0,"Lang key only, no item",,,,hide,none,,"lang key only: the hop crop's rope state, never an item"
+crabbersdelight,crabbersdelight:palm_cabinet,Palm Cabinet,block,0,Merged into beachparty:palm_cabinet,,,,merge,datapack,beachparty:palm_cabinet,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_trapdoor,Palm Trapdoor,block,0,Merged into beachparty:palm_trapdoor,,,,merge,datapack,beachparty:palm_trapdoor,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_trapdoor_bottom,Palm Trapdoor,item,0,Merged into beachparty:palm_trapdoor,,,,merge,datapack,beachparty:palm_trapdoor,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_wall_sign,Palm Wall Sign,block,0,Merged into beachparty:palm_wall_sign,,,,merge,datapack,beachparty:palm_wall_sign,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_wall_hanging_sign,Palm Wall Hanging Sign,block,0,Merged into beachparty:palm_wall_hanging_sign,,,,merge,datapack,beachparty:palm_wall_hanging_sign,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_sapling,Palm Sapling,block,0,Merged into beachparty:palm_sprout,,,,merge,datapack,beachparty:palm_sprout,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"

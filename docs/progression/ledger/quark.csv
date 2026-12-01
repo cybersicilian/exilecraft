@@ -338,6 +338,7 @@ supplementaries,supplementaries:flute,Flute,item,0,Bamboo,exile:carpentry_bench,
 supplementaries,supplementaries:bubble_*,Bubble blower,item,1,Iron and soap,exile:workbench,,,keep,none,,Temporary bubble blocks: a building aid
 supplementaries,supplementaries:soap,Soap (the one soap),item,1,"Lye (Act 1), fat and water at the alchemy bench",exile:alchemy_bench,alchemy,5,recipe,datapack,,"Recipe: water, two lye (#c:dusts/potassium_hydroxide) and pork fat (#c:foods/raw_pork). One way: lye makes soap, nothing makes lye from soap. Cleans dyed blocks, maps and dirty glass; hygiene (#16, #21)"
 supplementaries,supplementaries:soap_*,Soap block and soapy water,block,1,Soap,exile:alchemy_bench,alchemy,5,keep,none,,
+supplementaries,supplementaries:soap_water,Soapy water (unused name),item,1,"Lang key only, no item",,,,hide,none,,"lang key only: Supplementaries 4.1.4 registers no soap water item, block or fluid (purpose audit, #1403)"
 supplementaries,recipe:supplementaries:lye_from_ash,Lye from wood ash,recipe,1,Four wood ash and water at the alchemy bench,exile:alchemy_bench,alchemy,5,recipe,datapack,,"Materials request: leaching ash gives lye (chemlib:potassium_hydroxide_dust x2). One way: soap never goes back to lye, lye never back to ash"
 supplementaries,recipe:supplementaries:speaker_block,Speaker block recipe,recipe,-,Removed: emerald; the block is cut,,,,cut,datapack,wiring (#22),
 supplementaries,recipe:supplementaries:blast_armor_trim_*,Blast trim recipes,recipe,-,Removed with the cut trim template,,,,cut,datapack,tconstruct armor,
@@ -395,7 +396,7 @@ supplementaries,supplementaries:sconce_lever,Sconce lever,block,-,Cut,,,,cut,con
 supplementaries,mob:supplementaries:plunderer,Plunderer,mob,-,Cut with the cannon and galleons,,,,cut,config,Exile Frontier raiders (pollution-drawn),
 supplementaries,mob:supplementaries:red_merchant,Red merchant,mob,-,Cut: emerald trader selling bombs,,,,cut,config,Exile Commons traders and shop counters (#26),
 supplementaries,structure:supplementaries:galleon,Galleon,structure,-,Cut with the cannon,,,,cut,config,bosses family structures,
-supplementaries,structure:supplementaries:road_sign,Road signs,structure,0,Not generated (config),,,,worldgen,config,Exile Commons roads and links (#29),Players still craft way signs
+supplementaries,structure:supplementaries:road_sign,Road signs,structure,-,Cut: not generated (config),,,,cut,config,Via Romana signposts on charted roads (#1462),road_signs enabled = false in supplementaries-common.toml. Players still craft way signs
 supplementaries,mechanic:supplementaries_cave_urns,Urns in caves,mechanic,0,Caves,,,,loot,datapack,,Placement kept; loot rewritten
 supplementaries,loot:supplementaries:loot/urn_loot/*,Urn loot,loot,0,Cave urns,,,,loot,datapack,,"Uncommon, rare and epic rewritten: copper coins for emeralds, no gear, diamonds, lapis, raw gold or bombs"
 supplementaries,mechanic:supplementaries_wild_flax,Wild flax,mechanic,0,Worldgen patches,,,,keep,none,,"Kept: a fibre plant, not an ore"
@@ -409,7 +410,7 @@ amendments,amendments:*,"Amendments blocks (wall lanterns, ceiling banners, hang
 amendments,amendments:skull_candle_soul*,Soul skull candles,block,4,Soul candles (Nether),,,,keep,none,,
 amendments,amendments:tool_hook,Tool hook,block,1,A tripwire hook on a wall,,,,keep,none,,Tools hang on the wall: a workshop display surface
 amendments,amendments:dragon_charge,Dragon charge,item,-,Cut,,,,cut,config,irons_spellbooks (ranged spells),
-amendments,amendments:dye_bottle,Dye bottle,item,0,Dyed cauldron water,,,,keep,none,,Dyeing in the cauldron stays
+amendments,amendments:dye_bottle,Dye bottle,item,0,Dyed cauldron water,,,,keep,none,,verb: a bottle of mixed dye scooped from a dyed cauldron. Crafted with a dyeable item it colours it (the amendments:dye_bottle special recipe); Dyeing in the cauldron stays
 amendments,mechanic:amendments_potion_mixing,Cauldron potion mixing,mechanic,-,Off,,,,cut,config,Exile Core alchemy cauldron maps (#63); the brewing stand meanwhile,
 amendments,mechanic:amendments_throwable_fire_charges,Throwable fire charges,mechanic,-,Off,,,,cut,config,Tinkers and Iron's Spells,
 amendments,mechanic:amendments_lectern_screen,Lectern screen,mechanic,0,A lectern,,,,keep,none,,Kept: the lectern shows a book to the room (the Ledger's lectern surface)
