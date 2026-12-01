@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/root",
+  "parent": "exile_frontier:foundry_keeper/packager",
   "display": {
     "icon": {
       "id": "create:package_frogport"
@@ -26,47 +26,14 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "create:packager",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
         "match": "create:package_frogport",
         "count": 1
-      }
-    },
-    "c2": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "create:cardboard_package_*",
-        "count": 1
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/gearwork_heart"
-        ],
-        "any": false
       }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
-    ],
-    [
-      "c2"
-    ],
-    [
-      "after"
     ]
   ]
 }

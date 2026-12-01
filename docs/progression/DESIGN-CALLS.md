@@ -4500,8 +4500,9 @@ bundle two verbs are split; nine new trade tabs (Husbandry, Foraging, Hunting, S
 Mining, Engineering, Construction). Calls made with defaults:
 
 1. **Acts 2 and 3 go to 15 too**, so the required count doesn't step down after Act 1.
-2. **Misplaced nodes move to the act the ladder puts them at** (Nether and Twilight to Act 4, the Aether to Act 5, the
-   ME network to Act 7, the outer End and Void Worm to Act 8).
+2. ~~Misplaced nodes move to the ladder's act.~~ Withdrawn the same day (#1406): a ladder cell at act N is what the
+   act-N boss opens, so its nodes belong in the next tab, and every candidate (Nether, Twilight, Aether, ME network,
+   outer End) already sat there. A node goes in the tab where it is first doable.
 3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
    plants.** One verb, one node, one tab.
 4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.

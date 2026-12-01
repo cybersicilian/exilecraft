@@ -56,21 +56,16 @@
         }
       ]
     },
-    "frogport": {
+    "packager": {
       "required": false,
-      "icon": "create:package_frogport",
-      "title": "Parcel post",
-      "description": "Carrying everything myself is the slow way. Things boxed and labelled could be sent along and caught at the other end.",
+      "icon": "create:packager",
+      "title": "Boxed and labelled",
+      "description": "Carrying everything loose is the slow way. A packager boxes what it's fed, with an address on the label.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
           "match": "create:packager"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "create:package_frogport"
         },
         {
           "kind": "have",
@@ -80,6 +75,20 @@
       "after": [
         "gearwork_heart"
       ]
+    },
+    "frogport": {
+      "required": false,
+      "icon": "create:package_frogport",
+      "title": "Parcel post",
+      "description": "Boxed things could be sent along a chain and caught at the other end, by something that snaps them out of the air.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:package_frogport"
+        }
+      ],
+      "parent": "packager"
     },
     "pylons": {
       "after": [

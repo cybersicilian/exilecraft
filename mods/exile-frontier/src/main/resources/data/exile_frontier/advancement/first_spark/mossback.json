@@ -35,6 +35,7 @@
         "advancements": [
           "exile_frontier:first_spark/spark",
           "exile_frontier:first_spark/drawers",
+          "exile_frontier:first_spark/drawer_controller",
           "exile_frontier:first_spark/monument",
           "exile_frontier:first_spark/bronze",
           "exile_frontier:first_spark/facade",

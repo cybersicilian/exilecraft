@@ -56,14 +56,18 @@ firsts each: Fishing has two nodes, Apiary, Library and Spellcraft three.
   side bosses are optional. Designed content is `exists`-keyed and so never blocks the act chain.
 - **Acts 4-10 are free-order strands** like Acts 1-3: each strand's head hangs from the root, the boss's `after` lists
   every required node.
-- **Each node lives where its act is.** Several current nodes sit one act late (the ladder puts the Nether at Act 4, the
-  Aether at Act 5, the ME network at Act 7); they move to their act's tab. The boss drop still heads the next tab.
+- **Each node lives in the tab where it is first doable.** A ladder cell at act N names what the act-N boss
+  *opens* (its `gate` is that boss: the Keeper's fall opens the Nether, the Gale Orrery the Aether, the Wither's star
+  the ME network), so most of a cell's nodes go in the act N+1 tab, the one that boss's drop heads. Checked 2026-12-01
+  (#1406): no current node is misplaced. The tables below are by tab, so read each column's content as "opened by the
+  previous boss or built during this act".
 - **New (trade tabs): a trade's node sits at the act its verb opens**, so the tree reads as a ladder per trade. A
   trade's capstone may also ask its skill at the act's skill band (`skill` beside a doing criterion, never alone).
-- **New (granular inside): split bundles.** Today 40-odd nodes need two or more unrelated things (`press` = press,
-  mixer and brass; `frogport` = packager, frogport and a package). Where the parts are different verbs, each becomes
-  its own node, the later hanging from the earlier; where one part is only the evidence of the other (a hint and the
-  item it makes), it stays one node.
+- **New (granular inside): split bundles.** A node whose criteria are different verbs becomes one node per verb, the
+  later hanging from the earlier; where one part is only the evidence of the other (a machine and what it makes, a
+  wand and the skill that uses it) it stays one node. Of the ~75 multi-criterion nodes, five were true bundles and
+  were split on 2026-12-01 (#1406): Tolling Ring press / brass, Foundry Keeper packager / frogport, First Spark
+  drawers / drawer_controller, Critters companion / bred, Slag Regent twilight / naga. New nodes follow the rule.
 
 ## Acts 4-10 by pillar (proposed)
 
@@ -123,8 +127,8 @@ That is roughly 130 trade nodes instead of 58, nearly all optional to the acts (
 
 ## Order of work
 
-1. **Moves and splits** (small, #1406): move the misplaced nodes (Nether, Twilight, Aether and its dungeons, ME network, outer
-   End, Void Worm) and split the two-verb bundles. Pure data; `gen.py --check`.
+1. **Splits** (small, #1406, done 2026-12-01): the five two-verb bundles split; the planned moves were dropped (see
+   the rules: nothing was misplaced).
 2. **Act tabs 2-7** (medium, one lane, #1407): the table above, Acts 2-3 raised to 15, ids checked against the ledger.
 3. **Act tabs 8-10** (medium, one lane, #1408): mostly `exists`-keyed; Act 10 waits on the Reach item ids.
 4. **Trade tabs** (medium, #1409 for the twelve, #1411 for the nine new; two lanes: food-and-fields, magic-and-critters).
