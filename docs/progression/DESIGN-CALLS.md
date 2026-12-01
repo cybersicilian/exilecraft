@@ -3879,3 +3879,18 @@ shows an outline".
    A Jade line naming the part would be the fallback if the ghost doesn't read.
 4. **Guidance.** Walkthrough steps 8 to 9, the first-stump, knapping-stone and tool-head hints, survivalist guide 4 and
    the Landfall "edge" advancement now say how a handle is whittled. Compiled only; Ian boots.
+
+## Oil springs show a tar seep, not a pillar (2026-11-30)
+
+Ian: "oil spouts look like shit". Oritech's oil spring (`OilSpringFeature`, upstream jar and fork alike) stands a
+column of still oil, 13 blocks or more, on the ground over each reservoir when `easyFindFeatures` is on.
+
+1. **Skeuomorphic first.** The reservoir still reaches the surface, as a seep: a small pool (radius 1 or 2, ragged)
+   sunk flush into the ground on the open shaft, ringed by grass dead to coarse dirt and a few dead bushes. Vanilla
+   blocks only, no new art. A black pool in dead ground reads from a distance, so springs stay findable.
+2. **Where.** `world/Seeps` (any feature that leaves a fluid column can call it) and
+   `mixin/compat/oritech/OilSpringSeepMixin` (TAIL of `placeStructure`), gated on Oritech by `CompatMixinPlugin`.
+   Exile Core, not the fork, because the fork doesn't ship yet (#267).
+3. **Unchanged.** Oritech's reservoir and shaft, so a pump on the pool still drains the spring; `easyFindFeatures`
+   stays on so bedrock ore nodes keep their boulders. New chunks only: springs already generated keep their pillar.
+   Compiled only; Ian boots.
