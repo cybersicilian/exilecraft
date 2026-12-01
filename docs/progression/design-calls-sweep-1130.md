@@ -759,3 +759,10 @@ Defaults for the 14th invasion (`legends/invasions/drowned_muster.json`):
    stay empty.
 7. **Four waves**: five deep ones; then deep ones and two knights; then knights and a mage; then three knights and two
    mages among the deep ones. Group sizes scale with players watching as every invasion's do.
+4. **Legend Seeker (#1153).** One mark (`exile_core:legend`, a gold fish icon) for the nearest deep ocean, which both
+   biome legendaries share, put on every filled map the angler carries (off hand included) whenever they land a catch
+   in the Overworld; a map is marked once. The atlas shows it for maps it holds after they are marked. The other five's
+   signs (a splash and a glint, sent to that angler alone, every two seconds near them) mirror Tide's data: devil's
+   hole pupfish on water with its surface at 20 to 30, midas fish below 41 (its luck 5 isn't shown), alpha fish over
+   the Overworld void, voidseeker and dragon fish over the End's void (Tide's default void heights). None of the five
+   keeps an hour in Tide's data, so "at their hour" is any hour.

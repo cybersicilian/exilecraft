@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fishing.FlyCasting;
+import com.cybersicilian.exile_core.fishing.LegendSeeker;
 import com.cybersicilian.exile_core.fishing.NightLines;
 import com.cybersicilian.exile_core.fishing.Tackle;
 import java.util.ArrayList;
@@ -73,6 +74,7 @@ public final class Fishing {
         FishRelease.init(modBus);
         FishingPerks.init();
         Tackle.init(modBus);
+        LegendSeeker.init(modBus);
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 
