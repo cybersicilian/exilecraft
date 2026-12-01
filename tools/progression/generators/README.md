@@ -28,3 +28,17 @@ alone; `--check` writes nothing and fails when the CSV has drifted. `check_folde
 | `quark/ledger.py` | `quark.csv` |
 | `twilight/gen_ledger.py` | `twilight.csv` (needs the content index for TF's names: `--index DIR`) |
 | `vitae/vitae_ledger.py` | `vitae.csv` |
+
+## Retired: the output is kept by hand (#1293)
+
+These no longer reproduce what is committed; a run would undo later edits. Each stops at the top with "retired: edit
+... directly" (`ledger_rows.retire()`); `--force-overwrite` runs it anyway, for reading the diff, never for committing
+it whole. Edit the CSV (or the data pack files) directly, then `python3 tools/progression/build.py --index DIR --write`.
+
+| generator | hand-kept output | drift when last run (30 Nov) |
+|---|---|---|
+| `ars/ars_gen.py` | `datapacks/exile-progression/data/ars_nouveau/`, `pack/config/ars_nouveau*` | 21 files rewritten, 12 deleted, 293 re-added that `recipe_rules.py` folded |
+| `bosses/gen_ledger.py` | `ledger/bosses.csv` | Cataclysm left the pack (retired 29 Nov; `--force`) |
+| `gear/gen_ledger.py` | `ledger/gear.csv` | 60+ / 338- lines |
+| `nature/nature_ledger.py` | `ledger/nature.csv` | 172+ / 1080- (drops most rows) |
+| `vanilla/vanilla_ledger.py` | `ledger/vanilla.csv` | 848+ / 863- |

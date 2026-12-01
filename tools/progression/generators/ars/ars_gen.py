@@ -5,6 +5,12 @@
 
 Writes datapacks/exile-progression/data/ars_nouveau/** (cleared first) and pack/config/ars_nouveau*.
 """
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data/ars_nouveau is kept by hand now. With the index aliased a run rewrote 21 tracked files, deleted 12 and re-added 293 that recipe_rules.py folded (pack/config/ars_nouveau* is hand-kept too).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+_retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data/ars_nouveau"), "generators/ars/ars_gen.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)

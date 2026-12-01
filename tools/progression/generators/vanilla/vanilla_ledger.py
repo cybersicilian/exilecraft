@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Vanilla family: writes docs/progression/ledger/vanilla.csv. Rows in order: globs first, single ids after (later
 rows win). Never writes a row that touches vanilla gear (the gear family's). Run from the repo root."""
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/vanilla.csv is kept by hand now. A run rewrote about 860 of its lines and undid later edits.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+_retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/vanilla.csv"), "generators/vanilla/vanilla_ledger.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
