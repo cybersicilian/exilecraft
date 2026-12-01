@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.RandomState;
  * layer, so it is the biome you see), the height from the terrain noise. Both are pure functions of the seed and work
  * on chunks that haven't generated, from any thread, as structure placement does.
  */
-final class LevelTerrain implements Terrain {
+public final class LevelTerrain implements Terrain {
     private static final TagKey<Biome> SWAMP = c("is_swamp");
     private static final TagKey<Biome> DESERT = c("is_desert");
     private static final TagKey<Biome> BADLANDS = c("is_badlands");
@@ -55,7 +55,8 @@ final class LevelTerrain implements Terrain {
         return generator.getSeaLevel();
     }
 
-    static Ground classify(Holder<Biome> b) {
+    /** A biome's broad kind of ground (also the world map's colouring). */
+    public static Ground classify(Holder<Biome> b) {
         if (b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_DEEP_OCEAN)) {
             return Ground.OCEAN;
         }

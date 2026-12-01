@@ -200,6 +200,11 @@ public final class RingLayout implements Cells {
         return rings.size();
     }
 
+    /** The ring's outer radius in blocks from the ring data, or -1 past the last ring (the world map draws them). */
+    public int outer(int ring) {
+        return ring >= 0 && ring < rings.size() ? rings.get(ring).outer() : -1;
+    }
+
     /** The ring's name from the ring data ("wake"), or "beyond" past the last ring. */
     @Override
     public String ringName(int ring) {

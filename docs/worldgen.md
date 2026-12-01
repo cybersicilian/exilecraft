@@ -748,6 +748,21 @@ and fixed views, takes a screenshot at each with the HUD hidden at noon in clear
 `run/screenshots/lens-<tour>-*.png`, and quits. Tours are JSON in `mods/exile-lens/tours/` and run in spectator mode; `@biome <id>` flies to the nearest biome of that id (the `redwoods` tour uses it). The art thread and Ian
 judge the shots; tuning goes back into the data packs.
 
+**The world map** (Ian, 2026-12-01: "a web map that shows regions and biomes post world-generation").
+`/exile_wilderness worldmap [step] [radius]` (op level 2) samples the dimension you stand in on a grid (16 blocks by
+default, out to half the world border) and writes one self-contained page, `<world>/exile_worldmap/<dimension>.html`,
+beside its data (`.json`, worldmap version 1). It asks the level's own biome source at the land's height, as chunk
+generation does, so ungenerated land reads as it will generate; the void and anything past the border are left
+blank. In a ring-laid overworld it adds the rings and the named regions (`Geography`: title, kind, voice, peak). The
+whole overworld disc takes a few minutes off the server thread (`world/worldmap/`).
+- The page (`viewer.html` beside the classes) opens from disk with nothing else: drag and zoom, a readout of the
+  column under the pointer (coordinates, height, biome, region, ring), layers for relief, region borders, names,
+  rings and peaks, and biome colours from each biome's own climate (vanilla's grass colour map, water colour, ground
+  kind) or one distinct hue each. A ledger beside it lists regions (kind, ring, area, peak), biomes (share of the land,
+  rings they reach) and rings; choosing a row or clicking the map lights that land and flies to it.
+- Opened without data it takes a `.json` the command wrote. `.claude/launch.json`'s `worldmap` serves
+  `pack-run/worldmap/` for a local look.
+
 ## Who owns what
 
 | Piece | Owner |
