@@ -3175,11 +3175,8 @@
     },
     {
       "id": "extendedae:ex_interface",
-      "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": 7,
+      "change": "merge"
     },
     {
       "id": "extendedae:ex_interface_part",
@@ -3212,11 +3209,8 @@
     },
     {
       "id": "extendedae:ex_pattern_provider",
-      "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": 7,
+      "change": "merge"
     },
     {
       "id": "extendedae:ex_pattern_provider_part",
@@ -4189,11 +4183,8 @@
     },
     {
       "id": "sophisticatedbackpacks:auto_smoking_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:backpack",

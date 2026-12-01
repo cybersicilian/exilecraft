@@ -7,7 +7,7 @@
   ],
   "type": "tconstruct:material",
   "ingredient": {
-    "item": "oritech:adamant_ingot"
+    "tag": "c:ingots/adamant"
   },
   "material": "exile_tinkers:adamant",
   "needed": 1,

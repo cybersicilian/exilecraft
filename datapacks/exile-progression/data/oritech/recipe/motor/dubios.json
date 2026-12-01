@@ -2,7 +2,7 @@
   "category": "misc",
   "key": {
     "c": {
-      "item": "oritech:adamant_ingot"
+      "tag": "c:ingots/adamant"
     },
     "s": {
       "tag": "c:plates/plastic"

@@ -10,7 +10,7 @@
       "item": "mysticalagriculture:supremium_essence"
     },
     "X": {
-      "item": "oritech:prometheum_ingot"
+      "tag": "c:ingots/prometheum"
     }
   },
   "result": {

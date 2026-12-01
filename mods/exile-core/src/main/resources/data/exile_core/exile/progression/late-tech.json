@@ -484,28 +484,28 @@
     {
       "id": "celestech:fluid_tank_2",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:fluid_tank_3",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:fluid_tank_4",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:fluid_tank_5",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
@@ -549,28 +549,28 @@
     {
       "id": "celestech:gas_tank_2",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:gas_tank_3",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:gas_tank_4",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:gas_tank_5",
       "act": 9,
-      "change": "hook",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
@@ -3164,11 +3164,8 @@
     },
     {
       "id": "oritech:basic_generator_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:big_solar_panel_block",
@@ -3180,11 +3177,8 @@
     },
     {
       "id": "oritech:bio_generator_block",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:biomass",
@@ -3326,11 +3320,8 @@
     },
     {
       "id": "oritech:charger_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:clay_catalyst_beads",
@@ -3866,11 +3857,8 @@
     },
     {
       "id": "oritech:large_storage_block",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:laser_arm_block",
@@ -3898,11 +3886,8 @@
     },
     {
       "id": "oritech:lava_generator_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:low_yield_nuke",
@@ -3965,29 +3950,26 @@
     {
       "id": "oritech:machine_core_4",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:machine_core_5",
       "act": 8,
-      "change": "gate",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "oritech:machine_core_6",
       "act": 8,
-      "change": "gate",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "oritech:machine_core_7",
       "act": 9,
-      "change": "gate",
+      "change": "merge",
       "skill": "engineering",
       "level": 65
     },
@@ -4856,11 +4838,8 @@
     },
     {
       "id": "oritech:small_storage_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:small_tank_block",

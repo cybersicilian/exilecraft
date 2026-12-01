@@ -142,7 +142,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
+          "name": "exile_commons:silver_coin",
           "weight": 2,
           "functions": [
             {
@@ -199,22 +199,6 @@
                 "type": "minecraft:uniform",
                 "max": 7.0,
                 "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:experience_bottle",
-          "weight": 1,
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
               },
               "function": "minecraft:set_count"
             }

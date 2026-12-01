@@ -1,22 +1,22 @@
 {
   "key": {
     "0": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "1": {
       "item": "minecraft:stone"
     },
     "2": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "3": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "4": {
       "item": "create:mechanical_press"
     },
     "5": {
-      "item": "create:brass_sheet"
+      "tag": "c:plates/brass"
     },
     "6": {
       "item": "create:brass_casing"

@@ -8522,6 +8522,38 @@
       "required": false
     },
     {
+      "id": "celestech:fluid_tank_2",
+      "required": false
+    },
+    {
+      "id": "celestech:fluid_tank_3",
+      "required": false
+    },
+    {
+      "id": "celestech:fluid_tank_4",
+      "required": false
+    },
+    {
+      "id": "celestech:fluid_tank_5",
+      "required": false
+    },
+    {
+      "id": "celestech:gas_tank_2",
+      "required": false
+    },
+    {
+      "id": "celestech:gas_tank_3",
+      "required": false
+    },
+    {
+      "id": "celestech:gas_tank_4",
+      "required": false
+    },
+    {
+      "id": "celestech:gas_tank_5",
+      "required": false
+    },
+    {
       "id": "celestech:gold_dust",
       "required": false
     },
@@ -12687,6 +12719,10 @@
     },
     {
       "id": "complicated_bees:honeyed_wall_sign",
+      "required": false
+    },
+    {
+      "id": "complicated_bees:mellarium_frame_housing_3",
       "required": false
     },
     {
@@ -23306,7 +23342,15 @@
       "required": false
     },
     {
+      "id": "extendedae:ex_interface",
+      "required": false
+    },
+    {
       "id": "extendedae:ex_molecular_assembler",
+      "required": false
+    },
+    {
+      "id": "extendedae:ex_pattern_provider",
       "required": false
     },
     {
@@ -42666,6 +42710,10 @@
       "required": false
     },
     {
+      "id": "neovitae:sigil_magnetism",
+      "required": false
+    },
+    {
       "id": "neovitae:sigil_necromancy",
       "required": false
     },
@@ -43662,6 +43710,14 @@
       "required": false
     },
     {
+      "id": "oritech:basic_generator_block",
+      "required": false
+    },
+    {
+      "id": "oritech:bio_generator_block",
+      "required": false
+    },
+    {
       "id": "oritech:biomass",
       "required": false
     },
@@ -43719,6 +43775,10 @@
     },
     {
       "id": "oritech:chainsaw",
+      "required": false
+    },
+    {
+      "id": "oritech:charger_block",
       "required": false
     },
     {
@@ -43926,11 +43986,35 @@
       "required": false
     },
     {
+      "id": "oritech:large_storage_block",
+      "required": false
+    },
+    {
+      "id": "oritech:lava_generator_block",
+      "required": false
+    },
+    {
       "id": "oritech:low_yield_nuke",
       "required": false
     },
     {
       "id": "oritech:machine_combi_addon",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_4",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_5",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_6",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_core_7",
       "required": false
     },
     {
@@ -44075,6 +44159,10 @@
     },
     {
       "id": "oritech:simple_augment_station",
+      "required": false
+    },
+    {
+      "id": "oritech:small_storage_block",
       "required": false
     },
     {
@@ -47843,6 +47931,10 @@
     },
     {
       "id": "sophisticatedbackpacks:auto_smelting_upgrade",
+      "required": false
+    },
+    {
+      "id": "sophisticatedbackpacks:auto_smoking_upgrade",
       "required": false
     },
     {

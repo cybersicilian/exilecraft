@@ -18,7 +18,7 @@
       "item": "oritech:heisenberg_compensator"
     },
     "f": {
-      "item": "oritech:duratium_ingot"
+      "tag": "c:ingots/duratium"
     },
     "m": {
       "item": "oritech:motor"

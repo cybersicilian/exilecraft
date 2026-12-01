@@ -11,7 +11,7 @@
       "item": "oritech:super_ai_chip"
     },
     "m": {
-      "item": "oritech:duratium_ingot"
+      "tag": "c:ingots/duratium"
     },
     "s": {
       "item": "oritech:flux_gate"

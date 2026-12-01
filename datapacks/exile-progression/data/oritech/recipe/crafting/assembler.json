@@ -12,7 +12,7 @@
       "item": "exile_core:blast_furnace"
     },
     "c": {
-      "item": "oritech:adamant_ingot"
+      "tag": "c:ingots/adamant"
     },
     "f": {
       "tag": "c:ingots/copper"

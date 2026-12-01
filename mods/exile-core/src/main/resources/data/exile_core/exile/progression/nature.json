@@ -6548,7 +6548,7 @@
     {
       "id": "complicated_bees:mellarium_frame_housing_3",
       "act": 5,
-      "change": "recipe",
+      "change": "merge",
       "skill": "farming",
       "level": 30
     },

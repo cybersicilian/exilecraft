@@ -25,7 +25,7 @@
       "item": "exile_commons:silver_coin"
     },
     {
-      "item": "exile_frontier:scorchsteel_ingot"
+      "tag": "c:ingots/scorchsteel"
     }
   ]
 }

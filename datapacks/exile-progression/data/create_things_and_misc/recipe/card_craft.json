@@ -1,7 +1,7 @@
 {
   "ingredients": [
     {
-      "item": "create:copper_sheet"
+      "tag": "c:plates/copper"
     },
     {
       "item": "minecraft:paper"
