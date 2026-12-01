@@ -47,11 +47,13 @@ The shape has not changed: the front half is crowded and mostly made of other mo
   came in unplaced with its port (#1469).
 - **1. Close the holes: done**, except five tree seeds with no row and the hook rows collected in #1528 (each to be
   confirmed built or filed).
-- **2. Collapse what repeats: done for Make and Survive (one kitchen, #1384), Build (decor sets whole, 27 look-alikes
-  one), Power (#1385) and Materials (#1386).** Ian answered the calls by card: the oven came back, chip, belt and
-  spreader tiers stay as each act's grade, both sprinklers stay, Chipped's wood looks stay vanilla-only (the table at
-  the end of the design-calls file). Left: the kitchen's duplicate dishes and the 208 warnings (#1590), the Chipped
-  bench's one recipe per input (#1591), Store, Move, Fight and Magic, and #1391's four material calls.
+- **2. Collapse what repeats: done for every pillar.** Make and Survive (one kitchen, #1384), Build (decor sets
+  whole, 27 look-alikes one), Power (#1385), Materials (#1386), then Store, Move, Fight and Magic in a third pass (a
+  dozen true repeats merged; the rest of the 110 shared names are different things). Ian answered the second pass's
+  calls by card: the oven came back, chip, belt and spreader tiers stay as each act's grade, both sprinklers stay,
+  Chipped's wood looks stay vanilla-only. Left: the kitchen's duplicate dishes and the 208 warnings (#1590), the
+  Chipped bench's one recipe per input (#1591), two woods named twice (#1621), names shared by different things
+  (#1622), and #1391's four material calls.
 - **3. Stitch the seams: done.** Matrix, weave, and every act tab from 2 to 9 moves every built pillar (#1376, #1407);
   Act 8's fifteenth node and Act 10 wait on ids (#1408). Roads: #1390 (the Dark Realm and built roads remain).
 - **4. Fill the back half: not started.** New content for Acts 6-10 (#1380, #1389); Store has no verb at Act 6 (#1589).

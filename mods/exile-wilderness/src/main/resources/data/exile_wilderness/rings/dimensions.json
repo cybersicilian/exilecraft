@@ -31,6 +31,10 @@
       "scale": 1.0,
       "_why": "Aether portals and falling out are 1:1."
     },
+    "exile_wilderness:welkin": {
+      "scale": 1.0,
+      "_why": "The Welkin, the cloud layer (docs/welkin.md), has the overworld's x, y and z: 10,019, as the Aether, whose portals now start there."
+    },
     "deeperdarker:otherside": {
       "scale": 1.0,
       "_why": "Otherside portals are 1:1."

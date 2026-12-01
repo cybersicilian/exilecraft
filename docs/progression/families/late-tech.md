@@ -290,7 +290,7 @@ hook** (acid), with 34 more recipes removed and 6 more rewritten.
 - **Chains kept**:
   - The neural visor is wearable tier I.
   - The unfired crucible is fired in a furnace, which is a verb.
-  - The ion thruster is the assembler's own product.
+  - (Merged 2026-12-01, #1403 pillars pass: the ion thruster became Create Propulsion's, below.)
   - The silicon wafer: the atomic forge has three slots, and folding it would need seven.
   - The small iron clump is the grinder's byproduct, packed nine to one like nuggets.
 - **Requests**:
@@ -360,3 +360,17 @@ its wiki pages) and the Oritech fork's source. Nothing was booted.
 Found, not fixed here: 31 implant families' level I rows sit at Act 8 (pacing move `implants-tier-1`) while the table
 tier they need (II-V, `params._tier`) takes Act 9 materials; and `world.py` does not read CelesTech's `salida` and
 `resultado` result keys, so the fabricator's and foundry's products are invisible to `check_holes.py`.
+
+## Pillars pass (2026-12-01, #1403)
+
+Look-alikes in the Move pillar, read from the jars and the Oritech fork's source. Nothing was booted.
+
+- **Ion thruster: merged into Create Propulsion's** (rule 1). `oritech:ion_thruster` is a plain item
+  (`ItemContent.ION_THRUSTER = new Item(...)`) with one live recipe left, the accelerator's linear motor
+  (`oritech:crafting/particlemotor`, two thrusters): its flight and speed augments and both jetpack recipes were
+  already removed. The motor now takes `createpropulsion:ion_thruster`, the ship engine that is "thrust from
+  electricity" (`ingredient_swaps/pillars_arms.json` in Exile Core), and the assembler recipe is off
+  (`recipe_rules/pillars_arms.json`). The motor stays Act 8 by its duratium and superconductor.
+- **Vector Thruster: one name, two engines, both kept.** Cosmonautics' is a steerable liquid rocket engine (redstone
+  on its sides tilts the nozzle; rocket thruster plus redstone); Create Propulsion's is the ion thruster that yaws and
+  pitches on FE. `rocketnautics:vector_thruster` has its own row with that verb. A rename is the coordinator's.

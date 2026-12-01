@@ -1,0 +1,7 @@
+{
+  "_comment": "Pillars pass, arms lane (#1403, 2026-12-01): two parts merged into the item the rest of the pack builds on (rule 1), each with one live recipe left. Mystical Agradditions' dragon scale is Tinkers' (the dragon egg crux takes four), and Oritech's ion thruster is Create Propulsion's (the accelerator's linear motor takes two).",
+  "swaps": {
+    "mysticalagradditions:dragon_scale": "tconstruct:dragon_scale",
+    "oritech:ion_thruster": "createpropulsion:ion_thruster"
+  }
+}

@@ -1,5 +1,17 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, Exile Portals spike pass)
+
+- Agents (rides on any full boot): [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) small: Systema audit with `--log`; done when it prints 0 without a name.
+- Agents: [#1447](https://github.com/cybersicilian/exilecraft/issues/1447) small: Pickpocketing's lifted-items-sell bonus; done when a GameTest sells a lifted stack for more at 99.
+- Agents (one game slot): [#1448](https://github.com/cybersicilian/exilecraft/issues/1448) small: client look at the pocket view and a live lift; done with screenshots.
+- Agents (one game slot): [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) large: run the checks of the 103 issues commented "needs a boot" on 1 Dec; close what passes, comment what fails.
+- Agents (one game slot): [#1358](https://github.com/cybersicilian/exilecraft/issues/1358) medium: boot a played save after #1360's block-state cuts and measure the live set; done when it measures under 5 GB.
+
+## Moved from HANDOFF.md Triage (2026-12-01, Welkin pass)
+
+- Agents (one game slot): [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) medium: Exile Lens tour of a new world's Sunken Foundry and its GameTests, then the rest of the issue (halls, atrium, traps, portcullis, rosters, Lootr, deeper layers); done as the issue says.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, named-geography pass)
 
 - Agents (one game slot): [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) small: run `libraryHoldsFourOfEveryGuide` and `noGuideOnFirstLogin`, then a new world's library in a client; done with screenshots.

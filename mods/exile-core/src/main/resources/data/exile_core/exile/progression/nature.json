@@ -9186,9 +9186,8 @@
     },
     {
       "id": "exile_core:goety_pine_seed",
-      "act": 5,
-      "change": "keep",
-      "skill": "farming"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "exile_core:golden_larch_leaves",
@@ -12692,7 +12691,7 @@
     {
       "id": "mysticalagradditions:dragon_scale",
       "act": 10,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 75
     },

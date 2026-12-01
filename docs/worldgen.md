@@ -57,7 +57,9 @@ a catalogue for biomes of our own, drafted in [biomes.md](biomes.md), #334).
 ## Overworld
 
 **Terrain.** Tectonic's default preset: continents with real inland, mountain ranges you can see from far off, and
-river valleys. It keeps the world -64 to 320. The centre (0, 0) is where the Sunken Foundry goes; Frontier places it
+river valleys. It keeps the world -64 to 320, except that mountains of a certain size are lifted through a cloud
+deck at 256 and go on in the Welkin, a dimension above the overworld, to y 1,295; Tectonic's fade at the top of the
+world is off (`docs/welkin.md`, #1610). The centre (0, 0) is where the Sunken Foundry goes; Frontier places it
 with its own structure and terrain adaptation, and this pack keeps other structures out of a 512-block radius there
 (#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
 structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions. The Foundry itself is a labyrinth about 115 by 115
@@ -102,7 +104,9 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   cell's ground less one, so it runs in a shallow bed; it never rises downstream.
 - **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
   across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
-  over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim.
+  over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim. Either
+  way it drains out at one outlet, and the dry ground of its basin runs down into it (`LakeOutlets`, #1625; before,
+  a lake below its brim poured out as a sheet of parallel streams, one per cell on its spill side).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
 - **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a

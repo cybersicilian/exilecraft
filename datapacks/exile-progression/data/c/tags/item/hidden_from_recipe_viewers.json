@@ -23858,6 +23858,18 @@
       "required": false
     },
     {
+      "id": "exile_core:goety_pine_crafting_stump",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_crate",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:golden_oak_branch",
       "required": false
     },
@@ -26818,6 +26830,38 @@
       "required": false
     },
     {
+      "id": "goety:chiseled_end_stone",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_dirt",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone_slab",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:cobbled_end_stone_wall",
+      "required": false
+    },
+    {
+      "id": "goety:compacted_pine_planks",
+      "required": false
+    },
+    {
+      "id": "goety:compacted_pine_slab",
+      "required": false
+    },
+    {
       "id": "goety:conquillager_spawn_egg",
       "required": false
     },
@@ -27034,6 +27078,22 @@
       "required": false
     },
     {
+      "id": "goety:end_stone_pillar",
+      "required": false
+    },
+    {
+      "id": "goety:end_stone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "goety:end_stone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:end_stone_tiles",
+      "required": false
+    },
+    {
       "id": "goety:ender_keeper_spawn_egg",
       "required": false
     },
@@ -27171,6 +27231,10 @@
     },
     {
       "id": "goety:gold_trampler_armor",
+      "required": false
+    },
+    {
+      "id": "goety:gold_trapdoor",
       "required": false
     },
     {
@@ -27602,6 +27666,98 @@
       "required": false
     },
     {
+      "id": "goety:pine_boat",
+      "required": false
+    },
+    {
+      "id": "goety:pine_bookshelf",
+      "required": false
+    },
+    {
+      "id": "goety:pine_button",
+      "required": false
+    },
+    {
+      "id": "goety:pine_chest",
+      "required": false
+    },
+    {
+      "id": "goety:pine_chest_boat",
+      "required": false
+    },
+    {
+      "id": "goety:pine_door",
+      "required": false
+    },
+    {
+      "id": "goety:pine_fence",
+      "required": false
+    },
+    {
+      "id": "goety:pine_fence_gate",
+      "required": false
+    },
+    {
+      "id": "goety:pine_firewood",
+      "required": false
+    },
+    {
+      "id": "goety:pine_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_lantern",
+      "required": false
+    },
+    {
+      "id": "goety:pine_leaves",
+      "required": false
+    },
+    {
+      "id": "goety:pine_log",
+      "required": false
+    },
+    {
+      "id": "goety:pine_planks",
+      "required": false
+    },
+    {
+      "id": "goety:pine_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "goety:pine_sapling",
+      "required": false
+    },
+    {
+      "id": "goety:pine_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_slab",
+      "required": false
+    },
+    {
+      "id": "goety:pine_stairs",
+      "required": false
+    },
+    {
+      "id": "goety:pine_trapdoor",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wall_sign",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wood",
+      "required": false
+    },
+    {
       "id": "goety:poison_anemone_spawn_egg",
       "required": false
     },
@@ -27611,6 +27767,10 @@
     },
     {
       "id": "goety:polar_bear_servant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "goety:potted_pine_sapling",
       "required": false
     },
     {
@@ -27822,6 +27982,10 @@
       "required": false
     },
     {
+      "id": "goety:snowy_pine_pillar",
+      "required": false
+    },
+    {
       "id": "goety:sorcerer_spawn_egg",
       "required": false
     },
@@ -27942,6 +28106,14 @@
       "required": false
     },
     {
+      "id": "goety:stripped_pine_log",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_pine_wood",
+      "required": false
+    },
+    {
       "id": "goety:sunken_skeleton_servant_spawn_egg",
       "required": false
     },
@@ -27959,6 +28131,10 @@
     },
     {
       "id": "goety:template_hammer",
+      "required": false
+    },
+    {
+      "id": "goety:thatched_pine_planks",
       "required": false
     },
     {
@@ -27987,6 +28163,10 @@
     },
     {
       "id": "goety:transfer_scroll_unsigned",
+      "required": false
+    },
+    {
+      "id": "goety:trapped_pine_chest",
       "required": false
     },
     {
@@ -28798,6 +28978,10 @@
       "required": false
     },
     {
+      "id": "hexalia:candle_skull",
+      "required": false
+    },
+    {
       "id": "hexalia:cinderhew",
       "required": false
     },
@@ -28854,6 +29038,14 @@
       "required": false
     },
     {
+      "id": "hexalia:salt",
+      "required": false
+    },
+    {
+      "id": "hexalia:salt_block",
+      "required": false
+    },
+    {
       "id": "hexalia:silk_fiber",
       "required": false
     },
@@ -28891,6 +29083,10 @@
     },
     {
       "id": "hexalia:thornbow",
+      "required": false
+    },
+    {
+      "id": "hexalia:wither_candle_skull",
       "required": false
     },
     {
@@ -40298,6 +40494,10 @@
       "required": false
     },
     {
+      "id": "mysticalagradditions:dragon_scale",
+      "required": false
+    },
+    {
       "id": "mysticalagradditions:end_inferium_ore",
       "required": false
     },
@@ -46146,6 +46346,10 @@
       "required": false
     },
     {
+      "id": "oritech:ion_thruster",
+      "required": false
+    },
+    {
       "id": "oritech:iron_dust",
       "required": false
     },
@@ -47575,6 +47779,10 @@
     },
     {
       "id": "quark:stripped_warped_post",
+      "required": false
+    },
+    {
+      "id": "quark:tiny_potato",
       "required": false
     },
     {

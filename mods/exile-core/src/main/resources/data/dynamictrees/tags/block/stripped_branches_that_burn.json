@@ -82,10 +82,6 @@
       "required": false
     },
     {
-      "id": "exile_core:stripped_goety_pine_branch",
-      "required": false
-    },
-    {
       "id": "exile_core:stripped_golden_oak_branch",
       "required": false
     },

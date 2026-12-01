@@ -83,6 +83,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onServerTick);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.globe.LayerCrossing.onServerStopped());
+        // The Welkin, the cloud layer over the overworld (docs/welkin.md): great mountains run on above the clouds.
+        com.cybersicilian.exile_wilderness.world.sky.SkyLayer.register(modBus);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);

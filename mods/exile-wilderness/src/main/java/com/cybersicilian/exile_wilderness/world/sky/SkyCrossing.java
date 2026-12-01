@@ -1,0 +1,166 @@
+package com.cybersicilian.exile_wilderness.world.sky;
+
+import com.cybersicilian.exile_wilderness.ExileWilderness;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Through the cloud deck (docs/welkin.md): anything that rises to {@link Welkin#CROSS_UP} in the overworld comes out in
+ * the Welkin at the same x, y and z, and anything that falls below the Welkin's floor comes out in the overworld the same
+ * way, keeping its speed, heading, fall distance and riders. A player who crosses upward standing or jumping off
+ * something finds its top 3x3 rebuilt in packed snow above, where that side is air, so a tower can go on. Moves wait
+ * for the end of the server tick. Entity types tagged {@code exile_wilderness:below_the_clouds} never cross.
+ */
+public final class SkyCrossing {
+    public static final TagKey<EntityType<?>> BELOW_THE_CLOUDS =
+            TagKey.create(Registries.ENTITY_TYPE, ExileWilderness.id("below_the_clouds"));
+    /** The block a crossing pad is made of: the deck's own, worth nothing. */
+    static final BlockState PAD = Blocks.SNOW_BLOCK.defaultBlockState();
+    private static final Map<UUID, Runnable> PENDING = new LinkedHashMap<>();
+    /** Players' speeds as they reach the deck, for the crossing at the end of the tick. */
+    private static final Map<UUID, Vec3> SPEED = new LinkedHashMap<>();
+    /** Each player's position at their last tick: a player's speed is the client's, so it is read from this. */
+    private static final Map<ServerPlayer, Vec3> LAST = new WeakHashMap<>();
+
+    private SkyCrossing() {
+    }
+
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            Vec3 before = LAST.put(player, player.position());
+            if (before != null && destination(player.level().dimension(), player.getY()) != null) {
+                SPEED.put(player.getUUID(), player.position().subtract(before));
+            }
+            check(player);
+        }
+    }
+
+    public static void onEntityTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof Player)) {
+            check(event.getEntity());
+        }
+    }
+
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (PENDING.isEmpty()) {
+            return;
+        }
+        Runnable[] moves = PENDING.values().toArray(Runnable[]::new);
+        PENDING.clear();
+        for (Runnable move : moves) {
+            move.run();
+        }
+    }
+
+    public static void onServerStopped() {
+        PENDING.clear();
+        SPEED.clear();
+        LAST.clear();
+    }
+
+    /** Where an entity at this height in this dimension should go, or null to stay. */
+    static @Nullable ResourceKey<Level> destination(ResourceKey<Level> dimension, double y) {
+        if (dimension == Level.OVERWORLD && y >= Welkin.CROSS_UP) {
+            return Welkin.LEVEL;
+        }
+        if (dimension == Welkin.LEVEL && y < Welkin.FLOOR) {
+            return Level.OVERWORLD;
+        }
+        return null;
+    }
+
+    private static void check(Entity entity) {
+        if (!(entity.level() instanceof ServerLevel level) || entity.isPassenger() || entity.isRemoved()) {
+            return;
+        }
+        ResourceKey<Level> to = destination(level.dimension(), entity.getY());
+        if (to != null && !entity.getType().is(BELOW_THE_CLOUDS)) {
+            PENDING.putIfAbsent(entity.getUUID(), () -> cross(entity, level, to));
+        }
+    }
+
+    /** Moves the entity (and its riders) through the deck; the entity on the far side, or null. */
+    static @Nullable Entity cross(Entity entity, ServerLevel from, ResourceKey<Level> toKey) {
+        ServerLevel to = from.getServer().getLevel(toKey);
+        if (to == null || entity.isRemoved() || entity.level() != from) {
+            return null;
+        }
+        Vec3 speed = speed(entity);
+        float fall = entity.fallDistance;
+        if (toKey == Welkin.LEVEL && entity instanceof ServerPlayer player && !airborne(player)) {
+            pad(from, to, player);
+        }
+        Entity moved = entity.changeDimension(new DimensionTransition(to, entity.position(), speed, entity.getYRot(),
+                entity.getXRot(), DimensionTransition.DO_NOTHING));
+        if (moved == null) {
+            return null;
+        }
+        moved.fallDistance = fall;
+        if (moved instanceof ServerPlayer player) {
+            player.setDeltaMovement(speed);
+            player.connection.send(new ClientboundSetEntityMotionPacket(player));
+        }
+        return moved;
+    }
+
+    /** A player's speed is the client's: how far they moved since their last tick. Others carry their own. */
+    private static Vec3 speed(Entity entity) {
+        if (entity instanceof ServerPlayer p) {
+            Vec3 v = SPEED.remove(p.getUUID());
+            return v == null ? Vec3.ZERO : v;
+        }
+        return entity.getDeltaMovement();
+    }
+
+    private static boolean airborne(ServerPlayer player) {
+        return player.isFallFlying() || player.getAbilities().flying;
+    }
+
+    /**
+     * The top of what the player stands or jumps off (within two blocks under their feet), rebuilt in packed snow on
+     * the far side wherever that side is air. Natural ground is the same on both sides, so it adds nothing there.
+     */
+    static void pad(ServerLevel from, ServerLevel to, Player player) {
+        BlockPos feet = player.blockPosition();
+        for (int down = 1; down <= 2; down++) {
+            BlockPos support = feet.below(down);
+            if (from.getBlockState(support).getCollisionShape(from, support).isEmpty()) {
+                continue;
+            }
+            if (!to.isInWorldBounds(support)) {
+                return;
+            }
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos at = support.offset(dx, 0, dz);
+                    if (!from.getBlockState(at).getCollisionShape(from, at).isEmpty() && to.getBlockState(at).isAir()) {
+                        to.setBlock(at, PAD, Block.UPDATE_ALL);
+                    }
+                }
+            }
+            return;
+        }
+    }
+}

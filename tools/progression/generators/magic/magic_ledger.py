@@ -394,7 +394,9 @@ for p, n in [("super_experience_block", "Block of Super Experience"), ("super_ex
     cut(CEI, c(p), n, "item", "create_enchantment_industry:enchanting_template (no over-cap levels)",
         "super enchanting is a number tier (rule 2); enchantmentMaxLevelExtension = 0")
 r(CEI, c("enchanting_template"), "Enchanting Template", "item", 4, "spout: brass sheet + 250 mB Liquid Resonance", "recipe",
-  station="create:spout", skill="arcana", mech="datapack", notes="was pressed from an experience block (cut)")
+  station="create:spout", skill="arcana", mech="datapack",
+  notes="verb: the blank the Blaze Enchanter writes enchantments onto; the Blaze Forger applies it to an item, merges two or strips "
+        "one back to a blank (machine use, no recipe takes it: CEI's ponder and advancement text, 2.4.2 jar); was pressed from an experience block (cut)")
 r(CEI, c("blaze_enchanter"), "Blaze Enchanter", "block", 4, "a blaze burner (Act 4), enchanting table; Engineering 22", "hook",
   station="exile:workbench", skill="engineering", mech="core-hook",
   rep="Apothic enchantments become Tinkers modifiers through the bridge (Exile Tinkers, #81)", notes="The automated way to enchant; by hand is the Apothic table")
@@ -424,7 +426,10 @@ for p, n, a in [("crystal_essence", "Crystal Essence", 5), ("crystal_essence_buc
 r(CEI, c("infuser"), "Infuser", "block", 8, "brass, spout, nixie tubes", "keep", skill="engineering", mech="none",
   notes="Infused dragon's breath (End) and bookshelf assembly")
 for p, n in [("infused_dragon_breath", "Infused Dragon's Breath"), ("infused_dragon_breath_bucket", "Infused Dragon's Breath Bucket")]:
-    r(CEI, c(p), n, "fluid", 8, "dragon's breath", "keep", mech="none", notes="bulk salvaging fan catalyst")
+    r(CEI, c(p), n, "fluid", 8, "dragon's breath", "keep", mech="none",
+      notes="bulk salvaging fan catalyst. The fluid form of Apothic's bottled infused breath (apothic_enchanting:infused_breath, gear), "
+            "not a second one: a spout bottles 250 mB and an item drain empties a bottle, and the Infuser makes 750 mB from 250 mB of "
+            "dragon's breath at the shelf stats the table's three-from-one asks (#1403)")
 r(CEI, c("ender_woven_bag"), "Ender Woven Bag", "block", 8, "ender lead, precision mechanism", "keep", mech="none", notes="carries up to 6 mobs")
 r(CEI, "mechanic:deployer_xp", "Deployer and crushing-wheel XP", "mechanic", "-", "", "cut", mech="config",
   rep="Liquid Resonance from machines", notes="deployerKillDropXp/MineDropXp/CollectXp/MendItem and crushingWheelKillDropXp false")

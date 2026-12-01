@@ -10,3 +10,9 @@
 	# Accessories are cut: the silver dungeon offers neither.
 	spawn_golden_feather = false
 	spawn_valkyrie_cape = false
+
+[Modpack]
+	# The Welkin, the cloud layer between the overworld and the Aether (docs/welkin.md): the Aether lights a portal only
+	# in its return dimension or in the Aether, so portals are built above the clouds, travel runs Welkin <-> Aether,
+	# and falling out of the Aether drops you into the Welkin's sky.
+	portal_return_dimension_ID = "exile_wilderness:welkin"

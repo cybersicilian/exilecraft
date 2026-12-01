@@ -16,7 +16,9 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Ae
 
 ## What changes
 
-- **Portal.** Glowstone frame and water, as the Aether has it. The gate is on travel: Exile Core's new **dimension
+- **Portal.** Glowstone frame and water, as the Aether has it, and it lights **only in the Welkin**, above the clouds
+  (Ian, 2026-12-01: "you have to build your portal up there"; `[Modpack] portal_return_dimension_ID` in
+  `aether-server.toml`, `docs/welkin.md`, #1610). The Aether's portal goes between the Aether and the Welkin. The gate is on travel: Exile Core's new **dimension
   locks** (`world/DimensionLocks.java`, data `exile/dimension_locks/aether.json`) refuse any player without the
   advancement, showing the Gimbal as a "want" Cue. Why not a frame block: the Aether builds return portals of
   hard-coded glowstone but checks frames against `aether:aether_portal_blocks`, so a swapped tag strands players.

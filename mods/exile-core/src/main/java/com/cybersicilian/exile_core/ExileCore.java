@@ -134,6 +134,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "paraglider_names", "Exile: Paragliders' names");
         // Switches run on power (#405): every mod's text says power, not redstone signal (tools/lang/power_words.py, #1352).
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "power_words", "Exile: power, not redstone signals");
+        // One name, one thing (#1622): where two mods named different things alike, one is renamed.
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "one_name", "Exile: one name, one thing");
         com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);

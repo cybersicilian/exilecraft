@@ -42,7 +42,7 @@ hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
 
 [[files]]
 file = "config/aether-server.toml"
-hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
+hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
 file = "config/alexscaves-general.toml"
@@ -334,11 +334,11 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "4fbcd18d2faa55227c1f5b82737f3bb13cf99a8a3b994eae11026dcb0e1905da"
+hash = "ab9a47feaac0a30a945fc3572378e768acdaee25e34332845f25e5fdd88d9be4"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "a1b3e296bec8166f3b96f302bda7e987ecb4dae4f898352cbd31924ff5ee01fa"
+hash = "e39d69255791b58a6490637e0b550ba5f7b3198a7788afa67aa83939de855d55"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -495,6 +495,10 @@ hash = "c66ce679d342b4a67ed7fda7d6b305033e5557f373b74533a7bbec0294250333"
 [[files]]
 file = "config/mowziesmobs-common.toml"
 hash = "b484c5784941cfa832d59ef5b4cc923bd29a20e07e04587c334cb7f05eb5286e"
+
+[[files]]
+file = "config/mysticalagradditions-common.toml"
+hash = "d619efe93793a78fb6012554a80536b590f9f06ad8cd733c4532dab44a45b263"
 
 [[files]]
 file = "config/mysticalagriculture-common.toml"

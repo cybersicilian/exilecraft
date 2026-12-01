@@ -1,7 +1,0 @@
-{
-  "loader": "dynamictrees:branch",
-  "textures": {
-    "bark": "goety:block/pine_log",
-    "rings": "goety:block/pine_log_top"
-  }
-}

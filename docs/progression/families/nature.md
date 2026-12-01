@@ -481,3 +481,14 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
    but its niche is the cold band, so most anchors there would be forced.
 6. **Autumnity's snail.** Default applied: cut (Spawn owns the snail since the Spawn pass, #657). The other way: keep it as a second,
    larger species (*Cepaea nemoralis*, the grove snail) for its sticky goo; its shell blocks would still be cut.
+
+## Pillars pass (2026-12-01, #1403)
+
+- **Dragon scale: merged into Tinkers'** (rule 1). Both mods drop a scale from the Ender Dragon: Tinkers' when an
+  explosion hurts it, Mystical Agradditions' eight on its death (`MobDropsHandler`, `dragonScalesAmount`). The second
+  fed one recipe, the dragon egg crux (four scales), which now takes `tconstruct:dragon_scale`
+  (`ingredient_swaps/pillars_arms.json` in Exile Core). The drop itself is code: it stops with
+  `dragonScalesAmount = 0` in `mysticalagradditions-common.toml`, which the pack does not ship yet.
+- **Same name, different thing:** the growth accelerators. AE2's speeds the budding quartz beside it; Mystical
+  Agriculture's one kept accelerator grows the plant above it. Both read "Growth Accelerator" at Act 7, since Exile
+  Core's lang shortened the second's name.

@@ -1,0 +1,21 @@
+{
+  "_comment": "Never crosses the cloud deck (docs/welkin.md): moving contraptions stay where their blocks are.",
+  "values": [
+    {
+      "id": "create:contraption",
+      "required": false
+    },
+    {
+      "id": "create:stationary_contraption",
+      "required": false
+    },
+    {
+      "id": "create:gantry_contraption",
+      "required": false
+    },
+    {
+      "id": "create:carriage_contraption",
+      "required": false
+    }
+  ]
+}

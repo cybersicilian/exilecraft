@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:goety_pine_crafting_stump",
+          "name": "exile_core:meadow_pine_crafting_stump",
           "functions": [
             {
               "function": "minecraft:copy_components",

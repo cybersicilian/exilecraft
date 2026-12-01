@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "stoneworks:chiseled_end_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:chiseled_end_stone_bricks"
+  },
+  "type": "minecraft:stonecutting"
+}

@@ -45,7 +45,7 @@ immersive_weathering,mechanic:dt_leaf_piles,Dynamic Trees leaves shed piles,mech
 immersive_weathering,immersive_weathering:*leaf_pile,Leaf piles,block,0,Fall under leaves; three leaves make six,,,,keep,none,,Kindling once in #exile_core:pottery/kiln_kindling (requested)
 immersive_weathering,immersive_weathering:*/*_leaf_pile,Leaf piles of modded woods,block,0,Fall under modded leaves (made at runtime),,,,keep,none,,
 immersive_weathering,immersive_weathering:azalea_flower*,Azalea flowers and pile,item,0,Shear flowering azalea,,,,keep,none,,
-immersive_weathering,immersive_weathering:flower_crown,Flower Crown,item,0,Azalea flowers,,,,keep,none,,"Head slot, zero armour: cosmetic, so rule 6 lets it stay"
+immersive_weathering,immersive_weathering:flower_crown,Azalea Crown,item,0,Azalea flowers,,,,keep,none,,"verb: worn: bees follow the wearer (FollowFlowerCrownGoal, a tempt goal the mod's BeeMixin gives bees); not Candlelight's rose crown, a dress-set piece (#1403); Head slot, zero armour: cosmetic, so rule 6 lets it stay"
 immersive_weathering,immersive_weathering:flower_crown_*,Named flower crown looks,item,0,Rename a flower crown,,,,hide,datapack,,"Model variants, not crafted items"
 immersive_weathering,mechanic:bark,Bark goes back on a stripped log,mechanic,0,Right-click a stripped log with a bark strip,,,,config,config,exile_tinkers:bark_strip,"axe_stripping=false (the strip already drops Exile Tinkers' bark strip); generic_bark=exile_tinkers:bark_strip, and the strip joins #immersive_weathering:bark"
 immersive_weathering,immersive_weathering:*_bark,Bark (vanilla woods),item,0,Not dropped (axe_stripping off),,,,hide,datapack,exile_tinkers:bark_strip,

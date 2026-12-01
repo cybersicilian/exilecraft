@@ -207,3 +207,28 @@ Twilight wired `lich_scrolls` into the Lich.
 
 Unverified: `priestHouseWeight = 0` (its allowed range isn't printed in the config); the effects of the kept loot-only
 accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, resonance charm) are assumed to be verbs.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+Hexalia arrived on 1 Dec; its same-named pairs and Create Enchantment Industry's were read in the index and the jars.
+
+- **Hexalia's candle skulls merge into Amendments' candle on a skull (rules 1 and 4).** `hexalia:candle_skull` and
+  `wither_candle_skull` were a candle crafted over a skull; Amendments already puts any candle on any placed skull in
+  the world. Nothing in Hexalia's code uses them (registration, render layer and datagen only). Recipes off; the
+  Herbalist Hut's one drops a skull and a candle.
+- **Hexalia's salt block merges into Cultural Delights'.** It was nine of the same unified salt packed, and its own
+  loot table broke it into one salt. Cultural Delights' grows salt spikes and generates. `hexalia:salt` now has its
+  own `merge` row to ChemLib's sodium chloride (Almost Unified, through `#c:salt`), as the other salts have.
+- **Hexalia's ritual brazier is not Ars'.** It holds one offering and its salt for Hexalia's ritual table (each
+  offering in its own brazier within 8 blocks; `verdant_grimoire` entries in the jar). No recipe makes it: the athame
+  prefab's Ritual Edge trait carves it from a plank block (`RitualEdgeModifier`). It has its own row and verb now.
+  Open for Ian: the ritual table is a second assemble-around-a-core station beside the apparatus (magic-roots,
+  Shape); the default stays keep, because it is paid in grown crops and salt at Act 1, not in Source at Act 4.
+- **The silk idol is covered.** `data/hexalia/recipe/silk_idol.json` takes four `butterflies:silk` in place of the
+  cut `hexalia:silk_fiber` (and `cobweb_from_fiber.json` likewise).
+- **Create Enchantment Industry.** The enchanting template is no dead end: the Blaze Enchanter writes enchantments
+  onto a blank one and the Blaze Forger applies, merges or strips it (its row has the verb). Infused dragon's breath
+  is the fluid form of Apothic's bottle (250 mB each way), not a second item. Its printer and ComputerCraft's, and
+  Ars' redstone relay and ComputerCraft's, are different machines with one name.
+- **Iron's brazier and Twilight's** are as recorded: Iron's is crafted (a campfire and iron nuggets), Twilight's has
+  no recipe.

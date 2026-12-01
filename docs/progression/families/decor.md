@@ -447,3 +447,10 @@ Unverified:
 5. **Macaw's oak templates stay live (wave 3).** Every Compat needs them, so the hidden oak pieces stay craftable
    blind until hook 7 lands. Option: un-hide Macaw's oak pieces only (one wood), which is worse for rule 1.
 - Integration (wave 3b): createframed's package washing recipe is removed until it is checked in game whether a package holds items, because washing one could lose its contents. Remove it from the generator too.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **Survivors of the Magic pillar's merges (the rows are goety.csv's and magic.csv's):** Stoneworks' nine cut end
+  stones are the pack's (Goety's merged in, and Goety's End recipes take them), as is Chipped's cobbled dirt.
+  Chipped's red moss block, DecoCraft's crystal ball and Dusty Decorations' plushie share a name with a different
+  Goety block; nothing changed for them.

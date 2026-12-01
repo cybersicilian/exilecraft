@@ -135,3 +135,8 @@ IW's blocks are the pack's one of each where another mod had the same block:
 6. Frost on the windows of heated rooms (optional).
 7. Hide IW's runtime bark and leaf ids from EMI once the index sees them.
 8. One bark item: Farmer's Delight tree bark or the bark strip.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **The flower crown calls bees** (`FollowFlowerCrownGoal`, a tempt goal on bees): its row has the verb. It shares a
+  name with Candlelight's dress-set crown and Simple Hats' cosmetic; a rename went to the pass coordinator.
