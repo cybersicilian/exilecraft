@@ -38,13 +38,22 @@ Low, Medium, High and Ultra. The same choices work as the chat command `/graphic
 Auto runs again on its own only when the machine changes (GPU, CPU threads, heap or RAM). A fixed profile is never
 re-applied at launch, so a player's own changes to single settings stay.
 
+**Auto respects the player's own settings.** Every time Auto applies a profile it records each setting's value.
+Before it applies another (a step-down, a re-detect, picking Auto again), any setting whose value no longer matches
+is **pinned**: the player set it, and Auto leaves it alone from then on, stepping down only the rest. Pins are kept
+in `config/exile_core/graphics.json` and listed by `/graphics`. The pinnable settings are the ten vanilla options in
+the table, Sodium's leaves and weather, and shaders (on/off together with the shader profile).
+
+**Turning Auto off:** pick Low, Medium, High or Ultra. That applies the whole preset, clears the pins, and Auto
+neither watches the frame rate nor changes anything again until Auto is picked.
+
 **Where it lives:**
-- Rules (pure, tested): `libs/exile-rules/.../rules/perf/` (`Detection`, `FpsWatch`, `PerfTier`, `Hardware`);
-  `PerfRulesTest`.
+- Rules (pure, tested): `libs/exile-rules/.../rules/perf/` (`Detection`, `FpsWatch`, `PerfTier`, `Hardware`,
+  `ManualPins`); `PerfRulesTest`, `ManualPinsTest`.
 - Data: `mods/exile-core/src/main/resources/assets/exile_core/perf/profiles.json` (the tiers, GPU patterns and caps).
   A pack can replace it with `config/exile_core/perf-profiles.json`, and a new GPU line is a JSON edit.
 - Client: `mods/exile-core/.../client/perf/`. `PerfClient` holds the choice, the watch and the command,
-  `PerfApplier` sets the vanilla options, `SodiumBridge` sets leaves and weather, `IrisBridge` turns shaders on or
+  `PerfSettings` names each setting and reads it back as text, `PerfApplier` applies a profile around the pins, `SodiumBridge` sets leaves and weather, `IrisBridge` turns shaders on or
   off and writes the chosen Exile Lantern profile's values into `shaderpacks/<pack>.txt`, and `SodiumPerfPage` is
   the Video Settings page (Sodium 0.8's config API).
 - The player's choice is saved in `config/exile_core/graphics.json`.
