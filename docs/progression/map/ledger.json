@@ -6453,7 +6453,7 @@
 ["depths","mob:aquamirae:abyssal_scyphoid","Abyssal Scyphoid","mob",4,"the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 28-36","loot","","","",""],
 ["depths","mob:aquamirae:anglerfish","Anglerfish","mob",4,"the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 28-36","loot","","","",""],
 ["depths","mob:aquamirae:eel","Eel","mob",4,"the Ice Maze (Aquamirae's frozen-ocean biome): burrows in the maze floor; level band 28-36","loot","","","",""],
-["depths","mob:aquamirae:tortured_soul","Tortured Soul","mob",4,"the Ice Maze (Aquamirae's frozen-ocean biome): pirate shelters; level band 28-36","loot","","","",""],
+["depths","mob:aquamirae:tortured_soul","Tortured Soul","mob",4,"the Ice Maze (Aquamirae's frozen-ocean biome): pirate shelters; level band 28-36; and the Wreckers, landing at seaside towns (#1172)","loot","","","",""],
 ["depths","mob:aquamirae:maze_mother","Maze Mother","miniboss",4,"the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 28-36","loot","","","",""],
 ["depths","mob:aquamirae:captain_cornelia","Ghost of Captain Cornelia","boss",5,"the Ice Maze (Aquamirae's frozen-ocean biome): called with the Shell Horn near maze water; level band 36-45","loot","","","",""],
 ["depths","mechanic:aquamirae:shipbreaker","The Shipbreaker","mechanic",4,"the Ice Maze (Aquamirae's frozen-ocean biome): a roaming leviathan encounter you survive, not a mob you kill","keep","","","",""],
