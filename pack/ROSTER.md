@@ -582,6 +582,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Exordium | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Grass Overhaul | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Hearth & Home | Builds stop at 1.20.1 | Out (asked for 2026-11-29); Let's Do Hearth & Timber is in the pack |
+| Celestisynth | Forge 1.20.1 only (1.3.4, MIT as released; upstream relicensed all rights reserved on 2026-08-30) | Port it (Ian, 2026-12-01, [#1453](https://github.com/cybersicilian/exilecraft/issues/1453)): eight weapons as Tinkers prefabs at Acts 5-8, its animations reused as Better Combat finishers and Exile Core techniques. `docs/progression/families/celestial.md` |
 | Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
 | Convenient Name Tags | Fabric only, stops at 1.20.1 (Apache-2.0) | Asked for 2026-11-29: renaming a name tag from the hand becomes an Exile Core feature (#897) |
 | Trackwork | Forge 1.18.2 and 1.20.1 only, and built on Valkyrien Skies 2, which the pack doesn't use | Out (asked for 2026-11-29): Create Aeronautics bundles Offroad (wheels and suspension on Sable), which does the job |
