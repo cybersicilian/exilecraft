@@ -53,6 +53,7 @@ public final class DeckRuntime {
         NeoForge.EVENT_BUS.addListener(DeckRuntime::joined);
         Follows.init();
         Logic.init();
+        LogicCardWriting.init();
         CardRefill.init();
     }
 

@@ -5,35 +5,17 @@ import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 
 /**
- * Branch, Seek and Repeat cards (docs/progression/spellcraft.md, § 2a; #1477). The card is written in the hand until
- * the Arcana bench lands: use turns its check to the next one on the list, sneak-use turns its setting (plain or
- * inverted; Repeat's count). The name reads the card ("Branch Card: Not Undead").
+ * Branch, Seek and Repeat cards (docs/progression/spellcraft.md, § 2a; #1477). A card is written at the Arcana bench
+ * ({@link LogicCardWriting}, #1499). Its face shows its kind and its test's sigil ({@code client/LogicCardFace}), and
+ * its name reads it ("Branch Card: Not Undead").
  */
 public final class LogicCardItem extends Item {
     public LogicCardItem(Properties p) { super(p); }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        LogicCard card = stack.get(DeckItems.LOGIC.get());
-        if (card == null) return InteractionResultHolder.pass(stack);
-        if (!level.isClientSide) {
-            stack.set(DeckItems.LOGIC.get(), player.isShiftKeyDown() ? card.nextSetting() : card.nextCheck());
-            level.playSound(null, player, SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.2f);
-        }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
-    }
 
     @Override
     public Component getName(ItemStack stack) {

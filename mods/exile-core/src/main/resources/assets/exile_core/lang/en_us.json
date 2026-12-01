@@ -2694,7 +2694,7 @@
   "item.exile_core.logic_card.seek.desc": "The next card goes off from the nearest thing within 16 blocks that passes, aimed at it",
   "item.exile_core.logic_card.repeat": "Repeat Card: %s, up to %s times",
   "item.exile_core.logic_card.repeat.desc": "Plays the next card again each beat while what it reached still passes",
-  "item.exile_core.logic_card.write": "Use to turn its test; sneak and use to turn its setting",
+  "item.exile_core.logic_card.write": "Written at an Arcana bench: use it there to turn its test, sneak to turn its setting",
   "spellcraft.exile_core.check.not": "Not %s",
   "spellcraft.exile_core.check.foe": "Foe",
   "spellcraft.exile_core.check.ally": "Ally",

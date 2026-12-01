@@ -78,7 +78,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1447](https://github.com/cybersicilian/exilecraft/issues/1447) small: Pickpocketing's lifted-items-sell bonus; done when a GameTest sells a lifted stack for more at 99.
 - Agents (one game slot): [#1448](https://github.com/cybersicilian/exilecraft/issues/1448) small: client look at the pocket view and a live lift; done with screenshots.
 - Agents: [#1468](https://github.com/cybersicilian/exilecraft/issues/1468) small: stumps and crates for the seven pack woods that have none; done as the issue says.
-- Agents: [#1499](https://github.com/cybersicilian/exilecraft/issues/1499) medium: the Arcana bench's worktop: write a logic card's test there (trains Arcana), a sigil per test on the card face; done as the issue says.
+- Agents: [#1518](https://github.com/cybersicilian/exilecraft/issues/1518) medium: edit a wand's deck on the Arcana bench worktop (logic cards are written there with a sigil per test, #1499; compiled, not booted); then unravelling ([#1028](https://github.com/cybersicilian/exilecraft/issues/1028)).
 - Agents (one game slot): [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) large: run the checks of the 103 issues commented "needs a boot" on 1 Dec; close what passes, comment what fails.
 - Agents (one game slot): [#1358](https://github.com/cybersicilian/exilecraft/issues/1358) medium: boot a played save after #1360's block-state cuts and measure the live set; done when it measures under 5 GB.
 - Agents: [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) large: tighten the content in phases; plan and each phase's check in [TIGHTENING.md](docs/progression/TIGHTENING.md).
