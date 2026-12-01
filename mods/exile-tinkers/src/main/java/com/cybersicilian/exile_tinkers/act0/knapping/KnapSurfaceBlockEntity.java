@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
@@ -53,6 +54,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     private ResourceLocation pattern;
     /** The chosen head's kept chips (0 when none is chosen): the client draws its outline. */
     private long patternMask;
+    private final WorkTarget target = new WorkTarget();
 
     public KnapSurfaceBlockEntity(BlockPos pos, BlockState state) {
         super(Act0.KNAP_SURFACE_ENTITY.get(), pos, state);
@@ -60,6 +62,11 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
 
     public long chips() {
         return chips;
+    }
+
+    /** Client side: the head being knapped, in the stone, for the renderer to show; empty before one is chosen. */
+    public ItemStack target() {
+        return target.stack();
     }
 
     public long patternMask() {
@@ -85,6 +92,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         this.display = row.display();
         this.chips = KnapGrid.FULL;
         this.pattern = null;
+        this.target.clear();
         this.patternMask = 0;
         sync();
     }
@@ -193,6 +201,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     private void choose(KnapTable.Pattern p) {
         pattern = p.id();
         patternMask = p.mask();
+        target.set(p.result(), material);
         sync();
     }
 
@@ -243,6 +252,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         chips = tag.contains("Chips") ? tag.getLong("Chips") : KnapGrid.FULL;
         patternMask = tag.getLong("PatternMask");
+        target.read(tag);
         display = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(
                 tag.contains("Display") ? tag.getString("Display") : "minecraft:stone"));
         if (tag.contains("Material")) {
@@ -261,6 +271,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         tag.putLong("Chips", chips);
         tag.putLong("PatternMask", patternMask);
         tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
+        target.write(tag);
     }
 
     @Override

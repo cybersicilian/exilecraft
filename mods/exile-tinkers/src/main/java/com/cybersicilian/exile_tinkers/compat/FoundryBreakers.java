@@ -9,9 +9,9 @@ import slimeknights.tconstruct.library.materials.definition.MaterialManager;
 
 /**
  * Which Tinkers tools cut the Sunken Foundry's stone (Exile Frontier, #65). Ian's rule: the first Nether-side
- * Tinkers metal, so a tool whose head is in the material tag {@code #exile_tinkers:foundry_breakers} (cobalt and
- * the alloys made from it) qualifies; Scorchsteel from the Keeper does not. The tag is data, so the pack can move
- * the line without code.
+ * Tinkers metal, so a tool whose head is in the material tag {@code #exile_tinkers:foundry_breakers} (Cinderite, the
+ * Slag Regent's metal, whose Slagcutter cuts it fastest; cobalt and the alloys made from it) qualifies; Scorchsteel
+ * from the Keeper does not. The tag is data, so the pack can move the line without code.
  */
 public final class FoundryBreakers {
     public static final TagKey<IMaterial> MATERIALS = MaterialManager.getTag(ExileTinkers.id("foundry_breakers"));

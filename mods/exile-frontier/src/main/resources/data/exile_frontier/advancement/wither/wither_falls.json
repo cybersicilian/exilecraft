@@ -23,11 +23,13 @@
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:holding",
+    "after": {
+      "trigger": "exile_core:earned",
       "conditions": {
-        "match": "minecraft:nether_star",
-        "count": 1
+        "advancements": [
+          "exile_frontier:wither/certus"
+        ],
+        "any": false
       }
     }
   },
@@ -36,7 +38,7 @@
       "c0"
     ],
     [
-      "c1"
+      "after"
     ]
   ]
 }

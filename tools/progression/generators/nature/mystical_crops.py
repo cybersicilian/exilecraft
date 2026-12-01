@@ -80,7 +80,7 @@ CROPS = [
     C("icestone", "Icestone", 4, "rock", "#B8E0F0", "aether:icestone", "aether", 5, "freezes the fluids beside it"),
     C("jade", "Jade", 4, "gem", "#3AA86A", "#c:gems/jade", "goety", 5, "the soul gem"),
     C("cursed_metal", "Cursed metal", 4, "ingot", "#5A4A6A", "goety:cursed_ingot", "goety", 5, "binds a servant"),
-    C("pyrium", "Pyrium", 4, "ingot", "#E87A2A", "#c:ingots/pyrium", "irons_spellbooks", 5, "Iron's Spells' fire metal"),
+    # pyrium: no crop, the Echo of Tyros' loot-only trophy metal (rule 11; content pass 2026-11-30)
     C("nethersteel", "Nethersteel", 4, "ingot", "#4A3A3A", "#c:ingots/nethersteel", "createbigcannons", 5, "cannon barrels"),
     C("lithium", "Lithium", 4, "ingot", "#D8D8E0", "#c:ingots/lithium", "chemlib", 8, "batteries (from brine)"),
     C("cinderslime", "Cinderslime", 5, "ingot", "#E05A3A", "#c:ingots/cinderslime", "tconstruct", 5, "overslime that burns"),

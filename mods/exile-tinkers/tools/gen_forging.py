@@ -52,6 +52,10 @@ METALS = {
                        treatment="quench", quench_in=["exile_tinkers:water", "exile_tinkers:brine"]),
     "forgotten": dict(tag="c:ingots/forgotten_metal", material="exile_tinkers:forgotten", work_temp=1500, anvil=2,
                       treatment="hot_work"),
+    # Cinderite (#1337), Act 5: the Slag Regent's metal, the one that cuts Foundry stone; a Nether metal worked at a
+    # seething blaze on the steel anvil, like cobalt.
+    "cinderite": dict(tag="c:ingots/cinderite", material="exile_tinkers:cinderite", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
     # Oritech's adamant (#934), Act 7: hot-worked at a seething blaze on the steel anvil, like cobalt.
     "adamant": dict(tag="c:ingots/adamant", material="exile_tinkers:adamant", work_temp=1500, anvil=2,
                     treatment="hot_work"),
@@ -70,7 +74,8 @@ NO_ROW = {
     "nickel, energite, biosteel, prometheum": "machine metals, not gear",
 }
 # Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).
-INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot"}
+INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot",
+              "cinderite": "exile_frontier:cinderite_ingot"}
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
 # head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);

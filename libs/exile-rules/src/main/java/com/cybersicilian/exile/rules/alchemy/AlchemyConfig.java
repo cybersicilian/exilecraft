@@ -24,6 +24,7 @@ package com.cybersicilian.exile.rules.alchemy;
  * @param sludgeXp          XP for a hand-steered brew that curdled into sludge
  * @param finishXp          XP for each finish added at the rack
  * @param saltSamples       points checked along a salt's arc for curdle patches
+ * @param blendFloor        field strength a node needs at the marker to blend into a brew beside the strongest field
  */
 public record AlchemyConfig(
         double ungroundScale,
@@ -45,7 +46,8 @@ public record AlchemyConfig(
         double recipeCardShare,
         double sludgeXp,
         double finishXp,
-        int saltSamples) {
+        int saltSamples,
+        double blendFloor) {
 
     public static final AlchemyConfig DEFAULTS = new AlchemyConfig(
             0.35, 0.25,
@@ -57,5 +59,6 @@ public record AlchemyConfig(
             5, 0.25, 2.0,
             3, 6,
             0.15, 4.0, 2.0,
-            16);
+            16,
+            0.25);
 }

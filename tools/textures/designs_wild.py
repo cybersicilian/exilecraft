@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pixel_style import N, Canvas, bevel, cells, clumps, courses, path, per_unit, rings, stamp, streaks
+from pixel_style import N, Canvas, bevel, cells, clumps, courses, crack, path, per_unit, rings, stamp, streaks
 from designs import masonry, polished
 
 ALL = np.ones((N, N), bool)
@@ -465,6 +465,62 @@ def fumarole(seed=149):
     return c, None
 
 
+GEO_VENT = [  # a geothermal vent's top (#1118): 'e' ember throat, 'h' its white-hot heart, 'l' the throat's lit lip,
+    # 'r' the dark rim, 'c' glowing cracks running out through the crust
+    "........c.......",
+    "........c.......",
+    ".......cc.......",
+    "......rrrr......",
+    "....rrllllrr....",
+    "...rlleeeeerr...",
+    "c..rleeheeeer..c",
+    ".ccrleehheeerccc",
+    "...rleeehheer...",
+    "...rleeeeeerr...",
+    "....rrlleerr....",
+    "......rrrrc.....",
+    "..........cc....",
+    "...........c....",
+    "...........c....",
+    "................",
+]
+
+
+def vent_crust(seed: int) -> Canvas:
+    """Dark vent crust: deepslate-dark plates (Voronoi), each lit on its top-left and shaded beneath, seamed in black."""
+    label, border = cells(seed, 9)
+    c = Canvas("deepslate", 2)
+    c.set(ALL, clumps(seed + 1, [1, 2, 3], [2, 6, 2], grain=1))
+    bevel(c, label, top=+1, left=+1, bottom=-1, right=0, lo=1, hi=4)
+    c.set(border, 0)
+    return c
+
+
+def geothermal_vent(seed=1181):
+    """A geothermal vent's top (#1118): dark crust round a round throat that glows ember to white at its heart, a
+    lit lip inside a black rim, and glowing cracks running out through the crust to the block's edges (they meet
+    their neighbours, so a run of vents reads as one fissure)."""
+    c = vent_crust(seed)
+    m = stamp(GEO_VENT)
+    c.set(m["r"], 0, "deepslate")
+    c.set(m["l"], 1, "ember")
+    c.set(m["e"], clumps(seed + 3, [2, 3], [2, 3]), "ember")
+    c.set(m["h"], 5, "ember")
+    c.set(m["c"], 2, "ember")
+    return c, None
+
+
+def geothermal_vent_side(seed=1187):
+    """A geothermal vent's side: the same crust, split by two ember cracks rising from below and dying out."""
+    c = vent_crust(seed)
+    crack(c, [(4, 15), (4, 12), (5, 10), (5, 7), (6, 5)], groove=0)
+    crack(c, [(11, 15), (12, 12), (11, 9)], groove=0)
+    glow = path([(4, 15), (4, 12), (5, 10)]) | path([(11, 15), (12, 12)])
+    c.set(glow, 2, "ember")
+    c.set(path([(4, 15), (4, 14)]) | path([(11, 15), (11, 14)]), 3, "ember")
+    return c, None
+
+
 # ---------------------------------------------------------------- rubber tree (#7)
 
 
@@ -542,4 +598,5 @@ def latex(seed=163):
 DESIGNS = {f.__name__: f for f in (
     chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
     coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, enderite_ore, fumarole,
+    geothermal_vent, geothermal_vent_side,
     rubber_log, rubber_log_weeping, rubber_log_top, latex)}

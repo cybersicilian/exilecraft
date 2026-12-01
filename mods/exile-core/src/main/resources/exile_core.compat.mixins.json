@@ -17,6 +17,7 @@
     "ae2.QuantumClusterBeamMixin",
     "ae2.QuantumBridgeBeamMixin",
     "ae2.SpatialIOPortBeamMixin",
+    "ae2.AssemblerStopSignalMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "goety.SoulEnergyMixin",
@@ -44,6 +45,7 @@
     "create.ProcessingOutputMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
+    "oritech.OilSpringSeepMixin",
     "irons.PortalFrameCrossingMixin"
   ],
   "client": [

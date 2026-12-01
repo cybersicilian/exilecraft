@@ -45,6 +45,7 @@ public final class ExileCompat {
     /** Called once from Exile Core's constructor. */
     public static void init(IEventBus modBus) {
         CompatAttachments.TYPES.register(modBus);
+        SpeciesFeature.register(modBus);   // exile_core:species, a named Dynamic Trees species as a feature (#1305)
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new MachineBuilding());
         game.addListener((AddReloadListenerEvent e) -> e.addListener(MachineXpTable.INSTANCE));

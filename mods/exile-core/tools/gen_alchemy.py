@@ -19,13 +19,25 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alchemy_more  # noqa: E402  the second wave of brews and the extra bases
+import alchemy_place  # noqa: E402  3D placement and the route checks
 
 OUT = sys.argv[1]  # mods/exile-core/src/main/resources
 DATA = os.path.join(OUT, "data/exile_core/exile")
 
 # ---------------------------------------------------------------- ingredients
 # id: (items, legs, element, display name); items are vanilla placeholders unless the pack has its own
+D2 = round(2 / math.sqrt(2), 3)  # a diagonal heading's legs, two units long
 ING = {
+    # the core ten (Ian, 1 Dec 2026): common things, each one even leg of two units, to get into the neighbourhood of
+    # a brew: the eight headings across the plan, then bone ash up and magnetite down (RISE)
+    "grain": (["minecraft:wheat"], [(0, 2)], None, "Grain"),
+    "apple": (["minecraft:apple"], [(D2, D2)], None, "Apple"),
+    "sugar": (["minecraft:sugar"], [(2, 0)], None, "Sugar"),
+    "red_cap": (["minecraft:red_mushroom"], [(D2, -D2)], None, "Red cap"),
+    "rotten_flesh": (["minecraft:rotten_flesh"], [(0, -2)], None, "Rotten flesh"),
+    "wood_ash": (["#c:dusts/ash"], [(-D2, -D2)], None, "Wood ash"),
+    "coal": (["minecraft:coal"], [(-2, 0)], None, "Coal"),
+    "egg": (["minecraft:egg"], [(-D2, D2)], None, "Egg"),
     # keystone herbs
     "sunwort": (["exile_core:sunwort_bloom"], [(0, 3), (1.5, 0.5)], None, "Sunwort"),
     "nightlace": (["exile_core:nightlace_bloom"], [(2.5, 0), (0.8, 0.8), (-0.3, 1.0)], None, "Nightlace"),
@@ -63,7 +75,7 @@ ING = {
     "pitcher_plant_fluid": (["minecraft:pitcher_plant"], [(-1, -1.5)], None, "Pitcher plant fluid"),
     "copperleaf": (["minecraft:small_dripleaf"], [(0.5, -1.5)], None, "Copperleaf"),
     "mercury": (["chemlib:mercury"], [(-2, -1)], None, "Mercury"),  # quicksilver from the lab's retort (#1127)
-    "arsenic": (["minecraft:poisonous_potato"], [(0, -2.5)], None, "Arsenic"),  # stand-in until its Act 5 ore
+    "arsenic": (["chemlib:arsenic_dust"], [], None, "Arsenic"),  # white arsenic, roasted from pyrite in the retort (Act 2)
     # mind and luck
     "truffle": (["minecraft:brown_mushroom"], [(1, 2), (0, 0.5)], None, "Truffle"),
     "pearl": (["minecraft:prismarine_crystals"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
@@ -87,7 +99,6 @@ ING = {
     "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Four-leaf clover"),
     "gold_dust": (["minecraft:gold_nugget"], [(1, 0)], None, "Gold dust"),
     "dyes": (["#c:dyes"], [(0.5, 0.5)], None, "Dye"),
-    "sugar": (["minecraft:sugar"], [(1.5, 0)], None, "Sugar"),
     "shardglass_dust": (["minecraft:echo_shard"], [(-1, -2)], None, "Shardglass dust"),
     # the Chemist's lab (#1127, docs/progression/chemistry-early.md section 4): each element isolable before Act 3
     # has its salt on the map, heading toward its property (restorative north, stimulant east, toxic south, volatile
@@ -102,6 +113,7 @@ ING = {
     "verdigris": (["chemlib:copper_carbonate_dust"], [(1.5, 1.5), (-1, -1.5)], None, "Verdigris"),  # copper: catalytic doubles back
     # spellcraft
     "fallen_star": (["exile_core:fallen_star"], [(0.72, 0.48)], None, "Fallen star"),
+    "iodine": (["chemlib:iodine_dust"], [], None, "Iodine"),  # from kelp ash and green vitriol in the retort (Act 2)
 }
 
 # Far regions of the resonant base's outer ring: element -> (from bearing, to bearing). Bearings clockwise from north.
@@ -142,8 +154,8 @@ del ING["prismium_dust"]
 # and void elements sink.
 RISE = {
     "resonium_reagent": 7.0, "fulgurium_reagent": 6.0, "pyrrhium_reagent": 5.0, "prismium_reagent": 4.0,
-    "shardglass_dust": 3.0, "quicklime": 2.5, "bone_ash": 1.5,
-    "magnetite_dust": -2.5, "arsenic": -3.0, "silver_dust": -3.5, "mercury": -4.5, "gold_dust": -5.0,
+    "shardglass_dust": 3.0, "quicklime": 2.5, "bone_ash": 2.0,
+    "magnetite_dust": -2.0, "iodine": -2.5, "arsenic": -3.0, "silver_dust": -3.5, "mercury": -4.5, "gold_dust": -5.0,
     "tensium_reagent": -5.0, "nullium_reagent": -7.0,
 }
 # The Chemist's element salts (#1127) keep their heading toward their property and take a vertical leg by the same rule
@@ -156,8 +168,10 @@ SALT_RISE = {
 
 def roster_path(i):
     """The ingredient's path as the roster writes it: [east, north] on the plan, [east, north, up] when it rises."""
-    if i in RISE:
+    if i in RISE and not i.endswith("_reagent"):
         return [[0, 0, RISE[i]]]
+    if i in RISE:  # an element reagent walks out toward its far region as well as up or down (Ian, 1 Dec 2026)
+        return [[round(a, 3), round(b, 3)] for a, b in ING[i][1]] + [[0, 0, RISE[i]]]
     legs = [[round(a, 3), round(b, 3)] for a, b in ING[i][1]]
     return legs + [[0, 0, SALT_RISE[i]]] if i in SALT_RISE else legs
 
@@ -196,7 +210,7 @@ eff("twin_flask", "flask", 4, ["sunwort", "nightlace"], "Twin flask", "Heals and
 eff("fury", "flask", 2, ["ember_pepper", "sunwort"], "Fury flask", "Your swings don't tire you", seconds=20, charges=3,
     custom=True)
 eff("keen", "flask", 2, ["coffee_beans", "flickerroot"], "Keen flask", "+10% critical chance", seconds=20, charges=3, custom=True)
-eff("iron", "flask", 1, ["quicklime", "armadillo_scute"], "Iron flask", "+armour", seconds=20, charges=3,
+eff("iron", "flask", 1, ["armadillo_scute", "magnetite_dust"], "Iron flask", "+armour", seconds=20, charges=3,
     attribute=dict(id="minecraft:generic.armor", amount=2, operation="add_value"))
 eff("steadfast", "flask", 4, ["frostspine", "deer_sinew"], "Steadfast flask", "No knockback or stagger", seconds=20, charges=3, custom=True)
 eff("mending", "flask", 1, ["sunwort", "honey"], "Mending flask", "Health regenerates while active", seconds=10, charges=3,
@@ -271,28 +285,18 @@ WAVE1 = set(E)  # the first roster: its nodes stay where players learned them; o
 alchemy_more.add(eff, ING)
 BASES = alchemy_more.BASES
 
-# ---------------------------------------------------------------- positions
-pos = {}
-for i, e in E.items():
-    a, b = e["keys"][:2]  # position from the first two keys; a third (fallen star) only joins the recipe
-    ax, ay = end(a)
-    bx, by = end(b)
-    x, y = ax + bx, ay + by
-    if "far" in e:
-        # Out in the element's far region, offset by the secondary ingredient.
-        rx, ry = polar(centre_bearing(e["far"]), 19.5)
-        x, y = rx + bx * 0.6, ry + by * 0.6
-    k = e.get("scale", BASES[e["base"]]["scale"] if "base" in e else 1.0)
-    if "at" in e:  # placed by hand (Ruddle sits deep in the curdle field)
-        x, y, k = e["at"][0], e["at"][1], 1.0
-    pos[i] = [x * k, y * k]
-
+# ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)
 CURDLES = {
     "water": [(-5, -5, 1.4), (-2.5, -7.5, 1.1), (-7.5, -2.5, 1.1)],
     "tincture_extra": [(-10, -10, 1.8), (-12, -4.5, 1.4), (-4.5, -12, 1.4), (-1.5, -13.5, 1.0)],
     "oil": [(-4, -6, 1.3), (-7, -3, 1.2), (3, -8, 1.0)],
     "resonant_extra": [(-17.5, -1, 1.6), (-1, -17.5, 1.6)],
 }
+# Rehomed by theme (Ian, 1 Dec 2026, "redistribute potions better"): the sea's brews on brine.
+HOME = {"striders_draught": "brine", "sounding_draught": "brine", "wreckers_draught": "brine"}
+for _i, _b in HOME.items():
+    E[_i]["base"] = _b
+BASE_ACT = {"water": 0, "tincture": 3, "oil": 2, "resonant": 7, **{b: v["act"] for b, v in BASES.items()}}
 
 
 def map_of(i):
@@ -303,79 +307,75 @@ def map_of(i):
         return "oil"
     if "far" in e:
         return "resonant"
-    if e["kind"] == "draught" and e["act"] <= 1 or i == "life_flask_1":
+    # a brew lives on a base open by its act: tincture opens at Act 3, so Act 0-2 draughts and flasks are water's
+    if e["act"] < BASE_ACT["tincture"]:
         return "water"
     return "tincture"
 
 
-def reagents(i):
-    """The ingredients a brew must hold for node i to catch it: its keys that rise or sink, and its far element's."""
+def plan_end(i):
+    """Where an ingredient takes the marker across the plan, fully ground (reagents walk only up or down)."""
+    return (0.0, 0.0) if i in RISE and not i.endswith("_reagent") else end(i)
+
+
+def ideal_xy(i):
     e = E[i]
-    out = {k for k in e["keys"] if rise(k)}
+    if "at" in e:  # placed by hand (Ruddle sits deep in the curdle field)
+        return tuple(e["at"])
+    herbs = [k for k in e["keys"][:2] if k not in RISE]
+    x = sum(plan_end(k)[0] for k in herbs)
+    y = sum(plan_end(k)[1] for k in herbs)
+    if "far" in e:  # where the element's reagent carries the brew, offset by the secondary herb
+        rx, ry = end(e["far"] + "_reagent")
+        return (rx + x * 0.6, ry + y * 0.6)
+    k = e.get("scale", BASES[e["base"]]["scale"] if e.get("base") in BASES else 1.0)
+    x, y = x * k, y * k
+    lim = LIMIT[map_of(i)] - 0.5 if map_of(i) in LIMIT else 99
+    d = math.hypot(x, y)
+    return (x * lim / d, y * lim / d) if d > lim else (x, y)
+
+
+def key_reagents(i):
+    e = E[i]
+    out = [k for k in e["keys"] if rise(k)]
     el = e.get("far") or e.get("element")
-    if el:
-        out.add(el + "_reagent")
-    return sorted(out)
+    if el and el + "_reagent" not in out:
+        out.append(el + "_reagent")
+    return out
 
 
-def depth(i):
-    """Node i's depth: what its reagents add up to, fully ground."""
-    return round(sum(rise(k) for k in reagents(i)), 2)
+def depths(i):
+    """The (z, reagents) a node may sit at: its keys' reagents if it has any; on the surface for an Act 0 brew; else one
+    reagent from the palette, the brew's side first (north half rises, south sinks), deeper the further its act runs
+    past its base's."""
+    e = E[i]
+    own = key_reagents(i)
+    if own or "at" in e:
+        return [(round(sum(rise(k) for k in own), 2), own)]
+    if e["act"] == 0:
+        return [(0.0, [])]
+    tier = e["act"] - BASE_ACT[map_of(i)]
+    target = min(MAP_DEPTH[map_of(i)] - 1, 1.5 + 0.75 * max(0, tier))
+    sign = 1 if ideal_xy(i)[1] >= 0 else -1
+    room = MAP_DEPTH[map_of(i)]
+    return [(z, r) for z, r in alchemy_place.depth_choices(target, sign, PALETTE, e["act"]) if abs(z) <= room]
 
 
 LIMIT = {"water": 9.0, "tincture": 14.8, "oil": 11.0, **{b: v["radius"] - 1.0 for b, v in BASES.items()}}
+MAP_DEPTH = {"water": 5, "tincture": 8, "oil": 6, "resonant": 8, **{b: v["radius"] / 2 for b, v in BASES.items()}}
+# Auto-assigned depth reagents: those that walk only up or down, and the act each is first made (the ledger).
+REAGENT_ACT = {
+    "bone_ash": 0, "quicklime": 0, "magnetite_dust": 0, "iodine": 2, "mercury": 2, "silver_dust": 2, "gold_dust": 2,
+    "arsenic": 2, "shardglass_dust": 4, "prismium_reagent": 7, "pyrrhium_reagent": 7, "fulgurium_reagent": 7,
+    "resonium_reagent": 7, "tensium_reagent": 7, "nullium_reagent": 7,
+    "charcoal": 0, "sulfur": 0, "potash": 0, "green_vitriol": 0, "phosphorus": 2, "litharge": 2, "verdigris": 3,
+}
+PALETTE = {r: (RISE[r], a) for r, a in REAGENT_ACT.items() if r in RISE and not r.endswith("_reagent")}
 
 
-def relax(ids, curdles, min_sep=2.1):
-    for _ in range(400):
-        moved = False
-        for a in ids:
-            for b in ids:
-                if a >= b:
-                    continue
-                pa, pb = pos[a], pos[b]
-                dx, dy = pb[0] - pa[0], pb[1] - pa[1]
-                d = math.hypot(dx, dy)
-                if d < min_sep:
-                    if d < 1e-6:
-                        dx, dy, d = 1.0, 0.3, math.hypot(1.0, 0.3)
-                    push = (min_sep - d) / 2 + 0.01
-                    ux, uy = dx / d, dy / d
-                    pa[0] -= ux * push
-                    pa[1] -= uy * push
-                    pb[0] += ux * push
-                    pb[1] += uy * push
-                    moved = True
-        for a in ids:
-            p = pos[a]
-            for c in curdles:  # wave 1 settles as it shipped: on the plan
-                cx, cy, r = c[:3]
-                dx, dy = p[0] - cx, p[1] - cy
-                d = math.hypot(dx, dy) or 1e-6
-                need = r + 1.3
-                if d < need:
-                    p[0] = cx + dx / d * need
-                    p[1] = cy + dy / d * need
-                    moved = True
-            m = map_of(a)
-            if m in LIMIT:
-                d = math.hypot(*p)
-                if d > LIMIT[m]:
-                    p[0] *= LIMIT[m] / d
-                    p[1] *= LIMIT[m] / d
-                    moved = True
-            else:  # far nodes stay in the outer ring, inside their sector
-                d = math.hypot(*p)
-                r = min(22.5, max(17.5, d))
-                p[0] *= r / d
-                p[1] *= r / d
-        if not moved:
-            break
-
-
-def fits(i, p, others, curdles, min_sep=2.1, deep=False):
-    d = math.hypot(*p)
+def fits(i, p):
     m = map_of(i)
+    d = math.hypot(p[0], p[1])
     if m in LIMIT and d > LIMIT[m]:
         return False
     if "far" in E[i]:
@@ -383,92 +383,52 @@ def fits(i, p, others, curdles, min_sep=2.1, deep=False):
         b = math.degrees(math.atan2(p[0], p[1])) % 360
         if not (17.5 <= d <= 22.5) or not ((lo + 3 <= b < hi - 3) if lo < hi else (b >= lo + 3 or b < hi - 3)):
             return False
-    if not deep:  # as the maps shipped before depth: room from every node and patch on the plan
-        if any(math.hypot(p[0] - c[0], p[1] - c[1]) < c[2] + 1.3 for c in curdles):
-            return False
-        return all(math.hypot(p[0] - pos[j][0], p[1] - pos[j][1]) >= min_sep for j in others)
-    # in 3D (#1219): a curdle is a sphere at its own depth, and only nodes keyed to the same reagents need room apart;
-    # spheres with different reagents may overlap, since the brew's reagents say which one it is in
-    z, keys = depth(i), reagents(i)
-    if any(math.dist((p[0], p[1], z), (c[0], c[1], c[3] if len(c) > 3 else 0)) < c[2] + 1.3 for c in curdles):
-        return False
-    return all(math.hypot(p[0] - pos[j][0], p[1] - pos[j][1]) >= min_sep for j in others if reagents(j) == keys)
+    room = 0.3 if "at" in E[i] else alchemy_place.CURDLE_ROOM
+    return all(math.dist(p, (c[0], c[1], c[3] if len(c) > 3 else 0)) >= c[2] + room for c in curdles_for(m))
 
 
-def place_new(ids, curdles, pinned=None, deep=False):
-    """Later waves: each new node takes the free spot nearest where its ingredients lead, around the pinned ones (wave 1
-    by default). Deep (brews added after the map took depth, alchemy_more.DEEP): room is kept only from nodes keyed to
-    the same reagents, and from curdles in 3D (#1219); every node placed before keeps its spot."""
-    pinned = WAVE1 if pinned is None else pinned
-    placed = [i for i in ids if i in pinned]
-    for i in ids:
-        if i in pinned:
-            continue
-        x0, y0 = pos[i]
-        best = None
-        for ring in range(0, 120):
-            r = ring * 0.15
-            for step in range(max(1, ring * 6)):
-                t = 2 * math.pi * step / max(1, ring * 6)
-                p = [x0 + r * math.sin(t), y0 + r * math.cos(t)]
-                if fits(i, p, placed, curdles, deep=deep):
-                    best = p
-                    break
-            if best:
-                break
-        assert best, ("no room on the map for", i)
-        pos[i] = best
-        placed.append(i)
+def curdles_for(m):
+    if m in BASES:
+        return BASES[m]["curdles"]
+    if m == "oil":
+        return CURDLES["oil"]
+    return CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"]
 
 
-inner_ids = [i for i in E if map_of(i) not in ("oil", *BASES)]
-coat_ids = [i for i in E if map_of(i) == "oil"]
-# wave 1 settles alone first (so its positions match what shipped), then later waves settle around it, pinned
-relax([i for i in inner_ids if i in WAVE1], CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"])
-relax([i for i in coat_ids if i in WAVE1], CURDLES["oil"])
-DEEP = alchemy_more.DEEP
+pos, chosen = {}, {}
+order = sorted(E, key=lambda i: (E[i]["act"], list(E).index(i)))
+groups = {"inner": [i for i in order if map_of(i) in ("water", "tincture", "resonant")],
+          "oil": [i for i in order if map_of(i) == "oil"], **{b: [i for i in order if map_of(i) == b] for b in BASES}}
+for ids in groups.values():
+    placed = {}
+    chosen.update(alchemy_place.settle(ids, {i: ideal_xy(i) for i in ids}, {i: depths(i) for i in ids}, fits, placed))
+    pos.update(placed)
 
 
-def shallow(ids):
-    return [i for i in ids if i not in DEEP]
+def keys_of(i):
+    """The ideal recipe: the brew's keys, the depth reagent chosen for it (if its keys hold none), then any core
+    ingredient that carries the brew the last step to where it settled (nudge)."""
+    out = E[i]["keys"] + [r for r in chosen[i] if r not in E[i]["keys"]]
+    return out + [c for c in nudge.get(i, []) if c not in out]
 
 
-INNER_CURDLES = CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"]
-place_new(shallow(inner_ids), INNER_CURDLES)
-place_new(shallow(coat_ids), CURDLES["oil"])
-extra_ids = {b: [i for i in E if map_of(i) == b] for b in BASES}
-for b, ids in extra_ids.items():
-    # the base's first roster settles alone; brews added later (alchemy_more.LATE) take free spots around it, pinned
-    first = [i for i in ids if i not in alchemy_more.LATE and i not in DEEP]
-    relax(first, BASES[b]["curdles"])
-    place_new(shallow(ids), BASES[b]["curdles"], pinned=set(first))
-# brews added since the map took depth settle last, in 3D, around everything placed before (#1219)
-place_new(inner_ids, INNER_CURDLES, pinned=set(shallow(inner_ids)), deep=True)
-place_new(coat_ids, CURDLES["oil"], pinned=set(shallow(coat_ids)), deep=True)
-for b, ids in extra_ids.items():
-    place_new(ids, BASES[b]["curdles"], pinned=set(shallow(ids)), deep=True)
-
-# far nodes must sit in their own sector
-for i, e in E.items():
-    if "far" in e:
-        x, y = pos[i]
-        b = math.degrees(math.atan2(x, y)) % 360
-        lo, hi = FAR[e["far"]]
-        ok = (lo <= b < hi) if lo < hi else (b >= lo or b < hi)
-        assert ok, (i, b)
+def depth(i):
+    return round(pos[i][2], 2)
 
 
 def check_depths():
     """Every node's depth fits every map it is on: the marker's depth clamps to half the inner radius (#1219)."""
-    inner = {"water": 10, "tincture": 16, "oil": 12, "resonant": 16, **{b: v["radius"] for b, v in BASES.items()}}
     on = {"water": ("water", "tincture", "resonant"), "tincture": ("tincture", "resonant")}
     for i in E:
         m = map_of(i)
         for b in on.get(m, (m,)):
-            assert abs(depth(i)) <= inner[b] / 2, (i, b, depth(i), "deeper than the map's range")
+            assert abs(depth(i)) <= MAP_DEPTH[b], (i, b, depth(i), "deeper than the map's range")
 
 
 check_depths()
+FIELD, FAR_FIELD = 1.5, 1.8  # a node's field radius (each node keeps a core MIN_SEP / 2 wide where it brews alone)
+coat_ids = [i for i in E if map_of(i) == "oil"]
+extra_ids = {b: [i for i in E if map_of(i) == b] for b in BASES}
 
 
 def node_json(i, radius):
@@ -478,8 +438,6 @@ def node_json(i, radius):
     el = e.get("far") or e.get("element")
     if el:
         n["element"] = el
-    if reagents(i):
-        n["reagents"] = reagents(i)
     return n
 
 
@@ -492,15 +450,8 @@ def write(path, obj):
 
 
 def curd(lst):
-    """Curdles as (x, y, radius) on the surface, or (x, y, radius, z, [reagents]) for a deep or keyed one."""
-    out = []
-    for c in lst:
-        x, y, r = c[:3]
-        o = dict(x=x, y=y, z=c[3] if len(c) > 3 else 0, radius=r)
-        if len(c) > 4 and c[4]:
-            o["reagents"] = sorted(c[4])
-        out.append(o)
-    return out
+    """Curdles as (x, y, radius) on the surface, or (x, y, radius, z) above or below it: spheres any brew spoils in."""
+    return [dict(x=c[0], y=c[1], z=c[3] if len(c) > 3 else 0, radius=c[2]) for c in lst]
 
 
 water = [i for i in E if map_of(i) == "water"]
@@ -509,27 +460,65 @@ reson = tinct + [i for i in E if map_of(i) == "resonant"]
 write("alchemy_maps/water.json", dict(
     _comment="Water base (Act 0): basic draughts and the first life flask. Generated by gen_alchemy.py; positions follow the key ingredients' paths.",
     base="water", act=0, inner_radius=10, outer_radius=10, fill=["minecraft:water_bucket"],
-    nodes=[node_json(i, 1.0) for i in water], curdles=curd(CURDLES["water"]), far_regions=[]))
+    nodes=[node_json(i, FIELD) for i in water], curdles=curd(CURDLES["water"]), far_regions=[]))
 write("alchemy_maps/tincture.json", dict(
     _comment="Tincture base (Act 3, Diesel Generators' ethanol, fermented in a Create basin; the still stays cut, #762, #1082): most draughts and the flask properties.",
     base="tincture", act=3, inner_radius=16, outer_radius=16, fill=["#exile_core:alchemy_bases/tincture"],
-    nodes=[node_json(i, 1.0 if i in water else 0.9) for i in tinct],
+    nodes=[node_json(i, FIELD) for i in tinct],
     curdles=curd(CURDLES["water"] + CURDLES["tincture_extra"]), far_regions=[]))
 write("alchemy_maps/oil.json", dict(
     _comment="Oil base (Act 2, Diesel Generators' plant oil, pressed from seeds): coatings only.",
     base="oil", act=2, inner_radius=12, outer_radius=12, fill=["#exile_core:alchemy_bases/oil"],
-    nodes=[node_json(i, 1.0) for i in coat_ids], curdles=curd(CURDLES["oil"]), far_regions=[]))
+    nodes=[node_json(i, FIELD) for i in coat_ids], curdles=curd(CURDLES["oil"]), far_regions=[]))
 write("alchemy_maps/resonant.json", dict(
     _comment="Resonant base (Act 7, Liquid Resonance: water charged with Resonium): the outer ring opens six far regions, one per fantasy element.",
     base="resonant", act=7, inner_radius=16, outer_radius=24, fill=["#exile_core:alchemy_bases/resonant"],
-    nodes=[node_json(i, 1.0 if i in water else (1.2 if map_of(i) == "resonant" else 0.9)) for i in reson],
+    nodes=[node_json(i, FAR_FIELD if map_of(i) == "resonant" else FIELD) for i in reson],
     curdles=curd(CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"]),
     far_regions=[dict(element=k, **{"from": v[0], "to": v[1]}) for k, v in FAR.items()]))
 for b, v in BASES.items():
     write(f"alchemy_maps/{b}.json", dict(
         _comment=v["comment"] + " Generated by gen_alchemy.py (alchemy_more.py).",
         base=b, act=v["act"], inner_radius=v["radius"], outer_radius=v["radius"], fill=[v["fill"]],
-        nodes=[node_json(i, 1.0) for i in extra_ids[b]], curdles=curd(v["curdles"]), far_regions=[]))
+        nodes=[node_json(i, FIELD) for i in extra_ids[b]], curdles=curd(v["curdles"]), far_regions=[]))
+
+def written_pots():
+    """The maps as written, as alchemy_place sees them."""
+    pots = {}
+    for b in ["water", "tincture", "oil", "resonant", *BASES]:
+        with open(os.path.join(DATA, f"alchemy_maps/{b}.json")) as f:
+            m = json.load(f)
+        nodes = {n["id"]: ((n["x"], n["y"], n["z"]), n["radius"]) for n in m["nodes"]}
+        pots[b] = alchemy_place.Pot(m["outer_radius"], m["inner_radius"] / 2, nodes,
+                                    [(c["x"], c["y"], c["z"], c["radius"]) for c in m["curdles"]])
+    return pots
+
+
+def route_check():
+    """Three roads to every node (alchemy_place.check): its ideal recipe, a creative one without its herb keys, and
+    other reagents for a raised or sunk node. Run on the maps as written."""
+    return alchemy_place.check(written_pots(), {i: map_of(i) for i in E}, {i: keys_of(i) for i in E}, LEGS,
+                               REAGENT_ACT, {i: E[i]["act"] for i in E})
+
+
+# A brew nudged off its ideal point by its neighbours may sit out of its own keys' reach: its ideal recipe then takes
+# the one core ingredient (or two) that carries it the rest of the way.
+CORE = ["grain", "apple", "sugar", "red_cap", "rotten_flesh", "wood_ash", "coal", "egg", "bone_ash", "magnetite_dust"]
+LEGS = {i: alchemy_place.legs3(roster_path(i)) for i in ING}
+nudge = {}
+_pots = written_pots()
+for i in E:
+    pot = _pots[map_of(i)]
+    if alchemy_place.route(pot, i, keys_of(i), LEGS) is not None:
+        continue
+    tries = [[c] for c in CORE] + [[c, d] for c in CORE for d in CORE if c < d]
+    best = None
+    for t in tries:
+        used = alchemy_place.route(pot, i, list(dict.fromkeys(keys_of(i) + t)), LEGS)
+        if used is not None and (best is None or len(used) < best[0]):
+            best = (len(used), t)
+    assert best, ("no core ingredient brings", i, "home")
+    nudge[i] = best[1]
 
 ings = {}
 for i, (items, legs, el, name) in ING.items():
@@ -538,7 +527,7 @@ for i, (items, legs, el, name) in ING.items():
         o["element"] = el
     ings[i] = o
 write("alchemy_ingredients/roster.json", dict(
-    _comment="Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; arsenic waits for its Act 5 ore); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
+    _comment="Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; iodine and white arsenic come from the retort at Act 2); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
     ingredients=ings,
     salts={
         "sea_salt": dict(items=["exile_core:sea_salt", "chemlib:sodium_chloride_dust"], degrees=15),
@@ -551,7 +540,7 @@ effects = {}
 for i, e in E.items():
     o = {k: v for k, v in e.items() if k not in ("keys", "name", "desc", "scale", "far", "element", "act", "base", "at")}
     o["act"] = e["act"]
-    o["ingredients"] = e["keys"]
+    o["ingredients"] = keys_of(i)
     effects[i] = o
 effects["sludge"] = dict(kind="draught", act=0, sludge=True, ingredients=[])
 write("alchemy_effects/roster.json", dict(
@@ -617,3 +606,9 @@ else:
 
 print(len(E), "effects;", len(ING), "ingredients;", len(water), "water,", len(tinct), "tincture,", len(reson), "resonant,", len(coat_ids), "oil,",
       ", ".join(f"{len(v)} {b}" for b, v in extra_ids.items()), "nodes")
+
+
+fails = route_check()
+for f in fails:
+    print("no road:", *f)
+print(len(fails), "roads missing")

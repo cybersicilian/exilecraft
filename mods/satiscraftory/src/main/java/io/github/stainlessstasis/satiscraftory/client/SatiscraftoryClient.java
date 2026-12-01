@@ -14,6 +14,7 @@ import io.github.stainlessstasis.satiscraftory.client.power_pole.PowerPoleRender
 import io.github.stainlessstasis.satiscraftory.client.building.BuildGunHUD;
 import io.github.stainlessstasis.satiscraftory.building.BuildGunItem;
 import io.github.stainlessstasis.satiscraftory.client.resource_scanner.ResourceScannerHUD;
+import io.github.stainlessstasis.satiscraftory.client.resource_scanner.ScanMinimapTint;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.satiscraftory.registry.SCMenus;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +24,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -35,6 +37,12 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 public class SatiscraftoryClient {
     public SatiscraftoryClient(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+    }
+
+    /** The scanner's richness filter on Exile Wilderness's minimap, offered over IMC (#1329). */
+    @SubscribeEvent
+    static void enqueueImc(InterModEnqueueEvent event) {
+        ScanMinimapTint.enqueue();
     }
 
     @SubscribeEvent

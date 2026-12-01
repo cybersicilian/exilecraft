@@ -35,9 +35,8 @@
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "pickup",
-          "match": "#c:crops",
-          "count": 32
+          "trigger": "exile_core:replant",
+          "count": 16
         }
       ]
     },
@@ -64,13 +63,9 @@
       "description": "Some rows sulk while others swell. The year turns, and each crop has its months.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "sereneseasons:calendar"
-        },
-        {
-          "kind": "skill",
-          "skill": "farming",
-          "level": 10
+          "kind": "hint",
+          "trigger": "exile_core:in_season",
+          "count": 8
         }
       ]
     },

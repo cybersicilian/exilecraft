@@ -278,15 +278,14 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> KINDLED_CRUCIBLE = ITEMS.registerItem("kindled_crucible",
             KindledCrucibleItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant());
     /**
-     * The Slag Regent's boss core. It opens Cinderite and Create's superheated tier. The gates that read it (the
-     * Exile Tinkers Cinderite material, the Foundry-stone breaker hook of #65, and the Create superheating gate)
-     * come later; for now it is a plain item.
+     * The Slag Regent's boss core. It opens Cinderite: with four cobalt ingots on the stump it makes four
+     * (recipe {@code cinderite_ingot_from_ember}, #1337).
      */
     public static final DeferredItem<Item> REGENTS_EMBER = ITEMS.registerSimpleItem("regents_ember",
             new Item.Properties().rarity(Rarity.RARE).fireResistant());
     /**
-     * Cinderite: the first Nether-side Tinkers metal, the one that cuts Foundry stone (#65). Exile Tinkers turns it
-     * into a head material and adds it to #exile_frontier:foundry_breakers later; until then it is a plain ingot.
+     * Cinderite: the first Nether-side Tinkers metal, the one that cuts Foundry stone (#65). Exile Tinkers makes it a
+     * head material in {@code #exile_tinkers:foundry_breakers} whose trait, Slagcutter, cuts that stone fastest (#1337).
      */
     public static final DeferredItem<Item> CINDERITE_INGOT = ITEMS.registerSimpleItem("cinderite_ingot",
             new Item.Properties().fireResistant());
@@ -299,8 +298,7 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> STORM_LENS = ITEMS.registerItem("storm_lens",
             StormLensItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /**
-     * The Gale Orrery's boss core. It is meant to open Exile Tinkers' first wings; that hook lands with Exile
-     * Tinkers, so for now it is a plain item.
+     * The Gale Orrery's boss core. It opens wings: Tinkers' wings modifier takes one (Exile Tinkers' recipe, #1337).
      */
     public static final DeferredItem<Item> ORRERY_GIMBAL = ITEMS.registerSimpleItem("orrery_gimbal",
             new Item.Properties().rarity(Rarity.RARE).fireResistant());

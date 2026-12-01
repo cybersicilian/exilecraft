@@ -21,9 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:foundry_keeper/root",
+          "exile_frontier:foundry_keeper/gearwork_heart",
           "exile_frontier:foundry_keeper/sealed_door",
-          "exile_frontier:foundry_keeper/keeper",
-          "exile_frontier:foundry_keeper/scorchsteel"
+          "exile_frontier:foundry_keeper/steel",
+          "exile_frontier:foundry_keeper/keeper"
         ],
         "any": false
       }

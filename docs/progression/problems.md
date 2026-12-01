@@ -128,7 +128,7 @@ Get through the Deep Dark and past the Warden.
 | stealth | move unheard | Sneak, walk on wool, and wall a camp in soundproof glass. | `deeperdarker:otherside` | ● built |
 | gear | wear silence | An echo shard on tool or armour (Hushed): kills and footsteps send no vibration. | `tconstruct:modifiers` | ○ designed #1073 |
 | gear | hear it coming and stand in its boom | Hear it and take its boom: sculk bone on a helmet (Echolocation) lights what moves through the walls; resonarium plating (Sonic Ward) takes a fifth of the sonic boom per piece. | `tconstruct:modifiers` | ● built |
-| tech | watch and lure it with machines | The sculk radar shows sensors and the Warden on a display board; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
+| tech | watch and lure it with machines | The radar's pulse lights the Warden through the walls; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
 | fight | kill it | Kill it. | `minecraft:bosses` | ● built |
 
 ## Act 7: renewables

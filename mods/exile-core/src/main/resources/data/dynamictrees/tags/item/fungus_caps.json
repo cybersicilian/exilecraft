@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:blood_mushroom_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:indigo_mushroom_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:ink_mushroom_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:mushgloom_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:puff_mushroom_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:veil_mushroom_seed",
+      "required": false
+    }
+  ]
+}

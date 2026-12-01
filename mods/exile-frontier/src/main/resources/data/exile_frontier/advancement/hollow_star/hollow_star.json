@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:hollow_star_spawn_egg"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:heavy_core"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.hollow_star"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.hollow_star.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:hollow_star",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/escapement",
+          "exile_frontier:hollow_star/crucible_wyrm",
+          "exile_frontier:hollow_star/arc_tyrant",
+          "exile_frontier:hollow_star/prism_choir",
+          "exile_frontier:hollow_star/stellar_cannon"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

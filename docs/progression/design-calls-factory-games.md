@@ -82,5 +82,6 @@ Ian answered 2026-11-30 (question cards).
 2. Drive shards and echo cores (rows 6-7): one upgrade slot, two items, #1116. *Built 2026-11-30 (Exile Core `boost`), unrun; calls in
    `design-calls-sweep-1130.md`.*
 3. Breakers (row 11), #1117.
-4. Geothermal vents (row 5), #1118.
+4. Geothermal vents (row 5), #1118. *Built 2026-11-30 (Exile Core vent and vent cap on Create's boiler), unrun; calls in
+   `design-calls-sweep-1130.md`.*
 5. Later, when Ian unparks it: the Artificer's Lab, kits, patterns and rates (#22).

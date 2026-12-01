@@ -52,5 +52,7 @@ jobs:
         run: tools/progression/generators/check_folded.sh
       - name: The ledger's index-free outputs and the progression map are current (#1294)
         run: python3 tools/progression/build.py --check && python3 tools/progression/progression_map.py --check
+      - name: Big-grid recipe specs, their written files and ledger rows agree (#700; item and jar checks need an index)
+        run: python3 tools/progression/big_recipes.py --check
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

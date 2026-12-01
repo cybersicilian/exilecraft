@@ -1,0 +1,14 @@
+{
+  "only_if_loaded": "twilightforest",
+  "type": "dynamictreesplus:mushroom",
+  "common_species": "exile_core:mushgloom",
+  "common_cap": "exile_core:mushgloom",
+  "primitive_log": "twilightforest:huge_mushgloom_stem",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Huge Mushgloom Stem"
+  },
+  "generate_stripped_branch": false,
+  "stick": "air",
+  "max_signal_depth": 64
+}

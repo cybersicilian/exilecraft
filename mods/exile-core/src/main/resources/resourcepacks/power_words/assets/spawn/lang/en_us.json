@@ -1,0 +1,6 @@
+{
+  "lore.spawn.barnacle": "A block that produces a sound when Powered based on power level, count and if located in water.",
+  "lore.spawn.hamster_wheel": "A decorative block that Hamsters run inside of. Emits Power when in use.",
+  "lore.spawn.octoduct": "A block that can be set to Collect and Release Octopuses. Can be locked with Power.",
+  "lore.spawn.rotten_button": "A block that emits Power for 5 seconds when pressed."
+}

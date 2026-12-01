@@ -24,7 +24,8 @@ mound in its north quarter. The mound is the sleeping Engine, curled up, and it 
 boulders. It foreshadows the fight before anyone knows what it is.
 
 **How it is called.** The heart plinth at the centre holds an open gear frame with three sockets. Fit two Create
-cogwheels, one Create shaft and one brass hand (use each on the plinth; a missing part shows through Exile Core's
+cogwheels, one Create shaft and one bronze ingot (`#c:ingots/bronze`, Act 3's alloy, so the fight ends Act 3 rather
+than opening it, #1326; it was a brass hand, an Act 1 part) (use each on the plinth; a missing part shows through Exile Core's
 `Cue.want` ghost). Then turn the frame with a Create hand crank for 3 seconds. The shaft spins, a line of gears in the
 floor lights up from the plinth to the mound, and the mound uncurls over 100 ticks (the wake, with no attacks).
 Everyone within 30 blocks of the plinth when the wake ends sets the group size the boss health scales to.
@@ -260,7 +261,7 @@ Hollow also seals the arches with vine walls.
 
 | Drop | First kill | Repeat kill |
 | --- | --- | --- |
-| **Gearwork Heart** (core; opens first electricity, Crafts and Additions) | One for each player present at the wake who is still in range | 1 in 3, one per kill |
+| **Gearwork Heart** (core; heads Act 4's tab. Its old job, opening first electricity, is stale: electricity is Act 3's work before the fight, #1326) | One for each player present at the wake who is still in range | 1 in 3, one per kill |
 | **Verdigris scrapings** (raw verdigris; mixed with copper in a Create mixer into Verdigris alloy, the Tinkers head, binding and armor material, "Grows back durability in sunlight", act 3; see Open questions) | 8-12 | 4-6 |
 | **Mossback plating** (trophy part: Tinkers chestplate plating, moss-grown look, Verdigris alloy stats) | 1 | 1 in 10 |
 | Apotheosis gems | 1 uncommon, 20% chance of a rare | 1 common, 10% chance of an uncommon |

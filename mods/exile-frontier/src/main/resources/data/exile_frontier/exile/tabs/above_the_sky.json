@@ -2,19 +2,29 @@
   "root": "exile_frontier:above_the_sky/root",
   "act": 9,
   "nodes": [
+    "exile_frontier:above_the_sky/dragons_breath",
+    "exile_frontier:above_the_sky/outer_end",
+    "exile_frontier:above_the_sky/void_worm",
     "exile_frontier:above_the_sky/rocket",
     "exile_frontier:above_the_sky/orbit",
     "exile_frontier:above_the_sky/moon",
     "exile_frontier:above_the_sky/star_radar",
     "exile_frontier:above_the_sky/spatial",
     "exile_frontier:above_the_sky/space_suit",
-    "exile_frontier:above_the_sky/implant"
+    "exile_frontier:above_the_sky/implant",
+    "exile_frontier:above_the_sky/siege_loom",
+    "exile_frontier:above_the_sky/cannon_walker",
+    "exile_frontier:above_the_sky/drill_abbot"
   ],
   "required": [
+    "exile_frontier:above_the_sky/dragons_breath",
     "exile_frontier:above_the_sky/orbit",
     "exile_frontier:above_the_sky/moon",
     "exile_frontier:above_the_sky/star_radar",
-    "exile_frontier:above_the_sky/spatial"
+    "exile_frontier:above_the_sky/spatial",
+    "exile_frontier:above_the_sky/siege_loom",
+    "exile_frontier:above_the_sky/cannon_walker",
+    "exile_frontier:above_the_sky/drill_abbot"
   ],
   "notes": {},
   "flags": {}

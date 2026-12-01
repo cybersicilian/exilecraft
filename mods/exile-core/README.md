@@ -362,3 +362,17 @@ Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`
 pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
 finishes, `Salt`, a salt's turn of the map, and `Grind`, the mortar's grinding). Exile Tinkers adds knapping and a
 `Wear` page per hammerstone (its `hammer_uses`).
+
+## Alchemy map ([#1334](https://github.com/cybersicilian/exilecraft/issues/1334))
+
+The Exile Alchemy Map (a private Claude artifact for Ian: the 3D cauldron, every brew, ingredient and finish) is built
+from the alchemy tables by `tools/alchemy_map/build.py`. The page sources are in `tools/alchemy_map/page/`; the
+fields the tables don't hold (Terraria names, ingredient groups, herb habitats, which brews are new since the last
+map) are in `tools/alchemy_map/carried.json`.
+
+- `python3 mods/exile-core/tools/alchemy_map/build.py` writes the page and its `data.js` to `build/alchemy-map/`
+  (not committed). Publish that folder as the artifact, at the same URL.
+- `--check` exits 1 when a brew names an ingredient no table holds, an ingredient has no group, or `carried.json`
+  names something the tables dropped. Run it after `gen_alchemy.py`.
+- `--settle`, once the page is published, rewrites `carried.json` so the next refresh rings only what changed after
+  it (the old way was copying the published `data.js` to `oldD.json`).

@@ -1,0 +1,8 @@
+{
+  "minersdelight:cave_carrot_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

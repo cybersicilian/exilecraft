@@ -129,7 +129,7 @@
       ]
     },
     "5": {
-      "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, and forgotten metal is at home in the Undergarden. Netherite is an upgrade, never a tier.",
+      "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at home in the Undergarden, and cinderite, the Slag Regent's metal, cuts Foundry stone faster than any other head. Netherite is an upgrade, never a tier.",
       "materials": [
         "cobalt",
         "manyullyn",
@@ -141,7 +141,8 @@
         "queen's slime",
         "fiery",
         "skyroot",
-        "nethersteel"
+        "nethersteel",
+        "cinderite"
       ],
       "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
       "by": [

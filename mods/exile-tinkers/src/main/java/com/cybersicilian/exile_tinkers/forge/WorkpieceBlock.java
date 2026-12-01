@@ -126,7 +126,10 @@ public class WorkpieceBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** A strike wears the hammer: a Tinkers tool through Tinkers, a hammerstone through knapping's wear. */
+    /**
+     * A strike or a cut wears what did it: a Tinkers tool through Tinkers; a hammerstone, or a bare knapped blade, through
+     * knapping's wear.
+     */
     public static void wear(ServerPlayer player, InteractionHand hand, ItemStack hammer) {
         if (player.getAbilities().instabuild) {
             return;
@@ -135,6 +138,8 @@ public class WorkpieceBlock extends BaseEntityBlock {
             ToolDamageUtil.damageAnimated(ToolStack.from(hammer), 1, player, hand);
         } else if (hammer.is(Act0.HAMMERSTONES)) {
             HammerWear.strike(player, hand);
+        } else if (hammer.is(Act0.BARE_BLADES)) {
+            HammerWear.wear(player, hand, HammerWear.BLADE_USES);
         } else if (hammer.isDamageableItem()) {
             hammer.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         }

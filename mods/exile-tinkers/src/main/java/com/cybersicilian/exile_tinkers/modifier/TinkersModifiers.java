@@ -27,6 +27,8 @@ public final class TinkersModifiers {
     public static final ModifierId SHATTER = new ModifierId(ExileTinkers.id("shatter"));
     public static final ModifierId ROTBANE = new ModifierId(ExileTinkers.id("rotbane"));
     public static final ModifierId HOMEGROUND = new ModifierId(ExileTinkers.id("homeground"));
+    /** Cinderite's trait (#1337): faster through Foundry stone than any other breaker head (data). */
+    public static final ModifierId SLAGCUTTER = new ModifierId(ExileTinkers.id("slagcutter"));
     /** The Act 3, 6 and 8 fight verbs (#1073): amethyst bronze's broadhead and Enderite's Displace are code; the echo
      * shard's Hushed is a data modifier read by {@link Hushed}. */
     public static final ModifierId BROADHEAD = new ModifierId(ExileTinkers.id("broadhead"));
@@ -71,6 +73,7 @@ public final class TinkersModifiers {
         event.registerExpected(SOCKET);
         event.registerExpected(ROTBANE);
         event.registerExpected(HOMEGROUND);
+        event.registerExpected(SLAGCUTTER);
         event.registerExpected(SHRINK_TIGHT);
         event.registerExpected(WITHERING);
         event.registerExpected(Kindling.KINDLING);

@@ -5,7 +5,7 @@
       "modid": "aeronautics"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/keeper",
+  "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
       "id": "aeronautics:adjustable_burner"
@@ -37,6 +37,15 @@
         "match": "aeronautics:adjustable_burner",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/gearwork_heart"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -45,6 +54,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

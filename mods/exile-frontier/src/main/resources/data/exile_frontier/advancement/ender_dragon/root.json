@@ -21,10 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:wither/root",
+          "exile_frontier:wither/heart_of_the_deep",
           "exile_frontier:wither/three_skulls",
-          "exile_frontier:wither/wither_falls",
-          "exile_frontier:wither/beacon",
-          "exile_frontier:wither/network"
+          "exile_frontier:wither/certus",
+          "exile_frontier:wither/wither_falls"
         ],
         "any": false
       }

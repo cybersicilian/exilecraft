@@ -307,5 +307,66 @@
       "chemistry.draught_hood": "half_smoke"
     },
     "xp": 6
+  },
+  "exile_core:lab/iodine": {
+    "_note": "Iodine from kelp ash, as Courtois found it in 1811: burnt kelp leached and soured with green vitriol (the sulfuric acid), heated in the retort, where the violet vapour condenses as crystals. Names the Iodine draught's reagent (Ian, 1 Dec 2026: an element name in alchemy needs its chemistry).",
+    "result": {
+      "item": "chemlib:iodine_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 4
+      },
+      {
+        "item": "chemlib:iron_ii_sulfate_dust"
+      }
+    ],
+    "needs": [
+      "retort",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 20,
+    "first_xp": 40,
+    "smoke": 2,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 6
+  },
+  "exile_core:lab/white_arsenic": {
+    "_note": "Arsenic from roasting pyrite, which carries it: the fumes rise off the cube and condense in the retort's neck as white arsenic (the flue dust smelters collected). Gives the Arsenic reagent a real source in place of the poisonous potato stand-in.",
+    "result": {
+      "item": "chemlib:arsenic_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_core:pyrite_cube",
+        "count": 3
+      }
+    ],
+    "needs": [
+      "retort",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 20,
+    "first_xp": 40,
+    "smoke": 4,
+    "byproducts": [
+      {
+        "item": "chemlib:iron_oxide_dust",
+        "count": 1
+      }
+    ],
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 6
   }
 }

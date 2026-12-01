@@ -27,6 +27,9 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * obsidian, ore or a chest, a shroud hides its wearer in the dark only, a sonic ward takes a fifth off the Warden's boom
  * per piece, echolocation lights movers and not still creatures, and abyssal sight works only under water. The drops
  * themselves aren't on the dev runtime, so the recipes are checked by the boot test.
+ * <p>Each runs in a 7x8x7 empty room ({@code room7}), not the 1x1x1 {@code empty}: these tests build and spawn up to
+ * five blocks out, and on the one-block template the batch grid packs them six apart, so a flung zombie, a pool or a
+ * light from one test landed in the next (#1243).
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -34,7 +37,7 @@ public final class DepthVerbsGameTest {
     private DepthVerbsGameTest() {
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60)
+    @GameTest(template = "room7", timeoutTicks = 60)
     public static void aWreckingHitSlamsTheTargetIntoAWall(GameTestHelper helper) {
         for (int x = 0; x < 5; x++) {
             helper.setBlock(new BlockPos(x, 0, 1), Blocks.STONE);
@@ -60,7 +63,7 @@ public final class DepthVerbsGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "room7")
     public static void burrowingBoresSoftBlocksOnly(GameTestHelper helper) {
         BlockPos dirt = new BlockPos(0, 1, 0), obsidian = new BlockPos(1, 1, 0), chest = new BlockPos(2, 1, 0), ore = new BlockPos(3, 1, 0);
         helper.setBlock(dirt, Blocks.DIRT);
@@ -76,7 +79,7 @@ public final class DepthVerbsGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60)
+    @GameTest(template = "room7", timeoutTicks = 60)
     public static void aShroudHidesOnlyInTheDark(GameTestHelper helper) {
         // a sealed stone box: no sky light inside
         for (int x = 0; x < 3; x++) for (int y = 0; y < 4; y++) for (int z = 0; z < 3; z++) {
@@ -96,7 +99,7 @@ public final class DepthVerbsGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "room7")
     public static void aSonicWardTakesAFifthOffTheBoomPerPiece(GameTestHelper helper) {
         Zombie boomer = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 1, 4));
         Zombie plain = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 0));
@@ -114,7 +117,7 @@ public final class DepthVerbsGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "room7", timeoutTicks = 40)
     public static void echolocationLightsMoversNotStillOnes(GameTestHelper helper) {
         for (int x = 0; x < 6; x++) for (int z = 0; z < 3; z++) {
             helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -134,7 +137,7 @@ public final class DepthVerbsGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "room7")
     public static void abyssalSightWorksOnlyUnderWater(GameTestHelper helper) {
         Zombie dry = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 0));
         helper.assertFalse(AbyssalSightModifier.see(dry), "nothing on dry land");

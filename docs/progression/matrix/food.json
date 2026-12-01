@@ -323,6 +323,32 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Logging 5"}
           ]}
       }
+    },
+    "trailandtales_delight": {
+      "name": "Trail & Tales Delight",
+      "subsystems": {
+        "dishes": {"name": "The 1.20 finds' kitchen", "pillar": "survive", "act": 1,
+          "role": "Cooks what the sniffer and the trail ruins turn up (cherry blossom, pitcher pods, torchflower seeds, the sniffer's ancient crops) at the Act 1 kitchen.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "the sniffer's ancient crops, cherry and pitcher"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board and cooking pot"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "twilightdelight": {
+      "name": "Twilight Delight",
+      "subsystems": {
+        "dishes": {"name": "The Twilight Forest's larder", "pillar": "survive", "act": 4,
+          "role": "Gives the Twilight Forest's plants and mob meats (torchberries, liveroot, mushgloom, venison, the Labyrinth's and the Hydra's meat) a kitchen at their zone's act.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "twilightforest:dimension", "via": "place", "what": "the forest's plants and creatures"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board and cooking pot"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
     }
   },
   "excluded": {

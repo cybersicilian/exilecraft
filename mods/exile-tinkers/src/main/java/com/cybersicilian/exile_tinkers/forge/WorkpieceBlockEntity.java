@@ -48,6 +48,8 @@ public class WorkpieceBlockEntity extends BlockEntity {
     private long lastStrike = Long.MIN_VALUE / 2;
     private ItemStack shown = ItemStack.EMPTY;
     private @Nullable Work shownFor;
+    private ItemStack target = ItemStack.EMPTY;
+    private @Nullable Work targetFor;
 
     public WorkpieceBlockEntity(BlockPos pos, BlockState state) {
         super(Forge.WORKPIECE_ENTITY.get(), pos, state);
@@ -258,6 +260,22 @@ public class WorkpieceBlockEntity extends BlockEntity {
             Cue.glance(player, center.add(0.3, 0, 0), Cue.Gauge.PROGRESS,
                     work.draw().metal().count() / (double) Math.max(1, work.draw().piece().count()), shown());
         }
+    }
+
+    /**
+     * Client side, for the renderer: the whole finished part, shown turning above the anvil so the smith sees what they
+     * are forging. Empty before a part is chosen.
+     */
+    public ItemStack target() {
+        Work work = piece.get(Forge.WORK.get());
+        if (work == null) {
+            return ItemStack.EMPTY;
+        }
+        if (!work.equals(targetFor)) {
+            target = TinkersParts.part(work.result(), work.material());
+            targetFor = work;
+        }
+        return target;
     }
 
     /**

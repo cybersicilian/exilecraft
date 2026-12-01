@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:block/smartmodel/palm/core_top",
   "textures": {
-    "frond": "bloomingnature:block/fan_palm_leaves"
+    "frond": "exile_core:block/fan_palm_frond"
   }
 }

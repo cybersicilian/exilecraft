@@ -1,0 +1,19 @@
+{
+  "_comment": "Cut vanilla parts and what recipes that ask for them take instead (IngredientSwaps; the ledger's replaced_by). The crafting table is #170, the redstone machines Ian's 2026-11-29 call (redstone runs on electricity), the furnaces #410/#411, the gear rule 6.",
+  "swaps": {
+    "minecraft:crafting_table": "#exile_core:crafting_stumps",
+    "minecraft:piston": "create:mechanical_piston",
+    "minecraft:sticky_piston": "create:sticky_mechanical_piston",
+    "minecraft:dispenser": "create:deployer",
+    "minecraft:dropper": "create:andesite_funnel",
+    "minecraft:observer": "create:content_observer",
+    "minecraft:redstone_lamp": "minecraft:glowstone",
+    "minecraft:furnace": "exile_core:kiln_hatch",
+    "minecraft:blast_furnace": "exile_core:blast_furnace",
+    "minecraft:crossbow": "tconstruct:crossbow",
+    "minecraft:bow": "tconstruct:longbow",
+    "minecraft:fishing_rod": "tconstruct:fishing_rod",
+    "minecraft:wooden_shovel": "#c:rods/wooden",
+    "minecraft:arrow": "#minecraft:arrows"
+  }
+}

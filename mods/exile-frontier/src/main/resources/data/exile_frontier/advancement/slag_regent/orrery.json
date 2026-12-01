@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:slag_regent/root",
+  "parent": "exile_frontier:slag_regent/lens",
   "display": {
     "icon": {
       "id": "exile_frontier:storm_lens"
@@ -17,48 +17,16 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "exile_frontier:storm_lens",
-        "count": 1
-      }
-    },
-    "c1": {
       "trigger": "exile_core:slain",
       "conditions": {
         "match": "exile_frontier:gale_orrery",
         "count": 1
-      }
-    },
-    "c2": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "exile_frontier:orrery_gimbal",
-        "count": 1
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:foundry_keeper/keeper"
-        ],
-        "any": false
       }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
-    ],
-    [
-      "c2"
-    ],
-    [
-      "after"
     ]
   ]
 }

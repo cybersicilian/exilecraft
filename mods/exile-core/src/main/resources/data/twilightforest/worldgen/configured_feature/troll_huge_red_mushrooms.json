@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:canopy_red_mushroom",
+    "radius": 4,
+    "spacing": 3
+  }
+}

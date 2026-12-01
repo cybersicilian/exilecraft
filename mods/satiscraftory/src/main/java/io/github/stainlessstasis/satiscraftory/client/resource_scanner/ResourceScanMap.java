@@ -24,6 +24,11 @@ final class ResourceScanMap {
 
     private ResourceScanMap() {}
 
+    /** The same richness palette also tints the atlas minimap. */
+    static int color(int shade) {
+        return SHADES[Math.max(0, Math.min(shade, SHADES.length - 1))];
+    }
+
     /** Draws the last scan (or the bare grid before any) into the square tube at (x0, y0), {@code size} wide. */
     static void draw(GuiGraphics g, int x0, int y0, int size, LocalPlayer player, long nowMs) {
         ResourceScanResultPacket scan = ClientResourceScanState.getScan();

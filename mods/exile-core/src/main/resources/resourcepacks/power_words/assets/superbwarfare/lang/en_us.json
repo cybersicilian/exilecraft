@@ -1,0 +1,4 @@
+{
+  "des.superbwarfare.blueprint_research_table_2": "The left part is used for automated input and output, and the right part can be connected to power for automated control",
+  "superbwarfare.page.misc.aircraft_catapult.1": "$(item)Aircraft Catapult$() transports entities standing on it. Direction depends on the arrow orientation on the block.$(p)Requires power to activate. Higher power level increases transport speed.$(p)$(l)Power must be applied at the front end of the entire device!$()"
+}

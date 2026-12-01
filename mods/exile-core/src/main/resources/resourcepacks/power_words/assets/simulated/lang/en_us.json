@@ -1,0 +1,21 @@
+{
+  "simulated.analog_transmission.too_fast_error": "It appears that this _Analog Transmission_ is attempting to exceed the _maximum rotation speed_. Reduce or remove its _Power_ to slow it down.",
+  "simulated.ponder.altitude_sensor_into.text_1": "The Altitude Sensor outputs power based on its elevation",
+  "simulated.ponder.altitude_sensor_into.text_2": "By default, travelling upwards increases the power level",
+  "simulated.ponder.analog_transmission.text_4": "Higher power levels results in larger gear ratios",
+  "simulated.ponder.directional_receiver.text_2": "Redstone Links directly infront will be received at their full power level",
+  "simulated.ponder.directional_receiver.text_3": "A shallower angle results in a lower received power level",
+  "simulated.ponder.gimbal_sensor_intro.text_1": "The Gimbal Sensor outputs power based on its orientation",
+  "simulated.ponder.laser_pointer.text_7": "Right clicking the front or back face with a wrench inverts power",
+  "simulated.ponder.modulating_receiver.text_5": "Redstone Links within the minimum range will be received at their full power level",
+  "simulated.ponder.modulating_receiver.text_7": "Redstone Links in-between the two ranges will be received with proportional power levels",
+  "simulated.ponder.navigation_table.text_1": "The Navigation Table provides power feedback for Navigation Items",
+  "simulated.ponder.navigation_table.text_3": "...it will emit power towards the destination",
+  "simulated.ponder.navigation_table.text_4": "The power is weaker when not directly facing the destination",
+  "simulated.ponder.optical_sensor.text_2": "When a block is detected, power is emitted",
+  "simulated.ponder.optical_sensor.text_3": "The Optical Sensor's power level is relative to its detected block's distance",
+  "simulated.ponder.swivel_bearing_unlocking.text_1": "When provided with Power...",
+  "simulated.ponder.throttle_lever.text_1": "Throttle Levers make for a compact and precise source of power",
+  "simulated.ponder.torsion_spring.text_5": "When powered, Torsion Springs will not spring back",
+  "simulated.ponder.velocity_sensor.text_1": "The Velocity Sensor outputs power based on its speed"
+}

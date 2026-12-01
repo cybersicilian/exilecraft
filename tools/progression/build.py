@@ -14,8 +14,8 @@ Globs and tags in the item column are expanded against the content index (defaul
 index_jars.py). Without an index only cuts.md, the mob level bands and the map are generated (the rest needs the
 index) and the rows are validated.
 Only --write writes files; every other run is a report that names how many generated files a --write would change.
---check exits non-zero on any invalid row, on a row made at one of Exile's stations (`exile:*`) that its act can't
-build yet (station_acts.py, #1341; another mod's station prints as a NOTE), and on a stale output that needs no index (cuts.md, the mob level bands,
+--check exits non-zero on any invalid row, on a row made at a station (Exile's or another mod's) that its act can't
+build yet (station_acts.py, #1341, #1348), and on a stale output that needs no index (cuts.md, the mob level bands,
 the map): those can't drift from one content index to another, so a stale one is a ledger edit nobody regenerated. --coverage prints the ids no row covers (for one family, or all).
 With an index, every merge owner (a cut, merge or hide row's replaced_by id) that no row covers prints as a NOTE
 (merge_owners.py, #1318): the act tools would read it as Act 0.

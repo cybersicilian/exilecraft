@@ -16,7 +16,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -33,8 +32,8 @@ import net.minecraft.world.item.ItemStack;
  * The alchemy data tables (Alchemy tab), each a folder under {@code data/<ns>/exile/}:
  * <ul>
  *   <li>{@code alchemy_maps}: one map per base (file name is the map id): radii, fill items, nodes, curdles, far regions.
- *   Nodes and curdles carry an optional depth {@code z} and {@code reagents} they are keyed to (#1219); a map may set
- *   its {@code depth} range (default half its inner radius)</li>
+ *   Nodes and curdles carry an optional depth {@code z} (#1219); position alone decides what brews (no reagent keys,
+ *   Ian 1 Dec 2026). A map may set its {@code depth} range (default half its inner radius)</li>
  *   <li>{@code alchemy_ingredients}: ingredient paths and the items that count as them; salts and their turn. A path
  *   leg is {@code [east, north]} or {@code [east, north, up]}</li>
  *   <li>{@code alchemy_effects}: what each brewed effect does when drunk, thrown or struck</li>
@@ -175,13 +174,12 @@ public final class AlchemyTables {
                             BrewKind.byId(GsonHelper.getAsString(n, "kind")).orElseThrow(), point(n),
                             GsonHelper.getAsDouble(n, "radius", 1.0),
                             n.has("element") ? GsonHelper.getAsString(n, "element") : null,
-                            GsonHelper.getAsDouble(n, "xp", 6), Set.copyOf(strings(n, "reagents"))));
+                            GsonHelper.getAsDouble(n, "xp", 6)));
                 }
                 List<AlchemyMap.Curdle> curdles = new ArrayList<>();
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "curdles", new JsonArray())) {
                     JsonObject c = e.getAsJsonObject();
-                    curdles.add(new AlchemyMap.Curdle(point(c), GsonHelper.getAsDouble(c, "radius"),
-                            Set.copyOf(strings(c, "reagents"))));
+                    curdles.add(new AlchemyMap.Curdle(point(c), GsonHelper.getAsDouble(c, "radius")));
                 }
                 List<AlchemyMap.FarRegion> far = new ArrayList<>();
                 for (JsonElement e : GsonHelper.getAsJsonArray(o, "far_regions", new JsonArray())) {

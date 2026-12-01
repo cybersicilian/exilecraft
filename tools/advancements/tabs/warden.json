@@ -7,9 +7,34 @@
   "icon": "minecraft:sculk_shrieker",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
   "nodes": {
+    "cinderite": {
+      "frame": "goal",
+      "icon": "exile_frontier:cinderite_ingot",
+      "title": "Cinderite",
+      "description": "The Regent's slag cooled into a metal that bites Foundry stone. Its ember is still lit.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:cinderite_ingot"
+        }
+      ]
+    },
+    "gimbal": {
+      "frame": "goal",
+      "icon": "exile_frontier:orrery_gimbal",
+      "title": "The Orrery's gimbal",
+      "description": "Its gimbal still turns, true to a north that isn't there. With it, I could stay in the air.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:orrery_gimbal"
+        }
+      ]
+    },
     "deep_dark": {
       "after": [
-        "exile_frontier:slag_regent/regent"
+        "cinderite",
+        "gimbal"
       ],
       "icon": "minecraft:echo_shard",
       "title": "The Listening Dark",
@@ -25,6 +50,62 @@
         }
       ]
     },
+    "sculk_radar": {
+      "parent": "deep_dark",
+      "required": false,
+      "icon": "create_things_and_misc:vibration_mechanism",
+      "title": "Listening back",
+      "description": "The sculk hears every step. Tuned into a mechanism of my own, a piece of it could turn whatever moves into a signal.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "craft",
+          "match": "create_things_and_misc:vibration_mechanism"
+        }
+      ]
+    },
+    "aether": {
+      "parent": "gimbal",
+      "frame": "goal",
+      "required": false,
+      "icon": "minecraft:glowstone",
+      "title": "Above the clouds",
+      "description": "The Orrery fell and the storm cleared, and past where it was there's another sky. Something bright and still, framed like a door, might open onto it.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "aether:the_aether"
+        }
+      ]
+    },
+    "aether_dungeons": {
+      "parent": "aether",
+      "frame": "challenge",
+      "required": false,
+      "icon": "aether:sentry_stone",
+      "title": "The Slider",
+      "description": "A bronze vault in the clouds, and in it a block of stone that moves when I'm not looking, hard and fast.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aether:slider"
+        }
+      ]
+    },
+    "valkyrie_queen": {
+      "frame": "challenge",
+      "required": false,
+      "icon": "aether:angelic_stone",
+      "title": "The Valkyrie Queen",
+      "description": "Higher in the clouds there's a silver temple, and a queen with wings who won't face me until her guard has fallen.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aether:valkyrie_queen"
+        }
+      ],
+      "parent": "aether_dungeons"
+    },
     "warden_falls": {
       "parent": "deep_dark",
       "frame": "challenge",
@@ -35,50 +116,6 @@
         {
           "kind": "kill",
           "match": "minecraft:warden"
-        }
-      ]
-    },
-    "sculk_radar": {
-      "parent": "deep_dark",
-      "required": false,
-      "icon": "create_things_and_misc:radar",
-      "title": "Listening back",
-      "description": "The sculk hears every step. Built into a dish of my own, a piece of it could tell me what's moving before it reaches me.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "create_things_and_misc:radar"
-        }
-      ]
-    },
-    "otherside": {
-      "parent": "warden_falls",
-      "frame": "goal",
-      "required": false,
-      "icon": "deeperdarker:heart_of_the_deep",
-      "title": "The Otherside",
-      "description": "The Warden left something that still beats. Set in the frame at the city's heart, it might open what the city was built to keep shut.",
-      "criteria": [
-        {
-          "kind": "dimension",
-          "match": "deeperdarker:otherside"
-        }
-      ]
-    },
-    "valkyrie_queen": {
-      "after": [
-        "exile_frontier:slag_regent/aether_dungeons"
-      ],
-      "frame": "challenge",
-      "required": false,
-      "icon": "aether:angelic_stone",
-      "title": "The Valkyrie Queen",
-      "description": "Higher in the clouds there's a silver temple, and a queen with wings who won't face me until her guard has fallen.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "aether:valkyrie_queen"
         }
       ]
     }

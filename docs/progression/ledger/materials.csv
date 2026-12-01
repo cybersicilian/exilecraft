@@ -65,10 +65,10 @@ chemlib,chemlib:iron,,item,1,no recipe makes it in this pack,,,,hide,datapack,mi
 chemlib,chemlib:iron_dust,,item,1,made from iron (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:iron_plate,,item,1,one item: create:iron_sheet,,,,merge,config,create:iron_sheet,the other mod's item does this job (wave 3)
 chemlib,chemlib:cobalt,,item,5,no recipe makes it in this pack,,,,hide,datapack,tconstruct:cobalt_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:cobalt_dust,,item,5,no recipe makes it in this pack,,,,hide,datapack,chemlib:cobalt_ingot,no source: hidden (wave 3)
+chemlib,chemlib:cobalt_dust,,item,5,no recipe makes it in this pack,,,,hide,datapack,tconstruct:cobalt_ingot,no source: hidden (wave 3)
 chemlib,chemlib:cobalt_ingot,,item,5,one item: tconstruct:cobalt_ingot,,,,merge,config,tconstruct:cobalt_ingot,the other mod's item does this job (wave 3)
 chemlib,chemlib:cobalt_nugget,,item,5,one item: tconstruct:cobalt_nugget,,,,merge,config,tconstruct:cobalt_nugget,the other mod's item does this job (wave 3)
-chemlib,chemlib:cobalt_plate,,item,5,no recipe makes it in this pack,,,,hide,datapack,chemlib:cobalt_ingot,no source: hidden (wave 3)
+chemlib,chemlib:cobalt_plate,,item,5,no recipe makes it in this pack,,,,hide,datapack,tconstruct:cobalt_ingot,no source: hidden (wave 3)
 chemlib,chemlib:cobalt_metal_block,,item,5,one item: tconstruct:cobalt_block,,,,merge,config,tconstruct:cobalt_block,the other mod's item does this job (wave 3)
 chemlib,chemlib:nickel,,item,7,no recipe makes it in this pack,,,,hide,datapack,chemlib:nickel_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:nickel_dust,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
@@ -80,13 +80,13 @@ chemlib,chemlib:copper,,item,0,no recipe makes it in this pack,,,,hide,datapack,
 chemlib,chemlib:copper_dust,,item,0,made from copper (Act 0),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:copper_plate,,item,0,one item: create:copper_sheet,,,,merge,config,create:copper_sheet,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc,,item,1,no recipe makes it in this pack,,,,hide,datapack,create:zinc_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:zinc_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:zinc_ingot,no source: hidden (wave 3)
+chemlib,chemlib:zinc_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,create:zinc_ingot,no source: hidden (wave 3)
 chemlib,chemlib:zinc_ingot,,item,1,one item: create:zinc_ingot,,,,merge,config,create:zinc_ingot,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc_nugget,,item,1,one item: create:zinc_nugget,,,,merge,config,create:zinc_nugget,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc_plate,,item,1,made from zinc (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:zinc_metal_block,,item,1,one item: create:zinc_block,,,,merge,config,create:zinc_block,the other mod's item does this job (wave 3)
 chemlib,chemlib:arsenic,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:arsenic_dust,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:arsenic_dust,,item,2,Retort: white arsenic roasted from pyrite (Chemist's lab),exile_core:retort,chemistry,1,keep,datapack,exile_core Chemist's Chart entry (#34),"White arsenic, the alchemy map's sinking poison (#1219, Ian 1 Dec 2026: an element named in a brew must exist in the chemistry)"
 chemlib,chemlib:silver,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:silver_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:silver_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:silver_ingot,no source: hidden (wave 3)
 chemlib,chemlib:silver_ingot,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
@@ -173,6 +173,7 @@ chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,d
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:mercury_sulfide_dust,,item,1,Crushed redstone ore (Create crushing wheels),,,,keep,none,,Cinnabar: roasted in the retort for quicksilver (#1083)
+chemlib,chemlib:iodine_dust,,item,2,Retort: kelp ash with green vitriol (Chemist's lab),exile_core:retort,chemistry,1,keep,datapack,exile_core Chemist's Chart entry (#34),"Iodine for the iodine draught (#1219, Ian 1 Dec 2026: an element named in a brew must exist in the chemistry)"
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
@@ -706,7 +707,7 @@ createmetallurgy,createmetallurgy:zinc_dust,,item,1,duplicate,,,,merge,config,cr
 createmetallurgy,createmetallurgy:tungsten_ingot,,item,1,duplicate,,,,merge,config,chemlib:tungsten_ingot,one item per material
 createmetallurgy,createmetallurgy:tungsten_nugget,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_nugget,one item per material
 createmetallurgy,createmetallurgy:tungsten_block,,item,1,duplicate,,,,merge,datapack,chemlib:tungsten_metal_block,one item per material
-createmetallurgy,createmetallurgy:tungsten_sheet,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_plate,one item per material
+createmetallurgy,createmetallurgy:tungsten_sheet,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_ingot,one item per material
 createmetallurgy,createmetallurgy:tungsten_dust,,item,1,duplicate,,,,merge,config,chemlib:tungsten_ingot,one item per material
 createmetallurgy,createmetallurgy:slag,,item,-,duplicate,,,,cut,datapack,tfmg:slag,one item per material
 createmetallurgy,createmetallurgy:slag_block,,item,-,duplicate,,,,cut,datapack,tfmg:slag_block,one item per material

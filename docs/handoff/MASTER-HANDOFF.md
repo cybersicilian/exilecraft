@@ -3,7 +3,7 @@
 One page for all of the night's chats. `HANDOFF.md` stays the entry point and links here. The paste-ready prompt for
 the next agent is [MASTER-PROMPT.md](MASTER-PROMPT.md).
 
-**Snapshot:** `main` at `811767f8` plus whatever landed after it (`git log`), 30 Nov 2026, about 20:40 MST. The pack is now branded **Exilecraft** (title and loading screens); the GitHub repository is `cybersicilian/exilecraft` (old links redirect; wiki at cybersicilian.github.io/exilecraft/), the checkout is `~/Documents/Projects/exilecraft` (`friendsgiving-mc-27` is a symlink to it), and the journal project keeps the id friendsgiving-mc-27 with aliases @exilecraft and @bc27. Every SHA
+**Snapshot:** `main` as of 1 Dec 2026, about 21:30 MST (`git log` for later). Ian's game-slot hold is on, so everything below is compiled, not booted, unless it says otherwise. The pack is now branded **Exilecraft** (title and loading screens); the GitHub repository is `cybersicilian/exilecraft` (old links redirect; wiki at cybersicilian.github.io/exilecraft/), the checkout is `~/Documents/Projects/exilecraft` (`friendsgiving-mc-27` is a symlink to it), and the journal project keeps the id friendsgiving-mc-27 with aliases @exilecraft and @bc27. Every SHA
 the night's chats reported (about 40) was checked with `git merge-base --is-ancestor` and is on `origin/main`.
 
 ## Ian's goals tonight
@@ -12,9 +12,7 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 2. Drop the Factorio mod. **Superseded by Ian in the "Drop MineTorio and re-point the biter raids" chat:** keep
    MineTorio, narrowed. Bring back the bot network and the defences (turrets; walls, gates and mines; radar;
    artillery). Play the biters up for horror: night waves, creeping nests, burrowers erupting, a dread dimension.
-   **Cut Resource Nodes.** Keep Satiscraftory, with its infinite ore patches tweaked. That chat owns the work and is
-   waiting on Ian's answer about Satiscraftory's nodes (finite, nest-guarded, real ore under the miner, or infinite
-   but slow) and the pressurizer (move it to Satiscraftory, or cut it).
+   **Cut Resource Nodes.** Keep Satiscraftory, with its infinite ore patches tweaked. Done (see its row): Satiscraftory's miners read real ore.
 3. Optimise FPS substantially. Three fixes landed (`a0c2954f`), compiled but **not measured**, because the game-slot
    hold went on during the baseline run (checkpoint `h-0fea2d`; numbers and the steps to measure are in
    [performance.md](../performance.md) § Results):
@@ -50,7 +48,7 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 
 | Chat | State | Left / waiting |
 |---|---|---|
-| Drop MineTorio and re-point the biter raids | Running; nothing landed yet | **Ian:** Satiscraftory node model and the pressurizer (see goal 2). Then it narrows MineTorio as Ian chose and cuts Resource Nodes. |
+| Drop MineTorio and re-point the biter raids | Landed (`h-16225f`): MineTorio stays, narrowed; biters played for horror (night waves in fog, creeping nests, erupting burrowers, a hive dimension; `940847ae`, #1327); bot network and base defence back (`5e185a34`, #1146); Resource Nodes cut, Satiscraftory miners and scanner read real ore with rich deposits far out (`e11740b0`, #1142, #1271); Resource Nodes' dependents moved to real ore (#1283, #1116) | #1335 in-game checks. **Ian:** [#1336](https://github.com/cybersicilian/exilecraft/issues/1336) (radar, poles, construction robots, magazines) and [#1328](https://github.com/cybersicilian/exilecraft/issues/1328) (what stops an eruption; always-night biter dimension). |
 | Block lag performance optimization | Landed: More Culling lazy shapes, TemplateExpiry and the DFU trim (0 full GCs at join, was 40-104; idle live set 7.40 → 5.78 GB), #1319 and #1320 fixes (`bd1bc15d`). Checkpoint `h-cf3a10` | [#1317](https://github.com/cybersicilian/exilecraft/issues/1317): world generation is serial, so flight over new terrain stalls. The FPS goal moved to an agent lane (goal 3). |
 | Dynamic trees everywhere | Landed (`8771d8ea`, `811767f8`); dt-orchard, dt-overworld and dt-otherworlds merged in, worktrees removed; `h-82995c` | Not booted. #1305-#1308, #1311-#1314, #1316 open; #1023, #1235, #1315 closed. |
 | Open GitHub issues (issue sweep) | About 40 lanes landed, compile-only; `h-3fa9ae` | Lanes herbs75 (#1310), vessels76 (#1097), rooms77 (#1187, #1188) and ledger78 (#1318) may still run in `fg27-build/issue-sweep/`. Ian's list: [sweep-1130-for-ian.md](sweep-1130-for-ian.md). |
@@ -59,10 +57,14 @@ the night's chats reported (about 40) was checked with `git merge-base --is-ance
 | Exilecraft rebrand | Landed: rebrand `0935df88`, animated logo `85d5e5f9`; `h-36ab07` | **Ian:** check the title and loading screens (APNG logo), and decide whether to rename the repository, folder and journal project too. |
 | Launcher version update and testing | No changes; installed the test profile from `9433130e` | Nothing. |
 | Map view design feedback | Landed: the atlas opens as a stitched map book (#520), the typewriter slot and Create Aeronautics: Curios Compat cut (`3eadee26`, `2d0c6f43`); `h-502c9d` | #1330 client check; #520 still needs cartography-table merging and drawing by skill. |
-| Alchemy map | Republished the private Exile Alchemy Map artifact; no repo changes | [#1334](https://github.com/cybersicilian/exilecraft/issues/1334): put the map's build script in `tools/alchemy-map/` (default yes: the handoff policy wants everything rebuildable from the repo). |
-| Glowing mushroom biome | Landed: Foxfire Hollows, a deep glowing-mushroom cave biome that replaces mushroom fields; mooshrooms become Spore Cows; glowworms, spore air, foxfire as an alchemy ingredient (`42967fdd`, `36d99490`, `9339a982`) | [#1342](https://github.com/cybersicilian/exilecraft/issues/1342) boot check. Its handoff `h-f689b5` is shared with the two rows below and stays open until alchemy fields land. |
-| Power tiers (Create automation upgraded in place through electricity and lasers) | Design landed (`aadbefc4`, `5d855fe0`: Ian keeps Immersive Engineering's multiblocks cut) | Its new-piece issues (Electric Heater, Superheated beam, beam processing, wiring-switched mirror, Oritech I/O audit), if not filed yet. |
-| Alchemy 3D fields (Ian, 1 Dec: any reagent route reaches a node; nodes blend as influence fields; rebalance brews) | In progress, uncommitted in `~/Documents/Projects/exilecraft-wt-alchemy-fields` (`claude/alchemy-fields`) | Land, republish the Exile Alchemy Map, comment on #1219, then merge `h-f689b5` for all three rows. |
+| Glowing mushroom biome | Landed: Foxfire Hollows, a deep glowing-mushroom cave biome that replaces mushroom fields; mooshrooms become Spore Cows; glowworms, spore air, foxfire as an alchemy ingredient (`42967fdd`, `36d99490`, `9339a982`); handoff `h-f689b5` merged | [#1342](https://github.com/cybersicilian/exilecraft/issues/1342) boot check. |
+| Energy type analogues and balancing (power tiers) | Landed: Create automation upgrades in place through electricity and lasers (`aadbefc4`); Ian keeps Immersive Engineering's multiblocks cut (`5d855fe0`); geothermal vents (#1118) and FE breakers (#1117) built | [#1343](https://github.com/cybersicilian/exilecraft/issues/1343) Electric Heater and the call's other new pieces. |
+| Alchemy map / Alchemy in 3D (Ian, 1 Dec) | Landed: fields blend, no reagent keys, the core ten, three roads to every brew (`392fc6a9`, `e715274c`, #1219, #1350) | [#1334](https://github.com/cybersicilian/exilecraft/issues/1334): the map's build script into `tools/alchemy-map/` (default yes). |
+| Starting structure plant drops | Landed: the Sunken Foundry builds without dropping broken plants (`88e56a37`, Exile Core `world/DropFreeBuild`) | Fresh-world check. |
+| Redstone signal UI removal | Landed: our own lang overrides say "power" (`67b3a001`) | [#1352](https://github.com/cybersicilian/exilecraft/issues/1352): the text other mods ship. |
+| Powerpoles for long-range electrical connections | Research only; quota ran out (checkpoint `h-2ab97e`) | [#1351](https://github.com/cybersicilian/exilecraft/issues/1351): power towers for long spans and MineTorio circuits on the poles (Act 6). |
+| Merge to main and update testing pack | Merged Ordeals (`18c890d9`, #907); installed the test profile | Nothing. |
+| Open launcher / Launcher version update | Installed the test profile from `e715274c` | Nothing. |
 | Game performance profiling and auto-detect | Stopped mid-loop; found #1297 | The keep-list fix for #1297 sits uncommitted in `fg27-build/fps-tour` (CutIds `keep`, unload.py, a partly bisected `enabled` list). Resume: boot until pruning loads, then restore `enabled`. |
 | Progression system rework | Stopped mid-task; seven triggers landed (#907) | Ordeals `03ec5ee3` unmerged on `claude/progression-systems`, plus 22 uncommitted files (salting, tree nodes) in `fg27-build/progression-systems`. #907 open. |
 | Modpack progression cleanup | Cut-id filter landed (`aa4daead`, `186df285`, `b724798d`) | Its "enable all 120" caused #1297 (see above). |
@@ -103,13 +105,12 @@ the 30 Nov landings. Check before resuming one.
 
 ## Questions only Ian can answer
 
-1. Satiscraftory's node model and the pressurizer (the MineTorio chat is waiting).
+1. The MineTorio calls: [#1336](https://github.com/cybersicilian/exilecraft/issues/1336) (radar, poles, construction robots, magazines) and [#1328](https://github.com/cybersicilian/exilecraft/issues/1328) (what stops an eruption; an always-night biter dimension).
 2. The five anchor music takes (#1245).
 3. The spacing fix: the tooltip text and the E key.
 4. Keep or drop the smithy (#1186).
 5. What "Pangeo" is.
 6. The calls with no default in [sweep-1130-for-ian.md](sweep-1130-for-ian.md) (#1278, #1274, #1280, #1285).
 7. Possibly stale: the Compendium player edition, and diagonal fences limited to vanilla.
-8. The Act 0 chat's question (possibly answered: f8d53120 "Landfall is a proper node sequence in game" is on main): what "a proper node sequence in Minecraft" should change in the in-game Landfall tree.
-9. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement, #1297's
-   keep list and the unbooted landings all wait on it.
+8. Lift the game-slot hold (`~/.cache/exile-game-slot.hold`) when agents may boot again: the FPS measurement (#1332),
+   #1297's keep list and every unbooted landing wait on it.

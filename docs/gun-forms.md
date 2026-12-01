@@ -76,7 +76,8 @@ Later bosses get theirs as they are built ([#729](https://github.com/cybersicili
   clamp, rarity). Tests: `GunFormTest`.
 - Exile Tinkers `gunsmith/`: `GunForms` (the data), `GunBuild` (each part's form on the gun), `GunNames`,
   `ShotMemory` (when the shooter last fired and killed), `Salvage` (the loot function); the forge and carving bench
-  stamp the form; `compat/irons` applies every effect per shot, `compat/ntgl` folds in the always-on ones at build.
+  stamp the form; `compat/irons` applies every effect per shot, `compat/ntgl` folds in the always-on ones at build and
+  applies conditional damage and bullet speed to each round as it spawns.
 - Data: `data/exile_tinkers/exile_tinkers/gun_forms/{lock,barrel,stock,relic}/`, the rows in `exile/forging/parts/`
   and `exile/knapping/`, `loot_modifiers/gun_{salvage,relics}.json`, entity tags `gun_salvage` and `relic_bearers`.
   All of it is written by `mods/exile-tinkers/tools/gen_gun_forms.py`; change the table there and re-run it.
@@ -89,9 +90,11 @@ houses, forms and relics with data alone.
 
 ## Known limits
 
-- **Create: Gunsmithing guns take only the always-on part of a form.** NTGL reads a gun's numbers once, when it is
-  built, so conditional signatures (every house) do nothing on a nailgun or gatling yet; their projectiles, ricochet
-  and the like are Iron's components with no NTGL counterpart ([#727](https://github.com/cybersicilian/exilecraft/issues/727)).
+- **Create: Gunsmithing guns take conditional damage and bullet speed only.** NTGL reads a gun's numbers once, when
+  it is built; each round then gets the shot's conditional damage and bullet speed as it spawns (`NtglGuns.perShot`).
+  Conditional spread, fire rate, reload and projectiles stay build-time there, and ricochet, piercing, seeking, auto,
+  ammo save, knockback and blowback are Iron's components with no NTGL counterpart (design call in
+  docs/progression/DESIGN-CALLS.md, [#727](https://github.com/cybersicilian/exilecraft/issues/727)).
 - **One sprite per part.** Each form is cut or forged to its own shape, but the finished part still shows the plain
   part's sprite, which bends "the pattern is the sprite" (gen_carving.py). Per-form part sprites: [#728](https://github.com/cybersicilian/exilecraft/issues/728).
 - Houses are open from Act 1; they are sidegrades, so no act gate. Kills are seen on the server only, so the client

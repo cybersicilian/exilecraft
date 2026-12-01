@@ -543,7 +543,7 @@ alexsmobs,recipe:alexsmobs:flint_n_steel_dropbear_claw,Flint and steel from a dr
 alexsmobs,alexsmobs:chorus_on_a_stick,Chorus on a Stick,item,8,A rod from #c:tools/fishing_rod (Tinkers' rod) and chorus fruit,exile:workbench,construction,55,recipe,datapack,,The vanilla rod is cut (gear)
 alexsmobs,recipe:alexsmobs:frontier_cap*,Frontiersman's cap,recipe,1,"Bear fur, a raccoon tail and tanned leather (#c:leathers)",,,,recipe,datapack,,Was a leather helmet (cut); the cap is vanity only
 friendsandfoes,recipe:friendsandfoes:trident,Trident from barnacle teeth,recipe,-,Removed,,,,cut,datapack,tconstruct:javelin,Made the cut vanilla trident; barnacle tooth as a Tinkers input is a gear request
-naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,hybrid_birds:cooked_duck,Its duck never spawns
+naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,duckling:cooked_duck,Its duck never spawns
 naturalist,recipe:naturalist:cake,Cake with a duck egg,recipe,-,Removed,,,,cut,datapack,minecraft:cake,Needed the cut duck egg
 naturalist,recipe:naturalist:pumpkin_pie,Pumpkin pie with a duck egg,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,Needed the cut duck egg
 crittersandcompanions,recipe:crittersandcompanions:slime_ball_from_snail_slime_bottle,Slime ball from snail slime,recipe,-,Removed,,,,cut,datapack,minecraft:slime_ball,Its snail never spawns
@@ -747,8 +747,8 @@ crabbersdelight,crabbersdelight:arid_flesh,Arid Flesh,item,0,Not an item in Crab
 crabbersdelight,crabbersdelight:soggy_flesh,Soggy Flesh,item,0,Not an item in Crabber's Delight 1.3.1,,,,hide,none,,"Not a registered item in Crabber's Delight 1.3.1: a texture and lang key only (purpose audit, #1135)"
 exile_scp,exile_scp:raw_carbuncle,Raw Carbuncle,item,1,Carbuncles drop 1-2 (cooked when burning); they grip cave ceilings below y 40 in dim light,,,,keep,none,,"verb: food, risky raw (food poisoning), and an alchemy ingredient: the binding grip, past eel slime's way"
 exile_scp,exile_scp:cooked_carbuncle,Cooked Carbuncle,item,1,"Raw carbuncle in a furnace, smoker or campfire",,,,keep,none,,verb: food (campfire tier)
-exile_scp,exile_scp:composer_organ,Composer Organ,item,3,"A Composer drops one, in the Quiet (no breach leads there yet, #1338)",,,,keep,none,,verb: an alchemy ingredient: a long hum toward the steadying draughts
-exile_scp,exile_scp:porcelain_shard,Porcelain Shard,item,3,"A Composer drops 4-6, in the Quiet (no breach leads there yet, #1338)",,,,keep,none,,No use yet (#1338): what is left of a Composer's shell
-exile_scp,exile_scp:breach,Breach,block,3,"Found, never crafted; only the Quiet's home breach is placed so far (#1338)",,,,hide,none,,verb: a door to the Quiet and back: walk into it; unbreakable like a portal frame
+exile_scp,exile_scp:composer_organ,Composer Organ,item,3,"A Composer drops one, in the Quiet (through a breach, Frontier ring and beyond)",,,,keep,none,,verb: an alchemy ingredient: a long hum toward the steadying draughts
+exile_scp,exile_scp:porcelain_shard,Porcelain Shard,item,3,"A Composer drops 4-6, in the Quiet (through a breach, Frontier ring and beyond)",,,,keep,none,,"verb: an alchemy ingredient: the shell of a thing that hunts by sight, a long walk south toward the veil draught (#1338)"
+exile_scp,exile_scp:breach,Breach,block,3,"Found, never crafted: a two-high breach stands in the open on Overworld ground from the Frontier ring out (exile_scp:overworld_breach, about one in 192 chunks; Act 3-4, #1338), and one in the Quiet's plaza leads home",,,,hide,none,,verb: a door to the Quiet and back: walk into it; unbreakable like a portal frame
 exile_scp,exile_scp:carbuncle_spawn_egg,Carbuncle Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
 exile_scp,exile_scp:composer_spawn_egg,Composer Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)

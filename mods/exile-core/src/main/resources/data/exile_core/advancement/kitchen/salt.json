@@ -17,10 +17,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "exile_core:rock_salt",
-        "count": 4
+        "trigger": "exile_core:salted",
+        "count": 1
       }
     }
   },

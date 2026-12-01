@@ -7,6 +7,45 @@
   "icon": "minecraft:firework_rocket",
   "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
   "nodes": {
+    "dragons_breath": {
+      "frame": "goal",
+      "icon": "minecraft:dragon_breath",
+      "title": "The dragon's breath",
+      "description": "The Dragon is dead, and its last breath hung over the island, purple and stinging. Bottled, it keeps. The gateway it guarded is open, and the world is harder for it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:dragon_breath"
+        }
+      ]
+    },
+    "outer_end": {
+      "parent": "dragons_breath",
+      "icon": "minecraft:shulker_shell",
+      "title": "The Outer Islands",
+      "description": "Past the gateway, cities of purple stone float over the void, kept by shells that pin you to the air.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:shulker_shell"
+        }
+      ],
+      "required": false
+    },
+    "void_worm": {
+      "parent": "outer_end",
+      "frame": "challenge",
+      "required": false,
+      "icon": "alexsmobs:void_worm_eye",
+      "title": "The Void Worm",
+      "description": "Out past the islands something long moves through the empty dark, and it comes back through holes it tears in the air.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexsmobs:void_worm"
+        }
+      ]
+    },
     "rocket": {
       "after": [
         "exile_frontier:ender_dragon/shipyard"
@@ -26,7 +65,7 @@
     },
     "orbit": {
       "after": [
-        "exile_frontier:ender_dragon/dragon_falls"
+        "dragons_breath"
       ],
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
@@ -67,7 +106,7 @@
     "spatial": {
       "parent": "orbit",
       "after": [
-        "exile_frontier:wither/network"
+        "exile_frontier:ender_dragon/network"
       ],
       "frame": "goal",
       "icon": "ae2:spatial_storage_cell_2",
@@ -117,6 +156,69 @@
         {
           "kind": "have",
           "match": "celestech:implante_*"
+        }
+      ]
+    },
+    "siege_loom": {
+      "after": [
+        "orbit",
+        "moon",
+        "star_radar",
+        "spatial"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:loom_core"
+      ],
+      "icon": "minecraft:loom",
+      "title": "The Siege Loom",
+      "description": "Under the Stonewood Barrens a loom the size of a bridge-crane waits in its hangar. A card punched for it, set in the reader, and it starts to weave.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:siege_loom"
+        }
+      ]
+    },
+    "cannon_walker": {
+      "after": [
+        "orbit",
+        "moon",
+        "star_radar",
+        "spatial"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:walker_core"
+      ],
+      "icon": "minecraft:fire_charge",
+      "title": "The Cannon Walker",
+      "description": "At the Erg's edge a gun deck on heron legs stands in its hangar. A ranging charge fired on its proving range, and it walks out to answer.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:cannon_walker"
+        }
+      ]
+    },
+    "drill_abbot": {
+      "after": [
+        "orbit",
+        "moon",
+        "star_radar",
+        "spatial"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:abbot_core"
+      ],
+      "icon": "create:mechanical_drill",
+      "title": "The Drill Abbot",
+      "description": "Forty blocks under the Tusk Steppe a hooded drill keeps its cloister. A tally chain laid in the lectern, and it bores up through the deck.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:drill_abbot"
         }
       ]
     }

@@ -2729,6 +2729,13 @@ written at every server start) names the cost per mod. Defaults applied; each is
     Undo: drop the enum entry.
 16. **Contextual keys compile each glob once** (`IdPattern`): the per-tick key arbitration compiled a regex per glob
     per binding, 1.6% of the render thread; the compiled patterns are now shared.
+17. **EMI builds each tag's stacks once** (Exile Compat `EMI_SHARED_TAG_STACKS`, #1358): every recipe ingredient that
+    resolved to a tag got its own fresh copy of the tag's stacks, 6.26 million `ItemEmiStack`s (300 MB) in world. One
+    list per tag is shared; EMI's damaged-tool remainders and world-interaction catalysts mark copies of their own.
+    Undo: drop the enum entry.
+18. **Launch flags for the heap** (#1358): `-XX:+UseStringDeduplication` and `-XX:SoftRefLRUPolicyMSPerMB=100` beside
+    the code-cache flag, in the boot and client launch scripts and in `pack/README.md` for players. G1 then shares equal
+    strings and drops soft caches unused for a minute or two on a full heap, instead of half an hour. Never `-Xmx`.
 
 ## Ship and rail mods (30 Nov 2026)
 
@@ -3608,7 +3615,7 @@ Ian asked for a node map of Act 0 ending in a first capstone ([acts/act-0-landfa
 then: "The boss fight should be the culmination of the act, not the start of the next act."
 
 1. **An act ends on its boss.** The kill is the act tab's last required node (challenge frame); the boss's drop heads
-   the next tab. Applied to Acts 0-1 (Bellbronze now opens Act 2); Acts 2-10 are #1326.
+   the next tab. Applied to Acts 0-1 (Bellbronze now opens Act 2), then Acts 2-9 (#1326, [design-calls-sweep-1130.md](design-calls-sweep-1130.md)).
 2. **Act 0's capstone is the first machine** (`turning`, "The wheel turns", challenge frame), since Act 0 has no boss.
    The Cracked Tuning Fork moved to Act 1: its recipe takes brass (iron without Create), so the Ring comes after the
    smeltery and the press, both now required.
@@ -3701,15 +3708,41 @@ Ian: "dynamic trees EVERYWHERE", the Twilight Forest, the Aether, the Undergarde
 2. **Golden oak keeps the Aether's felling:** its branches drop skyroot logs and, felled with a golden amber
    harvester, 1-2 golden amber a log. The harvester tag holds only cut axes (#1307).
 3. **Kept static, each with a reason:** the magic trees (never generate; each grows a core block a branch cannot
-   host); huge mushrooms in TF and the Undergarden (mushrooms, not wood, as everywhere outside Dynamic Trees+'s two
-   biomes; #1306); the Aether's holiday tree (seasonal, presents), crystal island tree and gold dungeon golden oaks
-   (built by their feature or dungeon); TF hollow stumps (a log decoration); Tinkers' slime island trees (placed by the
-   island structure, which no biome rule reaches; #1305). The tree-typed ones are in
-   `#dynamictrees:feature_canceller_exclusions`.
+   host); the Aether's holiday tree (seasonal, presents), crystal island tree and gold dungeon golden oaks
+   (built by their feature or dungeon); TF hollow stumps (a log decoration). The tree-typed ones are in
+   `#dynamictrees:feature_canceller_exclusions`. No longer static (2026-12-01): Tinkers' slime and clay island trees
+   (#1305) and the huge mushrooms of TF and the Undergarden (#1306), below.
 4. **Checked by** `tools/pack-audit/static_trees.py`, which now audits the Twilight Forest, Aether, Undergarden and
    Otherside biomes too, counts trunk-provider giants as trees, and follows inline placed features to their configured
    trees (it had missed the Aether's skyroot that way). Playtest points (TF structures, the dark forest canopy,
    densities): #1308.
+5. **A structure's or a mod's own tree feature can name a species** (#1305): Exile Core's feature type
+   `exile_core:species` grows one named Dynamic Trees species from its JoCodes. The six Tinkers island structures
+   are overridden to name them (greenheart, slimy skyroot, enderbark, bloodshroom; Dynamic Trees' oak, birch, spruce,
+   acacia and jungle on the clay island); planted slime saplings turn into the species, ichor saplings into the
+   ichorshroom. Enderbark is a plain tree on mangrove's branch codes (no aerial-roots system); sky slime vines are not
+   hung. Lean: the island structures stay Tinkers', only their trees change.
+6. **Huge mushrooms are Dynamic Trees+ mushrooms** (#1306): the Undergarden's blood, ink, puff, veil and indigo (a
+   family per stem, a cap per cap block) and TF's mushgloom are Exile Core species; TF's red and brown canopy
+   mushrooms are Exile Core species on Dynamic Trees+'s mushroom family and caps, rooting in grass and stone too.
+   Their configured features are overridden to `exile_core:species` rather than removed, so each mod's own placement
+   (cave layers, biomes, troll caves) stays; a `spacing` of 3 keeps eight-a-layer placements from growing into each
+   other. The static growths: the engorged blood caps' blood globules move to felled blood caps (one cap in five,
+   2-6, the static odds); seeping ink and the veil's drapes, decoration with no use, no longer generate.
+7. **Found on the way:** none of Exile Core's earlier species shipped JoCodes, so Dynamic Trees' world generation
+   grew none of them (#1370). `dt_species.py` now takes `jo_codes` per species.
+8. **Every species has JoCodes, from the nearest-shaped donor** (#1370; 2026-12-01). Codes are branch shapes only;
+   the species' own wood and leaves fill them. A species without `jo_codes` takes its shape's default
+   (`default_jo_codes`): by type (swamp: swamp oak; fungus: crimson; palm: below), else growth kit (conifer: spruce;
+   jungle: jungle; dark oak: dark oak), else the Dynamic Trees family it borrows, else oak. Small trees (signal energy
+   10 or less: the orchard fruit and nut trees) take small donors: apple oak, cocoa (jungle) or Terralith's sparse
+   spruce; bushes (2 or less) the oak undergrowth. Overrides where a better donor exists: aspen, alpine birch,
+   canopy and dead canopy from tall birch (tall, high crown); baobab, Goety's windswept and wigglewood from acacia;
+   cypress from Terralith's northern spruce (tall, narrow); the maples from Terralith's maple; smogstem from birch;
+   giant canopy from mega jungle; giant twilight oak from Quark's ancient tree (broad, huge); Twilight mangrove from
+   mangrove. No jar ships palm codes (Dynamic Trees has the palm type but no palm species), so the four palms grow
+   plain trunks of radius + 4 to 6 blocks under their crowns. `dt_species.py --check` fails when a species has no
+   codes. Shapes and heights are a playtest point (rule 10).
 ## MineTorio's bot network and base defence return (2026-11-30)
 
 Ian kept MineTorio, narrowed: "keep the biter raids and nests, especially played up for horror, and parts of the
@@ -3861,6 +3894,41 @@ glowing critter, spore hazard). Built in Exile Wilderness (`docs/biomes.md`, "Fo
 5. **Untested.** Compiled only; Ian boots. The climate box (how common the hollows are) and underground Spore Cow
    spawning are the things to watch.
 
+## The flint knife works bare; work shows what it makes (2026-11-30)
+
+Ian, playing Act 0: sticks wouldn't whittle and there was no way to a tool handle. Whittling needs a knife in the
+other hand, the only knives were daggers and swords, and a dagger needs a handle: a loop. The walkthrough and four
+hints still said "two sticks stacked make a handle", a recipe that no longer exists (#390 made handles whittled).
+Ian: "I should be able to knap a flint knife by itself", and "knapping ... doesn't tell me what I'm knapping, just
+shows an outline".
+
+1. **A bare knapped blade is a knife.** `#exile_tinkers:bare_blades` (the small blade) sits in
+   `#exile_tinkers:fibre_cutters`, and through it the carving knives: it cuts fibre 3 in 4 and whittles. Its one verb:
+   the knife you have before any tool. It is not in `#c:tools/knife` (cutting board), which stays the dagger's.
+2. **Finite early.** A bare blade wears through hammerstone wear (`HammerWear.wear`): the first cut splits one off the
+   stack and gives it a durability bar, 96 cuts, then it snaps. Grass cutting doesn't wear it (vanilla only wears
+   damageable tools). Balance is a default, not settled.
+3. **Show, don't tell.** Knapping, carving and the forge's anvil draw the finished part, in the work's material, small
+   and turning above the work (`act0/client/TargetGhost`, synced by `act0/WorkTarget`). No text: the diegetic rule.
+   A Jade line naming the part would be the fallback if the ghost doesn't read.
+4. **Guidance.** Walkthrough steps 8 to 9, the first-stump, knapping-stone and tool-head hints, survivalist guide 4 and
+   the Landfall "edge" advancement now say how a handle is whittled. Compiled only; Ian boots.
+
+## Oil springs show a tar seep, not a pillar (2026-11-30)
+
+Ian: "oil spouts look like shit". Oritech's oil spring (`OilSpringFeature`, upstream jar and fork alike) stands a
+column of still oil, 13 blocks or more, on the ground over each reservoir when `easyFindFeatures` is on.
+
+1. **Skeuomorphic first.** The reservoir still reaches the surface, as a seep: a small pool (radius 1 or 2, ragged)
+   sunk flush into the ground on the open shaft, ringed by grass dead to coarse dirt and a few dead bushes. Vanilla
+   blocks only, no new art. A black pool in dead ground reads from a distance, so springs stay findable.
+2. **Where.** `world/Seeps` (any feature that leaves a fluid column can call it) and
+   `mixin/compat/oritech/OilSpringSeepMixin` (TAIL of `placeStructure`), gated on Oritech by `CompatMixinPlugin`.
+   Exile Core, not the fork, because the fork doesn't ship yet (#267).
+3. **Unchanged.** Oritech's reservoir and shaft, so a pump on the pool still drains the spring; `easyFindFeatures`
+   stays on so bedrock ore nodes keep their boulders. New chunks only: springs already generated keep their pillar.
+   Compiled only; Ian boots.
+
 ## Ian's factory-sim calls (#1336, #1328, #1271; 2026-11-30)
 
 Answered by question card; built where data, in lanes where code.
@@ -3876,6 +3944,7 @@ Answered by question card; built where data, in lanes where code.
    sounds and hunt stay.
 7. **Miners never drain** (#1271), as built. **The player picks the ore** (its own section). **Deposits commoner:**
    one chunk in 64 per ore (was 128).
+
 ## Satiscraftory miners: the player picks the ore (2026-11-30)
 
 Ian, on the miners that read real ore (#1271): "Player picks the ore", not the commonest kind under the drill.
@@ -3889,3 +3958,149 @@ Ian, on the miners that read real ore (#1271): "Player picks the ore", not the c
    unloaded producer, and survives the daily rescan; if the ground stops offering it, the miner falls back to the
    commonest (and returns to the pick if it comes back). Each kind's own count sets its pace. The ground still never
    drains, and one miner still reads a patch.
+
+## One radar: Create Things and Misc's (2026-11-30)
+
+The pack had three radars: Terra Curio's worn radar (`terra_curio:radar`, enemies near you, a bat drop at Act 1),
+Create Things and Misc's handheld radar (`create_things_and_misc:radar`) and MineTorio's radar block
+(`minetorio:radar`, brought back at Act 4 that morning to mark biter nests on its map; call 2 of "MineTorio's bot
+network and base defence return" above). Asked whether to keep MineTorio's (#1336), Ian answered: "Let's merge all
+the radars together please. Let's use Create Things and Misc's as the base."
+
+1. **Create Things and Misc's radar is the one radar.** Read from the jar: it is a handheld item, not a contraption
+   part. Used, it makes every living thing within 25 blocks glow for 3 s, on a 25 s cooldown. That already covers
+   biters, raiders and the Warden. The ledger had two rows for it (Act 3 workbench and Act 6 engineering bench); they
+   are one row now.
+2. **It finds nests (MineTorio's verb).** Exile Core's `pollution/NestRadar` hooks the same use (NeoForge's
+   `RightClickItem`, so no mixin and no fork). It points at the 3 nearest nests within 7 chunks, MineTorio's reach.
+   Each nest gets a cue mark and a dial 4 blocks out in its direction, fuller the nearer, with the nest in its face.
+   There is no text: the feedback is diegetic (`docs/feedback.md`). With MineTorio loaded, the pulse also charts the
+   loaded chunks in that reach onto MineTorio's map (`MapData.chartAround`, by reflection, pinned to beta.112), so the
+   artillery remote and turrets see the nests. It finds nests from the list the pollution step already keeps
+   (`PollutionService.nests`, from `PollutionTable`'s `nests` rows): it never scans and never runs per tick. With
+   pollution off, the radar still lights entities but finds no nests. The math is `exile-rules` `world/RadarSweep`,
+   with a unit test.
+3. **It comes at Act 4, on quartz.** Nests must be findable at Act 4, but the jar's recipe asked for an Act 6
+   vibration mechanism (sculk). The radar now has MineTorio's parts in a 4x2 big-grid recipe at the workbench,
+   Engineering 22: iron plates, nether quartz (the pulse), copper wire, an electron tube and a display board
+   (`tools/progression/big_recipes/create_things_and_misc.json`). The vibration mechanism and brass speaker stay at
+   Act 6. The warden tab's "Listening back" now asks you to craft the vibration mechanism, not the radar.
+4. **The worn radar's verb folds in.** "Enemies near you" is what the handheld pulse does: on demand from Act 4,
+   where the worn radar did it always from Act 1. That lean choice adds no worn readout or HUD panel. The worn radar
+   merges into the handheld radar, and bats no longer drop it. The owner is Act 4 and made, not dropped, so it is not
+   swapped into the bat's drop.
+5. **The R.E.K. 3000 is two parts.** A combination joins worn accessories, and the handheld radar is not one. The
+   combo is now the life form analyzer (the host) and the tally counter, the creature readout. It keeps its name,
+   cost and place in the PDA chain.
+6. **MineTorio's radar is cut** (merge into the handheld radar). Its recipe and big-grid spec are gone, and the
+   removal rule lists it again. The artillery targeting remote takes Create Things and Misc's radar.
+7. **Not merged: other jobs.** Weather2's forecast radar shows storms (weather, Act 3). CelesTech's star radar and
+   surveillance radar find stars (space, Act 9). Neither finds creatures or nests, so they stay as they are.
+
+In-game check: #1353.
+
+## Content unification pass (2026-11-30, the cut-part swap table)
+
+The pass (Ian: "make sure all the content coheres seamlessly with each other, and overall respects my content design
+demands") walked all 34 families. Calls taken as defaults:
+
+1. **Cut parts are swapped at load, not per recipe.** About fifteen kept recipes still asked for cut vanilla parts
+   (Simulated's portable engine and Superb Warfare's charging station a blast furnace; Superb Warfare's cannon core,
+   armament module, item interface and damage analyzer a piston, dispenser, dropper or observer; six Sophisticated
+   Backpacks upgrades a piston or sticky piston; Lili's kiln a furnace; Meadow's camera a redstone lamp; our arrow
+   turret a crossbow and fire control an observer; Candlelight's pot a wooden shovel; five Ars and Goety recipes an
+   arrow). The generators that once rewrote them are retired (#1293), so new mods and new overrides kept bringing
+   holes back. Exile Core's crafting-table swap (#170) became `IngredientSwaps`, read from
+   `exile/ingredient_swaps/vanilla.json`: the crafting table to the stumps, the redstone machines to Create's
+   (piston to mechanical piston, sticky piston to sticky mechanical piston, dispenser to deployer, dropper to andesite
+   funnel, observer to content observer, lamp to glowstone), the furnace to the kiln hatch, the blast furnace to
+   Exile Core's, the crossbow, bow and fishing rod to their Tinkers builds, the wooden shovel to a stick (it was only
+   ever a handle) and the arrow to `#minecraft:arrows` (any arrow, Tinkers' included). Data, so a family adds a row
+   when it cuts a part.
+2. **Dead variants go with their wood.** Vinery's dark cherry wood is cut for cherry, so its planks never exist; the
+   ten Let's Do Furniture and nine Hearth & Timber dark-cherry pieces (and our dark-cherry drying rack) could never be
+   made. They are cut to their cherry siblings, the same look. Quark's deepslate and blackstone furnaces are cut to the
+   kiln hatch: the vanilla furnace is cut (#410) and `#exile_core:retired_furnaces` kept them cold, so a crafted one
+   never lit.
+3. **Meat whose animal left goes with it.** WilderNature's deer and bison no longer spawn (Naturalist's and Alex's
+   replace them) and nothing else drops their meat: its venison is cut to Naturalist's, the bison meat and horns are
+   hidden (no source).
+4. **One barbed wire.** Create Crafts & Additions' passive fence that hurts is cut for Superb Warfare's (Act 1), the
+   same verb a tier earlier.
+5. **No vanilla gear in our own loot either.** Terramity's catacomb, mud hut, fire lookout and snow fort chests rolled
+   vanilla iron, chainmail and leather armour and iron tools (17 entries): they roll the Tinkers builds now, by the same
+   tier table as `scrub_gear_loot.py`. The vanilla fishing rod left the seal's junk and the trash bag (junk, not gear
+   worth rebuilding). Botania's Loonium keeps its bows by the standing #145 exception (mob AI, drop chance 0).
+6. **No crop for a one-job metal.** Pyrium is the Echo of Tyros' loot-only trophy metal (materials call above), so
+   Exile Core's pyrium crop gave a farm to a metal with one decorative use (rule 11). The crop leaves the crop table and
+   its seeds, grist and crop are cut.
+7. **Let's Do's wearables go** (rule 6; the family doc already said "every wearable is cut"): Candlelight's chef's
+   boots, jacket and pants and Meadow's fur armour. A fur prefab with a cold-weather trait is the gear family's call
+   (#1363).
+8. **The checkers know the swap table.** `check_holes.py` no longer reports a recipe as a hole for asking for a part
+   `IngredientSwaps` re-points.
+
+## Gun forms on Create: Gunsmithing guns: damage and bullet speed per shot, the rest at build (#727; 2026-12-01)
+
+1. **A form's conditional damage and bullet speed now reach NTGL guns, shot by shot.** NTGL has no per-shot stat
+   event it reads back (`GunProjectileSpawnEvent` exists but is never posted), but each round joins the level before
+   its first tick and before the shot spends its ammo. Exile Tinkers' `compat/ntgl/NtglGuns.perShot` hooks that
+   (`EntityJoinLevelEvent`, no mixin): what the shooter's state adds over the build (`GunForm.beyondIdle`, read
+   through `ShotMemory.beyondBuild`) goes on the round's own damage multiplier and its velocity. So a Kickwell-lock
+   nailgun hits x1.6 in the air, a Patient barrel's first shot after a pause lands harder, and Endmark triples the
+   last round. NTGL shots now feed `ShotMemory`, so Sustained, Patient and Blooded read NTGL fire too.
+2. **The gap that stays: spread, fire rate, reload and added projectiles are build-time on NTGL guns.** NTGL reads
+   them from the gun's config before any round exists, and rewriting the stack's config each shot would fight the
+   client's own prediction of the shot. Their always-on parts are folded in at build, as before. The add-type stats
+   with no NTGL counterpart (ricochet, piercing, seeking, auto, ammo save, knockback, blowback) still do nothing on
+   a nailgun, gatling, blazegun or launcher; they are Iron's Arms components. The houses whose signature is one of
+   these (Sustained's steadier spray, Running's quicker cycling, Hurt's faster reload) are Iron's-only signatures.
+   Recorded in `docs/gun-forms.md`, Known limits.
+3. **Damage effects stay multipliers.** A flat damage add on a form would be dropped on NTGL rounds (their damage
+   multiplier scales the gun's own number); no form has one, and new forms should keep damage multiplicative.
+
+Tests: `GunFormTest.beyondIdleIsOnlyWhatTheShotAddsOverTheBuild` (exile-rules). GameTest written, not run (agent
+runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-PwithGuns`).
+
+## Ube's Delight, Miner's Delight and Incubation: crates are storage, nests are not furniture (#598; 2026-12-01)
+
+1. **Crop and egg crates are storage furniture**, value 2, any room, at their unlock act, like Let's Do Bakery's
+   bread crate: Ube's garlic, ginger, lemongrass and ube crates, Miner's cave carrot crate, Incubation's chicken
+   and turtle egg crates (`exile/furniture/{ubesdelight,minersdelight,incubation}.json`).
+2. **Incubation's eight nests get no furniture row.** They are livestock equipment (a hen lays and broods in one),
+   set outside in a coop, so they score no room; Husbandry and the ledger already place them.
+3. **Food effects need nothing per mod.** None of the three registers its own effect; their dishes apply Farmer's
+   Delight's Comfort and Nourishment, which Exile Core's `FoodEvents.onEat` strips from every food it tables, and
+   vanilla effects as Farmer's Delight's own dishes do.
+
+## Jev judge: choices only, and a refused-images retry is a paid call (#79; 2026-12-01)
+
+1. **Rooms ask Jev for choices only.** TypeSafe System One answers choice questions, so Commons' `RoomJudge` no
+   longer lists the free-text `name` and `reason` fields it was never sent. A room's reason is the rules' (the
+   fixture that typed it); rooms get no generated names. If a judge that answers free text returns them anyway,
+   `RoomJudge.validate` still reads and trims them.
+2. **The text-only retry after refused images stays on the budget.** When System One turns room pictures down
+   (HTTP 400, 413, 415 or 422), `JevJudge` asks once more without them, and that second request takes a call from
+   the daily budget like any other. The budget caps HTTP calls (what the key is billed for), not questions, and a
+   free retry would let a misconfigured image path spend twice the cap.
+3. **Left for a human with the server key:** the live check of image part names, rejection codes and compression
+   against the endpoint (#79 item 5). Agents never handle the key.
+
+## By-hand Act 0 leftovers settled without new pieces (#168; 2026-12-01)
+
+The five items #168 still held after a023aba3, each decided lean (small, plugs into what exists):
+
+1. **The crucible melts over any lit campfire or burning pit kiln** (`#exile_core:pottery/crucible_heat_sources`),
+   not only a "charcoal fire". No charcoal-fire block exists, and a campfire burning logs or charcoal looks the same;
+   a fuel check would be a hidden number, not a verb. Charcoal stays the pit kiln's and the charcoal pit's job.
+2. **Molten metal stays molten in a lifted crucible.** Lifting is the pour's first half; a cooling timer would add a
+   fail state with no verb to answer it. Unmelted pieces already come back when the crucible is picked up.
+3. **No dry grass or firewood items.** Kiln kindling already takes straw, wheat, plant fibre, short grass, ferns,
+   dead bushes, dried kelp and leaf piles, and logs are the firewood. The dead optional `exile_core:dry_grass` entry
+   is dropped from `#exile_core:pottery/kiln_kindling`.
+4. **No flint-and-pyrite striker.** The bow drill is Act 0's one fire-starting verb, and flint and steel follows; a
+   third way to light the same campfire breaks "one mod per job". Pyrite stays a specimen and a chemistry input.
+5. **First-steps hints for knapping, the bow drill and the pit kiln come from the generic triggers**, so they need no
+   `ExileHints.fire` call of their own: picking up a knapping stone and a tool head (`first_knap_stone`,
+   `first_tool_head`), placing a campfire (`first_campfire`, which the bow drill lights) and picking up unfired clay
+   (`first_unfired`). Every id in `exile/hints/first_steps.json` matches a registered item, block or tag.

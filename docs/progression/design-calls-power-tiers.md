@@ -53,8 +53,8 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 
 | Line | Rotation (Create) | Electricity | Laser | Status |
 | --- | --- | --- | --- | --- |
-| **Heat a basin** (mixing, alloying) | Burner: coal for Heated (Act 1), blaze cake for Superheated (Act 4) | **Electric Heater** under the same basin: Heated from a wire, no fuel (Act 3; step 2) | **Beam on the heater**: Superheated with no cake (Act 7; step 2) | new (calls 1, 2) |
-| **Bulk-cook items in passing** | Fan through fire or lava: smoking, blasting (Act 1) | The Electric Heater in the fan's path counts as a blasting source (Act 3; step 2) | none: the fan stays the bulk cooker | new (call 1) |
+| **Heat a basin** (mixing, alloying) | Burner: coal for Heated (Act 1), blaze cake for Superheated (Act 4) | **Electric Heater** under the same basin: Heated from a wire, no fuel (Act 3; step 2) | **Beam on the heater**: Superheated with no cake (Act 7; step 2) | built (calls 1, 2; #1343, #1344) |
+| **Bulk-cook items in passing** | Fan through fire or lava: smoking, blasting (Act 1) | The Electric Heater in the fan's path counts as a blasting source (Act 3; step 2) | none: the fan stays the bulk cooker | built (call 1; #1343) |
 | **Cut and engrave precisely** | the press shapes, the saw cuts planks | none | **Beam processing**: an item on a depot or belt in a beam's path is cut or engraved (Act 7) | new (call 3) |
 | **Crush and refine ore** | Crushing wheels and fan washing, about 1.75 per ore (Act 1) | Oritech's pulverizer, centrifuge and foundry, 2.5 per ore plus a side metal on the acid leach; they slot into the same belt line (Act 7; step 3) | The Atomic Forge's laser-only recipes (Act 8) | built; audit the faces (call 6) |
 | **Autocraft** | Mechanical crafters run patterns the player has learned (Act 1) | AE2's molecular assembler runs the same learned patterns (one pattern system, Act 7; step 3), then the Assembler Matrix (Act 8) | none | built |
@@ -99,7 +99,40 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 6. **Every replacement takes Create's logistics (#1347).** An Oritech or AE2 machine that replaces a Create machine (step 3)
    must accept Create funnels, chutes and pipes on its open faces, and a wiring signal must stop it as a redstone
    signal stops Create's machines. Oritech machines expose item and fluid handlers, but their per-side settings and
-   their redstone behaviour need an audit.
+   their redstone behaviour need an audit. Done below (#1347).
+
+## Audit: replacements take Create's logistics (#1347)
+
+Read from the code, 30 Nov 2026: the Oritech fork's block entities (`mods/oritech`, capabilities registered in
+`init/BlockEntitiesContent` through `neoforge/Neoforge{Item,Fluid}ApiImpl`) and AE2 19.2.20's
+`MolecularAssemblerBlockEntity` (pack-run jar). Create's funnels, chutes, arms and pumps all go through NeoForge's
+`IItemHandler` and `IFluidHandler` block capabilities, and a belt reaches a machine through a funnel, so a face that
+offers the capability takes all of them.
+
+**How Oritech's faces work, whatever the machine.** The default input mode (Fill left to right) hands every face the
+whole inventory: insertion lands only in input slots and extraction comes only from output slots
+(`InOutInventoryStorage`), so a funnel on any face can both feed and empty it. The Sided mode (the screen's mode
+button) makes the top face input-only, the bottom output-only and each side feed one input slot, which suits a
+multi-input machine fed one ingredient per side. On a multiblock only the controller block passes items, fluids and
+power on its open faces; a machine core passes nothing until a wrench steps it to a port role (#449, FORK.md change 7),
+and an item-in port takes only what the machine's recipes use. **The stop:** a machine with the Redstone Addon (Act 7,
+same gate as the machines) in an addon slot stops the tick it gets a signal (the addon's default mode). Without the
+addon, a signal into the energy wire tile is the breaker (docs/wiring-conduits.md): the line stops when the machine's
+buffer runs dry. Powering the Create funnel or arm that feeds it works on every machine here, as in a Create line.
+
+| Replacement (Act) | Replaces | Item faces | Fluid faces | Stop signal | Result |
+| --- | --- | --- | --- | --- | --- |
+| Oritech pulverizer (7) | crushing wheels, millstone | all six (one block): in 1 slot, out 2 | none | Redstone Addon in its one addon slot (it costs the speed or efficiency addon), or the breaker | ok |
+| Oritech fragment forge (7) | crushing wheels (the grit step) | controller faces; cores by port role. In 1, out 3 | none | Redstone Addon (5 slots), or the breaker | ok |
+| Oritech centrifuge (7) | fan washing | controller faces; cores by port role. In 1, out 2 | only with the fluid addon (which the wash and the leach need anyway): fill goes to the input tank, drain comes from the output tank | Redstone Addon (2 slots, one taken by the fluid addon), or the breaker | ok |
+| Oritech foundry (7) | mixer alloying (brass), basin heating | controller faces; cores by port role. In 2, out 1; use Sided to feed one metal per side | none | Redstone Addon (2 slots), or the breaker | ok |
+| Oritech powered furnace (7) | fan smelting, furnaces | controller faces; cores by port role. In 1, out 1 | none | Redstone Addon (1 slot, below), or the breaker | **fixed**: it ignored the addon's signal (its own tick skipped the check), and its item-in ports took only assembler ingredients; both fixed in the fork (FORK.md change 14) |
+| Oritech assembler (7) | mechanical crafters | controller faces; cores by port role. In 4, out 1; matching ignores slot order, so Sided or Fill evenly keeps one ingredient from filling every slot | none | Redstone Addon (3 slots), or the breaker | ok |
+| AE2 molecular assembler (7) | mechanical crafters | all six: inserts only into a grid slot its held pattern accepts (no pattern, nothing goes in), extracts only the result; it also pushes results into any neighbouring inventory | none | a redstone signal on any face (Exile Core's `AssemblerStopSignalMixin`: no progress, no push-out while powered, resumes the next tick), or the breaker; AE2 itself gives it speed cards only | **fixed, #1355** (GameTest `assemblerStopsOnASignal`, runs with -PwithAe2) |
+
+Not gaps, by design: a plain core passes nothing (#449), the centrifuge's fluids wait for the fluid addon, and a
+controller takes any item into its input slots (only port cores filter), so a mixed belt needs a filtered funnel,
+as Create's basins do. Not checked in game (no boots, 30 Nov); the in-game pass is #632's.
 
 ## Balancing
 

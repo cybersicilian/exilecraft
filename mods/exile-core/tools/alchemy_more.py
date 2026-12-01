@@ -57,14 +57,6 @@ INGREDIENTS = {
 }
 
 D, F, C = "draught", "flask", "coating"
-# Brews added after their base's map shipped: on the extra bases they take free spots around the shipped nodes instead
-# of nudging them (gen_alchemy.py), so a player's learned map stays put.
-LATE = {"dread_curse", "wither_curse"}
-# Brews added since the maps took depth (#1219): placed last, in 3D, so a node keyed to other reagents may share a
-# shipped node's spot on the plan (the brew's reagents say which sphere it is in) and nothing shipped moves.
-DEEP = set()
-
-
 def att(id_, amount, op="add_value"):
     return dict(id=id_, amount=amount, operation=op)
 
@@ -251,7 +243,7 @@ def add(eff, ing):
         custom=True, far="resonium", **flask)
 
     # -- radiation (#1037, Ian 30 Nov: its own brew, not the town healer). Iodine is the sea's: kelp over bone ash, on brine
-    eff("iodine_draught", D, 8, ["kelp", "bone_ash"], "Iodine draught", "Purges radiation sickness",
+    eff("iodine_draught", D, 8, ["kelp", "iodine"], "Iodine draught", "Purges radiation sickness",
         instant="purge_radiation", base="brine")
 
     # -- tree tonics (#809): Dynamic Trees' agents leave the brewing stand for the cauldron map (one brewing method).

@@ -1414,6 +1414,50 @@ issue's defaults are taken for the rest:
     in section beside the plan (`SchemeCutaway`): steam, liquid line, stippled sediment, the marker and nearby nodes at
     their depths, curdles as dark knots (faint when keyed to a reagent this brew lacks).
 
+## Alchemy in 3D: position alone decides, fields blend, the core ten (#1219, Ian 1 Dec 2026)
+
+Ian's goals for the 3D map: a brew's ideal recipe (its reagent and ingredients) is one road among several, and creative
+or less efficient combinations reach it too; two different reagents can make the same brew given enough ingredients.
+Nodes are like electron fields: a brew pumped where two fields overlap takes weaker versions of both, so the denser
+regions give the more varied potions. Ten core ingredients with simple moves get a brewer into the neighbourhood. These
+calls supersede #1219's calls 1, 2, 3, 5, 7 and 9 above.
+
+1. **No reagent keys.** A node no longer names the reagents a brew must hold, and curdles are no longer keyed: position
+   alone decides what brews (`AlchemyMap.Node` and `Curdle` lost `reagents`). The far regions lost their element gate
+   too: a brew that reaches the Resonium region by any road brews there. Any reagents that add up to a node's depth reach
+   it (`AlchemyDepthTest.anyReagentsThatAddUpReachARaisedNode`).
+2. **Nodes are fields.** Strength is `1 - d / (r * catch multiplier)`. At the pump the strongest field is the brew, and
+   every other field at or above `AlchemyConfig.blendFloor` (0.25) lands too, each at its own (weaker) accuracy, up to
+   the brewer's effect cap. The cauldron says "%s brews into the liquid, with weaker %s from the fields it overlaps".
+   Field radius 1.5 (far nodes 1.8); centres stay at least 2.1 apart in 3D, so each node keeps a core where it brews
+   alone. Two brews blend where their centres are within 0.75 of their summed radii: 148 pairs on the resonant map, 69
+   on water, more as the brewer's catch multiplier grows.
+3. **The core ten** (`gen_alchemy.py` `CORE`), each one even leg of two units: grain north (wheat), apple north-east,
+   sugar east, red cap south-east (red mushroom), rotten flesh south, wood ash south-west (`#c:dusts/ash`), coal west, egg
+   north-west, bone ash up, magnetite down. Bone ash rises 2.0 (was 1.5) and magnetite sinks 2.0 (was 2.5) to match.
+4. **Placement in 3D** (`tools/alchemy_place.py`). Each brew's ideal point is where its herb keys take the marker; its
+   depth is its keys' reagents, or for a brew without one a single reagent from the palette (deeper the further its act
+   runs past its base's, rising on the north half and sinking on the south; Act 0 brews stay on the surface). A crowded
+   spot tries the other depths before moving sideways, so the volume fills instead of the surface. The chosen reagent
+   joins the brew's recipe. A brew nudged out of its keys' reach takes the core ingredient (or two) that carries it the
+   rest of the way. Every brew now sits above or below the surface except the five Act 0 brews, Ruddle (placed by hand)
+   and the Round-trip draught (Nullium and Resonium cancel).
+5. **Three roads to every node, checked at generation.** The generator fails unless each brew is reached by its ideal
+   recipe; by a creative recipe without its herb keys; and, for a raised or sunk brew, by other reagents than its own
+   (`alchemy_place.check`, mirroring `AlchemySolver`). The GameTest `aRaisedOrSunkNodeTakesOtherReagentsToo` checks the
+   same in game.
+6. **The element reagents walk out again.** Each carries the marker 18 units toward its far region as well as up or down
+   (reversing call 1's consequence above); without it no recipe of eight additions reached the far ring.
+7. **Rehomed by act.** A base opens by its act, so Act 0 to 2 draughts and flasks now live on water (61 nodes, was 33)
+   and tincture carries Acts 3 to 6. The sea's brews (striders, sounding, wreckers) move to brine.
+8. **Element names are real chemistry** (Ian: "whenever you blatantly use an element name you need to support it in the
+   chemistry"). Iodine (`chemlib:iodine_dust`, Act 2) comes from the retort: four dried kelp with green vitriol. White
+   arsenic (`chemlib:arsenic_dust`, Act 2, was hidden waiting on an Act 5 ore) is roasted from three pyrite cubes, with
+   iron oxide left over. The iodine draught's keys are kelp and iodine (was bone ash); the iron flask's are armadillo
+   scute and magnetite (was quicklime); arsenic is the ChemLib dust, not a poisonous potato. Both join the element chart
+   and the ledger. Silver, mercury, gold, sulfur and phosphorus already had routes.
+9. **The solver tries every ingredient** (no reagent-first step); a card's own ingredients are tried first.
+
 ## Structure loot rebuilt against the ledger (#1304)
 
 1. **Loot rolls a merge's owner for three more mods** (`gen_loot.py` `LOOT_MERGE_MODS`). Kaleidoscope Cookery's and
@@ -1803,3 +1847,232 @@ logs the mB drawn loaded and replayed; if a pump stalls on the 250 mB/t cap, rai
    own; one step leaving tailings is enough. Ore crushing in the other compat folders (Silent Gems, Elementary Ores,
    Thermal) and Oritech's pulverizer don't leave tailings yet; they take the same output if wanted.
 4. **Act 1, Engineering 5 at the crushing wheels**, as the crushed ores' rows.
+
+## Acts 2-9 end on their bosses (#1326; lane acttabs90)
+
+Ian: "The boss fight should be the culmination of the act, not the start of the next act." Acts 0-1 already followed
+it; every act tab from 2 to 9 now has the same shape: the act's work, then the boss's summoner where one is made, then
+the kill as the last required node (challenge frame); the boss's drop heads the next tab. The act table's "Opens with"
+column in [README.md](README.md) now reads as the previous act's boss drop.
+
+1. **Bosses come from the ladder** (`docs/bosses/README.md`, `boss_ladder/frontier.json`): 2 Splinter Matriarch,
+   3 Mossback Engine, 4 Foundry Keeper, 5 Slag Regent and Gale Orrery, 6 Warden, 7 Wither, 8 Ender Dragon, 9 the
+   Siege Loom, Cannon Walker and Drill Abbot. Act 10's tab followed in #1349 (below).
+2. **An unbuilt boss's node loads once its core exists.** New tab field `exists` (`tools/advancements/gen.py`) writes
+   `neoforge:item_exists` conditions; a dropped node counts as met (`EarnedTrigger`), so an unbuilt boss never blocks
+   the act chain. The cores are keyed by the ids their plans name: `exile_frontier:splinter_core`, `gearwork_heart`,
+   `loom_core`, `walker_core`, `abbot_core`; build them under those ids or edit the tabs. Ledger rows (`hook`) record
+   the five unbuilt bosses and the two cores that head tabs.
+3. **What moved.** Act 4 builds steel and the Foundry before the Keeper; the Nether, the Tinkers foundry, fortresses
+   and the Naga follow the Keeper (the Descent opens on its fall), so they head Act 5 with Scorchsteel and the Keeper's
+   Crucible. The Aether follows the Orrery (its portal opens on the kill), so it moved to Act 6 with the Valkyrie
+   Queen. The Otherside follows the Warden (its heart lights it): Act 7. The beacon and the AE2 controller need the
+   Nether Star: Act 8; certus and fluix (no star) stay Act 7 work. The outer End follows the Dragon (gateways): Act 9.
+4. **More required act work before a boss** (defaults): Act 3 bronze (the Mossback's summon needs it), Act 4 steel,
+   Act 5 the Kindled Crucible and the Storm Lens, Act 7 certus and fluix, Act 8 the beacon, the network and the rocket
+   shipyard. The Elder Guardian stays Act 3's required mini-boss (the ledger has it there), before the Mossback.
+5. **Summoners take their act's materials.** The Kindled Crucible adds a cobalt ingot and the Storm Lens's copper is
+   now cobalt (`#c:ingots/cobalt`, Act 5): both were Act 0-4 materials, so either fight could open Act 5. The
+   Mossback plan's brass hand is a bronze ingot (Act 3). Checked and left: the Tuning Fork (brass, Act 1), the
+   Discord Hearts (found in the Act 2 Dissonance), the Sculk Tuning Bell plan (echo shards, Act 6), the war engines'
+   summons (Resonant motes, Act 8-9). Found, not made, so a place or act lock is the gate: the Keeper (the Archivist,
+   the Foundry), the Wither (vanilla skulls, Act 4, on the Tithe Court the plan adds; its Q1 is Ian's), the Dragon
+   (the End, locked until Act 8).
+6. **Heads for vanilla bosses** are what they drop today: Deeper and Darker's Heart of the Deep (Warden), the Nether
+   Star (Wither), dragon's breath (the Dragon; its egg is one per world, and the planned Seal Shard isn't built).
+7. **Stale plan lines, left for their bosses' work:** the Gearwork Heart "opens first electricity" and the three war
+   engines' cores "open the CelesTech space tier", but electricity and space are now their acts' work before the
+   fights. What each core opens in the next act is for the boss plans (#13).
+
+## Stations that arrived after their rows (#1348; lane stations95)
+
+1. **Chipped benches are one menu.** In Chipped 4.0.2 every bench opens the same `chipped:workbench` recipe type and
+   JEI shows one category with all seven benches as catalysts, so any bench converts any group. A Chipped variant row
+   names the first bench of its act that fits the trade: the 49 Act 0 lamp looks (Macaw's lamps, Furniture lamps,
+   Dusty Decorations paper lanterns) move from the tinkering table (Act 1) to the carpenter's table (Act 0), so a look
+   opens with its paper-lamp base as `looks.json` says (its two lamp groups now name the carpenter's table too); glass,
+   waxed copper and iron block variants move to the mason table (Act 0). If Core ever binds a group to one bench,
+   these rows go back to the themed benches at those benches' acts.
+2. **Glass is fired in the pit kiln at Act 0.** The pit kiln takes any smelting recipe the kiln rules don't refuse
+   (`KilnRecipes.firing(level, stack, false)`), sand among them; the built kiln (Act 1) fires bigger batches. The row's
+   station is `exile_core:pit_kiln`.
+3. **Ethanol waits for the basin lid (Act 2).** Ethanol, basin fermenting and biodiesel (which needs ethanol) move to
+   Act 2; nothing earlier uses them (the tincture base is Act 3, the diesel engine Act 7).
+4. **Zultanite extruding waits for the extruder (Act 7)**, with the other infinite stone.
+5. **Neo Vitae's resonant recipes are one row per station** (`vitae_ledger.py`): infusion at the mana pool (Act 3),
+   apparatus at the enchanting apparatus (Act 4), the blood vial at the altar (Act 5).
+6. **The check is strict.** `station_acts.py` now fails `build.py --check` on every station later than its row, any mod's.
+7. **Big-grid recipe check.** `create_new_age.json` is deleted (Create: New Age left the pack, #1106); that was the
+   stale mechanical file and the missing ledger act. The "unknown" Manifold, Satiscraftory and Oritech laser items were
+   an index built before those in-repo mods were indexed: `world.load` now reads every in-repo mod's item models,
+   block states and names (forks' nested `common/` and `neoforge/` too), and the checker reads our forks' own recipes.
+   What's left is MineTorio, whose jar the sweep index lacks: a namespace a partial index has no ids for prints one
+   NOTE. Without an index the checker runs its index-free half, now a CI step.
+
+## Geothermal vents (#1118; lane vents96)
+
+Satisfactory's geothermal generator on a geyser (`design-calls-factory-games.md` row 5, Act 7). Code: Exile Core
+`power.GeothermalVents`, `GeothermalVentBlock`, `VentCapBlock`; the boiler hook in `compat.CreateCompat`.
+
+1. **One verb: cap a vent.** A vent cap on a geothermal vent is a Create boiler heater as hot as a seething blaze
+   burner (heat 2) that never needs feeding; anywhere else it is a cold lid. No new generator: Create's boiler and
+   steam engine stay the one steam road (the ledger cut Oritech's steam engine and New Age's stirling engine for it),
+   so a vent gives rotation, and FE through the alternator, like any boiler. A 1x1 tank four high runs one engine at
+   level 1; a 2x2 two high (eight blocks) takes the cap's full heat.
+2. **Placement: a small vanilla feature, not a scan of real heat.** The leaner of the two roads (the coordinator's
+   course correction after Resource Nodes was cut): one `simple_block` feature scanning down onto Nether stone or deep
+   dark deepslate and sculk, about one site per 16 Nether chunks and four tries per deep-dark chunk in four. Reading
+   lava under the cap (as the miner reads ore) would need no worldgen, but lava is placeable, so the source would not
+   be site-bound, and it would compete with Create's passive lava heat. Vents are unbreakable and unmovable with no
+   drop, so each stays where the world put it: finite per region, endless per site.
+3. **Where the act gate sits.** The Nether (Act 4) has no rings, so its vents are found early; the cap (nickel, Act 7,
+   engineering bench, Engineering 46) is the gate (rule 5). Deep-dark vents also wait for the Outlands ring (Act 7).
+4. **No purity, no fluctuation.** Ian cut node purity (row 4), so every vent is the same. Satisfactory's geothermal
+   output swings; here a swing would stall a Create network that is built to the boiler's level, so heat stays steady.
+5. **Feedback** (Cues, no text): a cap set on a vent settles with a hiss and a gout of steam and then leaks steam from
+   its skirt; set anywhere else, the knock and a ghost of the vent it wants. An open vent breathes steam, hisses and
+   spits embers, and scalds a player standing on it without sneaking, as magma does.
+6. **Art** from the generators: the vent's top and side in `tools/textures/designs_wild.py` (family `geothermal`), the
+   cap in `fe_machines.py` (which also gets back its `housing` helper, lost when the node pressurizer was cut).
+7. **Tests** (not run: agent test runs are on hold): GameTests in `compat.VentCapGameTest` (batch
+   `exile_geothermal_vent`, needs Create: `-PwithIntegratedFarming`): `aCappedVentRunsASteamEngineWithNoFuel` (a
+   four-high tank on a capped vent, an engine and its shaft, water poured in each tick; the shaft turns) and
+   `aCapOffAVentIsCold` (the same on stone: heat -1, the shaft still after 300 ticks).
+
+## Act 10's tab: the war engines' cores open it, the Hollow Star ends it (#1349; lane act10tab102)
+
+The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.json` (`exile_frontier:hollow_star`).
+
+1. **Heads: the three war engines' cores** (`loom_core`, `walker_core`, `abbot_core`), each a goal node gated by
+   `exists` on its own id, so an unbuilt core never blocks the four Reach fights.
+2. **The four Reach bosses in any order** (Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir): required challenge
+   kills after the three cores. Each is keyed on its first-kill drop, its Stellar Cannon key, since none of them has a
+   core: `exile_frontier:key_of_motion`, `key_of_heat`, `key_of_current`, `key_of_light`. Build them under those ids
+   or edit the tab.
+3. **The Hollow Star is the last required node**, after the four kills and a required `stellar_cannon` node (placing
+   CelesTech's Stellar Cannon, its summoner: the four keys go in its chargers). It has no core, and Nullium may be
+   registered before the boss (it is already a reagent), so its node is keyed on `exile_frontier:hollow_star_spawn_egg`
+   (every built boss registers one with its entity).
+4. **Not added:** the Reach gates, the Reaches and the Dark Realm (unbuilt, and no mechanics here). Their nodes join the
+   tab when they are built.
+5. **Ground:** hue 300 (void violet), new in `grounds.py`, whose noise seeds are now fixed per tab so adding a tab no
+   longer redraws every tile after it alphabetically.
+
+## Uses for the Act 5 boss rewards, and a way into the Quiet (#1337, #1338; lane uses100)
+
+1. **Cinderite is an Exile Tinkers material** (`exile_tinkers:cinderite`: tier 3, head, handle and binding, no
+   armour; forged at a seething blaze on the steel anvil like cobalt). It joins `#exile_tinkers:foundry_breakers`, and
+   its head trait **Slagcutter** (data, Homeground's way) mines Foundry stone faster. Its one verb is the boss plan's:
+   it is the metal that cuts the Foundry. The breaker line is not narrowed: cobalt and its alloys stay in the tag, so
+   the Act 5 stone rule (above, #1325) holds, but they only pass it; Slagcutter is what no other head has.
+2. **The Regent's Ember fires cobalt into Cinderite**: the Ember and four `#c:ingots/cobalt` on the stump make four
+   Cinderite ingots (`exile_frontier:cinderite_ingot_from_ember`). Rule 9's "opens Cinderite" without a new block: the
+   Regent's drop is the first stack and each Ember is four more. The ledger's "and Create's superheated tier" is
+   dropped: superheat is the blaze cake's at Act 4 (create-core.csv), so gating it on an Act 5 core would move a
+   dozen Act 4 rows. Ian may still want an Ember-only heat; that would be its own issue.
+3. **The Orrery Gimbal opens wings**: Tinkers' wings modifier takes the Gimbal in place of its two cobalt ingots
+   (wing membrane, Gimbal, two phantom membranes). The modifier stays Act 8 (the membrane is the End ship's); the
+   Gimbal, kept from Act 5, is the boss gate on armoured flight. Slime wings stay the membrane-only road.
+4. **The Tuned Core** keeps the backpack as its use; the brass tier and Starfall craters it was meant to open stay
+   unread (the issue's done-criteria name only the three Act 5 items).
+
+**The Quiet's way in and the porcelain shard (#1338).**
+
+5. **Breaches stand in the open, from the Frontier ring out.** The smallest sound way in, with the code that exists:
+   `exile_scp:overworld_breach` places a two-high column of the existing breach block (the one `BreachBlock` and
+   `Quiet.travel` already run) on sturdy, dry Overworld ground, about one in 192 chunks, held to the Frontier ring
+   and beyond by Exile Wilderness's ring filter, so the Quiet opens at Act 3-4 as the Composer's bestiary says. Walk
+   in, arrive at the plaza; the plaza's breach takes you back two steps from where you came in. No structure, no new
+   block, no item. Not taken: a containment-site structure around each breach (Ian may want one, as its own issue),
+   or a breach opened by a rite or a boss.
+6. **The porcelain shard is an alchemy ingredient**, as its family's other drops are: the shell of a thing that hunts
+   by sight walks a brew south (two legs, 3 map units) toward the veil draught, which hides you from sight.
+
+## Palm fronds (#1313)
+
+1. **Each palm has its own frond sprite**, drawn for Dynamic Trees' palm UV (rows 0-3 one frond from trunk to tip,
+   rows 4-15 the crown's tuft; `tools/textures/designs_palms.py`, family `palm_fronds`): Beachparty's palm lush and
+   drooping with a pale midrib; Fish of Thieves' coconut palm lower and heavier, straw rachis, old leaflets
+   yellowing; Spawn's date palm stiff, upright and spined, in greys because Spawn tints date leaves with the grass
+   colour and Dynamic Trees passes that tint to the fronds; Blooming Nature's fan palm a petiole and a pleated fan.
+   The coconut palm no longer borrows Fish of Thieves' top-down frond sprite, whose layout doesn't fit the UV.
+2. **Ramps from the palette**: foliage (beach and coconut), rope (coconut rachis), biomass (fan), the grey leaves
+   ramp (date). The sapling and the leaves block keep each mod's own leaves texture.
+
+## Electric Heater (#1343; lane heater105)
+
+Call 1 of [design-calls-power-tiers.md](design-calls-power-tiers.md): re-feed one part of a heat line. Code: Exile Core
+`power.ElectricHeater` and `ElectricHeaterBlockEntity` (registered from `compat.CreateCompat`, since the block carries
+Create's own heat property); rates in exile-rules `units.ElectricHeat`.
+
+1. **One verb: heats from a wire.** FE on any side fills a one-second buffer (500 FE). While a basin stands on it or a
+   turning fan's air passes through it, it draws 25 FE/t (a burner's 50 kW) and is Heated (Create's KINDLED). With no
+   user it draws nothing and goes cold, so an idle line costs no power. It looks for a user once a second.
+2. **Create reads it with no mixin.** It carries `BlazeBurnerBlock.HEAT_LEVEL`, which the basin reads below itself.
+   For the fan it is in `create:fan_processing_catalysts/blasting` (Create wants FADING or more, so a cold heater is no
+   catalyst) and `create:fan_transparent` (it is a full cube, and the air must pass on to the items beyond it). A fan
+   counts as a user when its air current's bounds hold the heater and it turns; the scan runs 20 blocks along each
+   axis, Create's own fan reach.
+3. **Never a boiler heater.** It is in neither Create's `BoilerHeater` registry nor `create:passive_boiler_heaters`, so a
+   boiler over it reads no heat (rule 5; the motor stays the one way from FE to rotation).
+4. **The beam face is kept free.** Its FE face answers every side but the null one, which is how Oritech's laser asks;
+   a beam therefore never fills the wire buffer, and #1344 can give the beam its own road to Superheated.
+5. **Recipe:** ring 4 (4x3) at the workbench, Act 3, Engineering 15: four copper plates over two copper spools (the
+   coil) set in six fireproof bricks (the lining). Build XP 8, the electric pump's.
+6. **Feedback** (Cues, no text): coming on, a fire-charge puff and a few flames; going off, a wisp of smoke. While hot,
+   flames flicker over the grille and the coil ticks. Textures show the coil dull, ember (Heated) or blue-white
+   (Superheated, for #1344).
+7. **Art** from `tools/textures/fe_machines.py`: fireproof brick courses between copper bands with a barred grille over
+   the coil; a copper top round a square-wound coil; a plain copper underside.
+8. **Tests** (not run: agent test runs are on hold): exile-rules `ElectricHeatTest` (passes); GameTests in
+   `compat.ElectricHeaterGameTest` (batch `exile_electric_heater`, needs Create: `-PwithIntegratedFarming`):
+   `aWiredHeaterUnderABasinMixesBrass`, `anUnwiredHeaterMixesNothing`, `aFanThroughAWiredHeaterBlasts`,
+   `itNeverHeatsABoiler`.
+9. **create-core hook 1** (the coal burner's look) is not touched: the heater is its own block, not a burner reskin.
+
+## Power, not redstone signals, in every mod's text (#1352; lane smalls104)
+
+Ian chose the word **power** (30 Nov). Defaults taken for the pack-wide sweep:
+
+1. **A generator, not hand edits:** `tools/lang/power_words.py` reads every installed jar's `en_us.json` and guide-book
+   files (IE's manual, AE2's guide, Patchouli books) and writes only what changes into Exile Core's built-in top pack
+   `resourcepacks/power_words`. `--check` fails on a stale file or on any string still saying redstone
+   signal/pulse/control/power or signal strength.
+2. **Wording:** "a redstone signal" becomes "power" ("emits power", "with power", "Power: Inverted"); "a redstone
+   pulse" "a pulse of power"; "redstone control" "power control"; "powered by redstone" "powered"; "signal strength"
+   "power level". Block and item names (Redstone Link, Redstone Relay, Redstone Comparator, Redstone Root) stay.
+3. **One owner per key:** the one_resonance namespaces (Botania, Ars Nouveau, Neo Vitae, Iron's Spells, Apotheosis)
+   get the same rules inside `one_resonance.py`, plus the hand-written strings from 67b3a001
+   (`tools/lang/power_words_hand.json`), so the two top packs never override the same key. Ars Nouveau's Redstone
+   Signal glyph reads **Power Source**.
+
+## Wild maple sap taps (#1311)
+
+1. **Wild maples tap like the rubber tree.** A Dynamic Trees pod (`exile_core:maple_sap_tap`) grows on maple trunks
+   of radius 3 and up, on all four maple species. It fills over three ages and shows a sap patch when full. A glass
+   bottle at a full tap gives Autumnity's sap bottle and empties the tap. Anything else does nothing, and bone meal
+   doesn't hurry it. `RubberTapping` became a small table of taps (pod tag, held item, yield), so latex and sap share
+   one handler. Sap keeps its role: it boils into the pack's one maple syrup. Sappy maple logs stay as Autumnity's
+   placed-log route.
+
+## A beam on the Electric Heater (#1344; lane heater105)
+
+Call 2 of [design-calls-power-tiers.md](design-calls-power-tiers.md): the beam's heat-at-a-point verb on the heater
+from #1343. Code: `power.ElectricHeaterBlockEntity`; rates in exile-rules `units.ElectricHeat`, beside `LaserPower`.
+
+1. **The beam's own road, not the wire's.** The heater joins `#oritech:laser_powered`. Its FE face answers no null
+   side, so the laser finds no energy store and hands the beam to Oritech's `BeamSinks`, which fills the heater's
+   `BeamCharge` (the quantum link's charge, reused). While the charge covers 100 FE a tick and something uses the
+   heat, it is Superheated (Create's SEETHING) and draws 100 FE/t from the charge; the wire rests meanwhile.
+2. **100 FE/t (200 kW):** inside one stock Enderic Laser (128 FE/t, 256 kW), so one emitter does it, and a laser slowed
+   by addons or shared by mirrors may not. The charge holds 20 ticks (2,000 FE), so Superheated ends within a second of
+   the beam (the quantum link's 100-tick charge would have held it five).
+3. **Act 7 by its parts.** The heater stays an Act 3 block; the beam is the gate (the laser is Act 7). A mechanic row
+   (`mechanic:electric_heater_beam`) records it in the ledger. Blaze cakes stay the Act 4 road.
+4. **Still never a boiler heater**, at SEETHING too (`itNeverHeatsABoiler` covers every heat).
+5. **Feedback** (Cues, no text): going Superheated, a higher fire-charge puff and soul flames; while it lasts,
+   soul-blue flames over the grille and the blue-white coil texture.
+6. **Tests:** exile-rules `ElectricHeatTest` (passes); GameTests in `compat.ElectricHeaterGameTest` (not run: agent test
+   runs are on hold), with a stand-in beam of 128 FE a tick into the charge, as Oritech's sink gives it:
+   `aBeamOnAHeaterUnderABasinMeltsCobblestone`, `aWiredHeaterNeverMeltsCobblestone`,
+   `itIsSuperheatedOnlyWhileABeamFeedsIt`. A run with a real laser needs Oritech in the dev run.

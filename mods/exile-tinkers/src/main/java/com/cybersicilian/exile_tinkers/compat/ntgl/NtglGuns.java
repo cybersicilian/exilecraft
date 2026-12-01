@@ -5,17 +5,22 @@ import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
+import com.cybersicilian.exile_tinkers.gunsmith.ShotMemory;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.nukateam.ntgl.common.data.WeaponData;
 import com.nukateam.ntgl.common.data.attachment.IAttachment;
 import com.nukateam.ntgl.common.event.GunFireEvent;
+import com.nukateam.ntgl.common.foundation.entity.ProjectileEntity;
 import com.nukateam.ntgl.common.foundation.init.NtglComponents;
 import com.nukateam.ntgl.common.foundation.item.WeaponItem;
 import com.nukateam.ntgl.common.util.util.WeaponStateHelper;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -23,9 +28,11 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 /**
  * NTGL, the runtime of Create: Gunsmithing's guns. A gun's numbers are a per-stack override NTGL merges over the gun's
@@ -62,8 +69,57 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         NeoForge.EVENT_BUS.addListener((GunFireEvent.Post e) -> {
             if (!e.isClient()) {
                 GunWear.fired(e.getStack());
+                ShotMemory.fired(e.getEntity());
             }
         });
+        NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e) -> {
+            if (!e.getLevel().isClientSide() && !e.loadedFromDisk() && e.getEntity() instanceof ProjectileEntity p) {
+                perShot(p);
+            }
+        });
+    }
+
+    /**
+     * The forms' conditional signatures on one NTGL round, as it is spawned (#727). NTGL posts no per-shot event it
+     * reads back (its {@code GunProjectileSpawnEvent} is never fired), but each round joins the level before its
+     * first tick and before the shot spends its ammo, so the shooter's state here is the shot's. Damage goes on the
+     * round's own damage multiplier, bullet speed on its velocity (sent to clients with the spawn). Spread, fire rate,
+     * reload and extra projectiles are read from the gun's config before any round exists, so they stay build-time
+     * (docs/gun-forms.md, Known limits). Every form damage effect is a multiplier; a flat add would be dropped.
+     */
+    static void perShot(ProjectileEntity round) {
+        if (!(round.getShooter() instanceof LivingEntity shooter) || round.getWeapon().isEmpty()) {
+            return;
+        }
+        ItemStack gun = round.getWeapon();
+        int left = WeaponStateHelper.getAmmoCount(new WeaponData(gun, shooter));
+        Map<GunForm.Stat, GunForm.Change> extra = ShotMemory.beyondBuild(shooter, gun, left);
+        GunForm.Change damage = extra.get(GunForm.Stat.DAMAGE);
+        if (damage != null && DAMAGE_MULTIPLIER != null) {
+            try {
+                DAMAGE_MULTIPLIER.setFloat(round, DAMAGE_MULTIPLIER.getFloat(round) * (float) damage.multiply());
+            } catch (IllegalAccessException ex) {
+                ExileTinkers.LOGGER.warn("NTGL round damage not scaled", ex);
+            }
+        }
+        GunForm.Change speed = extra.get(GunForm.Stat.BULLET_SPEED);
+        if (speed != null) {
+            round.setDeltaMovement(round.getDeltaMovement().scale(speed.multiply()));
+        }
+    }
+
+    /** NTGL's protected per-round damage multiplier ({@code ProjectileEntity.getDamage} multiplies by it). */
+    private static final Field DAMAGE_MULTIPLIER = damageMultiplier();
+
+    private static Field damageMultiplier() {
+        try {
+            Field f = ProjectileEntity.class.getDeclaredField("damageMultiplier");
+            f.setAccessible(true);
+            return f;
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            ExileTinkers.LOGGER.warn("NTGL's ProjectileEntity.damageMultiplier not found; forms' per-shot damage is off", ex);
+            return null;
+        }
     }
 
     @Override

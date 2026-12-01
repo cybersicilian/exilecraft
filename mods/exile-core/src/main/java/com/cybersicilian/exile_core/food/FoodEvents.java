@@ -150,6 +150,16 @@ public final class FoodEvents {
         attr.addOrUpdateTransientModifier(new AttributeModifier(id, amount, op));
     }
 
+    /** Salting a raw cut ({@code SaltRecipe}): the progression's "Salt" (#907). */
+    @SubscribeEvent
+    public void onSalted(PlayerEvent.ItemCraftedEvent event) {
+        ItemStack out = event.getCrafting();
+        if (event.getEntity() instanceof ServerPlayer player && out.has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())
+                && FoodStacks.food(out) != null) {
+            com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:salted", out);
+        }
+    }
+
     /** Taking cooked food out of a furnace or smoker is cooking it. */
     @SubscribeEvent
     public void onSmelted(PlayerEvent.ItemSmeltedEvent event) {

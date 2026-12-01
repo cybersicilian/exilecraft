@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
+import com.cybersicilian.exile_tinkers.gunsmith.ShotMemory;
+import com.cybersicilian.exile.rules.gunsmithing.GunForm;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -120,6 +122,40 @@ public final class CgsGunGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    /**
+     * A Kickwell-lock nailgun hits harder in the air (#727): its airborne x1.6 is not baked into the NTGL override,
+     * and is what each round gets as it spawns (NtglGuns.perShot reads ShotMemory.beyondBuild).
+     */
+    @GameTest(template = "empty")
+    public static void kickwellNailgunHitsHarderInTheAir(GameTestHelper helper) {
+        if (skipped(helper)) {
+            return;
+        }
+        ItemStack plain = built(helper, "tconstruct:iron");
+        ItemStack gun = new ItemStack(item("cgs:nailgun"));
+        GunBuild.Piece iron = new GunBuild.Piece("tconstruct:iron", ForgeQuality.PLAIN);
+        Gunsmith.rebuild(gun, new GunBuild(iron, new GunBuild.Piece("tconstruct:iron", ForgeQuality.PLAIN,
+                java.util.Optional.of(ResourceLocation.fromNamespaceAndPath(ExileTinkers.MODID, "lock/kickwell"))),
+                new GunBuild.Piece("tconstruct:wood", ForgeQuality.PLAIN), ForgeQuality.PLAIN, ForgeQuality.PLAIN),
+                helper.getLevel().registryAccess());
+        ServerPlayer shooter = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "cgs_kickwell");
+        try {
+            shooter.setOnGround(true);
+            var grounded = ShotMemory.beyondBuild(shooter, gun, 9);
+            shooter.setOnGround(false);
+            var air = ShotMemory.beyondBuild(shooter, gun, 9).get(GunForm.Stat.DAMAGE);
+            if (Math.abs(damage(gun) - damage(plain)) > 1e-4) {
+                helper.fail("the airborne bonus leaked into the built damage: " + damage(gun) + " vs " + damage(plain));
+            } else if (!grounded.isEmpty() || air == null || Math.abs(air.multiply() - 1.6) > 1e-9) {
+                helper.fail("Kickwell per shot: grounded " + grounded + ", airborne " + air);
+            } else {
+                helper.succeed();
+            }
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(shooter);
+        }
     }
 
     static boolean skipped(GameTestHelper helper) {

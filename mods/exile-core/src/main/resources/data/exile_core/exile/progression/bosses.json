@@ -27,6 +27,11 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:abbot_core",
+      "act": 9,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:ascent_gate",
       "act": 4,
       "change": "hide"
@@ -273,6 +278,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:gearwork_heart",
+      "act": 3,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"
@@ -288,9 +298,34 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:key_of_current",
+      "act": 10,
+      "change": "hook"
+    },
+    {
+      "id": "exile_frontier:key_of_heat",
+      "act": 10,
+      "change": "hook"
+    },
+    {
+      "id": "exile_frontier:key_of_light",
+      "act": 10,
+      "change": "hook"
+    },
+    {
+      "id": "exile_frontier:key_of_motion",
+      "act": 10,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:kindled_crucible",
       "act": 5,
-      "change": "keep"
+      "change": "recipe"
+    },
+    {
+      "id": "exile_frontier:loom_core",
+      "act": 9,
+      "change": "hook"
     },
     {
       "id": "exile_frontier:mossy_forge_bricks",
@@ -373,9 +408,14 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:splinter_core",
+      "act": 2,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:storm_lens",
       "act": 5,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "exile_frontier:tolling_ring_spawn_egg",
@@ -386,6 +426,11 @@
       "id": "exile_frontier:tuned_core",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:walker_core",
+      "act": 9,
+      "change": "hook"
     },
     {
       "id": "immersive_portals:nether_portal_block",
