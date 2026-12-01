@@ -100,7 +100,10 @@ changes what data cannot:
    stays a soft dependency, as in `Cues`), and a machine names its slots' ghosts in `ScreenProvider.getGhostItems`:
    the basic generator's fuel (`Ghosts.fuel()`, the pack's solid fuel), the bio generator's and reactor fuel port's
    recipe inputs, the absorber port's coolant tag, the fertilizer's fertilizer tag, the catalyst's enchanted book, and
-   the small tank's empty and full bucket. A rule, not `getNoItemIcon` sprites, so fuel looks the same in every screen.
+   the small tank's empty and full bucket, and the fluid generators' (fuel, lava) container slot, a filled bucket of
+   each fluid they burn. A rule, not `getNoItemIcon` sprites, so fuel looks the same in every screen. The charger's and
+   energy storages' slot shows Exile Core's `chargeable` silhouette from data (`exile_core/exile_ghosts/oritech.json`),
+   and the armor slots beside a machine screen show vanilla's empty armor and shield icons (`OritechScreenHandler`).
 13. **Laser power, the third grid (#1104, `docs/progression/design-calls-laser-power.md`).** The Enderic Laser powers
    only blocks in `#oritech:laser_powered` (the atomic forge, bedrock extractor, arcane catalyst, Schrödinger's safe,
    the accelerator's motors and the new receiver; Exile Core adds AE2's quantum link and spatial IO port and the

@@ -88,6 +88,21 @@ public final class Ghosts {
         return List.copyOf(out.values());
     }
 
+    /** One filled bucket of each fluid a recipe type burns, in recipe order (a fluid generator's container slot). */
+    public static List<ItemStack> filledBy(@Nullable Level level, OritechRecipeType type) {
+        if (level == null) return List.of();
+        Map<Item, ItemStack> out = new LinkedHashMap<>();
+        for (var recipe : level.getRecipeManager().getAllRecipesFor(type)) {
+            var fluid = recipe.value().getFluidInput();
+            if (fluid == null || fluid.isEmpty()) continue;
+            for (var stack : fluid.getFluidStacks()) {
+                Item bucket = stack.getFluid().getBucket();
+                if (bucket != Items.AIR) out.putIfAbsent(bucket, new ItemStack(bucket));
+            }
+        }
+        return List.copyOf(out.values());
+    }
+
     /** Plain stacks of some items. */
     public static List<ItemStack> of(Item... items) {
         return Arrays.stream(items).map(ItemStack::new).toList();

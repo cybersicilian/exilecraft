@@ -1694,3 +1694,13 @@ a menu opened, a block broken, a loot roll, a loom craft), never on a timer.
 Tests: unit `MachinePaceTest` (manifold) and `ResonancePowerTest.anArcanaBuildersCoilDrawsMoreFromEachMb`
 (exile-rules) pass. GameTests written, not run (agent runs on hold): `ResonanceCoilGameTest.anAttunedCoilMakesMoreFromEachMb`,
 `PassiveVerbsGameTest.aCrystalClusterIsArcanasYield`, `PassiveVerbsGameTest.aChestsExtraFindGrowsOnlyAStackableStack`.
+## Ghost icons for other mods' slots (#277; lane ghosts84)
+
+1. **Other mods' slots get their ghosts as data**, `assets/<ns>/exile_ghosts/*.json` (Exile Core `GhostTable`): menu id,
+   slot index, and items, tags, the pack fuel picture or a sprite. A slot needs a line, not compat code; each file also
+   records the slots audited and left alone (`_audit`).
+2. **A slot whose items have no one picture shows a drawn silhouette** in vanilla's empty-slot style (1 px grey
+   outline, `tools/textures/ghost_slot_icons.py`). First one: `chargeable`, a cell with a bolt, for Oritech's charger
+   and energy storages, rather than cycling whatever happens to hold energy (Oritech's energy tools are hidden).
+3. **Left without ghosts:** slots that take anything, ghost-item filters, the Arcane Anvil (many unrelated input
+   pairs) and the Lunch Basket (food-only storage: a ghost in every slot would be noise).

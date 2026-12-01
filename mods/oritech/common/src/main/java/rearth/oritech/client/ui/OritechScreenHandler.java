@@ -10,6 +10,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.resources.ResourceLocation;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -127,6 +130,11 @@ public class OritechScreenHandler extends AbstractContainerMenu implements Machi
         }
     }
     
+    /** The empty armor and offhand slots' icons, as the player's inventory shows them: feet, legs, chest, head, offhand. */
+    private static final ResourceLocation[] EMPTY_ARMOR_ICONS = {InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS,
+            InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS, InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE,
+            InventoryMenu.EMPTY_ARMOR_SLOT_HELMET, InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD};
+    
     private void buildItemSlots() {
         // Machine inventory slots
         for (var slot : screenData.getGuiSlots()) {
@@ -149,6 +157,11 @@ public class OritechScreenHandler extends AbstractContainerMenu implements Machi
                             return super.mayPlace(stack) && armorItem.getEquipmentSlot().getIndex() == armorIndex;
                         }
                         return false;
+                    }
+                    
+                    @Override
+                    public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() { // Friendsgiving 2027 (#277): vanilla's own
+                        return Pair.of(InventoryMenu.BLOCK_ATLAS, EMPTY_ARMOR_ICONS[armorIndex]);
                     }
                 });
                 armorSlots.add(slot.index);

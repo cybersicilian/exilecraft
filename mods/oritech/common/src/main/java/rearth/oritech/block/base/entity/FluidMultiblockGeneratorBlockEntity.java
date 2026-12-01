@@ -20,6 +20,7 @@ import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
 import rearth.oritech.init.recipes.OritechRecipe;
 import rearth.oritech.init.recipes.OritechRecipeType;
+import rearth.oritech.util.Ghosts;
 import rearth.oritech.util.InventorySlotAssignment;
 import rearth.oritech.util.StackContext;
 
@@ -156,6 +157,11 @@ public abstract class FluidMultiblockGeneratorBlockEntity extends MultiblockGene
     @Override
     public boolean inputOptionsEnabled() {
         return false;
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.filledBy(level, getOwnRecipeType()) : null; // a full container of a fluid it burns
     }
     
     @Override
