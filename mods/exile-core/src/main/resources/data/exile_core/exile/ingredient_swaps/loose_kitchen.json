@@ -1,0 +1,7 @@
+{
+  "_comment": "Duplicate staples (#1590). Seed Delight's cherry is Vinery's, so its cherry jam jar, cherry pork, cherry ice cream and milk cherry mousse take the one cherry. Farmer's Delight's wheat dough was merged into Create's dough on 29 Nov while five recipes still asked for it by id: Goety Delight's dumpling and Twilight Delight's aurora dumplings, fried hydra chop and ghast fries take any wheat dough (Delightful Creators' dumpling line has its own override, data/delightfulcreators/recipe/sequenced_assembly/dumplings.json, since a sequenced assembly's starting ingredient was not checked to be re-pointable). The eight ingredients here are in cooking pot and shapeless recipes, which hand out their real list (CookingPotRecipe.getIngredients returns the field; read from the jar).",
+  "swaps": {
+    "seeddelight:cherry": "vinery:cherry",
+    "farmersdelight:wheat_dough": "#c:foods/dough/wheat"
+  }
+}

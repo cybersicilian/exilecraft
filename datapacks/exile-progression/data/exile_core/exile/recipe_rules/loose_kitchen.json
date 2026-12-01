@@ -1,0 +1,12 @@
+{
+  "_comment": "Duplicate dishes and staples (#1590, the loose ends of #1403, 2026-12-01): each id here made or cut a dish the ledger merges into its twin. Bakery's apple pie (the stove bake and its slicing) is Farmer's Delight's; Brewery's potato salad is Rustic Delight's; Rustic Delight's cooking oil is Cultural Delights' bottle and its fried fish Crabber's Delight's; Seed Delight's cherry crate is Vinery's cherry bag. Our own converted recipes for the other merged dishes were deleted from the data pack (see docs/progression/families/letsdo.md, 'Duplicate dishes'). tconstruct:compat/wheat_dough cast Farmer's Delight's wheat dough, merged into Create's dough on 29 Nov: nothing makes the merged dough now (the Recipe Tome cuts back into create:dough).",
+  "remove": [
+    "emi_letsdo_compat:cake_cut/apple_pie_cake_cut",
+    "farm_and_charm:crafting_bowl/potato_salad",
+    "farm_and_charm:stove/apple_pie",
+    "rusticdelight:cooking/cooking_oil",
+    "rusticdelight:cooking/fried_fish",
+    "seeddelight:m_cherry_crate",
+    "tconstruct:compat/wheat_dough"
+  ]
+}

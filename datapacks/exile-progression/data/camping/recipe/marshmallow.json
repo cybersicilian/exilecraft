@@ -3,14 +3,14 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "wok_and_bowl:rice_ball_rice"
+      "item": "minecraft:sugar"
     },
     {
-      "item": "minecraft:kelp"
+      "item": "minecraft:egg"
     }
   ],
   "result": {
-    "count": 1,
-    "id": "wok_and_bowl:rice_ball"
+    "count": 4,
+    "id": "create_confectionery:marshmallow"
   }
 }

@@ -77,9 +77,9 @@ alpinewhispers,alpinewhispers:winter_hat,Winter Hat,item,-,Cut,,,,cut,datapack,T
 alpinewhispers,alpinewhispers:winter_magic_music_disc,Music Disc,item,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
 bakery,bakery:apple_cupcake,Apple Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:apple_cupcake_block,Apple Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:apple_jam,Apple Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:apple_pie,Apple Pie,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:apple_pie_slice,Slice of Apple Pie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:apple_jam,Apple Jam,block,1,Merged into fruitsdelight:apple_jam,,,,merge,datapack,fruitsdelight:apple_jam,"Rule 1 (#1590): the same jam twice. Fruits Delight's bottle is the pack's (a food row; the pot, Create's mixer and spout make it). Bakery's pot recipe is gone; pudding takes either mod's jam, the apple cupcake is topped from the bottle, and bread with apple jam is Fruits Delight's jam bread"
+bakery,bakery:apple_pie,Apple Pie,block,1,Merged into farmersdelight:apple_pie,,,,merge,datapack,farmersdelight:apple_pie,"Rule 1 (#1590): the same pie twice. Farmer's Delight's is the pack's (food rows, Delightful Creators assembles it). Bakery's stove bake and its slicing are gone; nothing else took it"
+bakery,bakery:apple_pie_slice,Slice of Apple Pie,item,1,Merged into farmersdelight:apple_pie_slice,,,,merge,datapack,farmersdelight:apple_pie_slice,Rule 1 (#1590): the slice of the merged pie; Farmer's Delight's slice has the food row
 bakery,bakery:baguette,Baguette,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:baguette_block,Baguette,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:baked_sweet_dough,Baked Sweet Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -127,7 +127,7 @@ bakery,bakery:donut,Donut,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cookin
 bakery,bakery:dough,Dough,item,0,Merged into create:dough,,,,merge,none,create:dough,"Rule 1 (#1384): two mods' dough. No recipe makes or takes it (Bakery's bakes ask for #bakery:dough, which is the pack's dough), so there is nothing to move"
 bakery,bakery:drawer,Drawer,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:faucet,Faucet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:glowberry_jam,Glowberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:glowberry_jam,Glowberry Jam,block,1,Merged into fruitsdelight:glowberry_jam,,,,merge,datapack,fruitsdelight:glowberry_jam,"Rule 1 (#1590): the same jam twice; Fruits Delight's bottle is the pack's. Bakery's pot recipe is gone; pudding takes either mod's jam, and bread with it is Fruits Delight's jam bread (no other recipe took it)"
 bakery,bakery:glowberry_pie_slice,Slice of Glowberry Tart,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:glowberry_tart,Glowberry Tart,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:grilled_bacon_sandwich,Grilled Bacon Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -166,7 +166,7 @@ bakery,bakery:sweetberry_cookie_block,Sweetberry Glazed Cookies,block,1,"Act 1 k
 bakery,bakery:sweetberry_cupcake,Sweetberry Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:sweetberry_cupcake_block,Sweetberry Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:sweetberry_glazed_cookie,Sweetberry Glazed Cookie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:sweetberry_jam,Sweetberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_jam,Sweetberry Jam,block,1,Merged into fruitsdelight:sweetberry_jam,,,,merge,datapack,fruitsdelight:sweetberry_jam,"Rule 1 (#1590): the same jam twice; Fruits Delight's bottle is the pack's. Bakery's pot recipe is gone; pudding takes either mod's jam, the sweetberry cake, cookie and cupcake are topped from the bottle, and bread with it is Fruits Delight's jam bread"
 bakery,bakery:toast,Toast,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:toast_block,Toast,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:tray,Tray,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -809,7 +809,7 @@ brewery,brewery:dried_corn,Dried Corn,block,0,"Act 0 fields, Farming 1; drying a
 brewery,brewery:dried_oat,Dried Oat,block,1,"Act 1 fields, Farming 5; drying at the silo",,farming,5,keep,none,,Keg ingredients; paced: material-acts
 brewery,brewery:dried_wheat,Dried Wheat,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
 brewery,brewery:dumplings,Dumplings,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:fried_chicken,Fried Chicken,block,3,"Act 3 carpentry bench, Construction 15",exile:carpentry_bench,construction,15,keep,none,,paced: material-acts
+brewery,brewery:fried_chicken,Fried Chicken,block,3,Merged into rusticdelight:fried_chicken,,,,merge,datapack,rusticdelight:fried_chicken,"Rule 1 (#1590): the same plate twice. Rustic Delight's is the pack's (a food row; fried in oil and batter). Brewery's pot recipe is gone; nothing took it, and the Booze that dropped it is cut"
 brewery,brewery:gingerbread,Gingerbread,block,3,"Act 3 carpentry bench, Construction 15",exile:carpentry_bench,construction,15,keep,none,,paced: material-acts
 brewery,brewery:half_chicken,Half Chicken,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:hops,Hops,item,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
@@ -821,7 +821,7 @@ brewery,brewery:patterned_carpet,Patterned Carpet,item,0,"Act 0 carpentry bench,
 brewery,brewery:patterned_carpet_block,Patterned Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:patterned_wool,Patterned Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:pork_knuckle,Pork Knuckle,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
-brewery,brewery:potato_salad,Potato Salad,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+brewery,brewery:potato_salad,Potato Salad,block,0,Merged into rusticdelight:potato_salad,,,,merge,datapack,rusticdelight:potato_salad,Rule 1 (#1590): the same plate twice. Rustic Delight's is the pack's (a food row). Brewery's mixing bowl recipe is gone; nothing took it
 brewery,brewery:pretzel,Pretzel,item,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 brewery,brewery:sausage,Sausage,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:sideboard,Sideboard,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -844,7 +844,7 @@ camping,camping:enderpack,Enderpack,block,-,Cut,,,,cut,datapack,sophisticatedbac
 camping,camping:goodybag,Goodybag,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 camping,camping:grill,Grill,block,-,Cut,,,,cut,datapack,barbequesdelight:grill,One grill
 camping,camping:large_backpack,Hiking Backpack,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
-camping,camping:marshmallow,Marshmallow,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+camping,camping:marshmallow,Marshmallow,item,0,Merged into create_confectionery:marshmallow,,,,merge,datapack,create_confectionery:marshmallow,"Rule 1 (#1590): the same staple twice. Create Confectionery's is the pack's (a food row, six recipes take it). Camping's hand recipe (sugar and an egg) now makes it, and Camping's stick and campfire roast take it"
 camping,camping:marshmallow_on_a_stick,Marshmallow on a Stick,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 camping,camping:marshmallow_on_a_stick_charred,Marshmallow On A Stick Charred,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 camping,camping:marshmallow_on_a_stick_melted,Marshmallow On A Stick Melted,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -921,7 +921,7 @@ candlelight,candlelight:chicken_teriyaki,Chicken Teriyaki,item,3,"Act 3 kitchen,
 candlelight,candlelight:chicken_with_vegetables,Chicken with Vegetables,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chicken_with_vegetables_1,Chicken With Vegetables 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chicken_with_vegetables_2,Chicken With Vegetables 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
-candlelight,candlelight:chocolate_box,Chocolate Box,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
+candlelight,candlelight:chocolate_box,Chocolate Box,block,1,Merged into bakery:chocolate_box,,,,merge,datapack,bakery:chocolate_box,"Rule 1 (#1590): the same box of chocolates twice, both a placed box with six fill stages. Bakery's is the pack's (Bakery makes the truffles that fill it). Its board recipe is gone; nothing took it"
 candlelight,candlelight:chocolate_mousse,Mousse au Chocolat,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:cloche,Cloche,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_counter,Cobblestone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
@@ -1132,7 +1132,7 @@ farm_and_charm,farm_and_charm:oatmeal_with_strawberries,Oatmeal with Strawberrie
 farm_and_charm,farm_and_charm:onion,Onion,item,0,Merged into farmersdelight:onion,,,,merge,datapack,farmersdelight:onion,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:onion_bag,Bag of Onions,block,0,Merged into farmersdelight:onion_crate,,,,merge,datapack,farmersdelight:onion_crate,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:onion_crop,Onion Crop,block,0,Merged crop,,,,hide,datapack,Farmer's Delight's crop,"Its seed merged into Farmer's Delight's, so the block is never planted"
-farm_and_charm,farm_and_charm:onion_soup,Onion Soup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:onion_soup,Onion Soup,item,1,Merged into farmersdelight:onion_soup,,,,merge,datapack,farmersdelight:onion_soup,Rule 1 (#1590): the same soup twice in the same pot (bread and two onions; Farmer's Delight's adds milk). Its pot recipe and food row are gone. Its row gave warm_belly; Farmer's Delight's gives no table effect
 farm_and_charm,farm_and_charm:packed_dirt,Packed Dirt,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:pasta_with_onion_sauce,Pasta with Onion Sauce,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:pet_bowl,Pet Bowl,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
@@ -1955,7 +1955,7 @@ meadow,meadow:cheese_form,Cheese Press,block,-,Cut,,,,cut,datapack,expandeddelig
 meadow,meadow:cheese_roll,Cheese Roll,item,3,"Act 3 kitchen: cask cheese, Cooking 15",exile:kitchen,cooking,15,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it); paced: material-acts
 meadow,meadow:cheese_sandwich,Cheese Sandwich,item,0,Merged into expandeddelight:cheese_sandwich,,,,merge,datapack,expandeddelight:cheese_sandwich,Recipes off; recipes that took it take the pack's item
 meadow,meadow:cheese_slice,Cheese Slice,item,0,Merged into expandeddelight:cheese_slice,,,,merge,datapack,expandeddelight:cheese_slice,Recipes off; recipes that took it take the pack's item
-meadow,meadow:cheese_stick,Cheese Stick,item,1,"Act 1 kitchen: cask cheese, Cooking 5",exile:kitchen,cooking,5,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it)
+meadow,meadow:cheese_stick,Cheese Stick,item,2,"Act 2 kitchen: bread dipped in a fondue pot of cask cheese, Cooking 10",exile:kitchen,cooking,10,keep,none,,"Dishes made with the cask's cheese (Meadow's cheeses merged into it); the cask opens at Act 2, so this does too (#1590)"
 meadow,meadow:cheese_tart,Cheese Tart,block,3,"Act 3 kitchen: cask cheese, Cooking 15",exile:kitchen,cooking,15,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it); paced: material-acts
 meadow,meadow:cheese_tart_slice,Cheese Tart Slice,item,3,"Act 3 kitchen: cask cheese, Cooking 15",exile:kitchen,cooking,15,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it); paced: material-acts
 meadow,meadow:cheese_wheel,Cheese Wheel,block,0,Merged into expandeddelight:cheese_wheel,,,,merge,datapack,expandeddelight:cheese_wheel,Recipes off; recipes that took it take the pack's item
@@ -2199,7 +2199,7 @@ wok_and_bowl,wok_and_bowl:chopped_pork,Chopped Pork,item,2,"Act 2 kitchen, Cooki
 wok_and_bowl,wok_and_bowl:cured_meat,Cured Meat,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:cut_cod,Cut Cod,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:cut_salmon,Cut Salmon,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:egg_fried_rice,Egg Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:egg_fried_rice,Egg Fried Rice,item,2,Merged into kaleidoscope_cookery:egg_fried_rice,,,,merge,datapack,kaleidoscope_cookery:egg_fried_rice,Rule 1 (#1590): the same dish twice in the same pot (Kaleidoscope's cooks both): egg and rice. Kaleidoscope's has the table effect and sits in village chests. Its recipe and food row are gone; nothing took it
 wok_and_bowl,wok_and_bowl:fermented_sauce,Fermented Sauce,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:fish_bones,Fish Bones,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:fish_stir_fry,Fish Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2222,7 +2222,7 @@ wok_and_bowl,wok_and_bowl:raw_sweet_bun,Raw Sweet Bun,item,2,"Act 2 kitchen, Coo
 wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rice,Rice,item,0,Merged into farmersdelight:rice,,,,merge,datapack,farmersdelight:rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_bag,Rice Bag,block,0,Merged into farmersdelight:rice_bag,,,,merge,datapack,farmersdelight:rice_bag,Recipes off; recipes that took it take the pack's item
-wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,Merged into culturaldelights:rice_ball,,,,merge,datapack,culturaldelights:rice_ball,Rule 1 (#1590): the same plate twice (rice wrapped in kelp); Cultural Delights' adds the salmon and berry filling. Its board recipe and food row are gone; nothing took it
 wok_and_bowl,wok_and_bowl:rice_bundle,Rice Bundle,block,0,Merged into farmersdelight:rice_bale,,,,merge,datapack,farmersdelight:rice_bale,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_crop,Rice,block,0,Merged crop,,,,hide,datapack,Farmer's Delight's crop,"Its seed merged into Farmer's Delight's, so the block is never planted"
 wok_and_bowl,wok_and_bowl:rice_paddy,Rice Paddy,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
