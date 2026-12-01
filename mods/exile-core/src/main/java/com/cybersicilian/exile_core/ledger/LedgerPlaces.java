@@ -9,32 +9,49 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * The Ledger's Places (#348): the landmarks the player has walked into. Exile Wilderness writes them on the player
- * ({@code LandmarkDiscovery.record}: persistent data {@value #KEY}, key -> {name, kind, x, y, z, day}); Wilderness
- * does not depend on Exile Core, so the Ledger reads that record by its key, coupled by data alone. Any mod that
- * writes the same shape under the key shows up here too.
+ * The Ledger's Places (#348): every place the player has found, buildings and land alike. Exile Wilderness writes two
+ * records on the player, both key -> {name, kind, x, y, z, day, in?}: {@value #KEY} holds landmarks and villages
+ * ({@code LandmarkDiscovery.record}), {@value #LAND} the regions, rivers, lakes, peaks and landform sites
+ * ({@code PlaceDiscovery}). Wilderness does not depend on Exile Core, so the Ledger reads those records by their keys,
+ * coupled by data alone. Any mod that writes the same shape under either key shows up here too.
  */
 public final class LedgerPlaces {
-    /** Exile Wilderness' record of discovered places. */
+    /** Exile Wilderness' record of discovered buildings: landmarks and villages. */
     public static final String KEY = "exile_wilderness:landmarks";
-    /** How many places the Ledger has already noted, so each new one is noted once. */
-    static final String KNOWN = "exile_core:places_known";
+    /** Exile Wilderness' record of discovered land: regions, rivers, lakes, peaks and landform sites. */
+    public static final String LAND = "exile_wilderness:places";
+    /**
+     * How many places the Ledger has already noted, so each new one is noted once. A new key since the land joined
+     * the page, so a save from before counts afresh without noting every region it already knew as news.
+     */
+    static final String KNOWN = "exile_core:places_seen";
 
-    /** One discovered place as the page draws it. kind: a landmark kind ({@code observatory}) or a structure id. */
-    public record Place(String name, String kind, int x, int y, int z, long day) {}
+    /**
+     * One discovered place as the page draws it. kind: a landmark kind ({@code observatory}), a structure id, or a kind
+     * of land ({@code region/fells}, {@code river}, {@code site/tor}); in: the region it lies in, or "".
+     */
+    public record Place(String name, String kind, String in, int x, int y, int z, long day) {}
 
     private LedgerPlaces() {}
 
-    /** Newest first; places found the same day by name. */
+    /** Both records, newest first; places found the same day by name. */
     static List<Place> of(ServerPlayer player) {
-        CompoundTag all = player.getPersistentData().getCompound(KEY);
-        List<Place> out = new ArrayList<>(all.size());
-        for (String key : all.getAllKeys()) {
-            CompoundTag e = all.getCompound(key);
-            out.add(new Place(e.getString("name"), e.getString("kind"), e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day")));
+        List<Place> out = new ArrayList<>();
+        for (String record : List.of(KEY, LAND)) {
+            CompoundTag all = player.getPersistentData().getCompound(record);
+            for (String key : all.getAllKeys()) {
+                CompoundTag e = all.getCompound(key);
+                out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"),
+                        e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day")));
+            }
         }
         out.sort(Comparator.comparingLong(Place::day).reversed().thenComparing(Place::name));
         return out;
+    }
+
+    /** How many places both records hold. */
+    private static int count(CompoundTag data) {
+        return data.getCompound(KEY).size() + data.getCompound(LAND).size();
     }
 
     static ListTag write(ServerPlayer player) {
@@ -43,6 +60,7 @@ public final class LedgerPlaces {
             CompoundTag e = new CompoundTag();
             e.putString("name", p.name());
             e.putString("kind", p.kind());
+            if (!p.in().isEmpty()) e.putString("in", p.in());
             e.putIntArray("at", new int[] {p.x(), p.y(), p.z()});
             e.putLong("day", p.day());
             list.add(e);
@@ -56,7 +74,7 @@ public final class LedgerPlaces {
             CompoundTag e = list.getCompound(i);
             int[] at = e.getIntArray("at");
             if (at.length < 3) at = new int[3];
-            out.add(new Place(e.getString("name"), e.getString("kind"), at[0], at[1], at[2], e.getLong("day")));
+            out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"), at[0], at[1], at[2], e.getLong("day")));
         }
         return out;
     }
@@ -67,7 +85,7 @@ public final class LedgerPlaces {
      */
     static boolean watch(ServerPlayer player) {
         CompoundTag data = player.getPersistentData();
-        int now = data.getCompound(KEY).size();
+        int now = count(data);
         boolean first = !data.contains(KNOWN, Tag.TAG_INT);
         int known = data.getInt(KNOWN);
         if (now == known && !first) return false;

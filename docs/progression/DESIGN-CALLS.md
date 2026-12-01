@@ -4857,3 +4857,26 @@ archive)." Calls made with defaults:
    Sapphire, Ten Sapphires.
 6. Dated calls above that price things in copper, silver or gold coins or diamond chips mean the bead of the same
    worth: copper is garnet, silver topaz, gold sapphire, the diamond chip the diamond bead.
+
+## Place names show up, and the land's small places are named (#1038; 2026-12-01)
+
+Ian: "Geographical locations should also have names; not just buildings, etc., and they aren't showing up either."
+The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
+them unless they carried a vanilla compass. Calls:
+
+1. **The brass compass shows the compass bar.** `exile_wilderness:shows_compass_bar` took only `#minecraft:compasses`,
+   so the pack's own Act 1 compass (`exile_core:brass_compass`) showed no bar and no location tag. It now takes
+   `#exile_core:survey/compass` too, so any compass that counts for the survey counts here. The rule stays Ian's
+   (2026-11-29): words on the HUD only on the compass bar, only while a compass is carried; no title card (#247).
+2. **The Ledger's Places lists the land beside the buildings.** It read only the landmark record (landmarks, villages);
+   it now reads `exile_wilderness:places` too, one log newest first, each place's kind ("Fells", "River", "Tor") and,
+   in its tooltip, the region it lies in. A new region or river notes the Ledger like a new landmark. Kept one log
+   rather than a second page: fewer clicks, and the log is when you found things.
+3. **Landforms are named places** (#1038). Every microbiome but the deadfalls (a fallen log is not a place) records its
+   site on its chunk as it generates and is found by walking onto it, like a peak: the bell, the record, the tag, the
+   Ledger, the map. Names in the region's voice, a third on the region's stem ("Hazelwynd Tor") so the land reads as
+   one place, else their own ("Bramley Tarn"). Settler forms for all eleven kinds; Starwatch and Artificer have their
+   own for the few where their voice differs (the Eye of X, the X Caldera) and borrow the rest.
+4. **A site is worth a fortieth of a region** in Exploration XP (weight 0.1 against 4; about 20 per km² estimated
+   from rarities), so the many small places add up to about an eighth of the budget without crowding out the rest.
+5. Only chunks generated from now on carry sites; nothing is back-filled into existing worlds.

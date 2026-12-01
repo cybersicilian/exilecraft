@@ -16,8 +16,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 /**
- * The Ledger's running logs, each newest first and flowing from the left page onto the right: the Places walked into
- * (#348), the Notes written instead of shown on screen, and the Fish caught (#350) with the waters fishing opens.
+ * The Ledger's running logs, each newest first and flowing from the left page onto the right: the Places found, land
+ * and buildings alike (#348), the Notes written instead of shown on screen, and the Fish caught (#350) with the waters fishing opens.
  */
 final class LogPages {
     private static final String[] COMPASS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
@@ -46,17 +46,22 @@ final class LogPages {
             c.text(Component.literal(c.font().plainSubstrByWidth(p.name(), w())), x, y, INK);
             String line = tr("place_line", kind, p.day() + 1, where(p)).getString();
             c.text(Component.literal(c.font().plainSubstrByWidth(line, w() - 4)), x + 4, y + 10, FADED);
-            c.hot().add(x, y - 1, w(), 20, null, List.of(Component.literal(p.name()), kind.copy().withStyle(ChatFormatting.GRAY),
-                    tr("place_at", p.x(), p.y(), p.z()).copy().withStyle(ChatFormatting.GRAY)));
+            List<Component> tip = new ArrayList<>(List.of(Component.literal(p.name()), kind.copy().withStyle(ChatFormatting.GRAY)));
+            if (!p.in().isEmpty()) tip.add(tr("place_in", p.in()).copy().withStyle(ChatFormatting.GRAY));
+            tip.add(tr("place_at", p.x(), p.y(), p.z()).copy().withStyle(ChatFormatting.GRAY));
+            c.hot().add(x, y - 1, w(), 20, null, tip);
             y += 22;
             shown++;
         }
         if (shown < all.size()) c.right(tr("places_more", all.size() - shown).getString(), c.rx() + w(), c.bottom() - 8, FADED);
     }
 
-    /** A landmark kind ({@code observatory}) or another mod's structure id, named by the lang file or its path. */
+    /**
+     * A landmark kind ({@code observatory}), another mod's structure id, or a kind of land ({@code region/fells},
+     * {@code site/crater_lake}), named by the lang file or by its last part ("Fells", "Crater lake").
+     */
     static Component placeKind(String kind) {
-        String path = kind.substring(kind.indexOf(':') + 1);
+        String path = kind.substring(Math.max(kind.indexOf(':'), kind.lastIndexOf('/')) + 1);
         String plain = path.isEmpty() ? "" : Character.toUpperCase(path.charAt(0)) + path.substring(1).replace('_', ' ');
         return Component.translatableWithFallback("exile_core.ledger.place_kind." + path, plain);
     }
