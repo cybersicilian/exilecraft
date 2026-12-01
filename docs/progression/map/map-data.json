@@ -27370,60 +27370,60 @@
    "mods": 237
   },
   "ledger": {
-   "rows": 21717,
+   "rows": 21898,
    "byChange": {
-    "keep": 10028,
+    "keep": 10052,
     "loot": 525,
-    "cut": 5206,
-    "hide": 2087,
-    "hook": 525,
+    "cut": 5300,
+    "hide": 2091,
+    "hook": 539,
+    "merge": 814,
     "retag": 50,
     "recipe": 1460,
     "config": 85,
     "gate": 824,
-    "merge": 769,
     "worldgen": 158
    },
    "byActChange": {
     "1": {
-     "keep": 1855,
-     "hook": 81,
+     "keep": 1872,
+     "hook": 84,
+     "merge": 216,
      "hide": 395,
      "recipe": 397,
      "loot": 50,
      "worldgen": 27,
      "retag": 14,
-     "merge": 196,
      "gate": 77,
      "config": 4,
      "cut": 1
     },
     "2": {
      "loot": 48,
-     "keep": 810,
+     "hook": 34,
+     "merge": 67,
+     "keep": 811,
      "recipe": 59,
-     "hook": 31,
      "hide": 26,
      "worldgen": 14,
      "config": 13,
-     "merge": 47,
      "gate": 47
     },
     "4": {
      "loot": 142,
+     "merge": 87,
+     "hook": 30,
      "recipe": 190,
      "keep": 959,
      "worldgen": 13,
-     "hook": 28,
      "gate": 120,
      "hide": 73,
      "config": 13,
-     "merge": 83,
      "retag": 1
     },
     "5": {
      "loot": 85,
-     "keep": 552,
+     "keep": 553,
      "hide": 150,
      "retag": 3,
      "recipe": 55,
@@ -27435,22 +27435,22 @@
     },
     "8": {
      "loot": 25,
+     "hook": 70,
+     "keep": 443,
      "recipe": 43,
      "gate": 145,
-     "keep": 441,
      "hide": 138,
      "worldgen": 19,
      "config": 6,
      "merge": 74,
-     "hook": 68,
      "retag": 2,
      "cut": 4
     },
     "cut": {
-     "cut": 5194
+     "cut": 5288
     },
     "0": {
-     "hide": 933,
+     "hide": 937,
      "hook": 59,
      "keep": 3640,
      "merge": 191,
@@ -27462,15 +27462,28 @@
      "retag": 14,
      "worldgen": 38
     },
+    "3": {
+     "hook": 32,
+     "keep": 984,
+     "merge": 59,
+     "recipe": 147,
+     "gate": 112,
+     "hide": 201,
+     "loot": 38,
+     "worldgen": 17,
+     "config": 10,
+     "cut": 1,
+     "retag": 10
+    },
     "6": {
-     "keep": 290,
+     "hook": 19,
+     "keep": 291,
      "retag": 1,
      "loot": 28,
      "recipe": 32,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
-     "hook": 17,
      "merge": 1,
      "config": 1
     },
@@ -27486,19 +27499,6 @@
      "merge": 79,
      "hook": 43,
      "retag": 4
-    },
-    "3": {
-     "keep": 982,
-     "hook": 30,
-     "recipe": 147,
-     "gate": 112,
-     "hide": 201,
-     "loot": 38,
-     "worldgen": 17,
-     "config": 10,
-     "merge": 58,
-     "cut": 1,
-     "retag": 10
     },
     "9": {
      "recipe": 32,
@@ -27518,12 +27518,14 @@
    },
    "byFamilyAct": {
     "accessories": {
-     "1": 21,
-     "2": 19,
-     "4": 4,
-     "5": 2,
-     "8": 2,
-     "0": 3
+     "1": 61,
+     "2": 43,
+     "4": 10,
+     "5": 3,
+     "8": 6,
+     "0": 7,
+     "3": 5,
+     "6": 3
     },
     "aether": {
      "5": 88,

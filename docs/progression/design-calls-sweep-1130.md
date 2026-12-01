@@ -1113,3 +1113,40 @@ card:
 9. **Starglass waits for #948.** The glimpse item is `exile_core:starglass_shard`, which doesn't exist yet, so the glimpse
    fires as soon as it is registered under that id. The other five Starfall elements' Reach first drops are not named
    yet; each is one `glimpse` entry when they are.
+
+## Terra Curio into the accessories family (#1296)
+
+Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 24 keep, 14 hook, 45 merge, 94 cut,
+4 hide.
+
+1. **Keep only what has its own verb.** Kept: bone glove, brain of confusion, DPS meter, flesh knuckles (draw aggro),
+   putrid scent (shed aggro), flower boots, frozen turtle shell, gravity globe, honey comb, ice skates, inner tube,
+   jellyfish necklace, life form analyzer, lucky horseshoe, metal detector, moon charm, Neptune's shell, paladin's
+   shield, radar, royal gel, shiny stone, star cloak, stopwatch, tally counter. Each sits at its source's act (mob or
+   structure act from the vanilla and bosses ledgers).
+2. **Duplicates merge into the pack's owner.** Artifacts' items where Terra Curio has the same one or the same verb
+   (cloud in a bottle and its recoloured bottles, feral claws, obsidian skull with the lava charm and obsidian rose,
+   cross and panic necklaces, flippers, snorkel, running shoes for the four speed boots, aqua dashers, steadfast
+   spikes, universal attractor, digging claws, pocket piston, fire gauntlet, bunny hoppers); every single-debuff
+   immunity (bezoar, blindfold, flashlight, holy water, vitamins, energy bar, fast clock, trifold map, hand drill,
+   shot put) into the antidote vessel; the info gadgets into Tide's gauges (six watches into the pocket watch, depth
+   meter, weather radio, fisherman's guide into the fish finder, sextant into the lunar calendar) and the compass into
+   the survey chain's brass compass. Items only a recipe made (power glove, fire gauntlet, blizzard in a bottle, hand
+   warmer) are cut to the same owner instead, so no loop recipe is left.
+3. **Stat-only accessories are cut** (rule 2, as `terraria/player-power.md` already skipped them): the five class
+   emblems, eye of the golem, aglet, anklet of the wind, magiluminescence, shackle, worm scarf, shark tooth necklace,
+   angler earring, band of regeneration (the shiny stone keeps the one regen with a verb), sun, moon and celestial
+   stones, black belt, hive pack, the quivers and the scopes.
+4. **Movement the pack gives elsewhere is cut**: wall cling and dash are ParCool's (climbing claws, shoe spikes, tiger
+   climbing gear, frog webbing and gear, tabi, master ninja gear, shield of Cthulhu); flight waits for the jetpack and
+   the elytra (rocket boots and its five boot combinations, soaring insignia, celestial starboard); the flying carpet
+   is the paraglider's glide; the magic mirror and cell phone recall home, which the travel rule (#29) cuts; the demon
+   heart's slot is the pool's milestones; the builder accessories (reach and placement speed, step stool) are
+   Effortless Building's and Construction's.
+5. **The Tinkerer's Workshop is cut; the crafting stump's combinations are the pack's.** Its recipe needs the cut
+   crafting table anyway. Combinations already in the pack replace Terra Curio's (balloons by skyhopper boots, diving
+   gear by the diving kit, skull roses and charms by the molten skull, water and lava walkers by the wavestrider and
+   wayfarer's combos, gloves by the brawler's gauntlet). The 14 combinations of kept verbs (bee cloak, star veil,
+   sweetheart necklace, obsidian horseshoe, obsidian shield, hero and frozen shields, moon shell, Ambhipian boots, GPS,
+   R.E.K. 3000, Goblin Tech, fish finder, PDA) are `hook` rows for stump combination recipes (#1298); each part works
+   alone meanwhile.

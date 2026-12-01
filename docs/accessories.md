@@ -89,7 +89,9 @@ Rings, pendants and circlets are accessories the player builds from Tinkers part
 
 Artifacts (MIT) gives about 45 Terraria-style accessories found in loot, campsites and mimics; their acts, cuts and
 gates are `docs/progression/ledger/accessories.csv`. Cut: Everlasting Beef and Eternal Steak (infinite food), Golden
-Hook (vanilla XP), Pickaxe Heater (skips ore processing). The pack's other mods add about 120 more (Botania, Ars, Iron's,
+Hook (vanilla XP), Pickaxe Heater (skips ore processing). Terra Curio (LGPL) adds Terraria's own: 24 kept for
+its verbs, its duplicates of Artifacts and Tide merged, its stat-only ones cut and its workshop combinations moving to the
+stump (`accessories.csv`, `docs/progression/design-calls-sweep-1130.md`, #1296, #1298). The pack's other mods add about 120 more (Botania, Ars, Iron's,
 Neo Vitae, Twilight, ParCool, Create).
 
 ## Known limits
