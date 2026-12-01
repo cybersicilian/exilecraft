@@ -1,5 +1,9 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, Welkin pass)
+
+- Agents (one game slot): [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) medium: Exile Lens tour of a new world's Sunken Foundry and its GameTests, then the rest of the issue (halls, atrium, traps, portcullis, rosters, Lootr, deeper layers); done as the issue says.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, named-geography pass)
 
 - Agents (one game slot): [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) small: run `libraryHoldsFourOfEveryGuide` and `noGuideOnFirstLogin`, then a new world's library in a client; done with screenshots.
