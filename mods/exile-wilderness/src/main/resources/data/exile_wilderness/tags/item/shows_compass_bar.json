@@ -1,6 +1,0 @@
-{
-  "values": [
-    "#minecraft:compasses",
-    { "id": "#exile_core:survey/compass", "required": false }
-  ]
-}

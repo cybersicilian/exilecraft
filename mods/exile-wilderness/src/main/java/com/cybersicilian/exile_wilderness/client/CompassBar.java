@@ -7,27 +7,22 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Item;
 
 /**
- * The compass bar: while you carry a compass, a strip across the top of the screen shows which way you face, as a
- * compass card unrolled. Cardinals are letters (north in red, as on the needle), the points between are ticks, and the
- * places you have found nearby (villages, landmarks) and the Foundry are pips along it, fading toward the ends. Under
- * it, the location tag names the region you're in and the river or lake you're standing in. Outside the overworld the
- * card swings about, as a compass does there, and marks nothing. Without a compass there is no card, but the tag alone
- * shows for a few seconds when you arrive somewhere, then fades (Ian, 2026-12-01: "it should show briefly").
+ * The compass bar: always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"),
+ * a strip across the top of the screen shows which way you face, as a compass card unrolled. Cardinals are letters
+ * (north in red, as on the needle), the points between are ticks, and the places you have found nearby (villages,
+ * landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location tag names the region
+ * you're in and the river or lake you're standing in; it shows for a few seconds when you arrive somewhere, then fades
+ * (Ian, 2026-12-01: "it should show briefly"). Outside the overworld the card swings about, as a compass does there,
+ * and marks nothing.
  *
  * Words on the HUD are against the pack's rule (docs/feedback.md); the location tag is Ian's exception (2026-11-29).
  */
 public final class CompassBar {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileWilderness.MODID, "compass_bar");
-    /** Items that show the bar when carried anywhere in the inventory. */
-    public static final TagKey<Item> SHOWS = TagKey.create(Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(ExileWilderness.MODID, "shows_compass_bar"));
 
     private static final int WIDTH = 182; // the hotbar's width
     private static final int HEIGHT = 11;
@@ -40,7 +35,7 @@ public final class CompassBar {
     private static final int TAG = 0xFFEADFB8;
     private static final int WATER = 0xFF9CC4E4;
     private static final int BY = 0xFFB8B0A0;
-    /** Without a compass: how long the tag shows on arriving somewhere, and how long it takes to fade. */
+    /** How long the tag shows on arriving somewhere, and how long it takes to fade. */
     private static final long BRIEF_MS = 4000;
     private static final long FADE_MS = 1500;
 
@@ -51,10 +46,6 @@ public final class CompassBar {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (mc.options.hideGui || player == null || mc.level == null) {
-            return;
-        }
-        if (!player.getInventory().contains(SHOWS)) {
-            brief(g, mc);
             return;
         }
         float facing = Mth.wrapDegrees(player.getViewYRot(delta.getGameTimeDeltaPartialTick(true)) + 180); // 0 = north
@@ -101,24 +92,23 @@ public final class CompassBar {
         g.fill(cx, y0 - 1, cx + 1, y0 + 1, GOLD);
         g.fill(cx, y0 + HEIGHT - 1, cx + 1, y0 + HEIGHT + 1, GOLD);
         g.fill(cx - 1, y0 + HEIGHT + 1, cx + 2, y0 + HEIGHT + 2, GOLD);
-        tag(g, font, here, cx, y0 + HEIGHT + 4, 1f);
+        float fade = brief();
+        if (fade > 0) {
+            tag(g, font, here, cx, y0 + HEIGHT + 4, fade);
+        }
     }
 
-    /** No compass: the location tag alone, where it sits under the card, for a few seconds after arriving somewhere. */
-    private static void brief(GuiGraphics g, Minecraft mc) {
+    /** How much of the tag shows (1 full, 0 none): a few seconds after arriving somewhere, then fading. */
+    private static float brief() {
         long since = System.currentTimeMillis() - PlaceSync.arrivedAt();
-        if (since > BRIEF_MS + FADE_MS) {
-            return;
-        }
-        float fade = since < BRIEF_MS ? 1f : 1f - (since - BRIEF_MS) / (float) FADE_MS;
-        tag(g, mc.font, PlaceSync.current(), g.guiWidth() / 2, 3 + bossBars(mc) * 19 + HEIGHT + 4, fade);
+        return since < BRIEF_MS ? 1f : Math.max(0f, 1f - (since - BRIEF_MS) / (float) FADE_MS);
     }
 
     /**
      * The location tag, innermost place first: the village or landmark you stand in (if any) or else the region, and
      * beneath it, smaller, what that lies in (the region) and the water you're on, and for a few seconds after the name
      * changes, who discovered it first on the server. It brightens for a moment when a name changes; fade (1 = full)
-     * dims it all, for the brief tag that shows without a compass.
+     * dims it all as it goes.
      */
     private static void tag(GuiGraphics g, Font font, PlaceSync here, int cx, int y, float fade) {
         String top = !here.place().isEmpty() ? here.place() : here.region();

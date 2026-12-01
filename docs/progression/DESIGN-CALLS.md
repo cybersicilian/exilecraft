@@ -4891,15 +4891,16 @@ Ian: "Geographical locations should also have names; not just buildings, etc., a
 The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
 them unless they carried a vanilla compass. Calls:
 
-1. **The brass compass shows the compass bar.** `exile_wilderness:shows_compass_bar` took only `#minecraft:compasses`,
-   so the pack's own Act 1 compass (`exile_core:brass_compass`) showed no bar and no location tag. It now takes
-   `#exile_core:survey/compass` too, so any compass that counts for the survey counts here. The rule stays Ian's
-   (2026-11-29): words on the HUD only on the compass bar, only while a compass is carried; no title card (#247).
-   **Ian, 2026-12-01, asked whether a new place's name should show briefly on arrival without a compass: first "Keep
-   compass-only", then "it should show briefly, and we should have that compass top bar".** So without a compass,
-   arriving somewhere shows the location tag alone (no card) for about four seconds, then it fades; each name at most
-   once a minute. With a compass, the bar and the tag stay up as before. Same words in the same spot either way, not a
-   title card.
+1. **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
+   while you carried something tagged `exile_wilderness:shows_compass_bar`, which took only `#minecraft:compasses`, so
+   the pack's own Act 1 compass (`exile_core:brass_compass`) showed nothing. **Ian, 2026-12-01, asked whether a new
+   place's name should show briefly on arrival without a compass: first "Keep compass-only", then "it should show
+   briefly, and we should have that compass top bar"; asked whether the bar should show all the time, even without a
+   compass: "Yes, always show it"; on a compass keeping the name up: "nah, we don't need the compass at all".** So
+   the bar (which way you face, pips for places you've found, the Foundry) is always up, and the location tag under
+   it shows for about four seconds on arriving somewhere, then fades, each name at most once a minute. Carrying a
+   compass changes nothing on the HUD; the gating item tag (`exile_wilderness:shows_compass_bar`) is deleted. Words
+   on the HUD stay only on the compass bar (2026-11-29); no title card (#247).
 2. **The Ledger's Places lists the land beside the buildings.** It read only the landmark record (landmarks, villages);
    it now reads `exile_wilderness:places` too, one log newest first, each place's kind ("Fells", "River", "Tor") and,
    in its tooltip, the region it lies in. A new region or river notes the Ledger like a new landmark. Kept one log

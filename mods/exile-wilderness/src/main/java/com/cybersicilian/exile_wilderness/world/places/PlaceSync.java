@@ -100,7 +100,7 @@ public record PlaceSync(String place, String region, String water, String by, Li
         return changedAt;
     }
 
-    /** Client side: when the player last arrived somewhere new, for the brief tag shown without a compass. */
+    /** Client side: when the player last arrived somewhere new, for the location tag's few seconds. */
     public static long arrivedAt() {
         return arrivedAt;
     }
