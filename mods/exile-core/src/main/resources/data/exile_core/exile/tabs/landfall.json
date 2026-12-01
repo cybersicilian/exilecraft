@@ -9,7 +9,9 @@
     "exile_core:landfall/edge",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
+    "exile_core:landfall/charcoal",
     "exile_core:landfall/first_night",
+    "exile_core:landfall/first_kill",
     "exile_core:landfall/keep",
     "exile_core:landfall/hunt",
     "exile_core:landfall/clay",
@@ -22,8 +24,9 @@
     "exile_core:landfall/grave",
     "exile_core:landfall/ride",
     "exile_core:landfall/hum",
-    "exile_core:landfall/copper_sings",
-    "exile_core:landfall/glide"
+    "exile_core:landfall/glide",
+    "exile_core:landfall/camp",
+    "exile_core:landfall/lore"
   ],
   "required": [
     "exile_core:landfall/awake",
@@ -33,6 +36,7 @@
     "exile_core:landfall/edge",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
+    "exile_core:landfall/charcoal",
     "exile_core:landfall/first_night",
     "exile_core:landfall/keep",
     "exile_core:landfall/hunt",
@@ -40,8 +44,7 @@
     "exile_core:landfall/table",
     "exile_core:landfall/copper",
     "exile_core:landfall/turning",
-    "exile_core:landfall/hum",
-    "exile_core:landfall/copper_sings"
+    "exile_core:landfall/roof"
   ],
   "notes": {
     "exile_core:landfall/awake": [

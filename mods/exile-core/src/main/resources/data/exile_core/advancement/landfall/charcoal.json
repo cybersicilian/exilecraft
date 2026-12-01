@@ -1,14 +1,14 @@
 {
-  "parent": "exile_frontier:tolling_ring/ring_falls",
+  "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
-      "id": "exile_frontier:bellbronze_ingot"
+      "id": "minecraft:charcoal"
     },
     "title": {
-      "translate": "exile_frontier.adv.tolling_ring.bellbronze"
+      "translate": "exile_core.adv.landfall.charcoal"
     },
     "description": {
-      "translate": "exile_frontier.adv.tolling_ring.bellbronze.desc"
+      "translate": "exile_core.adv.landfall.charcoal.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -17,16 +17,17 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "exile_frontier:bellbronze_ingot",
+        "trigger": "place",
+        "match": "exile_core:charcoal_pit|exile_core:charcoal_pile",
         "count": 1
       }
     },
     "c1": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "exile_frontier:tuned_core",
+        "match": "minecraft:charcoal",
         "count": 1
       }
     }

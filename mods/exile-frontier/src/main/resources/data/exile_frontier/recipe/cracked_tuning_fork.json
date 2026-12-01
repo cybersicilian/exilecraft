@@ -17,7 +17,7 @@
       "tag": "c:ingots/copper"
     },
     "A": {
-      "item": "create:andesite_alloy"
+      "tag": "c:ingots/brass"
     },
     "S": {
       "tag": "c:gems/amethyst"

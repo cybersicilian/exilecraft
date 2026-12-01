@@ -21,9 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:tolling_ring/root",
+          "exile_frontier:tolling_ring/smeltery",
+          "exile_frontier:tolling_ring/press",
           "exile_frontier:tolling_ring/night_bells",
-          "exile_frontier:tolling_ring/ring_falls",
-          "exile_frontier:tolling_ring/bellbronze"
+          "exile_frontier:tolling_ring/ring_falls"
         ],
         "any": false
       }

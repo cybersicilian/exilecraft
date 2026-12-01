@@ -2,6 +2,7 @@
   "root": "exile_frontier:shards_and_steam/root",
   "act": 2,
   "nodes": [
+    "exile_frontier:shards_and_steam/bellbronze",
     "exile_frontier:shards_and_steam/steam",
     "exile_frontier:shards_and_steam/grey_metals",
     "exile_frontier:shards_and_steam/heart_of_the_sea",
@@ -9,6 +10,7 @@
     "exile_frontier:shards_and_steam/raid"
   ],
   "required": [
+    "exile_frontier:shards_and_steam/bellbronze",
     "exile_frontier:shards_and_steam/steam",
     "exile_frontier:shards_and_steam/grey_metals",
     "exile_frontier:shards_and_steam/heart_of_the_sea"
