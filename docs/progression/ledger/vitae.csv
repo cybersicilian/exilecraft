@@ -35,7 +35,9 @@ neovitae,recipe:neovitae:flask/*,Flask recipes,recipe,-,removed,,,,cut,datapack,
 neovitae,recipe:neovitae:meteor/*,Meteor ritual recipes,recipe,-,removed,,,,cut,datapack,Botania's Orechid (Act 8),Endless ore; ritual cut
 neovitae,recipe:neovitae:downgrade/*,Sentient downgrades,recipe,-,removed,,,,cut,datapack,Tinkers tools and armour + modifiers (gear family),
 neovitae,recipe:neovitae:ara_vitae/*,Altar crafting,recipe,5,altar tier per recipe,neovitae:ara_vitae,arcana,30,recipe,datapack,,"Kept on the altar (blood-gated): blood vial, Essentia bucket, Sands of Vitae, scribe tools, weak activation crystal. Slates, lantern, spikes, disc moved to the mana pool"
-neovitae,recipe:neovitae:resonant/*,Neo Vitae recipes in the Resonant Art stations,recipe,3,mana pool (3) or apparatus (4) plus act materials,ars_nouveau:enchanting_apparatus,arcana,15,recipe,datapack,,"botania:mana_infusion and ars_nouveau:enchanting_apparatus, mod_loaded on both mods"
+neovitae,recipe:neovitae:resonant/infusion/*,Neo Vitae recipes at the mana pool,recipe,3,mana pool (Act 3) plus act materials,botania:mana_pool,arcana,15,recipe,datapack,,"botania:mana_infusion, mod_loaded on both mods"
+neovitae,recipe:neovitae:resonant/apparatus/*,Neo Vitae recipes at the enchanting apparatus,recipe,4,enchanting apparatus (Act 4) plus act materials,ars_nouveau:enchanting_apparatus,arcana,22,recipe,datapack,,"ars_nouveau:enchanting_apparatus, mod_loaded on both mods"
+neovitae,recipe:neovitae:resonant/altar/*,Neo Vitae recipes the pack adds to the altar,recipe,5,altar tier per recipe,neovitae:ara_vitae,arcana,30,recipe,datapack,,"The blood vial (ara_vitae_recipe), mod_loaded on Neo Vitae"
 neovitae,effect:neovitae:*,Flask and array effects,effect,-,removed,,,,cut,datapack,exile_core:flask effects,Only the flasks and arrays applied them
 neovitae,fluid:neovitae:essentia_vitae,Essentia Vitae (Life Essence),fluid,5,altar basin,,,,hook,core-hook,"Liquid Resonance (the bridge's fluid face, #382)",One fluid in the world
 neovitae,fluid:neovitae:liquified_experience,Liquified Experience,fluid,-,removed,,,,cut,datapack,Liquid Resonance (CEI fluid),No vanilla XP (rule 8)

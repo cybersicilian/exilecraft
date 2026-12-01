@@ -154,7 +154,7 @@ minecraft,minecraft:weathered_*,Copper block family,block,0,"Copper ingots at th
 minecraft,minecraft:oxidized_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:waxed_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:lightning_rod,Lightning Rod,block,0,Copper ingots at the forge,exile:forge,smithing,1,keep,none,,In-world recipe: a struck copper frame (design: Crafting)
-minecraft,minecraft:glass,Glass,block,0,Sand fired in a kiln,exile_core:kiln_hatch,construction,1,keep,none,,
+minecraft,minecraft:glass,Glass,block,0,"Sand fired in a kiln: the pit kiln (Act 0) or a built kiln",exile_core:pit_kiln,construction,1,keep,none,,
 minecraft,minecraft:glass_pane,Glass Pane,block,0,Glass at the workbench,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_stained_glass,Stained glass,block,1,Eight glass and a dye in Create's mechanical mixer,create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
 minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,1,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its glass"

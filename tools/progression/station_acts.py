@@ -9,8 +9,8 @@ bench (Act 5) once stood on 840 rows of Acts 0-4. A station's act is its own row
 Exile Core's block `exile_core:<name>`, any other is its block id. A station with no row (one Core doesn't build yet,
 such as `exile:carpentry_bench`) has no act and is skipped; cut and merge rows are skipped.
 
-build.py --check fails on a hole at one of Exile's own stations (`exile:*`, the grid stations Core enforces through
-`exile/stations/*.json`) and prints the rest (another mod's block named as a station) as a NOTE.
+build.py --check fails on every hole: at one of Exile's own stations (`exile:*`, the grid stations Core enforces through
+`exile/stations/*.json`) and at another mod's block named as a station alike (#1348 settled the last 57 of those).
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,20 +45,12 @@ def holes(rows, per_id=None):
 
 
 def report(rows, per_id=None):
-    """Print each hole at Exile's stations as an ERROR, and the rest as one NOTE per family and station; return the
-    ERROR count."""
-    errors, notes = 0, {}
-    for r, a in holes(rows, per_id):
-        if r["station"].startswith("exile:"):
-            errors += 1
-            print(f"ERROR {r['_family']}.csv:{r['_line']} {r['item']} (Act {r['act']}) is made at {r['station']}, "
-                  f"which is Act {a}: move the row to a station of its act, or the station earlier (#1341)")
-        else:
-            notes.setdefault((r["_family"], r["station"], a), []).append(r)
-    for (fam, st, a), rs in sorted(notes.items()):
-        print(f"NOTE station {st} is Act {a}, after {len(rs)} {fam} row(s) of Act {min(int(r['act']) for r in rs)}, "
-              f"first {fam}.csv:{rs[0]['_line']} {rs[0]['item']}")
-    return errors
+    """Print each hole as an ERROR; return their count."""
+    found = holes(rows, per_id)
+    for r, a in found:
+        print(f"ERROR {r['_family']}.csv:{r['_line']} {r['item']} (Act {r['act']}) is made at {r['station']}, "
+              f"which is Act {a}: move the row to its station's act, or to a station of its act (#1341, #1348)")
+    return len(found)
 
 
 if __name__ == "__main__":
@@ -67,5 +59,5 @@ if __name__ == "__main__":
     idx = build.load_index(argv[argv.index("--index") + 1] if "--index" in argv else build._IDX)
     per_id = {i: r for r in rows for i in build.expand(r["item"], idx)} if idx else None
     n = report(rows, per_id)
-    print(f"{len(holes(rows, per_id))} station holes; {n} at Exile's own stations")
+    print(f"{n} station holes")
     sys.exit(1 if n else 0)

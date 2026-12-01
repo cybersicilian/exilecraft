@@ -2191,7 +2191,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ancient_oak_bookshelf",
@@ -2247,7 +2247,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ancient_waxed_exposed_copper",
@@ -2255,7 +2255,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ancient_waxed_oxidized_copper",
@@ -2263,7 +2263,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ancient_waxed_weathered_copper",
@@ -2271,7 +2271,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:andesite_bricks",
@@ -2665,7 +2665,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:angry_red_nether_bricks",
@@ -2809,7 +2809,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_black_stained_glass_pillar",
@@ -2817,7 +2817,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_blue_stained_glass_pane_pillar",
@@ -2825,7 +2825,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_blue_stained_glass_pillar",
@@ -2833,7 +2833,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_brown_stained_glass_pane_pillar",
@@ -2841,7 +2841,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_brown_stained_glass_pillar",
@@ -2849,7 +2849,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_cyan_stained_glass_pane_pillar",
@@ -2857,7 +2857,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_cyan_stained_glass_pillar",
@@ -2865,7 +2865,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_gray_stained_glass_pane_pillar",
@@ -2873,7 +2873,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_gray_stained_glass_pillar",
@@ -2881,7 +2881,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_green_stained_glass_pane_pillar",
@@ -2889,7 +2889,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_green_stained_glass_pillar",
@@ -2897,7 +2897,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_leaded_glass_pane_pillar",
@@ -2905,7 +2905,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_leaded_glass_pillar",
@@ -2913,7 +2913,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_light_blue_stained_glass_pane_pillar",
@@ -2921,7 +2921,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_light_blue_stained_glass_pillar",
@@ -2929,7 +2929,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_light_gray_stained_glass_pane_pillar",
@@ -2937,7 +2937,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_light_gray_stained_glass_pillar",
@@ -2945,7 +2945,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_lime_stained_glass_pane_pillar",
@@ -2953,7 +2953,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_lime_stained_glass_pillar",
@@ -2961,7 +2961,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_magenta_stained_glass_pane_pillar",
@@ -2969,7 +2969,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_magenta_stained_glass_pillar",
@@ -2977,7 +2977,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_orange_stained_glass_pane_pillar",
@@ -2985,7 +2985,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_orange_stained_glass_pillar",
@@ -2993,7 +2993,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_pink_stained_glass_pane_pillar",
@@ -3001,7 +3001,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_pink_stained_glass_pillar",
@@ -3009,7 +3009,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_purple_stained_glass_pane_pillar",
@@ -3017,7 +3017,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_purple_stained_glass_pillar",
@@ -3025,7 +3025,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_red_stained_glass_pane_pillar",
@@ -3033,7 +3033,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_red_stained_glass_pillar",
@@ -3041,7 +3041,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_white_stained_glass_pane_pillar",
@@ -3049,7 +3049,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_white_stained_glass_pillar",
@@ -3057,7 +3057,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_yellow_stained_glass_pane_pillar",
@@ -3065,7 +3065,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arched_yellow_stained_glass_pillar",
@@ -3073,7 +3073,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:arrow_mud",
@@ -4366,7 +4366,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:blank_red_nether_bricks_carving",
@@ -5478,7 +5478,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:bordered_red_nether_bricks",
@@ -6110,7 +6110,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:brick_bordered_red_nether_bricks",
@@ -7432,7 +7432,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:carved_red_nether_bricks",
@@ -8064,7 +8064,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:checkered_red_nether_bricks_tiles",
@@ -8247,7 +8247,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:chipped_netherite_block",
@@ -8343,7 +8343,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:chipped_waxed_exposed_copper",
@@ -8351,7 +8351,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:chipped_waxed_oxidized_copper",
@@ -8359,7 +8359,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:chipped_waxed_weathered_copper",
@@ -8367,7 +8367,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:chisel",
@@ -8564,7 +8564,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circle_oak_glass_pane",
@@ -8572,7 +8572,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_black_stained_glass",
@@ -8580,7 +8580,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_black_stained_glass_pane",
@@ -8588,7 +8588,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_black_terracotta",
@@ -8604,7 +8604,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_blue_stained_glass_pane",
@@ -8612,7 +8612,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_blue_terracotta",
@@ -8628,7 +8628,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_brown_stained_glass_pane",
@@ -8636,7 +8636,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_brown_terracotta",
@@ -8652,7 +8652,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_cyan_stained_glass_pane",
@@ -8660,7 +8660,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_cyan_terracotta",
@@ -8676,7 +8676,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_gray_stained_glass_pane",
@@ -8684,7 +8684,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_gray_terracotta",
@@ -8700,7 +8700,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_green_stained_glass_pane",
@@ -8708,7 +8708,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_green_terracotta",
@@ -8724,7 +8724,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_light_blue_stained_glass_pane",
@@ -8732,7 +8732,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_light_blue_terracotta",
@@ -8748,7 +8748,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_light_gray_stained_glass_pane",
@@ -8756,7 +8756,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_light_gray_terracotta",
@@ -8772,7 +8772,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_lime_stained_glass_pane",
@@ -8780,7 +8780,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_lime_terracotta",
@@ -8796,7 +8796,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_magenta_stained_glass_pane",
@@ -8804,7 +8804,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_magenta_terracotta",
@@ -8820,7 +8820,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_orange_stained_glass_pane",
@@ -8828,7 +8828,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_orange_terracotta",
@@ -8844,7 +8844,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_pink_stained_glass_pane",
@@ -8852,7 +8852,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_pink_terracotta",
@@ -8868,7 +8868,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_purple_stained_glass_pane",
@@ -8876,7 +8876,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_purple_terracotta",
@@ -8892,7 +8892,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_red_stained_glass_pane",
@@ -8900,7 +8900,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_red_terracotta",
@@ -8924,7 +8924,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_white_stained_glass_pane",
@@ -8932,7 +8932,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_white_terracotta",
@@ -8948,7 +8948,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_yellow_stained_glass_pane",
@@ -8956,7 +8956,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:circular_yellow_terracotta",
@@ -9180,7 +9180,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:clear_leaded_glass_pane",
@@ -9188,7 +9188,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:clustered_brown_mushroom",
@@ -9526,7 +9526,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:cobbled_red_nether_bricks",
@@ -10507,7 +10507,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:cracked_disordered_red_nether_bricks_bricks",
@@ -10872,7 +10872,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:cracked_flat_red_nether_bricks_tiles",
@@ -11103,7 +11103,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:cracked_red_nether_bricks_bricks",
@@ -11934,7 +11934,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:creeper_red_concrete",
@@ -13243,7 +13243,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:crying_red_nether_bricks",
@@ -14051,7 +14051,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:curly_red_nether_bricks_pillar",
@@ -14491,7 +14491,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:cut_blank_red_nether_bricks",
@@ -14915,7 +14915,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:cut_red_nether_bricks_column",
@@ -17097,7 +17097,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:duh_red_nether_bricks",
@@ -17601,7 +17601,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:edged_red_nether_bricks_bricks",
@@ -17832,7 +17832,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:embossed_waxed_exposed_copper",
@@ -17840,7 +17840,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:embossed_waxed_oxidized_copper",
@@ -17848,7 +17848,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:embossed_waxed_weathered_copper",
@@ -17856,7 +17856,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:emerald_block_panels",
@@ -18256,7 +18256,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:engraved_lapis_block",
@@ -18408,7 +18408,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:engraved_red_nether_bricks",
@@ -18480,7 +18480,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:engraved_waxed_exposed_copper",
@@ -18488,7 +18488,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:engraved_waxed_oxidized_copper",
@@ -18496,7 +18496,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:engraved_waxed_weathered_copper",
@@ -18504,7 +18504,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:eroded_amethyst_block",
@@ -18792,7 +18792,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:eroded_red_nether_bricks",
@@ -19184,7 +19184,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:etched_red_nether_bricks_bricks",
@@ -19432,7 +19432,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_black_stained_glass_pane",
@@ -19440,7 +19440,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_blue_stained_glass",
@@ -19448,7 +19448,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_blue_stained_glass_pane",
@@ -19456,7 +19456,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_brown_stained_glass",
@@ -19464,7 +19464,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_brown_stained_glass_pane",
@@ -19472,7 +19472,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_cherry_trapdoor",
@@ -19520,7 +19520,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_cyan_stained_glass_pane",
@@ -19528,7 +19528,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_dark_oak_trapdoor",
@@ -19552,7 +19552,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_gray_stained_glass_pane",
@@ -19560,7 +19560,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_green_stained_glass",
@@ -19568,7 +19568,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_green_stained_glass_pane",
@@ -19576,7 +19576,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_leaded_glass",
@@ -19584,7 +19584,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_leaded_glass_pane",
@@ -19592,7 +19592,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_light_blue_stained_glass",
@@ -19600,7 +19600,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_light_blue_stained_glass_pane",
@@ -19608,7 +19608,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_light_gray_stained_glass",
@@ -19616,7 +19616,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_light_gray_stained_glass_pane",
@@ -19624,7 +19624,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_lime_stained_glass",
@@ -19632,7 +19632,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_lime_stained_glass_pane",
@@ -19640,7 +19640,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_magenta_stained_glass",
@@ -19648,7 +19648,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_magenta_stained_glass_pane",
@@ -19656,7 +19656,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_mud",
@@ -19704,7 +19704,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_orange_stained_glass_pane",
@@ -19712,7 +19712,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_packed_mud",
@@ -19736,7 +19736,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_pink_stained_glass_pane",
@@ -19744,7 +19744,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_purple_stained_glass",
@@ -19752,7 +19752,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_purple_stained_glass_pane",
@@ -19760,7 +19760,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_red_stained_glass",
@@ -19768,7 +19768,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_red_stained_glass_pane",
@@ -19776,7 +19776,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_redstone_lamp",
@@ -19824,7 +19824,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_white_stained_glass_pane",
@@ -19832,7 +19832,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_yellow_stained_glass",
@@ -19840,7 +19840,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fancy_yellow_stained_glass_pane",
@@ -19848,7 +19848,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fertile_hay_block",
@@ -20248,7 +20248,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:fine_red_nether_bricks_pillar",
@@ -20816,7 +20816,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:flat_red_nether_bricks_tiles",
@@ -21800,7 +21800,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glad_red_nether_bricks",
@@ -21872,7 +21872,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_bamboo_door",
@@ -21880,7 +21880,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_birch_door",
@@ -21888,7 +21888,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_cherry_door",
@@ -21896,7 +21896,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_crimson_door",
@@ -21912,7 +21912,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_jungle_door",
@@ -21920,7 +21920,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_mangrove_door",
@@ -21928,7 +21928,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_oak_door",
@@ -21936,7 +21936,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_ochre_froglight",
@@ -21960,7 +21960,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:glass_verdant_froglight",
@@ -24554,7 +24554,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:inlayed_red_nether_bricks",
@@ -25058,7 +25058,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:inscribed_red_nether_bricks",
@@ -25266,7 +25266,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:iron_bowl_lantern",
@@ -26074,7 +26074,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_black_stained_glass_pane",
@@ -26082,7 +26082,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_blue_stained_glass",
@@ -26090,7 +26090,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_blue_stained_glass_pane",
@@ -26098,7 +26098,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_brown_stained_glass",
@@ -26106,7 +26106,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_brown_stained_glass_pane",
@@ -26114,7 +26114,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_cyan_stained_glass",
@@ -26122,7 +26122,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_cyan_stained_glass_pane",
@@ -26130,7 +26130,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_gray_stained_glass",
@@ -26138,7 +26138,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_gray_stained_glass_pane",
@@ -26146,7 +26146,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_green_stained_glass",
@@ -26154,7 +26154,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_green_stained_glass_pane",
@@ -26162,7 +26162,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_leaded_glass",
@@ -26170,7 +26170,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_leaded_glass_pane",
@@ -26178,7 +26178,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_light_blue_stained_glass",
@@ -26186,7 +26186,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_light_blue_stained_glass_pane",
@@ -26194,7 +26194,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_light_gray_stained_glass",
@@ -26202,7 +26202,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_light_gray_stained_glass_pane",
@@ -26210,7 +26210,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_lime_stained_glass",
@@ -26218,7 +26218,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_lime_stained_glass_pane",
@@ -26226,7 +26226,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_magenta_stained_glass",
@@ -26234,7 +26234,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_magenta_stained_glass_pane",
@@ -26242,7 +26242,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_orange_stained_glass",
@@ -26250,7 +26250,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_orange_stained_glass_pane",
@@ -26258,7 +26258,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_pink_stained_glass",
@@ -26266,7 +26266,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_pink_stained_glass_pane",
@@ -26274,7 +26274,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_purple_stained_glass",
@@ -26282,7 +26282,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_purple_stained_glass_pane",
@@ -26290,7 +26290,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_red_stained_glass",
@@ -26298,7 +26298,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_red_stained_glass_pane",
@@ -26306,7 +26306,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_white_stained_glass",
@@ -26314,7 +26314,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_white_stained_glass_pane",
@@ -26322,7 +26322,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_yellow_stained_glass",
@@ -26330,7 +26330,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_diamond_yellow_stained_glass_pane",
@@ -26338,7 +26338,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:large_lily_pad",
@@ -26682,7 +26682,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:layed_red_nether_bricks_bricks",
@@ -26825,7 +26825,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:layered_light_blue_terracotta",
@@ -26985,7 +26985,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:layered_waxed_exposed_copper",
@@ -26993,7 +26993,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:layered_waxed_oxidized_copper",
@@ -27001,7 +27001,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:layered_waxed_weathered_copper",
@@ -27009,7 +27009,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:layered_white_terracotta",
@@ -27033,7 +27033,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:lead_woven_glass_pane",
@@ -27041,7 +27041,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:leaf_lily_pad",
@@ -27937,7 +27937,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:loded_red_nether_bricks",
@@ -28857,7 +28857,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:massive_red_nether_bricks_bricks",
@@ -30079,7 +30079,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_bared_glass_pane",
@@ -30087,7 +30087,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_barrel",
@@ -30111,7 +30111,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_bordered_glass_pane",
@@ -30119,7 +30119,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_crate",
@@ -30135,7 +30135,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_diamond_bordered_glass_pane",
@@ -30143,7 +30143,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_empty_bookshelf",
@@ -30159,7 +30159,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_horizontal_lined_glass_pane",
@@ -30167,7 +30167,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_large_bookshelf",
@@ -30183,7 +30183,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_large_diamond_glass_pane",
@@ -30191,7 +30191,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_lighted_bookshelf",
@@ -30215,7 +30215,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_line_bared_glass_pane",
@@ -30223,7 +30223,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_ornate_bared_glass",
@@ -30231,7 +30231,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_ornate_bared_glass_pane",
@@ -30239,7 +30239,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_planks_mosaic",
@@ -30271,7 +30271,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_snowflake_glass_pane",
@@ -30279,7 +30279,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_spaced_bookshelf",
@@ -30319,7 +30319,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:oak_woven_glass_pane",
@@ -30327,7 +30327,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:obsidian_bricks",
@@ -30671,7 +30671,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:offset_red_nether_bricks_bricks",
@@ -30967,7 +30967,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_black_stained_glass_pane",
@@ -30975,7 +30975,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_blackstone_pillar",
@@ -30999,7 +30999,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_blue_stained_glass_pane",
@@ -31007,7 +31007,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_borderless_bricks_pillar",
@@ -31031,7 +31031,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_brown_stained_glass_pane",
@@ -31039,7 +31039,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_calcite_pillar",
@@ -31087,7 +31087,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_cyan_stained_glass_pane",
@@ -31095,7 +31095,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_dark_prismarine_pillar",
@@ -31175,7 +31175,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_gray_stained_glass_pane",
@@ -31183,7 +31183,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_green_stained_glass",
@@ -31191,7 +31191,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_green_stained_glass_pane",
@@ -31199,7 +31199,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_ice_pillar",
@@ -31223,7 +31223,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_leaded_glass_pane",
@@ -31231,7 +31231,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_light_blue_stained_glass",
@@ -31239,7 +31239,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_light_blue_stained_glass_pane",
@@ -31247,7 +31247,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_light_gray_stained_glass",
@@ -31255,7 +31255,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_light_gray_stained_glass_pane",
@@ -31263,7 +31263,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_lime_stained_glass",
@@ -31271,7 +31271,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_lime_stained_glass_pane",
@@ -31279,7 +31279,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_lodestone_pillar",
@@ -31295,7 +31295,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_magenta_stained_glass_pane",
@@ -31303,7 +31303,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_magma_block_pillar",
@@ -31375,7 +31375,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_orange_stained_glass_pane",
@@ -31383,7 +31383,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_packed_ice_pillar",
@@ -31407,7 +31407,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_pink_stained_glass_pane",
@@ -31415,7 +31415,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_prismarine_pillar",
@@ -31431,7 +31431,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_purple_stained_glass_pane",
@@ -31439,7 +31439,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_purpur_block_pillar",
@@ -31479,7 +31479,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_red_nether_bricks_pillar",
@@ -31503,7 +31503,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_red_stained_glass_pane",
@@ -31511,7 +31511,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_redstone_block_pillar",
@@ -31599,7 +31599,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_white_stained_glass_pane",
@@ -31607,7 +31607,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_yellow_stained_glass",
@@ -31615,7 +31615,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:ornate_yellow_stained_glass_pane",
@@ -31623,7 +31623,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:overgrown_acacia_door",
@@ -32239,7 +32239,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:overlapping_red_nether_bricks_tiles",
@@ -33639,7 +33639,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:pillar_red_nether_bricks_bricks",
@@ -33958,7 +33958,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:plated_netherite_block",
@@ -33974,7 +33974,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:plated_waxed_exposed_copper",
@@ -33982,7 +33982,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:plated_waxed_oxidized_copper",
@@ -33990,7 +33990,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:plated_waxed_weathered_copper",
@@ -33998,7 +33998,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:pointless_acacia_trapdoor",
@@ -34322,7 +34322,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:polished_jungle_planks",
@@ -34492,7 +34492,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:polished_red_nether_bricks",
@@ -34673,7 +34673,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:pressed_jungle_door",
@@ -34729,7 +34729,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:pressed_waxed_exposed_copper",
@@ -34737,7 +34737,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:pressed_waxed_oxidized_copper",
@@ -34745,7 +34745,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:pressed_waxed_weathered_copper",
@@ -34753,7 +34753,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:prismal_amethyst_block_remnants",
@@ -35065,7 +35065,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:prismal_red_nether_bricks_remnants",
@@ -35611,7 +35611,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_black_stained_glass_pane",
@@ -35619,7 +35619,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_blue_stained_glass",
@@ -35627,7 +35627,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_blue_stained_glass_pane",
@@ -35635,7 +35635,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_brown_stained_glass",
@@ -35643,7 +35643,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_brown_stained_glass_pane",
@@ -35651,7 +35651,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_cyan_stained_glass",
@@ -35659,7 +35659,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_cyan_stained_glass_pane",
@@ -35667,7 +35667,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_gray_stained_glass",
@@ -35675,7 +35675,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_gray_stained_glass_pane",
@@ -35683,7 +35683,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_green_stained_glass",
@@ -35691,7 +35691,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_green_stained_glass_pane",
@@ -35699,7 +35699,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_leaded_glass",
@@ -35707,7 +35707,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_leaded_glass_pane",
@@ -35715,7 +35715,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_light_blue_stained_glass",
@@ -35723,7 +35723,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_light_blue_stained_glass_pane",
@@ -35731,7 +35731,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_light_gray_stained_glass",
@@ -35739,7 +35739,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_light_gray_stained_glass_pane",
@@ -35747,7 +35747,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_lime_stained_glass",
@@ -35755,7 +35755,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_lime_stained_glass_pane",
@@ -35763,7 +35763,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_magenta_stained_glass",
@@ -35771,7 +35771,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_magenta_stained_glass_pane",
@@ -35779,7 +35779,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_orange_stained_glass",
@@ -35787,7 +35787,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_orange_stained_glass_pane",
@@ -35795,7 +35795,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_pink_stained_glass",
@@ -35803,7 +35803,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_pink_stained_glass_pane",
@@ -35811,7 +35811,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_purple_stained_glass",
@@ -35819,7 +35819,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_purple_stained_glass_pane",
@@ -35827,7 +35827,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_red_stained_glass",
@@ -35835,7 +35835,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_red_stained_glass_pane",
@@ -35843,7 +35843,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_white_stained_glass",
@@ -35851,7 +35851,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_white_stained_glass_pane",
@@ -35859,7 +35859,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_yellow_stained_glass",
@@ -35867,7 +35867,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raster_yellow_stained_glass_pane",
@@ -35875,7 +35875,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raw_copper_block_bricks",
@@ -35963,7 +35963,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raw_iron_block_mini_tiles",
@@ -35971,7 +35971,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raw_iron_block_pillar",
@@ -35979,7 +35979,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raw_iron_block_pillar_top",
@@ -35987,7 +35987,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:raw_iron_block_scales",
@@ -35995,7 +35995,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:reanimated_soul_sand",
@@ -36740,7 +36740,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:reinforced_jungle_crate",
@@ -37020,7 +37020,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:reinforced_waxed_exposed_copper",
@@ -37028,7 +37028,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:reinforced_waxed_oxidized_copper",
@@ -37036,7 +37036,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:reinforced_waxed_weathered_copper",
@@ -37044,7 +37044,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:reinforced_white_concrete",
@@ -37756,7 +37756,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:rough_red_nether_bricks",
@@ -38156,7 +38156,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:rounded_red_nether_bricks_bricks",
@@ -38540,7 +38540,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:runic_carved_red_nether_bricks",
@@ -39060,7 +39060,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sad_red_nether_bricks",
@@ -39420,7 +39420,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sanded_red_nether_bricks",
@@ -40202,7 +40202,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sheet_netherite_block",
@@ -40218,7 +40218,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sheet_waxed_exposed_copper",
@@ -40226,7 +40226,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sheet_waxed_oxidized_copper",
@@ -40234,7 +40234,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sheet_waxed_weathered_copper",
@@ -40242,7 +40242,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:shelved_mangrove_planks",
@@ -40577,7 +40577,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:shuttered_netherite_block",
@@ -40593,7 +40593,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:shuttered_waxed_exposed_copper",
@@ -40601,7 +40601,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:shuttered_waxed_oxidized_copper",
@@ -40609,7 +40609,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:shuttered_waxed_weathered_copper",
@@ -40617,7 +40617,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:sided_mangrove_planks",
@@ -41089,7 +41089,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:simple_red_nether_bricks_pillar",
@@ -41459,7 +41459,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_black_stained_glass_pane",
@@ -41467,7 +41467,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_black_terracotta_tiles",
@@ -41496,7 +41496,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_blue_stained_glass_pane",
@@ -41504,7 +41504,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_blue_terracotta_tiles",
@@ -41536,7 +41536,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_brown_stained_glass_pane",
@@ -41544,7 +41544,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_brown_terracotta_tiles",
@@ -41605,7 +41605,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_cyan_stained_glass_pane",
@@ -41613,7 +41613,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_cyan_terracotta_tiles",
@@ -41642,7 +41642,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_diamond_leaded_glass_pane",
@@ -41650,7 +41650,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_diorite_bricks",
@@ -41700,7 +41700,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_gray_stained_glass_pane",
@@ -41708,7 +41708,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_gray_terracotta_tiles",
@@ -41732,7 +41732,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_green_stained_glass_pane",
@@ -41740,7 +41740,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_green_terracotta_tiles",
@@ -41772,7 +41772,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_light_blue_stained_glass_pane",
@@ -41780,7 +41780,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_light_blue_terracotta_tiles",
@@ -41796,7 +41796,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_light_gray_stained_glass_pane",
@@ -41804,7 +41804,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_light_gray_terracotta_tiles",
@@ -41820,7 +41820,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_lime_stained_glass_pane",
@@ -41828,7 +41828,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_lime_terracotta_tiles",
@@ -41852,7 +41852,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_magenta_stained_glass_pane",
@@ -41860,7 +41860,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_magenta_terracotta_tiles",
@@ -41937,7 +41937,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_orange_stained_glass_pane",
@@ -41945,7 +41945,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_orange_terracotta_tiles",
@@ -41974,7 +41974,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_pink_stained_glass_pane",
@@ -41982,7 +41982,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_pink_terracotta_tiles",
@@ -42006,7 +42006,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_purple_stained_glass_pane",
@@ -42014,7 +42014,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_purple_terracotta_tiles",
@@ -42062,7 +42062,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_red_nether_bricks_bricks",
@@ -42094,7 +42094,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_red_stained_glass_pane",
@@ -42102,7 +42102,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_red_terracotta_tiles",
@@ -42168,7 +42168,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_white_stained_glass_pane",
@@ -42176,7 +42176,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_white_terracotta_tiles",
@@ -42192,7 +42192,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_yellow_stained_glass_pane",
@@ -42200,7 +42200,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:small_yellow_terracotta_tiles",
@@ -42832,7 +42832,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:smooth_inlayed_red_nether_bricks",
@@ -43144,7 +43144,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:smooth_red_concrete",
@@ -43512,7 +43512,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:smooth_ringed_red_nether_bricks",
@@ -44040,7 +44040,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:smoothed_double_inlayed_red_nether_bricks",
@@ -44864,7 +44864,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:spider_red_nether_bricks_carving",
@@ -45248,7 +45248,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:spiraled_red_nether_bricks",
@@ -45464,7 +45464,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_black_stained_glass_pane",
@@ -45472,7 +45472,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_blue_stained_glass",
@@ -45480,7 +45480,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_blue_stained_glass_pane",
@@ -45488,7 +45488,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_brown_stained_glass",
@@ -45496,7 +45496,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_brown_stained_glass_pane",
@@ -45504,7 +45504,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_cyan_stained_glass",
@@ -45512,7 +45512,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_cyan_stained_glass_pane",
@@ -45520,7 +45520,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_gray_stained_glass",
@@ -45528,7 +45528,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_gray_stained_glass_pane",
@@ -45536,7 +45536,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_green_stained_glass",
@@ -45544,7 +45544,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_green_stained_glass_pane",
@@ -45552,7 +45552,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_leaded_glass",
@@ -45560,7 +45560,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_leaded_glass_pane",
@@ -45568,7 +45568,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_light_blue_stained_glass",
@@ -45576,7 +45576,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_light_blue_stained_glass_pane",
@@ -45584,7 +45584,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_light_gray_stained_glass",
@@ -45592,7 +45592,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_light_gray_stained_glass_pane",
@@ -45600,7 +45600,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_lime_stained_glass",
@@ -45608,7 +45608,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_lime_stained_glass_pane",
@@ -45616,7 +45616,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_magenta_stained_glass",
@@ -45624,7 +45624,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_magenta_stained_glass_pane",
@@ -45632,7 +45632,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_oak_glass",
@@ -45640,7 +45640,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_oak_glass_pane",
@@ -45648,7 +45648,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_orange_stained_glass",
@@ -45656,7 +45656,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_orange_stained_glass_pane",
@@ -45664,7 +45664,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_pink_stained_glass",
@@ -45672,7 +45672,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_pink_stained_glass_pane",
@@ -45680,7 +45680,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_purple_stained_glass",
@@ -45688,7 +45688,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_purple_stained_glass_pane",
@@ -45696,7 +45696,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_red_stained_glass",
@@ -45704,7 +45704,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_red_stained_glass_pane",
@@ -45712,7 +45712,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_white_stained_glass",
@@ -45720,7 +45720,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_white_stained_glass_pane",
@@ -45728,7 +45728,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_yellow_stained_glass",
@@ -45736,7 +45736,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:square_yellow_stained_glass_pane",
@@ -45744,7 +45744,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:squished_cute_carved_pumpkin",
@@ -46063,7 +46063,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:stacked_jungle_planks",
@@ -46295,7 +46295,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:stacked_red_concrete",
@@ -46391,7 +46391,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:stacked_waxed_exposed_copper",
@@ -46399,7 +46399,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:stacked_waxed_oxidized_copper",
@@ -46407,7 +46407,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:stacked_waxed_weathered_copper",
@@ -46415,7 +46415,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:stacked_white_concrete",
@@ -48095,7 +48095,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:thick_inlayed_red_nether_bricks",
@@ -48535,7 +48535,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_black_stained_glass_pane",
@@ -48543,7 +48543,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_black_wool",
@@ -48599,7 +48599,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_blue_stained_glass_pane",
@@ -48607,7 +48607,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_blue_wool",
@@ -48943,7 +48943,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_bordered_red_nether_bricks",
@@ -49055,7 +49055,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_brown_stained_glass_pane",
@@ -49063,7 +49063,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_brown_wool",
@@ -49199,7 +49199,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_cyan_stained_glass_pane",
@@ -49207,7 +49207,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_cyan_wool",
@@ -49383,7 +49383,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_gray_stained_glass_pane",
@@ -49391,7 +49391,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_gray_wool",
@@ -49415,7 +49415,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_green_stained_glass_pane",
@@ -49423,7 +49423,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_green_wool",
@@ -49495,7 +49495,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_light_blue_stained_glass_pane",
@@ -49503,7 +49503,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_light_blue_wool",
@@ -49527,7 +49527,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_light_gray_stained_glass_pane",
@@ -49535,7 +49535,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_light_gray_wool",
@@ -49559,7 +49559,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_lime_stained_glass_pane",
@@ -49567,7 +49567,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_lime_wool",
@@ -49607,7 +49607,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_magenta_stained_glass_pane",
@@ -49615,7 +49615,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_magenta_wool",
@@ -49791,7 +49791,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_orange_stained_glass_pane",
@@ -49799,7 +49799,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_orange_wool",
@@ -49855,7 +49855,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_pink_stained_glass_pane",
@@ -49863,7 +49863,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_pink_wool",
@@ -49903,7 +49903,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_purple_stained_glass_pane",
@@ -49911,7 +49911,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_purple_wool",
@@ -49991,7 +49991,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_raw_iron_block_column",
@@ -49999,7 +49999,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_red_carpet",
@@ -50047,7 +50047,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_red_stained_glass_pane",
@@ -50055,7 +50055,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_red_wool",
@@ -50223,7 +50223,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_white_stained_glass_pane",
@@ -50231,7 +50231,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_white_wool",
@@ -50255,7 +50255,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_yellow_stained_glass_pane",
@@ -50263,7 +50263,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiled_yellow_wool",
@@ -50631,7 +50631,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiny_brick_bordered_red_nether_bricks",
@@ -51431,7 +51431,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiny_layered_raw_iron_block_slabs",
@@ -51439,7 +51439,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiny_layered_red_nether_bricks_bricks",
@@ -51703,7 +51703,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:tiny_red_nether_bricks_bricks",
@@ -52487,7 +52487,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:trodden_red_nether_bricks",
@@ -53049,7 +53049,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:unamused_red_nether_bricks",
@@ -53593,7 +53593,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_cut_red_nether_bricks",
@@ -53985,7 +53985,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_disordered_red_nether_bricks_bricks",
@@ -54073,7 +54073,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_leaded_glass_pane",
@@ -54081,7 +54081,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_mangrove_planks",
@@ -54145,7 +54145,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_black_stained_glass_pane",
@@ -54153,7 +54153,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_blue_stained_glass",
@@ -54161,7 +54161,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_blue_stained_glass_pane",
@@ -54169,7 +54169,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_brown_stained_glass",
@@ -54177,7 +54177,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_brown_stained_glass_pane",
@@ -54185,7 +54185,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_cyan_stained_glass",
@@ -54193,7 +54193,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_cyan_stained_glass_pane",
@@ -54201,7 +54201,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_gray_stained_glass",
@@ -54209,7 +54209,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_gray_stained_glass_pane",
@@ -54217,7 +54217,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_green_stained_glass",
@@ -54225,7 +54225,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_green_stained_glass_pane",
@@ -54233,7 +54233,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_light_blue_stained_glass",
@@ -54241,7 +54241,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_light_blue_stained_glass_pane",
@@ -54249,7 +54249,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_light_gray_stained_glass",
@@ -54257,7 +54257,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_light_gray_stained_glass_pane",
@@ -54265,7 +54265,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_lime_stained_glass",
@@ -54273,7 +54273,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_lime_stained_glass_pane",
@@ -54281,7 +54281,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_magenta_stained_glass",
@@ -54289,7 +54289,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_magenta_stained_glass_pane",
@@ -54297,7 +54297,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_orange_stained_glass",
@@ -54305,7 +54305,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_orange_stained_glass_pane",
@@ -54313,7 +54313,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_pink_stained_glass",
@@ -54321,7 +54321,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_pink_stained_glass_pane",
@@ -54329,7 +54329,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_purple_stained_glass",
@@ -54337,7 +54337,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_purple_stained_glass_pane",
@@ -54345,7 +54345,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_red_stained_glass",
@@ -54353,7 +54353,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_red_stained_glass_pane",
@@ -54361,7 +54361,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_white_stained_glass",
@@ -54369,7 +54369,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_white_stained_glass_pane",
@@ -54377,7 +54377,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_yellow_stained_glass",
@@ -54385,7 +54385,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_stiped_yellow_stained_glass_pane",
@@ -54393,7 +54393,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:vertical_warped_planks",
@@ -55350,7 +55350,7 @@
       "change": "gate",
       "skill": "construction",
       "level": 5,
-      "station": "chipped:alchemy_bench"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:weathered_red_nether_bricks",
@@ -57110,7 +57110,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_black_stained_glass_pane",
@@ -57118,7 +57118,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_blue_stained_glass",
@@ -57126,7 +57126,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_blue_stained_glass_pane",
@@ -57134,7 +57134,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_brown_stained_glass",
@@ -57142,7 +57142,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_brown_stained_glass_pane",
@@ -57150,7 +57150,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_cherry_trapdoor",
@@ -57174,7 +57174,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_cyan_stained_glass_pane",
@@ -57182,7 +57182,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_dark_oak_trapdoor",
@@ -57198,7 +57198,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_gray_stained_glass_pane",
@@ -57206,7 +57206,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_green_stained_glass",
@@ -57214,7 +57214,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_green_stained_glass_pane",
@@ -57222,7 +57222,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_iron_bars",
@@ -57246,7 +57246,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_light_blue_stained_glass_pane",
@@ -57254,7 +57254,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_light_gray_stained_glass",
@@ -57262,7 +57262,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_light_gray_stained_glass_pane",
@@ -57270,7 +57270,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_lime_stained_glass",
@@ -57278,7 +57278,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_lime_stained_glass_pane",
@@ -57286,7 +57286,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_magenta_stained_glass",
@@ -57294,7 +57294,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_magenta_stained_glass_pane",
@@ -57302,7 +57302,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_mangrove_trapdoor",
@@ -57326,7 +57326,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_orange_stained_glass_pane",
@@ -57334,7 +57334,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_pink_stained_glass",
@@ -57342,7 +57342,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_pink_stained_glass_pane",
@@ -57350,7 +57350,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_purple_stained_glass",
@@ -57358,7 +57358,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_purple_stained_glass_pane",
@@ -57366,7 +57366,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_red_stained_glass",
@@ -57374,7 +57374,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_red_stained_glass_pane",
@@ -57382,7 +57382,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_spruce_trapdoor",
@@ -57406,7 +57406,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_white_stained_glass_pane",
@@ -57414,7 +57414,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_yellow_stained_glass",
@@ -57422,7 +57422,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:woven_yellow_stained_glass_pane",
@@ -57430,7 +57430,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:glassblower"
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:wrought_iron_lantern",
@@ -100915,7 +100915,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:chiseled_seastone_bricks",
@@ -101160,7 +101160,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:crimson_banister",
@@ -102058,7 +102058,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:packed_mud_quoin",
@@ -102074,7 +102074,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:paper_lantern",
@@ -102082,7 +102082,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:paper_stack",
@@ -102106,7 +102106,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:pink_cushion",
@@ -102454,7 +102454,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:salmon_barrel",
@@ -102871,7 +102871,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:taupe_sea_window",
@@ -102977,7 +102977,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:vine_wallpaper",
@@ -103009,7 +103009,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "dustydecorations:warped_banister",
@@ -106077,7 +106077,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_blue",
@@ -106085,7 +106085,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_brown",
@@ -106093,7 +106093,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_chambray",
@@ -106101,7 +106101,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_cyan",
@@ -106109,7 +106109,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_gray",
@@ -106117,7 +106117,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_green",
@@ -106125,7 +106125,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_homespun",
@@ -106133,7 +106133,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_jacquard",
@@ -106141,7 +106141,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_light_blue",
@@ -106149,7 +106149,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_light_gray",
@@ -106157,7 +106157,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_lime",
@@ -106165,7 +106165,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_linen",
@@ -106173,7 +106173,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_magenta",
@@ -106181,7 +106181,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_orange",
@@ -106189,7 +106189,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_pink",
@@ -106197,7 +106197,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_plaid",
@@ -106205,7 +106205,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_purple",
@@ -106213,7 +106213,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_red",
@@ -106221,7 +106221,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_rustic",
@@ -106229,7 +106229,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_tweed",
@@ -106237,7 +106237,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_white",
@@ -106245,7 +106245,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:lamp_yellow",
@@ -106253,7 +106253,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "furniture:mangrove_bench",
@@ -121387,7 +121387,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:black_paper_lamp",
@@ -121411,7 +121411,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:blue_paper_lamp",
@@ -121435,7 +121435,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:brown_paper_lamp",
@@ -121619,7 +121619,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:cyan_paper_lamp",
@@ -121771,7 +121771,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:gray_paper_lamp",
@@ -121795,7 +121795,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:green_paper_lamp",
@@ -121907,7 +121907,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:light_blue_paper_lamp",
@@ -121931,7 +121931,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:light_gray_paper_lamp",
@@ -121955,7 +121955,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:lime_paper_lamp",
@@ -121979,7 +121979,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:magenta_paper_lamp",
@@ -122035,7 +122035,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:orange_paper_lamp",
@@ -122059,7 +122059,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:pink_paper_lamp",
@@ -122083,7 +122083,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:purple_paper_lamp",
@@ -122107,7 +122107,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:red_paper_lamp",
@@ -122397,7 +122397,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:white_paper_lamp",
@@ -122421,7 +122421,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "chipped:tinkering_table"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwlights:yellow_paper_lamp",

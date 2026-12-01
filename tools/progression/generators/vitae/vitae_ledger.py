@@ -111,8 +111,14 @@ r("recipe:neovitae:meteor/*", "Meteor ritual recipes", "recipe", "-", "", "cut",
 r("recipe:neovitae:downgrade/*", "Sentient downgrades", "recipe", "-", "", "cut", rep=TINK, notes="")
 r("recipe:neovitae:ara_vitae/*", "Altar crafting", "recipe", 5, "altar tier per recipe", "recipe", station=ALTAR, skill="arcana",
   notes="Kept on the altar (blood-gated): blood vial, Essentia bucket, Sands of Vitae, scribe tools, weak activation crystal. Slates, lantern, spikes, disc moved to the mana pool")
-r("recipe:neovitae:resonant/*", "Neo Vitae recipes in the Resonant Art stations", "recipe", 3, "mana pool (3) or apparatus (4) plus act materials",
-  "recipe", station=APP, skill="arcana", notes="botania:mana_infusion and ars_nouveau:enchanting_apparatus, mod_loaded on both mods")
+# one row per station, so each recipe's act is its station's (#1348)
+r("recipe:neovitae:resonant/infusion/*", "Neo Vitae recipes at the mana pool", "recipe", 3, "mana pool (Act 3) plus act materials",
+  "recipe", station=POOL, skill="arcana", notes="botania:mana_infusion, mod_loaded on both mods")
+r("recipe:neovitae:resonant/apparatus/*", "Neo Vitae recipes at the enchanting apparatus", "recipe", 4,
+  "enchanting apparatus (Act 4) plus act materials", "recipe", station=APP, skill="arcana",
+  notes="ars_nouveau:enchanting_apparatus, mod_loaded on both mods")
+r("recipe:neovitae:resonant/altar/*", "Neo Vitae recipes the pack adds to the altar", "recipe", 5, "altar tier per recipe",
+  "recipe", station=ALTAR, skill="arcana", notes="The blood vial (ara_vitae_recipe), mod_loaded on Neo Vitae")
 r("effect:neovitae:*", "Flask and array effects", "effect", "-", "", "cut", rep="exile_core:flask effects", notes="Only the flasks and arrays applied them")
 r("fluid:neovitae:essentia_vitae", "Essentia Vitae (Life Essence)", "fluid", 5, "altar basin", "hook", mech="core-hook",
   rep="Liquid Resonance (the bridge's fluid face, #382)", notes="One fluid in the world")

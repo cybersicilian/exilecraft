@@ -1883,3 +1883,29 @@ column in [README.md](README.md) now reads as the previous act's boss drop.
 7. **Stale plan lines, left for their bosses' work:** the Gearwork Heart "opens first electricity" and the three war
    engines' cores "open the CelesTech space tier", but electricity and space are now their acts' work before the
    fights. What each core opens in the next act is for the boss plans (#13).
+
+## Stations that arrived after their rows (#1348; lane stations95)
+
+1. **Chipped benches are one menu.** In Chipped 4.0.2 every bench opens the same `chipped:workbench` recipe type and
+   JEI shows one category with all seven benches as catalysts, so any bench converts any group. A Chipped variant row
+   names the first bench of its act that fits the trade: the 49 Act 0 lamp looks (Macaw's lamps, Furniture lamps,
+   Dusty Decorations paper lanterns) move from the tinkering table (Act 1) to the carpenter's table (Act 0), so a look
+   opens with its paper-lamp base as `looks.json` says (its two lamp groups now name the carpenter's table too); glass,
+   waxed copper and iron block variants move to the mason table (Act 0). If Core ever binds a group to one bench,
+   these rows go back to the themed benches at those benches' acts.
+2. **Glass is fired in the pit kiln at Act 0.** The pit kiln takes any smelting recipe the kiln rules don't refuse
+   (`KilnRecipes.firing(level, stack, false)`), sand among them; the built kiln (Act 1) fires bigger batches. The row's
+   station is `exile_core:pit_kiln`.
+3. **Ethanol waits for the basin lid (Act 2).** Ethanol, basin fermenting and biodiesel (which needs ethanol) move to
+   Act 2; nothing earlier uses them (the tincture base is Act 3, the diesel engine Act 7).
+4. **Zultanite extruding waits for the extruder (Act 7)**, with the other infinite stone.
+5. **Neo Vitae's resonant recipes are one row per station** (`vitae_ledger.py`): infusion at the mana pool (Act 3),
+   apparatus at the enchanting apparatus (Act 4), the blood vial at the altar (Act 5).
+6. **The check is strict.** `station_acts.py` now fails `build.py --check` on every station later than its row, any mod's.
+7. **Big-grid recipe check.** `create_new_age.json` is deleted (Create: New Age left the pack, #1106); that was the
+   stale mechanical file and the missing ledger act. The "unknown" Manifold, Satiscraftory and Oritech laser items were
+   an index built before those in-repo mods were indexed: `world.load` now reads every in-repo mod's item models,
+   block states and names (forks' nested `common/` and `neoforge/` too), and the checker reads our forks' own recipes.
+   What's left is MineTorio, whose jar the sweep index lacks: a namespace a partial index has no ids for prints one
+   NOTE. Without an index the checker runs its index-free half, now a CI step.
+
