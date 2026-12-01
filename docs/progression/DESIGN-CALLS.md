@@ -4530,3 +4530,21 @@ defaults:
 4. **The pause menu's Options opens the book and keeps the game paused.** The title screen keeps vanilla's options,
    because there is no world and no Ledger there yet.
 
+## Stealth: who notices whom (#1429; 2026-12-01)
+
+Exile Core installs the real `Sight` (`stealth/WorldSight`, maths in exile-rules `stealth/Notice`). Calls made with defaults:
+
+1. **Armour noise is worn armour value**, not a Tinkers material weight: Neo Tinkers has no weight stat, and armour value
+   already stands in for heft where Agility charges stamina for armour. Heavy plate clanks; a sprint in full plate is heard
+   behind you, a crouch in it is not.
+2. **Notice is the stronger of sight and hearing.** Sight needs light (block light, or the sky's by time of day, weather
+   and the moon's phase), the target inside a 60-degree clear view (a dim periphery to about 100 degrees, nothing behind),
+   and an open line (three lines to feet, middle and eyes; stone stops one, leaves and plants thin it, glass doesn't).
+   Darkness never hides someone within 1.5 blocks in front. Standing still makes no sound.
+3. **Watchers are hostiles, villagers and anything that talks** (Commons townsfolk). Animals don't tell on you.
+4. **The Rogue's Stealth meter moved to Throwing** with the Rogue branch (`throwing.stealth`): 10 s unseen fills it, being
+   seen drains it in 4 s, a hit empties it and holds it empty 5 s. The perk also muffles a crouch's footsteps further.
+5. **Feedback is felt, not read:** the meter is shadow closing in round the edge of the view; the moment a watcher plainly
+   sees a hider (crouched, or with the perk), only they hear their own heart jump. No gauge, no text.
+6. **Stealth Strike and Vanish** have their API (`Stealth.full/spend/vanish`; a Vanish makes Sight report the player unseen
+   for 3 s) but no throw code yet: #1446.
