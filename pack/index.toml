@@ -318,7 +318,7 @@ hash = "7e8df9a267ddb4e190ea9ac04e356610b93419f36ac79d455db1e8801226692a"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "c1b1ec0ddb054769c09a4159f00fa040c600efef04025eb69a68515f707a6434"
+hash = "7c67848dc136810bcfd5d0c7a921e71fa6c9795784ecf5b46fc249281e8634d1"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -442,7 +442,7 @@ hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
 
 [[files]]
 file = "config/jd_resource_nodes.json"
-hash = "d2cabcdff344fc498fb763a1ae99fba0d07471d506813da67779cb0d56c8d861"
+hash = "da94cb2d6e1446145542712398329d7e2e6ca2f83c1919fa355b846fab01eae1"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
