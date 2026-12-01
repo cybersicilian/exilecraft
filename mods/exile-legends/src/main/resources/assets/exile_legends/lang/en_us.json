@@ -135,6 +135,7 @@
   "item.exile_legends.raider_trophy.trick.ranged": "It had learned to bring bows",
   "item.exile_legends.raider_trophy.trick.sappers": "It had learned to bring sappers",
   "commands.exile_legends.raid.busy": "A raid is already under way.",
+  "commands.exile_legends.raid.spared": "That town is friendly with the band's force; it keeps away.",
   "commands.exile_legends.raid.no_level": "That town's dimension is not loaded.",
   "commands.exile_legends.raid.unloaded": "No loaded ground near that town to muster a band on. Stand closer.",
   "commands.exile_legends.raid.no_town": "No town named %s.",

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_legends.factions.FactionHooks;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -48,6 +49,11 @@ public final class InvasionManager {
     private InvasionManager() {
     }
 
+    /** Whether an entity was sent by an invasion. */
+    public static boolean invader(net.minecraft.world.entity.Entity e) {
+        return e.getPersistentData().hasUUID(InvasionSpawner.TAG);
+    }
+
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (server.getTickCount() % CHECK_TICKS != 21) return;
@@ -89,7 +95,8 @@ public final class InvasionManager {
             if (ended != null && day < ended + def.cooldownDays()) continue;
             if (RNG.nextDouble() >= def.chance()) continue;
             List<SettlementData.Town> fit = watched.stream()
-                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def)).toList();
+                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def))
+                    .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())).toList(); // #1239
             if (fit.isEmpty()) continue;
             herald(server, data, def, fit.get(RNG.nextInt(fit.size())), day);
             return;

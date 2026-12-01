@@ -16,6 +16,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
 | Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; two rosters, the Hollowed Muster (#421 playtest) and Smog Night (MineTorio's biters, #1146) |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air and the act of the players near it; MineTorio's biters are the polluter band | Legends `raids/RaidForce`, `legends/raid_forces/*.json` | Built (#1146); in-game unverified |
+| Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); residents and recruits follow (#1281, #1282) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
 | The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
@@ -187,6 +188,29 @@ it stops that force's nightly bands at that town: the force has been beaten ther
 The invasion itself still comes back (rule 5). Its bestiary weaknesses also show to anyone within 16 blocks. One of
 each kind counts per town, so a town with every banner is left to the invasions alone, and a wall of banners in the
 town hall is the record of what it has beaten.
+
+**Faction standing** (built, #1239; Ian's call: reputation by trade, not a truce; design in
+[mob-uses-and-factions.md](mob-uses-and-factions.md) § 4). Each force is also a faction, `legends/factions/<name>.json`:
+its `members` (entity ids), the `forces` and `invasions` that are its, a `start`, the `wants` its members accept as
+gifts (items or `#tags`) and `locked`. Each town holds a standing with each faction from −100 to 100, starting at
+`start` (exile-rules `FactionStanding`, saved in Legends' `FactionStandings`):
+
+| Standing | At this town |
+| --- | --- |
+| Hostile (below −25) | Its bands come as now, and its muster when unlocked |
+| Wary (−25 to 25) | Its members near the town (its ground and 32 blocks round it) leave its people be unless struck; bands still come |
+| Friendly (25 and up) | No bands from its forces and no muster from its invasions at this town; a member moves in as a resident (#1281) |
+| Allied (60 and up) | Its fighters can be enlisted into squads, paid in its wants (#1282) |
+
+A gift is one of the faction's wants handed to a member (use it on the member): +5 to the nearest town in that
+dimension, three a day per town and faction (a fourth is refused). A barter or a sale at the faction's resident counts
++2 as trade (#1285). A member killed by a player on or near a town's land costs that town −10, a resident or recruit −30
+(marked by persistent data `exile_legends.faction_role`); raiders and invaders don't count, since their deaths are war.
+The herald notes a kill once a day ("… will remember this") and the Chronicle each step between tiers
+(`legends/chronicle/factions.json`). A `lifted_by` boss's death lifts every town to at least wary: Umvuthi's fall does
+it for the Umvuthana, who start hostile. Open factions: the Deep Ones and the kobold warrens (start wary), the Umvuthana
+(start hostile). Locked, always hostile: the Hush, the Gleaning and the Cinder Host (Ian), and the Hollowed and the
+biters (default). A war banner still stops a force's bands at a wary or hostile town, as above.
 
 **The Chronicle** already records wins and losses; each invasion gets its own lines in
 `legends/chronicle/invasions.json`.

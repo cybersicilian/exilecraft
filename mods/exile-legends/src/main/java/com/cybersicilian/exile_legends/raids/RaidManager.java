@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_legends.factions.FactionHooks;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
@@ -166,6 +167,8 @@ public final class RaidManager {
         RaidLeader leader;
         boolean returning;
         Optional<RaidLeader> old = data.escapedFrom(s.id);
+        if (old.isPresent() && FactionHooks.spares(server, s.id, old.get().force)) // a friendly town is spared (#1239)
+            return Optional.of(Component.translatable("commands.exile_legends.raid.spared"));
         if (old.isPresent()) {
             leader = old.get();
             returning = true;
@@ -179,7 +182,8 @@ public final class RaidManager {
             leader = new RaidLeader(UUID.randomUUID(),
                     RaidDirector.name(RaidsInit.Names.INSTANCE.firsts(), RaidsInit.Names.INSTANCE.seconds(), RNG), s.id, s.name);
             leader.raidsLed = 1;
-            leader.force = RaidForce.choose(RaidsInit.Forces.INSTANCE.all(), threat.pollution(), act)
+            leader.force = RaidForce.choose(RaidsInit.Forces.INSTANCE.all().stream()
+                            .filter(f -> !FactionHooks.spares(server, s.id, f.id())).toList(), threat.pollution(), act)
                     .map(RaidForce::id).orElse("");
             returning = false;
             data.leaders.put(leader.id, leader);
@@ -481,6 +485,11 @@ public final class RaidManager {
             data.active.bandDead++;
             data.setDirty();
         }
+    }
+
+    /** Whether an entity is a band member or a band's leader. */
+    public static boolean raider(Entity e) {
+        return e.getPersistentData().hasUUID(RAID_TAG) || e.getPersistentData().hasUUID(LEADER_TAG);
     }
 
     /** How a raider died, from its damage type. */
