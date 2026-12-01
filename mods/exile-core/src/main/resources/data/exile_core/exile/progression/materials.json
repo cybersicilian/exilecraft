@@ -3333,18 +3333,21 @@
     },
     {
       "id": "chemlib:osmium_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep",
+      "station": "create:encased_fan"
     },
     {
       "id": "chemlib:osmium_metal_block",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep",
+      "station": "create:encased_fan"
     },
     {
       "id": "chemlib:osmium_nugget",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep",
+      "station": "create:encased_fan"
     },
     {
       "id": "chemlib:osmium_plate",
@@ -6559,6 +6562,355 @@
       "id": "createmetallurgy:zinc_dust",
       "act": 1,
       "change": "merge"
+    },
+    {
+      "id": "exile_tinkers:filled_ingot_mold",
+      "act": 1,
+      "change": "keep",
+      "station": "create:spout"
+    },
+    {
+      "id": "molten_metals:bronze_ingot",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "molten_metals:ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:electrum_ingot",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "molten_metals:ingot_mold",
+      "act": 1,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "molten_metals:lead_ingot",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "molten_metals:molten_bismuth",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bismuth_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bismuth_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bismuth_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_brass",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_brass_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_brass_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_brass_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bronze",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bronze_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bronze_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_bronze_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_copper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_copper_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_copper_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_copper_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_electrum",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_electrum_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_electrum_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_electrum_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_gold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_gold_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_gold_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_gold_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_iron",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_iron_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_iron_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_iron_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_lead",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_lead_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_lead_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_lead_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_necromium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_necromium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_necromium_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_necromium_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_netherite",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_netherite_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_netherite_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_netherite_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_silver",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_silver_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_silver_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_silver_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_steel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_steel_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_steel_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_steel_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_tin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_tin_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_tin_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_tin_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_zinc",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_zinc_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_zinc_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:molten_zinc_ingot_mold",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:silver_ingot",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "molten_metals:slag",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:slag_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:slag_nugget",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "molten_metals:steel_ingot",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "molten_metals:tin_ingot",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "molten_metals:unfired_ceramic_ingot_mold",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:accumulator",

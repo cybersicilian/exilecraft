@@ -829,7 +829,7 @@
    "material": "Amethyst",
    "act": 2,
    "acts": "2",
-   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks)",
+   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); grows faster under AE2's growth accelerator from Act 7 (#1527)",
    "where": "machine, gear",
    "status": "ok"
   },
@@ -885,7 +885,7 @@
    "material": "Lapis",
    "act": 3,
    "acts": "3",
-   "role": "Ultramarine: the blue pigment of rare ink and glazes",
+   "role": "Ultramarine: the blue pigment of rare ink and glazes; synthetic ultramarine from Act 7 (#1527)",
    "where": "magic",
    "status": "ok (its Luck modifier is re-cut in silver, C4 and #1083)"
   },
@@ -1229,7 +1229,7 @@
    "material": "Diamond",
    "act": 6,
    "acts": "6",
-   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient",
+   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient; synthetic by the freeze chain from Act 7",
    "where": "machine",
    "status": "ok (C9 applied)"
   },
@@ -1237,7 +1237,7 @@
    "material": "Emerald",
    "act": 2,
    "acts": "2",
-   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Never money (rule 8)",
+   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Grown by flux from beryl and chromium from Act 8 (#1527). Never money (rule 8)",
    "where": "gear, world",
    "status": "ok (Ian, 2026-11-29)"
   },
@@ -1245,7 +1245,7 @@
    "material": "Ruby (red corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8. Also the Warlord socket gem",
+   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8 (#1527). Also the Warlord socket gem",
    "where": "machine, gear",
    "status": "ok (Ian, 2026-12-01)"
   },
@@ -1253,7 +1253,7 @@
    "material": "Sapphire (blue corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516). Also the Guardian socket gem",
+   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem",
    "where": "machine, gear",
    "status": "ok (Ian, 2026-12-01)"
   },
@@ -1501,7 +1501,7 @@
    "material": "Jade (Goety)",
    "act": 5,
    "acts": "5",
-   "role": "The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8)",
+   "role": "The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8); grown by melt and press from Act 7 (#1527)",
    "where": "magic",
    "status": "ok"
   },
@@ -27610,13 +27610,13 @@
    "mods": 242
   },
   "ledger": {
-   "rows": 23505,
+   "rows": 23506,
    "byChange": {
     "keep": 10916,
     "loot": 526,
     "cut": 5558,
     "hide": 2343,
-    "hook": 560,
+    "hook": 561,
     "merge": 868,
     "retag": 50,
     "recipe": 1602,
@@ -27739,7 +27739,7 @@
      "config": 1,
      "cut": 2,
      "merge": 82,
-     "hook": 43,
+     "hook": 44,
      "retag": 4
     },
     "9": {
@@ -27933,7 +27933,7 @@
      "2": 48,
      "5": 51,
      "6": 20,
-     "7": 8,
+     "7": 9,
      "9": 22,
      "10": 1
     },

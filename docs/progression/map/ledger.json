@@ -11893,6 +11893,7 @@
 ["gear","apotheosis:gems/summoning","Summoning gem (Iron's Spells): Onyx","item",3,"Spell gems: magic opens with Resonium at Act 3","hook","","","","exile_tinkers:spell/onyx"],
 ["gear","apotheosis:gems/ender","Ender gem (Iron's Spells): Amethyst","item",3,"Spell gems: magic opens with Resonium at Act 3","hook","","","","exile_tinkers:spell/amethyst"],
 ["gear","mechanic:exile_tinkers:mineral_gems","Every gem a mineral","mechanic",0,"Each gem's act is the act its home opens (docs/progression/gems.json); cut on the lapidary wheel from Act 1","hook","","","",""],
+["gear","mechanic:exile_tinkers:grown_gems","Grown gems","mechanic",7,"A gem with a job besides its socket is grown on Create's superheated mixer: white corundum from alumina (Act 7), ruby and emerald with chromium (Act 8), jade by melt and press, synthetic ultramarine, amethyst under AE2's accelerator (docs/progression/gems.json grown)","hook","","","create:mechanical_mixer",""],
 ["gear","apotheosis:gem_dust","Gem Dust","item",1,"Salvaged gems","keep","","","apotheosis:salvaging_table",""],
 ["gear","apotheosis:gem_fused_slate","Gem-Fused Slate","item",2,"Gem dust on deepslate","keep","","","",""],
 ["gear","apotheosis:god_fused_pearl","God-Fused Pearl","item",8,"Ender pearl with gem dust","keep","","","",""],
