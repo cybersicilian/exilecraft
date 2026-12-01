@@ -1,6 +1,7 @@
 package io.github.stainlessstasis.manifold.factory_component.container;
 
 import io.github.stainlessstasis.manifold.adapter.EdgeFlows;
+import io.github.stainlessstasis.manifold.adapter.Flow;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.PayloadItems;
 import io.github.stainlessstasis.manifold.rules.TransferBudget;
@@ -65,7 +66,7 @@ public final class ContainerItemHandler implements IItemHandler {
             container.setSlot(slot, existing == null ? incoming.withCount(moved) : existing.withCount(existing.count() + moved));
             in.spend(now, moved);
             changed.run();
-            flows.crossed(incoming.itemId(), moved, true);
+            flows.crossed(Flow.Kind.ITEM, incoming.itemId(), moved, true);
         }
         return stack.copyWithCount(stack.getCount() - moved);
     }
@@ -84,7 +85,7 @@ public final class ContainerItemHandler implements IItemHandler {
             container.setSlot(slot, moved < existing.count() ? existing.withCount(existing.count() - moved) : null);
             out.spend(now, moved);
             changed.run();
-            flows.crossed(existing.itemId(), moved, false);
+            flows.crossed(Flow.Kind.ITEM, existing.itemId(), moved, false);
         }
         return result;
     }

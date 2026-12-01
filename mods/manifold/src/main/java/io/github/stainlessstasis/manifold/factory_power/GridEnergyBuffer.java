@@ -1,9 +1,11 @@
 package io.github.stainlessstasis.manifold.factory_power;
 
 import io.github.stainlessstasis.manifold.adapter.EdgeFlows;
+import io.github.stainlessstasis.manifold.adapter.EdgeStore;
 import io.github.stainlessstasis.manifold.adapter.Flow;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import io.github.stainlessstasis.manifold.rules.PowerUnits;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 /**
@@ -13,7 +15,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  * any wattage over any step loses nothing to rounding. FE that other mods really move in or out is reported to
  * {@link EdgeFlows} (#1144: the adapters count a foreign FE line's rate here, without polling it).
  */
-public final class GridEnergyBuffer implements IEnergyStorage, PowerGrid.Storage {
+public final class GridEnergyBuffer implements IEnergyStorage, PowerGrid.Storage, EdgeStore {
     private final double capacityFe;
     private final double maxFePerTick;
     private double storedFe;
@@ -40,6 +42,13 @@ public final class GridEnergyBuffer implements IEnergyStorage, PowerGrid.Storage
         storedFe = Math.max(0, Math.min(capacityFe, fe));
     }
 
+    // --- as an adapted line's store (EdgeStore): FE, exact; the id is always Flow.FE ---
+
+    @Override public double available(ResourceLocation resource) { return storedFe; }
+    @Override public double room(ResourceLocation resource) { return capacityFe - storedFe; }
+    @Override public void withdraw(ResourceLocation resource, double amount) { setStoredFe(storedFe - amount); }
+    @Override public void deposit(ResourceLocation resource, double amount) { setStoredFe(storedFe + amount); }
+
     // --- FE side ---
 
     @Override
@@ -47,7 +56,7 @@ public final class GridEnergyBuffer implements IEnergyStorage, PowerGrid.Storage
         int accepted = (int) Math.max(0, Math.min(maxReceive, Math.min(maxFePerTick, Math.floor(capacityFe - storedFe))));
         if (!simulate && accepted > 0) {
             storedFe += accepted;
-            flows.crossed(Flow.FE, accepted, true);
+            flows.crossed(Flow.Kind.ENERGY, Flow.FE, accepted, true);
         }
         return accepted;
     }
@@ -57,7 +66,7 @@ public final class GridEnergyBuffer implements IEnergyStorage, PowerGrid.Storage
         int extracted = (int) Math.max(0, Math.min(maxExtract, Math.min(maxFePerTick, Math.floor(storedFe))));
         if (!simulate && extracted > 0) {
             storedFe -= extracted;
-            flows.crossed(Flow.FE, extracted, false);
+            flows.crossed(Flow.Kind.ENERGY, Flow.FE, extracted, false);
         }
         return extracted;
     }

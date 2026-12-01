@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold.factory_component.container;
 
+import io.github.stainlessstasis.manifold.adapter.EdgeStore;
 import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
@@ -12,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Container implements Port, FactoryComponent, Steppable {
+public class Container implements Port, FactoryComponent, Steppable, EdgeStore {
     private final Payload[] slots;
     private @Nullable Port output;
     private int nextExtractIndex = 0;
@@ -138,6 +139,13 @@ public class Container implements Port, FactoryComponent, Steppable {
         }
         return put;
     }
+
+    // --- as an adapted line's store (EdgeStore): whole amounts ---
+
+    @Override public double available(ResourceLocation resource) { return countOf(resource); }
+    @Override public double room(ResourceLocation resource) { return roomFor(resource); }
+    @Override public void withdraw(ResourceLocation resource, double amount) { take(resource, (int) amount); }
+    @Override public void deposit(ResourceLocation resource, double amount) { put(resource, (int) amount); }
 
     private static boolean isPlain(@Nullable Payload slot, ResourceLocation itemId) {
         return slot != null && !slot.hasExtraData() && slot.itemId().equals(itemId);

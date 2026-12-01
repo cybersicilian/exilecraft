@@ -1,6 +1,7 @@
 package io.github.stainlessstasis.manifold.adapter;
 
 import io.github.stainlessstasis.manifold.factory_component.container.Container;
+import io.github.stainlessstasis.manifold.factory_component.container.ContainerTank;
 import io.github.stainlessstasis.manifold.factory_power.GridEnergyBuffer;
 import io.github.stainlessstasis.manifold.factory_power.grid_interface.GridInterfaceBlockEntity;
 import io.github.stainlessstasis.manifold.rules.EdgeGrouping;
@@ -19,15 +20,17 @@ import java.util.function.Predicate;
  * mod's code never runs while its chunk is unloaded; instead:
  * <ul>
  *   <li><b>Loaded</b>, the engine counts what crosses its own edges as it happens (items through a container's item
- *       handler, FE through a grid interface), into a moving mean per edge ({@link ForeignEdge}).</li>
+ *       handler, fluid in mB through its tank, FE through a grid interface), into a moving mean per edge
+ *       ({@link ForeignEdge}).</li>
  *   <li><b>Grouping.</b> Edges in one dimension within {@code radius} blocks of each other on every axis, chained, serve
  *       one line ({@link EdgeGrouping}). No clicks. It fails safe: a line split in two leaves a half that only takes
  *       and a half whose items come from nothing, and neither replays; two lines merged share one input limit.</li>
  *   <li><b>Stopped</b> at every edge (its chunks no longer tick block entities), the group is one {@link AdaptedLine}
  *       on the factory clock that replays the frozen records, input-limited.</li>
  * </ul>
- * The grid interface's FE store lives here, not in its block entity, so an unloaded interface keeps its energy on the
- * grid and an adapted line can draw from it and fill it.
+ * The grid interface's FE store and the container's tank (#1272) live here, not in their block entities, so an
+ * unloaded interface keeps its energy on the grid, an unloaded tank keeps its fluid, and an adapted line can draw from
+ * and fill both.
  */
 public final class ForeignLines {
     public static final int DEFAULT_LINE_RADIUS = 8;
@@ -37,6 +40,7 @@ public final class ForeignLines {
     private final Runnable saveNeeded;
     private final Map<GlobalPos, ForeignEdge> edges = new LinkedHashMap<>();
     private final Map<GlobalPos, GridEnergyBuffer> energy = new HashMap<>();
+    private final Map<GlobalPos, ContainerTank> tanks = new HashMap<>();
     private final Set<GlobalPos> simulatedUnload = new HashSet<>();
     private Map<List<ForeignEdge>, AdaptedLine> lines = new LinkedHashMap<>();
     private boolean regroup = true;
@@ -61,10 +65,10 @@ public final class ForeignLines {
 
     /** The listener an edge at {@code pos} calls when something really crosses it. */
     public EdgeFlows flowsAt(GlobalPos pos, LongSupplier gameTime) {
-        return (resource, amount, intoEngine) -> record(pos, resource, amount, intoEngine, gameTime.getAsLong());
+        return (kind, resource, amount, intoEngine) -> record(pos, kind, resource, amount, intoEngine, gameTime.getAsLong());
     }
 
-    public void record(GlobalPos pos, ResourceLocation resource, double amount, boolean intoEngine, long now) {
+    public void record(GlobalPos pos, Flow.Kind kind, ResourceLocation resource, double amount, boolean intoEngine, long now) {
         ForeignEdge edge = edges.get(pos);
         if (edge == null) {
             edge = new ForeignEdge(pos, Map.of(), true, now);
@@ -72,7 +76,7 @@ public final class ForeignLines {
             regroup = true;
             structureChanged.run();
         }
-        edge.add(new Flow(resource, intoEngine), amount, now);
+        edge.add(new Flow(kind, resource, intoEngine), amount, now);
     }
 
     /**
@@ -95,10 +99,17 @@ public final class ForeignLines {
         return Collections.unmodifiableMap(energy);
     }
 
-    /** The edge's block is gone: forget its record and its store. */
+    /** The container tank at {@code pos}, made empty when the network has none; its crossings are counted with {@code gameTime}. */
+    public ContainerTank fluidTank(GlobalPos pos, LongSupplier gameTime) {
+        ContainerTank tank = tanks.computeIfAbsent(pos, unused -> new ContainerTank(ContainerTank.CAPACITY_MB));
+        tank.bind(gameTime, flowsAt(pos, gameTime), saveNeeded);
+        return tank;
+    }
+
+    /** The edge's block is gone: forget its record and its stores. */
     public void removeEdge(GlobalPos pos) {
         boolean hadEdge = edges.remove(pos) != null;
-        boolean hadStore = energy.remove(pos) != null;
+        boolean hadStore = energy.remove(pos) != null | tanks.remove(pos) != null;
         simulatedUnload.remove(pos);
         if (hadEdge) regroup = true;
         if (hadEdge || hadStore) structureChanged.run();
@@ -175,8 +186,24 @@ public final class ForeignLines {
 
     int version() { return version; }
     void saveNeeded() { saveNeeded.run(); }
-    @Nullable Container containerAt(GlobalPos pos) { return containers.apply(pos); }
-    @Nullable GridEnergyBuffer energyAt(GlobalPos pos) { return energy.get(pos); }
+
+    /** The store an adapted line replays a flow of {@code kind} against at the edge {@code pos}; null if it is gone. */
+    @Nullable EdgeStore storeAt(GlobalPos pos, Flow.Kind kind) {
+        return switch (kind) {
+            case ITEM -> containers.apply(pos);
+            case FLUID -> tankAt(pos);
+            case ENERGY -> energy.get(pos);
+        };
+    }
+
+    /** The tank at a container, made empty if its block entity has not loaded since the server started. */
+    private @Nullable ContainerTank tankAt(GlobalPos pos) {
+        ContainerTank tank = tanks.get(pos);
+        if (tank != null || containers.apply(pos) == null) return tank;
+        tank = new ContainerTank(ContainerTank.CAPACITY_MB);
+        tanks.put(pos, tank);
+        return tank;
+    }
 
     // --- counts for /manifold stats ---
 
@@ -195,25 +222,34 @@ public final class ForeignLines {
         for (ForeignEdge edge : edges.values()) {
             List<AdapterData.Rate> rates = new ArrayList<>();
             edge.recordForSave(lastTick).forEach((flow, rate) ->
-                    rates.add(new AdapterData.Rate(flow.resource(), flow.intoEngine(), rate)));
+                    rates.add(new AdapterData.Rate(flow.kind(), flow.resource(), flow.intoEngine(), rate)));
             savedEdges.add(new AdapterData.Edge(edge.pos(), rates));
         }
         List<AdapterData.Energy> savedEnergy = new ArrayList<>(energy.size());
         energy.forEach((pos, buffer) -> savedEnergy.add(new AdapterData.Energy(pos, buffer.storedFe())));
-        return new AdapterData(savedEdges, savedEnergy);
+        List<AdapterData.Tank> savedTanks = new ArrayList<>();
+        tanks.forEach((pos, tank) -> {
+            if (tank.fluid() != null) savedTanks.add(new AdapterData.Tank(pos, tank.fluid(), tank.amountMb()));
+        });
+        return new AdapterData(savedEdges, savedEnergy, savedTanks);
     }
 
-    /** Loads saved records (as stopped: the first update finds out what runs) and FE stores. */
+    /** Loads saved records (as stopped: the first update finds out what runs), FE stores and tanks. */
     public void restore(AdapterData data) {
         for (AdapterData.Edge saved : data.edges()) {
             Map<Flow, Double> record = new HashMap<>();
-            for (AdapterData.Rate rate : saved.rates()) record.put(new Flow(rate.resource(), rate.intoEngine()), rate.perTick());
+            for (AdapterData.Rate rate : saved.rates()) record.put(rate.flow(), rate.perTick());
             edges.put(saved.pos(), new ForeignEdge(saved.pos(), record, false, 0));
         }
         for (AdapterData.Energy saved : data.energy()) {
             GridEnergyBuffer buffer = newEnergyBuffer();
             buffer.setStoredFe(saved.storedFe());
             energy.put(saved.pos(), buffer);
+        }
+        for (AdapterData.Tank saved : data.tanks()) {
+            ContainerTank tank = new ContainerTank(ContainerTank.CAPACITY_MB);
+            tank.set(saved.fluid(), saved.amountMb());
+            tanks.put(saved.pos(), tank);
         }
         regroup = true;
         recheck = true;

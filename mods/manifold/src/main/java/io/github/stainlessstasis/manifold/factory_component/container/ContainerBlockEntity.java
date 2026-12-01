@@ -26,6 +26,7 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
 
     private Container container;
     private @Nullable ContainerItemHandler itemHandler;
+    private @Nullable ContainerTank fluidTank;
 
     public ContainerBlockEntity(BlockPos pos, BlockState state) {
         super(ManifoldBlockEntities.CONTAINER.get(), pos, state);
@@ -47,6 +48,7 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
         GlobalPos selfPos = GlobalPos.of(serverLevel.dimension(), getBlockPos());
         itemHandler = new ContainerItemHandler(container, serverLevel::getGameTime, this::setChanged,
                 network.getAdapters().flowsAt(selfPos, serverLevel::getGameTime));
+        fluidTank = network.getAdapters().fluidTank(selfPos, serverLevel::getGameTime);
 
         relink(network);
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());
@@ -55,6 +57,11 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
     /** The item edge for {@code Capabilities.ItemHandler.BLOCK}; null on the client and before load. */
     public @Nullable ContainerItemHandler getItemHandler() {
         return itemHandler;
+    }
+
+    /** The fluid edge for {@code Capabilities.FluidHandler.BLOCK} (#1272), owned by the network; null on the client and before load. */
+    public @Nullable ContainerTank getFluidHandler() {
+        return fluidTank;
     }
 
     public void relink(FactoryNetwork network) {
