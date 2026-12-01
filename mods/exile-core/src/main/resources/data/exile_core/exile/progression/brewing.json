@@ -388,6 +388,17 @@
       "skill": "alchemy"
     },
     {
+      "id": "exile_core:alum",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bellows",
+      "act": 0,
+      "change": "keep",
+      "skill": "alchemy"
+    },
+    {
       "id": "exile_core:brine",
       "act": 1,
       "change": "keep",
@@ -409,12 +420,16 @@
     {
       "id": "exile_core:coating",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "skill": "alchemy",
+      "station": "exile_core:cauldron"
     },
     {
       "id": "exile_core:draught",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "keep",
+      "skill": "alchemy",
+      "station": "exile_core:clay_cauldron"
     },
     {
       "id": "exile_core:flask",
@@ -422,6 +437,28 @@
       "change": "keep",
       "skill": "alchemy",
       "station": "exile_core:cauldron"
+    },
+    {
+      "id": "exile_core:flask_body",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:gilt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:recipe_card",
+      "act": 0,
+      "change": "keep",
+      "skill": "alchemy",
+      "station": "exile_core:clay_cauldron"
+    },
+    {
+      "id": "exile_core:saltpeter",
+      "act": 0,
+      "change": "keep"
     }
   ]
 }

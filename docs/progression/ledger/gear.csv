@@ -201,13 +201,13 @@ exile_core,exile_core:pelt,Pelt,item,0,"A player's kill of a pelted beast (#exil
 exile_core,exile_core:pelt_rug,Pelt Rug,block,0,A salted pelt dried whole on a drying rack,twilightforest:oak_drying_rack,,,keep,core-hook,,"#1236: one block, tinted from the species' spawn egg; its own drawing for tiger, snow leopard, gorilla, elephant and rhinoceros. A hunt trophy to the furniture table and the museum; does not ward"
 exile_core,exile_core:salt_pan,Salt Pan,item,0,Bricks on the stump; dries sea water into salt,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:sea_salt,Sea Salt,item,0,"Fallback only: its recipe is off when ChemLib is loaded, and the salt pan makes ChemLib salt",,,,hide,datapack,chemlib:sodium_chloride_dust,#169: one salt
-exile_core,exile_core:rock_salt,Rock Salt,item,0,Calcite ground on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:rock_salt,Rock Salt,item,0,Calcite ground on the stump,,,,keep,none,,"verb: turns the brew: dropped in a cauldron it rotates the brew's path 15 degrees one way (alchemy_ingredients salts; sea salt turns it 15 the other); #165 Act 0 camp"
 exile_core,exile_core:dried_herbs,Dried Herbs,item,0,Herbs hung on a drying rack,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:herb_tea,Herb Tea,item,0,Dried herbs in a bottle of water,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:ash_flatbread,Ash Flatbread,item,0,Dough cooked on a campfire,,,,keep,none,,#165 Act 0 camp
-exile_core,exile_core:ladle,Water Ladle,item,0,A bowl and a stick on the stump,,,,keep,none,,#165 Act 0 camp
-exile_core,exile_core:mortar_and_pestle,Mortar and Pestle,item,0,"A bowl, a stone and a stick on the stump",,,,keep,none,,verb: used in hand: grinds at the Act 0 camp (code); #165 Act 0 camp
-exile_core,exile_core:paddle,Paddle,item,0,Planks and a stick on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:ladle,Water Ladle,item,0,A bowl and a stick on the stump,,alchemy,,keep,none,,"verb: pulls back: used on a cauldron it draws the brew's marker toward the map's centre, undoing a stir (AlchemistCauldronBlockEntity.ladle); #165 Act 0 camp"
+exile_core,exile_core:mortar_and_pestle,Mortar and Pestle,item,0,"A bowl, a stone and a stick on the stump",,alchemy,,keep,none,,"verb: grinds: held in the main hand with an ingredient in the other, each use grinds it finer, lengthening its path on the cauldron map (MortarItem); also a kitchen mortar (#exile_core:kitchen_tools/mortar); #165 Act 0 camp"
+exile_core,exile_core:paddle,Paddle,item,0,Planks and a stick on the stump,,alchemy,,keep,none,,"verb: stirs: used on a cauldron it moves the brew's marker along the ingredients' path (AlchemistCauldronBlockEntity.stir); a workshop lab tool (#exile_core:workshop/lab/tools); #165 Act 0 camp"
 exile_core,exile_core:splint,Splint,item,0,Two sticks and string on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:sketching_kit,Sketching Kit,item,0,"A feather, a stick and paper on the stump",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:landfill,Landfill,item,0,Coarse dirt: the first waste pit,,,,keep,none,,#165 Act 0 camp
@@ -227,7 +227,7 @@ exile_core,exile_core:blade_mould,Blade Mould,item,0,Unfired Blade Mould fired i
 exile_core,exile_core:unfired_bowl,Unfired Bowl,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:unfired_bricks,Unfired Bricks,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:unfired_clay_cauldron,Unfired Clay Cauldron,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
-exile_core,exile_core:clay_cauldron,Clay Cauldron,item,0,Unfired Clay Cauldron fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:clay_cauldron,Clay Cauldron,item,0,Unfired Clay Cauldron fired in a pit kiln,exile_core:pit_kiln,alchemy,,keep,none,,"verb: brews the first draughts: set over a campfire, it holds water only and reaches the water map's middle (reach 6.5 of 10: the basic draughts; AlchemistCauldronBlock.CLAY); the iron exile_core:cauldron (Act 1) reaches every base's whole map; #165 Act 0 pottery"
 exile_core,exile_core:unfired_cooking_pot,Unfired Cooking Pot,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
 exile_core,exile_core:clay_cooking_pot,Clay Cooking Pot,item,0,Unfired Cooking Pot fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
 exile_core,exile_core:unfired_crock,Unfired Crock,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln

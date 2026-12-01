@@ -1349,7 +1349,9 @@
     {
       "id": "exile_core:clay_cauldron",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "alchemy",
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "exile_core:clay_cooking_pot",
@@ -1562,7 +1564,8 @@
     {
       "id": "exile_core:ladle",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "alchemy"
     },
     {
       "id": "exile_core:landfill",
@@ -1634,7 +1637,8 @@
     {
       "id": "exile_core:mortar_and_pestle",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "alchemy"
     },
     {
       "id": "exile_core:night_soil",
@@ -1664,7 +1668,8 @@
     {
       "id": "exile_core:paddle",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "alchemy"
     },
     {
       "id": "exile_core:palm_crafting_stump",
