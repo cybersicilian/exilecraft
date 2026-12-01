@@ -3948,5 +3948,15 @@
   "block.exile_core.wild_peach_sapling": "Wild Peach Sapling",
   "species.exile_core.wild_pear": "Wild Pear",
   "item.exile_core.wild_pear_seed": "Wild Pear Pip",
-  "block.exile_core.wild_pear_sapling": "Wild Pear Sapling"
+  "block.exile_core.wild_pear_sapling": "Wild Pear Sapling",
+  "item.exile_core.iron_lock": "Iron Lock",
+  "item.exile_core.iron_lock.desc": "A warded lock: three pins, and none oversets.",
+  "item.exile_core.brass_lock": "Brass Lock",
+  "item.exile_core.brass_lock.desc": "A tumbler lock: five tight pins that overset if lifted carelessly.",
+  "item.exile_core.steel_lock": "Steel Lock",
+  "item.exile_core.steel_lock.desc": "A tempered lock: brass's tumblers, with spool pins that set falsely. Wears picks twice as fast.",
+  "item.exile_core.lock.fit": "Sneak-use on a door, trapdoor, gate or container to fit it. Only you and your team get in.",
+  "item.exile_core.lockpick": "Lockpick",
+  "item.exile_core.lockpick.desc": "Use on a lock that keeps you out. Wears each time the pins drop. Won't open a player's lock.",
+  "exile_core.lockpick.title": "Picking a lock"
 }
