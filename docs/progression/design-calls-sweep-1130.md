@@ -1653,8 +1653,12 @@ rows 6-7). Code: `exile_core.boost.MachineBoosts`; numbers in exile-rules `facto
 5. **Where they come from (defaults).** Shards: a quarter of ancient city (Act 6) and end city (Act 8) treasure chests.
    Echo cores: one per player kill of each Act 6+ boss (the same 18 as the Act 6-8 boss word tables). "Coins can't be
    made" already holds: no recipe outputs coins, so no machine needs an echo refusal.
-6. **Open.** The issue's Act 3 shard source was Starfall crater digs, which were cut (DESIGN-CALLS, wave 1129); AE2
-   meteorites have no chest. IE and Crafts & Additions machines get no adapter yet. Both are in the issue comment.
+6. **Act 3 shards come from Resource Nodes (default, Ian 30 Nov: "pick a default").** Starfall crater digs were cut
+   and AE2 meteorites have no chest, so a harvest of a node in the Act 3 ring or further out turns up a drive shard
+   one time in 50, by hand or by machine. Mining is where Satisfactory hides its slugs too, and it needs no new place.
+   Built as a bonus loot table the Resource Nodes fork rolls on every harvest (`jd_resource_nodes:harvest_bonus`,
+   empty by default) that Exile Core fills, gated on the node's act ring. IE and Crafts & Additions machines get no
+   adapter yet; both are in the issue comment.
 7. **Tests** (not run: agent test runs are on hold): `MachineBoostTest` (exile-rules, passes); GameTests
    `MachineBoostGameTest` (slot cap, take-out, a rushed furnace out-smelting a plain one, pollution arithmetic) and
    `CreateBoostGameTest` (stress scaling, an echo roll doubling; needs `-PwithIntegratedFarming`).
