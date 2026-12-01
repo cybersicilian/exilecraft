@@ -1414,6 +1414,49 @@ issue's defaults are taken for the rest:
     in section beside the plan (`SchemeCutaway`): steam, liquid line, stippled sediment, the marker and nearby nodes at
     their depths, curdles as dark knots (faint when keyed to a reagent this brew lacks).
 
+## Alchemy in 3D: position alone decides, fields blend, the core ten (#1219, Ian 1 Dec 2026)
+
+Ian's goals for the 3D map: a brew's ideal recipe (its reagent and ingredients) is one road among several, and creative
+or less efficient combinations reach it too; two different reagents can make the same brew given enough ingredients.
+Nodes are like electron fields: a brew pumped where two fields overlap takes weaker versions of both, so the denser
+regions give the more varied potions. Ten core ingredients with simple moves get a brewer into the neighbourhood. These
+calls supersede #1219's calls 1, 2, 3, 5, 7 and 9 above.
+
+1. **No reagent keys.** A node no longer names the reagents a brew must hold, and curdles are no longer keyed: position
+   alone decides what brews (`AlchemyMap.Node` and `Curdle` lost `reagents`). The far regions lost their element gate
+   too: a brew that reaches the Resonium region by any road brews there. Any reagents that add up to a node's depth reach
+   it (`AlchemyDepthTest.anyReagentsThatAddUpReachARaisedNode`).
+2. **Nodes are fields.** Strength is `1 - d / (r * catch multiplier)`. At the pump the strongest field is the brew, and
+   every other field at or above `AlchemyConfig.blendFloor` (0.25) lands too, each at its own (weaker) accuracy, up to
+   the brewer's effect cap. The cauldron says "%s brews into the liquid, with weaker %s from the fields it overlaps".
+   Field radius 1.5 (far nodes 1.8); centres stay at least 2.1 apart in 3D, so each node keeps a core where it brews
+   alone. On the resonant map 305 pairs of fields overlap.
+3. **The core ten** (`gen_alchemy.py` `CORE`), each one even leg of two units: grain north (wheat), apple north-east,
+   sugar east, red cap south-east (red mushroom), rotten flesh south, wood ash south-west (`#c:dusts/ash`), coal west, egg
+   north-west, bone ash up, magnetite down. Bone ash rises 2.0 (was 1.5) and magnetite sinks 2.0 (was 2.5) to match.
+4. **Placement in 3D** (`tools/alchemy_place.py`). Each brew's ideal point is where its herb keys take the marker; its
+   depth is its keys' reagents, or for a brew without one a single reagent from the palette (deeper the further its act
+   runs past its base's, rising on the north half and sinking on the south; Act 0 brews stay on the surface). A crowded
+   spot tries the other depths before moving sideways, so the volume fills instead of the surface. The chosen reagent
+   joins the brew's recipe. A brew nudged out of its keys' reach takes the core ingredient (or two) that carries it the
+   rest of the way. Every brew now sits above or below the surface except the five Act 0 brews, Ruddle (placed by hand)
+   and the Round-trip draught (Nullium and Resonium cancel).
+5. **Three roads to every node, checked at generation.** The generator fails unless each brew is reached by its ideal
+   recipe; by a creative recipe without its herb keys; and, for a raised or sunk brew, by other reagents than its own
+   (`alchemy_place.check`, mirroring `AlchemySolver`). The GameTest `aRaisedOrSunkNodeTakesOtherReagentsToo` checks the
+   same in game.
+6. **The element reagents walk out again.** Each carries the marker 18 units toward its far region as well as up or down
+   (reversing call 1's consequence above); without it no recipe of eight additions reached the far ring.
+7. **Rehomed by act.** A base opens by its act, so Act 0 to 2 draughts and flasks now live on water (61 nodes, was 33)
+   and tincture carries Acts 3 to 6. The sea's brews (striders, sounding, wreckers) move to brine.
+8. **Element names are real chemistry** (Ian: "whenever you blatantly use an element name you need to support it in the
+   chemistry"). Iodine (`chemlib:iodine_dust`, Act 2) comes from the retort: four dried kelp with green vitriol. White
+   arsenic (`chemlib:arsenic_dust`, Act 2, was hidden waiting on an Act 5 ore) is roasted from three pyrite cubes, with
+   iron oxide left over. The iodine draught's keys are kelp and iodine (was bone ash); the iron flask's are armadillo
+   scute and magnetite (was quicklime); arsenic is the ChemLib dust, not a poisonous potato. Both join the element chart
+   and the ledger. Silver, mercury, gold, sulfur and phosphorus already had routes.
+9. **The solver tries every ingredient** (no reagent-first step); a card's own ingredients are tried first.
+
 ## Structure loot rebuilt against the ledger (#1304)
 
 1. **Loot rolls a merge's owner for three more mods** (`gen_loot.py` `LOOT_MERGE_MODS`). Kaleidoscope Cookery's and

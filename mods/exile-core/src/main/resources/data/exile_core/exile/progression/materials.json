@@ -1005,8 +1005,11 @@
     },
     {
       "id": "chemlib:arsenic_dust",
-      "act": 5,
-      "change": "hide"
+      "act": 2,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:retort"
     },
     {
       "id": "chemlib:arsenic_sulfide",
@@ -2435,8 +2438,11 @@
     },
     {
       "id": "chemlib:iodine_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 2,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:retort"
     },
     {
       "id": "chemlib:iridium",

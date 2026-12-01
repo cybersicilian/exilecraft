@@ -240,10 +240,23 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             case NOTHING -> Component.translatable("exile_core.alchemy.heat_nothing");
             case HEATING -> Component.translatable("exile_core.alchemy.heating",
                     Component.translatable("exile_core.alchemy.effect." + r.nodeId()), r.progress(), AlchemyEffects.CFG.heatPumps());
-            case BREWED -> Component.translatable("exile_core.alchemy.brewed", Component.translatable("exile_core.alchemy.effect." + r.nodeId()));
+            case BREWED -> r.blended().isEmpty()
+                    ? Component.translatable("exile_core.alchemy.brewed", Component.translatable("exile_core.alchemy.effect." + r.nodeId()))
+                    : Component.translatable("exile_core.alchemy.brewed_blend", Component.translatable("exile_core.alchemy.effect." + r.nodeId()),
+                            blendNames(r.blended()));
             case FULL -> Component.translatable("exile_core.alchemy.full");
             case SLUDGE -> Component.translatable("exile_core.alchemy.sludged");
         };
+    }
+
+    /** The blended effects' names, joined for the bellows' message. */
+    private static Component blendNames(List<String> ids) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        for (int i = 0; i < ids.size(); i++) {
+            if (i > 0) out.append(", ");
+            out.append(Component.translatable("exile_core.alchemy.effect." + ids.get(i)));
+        }
+        return out;
     }
 
     /** What container this brew bottles into, or null when nothing is brewed. */
@@ -497,7 +510,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             curdles.add(c100(k.centre().y()));
             curdles.add(c100(k.centre().z()));
             curdles.add(c100(k.radius()));
-            curdles.add(k.spoils(c.held()) ? 1 : 0);   // a keyed patch this brew doesn't hold the key to is drawn faint
+            curdles.add(1);   // every patch spoils every brew now (no reagent keys); the client still reads a flag
         }
         v.put("curdles", new IntArrayTag(curdles));
         List<Integer> far = new ArrayList<>();

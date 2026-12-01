@@ -1,6 +1,94 @@
 {
-  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; arsenic waits for its Act 5 ore); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
+  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; iodine and white arsenic come from the retort at Act 2); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
   "ingredients": {
+    "grain": {
+      "items": [
+        "minecraft:wheat"
+      ],
+      "path": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "apple": {
+      "items": [
+        "minecraft:apple"
+      ],
+      "path": [
+        [
+          1.414,
+          1.414
+        ]
+      ]
+    },
+    "sugar": {
+      "items": [
+        "minecraft:sugar"
+      ],
+      "path": [
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "red_cap": {
+      "items": [
+        "minecraft:red_mushroom"
+      ],
+      "path": [
+        [
+          1.414,
+          -1.414
+        ]
+      ]
+    },
+    "rotten_flesh": {
+      "items": [
+        "minecraft:rotten_flesh"
+      ],
+      "path": [
+        [
+          0,
+          -2
+        ]
+      ]
+    },
+    "wood_ash": {
+      "items": [
+        "#c:dusts/ash"
+      ],
+      "path": [
+        [
+          -1.414,
+          -1.414
+        ]
+      ]
+    },
+    "coal": {
+      "items": [
+        "minecraft:coal"
+      ],
+      "path": [
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    "egg": {
+      "items": [
+        "minecraft:egg"
+      ],
+      "path": [
+        [
+          -1.414,
+          1.414
+        ]
+      ]
+    },
     "sunwort": {
       "items": [
         "exile_core:sunwort_bloom"
@@ -418,7 +506,7 @@
     },
     "arsenic": {
       "items": [
-        "minecraft:poisonous_potato"
+        "chemlib:arsenic_dust"
       ],
       "path": [
         [
@@ -499,7 +587,7 @@
         [
           0,
           0,
-          1.5
+          2.0
         ]
       ]
     },
@@ -634,7 +722,7 @@
         [
           0,
           0,
-          -2.5
+          -2.0
         ]
       ]
     },
@@ -673,17 +761,6 @@
         [
           0.5,
           0.5
-        ]
-      ]
-    },
-    "sugar": {
-      "items": [
-        "minecraft:sugar"
-      ],
-      "path": [
-        [
-          1.5,
-          0
         ]
       ]
     },
@@ -850,11 +927,31 @@
         ]
       ]
     },
+    "iodine": {
+      "items": [
+        "chemlib:iodine_dust"
+      ],
+      "path": [
+        [
+          0,
+          0,
+          -2.5
+        ]
+      ]
+    },
     "resonium_reagent": {
       "items": [
         "minecraft:amethyst_shard"
       ],
       "path": [
+        [
+          0.0,
+          9.0
+        ],
+        [
+          0.0,
+          9.0
+        ],
         [
           0,
           0,
@@ -869,6 +966,14 @@
       ],
       "path": [
         [
+          7.794,
+          4.5
+        ],
+        [
+          7.794,
+          4.5
+        ],
+        [
           0,
           0,
           6.0
@@ -881,6 +986,14 @@
         "minecraft:breeze_rod"
       ],
       "path": [
+        [
+          7.794,
+          -4.5
+        ],
+        [
+          7.794,
+          -4.5
+        ],
         [
           0,
           0,
@@ -895,6 +1008,14 @@
       ],
       "path": [
         [
+          0.0,
+          -9.0
+        ],
+        [
+          0.0,
+          -9.0
+        ],
+        [
           0,
           0,
           -7.0
@@ -908,6 +1029,14 @@
       ],
       "path": [
         [
+          -7.794,
+          -4.5
+        ],
+        [
+          -7.794,
+          -4.5
+        ],
+        [
           0,
           0,
           5.0
@@ -920,6 +1049,14 @@
         "minecraft:prismarine_shard"
       ],
       "path": [
+        [
+          -7.794,
+          4.5
+        ],
+        [
+          -7.794,
+          4.5
+        ],
         [
           0,
           0,

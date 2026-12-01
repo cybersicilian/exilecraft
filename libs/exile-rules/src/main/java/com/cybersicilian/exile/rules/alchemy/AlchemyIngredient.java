@@ -9,8 +9,8 @@ import java.util.List;
  * whole length. A fantasy element's reagent also carries that element, which opens its far region's nodes.
  *
  * <p>Legs are 3D (#1219): herbs and creatures steer across the plan; reagents move the brew up or down, so a reagent's
- * path is a vertical leg (light ash and sky elements rise, metals and the void sink). An ingredient whose path rises
- * or sinks at all is a reagent: a node keyed to it only catches a brew that holds it.
+ * path is a vertical leg (light ash and sky elements rise, metals and the void sink). Any reagents that add up to a
+ * node's depth reach it (Ian, 1 Dec 2026): no node asks for a particular one.
  *
  * @param legs    the fully ground path, as steps from wherever the path ends so far
  * @param element the fantasy element it carries (resonium, tensium, ...), or null
@@ -45,7 +45,7 @@ public record AlchemyIngredient(String id, List<Vec3> legs, String element) {
     /** How far the full path lifts the brew (negative sinks it). */
     public double rise() { return end().z(); }
 
-    /** True when any leg moves the brew up or down: a reagent, which nodes and keyed curdles can be keyed to. */
+    /** True when any leg moves the brew up or down: a reagent. */
     public boolean reagent() {
         for (Vec3 l : legs) if (l.z() != 0) return true;
         return false;

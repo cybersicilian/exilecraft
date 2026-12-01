@@ -1,7 +1,6 @@
 package com.cybersicilian.exile.rules.alchemy;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -13,10 +12,12 @@ import java.util.Set;
  * holds coatings only; the resonant base opens an outer ring of six far regions, one per fantasy element. Effect
  * nodes catch the marker within their radius; curdle patches (toxic and volatile excess) spoil a brew to sludge.
  *
- * <p>The map has depth (#1219): each node is a sphere at the depth its recipe's reagents add up to, and each curdle a
- * sphere at its own. Spheres may overlap when their reagents differ: a node only catches a brew that holds all of its
- * reagents, and a keyed curdle only spoils a brew that holds all of its own. The marker's depth is clamped to
- * {@code depth} either way (the inner radius over two unless a map says otherwise).
+ * <p>The map has depth (#1219): each node is a sphere at the depth its ideal recipe's reagents add up to, and each
+ * curdle a sphere at its own. Position alone decides (Ian, 1 Dec 2026): any reagents and ingredients that bring the
+ * marker there brew the node, so a creative or less efficient recipe makes the same potion as the ideal one. A node's
+ * sphere is a field whose strength falls from 1 at its centre to 0 at its edge; where fields overlap the brew takes
+ * weaker versions of each (see {@link AlchemyCauldron#heat}). The marker's depth is clamped to {@code depth} (the inner
+ * radius over two unless a map says otherwise).
  *
  * @param base        the base's id (water, tincture, oil, resonant)
  * @param innerRadius radius of the inner map, which the fog rings divide in four
@@ -26,49 +27,38 @@ import java.util.Set;
 public record AlchemyMap(String id, String base, double innerRadius, double outerRadius, double depth, List<Node> nodes,
                          List<Curdle> curdles, List<FarRegion> farRegions) {
 
-    /** True when {@code held} (ingredient ids in the brew) holds every one of {@code keys}. */
-    static boolean holds(Collection<String> held, Set<String> keys) { return keys.isEmpty() || held.containsAll(keys); }
-
     /**
      * An effect node.
      *
      * @param id          the effect it brews (also the Ledger key)
-     * @param pos         its centre, at the depth its reagents add up to
-     * @param catchRadius base catch radius; landing accuracy is measured against it
-     * @param element     the fantasy element whose reagent must be in the brew to heat it, or null
+     * @param pos         its centre, at the depth its ideal recipe's reagents add up to
+     * @param catchRadius its field's radius; landing accuracy (the field's strength) is measured against it
+     * @param element     the fantasy element of its far region, or null (a label: any reagents may bring a brew here)
      * @param xp          Alchemy XP for steering a brew onto it
-     * @param reagents    ingredient ids the brew must hold for this node to catch it (empty: any brew)
      */
-    public record Node(String id, BrewKind kind, Vec3 pos, double catchRadius, String element, double xp, Set<String> reagents) {
+    public record Node(String id, BrewKind kind, Vec3 pos, double catchRadius, String element, double xp) {
         public Node {
             if (catchRadius <= 0) throw new IllegalArgumentException(id + ": catch radius must be positive");
-            reagents = Set.copyOf(reagents);
         }
 
-        /** A node on the surface, keyed to no reagent. */
+        /** A node on the surface. */
         public Node(String id, BrewKind kind, Vec2 pos, double catchRadius, String element, double xp) {
-            this(id, kind, Vec3.of(pos, 0), catchRadius, element, xp, Set.of());
+            this(id, kind, Vec3.of(pos, 0), catchRadius, element, xp);
         }
 
-        /** Whether a brew holding these ingredients may land here. */
-        public boolean admits(Collection<String> held) { return holds(held, reagents); }
+        /** The field's strength at {@code p}: 1 at the centre, falling to 0 at the radius times {@code mult}. */
+        public double strength(Vec3 p, double mult) { return Math.max(0, 1 - p.distance(pos) / (catchRadius * mult)); }
+
+        /** Whether {@code p} is inside the field (radius times {@code mult}). */
+        public boolean covers(Vec3 p, double mult) { return p.distance(pos) <= catchRadius * mult; }
     }
 
-    /**
-     * A dark curdle patch: a sphere. Keyed to reagents, it spoils only a brew that holds them all; unkeyed, every brew.
-     */
-    public record Curdle(Vec3 centre, double radius, Set<String> reagents) {
-        public Curdle {
-            reagents = Set.copyOf(reagents);
-        }
-
-        /** An unkeyed patch on the surface. */
-        public Curdle(Vec2 centre, double radius) { this(Vec3.of(centre, 0), radius, Set.of()); }
+    /** A dark curdle patch: a sphere that spoils any brew entering it. */
+    public record Curdle(Vec3 centre, double radius) {
+        /** A patch on the surface. */
+        public Curdle(Vec2 centre, double radius) { this(Vec3.of(centre, 0), radius); }
 
         public boolean contains(Vec3 p) { return p.distance(centre) < radius; }
-
-        /** Whether this patch spoils a brew holding these ingredients. */
-        public boolean spoils(Collection<String> held) { return holds(held, reagents); }
 
         /**
          * The first point along a to b that enters the patch, as a share of the segment in [0, 1], or -1 if the
@@ -116,23 +106,19 @@ public record AlchemyMap(String id, String base, double innerRadius, double oute
         return Optional.empty();
     }
 
-    /** Whether {@code p} is inside a patch that spoils a brew holding {@code held}. */
-    public boolean inCurdle(Vec3 p, Collection<String> held) {
-        for (Curdle c : curdles) if (c.spoils(held) && c.contains(p)) return true;
+    /** Whether {@code p} is inside a curdle patch. */
+    public boolean inCurdle(Vec3 p) {
+        for (Curdle c : curdles) if (c.contains(p)) return true;
         return false;
     }
-
-    /** Whether {@code p} is inside an unkeyed patch (one that spoils any brew). */
-    public boolean inCurdle(Vec3 p) { return inCurdle(p, Set.of()); }
 
     /** The marker's depth held within this map's range. */
     public double clampDepth(double z) { return Math.max(-depth, Math.min(depth, z)); }
 
-    /** The earliest entry along a to b into a patch that spoils a brew holding {@code held}, as a share, or -1. */
-    public double firstCurdleHit(Vec3 a, Vec3 b, Collection<String> held) {
+    /** The earliest entry along a to b into a curdle patch, as a share, or -1. */
+    public double firstCurdleHit(Vec3 a, Vec3 b) {
         double best = -1;
         for (Curdle c : curdles) {
-            if (!c.spoils(held)) continue;
             double t = c.firstHit(a, b);
             if (t >= 0 && (best < 0 || t < best)) best = t;
         }

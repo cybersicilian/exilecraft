@@ -2,12 +2,15 @@ package com.cybersicilian.exile.rules.alchemy;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** #1219: reagents move the brew up or down; nodes and curdles are spheres, gated by the brew's reagents. */
+/**
+ * #1219 and Ian's 1 Dec 2026 calls: reagents move the brew up or down, position alone decides what brews (any reagents
+ * that add up to a node's depth reach it), and nodes are fields that blend where they overlap.
+ */
 class AlchemyDepthTest {
     static final AlchemyConfig CFG = AlchemyConfig.DEFAULTS;
 
@@ -18,19 +21,19 @@ class AlchemyDepthTest {
     static final Map<String, AlchemyIngredient> ALL = Map.ofEntries(
             Map.entry("east1", plain("east1", 1, 0)), Map.entry("east3", plain("east3", 3, 0)),
             Map.entry("north4", plain("north4", 0, 4)), Map.entry("west4", plain("west4", -4, 0)),
-            Map.entry("lime", reagent("lime", 2)), Map.entry("ash", reagent("ash", 2)),
+            Map.entry("west375", plain("west375", -3.75, 0)),
+            Map.entry("lime", reagent("lime", 2)), Map.entry("ash", reagent("ash", 2)), Map.entry("potash", reagent("potash", 1)),
             Map.entry("quicksilver", reagent("quicksilver", -3)), Map.entry("lead", reagent("lead", -3)),
             Map.entry("up7", reagent("up7", 7)), Map.entry("down7", reagent("down7", -7)));
 
-    static AlchemyMap.Node node(String id, double x, double y, double z, String... reagents) {
-        return new AlchemyMap.Node(id, BrewKind.DRAUGHT, new Vec3(x, y, z), 1.0, null, 5, Set.of(reagents));
+    static AlchemyMap.Node node(String id, double x, double y, double z, double r) {
+        return new AlchemyMap.Node(id, BrewKind.DRAUGHT, new Vec3(x, y, z), r, null, 5);
     }
 
-    /** A ten-unit pot (depth 5): two raised nodes sharing one sphere, a deep node inside a quicksilver curdle. */
+    /** A ten-unit pot (depth 5): a raised node, a sunk one, two overlapping fields to the west, a curdle sphere below north. */
     static final AlchemyMap POT = new AlchemyMap("pot", "water", 10, 10,
-            List.of(node("lift", 3, 0, 2, "lime"), node("ash_twin", 3, 0, 2, "ash"), node("deep", 0, 4, -3),
-                    node("round", 0, 0, 0, "up7", "down7")),
-            List.of(new AlchemyMap.Curdle(new Vec3(0, 4, -3), 1.5, Set.of("quicksilver"))),
+            List.of(node("lift", 3, 0, 2, 1), node("deep", -4, 0, -3, 1), node("a", -3, 0, 0, 1.2), node("b", -4.5, 0, 0, 1.2)),
+            List.of(new AlchemyMap.Curdle(new Vec3(0, 4, -3), 1.0)),
             List.of());
 
     static AlchemyCauldron brew(String... ids) {
@@ -42,8 +45,14 @@ class AlchemyDepthTest {
         return c;
     }
 
+    static AlchemyCauldron.HeatResult pump(AlchemyCauldron c) {
+        AlchemyCauldron.HeatResult r = null;
+        for (int i = 0; i < CFG.heatPumps(); i++) r = c.heat();
+        return r;
+    }
+
     static String landed(AlchemyCauldron c) {
-        for (int i = 0; i < CFG.heatPumps(); i++) c.heat();
+        pump(c);
         return c.landings().isEmpty() ? null : c.landings().get(0).nodeId();
     }
 
@@ -53,29 +62,58 @@ class AlchemyDepthTest {
         assertTrue(ALL.get("lime").reagent());
         assertFalse(ALL.get("east3").reagent());
         assertEquals(-3, ALL.get("lead").rise(), 1e-12);
-        AlchemyCauldron c = brew("east3", "lime");
-        assertTrue(c.marker().near(new Vec3(3, 0, 2), 1e-9));
+        assertTrue(brew("east3", "lime").marker().near(new Vec3(3, 0, 2), 1e-9));
     }
 
     @Test
-    void aRaisedNodeOnlyCatchesAtItsDepthAndWithItsReagent() {
-        assertEquals("lift", landed(brew("east3", "lime")));
+    void anyReagentsThatAddUpReachARaisedNode() {
+        assertEquals("lift", landed(brew("east3", "lime")), "the ideal reagent");
+        assertEquals("lift", landed(brew("east3", "ash")), "another reagent of the same lift");
+        assertEquals("lift", landed(brew("east3", "potash", "potash")), "a weaker reagent, twice");
         assertNull(landed(brew("east3")), "on the surface below the node: too far down");
         AlchemyCauldron half = new AlchemyCauldron(POT, CFG, AlchemySkill.Brewer.of(1));
         half.add(ALL.get("east3"), 1);
-        half.add(ALL.get("lime"), 0);   // unground: rises only 0.7, short of the node's sphere
+        half.add(ALL.get("lime"), 0);   // unground: rises only 0.7, short of the node's field
         for (int i = 0; i < 100 && half.stir() == AlchemyCauldron.StirOutcome.MOVED; i++) { }
         assertNull(landed(half));
     }
 
     @Test
-    void overlappingNodesAreTellApartByTheBrewsReagents() {
-        assertEquals("lift", landed(brew("east3", "lime")));
-        assertEquals("ash_twin", landed(brew("east3", "ash")), "the same sphere, another reagent, another brew");
+    void twoDifferentSinkingReagentsBrewTheSameDeepNode() {
+        assertEquals("deep", landed(brew("west4", "lead")));
+        assertEquals("deep", landed(brew("west4", "quicksilver")));
     }
 
     @Test
-    void cancellingReagentsLandOnTheSurfaceAndDepthIsClamped() {
+    void aCurdleSphereSpoilsAnyBrewThatEntersIt() {
+        assertFalse(brew("north4").isSludge(), "on the surface, above the patch");
+        assertTrue(brew("north4", "lead").isSludge(), "sinking into it");
+        assertTrue(brew("north4", "quicksilver").isSludge());
+        assertTrue(POT.inCurdle(new Vec3(0, 4, -3)));
+    }
+
+    @Test
+    void betweenTwoFieldsTheBrewTakesWeakerVersionsOfBoth() {
+        AlchemyCauldron c = brew("west375");
+        AlchemyCauldron.HeatResult r = pump(c);
+        assertEquals(AlchemyCauldron.HeatOutcome.BREWED, r.outcome());
+        assertEquals("a", r.nodeId(), "equal strength: ties go by id");
+        assertEquals(List.of("b"), r.blended());
+        assertEquals(2, c.landings().size());
+        for (AlchemyCauldron.Landing l : c.landings()) assertEquals(1 - 0.75 / 1.2, l.accuracy(), 1e-9);
+    }
+
+    @Test
+    void aFieldBelowTheBlendFloorAddsNothing() {
+        AlchemyCauldron c = brew("west4");   // 0.5 from b's centre, 1.0 from a's: a's strength is 1/6, under the floor
+        AlchemyCauldron.HeatResult r = pump(c);
+        assertEquals("b", r.nodeId());
+        assertTrue(r.blended().isEmpty());
+        assertEquals(1, c.landings().size());
+    }
+
+    @Test
+    void cancellingReagentsReturnToTheSurfaceAndDepthIsClamped() {
         AlchemyCauldron c = new AlchemyCauldron(POT, CFG, AlchemySkill.Brewer.of(1));
         c.add(ALL.get("up7"), 1);
         c.add(ALL.get("down7"), 1);
@@ -83,22 +121,7 @@ class AlchemyDepthTest {
         assertEquals(5, c.marker().z(), 1e-9, "the pot's depth is half its inner radius");
         for (int i = 0; i < 100 && c.stir() == AlchemyCauldron.StirOutcome.MOVED; i++) { }
         assertEquals(0, c.marker().z(), 1e-9, "queued together, the legs cancel: the queued path is not clamped");
-        assertEquals("round", landed(c));
-        assertNull(landed(brew("up7")), "one of the two reagents is not enough");
         assertEquals(-2, brew("up7", "down7").marker().z(), 1e-9, "stirred out one at a time, the rise past the rim is lost");
-    }
-
-    @Test
-    void aKeyedCurdleSpoilsOnlyBrewsHoldingItsReagent() {
-        AlchemyCauldron lead = brew("north4", "lead");
-        assertFalse(lead.isSludge(), "lead passes through the quicksilver curdle");
-        assertEquals("deep", landed(lead));
-        assertTrue(brew("north4", "quicksilver").isSludge(), "quicksilver curdles in its own patch");
-        AlchemyCauldron late = brew("north4", "lead");
-        late.add(ALL.get("quicksilver"), 1);
-        assertTrue(late.isSludge(), "dropping the key into a brew already inside the patch curdles it there");
-        assertFalse(POT.inCurdle(new Vec3(0, 4, -3)), "a keyed patch spoils nothing unkeyed");
-        assertTrue(POT.inCurdle(new Vec3(0, 4, -3), Set.of("quicksilver", "lead")));
     }
 
     @Test
@@ -151,7 +174,7 @@ class AlchemyDepthTest {
         assertNotEquals(card, fixed);
         assertTrue(AlchemySolver.makes(fixed, POT, CFG, b, ALL));
         assertEquals(List.of("lift"), fixed.effectIds());
-        assertTrue(fixed.ingredients().containsKey("lime"), "the node's reagent is in the new recipe");
+        assertTrue(fixed.ingredients().keySet().stream().anyMatch(id -> ALL.get(id).reagent()), "some reagent lifts the brew");
         AlchemyCauldron again = fixed.repeat(POT, CFG, b, ALL::get);
         assertTrue(again.result().orElseThrow().effects().get(0).accuracy() >= 1 - AlchemySolver.AIM - 1e-9);
     }
@@ -165,11 +188,14 @@ class AlchemyDepthTest {
     }
 
     @Test
-    void theSolverFindsCompoundsAndKeyedNodesThroughCancellingReagents() {
+    void theSolverReachesADeepNodeWithWhicheverReagentIsToHand() {
         AlchemySkill.Brewer b = AlchemySkill.Brewer.of(1);
-        List<AlchemyStep> steps = AlchemySolver.solve(POT, CFG, b, List.of("round"), ALL, List.of()).orElseThrow();
-        AlchemyCauldron c = AlchemyCauldron.replay(POT, CFG, b, steps, ALL::get);
-        assertEquals("round", c.landings().get(0).nodeId());
+        Map<String, AlchemyIngredient> noLead = new HashMap<>(ALL);
+        noLead.remove("lead");
+        List<AlchemyStep> steps = AlchemySolver.solve(POT, CFG, b, List.of("deep"), noLead, List.of()).orElseThrow();
+        AlchemyCauldron c = AlchemyCauldron.replay(POT, CFG, b, steps, noLead::get);
+        assertEquals("deep", c.landings().get(0).nodeId());
+        assertTrue(c.held().contains("quicksilver") || c.held().contains("down7"), "another sinking reagent stands in for lead");
         assertTrue(AlchemySolver.solve(POT, CFG, b, List.of("nowhere"), ALL, List.of()).isEmpty());
     }
 }

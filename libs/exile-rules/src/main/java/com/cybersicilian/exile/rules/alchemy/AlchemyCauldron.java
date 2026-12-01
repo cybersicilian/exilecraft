@@ -19,9 +19,10 @@ import java.util.function.Function;
  * The marker cannot leave the map: a stir that would carry it over the edge stops there until a ladle pulls it in.
  *
  * <p>The cauldron has depth (#1219): reagents move the marker up into the steam or down into the sediment, and nodes
- * and curdles are spheres. A node catches the marker only when the brew holds all of its reagents; a keyed curdle
- * spoils only a brew that holds all of its own; where spheres overlap, the nearest qualifying node catches and a curdle
- * that spoils this brew beats any node. A ladle pulls toward the centre in depth too; a salt turns about the vertical
+ * and curdles are spheres. Position alone decides what brews (Ian, 1 Dec 2026): whichever reagents and ingredients
+ * brought the marker there. Each node is a field, strongest at its centre; pumped where fields overlap, the bellows
+ * brew every field there at its own (weaker) strength, so a brew between two nodes holds lesser versions of both.
+ * Entering a curdle spoils any brew. A ladle pulls toward the centre in depth too; a salt turns about the vertical
  * axis, leaving depth alone. Depth past the map's range is clamped, so the marker rides along its ceiling or floor.
  *
  * <p>Everything is deterministic: {@link #replay} of {@link #steps()} on a fresh cauldron gives the same state.
@@ -38,7 +39,7 @@ public final class AlchemyCauldron {
     private final List<AlchemyStep> steps = new ArrayList<>();
     private final List<Landing> landings = new ArrayList<>();
     private final Set<String> elements = new LinkedHashSet<>();
-    /** Every ingredient id added: the reagents a node or keyed curdle asks for are looked up here. */
+    /** Every ingredient id added, in the order first added (a recipe card's ingredient list). */
     private final Set<String> held = new LinkedHashSet<>();
     private boolean sludge;
     private String heatingNode;
@@ -51,7 +52,17 @@ public final class AlchemyCauldron {
 
     public enum HeatOutcome { NOTHING, HEATING, BREWED, FULL, SLUDGE }
 
-    public record HeatResult(HeatOutcome outcome, String nodeId, int progress) {}
+    /**
+     * One pump's outcome. {@code nodeId} is the strongest field's node; on {@code BREWED}, {@code blended} lists the
+     * other fields brewed in with it, weaker (empty otherwise).
+     */
+    public record HeatResult(HeatOutcome outcome, String nodeId, int progress, List<String> blended) {
+        public HeatResult {
+            blended = List.copyOf(blended);
+        }
+
+        public HeatResult(HeatOutcome outcome, String nodeId, int progress) { this(outcome, nodeId, progress, List.of()); }
+    }
 
     public AlchemyCauldron(AlchemyMap map, AlchemyConfig cfg, AlchemySkill.Brewer brewer) {
         this.map = map;
@@ -124,7 +135,6 @@ public final class AlchemyCauldron {
         if (ing.element() != null) elements.add(ing.element());
         held.add(ing.id());
         steps.add(new AlchemyStep.Add(ing.id(), g));
-        if (map.inCurdle(marker, held)) spoil();   // a reagent dropped into its own keyed curdle curdles there
         return true;
     }
 
@@ -173,7 +183,7 @@ public final class AlchemyCauldron {
         Vec3 prev = start;
         for (int i = 1; i <= n; i++) {
             Vec3 p = start.rotate(degrees * i / n);
-            double t = map.firstCurdleHit(prev, p, held);
+            double t = map.firstCurdleHit(prev, p);
             if (t >= 0) {
                 marker = prev.lerp(p, t);
                 spoil();
@@ -194,9 +204,11 @@ public final class AlchemyCauldron {
     public Vec3 previewSalt(double degrees) { return marker.rotate(degrees); }
 
     /**
-     * One pump of the bellows. On a node that catches the marker (and that this brew may take: same kind as its
-     * first effect, not brewed yet, its element's reagent and its own reagents added), heat builds; after enough pumps the node's effect
-     * is brewed in. Leaving the node, or pumping off any node, loses the heat built so far.
+     * One pump of the bellows. In a node's field (one this brew may take: same kind as its first effect, not brewed
+     * yet), heat builds on the strongest field; after enough pumps its effect is brewed in, and with it every other
+     * field at the marker whose strength reaches the blend floor, strongest first, while the brew has room. Each effect
+     * is graded by its own field's strength there, so a blend's effects are weaker. Leaving the strongest field, or
+     * pumping outside every field, loses the heat built so far.
      */
     public HeatResult heat() {
         if (sludge) return new HeatResult(HeatOutcome.SLUDGE, null, 0);
@@ -215,28 +227,39 @@ public final class AlchemyCauldron {
             heatProgress = 1;
         }
         if (heatProgress < cfg.heatPumps()) return new HeatResult(HeatOutcome.HEATING, node.id(), heatProgress);
-        double d = marker.distance(node.pos());
-        double accuracy = Math.max(0, Math.min(1, 1 - d / node.catchRadius()));
-        landings.add(new Landing(node.id(), node.kind(), accuracy, d <= cfg.deadCentre() * node.catchRadius()));
+        List<String> blended = new ArrayList<>();
+        for (AlchemyMap.Node n : fields()) {
+            if (landings.size() >= brewer.maxEffects(cfg)) break;
+            if (n != node && n.strength(marker, brewer.catchMultiplier()) < cfg.blendFloor()) continue;
+            double d = marker.distance(n.pos());
+            double accuracy = Math.max(0, Math.min(1, 1 - d / n.catchRadius()));
+            landings.add(new Landing(n.id(), n.kind(), accuracy, d <= cfg.deadCentre() * n.catchRadius()));
+            if (n != node) blended.add(n.id());
+        }
         heatingNode = null;
         heatProgress = 0;
-        return new HeatResult(HeatOutcome.BREWED, node.id(), cfg.heatPumps());
+        return new HeatResult(HeatOutcome.BREWED, node.id(), cfg.heatPumps(), blended);
     }
 
-    /** The node the bellows would heat now, if any. */
+    /** The strongest field the bellows would heat now, if any. */
     public Optional<AlchemyMap.Node> catching() {
+        List<AlchemyMap.Node> f = fields();
+        return f.isEmpty() ? Optional.empty() : Optional.of(f.get(0));
+    }
+
+    /**
+     * The fields this brew may take at the marker, strongest first (ties by id): same kind as the brew (or, before its
+     * first effect, as the strongest field), not brewed yet, and covering the marker at the brewer's catch multiplier.
+     */
+    public List<AlchemyMap.Node> fields() {
         double mult = brewer.catchMultiplier();
-        Optional<BrewKind> kind = kind();
-        for (AlchemyMap.Node n : map.nodesByDistance(marker)) {
-            // Nodes are sorted by centre distance, not by their independently sized catch radii.
-            if (n.pos().distance(marker) > n.catchRadius() * mult) continue;
-            if (kind.isPresent() && kind.get() != n.kind()) continue;
-            if (n.element() != null && !elements.contains(n.element())) continue;
-            if (!n.admits(held)) continue;
-            if (brewed(n.id())) continue;
-            return Optional.of(n);
-        }
-        return Optional.empty();
+        List<AlchemyMap.Node> out = new ArrayList<>();
+        for (AlchemyMap.Node n : map.nodes()) if (n.covers(marker, mult) && !brewed(n.id())) out.add(n);
+        out.sort(java.util.Comparator.comparingDouble((AlchemyMap.Node n) -> -n.strength(marker, mult))
+                .thenComparing(AlchemyMap.Node::id));
+        BrewKind k = kind().orElse(out.isEmpty() ? null : out.get(0).kind());
+        out.removeIf(n -> n.kind() != k);
+        return out;
     }
 
     public boolean brewed(String nodeId) {
@@ -274,7 +297,7 @@ public final class AlchemyCauldron {
             end = marker.lerp(to, t);
             edge = true;
         }
-        double hit = map.firstCurdleHit(marker, end, held);
+        double hit = map.firstCurdleHit(marker, end);
         if (hit >= 0) {
             marker = marker.lerp(end, hit);
             spoil();

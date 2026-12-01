@@ -338,14 +338,16 @@ class AlchemyCauldronTest {
     }
 
     @Test
-    void farNodesNeedTheirElementsReagent() {
+    void farNodesAnswerToPositionNotToTheirElement() {
+        // Ian, 1 Dec 2026: any ingredients that bring the brew there make the same potion, element reagent or not.
         AlchemyIngredient toTensile = new AlchemyIngredient("plain",
                 List.of(AlchemyProperty.VOLATILE.leg(5), AlchemyProperty.RESTORATIVE.leg(5)), null);
         AlchemyCauldron without = fresh(70);
         without.add(toTensile, 1);
         stirAll(without);
         heatFull(without);
-        assertTrue(without.result().isEmpty());
+        assertEquals("tensile", without.result().orElseThrow().effects().get(0).id());
+        assertTrue(without.elements().isEmpty());
 
         AlchemyCauldron with = fresh(70);
         with.add(TENSIUM, 1);

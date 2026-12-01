@@ -27,12 +27,14 @@ public final class ChemistryReagentsGameTest {
     private ChemistryReagentsGameTest() {}
 
     /** Reagent ingredient -> the lab product that counts as it. */
-    private static final Map<String, String> REAGENTS = Map.of(
-            "bone_ash", "chemlib:hydroxylapatite", "quicklime", "chemlib:calcium_oxide_dust", "mercury", "chemlib:mercury",
-            "magnetite_dust", "chemlib:iron_oxide_dust", "sulfur", "chemlib:sulfur_dust",
-            "potash", "chemlib:potassium_carbonate_dust", "green_vitriol", "chemlib:iron_ii_sulfate_dust",
-            "litharge", "chemlib:lead_oxide_dust", "phosphorus", "chemlib:phosphorus_dust",
-            "verdigris", "chemlib:copper_carbonate_dust");
+    private static final Map<String, String> REAGENTS = Map.ofEntries(
+            Map.entry("bone_ash", "chemlib:hydroxylapatite"), Map.entry("quicklime", "chemlib:calcium_oxide_dust"),
+            Map.entry("mercury", "chemlib:mercury"), Map.entry("magnetite_dust", "chemlib:iron_oxide_dust"),
+            Map.entry("sulfur", "chemlib:sulfur_dust"), Map.entry("potash", "chemlib:potassium_carbonate_dust"),
+            Map.entry("green_vitriol", "chemlib:iron_ii_sulfate_dust"), Map.entry("litharge", "chemlib:lead_oxide_dust"),
+            Map.entry("phosphorus", "chemlib:phosphorus_dust"), Map.entry("verdigris", "chemlib:copper_carbonate_dust"),
+            // an element named in alchemy has its chemistry (Ian, 1 Dec 2026): iodine from kelp ash, arsenic from pyrite
+            Map.entry("iodine", "chemlib:iodine_dust"), Map.entry("arsenic", "chemlib:arsenic_dust"));
 
     /**
      * Element salt -> the property its path heads toward across the plan (fully ground, net). Bone ash, quicklime,
@@ -59,7 +61,7 @@ public final class ChemistryReagentsGameTest {
     @GameTest(template = "empty")
     public static void elementSaltsAlsoRiseOrSink(GameTestHelper h) {
         Map<String, Integer> sign = Map.of("charcoal", 1, "phosphorus", 1, "potash", 1, "sulfur", 1,
-                "green_vitriol", -1, "verdigris", -1, "litharge", -1);
+                "green_vitriol", -1, "verdigris", -1, "litharge", -1, "iodine", -1, "arsenic", -1);
         sign.forEach((id, s) -> {
             AlchemyIngredient ing = AlchemyTables.ingredient(id);
             h.assertTrue(ing != null && Math.signum(ing.rise()) == s, id + " should " + (s > 0 ? "rise" : "sink") + ", ends at "
