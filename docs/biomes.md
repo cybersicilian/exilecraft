@@ -103,8 +103,11 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Sphagnum** is cut: the First Aid bandage it dressed is gone, and moss blocks make the fen's mats.
 - **Rock salt** is Expanded Delight's salt ore under the flats, and the crust's calcite grinds to Exile Core's rock
   salt; **fulgurite** is Immersive Weathering's, made where lightning strikes sand.
-- **Peat, shelf fungus, salt crust and the petrified wood family**, and the Erg's extra lightning and the Fogwood's
-  fog distance, come next (#1659 follow-ups); until then mud, moss, calcite and terracotta stand in.
+- **Shelf fungus** is the sulphur shelf (Laetiporus, #1709): an orange bracket on the deadfall's logs, food and an
+  Alchemy reagent, that creeps along dead wood, so a shelf set on a log colonises the logs beside it
+  (`SulphurShelfBlock`; art `tools/textures/designs_fogwood.py`).
+- **Peat, salt crust and the petrified wood family**, and the Erg's extra lightning and the Fogwood's fog distance,
+  come next (#1659 follow-ups); until then mud, calcite and terracotta stand in.
 
 ### Settling (Acts 1 to 2)
 
