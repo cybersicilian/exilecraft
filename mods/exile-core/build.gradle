@@ -54,6 +54,7 @@ neoForge {
                 withCelestech: ['celestech'],
                 withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
                 withChemLib: ['chemlib'],
+                withSereneSeasons: ['sereneseasons', 'glitchcore'],
                 withAe2: ['ae2', 'guideme'],
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
                 withIncubation: ['incubation', 'blueprint'],

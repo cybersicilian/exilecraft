@@ -277,3 +277,27 @@ Kinds of place in both catalogues that we already have, or that break the look: 
 Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
 candy-coloured forests (vanilla-plus rule; the Foxfire Hollows below ground are Ian's exception, 2026-11-30). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.
+
+## Woodland mushrooms (#1776)
+
+Chanterelle, oyster, puffball, ink cap, death cap and truffle: threads in woodland soil (the oyster on logs, the truffle
+in a block of earth) that put up caps in their season **where they stand** (`LocalSeasons`) once rain has wetted them,
+and die back when it dries (`Flush` and `Species` in `libs/exile-rules` `mushroom/`, `FlushTest`). Right-click picks the
+caps and leaves the threads; Foraging XP. The puffball and the death cap are both a "White Button". A cap in the main
+hand with paper in the off hand, used on a flat top, lays a spore print; after one local night it shows the colour, and
+the cap lifted from it carries its real name (the death cap prints white, the puffball olive brown). A truffle is dug
+from cracked earth, or rooted up by a pig on a lead (`#exile_wilderness:truffle_hunters`); a wild boar eats its own.
+Code: Exile Wilderness `block/mushroom`; data, models and textures: `mods/exile-wilderness/tools/gen_mushrooms.py`.
+Morels (#1670), mushroom rings (#1671) and shelf fungus (#1709) reuse `WoodlandMushroomBlock`.
+
+## The Barrier Reef (#1782)
+
+The first palette-only sea. Oceans are passed through by the rings, so `RingBiomeSource.seaShares` pools an ocean with
+the palette-only seas whose `slot_sharing.like` row names it (here warm ocean) and gives each ecoregion one of them; the
+sea biomes of #1667 need only their data and a `like` row. `world/reef/BarrierReefFeature` shapes it: a coral crest two
+blocks under the surface, a sandy lagoon behind, the sea's own floor before it as the drop-off (`ReefProfile`,
+`ReefProfileTest`). Sea fans, sea urchins (they prick; broken open they give roe) and sea anemones stand on the crest. An
+anemone keeps a clownfish (vanilla's tropical fish in that pattern) and takes another in time. Shears or Silk Touch take
+the block itself, to dress a tank. Tide pools (`TidePoolFeature`) lie on level beaches and stony shores: an urchin or an
+anemone, and a small fish to bucket home. Tidal Flats (#1667) owns clams. Data: `mods/exile-wilderness/tools/gen_reef.py`;
+tour `mods/exile-lens/tours/barrier-reef.json`.

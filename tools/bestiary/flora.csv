@@ -429,3 +429,12 @@ spawn:reed_coral spawn:reed_coral_block spawn:dead_reed_coral,Reed coral,water,J
 spawn:spike_coral spawn:spike_coral_block spawn:dead_spike_coral,Spike coral,water,Seriatopora hystrix,"Warm oceans (Spawn)"
 spawn:thorn_coral spawn:thorn_coral_block spawn:dead_thorn_coral,Thorn coral,water,Antipathes spinosa,"Warm oceans (Spawn)"
 spawn:wax_coral spawn:wax_coral_block spawn:dead_wax_coral,Wax coral,water,Porites cerea,"Warm oceans (Spawn)"
+exile_wilderness:chanterelle,Chanterelle,fungus,Cantharellus cibarius,"Woods and taiga, after rain"
+exile_wilderness:oyster,Oyster mushroom,fungus,Pleurotus ostreatus,"Dead wood, after rain"
+exile_wilderness:puffball,Puffball,fungus,Calvatia utriformis,"Woods and meadows, after rain"
+exile_wilderness:ink_cap,Ink cap,fungus,Coprinopsis picacea,"Woods, after rain"
+exile_wilderness:death_cap,Death cap,fungus,Amanita phalloides,"Woods, after autumn rain"
+exile_wilderness:truffle exile_wilderness:truffle_earth,Truffle,fungus,Tuber aestivum,Under woodland soil
+exile_wilderness:anemone,Sea anemone,water,Entacmaea quadricolor,Reef crests and tide pools
+exile_wilderness:sea_fan,Sea fan,water,Gorgonia ventalina,Reef crests
+exile_wilderness:urchin exile_wilderness:urchin_roe,Sea urchin,water,Tripneustes gratilla,Reef crests and tide pools

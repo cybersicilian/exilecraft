@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_mushroom/death_cap",
+  "features": "exile_wilderness:mushroom/death_cap",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:thrush",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga"
+  ],
+  "drops": "exile_wilderness:entities/thrush",
+  "lore": "exile_bestiary.account.exile_wilderness.thrush",
+  "behaviour": "exile_core.bestiary.exile_wilderness.thrush.behaviour"
+}

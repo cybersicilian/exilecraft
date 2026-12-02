@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_tide_pool",
+  "features": "exile_wilderness:tide_pool",
+  "step": "local_modifications"
+}

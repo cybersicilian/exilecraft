@@ -1,0 +1,14 @@
+{
+  "entity": "exile_wilderness:tree_frog",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_swamp",
+    "#minecraft:is_jungle",
+    "#minecraft:is_forest"
+  ],
+  "drops": "exile_wilderness:entities/tree_frog",
+  "lore": "exile_bestiary.account.exile_wilderness.tree_frog",
+  "behaviour": "exile_core.bestiary.exile_wilderness.tree_frog.behaviour"
+}

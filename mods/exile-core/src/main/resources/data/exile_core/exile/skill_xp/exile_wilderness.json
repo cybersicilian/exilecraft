@@ -1,0 +1,50 @@
+{
+  "skill": "foraging",
+  "entries": {
+    "exile_wilderness:chanterelle": {
+      "skill": "foraging",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "fruiting": "true"
+      }
+    },
+    "exile_wilderness:oyster": {
+      "skill": "foraging",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "fruiting": "true"
+      }
+    },
+    "exile_wilderness:puffball": {
+      "skill": "foraging",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "fruiting": "true"
+      }
+    },
+    "exile_wilderness:ink_cap": {
+      "skill": "foraging",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "fruiting": "true"
+      }
+    },
+    "exile_wilderness:death_cap": {
+      "skill": "foraging",
+      "xp": 4,
+      "calories": 1,
+      "use": {
+        "fruiting": "true"
+      }
+    },
+    "exile_wilderness:truffle_earth": {
+      "skill": "foraging",
+      "xp": 1,
+      "calories": 2
+    }
+  }
+}

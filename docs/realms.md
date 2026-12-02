@@ -419,7 +419,8 @@ JUnit before anything touches the world.
    same events. [#1419](https://github.com/cybersicilian/exilecraft/issues/1419)
 2. **Irregular regions and the holdings tree** in the world (R1): `Regions` variance, Holdings saved data, banners,
    boundary stones, atlas borders, the Ledger page. [#1420](https://github.com/cybersicilian/exilecraft/issues/1420)
-3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421)
+3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
+   the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)
 5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423)
 6. **War** (R5) through the invasion framework, and titles (R8). [#1424](https://github.com/cybersicilian/exilecraft/issues/1424)

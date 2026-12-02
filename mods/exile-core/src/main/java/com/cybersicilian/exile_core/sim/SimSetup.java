@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -40,11 +41,17 @@ public final class SimSetup {
 
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, SPEC, "exile_core-sim.toml");
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start(e.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
-            if (live != null) live.poll(SimEvents.on(e.getServer()));
+        WorldPrep.beforeSpawn(SimSetup::start);   // a new world's history is made before its spawn is prepared (#1421)
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
+            if (live == null) start(e.getServer());
         });
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> poll(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
+    }
+
+    /** Takes in what has come back; a tick does it, and whoever waits for the history before the first tick. */
+    public static void poll(MinecraftServer server) {
+        if (live != null) live.poll(SimEvents.on(server));
     }
 
     private static void start(MinecraftServer server) {
