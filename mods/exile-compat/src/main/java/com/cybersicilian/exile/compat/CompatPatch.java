@@ -189,10 +189,15 @@ public enum CompatPatch {
      */
     MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
     /**
-     * MineTorio's hand crafting is gone (Ian, 2026-12-02): no key and no inventory tab open its screen
-     * ({@code minetorio.NoHandCraftKeyMixin}, {@code minetorio.NoHandCraftTabMixin}).
+     * MineTorio's hand crafting is gone (Ian, 2026-12-02): no key opens its screen
+     * ({@code minetorio.NoHandCraftKeyMixin}) and its tab is hidden ({@link #MINETORIO_HIDDEN_TABS}).
      */
-    MINETORIO_NO_HAND_CRAFTING(Set.of("NoHandCraftKeyMixin", "NoHandCraftTabMixin"), Set.of(), Mods.MINETORIO);
+    MINETORIO_NO_HAND_CRAFTING("NoHandCraftKeyMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's tab row beside the inventory has no Hand crafting, Power suit or Research tab (Ian, 2026-12-02;
+     * {@code minetorio.HiddenTabsMixin}).
+     */
+    MINETORIO_HIDDEN_TABS("HiddenTabsMixin", null, Mods.MINETORIO);
 
     private final Set<String> mixins;
     private final Set<String> replaces;

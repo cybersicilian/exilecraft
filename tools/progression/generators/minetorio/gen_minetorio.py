@@ -235,7 +235,7 @@ MECHANICS = [
         replaced_by="Breaches stay repairable: biters attack players and defences, never tear machines down"),
     row("mechanic:minetorio:hand_crafting", "Hand crafting (G)", "mechanic", "-", "Its key and inventory tab are removed", "cut",
         mechanism="core-hook", replaced_by="Exile Core's stations",
-        notes="Exile Compat minetorio.NoHandCraftKeyMixin and NoHandCraftTabMixin (Ian, 2026-12-02); every minetorio:machine recipe is removed or replaced by a grid recipe"),
+        notes="Exile Compat minetorio.NoHandCraftKeyMixin and HiddenTabsMixin (Ian, 2026-12-02); every minetorio:machine recipe is removed or replaced by a grid recipe"),
     row("mechanic:minetorio:train_chunk_loading", "Trains load chunks", "mechanic", "-", "Off (trainsLoadChunks=false)", "cut",
         mechanism="config", replaced_by="Never offered: the engine's measured clock runs unloaded factories (#1143)"),
     row("mechanic:minetorio:ore_patches", "Ore patches (deposits)", "mechanic", "-", "Its biome modifier removed", "cut",

@@ -53,7 +53,7 @@
     "betterf3.CoordsModuleMixin",
     "gravestone.ObituaryLocationMixin",
     "minetorio.NoHandCraftKeyMixin",
-    "minetorio.NoHandCraftTabMixin"
+    "minetorio.HiddenTabsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

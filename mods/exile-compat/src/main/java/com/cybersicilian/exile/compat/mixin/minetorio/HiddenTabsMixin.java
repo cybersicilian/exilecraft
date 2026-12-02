@@ -9,16 +9,16 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * MineTorio's hand crafting is cut (Ian, 2026-12-02): the row of tabs it draws beside the inventory and its own screens
- * has no Hand crafting tab. {@code ScreenTabs} places a tab by its ordinal and neither draws nor clicks one placed
- * before 0, so a hidden tab is placed there and those after it close up.
+ * The row of tabs MineTorio draws beside the inventory and its own screens leaves out what the pack cut (Ian,
+ * 2026-12-02): hand crafting, the power suit and research. {@code ScreenTabs} places a tab by its ordinal and neither
+ * draws nor clicks one placed before 0, so a hidden tab is placed there and those after it close up.
  */
 @Pseudo
 @Mixin(targets = "com.projectreddog.minetorio.client.ScreenTabs", remap = false)
-public abstract class NoHandCraftTabMixin {
+public abstract class HiddenTabsMixin {
     /** Names in {@code ScreenTabs.Tab} the row leaves out. */
     @Unique
-    private static final Set<String> HIDDEN = Set.of("HAND_CRAFT");
+    private static final Set<String> HIDDEN = Set.of("HAND_CRAFT", "ARMOR", "RESEARCH");
 
     @Redirect(method = {"slot", "pageOf"}, remap = false, require = 2, at = @At(value = "INVOKE", remap = false,
             target = "Lcom/projectreddog/minetorio/client/ScreenTabs$Tab;ordinal()I"))

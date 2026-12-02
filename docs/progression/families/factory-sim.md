@@ -169,8 +169,9 @@ centrifuging 4, oil_processing 3, advanced_crafting 1), plus two `minecraft:smel
 `minetorio:researched_shaped` (the dimensional converter, which a crafting table makes only after its research). So
 they reach the RecipeManager and Exile Core's recipe rules remove them like any mod's. Its hand crafting is
 removed (Ian, 2026-12-02): Exile Compat neither registers nor binds its G key (`minetorio.NoHandCraftKeyMixin`) and
-leaves its tab out of the row beside the inventory (`minetorio.NoHandCraftTabMixin`), so nothing opens its screen. Its
-190 technologies stay as data, unused with research off.
+leaves its tab out of the row beside the inventory (`minetorio.HiddenTabsMixin`), so nothing opens its screen. The
+Power suit and Research tabs are hidden with it (Ian, the same day); their keys (V, Y) are not touched. Its 190
+technologies stay as data, unused with research off.
 
 **Config** (`pack/config/minetorio-server.toml`, a server config with no sections; `minetorio-client.toml`; keys read
 from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must
@@ -224,7 +225,7 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 **Boot checks for #632.** These run with the jar installed and Exile Core in the pack:
 - The recipe-rule log line counts MineTorio's 197 removals (218 before the bot network and base defence came back, 2026-11-30).
 - EMI shows no cut MineTorio item, and the hidden tag lists 211 (232 before 2026-11-30).
-- Controls lists no MineTorio Hand Crafting key, G opens only the accessories, and no tab beside the inventory says Hand crafting.
+- Controls lists no MineTorio Hand Crafting key, G opens only the accessories, and the row beside the inventory has no Hand crafting, Power suit or Research tab.
 - `minetorio-server.toml` loads with the keys above (joulesPerFe = 100 since 2026-11-30).
 - No ore patch appears in a new Overworld or biter-dimension chunk.
 - A new world's first start logs no `Laid ... starting resource patches` or `Laid the starting crude oil` line.
