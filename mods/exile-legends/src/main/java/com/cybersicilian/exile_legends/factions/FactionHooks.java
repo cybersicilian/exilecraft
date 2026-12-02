@@ -51,7 +51,13 @@ public final class FactionHooks {
     private FactionHooks() {
     }
 
+    /** Ticks a kin player who struck one of their own people stays a foe to the rest (30 s). */
+    public static final int KIN_GRUDGE = 600;
+
     public static void register(IEventBus game) {
+        // Prejudice (docs/characters.md): an envoy judges a player as its faction's people do, not as townsfolk.
+        com.cybersicilian.exile_commons.town.Relationship.people = person -> Envoys.faction(person).map(Faction::id)
+                .orElse(com.cybersicilian.exile.rules.character.Species.TOWNSFOLK);
         game.addListener(FactionHooks::onInteract);
         game.addListener(FactionHooks::onDeath);
         game.addListener(FactionHooks::onChangeTarget);
@@ -105,6 +111,9 @@ public final class FactionHooks {
             Cue.no(player, member);   // no town to stand for, or enough gifts for today
             return;
         }
+        if (kin(player, faction.get())) {   // a gift from one of their own counts twice
+            step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(player.getUUID()));
+        }
         gift.consume(1, player);
         Cue.done(level, member.blockPosition());
     }
@@ -152,12 +161,18 @@ public final class FactionHooks {
     /**
      * A member near a town that isn't hostile leaves its people be, unless one of them struck it. A housed resident
      * (an envoy) or an enlisted recruit never turns on them unprovoked, even after the town falls to hostile, and the
-     * town's own (its golems, its guards) don't take one for a foe though it is a monster.
+     * town's own (its golems, its guards) don't take one for a foe though it is a monster. Any faction's members,
+     * locked ones too and even on a raid, leave their own kin (a player of their race, docs/characters.md § Prejudice)
+     * be until that player strikes one of them.
      */
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity target = event.getNewAboutToBeSetTarget();
         if (target != null && !(event.getEntity() instanceof Enemy) && placed(target)
                 && event.getEntity().getLastHurtByMob() != target) {
+            event.setCanceled(true);
+            return;
+        }
+        if (target instanceof Player player && event.getEntity() instanceof Mob member && sparesKin(member, player)) {
             event.setCanceled(true);
             return;
         }
@@ -182,9 +197,31 @@ public final class FactionHooks {
         return !e.getPersistentData().getString(ROLE).isEmpty();
     }
 
+    /** The faction an entity belongs to, open or locked. */
+    private static Optional<Faction> member(Entity e) {
+        return Factions.INSTANCE.ofMember(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString());
+    }
+
     /** The open (not locked) faction an entity belongs to. */
     private static Optional<Faction> open(Entity e) {
-        return Factions.INSTANCE.ofMember(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString()).filter(f -> !f.locked());
+        return member(e).filter(f -> !f.locked());
+    }
+
+    /** Whether the player's character is of the faction's race (its species' {@code kin}). */
+    static boolean kin(Player player, Faction f) {
+        return f.id().equals(Characters.kin(player));
+    }
+
+    /**
+     * Whether a member leaves a kin player be: not when the player struck it, nor for {@link #KIN_GRUDGE} ticks after
+     * the player struck any of its faction.
+     */
+    private static boolean sparesKin(Mob mob, Player player) {
+        Optional<Faction> f = member(mob);
+        if (f.isEmpty() || !kin(player, f.get()) || mob.getLastHurtByMob() == player) return false;
+        LivingEntity struck = player.getLastHurtMob();
+        return struck == null || player.tickCount - player.getLastHurtMobTimestamp() >= KIN_GRUDGE
+                || !member(struck).map(f.get()::equals).orElse(false);
     }
 
     /** Raiders and invaders came against the town: their deaths are war, and they don't stand down. */
