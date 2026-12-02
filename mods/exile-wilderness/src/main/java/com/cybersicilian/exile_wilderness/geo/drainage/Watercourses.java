@@ -274,7 +274,16 @@ public final class Watercourses {
         return Arrays.copyOf(out, size);
     }
 
-    /** A body's shape: a course traced node to node from its end, a lake by its cells' centres. */
+    /** Blocks of ground per block of map between two cells: 1 on flat ground, less near a sphere's rim (#1616). */
+    private double ground(int from, int to) {
+        double map = Math.hypot(grid.col(to) - grid.col(from), grid.row(to) - grid.row(from)) * grid.cell();
+        return map == 0 ? 1 : grid.step(from, to) / map;
+    }
+
+    /**
+     * A body's shape: a course traced node to node from its end, a lake by its cells' centres. Its length is in blocks
+     * of ground (a course's run; a lake's breadth, roughly).
+     */
     public Shape shape(Ref ref) {
         List<int[]> points = new ArrayList<>();
         int length;
@@ -285,7 +294,11 @@ public final class Watercourses {
             for (int c : run) {
                 points.add(new int[] {(int) Math.floor(grid.centre(grid.col(c))), (int) Math.floor(grid.centre(grid.row(c)))});
             }
-            length = (int) Math.round(Math.sqrt(run.length) * grid.cell());
+            double ground = 0; // in cells of ground: on a sphere's map a cell near the rim stands for less (#1616)
+            for (int c : run) {
+                ground += grid.area(c);
+            }
+            length = (int) Math.round(Math.sqrt(ground) * grid.cell());
             mid = points.get(points.size() / 2);
             anchor = new double[] {grid.centre(grid.col(ref.id())), grid.centre(grid.row(ref.id()))};
         } else {
@@ -303,7 +316,7 @@ public final class Watercourses {
                             (int) Math.floor(prev[1] + (next[1] - prev[1]) * t)});
                 }
                 carry = (carry + seg) % STEP;
-                run += seg;
+                run += seg * ground(cells[k - 1], cells[k]);
                 prev = next;
             }
             length = (int) Math.round(Math.max(run, grid.cell())); // a one-cell course still runs its cell

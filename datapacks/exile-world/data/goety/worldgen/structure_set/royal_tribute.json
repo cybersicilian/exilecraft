@@ -1,0 +1,57 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (finite discs): 3.0 placement attempts expected in its area at spacing 120, so 3 guaranteed copies spread evenly over 5,400 to 9,872 blocks. Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "goety:royal_tribute",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 330200298,
+    "frequency_reduction_method": "legacy_type_1",
+    "frequency": 0.2,
+    "spread": "even",
+    "inner_radius": 5400,
+    "outer_radius": 9872,
+    "count": 3,
+    "guaranteed_within": 10000,
+    "min_spacing": 2592,
+    "steer_radius": 320,
+    "globe": "minecraft:overworld",
+    "preferred_biomes": [
+      "minecraft:grove",
+      "minecraft:snowy_plains",
+      "minecraft:snowy_taiga",
+      "minecraft:windswept_savanna",
+      "terralith:ashen_savanna",
+      "terralith:fractured_savanna",
+      "terralith:savanna_badlands",
+      "terralith:savanna_slopes",
+      "terralith:siberian_grove",
+      "terralith:siberian_taiga",
+      "terralith:snowy_cherry_grove",
+      "terralith:snowy_maple_forest",
+      "terralith:snowy_shield",
+      "terralith:wintry_forest",
+      "terralith:wintry_lowlands"
+    ]
+  },
+  "_original": {
+    "source": "jar:goety-3.2.3.jar",
+    "placement": {
+      "salt": 330200298,
+      "spacing": 120,
+      "separation": 40,
+      "type": "minecraft:random_spread",
+      "frequency": 0.2,
+      "frequency_reduction_method": "legacy_type_1"
+    }
+  }
+}

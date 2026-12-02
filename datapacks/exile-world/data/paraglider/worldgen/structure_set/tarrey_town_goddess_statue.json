@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 30.1 attempts on the ball at spacing 128: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "paraglider"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "paraglider:tarrey_town_goddess_statue",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 850796625,
+    "spacing": 128,
+    "separation": 16,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Paraglider-neoforge-21.1.5.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 850796625,
+      "separation": 16,
+      "spacing": 128
+    }
+  }
+}

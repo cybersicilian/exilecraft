@@ -1,0 +1,39 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 1,232.1 attempts on the ball at spacing 20: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "additionalstructures"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "additionalstructures:snow_pile_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:snow_pile_2",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:snow_pile_3",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 71209480,
+    "spacing": 20,
+    "separation": 5,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 20,
+      "separation": 5,
+      "salt": 71209480
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 4,928.4 attempts on the ball at spacing 10: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "additionalstructures"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "additionalstructures:stone_rock_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:stone_rock_2",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:stone_rock_3",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:stone_rock_4",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:sandstone_rock_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:sandstone_rock_2",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:sandstone_rock_3",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:cobblestone_rock_1",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:cobblestone_rock_2",
+      "weight": 1
+    },
+    {
+      "structure": "additionalstructures:cobblestone_rock_3",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 13024094,
+    "spacing": 10,
+    "separation": 4,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:AdditionalStructures-1.21-(v.6.3.2-NEO).jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 10,
+      "separation": 4,
+      "salt": 13024094
+    }
+  }
+}

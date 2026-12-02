@@ -6,9 +6,10 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "exile_wilderness:globe_spread",
     "spacing": 34,
     "separation": 12,
-    "salt": 1701405822
+    "salt": 1701405822,
+    "globe": "minecraft:overworld"
   }
 }

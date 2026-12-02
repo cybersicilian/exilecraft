@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes Exile Wilderness's twelve microbiomes (#503, docs/biomes.md "Microbiomes") from one table.
 
-Each is a configured feature of exile_wilderness:landform (LandformConfig), a placed feature (rarity, surface, not in
-water, its biome, its ring), a biome tag exile_wilderness:has_microbiome/<name> naming the biome kinds it suits (so new
+Each is a configured feature of exile_wilderness:landform (LandformConfig), a placed feature (rarity, thinned on the
+ball when it is a named place, surface, not in water, its biome, its ring), a biome tag exile_wilderness:has_microbiome/<name> naming the biome kinds it suits (so new
 biomes join by tag), and a NeoForge biome modifier adding it to that tag. Also the fumarole vent's block files and the
 Lens tour that places one of each. Run from anywhere: python3 gen_microbiomes.py
 """
@@ -140,9 +140,13 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
     if name not in UNNAMED:
         config["site"] = name
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
-    placement = [{"type": "minecraft:rarity_filter", "chance": rarity}, {"type": "minecraft:in_square"},
-                 {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
-                 {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0}, {"type": "minecraft:biome"}]
+    placement = [{"type": "minecraft:rarity_filter", "chance": rarity}]
+    if name not in UNNAMED:
+        # A named place is a counted find: kept with probability k, so it stands as thick per area of ball from the
+        # Wake to the Outlands (#1617). A fallen log is decoration, per column like trees.
+        placement.append({"type": f"{NS}:globe_density"})
+    placement += [{"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+                  {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 0}, {"type": "minecraft:biome"}]
     if ring:
         placement.append({"type": f"{NS}:ring", "from": ring})
     w(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": f"{NS}:{name}", "placement": placement})

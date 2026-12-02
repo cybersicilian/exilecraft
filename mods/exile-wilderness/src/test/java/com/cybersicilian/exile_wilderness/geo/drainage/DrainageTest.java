@@ -11,7 +11,7 @@ import java.util.function.IntBinaryOperator;
 import org.junit.jupiter.api.Test;
 
 class DrainageTest {
-    private static final int SEA = 63;
+    static final int SEA = 63;
 
     static DrainageGrid grid(int radius, int cell, IntBinaryOperator surface) {
         DrainageGrid g = DrainageGrid.around(radius, cell, SEA, 2);

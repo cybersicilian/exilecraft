@@ -3,6 +3,8 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.RoutePlanner;
 import com.cybersicilian.exile_commons.town.Transport;
+import com.cybersicilian.exile.rules.world.SurfaceMetric;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.world.update.WorldUpdates;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +26,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /**
  * Town roads in the world (Ian, 1 Dec 2026: Via Romana is the road system, towns build onto it and traders walk it).
  * Every link gets a {@link Route} that bends round hills and lakes and wanders like a walked road
- * ({@link RoutePlanner}, planned once off the server thread from the world's terrain generator, so no chunk loads);
+ * ({@link RoutePlanner}, planned once off the server thread from the world's terrain generator, so no chunk loads,
+ * with lengths counted on the ground the map stands for: {@code ExileServices.surface});
  * as {@link Transport} lays a road, this paves the route three blocks wide in the chunks that are loaded (gaps fill
  * when their chunks next load), with plank bridges over water; a finished road is charted on the {@link #network}
  * with a signpost at each town; and a road a player charted between two towns makes their link a road at once.
@@ -98,8 +101,9 @@ public final class RoadWorks {
             };
             long seed = level.getSeed() ^ key.hashCode();
             int ax = a.center.getX(), az = a.center.getZ(), bx = b.center.getX(), bz = b.center.getZ();
+            SurfaceMetric metric = ExileServices.surface(level.dimension().location().toString());
             PLANNING.put(key, java.util.concurrent.CompletableFuture.supplyAsync(
-                    () -> RoutePlanner.plan(ax, az, bx, bz, ground, seed), net.minecraft.Util.backgroundExecutor())
+                    () -> RoutePlanner.plan(ax, az, bx, bz, ground, metric, seed), net.minecraft.Util.backgroundExecutor())
                     .exceptionally(e -> Route.straight(ax, az, bx, bz)));
             return false;
         }

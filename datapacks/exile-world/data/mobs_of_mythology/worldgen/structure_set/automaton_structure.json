@@ -1,0 +1,33 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 19.7 attempts on the ball at spacing 50: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mobs_of_mythology"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "mobs_of_mythology:automaton_structure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 1646207470,
+    "spacing": 50,
+    "separation": 20,
+    "frequency": 0.1,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:mobs_of_mythology-neoforge-1.21.1-3.1.0.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 50,
+      "separation": 20,
+      "frequency": 0.1,
+      "salt": 1646207470
+    }
+  }
+}
