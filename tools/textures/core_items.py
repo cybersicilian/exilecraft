@@ -23,6 +23,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from item_drafts import drawn  # noqa: E402
 from core_items_art import DIGITS, Legend, pal  # noqa: E402
 from pixel_style import N, Canvas  # noqa: E402
 from sprite_kit import ascii_canvas, hotbar, mask_of, review_sheet, rims, stack  # noqa: E402
@@ -210,6 +211,8 @@ def main() -> None:
     imgs = {name: c.render(RAMPS) for name, c in sprites().items()}
     if args.sheet:
         build_sheet(imgs, args.sheet)
+    ours = drawn()  # redrawn from a draft (item_drafts.py, layered_drafts.py)
+    imgs = {name: im for name, im in imgs.items() if f"exile_core:item/{name}" not in ours}
     for name, im in imgs.items():
         im.save(OUT / f"{name}.png")
     print(f"{len(imgs)} sprites -> {OUT}")
