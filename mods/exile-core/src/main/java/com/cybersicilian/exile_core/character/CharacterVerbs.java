@@ -15,8 +15,10 @@ import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,6 +31,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -38,12 +41,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * The verbs a lever set names that need code of their own (docs/characters.md); everything else a species or trait
  * does is an attribute, sickness or damage lever. This class holds their ids and what they do once a second; what they
  * do in a fight is {@link StrikeVerbs}, to the body itself {@link BodyVerbs}, and where armour doesn't fit
- * {@link BareBody}. Ask with {@link Characters#has}.
+ * {@link BareBody}; {@link PeopleVerbs} holds the rest of the peoples', {@link BoonVerbs} the boons' and
+ * {@link FlawVerbs} the flaws'. Ask with {@link Characters#has}.
  */
 public final class CharacterVerbs {
     /** Mosskin: standing in daylight under open sky feeds you. */
     static final String SUN_FED = "sun_fed";
-    /** Tidekin: ten minutes out of water and rain leave you slow and weak until you are wet again. */
+    /** Tidekin: twenty minutes out of water and rain leave you slow and weak until you are wet again. */
     static final String DRIES_OUT = "dries_out";
     /** Duskfolk: out from under the sky (underground, indoors) you see in the dark. */
     static final String DARKSIGHT = "darksight";
@@ -65,7 +69,7 @@ public final class CharacterVerbs {
     static final String COILS = "coils";
     /** Mantlefolk: every accessory slot is open from the start. */
     static final String EIGHT_ARMS = "eight_arms";
-    /** Myrmid: bare hands dig as a stone pick and shovel ({@link BodyVerbs}). */
+    /** Myrmid: bare hands dig as a stone pick and shovel, and harder ones with levels ({@link BodyVerbs}). */
     static final String MANDIBLES = "mandibles";
     /** Myrmid: nothing hastens, slows or teleports you ({@link BodyVerbs}). */
     static final String SET_PACE = "set_pace";
@@ -102,7 +106,7 @@ public final class CharacterVerbs {
 
     /** A share of the calorie reserve the sun gives each second (about half of it over a sunny day's ten minutes). */
     static final double SUN_SHARE_PER_SECOND = 0.0008;
-    static final int DRY_TICKS = 20 * 60 * 10;
+    static final int DRY_TICKS = 20 * 60 * 20;
     /** Smokeborn: below this share of the bar hearts burn, a heart every two seconds for an eighth of the bar. */
     static final double FIRE_BELOW = 0.25, FIRE_GIVES = 0.125;
     static final float FIRE_COST = 2f;
@@ -114,9 +118,9 @@ public final class CharacterVerbs {
     static final boolean[] TURN_FLAW = {true, false, true};
     static final double NOSE_RANGE = 16;
 
-    /** Where each crouching Scentfolk stood a second ago, and whether they are scenting now. */
+    /** Where each crouching player stood a second ago, who hasn't moved since, and whose outlines are its own verbs'. */
     private static final Map<UUID, Vec3> STOOD = new ConcurrentHashMap<>();
-    private static final Map<UUID, Boolean> SCENTING = new ConcurrentHashMap<>();
+    private static final Set<UUID> STILL = ConcurrentHashMap.newKeySet(), SCENTING = ConcurrentHashMap.newKeySet();
 
     private CharacterVerbs() {}
 
@@ -124,8 +128,15 @@ public final class CharacterVerbs {
         Needs.exempt(p -> Characters.has(p, UNFED));
         NeoForge.EVENT_BUS.register(new StrikeVerbs());
         NeoForge.EVENT_BUS.register(new BodyVerbs());
+        NeoForge.EVENT_BUS.register(new PeopleVerbs());
+        NeoForge.EVENT_BUS.register(new BoonVerbs());
+        NeoForge.EVENT_BUS.register(new FlawVerbs());
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) BackgroundPick.grantBoon(p);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             STOOD.remove(e.getEntity().getUUID());
+            STILL.remove(e.getEntity().getUUID());
             SCENTING.remove(e.getEntity().getUUID());
         });
         StrikeVerbs.init(modBus);
@@ -133,9 +144,10 @@ public final class CharacterVerbs {
 
     static void tick(ServerPlayer p) {
         if (!Characters.created(p)) return;
+        stand(p);
         if (has(p, SUN_FED)) sunFeed(p);
         if (has(p, DRIES_OUT)) dryOut(p);
-        if (has(p, DARKSIGHT)) darksight(p);
+        if (has(p, DARKSIGHT) || has(p, BoonVerbs.NIGHT_EYES)) darksight(p);
         if (has(p, SUN_BLIND) && underOpenDay(p)) sap(p, false);
         if (has(p, DOUSED) && p.isInWaterRainOrBubble()) sap(p, true);
         if (has(p, COLD_BLOODED) && inSnowCountry(p)) {
@@ -146,14 +158,17 @@ public final class CharacterVerbs {
         if (has(p, TURNING_BLOOD)) turn(p);
         if (has(p, KNITTING) && p.tickCount % KNIT_TICKS == 0) knit(p);
         ExileXp.of(p).calories().setBurn(has(p, EATS_FOR_TWO) ? BURNS : 1);
-        if (has(p, KEEN_NOSE)) scent(p);
+        outline(p);
+        PeopleVerbs.tick(p);
+        BoonVerbs.tick(p);
+        FlawVerbs.tick(p);
         AccessoryPool.open(p, has(p, EIGHT_ARMS));
         BareBody.tick(p);
     }
 
     private static boolean has(ServerPlayer p, String verb) { return Characters.has(p, verb); }
 
-    private static boolean underOpenDay(ServerPlayer p) {
+    static boolean underOpenDay(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         return level.isDay() && !level.isRainingAt(p.blockPosition()) && level.canSeeSky(p.blockPosition().above());
     }
@@ -164,9 +179,19 @@ public final class CharacterVerbs {
                 && level.getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition());
     }
 
-    /** Night vision while no sky is overhead; long enough not to flicker, ambient so a drunk potion is never taken. */
+    /** Out under the sky at night with any moon up and no rain: light enough for night eyes. */
+    private static boolean moonlit(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        return !level.isDay() && level.getMoonBrightness() > 0 && !level.isRainingAt(p.blockPosition());
+    }
+
+    /**
+     * Night vision where the body's own eyes serve: a Duskfolk's with no sky overhead, night eyes by the moon. Long
+     * enough not to flicker, ambient so a drunk potion is never taken.
+     */
     private static void darksight(ServerPlayer p) {
-        boolean dark = !p.serverLevel().canSeeSky(p.blockPosition().above());
+        boolean sky = p.serverLevel().canSeeSky(p.blockPosition().above());
+        boolean dark = sky ? has(p, BoonVerbs.NIGHT_EYES) && moonlit(p) : has(p, DARKSIGHT);
         MobEffectInstance on = p.getEffect(MobEffects.NIGHT_VISION);
         if (dark && (on == null || on.isAmbient() && on.getDuration() < 300)) {
             p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false, true));
@@ -176,7 +201,7 @@ public final class CharacterVerbs {
     }
 
     /** A species' price that saps strength for as long as its condition holds (and slows too, if {@code slow}). */
-    private static void sap(ServerPlayer p, boolean slow) {
+    static void sap(ServerPlayer p, boolean slow) {
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false, true));
         if (slow) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, true, false, true));
     }
@@ -229,7 +254,7 @@ public final class CharacterVerbs {
             String own = SkillTable.backgrounds().containsKey(progress.background())
                     ? SkillTable.backgrounds().get(progress.background()).flaw() : "";
             for (Flaw f : CharacterTable.flaws().values()) {
-                if (f.pickable() && !d.flaws.contains(f.id()) && !f.id().equals(own)) flaws.add(f.id());
+                if (f.pickable(d.species) && !d.flaws.contains(f.id()) && !f.id().equals(own)) flaws.add(f.id());
             }
             if (!flaws.isEmpty()) d.flaws.add(flaws.get(p.getRandom().nextInt(flaws.size())));
         }
@@ -244,19 +269,32 @@ public final class CharacterVerbs {
         if (p.isAlive() && (data.needsOff() || !data.calories().empty())) ExileBody.knit(p, 1f);
     }
 
-    /** Still at a crouch for a second, the nose sorts out every living thing near; moving loses them again. */
-    private static void scent(ServerPlayer p) {
+    /** Notes whether the player has stayed put at a crouch since the last second. */
+    private static void stand(ServerPlayer p) {
         Vec3 was = p.isCrouching() ? STOOD.put(p.getUUID(), p.position()) : STOOD.remove(p.getUUID());
-        boolean still = p.isCrouching() && was != null && was.distanceToSqr(p.position()) < 0.01;
-        if (still && !SenseVerbs.soulsighted(p)) {
-            PrivateGlow.show(p, p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NOSE_RANGE),
+        if (p.isCrouching() && was != null && was.distanceToSqr(p.position()) < 0.01) STILL.add(p.getUUID());
+        else STILL.remove(p.getUUID());
+    }
+
+    /** Whether the player is crouching and hasn't moved for a second. */
+    static boolean still(Player p) { return STILL.contains(p.getUUID()) && p.isCrouching(); }
+
+    /** What shows through walls to this player alone: living things a still nose sorts out, and the kind it bears a grudge. */
+    private static void outline(ServerPlayer p) {
+        if (SenseVerbs.soulsighted(p)) return;
+        Set<LivingEntity> lit = new HashSet<>(BoonVerbs.grudged(p));
+        if (has(p, KEEN_NOSE) && still(p)) {
+            lit.addAll(p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NOSE_RANGE),
                     l -> l != p && l.isAlive() && !(l instanceof ArmorStand) && l.distanceTo(p) <= NOSE_RANGE));
-            SCENTING.put(p.getUUID(), true);
-        } else if (SCENTING.remove(p.getUUID()) != null && !SenseVerbs.soulsighted(p)) {
+        }
+        if (!lit.isEmpty()) {
+            PrivateGlow.show(p, lit);
+            SCENTING.add(p.getUUID());
+        } else if (SCENTING.remove(p.getUUID())) {
             PrivateGlow.clear(p);
         }
     }
 
-    /** Whether the player's outlines are its own nose's, so nothing else puts them out. */
-    public static boolean scenting(ServerPlayer p) { return SCENTING.containsKey(p.getUUID()); }
+    /** Whether the player's outlines are its own verbs', so nothing else puts them out. */
+    public static boolean scenting(ServerPlayer p) { return SCENTING.contains(p.getUUID()); }
 }

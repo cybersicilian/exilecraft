@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile.rules.Inventory;
+import com.cybersicilian.exile_core.character.BoonVerbs;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -31,10 +33,11 @@ public final class InventoryLock {
                 && !(player instanceof FakePlayer);
     }
 
-    /** Open main rows: the start row plus Tailoring's pockets, or more if an operator set more. */
+    /** Open main rows: the start row plus Tailoring's pockets and a packrat's, or more if an operator set more. */
     public static int rows(Player player) {
         if (player instanceof ServerPlayer sp) {
-            return Math.max(ExileXp.of(sp).inventoryRows(), Inventory.openRows(ExileSkills.granted(sp, ROWS_GRANT)));
+            return Math.max(ExileXp.of(sp).inventoryRows(), Inventory.openRows(ExileSkills.granted(sp, ROWS_GRANT)
+                    + (Characters.has(sp, BoonVerbs.PACKRAT) ? 1 : 0)));
         }
         return clientRows;
     }

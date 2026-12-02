@@ -37,13 +37,18 @@ public final class CharacterNet {
 
     /**
      * A species as the sheet shows it; {@code scale} is its body's height against a Human's (Smallfolk 0.5) and
-     * {@code recommended} the ids of the backgrounds that suit it.
+     * {@code recommended} the ids of the backgrounds that suit it; {@code spared} those of the flaws it can't take.
      */
     public record SpeciesLine(String id, String name, String text, String verb, String verbText, String price,
-                              String priceText, String culture, int points, float scale, List<String> recommended) {}
+                              String priceText, String culture, int points, float scale, List<String> recommended,
+                              List<String> spared) {}
 
-    /** A background as the sheet shows it, under its group's heading; {@code kit} is what it hands over, in words. */
-    public record BackgroundLine(String id, String name, String group, String headStart, String kit, String flaw, String flawText) {}
+    /**
+     * A background as the sheet shows it, under its group's heading; {@code kit} is what it hands over, in words, and
+     * {@code boon} its feat (empty: drawn).
+     */
+    public record BackgroundLine(String id, String name, String group, String headStart, String kit, String flaw, String flawText,
+                                 String boon, String boonText) {}
 
     public record Line(String id, String name, String text) {}
 
@@ -57,16 +62,18 @@ public final class CharacterNet {
                 strings(o, s.id, s.name, s.text, s.verb, s.verbText, s.price, s.priceText, s.culture)
                         .writeVarInt(s.points).writeFloat(s.scale);
                 list(o, s.recommended, FriendlyByteBuf::writeUtf);
+                list(o, s.spared, FriendlyByteBuf::writeUtf);
             });
-            list(b, v.backgrounds, (o, g) -> strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText));
+            list(b, v.backgrounds, (o, g) -> strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText,
+                    g.boon, g.boonText));
             list(b, v.feats, (o, l) -> strings(o, l.id, l.name, l.text));
             list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text));
             b.writeVarInt(v.maxBoons);
             b.writeVarInt(v.maxFlaws);
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
-                        list(i, CharacterNet::s))),
-                list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i))),
+                        list(i, CharacterNet::s), list(i, CharacterNet::s))),
+                list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 b.readVarInt(), b.readVarInt()));
@@ -182,10 +189,10 @@ public final class CharacterNet {
     static void openCreation(ServerPlayer p, boolean first) {
         List<SpeciesLine> species = new ArrayList<>();
         for (Species s : CharacterTable.species().values()) species.add(new SpeciesLine(s.id(), s.name(), s.text(), s.verb(),
-                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s), s.recommended()));
+                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s), s.recommended(), spared(s)));
         List<BackgroundLine> backgrounds = new ArrayList<>();
         for (Background b : SkillTable.backgrounds().values()) backgrounds.add(new BackgroundLine(b.id(), b.name(),
-                b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText()));
+                b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText(), b.boon(), boonText(b)));
         List<Line> feats = new ArrayList<>();
         for (Feats.Feat f : SkillTable.feats().values()) feats.add(new Line(f.id(), f.name(), f.text()));
         List<Line> flaws = new ArrayList<>();
@@ -200,6 +207,17 @@ public final class CharacterNet {
             if (m.attribute().equals("minecraft:generic.scale") && m.operation() == Effects.Operation.ADD_VALUE) scale += m.amount();
         }
         return (float) Math.max(0.1, scale);
+    }
+
+    /** The flaws a species can't take, by id. */
+    private static List<String> spared(Species s) {
+        return CharacterTable.flaws().values().stream().filter(f -> f.spares().contains(s.id())).map(Flaw::id).toList();
+    }
+
+    /** The boon a background starts with, its name and what it does; empty when it draws its boons. */
+    private static String boonText(Background b) {
+        Feats.Feat f = SkillTable.feats().get(b.boon());
+        return f == null ? "" : f.name() + ". " + f.text();
     }
 
     /** The skills a background starts, in words; empty when it draws them. */

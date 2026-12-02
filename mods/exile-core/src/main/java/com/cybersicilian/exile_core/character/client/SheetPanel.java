@@ -19,7 +19,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 /**
  * The character sheet at the right of the creation sheet: who this sleeper is so far, filled in as each page is
- * chosen. The species' verb and price, the background's head start, trait and flaw, the boons and flaws taken, and the
+ * chosen. The species' verb and price, the background's head start, kit, boon and flaw, the boons and flaws taken, and the
  * points left. Scrolls when it runs long.
  */
 final class SheetPanel {
@@ -60,6 +60,12 @@ final class SheetPanel {
                 : Component.translatable("exile_core.creation.head_start", b.headStart());
     }
 
+    /** The boon a background starts with, or that its boons are drawn. */
+    static Component boon(CharacterNet.BackgroundLine b) {
+        return b.boonText().isEmpty() ? Component.translatable("exile_core.creation.boon_drawn")
+                : Component.translatable("exile_core.creation.boon", b.boonText());
+    }
+
     private List<Row> rows(Font font) {
         List<Row> out = new ArrayList<>();
         if (draft.species != null) {
@@ -77,6 +83,7 @@ final class SheetPanel {
             add(out, font, Component.literal(b.name()), GOLD);
             add(out, font, headStart(b), INK);
             add(out, font, Component.translatable("exile_core.creation.kit", b.kit()), INK);
+            add(out, font, boon(b), INK);
             add(out, font, Component.translatable("exile_core.creation.flaw", b.flawText()), RED_INK);
             out.add(new Row(null, 0));
         }

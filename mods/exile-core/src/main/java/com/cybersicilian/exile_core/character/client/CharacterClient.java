@@ -28,6 +28,7 @@ public final class CharacterClient {
         NeoForge.EVENT_BUS.addListener(CharacterClient::onPause);
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(LookKitLoader.INSTANCE));
         LookBaker.init();
+        CharacterSenses.init();
     }
 
     /** In a world where sleepers hand over anywhere, the pause menu carries their register in its top-left corner. */

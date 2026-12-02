@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.HitLocator;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.FlawVerbs;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -244,7 +246,8 @@ public final class Stamina {
                 } else {
                     spend(player, (player.isSwimming() ? SWIM_PER_SECOND : SPRINT_PER_SECOND) / TICKS_PER_SECOND);
                 }
-            } else if (now(player) - meter.lastSpend >= REGEN_DELAY_TICKS) {
+            } else if (!FlawVerbs.tight(player)
+                    && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
                 meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food);
             }

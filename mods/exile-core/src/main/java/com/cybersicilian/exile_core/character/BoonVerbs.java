@@ -1,0 +1,392 @@
+package com.cybersicilian.exile_core.character;
+
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.house.Sleep;
+import com.cybersicilian.exile_core.stamina.Stamina;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * What the boons do that the levers can't say (docs/characters.md § Boons): each is a feat whose effects name its verb
+ * ({@code exile/characters/feats.json}). Those that live elsewhere: {@code weatherwise}, {@code sure_footed} and
+ * {@code overreach} (asked as feats), {@link #PACKRAT} (storage.InventoryLock), {@link #POLYGLOT} (tongue.Hearing),
+ * {@link #HARDY} (house.Sleep), {@link #THICK_SKIN} and {@link #LIGHT_STEP} (mixin.character), {@link #DIVER}
+ * ({@code client/CharacterSenses}) and {@link #NIGHT_EYES} ({@link CharacterVerbs}).
+ */
+public final class BoonVerbs {
+    /** See by moonlight, outdoors at night. */
+    static final String NIGHT_EYES = "night_eyes";
+    /** See far under water (and hold a breath longer, a lever). */
+    public static final String DIVER = "diver";
+    /** One more inventory row. */
+    public static final String PACKRAT = "packrat";
+    /** Tongues learned twice as fast. */
+    public static final String POLYGLOT = "polyglot";
+    /** A night's sleep rests you anywhere. */
+    public static final String HARDY = "hardy_traveller";
+    /** Brush and webs don't hold you. */
+    public static final String THICK_SKIN = "thick_skin";
+    /** Plates, tripwires and crops don't feel you. */
+    public static final String LIGHT_STEP = "light_step";
+    /** Sleep with monsters near; wake when one comes. */
+    static final String LIGHT_SLEEPER = "light_sleeper";
+    /** Never nauseous, blinded or darkened. */
+    static final String UNSHAKEN = "unshaken";
+    /** Crouched still, a trail of motes points to your bed. */
+    static final String WAYFINDER = "wayfinder";
+    /** A kill gives the group its stamina back, once a minute. */
+    static final String RALLY = "rally";
+    /** Lightning fills Resonance instead of hurting. */
+    static final String RESONANT_BODY = "resonant_body";
+    /** Bare-handed blows hit hard and stagger. */
+    static final String BAREHANDED = "barehanded";
+    /** A foe landed on takes the fall. */
+    static final String HARD_LANDING = "hard_landing";
+    /** Crouched still, foes hardly see you. */
+    static final String STOCK_STILL = "stock_still";
+    /** Wild animals never turn on you unprovoked. */
+    static final String BEAST_FRIEND = "beast_friend";
+    /** A tamed animal about to die goes home instead, once a day. */
+    static final String LOYAL_BEASTS = "loyal_beasts";
+    /** Sneak and use an empty hand to light campfires and candles. */
+    static final String FLINT_FINGERS = "flint_fingers";
+    /** The kind of foe that last killed you shows through walls. */
+    static final String GRUDGE = "grudge";
+    /** Blasts you set off don't hurt you. */
+    static final String SAPPER = "sapper";
+    /** What you hold stays with you when you die. */
+    static final String DEATH_GRIP = "death_grip";
+    /** Dropped items come to you. */
+    static final String MAGPIE = "magpie";
+    /** While you burn, what you strike burns (and fire hurts less, a lever). */
+    static final String FIRE_BLOODED = "fire_blooded";
+    /** Empty-handed, arrows from in front are caught. */
+    static final String ARROW_CATCHER = "arrow_catcher";
+    /** A killing blow drops you only if you don't kill a foe in time, once a day. */
+    static final String LAST_STAND = "last_stand";
+
+    static final int RALLY_EVERY = 20 * 60, CATCH_EVERY = 40, STAND_TICKS = 20 * 6, STAGGER_TICKS = 30;
+    static final double RALLY_RANGE = 12, GRUDGE_RANGE = 24, MAGPIE_RANGE = 5, SLEEP_WATCH = 16;
+    static final float FIST_HARM = 3f, STAND_LEFT = 6f, FIRE_SECONDS = 4f;
+    /** How much of a fall passes to what it lands on, over the fall's own harm. */
+    static final float LANDING_EXTRA = 2f;
+    /** Foes see someone stock still from this share of as far. */
+    static final double STILL_SEEN = 0.1;
+    private static final List<Holder<MobEffect>> SHAKES = List.of(MobEffects.CONFUSION, MobEffects.BLINDNESS, MobEffects.DARKNESS);
+    private static final String GRUDGE_TAG = "exile_core:grudge", STAND_TAG = "exile_core:last_stand", GRIP_TAG = "exile_core:death_grip",
+            HOME_TAG = "exile_core:went_home";
+
+    /** Who is on a last stand, and until which game time. */
+    private static final Map<UUID, Long> STANDING = new ConcurrentHashMap<>();
+
+    private static boolean has(Player p, String verb) { return Characters.has(p, verb); }
+
+    /** What the player keeps through death, per character. */
+    static CompoundTag kept(Player p) {
+        CompoundTag all = p.getPersistentData();
+        if (!all.contains(Player.PERSISTED_NBT_TAG)) all.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
+        return all.getCompound(Player.PERSISTED_NBT_TAG);
+    }
+
+    // ---- once a second -----------------------------------------------------------------------------------------------
+
+    static void tick(ServerPlayer p) {
+        if (has(p, WAYFINDER) && CharacterVerbs.still(p)) pointHome(p);
+        if (has(p, LIGHT_SLEEPER) && p.isSleeping() && hunted(p)) p.stopSleepInBed(true, true);
+    }
+
+    private static boolean hunted(ServerPlayer p) {
+        return !p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SLEEP_WATCH), m -> m.getTarget() == p).isEmpty();
+    }
+
+    /** Motes only this player sees, a few blocks of the way to its bed. */
+    private static void pointHome(ServerPlayer p) {
+        BlockPos bed = p.getRespawnPosition();
+        if (bed == null || p.getRespawnDimension() != p.level().dimension()) return;
+        Vec3 from = p.position().add(0, 0.8, 0), way = Vec3.atCenterOf(bed).subtract(from);
+        if (way.length() < 2) return;
+        Vec3 step = way.normalize();
+        for (int i = 2; i <= 12; i++) {
+            Vec3 at = from.add(step.scale(i * 0.5));
+            p.serverLevel().sendParticles(p, ParticleTypes.END_ROD, true, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    /** The living things a grudge shows the player: the kind that last killed it. */
+    static List<LivingEntity> grudged(ServerPlayer p) {
+        if (!has(p, GRUDGE)) return List.of();
+        EntityType<?> kind = EntityType.byString(kept(p).getString(GRUDGE_TAG)).orElse(null);
+        if (kind == null) return List.of();
+        return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(GRUDGE_RANGE),
+                l -> l.getType() == kind && l.isAlive() && l.distanceTo(p) <= GRUDGE_RANGE);
+    }
+
+    @SubscribeEvent
+    public void onTick(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
+        Long until = STANDING.get(p.getUUID());
+        if (until != null && p.level().getGameTime() >= until) fall(p);
+        if (p.tickCount % 2 == 0 && has(p, MAGPIE) && p.isAlive()) gather(p);
+    }
+
+    /** Dropped things near fly to the hand; what the player itself threw down stays. */
+    private static void gather(ServerPlayer p) {
+        Vec3 to = p.position().add(0, 0.7, 0);
+        for (ItemEntity item : p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(MAGPIE_RANGE),
+                i -> i.isAlive() && !i.hasPickUpDelay() && i.getOwner() != p)) {
+            Vec3 way = to.subtract(item.position());
+            item.setDeltaMovement(way.normalize().scale(0.35));
+            item.hasImpulse = true;
+        }
+    }
+
+    // ---- sleep, senses, hands ----------------------------------------------------------------------------------------
+
+    /** After the storm sleep has had its say: monsters near don't keep a light sleeper up. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public void onTrySleep(CanPlayerSleepEvent e) {
+        if (e.getProblem() == Player.BedSleepingProblem.NOT_SAFE && has(e.getEntity(), LIGHT_SLEEPER)) e.setProblem(null);
+    }
+
+    @SubscribeEvent
+    public void onEffect(MobEffectEvent.Applicable e) {
+        if (e.getEntity() instanceof ServerPlayer p && SHAKES.stream().anyMatch(e.getEffectInstance().getEffect()::is) && has(p, UNSHAKEN)) {
+            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        }
+    }
+
+    @SubscribeEvent
+    public void onLight(PlayerInteractEvent.RightClickBlock e) {
+        Player p = e.getEntity();
+        if (e.getHand() != InteractionHand.MAIN_HAND || !p.isSecondaryUseActive() || !p.getMainHandItem().isEmpty() || !has(p, FLINT_FINGERS)) return;
+        BlockState s = e.getLevel().getBlockState(e.getPos());
+        if (!CampfireBlock.canLight(s) && !CandleBlock.canLight(s) && !CandleCakeBlock.canLight(s)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(p instanceof ServerPlayer sp)) return;
+        sp.level().setBlockAndUpdate(e.getPos(), s.setValue(BlockStateProperties.LIT, true));
+        sp.level().playSound(null, e.getPos(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
+    }
+
+    @SubscribeEvent
+    public void onTrample(BlockEvent.FarmlandTrampleEvent e) {
+        if (e.getEntity() instanceof Player p && has(p, LIGHT_STEP)) e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public void onLightning(EntityStruckByLightningEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !has(p, RESONANT_BODY)) return;
+        e.setCanceled(true);
+        ResonancePool.add(p, ResonancePool.capacity(p));
+    }
+
+    @SubscribeEvent
+    public void onTarget(LivingChangeTargetEvent e) {
+        if (!(e.getNewAboutToBeSetTarget() instanceof Player p) || !has(p, BEAST_FRIEND)) return;
+        LivingEntity beast = e.getEntity();
+        boolean wild = (beast instanceof Animal || beast instanceof WaterAnimal) && !(beast instanceof Enemy)
+                && !(beast instanceof TamableAnimal t && t.isTame());
+        if (wild && beast.getLastHurtByMob() != p) e.setCanceled(true);
+    }
+
+    // ---- a fight -----------------------------------------------------------------------------------------------------
+
+    @SubscribeEvent
+    public void onHarm(LivingIncomingDamageEvent e) {
+        DamageSource src = e.getSource();
+        if (e.getEntity() instanceof ServerPlayer p) {
+            boolean mine = src.is(DamageTypeTags.IS_EXPLOSION) && src.getEntity() == p && has(p, SAPPER);
+            boolean standing = STANDING.containsKey(p.getUUID()) && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+            if (mine || standing) {
+                e.setCanceled(true);
+                return;
+            }
+        }
+        if (bareBlow(src) instanceof ServerPlayer) e.setAmount(e.getAmount() + FIST_HARM);
+    }
+
+    /** Who struck this blow with a bare hand and the boon for it, or null. */
+    private static Player bareBlow(DamageSource src) {
+        return src.getDirectEntity() instanceof ServerPlayer p && src.getEntity() == p && src.is(DamageTypes.PLAYER_ATTACK)
+                && p.getMainHandItem().isEmpty() && has(p, BAREHANDED) ? p : null;
+    }
+
+    @SubscribeEvent
+    public void onHit(LivingDamageEvent.Post e) {
+        if (e.getNewDamage() <= 0 || !e.getEntity().isAlive()) return;
+        DamageSource src = e.getSource();
+        LivingEntity struck = e.getEntity();
+        if (bareBlow(src) != null && !struck.getType().is(Tags.EntityTypes.BOSSES)) {
+            struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER_TICKS, 2));
+            struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, STAGGER_TICKS, 0));
+        }
+        if (src.getDirectEntity() instanceof ServerPlayer p && p != struck && p.isOnFire() && has(p, FIRE_BLOODED)) struck.igniteForSeconds(FIRE_SECONDS);
+    }
+
+    @SubscribeEvent
+    public void onFall(LivingFallEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !has(p, HARD_LANDING)) return;
+        float harm = (e.getDistance() - (float) p.getAttributeValue(Attributes.SAFE_FALL_DISTANCE)) * e.getDamageMultiplier();
+        if (harm <= 0) return;
+        LivingEntity under = null;
+        for (LivingEntity l : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(0.5, 0.8, 0.5),
+                l -> l != p && l.isAlive() && !l.isAlliedTo(p) && !(l instanceof Player o && !p.canHarmPlayer(o)))) {
+            if (under == null || l.distanceToSqr(p) < under.distanceToSqr(p)) under = l;
+        }
+        if (under == null) return;
+        e.setDamageMultiplier(e.getDamageMultiplier() / 2);
+        under.hurt(p.damageSources().playerAttack(p), harm + LANDING_EXTRA);
+        Cue.burst(p.serverLevel(), p.position(), SoundEvents.PLAYER_ATTACK_CRIT, 1f, 0.7f, ParticleTypes.CRIT, 12);
+    }
+
+    @SubscribeEvent
+    public void onArrow(ProjectileImpactEvent e) {
+        if (!(e.getProjectile() instanceof AbstractArrow arrow) || !(e.getRayTraceResult() instanceof EntityHitResult hit)) return;
+        if (!(hit.getEntity() instanceof ServerPlayer p) || arrow.getOwner() == p || !p.getMainHandItem().isEmpty() || !has(p, ARROW_CATCHER)) return;
+        if (!StrikeVerbs.ready(p, ARROW_CATCHER) || arrow.getDeltaMovement().normalize().dot(p.getLookAngle()) > -0.3) return;
+        StrikeVerbs.spend(p, ARROW_CATCHER, CATCH_EVERY);
+        e.setCanceled(true);
+        if (arrow.pickup == AbstractArrow.Pickup.ALLOWED) p.getInventory().placeItemBackInInventory(arrow.getPickupItemStackOrigin().copy());
+        arrow.discard();
+        p.swing(InteractionHand.MAIN_HAND, true);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.PLAYERS, 0.8f, 1.4f);
+    }
+
+    // ---- death -------------------------------------------------------------------------------------------------------
+
+    /** After a cat's life and before anything acts on the death: one more stand, or a beast sent home. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onDying(LivingDeathEvent e) {
+        if (e.isCanceled() || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (e.getEntity() instanceof ServerPlayer p) {
+            long today = Sleep.today(p);
+            CompoundTag kept = kept(p);
+            if (!has(p, LAST_STAND) || kept.contains(STAND_TAG) && kept.getLong(STAND_TAG) == today) return;
+            kept.putLong(STAND_TAG, today);
+            STANDING.put(p.getUUID(), p.level().getGameTime() + STAND_TICKS);
+            e.setCanceled(true);
+            ExileBody.keepAlive(p, 1f);
+            Cue.burst(p.serverLevel(), p.position().add(0, 1, 0), SoundEvents.RAVAGER_ROAR, 0.8f, 1.3f, ParticleTypes.ANGRY_VILLAGER, 8);
+        } else if (e.getEntity() instanceof TamableAnimal beast && beast.getOwner() instanceof ServerPlayer owner && has(owner, LOYAL_BEASTS)) {
+            if (sendHome(beast, owner)) e.setCanceled(true);
+        }
+    }
+
+    private static boolean sendHome(TamableAnimal beast, ServerPlayer owner) {
+        long today = Sleep.today(owner);
+        CompoundTag tag = beast.getPersistentData();
+        if (tag.contains(HOME_TAG) && tag.getLong(HOME_TAG) == today) return false;
+        tag.putLong(HOME_TAG, today);
+        beast.setHealth(Math.max(1f, beast.getMaxHealth() / 4));
+        beast.clearFire();
+        BlockPos bed = owner.getRespawnDimension() == beast.level().dimension() ? owner.getRespawnPosition() : null;
+        Vec3 to = bed == null ? owner.position() : Vec3.atBottomCenterOf(bed).add(0, 0.6, 0);
+        if (bed != null || owner.level() == beast.level()) beast.teleportTo(to.x, to.y, to.z);
+        beast.setTarget(null);
+        beast.getNavigation().stop();
+        return true;
+    }
+
+    @SubscribeEvent
+    public void onKill(LivingDeathEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || p == e.getEntity()) return;
+        if (!(e.getEntity() instanceof Enemy) && !(e.getEntity() instanceof Player)) return;
+        if (STANDING.remove(p.getUUID()) != null) {
+            ExileBody.keepAlive(p, STAND_LEFT);
+            Cue.motes(p.serverLevel(), p.position().add(0, 1, 0), ParticleTypes.HEART, 5, 0.3);
+        }
+        if (has(p, RALLY) && StrikeVerbs.ready(p, RALLY)) {
+            StrikeVerbs.spend(p, RALLY, RALLY_EVERY);
+            for (ServerPlayer near : p.serverLevel().players()) if (near.distanceTo(p) <= RALLY_RANGE) Stamina.refill(near);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.PLAYERS, 4f, 1.2f);
+        }
+    }
+
+    private static void fall(ServerPlayer p) {
+        STANDING.remove(p.getUUID());
+        if (p.isAlive()) p.hurt(p.damageSources().source(DamageTypes.GENERIC_KILL), Float.MAX_VALUE);
+    }
+
+    /** A death nothing took back: the killer's kind is remembered, and the held thing kept from the drops. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onDead(LivingDeathEvent e) {
+        if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p)) return;
+        STANDING.remove(p.getUUID());
+        if (e.getSource().getEntity() instanceof LivingEntity killer && !(killer instanceof Player)) {
+            kept(p).putString(GRUDGE_TAG, EntityType.getKey(killer.getType()).toString());
+        }
+        ItemStack held = p.getMainHandItem();
+        if (held.isEmpty() || !has(p, DEATH_GRIP) || p.serverLevel().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
+        p.getPersistentData().put(GRIP_TAG, held.save(p.registryAccess()));
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    @SubscribeEvent
+    public void onClone(PlayerEvent.Clone e) {
+        CompoundTag was = e.getOriginal().getPersistentData();
+        if (!e.isWasDeath() || !was.contains(GRIP_TAG)) return;
+        ItemStack.parse(e.getEntity().registryAccess(), was.getCompound(GRIP_TAG)).ifPresent(e.getEntity().getInventory()::add);
+        was.remove(GRIP_TAG);
+    }
+
+    /** A stand doesn't outlast the player leaving it. */
+    @SubscribeEvent
+    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && STANDING.containsKey(p.getUUID())) fall(p);
+    }
+}

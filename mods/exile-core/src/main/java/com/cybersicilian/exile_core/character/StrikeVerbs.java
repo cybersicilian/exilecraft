@@ -43,11 +43,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** The species verbs of a fight: horns, coils, breath, drunk magic and going unnoticed ({@link CharacterVerbs}). */
+/** The species verbs of a fight: horns, coils, breath, drunk magic and how far off foes notice ({@link CharacterVerbs}). */
 final class StrikeVerbs {
     static final float HORN_HARM = 3f;
     static final double HORN_PUSH = 0.8;
-    static final int HORN_EVERY = 20, COIL_EVERY = 80, COIL_TICKS = 20, COIL_HOLD = 6, BREATH_EVERY = 20 * 30;
+    static final int HORN_EVERY = 20, COIL_EVERY = 80, COIL_TICKS = 30, COIL_HOLD = 6, BREATH_EVERY = 20 * 30;
     /** Breath: a cone this long, this wide (the cosine at its edge), hurting and lighting what it reaches. */
     static final double BREATH_REACH = 6, BREATH_EDGE = 0.75;
     static final float BREATH_HARM = 4f, BREATH_BURN = 4f;
@@ -55,9 +55,9 @@ final class StrikeVerbs {
     static final double DRUNK_SHARE = 0.025;
 
     /** When each player's verb is ready again, in game time. */
-    private final Map<UUID, Map<String, Long>> ready = new HashMap<>();
+    private static final Map<UUID, Map<String, Long>> READY = new HashMap<>();
 
-    /** A breath asked for from the client, which alone knows of a use at nothing. */
+    /** A breath or a blink asked for from the client, which alone knows of a use at nothing. */
     record Breathe() implements CustomPacketPayload {
         static final Type<Breathe> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "breathe"));
         static final StreamCodec<FriendlyByteBuf, Breathe> CODEC = StreamCodec.unit(new Breathe());
@@ -73,20 +73,20 @@ final class StrikeVerbs {
     static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Breathe.TYPE, Breathe.CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p) instance.breathe(p);
+                    if (ctx.player() instanceof ServerPlayer p) instance.gesture(p);
                 })));
     }
 
-    private boolean ready(Player p, String verb) {
-        return ready.getOrDefault(p.getUUID(), Map.of()).getOrDefault(verb, Long.MIN_VALUE) <= p.level().getGameTime();
+    static boolean ready(Player p, String verb) {
+        return READY.getOrDefault(p.getUUID(), Map.of()).getOrDefault(verb, Long.MIN_VALUE) <= p.level().getGameTime();
     }
 
-    private void spend(Player p, String verb, int ticks) {
-        ready.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(verb, p.level().getGameTime() + ticks);
+    static void spend(Player p, String verb, int ticks) {
+        READY.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(verb, p.level().getGameTime() + ticks);
     }
 
     @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { ready.remove(e.getEntity().getUUID()); }
+    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { READY.remove(e.getEntity().getUUID()); }
 
     /** After armour and the levers have had their say: half of what magic would do is drunk instead. */
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -127,33 +127,43 @@ final class StrikeVerbs {
 
     @SubscribeEvent
     public void onSeen(LivingEvent.LivingVisibilityEvent e) {
-        if (e.getEntity() instanceof Player p && Characters.has(p, UNNOTICED)) e.modifyVisibility(0.5);
+        if (!(e.getEntity() instanceof Player p)) return;
+        if (Characters.has(p, UNNOTICED)) e.modifyVisibility(0.5);
+        if (Characters.has(p, FlawVerbs.HEAVY_FOOTED)) e.modifyVisibility(FlawVerbs.HEAVY_SEEN);
+        if (PeopleVerbs.lit(p)) e.modifyVisibility(PeopleVerbs.LIT_SEEN);
+        if (Characters.has(p, BoonVerbs.STOCK_STILL) && CharacterVerbs.still(p)) e.modifyVisibility(BoonVerbs.STILL_SEEN);
     }
 
     // ---- breath ----------------------------------------------------------------------------------------------------
 
-    private static boolean poised(Player p, InteractionHand hand) {
+    private static boolean poised(Player p, InteractionHand hand, String verb) {
         return hand == InteractionHand.MAIN_HAND && p.isSecondaryUseActive() && p.getMainHandItem().isEmpty()
-                && Characters.has(p, BREATH);
+                && Characters.has(p, verb);
+    }
+
+    /** Sneak and an empty hand used at nothing: a breath, or a blink. */
+    private void gesture(ServerPlayer p) {
+        if (poised(p, InteractionHand.MAIN_HAND, BREATH)) breathe(p);
+        else if (p.isAlive() && !p.isSpectator() && poised(p, InteractionHand.MAIN_HAND, PeopleVerbs.BLINK)) PeopleVerbs.blink(p);
     }
 
     /** Client: sneak and use an empty hand at nothing. */
     @SubscribeEvent
     public void onUseNothing(PlayerInteractEvent.RightClickEmpty e) {
-        if (poised(e.getEntity(), e.getHand())) PacketDistributor.sendToServer(new Breathe());
+        if (poised(e.getEntity(), e.getHand(), BREATH) || poised(e.getEntity(), e.getHand(), PeopleVerbs.BLINK)) PacketDistributor.sendToServer(new Breathe());
     }
 
     /** Sneak and use an empty hand on a creature breathes at it instead of handling it. */
     @SubscribeEvent
     public void onUseCreature(PlayerInteractEvent.EntityInteract e) {
-        if (!poised(e.getEntity(), e.getHand())) return;
+        if (!poised(e.getEntity(), e.getHand(), BREATH)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getEntity() instanceof ServerPlayer p) breathe(p);
     }
 
     private void breathe(ServerPlayer p) {
-        if (!p.isAlive() || p.isSpectator() || !poised(p, InteractionHand.MAIN_HAND)) return;
+        if (!p.isAlive() || p.isSpectator() || !poised(p, InteractionHand.MAIN_HAND, BREATH)) return;
         if (!ready(p, BREATH) || p.isUnderWater()) {
             Cue.no(p);
             Cue.motes(p.serverLevel(), p.getEyePosition(), ParticleTypes.SMOKE, 3, 0.1);

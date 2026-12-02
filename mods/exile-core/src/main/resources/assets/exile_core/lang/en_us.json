@@ -697,6 +697,8 @@
   "exile_core.creation.group.adventurer": "Adventurers",
   "exile_core.creation.group.trade": "Tradesfolk",
   "exile_core.creation.flaw": "Flaw: %s",
+  "exile_core.creation.boon": "Boon: %s",
+  "exile_core.creation.boon_drawn": "Boon: two at random.",
   "exile_core.creation.boon_cost": "Costs one trait point.",
   "exile_core.creation.flaw_gain": "Gives one trait point.",
   "exile_core.creation.traits": "Traits",

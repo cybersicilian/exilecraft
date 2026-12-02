@@ -1,7 +1,31 @@
 {
-  "_doc": "Levers for feats from exile/feats (docs/characters.md): what a feat does when its whole verb is a sickness, damage or attribute lever. Feats with code of their own (weatherwise, sure_footed, overreach) are not listed.",
+  "_doc": "What each feat from exile/feats does (docs/characters.md): a sickness, damage or attribute lever, or a verb with code of its own (character/BoonVerbs). Feats asked for by id instead (weatherwise, sure_footed, overreach) are not listed.",
   "feats": {
     "iron_stomach": {"sickness": {"food_poisoning": 0}},
-    "thick_skin": {"damage": {"minecraft:cactus": 0, "minecraft:sweet_berry_bush": 0}}
+    "night_eyes": {"verbs": ["night_eyes"]},
+    "diver": {"verbs": ["diver"], "attributes": [{"attribute": "minecraft:generic.oxygen_bonus", "amount": 2, "operation": "add_value"}]},
+    "light_sleeper": {"verbs": ["light_sleeper"]},
+    "polyglot": {"verbs": ["polyglot"]},
+    "thick_skin": {"verbs": ["thick_skin"], "damage": {"minecraft:cactus": 0, "minecraft:sweet_berry_bush": 0, "minecraft:thorns": 0}},
+    "unshaken": {"verbs": ["unshaken"]},
+    "packrat": {"verbs": ["packrat"]},
+    "wayfinder": {"verbs": ["wayfinder"]},
+    "rally": {"verbs": ["rally"]},
+    "resonant_body": {"verbs": ["resonant_body"], "damage": {"minecraft:lightning_bolt": 0}},
+    "barehanded": {"verbs": ["barehanded"]},
+    "hardy_traveller": {"verbs": ["hardy_traveller"]},
+    "last_stand": {"verbs": ["last_stand"]},
+    "hard_landing": {"verbs": ["hard_landing"]},
+    "stock_still": {"verbs": ["stock_still"]},
+    "beast_friend": {"verbs": ["beast_friend"]},
+    "loyal_beasts": {"verbs": ["loyal_beasts"]},
+    "flint_fingers": {"verbs": ["flint_fingers"]},
+    "grudge": {"verbs": ["grudge"]},
+    "sapper": {"verbs": ["sapper"]},
+    "death_grip": {"verbs": ["death_grip"]},
+    "magpie": {"verbs": ["magpie"]},
+    "fire_blooded": {"verbs": ["fire_blooded"], "damage": {"#minecraft:is_fire": 0.5}},
+    "arrow_catcher": {"verbs": ["arrow_catcher"]},
+    "light_step": {"verbs": ["light_step"]}
   }
 }

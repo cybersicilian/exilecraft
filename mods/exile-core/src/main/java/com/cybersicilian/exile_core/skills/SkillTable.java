@@ -193,7 +193,8 @@ public final class SkillTable {
                         for (JsonElement s : b.getAsJsonArray("head_start")) head.add(Skill.byId(s.getAsString()).orElseThrow());
                         Background bg = new Background(b.get("id").getAsString(), b.get("name").getAsString(),
                                 Background.Group.byId(b.get("group").getAsString()), head, b.get("kit_text").getAsString(),
-                                b.get("flaw").getAsString(), b.get("flaw_text").getAsString());
+                                b.get("flaw").getAsString(), b.get("flaw_text").getAsString(),
+                                b.has("boon") ? b.get("boon").getAsString() : "");
                         BG.put(bg.id(), bg);
                         if (b.has("kit")) KITS.put(bg.id(), List.copyOf(b.getAsJsonArray("kit").asList()));
                     }

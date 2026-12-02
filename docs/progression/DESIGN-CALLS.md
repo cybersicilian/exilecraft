@@ -5473,3 +5473,25 @@ defaults (contract: `docs/quest-script.md` § Variety):
    other storyline has. Every house is asked before any line shares one.
 5. **Twelve told questlines a character, forty-eight a world**, an eight-season-old one weighing half.
 6. **Repeats are the last thing taken, never refused**, and the plan lists them.
+
+## Boons, flaws, species and backgrounds on one scale (2026-12-02)
+
+Ian, 2 Dec: "Let's also have more unique and interesting boons and penalties. please that are more balanced. Same with races
+and classes". Calls made with defaults (design and tables: `docs/characters.md` § Boons and flaws):
+
+1. **One scale.** A boon, a flaw and a species' net worth are each one trait point, as the Human's is. No weighted costs: a
+   thing that isn't worth one point is changed until it is.
+2. **Behaviour, not numbers.** The flaws that were a percentage on one damage type or sickness (thin-skinned, pressure-shy,
+   landsick, the old glass bones) are gone or act now. Twenty flaws, all acting (#1644); 29 boons, all acting (#98's feats).
+3. **No free points.** A species a flaw would never bite is spared it (`spares`): Cinderborn and Mosskin can't be
+   burn-scarred, a Myrmid can't limp, a Barrowkin can't be a picky eater.
+4. **Every background has its own boon and flaw**, from the same tables everyone picks from, each boon with one background;
+   the Unremembered draws two. It can't be bought twice, so a background is never strictly worse for its own theme.
+5. **Cut boons**: Second Wind, Good Company, Ambidextrous and Quick Hands, all text that did nothing. Last Stand takes Second
+   Wind's place: earn your life with a kill. It stops a death; First Aid's knockdown comes first and isn't touched.
+6. **The factions' races have a move of their own** in place of a reach or speed number: the Umvuthana's sun dance, the
+   Piglin's tusks, the Endling's blink, the Illager's finishing blow. Deep Ones and Kobolds keep what they had.
+7. **Prices that were a percentage or never met are behaviour now**: Mosskin kindle, Shardborn glow, Starborn are thrown
+   about, Scentfolk fear thunder, Torfolk can't ride. Smallfolk lost the speed a half-height body had on top of its gaps;
+   Tidekin dry out in twenty minutes, not ten; a Myrmid's mandibles keep up with the picks of later acts.
+8. **Three new backgrounds** for the thinnest groups: Blood-oathed and Vigilkeeper (Zealots), Threadwalker (Spellblades).

@@ -157,8 +157,7 @@ cures it. Many roads (README rule 13):
   second, so 1,000 mB lasts about eight minutes); or any sealed helmet in `#exile_core:air_supplies` (none yet).
 - **The clearbreath draught**: Alchemy's lung ward also counts as worn air up here.
 - **Shelter**: a built, enclosed room keeps it off, so a hut on the climb is a rest stop.
-- **Pace**: go up, come down, let it air out. A Wrought body has no lungs and never takes it; a Pressure-shy one
-  takes it twice as fast.
+- **Pace**: go up, come down, let it air out. A Wrought body has no lungs and never takes it.
 
 ## Storms over the cloud sea
 

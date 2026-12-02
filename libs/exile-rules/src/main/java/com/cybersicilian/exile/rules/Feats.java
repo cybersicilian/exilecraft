@@ -1,8 +1,8 @@
 package com.cybersicilian.exile.rules;
 
 /**
- * Feats (Skills and perks tab, third draft): verbs that belong to no one skill (Second Wind, Night Eyes, Packrat...),
- * about twenty of them, dealt in the level-up {@link Draft} beside the perks. Every tenth character level opens room
+ * Feats (Skills and perks tab, third draft): verbs that belong to no one skill (Last Stand, Night Eyes, Packrat...),
+ * about thirty of them, dealt in the level-up {@link Draft} beside the perks. Every tenth character level opens room
  * for one more, so a whole game still holds about ten. Feats are permanent: no constellation reset or Legendary
  * refunds them. The list itself is data (Exile Core's feats table); these are the rules over it.
  */
@@ -12,7 +12,7 @@ public final class Feats {
 
     private Feats() {}
 
-    /** One feat of the list. {@code id} is the snake_case of its name, e.g. "second_wind". */
+    /** One feat of the list. {@code id} is the snake_case of its name, e.g. "last_stand". */
     public record Feat(String id, String name, String text) {}
 
     /** Feats room has opened for by a character level: one at 10, 20, 30... up to 990 (the level caps at 999). */

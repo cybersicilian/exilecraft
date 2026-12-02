@@ -113,7 +113,7 @@ final class CreationScreen extends Screen {
                 id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background)
                 .marking(draft::suits));
         lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), rows(draft.view.feats()),
-                draft.boons::contains, id -> draft.canTakeBoon(), id -> draft.toggle(draft.boons, id)));
+                draft.boons::contains, draft::canTakeBoon, id -> draft.toggle(draft.boons, id)));
         lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws()),
                 draft.flaws::contains, draft::canTakeFlaw, id -> draft.toggle(draft.flaws, id)));
         int h = bottom - top, half = (h - 6) / 2;
@@ -277,6 +277,8 @@ final class CreationScreen extends Screen {
                 lines.add(title);
                 lines.add(SheetPanel.headStart(b));
                 lines.add(Component.translatable("exile_core.creation.kit", b.kit()));
+                lines.add(SheetPanel.boon(b));
+                lines.add(Component.translatable("exile_core.creation.flaw", b.flawText()));
             });
             case "boon" -> draft.feat(id).ifPresent(l -> trait(l, lines, "exile_core.creation.boon_cost"));
             default -> draft.flaw(id).ifPresent(l -> trait(l, lines, "exile_core.creation.flaw_gain"));

@@ -185,9 +185,9 @@ public final class Sleepers {
         d.turnings = 0;
         d.look = sheet.look();
         Progress progress = ExileXp.of(p).progress();
+        for (String boon : sheet.boons()) progress.takeBoon(boon);   // first, so drawn boons are others
         Background bg = SkillTable.backgrounds().get(sheet.background());
         if (bg != null) BackgroundPick.take(p, bg);
-        for (String boon : sheet.boons()) progress.takeBoon(boon);
     }
 
     /** After any change of character: names, levers, the register saved, and the other mods told. */

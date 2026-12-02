@@ -49,6 +49,8 @@
     "CraftingMenuStationMixin",
     "LoomResultMixin",
     "SureFootMixin",
+    "character.LightStepMixin",
+    "character.ThickSkinMixin",
     "GrappleReachMixin",
     "MerchantPurseMixin",
     "MerchantCounterMixin",

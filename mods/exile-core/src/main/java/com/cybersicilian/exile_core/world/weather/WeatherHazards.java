@@ -50,8 +50,6 @@ public final class WeatherHazards {
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "face_covering"));
     public static final ResourceKey<DamageType> SANDSTORM =
             ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sandstorm"));
-    /** Background whose holders read the weather ahead, as the feat does. */
-    static final String FISHER = "fisher";
     static final String WEATHERWISE = "weatherwise";
     /** Storms a player was already warned of, newest last; bounded. */
     private static final Map<UUID, Set<Long>> WARNED = new HashMap<>();
@@ -137,7 +135,7 @@ public final class WeatherHazards {
 
     /** Whether the player reads the weather ahead. */
     static boolean forecasts(ServerPlayer p) {
-        return ExileSkills.hasFeat(p, WEATHERWISE) || FISHER.equals(ExileSkills.progress(p).background());
+        return ExileSkills.hasFeat(p, WEATHERWISE);
     }
 
     /** Warns the player once of the worst storm on its way to them, if they read the weather. */

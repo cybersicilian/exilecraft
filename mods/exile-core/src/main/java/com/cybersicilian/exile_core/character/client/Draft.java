@@ -48,6 +48,7 @@ final class Draft {
 
     void species(String id) {
         species = view.species().stream().filter(s -> s.id().equals(id)).findFirst().orElse(species);
+        if (species != null) flaws.removeAll(species.spared());
         look = kit().fit(look, speciesId(), rng);
         renameIfRolled();
     }
@@ -55,6 +56,7 @@ final class Draft {
     void background(String id) {
         background = view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().orElse(background);
         flaws.remove(background.flaw());
+        boons.remove(background.boon());
     }
 
     /** Whether a background suits the species picked. */
@@ -89,11 +91,12 @@ final class Draft {
         flaws.clear();
         boons.clear();
         List<Line> flawPool = new ArrayList<>(view.flaws());
-        flawPool.removeIf(f -> background != null && f.id().equals(background.flaw()));
+        flawPool.removeIf(f -> !open(f.id()));
         Collections.shuffle(flawPool, rng);
         int flawCount = rng.nextInt(Math.min(view.maxFlaws(), flawPool.size()) + 1);
         for (int i = 0; i < flawCount; i++) flaws.add(flawPool.get(i).id());
         List<Line> boonPool = new ArrayList<>(view.feats());
+        boonPool.removeIf(f -> background != null && f.id().equals(background.boon()));
         Collections.shuffle(boonPool, rng);
         int boonCount = Math.min(Math.min(view.maxBoons(), boonPool.size()), Math.max(0, budget()));
         for (int i = 0; i < boonCount; i++) boons.add(boonPool.get(i).id());
@@ -107,10 +110,15 @@ final class Draft {
     /** Trait points left after the boons. */
     int pointsLeft() { return budget() - boons.size(); }
 
-    boolean canTakeBoon() { return boons.size() < view.maxBoons(); }
+    boolean canTakeBoon(String id) {
+        return boons.size() < view.maxBoons() && (background == null || !background.boon().equals(id));
+    }
 
-    boolean canTakeFlaw(String id) {
-        return flaws.size() < view.maxFlaws() && (background == null || !background.flaw().equals(id));
+    boolean canTakeFlaw(String id) { return flaws.size() < view.maxFlaws() && open(id); }
+
+    /** Whether a flaw is neither the background's own nor one the species is spared. */
+    private boolean open(String flaw) {
+        return (background == null || !background.flaw().equals(flaw)) && (species == null || !species.spared().contains(flaw));
     }
 
     void toggle(Set<String> set, String id) {

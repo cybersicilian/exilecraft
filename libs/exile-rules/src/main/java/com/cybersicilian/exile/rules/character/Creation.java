@@ -15,7 +15,8 @@ import java.util.Set;
  * Character creation's rules (docs/characters.md). A character picks a species, a background and up to
  * {@link #MAX_BOONS} boons, which are feats from the feats table taken at once. Boons cost a trait point each; points
  * come from the species ({@link Effects#traitPoints}, a Human's one) and from flaws, one each, up to
- * {@link #MAX_FLAWS}. A flaw must act in play ({@link Flaw#pickable}) and cannot be the background's own.
+ * {@link #MAX_FLAWS}. A flaw must act in play, on that species too ({@link Flaw#pickable(String)}); neither a boon nor a
+ * flaw can be the background's own.
  */
 public final class Creation {
     public static final int MAX_BOONS = 2;
@@ -62,11 +63,11 @@ public final class Creation {
         Background background = catalog.backgrounds().get(sheet.background());
         if (background == null) return Optional.of("background");
         if (sheet.boons().size() > MAX_BOONS) return Optional.of("boons");
-        if (!distinctAndKnown(sheet.boons(), catalog.feats())) return Optional.of("boon");
+        if (!distinctAndKnown(sheet.boons(), catalog.feats()) || sheet.boons().contains(background.boon())) return Optional.of("boon");
         if (sheet.flaws().size() > MAX_FLAWS) return Optional.of("flaws");
         if (!distinctAndKnown(sheet.flaws(), catalog.flaws().keySet())) return Optional.of("flaw");
         for (String id : sheet.flaws()) {
-            if (!catalog.flaws().get(id).pickable() || id.equals(background.flaw())) return Optional.of("flaw");
+            if (!catalog.flaws().get(id).pickable(species.id()) || id.equals(background.flaw())) return Optional.of("flaw");
         }
         if (left(sheet, catalog) < 0) return Optional.of("points");
         return Optional.empty();

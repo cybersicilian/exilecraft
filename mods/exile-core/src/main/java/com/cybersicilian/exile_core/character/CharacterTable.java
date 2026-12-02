@@ -27,7 +27,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
  * The character tables (docs/characters.md), from {@code data/<ns>/exile/characters/}: {@code species.json}
- * ({@code {"species": [...]}}), {@code flaws.json} ({@code {"flaws": [...]}}) and {@code feats.json}
+ * ({@code {"species": [...]}}), {@code flaws.json} ({@code {"flaws": [...]}}, a flaw's {@code spares} the species that
+ * can't take it) and {@code feats.json}
  * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table). Exile Core's files load
  * first; a data pack's entries join ours or replace them by id. Effects are written as:
  * <pre>{"attributes": [{"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_multiplied_total"}],
@@ -77,7 +78,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                         }
                         if (root.has("flaws")) for (JsonElement j : root.getAsJsonArray("flaws")) {
                             JsonObject o = j.getAsJsonObject();
-                            Flaw f = new Flaw(str(o, "id"), str(o, "name"), str(o, "text"), effects(o.getAsJsonObject("effects")));
+                            Flaw f = new Flaw(str(o, "id"), str(o, "name"), str(o, "text"), effects(o.getAsJsonObject("effects")),
+                                    new LinkedHashSet<>(strings(o, "spares")));
                             fl.put(f.id(), f);
                         }
                         if (root.has("feats")) root.getAsJsonObject("feats").entrySet()
@@ -95,11 +97,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private static Species species(JsonObject o) {
         Map<String, Integer> regard = new java.util.LinkedHashMap<>();
         if (o.has("regard")) o.getAsJsonObject("regard").entrySet().forEach(e -> regard.put(e.getKey(), e.getValue().getAsInt()));
-        List<String> recommended = new ArrayList<>();
-        if (o.has("recommended")) o.getAsJsonArray("recommended").forEach(b -> recommended.add(b.getAsString()));
         return new Species(str(o, "id"), str(o, "name"), str(o, "text"), str(o, "verb"), str(o, "verb_text"),
                 str(o, "price"), str(o, "price_text"), str(o, "culture"), effects(o.getAsJsonObject("effects")),
-                str(o, "kin"), regard, recommended);
+                str(o, "kin"), regard, strings(o, "recommended"));
     }
 
     /** Reads a lever set; null or empty is {@link Effects#NONE}. */
@@ -121,6 +121,12 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         if (o.has("verbs")) o.getAsJsonArray("verbs").forEach(v -> verbs.add(v.getAsString()));
         int points = o.has("trait_points") ? o.get("trait_points").getAsInt() : 0;
         return new Effects(attrs, sick, dmg, verbs, points);
+    }
+
+    private static List<String> strings(JsonObject o, String key) {
+        List<String> out = new ArrayList<>();
+        if (o.has(key)) o.getAsJsonArray(key).forEach(j -> out.add(j.getAsString()));
+        return out;
     }
 
     private static String str(JsonObject o, String key) {

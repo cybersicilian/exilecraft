@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -150,9 +151,11 @@ public final class Characters {
      */
     public static int regard(MinecraftServer server, UUID character, String people) {
         Species s = server == null ? null : species(server, character);
+        ServerPlayer awake = server == null ? null : awake(server, character);
         int regard = s == null ? 0 : s.regard(people);
+        if (people.equals(Species.TOWNSFOLK) && awake != null && has(awake, FlawVerbs.NOTORIOUS)) regard -= FlawVerbs.NOTORIETY;
         // a linguist who speaks their tongue well is half forgiven for the rest (docs/languages.md, Fair Speech)
-        return regard < 0 && com.cybersicilian.exile_core.tongue.Hearing.speaksFair(awake(server, character), people) ? regard / 2 : regard;
+        return regard < 0 && com.cybersicilian.exile_core.tongue.Hearing.speaksFair(awake, people) ? regard / 2 : regard;
     }
 
     /** Whether the player is, right now, the character with this id. */
@@ -217,9 +220,10 @@ public final class Characters {
     /** Puts the character's attribute modifiers and verbs on the body, replacing any it carried; no-op when unchanged. */
     static void applyLevers(ServerPlayer p) {
         Effects fx = effects(p);
+        Set<String> verbs = PeopleVerbs.grown(p, fx.verbs());
         CharacterData d = p.getData(DATA);
-        if (!fx.verbs().equals(d.verbs)) {
-            d.verbs = fx.verbs();
+        if (!verbs.equals(d.verbs)) {
+            d.verbs = verbs;
             p.syncData(DATA);
         }
         List<Effects.AttributeMod> mods = fx.attributes();
