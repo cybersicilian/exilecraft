@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:59 MST, by local-agent-mode-eng-journal: Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:21 MST, by claude-code: #1724: I checked that every History and Linguistics unlock, perk and bonus acts in the code. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -244,7 +244,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:59 MST** · local-agent-mode-eng-journal · `h-7cc7c6` — Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). **Next:** Install the next exile_core into fg27-test-all when Ian's client is closed; Ian sees the connecting screen on his next join.
+- **2026-12-02 11:21 MST** · claude-code · `h-f40443` — #1724: I checked that every History and Linguistics unlock, perk and bonus acts in the code. **Next:** #1724: run the GameTests with ./gradlew :exile-core:runGameTestServer :exile-legends:runGameTestServer once Ian allows test boots again, and see the Ledger's History and Tongues pages on the playtest…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
