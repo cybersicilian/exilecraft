@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:11 MST, by claude-code: Asked: We don't need the knockdown rules popup Ended with: The knockdown rules popup is off: First Aid's notice is now cancelled as it opens, so you'll never see it and it won't come back on later joins. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:46 MST, by claude-code: #1709: the sulphur shelf (exile_wilderness:sulphur_shelf, Laetiporus conifericola) is built: a bracket fungus that stands on log tops and creeps along dead wood, dressing on the Fogwood deadfall, food (its item is the b… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -264,10 +264,10 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-02 13:11 MST** · claude-code · `h-73b85a` — Asked: We don't need the knockdown rules popup Ended with: The knockdown rules popup is off: First Aid's notice is now cancelled as it opens, so you'll never see it and it won't come back on later joins.
-- **2026-12-02 13:10 MST** · me · `h-56215f` — Audited #101 pinned RightClickHarvest jar; reopened the issue because seed-funded replanting, event ordering and soil parity are not established. **Next:** Fix and test #101 repeated and denied harvests, Green Thumb and zero-seed drops; soil parity depends on #979 and #924; verify in a dev world.
-- **2026-12-02 13:05 MST** · me · `h-22afbb` — Saltcrust Flats gains salt crust, rock salt loot, salt lick and Frontier guarantee (#1710); generated assets checked. **Next:** Build and verify the flats and drops in game under #1659; build queue state directory was sandbox-blocked.
-- **2026-12-02 13:02 MST** · local-agent-mode-eng-journal · `h-87f2b8` — Every species but the Human has its own build, most with born parts and some with bare slots (c92f957c; tools/skins/forms.py, Build/Form in exile-rules, SpeciesBody and two mixins), and every species (its own head, drawn live), background, boon and flaw has a… **Next:** Ian looks at the species in a client (#1802); then cloaks, held items and Coilkin's legs (#1802). **Issues:** opened #1802.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 13:46 MST** · claude-code · `h-e21024` — #1709: the sulphur shelf (exile_wilderness:sulphur_shelf, Laetiporus conifericola) is built: a bracket fungus that stands on log tops and creeps along dead wood, dressing on the Fogwood deadfall, food (its item is the block) and an Alchemy reagent; art in too… **Next:** See it in a client (game slot): shelves on Fogwood deadfall, eat one, the model and icon at 1x; then close #1709.
+- **2026-12-02 13:43 MST** · codex-mcp-client · `h-333361` — Audited #91: foundry and forge Chipped groups and menu exception already exist; corrected stale redwood documentation. **Next:** Resolve older #91 wood coverage against the 2026-12-01 vanilla-only decision; verify stone conversions in a client and audit remaining custom stone families.
+- **2026-12-02 13:29 MST** · local-agent-mode-eng-journal · `h-280332` — Item cards show no sentences at rest (CardFold + Prose: prose waits for Alt, figures and icons stay), 46 exile_core and exile_tinkers tips shortened (generators too), tactical and atlas key help moved to hovers, reckoning board note removed. **Next:** See folded cards in a client; shorten exile_tinkers modifier descriptions and frontier bestiary behaviours; a length check for new tips (#1807). **Issues:** opened #1807.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
