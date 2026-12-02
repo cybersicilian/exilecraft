@@ -5161,7 +5161,8 @@ process - species / background / traits)". Calls made with defaults (design: `do
 2. **Per character: the whole body, its claims and its standing** (Ian, by card: "Claims and standing per
    character"). Inventory, ender chest, effects, every attachment, advancements, spawn point, Frontier's pod and
    Iteration; homes, fitted locks, outpost deeds and upkeep, hired hands, town coin accounts, every townsperson's
-   feelings, refusals, grudges, Legends' kin and faction standing, and the law's crime records. **Per account:**
+   feelings, refusals, grudges, Legends' kin, marriages, merchants' goodwill, escorts and callings, and the law's
+   crime records; names in the chronicle and townsfolk's memories are the character's. **Per account:**
    statistics, scoreboard teams (an account's other sleepers never pass its locks) and attachments marked
    `keepWithAccount` (hints seen). XP credit for built machines still goes by account (#1676).
 3. **Switch only at the Wake Hall's pods** (Ian, by card). Using a pod that isn't mid-wake opens the register;

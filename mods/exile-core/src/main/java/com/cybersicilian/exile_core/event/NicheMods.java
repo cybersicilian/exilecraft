@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.Collection;
@@ -124,7 +125,7 @@ public final class NicheMods {
 
     /** A caravan arrived with these players as its escorts (the road's company, {@code Traveler.escorts()}). */
     public static void caravanArrived(MinecraftServer server, Collection<UUID> escorts) {
-        for (UUID id : escorts) NicheActs.credit(server.getPlayerList().getPlayer(id), CARAVAN, null, 0);
+        for (UUID id : escorts) NicheActs.credit(Characters.awake(server, id), CARAVAN, null, 0);   // escorts are characters
     }
 
     // ---- Musicianship (Immersive Melodies) ------------------------------------------------------------------------

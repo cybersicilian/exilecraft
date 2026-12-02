@@ -22,7 +22,7 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 | Every attachment (Exile skills, background, feats, body ailments, the Ledger, Curios) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
 | Advancements (each sleeper's own file) | Scoreboard teams: a lock's team pass is the owner's account's team, but never for the account's other sleepers |
 | Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
-| Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges, Legends' kin and faction standing | |
+| Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
 | Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
 
 Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.relief;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.world.weather.WeatherEvents;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
@@ -58,11 +59,11 @@ public final class ReliefGameTest {
 
         Ask grain = relief.stream().filter(a -> a.commodity.equals("grain")).findFirst().orElseThrow();
         ServerPlayer giver = FakePlayerFactory.get(level, GIVER);
-        int before = ada.relationship(giver.getUUID());
+        int before = ada.relationship(Characters.id(giver));
         ItemStack wheat = new ItemStack(Items.WHEAT, 64);
         if (!ReeveHooks.deliver(level, center, giver, wheat)) { h.fail("the board refused wheat for grain relief"); return; }
         if (data.asks().contains(grain)) { h.fail("the grain relief should be met by 64 wheat (asked " + grain.amount + ")"); return; }
-        int gain = ada.relationship(giver.getUUID()) - before;
+        int gain = ada.relationship(Characters.id(giver)) - before;
         if (gain != Relationship.Event.RELIEF.delta) { h.fail("relief should raise regard by " + Relationship.Event.RELIEF.delta + ", got " + gain); return; }
         boolean chronicled = ChronicleData.get(server).chronicle.all().stream()
                 .anyMatch(e -> e.kind().equals("relief_brought") && e.args().getOrDefault("town", "").equals("Floodwick"));
