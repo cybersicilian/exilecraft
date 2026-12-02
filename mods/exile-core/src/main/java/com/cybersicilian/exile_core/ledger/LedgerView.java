@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.CharacterLevel;
 import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
@@ -21,6 +22,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.skills.SkillDraft;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
@@ -86,9 +88,13 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                         double meals, double home, double homeScore, double total, List<MealLine> recent,
                         boolean needsOff) {}
 
-    /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
-    public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
-                           int[] plan, String climate) {
+    /**
+     * One room of the home, as the Home page draws it, and how much of its score the house counts
+     * ({@link com.cybersicilian.exile.rules.HomeScore#houseShares}).
+     */
+    public record HomeRoom(HouseData.Room room, double share, String climate) {
+        public int tier() { return HomeScore.tier(room.score()); }
+
         /** The room's climate bands (#436), {@code warmth,wetness,storage} ids, or none when it was not read. */
         public String[] bands() { return climate.isEmpty() ? new String[0] : climate.split(","); }
     }
@@ -319,8 +325,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     static CompoundTag writeHome(ServerPlayer player, PlayerData data) {
         CompoundTag h = new CompoundTag();
-        com.cybersicilian.exile_core.house.HouseData.House house =
-                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(Characters.id(player));
+        HouseData.House house = HouseData.get(player.server).of(Characters.id(player));
         h.putBoolean("present", house != null);
         h.putDouble("score", data.homeScore());
         h.putDouble("mult", data.homeMultiplier());
@@ -336,15 +341,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         }
         h.putIntArray("front", house.frontDoors);
         ListTag rooms = new ListTag();
-        for (com.cybersicilian.exile_core.house.HouseData.Room r : house.rooms) {
-            CompoundTag rt = new CompoundTag();
-            rt.putString("type", r.type());
-            rt.putString("source", r.source());
-            rt.putDouble("score", r.score());
-            rt.putInt("tier", com.cybersicilian.exile.rules.HomeScore.tier(r.score()));
-            rt.putString("problems", String.join(",", r.problems()));
-            rt.putBoolean("bed", r.bed());
-            rt.putIntArray("plan", r.plan());
+        for (HouseData.Room r : house.rooms) {
+            CompoundTag rt = r.save();
             if (player.level().dimension().location().toString().equals(house.dimension)) {
                 // the room's bands now, and how food keeps there over a day (crocks read the day's average)
                 var now = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false);
@@ -472,15 +470,13 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             return new Home(false, false, 0, 0, -1, new int[0], List.of(), h.getDouble("score"),
                     h.contains("mult") ? h.getDouble("mult") : 1, !h.getBoolean("unrested"), readHere(h.getCompound("here")));
         }
-        List<HomeRoom> rooms = new ArrayList<>();
+        List<HouseData.Room> read = new ArrayList<>();
         ListTag rl = h.getList("rooms", Tag.TAG_COMPOUND);
-        for (int i = 0; i < rl.size(); i++) {
-            CompoundTag r = rl.getCompound(i);
-            String p = r.getString("problems");
-            rooms.add(new HomeRoom(r.getString("type"), r.getString("source"), r.getDouble("score"), r.getInt("tier"),
-                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan"),
-                    r.getString("climate")));
-        }
+        for (int i = 0; i < rl.size(); i++) read.add(HouseData.Room.load(rl.getCompound(i)));
+        double[] shares = HomeScore.houseShares(read.stream()
+                .map(r -> new HomeScore.HouseRoom(r.type(), r.score(), r.bed())).toList());
+        List<HomeRoom> rooms = new ArrayList<>();
+        for (int i = 0; i < read.size(); i++) rooms.add(new HomeRoom(read.get(i), shares[i], rl.getCompound(i).getString("climate")));
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
                 h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"),
                 !h.getBoolean("unrested"), readHere(h.getCompound("here")));

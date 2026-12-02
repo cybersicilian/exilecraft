@@ -54,7 +54,7 @@ The id is the file path: `exile_frontier:wayfinder`.
 | Field | Required | Meaning |
 |---|---|---|
 | `name` | yes | Display name. A lang key also works. |
-| `order` | no | Arrival priority, default 100. At dawn the lowest `order` whose condition holds moves in; one specialist per town per dawn. Frontier: Wayfinder 0, Peddler 10, Mender 20, Archivist 30, Mechanist 40. |
+| `order` | no | Arrival priority, default 100. At dawn the lowest `order` whose condition holds moves in; one specialist per town per dawn. Frontier: Wayfinder 0, Peddler 10, Realtor 12, Mender 20, Archivist 30, Mechanist 40. |
 | `slim` | no | `true` gives them the slender body, `false` the broad one; without it, whichever their id says. Their look and clothes are `people` in `assets/<ns>/exile_looks/*.json`, by this id (docs/townsfolk-and-merchants.md, Looks); without one they look like anyone of their trade. |
 | `profession` | no | A Commons profession id. It sets what they produce and which skill they level. If it's missing, they don't work a job and only provide service. |
 | `room` | no | The room type they need, default `bedroom`. Any other value is a Commons `RoomType` id the town must have. |
@@ -90,6 +90,7 @@ verbs with `Verbs.register(id, verb)`.
 | `exile_commons:fish_request` | Angler | Quest | One fish a day per town from `tag` less `exclude`, never yesterday's. Bring it once a day for `copper` from the treasury and the day's `rewards` item. | `tag`, `exclude`, `copper`, `rewards` |
 | `exile_commons:read_air` | Herbalist | Status | Says how polluted the air around the town is, in four bands. | none |
 | `exile_commons:buy_critters` | Zoologist | Sell critter | Buys a creature in one of `items` (its item component names a mob or entity), returns the empty container, pays `copper` from the treasury, `per_day` a day per town. | `items`, `copper`, `per_day` |
+| `exile_commons:appraise` | Realtor | Show my home | They follow you home and assess how each room you stand in with them looks (`room/RoomAppraiser` asks the judge, with pictures of the room), for a fee a room. Pressing it again sends them back. Ends after ten minutes or when every room is seen. | `copper` a room (default 20) |
 
 Fees and pay go through the price level and the speaker's mood, like wares. Pay comes out of the town's treasury and
 fees go into it, so the verbs make no coins.

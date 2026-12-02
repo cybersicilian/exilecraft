@@ -10,12 +10,19 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.Tags;
 
@@ -46,9 +53,24 @@ public final class LevelBlockGrid implements BlockGrid {
         return Kind.WALL;
     }
 
+    /** Bare ground: dirt, sand, gravel, raw rock and ore, as the world made it ({@link RoomScan}'s unworked walls). */
+    public static final TagKey<Block> UNWORKED =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_core", "room_unworked"));
+
+    @Override
+    public boolean unworked(int x, int y, int z) { return at(x, y, z).is(UNWORKED); }
+
+    /** The second block of a two-block piece (a bed's foot, the top of a wardrobe): the piece is counted once. */
+    private static boolean secondHalf(BlockState s) {
+        return s.hasProperty(BlockStateProperties.BED_PART) && s.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT
+                || s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER;
+    }
+
     @Override
     public FurnitureSpec furniture(int x, int y, int z) {
         BlockState s = at(x, y, z);
+        if (secondHalf(s)) return null;
         // A mounted hunt trophy scores as a trophy, not as the banner or head it is made of (#299).
         if (s.hasBlockEntity() && HuntTrophies.species(level.getBlockEntity(cursor)).isPresent()) {
             FurnitureSpec trophy = FurnitureTable.INSTANCE.forKey(HuntTrophies.FURNITURE_ROW);

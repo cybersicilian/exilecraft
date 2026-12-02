@@ -50,6 +50,10 @@ configs, and Exile Core's furniture table against every kept furniture piece.
 - **Configs** (`pack/config/`): `copycats-common.toml` (38 decorative copycat features off),
   `everycomp-entries.toml` (Every Compat stops generating the 42 hidden Macaw's pieces for modded woods; everything else
   stays on), `bits_n_bobs-common.toml` (chairs off).
+- **What a room looks like** (2026-12-02): furniture rows use `plant`, `picture` and `banner` (hangings) for what they
+  are, and `decor` for the remaining ornaments, so a room with a plant, a picture and a hanging scores each in full. All
+  four count toward what a room's looks are judged by, not its quality (`docs/houses.md`, The Realtor). A new decorative row takes the category that
+  fits it, not `decor` by default.
 - **Exile Core furniture** (`exile/furniture/`): `mcwfurnitures.json` extended to all 200 kept Macaw's pieces
   (stripped variants, lower bookshelf drawer, kitchen sink; Nether wood at act 4); `handcrafted.json` Nether wood moved
   to act 4 and gold pots to act 2; both gain block-tag fallbacks so Every Compat's generated pieces score like their

@@ -1,18 +1,18 @@
 {
   "herbalbrews:potted_hibiscus": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "herbalbrews:potted_lavender": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "herbalbrews:potted_wild_rooibos": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 1

@@ -488,6 +488,58 @@
      }
     ]
    }
+  },
+  "exile_frontier:realtor": {
+   "look": {
+    "tone": "olive",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "dark_brown"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "makeup": {
+      "part": "eye_shadow",
+      "colour": "gold"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/beret",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/beret.png",
+        "tint": "#7a5878"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/waistcoat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_slim.png",
+        "tint": "#4a5a78"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }

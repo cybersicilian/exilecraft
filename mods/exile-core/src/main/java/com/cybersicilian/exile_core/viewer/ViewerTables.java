@@ -63,6 +63,7 @@ public final class ViewerTables {
         share("exile/crucible_melting", com.cybersicilian.exile_core.pottery.PotteryTables.MELTING_LISTENER::load);
         share("exile/mould_casting", com.cybersicilian.exile_core.pottery.PotteryTables.CASTING_LISTENER::load);
         share("exile/fuel", com.cybersicilian.exile_core.fire.FuelTable.LISTENER::load);
+        share("exile/furniture", com.cybersicilian.exile_core.data.FurnitureTable.INSTANCE::load);
         share("exile/stockpiles", com.cybersicilian.exile_core.storage.StockpileSizeTable.INSTANCE::load);
         share("exile/kitchen_recipes", com.cybersicilian.exile_core.food.kitchen.KitchenRecipes.INSTANCE::load);
         share("exile/workshops", com.cybersicilian.exile_core.workshop.WorkshopDomains.INSTANCE::load);

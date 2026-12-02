@@ -34,6 +34,10 @@ public final class CommonsRoomTyper implements RoomTyper {
         }
     };
 
+    /** How rooms look, by the same judge: the Realtor's eye. With no judge there is nobody to show pictures to. */
+    public static final RoomAppraiser APPRAISER = new RoomAppraiser(LIVE, (room, where) -> ExileServices.judge() == JudgeService.NONE
+            ? CompletableFuture.completedFuture(List.of()) : RoomViewNetwork.SOURCE.views(room, where));
+
     private final RoomJudge judge = new RoomJudge(LIVE, RoomViewNetwork.SOURCE, System::currentTimeMillis, Integer.MAX_VALUE);
 
     public static void install() {

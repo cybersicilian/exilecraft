@@ -11,11 +11,21 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
 - **A house** (`HouseScan`) is the start room plus every enclosed room reached through a door, up to 12 rooms.
   Each door is tried from every side; a side that escapes is outdoors, which makes it a front door. Hallways and
   closets that fail the room rule still join the house and carry the walk on; they just score nothing.
-- **A room's score** in a house is `HomeScore.houseRoomScore`: diminishing furniture value by category x size x light,
-  for any room that passes the room rule (a kitchen needs no seat).
+- **A room's score** in a house is `HomeScore.houseRoomScore`: what its pieces come to with diminishing returns by
+  category, x size x light, for any room that passes the room rule (a kitchen needs no seat). `RoomScore` splits it:
+  - **Quality** is what the room is furnished with: beds, seats, tables, storage, stoves, lamps and the rest.
+  - **Aesthetics** is how it looks, as the Realtor assessed it (below): the grade's points, 0 in a room of a player's
+    home nobody has assessed. What its decoration *counts* for (`RoomScore.looks`) guides that, and is the whole of it in
+    town rooms, which the Realtor doesn't see: plants, pictures, rugs, banners, carvings, trophies, mounted fish, fossils, photos,
+    candles, ornaments (`decor`) and detail work (`decoration`), x the walls' finish. A wall block in
+    `#exile_core:room_unworked` (earth and natural rock) with nothing on it counts as bare; all bare is x 0.6.
+  - Litter comes off aesthetics first, then quality. Quality + aesthetics is always the room's score.
+  - Each category also says what one more piece as good as its best would add (`Part.next`).
 - **The house's score** (`HomeScore.houseScore`): no bed anywhere, no home (0). Otherwise the best room of each kind
-  counts in full, a second room of a kind adds a quarter, more add nothing; the best eight rooms at most. Variety, not
-  sprawl. The home multiplier is the existing saturating `HomeScore.homeMultiplier` (1.0 to 3.0).
+  counts in full, a second room of a kind adds a quarter, more add nothing; the best eight rooms at most
+  (`HomeScore.houseShares` gives each room's share). Variety, not sprawl. The home multiplier is the existing saturating
+  `HomeScore.homeMultiplier` (1.0 to 3.0).
+- **A piece of two blocks counts once** (a bed's foot, a tall piece's top): `LevelBlockGrid.furniture`.
 - **Room kinds** come through `RoomTyper` (one interface). Exile Commons installs `CommonsRoomTyper` in
   `ExileServices.installRoomTyper`: its `RoomTypeRules` first, and on a close call one cached judge (Jev) call with up to
   three pictures of the room (#60). Without Commons, `RoomTyper.HINTS` uses the furniture table's room hints.
@@ -33,12 +43,38 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   - a candle snuffed out and a puff of cloud when the bed's room isn't enclosed (a draught);
   - after you build: a chime and warm motes where you built when the score rose, a wisp of smoke and a snuffed
     candle when it fell. Changes under half a point pass quietly.
-- **The Ledger's Home spread** (key J, ribbon "Home"): the left page is the house drawn top-down as a surveyor's
-  sketch, each room washed in its kind's colour, outer walls in ink, inner walls faded, front doors in brass, the bed
-  in red, and what a room lacks sketched at its middle and struck through (torch: dark; door: no door; ladder: low
-  ceiling; planks: cramped; bricks: too big). The right page lists the rooms with up to five hearth marks each
-  (`HomeScore.tier`), a blue seal on rooms the judge named, and the reckoning (home score and multiplier). Clicking a
-  room disputes its kind: one more judge call, said as a dispute so no cached answer is reused (#79), once per change.
+- **The Realtor** (Ian, 2 Dec 2026: "Aesthetics should be assessed by a Realtor NPC (which invokes Jev)"). A specialist
+  of Exile Frontier's (`townsfolk/realtor.json`) who comes when someone in town holds a painting. Their button, Show my
+  home (`exile_commons:appraise`, the fee in coins, 20 copper a room), has them follow you home like a pet (`Showing`).
+  In each room you stand in with them they look about, then say the grade, what they praise and what they fault, and
+  that is the room's assessment. It ends when every room has been seen, when you can't pay for the next, after ten
+  minutes, or when you press the button again.
+  - `RoomAppraiser` (Commons) asks the judge `room_aesthetics`: the room's summary, its factors and up to three pictures
+    from a client standing in it, answered by choices. Grades are bare 0, plain 3, pleasant 6, handsome 10, beautiful 15,
+    splendid 20 points. Pictures are client-made, so the judge may go at most three grades above what the decoration
+    counts for (`Aesthetics.allowed`). With the judge off or over its daily cap, the grade is the count's and the fault
+    the room's weakest side (`Aesthetics.byRule`).
+  - The assessment (`house/Assessment`) is saved with the house and found again by the room's bounds. Take decoration
+    away and it falls in proportion; add some and it stays, marked changed, until the Realtor sees the room again.
+  - `/commons appraise` (operators) assesses the room of your home you stand in, free.
+- **The Ledger's Home page** (key J). On the left, the house drawn from above as a surveyor would, a storey at a time
+  with slabs at the edge for the others: walls, doors, windows, each room in its kind's wash, every piece of furniture as
+  a symbol (`tools/textures/room_icons.py`), and what a room lacks sketched at its middle and struck through (torch:
+  dark; door: no door; ladder: low ceiling; planks: cramped; bricks: too big). Under it the rooms in a table: kind,
+  lacks, quality, aesthetics and up to five hearth marks (`HomeScore.tier`), over what the counted rooms come to and the
+  home multiplier. Pointing at the quality or aesthetics heading shades the plan by it.
+  On the right, the room pointed at (or clicked on the plan). Quality: every kind of furnishing as an item, its count,
+  what it adds and what one more would. Aesthetics: the Realtor's grade, what they praised (ticked) and faulted (struck
+  through), "Changed since" when the room isn't as they saw it, and the decoration as items. Both have an empty place for
+  each common kind the room is without. At the foot, what size and light multiply quality by, how much of the walls is
+  worked and what litter takes off. A room nobody has assessed shows a dash; a stale figure is red. Words are on hover. The seal by the name
+  (blue when the judge named the room) disputes its kind: one more judge call, said as a dispute so no cached answer is
+  reused (#79), once per change.
+  Mockups (`python3 tools/gui/home_mock.py`): [a bedroom](media/gui/home-bedroom-mock.png),
+  [shaded by aesthetics](media/gui/home-aesthetics-mock.png), [a first shelter](media/gui/home-shelter-mock.png),
+  [tooltips](media/gui/home-tooltips-mock.png).
+- **Furniture tooltips** (`FurnitureTooltip`): an item that would score in a room shows the quality or aesthetics icon
+  and its value (for decoration, what it counts for, the Realtor's guide); Alt gives the words. `ViewerTables` carries the furniture table to clients on a server.
 - `/exile scanroom` stays as a debug readout of the room you stand in; it no longer records anything.
 
 ## For other mods

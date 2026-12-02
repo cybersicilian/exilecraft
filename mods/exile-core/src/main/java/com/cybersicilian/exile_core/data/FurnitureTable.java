@@ -35,7 +35,10 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     private FurnitureTable() { super(new Gson(), "exile/furniture"); }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) { load(files); }
+
+    /** Fills the table: from the server's data, and on a remote client from {@code ViewerTables}. */
+    public void load(Map<ResourceLocation, JsonElement> files) {
         byBlock.clear();
         byTag.clear();
         byNamespace.clear();

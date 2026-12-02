@@ -7218,37 +7218,37 @@
     "act": 1
   },
   "decocraft:desk_easel": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:desk_easel_canvas": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:desk_easel_painted": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:desk_easel_still_life_1": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:desk_easel_still_life_2": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:desk_easel_still_life_3": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
@@ -8940,31 +8940,31 @@
     "act": 1
   },
   "decocraft:easel": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:easel_canvas": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:easel_painted_landscape_1": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:easel_painted_landscape_2": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
   },
   "decocraft:easel_painted_landscape_3": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "workshop",
     "act": 1
@@ -13770,97 +13770,97 @@
     "act": 1
   },
   "decocraft:papel_picado_black": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_blue": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_brown": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_cyan": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_gray": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_green": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_light_blue": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_light_gray": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_lime": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_magenta": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_orange": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_pink": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_purple": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_red": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_white": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "decocraft:papel_picado_yellow": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
@@ -15750,7 +15750,7 @@
     "act": 1
   },
   "decocraft:rocky_horror_picture_show": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "any",
     "act": 1

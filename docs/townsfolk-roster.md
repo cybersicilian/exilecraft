@@ -80,6 +80,7 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | --- | --- | --- | --- | --- | --- |
 | Wayfinder | Guide | always, first | 0 | Names your next step (Exile Core's hints) | in (`exile_commons:guide`) |
 | Peddler | Merchant | someone in town holds a coin | 0 | Sells the staples nobody in town makes | in; goods now sold |
+| Realtor | (none) | someone in town holds a painting | 0 | Comes home with you and assesses how each room looks ([houses.md](houses.md)) | in (`exile_commons:appraise`) |
 | Mender | Nurse | someone in town holds a flask | 0-1 | Heals your wounds for coin (First Aid) | in (`exile_commons:mend`) |
 | Archivist | Clothier | freed when the Foundry Keeper falls | 4 | Fills a bestiary page from a creature's drop | in (`exile_commons:study`) |
 | Mechanist | Mechanic | freed in the Sunken Foundry | 4 | Sells the wiring kit (the four wire colours) | in (red, blue; green, yellow after the Keeper) |
@@ -93,7 +94,7 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | Hexer | Witch Doctor | any Goety boss falls (`killed/goety`) | 5 | Sells the dark wand, focus bag and first foci | in |
 
 Ian kept all seven proposed specialists (2026-11-29). Arrival order (`order`): Wayfinder 0, Angler 5, Peddler 10,
-Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
+Realtor 12, Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
 Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
 `killed/<mod>:<creature>` (Goety's bosses were added to the tag), so a specialist or ware can wait on any mod's boss.
 

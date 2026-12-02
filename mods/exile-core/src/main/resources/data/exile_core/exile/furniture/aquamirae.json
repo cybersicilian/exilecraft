@@ -6,25 +6,25 @@
     "act": 3
   },
   "aquamirae:painting_anglerfish": {
-    "category": "decor",
+    "category": "picture",
     "value": 2,
     "room": "any",
     "act": 5
   },
   "aquamirae:painting_aurora": {
-    "category": "decor",
+    "category": "picture",
     "value": 2,
     "room": "any",
     "act": 5
   },
   "aquamirae:painting_oxyhelium": {
-    "category": "decor",
+    "category": "picture",
     "value": 2,
     "room": "any",
     "act": 5
   },
   "aquamirae:painting_tortured_soul": {
-    "category": "decor",
+    "category": "picture",
     "value": 2,
     "room": "any",
     "act": 5

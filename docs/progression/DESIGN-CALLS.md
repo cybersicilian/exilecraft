@@ -5574,6 +5574,31 @@ need some love", and "the body should change depending on what species you are".
    The HUD's small figure is the same for everyone.
 6. **The effects on you stand on the Body page** as the inventory tray draws them.
 
+## Rooms read by quality and aesthetics (2026-12-02)
+
+Ian, 2 Dec: "We need a better UI for rooms; and quality and aesthetics", then "Aesthetics should be assessed by a
+Realtor NPC (which invokes Jev)". Read as: show each room's quality and aesthetics on a better Home page; quality is
+counted, aesthetics is the Realtor's verdict. Calls made with defaults:
+
+1. **The two readings split the one score, they don't add to it.** Quality is the useful pieces, aesthetics the
+   Realtor's grade (in town rooms, the pieces only looked at); together they are the room's score, so the home multiplier and the commissions that ask for
+   a score keep their meaning.
+2. **Walls count toward looks.** A room whose walls are all bare earth or natural rock has its aesthetics x 0.6
+   (`RoomScore.BARE_FINISH`), in proportion (since the Realtor, what its decoration counts for); a wall with something
+   hung on it isn't bare. Quality is untouched, so a dug first shelter loses next to nothing.
+3. **Litter spoils the look first**, then the quality; the penalty per item is the same as before.
+4. **Plants, pictures and hangings are kinds of their own** in the furniture table (246 rows that were `decor`), so
+   variety in what decorates a room pays, as it does for furniture. `decor` stays for the other ornaments.
+5. **A bed, or any piece of two blocks, counts once.** Beds counted twice before, so home scores drop slightly.
+6. **The only new mechanic is the Realtor's visit.** The readings feed the home score, which already does the rest.
+7. **A room nobody has assessed has no aesthetics.** Homes made before this lose that part of their score until the
+   Realtor sees them; nothing is locked by it. Town rooms and commissions still use the count, since no one shows those.
+8. **The Realtor comes for a painting, early (order 12, Act 0)**, charges 20 copper a room into the town's treasury, and
+   follows you home rather than being met there, so there is nothing to book.
+9. **The judge is bounded by blocks**: at most three grades over the counted one, because pictures come from a client.
+10. **Adding decoration doesn't raise an assessment by itself** (the Realtor must look again); taking it away lowers it at
+    once, so a room can't be dressed for the visit and stripped after.
+
 ## No crafting grid to start with (Ian, 2 Dec 2026)
 
 Ian: "I don't want the player to start with a crafting grid at all; they can unlock it from a skill. The intended

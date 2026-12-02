@@ -1,173 +1,171 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
+import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
-import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * The Ledger's Home spread: the house drawn top-down like a surveyor's sketch on the left (each room in its wash, what
- * it lacks sketched struck through at its middle, the bed and front doors marked), and on the right the rooms with
- * their hearth marks and the home's multiplier. Clicking a room disputes what the judge called it.
+ * The Ledger's Home page (docs/houses.md). On the left the house as a surveyor drew it ({@link HomePlan}), the rooms in
+ * a table under it with their quality, aesthetics and hearth marks, and what they come to together; on the right the
+ * room pointed at ({@link HomeRoomPage}). A room is shown by pointing at its row, or by clicking it on the plan;
+ * pointing at the quality or aesthetics heading shades the plan by it.
  */
 final class HomePage {
-    /** Ink washes per room kind, muted to sit on parchment. */
-    private static final Map<String, Integer> WASH = Map.ofEntries(
-            Map.entry("bedroom", 0xFFCBB7CB), Map.entry("kitchen", 0xFFE2B98E), Map.entry("tavern", 0xFFD9A676),
-            Map.entry("workshop", 0xFFB7B9BB), Map.entry("farmhouse", 0xFFBFCF92), Map.entry("storehouse", 0xFFCDB58E),
-            Map.entry("shop", 0xFFE2CF82), Map.entry("study", 0xFFA6BBCF), Map.entry("shrine", 0xFFBFCDE2),
-            Map.entry("clinic", 0xFFCFE2D3), Map.entry("guardhouse", 0xFFC79A96), Map.entry("town_hall", 0xFFDBC596),
-            Map.entry("grave", 0xFFADADA5), Map.entry("tomb", 0xFFA3A39B));
-
-    /** What each lack looks like on the plan: a small sketch of the thing, struck through in red ink. */
+    /** What each lack looks like: a small sketch of the thing, struck through in red ink. */
     private static final Map<String, Item> LACK = Map.of(
-            "no_light", Items.TORCH, "no_door", Items.OAK_DOOR, "too_low", Items.LADDER,
+            "no_light", Items.LANTERN, "no_door", Items.OAK_DOOR, "too_low", Items.LADDER,
             "too_small", Items.OAK_PLANKS, "too_big", Items.STONE_BRICKS, "not_enclosed", Items.GLASS_PANE);
 
-    private static final int ROW_H = 11;
+    static final int ROW_H = 11, BED_RED = 0xFFA83030, GREEN_INK = 0xFF3E7A34;
+    private static final int HEARTHS = 30, FIGURE = 34, MIN_PLAN = 90;
+
+    /** The room on the right-hand page, by its place in the home; kept while the game runs, as the open page is. */
+    private static int selected = -1;
 
     private HomePage() {}
 
-    private static int pack(int x, int z) { return (x << 16) | (z & 0xffff); }
-
-    private static Component roomName(String type) {
+    static Component roomName(String type) {
         return Component.translatableWithFallback("exile_core.room." + type,
                 type.isEmpty() ? "?" : Character.toUpperCase(type.charAt(0)) + type.substring(1).replace('_', ' '));
     }
 
+    static String figure(double v) { return String.format(Locale.ROOT, "%.1f", v); }
+
     static void draw(LedgerCtx c) {
         LedgerView.Home h = c.view().home();
-        int rowTop = c.top() + 20;
-        int hover = -1;
-        if (c.mouseX() >= c.rx() && c.mouseX() < c.rx() + w() && c.mouseY() >= rowTop) {
-            int i = (c.mouseY() - rowTop) / ROW_H;
-            if (i >= 0 && i < h.rooms().size()) hover = i;
-        }
         int x = c.lx(), y = c.top() + 20;
         c.header(tr("home_title"), x);
-        here(c, h.here(), x, c.bottom() - 10);
-        if (!h.found() || h.width() <= 0 || h.depth() <= 0) empty(c, h, x, y);
-        else hover = plan(c, h, x, y, c.bottom() - y - 18, hover);
-        rooms(c, h, rowTop, hover);
+        here(c, h.here(), x, c.bottom() - 9);
+        if (!h.found() || h.rooms().isEmpty() || h.width() <= 0 || h.depth() <= 0) {
+            empty(c, h, x, y);
+            c.header(tr("rooms_title"), c.rx());
+            return;
+        }
+        List<Integer> order = IntStream.range(0, h.rooms().size()).boxed()
+                .sorted(Comparator.comparingDouble((Integer i) -> -h.rooms().get(i).room().score())).toList();
+        if (selected < 0 || selected >= h.rooms().size()) selected = order.get(0);
+
+        int foot = c.bottom() - 24;
+        int rows = Math.min(h.rooms().size(), (foot - 4 - 11 - 4 - y - MIN_PLAN) / ROW_H);   // the rest are on the plan
+        int rowsTop = foot - 4 - rows * ROW_H, head = rowsTop - 11;
+        int row = c.mouseX() >= x && c.mouseX() < x + w() && c.mouseY() >= rowsTop ? (c.mouseY() - rowsTop) / ROW_H : -1;
+        if (row >= 0 && row < rows) selected = order.get(row);
+        HomePlan.Shade shade = head(c, x, head);
+        HomePlan.draw(c, h, x, y, head - 4 - y, selected, shade, i -> selected = i);
+        for (int i = 0; i < rows; i++) row(c, h, order.get(i), x, rowsTop + i * ROW_H);
+        reckoning(c, h, x, foot);
+        HomeRoomPage.draw(c, selected, h.rooms().get(selected));
     }
 
     /** An empty plot: a dashed outline, a bed and a door sketched in, and one line in the margin. */
     private static void empty(LedgerCtx c, LedgerView.Home h, int x, int y) {
         GuiGraphics g = c.g();
         int bx = x + 24, by = y + 18, bw = w() - 48, bh = 70;
-        for (int i = 0; i < bw; i += 4) { g.fill(bx + i, by, bx + i + 2, by + 1, FADED); g.fill(bx + i, by + bh, bx + i + 2, by + bh + 1, FADED); }
-        for (int i = 0; i < bh; i += 4) { g.fill(bx, by + i, bx + 1, by + i + 2, FADED); g.fill(bx + bw, by + i, bx + bw + 1, by + i + 2, FADED); }
+        dashed(g, bx, by, bw, bh);
         g.renderItem(new ItemStack(Items.RED_BED), bx + 8, by + 8);
         g.renderItem(new ItemStack(Items.OAK_DOOR), bx + bw / 2 - 8, by + bh - 8);
-        if (h.present()) sketch(g, Items.GLASS_PANE, bx + bw - 14, by + 6, true);
+        if (h.present()) sketch(g, Items.GLASS_PANE, bx + bw - 22, by + 6, 16);
         c.wrap(tr(h.present() ? "home_draughty" : "home_none"), x, by + bh + 10, FADED);
     }
 
-    /** The plan of the house; returns the room under the mouse (from the plan or the list). */
-    private static int plan(LedgerCtx c, LedgerView.Home h, int x, int y, int areaH, int hover) {
-        GuiGraphics g = c.g();
-        int cell = Math.max(1, Math.min(8, Math.min(w() / h.width(), areaH / h.depth())));
-        int ox = x + (w() - cell * h.width()) / 2, oy = y + (areaH - cell * h.depth()) / 2;
-        Map<Integer, Integer> owner = new HashMap<>();
-        for (int i = 0; i < h.rooms().size(); i++) for (int p : h.rooms().get(i).plan()) owner.putIfAbsent(p, i);
-        if (c.mouseX() >= ox && c.mouseY() >= oy && c.mouseX() < ox + cell * h.width() && c.mouseY() < oy + cell * h.depth()) {
-            Integer o = owner.get(pack((c.mouseX() - ox) / cell, (c.mouseY() - oy) / cell));
-            if (o != null) hover = o;
-        }
-        for (Map.Entry<Integer, Integer> e : owner.entrySet()) {
-            int cx = e.getKey() >> 16, cz = (short) (int) e.getKey();
-            int wash = WASH.getOrDefault(h.rooms().get(e.getValue()).type(), PAPER_SHADE);
-            if (e.getValue() == hover) wash = darker(wash);
-            int px = ox + cx * cell, py = oy + cz * cell;
-            g.fill(px, py, px + cell, py + cell, wash);
-            for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-                Integer n = owner.get(pack(cx + d[0], cz + d[1]));
-                if (n != null && n.equals(e.getValue())) continue;
-                int colour = n == null ? INK : FADED;
-                if (d[0] == 1) g.fill(px + cell - 1, py, px + cell, py + cell, colour);
-                if (d[0] == -1) g.fill(px, py, px + 1, py + cell, colour);
-                if (d[1] == 1) g.fill(px, py + cell - 1, px + cell, py + cell, colour);
-                if (d[1] == -1) g.fill(px, py, px + cell, py + 1, colour);
-            }
-        }
-        for (int d : h.frontDoors()) {   // front doors: a brass gap in the outer wall
-            int px = ox + (d >> 16) * cell, py = oy + ((short) d) * cell;
-            g.fill(px, py, px + cell, py + cell, BRASS);
-        }
-        if (h.bed() >= 0) {
-            int px = ox + (h.bed() >> 16) * cell, py = oy + ((short) h.bed()) * cell;
-            g.fill(px, py, px + cell, py + cell, 0xFFA83030);
-            g.fill(px, py, px + cell, py + Math.max(1, cell / 3), 0xFFF0E8D8);   // the pillow
-        }
-        for (LedgerView.HomeRoom r : h.rooms()) {   // what each room lacks, sketched at its middle
-            if (r.problems().isEmpty() || r.plan().length == 0) continue;
-            long sx = 0, sz = 0;
-            for (int p : r.plan()) { sx += p >> 16; sz += (short) p; }
-            int mx = ox + (int) (sx * cell / r.plan().length), mz = oy + (int) (sz * cell / r.plan().length);
-            int gx = mx - 4 * r.problems().size();
-            for (String p : r.problems()) {
-                Item item = LACK.get(p);
-                if (item != null) sketch(g, item, gx, mz - 4, true);
-                gx += 9;
-            }
-        }
-        if (hover >= 0) c.hot().add(c.mouseX(), c.mouseY(), 1, 1, null, roomTip(h.rooms().get(hover)));
-        return hover;
+    static void dashed(GuiGraphics g, int x, int y, int bw, int bh) {
+        for (int i = 0; i < bw; i += 4) { g.fill(x + i, y, x + Math.min(bw, i + 2), y + 1, FADED); g.fill(x + i, y + bh - 1, x + Math.min(bw, i + 2), y + bh, FADED); }
+        for (int i = 0; i < bh; i += 4) { g.fill(x, y + i, x + 1, y + Math.min(bh, i + 2), FADED); g.fill(x + bw - 1, y + i, x + bw, y + Math.min(bh, i + 2), FADED); }
     }
 
-    /** The right page: the rooms, each with its hearth marks, and the home's part of the reckoning. */
-    private static void rooms(LedgerCtx c, LedgerView.Home h, int rowTop, int hover) {
+    // ---- The table ---------------------------------------------------------------------------------------------
+
+    /** The table's headings; returns what the one pointed at shades the plan by. */
+    private static HomePlan.Shade head(LedgerCtx c, int x, int y) {
+        HomePlan.north(c.g(), x + 1, y);
+        int aesthetics = x + w() - HEARTHS - 4;
+        boolean q = heading(c, "quality", aesthetics - FIGURE, y), a = heading(c, "aesthetics", aesthetics, y);
+        c.g().fill(x, y + 10, x + w(), y + 11, PAPER_EDGE);
+        return q ? HomePlan.Shade.QUALITY : a ? HomePlan.Shade.AESTHETICS : HomePlan.Shade.KIND;
+    }
+
+    private static boolean heading(LedgerCtx c, String stat, int xRight, int y) {
+        c.g().blitSprite(sprite("stat/" + stat), xRight - 8, y + 1, 8, 8);
+        int x = xRight - FIGURE + 2;
+        c.hot().add(x, y, FIGURE, 10, null, List.of(tr(stat).copy().withStyle(ChatFormatting.GOLD), tr(stat + "_tip")));
+        return c.mouseX() >= x && c.mouseX() < x + FIGURE && c.mouseY() >= y && c.mouseY() < y + 10;
+    }
+
+    /** One room: its wash and kind, what it lacks, its quality, aesthetics and hearth marks. */
+    private static void row(LedgerCtx c, LedgerView.Home h, int index, int x, int y) {
         GuiGraphics g = c.g();
-        int x = c.rx(), y = rowTop;
-        c.header(tr("rooms_title"), x);
-        for (int i = 0; i < h.rooms().size() && y < c.bottom() - 30; i++) {
-            LedgerView.HomeRoom r = h.rooms().get(i);
-            boolean pending = r.source().equals("pending");
-            int nx = x;
-            if (r.source().equals("judge")) {   // named by the judge: a small blue seal
-                g.fill(x, y + 2, x + 4, y + 6, RESONANT);
-                nx += 6;
-            }
-            MutableComponent name = roomName(r.type()).copy();
-            if (pending) name = name.append("…").withStyle(ChatFormatting.ITALIC);
-            g.drawString(c.font(), c.font().substrByWidth(name, w() - 44 - (nx - x)).getString(), nx, y,
-                    i == hover ? RED_INK : pending ? FADED : INK, false);
-            if (r.bed()) g.fill(x + w() - 40, y + 2, x + w() - 36, y + 6, 0xFFA83030);
-            for (int k = 0; k < 5; k++) {   // hearth marks, 0 to 5
-                int px = x + w() - 32 + k * 6;
-                g.fill(px, y + 1, px + 5, y + 6, k < r.tier() ? GOLD : PAPER_EDGE);
-                if (k < r.tier()) g.fill(px + 1, y + 1, px + 4, y + 2, 0xFFE8C860);
-            }
-            if (!r.problems().isEmpty()) g.fill(x + w() - 46, y + 3, x + w() - 44, y + 5, RED_INK);
-            final int index = i;
-            c.hot().add(x, y - 1, w(), ROW_H, pending ? null : () -> {
-                c.send().accept(Ledger.Action.CONTEST_ROOM, Integer.toString(index));
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1f));
-            }, roomTip(r));
-            y += ROW_H;
+        LedgerView.HomeRoom hr = h.rooms().get(index);
+        HouseData.Room r = hr.room();
+        boolean on = index == selected, pending = r.source().equals("pending"), counts = r.problems().isEmpty() && hr.share() > 0;
+        if (on) g.fill(x - 3, y - 1, x + w() + 3, y + ROW_H - 1, 0x338C785A);
+        g.fill(x, y + 1, x + 6, y + 7, INK);
+        g.fill(x + 1, y + 2, x + 5, y + 6, HomePlan.wash(r.type()));
+        int aesthetics = x + w() - HEARTHS - 4, quality = aesthetics - FIGURE, lack = quality - FIGURE + 6;
+        MutableComponent name = roomName(r.type()).copy();
+        if (hr.share() > 0 && hr.share() < 1) name.append(" ¼");
+        if (pending) name.append("…").withStyle(ChatFormatting.ITALIC);
+        int room = lack - 9 * r.problems().size() - x - 12;
+        g.drawString(c.font(), c.font().substrByWidth(name, room).getString(), x + 10, y, on ? RED_INK : counts && !pending ? INK : FADED, false);
+        for (int i = 0; i < r.problems().size(); i++) lack(g, r.problems().get(i), lack - 9 * (i + 1), y - 1, 8);
+        c.right(figure(r.reading().quality()), quality, y, counts ? INK : FADED);
+        boolean stale = r.reading().changed();
+        c.right(r.reading().assessed() ? figure(r.reading().aesthetics()) : "–", aesthetics, y, stale ? RED_INK : counts && r.reading().assessed() ? INK : FADED);
+        hearths(g, hr.tier(), x + w() - HEARTHS, y + 1, 5);
+        c.hot().add(x, y - 1, w(), ROW_H, () -> selected = index, tip(hr));
+    }
+
+    /** A room's tier as hearth marks, 0 to 5. */
+    static void hearths(GuiGraphics g, int tier, int x, int y, int size) {
+        for (int k = 0; k < 5; k++) {
+            int px = x + k * (size + 1);
+            g.fill(px, y, px + size, y + size, k < tier ? GOLD : PAPER_EDGE);
+            if (k < tier) g.fill(px + 1, y, px + size - 1, y + 1, 0xFFE8C860);
         }
-        y = c.bottom() - 12;
-        g.fill(x, y, x + w(), y + 1, INK);
-        y += 3;
-        c.text(tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
-        c.right(h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + w(), y, h.rested() ? RESONANT : INK);
+    }
+
+    private static List<Component> tip(LedgerView.HomeRoom hr) {
+        List<Component> tip = new ArrayList<>();
+        tip.add(roomName(hr.room().type()));
+        for (String p : hr.room().problems()) tip.add(tr("lack." + p).copy().withStyle(ChatFormatting.RED));
+        if (hr.room().problems().isEmpty()) share(hr.share(), tip);
+        return tip;
+    }
+
+    /** Says so when the house counts the room for less than all of it. */
+    static void share(double share, List<Component> tip) {
+        if (share >= 1) return;
+        tip.add(tr(share > 0 ? "room_quarter" : "room_uncounted").copy().withStyle(ChatFormatting.GRAY));
+    }
+
+    /** What the counted rooms come to, and the home's part of the reckoning. */
+    private static void reckoning(LedgerCtx c, LedgerView.Home h, int x, int y) {
+        double quality = 0, aesthetics = 0;
+        for (LedgerView.HomeRoom r : h.rooms()) {
+            quality += r.share() * r.room().reading().quality();
+            aesthetics += r.share() * r.room().reading().aesthetics();
+        }
+        c.g().fill(x, y - 3, x + w(), y - 2, INK);
+        int aRight = x + w() - HEARTHS - 4, qRight = aRight - FIGURE;
+        c.text(tr("home", figure(h.score())), x, y, INK);
+        c.right(figure(quality), qRight, y, INK);
+        c.right(figure(aesthetics), aRight, y, INK);
+        c.right(h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + w(), y, h.rested() ? RESONANT : RED_INK);
         c.hot().add(x, y - 1, w(), 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
     }
 
@@ -184,29 +182,39 @@ final class HomePage {
         c.hot().add(x, y - 1, w(), 10, null, tip);
     }
 
-    private static List<Component> roomTip(LedgerView.HomeRoom r) {
-        List<Component> tip = new ArrayList<>();
-        tip.add(roomName(r.type()));
-        for (String p : r.problems()) tip.add(tr("lack." + p).copy().withStyle(ChatFormatting.RED));
-        String[] b = r.bands();
-        if (b.length == 3) tip.add(tr("room_climate", tr("warmth." + b[0]), tr("wetness." + b[1]), tr("keeps." + b[2]))
-                .copy().withStyle(ChatFormatting.DARK_AQUA));
-        if (r.source().equals("judge")) tip.add(tr("room_judged").copy().withStyle(ChatFormatting.BLUE));
-        if (r.source().equals("pending")) tip.add(tr("room_pending").copy().withStyle(ChatFormatting.GRAY));
-        else tip.add(tr("room_dispute").copy().withStyle(ChatFormatting.DARK_GRAY));
-        return tip;
+    // ---- Sketches ----------------------------------------------------------------------------------------------
+
+    /** What a lack looks like, 8 or 16 wide, struck through. */
+    static void lack(GuiGraphics g, String problem, int x, int y, int size) {
+        Item item = LACK.get(problem);
+        if (item != null) sketch(g, item, x, y, size);
     }
 
-    private static void sketch(GuiGraphics g, Item item, int x, int y, boolean struck) {
+    private static void sketch(GuiGraphics g, Item item, int x, int y, int size) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
-        g.pose().scale(0.5f, 0.5f, 1f);
+        g.pose().scale(size / 16f, size / 16f, 1f);
         g.renderItem(new ItemStack(item), 0, 0);
         g.pose().popPose();
-        if (!struck) return;
+        strike(g, x, y, size);
+    }
+
+    /** A stroke of red ink across a sketch. */
+    static void strike(GuiGraphics g, int x, int y, int size) {
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);   // over the item
-        for (int i = 0; i <= 7; i++) g.fill(x + i, y + 7 - i, x + i + 1, y + 8 - i, RED_INK);
+        for (int i = 0; i < size; i++) g.fill(x + i, y + size - 1 - i, x + i + 1 + size / 16, y + size - i, RED_INK);
+        g.pose().popPose();
+    }
+
+    /** A tick in green ink over a sketch's corner, 7 wide. */
+    static void tick(GuiGraphics g, int x, int y) {
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        for (int i = 0; i < 7; i++) {
+            int py = y + (i < 2 ? 3 + i : 5 - (i - 2));
+            g.fill(x + i, py, x + i + 1, py + 2, GREEN_INK);
+        }
         g.pose().popPose();
     }
 }

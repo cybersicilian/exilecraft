@@ -22,6 +22,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  */
 public final class HouseData extends SavedData {
     static final String NAME = "exile_core_houses";
+    /** Twice the rooms a house may have, so a room that comes and goes while you build keeps its assessment. */
+    static final int MAX_ASSESSMENTS = 24;
 
     /**
      * One room as last scanned.
@@ -32,10 +34,25 @@ public final class HouseData extends SavedData {
      * @param problems HomeScore.problems codes (too_small, no_light...)
      * @param bounds   inclusive {minX, minY, minZ, maxX, maxY, maxZ}
      * @param plan     floor columns relative to the house's min x/z, packed x << 16 | z
+     * @param reading  its quality and looks, piece by piece, and what stands where
      */
     public record Room(BlockPos start, String type, String source, double score, List<String> problems, boolean bed,
-                       int[] bounds, int[] plan) {
-        CompoundTag save() {
+                       int[] bounds, int[] plan, RoomReading reading) {
+        /** The same room while the judge weighs what it is. */
+        Room pending() { return new Room(start, type, "pending", score, problems, bed, bounds, plan, reading); }
+
+        /** The same room with its score and reading as assessed. */
+        Room read(double score, RoomReading reading) { return new Room(start, type, source, score, problems, bed, bounds, plan, reading); }
+
+        /** Whether a Realtor has yet to see it as it is now; only a room that counts is worth seeing. */
+        public boolean unseen() { return problems.isEmpty() && (!reading.assessed() || reading.changed()); }
+
+        boolean holds(BlockPos p) {
+            return bounds.length >= 6 && p.getX() >= bounds[0] && p.getX() <= bounds[3] && p.getY() >= bounds[1]
+                    && p.getY() <= bounds[4] && p.getZ() >= bounds[2] && p.getZ() <= bounds[5];
+        }
+
+        public CompoundTag save() {
             CompoundTag t = new CompoundTag();
             t.putLong("start", start.asLong());
             t.putString("type", type);
@@ -47,16 +64,17 @@ public final class HouseData extends SavedData {
             t.putBoolean("bed", bed);
             t.putIntArray("bounds", bounds);
             t.putIntArray("plan", plan);
+            t.put("reading", reading.save());
             return t;
         }
 
-        static Room load(CompoundTag t) {
+        public static Room load(CompoundTag t) {
             List<String> problems = new ArrayList<>();
             ListTag p = t.getList("problems", Tag.TAG_STRING);
             for (int i = 0; i < p.size(); i++) problems.add(p.getString(i));
             return new Room(BlockPos.of(t.getLong("start")), t.getString("type"), t.getString("source"),
                     t.getDouble("score"), List.copyOf(problems), t.getBoolean("bed"), t.getIntArray("bounds"),
-                    t.getIntArray("plan"));
+                    t.getIntArray("plan"), RoomReading.load(t.getCompound("reading")));
         }
     }
 
@@ -71,6 +89,8 @@ public final class HouseData extends SavedData {
         public List<Room> rooms = List.of();
         /** Front doors, packed as in {@link Room#plan}. */
         public int[] frontDoors = new int[0];
+        /** What a Realtor made of its rooms, newest last. */
+        private final List<Assessment> assessments = new ArrayList<>();
 
         // Not saved: the rescan schedule.
         long lastChangeMs;
@@ -82,6 +102,18 @@ public final class HouseData extends SavedData {
         House(UUID owner) { this.owner = owner; }
 
         public boolean found() { return !rooms.isEmpty(); }
+
+        /** What a Realtor last made of the room with these bounds, or null. */
+        Assessment assessment(int[] bounds) {
+            for (int i = assessments.size() - 1; i >= 0; i--) if (assessments.get(i).fits(bounds)) return assessments.get(i);
+            return null;
+        }
+
+        void assess(Assessment a) {
+            assessments.removeIf(old -> old.fits(a.bounds()));
+            assessments.add(a);
+            if (assessments.size() > MAX_ASSESSMENTS) assessments.remove(0);
+        }
 
         /** True when the block lies in or within {@code margin} of the house (walls and roof included). */
         boolean near(String dim, BlockPos p, int margin) {
@@ -101,6 +133,9 @@ public final class HouseData extends SavedData {
             ListTag r = new ListTag();
             rooms.forEach(room -> r.add(room.save()));
             t.put("rooms", r);
+            ListTag seen = new ListTag();
+            assessments.forEach(a -> seen.add(a.save()));
+            t.put("assessed", seen);
             return t;
         }
 
@@ -115,6 +150,8 @@ public final class HouseData extends SavedData {
             ListTag r = t.getList("rooms", Tag.TAG_COMPOUND);
             for (int i = 0; i < r.size(); i++) rooms.add(Room.load(r.getCompound(i)));
             h.rooms = List.copyOf(rooms);
+            ListTag seen = t.getList("assessed", Tag.TAG_COMPOUND);
+            for (int i = 0; i < seen.size(); i++) h.assessments.add(Assessment.load(seen.getCompound(i)));
             return h;
         }
     }

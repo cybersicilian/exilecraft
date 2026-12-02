@@ -2,10 +2,12 @@ package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile.rules.Aesthetics;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile.rules.RoomScore;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.RoomTyper;
 import com.cybersicilian.exile_core.ExileCore;
@@ -16,10 +18,12 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import com.cybersicilian.exile_core.world.RoomSummaries;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -101,9 +105,9 @@ public final class Houses {
      * One look at a house: the rooms found from {@code start}, each with its summary, and the scored records. Exile
      * Commons can call this for town buildings (#27).
      */
-    public record Scanned(HouseScan.House house, List<RoomSummary> summaries, List<HouseData.Room> rooms, double score,
-                          int[] frontDoors) {
-        public static final Scanned NONE = new Scanned(new HouseScan.House(List.of(), List.of()), List.of(), List.of(), 0, new int[0]);
+    public record Scanned(HouseScan.House house, List<RoomSummary> summaries, List<HouseData.Room> rooms,
+                          List<RoomScore> scores, double score, int[] frontDoors) {
+        public static final Scanned NONE = new Scanned(new HouseScan.House(List.of(), List.of()), List.of(), List.of(), List.of(), 0, new int[0]);
     }
 
     public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) {
@@ -115,6 +119,7 @@ public final class Houses {
         RoomTyper typer = ExileServices.roomTyper();
         List<RoomSummary> summaries = new ArrayList<>();
         List<HouseData.Room> rooms = new ArrayList<>();
+        List<RoomScore> scores = new ArrayList<>();
         List<HomeScore.HouseRoom> scored = new ArrayList<>();
         for (RoomScan.Room room : house.rooms()) {
             RoomSummary summary = RoomSummaries.of(level, room);
@@ -128,16 +133,19 @@ public final class Houses {
             }
             if (typed == null) typed = RoomTyper.Typed.UNKNOWN;
             boolean bed = room.furniture().stream().anyMatch(p -> p.spec().category().equals("bed"));
-            double score = HomeScore.houseRoomScore(room, 0);
+            RoomScore counted = RoomScore.of(room, 0);
+            List<String> problems = HomeScore.problems(room);
+            double score = problems.isEmpty() ? counted.total() : 0;
             Pos s = room.interior().iterator().next();
             rooms.add(new HouseData.Room(new BlockPos(s.x(), s.y(), s.z()), typed.type(), typed.source(), score,
-                    HomeScore.problems(room), bed, rb, HouseScan.plan(room, b[0], b[2])));
+                    problems, bed, rb, HouseScan.plan(room, b[0], b[2]), RoomReading.of(level, room, counted, b[0], b[2])));
             summaries.add(summary);
+            scores.add(counted);
             scored.add(new HomeScore.HouseRoom(typed.type(), score, bed));
         }
         int[] front = house.frontDoors().stream().mapToInt(p -> ((p.x() - b[0]) << 16) | ((p.z() - b[2]) & 0xffff))
                 .distinct().toArray();
-        return new Scanned(house, List.copyOf(summaries), List.copyOf(rooms), HomeScore.houseScore(scored), front);
+        return new Scanned(house, List.copyOf(summaries), List.copyOf(rooms), List.copyOf(scores), HomeScore.houseScore(scored), front);
     }
 
     // ---- Claiming ----------------------------------------------------------------------------------------------
@@ -174,9 +182,22 @@ public final class Houses {
         }
     }
 
+    /** Takes a scan for the home's, its looks as the Realtor assessed them: a room nobody has assessed has none. */
     private static void apply(HouseData.House h, Scanned s) {
-        h.rooms = s.rooms();
-        h.score = s.score();
+        List<HouseData.Room> rooms = new ArrayList<>();
+        List<HomeScore.HouseRoom> scored = new ArrayList<>();
+        for (int i = 0; i < s.rooms().size(); i++) {
+            HouseData.Room r = s.rooms().get(i);
+            RoomScore counted = s.scores().get(i);
+            Assessment a = h.assessment(r.bounds());
+            RoomScore score = counted.assessed(a == null ? 0 : Aesthetics.worth(a.verdict().grade(), a.looks(), counted.looks()));
+            boolean changed = a != null && !a.fingerprint().equals(s.summaries().get(i).fingerprint());
+            HouseData.Room read = r.read(r.problems().isEmpty() ? score.total() : 0, r.reading().judged(score, a, changed));
+            rooms.add(read);
+            scored.add(new HomeScore.HouseRoom(read.type(), read.score(), read.bed()));
+        }
+        h.rooms = List.copyOf(rooms);
+        h.score = HomeScore.houseScore(scored);
         h.bounds = s.house().valid() ? s.house().bounds() : new int[0];
         h.frontDoors = s.frontDoors();
     }
@@ -276,11 +297,53 @@ public final class Houses {
             h.pendingChecks = 0;
             h.settleAtMs = System.currentTimeMillis() + PENDING_RECHECK_MS;
             List<HouseData.Room> rooms = new ArrayList<>(h.rooms);
-            rooms.set(roomIndex, new HouseData.Room(r.start(), r.type(), "pending", r.score(), r.problems(), r.bed(), r.bounds(), r.plan()));
+            rooms.set(roomIndex, r.pending());
             h.rooms = List.copyOf(rooms);
             data.setDirty();
         }
         return asked;
+    }
+
+    // ---- The Realtor (docs/houses.md) --------------------------------------------------------------------------
+
+    /** A room of someone's home as it stands now, for whoever is assessing it. */
+    public record Viewing(HouseData.Room room, RoomSummary summary, RoomScore score, String dimension, int[] bounds) {}
+
+    /** How many of the player's rooms a Realtor has yet to see as they are now; -1 without a home. */
+    public static int unseen(ServerPlayer owner) {
+        HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
+        return h == null || !h.found() ? -1 : (int) h.rooms.stream().filter(HouseData.Room::unseen).count();
+    }
+
+    /** Whether the player's home is in the dimension they stand in. */
+    public static boolean homeHere(ServerPlayer owner) {
+        HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
+        return h != null && h.dimension.equals(owner.level().dimension().location().toString());
+    }
+
+    /** The room of their own home the player stands in, if a Realtor has yet to see it as it is now. */
+    public static Optional<Viewing> viewing(ServerPlayer owner) {
+        HouseData.House h = HouseData.get(owner.server).of(Characters.id(owner));
+        if (h == null || !homeHere(owner)) return Optional.empty();
+        BlockPos at = owner.blockPosition();
+        HouseData.Room r = h.rooms.stream().filter(x -> x.unseen() && x.holds(at)).findFirst().orElse(null);
+        if (r == null) return Optional.empty();
+        ServerLevel level = owner.serverLevel();
+        RoomScan.Room room = RoomScan.scan(new LevelBlockGrid(level), new Pos(r.start().getX(), r.start().getY(), r.start().getZ()),
+                RoomScan.DEFAULT_MAX_VOLUME);
+        if (!room.enclosed()) return Optional.empty();
+        return Optional.of(new Viewing(r, RoomSummaries.of(level, room), RoomScore.of(room, 0), h.dimension, HouseScan.bounds(room)));
+    }
+
+    /** Records what a Realtor made of a room of this character's home, and scores the home again. */
+    public static void assess(MinecraftServer server, UUID character, Viewing v, Aesthetics.Verdict verdict) {
+        HouseData data = HouseData.get(server);
+        HouseData.House h = data.of(character);
+        if (h == null || !h.dimension.equals(v.dimension())) return;
+        h.assess(new Assessment(v.bounds(), verdict, v.score().looks(), v.summary().fingerprint()));
+        data.setDirty();
+        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(h.dimension)));
+        if (level != null && level.isLoaded(h.bed)) rescan(data, h, level, Characters.awake(server, character), false);
     }
 
     // ---- Feedback in the world ---------------------------------------------------------------------------------

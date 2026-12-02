@@ -84,6 +84,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable private UUID migrationTown;
     private boolean bound;
     private final FolkDay day = new FolkDay(this);
+    private Showing showing;
     @Nullable private Player customer;
     @Nullable private TownShop.Stall stall;
 
@@ -116,6 +117,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        showing = new Showing(this);
+        goalSelector.addGoal(1, showing);
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
             @Override public boolean canUse() { return isGuard() && super.canUse(); }
         });
@@ -160,6 +163,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     }
 
     public boolean isBound() { return bound; }
+
+    /** Their showing of a player's home, {@link Showing#on} or not. */
+    public Showing showing() { return showing; }
 
     public void setHome(BlockPos pos) {
         home = pos.immutable();
@@ -437,7 +443,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             getNavigation().stop(); // stand still for the customer, or whoever is talking to them
             getLookControl().setLookAt(facing);
         } else if (!bound && !isMigrating() && level() instanceof ServerLevel server) day.tick(server);
-        if (!isMigrating() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
+        if (!isMigrating() && !showing.on() && home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
                 && level().getNearestPlayer(this, 24.0) == null) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }

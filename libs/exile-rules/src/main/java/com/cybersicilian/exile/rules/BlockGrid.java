@@ -9,4 +9,7 @@ public interface BlockGrid {
 
     /** The furniture at this position, or null. Furniture also counts as OPEN space for the fill. */
     default FurnitureSpec furniture(int x, int y, int z) { return null; }
+
+    /** Whether a wall here is bare ground nobody worked: dirt, sand, raw rock. Rooms dug out of it look rough. */
+    default boolean unworked(int x, int y, int z) { return false; }
 }
