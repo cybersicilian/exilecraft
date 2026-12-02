@@ -173,4 +173,20 @@ class DraftTest {
         assertEquals(8, p.draftsPending());
         assertEquals(new HashSet<>(List.of(perk("mining.p1"), perk("mining.d1"), "feat:night_eyes")), p.seen());
     }
+
+    @Test
+    void theStatBudgetIsWhatThePerksAndFeatsLeave() {
+        assertEquals(174, Draft.statBudget(1793, 29));
+        assertEquals(0, Draft.statBudget(5000, 29));
+        Progress p = atLevel(999);
+        p.restoreAttribute(Attribute.VITALITY, 1);
+        p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1), 2);
+        assertTrue(p.offer().isEmpty(), "one stat left and no perks: the offer waits");
+        assertEquals(998, p.draftsPending());
+        p.restoreXp(Skill.MINING, XpCurve.xpForLevel(30));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(999));
+        List<String> offer = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1), 1);
+        assertEquals(3, offer.size(), "the stats are spent, so only perks");
+        assertTrue(offer.stream().noneMatch(k -> k.startsWith("attribute:")));
+    }
 }

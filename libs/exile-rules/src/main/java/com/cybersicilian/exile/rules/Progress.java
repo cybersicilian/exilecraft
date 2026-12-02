@@ -161,8 +161,21 @@ public final class Progress {
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
                              RandomGenerator rng) {
+        return deal(trees, featIds, worldPicked, rng, Integer.MAX_VALUE);
+    }
+
+    /**
+     * {@link #deal} with no more stat boosts than {@code statBudget} leaves. With the budget spent, an offer waits
+     * (pending, nothing lost) until there are cards enough to keep two.
+     */
+    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
+                             RandomGenerator rng, int statBudget) {
         if (!needsDeal()) return offer();
-        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), eligible(trees, featIds), worldPicked, seen, rng)) {
+        int taken = attributes.values().stream().mapToInt(Integer::intValue).sum();
+        int statCards = Math.max(0, Math.min(Draft.STATS, statBudget - taken));
+        List<Draft.Card> eligible = eligible(trees, featIds);
+        if (statCards + eligible.size() < Draft.PICKS) return offer();
+        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), statCards, eligible, worldPicked, seen, rng)) {
             offer.add(c.key());
             if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
         }

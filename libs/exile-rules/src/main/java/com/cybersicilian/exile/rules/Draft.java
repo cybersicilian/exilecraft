@@ -33,6 +33,14 @@ public final class Draft {
 
     private Draft() {}
 
+    /**
+     * How many stat boosts a character may take by level 999, so that every perk and feat can be taken too: the picks
+     * that are left ({@link #PICKS} for each level past the first) when all of them have been counted (#1824).
+     */
+    public static int statBudget(int perks, int feats) {
+        return Math.max(0, PICKS * (CharacterLevel.MAX_LEVEL - 1) - perks - feats);
+    }
+
     public enum Kind {
         ATTRIBUTE, PERK, FEAT;
 
@@ -72,9 +80,15 @@ public final class Draft {
      */
     public static List<Card> deal(Collection<Attribute> stats, Collection<Card> eligible, Set<String> worldPicked,
                                   Set<String> seen, RandomGenerator rng) {
+        return deal(stats, STATS, eligible, worldPicked, seen, rng);
+    }
+
+    /** {@link #deal} with at most {@code statCards} stat boosts. */
+    public static List<Card> deal(Collection<Attribute> stats, int statCards, Collection<Card> eligible,
+                                  Set<String> worldPicked, Set<String> seen, RandomGenerator rng) {
         List<Card> out = new ArrayList<>();
         List<Attribute> statPool = new ArrayList<>(stats);
-        for (int i = 0; i < STATS && !statPool.isEmpty(); i++) {
+        for (int i = 0; i < statCards && !statPool.isEmpty(); i++) {
             out.add(Card.of(statPool.remove(statPool.size() == 1 ? 0 : rng.nextInt(statPool.size()))));
         }
         out.sort((a, b) -> Integer.compare(Attribute.byId(a.id()).map(Enum::ordinal).orElse(0),
