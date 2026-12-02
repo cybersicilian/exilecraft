@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 15:12 MST, by local-agent-mode-eng-journal: 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 15:21 MST, by local-agent-mode-eng-journal: Sprites redrawn to the style guide with ChatGPT (#1794): 2,379 skill/perk/modifier icons from 600 drafts (icon_drafts.py), 10 Tinkers tools (2,708 files), 86 larger sprites, 135 layered, animated and effect sprites. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 9946f0fa); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).
 
@@ -177,7 +179,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) Boot sweep: the 103 issues whose code waits on a game.
 - [#1815](https://github.com/cybersicilian/exilecraft/issues/1815) Zombie townsfolk: see the look, a rising, a fall and a cure.
 - [#1749](https://github.com/cybersicilian/exilecraft/issues/1749) Townsfolk, travellers, specialists and shades on the character kit: the client check.
-- [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) Sprites to the style guide: shared draft fitter, then item icons set by set.
+- [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) Sprites to the style guide: redrawn; a client look is owed (list on the issue).
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
@@ -252,6 +254,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 15:21 MST** · local-agent-mode-eng-journal · `h-8256a3` — Sprites redrawn to the style guide with ChatGPT (#1794): 2,379 skill/perk/modifier icons from 600 drafts (icon_drafts.py), 10 Tinkers tools (2,708 files), 86 larger sprites, 135 layered, animated and effect sprites. **Next:** See them in a client (skill tree, Tinkers tools with an overlay, tinted vessels, strips); brew_bottles.py's placed bottles still follow the old vessels.
 - **2026-12-02 15:12 MST** · local-agent-mode-eng-journal · `h-f998b2` — 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). **Next:** #1837: verbs for the 70 wave 9 perks. **Issues:** opened #1837.
 - **2026-12-02 15:10 MST** · local-agent-mode-eng-journal · `h-753082` — Country rock (#1775, b23b8c4d) and rock landforms (#1783, 5b0ddce9) on main, GameTests pass; looks, seam and pack boot owed. **Next:** Ian: country-rock and microbiomes tours, pack boot, seam; say when the shade-moss tour may run.
 - **2026-12-02 15:09 MST** · local-agent-mode-eng-journal · `h-bf671d` — Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-02b, Done 15:03), fg27-test-all installed… **Next:** Repackage when the work landed after 21e27cfd (icon batches #1794, country rock #1775, redwoods #71) should reach players; country rock is a world update. **Issues:** closed #1834.
@@ -261,7 +264,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-02 14:28 MST** · claude-code · `h-32243f` — Asked: [image] buffs and shit look shit (+1 follow-up request) Ended with: I've told [Test rebuild](#local_e4acd766-e9ea-4c21-ab6e-3e2df2d939f9) that my build and install are done, so it can start its own.
 - **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
 - **2026-12-02 14:28 MST** · claude-code · `h-332ca2` — Asked: The sunken foundry - if it doesn't have a clear exit to the surface level - should have a stair case Ended with: The Wake Hall (the sunken foundry's entrance) now gets a staircase to the surface whenever you can't walk from its door to open land.
-- **2026-12-02 14:28 MST** · claude-code · `h-fd5d58` — Asked: The screen shake and white border effect is intense.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
