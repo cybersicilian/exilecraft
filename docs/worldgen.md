@@ -206,8 +206,8 @@ the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fai
 or if a vanilla ore feature is still active. Numbers are first drafts, to tune on the tour.
 
 **Rich deposits (#1271).** Beside the plain veins, `exile_ores:deposit_<ore>` (Exile Wilderness's
-`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore, only
-in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
+`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore over
+the whole map (held to its own rocks, below, and tried that much oftener there), only in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
 with the ore showing through. They are what a Satiscraftory miner is worth placing on (its throughput is the ore it
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
@@ -264,6 +264,35 @@ so Nether vents seen from Act 4 are a promise, like the deep diamond below.
 
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
+
+### Country rock
+
+The stone under a region is one kind (#1775), so its cliffs, riverbeds and boulders match. Each ecoregion (the 640-block
+clumps the biomes share, `RingCells.ecoregionOf`) draws a rock by weight from `country_rock` in Exile Wilderness's
+`rings/overworld.json`. `exile_wilderness:country_rock` (`world/rock/CountryRockFeature`, the first generation step, so
+structures and ores come after) turns plain stone to it from about y 32 up. Below that stone and deepslate stay, so
+cobble and the deep ores do too. A rock whose mod isn't loaded leaves its regions plain stone. Every rock is in
+`#minecraft:base_stone_overworld` and `#minecraft:stone_ore_replaceables` (`everyCountryRockTakesOre`), so every plain
+vein forms in all of them; only the rich deposits are held to rocks (`DEPOSIT_ROCKS` in `datapacks/tools/gen_ores.py`).
+Vanilla's upper granite, diorite and andesite blobs are removed. Against land generated before it (world update 2) the
+rock frays into the old stone over 11 blocks; a chunk already whole is never changed.
+
+| Rock | Weight of 22 | Rich deposits | Gems whose home is that rock |
+|---|---|---|---|
+| Stone | 2 | Coal, iron | Rock Crystal, Pyrite (any stone) |
+| Granite | 3 | Tin, gold | Spessartine, Smoky Quartz, Tourmaline (Heathmoor tors); Moonstone (Fogwood coast); Heliodor, Morganite, Cat's Eye, Kunzite (pegmatites) |
+| Diorite | 2 | Copper, gold, nickel | none |
+| Andesite | 2 | Copper, redstone | none |
+| Tuff | 2 | Redstone, diamond | none |
+| Smooth basalt | 2 | Iron, nickel, diamond | Sunstone (cinder cones); Fire Opal, Peridot (the Nether's basalt deltas) |
+| Sandstone | 2 | Coal, copper, lead | Ammolite (sandstone fossils) |
+| Limestone (Create) | 3 | Zinc, lead, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
+| Shale (Quark) | 2 | Coal, zinc | Jet (coal's heart) |
+| Cragstone (Blooming Nature) | 2 | Iron, gold, lapis | none |
+
+Gem homes are biomes and sites (`docs/progression/gems.json`) and don't move with the country rock: the last column says
+which gems belong to a rock of that kind, not that every region of it has them. Deposits are drawn by the region's rock
+even in old land, where the stone above is still plain.
 
 ## Structures
 

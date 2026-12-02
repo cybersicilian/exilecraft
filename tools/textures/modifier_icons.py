@@ -7,7 +7,7 @@ wherever it lists a modifier (station, recipe pages, books), and a tool's toolti
     python3 tools/textures/modifier_icons.py --sheet out.png  # every icon at 6x, named
 
 The art is in modifier_icons_art.py and, for the traits, modifier_icons_traits*.py (one letter per material, ramps from
-palette.json). Shading is done here, by vanilla's rules: light from the top-left, and a 1 px outline in the darkest
+palette.json); an icon with a ChatGPT draft (icon_drafts.py) takes its form and light from that. Shading is done here, by vanilla's rules: light from the top-left, and a 1 px outline in the darkest
 shade of the material it bounds. Every modifier named in our lang file must have art, and every drawing a modifier. A
 trait that is another modifier under a second id takes that modifier's icon (SAME).
 """
@@ -22,6 +22,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from icon_drafts import Grid as Painted, redrawn  # noqa: E402
 from modifier_icons_art import ICONS, LETTERS  # noqa: E402
 from modifier_icons_traits import SAME, TRAITS  # noqa: E402
 
@@ -37,26 +38,30 @@ Grid = dict[tuple[int, int], str]
 
 
 def read(art: str) -> Grid:
-    """The art's letters by pixel, centred on the 16x16 sprite."""
+    """The art's letters by pixel."""
     rows = art.strip("\n").split("\n")
     w, h = max(map(len, rows)), len(rows)
     assert w <= 14 and h <= 14, f"art is {w}x{h}, at most 14x14 so the outline fits"
-    ox, oy = (N - w) // 2, (N - h) // 2
-    return {(x + ox, y + oy): ch for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "."}
+    return {(x, y): ch for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "."}
 
 
-def draw(icon) -> Image.Image:
+def draw(icon, name: str = "") -> Image.Image:
+    """A letter drawing, or its ChatGPT draft if it has one by that name, centred on the 16x16 sprite."""
     art, swaps = icon if isinstance(icon, tuple) else (icon, {})
 
     def cell(ch: str) -> tuple[str, str, bool]:
         letter = ch.lower()
         return letter, "#" if ch == "#" else swaps.get(letter, LETTERS[letter]), ch.isupper()
 
-    return paint({p: cell(ch) for p, ch in read(art).items()})
+    letters = {p: cell(ch) for p, ch in read(art).items()}
+    grid = redrawn(f"@{name}", letters)
+    rows = art.strip("\n").split("\n")
+    w, h = (max(map(len, rows)), len(rows)) if grid is letters else (max(p[i] for p in grid) + 1 for i in (0, 1))
+    return paint({(x + (N - w) // 2, y + (N - h) // 2): v for (x, y), v in grid.items()})
 
 
-def paint(grid: dict[tuple[int, int], tuple[str, str, bool]]) -> Image.Image:
-    """Shades a picture given as pixel -> (letter, ramp or "#" for ink, lit), and outlines it."""
+def paint(grid: Painted) -> Image.Image:
+    """Shades a picture given as pixel -> (letter, ramp or "#" for ink, light), and outlines it."""
     im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
 
     def same(x: int, y: int, letter: str) -> bool:
@@ -71,6 +76,9 @@ def paint(grid: dict[tuple[int, int], tuple[str, str, bool]]) -> Image.Image:
             continue
         r = RAMPS[ramp]
         mid = len(r) // 2
+        if isinstance(bright, float):  # a draft's own shade
+            put(x, y, r[0] if bright < 0 else r[1 + round(bright * (len(r) - 2))])
+            continue
         if bright:
             put(x, y, r[-2])
             continue
@@ -99,8 +107,8 @@ def modifiers() -> set[str]:
 
 
 def outputs() -> dict[Path, bytes]:
-    out = {SPRITES / f"{k}.png": png(draw(v)) for k, v in ICONS.items()}
-    out |= {SPRITES / f"trait/{k}.png": png(draw(v)) for k, v in TRAITS.items()}
+    out = {SPRITES / f"{k}.png": png(draw(v, k)) for k, v in ICONS.items()}
+    out |= {SPRITES / f"trait/{k}.png": png(draw(v, k)) for k, v in TRAITS.items()}
     table = {f"{NS}:{k}": f"{NS}:gui/modifiers/{k}" for k in ICONS}
     table |= {f"tconstruct:{k}": f"{NS}:gui/modifiers/trait/{k}" for k in TRAITS}
     table |= {f"tconstruct:{k}": v for k, v in SAME.items()}
@@ -114,7 +122,7 @@ def problems() -> list[str]:
     found += [f"{k}: drawn, but no modifier has that name" for k in sorted(set(ICONS) - named)]
     seen: dict[bytes, str] = {}
     for k, v in (ICONS | TRAITS).items():
-        pixels = draw(v).tobytes()
+        pixels = draw(v, k).tobytes()
         if pixels in seen:
             found.append(f"{k}: the same picture as {seen[pixels]}")
         seen[pixels] = k
@@ -130,7 +138,7 @@ def sheet(path: Path, icons: dict) -> None:
     for i, k in enumerate(names):
         x, y = (i % cols) * cw + 7, (i // cols) * ch + 4
         d.rectangle((x, y, x + N * s, y + N * s), fill=(139, 139, 139, 255))
-        one = draw(icons[k])
+        one = draw(icons[k], k)
         im.alpha_composite(one.resize((N * s, N * s), Image.NEAREST), (x, y))
         im.alpha_composite(one, (x + N * s - 14, y + N * s + 4))
         d.text((x, y + N * s + 6), k[:13], fill=(230, 220, 200, 255))

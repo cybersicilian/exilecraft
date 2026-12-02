@@ -211,6 +211,8 @@ chamber and spatial anchor.
 
 ## Unfinished or unverified
 
+- #76: Recipe gates were restored in the committed data after later rewrites replaced them. The `c:dusts/resonium` tag still includes amethyst as the #1528 stand-in, and drawer trims, Core integration, AE2 cell filtering, drawer styling and in-world verification remain open. The storage generator and later recipe rewrite pipeline disagree; preserve these gates when regenerating.
+
 - No game launch: the AE2 transform `circumstance` fluid form, the Curios slot and entity file shape and the
   Sophisticated `backpack_upgrade` type for the netherite tier are written from the mods' formats, not tested in game.
 - Recipes that need tags nobody fills yet (`#c:dusts/resonium`, `#c:ingots/prometheum`) are uncraftable until the

@@ -12263,6 +12263,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:sulphur_shelf",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:tree_frog_slime",
       "act": 0,
       "change": "keep"

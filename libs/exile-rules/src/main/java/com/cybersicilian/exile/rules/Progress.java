@@ -99,6 +99,13 @@ public final class Progress {
         characterXp = -1;
     }
 
+    /** Counts a skill's present level as the one it began at, so those levels give no character XP. */
+    void markStart(Skill s) {
+        if (level(s) <= 1) return;
+        starts.put(s, level(s));
+        characterXp = -1;
+    }
+
     /** The level a skill began at, 1 for most. */
     public int start(Skill s) { return starts.getOrDefault(s, 1); }
 
@@ -117,7 +124,14 @@ public final class Progress {
         return characterXp;
     }
 
-    public int characterLevel() { return CharacterLevel.levelForXp(characterXp()); }
+    public int characterLevel() { return CharacterLevel.levelForXp(characterXp(), characterTotal()); }
+
+    /** What level 999 takes of this character: every skill at 99, less the levels its skills began with. */
+    public double characterTotal() {
+        double left = CharacterLevel.total();
+        for (int start : starts.values()) left -= CharacterLevel.startXp(start);
+        return left;
+    }
 
     /** Offers earned: one per character level past the first, plus any credit (a reset refunds picks as offers). */
     public int draftsEarned() { return characterLevel() - 1 + draftCredit; }
@@ -161,8 +175,21 @@ public final class Progress {
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
                              RandomGenerator rng) {
+        return deal(trees, featIds, worldPicked, rng, Integer.MAX_VALUE);
+    }
+
+    /**
+     * {@link #deal} with no more stat boosts than {@code statBudget} leaves. With the budget spent, an offer waits
+     * (pending, nothing lost) until there are cards enough to keep two.
+     */
+    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
+                             RandomGenerator rng, int statBudget) {
         if (!needsDeal()) return offer();
-        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), eligible(trees, featIds), worldPicked, seen, rng)) {
+        int taken = attributes.values().stream().mapToInt(Integer::intValue).sum();
+        int statCards = Math.max(0, Math.min(Draft.STATS, statBudget - taken));
+        List<Draft.Card> eligible = eligible(trees, featIds);
+        if (statCards + eligible.size() < Draft.PICKS) return offer();
+        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), statCards, eligible, worldPicked, seen, rng)) {
             offer.add(c.key());
             if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
         }

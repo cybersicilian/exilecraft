@@ -40,26 +40,34 @@ public final class CharacterLevel {
     public static double costToNext(int level) { return xpForLevel(level + 1) - xpForLevel(level); }
 
     /** Total character XP needed to reach {@code level} from level 1; the whole of {@link #total} from 999 up. */
-    public static double xpForLevel(int level) {
-        return level >= MAX_LEVEL ? total() : raw(level) / RAW_TOTAL * total();
+    public static double xpForLevel(int level) { return xpForLevel(level, total()); }
+
+    /** {@link #xpForLevel} where {@code total} is what level 999 takes: for a character, {@link Progress#characterTotal}. */
+    public static double xpForLevel(int level, double total) {
+        return level >= MAX_LEVEL ? total : raw(level) / RAW_TOTAL * total;
     }
 
-    public static int levelForXp(double xp) {
+    public static int levelForXp(double xp) { return levelForXp(xp, total()); }
+
+    /** The level for {@code xp} where {@code total} is what level 999 takes. */
+    public static int levelForXp(double xp, double total) {
         if (!(xp > 0)) return 1;
         int low = 1, high = MAX_LEVEL;
         while (low < high) {
             int mid = (low + high + 1) >>> 1;
-            if (xp >= xpForLevel(mid)) low = mid; else high = mid - 1;
+            if (xp >= xpForLevel(mid, total)) low = mid; else high = mid - 1;
         }
         return low;
     }
 
     /**
      * The character XP of a skill that began at level {@code start} and has reached {@code level}. Levels it started
-     * with count only at 99, so a head start doesn't level the character, but every finished skill is worth the same.
+     * with never count (Ian, 2 Dec 2026): {@link Progress#characterTotal} leaves them out too.
      */
     public static int xpForSkill(int start, int level) {
-        if (level >= XpCurve.MAX_LEVEL) return SKILL_XP;
-        return Math.max(0, sumTo(level) - sumTo(Math.max(1, start)));
+        return Math.max(0, sumTo(Math.min(level, XpCurve.MAX_LEVEL)) - sumTo(Math.max(1, start)));
     }
+
+    /** The character XP a skill started at {@code start} is worth no more: the levels it began with. */
+    static int startXp(int start) { return sumTo(Math.max(1, start)) - 1; }
 }

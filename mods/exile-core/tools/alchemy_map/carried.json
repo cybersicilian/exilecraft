@@ -1090,6 +1090,11 @@
    "group": "Common herb",
    "new": true
   },
+  "sulphur_shelf": {
+   "name": "Sulphur Shelf",
+   "group": "Common herb",
+   "new": true
+  },
   "salamander_milk": {
    "group": "Creature parts"
   },

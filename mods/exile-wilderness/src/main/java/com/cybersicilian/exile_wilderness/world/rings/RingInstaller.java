@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.WildBiomes;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.cybersicilian.exile_wilderness.world.sea.SeaWiring;
+import com.cybersicilian.exile_wilderness.world.rock.CountryRock;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -117,6 +118,9 @@ public final class RingInstaller {
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
                     RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer()),
                     intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list, sharing(json));
+            if (json.has("country_rock")) {
+                layout.setRock(CountryRock.parse(json.getAsJsonObject("country_rock")));
+            }
             if (json.has("retired")) {
                 layout.retired.addAll(resolve(biomes, json.getAsJsonArray("retired"), rings));
             }

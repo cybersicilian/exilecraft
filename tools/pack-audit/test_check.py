@@ -1,7 +1,7 @@
 import unittest
 import tempfile
 from pathlib import Path
-from check import family_gaps, local_tag_gaps, mod_gaps
+from check import family_gaps, index_gaps, local_tag_gaps, mod_gaps
 
 class AuditTests(unittest.TestCase):
     def test_missing_member_and_invalid_entry(self):
@@ -19,6 +19,40 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(family_gaps(data), ['wood/pack: unexpected log'])
         data['families']['wood']['variants']['pack'] = {'required': ['plank', 'raft'], 'members': {'plank': {'item': 'p:plank'}}}
         self.assertEqual(family_gaps(data), ['wood/pack: required raft is not a wood member'])
+
+    def test_cut_open_and_non_item_proofs(self):
+        wood = {'required': ['log', 'boat', 'handle', 'rule'], 'variants': {'x': {'members': {
+            'log': {'item': 'x:log'}, 'boat': {'cut': 'no water'}, 'handle': {'data': 'tinkering/x:wood'},
+            'rule': {'open': '#7'}}}}}
+        opened = {}
+        self.assertEqual(family_gaps({'version': 1, 'families': {'wood': wood}}, opened), [])
+        self.assertEqual(opened, {'#7': ['wood/x/rule']})
+        members = wood['variants']['x']['members']
+        members['boat'], members['rule'] = {'cut': ' '}, {'open': 'soon'}
+        self.assertEqual(family_gaps({'version': 1, 'families': {'wood': wood}}),
+                         ['wood/x/boat: cut without a reason', 'wood/x/rule: open without an issue (#N)'])
+        members['boat'], members['rule'] = {'note': 'no proof'}, {'source': 'no/such/file'}
+        self.assertEqual(family_gaps({'version': 1, 'families': {'wood': wood}}),
+                         ['wood/x: unlisted boat', 'wood/x/rule: missing source no/such/file'])
+
+    def test_whole_variant_or_family_decided(self):
+        data = {'version': 1, 'families': {
+            'grain': {'required': ['flour'], 'variants': {'rye': {'cut': 'no such crop', 'members': {}}}},
+            'brew': {'required': ['splash'], 'open': '#9', 'variants': {}}}}
+        opened = {}
+        self.assertEqual(family_gaps(data, opened), [])
+        self.assertEqual(opened, {'#9': ['brew']})
+
+    def test_index_proves_items_data_and_recipes(self):
+        class Index:
+            items, hidden, data, recipes = {'x:log', 'x:hid'}, {'x:hid'}, {'tinkering/x:wood'}, set()
+        data = {'families': {'wood': {'variants': {'x': {'members': {
+            'log': {'item': 'x:log'}, 'gone': {'item': 'x:gone'}, 'hid': {'item': 'x:hid'},
+            'ec': {'item': 'everycomp:hc/x/x_chair'}, 'handle': {'data': 'tinkering/x:wood'},
+            'cast': {'recipe': 'x:cast'}}}}}}}
+        self.assertEqual(index_gaps(data, Index()), ['wood/x/gone: x:gone is not in the pack',
+                                                    'wood/x/hid: x:hid is hidden from players',
+                                                    'wood/x/cast: recipe x:cast is not in the pack'])
 
     def test_local_nested_tag_detects_missing_member(self):
         data = {'families': {'wood': {'variants': {'redwood': {'members': {

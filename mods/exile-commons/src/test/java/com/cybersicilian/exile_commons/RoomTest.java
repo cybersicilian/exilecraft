@@ -99,7 +99,7 @@ class RoomTest {
             return reply;
         };
         AtomicLong now = new AtomicLong(1_000_000);
-        RoomJudge rj = new RoomJudge(judge, now::get, 50);
+        RoomJudge rj = new RoomJudge(judge, now::get);
         RoomSummary mixed = room(Map.of("bed", 1, "stove", 1), Set.of());
 
         // Too soon after a change: rules only, no call.
@@ -118,7 +118,6 @@ class RoomTest {
         assertEquals(RoomType.KITCHEN, judged.type());
         assertEquals("The Copper Kettle", judged.name());
         assertEquals(1, calls.get(), "an unchanged room never asks again");
-        assertEquals(1, rj.usedToday());
     }
 
     @Test
@@ -130,7 +129,7 @@ class RoomTest {
             asked.add(s);
             return CompletableFuture.completedFuture(Optional.of(Map.of("type", "clinic")));
         };
-        RoomJudge rj = new RoomJudge(judge, () -> 1_000_000L, Integer.MAX_VALUE);
+        RoomJudge rj = new RoomJudge(judge, () -> 1_000_000L);
         RoomSummary bedroom = room(Map.of("bed", 1, "storage", 1), Set.of());
         assertEquals(RoomJudge.Source.RULES, rj.type(bedroom, 0).source());
         assertEquals(0, calls.get(), "a clear room never asks");
@@ -143,25 +142,28 @@ class RoomTest {
     }
 
     @Test
-    void junkAnswersAndBudgetFallBackToRules() {
+    void junkAnswersFallBackToRulesAndTheRoomWaitsBeforeAskingAgain() {
         AtomicInteger calls = new AtomicInteger();
         JudgeService junk = (q, s, schema) -> {
             calls.incrementAndGet();
             return CompletableFuture.completedFuture(Optional.of(Map.of("type", "dragon_lair")));
         };
         AtomicLong now = new AtomicLong(5_000_000);
-        RoomJudge rj = new RoomJudge(junk, now::get, 1);
+        RoomJudge rj = new RoomJudge(junk, now::get);
         RoomSummary mixed = room(Map.of("bed", 1, "stove", 1), Set.of());
         rj.type(mixed, 0);
         RoomJudge.Typed after = rj.type(mixed, 0);
         assertNotEquals(RoomJudge.Source.JUDGE, after.source(), "an answer outside the list is ignored");
-        // Budget of 1 is spent, so the second room never reaches the judge.
-        RoomSummary other = room(Map.of("seat", 2, "table", 1, "counter", 1), Set.of());
-        rj.type(other, 0);
+        // No usable answer: the rules stand and the room is quiet for a while, so one close call can't spend the
+        // judge's one budget (Core's) scan after scan (#79).
         assertEquals(1, calls.get());
-        assertEquals(RoomJudge.Source.RULES, rj.type(other, 0).source());
+        now.addAndGet(RoomJudge.RETRY_MS);
+        rj.type(mixed, 0);
+        assertEquals(2, calls.get(), "asked again once the quiet period is over");
+        assertTrue(rj.contest(mixed), "a dispute is not held back by the quiet period");
+        assertEquals(3, calls.get());
 
-        RoomJudge off = new RoomJudge(JudgeService.NONE, now::get, 50);
+        RoomJudge off = new RoomJudge(JudgeService.NONE, now::get);
         off.type(mixed, 0);
         assertNotEquals(RoomJudge.Source.JUDGE, off.type(mixed, 0).source());
     }

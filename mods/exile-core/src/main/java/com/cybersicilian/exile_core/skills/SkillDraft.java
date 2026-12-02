@@ -35,7 +35,8 @@ public final class SkillDraft {
         if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k)
                 .map(c -> c.skill() != null && !Forms.visible(player, c.skill())).orElse(true))) p.restoreOffer(List.of());
         return p.deal(trees(player), SkillTable.feats().keySet(), PerkCensus.get(player.server).picked(),
-                new SplittableRandom(player.getRandom().nextLong()));
+                new SplittableRandom(player.getRandom().nextLong()),
+                Draft.statBudget(SkillTable.perkCount(), SkillTable.feats().size()));
     }
 
     /** Keeps two cards of the offer on the table; the perks and feats among them join the world's census. */

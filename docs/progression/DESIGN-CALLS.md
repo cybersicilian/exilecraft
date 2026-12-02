@@ -4216,6 +4216,20 @@ runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-Pwith
    free retry would let a misconfigured image path spend twice the cap.
 3. **Left for a human with the server key:** the live check of image part names, rejection codes and compression
    against the endpoint (#79 item 5). Agents never handle the key.
+4. **One budget, Core's (2026-12-02).** `RoomJudge` no longer has a daily cap (it was set to unlimited in
+   `CommonsRoomTyper` and now is gone); Jev's `daily_budget` in `exile_core-server.toml` is the only count. To keep
+   one close call from spending it scan after scan (each with fresh pictures, so a new cache key), a room the judge
+   gave nothing usable rests on the rules for `RoomJudge.RETRY_MS` (6 hours) before it is asked again. A player's
+   dispute is not held back by that rest.
+5. **Contest re-asks reach Jev.** A dispute adds `"disputed":true` to the summary, so it is a different question and
+   never answered from `AnswerCache` (tested in `RoomTest.aDisputeReachesTheJudgeEvenForAClearRoomAndSaysSo`). No
+   skip-the-cache flag on `JudgeService.ask`.
+6. **zstd is not required.** The 0.7.0 SDK compresses only when its runtime has zstd and sends plain bodies
+   otherwise, and documents `compression: false` for APIs that refuse compressed requests. `JevJudge` sends plain
+   bodies; the live check confirms the endpoint takes them. Image part names (`request`, then `asset-N` with
+   `"assets": {ref: {"type": "image", "part": "asset-N"}}`) and the `TypeSafe-Danger-Zone-Images: true` opt-in match
+   the SDK's code and README. The SDK documents 400 for a non-PNG/JPEG picture; 413, 415 and 422 stay in the retry set
+   until the live check's `--probe-rejection` says otherwise.
 
 ## By-hand Act 0 leftovers settled without new pieces (#168; 2026-12-01)
 
@@ -5627,18 +5641,22 @@ arrive at their maximum level when all of their subskills are at level 99". Buil
 1. **Character XP is read off the skills, not added up.** A skill is worth the sum of the levels it has reached (4,949 at
    99), the curve is Skyrim's shape scaled to skills x 4,949, and the count comes from the skills table, so a new skill
    can't unbalance it. Nothing else gives character XP. A Legendary skill counts as 99, so a reset adds nothing.
-2. **Head starts still level no one**: the levels a skill skipped count only once it reaches 99, so every finished skill
-   is worth the same and all of them finished is 999.
+2. **A new character starts at level 1 and starting levels never count** (Ian, 2 Dec, through a side chat, confirmed
+   there). Each character's total leaves out its own starting levels (a background's two skills at 5 are 28, a head start
+   at 10 is 54), so 999 still lands exactly when everything is at 99. Finding a skill that starts high shrinks the total, which can only raise
+   the level. A superskill a background opens above level 1 counts as starting there.
 3. **A superskill's XP is the average of its skills' XP**, each counted to 99. It loses its Legendary, which would only
    have been undone by the next gain (call 2 of § Superskills, a fixed third, is superseded).
 4. **Recommended levels are one band per ring**, in `ring_levels` (geography/overworld.json): Wake 1 to 60, Settling 60 to
    180, Frontier 180 to 350, Hardlands 350 to 550, Outlands 550 to 800, past the last ring 800 to 999. They say, they never
    lock. Option: a band per region by distance, and one for each dimension off the map.
-5. **About 400 stat increases at 999 (Ian, 2 Dec).** 998 level-ups give 1,996 picks (1,998 is 999 x 2). There are 1,019
-   perks and 29 feats, so 948 picks are stats today. Default for the rest: each of the 96 odd jobs gets a second branch of
-   five and each superskill six more (552 perks), which leaves 396. `tools/skills/perk_budget.py` prints the sum and what
-   each superskill owes; `--check` fails until it closes. Perks land in waves, one superskill at a time, each with its verb
-   in (#98's rule), never as cards that do nothing. Option: new skills instead of second branches, or smaller stats.
+5. **Up to 240 stat increases by 999 (Ian, 2 Dec; first "about 400", then "About 176").** 998 level-ups give 1,996 picks
+   (1,998 is 999 x 2). There are 1,019 perks and 29 feats today, so 948 picks are left over. Default for the rest: 96 odd
+   jobs to ten perks, 12 superskills to fifteen and 17 odd jobs on to fifteen, 709 in all, which leaves 239 for stats.
+   `tools/skills/perk_budget.py` prints the sum and what each superskill owes; `--check` fails until it closes. Perks land
+   in waves, one superskill at a time, each with its verb in (#98's rule).
+6. **Stats stop at 240, or at what the perks and feats leave if that is less**, and with that spent an offer waits, pending,
+   until two cards are worth keeping (`Draft.STAT_CAP`, `Progress.deal`), so every perk can be taken by 999.
 
 ## Rooms read by quality and aesthetics (2026-12-02)
 
@@ -5762,3 +5780,66 @@ have an atlas to see your map at all." His word on art: "Remember to use ChatGPT
    craters are not drawn yet.
 5. **Defaults taken:** the atlas counts as charcoal and paper; a vanilla compass is not a compass here (the brass one
    is); sextant, theodolite and star chart give nothing under cover.
+
+## Logical completion: the family audit (2026-12-02, #90)
+
+The family manifest (`exile/families/pack.json`) now holds every family member as filled, cut with its reason, or open
+on an issue, and `tools/pack-audit/check.py` (in CI) fails on any member with none of the three. `family_fill.py` fills
+what the pack's content index proves; hidden items never count. Defaults taken, each a cut in the manifest:
+
+1. **Rubber is not a wood variant**: it is a jungle log (rubber trees, #7), so jungle's family is its family. Its
+   variant asks only for the log, the Tinkers handle (through `#minecraft:jungle_logs`) and the Dynamic Trees species.
+2. **Nether woods get no boats** (vanilla makes none; there is no water in the Nether). Crimson's "leaves" is the
+   nether wart block, warped's the warped wart block, and their saplings are the fungi.
+3. **Bamboo**: the bamboo block and its stripped form are its log forms; it has no wood block, no leaves and no
+   Dynamic Trees species (a grass, not a tree); its sapling is bamboo itself, its boat the raft.
+4. **Alloys are made, not mined**: bronze, brass, steel and cast iron have no ore, raw, raw block or crushed form.
+5. **Amethyst has no ore**: it grows in geodes from budding amethyst.
+6. **Resonium is not a gem variant**: it is a tag over amethyst and the salts (above: amethyst counts as Resonium).
+7. **Rye, ash wheat and starbarley are cut as grain variants**: no such crop is in the pack. A grain added later joins
+   with its full family.
+8. **Fluids**: the tank display and the AE2 cell are cut (every tank shows any fluid, and an AE2 fluid cell holds any
+   fluid); the finite source rule is the `waterSourceConversion` and `lavaSourceConversion` gamerules in
+   `exile-world`'s `load.mcfunction`.
+9. **One item stands for a set**: Handcrafted's chair, Macaw's wardrobe (its pieces that duplicate Handcrafted are
+   hidden), Macaw's roof, Farmer's Delight's cabinet, Create's window, Chipped's planks panel. A Tinkers handle is a log
+   in `#tconstruct:wood_variants/logs`; a metal's Tinkers material is its material definition and its casts the ingot
+   casting recipe; a Dynamic Trees species is its seed, or its species file when the seed is hidden.
+
+Open, by issue: metal decor and forms #1826, Tinkers materials #1827, grain #1828, dairy #1829, fruit forms #1830,
+the holy and blood schools #1831, decor leftovers #1832, meat, fish and brew inventory #1833, stumps and crates for
+nine pack woods #1468, Create's palette stones #88, cut gems #683, other gem forms #1517.
+## Body follow-ups, #80 (2026-12-02)
+
+1. **Hit location stays First Aid's.** First Aid New 1.3.6 already places a melee hit at the point on your box nearest the
+   attacker's eyes and an arrow where it lands (`PlayerSizeHelper`): the height picks head, torso or legs, the side
+   picks the arm or leg. That is Core's `HitLocator` rule (`body/` in exile-rules), worked from the real hit point
+   instead of a roll. Falls land on the feet and spill to the legs (Core's legs are First Aid's leg plus foot), and Core
+   sends starving to the torso itself (`SicknessSources.onStarving`). Applied: no Core distribution registered; `HitLocator`
+   places Core's own hurts. Option: a compat mixin on `EventHandler.getForcedDamageDistribution` if play shows the two
+   disagree.
+2. **First Aid's wounds screen is unbound** (`keybinds.show_wounds`, H, in `pack/tools/keybinds/keybinds.py`): the HUD
+   figure and the Ledger's Body page show the wounds, and Core's bandage and splint treat from the hand (no menus). Its
+   give-up key (Ctrl+G, while downed) stays. Its painkillers, morphine and injectors stay as Core hooks until Core's
+   draughts treat pain (gear ledger rows, #1796).
+3. **Bandage and splint are made at the stump, not the loom.** Both are Act 0 (ledger, #165), before a loom exists, and
+   their art is drawn. The loom-and-tailoring recipes #80 proposed are dropped.
+4. **Sprinting is blocked inside vanilla's own check** (`client/SprintGate`, `mixin/SprintGateMixin` on
+   `LocalPlayer.hasEnoughFoodToStartSprinting`): a broken leg and an empty stamina well stop a sprint the way hunger
+   does, so the flag no longer flips every tick and the player never gets a tick of sprint speed. Riding is exempt, as
+   for hunger.
+5. **Blurred vision stays a vignette.** A blur shader is polish with no rule asking for it. Option: a post shader later.
+
+## Giant trees pay per tree (#71, 2026-12-02)
+
+Carries out Ian's call of 29 Nov ("great and elder redwoods ... pay their own per-tree Logging when felled").
+
+1. **Felled means the foot is cut through.** A great or elder redwood is felled when a player breaks the last log of its
+   trunk's lowest layer. The rest of the trunk stays standing as wood to chop, as with any tree that has no physics.
+2. **One payout, by size:** Logging XP worth a quarter of width times height in ordinary logs (an oak log's table award),
+   at most 512 logs. That comes to about 119 logs for a great tree (5 wide, about 95 tall) and 245 for an elder (7 wide,
+   about 140 tall). The Dynamic Trees cap is 128 branches.
+3. **Redwood trunk blocks pay calories, not XP, one by one** (`skill_xp/exile_wilderness.json`). That covers the logs of
+   the grove's deadfalls too.
+4. **General mechanism:** `exile_core.event.GiantTrees.grown(level, base, footRadius, width, height)` records any giant
+   tree a mod grows, from world generation or a sapling. Default call; tune the rate in playtest.

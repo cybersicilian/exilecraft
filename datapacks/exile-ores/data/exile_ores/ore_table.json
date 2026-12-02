@@ -436,7 +436,12 @@
       ],
       "min_y": 0,
       "max_y": 192,
-      "rarity": 64,
+      "rarity": 17,
+      "rocks": [
+        "minecraft:stone",
+        "minecraft:sandstone",
+        "quark:shale"
+      ],
       "requires_mod": null
     },
     {
@@ -449,7 +454,12 @@
       ],
       "min_y": -16,
       "max_y": 112,
-      "rarity": 64,
+      "rarity": 17,
+      "rocks": [
+        "minecraft:andesite",
+        "minecraft:diorite",
+        "minecraft:sandstone"
+      ],
       "requires_mod": null
     },
     {
@@ -462,7 +472,12 @@
       ],
       "min_y": -24,
       "max_y": 72,
-      "rarity": 64,
+      "rarity": 17,
+      "rocks": [
+        "minecraft:stone",
+        "minecraft:smooth_basalt",
+        "bloomingnature:cragstone"
+      ],
       "requires_mod": null
     },
     {
@@ -475,7 +490,11 @@
       ],
       "min_y": -16,
       "max_y": 64,
-      "rarity": 64,
+      "rarity": 15,
+      "rocks": [
+        "create:limestone",
+        "quark:shale"
+      ],
       "requires_mod": "create"
     },
     {
@@ -488,7 +507,11 @@
       ],
       "min_y": -64,
       "max_y": 16,
-      "rarity": 64,
+      "rarity": 12,
+      "rocks": [
+        "minecraft:tuff",
+        "minecraft:andesite"
+      ],
       "requires_mod": null
     },
     {
@@ -500,7 +523,10 @@
       ],
       "min_y": -16,
       "max_y": 80,
-      "rarity": 64,
+      "rarity": 9,
+      "rocks": [
+        "minecraft:granite"
+      ],
       "requires_mod": "exile_wilderness"
     },
     {
@@ -513,7 +539,12 @@
       ],
       "min_y": -64,
       "max_y": 32,
-      "rarity": 64,
+      "rarity": 20,
+      "rocks": [
+        "minecraft:granite",
+        "minecraft:diorite",
+        "bloomingnature:cragstone"
+      ],
       "requires_mod": null
     },
     {
@@ -526,7 +557,11 @@
       ],
       "min_y": -64,
       "max_y": 32,
-      "rarity": 64,
+      "rarity": 15,
+      "rocks": [
+        "create:limestone",
+        "bloomingnature:cragstone"
+      ],
       "requires_mod": null
     },
     {
@@ -538,7 +573,11 @@
       ],
       "min_y": -64,
       "max_y": -40,
-      "rarity": 64,
+      "rarity": 12,
+      "rocks": [
+        "minecraft:tuff",
+        "minecraft:smooth_basalt"
+      ],
       "requires_mod": null
     },
     {
@@ -551,7 +590,11 @@
       ],
       "min_y": -64,
       "max_y": 40,
-      "rarity": 64,
+      "rarity": 12,
+      "rocks": [
+        "minecraft:smooth_basalt",
+        "minecraft:diorite"
+      ],
       "requires_mod": "oritech"
     },
     {
@@ -564,7 +607,11 @@
       ],
       "min_y": -16,
       "max_y": 64,
-      "rarity": 64,
+      "rarity": 15,
+      "rocks": [
+        "create:limestone",
+        "minecraft:sandstone"
+      ],
       "requires_mod": "tfmg"
     }
   ],
@@ -588,6 +635,9 @@
     "minecraft:ore_copper",
     "minecraft:ore_copper_large",
     "minecraft:ore_emerald",
+    "minecraft:ore_granite_upper",
+    "minecraft:ore_diorite_upper",
+    "minecraft:ore_andesite_upper",
     "minecraft:ore_gold_nether",
     "minecraft:ore_quartz_nether",
     "minecraft:ore_gold_deltas",

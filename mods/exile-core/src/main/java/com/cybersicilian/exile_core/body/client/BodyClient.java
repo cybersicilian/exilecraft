@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodySync;
+import com.cybersicilian.exile_core.client.SprintGate;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import java.util.function.Function;
 import net.minecraft.client.DeltaTracker;
@@ -14,9 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws the
@@ -35,12 +34,7 @@ public final class BodyClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, BodyClient::render));
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player != null && BodyClientState.get().noSprint() && mc.player.isSprinting()) {
-                mc.player.setSprinting(false);
-            }
-        });
+        SprintGate.add(p -> BodyClientState.get().noSprint());
     }
 
     /**

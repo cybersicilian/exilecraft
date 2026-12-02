@@ -52,7 +52,8 @@ class ProgressTest {
         assertEquals(99, p.level(Skill.MINING));
         assertTrue(p.characterLevel() < 999, "one skill left: " + p.characterLevel());
         p.addXp(last, XpCurve.xpForLevel(99));
-        assertEquals(999, p.characterLevel(), "the head start's skipped levels are paid at 99");
+        assertEquals(999, p.characterLevel(), "the starting levels are in neither sum");
+        assertEquals(CharacterLevel.total() - 28, p.characterTotal());
         CharacterLevel.skills(142);
     }
 
@@ -141,6 +142,7 @@ class ProgressTest {
         assertFalse(p.chooseBackground(smith));
         assertEquals(5, p.level(Skill.SMITHING));
         assertEquals(0, p.characterXp());
+        assertEquals(1, p.characterLevel());
         assertFalse(p.buyOffFlaw(), "no offer to spend at character level 1");
         assertEquals(5.0, p.first("make:minecraft:bread"));
         assertEquals(1.0, p.first("make:minecraft:bread"));

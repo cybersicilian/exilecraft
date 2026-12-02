@@ -108,6 +108,11 @@ public final class SkillTable {
     /** What a background hands over, as item stacks still in JSON. */
     public static List<JsonElement> kit(String background) { return KITS.getOrDefault(background, List.of()); }
 
+    /** Every perk node of every skill, roots aside. */
+    public static int perkCount() {
+        return DEFS.values().stream().mapToInt(d -> (int) d.constellation().nodes().stream().filter(n -> !n.isRoot()).count()).sum();
+    }
+
     /** The feats list by id, in table order. */
     public static Map<String, Feats.Feat> feats() { return FEAT_MAP; }
 
