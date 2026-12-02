@@ -68,6 +68,7 @@ public final class ExileXp {
     }
 
     static void report(ServerPlayer player, Progress.Gain gain) {
+        com.cybersicilian.exile_core.skills.Bravery.gained(player, gain);
         // No text (one-mod rule: feedback is diegetic). A skill level shows as the HUD ticker's gold flash; a
         // character level rings out, deals the next level-up draft, and the Ledger's bookmark glows on the HUD until
         // every offer is chosen from.

@@ -1,0 +1,74 @@
+{
+  "skill": "bravery",
+  "area": "odd",
+  "discovered": "New skill: Bravery. You saw how big it was and hit it anyway. Interesting.",
+  "trained_by": "hitting bosses and hostiles with at least twice your health, or any hostile while three or more hunt you",
+  "stations": "None",
+  "root": {
+    "name": "Bravery",
+    "text": "Free: names Bravery as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "bravery.shake_pale_edge",
+      "at99": 0.7,
+      "text": "less shake and pale edge in a fight"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Unflinching: a shot that just misses you no longer jolts your view"
+    },
+    {
+      "level": 45,
+      "text": "Clear Ears: a fight no longer muffles what you hear"
+    },
+    {
+      "level": 70,
+      "text": "Clear Eyes: a fight no longer pales the whole screen, only its edge"
+    },
+    {
+      "level": 99,
+      "text": "Fearless: a fight never shakes your view or pales its edge"
+    }
+  ],
+  "branches": [
+    {
+      "id": "nerve",
+      "name": "Nerve",
+      "nodes": [
+        {
+          "id": "first_in",
+          "name": "First In",
+          "text": "your first blow on an unhurt foe with twice your health draws it to you and staggers it",
+          "level": 15
+        },
+        {
+          "id": "step_in",
+          "name": "Step In",
+          "text": "a hostile that turns on an ally under half health within 6 blocks turns on you instead",
+          "level": 30
+        },
+        {
+          "id": "outnumbered",
+          "name": "Outnumbered",
+          "text": "with three or more hostiles on you, Weakness and Slowness can't take hold",
+          "level": 50
+        },
+        {
+          "id": "lead_by_example",
+          "name": "Lead by Example",
+          "text": "hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds",
+          "level": 70
+        },
+        {
+          "id": "don_t_look_away",
+          "name": "Don't Look Away",
+          "text": "a foe with twice your health can't heal for 5 seconds after you hit it",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1293,7 +1293,8 @@ applied; the boot check is deferred to #632.
    alpha: the game clears that to 0, so the screen darkened to black for the half second an explosion's fringe lasts
    (dragon, warden, wither and sculk shrieker sounds too). `pack/config/perception.yaml` turns that module off
    (`enabledChromaticAberrationModule`); OctoLib's shader is not patched, as the pack kept Perception for the other two.
-   Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
+   Its fps cost goes into the #36 budget. The shake is at half strength for everyone (no setting of its own), and Bravery
+   takes off more (below).
 4. **Effect Timer Plus is kept as shipped** (client only). It adds a countdown and strength on status effect icons
    and nothing else. Its look against the UI kit is checked with the other HUD pieces (#592).
 
@@ -5457,6 +5458,19 @@ Ian asked for both skills. Calls made with defaults (designs: `docs/history-skil
 5. **Three lore books are in other tongues**: A Reckoning of the Year (Vigil), Workshop Stoppage and A Measure of Bells
    (the Order's Cant). Books that point to a place stay in the common tongue.
 6. **The lines people mutter are true** (gifts they want, plans, fears), so understanding them pays.
+
+## A softer fight, and Bravery (2026-12-02)
+
+Ian: "The screen shake and white border effect is intense. I would also like it to soften with a bravery skill perhaps".
+The border, the wash and the sway are First Aid's adrenaline display; Perception shakes the view on loud sounds besides.
+Calls made with defaults (design: [skills-niche-8.md](skills-niche-8.md)):
+
+1. **Softer for everyone first.** First Aid's display shows at 30%, from 75% (`pack/config/firstaid-server.toml`);
+   Perception's shake at half. What adrenaline does is untouched, so nothing is balanced on it.
+2. **Bravery is a niche skill**, found by hitting what should scare you. Its bonus takes 70% of what is left by 99; the
+   unlocks take whole parts away (the jolt, the muffling, the wash, then all of it).
+3. **A great beast's roar keeps its full shake** until you are brave: it is a boss's cue.
+4. **Pain is not fear.** The red edge, the blur and the narrowed view from wounds stay as they are.
 
 ## Variety in Exile AI: a tone and a tenor for every questline (#1729; 2026-12-02)
 

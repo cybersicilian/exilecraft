@@ -65,6 +65,11 @@
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
+    "firstaid.client.AdrenalineDisplayMixin",
+    "firstaid.client.AdrenalineFeedbackMixin",
+    "firstaid.client.AdrenalineWashMixin",
+    "perception.client.ShakeStrengthMixin",
+    "monsterexpansion.client.RoarShakeMixin",
     "jumpoverfences.client.FenceHopMixin",
     "irons.client.SpellWheelKitMixin",
     "sodium.BlockRendererPaintMixin",

@@ -13,7 +13,7 @@ Tables:
   Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 70 in all, training 68 of the 76) are fired
   by `event/NicheActs` (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid
   from `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point
-  (pickpocketing's `pickpocket` and `plant`, #1430; landfill, clay forming, kilns, the home rescan's
+  (Bravery's `brave_hit`, `skills/Bravery`; pickpocketing's `pickpocket` and `plant`, #1430; landfill, clay forming, kilns, the home rescan's
   `house/HomeCollections`, Talk, quick stack); Curios supplies worn accessories (`NicheActs.provideWornAccessory`).
   `event/NicheMakes` covers making, reading and trading (stonecutter, loom, smoker and other menus through
   `mixin/CraftedByActMixin`; dye crafts; books, with `NicheMakes.firstTime` for "never before" lists; piglin barters,

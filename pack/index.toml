@@ -422,7 +422,7 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 
 [[files]]
 file = "config/firstaid-server.toml"
-hash = "782e165fb465d3064b1a661fbc386285fe520beb06575878ef8af2d0aad1c2d6"
+hash = "e45193e7aa94a1dbf0259cf9326c5cd7bcecaeb7f01b4705ceee7d0986cf412f"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"

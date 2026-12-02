@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.skills.SkillsGameTest.foe;
 import static com.cybersicilian.exile_core.skills.SkillsGameTest.gains;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ActXpTable;
@@ -30,6 +31,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -65,7 +68,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NicheSkillsGameTest {
     private NicheSkillsGameTest() {}
 
-    static final int NICHE = 95, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
+    static final int NICHE = 96, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
 
     private static Skill skill(String id) { return Skill.require(id); }
 
@@ -143,6 +146,58 @@ public final class NicheSkillsGameTest {
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
             z.hurt(p.damageSources().playerAttack(p), 2);
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void hittingSomethingWithTwiceYourHealthTrainsBravery(GameTestHelper helper) {
+        Zombie z = foe(helper);
+        gains(helper, "nk_brave", skill(Bravery.SKILL), 1, p -> {
+            giant(z, p);
+            z.hurt(p.damageSources().playerAttack(p), 2);
+        });
+    }
+
+    /** Bravery takes nothing off the shake at level 1, half its figure at 50, and all of it at 99 (Fearless). */
+    @GameTest(template = "empty")
+    public static void braveryTakesTheShakeOff(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.join(helper, "nk_calm");
+        helper.runAfterDelay(1, () -> {
+            float none = Bravery.calm(p);
+            ExileXp.of(p).progress().addXp(skill(Bravery.SKILL), XpCurve.xpForLevel(50));
+            float half = Bravery.calm(p);
+            ExileXp.of(p).progress().addXp(skill(Bravery.SKILL), XpCurve.xpForLevel(99));
+            float all = Bravery.calm(p);
+            MockPlayers.leave(p);
+            helper.assertTrue(none == 0 && Math.abs(half - 0.35F) < 0.001F && all == 1, none + ", " + half + ", " + all);
+            helper.succeed();
+        });
+    }
+
+    /** First In staggers an unhurt foe, and Don't Look Away keeps it from healing while the blow is fresh. */
+    @GameTest(template = "empty")
+    public static void braveryVerbsAct(GameTestHelper helper) {
+        Zombie z = foe(helper);
+        ServerPlayer p = MockPlayers.join(helper, "nk_nerve");
+        helper.runAfterDelay(1, () -> {
+            giant(z, p);
+            ExileXp.of(p).progress().restorePerk(Bravery.FIRST_IN);
+            ExileXp.of(p).progress().restorePerk(Bravery.DONT_LOOK_AWAY);
+            z.hurt(p.damageSources().playerAttack(p), 2);
+            boolean staggered = z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && z.getTarget() == p;
+            float hurt = z.getHealth();
+            z.heal(1);
+            boolean held = z.getHealth() == hurt;
+            MockPlayers.leave(p);
+            helper.assertTrue(staggered, "First In did not stagger and draw the foe");
+            helper.assertTrue(held, "the foe healed from " + hurt + " to " + z.getHealth());
+            helper.succeed();
+        });
+    }
+
+    /** Four times the player's health, unhurt. */
+    private static void giant(Zombie z, ServerPlayer p) {
+        z.getAttribute(Attributes.MAX_HEALTH).setBaseValue(p.getMaxHealth() * 4);
+        z.setHealth(z.getMaxHealth());
     }
 
     @GameTest(template = "empty")

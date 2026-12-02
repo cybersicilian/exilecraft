@@ -4,6 +4,7 @@
   "exile_core:run_away": { "skill": "running_away", "xp": 6 },
   "exile_core:last_legs": { "skill": "last_legs", "xp": 8 },
   "exile_core:blast": { "skill": "bomb_squad", "xp": 6 },
+  "exile_core:brave_hit": { "skill": "bravery", "xp": 3 },
   "exile_core:improvised_hit": { "skill": "improvised_weapons", "xp": 3 },
   "exile_core:eat": { "skill": "eating", "xp": 2, "per_level": 0.5 },
   "exile_core:sleep": { "skill": "napping", "xp": 10 },
