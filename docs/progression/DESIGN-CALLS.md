@@ -5093,9 +5093,9 @@ with defaults (design: `docs/globe.md` § Coordinates):
 6. **Where:** vanilla's F3 and BetterF3 (the XYZ line becomes `Lat Long Alt` to 0.0001°, the Block line the block's
    centre to 0.001° and whole metres), the Gravestone obituary, the Ledger's places and library finds (0.01°), and both
    web maps, which keep the blocks beside it in grey because they are used to find places to teleport to.
-7. **Directions keep the map's compass.** F3's Facing and the Ledger's "a way NE" still call −z north, where the sun
-   and the vanilla compass agree; only on the prime meridian is that the globe's north too. A geographic heading is
-   Ian's call (#1630); the in-game look is #1629.
+7. **Directions keep the map's compass** (Ian, 1 Dec, #1630: "Keep map compass"). F3's Facing and the Ledger's "a way
+   NE" call −z north, where the sun and the vanilla compass agree; only on the prime meridian is that the globe's north
+   too. No true bearing on the globe. The in-game look is #1629.
 
 ## Lore and places, made together (#1632, #1633, #1634; 2026-12-01)
 
