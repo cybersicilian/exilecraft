@@ -83,6 +83,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Every species has its own body, and the creation sheet has icons** (c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802)): builds, not seen in a client.
 
+2026-12-02: **Peat lies under the Blackmoss Fen's moss and burns as a slow fuel** ([#1708](https://github.com/cybersicilian/exilecraft/issues/1708); `RingBlocks`, `gen_ring_biomes.py`, `tools/textures/designs_rings.py`): 2-4 deep in place of mud, shovel, 2400 ticks; the fen is now guaranteed in the Settling ring (design call 16). Compiles; the ring tests pass (the guaranteed list still fits its anchors); not booted, so the fen ground is unseen in a world. Jet finds and cold-smoking: [#1806](https://github.com/cybersicilian/exilecraft/issues/1806).
+
 2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
