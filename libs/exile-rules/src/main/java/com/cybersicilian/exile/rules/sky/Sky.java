@@ -105,6 +105,25 @@ public final class Sky {
     }
 
     /**
+     * Just the vanilla time of day at a place ({@link View#timeOfDay}), without the rest of the sky: what the server
+     * reads for light, darkness and sleep. The sun's height is {@code sin φ sin δ + cos φ cos δ cos H}.
+     */
+    public static double timeOfDay(Moment m, double latitude, double longitude) {
+        double phi = Math.toRadians(latitude);
+        double hour = TAU * hourAngle(m.dayTime() + DAY * longitude / 360.0, Math.cos(phi));
+        double dec = m.sunDeclination();
+        double sin = Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(hour);
+        return timeOfDay(sin, Math.sin(hour) < 0);
+    }
+
+    /** Vanilla's own sky, for a world off the globe: {@code rotY(-90°) rotX(timeOfDay * 360°)}, the moon opposite. */
+    public static View vanillaView(double dayTime) {
+        double tod = vanillaTimeOfDay(dayTime), a = TAU * tod, c = Math.cos(a), s = Math.sin(a);
+        Rotation sky = new Rotation(0, -s, -c, 0, c, -s, 1, 0, 0);
+        return new View(sky, sky.apply(0, 1, 0), sky.apply(0, -1, 0), tod);
+    }
+
+    /**
      * The view with its whole sky turned up or down its sun's vertical circle, {@code blend} of the way to holding the
      * sun at {@code altitude} degrees (a biome's eternal dusk). The sun keeps its bearing; the stars turn with it.
      */
@@ -140,33 +159,42 @@ public final class Sky {
         return skyDarken < 4;
     }
 
+    /** The height ({@code sin} of the altitude) of vanilla's sun when a night's sleep ends, at 0 ticks: 12.4°. */
+    public static final double WAKING_SUN = Math.cos(TAU * vanillaTimeOfDay(0));
+
     /**
-     * Ticks until clear-weather day at a place, from now (the year's clock running with the day's), or -1 if it stays
-     * night for {@code within} ticks (a polar night). 0 when it is day already.
+     * Ticks from now until a sleeper at a place wakes (the year's clock running with the day's), or -1 if no morning
+     * comes within {@code within} ticks (a polar night). They wake in the clear-weather day once the sun stands as
+     * high as vanilla's does at waking ({@link #WAKING_SUN}), or at its highest that day if it climbs no higher. So on
+     * the prime meridian's equator at an equinox it is vanilla's sleep, to the tick. Asleep by day (through a storm),
+     * they wake the morning after the night to come, as in vanilla.
      */
-    public static long ticksToDay(SkyCalibration c, double dayTime, double dayOfYear, double latitude,
-                                  double longitude, long within) {
-        if (dayAt(c, dayTime, dayOfYear, latitude, longitude, 0)) return 0;
+    public static long ticksToMorning(SkyCalibration c, double dayTime, double dayOfYear, double latitude,
+                                      double longitude, long within) {
+        boolean was = awake(c, dayTime, dayOfYear, latitude, longitude, 0);
         long step = 50, lo = 0;
         for (long t = step; t <= within + step - 1; t += step) {
             long at = Math.min(t, within);
-            if (dayAt(c, dayTime, dayOfYear, latitude, longitude, at)) {
+            boolean now = awake(c, dayTime, dayOfYear, latitude, longitude, at);
+            if (now && !was) {
                 long hi = at;
                 while (hi - lo > 1) {
                     long mid = (lo + hi) >>> 1;
-                    if (dayAt(c, dayTime, dayOfYear, latitude, longitude, mid)) hi = mid;
+                    if (awake(c, dayTime, dayOfYear, latitude, longitude, mid)) hi = mid;
                     else lo = mid;
                 }
                 return hi;
             }
+            was = now;
             lo = at;
         }
         return -1;
     }
 
-    private static boolean dayAt(SkyCalibration c, double dayTime, double dayOfYear, double lat, double lon, long dt) {
-        View v = view(c, dayTime + dt, dayOfYear + dt / DAY, lat, lon);
-        return isDay(skyDarken(v.sun().y(), 0, 0));
+    private static boolean awake(SkyCalibration c, double dayTime, double dayOfYear, double lat, double lon, long dt) {
+        double tod = timeOfDay(at(c, dayTime + dt, dayOfYear + dt / DAY), lat, lon);
+        double sin = Math.cos(TAU * tod);
+        return isDay(skyDarken(sin, 0, 0)) && (sin >= WAKING_SUN - 1e-12 || tod < 0.5);
     }
 
     /**

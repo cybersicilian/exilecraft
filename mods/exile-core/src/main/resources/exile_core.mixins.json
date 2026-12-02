@@ -103,7 +103,12 @@
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",
     "paint.PistonPaintMixin",
-    "paint.FallingBlockPaintMixin"
+    "paint.FallingBlockPaintMixin",
+    "sky.LevelSkyMixin",
+    "sky.ServerLevelSkyMixin",
+    "sky.ServerPlayerSkyMixin",
+    "sky.BlockEntityTickSkyMixin",
+    "sky.PhantomSpawnerSkyMixin"
   ],
   "client": [
     "AdvancementToastAccessor",

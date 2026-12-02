@@ -182,11 +182,49 @@ class SkyTest {
     }
 
     @Test
+    void sleepEndsAsVanillasDoesOnThePrimeMeridian() {
+        for (long night : new long[]{12600, 13000, 18000, 23000}) {
+            long t = Sky.ticksToMorning(FALL, night, SPRING, 0, 0, 24000);
+            assertEquals(24000, night + t, 1, "vanilla wakes at 24,000, from " + night);
+        }
+        assertEquals(12.4, Math.toDegrees(Math.asin(Sky.WAKING_SUN)), 0.05);
+        assertEquals(18000, Sky.ticksToMorning(FALL, 6000, SPRING, 0, 0, 24000), 1, "asleep by day: the next morning");
+    }
+
+    @Test
     void sleepWaitsForTheLocalMorning() {
-        long t = Sky.ticksToDay(FALL, 13000, SPRING, 0, 0, 24000);
-        assertTrue(t > 9000 && t < 11000, "equator: dawn near 23,500: " + (13000 + t));
-        assertEquals(0, Sky.ticksToDay(FALL, 6000, SPRING, 0, 0, 24000));
-        assertEquals(-1, Sky.ticksToDay(FALL, 0, FALL.winterSolstice(), 85, 0, 24000), "polar night");
+        // 90° E is a quarter-day ahead: its morning comes 6,000 ticks sooner by the world clock.
+        long t = Sky.ticksToMorning(FALL, 13000, SPRING, 0, 90, 24000);
+        assertEquals(18000, 13000 + t, 1);
+        // A low winter sun that never reaches 12.4°: wake at its highest, local noon.
+        double winter = FALL.winterSolstice();
+        long low = Sky.ticksToMorning(FALL, 14000, winter, 58, 0, 24000); // the sun peaks 8.6° up
+        assertTrue(low > 0, "the low sun comes up");
+        assertTrue(Sky.view(FALL, 14000 + low, winter + low / 24000.0, 58, 0).sunAltitude() < 12.4);
+        assertEquals(6000, (14000 + low) % 24000, 60, "local noon");
+        assertEquals(-1, Sky.ticksToMorning(FALL, 0, winter, 85, 0, 24000), "polar night");
+    }
+
+    @Test
+    void theServersTimeOfDayIsTheViews() {
+        for (double lat : new double[]{-70, -12, 0, 33, 66.6, 89}) {
+            for (long t = 0; t < 24000; t += 1700) {
+                var m = Sky.at(FALL, t, 101.3);
+                assertEquals(Sky.view(m, lat, 47).timeOfDay(), Sky.timeOfDay(m, lat, 47), 1e-9, lat + " at " + t);
+            }
+        }
+    }
+
+    @Test
+    void theVanillaViewIsVanillasSky() {
+        for (long t = 0; t < 24000; t += 450) {
+            View v = Sky.vanillaView(t);
+            Rotation want = vanillaSky(t);
+            for (Dir axis : new Dir[]{new Dir(1, 0, 0), new Dir(0, 1, 0), new Dir(0, 0, 1)}) {
+                assertDir(want.apply(axis), v.sky().apply(axis), 1e-9);
+            }
+            assertDir(v.sun().scale(-1), v.moon(), 1e-12);
+        }
     }
 
     @Test
