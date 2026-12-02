@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 21:49 MST, by local-agent-mode-eng-journal: One pace for every people's blow (#1718, d78b1b5e): pure rules in libs/exile-rules story (Pacing, Tension, Blow, Tone; 8 tests over 20 seeded years) and Legends' pace/ (TownPace saved per town, PaceHooks counts seen day… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 21:52 MST, by local-agent-mode-eng-journal: #1706 done (67205777): the build queue runs one Gradle build per checkout, and a build takes its slot before any task (onlyIf, not doFirst), because a task from the build cache writes its outputs without running an acti… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -214,9 +214,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-01 21:49 MST** · local-agent-mode-eng-journal · `h-4aac14` — One pace for every people's blow (#1718, d78b1b5e): pure rules in libs/exile-rules story (Pacing, Tension, Blow, Tone; 8 tests over 20 seeded years) and Legends' pace/ (TownPace saved per town, PaceHooks counts seen days). **Next:** #1719 (town wealth in the threat budget, eased by hurt; Pacing.ease is written, unused), then #1720 (townsfolk breaks). **Issues:** closed #1718.
-- **2026-12-01 21:41 MST** · local-agent-mode-eng-journal · `h-369e0b` — Ran sphere bench 9000/2500 and survey in game on main a7bd348b (seed string BC2027, fresh world), posted on #1637 and #1673; no code. **Next:** #1637 stays with h-c1669c: repeat the bench with nothing else building or booting. **Issues:** opened #1727.
-- **2026-12-01 21:41 MST** · local-agent-mode-eng-journal · `h-ff9abf` — #1717 done (515275c2): the globe tool's reference simulation names places from voices.json, the ring weights and Exile Core's cultures, with the name engine ported to js/naming.js. **Next:** Optional, Ian's call: in game a short ending on a long stem still glues (Silverhallowton); Voice.join could drop it. **Issues:** closed #1717.
+- **2026-12-01 21:52 MST** · local-agent-mode-eng-journal · `h-b88ab6` — #1706 done (67205777): the build queue runs one Gradle build per checkout, and a build takes its slot before any task (onlyIf, not doFirst), because a task from the build cache writes its outputs without running an action. **Next:** Watch for waits nearing EXILE_BUILD_SLOT_WAIT (3600 s) in the main checkout. **Issues:** closed #1706.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
