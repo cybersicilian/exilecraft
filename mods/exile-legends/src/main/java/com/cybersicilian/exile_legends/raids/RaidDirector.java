@@ -38,12 +38,13 @@ public final class RaidDirector {
     /** Why a raid ended. */
     public enum End { NONE, LEADER_ESCAPED, LEADER_SLAIN, BAND_FADED }
 
-    private static final List<ThreatPressure> SOURCES = new CopyOnWriteArrayList<>(List.of(ThreatPressure.SIZE));
+    private static final List<ThreatPressure> SOURCES = new CopyOnWriteArrayList<>(
+            List.of(ThreatPressure.SIZE, ThreatPressure.WEALTH));
 
     private RaidDirector() {
     }
 
-    /** Adds a pressure source (RaidsInit adds pollution). Sources add up. */
+    /** Adds a pressure source (RaidsInit adds the two of smoke). Sources add up. */
     public static void addSource(ThreatPressure source) {
         SOURCES.add(source);
     }
@@ -54,6 +55,21 @@ public final class RaidDirector {
         return sum;
     }
 
+    /** {@link #pressure} as a town this hurt draws it (#1719): a raid's odds and its band are read from this. */
+    public static double pressure(ThreatPressure.TownThreat town, Pacing pace, Tension tension) {
+        return pace.ease(tension, pressure(town));
+    }
+
+    /** What draws raiders to a town most: the biggest source that is told, or none when none of them draws. */
+    public static Optional<RaidCause> cause(ThreatPressure.TownThreat town) {
+        return cause(town, SOURCES);
+    }
+
+    static Optional<RaidCause> cause(ThreatPressure.TownThreat town, Collection<ThreatPressure> sources) {
+        return sources.stream().filter(s -> s.cause().isPresent() && s.pressure(town) > 0)
+                .max(Comparator.comparingDouble(s -> s.pressure(town))).flatMap(ThreatPressure::cause);
+    }
+
     public static double chance(double pressure) {
         if (pressure < THRESHOLD) return 0;
         return Math.min(MAX_CHANCE, BASE_CHANCE + (pressure - THRESHOLD) / 200.0);
@@ -61,20 +77,24 @@ public final class RaidDirector {
 
     /**
      * Tonight's target, if any. {@code eligible} are towns where a raid could be seen (a player near). Each town's
-     * pace may hold it back, and a long quiet raises its chance, to at most {@link #MAX_CHANCE}.
+     * pace may hold it back, its hurt eases its pressure, and a long quiet raises its chance, to at most
+     * {@link #MAX_CHANCE}.
      */
     public static Optional<UUID> choose(Collection<ThreatPressure.TownThreat> eligible, Pacing pace,
                                         Function<UUID, Tension> tension, boolean raidActive, Random rng) {
         if (raidActive) return Optional.empty();
-        List<ThreatPressure.TownThreat> open = new ArrayList<>();
+        UUID top = null;
+        double most = 0;
         for (ThreatPressure.TownThreat t : eligible) {
-            if (pressure(t) >= THRESHOLD && pace.may(tension.apply(t.id()), Blow.RAID)) open.add(t);
+            Tension now = tension.apply(t.id());
+            double pressure = pressure(t, pace, now);
+            if (pressure < THRESHOLD || pressure <= most || !pace.may(now, Blow.RAID)) continue;
+            top = t.id();
+            most = pressure;
         }
-        if (open.isEmpty()) return Optional.empty();
-        open.sort(Comparator.comparingDouble(RaidDirector::pressure).reversed());
-        ThreatPressure.TownThreat top = open.get(0);
-        double odds = pace.odds(tension.apply(top.id()), chance(pressure(top)), MAX_CHANCE);
-        return rng.nextDouble() < odds ? Optional.of(top.id()) : Optional.empty();
+        if (top == null) return Optional.empty();
+        double odds = pace.odds(tension.apply(top), chance(most), MAX_CHANCE);
+        return rng.nextDouble() < odds ? Optional.of(top) : Optional.empty();
     }
 
     /** Band size (the leader not counted): 3 at the threshold, one more per 12 pressure, at most 10. */

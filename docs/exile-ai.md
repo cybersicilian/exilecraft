@@ -132,7 +132,7 @@ riches, three breaks and townsfolk with a past. CK3's events (§ Emergent storie
 | RimWorld does | Exile AI does | Built from |
 | --- | --- | --- |
 | **A storyteller** paces everything: Cassandra rises and rests, Phoebe is quiet, Randy does as he likes | **One pace for every world** (Ian's card): rise, peak, rest, over all people's doings (§ The pace). No storyteller to pick | Raids' and invasions' rest days (built), § Narrative events' season budget, the event budget (#1698); new `Pacing`, [#1718](https://github.com/cybersicilian/exilecraft/issues/1718) |
-| **Threat points** from wealth and colonists, eased after losses | **Raid pressure** reads size, smoke and, new, the town's **riches**; a hurt town's pressure falls and climbs back (Ian's card). The act still picks who comes, and party scaling sizes bosses | Legends `ThreatPressure` (built: `SIZE`, `POLLUTION`, `EVOLUTION`); new `WEALTH` and easing, [#1719](https://github.com/cybersicilian/exilecraft/issues/1719) |
+| **Threat points** from wealth and colonists, eased after losses | **Raid pressure** reads size, smoke and, new, the town's **riches**; a hurt town's pressure falls and climbs back (Ian's card). The act still picks who comes, and party scaling sizes bosses | Legends `ThreatPressure` (built: `SIZE`, `POLLUTION`, `EVOLUTION`, `WEALTH`) and `Pacing.ease`, [#1719](https://github.com/cybersicilian/exilecraft/issues/1719) |
 | **A mix of incidents**, good ones among the bad | Each event has a **tone** (kindness, news, trouble, threat). In a rest only kindness and news come, and after a loss a kindness comes first: a friend's gift, a linked town's aid, a visitor | #1698's catalogue, relief's `TownTies` aid (built), travelling merchants (built) |
 | **Letters that say what is coming**, and quests that name their danger | **A sign before every strike**: the herald names an invasion's side and roles, a plot shows a sign, a black mood is said a day early. A letter that asks something **names its price** beside each reply (who will take it as a wrong, what it risks), from the ledger | Invasion herald (built), plots' sign (#1697, built), `Words.letter` replies (#1698) |
 | **Needs and moods, then mental breaks** | **Black moods**: refuse, sulk, quarrel (built), and Ian's three: **walk out, come to blows, drink the stores**. Each shows a sign and can be headed off; none kills | Legends `FolkRules` over Commons' needs and mood (built); new [#1720](https://github.com/cybersicilian/exilecraft/issues/1720) |
@@ -175,8 +175,14 @@ rest the count starts over, so what always wants to come falls on seen days 5, 1
 one, and an invasion asks before its herald. A toll (the Long Toll) is the players' own choice, so it is counted and
 not asked. Hurts: a lost invasion 1, a disaster a half, lapsed relief a quarter, each townsperson killed under attack a
 fifth. `PacingTest` runs 20 seeded years. Still to ask it: plots' strikes and events
-([#1698](https://github.com/cybersicilian/exilecraft/issues/1698)), the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)); `ease` waits for
-[#1719](https://github.com/cybersicilian/exilecraft/issues/1719).
+([#1698](https://github.com/cybersicilian/exilecraft/issues/1698)), the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)).
+
+**Built ([#1719](https://github.com/cybersicilian/exilecraft/issues/1719); rules tested, not booted).** Riches are Commons' `Settlement.riches`: the treasury plus each
+good's stock over its own target, at base value. `ThreatPressure.WEALTH` reads them on a log curve: ten topaz draw
+about 6, a sapphire about 21, ten sapphires or more 40. `RaidDirector` reads every town's pressure through
+`Pacing.ease`, so a hurt town is likelier to be passed over and draws a smaller band. A raid's Chronicle line says
+what drew it most (`RaidCause`: its size, the smoke over it, the smoke of years, its riches). Invasions keep their
+own chances and read only the rest.
 
 ## What a questline is
 
@@ -553,7 +559,7 @@ wired in.
     [#1718](https://github.com/cybersicilian/exilecraft/issues/1718), landed 2026-12-01 (§ The pace, Built)
 14. **Riches and easing** (Legends raid pressure): `WEALTH`, hurt, and a raid that says what drew it. Done when
     unit tests show a hoard drawing more and a sacked town given time.
-    [#1719](https://github.com/cybersicilian/exilecraft/issues/1719)
+    [#1719](https://github.com/cybersicilian/exilecraft/issues/1719), landed 2026-12-01 (§ The pace, Built)
 15. **Breaks** (Legends folk): walk out, come to blows, drink the stores, each after a sign. Done when unit tests show
     each break and each way of heading it off. [#1720](https://github.com/cybersicilian/exilecraft/issues/1720)
 16. **Townsfolk with a past**: two ledger facts each, after the history runs in the world (#1421). Done when a hundred

@@ -248,8 +248,9 @@ band role (melee, shielded, ranged, climber, sapper), each entry an entity id an
 `min_pollution` line, a `target` and `requires`. A town whose air clears a force's line, watched by a player who has
 reached the act of its first fighter (Exile Core's `Acts`), draws that force: the band's roles are filled from its
 lists (a role with nobody yet sends a melee kind), led by its latest-act leader, and they march on its target. The
-band's size is still `RaidDirector.bandSize` of the raid pressure, which already counts the town's air and the
-level's evolution (#1115), so no force scales its own numbers. A leader keeps its force when it comes back. The one
+band's size is still `RaidDirector.bandSize` of the raid pressure, which already counts the town's air, the
+level's evolution (#1115) and the town's riches, eased while the town is hurt (#1719), so no force scales its own
+numbers. A leader keeps its force when it comes back. The one
 force so far is **the biters** (`biters.json`, MineTorio): air pressure 0.1, on the polluter; small biters from
 Act 3, medium biters and spitters 4, chargers and burrowers (the sappers) 5, big biters, big spitters and
 bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber role; worms and flyers stay out.

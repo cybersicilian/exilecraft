@@ -5369,6 +5369,8 @@ doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Cal
     breath, and old worlds get it once when they update.
 11. **One trouble counts once (#1718).** A herald, its night and its end are one blow, and the rest starts at the end.
     A toll the players ring is their own choice: counted, never held.
+12. **Ten sapphires of riches weigh as full smoke (#1719).** Ten topaz draw about 6 of the 40, a sapphire about 21,
+    so two sapphires hoarded bring a band on a hamlet of four. A raid names its biggest draw only.
 
 ## The sky over the globe (2026-12-01)
 

@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.progress.Acts;
+import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
 import com.cybersicilian.exile_legends.pace.TownPace;
@@ -15,7 +16,6 @@ import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -136,7 +136,8 @@ public final class RaidManager {
         Settlement s = t.settlement;
         var pollution = ExileServices.pollution();
         double air = pollution.pressure(level, t.center, AIR_RADIUS);
-        return new ThreatPressure.TownThreat(s.id, s.name, s.tier.ordinal(), s.population(), s.safety, air, pollution.evolution(level));
+        return new ThreatPressure.TownThreat(s.id, s.name, s.tier.ordinal(), s.population(), s.safety, air,
+                pollution.evolution(level), s.riches(DailyTick.goods));
     }
 
     /** The act of the furthest-along player near a town (Exile Core's {@code Acts}): which of a force's kinds may come. */
@@ -193,7 +194,7 @@ public final class RaidManager {
             data.leaders.put(leader.id, leader);
         }
         Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(leader.force);
-        double pressure = RaidDirector.pressure(threat);
+        double pressure = RaidDirector.pressure(threat, TownPace.PACE, TownPace.get(server).tension(s.id));
         List<RaidDirector.Role> roles = RaidDirector.band(RaidDirector.bandSize(pressure), leader.trick);
         RaidData.Active raid = new RaidData.Active(UUID.randomUUID(), leader.id, s.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ());
@@ -220,10 +221,8 @@ public final class RaidManager {
         TownPace.get(server).blow(s.id, Blow.RAID, raid.id.toString());
         data.setDirty();
 
-        Map<String, String> args = new HashMap<>(Map.of("who", leader.name, "town", s.name,
-                "count", String.valueOf(raid.bandTotal)));
-        if (returning) args.put("trick", trickLine(leader.trick));
-        ChronicleData.record(level, returning ? "raid_returned" : "raid_begun", muster, args, List.of(), true);
+        RaidLine line = RaidLine.begun(leader, s.name, raid.bandTotal, returning, RaidDirector.cause(threat));
+        ChronicleData.record(level, line.kind(), muster, line.args(), List.of(), true);
         level.playSound(null, muster, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64F, 1F);
         return Optional.empty();
     }
@@ -378,7 +377,7 @@ public final class RaidManager {
                 ChronicleData.record(level, "raid_escaped", at, Map.of("who", leader.name, "town", leader.townName,
                         "toward", compass(raid.centerX, raid.centerZ, lair[0], lair[1]),
                         "x", String.valueOf(lair[0]), "z", String.valueOf(lair[1]),
-                        "trick", trickLine(leader.trick)), List.of(), true);
+                        "trick", RaidLine.trick(leader.trick)), List.of(), true);
                 finish(level, data, raid);
             }
         }
@@ -624,18 +623,6 @@ public final class RaidManager {
     }
 
     // --- words ---
-
-    /** The trick as a thing carried: "it will bring {trick}". */
-    private static String trickLine(Trick t) {
-        return switch (t) {
-            case FIRE_WARD -> "raiders warded against fire";
-            case CLIMBERS -> "climbers for the walls";
-            case SHIELDS -> "shields against arrows";
-            case RANGED -> "bows, to stay out of reach of blades";
-            case SAPPERS -> "sappers for the walls";
-            case NONE -> "nothing new";
-        };
-    }
 
     private static String compass(int fromX, int fromZ, int toX, int toZ) {
         double a = Math.toDegrees(Math.atan2(toZ - fromZ, toX - fromX)); // 0 = east, 90 = south
