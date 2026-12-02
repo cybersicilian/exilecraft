@@ -117,6 +117,19 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   pushed the same way; at 4 blocks a brook has room for one, though none has yet been seen afloat on one (#1579).
   Where it steps down, the step spills into a short flowing ramp, and over a drop it falls. Lakes stay still. This is
   the look Streams Reflowing gave (judged from its gallery, not its code).
+
+  On the client it is alive (`client/stream`: `StreamEffects`, `FloatingParticle`, `SprayParticle`; our own sprites,
+  drawn by vanilla's rules in `tools/textures/stream_particles.py`). Where water falls, foam spreads on the pool and breaks up as it rides a few blocks down,
+  and spray is thrown up, more of both the taller the fall, with a little spray off the lip. Bubbles and flecks of
+  froth ride the surface along the heading. Now and then a leaf (tinted by the foliage there, a quarter of them
+  withered) or a twig floats down for 10 to 18 seconds, six times as often under trees, and is gone at a drop. A
+  source murmurs (water's ambient sound, 1 sample in 64; vanilla already does this for flowing water) and a fall
+  roars: the same sound, deeper and carrying further the taller it is (16 blocks, plus 2.4 for each block of fall up
+  to 16), with a higher hiss over it. All of it rides vanilla's random sampling of blocks around the player
+  (`animateTick`) on low odds per sample: a bubble 1 in 4, a lip check 1 in 2, a fall's foot 1 in 3 (its roar 1 in 3
+  of those), debris 1 in 48. Floating things read the water under them every 4 ticks and never collide. Caps (vanilla
+  `ParticleGroup`s): 64 foam, 64 spray, 96 bubbles, 24 leaves and twigs. Particles: Minimal shows none and Decreased
+  halves the odds; sounds play at any setting.
 - **Banks** (`Banks`). Beside an open stream the land steps down to it a block at a time, one block over the water
   beside it and one more for each block out, up to `tunnel_cover` blocks, so a cut through rising ground opens into a
   small terraced valley rather than a slot. Never under a tree, into anything built, or where it would let a pond out.

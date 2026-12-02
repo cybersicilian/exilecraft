@@ -47,6 +47,7 @@ public final class ExileWilderness {
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
+        com.cybersicilian.exile_wilderness.particle.WildParticles.register(modBus); // running water's foam, spray, bubbles and drift
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
         com.cybersicilian.exile_wilderness.world.drainage.Drainage.register(modBus); // streams, lakes and their way to the sea
