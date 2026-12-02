@@ -106,7 +106,7 @@ final class LookPage {
 
     private Picture cell(LookKit.Slot slot, Component name, boolean on, Appearance look) {
         return new Picture(new Choice(name, on, () -> draft.look(look)),
-                (g, x, y, w, h) -> Figure.cell(g, look, slot.view(), x, y, w, h));
+                (g, x, y, w, h) -> Figure.cell(g, look, Draft.kit().form(draft.speciesId()).build(), slot.view(), x, y, w, h));
     }
 
     /** A part picked in the colour the slot has, or the first when it has none to follow. */

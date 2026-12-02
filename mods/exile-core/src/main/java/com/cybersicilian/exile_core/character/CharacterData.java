@@ -89,7 +89,20 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         dryTicks = t.getInt("dry");
         livesSpent = t.getInt("lives_spent");
         turnings = t.getInt("turnings");
-        look = t.contains("look", Tag.TAG_COMPOUND) ? lookOf(t.getCompound("look")) : Appearance.OWN;
+        look = lookIn(t);
+    }
+
+    /** The look a saved character has. */
+    static Appearance lookIn(CompoundTag t) {
+        return t.contains("look", Tag.TAG_COMPOUND) ? lookOf(t.getCompound("look")) : Appearance.OWN;
+    }
+
+    /** Takes on another account's public side, for a body drawn before (or without) a sync of its own. */
+    public void show(CharacterNet.Face face) {
+        name = face.name();
+        species = face.species();
+        created = true;
+        look = face.look();
     }
 
     private static CompoundTag lookTag(Appearance a) {

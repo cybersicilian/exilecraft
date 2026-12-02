@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""One icon for every skill, and for everything a skill gives: each perk, level unlock and passive bonus, and each boon
-(#740; docs/feedback.md § Icons before words). Every one has a picture of its own.
+"""One icon for every skill, and for everything a skill gives: each perk, level unlock and passive bonus, and for every
+boon, flaw and background of the creation sheet, and each species' gift and price (#740, #1733; docs/feedback.md § Icons before words). Every one has a picture of its own.
 
     python3 tools/skills/skill_icons.py                  # write the sprites
     python3 tools/skills/skill_icons.py --check          # exit 1 if one is missing, shared, unknown or stale
@@ -18,7 +18,7 @@ icon is a shape, and up to two corner marks that say what is done to it:
     haste=@momentum+up                      @name is a Tinkers modifier's drawing (tools/textures/modifier_icons_*.py)
 
 Written into Exile Core's GUI sprites: ledger/skill/<skill>, perk/<skill>/<node>, perk/<boon>,
-unlock/<skill>/<level> and bonus/<skill>/<stat>. The client finds each by its id (ledger/client/LedgerInk).
+unlock/<skill>/<level>, bonus/<skill>/<stat>, flaw/<flaw>, background/<background> and species/<species>/verb and /price. The client finds each by its id (ledger/client/LedgerInk).
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ from modifier_icons_traits import TRAITS  # noqa: E402
 HERE = Path(__file__).resolve().parent / "icons"
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 SPRITES = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/gui/sprites"
-KINDS = ("ledger/skill", "perk", "unlock", "bonus")
+KINDS = ("ledger/skill", "perk", "unlock", "bonus", "flaw", "background", "species")
 BOONS = "boons"
 
 Grid = dict[tuple[int, int], tuple[str, str, bool]]   # pixel -> (letter, ramp, lit)
@@ -151,6 +151,14 @@ def wanted() -> dict[str, str]:
                 need(f"{s} {n['id']}", f"perk/{s}/{n['id']}")
     for f in json.loads((DATA / "feats/feats.json").read_text(encoding="utf-8"))["feats"]:
         need(f"{BOONS} {f['id']}", f"perk/{f['id']}")
+    for f in json.loads((DATA / "characters/flaws.json").read_text(encoding="utf-8"))["flaws"]:
+        need(f"flaws {f['id']}", f"flaw/{f['id']}")
+    for b in json.loads((DATA / "backgrounds/landfall.json").read_text(encoding="utf-8"))["backgrounds"]:
+        need(f"backgrounds {b['id']}", f"background/{b['id']}")
+    for sp in json.loads((DATA / "characters/species.json").read_text(encoding="utf-8"))["species"]:
+        for side in ("verb", "price"):
+            if sp.get(side):
+                need(f"species {sp['id']}.{side}", f"species/{sp['id']}/{side}")
     return out
 
 
@@ -220,7 +228,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--sheet", type=Path)
-    ap.add_argument("skills", nargs="*", help="with --sheet: only these skills (or 'boons', 'skill', 'shapes')")
+    ap.add_argument("skills", nargs="*", help="with --sheet: only these skills (or 'boons', 'flaws', 'backgrounds', 'skill', 'shapes')")
     args = ap.parse_args()
     if args.sheet and args.skills == ["shapes"]:
         shapes = Shapes()
@@ -229,7 +237,9 @@ def main() -> int:
     icons, wrong = draw_all()
     if args.sheet:
         pick = {"boons": lambda p: p.startswith("perk/") and p.count("/") == 1,
-                "skill": lambda p: p.startswith("ledger/skill/")}
+                "skill": lambda p: p.startswith("ledger/skill/"),
+                "flaws": lambda p: p.startswith("flaw/"),
+                "backgrounds": lambda p: p.startswith("background/")}
         keep = [pick.get(s, lambda p, s=s: p.split("/")[-2:][0] == s or p == f"ledger/skill/{s}") for s in args.skills]
         sheet(args.sheet, {k: v for k, v in icons.items() if not keep or any(f(k) for f in keep)})
         return 0

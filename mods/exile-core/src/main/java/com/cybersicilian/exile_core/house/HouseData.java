@@ -92,6 +92,8 @@ public final class HouseData extends SavedData {
         /** Inclusive bounds of all rooms, or empty when the last scan found no house. */
         public int[] bounds = new int[0];
         public List<Room> rooms = List.of();
+        /** A room they rent ({@link Leases}), the first of {@link #rooms}: the building isn't theirs, only that room. */
+        public boolean lodging;
         /** Front doors, packed as in {@link Room#plan}. */
         public int[] frontDoors = new int[0];
         /** What a Realtor made of its rooms, newest last. */
@@ -135,6 +137,7 @@ public final class HouseData extends SavedData {
             t.putDouble("score", score);
             t.putIntArray("bounds", bounds);
             t.putIntArray("front", frontDoors);
+            if (lodging) t.putBoolean("lodging", true);
             ListTag r = new ListTag();
             rooms.forEach(room -> r.add(room.save()));
             t.put("rooms", r);
@@ -151,6 +154,7 @@ public final class HouseData extends SavedData {
             h.score = t.getDouble("score");
             h.bounds = t.getIntArray("bounds");
             h.frontDoors = t.getIntArray("front");
+            h.lodging = t.getBoolean("lodging");
             List<Room> rooms = new ArrayList<>();
             ListTag r = t.getList("rooms", Tag.TAG_COMPOUND);
             for (int i = 0; i < r.size(); i++) rooms.add(Room.load(r.getCompound(i)));
@@ -162,6 +166,33 @@ public final class HouseData extends SavedData {
     }
 
     private final Map<UUID, House> houses = new HashMap<>();
+    private final Map<UUID, Lease> leases = new HashMap<>();
+
+    /** A room rented: by the bed it was let with, through the end of day {@code until}. One to a character. */
+    public record Lease(String dimension, BlockPos bed, long until) {
+        public boolean runs(long today) { return until >= today; }
+
+        CompoundTag save(UUID tenant) {
+            CompoundTag t = new CompoundTag();
+            t.putUUID("tenant", tenant);
+            t.putString("dim", dimension);
+            t.putLong("bed", bed.asLong());
+            t.putLong("until", until);
+            return t;
+        }
+
+        static Lease load(CompoundTag t) { return new Lease(t.getString("dim"), BlockPos.of(t.getLong("bed")), t.getLong("until")); }
+    }
+
+    /** What the character rents, run out or not; null for nothing. */
+    Lease lease(UUID tenant) { return leases.get(tenant); }
+
+    void lease(UUID tenant, Lease lease) {
+        leases.put(tenant, lease);
+        setDirty();
+    }
+
+    Map<UUID, Lease> leases() { return leases; }
 
     public static HouseData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -181,7 +212,7 @@ public final class HouseData extends SavedData {
     /** The owner of the found home whose bounds hold {@code p} in dimension {@code dim}, if any (niche skills, #999). */
     public java.util.Optional<UUID> ownerAt(String dim, BlockPos p) {
         for (House h : houses.values()) {
-            if (h.found() && h.bounds.length >= 6 && h.near(dim, p, 0)) return java.util.Optional.of(h.owner);
+            if (h.found() && h.bounds.length >= 6 && h.near(dim, p, 0) && (!h.lodging || h.rooms.get(0).holds(p))) return java.util.Optional.of(h.owner);
         }
         return java.util.Optional.empty();
     }
@@ -191,6 +222,9 @@ public final class HouseData extends SavedData {
         ListTag list = new ListTag();
         houses.values().forEach(h -> list.add(h.save()));
         tag.put("houses", list);
+        ListTag let = new ListTag();
+        leases.forEach((tenant, l) -> let.add(l.save(tenant)));
+        tag.put("leases", let);
         return tag;
     }
 
@@ -201,6 +235,8 @@ public final class HouseData extends SavedData {
             House h = House.load(list.getCompound(i));
             d.houses.put(h.owner, h);
         }
+        ListTag let = tag.getList("leases", Tag.TAG_COMPOUND);
+        for (int i = 0; i < let.size(); i++) d.leases.put(let.getCompound(i).getUUID("tenant"), Lease.load(let.getCompound(i)));
         return d;
     }
 }

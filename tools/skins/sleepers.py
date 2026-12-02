@@ -13,6 +13,7 @@ import features as F
 import folk_designs as D
 import hair_art as H
 from bake import CORE, LEGENDS, SEED, SEXES, body_image, draw_body, nice, only, png
+from forms import forms
 from garments import (HAIR_COLOURS, IRISES, RAMPS, SKIN_TONES, SLEEPER_HAIR_COLOURS, SPECIES_EYES, SPECIES_IRISES,
                       SPECIES_TONES, hair_tint, tint_to)
 from shapes import Shape
@@ -196,6 +197,7 @@ def sleeper_kit() -> dict[Path, bytes]:
     }
     parts(kit)
     table["parts"] = kit.parts
+    table["forms"] = forms(kit.parts)
     kit.files[CORE / "exile_appearance/sleepers.json"] = (json.dumps(table, indent=1) + "\n").encode()
     kit.files[CORE / "exile_shapes/sleepers.json"] = shapes_file(kit.shapes)
     travellers = {"parts": [outfit(n, "exile_legends") for n in D.TRAVELLERS]}

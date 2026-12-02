@@ -132,7 +132,8 @@ latitude, longitude and altitude.
 
 Where: the rule is `world/Geo` in `libs/exile-rules` (tested); Exile Wilderness publishes each dimension's frame at
 server start (`world/globe/GlobeFrames`) and Exile Core sends them to every client (`geo/GeoFrames`, `geo/GeoText`).
-Shown on vanilla's F3 (`geo/client/GeoClient`), BetterF3's coordinate lines and the Gravestone obituary (Exile Compat
+Shown on vanilla's F3 in creative and spectator (`geo/client/GeoClient`; in survival F3 is the instrument roll, whose
+sextant, theodolite and GPS read it), BetterF3's coordinate lines and the Gravestone obituary (Exile Compat
 `mixin/betterf3`, `mixin/gravestone`), the Ledger's places and library finds, and both web maps (`tools/globe`,
 the world map viewer), which keep the blocks beside it in grey. Directions (F3's Facing, the Ledger's "a way NE")
 keep the map's compass (Ian, #1630): north is −z, where the vanilla compass agrees. The sun now follows the globe

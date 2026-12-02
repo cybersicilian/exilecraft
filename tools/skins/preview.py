@@ -18,6 +18,17 @@ PIVOTS = {"head": (0, 0, 0), "body": (0, 0, 0), "right_arm": (-5, 2, 0), "left_a
           "left_leg": (1.9, 12, 0)}
 
 
+def built(b: dict):
+    """A build's bones: where each hangs and how it is scaled (Build.java and SpeciesBody.java: keep them alike)."""
+    head, body, arms, legs = b["head"], b["body"], b["arms"], b["legs"]
+    hips = 24 - 12 * legs[1]
+    neck = hips - 12 * body[1]
+    span, hip, shoulder = 4 * body[0] + arms[0], 1.9 * (body[0] + legs[0]) / 2, neck + 2 * arms[1]
+    return ({"head": (0, neck, 0), "body": (0, neck, 0), "right_arm": (-span, shoulder, 0), "left_arm": (span, shoulder, 0),
+             "right_leg": (-hip, hips, 0), "left_leg": (hip, hips, 0)},
+            {"head": head, "body": body, "right_arm": arms, "left_arm": arms, "right_leg": legs, "left_leg": legs})
+
+
 def bones(slim: bool) -> dict[str, tuple[Box, Box, tuple[float, float, float]]]:
     """bone -> its base box, its overlay box, and the box's least corner in bone space."""
     with build("slim" if slim else "wide"):
@@ -85,7 +96,10 @@ def _turned(p, pivot, turn):
 
 
 class Scene:
-    def __init__(self, width=96, height=150, scale=4.2, yaw=28, pitch=12):
+    def __init__(self, width=96, height=150, scale=4.2, yaw=28, pitch=12, build=None):
+        self.pivots, self.scales = PIVOTS, {}
+        if build:
+            self.pivots, self.scales = built(build)
         self.w, self.h, self.scale = width, height, scale
         self.yaw, self.pitch = math.radians(yaw), -math.radians(pitch)  # a pitch above nought looks down
         self.img = np.zeros((height, width, 4), np.uint8)
@@ -156,8 +170,8 @@ class Scene:
 
     def _bone(self, bone, quad, tex):
         pts, uvs, n = quad
-        o = PIVOTS[bone]
-        self.quad([tuple(a + b for a, b in zip(p, o)) for p in pts], uvs, n, tex)
+        o, k = self.pivots[bone], self.scales.get(bone, (1, 1, 1))
+        self.quad([tuple(a * s + b for a, b, s in zip(p, o, k)) for p in pts], uvs, n, tex)
 
     def image(self) -> Image.Image:
         return Image.fromarray(self.img, "RGBA")

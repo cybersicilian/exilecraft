@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -37,6 +38,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** What each talk option does (#674). Every choice is checked again here: the client only names it. */
@@ -65,7 +67,9 @@ public final class TalkActions {
         UUID me = Characters.id(c.player());
         boolean taken = tree.married(c.folk().id) || c.folk().ties.values().stream().anyMatch(t -> t.kind() == Tie.Kind.COUPLE);
         return new TalkRules.Facts(c.person().isChild(c.town().day), me.equals(tree.spouse(c.folk().id).orElse(null)),
-                tree.married(me), taken, c.person().relationship(me));
+                tree.married(me), taken,
+                !(c.target() instanceof LivingEntity l && l.isSleeping()) && TownShop.keeps(c.player().serverLevel(), c.person().id),
+                c.person().relationship(me));
     }
 
     /** Sneak-use on a townsperson: offer what can be said to them now. False when they aren't a townsperson. */
@@ -90,6 +94,7 @@ public final class TalkActions {
         boolean allowed = TalkRules.visible(TalkBook.options(), facts(c)).stream().anyMatch(o -> o.id().equals(msg.option()));
         if (!allowed) return;
         switch (msg.option()) {
+            case "shop" -> TownShop.serve(player, target).ifPresent(line -> Cue.say(target, line));
             case "chat" -> {
                 // Talking it over heads off a break (#1720), theirs or the fight they are in; else they say what's on their mind.
                 if (!BreakHooks.talk(c.server(), c.found().town(), c.folk(), player, target, c.day())) {

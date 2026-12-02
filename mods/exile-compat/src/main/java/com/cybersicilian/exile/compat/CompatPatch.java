@@ -172,6 +172,14 @@ public enum CompatPatch {
     BETTERF3_LAT_LONG_ALT("CoordsModuleMixin", null, Mods.BETTERF3, Mods.EXILE_CORE),
     GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE),
     /**
+     * A grave, its skull and the obituary show the character that died, by its name and as it looked
+     * ({@code gravestone.DeathLikeness}; docs/characters.md § Wherever you are shown).
+     */
+    GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin"), Set.of(),
+            Mods.GRAVESTONE, Mods.EXILE_CORE),
+    /** Other mods' books, letters and labels name the character, not the account ({@code names.ChosenNameMixin}). */
+    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin"), Set.of(), Mods.EXILE_CORE),
+    /**
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
      */

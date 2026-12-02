@@ -35,7 +35,8 @@ public final class ShadeMossGameTest {
         ShadeMossFeature.patch(h.getLevel(), rock, Direction.SOUTH, (MultifaceBlock) Blocks.GLOW_LICHEN, random);
         if (!h.getLevel().getBlockState(rock.south()).is(Blocks.GLOW_LICHEN)) h.fail("No moss on the shaded face");
         else if (!MultifaceBlock.hasFace(h.getLevel().getBlockState(rock.south()), Direction.NORTH)) h.fail("The moss is not on the rock");
-        else if (!h.getLevel().getBlockState(rock.north()).isAir()) h.fail("Moss on the sunny face");
+        // Not "is air": the harness boxes the template in with barriers, and one stands here.
+        else if (h.getLevel().getBlockState(rock.north()).is(Blocks.GLOW_LICHEN)) h.fail("Moss on the sunny face");
         else h.succeed();
     }
 }

@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile.rules.world.Geo;
+import com.cybersicilian.exile_core.geo.GeoFrames;
+import com.cybersicilian.exile_core.geo.GeoText;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import net.minecraft.client.DeltaTracker;
@@ -11,12 +16,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * The compass bar: always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"),
- * a thin gilt line across the top of the screen shows which way you face, as a compass card unrolled (the dusk look,
+ * The compass bar: needs a compass, carried or worn (Ian, 2026-12-02: "needs a compass, place names do show up
+ * regardless, and a gps gets you coordinates"). A thin gilt line across the top of the screen shows which way you face, as a compass card unrolled (the dusk look,
  * 2026-12-02). Cardinals are letters (north in red, as on the needle), the points between are ticks, and the places you
  * have found nearby (villages, landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location tag names the region
  * you're in and the river or lake you're standing in; it shows for a few seconds when you arrive somewhere, then fades
- * (Ian, 2026-12-01: "it should show briefly"). Outside the overworld the card swings about, as a compass does there,
+ * (Ian, 2026-12-01: "it should show briefly"), compass or not. A GPS writes your coordinates under the line. Outside the overworld the card swings about, as a compass does there,
  * and marks nothing.
  *
  * Words on the HUD are against the pack's rule (docs/feedback.md); the location tag is Ian's exception (2026-11-29).
@@ -48,13 +53,42 @@ public final class CompassBar {
         if (mc.options.hideGui || player == null || mc.level == null) {
             return;
         }
+        int x0 = (g.guiWidth() - WIDTH) / 2;
+        int y0 = 3 + bossBars(mc) * 19;
+        int cx = x0 + WIDTH / 2;
+        boolean compass = Survey.carries(player, Instrument.COMPASS);
+        if (compass) {
+            bar(g, mc, player, delta, x0, y0);
+        }
+        int y = compass ? y0 + HEIGHT + 4 : y0;
+        if (coordinates(g, mc.font, player, cx, y)) {
+            y += 10;
+        }
+        float fade = brief();
+        if (fade > 0) {
+            tag(g, mc.font, PlaceSync.current(), cx, y, fade);
+        }
+    }
+
+    /** A GPS's fix, under the line: latitude and longitude, anywhere on the globe. */
+    private static boolean coordinates(GuiGraphics g, Font font, LocalPlayer player, int cx, int y) {
+        Geo.Frame frame = GeoFrames.client(player.level().dimension().location());
+        if (frame == null || !Survey.carries(player, Instrument.GPS)) {
+            return false;
+        }
+        GeoText.Parts p = GeoText.parts(frame, player.getX(), player.getY(), player.getZ(), GeoText.PLACE, 0);
+        String fix = p.first() + "  " + p.second();
+        g.drawString(font, fix, cx - font.width(fix) / 2, y, TAG, true);
+        return true;
+    }
+
+    /** The unrolled card. */
+    private static void bar(GuiGraphics g, Minecraft mc, LocalPlayer player, DeltaTracker delta, int x0, int y0) {
         float facing = Mth.wrapDegrees(player.getViewYRot(delta.getGameTimeDeltaPartialTick(true)) + 180); // 0 = north
         if (!mc.level.dimensionType().natural()) {
             long t = mc.level.getGameTime();
             facing += (float) (Math.sin(t * 0.05) * 140 + Math.sin(t * 0.13) * 60); // no north here
         }
-        int x0 = (g.guiWidth() - WIDTH) / 2;
-        int y0 = 3 + bossBars(mc) * 19;
         int line = y0 + LINE;
         g.fill(x0, line + 1, x0 + WIDTH, line + 2, 0x78 << 24 | SHADE);
         g.fill(x0, line, x0 + WIDTH, line + 1, 0xC8 << 24 | GILT);
@@ -93,10 +127,6 @@ public final class CompassBar {
         int cx = x0 + WIDTH / 2;
         diamond(g, cx, line, 2, 0xFF << 24 | SHADE);
         diamond(g, cx, line, 1, GOLD);
-        float fade = brief();
-        if (fade > 0) {
-            tag(g, font, here, cx, y0 + HEIGHT + 4, fade);
-        }
     }
 
     /** How much of the tag shows (1 full, 0 none): a few seconds after arriving somewhere, then fading. */
@@ -106,37 +136,46 @@ public final class CompassBar {
     }
 
     /**
-     * The location tag, innermost place first: the village or landmark you stand in (if any) or else the region, and
-     * beneath it, smaller, what that lies in (the region) and the water you're on, and for a few seconds after the name
+     * The location tag, innermost place first: the building you stand in, the village or landmark (if any) or else the
+     * region, and beneath it, smaller, whose the building is, what it all lies in and the water you're on, and for a few seconds after the name
      * changes, who discovered it first on the server. It brightens for a moment when a name changes; fade (1 = full)
      * dims it all as it goes.
      */
     private static void tag(GuiGraphics g, Font font, PlaceSync here, int cx, int y, float fade) {
-        String top = !here.place().isEmpty() ? here.place() : here.region();
+        PlaceSync.Building in = here.building();
+        String top = !in.none() ? in.what().getString() : !here.place().isEmpty() ? here.place() : here.region();
         if (top.isEmpty()) {
             return;
         }
-        String under = String.join(" \u00b7 ", java.util.stream.Stream.of(here.place().isEmpty() ? "" : here.region(), here.water())
+        String under = String.join(" \u00b7 ", java.util.stream.Stream.of(in.none() ? "" : here.place(),
+                        in.none() && here.place().isEmpty() ? "" : here.region(), here.water())
                 .filter(s -> !s.isEmpty()).toList());
         long since = System.currentTimeMillis() - PlaceSync.changedAt();
         float bright = since < 600 ? since / 600f : since < 6000 ? 1f : Math.max(0.7f, 1f - (since - 6000) / 3000f);
         int alpha = Math.max(8, (int) (bright * fade * 255)) << 24;
         g.drawString(font, top, cx - font.width(top) / 2, y, alpha | (TAG & 0xFFFFFF), true);
+        int line = y + 10;
+        if (!in.none()) {
+            small(g, font, in.owner().getString(), cx, line, alpha | (TAG & 0xFFFFFF));
+            line += 8;
+        }
         if (!under.isEmpty()) {
-            g.pose().pushPose();
-            g.pose().translate(cx, y + 10, 0);
-            g.pose().scale(0.75f, 0.75f, 1);
-            g.drawString(font, under, -font.width(under) / 2, 0, alpha | (WATER & 0xFFFFFF), true);
-            g.pose().popPose();
+            small(g, font, under, cx, line, alpha | (WATER & 0xFFFFFF));
+            line += 8;
         }
         if (!here.by().isEmpty() && since < 9000) { // who found it first, while the name is fresh
             String by = net.minecraft.network.chat.Component.translatable("exile_wilderness.discovered_by", here.by()).getString();
-            g.pose().pushPose();
-            g.pose().translate(cx, y + (under.isEmpty() ? 10 : 18), 0);
-            g.pose().scale(0.75f, 0.75f, 1);
-            g.drawString(font, by, -font.width(by) / 2, 0, alpha | (BY & 0xFFFFFF), true);
-            g.pose().popPose();
+            small(g, font, by, cx, line, alpha | (BY & 0xFFFFFF));
         }
+    }
+
+    /** A centred line of the tag's small print. */
+    private static void small(GuiGraphics g, Font font, String text, int cx, int y, int argb) {
+        g.pose().pushPose();
+        g.pose().translate(cx, y, 0);
+        g.pose().scale(0.75f, 0.75f, 1);
+        g.drawString(font, text, -font.width(text) / 2, 0, argb, true);
+        g.pose().popPose();
     }
 
     /** A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry. */

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /**
  * The minimap: the atlas's own maps, laid edge to edge round you in a small square at the bottom right, north up,
- * with your arrow in the middle. It shows only what your atlas has drawn (blank parchment where it has no map), and
+ * with your arrow in the middle once you carry a compass. It shows only what your atlas has drawn (blank parchment where it has no map), and
  * nothing at all without an atlas. Place names stay off it (too small to read); icons for peaks, villages and
  * landmarks show.
  */
@@ -81,8 +83,10 @@ public final class Minimap {
             MapLabels.quiet = false;
             g.disableScissor();
         }
-        arrow(g, x0 + SIZE / 2f, y0 + SIZE / 2f, player.getViewYRot(tick));
-        g.fill(x0 + SIZE / 2, y0 - 2, x0 + SIZE / 2 + 1, y0 + 2, 0xFFC03A2A); // north, on the rim
+        if (Survey.carries(player, Instrument.COMPASS)) { // without one you can't tell which way you face on it
+            arrow(g, x0 + SIZE / 2f, y0 + SIZE / 2f, player.getViewYRot(tick));
+            g.fill(x0 + SIZE / 2, y0 - 2, x0 + SIZE / 2 + 1, y0 + 2, 0xFFC03A2A); // north, on the rim
+        }
     }
 
     /** You: a small arrow pointing the way you face (the atlas screen draws it too). */

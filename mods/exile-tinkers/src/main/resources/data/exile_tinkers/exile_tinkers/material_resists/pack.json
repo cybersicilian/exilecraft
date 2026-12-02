@@ -1,0 +1,200 @@
+{
+  "tconstruct:copper": {
+    "poison": 1,
+    "lightning": -1
+  },
+  "tconstruct:iron": {
+    "arcane": 1,
+    "acid": -1
+  },
+  "tconstruct:steel": {
+    "fire": 1
+  },
+  "tconstruct:bronze": {
+    "acid": 1
+  },
+  "tconstruct:amethyst_bronze": {
+    "arcane": 2
+  },
+  "tconstruct:cobalt": {
+    "cold": 1
+  },
+  "tconstruct:silver": {
+    "decay": 2,
+    "lightning": -1
+  },
+  "tconstruct:gold": {
+    "acid": 2,
+    "lightning": -1
+  },
+  "tconstruct:rose_gold": {
+    "acid": 1,
+    "poison": 1
+  },
+  "tconstruct:lead": {
+    "radiation": 3,
+    "poison": -1
+  },
+  "tconstruct:pig_iron": {
+    "fire": 1,
+    "acid": -1
+  },
+  "tconstruct:seared_stone": {
+    "fire": 2
+  },
+  "tconstruct:scorched_stone": {
+    "fire": 3,
+    "cold": -1
+  },
+  "tconstruct:obsidian": {
+    "fire": 2,
+    "lightning": 1
+  },
+  "tconstruct:slimesteel": {
+    "acid": 1,
+    "poison": 1
+  },
+  "tconstruct:cinderslime": {
+    "fire": 2,
+    "acid": 1
+  },
+  "tconstruct:knightslime": {
+    "decay": 1,
+    "acid": 1
+  },
+  "tconstruct:queens_slime": {
+    "acid": 2,
+    "fire": 1
+  },
+  "tconstruct:manyullyn": {
+    "fire": 1,
+    "decay": 1
+  },
+  "tconstruct:hepatizon": {
+    "poison": 2
+  },
+  "tconstruct:osmium": {
+    "pressure": 2,
+    "radiation": 1
+  },
+  "tconstruct:aluminum": {
+    "acid": 1,
+    "lightning": -1
+  },
+  "tconstruct:constantan": {
+    "fire": 1,
+    "cold": 1
+  },
+  "tconstruct:electrum": {
+    "arcane": 2,
+    "lightning": -2
+  },
+  "tconstruct:invar": {
+    "cold": 2
+  },
+  "tconstruct:nicrosil": {
+    "fire": 2,
+    "acid": 1
+  },
+  "tconstruct:pewter": {
+    "poison": 1,
+    "fire": -1
+  },
+  "tconstruct:steeleaf": {
+    "poison": 2,
+    "fire": -1
+  },
+  "tconstruct:knightmetal": {
+    "arcane": 1,
+    "decay": 1
+  },
+  "tconstruct:fiery": {
+    "fire": 3,
+    "cold": -1
+  },
+  "tconstruct:ancient": {
+    "decay": 1,
+    "arcane": 1
+  },
+  "tconstruct:leather": {
+    "cold": 1
+  },
+  "tconstruct:wool": {
+    "cold": 2,
+    "fire": -1
+  },
+  "tconstruct:vine": {
+    "poison": 1,
+    "fire": -1
+  },
+  "tconstruct:twisting_vine": {
+    "fire": 1,
+    "poison": 1
+  },
+  "tconstruct:weeping_vine": {
+    "fire": 1,
+    "decay": 1
+  },
+  "tconstruct:skyslime_vine": {
+    "lightning": 1,
+    "fire": -1
+  },
+  "tconstruct:enderslime_vine": {
+    "arcane": 1,
+    "fire": -1
+  },
+  "tconstruct:slimeskin": {
+    "acid": 1,
+    "lightning": 1
+  },
+  "tconstruct:skyslimeskin": {
+    "lightning": 2
+  },
+  "tconstruct:enderslimeskin": {
+    "arcane": 1,
+    "acid": 1
+  },
+  "tconstruct:ichorskin": {
+    "fire": 2,
+    "acid": 1
+  },
+  "tconstruct:ancient_hide": {
+    "decay": 1,
+    "fire": 1
+  },
+  "tconstruct:jeweled_hide": {
+    "arcane": 1,
+    "cold": 1
+  },
+  "tconstruct:phantom": {
+    "decay": 1,
+    "cold": 1
+  },
+  "tconstruct:turtle": {
+    "pressure": 2
+  },
+  "tconstruct:nautilus": {
+    "pressure": 3
+  },
+  "tconstruct:prismarine": {
+    "pressure": 1,
+    "lightning": 1
+  },
+  "tconstruct:kobold": {
+    "fire": 1,
+    "poison": 1
+  },
+  "tconstruct:magnetite": {
+    "radiation": 1,
+    "lightning": -1
+  },
+  "tconstruct:knightly": {
+    "decay": 1
+  },
+  "tconstruct:dragon_scale": {
+    "fire": 3
+  },
+  "tconstruct:shulker": {
+    "arcane": 2
+  }
+}

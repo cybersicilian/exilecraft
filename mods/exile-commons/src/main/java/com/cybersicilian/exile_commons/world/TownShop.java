@@ -31,8 +31,12 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -119,6 +123,48 @@ public final class TownShop {
     }
 
     /**
+     * Whether a person keeps a shop at all: there is something they deal in here, even while it is sold out or the
+     * town has none to spare. Their talk offers the shop, and speaks of their prices, only then.
+     */
+    public static boolean keeps(ServerLevel level, UUID person) {
+        SettlementData.Town town = townOf(level, person).orElse(null);
+        Townsperson p = town == null ? null : town.settlement.person(person).orElse(null);
+        if (p == null || closed(level, town, p)) return false;
+        Settlement s = town.settlement;
+        Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
+        if (job != null && (deals(s, job.product()) || job.inputs().keySet().stream().anyMatch(c -> deals(s, c)))) return true;
+        ResourceLocation id = p.isSpecialist() ? ResourceLocation.tryParse(p.specialist) : null;
+        ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
+        return def != null && (def.goods().stream().anyMatch(c -> deals(s, c))
+                || def.wares().stream().anyMatch(w -> carries(level, s, w))
+                || Commissions.by(id).stream().anyMatch(e -> rewards(level, s, e)));
+    }
+
+    /**
+     * Opens the shop of {@code keeper}, a townsperson or a specialist's other body, for {@code player}; else what they
+     * say instead (serving someone, or nothing to trade right now). Empty too when they refuse the player.
+     */
+    public static Optional<Component> serve(ServerPlayer player, Entity keeper) {
+        ServerLevel level = player.serverLevel();
+        if (keeper instanceof TownspersonEntity e) {
+            if (e.checkRefusal(level, player)) return Optional.empty();
+            if (e.getTradingPlayer() != null && e.getTradingPlayer() != player) {
+                return Optional.of(Component.translatable("exile_commons.talk.busy"));
+            }
+            e.setTradingPlayer(player);
+            if (e.getOffers().isEmpty()) {
+                e.setTradingPlayer(null);
+                return Optional.of(Component.translatable("exile_commons.talk.sold_out"));
+            }
+            e.openTradingScreen(player, e.getDisplayName(), 1);
+            return Optional.empty();
+        }
+        if (!(keeper instanceof Mob body) || !ResidentBodies.isBody(body) || shunned(player)) return Optional.empty();
+        return BodyMerchant.open(level, body, player) ? Optional.empty()
+                : Optional.of(Component.translatable("exile_commons.body.shop_closed"));
+    }
+
+    /**
      * Sells out every lot the town's storage can't move right now: goods sold must be in it, goods bought must fit
      * (#1002). A vanilla trade hands its goods over before {@link #settle} runs and can't be undone, so the
      * townsperson checks this each time the trade screen asks for the offers ({@code getOffers}), which it does just
@@ -184,18 +230,26 @@ public final class TownShop {
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
-            if (ware.after().isPresent() && !SpecialistArrivals.flag(level, ware.after().get())) continue;
-            if (Wares.grownHere(ware, s.biomes)) continue;
+            if (!carries(level, s, ware)) continue;
             sellWare(stall, town, Wares.stack(level, ware), p.specialist + "#" + i, ware.perDay(), ware.copper(), price);
         }
         // Rewards of the commissions this town has done for them, one a day (#486).
-        CommissionData done = CommissionData.get(level.getServer());
         for (Map.Entry<ResourceLocation, Commission> e : Commissions.by(id)) {
             Commission c = e.getValue();
-            if (c.copper() <= 0 || !done.isDone(s.id, e.getKey())) continue;
+            if (!rewards(level, s, e)) continue;
             ItemStack reward = com.cybersicilian.exile_core.gear.Wares.make(BuiltInRegistries.ITEM.get(c.reward()), c.count());
             sellWare(stall, town, reward, "commission:" + e.getKey(), 1, c.copper(), price);
         }
+    }
+
+    /** Whether a specialist's ware is open to this town: its flag is set and it doesn't grow wild here. */
+    private static boolean carries(ServerLevel level, Settlement s, ResidentDefinition.Ware ware) {
+        return (ware.after().isEmpty() || SpecialistArrivals.flag(level, ware.after().get())) && !Wares.grownHere(ware, s.biomes);
+    }
+
+    /** Whether the town has done this commission and its reward is for sale. */
+    private static boolean rewards(ServerLevel level, Settlement s, Map.Entry<ResourceLocation, Commission> e) {
+        return e.getValue().copper() > 0 && CommissionData.get(level.getServer()).isDone(s.id, e.getKey());
     }
 
     /** One of a specialist's own goods on offer, {@code perDay} a day under {@code key}, at its base price times {@code price}. */
@@ -245,10 +299,16 @@ public final class TownShop {
         SettlementData.get(level.getServer()).setDirty();
     }
 
+    /** Whether a town this size trades in a commodity, and there is an item to trade. */
+    private static boolean deals(Settlement s, String commodity) {
+        return DailyTick.goods.get(commodity).filter(c -> c.minTier().ordinal() <= s.tier.ordinal()).isPresent()
+                && goods(commodity).isPresent();
+    }
+
     private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side, double markup) {
-        Commodity c = DailyTick.goods.get(commodity).orElse(null);
-        Item item = c == null ? null : goods(commodity).orElse(null);
-        if (item == null || c.minTier().ordinal() > s.tier.ordinal()) return;
+        if (!deals(s, commodity)) return;
+        Commodity c = DailyTick.goods.get(commodity).orElseThrow();
+        Item item = goods(commodity).orElseThrow();
         int stack = item.getDefaultMaxStackSize();
         Optional<ShopLots.Lot> lot = side == ShopLots.Side.SELLS
                 ? ShopLots.sells(s.market, c, s.target(c), stack, markup)

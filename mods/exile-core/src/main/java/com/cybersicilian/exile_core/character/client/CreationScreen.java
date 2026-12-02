@@ -13,13 +13,13 @@ import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -110,14 +110,14 @@ final class CreationScreen extends Screen {
 
         lists.clear();
         lists.add(new PaperList(Component.translatable("exile_core.creation.species"),
-                draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()))).toList(),
+                draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()), Icon.species(s.id()))).toList(),
                 id -> draft.species != null && draft.species.id().equals(id), id -> true, draft::species));
         lists.add(new PaperList(Component.translatable("exile_core.creation.background"), backgroundRows(),
                 id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background)
                 .marking(draft::suits));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), boonRows(draft.view.feats()),
+        lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), rows(draft.view.feats(), Icon::boon),
                 draft.boons::contains, draft::canTakeBoon, id -> draft.toggle(draft.boons, id)));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws()),
+        lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws(), Icon::flaw),
                 draft.flaws::contains, draft::canTakeFlaw, id -> draft.toggle(draft.flaws, id)));
         int h = bottom - top, half = (h - 6) / 2;
         lists.get(0).place(leftX, top, leftW, h);
@@ -135,18 +135,13 @@ final class CreationScreen extends Screen {
         for (CharacterNet.BackgroundLine b : draft.view.backgrounds()) {
             if (!b.group().equals(group)) rows.add(PaperList.Row.heading(Component.translatable("exile_core.creation.group." + b.group())));
             group = b.group();
-            rows.add(new PaperList.Row(b.id(), Component.literal(b.name())));
+            rows.add(new PaperList.Row(b.id(), Component.literal(b.name()), Icon.background(b.id())));
         }
         return rows;
     }
 
-    private static List<PaperList.Row> boonRows(List<Line> lines) {
-        return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()),
-                ResourceLocation.fromNamespaceAndPath("exile_core", "perk/" + l.id()))).toList();
-    }
-
-    private static List<PaperList.Row> rows(List<Line> lines) {
-        return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()))).toList();
+    private static List<PaperList.Row> rows(List<Line> lines, Function<String, Icon> icon) {
+        return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()), icon.apply(l.id()))).toList();
     }
 
     private static Page next(Page p) { return Page.values()[Math.min(p.ordinal() + 1, Page.values().length - 1)]; }
@@ -204,9 +199,9 @@ final class CreationScreen extends Screen {
         if (page == Page.CLOTHES) clothes.render(g, font, mx, my);
 
         int footH = 52, feetY = bottom - footH - 16, cx = (midX0 + midX1) / 2;
-        int tall = Math.min(feetY - top - 8, (midX1 - midX0) * 3 / 2);
+        int tall = Math.min((feetY - top - 8) * 7 / 10, (midX1 - midX0) * 3 / 2);   // room over a Human for horns, hats and Torfolk
         float scale = draft.species == null ? 1f : draft.species.scale();
-        figure.render(g, draft.look, draft.worn(), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
+        figure.render(g, draft.look, Draft.kit().form(draft.speciesId()).build(), draft.worn(), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
         String hint = Component.translatable("exile_core.creation.turn").getString();
         g.drawString(font, hint, cx - font.width(hint) / 2, feetY + 5, FADED, false);
         g.fill(midX0, bottom - footH, midX1, bottom - footH + 1, PAPER_EDGE);
