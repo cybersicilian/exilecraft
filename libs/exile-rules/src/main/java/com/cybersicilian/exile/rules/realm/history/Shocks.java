@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * What falls on the realms from the land itself (docs/lore-generation.md rule 1). Fevers start in marsh and
  * floodplain and reach the lands beside them; rivers flood the floodplains; the Starfall strikes its craters. A world
- * without those features keeps the old blanket plague and an unplaced Starfall. Pure and seeded.
+ * without those features keeps the old blanket plague, and its Starfall falls on the Foundry's ring. Pure and seeded.
  */
 public final class Shocks {
     private static final int STEP = 31;
