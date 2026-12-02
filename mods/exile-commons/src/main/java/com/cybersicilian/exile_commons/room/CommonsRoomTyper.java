@@ -16,8 +16,8 @@ import java.util.concurrent.CompletableFuture;
  * The pack's one room typer, installed in Exile Core (#27): Commons' rules, and on a close call one cached judge
  * call with pictures of the room. Core's homes, Commons' towns and Frontier all name rooms through it.
  *
- * <p>One budget (#79): the judge is whatever Core holds at call time (Jev with its daily cap, or none), so this
- * RoomJudge runs without a cap of its own.
+ * <p>One budget (#79): the judge is whatever Core holds at call time (Jev with its daily cap, or none), and calls
+ * are counted there only; RoomJudge has no cap of its own.
  */
 public final class CommonsRoomTyper implements RoomTyper {
     /** Asks Core's live judge at call time; it is installed on server start, after this typer is made. */
@@ -38,7 +38,7 @@ public final class CommonsRoomTyper implements RoomTyper {
     public static final RoomAppraiser APPRAISER = new RoomAppraiser(LIVE, (room, where) -> ExileServices.judge() == JudgeService.NONE
             ? CompletableFuture.completedFuture(List.of()) : RoomViewNetwork.SOURCE.views(room, where));
 
-    private final RoomJudge judge = new RoomJudge(LIVE, RoomViewNetwork.SOURCE, System::currentTimeMillis, Integer.MAX_VALUE);
+    private final RoomJudge judge = new RoomJudge(LIVE, RoomViewNetwork.SOURCE, System::currentTimeMillis);
 
     public static void install() {
         ExileServices.installRoomTyper(new CommonsRoomTyper());

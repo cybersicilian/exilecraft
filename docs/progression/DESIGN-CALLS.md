@@ -4215,6 +4215,20 @@ runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-Pwith
    free retry would let a misconfigured image path spend twice the cap.
 3. **Left for a human with the server key:** the live check of image part names, rejection codes and compression
    against the endpoint (#79 item 5). Agents never handle the key.
+4. **One budget, Core's (2026-12-02).** `RoomJudge` no longer has a daily cap (it was set to unlimited in
+   `CommonsRoomTyper` and now is gone); Jev's `daily_budget` in `exile_core-server.toml` is the only count. To keep
+   one close call from spending it scan after scan (each with fresh pictures, so a new cache key), a room the judge
+   gave nothing usable rests on the rules for `RoomJudge.RETRY_MS` (6 hours) before it is asked again. A player's
+   dispute is not held back by that rest.
+5. **Contest re-asks reach Jev.** A dispute adds `"disputed":true` to the summary, so it is a different question and
+   never answered from `AnswerCache` (tested in `RoomTest.aDisputeReachesTheJudgeEvenForAClearRoomAndSaysSo`). No
+   skip-the-cache flag on `JudgeService.ask`.
+6. **zstd is not required.** The 0.7.0 SDK compresses only when its runtime has zstd and sends plain bodies
+   otherwise, and documents `compression: false` for APIs that refuse compressed requests. `JevJudge` sends plain
+   bodies; the live check confirms the endpoint takes them. Image part names (`request`, then `asset-N` with
+   `"assets": {ref: {"type": "image", "part": "asset-N"}}`) and the `TypeSafe-Danger-Zone-Images: true` opt-in match
+   the SDK's code and README. The SDK documents 400 for a non-PNG/JPEG picture; 413, 415 and 422 stay in the retry set
+   until the live check's `--probe-rejection` says otherwise.
 
 ## By-hand Act 0 leftovers settled without new pieces (#168; 2026-12-01)
 

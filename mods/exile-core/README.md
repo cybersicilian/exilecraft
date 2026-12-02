@@ -19,6 +19,13 @@ On server start (dedicated or integrated) Exile Core installs Jev, TypeSafe Syst
 (`jev/JevSetup`, client in `libs/exile-rules` `judge/`). It needs `TYPESAFE_API_KEY` in the server's environment;
 without it the judge is off and the rules decide. The key is never in config, logs or the pack. Tunables (endpoint,
 model, timeouts, 50 calls a day, cache) are in `serverconfig/exile_core-server.toml` under `jev`.
+That daily budget is the pack's only one: mods that ask the judge (Commons' room typer) keep no cap of their own (#79).
+
+**Live check (#79):** on the server host, with the key in the environment, run from the mods folder
+`java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck` (add `--image room.png` for real
+room pictures, `--probe-rejection` to learn which code refuses a bad picture). It asks one room question as text and
+once with pictures, uncompressed, prints each status and answer (never the key), and exits 0 when both are valid
+choices. It spends two or three calls of the key's quota.
 
 ## Kill cam
 
