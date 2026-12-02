@@ -15,6 +15,10 @@ public final class Departed {
     /** The day they were buried, or -1. */
     public long buriedDay = -1;
     public boolean carved;
+    /** Walking as zombie townsfolk: no body to bury, and no shade, until they fall. */
+    public boolean risen;
+    /** The day they fell after rising, or -1. */
+    public long fellDay = -1;
     /** Their shade's entity id while one walks, else null. */
     public UUID shade;
     /** Set once the Chronicle has noted their shade, so it is noted once. */
@@ -28,6 +32,11 @@ public final class Departed {
         this.name = name;
         this.diedDay = diedDay;
         this.how = how;
+    }
+
+    /** The day there was a body to bury: the days of grace count from it. */
+    public long bodyDay() {
+        return fellDay >= 0 ? fellDay : diedDay;
     }
 
     public boolean buried() {

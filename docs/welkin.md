@@ -24,15 +24,19 @@ world's build limit is still 320. Above it, the Welkin carries the mountains on 
 
 The two dimensions meet inside a bank of cloud that hides the seam from both sides.
 
-- **From below** (overworld): cloud banks stand from **256** up past the top of the world, over every chunk that
-  reaches 256 and two chunks round it, so a great mountain runs up into cloud and vanishes. Elsewhere the sky stays
-  open: there is no global ceiling, and the sun still shines on the lowlands. Climbing or flying into the deck, the fog
-  closes in from 240 and is a whiteout by 264.
+- **From below** (overworld): cloud banks stand from **256** up past the top of the world, over every chunk whose
+  ground reaches 256 and two chunks round it, so a great mountain runs up into cloud and vanishes. Only ground counts:
+  a column is followed 128 blocks down, and an island, a skyland or a tower that reaches 256 gathers no cloud (the
+  banks are boxes a chunk wide, and stood round floating islands as walls). Elsewhere the sky stays open: there is no
+  global ceiling, and the sun still shines on the lowlands. Climbing or flying into the deck, the fog closes evenly
+  from 240 and is a whiteout by 270.
 - **The crossing**: anything that rises to **280** in the overworld is moved to the Welkin at the same x, y, z, with its
   speed, heading, fall distance and riders. Anything that falls below **272** in the Welkin is moved back the same way.
-  The 8 blocks between are the hysteresis, so nothing flickers between the two.
-- **From above** (Welkin): the deck's top is a sea of cloud at **296**. Below it is fog again, so nobody sees the
-  Welkin's floor.
+  The 8 blocks between are the hysteresis, so nothing flickers between the two. The terrain screen does not open inside
+  the deck (`client/sky/DeckCrossingScreen`), so held keys stay held, and the far side's chunks round a player are made
+  ready from 240 up and from 320 down (`SkyCrossing.ready`).
+- **From above** (Welkin): the deck's top is a sea of cloud at **296**. It is a whiteout up to 298, past the sheet,
+  and clears by 320, so nobody sees the sheet edge on or the Welkin's floor.
 
 **Why the walk is seamless.** The Welkin's terrain is the overworld's own: when the overworld loads, Exile Wilderness
 wires its noise once, and the Welkin adopts the same router and climate sampler. A slope at y 275 is the same slope
@@ -200,8 +204,8 @@ Many roads, no keys (README rule 13): the only test is altitude.
 
 ## Gotchas
 
-- Players who cross change dimension, so the client shows the terrain screen for a moment (#1609, with Exile
-  Portals' #1572).
+- Crossing is still a dimension change: sounds and music stop, and with a shader pack on Iris rebuilds its pipeline, a
+  freeze of a few seconds (#1611). Not yet seen in a client (#1609).
 - Airships (Sable sub-levels) do not cross yet: a ship rising into the deck stays in the overworld while its
   passengers cross alone. Contraptions likewise; entity types tagged `exile_wilderness:below_the_clouds` never cross
   (#1607).

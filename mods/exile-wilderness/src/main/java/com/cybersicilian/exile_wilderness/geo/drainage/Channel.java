@@ -127,6 +127,28 @@ public final class Channel {
         return len < 1e-9 ? new double[2] : new double[] {dx / len, dz / len};
     }
 
+    /** Which way the land drains at a column: the four nearest cells' ways to their parents, blended; {0, 0} for none. */
+    public double[] drift(int x, int z) {
+        double gx = (x + 0.5 - grid.origin()) / grid.cell() - 0.5;
+        double gz = (z + 0.5 - grid.origin()) / grid.cell() - 0.5;
+        int i0 = (int) Math.floor(gx);
+        int j0 = (int) Math.floor(gz);
+        double[] sum = new double[2];
+        for (int j = j0; j <= j0 + 1; j++) {
+            for (int i = i0; i <= i0 + 1; i++) {
+                if (!grid.inside(i, j)) {
+                    continue;
+                }
+                int cell = grid.index(i, j);
+                double[] way = toward(cell, plan.parent(cell));
+                double share = (1 - Math.abs(gx - i)) * (1 - Math.abs(gz - j));
+                sum[0] += way[0] * share;
+                sum[1] += way[1] * share;
+            }
+        }
+        return sum;
+    }
+
     /** Fills a box's columns with the plan's streams and lakes. */
     public Columns paint(int x0, int z0, int w, int h) {
         Columns out = new Columns(x0, z0, w, h);

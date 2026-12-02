@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.client.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.sky.DeckRules;
 import com.cybersicilian.exile_wilderness.world.sky.Welkin;
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -49,16 +50,12 @@ public final class CloudDeck {
     /** How deep in the deck the camera is: 0 in open air, 1 in the whiteout. */
     static float depth(Level level, double y) {
         if (level.dimension() == Level.OVERWORLD) {
-            return ramp(y, Welkin.FOG_BELOW, Welkin.DECK_BASE + 8);
+            return DeckRules.closed(y, Welkin.FOG_BELOW, Welkin.WHITE_FROM);
         }
         if (Welkin.is(level)) {
-            return 1f - ramp(y, Welkin.SEA_TOP - 8, Welkin.FOG_ABOVE);
+            return DeckRules.closed(y, Welkin.FOG_ABOVE, Welkin.WHITE_TO);
         }
         return 0f;
-    }
-
-    private static float ramp(double y, double from, double to) {
-        return (float) Mth.clamp((y - from) / (to - from), 0.0, 1.0);
     }
 
     @SubscribeEvent
@@ -72,10 +69,9 @@ public final class CloudDeck {
         if (t <= 0f) {
             return;
         }
-        float far = Mth.lerp(t * t, event.getFarPlaneDistance(), WHITEOUT);
+        float far = DeckRules.fogEnd(event.getFarPlaneDistance(), WHITEOUT, t);
+        event.setNearPlaneDistance(Mth.lerp(t, Math.min(event.getNearPlaneDistance(), far), far * 0.2f));
         event.setFarPlaneDistance(far);
-        event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), far * 0.2f));
-        event.setFogShape(FogShape.SPHERE);
         event.setCanceled(true);
     }
 
@@ -121,11 +117,11 @@ public final class CloudDeck {
         if (welkin) {
             float radius = mc.gameRenderer.getDepthFar() * 0.9f;
             DeckMesh.sea(b, cam, drift, colour, radius, Welkin.SEA_TOP);
-            if (depth(level, cam.y) <= 0f) { // the sea reads to the horizon; terrain keeps its own fog
-                RenderSystem.setShaderFogStart(radius * 0.35f);
-                RenderSystem.setShaderFogEnd(radius);
-                RenderSystem.setShaderFogShape(FogShape.CYLINDER);
-            }
+            // The sea reads to the horizon and closes with the deck; terrain keeps its own fog.
+            float end = DeckRules.fogEnd(radius, WHITEOUT, depth(level, cam.y));
+            RenderSystem.setShaderFogStart(end * 0.35f);
+            RenderSystem.setShaderFogEnd(end);
+            RenderSystem.setShaderFogShape(FogShape.CYLINDER);
         } else {
             DeckMesh.banks(b, cam, drift, colour, banks, Welkin.DECK_BASE, BANK_TOP);
         }

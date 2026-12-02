@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from vanilla_kit import (VanillaJar, brightest_in, classify, contact_sheet, darkest, differs, frames, gradient_map,  # noqa: E402
                          luminance, parse_ramp, sample_ramp, saturated, strip, tone_map)
 import ctm  # noqa: E402
+import item_drafts  # noqa: E402
 import pbr  # noqa: E402
 from designs import DESIGNS  # noqa: E402
 from designs_wild import DESIGNS as WILD_DESIGNS  # noqa: E402
@@ -58,8 +59,11 @@ class Out:
 
     def __init__(self, check: bool):
         self.check, self.stale = check, []
+        self.drafted = {os.path.realpath(item_drafts.path(n)) for n in item_drafts.drawn()}
 
     def write(self, path: str, data: bytes):
+        if os.path.realpath(path) in self.drafted:  # redrawn from a draft (item_drafts.py)
+            return
         old = open(path, "rb").read() if os.path.exists(path) else None
         if old == data:
             return

@@ -51,7 +51,7 @@ def sprites() -> dict[str, Image.Image]:
             for name, ramps in wanted.items():  # a later sheet's drawing replaces an earlier one's
                 if part is None:
                     raise SystemExit(f"{sheet}: no drawing for {name}")
-                out[name] = fit(part, [ramp(RAMPS[r]) for r in ramps])
+                out[name] = fit(part, [ramp(RAMPS[r] if isinstance(r, str) else r) for r in ramps])
     return out
 
 

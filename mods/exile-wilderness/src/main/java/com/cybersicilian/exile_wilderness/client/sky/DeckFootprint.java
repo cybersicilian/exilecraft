@@ -1,14 +1,17 @@
 package com.cybersicilian.exile_wilderness.client.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.sky.DeckRules;
 import com.cybersicilian.exile_wilderness.world.sky.Welkin;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,7 +20,7 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 /**
  * Where the overworld's cloud banks stand (docs/welkin.md, "The cloud deck"): over every loaded chunk whose ground
  * reaches the deck, and {@link #MARGIN} chunks round it. Elsewhere the sky stays open. The set is the client's own,
- * kept from chunk loads, so a tower built into the deck gathers its cloud too.
+ * kept from chunk loads. Only ground counts: an island, a skyland or a tower that reaches the deck gathers no cloud.
  */
 @EventBusSubscriber(modid = ExileWilderness.MODID, value = Dist.CLIENT)
 public final class DeckFootprint {
@@ -86,9 +89,24 @@ public final class DeckFootprint {
         return accessor instanceof Level l && l.dimension() == Level.OVERWORLD;
     }
 
-    /** Whether anything in the chunk stands at the deck's underside or higher. */
+    /** Whether the chunk's ground stands at the deck's underside or higher: a column in 16 followed down. */
     private static boolean reachesDeck(ChunkAccess chunk) {
         int top = chunk.getHighestFilledSectionIndex();
-        return top >= 0 && chunk.getSectionYFromSectionIndex(top) * 16 + 15 >= Welkin.DECK_BASE;
+        if (top < 0 || chunk.getSectionYFromSectionIndex(top) * 16 + 15 < Welkin.DECK_BASE) {
+            return false;
+        }
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int x = 2; x < 16; x += 4) {
+            for (int z = 2; z < 16; z += 4) {
+                if (chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) < Welkin.DECK_BASE) {
+                    continue;
+                }
+                at.set(chunk.getPos().getBlockX(x), 0, chunk.getPos().getBlockZ(z));
+                if (DeckRules.grounded(y -> chunk.getBlockState(at.setY(y)).isAir(), Welkin.DECK_BASE)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
