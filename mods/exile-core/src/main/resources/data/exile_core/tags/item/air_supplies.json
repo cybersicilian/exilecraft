@@ -1,0 +1,5 @@
+{
+  "_comment": "Worn air that cuts thin air (#1608, exile_wilderness exile/exposure/thin_air.json): a sealed helmet with its own supply goes here. Create's diving helmet counts only on a charged backtank and spends its air, so it is registered in code (compat/CreateCompat), as is the clearbreath draught (alchemy/DraughtVerbs).",
+  "replace": false,
+  "values": []
+}

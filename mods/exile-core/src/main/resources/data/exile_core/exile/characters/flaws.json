@@ -7,7 +7,7 @@
     {"id": "glass_bones", "name": "Glass bones", "text": "Falls hurt half again as much.", "effects": {"damage": {"#minecraft:is_fall": 1.5}}},
     {"id": "thin_skinned", "name": "Thin-skinned", "text": "Cold bites half again as deep.", "effects": {"damage": {"#minecraft:is_freezing": 1.5}}},
     {"id": "sickly", "name": "Sickly", "text": "Untreated wounds fester twice as fast.", "effects": {"sickness": {"infection": 2}}},
-    {"id": "pressure_shy", "name": "Pressure-shy", "text": "The Deep's pressure sickens you twice as fast.", "effects": {"sickness": {"pressure_sickness": 2}}},
+    {"id": "pressure_shy", "name": "Pressure-shy", "text": "The Deep's pressure and the Welkin's thin air sicken you twice as fast.", "effects": {"sickness": {"pressure_sickness": 2}}},
     {"id": "nearsighted", "name": "Nearsighted", "text": "The map shows less until you make spectacles."},
     {"id": "restless", "name": "Restless", "text": "The same bed three nights running rests you less."},
     {"id": "picky_eater", "name": "Picky eater", "text": "Three disliked foods instead of one."},
