@@ -374,18 +374,17 @@ Each § 3 mob of [mob-uses-and-factions.md](../mob-uses-and-factions.md) was che
    An overhang, a ledge or a cave mouth no longer counts. A respirator still stops it. The roof test (`shelter`)
    stays for any other area source that wants it.
 
-## Join notices: none in the pack's own way, First Aid's once (#1259)
+## Join notices: none (#1259)
 Defaults taken (Ian may overrule):
 
 1. **Enhanced Celestials' announcement is gone with the mod.** The EC2 advert (`EC2AnnouncementScreen`) was in Enhanced
    Celestials 6.0.2.6, which Enhanced Celestials 2 replaced (#1254). EC2 Core opens screens only from its client
    commands, so nothing opens on join and no patch is needed.
-2. **First Aid's knockdown notice stays, once per player per world.** First Aid already records each player's
-   confirmation in `<world>/firstaid/knockdown_notice.json` and sends the notice again only when the knockdown rules
-   change (`/firstaid knockdown`). It came back on every join in the boot test only because no one pressed confirm.
-   It is the one place the pack's knockdown odds (CHANCE, 0.35) are shown, so it is kept rather than hidden. To hide it
-   instead, cancel `ichttt.mods.firstaid.client.gui.KnockdownNoticeScreen` in a client `ScreenEvent.Opening` handler
-   (cancel at opening, not close: First Aid re-queues a notice that closes unconfirmed).
+2. **First Aid's knockdown notice never opens (Ian, 2 Dec 2026).** The first default kept it once per player per world,
+   as the only place the pack's knockdown odds (CHANCE, 0.35) are shown; Ian: "We don't need the knockdown rules popup."
+   Exile Core cancels `KnockdownNoticeScreen` in `ScreenEvent.Opening` (`body/compat/client/FirstAidStatus`), at opening
+   and not at close, since First Aid re-queues a notice that closes unconfirmed. First Aid has no config key for it, and
+   nothing waits on its confirm button. The odds themselves are unchanged.
 3. **Unattended Exile Lens runs keep other mods' screens shut until the tour's first stop** (`LensClient
    .onScreenOpening`), so a join notice can't stall a boot test again. Vanilla screens (loading, pause) are left alone.
 
@@ -469,8 +468,7 @@ Ian declined the question card, so the recommended defaults stand. Each is rever
    - Percussive Maintenance, a niche skill, still rests on a breakdown state: #1275.
 2. **#1266, spare parts stays Engineering's passive:** it is the same "spare one" verb that Construction, Tailoring and
    Cooking use at their stations.
-3. **#1259, First Aid's knockdown notice stays:** it shows once per player per world, until confirmed. It is the only
-   place the knockdown odds are shown.
+3. **#1259, First Aid's knockdown notice is off (Ian, 2 Dec 2026):** see "Join notices" above.
 4. **#1232, classic trapdoors stay vanilla-wood only:** Every Compat's Chipped module stays off, which keeps the 8 GB
    budget (#1047).
 

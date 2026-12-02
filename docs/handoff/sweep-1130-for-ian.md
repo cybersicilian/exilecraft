@@ -70,7 +70,7 @@ feasts and Tide's Fishing 46 lock (#1134); AE2 spatial IO and an Outpost Deed on
 
 ## Defaults to confirm or change
 
-- #1083 Luck's silver amounts; #1259 First Aid's knockdown notice kept once per world; #1266 Engineering spares parts.
+- #1083 Luck's silver amounts; #1266 Engineering spares parts.
 - #1284: wary towns draw kobold bands; the snare holds 3 s and does no damage.
 - #1240: 0.5 a night, 7-day cooldown; 2 abyssmarine per Deep One; Macaw's iron portcullis as the harbour gate; rivers aren't seaside.
 - #1150-#1153: a lure lasts 64 fish; night lines roll 22000-23000 with the setter online and train no one; fly casts reach 24 blocks with a 4x bite for the fish in the off hand; legend signs at any hour.
