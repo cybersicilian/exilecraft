@@ -1947,7 +1947,7 @@ meadow,meadow:bed,Bed,item,0,"Act 0 carpentry bench, Construction 1",exile:carpe
 meadow,meadow:big_flower_pot,Big Flower Pot,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:buffalo_cheese_slice,Buffalo Cheese Slice,item,0,Merged into expandeddelight:cheese_slice,,,,merge,datapack,expandeddelight:cheese_slice,Recipes off; recipes that took it take the pack's item
 meadow,meadow:buffalo_cheese_wheel,Buffalo Cheese Wheel,block,0,Merged into expandeddelight:cheese_wheel,,,,merge,datapack,expandeddelight:cheese_wheel,Recipes off; recipes that took it take the pack's item
-meadow,meadow:camera,Camera,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+meadow,meadow:camera,Camera,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,recipe,datapack,,"Its own recipe: a planks box, a glass-pane lens and a luminant flash on a stick tripod (the cut redstone lamp swaps to a glowstone block, Act 4); it prints the photos (#1693)"
 meadow,meadow:chambray_bed,Chambray Wool Bed,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:chambray_carpet,Chambray Wool Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:chambray_wool,Chambray Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

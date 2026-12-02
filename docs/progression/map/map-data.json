@@ -1634,6 +1634,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "tconstruct:tools",
+     "via": "part",
+     "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "terralith:biomes",
      "via": "place",
      "what": "spawns in its biomes",
@@ -12824,6 +12831,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "vinery:vineyard",
+     "via": "material",
+     "what": "the cherry is Vinery's (Seed Delight's merged into it)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "minecraft:farming",
      "via": "material",
      "what": "rose bushes, cherry leaves, saplings, pumpkin and melon seeds",
@@ -13128,6 +13142,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "goety:decor",
+     "via": "material",
+     "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those"
+    },
     {
      "to": "immersive_weathering:aging",
      "via": "place",
@@ -13562,6 +13581,11 @@
      "to": "exile_tinkers:assembly",
      "via": "part",
      "what": "Tinkers parts: blades, handles, plating and maille"
+    },
+    {
+     "to": "alexsmobs:creatures",
+     "via": "part",
+     "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build"
     },
     {
      "to": "farmersdelight:kitchen",
@@ -14107,6 +14131,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "seeddelight:forage",
+     "via": "material",
+     "what": "the cherry is Vinery's (Seed Delight's merged into it)"
+    },
     {
      "to": "vinery:winery",
      "via": "material",
@@ -15502,6 +15531,11 @@
      "to": "kaleidoscope_cookery:wok",
      "via": "material",
      "what": "flour (#c:flours/wheat) and oil from the millstone"
+    },
+    {
+     "to": "twilightdelight:dishes",
+     "via": "material",
+     "what": "wheat dough (#c:foods/dough/wheat)"
     },
     {
      "to": "creategoggles:goggles",
@@ -19174,6 +19208,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "expandeddelight:pantry",
+     "via": "material",
+     "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)",
+     "known": true,
+     "optional": true
+    },
+    {
      "from": "minecraft:farming",
      "via": "material",
      "what": "the sniffer's ancient crops, cherry and pitcher",
@@ -19909,6 +19950,11 @@
      "to": "culturaldelights:kitchen",
      "via": "part",
      "what": "the cask's cheese in crackers, chips and wraps (one cheese maker, #1384)"
+    },
+    {
+     "to": "trailandtales_delight:dishes",
+     "via": "material",
+     "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)"
     },
     {
      "to": "displaydelight:plates",
@@ -25119,6 +25165,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "create:processing",
+     "via": "material",
+     "what": "wheat dough (#c:foods/dough/wheat)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "twilightforest:dimension",
      "via": "place",
      "what": "the forest's plants and creatures",
@@ -26178,6 +26231,13 @@
    "role": "Six wood sets and the crypt, ominous, shade, siltstone and marble palettes, made at the carpentry bench and masonry table like every set.",
    "gap": "",
    "takes": [
+    {
+     "from": "stoneworks:stone_forms",
+     "via": "material",
+     "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those",
+     "known": true,
+     "optional": true
+    },
     {
      "from": "goety:places",
      "via": "place",
@@ -32090,22 +32150,22 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1772,
+   "links": 1777,
    "mods": 261
   },
   "ledger": {
-   "rows": 23816,
+   "rows": 23817,
    "byChange": {
-    "keep": 10981,
+    "keep": 10980,
     "loot": 529,
     "cut": 5624,
     "hide": 2331,
     "hook": 555,
     "merge": 952,
     "retag": 50,
-    "recipe": 1710,
+    "recipe": 1711,
     "config": 86,
-    "gate": 836,
+    "gate": 837,
     "worldgen": 162
    },
    "byActChange": {
@@ -32114,7 +32174,7 @@
      "hook": 74,
      "merge": 243,
      "hide": 410,
-     "recipe": 396,
+     "recipe": 397,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -32131,14 +32191,14 @@
      "hide": 38,
      "worldgen": 16,
      "config": 13,
-     "gate": 45,
+     "gate": 46,
      "retag": 1
     },
     "4": {
      "loot": 140,
      "merge": 98,
      "recipe": 200,
-     "keep": 962,
+     "keep": 961,
      "worldgen": 17,
      "hook": 26,
      "cut": 3,
@@ -32149,10 +32209,10 @@
     },
     "5": {
      "loot": 81,
-     "keep": 670,
+     "keep": 655,
      "hide": 156,
      "retag": 3,
-     "recipe": 91,
+     "recipe": 90,
      "config": 13,
      "merge": 47,
      "gate": 85,
@@ -32189,10 +32249,10 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1014,
+     "keep": 1029,
      "merge": 64,
      "hook": 47,
-     "recipe": 151,
+     "recipe": 152,
      "gate": 114,
      "hide": 211,
      "loot": 43,
@@ -32340,11 +32400,11 @@
     },
     "decor": {
      "0": 1184,
-     "2": 25,
+     "2": 26,
      "4": 248,
-     "5": 29,
+     "5": 13,
      "1": 857,
-     "3": 44,
+     "3": 60,
      "6": 1,
      "8": 17
     },
@@ -32474,8 +32534,8 @@
     },
     "letsdo": {
      "0": 1514,
-     "1": 399,
-     "4": 10,
+     "1": 400,
+     "4": 9,
      "3": 66,
      "2": 131,
      "8": 2,

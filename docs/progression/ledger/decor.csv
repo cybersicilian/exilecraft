@@ -330,6 +330,7 @@ createframed,createframed:brass_window*,,block,1,Needs brass (Act 1),exile:mason
 createframed,createframed:zinc_window*,,block,1,Needs zinc (Act 1),exile:masonry_table,construction,5,gate,none,,
 createframed,createframed:*karpboard*,,block,1,Needs Create cardboard (Act 1),exile:masonry_table,construction,5,gate,none,,
 createframed,createframed:pulp_block,,block,1,Needs Create pulp (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:*tinted*,,block,2,Needs tinted glass (Act 2),exile:masonry_table,construction,10,gate,none,,Its only recipe stonecuts tinted glass; the createframed:* row above said Act 1 (#1693)
 createframed,createframed:framed_radon_lamp_*,,block,1,"Not offered: made from Alex's Caves radon lamps, not in the pack",,,,hide,datapack,,Recipes conditional on alexscaves
 createframed,createframed:*rare*,,item,4,Easter-egg package skins,,,,hide,datapack,,
 createframed,createframed:amber_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
@@ -1779,10 +1780,10 @@ mcwholidays,mcwholidays:bell_wall_deco_3,Bell Wall Deco 3,block,0,"Inputs open a
 mcwholidays,mcwholidays:bell_wall_deco_4,Bell Wall Deco 4,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
 mcwholidays,mcwholidays:bells_wall_deco_1,Bells Wall Deco 1,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
 mcwholidays,mcwholidays:bells_wall_deco_2,Bells Wall Deco 2,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_block,Blue Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_slab,Blue Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_slim,Blue Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_stairs,Blue Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_block,Blue Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_slab,Blue Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_slim,Blue Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_stairs,Blue Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
 mcwholidays,mcwholidays:blue_cube_string_lights,Blue Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_decorated_christmas_tree_base,Blue Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_decorated_christmas_tree_bottom,Blue Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
@@ -1840,10 +1841,10 @@ mcwholidays,mcwholidays:ghost_wall_deco_1,Ghost Wall Deco,block,0,"Inputs open a
 mcwholidays,mcwholidays:ghost_wall_deco_2,Ghost Wall Deco 2,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:golden_balloon,Golden Balloon,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:gravestone,Gravestone,block,0,"Inputs open at Act 0; at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_block,Green Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_slab,Green Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_slim,Green Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_stairs,Green Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_block,Green Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_slab,Green Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_slim,Green Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_stairs,Green Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
 mcwholidays,mcwholidays:green_cube_string_lights,Green Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_decorated_christmas_tree_base,Green Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_decorated_christmas_tree_bottom,Green Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
@@ -1891,10 +1892,10 @@ mcwholidays,mcwholidays:purple_decorated_christmas_tree_top,Purple Decorated Chr
 mcwholidays,mcwholidays:purple_present,Purple Present,block,0,Not offered: supplementaries:present_purple does this job,,,,hide,datapack,supplementaries:present_purple,"#570: same name as supplementaries:present_purple, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:purple_string_lights,Purple String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_tiny_string_lights,Purple Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:red_candy_cane_block,Red Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:red_candy_cane_slab,Red Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:red_candy_cane_slim,Red Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:red_candy_cane_stairs,Red Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
+mcwholidays,mcwholidays:red_candy_cane_block,Red Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:red_candy_cane_slab,Red Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:red_candy_cane_slim,Red Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:red_candy_cane_stairs,Red Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
 mcwholidays,mcwholidays:red_cube_string_lights,Red Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:red_decorated_christmas_tree_base,Red Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:red_decorated_christmas_tree_bottom,Red Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
@@ -1958,10 +1959,10 @@ mcwholidays,mcwholidays:witch_hat_wall_deco_1,Witch Hat Wall Deco,block,0,"Input
 mcwholidays,mcwholidays:witch_hat_wall_deco_2,Witch Hat Wall Deco 2,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:wooden_cross,Wooden Cross,block,0,"Inputs open at Act 0; at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:wooden_sled,Wooden Sled,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_block,Yellow Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_slab,Yellow Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_slim,Yellow Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_stairs,Yellow Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_block,Yellow Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_slab,Yellow Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_slim,Yellow Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_stairs,Yellow Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
 mcwholidays,mcwholidays:yellow_cube_string_lights,Yellow Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_decorated_christmas_tree_base,Yellow Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_decorated_christmas_tree_bottom,Yellow Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
