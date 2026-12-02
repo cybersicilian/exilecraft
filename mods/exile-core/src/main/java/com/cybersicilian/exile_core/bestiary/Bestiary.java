@@ -22,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -95,6 +96,20 @@ public final class Bestiary {
         return true;
     }
 
+    /** Study a particular creature, remembering its tagged level on the page shared by its species. */
+    public static boolean study(ServerPlayer player, Entity creature, int n) {
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(creature.getType());
+        BestiaryEntry entry = BestiaryBook.of(id).orElse(null);
+        if (entry == null) return false;
+        ResourceLocation page = ResourceLocation.parse(entry.entity());
+        int before = studies(player).count(page);
+        boolean studied = study(player, id, n);
+        if (studies(player).count(page) > before && creature.getPersistentData().contains(com.cybersicilian.exile_core.event.MobLevels.TAG)) {
+            studies(player).observeLevel(page, creature.getPersistentData().getInt(com.cybersicilian.exile_core.event.MobLevels.TAG));
+        }
+        return studied;
+    }
+
     /** Studies that count with a head injury: each one takes with the body's study speed (1 when the head is whole). */
     static int dazed(ServerPlayer player, int n) {
         double speed = com.cybersicilian.exile_core.body.ExileBody.penalties(player).studySpeed();
@@ -134,7 +149,7 @@ public final class Bestiary {
             boolean body = shown.contains(Field.HEALTH);
             List<String> eats = Diet.known(entry, studies(p), entry.stageReached(count, fill, one) >= entry.stages().size());
             pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
-                    BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
+                    BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? studies(p).level(e.getKey(), entry.level()) : 0,
                     body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
                     body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),

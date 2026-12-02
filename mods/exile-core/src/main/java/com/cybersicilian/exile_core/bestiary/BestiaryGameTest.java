@@ -88,6 +88,23 @@ public final class BestiaryGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void studiedLevelSurvivesSave(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        var zombie = EntityType.ZOMBIE.create(helper.getLevel());
+        if (zombie == null) { helper.fail("Could not create zombie"); return; }
+        zombie.getPersistentData().putInt(com.cybersicilian.exile_core.event.MobLevels.TAG, 42);
+        Bestiary.study(p, zombie, 5);
+        BestiaryView.Page page = Bestiary.view(p).pages().stream().filter(v -> v.entity().equals("minecraft:zombie")).findFirst().orElseThrow();
+        if (page.level() != 42) { helper.fail("Tagged zombie level was not displayed"); return; }
+        var restored = new BestiaryStudies();
+        restored.deserializeNBT(helper.getLevel().registryAccess(), Bestiary.studies(p).serializeNBT(helper.getLevel().registryAccess()));
+        if (restored.level(ZOMBIE, 3) != 42 || restored.count(ZOMBIE) != 5) {
+            helper.fail("Observed level or studies did not survive serialization"); return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void explorationNinetyNineFillsAPageInOneStudy(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         ExileXp.of(p).progress().restoreXp(Skill.EXPLORATION, XpCurve.xpForLevel(Bestiary.ONE_STUDY_LEVEL));

@@ -77,7 +77,6 @@ public final class BestiaryInit {
     /** A player's kill is a study of what died. */
     static void onDeath(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer killer) || killer instanceof FakePlayer || e.getEntity() instanceof Player) return;
-        Bestiary.study(killer, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()),
-                BestiaryConfig.studiesPerKill());
+        Bestiary.study(killer, e.getEntity(), BestiaryConfig.studiesPerKill());
     }
 }

@@ -18,7 +18,7 @@ but `MobCategory.MISC`) that have no page.
 | `entity` | yes | The entity type id, `namespace:path` |
 | `kind` | no (`monster`) | `monster`, `boss`, `creature`, `critter` (an animal that fits a jar, a cage or a bucket) or `townsfolk`: picks the default stages, the page's look and the filter it answers to |
 | `act` | no (0) | The act the creature belongs to, 0 to 12 |
-| `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. A monster spawned with Core's `exile_core:level` tag shows that instead |
+| `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. The last tagged level the player studied by killing, sketching or catching overrides it; otherwise the page default is shown |
 | `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found, or `#` biome or structure tags. It also decides whether a world shows the page at all (below), so list every place |
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |

@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Bestiary level observation** ([#242](https://github.com/cybersicilian/exilecraft/issues/242)): the most recently studied tagged creature supplies its page level for that player; kill, sketch and catch paths record it and the attachment persists it. Added a GameTest, not run: the sandbox denies the shared build queue. The held form, lectern, item art and five-kill client acceptance remain open; see handoff h-1a9c55.
+
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 766b4bb8); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).

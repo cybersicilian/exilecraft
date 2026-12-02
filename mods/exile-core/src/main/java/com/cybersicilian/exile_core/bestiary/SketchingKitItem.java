@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.bestiary;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -33,7 +32,7 @@ public final class SketchingKitItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.pass(stack);
         LivingEntity target = target(sp);
-        boolean sketched = target != null ? Bestiary.study(sp, BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()), 1) : Specimens.sketch(sp);
+        boolean sketched = target != null ? Bestiary.study(sp, target, 1) : Specimens.sketch(sp);
         if (!sketched) return InteractionResultHolder.fail(stack);
         sp.getCooldowns().addCooldown(this, BestiaryConfig.sketchCooldown());
         stack.hurtAndBreak(1, sp, LivingEntity.getSlotForHand(hand));

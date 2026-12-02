@@ -55,7 +55,7 @@ public final class CritterCatch {
         for (Watch w : List.copyOf(WATCHING)) {
             Entity t = w.target();
             if (t.getRemovalReason() == Entity.RemovalReason.DISCARDED && !(t instanceof LivingEntity l && l.isDeadOrDying())) {
-                Bestiary.study(w.player(), BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()), 1);
+                Bestiary.study(w.player(), t, 1);
             }
         }
         WATCHING.clear();
