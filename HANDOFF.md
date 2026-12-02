@@ -261,9 +261,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 13:05 MST** · me · `h-22afbb` — Saltcrust Flats gains salt crust, rock salt loot, salt lick and Frontier guarantee (#1710); generated assets checked. **Next:** Build and verify the flats and drops in game under #1659; build queue state directory was sandbox-blocked.
-
 - **2026-12-02 13:02 MST** · local-agent-mode-eng-journal · `h-87f2b8` — Every species but the Human has its own build, most with born parts and some with bare slots (c92f957c; tools/skins/forms.py, Build/Form in exile-rules, SpeciesBody and two mixins), and every species (its own head, drawn live), background, boon and flaw has a… **Next:** Ian looks at the species in a client (#1802); then cloaks, held items and Coilkin's legs (#1802). **Issues:** opened #1802.
 <!-- /composite:deltas -->
 
