@@ -146,6 +146,41 @@ A `Questline` is a pure record in `libs/exile-rules` `story`:
 A party shares its questlines (the quest party, #262). Nothing locks: a player who walks past a hook can take it up
 later, and the world can close a questline without them (the heir dies old; the rumour goes cold).
 
+**Built (#1655, `libs/exile-rules` `story`).** `Director.plan(StoryWorld, Config, Choices)` returns the questlines
+and any it turned down, with the reasons. `StoryWorld` reads the realm's end state, the world, and every event the
+history told.
+
+- **Hooks read the history whole**, as Dwarf Fortress's legends do. `Hooks` finds every wrong sworn and never settled
+  whose two houses still have rulers, plus standing claims, usurped titles, vassals' factions and live wars.
+  `Legacies` finds:
+  - heirlooms lost or taken;
+  - hungry towns, and towns sacked within living memory (`memoryYears`, 30);
+  - a fallen house's blood in a living one;
+  - figures with epithets, the grown children of the war dead, and sackers who still live;
+  - founders of houses raised on masterless seats;
+  - bargainer peoples' offers, aimed at a war enemy, a wronged house, or the strongest house of a people they are
+    always at odds with.
+- **Archetypes** are recovery, vengeance, board, investigation, succession, unrest, war line, inheritance, figure
+  arc, bargain and order line. An order line wraps the crisis of one of the most powerful houses in service that
+  earns Friend and Warden. The shape adds the reversal; Curse waits on curse facts in the history (#1665).
+- **Endings and rewards.** Each ending uses a different verb, and between them at least two approaches. Rewards are
+  only standing, R8 titles, heirlooms, coin from a real treasury and places; the `Reward` type cannot express XP.
+  Deeds are typed records for #1662.
+- **Checks and choices.** `Checks` turns down any questline that names something outside the ledger, has an
+  objective the server cannot test, or has two endings that share a verb. `Choices.seeded` is the pure default that
+  Jev replaces (#1656).
+- **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
+  four. A world with few houses fills its quota of 24 in further rounds of two per house.
+- **The test.** `StoryDirectorTest` prints seed 2027: 19 questlines (8 kinds plus order lines), none turned down,
+  read and planned in well under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 21 questlines, and nine
+  archetypes fire across them. Investigation needs a pact broken between two living houses and has not fired yet.
+  The same seed gives the same questlines.
+- **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
+  raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
+  wrongs and none between living houses. So the director also reads what outlives houses: towns in need, heirlooms,
+  new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
+  Ruins, tombs, battlefields and lairs become hooks once the director reads the site ledger (#1633, #1680).
+
 ## Deeds: the loop back into the world
 
 The world turn already reads what the game did: `WorldView` carries sieges fought on-screen, shocks and player orders.
@@ -247,7 +282,8 @@ wired in.
 1. **The director** (`libs/exile-rules` `story`): hooks, casting, archetypes, arc shapes, objectives, endings as
    deeds, template text keys. Done when a seeded 300-year history yields a dozen varied questlines that a test prints,
    every role resolves in the ledger, every questline has two endings by different verbs, and the same seed gives
-   the same questlines. [#1655](https://github.com/cybersicilian/exilecraft/issues/1655)
+   the same questlines. [#1655](https://github.com/cybersicilian/exilecraft/issues/1655), landed 2026-12-01
+   (§ What a questline is, Built).
 2. **The Exile AI service**: the `Writer` contract and fact check (`libs/exile-rules` `ai`), the Claude adapter and
    `ExileServices.ai()` in Exile Core, Jev claim checks, the answer store, budgets and `[ai]` config. Done when a fake
    writer's invented name is turned down for the template, a live run with keys writes and keeps one questline, and
