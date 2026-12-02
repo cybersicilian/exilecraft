@@ -259,7 +259,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 12:52 MST** · local-agent-mode-eng-journal · `h-cc1075` — Traits show icons on the Ledger's Self page (Ian: "traits need icons"; d9b35b83, #1733). **Next:** h-87f2b8 commits its flaw and background sprites, creation.txt and its skill_icons.py lines (until then a flaw row has no icon in a build from main); then look at the Self page in a client with the c…
 <!-- /composite:deltas -->
 
