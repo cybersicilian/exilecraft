@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Storage Drawers #76 partial:** restored Resonium-tag gates to wood drawers, controller, controller IO and density upgrades; the tag still uses amethyst pending #1528. Stockpile integration, AE2 cell filtering, trims, styling and in-world checks remain open in [#76](https://github.com/cybersicilian/exilecraft/issues/76). Later recipe rewrites can overwrite the gates; see `docs/progression/families/storage.md`.
+
 2026-12-02: **New icons for all 48 vanity clothes** (Ian; a39af03f, 92bcae45; [characters.md](docs/characters.md)); not seen in a client ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **More day than night at every latitude** (Ian: the cycle "more "natural" at all latitudes", "more daylight than night especially in the starting area"; [sky.md](docs/sky.md) § More day than night): the sky's pole is turned off the Foundry, the sun shows half its seasonal climb and leans toward you. The Foundry has a day of its own (53% to 64% of the clock, sunrise in the map's east), the prime meridian's equator at an equinox is still vanilla's. Sky tests pass; not booted ([#1688](https://github.com/cybersicilian/exilecraft/issues/1688)).
