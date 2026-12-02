@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 21:36 MST, by local-agent-mode-eng-journal: Place names come from Exile Core's name engine (3d8fe82a): each culture has a new land part and a wider place part; PeopleWords feeds them to the geography's voices and the landmarks; glued names over 12 letters become… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 21:37 MST, by local-agent-mode-eng-journal: Skald, the quest scripting language, designed (docs/quest-script.md; docs and issues only). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -214,11 +214,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 21:37 MST** · local-agent-mode-eng-journal · `h-c6bfd2` — Skald, the quest scripting language, designed (docs/quest-script.md; docs and issues only). **Next:** #1723 (Skald P0): Curve IR, laws and the first compiler round trip, plus the syntax comparison. **Issues:** opened #1722, #1723.
 - **2026-12-01 21:36 MST** · local-agent-mode-eng-journal · `h-fd43c3` — Place names come from Exile Core's name engine (3d8fe82a): each culture has a new land part and a wider place part; PeopleWords feeds them to the geography's voices and the landmarks; glued names over 12 letters become two words. **Next:** See the new names in a world (next export or boot). **Issues:** opened #1717.
 - **2026-12-01 21:34 MST** · local-agent-mode-eng-journal · `h-1e0eb7` — RimWorld is worked into the Exile AI design (880c6bd9, docs only): docs/exile-ai.md § RimWorld's part maps the storyteller, threat points, incident mix, signs, breaks, memories, ties, backstories and tales onto what Legends has, and § The pace sets one tensio… **Next:** #1718 (one pace, pure rules first), then #1719 (riches and easing) and #1720 (breaks); #1721 (townsfolk with a past) waits on #1421. **Issues:** opened #1718, #1719, #1720, #1721.
 - **2026-12-01 21:29 MST** · local-agent-mode-eng-journal · `h-724aae` — Late delta: place names have no leading "the" and no two share a name (4079cac7; docs fbb4fc67): geo/NameBook, saved by world/places/NameLedger. **Next:** Names and the queue's run-task path are unbooted; a fresh world-map export shows the names. **Late for:** `h-2b55ea`.
 - **2026-12-01 21:29 MST** · local-agent-mode-eng-journal · `h-cd3db0` — The ten ring biomes are on main (c6ca190f, #1659): palette-only, ground by the new ground_cover feature; built, 196 tests pass, not booted. **Next:** Export a fresh world and check the ten stand on their like ground and are no ghosts (#1659). **Issues:** opened #1708, #1709, #1710, #1711, #1712, #1713, #1714, #1715.
-- **2026-12-01 21:15 MST** · local-agent-mode-eng-journal · `h-28e851` — Character creation is BG3-style (#1704, 17677ed0): page tabs (Species, Background, Traits, Look), the sleeper on its plinth in the middle (drag to turn, species height), a character sheet on the right, Wake from any page, Next, Roll all. **Next:** #1645: boot the sleepers with the new sheet's checks (commented on the issue). **Issues:** opened #1704, #1707.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
