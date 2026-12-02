@@ -20104,6 +20104,7 @@
 ["nature","exile_wilderness:sea_fan","Sea Fan","block",0,"Crests of the Barrier Reef","keep","","","",""],
 ["nature","exile_wilderness:urchin","Sea Urchin","block",0,"Crests of the Barrier Reef; tide pools","keep","","","",""],
 ["nature","exile_wilderness:urchin_roe","Urchin Roe","item",0,"Broken from a sea urchin","keep","","","",""],
+["nature","exile_wilderness:salt_crust","Salt Crust","block",3,"Saltcrust Flats surface and brine pools","keep","","","",""],
 ["nether","eternalnether:*","Eternal Nether blocks and items (anything not listed)","block",4,"The Nether (Act 4: the Foundry Keeper's portal)","keep","","","",""],
 ["nether","eternalnether:*_spawn_egg","Spawn eggs","item",4,"Creative only","hide","","","",""],
 ["nether","eternalnether:*withered_blackstone*","Withered blackstone set","block",4,"The Nether (Act 4: the Foundry Keeper's portal); pieces at the masonry table","keep","construction","22","exile:masonry_table",""],
