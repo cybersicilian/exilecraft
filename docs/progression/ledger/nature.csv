@@ -1516,3 +1516,7 @@ exile_wilderness,exile_wilderness:death_cap,White Button (death cap),block,0,"Wo
 exile_wilderness,exile_wilderness:truffle,Truffle,item,0,"Dug from ripe truffle earth, or rooted up by a pig on a lead",,,,keep,none,,verb: is hunted by nose: pigs and boars find it (#1776)
 exile_wilderness,exile_wilderness:truffle_earth,Disturbed Earth,block,0,In woodland dirt; cracked while a truffle is ripe in it,,,,keep,none,,verb: buries a truffle: shovel it while ripe
 exile_wilderness,exile_wilderness:spore_paper,Spore Print,block,0,"A cap and a sheet of paper laid on a flat top, left through a night",,,,keep,none,,verb: prints: the spore colour tells food from poison
+exile_wilderness,exile_wilderness:anemone,Sea Anemone,block,0,Crests of the Barrier Reef; tide pools,,,,keep,none,,"verb: hosts: keeps a clownfish beside it, and takes another in time (#1782)"
+exile_wilderness,exile_wilderness:sea_fan,Sea Fan,block,0,Crests of the Barrier Reef,,,,keep,none,,verb: dresses a tank: stands in any lit water (#1782)
+exile_wilderness,exile_wilderness:urchin,Sea Urchin,block,0,Crests of the Barrier Reef; tide pools,,,,keep,none,,verb: pricks what treads on it; broken open it gives roe (#1782)
+exile_wilderness,exile_wilderness:urchin_roe,Urchin Roe,item,0,Broken from a sea urchin,,,,keep,none,,verb: raw seafood (#1782)

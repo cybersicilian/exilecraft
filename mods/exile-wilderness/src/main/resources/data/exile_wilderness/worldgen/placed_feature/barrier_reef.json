@@ -1,0 +1,8 @@
+{
+  "feature": "exile_wilderness:barrier_reef",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

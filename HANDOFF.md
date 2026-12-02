@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:35 MST, by me: Fixed #1714: Wake generation leaves the polished chalk CTM blockstate to the texture family; both generators and the family check pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:41 MST, by local-agent-mode-eng-journal: Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,17 +66,21 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); nothing redrawn yet ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
+2026-12-02: **Speech bubbles are dark panels, Jade's box is at the top left** (Ian; 3b1110fd; `cue/client/SpeechRenderer`, `pack/config/jade`): compiled, not seen in a client ([#672](https://github.com/cybersicilian/exilecraft/issues/672)).
+
+2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
+
+2026-12-02: **New icons for all 48 vanity clothes** (Ian; a39af03f, 92bcae45; [characters.md](docs/characters.md)); not seen in a client ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **More day than night at every latitude** (Ian: the cycle "more "natural" at all latitudes", "more daylight than night especially in the starting area"; [sky.md](docs/sky.md) § More day than night): the sky's pole is turned off the Foundry, the sun shows half its seasonal climb and leans toward you. The Foundry has a day of its own (53% to 64% of the clock, sunrise in the map's east), the prime meridian's equator at an equinox is still vanilla's. Sky tests pass; not booted ([#1688](https://github.com/cybersicilian/exilecraft/issues/1688)).
 
-2026-12-02: **A new world's history is made at creation when the simulation is linked** (Ian: "Yes, start #1421"; b0ea3596, 8cbbe965, [#1421](https://github.com/cybersicilian/exilecraft/issues/1421); [lore-generation.md](docs/lore-generation.md)): `RealmLands` reads the map as lands, the four peoples are data (`legends/realm/peoples/`), `RealmHistory` waits for the link before the spawn is prepared, `/legends realm` shows who holds the land. `RealmLandsTest` (seed 2027): 101 lands, 475 sites, 405 Chronicle lines. Not seen in a world, not booted. The link ([#1755](https://github.com/cybersicilian/exilecraft/issues/1755), [spacetime.md](docs/spacetime.md)) is off by default, works against a local server, and nothing is on Maincloud.
+2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); nothing redrawn yet ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
 
 2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 78 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 80 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -142,7 +146,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1503](https://github.com/cybersicilian/exilecraft/issues/1503) The Ledger as a journal: left are the GUI scales 2 to 4 in the full pack and limbs with First Aid. [#1759](https://github.com/cybersicilian/exilecraft/issues/1759) the HUD's body figure per species. [#1412](https://github.com/cybersicilian/exilecraft/issues/1412) Meals and Chart to one line a row.
 - [#1758](https://github.com/cybersicilian/exilecraft/issues/1758) The Ledger as recipe viewer: first client look, full pack and joined server. [#1771](https://github.com/cybersicilian/exilecraft/issues/1771) dim slots that miss the search. [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) heap with one index. [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) biome icons seen.
 - [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
-- [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
+- [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights, lighter pain and medicine effects (First Aid at 30%, bc755d6c), and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
@@ -241,9 +245,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-02 12:41 MST** · local-agent-mode-eng-journal · `h-f07879` — Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. **Next:** Look at the bubble near and far with shaders on, and at Jade's place, in the next client session (#672).
 - **2026-12-02 12:35 MST** · me · `h-e931c8` — Fixed #1714: Wake generation leaves the polished chalk CTM blockstate to the texture family; both generators and the family check pass. **Next:** Close #1714 after this branch lands.
-- **2026-12-02 12:34 MST** · local-agent-mode-eng-journal · `h-b04409` — #1784 dawn mist and rainbows (2c1987bc), #1785 moss on the shaded side (95e5ffb8) and #1776 woodland mushrooms (a37f129f, with c21588c7 restoring six shared files' lines a37f129f dropped) are on main; rules tests pass, no GameTest of theirs or client look rec… **Next:** Read ShadeMossGameTest and WildMushroomGameTest in the next wilderness GameTest run, the client look at mist, rainbow and moss, run tools/progression/regen.sh, then build #1782 from its comment once…
-- **2026-12-02 12:33 MST** · local-agent-mode-eng-journal · `h-5e045b` — More day than night at every latitude (c3644bea): the sky's pole is turned off the Foundry (poleTurn 50°), the sun shows half its seasonal climb (sunSwing) and leans 20° toward each place (sunLean), in libs/exile-rules sky/ (Sky, SkyCalibration, ShadedSide). **Next:** #1688 boot and look check (sunrise at the Foundry, dark nights, no jump round the still point).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
