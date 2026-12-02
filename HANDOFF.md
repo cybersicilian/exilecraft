@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:51 MST, by local-agent-mode-eng-journal: Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:55 MST, by local-agent-mode-eng-journal: Zombie villagers are zombie townsfolk (99bc7e8e, local main): minecraft:zombie_villager keeps its id and is drawn by the townsfolk kit (ZombieFolkRenderer; FolkRenderer now takes who a mob is drawn as, registered with F… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -87,9 +87,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
 
-2026-12-02: **Zombie villagers are zombie townsfolk** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815); [townsfolk-and-merchants.md](docs/townsfolk-and-merchants.md)): `minecraft:zombie_villager` keeps its id and is drawn by the townsfolk kit (`ZombieFolkRenderer`), named and described to match. Compiled, unit tested, not seen in a client; townsfolk killed by zombies don't turn.
+2026-12-02: **Zombie villagers are zombie townsfolk** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id. Compiled, unit tested, not seen in a client.
 
-2026-12-02: **Townsfolk's and pre-placed beds don't make a home, and inns let rooms** (Ian; 9e5646bf, [#1793](https://github.com/cybersicilian/exilecraft/issues/1793); [houses.md](docs/houses.md)): the place is judged, not the bed (`OthersBeds`, `BedRights`), so breaking and re-placing it changes nothing. Anyone of the town inside an inn lets its nearest free room for a week (`Lettings`, `Leases`). Compiles, unit tests pass, not seen in a game ([#1804](https://github.com/cybersicilian/exilecraft/issues/1804)).
+2026-12-02: **Townsfolk's and pre-placed beds don't make a home, and inns let rooms** (Ian; 9e5646bf, [#1793](https://github.com/cybersicilian/exilecraft/issues/1793); [houses.md](docs/houses.md)): compiles, unit tests pass, not seen in a game ([#1804](https://github.com/cybersicilian/exilecraft/issues/1804)).
 
 2026-12-02: **Everyone who keeps a shop has Shop in both talk boxes, and only they speak of prices** (Ian; a61f4381; `TownShop.keeps`, `TownShop.serve`): built, unit tests pass; its GameTest (`TownShopGameTest`) not run, not booted. Next: [#1801](https://github.com/cybersicilian/exilecraft/issues/1801), a worker's prices don't follow their mood as they say.
 
@@ -206,7 +206,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1517](https://github.com/cybersicilian/exilecraft/issues/1517) Gemstones, every gem a mineral: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) rename, [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) new kinds, [#1511](https://github.com/cybersicilian/exilecraft/issues/1511) hook bonuses, [#1508](https://github.com/cybersicilian/exilecraft/issues/1508) sprites, [#1512](https://github.com/cybersicilian/exilecraft/issues/1512) finds, [#683](https://github.com/cybersicilian/exilecraft/issues/683) parcels on the wheel, [#1513](https://github.com/cybersicilian/exilecraft/issues/1513) pockets, [#1514](https://github.com/cybersicilian/exilecraft/issues/1514) critters, [#1515](https://github.com/cybersicilian/exilecraft/issues/1515) staves, [#1516](https://github.com/cybersicilian/exilecraft/issues/1516) ruby rod and sapphire glass, [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) grown stones.
 - The Scintillant Sands and the ziggurat: [#1556](https://github.com/cybersicilian/exilecraft/issues/1556) first boot and GameTest, [#1557](https://github.com/cybersicilian/exilecraft/issues/1557) pack rosters for its themes, [#1558](https://github.com/cybersicilian/exilecraft/issues/1558) prefab loot in the upper bands, [#1559](https://github.com/cybersicilian/exilecraft/issues/1559) biome icon and art pass.
 - [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) Boot sweep: the 103 issues whose code waits on a game.
-- [#1815](https://github.com/cybersicilian/exilecraft/issues/1815) Zombie townsfolk: the client look, whether the killed turn (Ian), Goety's servant.
+- [#1815](https://github.com/cybersicilian/exilecraft/issues/1815) Zombie townsfolk: client look, whether the killed turn (Ian).
 - [#1749](https://github.com/cybersicilian/exilecraft/issues/1749) Townsfolk, travellers, specialists and shades on the character kit: the client check.
 - [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) Sprites to the style guide: shared draft fitter, then item icons set by set.
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
@@ -280,9 +280,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 13:51 MST** · local-agent-mode-eng-journal · `h-666f47` — Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run.
-- **2026-12-02 13:50 MST** · local-agent-mode-eng-journal · `h-148e68` — b54733a2: RingInstaller samples the climate map before wrapping it, so Alex's Caves can find the overworld (0 of 36,344 generated chunks held its biomes); its Tectonic warning off; Better Clouds' GPU message key corrected. **Next:** #1812: fresh-world check that cave biomes generate, CSC notice, voice chat macOS message (Ian's call). **Issues:** opened #1812.
-- **2026-12-02 13:47 MST** · local-agent-mode-eng-journal · `h-93a346` — #1782: biome_audit.py reads the Barrier Reef as sea and --check flags a shared sea biome that is a ghost (8ea98165, not pushed; tried on a made-up export only). **Next:** #1782, on Ian's word: a fresh world export with biome_audit.py --check (and #1659's ring biomes), the barrier-reef tour, the tide-pool critter to tank.
+- **2026-12-02 13:55 MST** · local-agent-mode-eng-journal · `h-cddf78` — Zombie villagers are zombie townsfolk (99bc7e8e, local main): minecraft:zombie_villager keeps its id and is drawn by the townsfolk kit (ZombieFolkRenderer; FolkRenderer now takes who a mob is drawn as, registered with FolkRenderer::of), named Zombie Townsfolk… **Next:** #1815: the client look; Ian's call on whether townsfolk killed by zombies turn; Goety's zombie villager servant. **Issues:** opened #1815.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
