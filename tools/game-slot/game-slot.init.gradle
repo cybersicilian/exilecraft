@@ -2,9 +2,11 @@
 // applies to every checkout, worktree and clone, old branches included. Two queues (Ian: one game at a time, 29 Nov;
 // a queue for the builds, 2026-12-01, after parallel builds rebooted the Mac):
 //  - The build slot (build-slot.sh beside this file): an exilecraft build (a directory with pack/pack.toml and mods/
-//    at or above where Gradle starts) takes a slot when its first task runs and frees it when the build ends. The
-//    wait happens in a task action, not while the build configures, so it works under the configuration cache
-//    (which forbids starting a process during configuration, and skips configuration on a cache hit).
+//    at or above where Gradle starts) takes a slot before its first task and frees it when the build ends; one build
+//    at a time in a checkout (#1706). The wait happens in the tasks' onlyIf, not while the build configures, so it
+//    works under the configuration cache (which forbids starting a process during configuration, and skips
+//    configuration on a cache hit). Not in an action: a task from the build cache writes its outputs without one,
+//    and up-to-date checks made before the wait would look at folders another build is still writing.
 //  - The game slot (game-slot.sh): every NeoForge ModDevGradle run task (runClient, runServer, runGameTestServer,
 //    runData) waits for this machine's game slot first. A run task frees its build slot before that wait, so a game
 //    never holds up the builds.
@@ -14,6 +16,7 @@ import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.services.BuildService
 import org.gradle.api.services.BuildServiceParameters
+import org.gradle.api.specs.Spec
 
 def here = buildscript.sourceFile.canonicalFile.parentFile
 def slotScript = new File(here, 'game-slot.sh')
@@ -45,7 +48,7 @@ class SlotScript {
 }
 
 /**
- * This build's place in the queue: taken by the first task that runs, freed when the build ends (Gradle closes every
+ * This build's place in the queue: taken before the first task, freed when the build ends (Gradle closes every
  * build service then). The owner is the Gradle daemon, which runs one build at a time.
  */
 abstract class ExileBuildSlot implements BuildService<Params>, AutoCloseable {
@@ -75,8 +78,8 @@ abstract class ExileBuildSlot implements BuildService<Params>, AutoCloseable {
     }
 }
 
-/** The task action that waits for the slot: a class, not a closure, so the configuration cache can store it. */
-class TakeBuildSlot implements Action<Task> {
+/** The onlyIf that waits for the slot, always true: a class, not a closure, so the configuration cache can store it. */
+class TakeBuildSlot implements Spec<Task> {
     private final Provider<ExileBuildSlot> slot
 
     TakeBuildSlot(Provider<ExileBuildSlot> slot) {
@@ -84,8 +87,9 @@ class TakeBuildSlot implements Action<Task> {
     }
 
     @Override
-    void execute(Task task) {
+    boolean isSatisfiedBy(Task task) {
         slot.get().hold()
+        return true
     }
 }
 
@@ -120,7 +124,7 @@ if (exileRoot(start) != null && System.getenv('EXILE_BUILD_SLOT_OFF') == null) {
             tasks.configureEach { Task t ->
                 if (!isRunTask(t)) {
                     t.usesService(slot)
-                    t.doFirst(take)
+                    t.onlyIf(take)
                 }
             }
         }
