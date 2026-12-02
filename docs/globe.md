@@ -125,8 +125,8 @@ Shown on vanilla's F3 (`geo/client/GeoClient`), BetterF3's coordinate lines and 
 `mixin/betterf3`, `mixin/gravestone`), the Ledger's places and library finds, and both web maps (`tools/globe`,
 the world map viewer), which keep the blocks beside it in grey. Directions (F3's Facing, the Ledger's "a way NE")
 keep the map's compass (Ian, #1630): north is −z, where the vanilla compass agrees. The sun now follows the globe
-([sky.md](sky.md)) and rises in true east, so it agrees with the map's compass only on the prime meridian; whether
-headings follow it is [#1690](https://github.com/cybersicilian/exilecraft/issues/1690).
+([sky.md](sky.md)) and rises in true east, so it agrees with the map's compass only on the prime meridian; headings
+keep the map's compass all the same (Ian, [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)).
 
 ## The sky
 
