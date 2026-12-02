@@ -483,7 +483,9 @@ about 10,000 blocks radius, and set a world border"). `mods/exile-wilderness` wr
 source at server start (`world/rings/`), and the layout is data: `data/exile_wilderness/rings/overworld.json`.
 
 - **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
-  pick every column as before. The ring layer only filters, so terrain shape never changes.
+  pick every column as before. The ring layer only filters, so terrain shape never changes. A biome in
+  `#exile_wilderness:palette_only` is the exception: the climate map can never return it, so the ring layer's slot
+  sharing is the only thing that places it (#1654, docs/biome-expansion.md § 3).
 - **Rings** (acts confirmed against the ledger, DESIGN-CALLS "world generation: the rings"; the Reaches take no quadrant):
 
   | Ring | Radius | Acts | Brings |

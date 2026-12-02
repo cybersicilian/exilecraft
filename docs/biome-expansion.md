@@ -90,8 +90,11 @@ follows"):
 A new biome joins as data:
 
 - the biome JSON;
-- a **palette-only** registration in Exile Wilderness's TerraBlender region, at a climate point nothing reaches, so it
-  is a possible biome but appears only through slot sharing (#1654);
+- a row in `#exile_wilderness:palette_only` (built, #1654). Exile Wilderness's TerraBlender region adds each biome
+  in that tag at a climate point nothing reaches (`world/PaletteOnly`): five units out on all six axes, plus an
+  offset larger than any real slot's distance from any climate. So it is a possible biome (feature order and
+  structure checks cover it) that the climate map never returns, and it appears only through slot sharing. The rings
+  warn at start about a palette-only biome with no `like` row;
 - its ring list entry and `like` row.
 
 Each also owes:
@@ -218,7 +221,7 @@ toured like the first wave (biomes.md § Microbiomes). Two new shapes are needed
 
 1. **Slot sharing** (built). Next: one boot, a world-map export, the audit, then tuning `ecoregion_size`, `reach` and
    `most` until the targets are met (#1653).
-2. **Mechanisms:** palette-only registration (#1654), then less sea with the sea shared (#1657).
+2. **Mechanisms:** palette-only registration (built, #1654), then less sea with the sea shared (#1657).
 3. **The ten drafted biomes** (#1659), which unblock the dye plants and gem homes.
 4. **New land, sea and coast biomes** (#1661, #1663, #1667).
 5. **Depth and detail:** altitude bands (#1668), cave biomes (#1669), sub-biomes (#1670), microbiomes (#1671).

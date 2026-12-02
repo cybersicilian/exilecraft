@@ -251,6 +251,14 @@ public final class RingInstaller {
                 out.put(h.get(0), h.get(1));
             }
         }
+        // A palette-only biome has no ground of its own on the climate map: without a like row it would share slots
+        // by its climate alone, wherever that falls.
+        biomes.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(b -> {
+            if (!out.containsKey(b)) {
+                ExileWilderness.LOGGER.warn("Overworld rings: palette-only biome {} has no slot_sharing.like row, so it "
+                        + "shares slots by its climate alone.", RingBiomeSource.keyName(b));
+            }
+        }));
         return out;
     }
 

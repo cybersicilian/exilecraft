@@ -1,0 +1,4 @@
+{
+  "_comment": "Palette-only biomes (#1654, docs/biome-expansion.md § 3): each is registered in Exile Wilderness's TerraBlender region at a climate point nothing reaches (world/PaletteOnly), so it is a possible biome (feature order and structure checks cover it) but the climate map never returns it. Only the ring layer's slot sharing places it, on the ground of the biome its rings/overworld.json slot_sharing.like row names; list it in a ring as well. Adding a biome is its biome JSON, a row here, its like row and its ring entry.",
+  "values": []
+}
