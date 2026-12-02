@@ -31,5 +31,6 @@
   "mod_09": {"grid": [5, 4], "cells": ["@rebuff", "@restore", "@dragonfall", "@dreambound", "@entangled", "@entwined", "@rugged", "@skyfall", null, "@flamestance", "@fireborn", "@self_destructive", "@balm_of_sssss", "@boon_of_sssss", "@chrysophilite", "@shell_gut", "@shulker_box", "@slow_bones", "@strong_bones", "@savory"]},
   "mod_10": {"grid": [5, 4], "cells": ["@scrumptious", "@tasty", "@blaze_disguise", "@spider_disguise", "@cave_spider_disguise", "@creeper_disguise", "@drowned_disguise", "@enderman_disguise", "@husk_disguise", "@piglin_disguise", "@piglin_brute_disguise", "@zombified_piglin_disguise", "@skeleton_disguise", "@stray_disguise", "@wither_skeleton_disguise", "@zombie_disguise"]},
   "redo_01": {"grid": [4, 3], "cells": ["cloak", "beetle", "lips", "keg", "mask", "sneeze", "arch_portal", "hand", null, "cave_mouth", "scope", null]},
-  "redo_02": {"grid": [4, 3], "cells": ["telescope", "helix", null, "vampire_bat", "smashed_pot", "shackles", "stump", "bear_trap", "claw", "broken_bottle", "ear", "bust"]}
+  "redo_02": {"grid": [4, 3], "cells": ["telescope", "helix", null, "vampire_bat", "smashed_pot", "shackles", "stump", "bear_trap", "claw", "broken_bottle", "ear", "bust"]},
+  "redo_03": {"grid": [2, 2], "cells": ["grimoire", "target_ring", "@decay", "@turtles_grace"]}
 }
