@@ -2,7 +2,7 @@
   "skill": "bounty_hunting",
   "area": "odd",
   "discovered": "New skill: Bounty Hunting. Dead or alive. Alive pays better.",
-  "trained_by": "hunting down a named raid leader (Legends' raider who escapes and comes back; the kill that drops its trophy), more for each time it escaped. When the law's board (#1427) carries wanted posters for raid leaders, faction captains and Wreckers captains, claiming one trains it too. Never players.",
+  "trained_by": "killing named raid leaders, and claiming their bounties",
   "stations": "None",
   "root": {
     "name": "Bounty Hunting",
@@ -35,7 +35,7 @@
     },
     {
       "level": 99,
-      "text": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title (R8)"
+      "text": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title"
     }
   ],
   "branches": [

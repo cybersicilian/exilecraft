@@ -2,7 +2,7 @@
   "skill": "lockpicking",
   "area": "odd",
   "discovered": "New skill: Lockpicking. Every door is a suggestion.",
-  "trained_by": "picking a lock that keeps you out (a townsfolk door or chest at night, a law-owned room): more for brass and steel locks than iron (exile/act_xp/lockpicking.json). Never a player's lock.",
+  "trained_by": "picking townsfolk's locks, more for harder ones",
   "stations": "None",
   "root": {
     "name": "Lockpicking",

@@ -2,7 +2,7 @@
   "skill": "eating",
   "area": "odd",
   "discovered": "New skill: Eating. You've been in training for this your whole life.",
-  "trained_by": "finishing a dish, more for one you've never eaten and for big ones (use-item finish on food). Meals keep feeding the XP multiplier as they do now.",
+  "trained_by": "eating, especially large dishes and ones new to you",
   "stations": "None",
   "root": {
     "name": "Eating",

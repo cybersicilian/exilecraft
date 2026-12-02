@@ -2,7 +2,7 @@
   "skill": "allergies",
   "area": "odd",
   "discovered": "New skill: Allergies. Bless you. Bless you. Bless you.",
-  "trained_by": "sneezing: a small chance each second you stand in a flower field or near bees in spring (a pollen check on the stamina tick, with Serene Seasons' season). The sneeze is a short stagger and a sound.",
+  "trained_by": "sneezing in flower fields and near bees in spring",
   "stations": "None",
   "root": {
     "name": "Allergies",

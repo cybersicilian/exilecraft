@@ -2,7 +2,7 @@
   "skill": "riding",
   "area": "odd",
   "discovered": "New skill: Riding. The horse did most of the work, but sure.",
-  "trained_by": "distance ridden on a living mount (the vanilla stat, read on the stamina tick). Husbandry still trains on breeding.",
+  "trained_by": "distance ridden on a living mount",
   "stations": "None",
   "root": {
     "name": "Riding",

@@ -2,7 +2,7 @@
   "skill": "last_legs",
   "area": "odd",
   "discovered": "New skill: Last Legs. By our count you should be dead. Noted.",
-  "trained_by": "surviving a hit that leaves you under a tenth of your health.",
+  "trained_by": "surviving hits that leave you under a tenth of your health",
   "stations": "None",
   "root": {
     "name": "Last Legs",

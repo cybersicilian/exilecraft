@@ -2,7 +2,7 @@
   "skill": "running_away",
   "area": "odd",
   "discovered": "New skill: Running Away! Bravery is a stat for other people.",
-  "trained_by": "a hostile losing track of you while you're under half health.",
+  "trained_by": "escaping a hostile while under half health",
   "stations": "None",
   "root": {
     "name": "Running Away",

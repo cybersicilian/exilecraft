@@ -2,7 +2,7 @@
   "skill": "intimidation",
   "area": "odd",
   "discovered": "New skill: Intimidation. Nice shop. Shame if something happened to it.",
-  "trained_by": "someone backing down from your threat: crouch and face a witness, a merchant or a weak hostile with a weapon drawn (use-on-entity, one check of your gear and group against theirs). A witness backs off, a merchant drops a price with a grudge, a weak hostile flees. Standing with the town dips a little each time.",
+  "trained_by": "threatening witnesses, merchants and weak hostiles into backing down",
   "stations": "None",
   "root": {
     "name": "Intimidation",

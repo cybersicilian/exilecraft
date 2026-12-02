@@ -186,8 +186,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                     CompoundTag b = new CompoundTag();
                     b.putString("text", def.bonusText().getOrDefault(stat, stat));
                     double now = ExileSkills.bonus(player, stat);
-                    b.putString("value", at99 >= 2 ? String.format(Locale.ROOT, "%+.1f", now)
-                            : String.format(Locale.ROOT, "%+.1f%%", now * 100));
+                    b.putString("value", at99 >= 2 ? String.format(Locale.ROOT, "%.1f", now)
+                            : String.format(Locale.ROOT, "%.1f%%", now * 100));
                     bonuses.add(b);
                 });
                 k.put("bonuses", bonuses);

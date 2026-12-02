@@ -7,7 +7,7 @@
       "kit": [
         {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "exile_core:bandage", "count": 2}],
-      "flaw": "notorious", "flaw_text": "townsfolk start one step cooler"
+      "flaw": "notorious", "flaw_text": "townsfolk start out liking you less"
     },
     {
       "id": "woodsman", "name": "Woodsman", "group": "warrior", "head_start": ["logging", "archery"],
@@ -19,7 +19,7 @@
     },
     {
       "id": "gunhand", "name": "Gunhand", "group": "warrior", "head_start": ["gunnery", "gunsmithing"],
-      "kit_text": "a gun lock and a horn of powder",
+      "kit_text": "a gun lock and gunpowder",
       "kit": [
         {"id": "exile_tinkers:gun_lock", "count": 1},
         {"id": "minecraft:gunpowder", "count": 8}],
@@ -27,11 +27,11 @@
     },
     {
       "id": "pit_fighter", "name": "Pit fighter", "group": "warrior", "head_start": ["warrior", "throwing"],
-      "kit_text": "two throwing knives and a battered helm",
+      "kit_text": "two throwing knives and a traveller's helmet",
       "kit": [
         {"id": "exile_tinkers:throwing_knife", "count": 2, "materials": ["tconstruct:flint"]},
         {"id": "tconstruct:travelers_helmet", "count": 1}],
-      "flaw": "glass_bones", "flaw_text": "falls hurt half again as much"
+      "flaw": "glass_bones", "flaw_text": "falls hurt you 50% more"
     },
     {
       "id": "footpad", "name": "Footpad", "group": "warrior", "head_start": ["lockpicking", "throwing"],
@@ -39,15 +39,15 @@
       "kit": [
         {"id": "exile_core:lockpick", "count": 4},
         {"id": "exile_tinkers:throwing_knife", "count": 1, "materials": ["tconstruct:flint"]}],
-      "flaw": "thin_skinned", "flaw_text": "cold bites half again as deep"
+      "flaw": "thin_skinned", "flaw_text": "cold hurts you 50% more"
     },
     {
       "id": "cloistered", "name": "Cloistered", "group": "warrior", "head_start": ["agility", "dodging"],
-      "kit_text": "bandages and herb tea, and no weapon",
+      "kit_text": "bandages and herb tea",
       "kit": [
         {"id": "exile_core:bandage", "count": 4},
         {"id": "exile_core:herb_tea", "count": 3}],
-      "flaw": "pressure_shy", "flaw_text": "the Deep's pressure and the Welkin's thin air sicken you twice as fast"
+      "flaw": "pressure_shy", "flaw_text": "pressure sickness sets in twice as fast, in the Deep and the Welkin"
     },
     {
       "id": "chorister", "name": "Chorister", "group": "zealot", "head_start": ["performance", "warding"],
@@ -74,26 +74,26 @@
     },
     {
       "id": "spellsword", "name": "Spellsword", "group": "spellblade", "head_start": ["warrior", "channeling"],
-      "kit_text": "a flint sword and two scrolls of magic missile",
+      "kit_text": "a flint sword and two Magic Missile scrolls",
       "kit": [
         {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:magic_missile", "index": 0, "level": 1, "locked": true}]}}}],
-      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in sooner"
+      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in 50% faster"
     },
     {
       "id": "hexshot", "name": "Hexshot", "group": "spellblade", "head_start": ["archery", "arcana"],
-      "kit_text": "a sling and two scrolls of firebolt",
+      "kit_text": "a sling and two Firebolt scrolls",
       "kit": [
         {"id": "exile_tinkers:sling", "count": 1},
         {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:firebolt", "index": 0, "level": 1, "locked": true}]}}}],
-      "flaw": "burn_scarred", "flaw_text": "15% more fire damage"
+      "flaw": "burn_scarred", "flaw_text": "fire hurts you 15% more"
     },
     {
       "id": "hedge_mage", "name": "Hedge mage", "group": "mage", "head_start": ["channeling", "arcana"],
-      "kit_text": "three lightning scrolls",
+      "kit_text": "three Lightning Bolt scrolls",
       "kit": [
         {"id": "irons_spellbooks:scroll", "count": 3, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:lightning_bolt", "index": 0, "level": 1, "locked": true}]}}}],
-      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in sooner"
+      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in 50% faster"
     },
     {
       "id": "hedge_chemist", "name": "Hedge chemist", "group": "mage", "head_start": ["alchemy", "foraging"],
@@ -105,20 +105,20 @@
     },
     {
       "id": "sexton", "name": "Sexton", "group": "mage", "head_start": ["grave_robbing", "summoning"],
-      "kit_text": "a flint mattock, bones and a scroll that raises them",
+      "kit_text": "a flint mattock, bones and a Raise Dead scroll",
       "kit": [
         {"id": "tconstruct:mattock", "count": 1, "materials": ["tconstruct:flint"]},
         {"id": "minecraft:bone", "count": 8},
         {"id": "irons_spellbooks:scroll", "count": 1, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:raise_dead", "index": 0, "level": 1, "locked": true}]}}}],
-      "flaw": "sickly", "flaw_text": "untreated wounds fester twice as fast"
+      "flaw": "sickly", "flaw_text": "untreated wounds get infected twice as fast"
     },
     {
       "id": "stormcaller", "name": "Stormcaller", "group": "mage", "head_start": ["storm_chasing", "channeling"],
-      "kit_text": "two scrolls of lightning and a copper rod",
+      "kit_text": "two Electrocute scrolls and a lightning rod",
       "kit": [
         {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:electrocute", "index": 0, "level": 1, "locked": true}]}}},
         {"id": "minecraft:lightning_rod", "count": 1}],
-      "flaw": "burn_scarred", "flaw_text": "15% more fire damage"
+      "flaw": "burn_scarred", "flaw_text": "fire hurts you 15% more"
     },
     {
       "id": "cartographer", "name": "Cartographer", "group": "adventurer", "head_start": ["exploration", "agility"],
@@ -126,15 +126,15 @@
       "kit": [
         {"id": "exile_core:sketching_kit", "count": 1},
         {"id": "minecraft:compass", "count": 1}],
-      "flaw": "restless", "flaw_text": "the same bed three nights running rests you less"
+      "flaw": "restless", "flaw_text": "three nights in the same bed rest you less"
     },
     {
       "id": "drifter", "name": "Drifter", "group": "adventurer", "head_start": ["tailoring", "trade"],
-      "kit_text": "a bedroll and a patched cloak",
+      "kit_text": "a sleeping bag and a cloak",
       "kit": [
         {"id": "camping:sleeping_bag_brown", "count": 1},
         {"id": "exile_core:cloak", "count": 1}],
-      "flaw": "rootless", "flaw_text": "a home's multiplier builds up slower"
+      "flaw": "rootless", "flaw_text": "your home's XP bonus builds up slower"
     },
     {
       "id": "fisher", "name": "Fisher", "group": "adventurer", "head_start": ["fishing", "throwing"],
@@ -146,7 +146,7 @@
     },
     {
       "id": "stockman", "name": "Stockman", "group": "adventurer", "head_start": ["husbandry", "hunting"],
-      "kit_text": "two leads and a sheaf of wheat",
+      "kit_text": "two leads and wheat",
       "kit": [
         {"id": "minecraft:lead", "count": 2},
         {"id": "minecraft:wheat", "count": 12}],
@@ -167,7 +167,7 @@
       "kit": [
         {"id": "minecraft:brush", "count": 1},
         {"id": "minecraft:spyglass", "count": 1}],
-      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in sooner"
+      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in 50% faster"
     },
     {
       "id": "skin_changer", "name": "Skin-changer", "group": "adventurer", "head_start": ["disguise", "hunting"],
@@ -175,12 +175,12 @@
       "kit": [
         {"id": "tconstruct:husk_head", "count": 1},
         {"id": "exile_core:raw_hide", "count": 4}],
-      "flaw": "thin_skinned", "flaw_text": "cold bites half again as deep"
+      "flaw": "thin_skinned", "flaw_text": "cold hurts you 50% more"
     },
     {
       "id": "unremembered", "name": "Unremembered", "group": "adventurer", "head_start": [],
-      "kit_text": "another life's, drawn at random",
-      "flaw": "sickly", "flaw_text": "untreated wounds fester twice as fast"
+      "kit_text": "another background's, at random",
+      "flaw": "sickly", "flaw_text": "untreated wounds get infected twice as fast"
     },
     {
       "id": "smith_s_apprentice", "name": "Smith's apprentice", "group": "trade", "head_start": ["smithing", "mining"],
@@ -189,7 +189,7 @@
         {"id": "minecraft:raw_copper", "count": 6},
         {"id": "minecraft:charcoal", "count": 16},
         {"id": "exile_core:unfired_pick_head_mould", "count": 1}],
-      "flaw": "burn_scarred", "flaw_text": "15% more fire damage"
+      "flaw": "burn_scarred", "flaw_text": "fire hurts you 15% more"
     },
     {
       "id": "field_engineer", "name": "Field engineer", "group": "trade", "head_start": ["engineering", "construction"],
@@ -215,7 +215,7 @@
       "kit": [
         {"id": "exile_legends:carving_chisel", "count": 1},
         {"id": "minecraft:amethyst_shard", "count": 3}],
-      "flaw": "delicate", "flaw_text": "15% more fall damage"
+      "flaw": "delicate", "flaw_text": "falls hurt you 15% more"
     }
   ]
 }

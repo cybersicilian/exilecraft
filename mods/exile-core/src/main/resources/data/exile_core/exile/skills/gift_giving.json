@@ -2,7 +2,7 @@
   "skill": "gift_giving",
   "area": "odd",
   "discovered": "New skill: Gift Giving. It's the thought that counts. We counted.",
-  "trained_by": "giving an item to a townsfolk, or dropping one that another player picks up (the thrower on the item).",
+  "trained_by": "giving items to townsfolk and other players",
   "stations": "None",
   "root": {
     "name": "Gift Giving",

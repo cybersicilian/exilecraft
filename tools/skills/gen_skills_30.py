@@ -19,13 +19,17 @@ and fixed here (STATS); only their level-99 figures come from the draft. Rerun a
     python3 tools/skills/gen_skills_30.py            # writes
     python3 tools/skills/gen_skills_30.py --check    # fails if the files would change
 
-Backgrounds are not skills any more: backgrounds/landfall.json is kept by hand (#1707, docs/characters.md).
+The lines the Ledger prints (what trains a skill, and any unlock, bonus or perk worded for players) come from
+player_text.json. Backgrounds are not skills any more: backgrounds/landfall.json is kept by hand (#1707, docs/characters.md).
 """
 
 import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from player_text import apply  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MD = ROOT / "docs/progression/perk-trees-30.md"
@@ -71,13 +75,6 @@ STATIONS = {
     "gemcutting": "Lapidary wheel, gunsmith's vise",
 }
 # Where the draft's prose doesn't say "Trained by ...", or the old line names a job that moved out.
-TRAINED = {
-    "arcana": "Running Resonance machines, growing focus crystals, inscribing spell pages and writing spellcraft circles",
-    "farming": "Planting in a crop's climate range, harvesting, and breeding crops and trees",
-    "channeling": "Casting with staves, wands and tomes, and spellcraft circles",
-    "summoning": "Commanding constructs, whips, sentries and a warband of clay soldiers in a fight: a hostile your "
-                 "minion kills pays you",   # #1050
-}
 # Fixed unlocks the draft changes in place for a skill otherwise kept (level: new text, or None to drop it).
 UNLOCK_EDITS = {
     "arcana": {45: "ring 5", 60: "read a found wand's deck without unravelling it"},
@@ -242,8 +239,6 @@ def unlocks_from(body, skill):
 
 
 def trained_from(body, skill):
-    if skill in TRAINED:
-        return TRAINED[skill]
     t = sentence(body, "Trained by")
     if not t:
         raise SystemExit(f"{skill}: no 'Trained by'")
@@ -291,13 +286,11 @@ def build():
             files[skill] = d
         elif skill in ("channeling", "summoning"):   # moves and bonus kept; branches rewritten
             d = json.loads(json.dumps(old[skill]))
-            d["trained_by"] = TRAINED[skill]
             d["unlocks"] = edited_unlocks(d["unlocks"], UNLOCK_EDITS.get(skill, {}))
             d["branches"] = branches_from(sec[skill], skill, by_name, moved)
             files[skill] = d
         elif skill in ("arcana", "farming"):
             d = json.loads(json.dumps(old[skill]))
-            d["trained_by"] = TRAINED[skill]
             d["bonuses"] = bonuses_from(sec[skill], skill)
             d["unlocks"] = edited_unlocks(d["unlocks"], UNLOCK_EDITS[skill])
             d["branches"] = branches_from(sec[skill], skill, by_name, moved)
@@ -309,6 +302,7 @@ def build():
                                branches_from(body, skill, by_name, moved))
     for skill, d in files.items():
         d["area"] = area_of[skill]
+        apply(d)
         ids = [n["id"] for b in d["branches"] for n in b["nodes"]]
         if len(ids) != len(set(ids)):
             raise SystemExit(f"{skill}: a node id repeats: {sorted(i for i in ids if ids.count(i) > 1)}")

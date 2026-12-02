@@ -1,7 +1,7 @@
 {
   "skill": "siegecraft",
   "area": "fight",
-  "trained_by": "Firing cannons and turrets by hand, loading munitions, setting charges and repairing defences during a raid",
+  "trained_by": "firing cannons and turrets by hand, loading munitions, setting charges, and repairing defences during a raid",
   "stations": "None",
   "root": {
     "name": "Siegecraft",

@@ -2,7 +2,7 @@
   "skill": "teaching",
   "area": "odd",
   "discovered": "New skill: Teaching. Those who can, do. Those who can also explain, get a skill.",
-  "trained_by": "a friend within 8 blocks gaining XP in a skill you're at least ten levels higher in (their XP event). It never gives the friend levels or XP; it trains you.",
+  "trained_by": "friends nearby training a skill you're at least ten levels ahead in",
   "stations": "None",
   "root": {
     "name": "Teaching",

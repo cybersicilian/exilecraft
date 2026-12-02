@@ -2,7 +2,7 @@
   "skill": "pest_control",
   "area": "odd",
   "discovered": "New skill: Pest Control. Somebody has to. Apparently it's you.",
-  "trained_by": "killing vermin: silverfish, endermites, Spawn's ants, cave spiders.",
+  "trained_by": "killing vermin: silverfish, endermites, ants and cave spiders",
   "stations": "None",
   "root": {
     "name": "Pest Control",

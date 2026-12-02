@@ -2,7 +2,7 @@
   "skill": "lying",
   "area": "odd",
   "discovered": "New skill: Lying. You were never here.",
-  "trained_by": "a lie believed: a guard who stops you over a mark, or an owner who accuses you, takes your denial, and a merchant takes your word that a marked good is yours.",
+  "trained_by": "guards, owners and merchants believing your lies",
   "stations": "None",
   "root": {
     "name": "Lying",

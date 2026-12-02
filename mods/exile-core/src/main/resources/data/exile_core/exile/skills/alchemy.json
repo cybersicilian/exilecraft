@@ -1,7 +1,7 @@
 {
   "skill": "alchemy",
   "area": "make",
-  "trained_by": "Steering a new brew on the cauldron map (full XP), repeating a recipe card by hand (a little), finishing brews",
+  "trained_by": "steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews",
   "stations": "Alchemy bench",
   "root": {
     "name": "Alchemy",
@@ -11,7 +11,7 @@
     {
       "stat": "alchemy.brew_strength",
       "at99": 0.4,
-      "text": "stronger and longer brews: a landing grades as if nearer the node's centre, and its effects last longer"
+      "text": "brew strength and duration"
     },
     {
       "stat": "alchemy.catch_radius",
@@ -30,7 +30,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4; the second ring clears"
+      "text": "ring 4 of the station grid; the map's second ring clears"
     },
     {
       "level": 30,
@@ -38,7 +38,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5; the third ring clears; a second finishing slot"
+      "text": "ring 5 of the station grid; the map's third ring clears; a second finishing slot"
     },
     {
       "level": 60,
@@ -46,7 +46,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6; the whole inner map clears (each far region clears once you've used its reagent)"
+      "text": "ring 6 of the station grid; the whole inner map clears"
     },
     {
       "level": 85,

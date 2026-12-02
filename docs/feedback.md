@@ -44,6 +44,19 @@ How, as agents' defaults:
 
 Where the pack falls short today: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733).
 
+## Plain words
+
+Ian, 2026-12-02: "Slop everywhere in character creation and in the journal." It holds for every line a player reads on
+the creation sheet and in the Ledger (skills, Notes, bestiary, page labels). How, as agents' defaults:
+
+- A line says what a thing is, does or needs, with its number. No aphorism, punchline or second sentence that turns the
+  first around ("Its owner disagrees with taking it").
+- No design notes: no act numbers, issue numbers, mod or config names, "in the pack", "vanilla", event or check names.
+  The skill docs are written for agents; what the Ledger prints comes from `tools/skills/player_text.json`, and the
+  skill generators stop on a design note.
+- No design labels ("Verb:", "Price:"), and nothing said twice on one screen.
+- Jokes stay where Ian asked for them: the discovery lines and joke perks of the niche skills.
+
 ## Use the cue kit (`exile_core/cue/Cue.java`)
 
 | Call | When | What the player sees |

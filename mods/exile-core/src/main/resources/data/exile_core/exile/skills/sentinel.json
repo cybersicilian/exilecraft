@@ -1,7 +1,7 @@
 {
   "skill": "sentinel",
   "area": "fight",
-  "trained_by": "Taking hits in armour, blocking, and holding a foe's attention",
+  "trained_by": "taking hits in armour, blocking, and holding a foe's attention",
   "stations": "None",
   "root": {
     "name": "Sentinel",

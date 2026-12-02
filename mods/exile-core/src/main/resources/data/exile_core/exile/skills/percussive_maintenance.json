@@ -2,7 +2,7 @@
   "skill": "percussive_maintenance",
   "area": "odd",
   "discovered": "New skill: Percussive Maintenance. Have you tried hitting it?",
-  "trained_by": "thumping a machine Create broke back into place: a fist or a blunt weapon on a block beside the spot a machine popped from (over-speed or a gear conflict) puts it back with a chance, picking up its dropped parts. Engineering's Field Repair wrench always works and trains Engineering.",
+  "trained_by": "hitting broken Create machines back into place",
   "stations": "None",
   "root": {
     "name": "Percussive Maintenance",

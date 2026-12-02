@@ -1,7 +1,7 @@
 {
   "skill": "fishing",
   "area": "settle",
-  "trained_by": "Catches, crates, the Netmender's quest fish",
+  "trained_by": "catching fish and crates, and the Netmender's quest fish",
   "stations": "None",
   "root": {
     "name": "Fishing",
@@ -38,7 +38,7 @@
     },
     {
       "level": 60,
-      "text": "lava fishing in the Nether, with that act's line"
+      "text": "lava fishing in the Nether"
     },
     {
       "level": 75,
@@ -105,7 +105,7 @@
         {
           "id": "fish_traps",
           "name": "Fish Traps",
-          "text": "passive traps, which thin the local stock before Act 7",
+          "text": "passive traps, which slowly thin the local stock",
           "level": 50
         },
         {

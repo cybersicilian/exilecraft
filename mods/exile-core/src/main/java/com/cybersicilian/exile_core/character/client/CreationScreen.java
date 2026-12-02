@@ -242,17 +242,14 @@ final class CreationScreen extends Screen {
         return switch (lists.indexOf(c)) { case 0 -> "species"; case 1 -> "background"; case 2 -> "boon"; default -> "flaw"; };
     }
 
-    /** The hovered entry written out; with nothing hovered, the page's own choice, or how its points work. */
+    /** The hovered entry written out. With nothing hovered, a line on the species (the sheet has the rest), or how trait points work. */
     private void details(GuiGraphics g, int x, int y, int w) {
         List<Component> lines = new ArrayList<>();
-        String f = focus != null ? focus : switch (page) {
-            case SPECIES -> draft.species == null ? null : "species:" + draft.species.id();
-            case BACKGROUND -> draft.background == null ? null : "background:" + draft.background.id();
-            default -> null;
-        };
+        String f = focus;
         if (page == Page.LOOK) {
             if (look.hovered != null) lines.add(look.hovered.copy().withStyle(s -> s.withColor(GOLD)));
         } else if (f == null) {
+            if (page == Page.SPECIES && draft.species != null) lines.add(heading(draft.species.name(), draft.species.text()));
             if (page == Page.TRAITS) lines.add(Component.translatable("exile_core.creation.traits_text").withStyle(s -> s.withColor(FADED)));
         } else {
             entry(f, lines);
@@ -269,8 +266,7 @@ final class CreationScreen extends Screen {
         String kind = f.substring(0, f.indexOf(':')), id = f.substring(f.indexOf(':') + 1);
         switch (kind) {
             case "species" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst().ifPresent(s -> {
-                lines.add(Component.literal(s.name()).withStyle(st -> st.withColor(GOLD))
-                        .append(Component.literal("  " + s.text()).withStyle(st -> st.withColor(INK))));
+                lines.add(heading(s.name(), s.text()));
                 lines.add(Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()));
                 if (!s.price().isEmpty()) lines.add(Component.translatable("exile_core.creation.price", s.price(), s.priceText()));
             });
@@ -285,6 +281,11 @@ final class CreationScreen extends Screen {
             case "boon" -> draft.feat(id).ifPresent(l -> trait(l, lines, "exile_core.creation.boon_cost"));
             default -> draft.flaw(id).ifPresent(l -> trait(l, lines, "exile_core.creation.flaw_gain"));
         }
+    }
+
+    private static Component heading(String name, String text) {
+        return Component.literal(name).withStyle(st -> st.withColor(GOLD))
+                .append(Component.literal("  " + text).withStyle(st -> st.withColor(INK)));
     }
 
     private static void trait(Line l, List<Component> lines, String costKey) {

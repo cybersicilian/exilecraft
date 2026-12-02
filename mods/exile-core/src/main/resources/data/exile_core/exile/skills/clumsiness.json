@@ -2,7 +2,7 @@
   "skill": "clumsiness",
   "area": "odd",
   "discovered": "New skill: Clumsiness. You did that to yourself. Again.",
-  "trained_by": "hurting yourself: caught in your own blast, trap or fire, or falling off a block you placed (damage events whose source is you or a block you placed).",
+  "trained_by": "hurting yourself with your own blasts, traps, fires and scaffolding",
   "stations": "None",
   "root": {
     "name": "Clumsiness",

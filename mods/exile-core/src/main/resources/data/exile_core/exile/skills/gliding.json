@@ -2,7 +2,7 @@
   "skill": "gliding",
   "area": "odd",
   "discovered": "New skill: Gliding. Like falling, but you meant it.",
-  "trained_by": "distance glided on an elytra or an ornithopter glider (the vanilla stat, on the stamina tick).",
+  "trained_by": "distance glided",
   "stations": "None",
   "root": {
     "name": "Gliding",

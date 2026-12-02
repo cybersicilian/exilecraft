@@ -2,7 +2,7 @@
   "skill": "plundering",
   "area": "odd",
   "discovered": "New skill: Plundering. Yo ho, et cetera.",
-  "trained_by": "carrying goods off from an enemy's stores: a Hollowed or faction camp's chests, a Wreckers or Ice Maze ship's hold, or the stores of a town your side sacked in a war you fought in (R5). Trained on the take from a container whose owner is a hostile faction or a holding at war with your house, more for its coin value. Lawful in war. The same take from a holding at peace is THEFT and trains Burglary instead. A Lootr chest in a camp trains Rummaging as well.",
+  "trained_by": "taking goods from the stores of hostile factions and towns at war with yours",
   "stations": "None",
   "root": {
     "name": "Plundering",
@@ -31,7 +31,7 @@
     },
     {
       "level": 70,
-      "text": "Strongbox: a camp's or ship's store lifts whole in your arms however heavy (Carry On's carry), to open at home; the lift is plunder"
+      "text": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home"
     },
     {
       "level": 99,

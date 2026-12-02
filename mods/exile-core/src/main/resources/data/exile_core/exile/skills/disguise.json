@@ -2,7 +2,7 @@
   "skill": "disguise",
   "area": "odd",
   "discovered": "New skill: Disguise. Nobody has noticed. Somehow.",
-  "trained_by": "walking among hostiles while wearing a mob's head without being noticed (a small box check around you every five seconds, on the stamina tick).",
+  "trained_by": "going unnoticed among hostiles while wearing a mob's head",
   "stations": "None",
   "root": {
     "name": "Disguise",

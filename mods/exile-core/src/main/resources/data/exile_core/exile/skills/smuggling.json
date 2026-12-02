@@ -2,7 +2,7 @@
   "skill": "smuggling",
   "area": "odd",
   "discovered": "New skill: Smuggling. Nothing to declare.",
-  "trained_by": "selling a good a holding bans, at its market or to its fence, after carrying it in past its guards (the sale, with a ban check at the till). A guard who searches you and finds it reports SMUGGLING.",
+  "trained_by": "selling banned goods past a town's guards",
   "stations": "None",
   "root": {
     "name": "Smuggling",

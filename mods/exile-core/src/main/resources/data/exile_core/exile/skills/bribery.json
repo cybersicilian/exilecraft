@@ -2,7 +2,7 @@
   "skill": "bribery",
   "area": "odd",
   "discovered": "New skill: Bribery. This conversation never happened.",
-  "trained_by": "a bribe taken: coins handed to a witness before they report, to a guard instead of a fine, or to a toll keeper or official (give-to-entity with coins while a report or charge is pending; R10 already lets a bribed witness stay quiet). Coins change hands; none are made.",
+  "trained_by": "paying off witnesses, guards, toll keepers and officials",
   "stations": "None",
   "root": {
     "name": "Bribery",
@@ -35,7 +35,7 @@
     },
     {
       "level": 99,
-      "text": "Friends in High Places: a bribed steward or reeve carries your pardon petition through at the next court day (R2)"
+      "text": "Friends in High Places: a bribed steward or reeve carries your pardon petition through at the next court day"
     }
   ],
   "branches": [

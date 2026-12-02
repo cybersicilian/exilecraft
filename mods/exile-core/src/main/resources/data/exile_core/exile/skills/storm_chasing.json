@@ -2,7 +2,7 @@
   "skill": "storm_chasing",
   "area": "odd",
   "discovered": "New skill: Storm Chasing. Standing in a thunderstorm on purpose. Bold.",
-  "trained_by": "being out under open sky in a thunderstorm (stamina tick), more for a lightning strike near you.",
+  "trained_by": "standing out in thunderstorms, more for lightning close by",
   "stations": "None",
   "root": {
     "name": "Storm Chasing",

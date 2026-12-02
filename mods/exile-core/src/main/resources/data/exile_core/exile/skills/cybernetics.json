@@ -2,7 +2,7 @@
   "skill": "cybernetics",
   "area": "odd",
   "discovered": "New skill: Cybernetics. Parts of you are under warranty now.",
-  "trained_by": "living with implants: each dawn with an implant working (one credit per implant), and each time one is put to use.",
+  "trained_by": "living with implants and using them",
   "stations": "None",
   "root": {
     "name": "Cybernetics",
@@ -52,7 +52,7 @@
         {
           "id": "interface",
           "name": "Interface",
-          "text": "work a CelesTech terminal or a computer by touch, without a keyboard",
+          "text": "work a terminal or computer by touch, without a keyboard",
           "level": 30
         },
         {

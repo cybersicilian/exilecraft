@@ -2,7 +2,7 @@
   "skill": "fencing",
   "area": "odd",
   "discovered": "New skill: Fencing. Not the one with swords.",
-  "trained_by": "selling marked (stolen) goods to a fence (the fence's sale, more for value).",
+  "trained_by": "selling stolen goods to a fence",
   "stations": "None",
   "root": {
     "name": "Fencing",

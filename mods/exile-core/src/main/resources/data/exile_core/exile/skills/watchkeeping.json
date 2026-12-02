@@ -2,7 +2,7 @@
   "skill": "watchkeeping",
   "area": "odd",
   "discovered": "New skill: Watchkeeping. You stared at the horizon all night. It stared back.",
-  "trained_by": "standing watch at night on a wall, tower or roof in or near a town (in the town's bounds and above the ground, read on the stamina tick), more for being first to spot a raid or invasion.",
+  "trained_by": "standing watch at night on walls, towers and roofs near a town",
   "stations": "None",
   "root": {
     "name": "Watchkeeping",

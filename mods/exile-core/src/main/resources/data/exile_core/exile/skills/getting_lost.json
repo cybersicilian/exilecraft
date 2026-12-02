@@ -2,7 +2,7 @@
   "skill": "getting_lost",
   "area": "odd",
   "discovered": "New skill: Getting Lost. You have no idea where you are. Neither do we.",
-  "trained_by": "travelling where none of your maps reach (the survey map's revealed set, on the stamina tick).",
+  "trained_by": "travelling where none of your maps reach",
   "stations": "None",
   "root": {
     "name": "Getting Lost",

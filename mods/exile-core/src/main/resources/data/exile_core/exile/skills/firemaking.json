@@ -2,7 +2,7 @@
   "skill": "firemaking",
   "area": "odd",
   "discovered": "New skill: Firemaking. Welcome to the cutting edge of 400,000 BC.",
-  "trained_by": "lighting fires, campfires and torches by hand, and relighting snuffed ones (use-on-block with a fire starter).",
+  "trained_by": "lighting fires, campfires and torches by hand",
   "stations": "None",
   "root": {
     "name": "Firemaking",

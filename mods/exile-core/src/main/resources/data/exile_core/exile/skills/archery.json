@@ -1,7 +1,7 @@
 {
   "skill": "archery",
   "area": "fight",
-  "trained_by": "Bows and crossbows",
+  "trained_by": "fighting with bows and crossbows",
   "stations": "None",
   "root": {
     "name": "Archery",

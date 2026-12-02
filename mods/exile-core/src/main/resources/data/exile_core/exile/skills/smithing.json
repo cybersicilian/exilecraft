@@ -1,7 +1,7 @@
 {
   "skill": "smithing",
   "area": "make",
-  "trained_by": "The forging step (heat, shape, quench, temper) and casting at the smeltery",
+  "trained_by": "forging, and casting at the smeltery",
   "stations": "Forge",
   "root": {
     "name": "Smithing",

@@ -1,8 +1,8 @@
 {
   "skill": "farming",
   "area": "settle",
-  "trained_by": "Planting in a crop's climate range, harvesting, and breeding crops and trees",
-  "stations": "None (the gene lab, Act 7, has no grid)",
+  "trained_by": "planting in a crop's climate, harvesting, and breeding crops and trees",
+  "stations": "None",
   "root": {
     "name": "Farming",
     "text": "Free: names Farming as a skill you're working at and opens its three branches"

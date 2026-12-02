@@ -2,7 +2,7 @@
   "skill": "petting",
   "area": "odd",
   "discovered": "New skill: Petting. This is the most important skill in the game. We are not joking.",
-  "trained_by": "petting an animal (sneak-use, empty hand), once per animal per day (entity interact). Husbandry still trains on breeding and keeping.",
+  "trained_by": "petting animals, once a day each",
   "stations": "None",
   "root": {
     "name": "Petting",

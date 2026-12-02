@@ -2,7 +2,7 @@
   "skill": "doing_time",
   "area": "odd",
   "discovered": "New skill: Doing Time. You've learned a lot in here.",
-  "trained_by": "serving a sentence in a town's jail cell (each in-game hour served, read off the sentence timer the law keeps) and breaking out of one before it ends.",
+  "trained_by": "serving jail time, and breaking out of jail",
   "stations": "None",
   "root": {
     "name": "Doing Time",

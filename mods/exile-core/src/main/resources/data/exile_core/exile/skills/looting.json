@@ -2,7 +2,7 @@
   "skill": "looting",
   "area": "odd",
   "discovered": "New skill: Looting. Finders keepers.",
-  "trained_by": "searching a fallen foe: sneak-use the spot where a raider, illager, pirate or other armed humanoid you or your group killed fell, within 30 seconds (each player keeps its last few kill spots in a short list, checked on use and never ticked). Hold the search a moment (a second and a half); it rolls that family's pockets table, the one Pickpocketing fills its pockets from (ammunition, coin, a scrap), else its drops once more. Not containers (Rummaging), not the living (Pickpocketing), not graves (Grave Robbing). Searching a townsperson you killed reports THEFT on top of the MURDER.",
+  "trained_by": "searching fallen humanoid foes",
   "stations": "None",
   "root": {
     "name": "Looting",
@@ -23,7 +23,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Turn Out Their Pockets: a search also takes what its pockets still held, what no pickpocket lifted, coin and all"
+      "text": "Turn Out Their Pockets: a search also takes whatever pickpockets left behind"
     },
     {
       "level": 45,

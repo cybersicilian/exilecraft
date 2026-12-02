@@ -2,7 +2,7 @@
   "skill": "hats",
   "area": "odd",
   "discovered": "New skill: Hats. Yes. Hats.",
-  "trained_by": "putting on a hat you've never worn before (Simple Hats; a head or Curios slot change).",
+  "trained_by": "wearing hats you've never worn before",
   "stations": "None",
   "root": {
     "name": "Hats",

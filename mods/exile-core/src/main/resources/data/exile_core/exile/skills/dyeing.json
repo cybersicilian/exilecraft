@@ -2,7 +2,7 @@
   "skill": "dyeing",
   "area": "odd",
   "discovered": "New skill: Dyeing. Your hands are blue. They will be blue for some time.",
-  "trained_by": "dyeing cloth, wool, leather, glass and banners (any recipe made with a dye, or the loom). Tailoring still trains on making the cloth.",
+  "trained_by": "dyeing cloth, wool, leather, glass and banners",
   "stations": "None",
   "root": {
     "name": "Dyeing",

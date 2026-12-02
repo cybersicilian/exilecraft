@@ -2,7 +2,7 @@
   "skill": "undertaking",
   "area": "odd",
   "discovered": "New skill: Undertaking. Someone has to tidy up after the dead. Today, that's you.",
-  "trained_by": "recovering a fallen friend's belongings from a GraveStone grave that isn't yours.",
+  "trained_by": "recovering a fallen friend's belongings from their grave",
   "stations": "None",
   "root": {
     "name": "Undertaking",

@@ -2,7 +2,7 @@
   "skill": "rustling",
   "area": "odd",
   "discovered": "New skill: Rustling. The cow came willingly.",
-  "trained_by": "leading an owned animal (a town pen's livestock, a lord's horse, a stable's mount) off its owner's land on a lead (checked once, when you cross the settlement's bounds with it). Reports THEFT if seen.",
+  "trained_by": "leading owned animals off their owner's land",
   "stations": "None",
   "root": {
     "name": "Rustling",

@@ -1,8 +1,8 @@
 {
   "skill": "cooking",
   "area": "make",
-  "trained_by": "Cooking dishes at any kitchen, by hand or on Create",
-  "stations": "Kitchen stations",
+  "trained_by": "cooking at any kitchen, by hand or with Create",
+  "stations": "kitchen stations",
   "root": {
     "name": "Cooking",
     "text": "Free: names Cooking as a skill you're working at and opens its three branches"
@@ -30,11 +30,11 @@
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 45,
-      "text": "ring 5"
+      "text": "ring 5 of the station grid"
     },
     {
       "level": 60,
@@ -42,7 +42,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

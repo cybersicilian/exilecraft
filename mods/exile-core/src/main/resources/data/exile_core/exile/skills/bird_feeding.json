@@ -2,7 +2,7 @@
   "skill": "bird_feeding",
   "area": "odd",
   "discovered": "New skill: Bird Feeding. They're not your friends. They're here for the seeds.",
-  "trained_by": "feeding wild birds: Naturalist's songbirds, parrots, chickens that aren't yours (entity interact with seeds in hand). Petting pets; Husbandry keeps livestock.",
+  "trained_by": "feeding wild birds by hand",
   "stations": "None",
   "root": {
     "name": "Bird Feeding",

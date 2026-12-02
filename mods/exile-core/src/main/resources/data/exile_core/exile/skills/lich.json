@@ -2,7 +2,7 @@
   "skill": "lich",
   "area": "odd",
   "discovered": "New skill: Lich. Congratulations on your death.",
-  "trained_by": "kills made while a lich (act_xp/forms.json). Goety's foci still train Channeling and Summoning.",
+  "trained_by": "killing as a lich",
   "stations": "None",
   "root": {
     "name": "Lich",
@@ -12,7 +12,7 @@
     {
       "stat": "lich.spell_damage",
       "at99": 0.5,
-      "text": "harder spells"
+      "text": "spell damage"
     }
   ],
   "unlocks": [

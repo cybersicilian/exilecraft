@@ -2,7 +2,7 @@
   "skill": "freeloading",
   "area": "odd",
   "discovered": "New skill: Freeloading. Your friends have noticed. They're talking about it.",
-  "trained_by": "eating or sleeping in another player's home (the home's bounds; once per host per five minutes). A \"made by\" mark on dishes was the first draft; it would split dish stacks by cook, so the home stands in for it (#999).",
+  "trained_by": "eating or sleeping in another player's home",
   "stations": "None",
   "root": {
     "name": "Freeloading",

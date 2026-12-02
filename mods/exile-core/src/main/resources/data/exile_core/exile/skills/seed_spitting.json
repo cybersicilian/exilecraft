@@ -2,7 +2,7 @@
   "skill": "seed_spitting",
   "area": "odd",
   "discovered": "New skill: Seed Spitting. Disgusting. Accurate, but disgusting.",
-  "trained_by": "spitting seeds and pits after eating fruit: Fruits Delight fruit, melons, berries (use after eating; more for hits and plantings).",
+  "trained_by": "spitting seeds after eating fruit",
   "stations": "None",
   "root": {
     "name": "Seed Spitting",

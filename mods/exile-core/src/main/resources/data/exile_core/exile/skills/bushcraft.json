@@ -2,7 +2,7 @@
   "skill": "bushcraft",
   "area": "odd",
   "discovered": "New skill: Bushcraft. You slept outside on purpose. Again.",
-  "trained_by": "making camp in the wild: setting down a tent or bedroll more than 64 blocks from any home or town and using it for the night (tent placed, then the wake-up).",
+  "trained_by": "sleeping in a camp you pitched more than 64 blocks from any home or town",
   "stations": "None",
   "root": {
     "name": "Bushcraft",

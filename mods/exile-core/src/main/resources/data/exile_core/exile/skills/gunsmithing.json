@@ -1,7 +1,7 @@
 {
   "skill": "gunsmithing",
   "area": "make",
-  "trained_by": "Laying gun plans on the assembly bench, seating fittings at the gunsmith's vise, casting barrel blanks, making rounds, and repairing wear and misfires (#491, #493)",
+  "trained_by": "drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns",
   "stations": "Assembly bench, gunsmith's vise",
   "root": {
     "name": "Gunsmithing",

@@ -2,7 +2,7 @@
   "skill": "curating",
   "area": "odd",
   "discovered": "New skill: Curating. A shelf of rocks, but organised. Extremely organised.",
-  "trained_by": "putting a new kind of thing on display in your home: in an item frame, on a pedestal, in a jar or a critter terrarium (the room scan notes each new kind on display).",
+  "trained_by": "displaying new kinds of things in your home",
   "stations": "None",
   "root": {
     "name": "Curating",

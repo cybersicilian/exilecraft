@@ -2,7 +2,7 @@
   "skill": "standing_still",
   "area": "odd",
   "discovered": "New skill: Standing Still. You did nothing, beautifully.",
-  "trained_by": "doing nothing at all for ten seconds or more: no move, no swing, no use, not seated (on the stamina tick). Sitting is Napping's.",
+  "trained_by": "standing and doing nothing for ten seconds or more",
   "stations": "None",
   "root": {
     "name": "Standing Still",

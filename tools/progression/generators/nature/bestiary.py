@@ -25,10 +25,10 @@ PLACES = {"nether": "the Nether", "end": "the End", "ice": "snow and ice", "vill
 WHEN = {"diurnal": "by day", "nocturnal": "by night", "crepuscular": "at dusk", "cathemeral": "at any hour"}
 TRAITS = {"silk": "its cocoon spins silk", "hummingbird": "it hovers at flowers like a hummingbird",
           "glow": "it glows", "poisonous": "it is poisonous to eat", "inedible": "birds leave it alone",
-          "christmassy": "it wears the colours of midwinter", "mimicry": "it passes for a poisonous kin",
-          "catfriend": "cats follow it", "mothwanderer": "it wanders far for a butterfly",
+          "christmassy": "it has midwinter colours", "mimicry": "it looks like a poisonous kind",
+          "catfriend": "cats follow it", "mothwanderer": "it wanders far",
           "icy": "it freezes what it touches", "lava": "it burns an ordinary net",
-          "tough": "it shrugs off blows that would crush another", "peacemaker": "it ends fights around it",
+          "tough": "it is hard to kill", "peacemaker": "it ends fights around it",
           "fearless": "it does not flee"}
 
 
@@ -42,14 +42,14 @@ def joined(words: list[str]) -> str:
 
 
 def lines(s: dict, keys: list[str]) -> tuple[str, str]:
-    kind = {"butterfly": "butterfly", "moth": "moth"}.get(s["type"], "wonder")
-    lore = f"A {s['rarity']} {kind} of {joined([PLACES.get(k, k) for k in keys]) or 'no fixed home'}."
+    kind = {"butterfly": "butterfly", "moth": "moth"}.get(s["type"], "insect")
+    lore = f"A {s['rarity']} {kind} of {joined([PLACES.get(k, k) for k in keys]) or 'many places'}."
     traits = [TRAITS.get(t, t) for t in s["traits"]]
     if traits:
         lore = lore[:-1] + "; " + ", and ".join(traits) + "."
     food = flower(s["food"])
     behaviour = f"Flies {WHEN.get(s['when'], 'by day')}" + (f" and feeds on {food}" if food else "") + \
-                "; a net or a jar takes it without harm."
+                ". Can be caught in a net or a jar."
     return lore, behaviour
 
 

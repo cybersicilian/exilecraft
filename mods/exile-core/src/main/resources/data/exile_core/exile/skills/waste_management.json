@@ -2,7 +2,7 @@
   "skill": "waste_management",
   "area": "odd",
   "discovered": "New skill: Waste Management. Glamorous? No. Essential? Also no. Yet here we are.",
-  "trained_by": "sinking garbage into a landfill (the garbage sinks).",
+  "trained_by": "burying garbage in landfills",
   "stations": "None",
   "root": {
     "name": "Waste Management",

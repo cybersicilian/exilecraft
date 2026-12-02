@@ -1,7 +1,7 @@
 {
   "skill": "hunting",
   "area": "settle",
-  "trained_by": "Tracking and killing game animals, field-dressing a kill and mounting trophies",
+  "trained_by": "tracking and killing game, field-dressing kills and mounting trophies",
   "stations": "None",
   "root": {
     "name": "Hunting",
@@ -127,7 +127,7 @@
         {
           "id": "mount",
           "name": "Mount",
-          "text": "dress any game animal for the drop its Handcrafted trophy needs at the carpentry bench",
+          "text": "dress any game animal for the drop its trophy needs at the carpentry bench",
           "level": 30
         },
         {

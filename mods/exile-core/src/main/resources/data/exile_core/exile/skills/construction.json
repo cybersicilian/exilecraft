@@ -1,7 +1,7 @@
 {
   "skill": "construction",
   "area": "make",
-  "trained_by": "Building and furnishing rooms (first placement of each piece), repairing breaches in buildings, carrying a block whole 8 blocks or more",
+  "trained_by": "building and furnishing rooms, repairing breaches, and carrying blocks whole",
   "stations": "Carpentry, masonry",
   "root": {
     "name": "Construction",
@@ -26,7 +26,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4; lift a full chest or a skill station"
+      "text": "ring 4 of the station grid; lift a full chest or a skill station"
     },
     {
       "level": 30,
@@ -38,11 +38,11 @@
     },
     {
       "level": 45,
-      "text": "ring 5"
+      "text": "ring 5 of the station grid"
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

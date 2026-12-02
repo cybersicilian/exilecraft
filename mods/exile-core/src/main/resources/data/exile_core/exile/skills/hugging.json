@@ -2,7 +2,7 @@
   "skill": "hugging",
   "area": "odd",
   "discovered": "New skill: Hugging. Consent confirmed. Carry on.",
-  "trained_by": "hugging another player (sneak-use, empty hand), once per pair per hour.",
+  "trained_by": "hugging other players",
   "stations": "None",
   "root": {
     "name": "Hugging",

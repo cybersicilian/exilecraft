@@ -1,7 +1,7 @@
 {
   "skill": "arcana",
   "area": "make",
-  "trained_by": "Running Resonance machines, growing focus crystals, inscribing spell pages and writing spellcraft circles",
+  "trained_by": "running Resonance machines, growing focus crystals, writing spell pages and spellcraft circles",
   "stations": "Arcana bench, inscription table",
   "root": {
     "name": "Arcana",
@@ -11,7 +11,7 @@
     {
       "stat": "arcana.resonance_output",
       "at99": 0.3,
-      "text": "Resonance Coil output: more FE from each mB of a coil you build"
+      "text": "output of Resonance Coils you build"
     },
     {
       "stat": "arcana.crystal_yield",
@@ -26,7 +26,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 30,
@@ -34,7 +34,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5"
+      "text": "ring 5 of the station grid"
     },
     {
       "level": 60,
@@ -42,7 +42,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

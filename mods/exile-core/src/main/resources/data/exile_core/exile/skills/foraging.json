@@ -1,7 +1,7 @@
 {
   "skill": "foraging",
   "area": "settle",
-  "trained_by": "Picking wild plants, herbs, mushrooms and berries, and catching critters with a bug net",
+  "trained_by": "picking wild plants, herbs, mushrooms and berries, and netting critters",
   "stations": "None",
   "root": {
     "name": "Foraging",
@@ -22,7 +22,7 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "forage, and the Butterflies mod's net (critters go into bottles and terrariums)"
+      "text": "forage; catch critters with a net"
     },
     {
       "level": 30,

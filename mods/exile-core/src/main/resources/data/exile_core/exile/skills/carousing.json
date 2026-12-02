@@ -2,7 +2,7 @@
   "skill": "carousing",
   "area": "odd",
   "discovered": "New skill: Carousing. Your liver has filed a formal complaint.",
-  "trained_by": "drinking ale, mead, beer and wine, more in a tavern with company (use-item finish on the alcohol tag).",
+  "trained_by": "drinking alcohol, especially in company at a tavern",
   "stations": "None",
   "root": {
     "name": "Carousing",

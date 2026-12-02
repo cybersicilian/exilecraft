@@ -1,7 +1,7 @@
 {
   "skill": "channeling",
   "area": "fight",
-  "trained_by": "Casting with staves, wands and tomes, and spellcraft circles",
+  "trained_by": "casting with staves, wands, tomes and spellcraft circles",
   "stations": "None",
   "root": {
     "name": "Channeling",

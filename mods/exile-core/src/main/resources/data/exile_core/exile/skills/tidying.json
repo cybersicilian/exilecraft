@@ -2,7 +2,7 @@
   "skill": "tidying",
   "area": "odd",
   "discovered": "New skill: Tidying. A place for everything, and you in your place.",
-  "trained_by": "sorting a container with the sort stud, and putting items into chests that already hold them.",
+  "trained_by": "sorting containers, and adding items to chests that already hold them",
   "stations": "None",
   "root": {
     "name": "Tidying",

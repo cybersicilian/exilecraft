@@ -2,7 +2,7 @@
   "skill": "bomb_squad",
   "area": "odd",
   "discovered": "New skill: Bomb Squad. Your eyebrows will grow back. Statistically.",
-  "trained_by": "living through an explosion, killing a creeper mid-hiss, snuffing a lit charge. Setting charges stays Siegecraft's Sapper.",
+  "trained_by": "surviving explosions, killing creepers mid-hiss, and snuffing lit charges",
   "stations": "None",
   "root": {
     "name": "Bomb Squad",

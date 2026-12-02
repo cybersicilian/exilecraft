@@ -2,7 +2,7 @@
   "skill": "arson",
   "area": "odd",
   "discovered": "New skill: Arson. In fairness, it was very flammable.",
-  "trained_by": "setting fire to what someone else owns or a hostile built: flint and steel, a fire charge, a flaming arrow or a firebomb on a flammable block in an owned room or a hostile camp. Your own builds don't count; that's just a fire. An owned room reports ARSON (a new kind, below); a hostile camp is no crime. Nothing here changes fire spread, which is vanilla's random tick and fires no event.",
+  "trained_by": "setting fire to other people's property or hostile camps",
   "stations": "None",
   "root": {
     "name": "Arson",
@@ -23,7 +23,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames, time to walk off; it's judged at the flame, so a witness who arrives after can't name you"
+      "text": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames"
     },
     {
       "level": 45,
@@ -35,7 +35,7 @@
     },
     {
       "level": 99,
-      "text": "Pyromaniac: standing by a fire you set heals you slowly (half a heart every two seconds)"
+      "text": "Pyromaniac: standing by a fire you set slowly heals you"
     }
   ],
   "branches": [

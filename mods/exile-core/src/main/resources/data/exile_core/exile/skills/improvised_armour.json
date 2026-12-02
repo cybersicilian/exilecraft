@@ -2,7 +2,7 @@
   "skill": "improvised_armour",
   "area": "odd",
   "discovered": "New skill: Improvised Armour. Is that a bucket? On your head? It is.",
-  "trained_by": "taking hits while wearing junk as armour: a bucket, a pot, a pan, a pumpkin, a barrel (damage events with a non-armour item in an armour slot). Improvised Weapons is the weapon side.",
+  "trained_by": "taking hits while wearing junk as armour",
   "stations": "None",
   "root": {
     "name": "Improvised Armour",

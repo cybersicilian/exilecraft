@@ -1,7 +1,7 @@
 {
   "skill": "warrior",
   "area": "fight",
-  "trained_by": "Every melee weapon in hand",
+  "trained_by": "fighting with melee weapons",
   "stations": "None",
   "root": {
     "name": "Warrior",

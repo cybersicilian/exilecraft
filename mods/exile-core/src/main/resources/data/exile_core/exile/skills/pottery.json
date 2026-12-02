@@ -2,7 +2,7 @@
   "skill": "pottery",
   "area": "odd",
   "discovered": "New skill: Pottery. Mud, but with ambition.",
-  "trained_by": "forming clay by hand, firing it in a kiln, and glazing with Lili's Pottery.",
+  "trained_by": "forming, firing and glazing clay",
   "stations": "None",
   "root": {
     "name": "Pottery",

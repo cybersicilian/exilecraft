@@ -1,7 +1,7 @@
 {
   "skill": "throwing",
   "area": "fight",
-  "trained_by": "Thrown knives, chakrams, javelins, bolas and improvised throws",
+  "trained_by": "fighting with thrown weapons",
   "stations": "None",
   "root": {
     "name": "Throwing",

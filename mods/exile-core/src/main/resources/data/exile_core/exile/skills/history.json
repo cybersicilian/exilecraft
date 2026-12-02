@@ -2,7 +2,7 @@
   "skill": "history",
   "area": "odd",
   "discovered": "New skill: History. Those who fail to learn from it are the reason you have so much to read.",
-  "trained_by": "learning what happened: standing where something happened, seeing it happen, reading the Chronicle (a few lines a day), a memorial, or a journal or letter you never read. The History page of the Ledger fills in.",
+  "trained_by": "visiting the sites of past events, witnessing new ones, and reading chronicles, memorials, journals and letters",
   "stations": "None",
   "root": {
     "name": "History",
@@ -12,7 +12,7 @@
     {
       "stat": "history.reach",
       "at99": 1.0,
-      "text": "how far off a place's past reaches you"
+      "text": "distance you learn a place's past from"
     }
   ],
   "unlocks": [

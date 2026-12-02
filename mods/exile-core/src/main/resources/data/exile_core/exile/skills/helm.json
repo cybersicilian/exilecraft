@@ -2,7 +2,7 @@
   "skill": "helm",
   "area": "odd",
   "discovered": "New skill: Helm. A ship is a boat that got ideas.",
-  "trained_by": "distance steered in boats and rafts and at the helm of Create Aeronautics ships and airships.",
+  "trained_by": "distance steered in boats, ships and airships",
   "stations": "None",
   "root": {
     "name": "Helm",

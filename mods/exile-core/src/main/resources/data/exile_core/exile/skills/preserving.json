@@ -2,7 +2,7 @@
   "skill": "preserving",
   "area": "odd",
   "discovered": "New skill: Preserving. Food goes bad. You've decided to fight time itself.",
-  "trained_by": "smoking and drying food so it keeps (taking it from a smoker or Let's Do Smoker's station, or from Twilight Forest's drying rack). Cooking also trains on smoking and drying.",
+  "trained_by": "smoking and drying food",
   "stations": "None",
   "root": {
     "name": "Preserving",

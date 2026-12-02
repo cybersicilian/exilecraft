@@ -2,7 +2,7 @@
   "skill": "reading",
   "area": "odd",
   "discovered": "New skill: Reading. Look at you, all literate.",
-  "trained_by": "opening a book you've never read: Scholar books, lore books, written books from structures (book open).",
+  "trained_by": "opening books you've never read",
   "stations": "None",
   "root": {
     "name": "Reading",

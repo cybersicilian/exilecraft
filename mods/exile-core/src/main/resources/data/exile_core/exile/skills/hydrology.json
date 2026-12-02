@@ -2,7 +2,7 @@
   "skill": "hydrology",
   "area": "odd",
   "discovered": "New skill: Hydrology. Water goes downhill. You have been informed.",
-  "trained_by": "a field drawing water from a channel, well or cistern you dug or built. Farming still trains on the crops.",
+  "trained_by": "fields drawing water from channels, wells and cisterns you made",
   "stations": "None",
   "root": {
     "name": "Hydrology",

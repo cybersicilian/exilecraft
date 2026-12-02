@@ -2,7 +2,7 @@
   "skill": "cursed",
   "area": "odd",
   "discovered": "New skill: Cursed. On the bright side, you're very good at it.",
-  "trained_by": "taking hits and landing blows while you wear or wield cursed gear (binding, vanishing, Apotheosis and Goety curses), on the damage events.",
+  "trained_by": "fighting while wearing or wielding cursed gear",
   "stations": "None",
   "root": {
     "name": "Cursed",

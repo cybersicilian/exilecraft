@@ -74,6 +74,10 @@ DCSS pass (#1707, all of it picked by Ian by card) made sixteen more species, re
 kit and twelve more of them, and marks the backgrounds that suit each species (§ Backgrounds). The **Background** page
 lists them under their groups, with a ★ on the ones that suit the species chosen.
 
+**Text** (Ian, 2 Dec 2026, "slop everywhere in character creation"): a line says what the choice does or what the
+people are, with its number, in plain words. No jokes or aphorisms, and no design labels ("Verb:", "Price:"). The sheet on the right says what is
+chosen; the text under the figure is for the choice under the pointer.
+
 Code: `client/CreationScreen` (frame, tabs, columns), `Draft` (the choices so far), `Figure` (the sleeper on the
 plinth), `SheetPanel` (the character sheet), `LookPage`, and `PaperList` (a ruled list).
 
@@ -206,33 +210,33 @@ by kits. The Unremembered draws its two skills at random and is handed another b
 
 | Group | Background | Head start | Kit | Flaw |
 |---|---|---|---|---|
-| Warriors | Sellsword | Warrior and sentinel | a flint sword and two bandages | townsfolk start one step cooler |
+| Warriors | Sellsword | Warrior and sentinel | a flint sword and two bandages | townsfolk start out liking you less |
 | Warriors | Woodsman | Logging and archery | a flint hand axe and cordage | mobs and sculk hear you from farther |
-| Warriors | Gunhand | Gunnery and gunsmithing | a gun lock and a horn of powder | you hear mobs' footsteps from half as far |
-| Warriors | Pit fighter | Warrior and throwing | two throwing knives and a battered helm | falls hurt half again as much |
-| Warriors | Footpad | Lockpicking and throwing | four lockpicks and a throwing knife | cold bites half again as deep |
-| Warriors | Cloistered | Agility and dodging | bandages and herb tea, and no weapon | the Deep's pressure and the Welkin's thin air sicken you twice as fast |
+| Warriors | Gunhand | Gunnery and gunsmithing | a gun lock and gunpowder | you hear mobs' footsteps from half as far |
+| Warriors | Pit fighter | Warrior and throwing | two throwing knives and a traveller's helmet | falls hurt you 50% more |
+| Warriors | Footpad | Lockpicking and throwing | four lockpicks and a throwing knife | cold hurts you 50% more |
+| Warriors | Cloistered | Agility and dodging | bandages and herb tea | pressure sickness sets in twice as fast, in the Deep and the Welkin |
 | Zealots | Chorister | Performance and warding | a flute | tools wear 15% faster |
 | Zealots | Ember acolyte | Warrior and firemaking | a bow drill, torches and charcoal | lung sickness sets in twice as fast |
 | Spellblades | Garrison artificer | Summoning and siegecraft | four clay soldiers | 10% less stamina |
-| Spellblades | Spellsword | Warrior and channeling | a flint sword and two scrolls of magic missile | Resonance sickness sets in sooner |
-| Spellblades | Hexshot | Archery and arcana | a sling and two scrolls of firebolt | 15% more fire damage |
-| Mages | Hedge mage | Channeling and arcana | three lightning scrolls | Resonance sickness sets in sooner |
+| Spellblades | Spellsword | Warrior and channeling | a flint sword and two Magic Missile scrolls | Resonance sickness sets in 50% faster |
+| Spellblades | Hexshot | Archery and arcana | a sling and two Firebolt scrolls | fire hurts you 15% more |
+| Mages | Hedge mage | Channeling and arcana | three Lightning Bolt scrolls | Resonance sickness sets in 50% faster |
 | Mages | Hedge chemist | Alchemy and foraging | a mortar and pestle, and dried herbs | lung sickness sets in twice as fast |
-| Mages | Sexton | Grave robbing and summoning | a flint mattock, bones and a scroll that raises them | untreated wounds fester twice as fast |
-| Mages | Stormcaller | Storm chasing and channeling | two scrolls of lightning and a copper rod | 15% more fire damage |
-| Adventurers | Cartographer | Exploration and agility | a sketching kit and a compass | the same bed three nights running rests you less |
-| Adventurers | Drifter | Tailoring and trade | a bedroll and a patched cloak | a home's multiplier builds up slower |
+| Mages | Sexton | Grave robbing and summoning | a flint mattock, bones and a Raise Dead scroll | untreated wounds get infected twice as fast |
+| Mages | Stormcaller | Storm chasing and channeling | two Electrocute scrolls and a lightning rod | fire hurts you 15% more |
+| Adventurers | Cartographer | Exploration and agility | a sketching kit and a compass | three nights in the same bed rest you less |
+| Adventurers | Drifter | Tailoring and trade | a sleeping bag and a cloak | your home's XP bonus builds up slower |
 | Adventurers | Fisher | Fishing and throwing | a fishing rod and cordage | 10% less stamina underground |
-| Adventurers | Stockman | Husbandry and hunting | two leads and a sheaf of wheat | game spooks from farther |
+| Adventurers | Stockman | Husbandry and hunting | two leads and wheat | game spooks from farther |
 | Adventurers | Potholer | Spelunking and mining | a flint pick, torches and cordage | lung sickness sets in twice as fast |
-| Adventurers | Relic hunter | Salvage and exploration | a brush and a spyglass | Resonance sickness sets in sooner |
-| Adventurers | Skin-changer | Disguise and hunting | a husk's head and raw hides | cold bites half again as deep |
-| Adventurers | Unremembered | drawn: two at random | another life's, drawn at random | untreated wounds fester twice as fast |
-| Tradesfolk | Smith's apprentice | Smithing and mining | raw copper, charcoal and a pick-head mould | 15% more fire damage |
+| Adventurers | Relic hunter | Salvage and exploration | a brush and a spyglass | Resonance sickness sets in 50% faster |
+| Adventurers | Skin-changer | Disguise and hunting | a husk's head and raw hides | cold hurts you 50% more |
+| Adventurers | Unremembered | drawn: two at random | another background's, at random | untreated wounds get infected twice as fast |
+| Tradesfolk | Smith's apprentice | Smithing and mining | raw copper, charcoal and a pick-head mould | fire hurts you 15% more |
 | Tradesfolk | Field engineer | Engineering and construction | a wrench, two cogwheels and andesite alloy | the map shows less until you make spectacles |
 | Tradesfolk | Homesteader | Farming and cooking | a flint kama, wheat seeds and bone meal | three disliked foods instead of one |
-| Tradesfolk | Jeweller | Gemcutting and enchanting | a carving chisel and three amethysts | 15% more fall damage |
+| Tradesfolk | Jeweller | Gemcutting and enchanting | a carving chisel and three amethysts | falls hurt you 15% more |
 
 Kit items are `{id, count, materials?, components?}`: `materials` names the Tinkers materials a tool is made of
 (prefabs of flint, Act 0), `components` is any data component, as a scroll's spell. An item whose mod is missing is

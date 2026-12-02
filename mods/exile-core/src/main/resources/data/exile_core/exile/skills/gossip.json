@@ -2,7 +2,7 @@
   "skill": "gossip",
   "area": "odd",
   "discovered": "New skill: Gossip. Did you hear? You have a skill now. Don't tell anyone.",
-  "trained_by": "talking with townsfolk without trading (each person's first chat of the day) and overhearing two townsfolk talk (entity interact). Trade still trains on buying and selling.",
+  "trained_by": "chatting with townsfolk without trading, and overhearing them",
   "stations": "None",
   "root": {
     "name": "Gossip",

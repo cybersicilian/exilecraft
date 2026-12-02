@@ -1,7 +1,7 @@
 {
   "skill": "summoning",
   "area": "fight",
-  "trained_by": "Commanding constructs, whips, sentries and a warband of clay soldiers in a fight: a hostile your minion kills pays you",
+  "trained_by": "fighting with constructs, whips, sentries and clay soldiers",
   "stations": "None",
   "root": {
     "name": "Summoning",

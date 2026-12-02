@@ -2,7 +2,7 @@
   "skill": "property",
   "area": "odd",
   "discovered": "New skill: Property. You own a house you don't live in. Congratulations on joining the problem.",
-  "trained_by": "a townsfolk moving into a bedroom in a house you built (the dawn move-in), and each week they stay.",
+  "trained_by": "townsfolk moving into houses you built, and staying",
   "stations": "None",
   "root": {
     "name": "Property",

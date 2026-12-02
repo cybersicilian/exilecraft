@@ -1,19 +1,19 @@
 {
   "_doc": "Flaws (docs/characters.md): every background's flaw by its id, and the flaws a character may take at creation to pay for boons. A flaw whose effects do nothing in play is shown on its background but never offered as a trait; giving it effects here offers it.",
   "flaws": [
-    {"id": "burn_scarred", "name": "Burn-scarred", "text": "Fire burns you 15% harder.", "effects": {"damage": {"#minecraft:is_fire": 1.15}}},
+    {"id": "burn_scarred", "name": "Burn-scarred", "text": "Fire hurts you 15% more.", "effects": {"damage": {"#minecraft:is_fire": 1.15}}},
     {"id": "weak_lungs", "name": "Weak lungs", "text": "Lung sickness sets in twice as fast.", "effects": {"sickness": {"lung_sickness": 2}}},
-    {"id": "thin_blooded", "name": "Thin-blooded", "text": "Resonance sickness sets in sooner.", "effects": {"sickness": {"resonance_sickness": 1.5}}},
-    {"id": "glass_bones", "name": "Glass bones", "text": "Falls hurt half again as much.", "effects": {"damage": {"#minecraft:is_fall": 1.5}}},
-    {"id": "thin_skinned", "name": "Thin-skinned", "text": "Cold bites half again as deep.", "effects": {"damage": {"#minecraft:is_freezing": 1.5}}},
-    {"id": "sickly", "name": "Sickly", "text": "Untreated wounds fester twice as fast.", "effects": {"sickness": {"infection": 2}}},
-    {"id": "pressure_shy", "name": "Pressure-shy", "text": "The Deep's pressure and the Welkin's thin air sicken you twice as fast.", "effects": {"sickness": {"pressure_sickness": 2}}},
+    {"id": "thin_blooded", "name": "Thin-blooded", "text": "Resonance sickness sets in 50% faster.", "effects": {"sickness": {"resonance_sickness": 1.5}}},
+    {"id": "glass_bones", "name": "Glass bones", "text": "Falls hurt you 50% more.", "effects": {"damage": {"#minecraft:is_fall": 1.5}}},
+    {"id": "thin_skinned", "name": "Thin-skinned", "text": "Cold hurts you 50% more.", "effects": {"damage": {"#minecraft:is_freezing": 1.5}}},
+    {"id": "sickly", "name": "Sickly", "text": "Untreated wounds get infected twice as fast.", "effects": {"sickness": {"infection": 2}}},
+    {"id": "pressure_shy", "name": "Pressure-shy", "text": "Pressure sickness sets in twice as fast, in the Deep and the Welkin.", "effects": {"sickness": {"pressure_sickness": 2}}},
     {"id": "nearsighted", "name": "Nearsighted", "text": "The map shows less until you make spectacles."},
-    {"id": "restless", "name": "Restless", "text": "The same bed three nights running rests you less."},
+    {"id": "restless", "name": "Restless", "text": "Three nights in the same bed rest you less."},
     {"id": "picky_eater", "name": "Picky eater", "text": "Three disliked foods instead of one."},
-    {"id": "notorious", "name": "Notorious", "text": "Townsfolk start one step cooler."},
+    {"id": "notorious", "name": "Notorious", "text": "Townsfolk start out liking you less."},
     {"id": "landsick", "name": "Landsick", "text": "10% less stamina underground."},
     {"id": "heavy_footed", "name": "Heavy-footed", "text": "Mobs and sculk hear you from farther."},
-    {"id": "rootless", "name": "Rootless", "text": "A home's multiplier builds up slower."}
+    {"id": "rootless", "name": "Rootless", "text": "Your home's XP bonus builds up slower."}
   ]
 }

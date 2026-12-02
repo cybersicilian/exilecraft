@@ -1,7 +1,7 @@
 {
   "skill": "mining",
   "area": "settle",
-  "trained_by": "Breaking ore and stone by hand, by tier; prospecting",
+  "trained_by": "breaking ore and stone by hand, and prospecting",
   "stations": "None",
   "root": {
     "name": "Mining",

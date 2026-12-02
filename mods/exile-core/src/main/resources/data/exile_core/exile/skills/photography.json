@@ -2,7 +2,7 @@
   "skill": "photography",
   "area": "odd",
   "discovered": "New skill: Photography. Pics, or it didn't happen.",
-  "trained_by": "the first photo of each mob kind, biome, structure and boss (Exposure's capture).",
+  "trained_by": "the first photo of each creature, biome, structure and boss",
   "stations": "None",
   "root": {
     "name": "Photography",
@@ -70,7 +70,7 @@
         {
           "id": "photo_finish",
           "name": "Photo Finish",
-          "text": "a print of a boss you beat sells to any town for a fortune in its act's coin",
+          "text": "a print of a boss you beat sells to any town for a fortune in coin",
           "level": 90
         }
       ]

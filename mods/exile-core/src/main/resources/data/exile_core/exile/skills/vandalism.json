@@ -2,7 +2,7 @@
   "skill": "vandalism",
   "area": "odd",
   "discovered": "New skill: Vandalism. The dungeon's cleaning staff hate you specifically.",
-  "trained_by": "smashing pots, barrels, crates, windows and furniture in structures you didn't build (block break and projectile impact, with a structure lookup).",
+  "trained_by": "smashing pots, barrels, windows and furniture in structures you didn't build",
   "stations": "None",
   "root": {
     "name": "Vandalism",

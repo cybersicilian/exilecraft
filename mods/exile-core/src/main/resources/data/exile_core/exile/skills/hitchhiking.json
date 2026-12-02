@@ -2,7 +2,7 @@
   "skill": "hitchhiking",
   "area": "odd",
   "discovered": "New skill: Hitchhiking. You've got places to be and no way to get there.",
-  "trained_by": "distance ridden as a passenger in a boat, cart, ship or train, or on a mount someone else steers (the vanilla stat while you aren't the driver, on the stamina tick).",
+  "trained_by": "distance ridden as a passenger",
   "stations": "None",
   "root": {
     "name": "Hitchhiking",

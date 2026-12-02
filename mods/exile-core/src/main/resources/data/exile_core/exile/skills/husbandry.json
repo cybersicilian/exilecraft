@@ -1,7 +1,7 @@
 {
   "skill": "husbandry",
   "area": "settle",
-  "trained_by": "Tending, herding and breeding livestock, milking and shearing, and keeping bees",
+  "trained_by": "herding, breeding, milking and shearing livestock, and keeping bees",
   "stations": "None",
   "root": {
     "name": "Husbandry",
@@ -26,7 +26,7 @@
     },
     {
       "level": 20,
-      "text": "breeding pens and skeps (from Farming)"
+      "text": "breeding pens and skeps"
     },
     {
       "level": 30,

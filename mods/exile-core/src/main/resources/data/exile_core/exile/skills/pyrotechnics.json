@@ -2,7 +2,7 @@
   "skill": "pyrotechnics",
   "area": "odd",
   "discovered": "New skill: Pyrotechnics. Ooh. Aah.",
-  "trained_by": "launching fireworks, more for shapes you've never launched (firework use; crossbow shot).",
+  "trained_by": "launching fireworks, more for new shapes",
   "stations": "None",
   "root": {
     "name": "Pyrotechnics",

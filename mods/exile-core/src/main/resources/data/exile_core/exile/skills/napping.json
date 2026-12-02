@@ -2,7 +2,7 @@
   "skill": "napping",
   "area": "odd",
   "discovered": "New skill: Napping. Finally, something you're naturally gifted at.",
-  "trained_by": "sleeping through a night, and sitting on furniture for a minute (wake-up event; seat dismount).",
+  "trained_by": "sleeping through the night, and sitting down for a while",
   "stations": "None",
   "root": {
     "name": "Napping",

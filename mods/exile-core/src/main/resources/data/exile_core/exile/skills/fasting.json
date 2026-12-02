@@ -2,7 +2,7 @@
   "skill": "fasting",
   "area": "odd",
   "discovered": "New skill: Fasting. Technically this is a skill. Technically.",
-  "trained_by": "going hungry (low calories, on the stamina tick), more the hungrier you are.",
+  "trained_by": "going hungry",
   "stations": "None",
   "root": {
     "name": "Fasting",

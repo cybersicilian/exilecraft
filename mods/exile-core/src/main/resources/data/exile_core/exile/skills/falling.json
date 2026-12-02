@@ -2,7 +2,7 @@
   "skill": "falling",
   "area": "odd",
   "discovered": "New skill: Falling. You've been training for this since you learned to climb.",
-  "trained_by": "living through fall damage, more for longer falls. A roll still trains Agility too.",
+  "trained_by": "surviving falls, more for longer ones",
   "stations": "None",
   "root": {
     "name": "Falling",

@@ -1,7 +1,7 @@
 {
   "skill": "tailoring",
   "area": "make",
-  "trained_by": "Spinning, weaving, tanning and sewing: cloth and leather for traveller's gear, bags, pouches, tents, sails, tome bindings and upholstery",
+  "trained_by": "spinning, weaving, tanning and sewing",
   "stations": "Loom, tanning rack, sewing table",
   "root": {
     "name": "Tailoring",

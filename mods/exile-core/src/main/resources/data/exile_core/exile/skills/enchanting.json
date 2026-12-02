@@ -1,7 +1,7 @@
 {
   "skill": "enchanting",
   "area": "make",
-  "trained_by": "Enchanting at the Apothic table, turning enchantments into Tinkers modifiers at the worktable, writing runes and handling curses",
+  "trained_by": "enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses",
   "stations": "Enchanting table, Tinkers worktable",
   "root": {
     "name": "Enchanting",
@@ -22,7 +22,7 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "enchant at the table (Act 3)"
+      "text": "enchant at the table"
     },
     {
       "level": 20,
@@ -30,11 +30,11 @@
     },
     {
       "level": 45,
-      "text": "Apothic enchanting's higher tiers (from Arcana)"
+      "text": "higher enchanting tiers"
     },
     {
       "level": 60,
-      "text": "read an item's hidden enchantment affinities (from Arcana)"
+      "text": "read an item's hidden enchantment affinities"
     },
     {
       "level": 99,
@@ -139,7 +139,7 @@
         {
           "id": "index",
           "name": "Index",
-          "text": "a lectern linked to Apotheosis's library pulls any stored book by name",
+          "text": "a lectern linked to the enchanting library pulls any stored book by name",
           "level": 70
         },
         {

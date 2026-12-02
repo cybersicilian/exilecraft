@@ -1,7 +1,7 @@
 {
   "skill": "warding",
   "area": "fight",
-  "trained_by": "Healing, warding and shielding allies, and treating wounds",
+  "trained_by": "healing, warding and shielding allies, and treating wounds",
   "stations": "None",
   "root": {
     "name": "Warding",

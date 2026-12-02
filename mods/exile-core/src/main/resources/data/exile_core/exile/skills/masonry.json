@@ -2,7 +2,7 @@
   "skill": "masonry",
   "area": "odd",
   "discovered": "New skill: Masonry. Rock, but more so.",
-  "trained_by": "shaping stone at the stonecutter and with Stoneworks' cuts (taking a cut). Construction still trains on placing it.",
+  "trained_by": "cutting stone at the stonecutter and other masonry stations",
   "stations": "None",
   "root": {
     "name": "Masonry",

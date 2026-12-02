@@ -1,7 +1,7 @@
 {
   "skill": "engineering",
   "area": "make",
-  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, driving machines, and wrenching broken machines back",
+  "trained_by": "building machines, running each recipe for the first time, wiring, driving machines and wrenching broken ones back",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {
     "name": "Engineering",
@@ -11,22 +11,22 @@
     {
       "stat": "engineering.machine_speed",
       "at99": 0.2,
-      "text": "speed on factory machines you build or open (Manifold's machines)"
+      "text": "speed of factory machines you build or open"
     },
     {
       "stat": "engineering.spare_parts",
       "at99": 0.3,
-      "text": "spare parts: a craft at an engineering bench or grand assembly table may hand back one part unused"
+      "text": "chance a craft at an engineering station returns one part"
     }
   ],
   "unlocks": [
     {
       "level": 1,
-      "text": "Create andesite parts"
+      "text": "Create's andesite parts"
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 30,
@@ -34,7 +34,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5; assembler patterns"
+      "text": "ring 5 of the station grid; assembler patterns"
     },
     {
       "level": 60,
@@ -42,7 +42,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

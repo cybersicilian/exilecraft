@@ -2,7 +2,7 @@
   "skill": "spelunking",
   "area": "odd",
   "discovered": "New skill: Spelunking. It's dark down here, and frankly that's on you.",
-  "trained_by": "moving through caves in total darkness (light 0, under the surface), read on the stamina tick.",
+  "trained_by": "moving through pitch-dark caves",
   "stations": "None",
   "root": {
     "name": "Spelunking",

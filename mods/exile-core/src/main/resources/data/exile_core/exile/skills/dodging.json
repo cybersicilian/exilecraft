@@ -2,7 +2,7 @@
   "skill": "dodging",
   "area": "odd",
   "discovered": "New skill: Dodging. Being missed. Professionally.",
-  "trained_by": "an arrow, bolt or bullet missing you by less than a block, or a melee swing that misses you in reach (projectile impact near you; a swing that hits nothing).",
+  "trained_by": "arrows, shots and swings narrowly missing you",
   "stations": "None",
   "root": {
     "name": "Dodging",

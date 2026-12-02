@@ -2,7 +2,7 @@
   "skill": "bartering",
   "area": "odd",
   "discovered": "New skill: Bartering. Pigs drive a hard bargain.",
-  "trained_by": "trading gold with piglins (the barter's loot roll).",
+  "trained_by": "trading gold with piglins",
   "stations": "None",
   "root": {
     "name": "Bartering",
@@ -70,7 +70,7 @@
         {
           "id": "gold_standard",
           "name": "Gold Standard",
-          "text": "piglins take your act's coin as well as gold",
+          "text": "piglins take coins as well as gold",
           "level": 90
         }
       ]

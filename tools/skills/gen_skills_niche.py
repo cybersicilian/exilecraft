@@ -5,6 +5,7 @@ Each "### Name" section with a "- **Line:**" bullet becomes data/exile_core/exil
 area: the discovery line, what trains it, four fixed unlocks (20, 45, 70, 99), one branch of five perks (15 to 90)
 and the flat bonuses at 99. The skill id is the name in snake case. Stat ids are <skill>.<first words of the bonus>,
 unless STATS names them; a "−N%" bonus is written as "less ..." with a positive figure, as the core files do.
+"Trained by" in the docs is a design note; what the Ledger prints comes from player_text.json (player_text.py).
 
     python3 tools/skills/gen_skills_niche.py            # writes
     python3 tools/skills/gen_skills_niche.py --check    # fails if the files would change
@@ -17,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_skills_30 import dump, figure, snake  # noqa: E402  (shared helpers)
+from player_text import apply  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = [ROOT / "docs/progression" / f for f in
@@ -47,12 +49,6 @@ def bullet(body, label):
     if not m:
         raise SystemExit(f"no {label} bullet")
     return " ".join(m.group(1).replace("**", "").split()).lstrip(":, ").strip()
-
-
-def plain(text):
-    """Drops code spans and the parentheses that only name events: what a player reads."""
-    text = re.sub(r"\s*\([^()]*`[^()]*\)", "", text)
-    return text.replace("`", "").strip()
 
 
 def unlocks(text, name):
@@ -114,7 +110,7 @@ def skill_doc(name, body):
         "skill": sid,
         "area": "odd",
         "discovered": bullet(body, "Line").strip('"“”'),
-        "trained_by": plain(bullet(body, "Trained by")),
+        "trained_by": "",   # player_text.json
         "stations": "None",
         "root": {"name": name, "text": f"Free: names {name} as a skill you're working at and opens its branch"},
         "bonuses": bonuses(bullet(body, "Bonus"), sid),
@@ -130,7 +126,7 @@ def build():
             sid, d = skill_doc(name, body)
             if sid in files:
                 raise SystemExit(f"{sid} twice")
-            files[sid] = d
+            files[sid] = apply(d)
     return files
 
 

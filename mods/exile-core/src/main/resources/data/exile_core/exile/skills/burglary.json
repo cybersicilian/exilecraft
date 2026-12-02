@@ -2,7 +2,7 @@
   "skill": "burglary",
   "area": "odd",
   "discovered": "New skill: Burglary. Wipe your feet.",
-  "trained_by": "taking an owned item from an owned room or container with nobody seeing. Lockpicking gets you in; Burglary is the taking and the getting out. Seen, it reports THEFT.",
+  "trained_by": "taking owned items from owned rooms unseen",
   "stations": "None",
   "root": {
     "name": "Burglary",

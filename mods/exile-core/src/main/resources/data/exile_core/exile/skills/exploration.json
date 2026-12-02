@@ -1,7 +1,7 @@
 {
   "skill": "exploration",
   "area": "settle",
-  "trained_by": "Surveying land, bestiary stages, clearing maps, dungeons and bosses",
+  "trained_by": "surveying, studying creatures, clearing maps and dungeons, and beating bosses",
   "stations": "Survey desk",
   "root": {
     "name": "Exploration",
@@ -30,7 +30,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 30,
@@ -38,7 +38,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5; higher map device tiers"
+      "text": "ring 5 of the station grid; higher map device tiers"
     },
     {
       "level": 50,
@@ -46,7 +46,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6; the star chart"
+      "text": "ring 6 of the station grid; the star chart"
     },
     {
       "level": 99,

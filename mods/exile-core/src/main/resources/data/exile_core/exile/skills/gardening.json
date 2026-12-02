@@ -2,7 +2,7 @@
   "skill": "gardening",
   "area": "odd",
   "discovered": "New skill: Gardening. Not farming. Gardening. The difference is mostly attitude.",
-  "trained_by": "planting flowers, shrubs and hedges within a home's bounds, and clipping hedges and leaves with shears there. Farming still trains on crops.",
+  "trained_by": "planting flowers, shrubs and hedges at home, and clipping them with shears",
   "stations": "None",
   "root": {
     "name": "Gardening",
@@ -27,7 +27,7 @@
     },
     {
       "level": 45,
-      "text": "Topiary: shears clip a leaf block into its Chipped shapes in place"
+      "text": "Topiary: shears clip a leaf block into shapes in place"
     },
     {
       "level": 70,

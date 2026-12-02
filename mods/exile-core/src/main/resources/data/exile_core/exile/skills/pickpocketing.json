@@ -2,7 +2,7 @@
   "skill": "pickpocketing",
   "area": "odd",
   "discovered": "New skill: Pickpocketing. What's theirs is yours. Briefly.",
-  "trained_by": "lifting an item from a townsfolk unseen (sneak-use from behind with an empty hand; caught, they hold a grudge). Never from players.",
+  "trained_by": "lifting items from townsfolk unseen",
   "stations": "None",
   "root": {
     "name": "Pickpocketing",

@@ -1,7 +1,7 @@
 {
   "skill": "performance",
   "area": "fight",
-  "trained_by": "Playing instruments in a fight",
+  "trained_by": "playing instruments in a fight",
   "stations": "None",
   "root": {
     "name": "Performance",

@@ -2,7 +2,7 @@
   "skill": "insomnia",
   "area": "odd",
   "discovered": "New skill: Insomnia. Sleep is for people with fewer skills.",
-  "trained_by": "staying up through a night without sleeping, more for each night in a row (checked once at dawn).",
+  "trained_by": "staying up all night, more for each night in a row",
   "stations": "None",
   "root": {
     "name": "Insomnia",

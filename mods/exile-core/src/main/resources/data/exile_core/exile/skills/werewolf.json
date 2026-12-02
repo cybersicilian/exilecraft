@@ -2,7 +2,7 @@
   "skill": "werewolf",
   "area": "odd",
   "discovered": "New skill: Werewolf. The moon has your number now.",
-  "trained_by": "the full moon's turn (once a night) and kills made while a werewolf (act_xp/forms.json).",
+  "trained_by": "turning at the full moon, and killing as a werewolf",
   "stations": "None",
   "root": {
     "name": "Werewolf",
@@ -12,7 +12,7 @@
     {
       "stat": "werewolf.beast_damage",
       "at99": 0.5,
-      "text": "harder hits in beast shape"
+      "text": "damage in beast shape"
     }
   ],
   "unlocks": [

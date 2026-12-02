@@ -2,7 +2,7 @@
   "skill": "skating",
   "area": "odd",
   "discovered": "New skill: Skating. Ice is just a floor that's trying too hard.",
-  "trained_by": "moving fast on ice (the block under you, on the stamina tick).",
+  "trained_by": "moving fast on ice",
   "stations": "None",
   "root": {
     "name": "Skating",

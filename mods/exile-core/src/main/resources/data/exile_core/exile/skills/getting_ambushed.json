@@ -2,7 +2,7 @@
   "skill": "getting_ambushed",
   "area": "odd",
   "discovered": "New skill: Getting Ambushed. Surprise! It was a skeleton.",
-  "trained_by": "taking a hit from a foe you couldn't see when it struck: behind you, or out of your line of sight (a facing check on the damage event).",
+  "trained_by": "being hit by foes you couldn't see",
   "stations": "None",
   "root": {
     "name": "Getting Ambushed",

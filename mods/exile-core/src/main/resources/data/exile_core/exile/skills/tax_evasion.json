@@ -2,7 +2,7 @@
   "skill": "tax_evasion",
   "area": "odd",
   "discovered": "New skill: Tax Evasion. The crown sends its regards.",
-  "trained_by": "carrying taxable cargo into a holding off its roads, round its toll post (checked once, as you cross its bounds off a toll link with cargo), and your city's tithe falling short of its stock (the world turn's tithe, once a season). A dodge someone sees reports FRAUD.",
+  "trained_by": "carrying taxable cargo around toll posts, and paying short on tithes",
   "stations": "None",
   "root": {
     "name": "Tax Evasion",

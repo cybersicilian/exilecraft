@@ -2,7 +2,7 @@
   "skill": "highway_robbery",
   "area": "odd",
   "discovered": "New skill: Highway Robbery. Stand and deliver. Please.",
-  "trained_by": "a traveller handing over goods at weapon-point on a road: hold a drawn weapon on a caravan, a travelling merchant or a pilgrim on a Via Romana road for three seconds (use-on-entity, one check of your gear and group against its escort). It hands over part of its cargo, or its escort fights. Reports THEFT, and ASSAULT if anyone is hurt. Standing drops with both realms on the link (R3: \"banditry is a road\").",
+  "trained_by": "holding up travellers on the road with a drawn weapon",
   "stations": "None",
   "root": {
     "name": "Highway Robbery",
@@ -27,7 +27,7 @@
     },
     {
       "level": 45,
-      "text": "Roadblock: a log or a cart across a Via Romana road halts the next caravan there"
+      "text": "Roadblock: a log or a cart across a road halts the next caravan there"
     },
     {
       "level": 70,

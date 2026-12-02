@@ -1,7 +1,7 @@
 {
   "skill": "agility",
   "area": "settle",
-  "trained_by": "Moving well: rolls, climbs, wall runs, and rooftop courses in towns",
+  "trained_by": "rolling, climbing, wall running, and rooftop courses in towns",
   "stations": "None",
   "root": {
     "name": "Agility",
@@ -26,7 +26,7 @@
     },
     {
       "level": 10,
-      "text": "hop fences and walls (Jump Over Fences)"
+      "text": "hop fences and walls"
     },
     {
       "level": 20,

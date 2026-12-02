@@ -2,7 +2,7 @@
   "skill": "swimming",
   "area": "odd",
   "discovered": "New skill: Swimming. Like walking, but wet, and with more drowning.",
-  "trained_by": "distance swum (the vanilla stat, read on the stamina tick).",
+  "trained_by": "distance swum",
   "stations": "None",
   "root": {
     "name": "Swimming",

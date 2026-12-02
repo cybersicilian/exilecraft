@@ -211,8 +211,13 @@ final class SkillPages {
         if (!p.stations().isEmpty() && !p.stations().equalsIgnoreCase("none")) {
             y = LedgerInk.wrap(c.g(), c.font(), tr("stations", p.stations()), x, y, w(), FADED);
         }
-        for (LedgerView.Bonus b : p.bonuses()) y = LedgerInk.wrap(c.g(), c.font(), Component.literal(b.value() + " " + b.text()), x, y, w(), 0xFF3E6A2A);
+        for (LedgerView.Bonus b : p.bonuses()) y = LedgerInk.wrap(c.g(), c.font(), bonus(b), x, y, w(), 0xFF3E6A2A);
         return y;
+    }
+
+    private static Component bonus(LedgerView.Bonus b) {
+        String text = b.text().isEmpty() ? b.text() : Character.toUpperCase(b.text().charAt(0)) + b.text().substring(1);
+        return Component.literal(text + ": " + b.value());
     }
 
     private static String num(double v) { return String.format(Locale.ROOT, "%,.0f", v); }

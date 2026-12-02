@@ -2,7 +2,7 @@
   "skill": "snowball_fights",
   "area": "odd",
   "discovered": "New skill: Snowball Fights. War is hell. This is just cold.",
-  "trained_by": "hitting another player with a snowball (a projectile hit with players on both ends). Throwing still trains combat throws.",
+  "trained_by": "hitting other players with snowballs",
   "stations": "None",
   "root": {
     "name": "Snowball Fights",

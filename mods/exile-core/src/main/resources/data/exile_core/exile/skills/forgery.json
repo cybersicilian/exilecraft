@@ -2,7 +2,7 @@
   "skill": "forgery",
   "area": "odd",
   "discovered": "New skill: Forgery. Signed, sealed, made up.",
-  "trained_by": "forging a paper at a writing desk: copying a real pass, toll writ, pardon, letter of introduction or deed you hold (ink, paper and the original). One new item, a forged paper, with a component naming what it copies. Never coins: the coin die stays cut (#1359). A guard who checks one and spots it reports FRAUD (a new kind, below).",
+  "trained_by": "forging papers at a writing desk",
   "stations": "None",
   "root": {
     "name": "Forgery",
@@ -31,11 +31,11 @@
     },
     {
       "level": 70,
-      "text": "Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless the hall checks its archive"
+      "text": "Forged Pardon: a forged pardon clears a minor mark, unless the hall checks its archive"
     },
     {
       "level": 99,
-      "text": "Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its holder for a season, until someone checks"
+      "text": "Letters Patent: forge a title's writ, and one holding's townsfolk treat you as its holder for a season"
     }
   ],
   "branches": [

@@ -1,7 +1,7 @@
 {
   "skill": "trade",
   "area": "settle",
-  "trained_by": "Buying and selling with townsfolk, finishing their requests, haggling at a counter",
+  "trained_by": "buying, selling and haggling with townsfolk, and finishing their requests",
   "stations": "Market counter",
   "root": {
     "name": "Trade",

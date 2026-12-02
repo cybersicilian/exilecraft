@@ -1,7 +1,7 @@
 {
   "skill": "gemcutting",
   "area": "make",
-  "trained_by": "Cutting raw gems, setting and lifting sockets, combining accessories, and rockhounding (geodes and fossils)",
+  "trained_by": "cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils",
   "stations": "Lapidary wheel, gunsmith's vise",
   "root": {
     "name": "Gemcutting",
@@ -133,7 +133,7 @@
         {
           "id": "fossil_hunter",
           "name": "Fossil Hunter",
-          "text": "Species' paleontology dig sites show on your vein sense, and brushing never cracks a find",
+          "text": "dig sites show on your vein sense, and brushing never cracks a find",
           "level": 50
         },
         {

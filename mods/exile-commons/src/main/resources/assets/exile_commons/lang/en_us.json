@@ -178,7 +178,7 @@
   "exile_commons.verb.fish_request.none": "Nothing's biting today. Ask me tomorrow.",
   "exile_commons.verb.buy_critters.bring": "Hold up a jar or cage with a creature in it and I'll pay you for it.",
   "exile_commons.work.quit": "Three days without pay. I'm done at this station.",
-  "exile_commons.ledger.note.worker_quit": "A station worker left after three days without a wage. Their in crate held no beads. Hire them again from the Command Post.",
+  "exile_commons.ledger.note.worker_quit": "A station worker quit after three unpaid days. Its in crate had no beads. Hire them again from the Command Post.",
   "exile_commons.adv.commons.root": "The Commons",
   "exile_commons.adv.commons.root.desc": "Other people, other houses. Money, trade and a name in the Chronicle.",
   "exile_commons.adv.commons.founding": "A charter",

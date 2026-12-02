@@ -2,7 +2,7 @@
   "skill": "trapfinding",
   "area": "odd",
   "discovered": "New skill: Trapfinding. Most people learn this one exactly once.",
-  "trained_by": "setting off or disarming a trap in a structure: tripwire, pressure plate, dispenser trap, trapped chest (block events, with a structure lookup on the block). Exploration still trains from the dungeon.",
+  "trained_by": "setting off or disarming traps in structures",
   "stations": "None",
   "root": {
     "name": "Trapfinding",

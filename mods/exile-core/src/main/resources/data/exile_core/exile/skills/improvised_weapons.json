@@ -2,7 +2,7 @@
   "skill": "improvised_weapons",
   "area": "odd",
   "discovered": "New skill: Improvised Weapons. That was a frying pan. We hope you know that.",
-  "trained_by": "hurting a foe with anything not tagged a weapon: pans, tools, fish, logs, a carried block.",
+  "trained_by": "hitting foes with things that aren't weapons",
   "stations": "None",
   "root": {
     "name": "Improvised Weapons",
@@ -27,7 +27,7 @@
     },
     {
       "level": 45,
-      "text": "Chair Shot: a block carried with Carry On can be swung once, and breaks"
+      "text": "Chair Shot: a block you're carrying can be swung once, and breaks"
     },
     {
       "level": 70,

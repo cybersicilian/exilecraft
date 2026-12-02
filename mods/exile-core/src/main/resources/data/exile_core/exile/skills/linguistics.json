@@ -2,7 +2,7 @@
   "skill": "linguistics",
   "area": "odd",
   "discovered": "New skill: Linguistics. You understood a word of that. It was the rude one.",
-  "trained_by": "overhearing people who speak another tongue (kobolds, Deep Ones, Umvuthana, piglins, endermen, the Hollowed) and reading what was written in one. Each tongue you study is kept on the Tongues page of the Ledger.",
+  "trained_by": "overhearing and reading foreign tongues",
   "stations": "None",
   "root": {
     "name": "Linguistics",
@@ -12,7 +12,7 @@
     {
       "stat": "linguistics.ear",
       "at99": 0.5,
-      "text": "of any tongue understood unstudied"
+      "text": "of any tongue understood without study"
     },
     {
       "stat": "linguistics.study",

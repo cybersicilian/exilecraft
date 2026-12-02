@@ -3,8 +3,8 @@
   "skill": "chemistry",
   "area": "make",
   "discovered": "New skill: Chemistry. Everything is made of something.",
-  "trained_by": "Leaching, roasting, distilling and cupelling in the Chemist's lab (paid when a batch is done); later, the flame test and first isolating an element.",
-  "stations": "Chemist's bench (the lab: leaching tub, roasting hearth, retort, cupel hearth)",
+  "trained_by": "leaching, roasting, distilling and cupelling at the Chemist's bench",
+  "stations": "Chemist's bench",
   "root": {
     "name": "Chemistry",
     "text": "Free: names Chemistry as a skill you're working at and opens its three branches"
@@ -13,13 +13,13 @@
     {
       "stat": "chemistry.recovery",
       "at99": 0.4,
-      "text": "chance of one more of a batch's first product (leaching, roasting, distilling, cupelling)"
+      "text": "chance of one more of a batch's first product"
     }
   ],
   "unlocks": [
     {
       "level": 1,
-      "text": "the Chemist's bench works the lab's appliances touching it: leaching tub, roasting hearth, retort and cupel hearth"
+      "text": "the Chemist's bench works the leaching tub, roasting hearth, retort and cupel hearth beside it"
     },
     {
       "level": 10,

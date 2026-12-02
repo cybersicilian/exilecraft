@@ -2,7 +2,7 @@
   "skill": "caravaneering",
   "area": "odd",
   "discovered": "New skill: Caravaneering. You walked beside a cart for nine miles. Heroic, in its way.",
-  "trained_by": "a townsfolk caravan reaching its destination while you travelled with it (the caravan's arrival, with you within 16 blocks for at least a minute of the road).",
+  "trained_by": "travelling with a caravan until it arrives",
   "stations": "None",
   "root": {
     "name": "Caravaneering",

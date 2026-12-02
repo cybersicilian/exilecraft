@@ -2,7 +2,7 @@
   "skill": "coaching",
   "area": "odd",
   "discovered": "New skill: Coaching. You didn't fight. But you had opinions.",
-  "trained_by": "an ally killing a foe within 8 blocks of you while you've dealt no damage for ten seconds.",
+  "trained_by": "allies killing foes within 8 blocks while you hold back",
   "stations": "None",
   "root": {
     "name": "Coaching",

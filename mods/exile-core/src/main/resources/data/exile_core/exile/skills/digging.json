@@ -2,7 +2,7 @@
   "skill": "digging",
   "area": "odd",
   "discovered": "New skill: Digging. You found the floor. Then you kept going.",
-  "trained_by": "digging dirt, sand, gravel, clay and snow with a shovel, and brushing suspicious blocks (block break with a shovel; brush finish). Mining keeps ore and stone.",
+  "trained_by": "digging with a shovel, and brushing suspicious blocks",
   "stations": "None",
   "root": {
     "name": "Digging",
@@ -52,7 +52,7 @@
         {
           "id": "clay_nose",
           "name": "Clay Nose",
-          "text": "clay beds and Species' dig sites glint within 16 blocks",
+          "text": "clay beds and dig sites glint within 16 blocks",
           "level": 30
         },
         {

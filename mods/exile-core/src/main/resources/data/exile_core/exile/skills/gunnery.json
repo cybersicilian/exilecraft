@@ -1,7 +1,7 @@
 {
   "skill": "gunnery",
   "area": "fight",
-  "trained_by": "Firing guns in combat: Iron's Arms and Create: Gunsmithing",
+  "trained_by": "fighting with guns",
   "stations": "None",
   "root": {
     "name": "Gunnery",

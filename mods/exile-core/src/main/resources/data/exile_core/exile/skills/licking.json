@@ -2,7 +2,7 @@
   "skill": "licking",
   "area": "odd",
   "discovered": "New skill: Licking. Please stop.",
-  "trained_by": "licking things: sneak-use with an empty hand on a block, or on a held brew or drop (a contextual key rule beside Petting on animals and Hugging on players).",
+  "trained_by": "licking blocks, brews and drops",
   "stations": "None",
   "root": {
     "name": "Licking",

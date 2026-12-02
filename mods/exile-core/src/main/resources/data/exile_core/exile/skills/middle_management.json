@@ -2,7 +2,7 @@
   "skill": "middle_management",
   "area": "odd",
   "discovered": "New skill: Middle Management. You don't make anything. You make other people make things.",
-  "trained_by": "paying a hired worker's daily wage, and each day a worker you hired keeps their station running (station hiring, #690). Work still trains the worker's own skill.",
+  "trained_by": "paying hired workers, and keeping them at their stations",
   "stations": "None",
   "root": {
     "name": "Middle Management",
