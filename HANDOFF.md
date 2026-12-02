@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:00 MST, by me: #1814: the atlas lists the peaks, villages, landmarks and landforms its maps letter; hovering one rings it on the plate or points to it from the edge, clicking centres on it (LandmarkList, AtlasPlaces; ListSearch's inpu… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:01 MST, by local-agent-mode-eng-journal: Bestiary: favourite foods are learned by offering them (f65a2e21, not pushed). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Level-up banners and skill XP rows** (Ian; [#1816](https://github.com/cybersicilian/exilecraft/issues/1816); [feedback.md](docs/feedback.md) § Never): a dusk banner under the compass for a skill level, a mastered skill and a character level (`ledger/client/LevelBanner`); up to three skills being trained at the right edge with name, level, bar and XP gained (`SkillRows`), in place of the line over the crown. `exile-core` compiled, its tests pass; not seen in a client, not in the playtest jars.
+2026-12-02: **Level-up banners and skill XP rows** (Ian; 75849976, [#1816](https://github.com/cybersicilian/exilecraft/issues/1816); `LevelBanner`, `SkillRows`): `exile-core` tests pass, not seen in a client.
 
 2026-12-02: **The atlas lists its landmarks** (Ian; [#1814](https://github.com/cybersicilian/exilecraft/issues/1814); [worldgen.md](docs/worldgen.md) § Maps and the atlas): a searchable column of the peaks, villages, landmarks and landforms its maps letter; hovering one rings it on the plate or points to it from the edge, clicking centres on it. `exile-wilderness` builds and `AtlasPlacesTest` passes; not seen in a client.
 
@@ -128,8 +128,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
-- Human (Ian): [#1816](https://github.com/cybersicilian/exilecraft/issues/1816) small: gain a skill level and a character level in play; agents fix what he reports.
-- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk); agents fix what he reports.
+- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
 - Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
@@ -176,7 +175,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
 - [#1795](https://github.com/cybersicilian/exilecraft/issues/1795) The inventory panel at the height of its open rows: first client look.
-- [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1816](https://github.com/cybersicilian/exilecraft/issues/1816) Level-up banners and skill XP rows: look at them in a client. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
+- [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1816](https://github.com/cybersicilian/exilecraft/issues/1816) Level-up banners, skill XP rows: client look. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
 - [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) Species bodies: client look, cloaks, held items, Coilkin's legs.
 - [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 22 Tinkers modifiers without an icon, and one client look at the 61 modifier, 135 trait and 63 species icons, the Self page and the icon tooltips.
@@ -278,9 +277,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 14:00 MST** · me · `h-5df8a0` — #1814: the atlas lists the peaks, villages, landmarks and landforms its maps letter; hovering one rings it on the plate or points to it from the edge, clicking centres on it (LandmarkList, AtlasPlaces; ListSearch's input methods are public). **Next:** A client look at #1814: the column, the ring, the edge pointer, search keys against the inventory key and Space. **Issues:** opened #1814.
-- **2026-12-02 13:55 MST** · local-agent-mode-eng-journal · `h-cddf78` — Zombie villagers are zombie townsfolk (99bc7e8e, local main): minecraft:zombie_villager keeps its id and is drawn by the townsfolk kit (ZombieFolkRenderer; FolkRenderer now takes who a mob is drawn as, registered with FolkRenderer::of), named Zombie Townsfolk… **Next:** #1815: the client look; Ian's call on whether townsfolk killed by zombies turn; Goety's zombie villager servant. **Issues:** opened #1815.
-- **2026-12-02 13:51 MST** · local-agent-mode-eng-journal · `h-666f47` — Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run.
+- **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-5f41cb` — Bestiary: favourite foods are learned by offering them (f65a2e21, not pushed). **Next:** #1817: a client look and a GameTest. **Issues:** opened #1817.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
