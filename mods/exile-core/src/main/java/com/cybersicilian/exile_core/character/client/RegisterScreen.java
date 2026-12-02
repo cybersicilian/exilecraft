@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.SleeperLine;
+import com.cybersicilian.exile_core.geo.GeoText;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -19,6 +20,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -123,11 +125,12 @@ final class RegisterScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {}
 
-    /** Where a sleeper lies: the world's short name and the block. */
+    /** Where a sleeper lies, as the globe reads it (docs/globe.md § Coordinates); other worlds than the overworld named. */
     private static String where(SleeperLine s) {
         ResourceLocation dim = ResourceLocation.tryParse(s.dimension());
-        String world = dim == null ? "" : dim.getPath().replace('_', ' ');
-        return world + " " + s.x() + ", " + s.y() + ", " + s.z();
+        String place = GeoText.clientPlace(s.dimension(), s.x(), s.y(), s.z());
+        if (dim == null || dim.equals(Level.OVERWORLD.location())) return place;
+        return dim.getPath().replace('_', ' ') + ": " + place;
     }
 
     private static String ago(long when) {

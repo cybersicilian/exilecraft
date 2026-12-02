@@ -25,9 +25,10 @@ The first character's id is the account UUID, so everything keyed by UUID before
 
 ## The register (switching)
 
-The pause menu's **Sleepers** button opens the register: a table of the account's sleepers (name, species,
-background, level, where they sleep, last awake) with **Wake** and **Retire** on each row and **New sleeper** under
-it. Waking is one click; retiring asks twice (the body and its advancements are deleted for good).
+The pause menu's **Sleepers** button opens the register: a table of the account's sleepers (name, species, background,
+level, where they sleep by latitude, longitude and altitude, last awake) with **Wake** and **Retire** on each row and
+**New sleeper** under it. Waking is one click; retiring asks twice (the body and its advancements are deleted for
+good).
 
 A sleeper can hand over anywhere, but not when dead, asleep in a bed, in combat (hurt or hurting in the last ten
 seconds) or falling. The Wake button says why when it can't.
@@ -113,7 +114,5 @@ of their own keep it.
 
 - No boot or GameTest has run yet (#1645).
 - Species have no look of their own beyond Smallfolk's scale (#1647).
-- The register lists where a sleeper lies in block coordinates; latitude and longitude come with the globe's
-  coordinates (#1646).
 - Mods that key world data by account UUID (claims, homes) share it across sleepers by design; a mod that should keep
   it per character needs `Characters.id`.
