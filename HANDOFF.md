@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:49 MST, by claude-code: Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:35 MST, by me: Fixed #1714: Wake generation leaves the polished chalk CTM blockstate to the texture family; both generators and the family check pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -237,11 +237,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:49 MST** · claude-code · `h-f0107f` — Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41a` is still on `main`.
-- **2026-12-02 11:49 MST** · claude-code · `h-97f000` — Asked: When doing lore generation, locations should emerge from the lore and lore from the locations.
-- **2026-12-02 11:49 MST** · claude-code · `h-b79f75` — Asked: can we optimize details about the world since we know it is a finite scope?
-- **2026-12-02 11:49 MST** · claude-code · `h-8feb2b` — Asked: character creation should be more baldur's gate 3 esque Ended with: I've been checking the DCSS session's report against the repo, and that check is now done: the species and backgrounds pass is on `main` and pushed.
-- **2026-12-02 11:49 MST** · claude-code · `h-6e951c` — Asked: Background (from the session that started this one): Exilecraft is a NeoForge 1.21.1 modpack (repo cybersicilian/exilecraft).
+- **2026-12-02 12:35 MST** · me · `h-e931c8` — Fixed #1714: Wake generation leaves the polished chalk CTM blockstate to the texture family; both generators and the family check pass. **Next:** Close #1714 after this branch lands.
+- **2026-12-02 12:34 MST** · local-agent-mode-eng-journal · `h-b04409` — #1784 dawn mist and rainbows (2c1987bc), #1785 moss on the shaded side (95e5ffb8) and #1776 woodland mushrooms (a37f129f, with c21588c7 restoring six shared files' lines a37f129f dropped) are on main; rules tests pass, no GameTest of theirs or client look rec… **Next:** Read ShadeMossGameTest and WildMushroomGameTest in the next wilderness GameTest run, the client look at mist, rainbow and moss, run tools/progression/regen.sh, then build #1782 from its comment once…
+- **2026-12-02 12:33 MST** · local-agent-mode-eng-journal · `h-5e045b` — More day than night at every latitude (c3644bea): the sky's pole is turned off the Foundry (poleTurn 50°), the sun shows half its seasonal climb (sunSwing) and leans 20° toward each place (sunLean), in libs/exile-rules sky/ (Sky, SkyCalibration, ShadedSide). **Next:** #1688 boot and look check (sunrise at the Foundry, dark nights, no jump round the still point).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
