@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:44 MST, by local-agent-mode-eng-journal: MineTorio's Power suit and Research tabs hidden beside the inventory too (Ian; 508a324b): HiddenTabsMixin, patch MINETORIO_HIDDEN_TABS. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:49 MST, by local-agent-mode-eng-journal: Diegetics test kit (Ian; 6540ce14): tools/diegetics, a test-only data pack with 13 functions (/function diegetics:<name>), one per hand-worked station group, for creative mode. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -57,6 +57,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/exilecraft (private). Working branch `user/Ian`; from #16's branch on (2026-11-29) `main` also carries the pack, merged from `user/Ian` at 1f6b468.
 - `docs/inspiration/`: idea and mod waves that wait for Ian's verdicts before they move into the design document (2026-11-29: 11 game ideas and about 30 mods checked against Modrinth, #274).
+- `tools/diegetics/`: test-only data pack, one creative `/function diegetics:<name>` per hand-worked station group (its README lists them); installed in `fg27-test-all`.
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - `tools/globe/`: a 3D cutaway globe of the layered world, which is also the reference implementation for generating on the sphere (published at https://claude.ai/artifact/BRTMUD33KUadDoFV4zAWBU). `tools/globe/preview.sh` serves it; `node tools/globe/stats.mjs <seed>` prints generation stats; its README maps each module to the pack class it mirrors.
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
@@ -68,13 +69,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The recipe cards and the stockpile's tally stand in the world** (Ian: "don't feel like diegetic designs"; 7d1442e1, [#1737](https://github.com/cybersicilian/exilecraft/issues/1737)). A card rack rises on the station, a slate on the corner post: point, use, sneak for more; no screen. Reusable: `exile_core/ui/client/board`, `BoardGrid` in exile-rules ([feedback.md](docs/feedback.md) § Choosing from many things). Rules tests pass; Core's new classes compile alone; no client look, not installed, and no full `:exile-core:build` while the Look page edits are in the tree.
 
-2026-12-02: **No static trees left that a check can find** (Ian: "There are still trees generating that aren't dynamic"; [#812](https://github.com/cybersicilian/exilecraft/issues/812), [#1375](https://github.com/cybersicilian/exilecraft/issues/1375); [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § "Every #minecraft:logs wood", 7 and 8). Dynamic Trees' cancellers work in vegetal decoration only unless they name stages; ours names them all now, so Blooming Nature's and Terralith's trees in other stages go. Also dynamic: the cypress groves, sky isles, alpha islands, the Wake grove, the sepia fungus, Incendium's crimson jungle trees (removed), a pillage's and a castle's decor trees. `tools/pack-audit/static_trees.py` found 37 on the old tree and none now, on the pack-run and on Ian's instance. The two changed classes compile alone; `:exile-core` does not compile while another session's character edits are in the checkout, so **no full build, no boot** ([#1736](https://github.com/cybersicilian/exilecraft/issues/1736)). Left: trees built into structure templates ([#1735](https://github.com/cybersicilian/exilecraft/issues/1735)).
-
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); da34b6c2, full `buildMods`, 435 jars, our jars and data packs compared equal to the checkout; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 63 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 64 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -220,7 +219,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 06:49 MST** · local-agent-mode-eng-journal · `h-2631e3` — Diegetics test kit (Ian; 6540ce14): tools/diegetics, a test-only data pack with 13 functions (/function diegetics:<name>), one per hand-worked station group, for creative mode. **Next:** Ian runs /reload (or a new world) and the functions; grep logs/latest.log for "Failed to load function".
 - **2026-12-02 06:44 MST** · local-agent-mode-eng-journal · `h-e0259e` — MineTorio's Power suit and Research tabs hidden beside the inventory too (Ian; 508a324b): HiddenTabsMixin, patch MINETORIO_HIDDEN_TABS. **Next:** The next full build and install carries it; then #1335's hand-crafting box.
+- **2026-12-02 06:41 MST** · local-agent-mode-eng-journal · `h-85ffd7` — No static trees left that a check can find (Ian: "There are still trees generating that aren't dynamic"; 74fd9f20, #812). **Next:** #1736: boot a fresh world, look at the biomes, run StaticTreesGameTest in the full pack; then close #1375. **Issues:** opened #1735, #1736.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
