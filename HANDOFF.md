@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 19:38 MST, by local-agent-mode-eng-journal: #1690 closed on Ian's card "Keep map compass": F3 Facing and the Ledger keep north as −z (#1630) while the sun rises in true east, so they agree only on the prime meridian. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 19:41 MST, by local-agent-mode-eng-journal: Ian's answers to the tightening pass's fourth round, applied (#1403, c9dcf650; data and lang, not booted). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -210,11 +210,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 19:41 MST** · local-agent-mode-eng-journal · `h-fcc750` — Ian's answers to the tightening pass's fourth round, applied (#1403, c9dcf650; data and lang, not booted). **Next:** #1640 for what was found and not applied, with the in-game checks. **Late for:** `h-c84219`.
 - **2026-12-01 19:38 MST** · local-agent-mode-eng-journal · `h-2f7112` — #1690 closed on Ian's card "Keep map compass": F3 Facing and the Ledger keep north as −z (#1630) while the sun rises in true east, so they agree only on the prime meridian. **Next:** #1688 boot the local sky (one game slot); #1689 our night systems onto LocalSky; #1691 sky refinements. **Issues:** closed #1690.
 - **2026-12-01 19:34 MST** · local-agent-mode-eng-journal · `h-978ee2` — #1682 done: beasts are figures in the realm history (libs/exile-rules realm, schema 5). **Next:** #1694 (blocked on #1421 and #1677): the pack's beast roster as data, live beasts spawned at their lairs, raids near players fought on-screen. **Issues:** opened #1694; closed #1682.
 - **2026-12-01 19:30 MST** · local-agent-mode-eng-journal · `h-5c5382` — The sky over the globe (docs/sky.md): the sun, moon and stars stand where they would over each place on the sphere. **Next:** #1688 boot and look check (one game slot): Foundry twilight Wake, prime meridian vs vanilla, moon place and limb, Iris + Exile Lantern, CelesTech moon and panels, Sands dusk, local sleep and phantoms. **Issues:** opened #1688, #1689, #1690, #1691.
 - **2026-12-01 19:26 MST** · local-agent-mode-eng-journal · `h-245784` — #1675 done, compiled tooling only (no game needed): tools/progression/ingredient_rewrite.py is Core's load-time rewrite for recipe JSON (swaps, then roles; one-ingredient recipes untouched, #1624; a list standing as one ingredient is one slot, as in game).
-- **2026-12-01 19:23 MST** · local-agent-mode-eng-journal · `h-2f7dc4` — Three faction capitals as worldgen structures (Settler crown city, Starwatch city, Hollowed citadel; 160 buildings, 298 rooms on seed 2027), planned by a pure planner (city/) from data and drawn per chunk (world/capital/). **Next:** #1684 (Ian): /place each capital and walk it. **Issues:** opened #1684, #1685, #1686, #1687.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
