@@ -14,12 +14,17 @@ import com.cybersicilian.exile.rules.bestiary.Drops.Drop;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack.Unlock;
 import com.cybersicilian.exile.rules.bestiary.Taxon;
+import com.cybersicilian.exile.rules.bestiary.Variants;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.BestiaryView.Page;
+import com.cybersicilian.exile_core.bestiary.BodyTrait;
 import com.cybersicilian.exile_core.compat.emi.EmiUses;
 import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
 import com.cybersicilian.exile_core.ledger.client.LedgerInk;
+import com.cybersicilian.exile_core.ledger.client.ListFold;
+import com.cybersicilian.exile_core.ledger.client.ListFold.Group;
+import com.cybersicilian.exile_core.ledger.client.ListFold.Line;
 import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.ArrayList;
@@ -57,8 +62,8 @@ import net.minecraft.world.level.ItemLike;
  * locked row for each other creature this world can hold. The rest is the selected creature's page: a bar with one
  * segment for each unlock, the creature sketched ({@link BestiaryPlates}) with its anatomy pointed out
  * ({@link BestiaryAnatomy}) and what hurts it under it, its place in the Systema's tree, sketches from every side, a size
- * diagram beside you, where it is found ({@link BestiaryRange}), what it drops, its habits, what it is good for and what
- * to read next ({@link BestiaryUses}), and its account. What is not learned yet is an empty frame with the bar that fills it.
+ * diagram beside you, where it is found ({@link BestiaryRange}), what it drops, its traits and habits, what it is good
+ * for and what to read next ({@link BestiaryUses}), its account, and who hunts whom ({@link BestiaryEcology}). What is not learned yet is an empty frame with the bar that fills it.
  */
 public final class BestiaryPage {
     /** Registers a clickable, tooltipped area on the book (the Ledger's hotspots). */
@@ -85,7 +90,9 @@ public final class BestiaryPage {
     public final ListSearch<Page> search = new ListSearch<>(BestiaryPage::words);
     private String selected;
     private BestiaryView sorted;
-    private List<Page> pages = List.of();
+    private List<Page> pages = List.of(), nested = List.of();
+    private List<Group<Page>> groups = List.of();
+    private final ListFold fold = new ListFold();
     private final BestiaryAnatomy anatomy = new BestiaryAnatomy();
     private final BestiaryUses uses = new BestiaryUses();
     private final BestiaryPlates plates = new BestiaryPlates();
@@ -109,7 +116,7 @@ public final class BestiaryPage {
         List<Page> kept = search.kept();
         Page open = pages.stream().filter(p -> p.entity().equals(selected)).findFirst()
                 .orElse(kept.isEmpty() ? pages.get(0) : kept.get(0));
-        list(g, font, kept, search.active() ? kept.size() : view.total(), open, lx, y, bottom, hot);
+        list(g, font, kept, search.active() ? 0 : view.unstudied(), open, lx, y, bottom, hot);
         page(g, font, view, open, lx + LIST + GUTTER, x1, top, bottom, hot, links);
     }
 
@@ -128,23 +135,60 @@ public final class BestiaryPage {
         if (p.shows(Field.HABITAT)) BestiaryRange.of(p.habitat()).places().forEach(place -> out.append(' ').append(place.name().getString()));
         for (Drop d : p.drops()) item(d).ifPresent(i -> out.append(' ').append(i.getDescription().getString()));
         for (String harm : p.weaknesses()) out.append(' ').append(kind(harm).getString());
+        for (String trait : p.traits()) BodyTrait.byId(trait).ifPresent(t -> out.append(' ').append(BestiaryEcology.name(t).getString()));
         return out.toString();
     }
 
-    /** The creatures kept, each over its bar to the next unlock; with no search, a locked row for each other the world holds. */
-    private void list(GuiGraphics g, Font font, List<Page> pages, int total, Page open, int x, int y, int bottom, Hot hot) {
-        int rows = Math.max(1, (bottom - 12 - y) / ROW), from = search.scroll().from(total, rows, x, y, LIST, bottom - y);
+    /**
+     * The creatures kept, each over its bar to the next unlock, a species' variants nested under their parent; then a
+     * locked row for each of {@code unstudied}. A search shows every variant it keeps.
+     */
+    private void list(GuiGraphics g, Font font, List<Page> kept, int unstudied, Page open, int x, int y, int bottom, Hot hot) {
+        if (!kept.equals(nested)) {
+            nested = kept;
+            groups = groups(kept);
+        }
+        boolean all = search.active();
+        List<Line<Page>> lines = fold.lines(groups, all);
+        int total = lines.size() + unstudied, rows = Math.max(1, (bottom - 12 - y) / ROW), from = search.scroll().from(total, rows, x, y, LIST, bottom - y);
         for (int i = from; i < Math.min(total, from + rows); i++, y += ROW) {
-            if (i >= pages.size()) {
+            if (i >= lines.size()) {
                 LedgerInk.text(g, font, Component.literal("???"), x, y, FADED);
                 continue;
             }
-            Page p = pages.get(i);
-            LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(name(p).getString(), LIST)), x, y, p == open ? GOLD : INK);
-            LedgerInk.bar(g, x, y + 9, LIST, 3, (float) p.track().nextFilled(), p.track().complete() ? GOLD : RESONANT);
-            hot.add(x, y - 1, LIST, ROW, () -> selected = p.entity(), p.track().next().map(u -> unlockTip(p, u)).orElse(null));
+            Line<Page> line = lines.get(i);
+            Page p = line.row();
+            int in = line.nested() ? 8 : 0, end = line.folds() ? fold.arrow(g, font, line.group(), all, x + LIST, y, ROW, hot) : x + LIST;
+            if (line.nested()) branch(g, x + 2, y);
+            Component name = p == null ? line.group().name() : name(p);
+            String fits = font.plainSubstrByWidth(name.getString(), end - x - in);
+            boolean here = p == open || p == null && line.group().rest().contains(open) && !lines.contains(new Line<>(line.group(), open, true));
+            LedgerInk.text(g, font, Component.literal(fits).withStyle(name.getStyle()), x + in, y, here ? GOLD : p == null ? FADED : INK);
+            if (p == null) {
+                if (!all) hot.add(x, y - 1, end - x, ROW, () -> fold.turn(line.group().id()), null);
+                continue;
+            }
+            LedgerInk.bar(g, x + in, y + 9, LIST - in, 3, (float) p.track().nextFilled(), p.track().complete() ? GOLD : RESONANT);
+            hot.add(x, y - 1, end - x, ROW, () -> select(p), p.track().next().map(u -> unlockTip(p, u)).orElse(null));
         }
         search.scroll().arrows(g, font, x, bottom - 9, rows, hot);
+    }
+
+    /** Opens a creature's page, and its species in the list. */
+    private void select(Page p) {
+        selected = p.entity();
+        groups.stream().filter(group -> group.head() == p || group.rest().contains(p)).findFirst().ifPresent(group -> fold.unfold(group.id()));
+    }
+
+    /** The pages kept as the list nests them, by name: a species under its parent, or under its scientific name when that is not among them. */
+    private static List<Group<Page>> groups(List<Page> kept) {
+        Map<String, Page> byId = new LinkedHashMap<>();
+        kept.forEach(p -> byId.put(p.entity(), p));
+        return Variants.of(List.copyOf(byId.keySet()), TaxonTooltips.systema()).stream().map(v -> {
+            Page head = v.parent().map(byId::get).orElse(null);
+            List<Page> rest = v.members().stream().map(byId::get).filter(p -> p != head).toList();
+            return new Group<>(v.species(), head == null ? Component.literal(v.species()).withStyle(ChatFormatting.ITALIC) : name(head), head, rest);
+        }).sorted(Comparator.comparing((Group<Page> group) -> group.name().getString(), String.CASE_INSENSITIVE_ORDER)).toList();
     }
 
     private void page(GuiGraphics g, Font font, BestiaryView view, Page p, int x, int x1, int top, int bottom, Hot hot, Links links) {
@@ -155,8 +199,9 @@ public final class BestiaryPage {
         int half = (w - 10) / 2;
         List<FormattedCharSequence> habits = lines(font, habits(p), half), lore = lines(font, lore(p), half);
         // the plates take what the words leave
-        int under = (p.shows(Field.BEHAVIOUR) ? habits.size() * font.lineHeight : WORDS_H) + 2, words = Math.max(under + 18 + font.lineHeight, lore.size() * font.lineHeight);
-        int y = top + 49, plateH = Math.max(96, Math.min(PLATE_MOST, bottom - y - STRIP_H - 2 * GAP - 2 - words));
+        int traits = BestiaryEcology.traitsHeight(font, p, half), eco = BestiaryEcology.rowHeight(p);
+        int under = traits + (p.shows(Field.BEHAVIOUR) ? habits.size() * font.lineHeight : WORDS_H) + 2, words = Math.max(under + 18 + font.lineHeight, lore.size() * font.lineHeight) + 2;
+        int y = top + 49, plateH = Math.max(96, Math.min(PLATE_MOST, bottom - y - STRIP_H - 2 * GAP - words - eco));
         int a = (w - GAP) * 66 / 100, cx = x + a + GAP, foot = y + plateH + GAP, poses = w * 34 / 100, bx = x + poses + GAP, b = w * 20 / 100, fx = bx + b + GAP;
         Field toLearn = p.shows(Field.SKETCH) ? harmToLearn(p) : null;
         boolean harms = !p.weaknesses().isEmpty() || !p.resistances().isEmpty();
@@ -174,7 +219,9 @@ public final class BestiaryPage {
             for (int i = 0; i < 3; i++) plates.stand(p.entity(), model, x + 2 + i * each, foot + 2, each, STRIP_H - 4, yaws[i]);
         }
         if (frame(g, font, p, Field.SIZE, bx, foot, b, STRIP_H, hot) && model != null) size(g, font, p, model, bx, foot, b, STRIP_H);
-        plates.ink(g, x, y, w, plateH + GAP + STRIP_H);
+        int ty = foot + STRIP_H + GAP + 2, rx = x + half + 10, ey = ty + words;
+        if (eco > 0) BestiaryEcology.stand(font, plates, p, x, ey, x1);
+        plates.ink(g, x, y, w, ey + eco - y);
         if (notes && model != null) anatomy.draw(g, font, plates, p.entity(), model, x, y + 2, a, figureH, figureW);
         harms(g, p, x, y + plateH - HARM_H, a, hot);
         if (toLearn != null) locked(g, font, p, toLearn, p.track().unlock(toLearn).get(), x, y + plateH - LOCK_H, a, hot);
@@ -182,11 +229,12 @@ public final class BestiaryPage {
         found(g, font, p, fx, foot, x1, hot);
         drops(g, font, p, fx, foot + 25, x1, hot);
 
-        int ty = foot + STRIP_H + GAP + 2, rx = x + half + 10;
-        if (frame(g, font, p, Field.BEHAVIOUR, x, ty, half, WORDS_H, hot, false)) text(g, font, habits, x, ty);
+        BestiaryEcology.traits(g, font, view, p, x, ty, half, search::find, hot);
+        if (frame(g, font, p, Field.BEHAVIOUR, x, ty + traits, half, WORDS_H, hot, false)) text(g, font, habits, x, ty + traits);
         uses.row(g, p, model, links, x, ty + under, x + half, hot);
-        BestiaryUses.neighbours(g, font, view, p, x, ty + under + 19, x + half, o -> selected = o.entity(), hot);
+        BestiaryUses.neighbours(g, font, view, p, x, ty + under + 19, x + half, this::select, hot);
         if (frame(g, font, p, Field.LORE, rx, ty, half, WORDS_H, hot, false)) text(g, font, lore, rx, ty);
+        if (eco > 0) BestiaryEcology.row(g, font, view, p, x, ey, x1, this::select, hot);
     }
 
     // ---- The head of the page ----------------------------------------------------------------------------------
@@ -371,7 +419,7 @@ public final class BestiaryPage {
             }
             Page k = kin.get(i);
             LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(name(k).getString(), x + w - ix - 10)), ix + 6, ly, RESONANT);
-            hot.add(ix, ly - 1, x + w - ix - 4, 10, () -> selected = k.entity(), null);
+            hot.add(ix, ly - 1, x + w - ix - 4, 10, () -> select(k), null);
         }
     }
 

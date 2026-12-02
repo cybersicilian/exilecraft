@@ -146,6 +146,14 @@ public final class ListSearch<T> {
         changed();
     }
 
+    /** Searches for {@code words}, as if they had been typed. */
+    public void find(String words) {
+        if (box == null) return;
+        on.clear();
+        box.setValue(words);
+        changed();
+    }
+
     private void clear() {
         on.clear();
         box.setValue("");

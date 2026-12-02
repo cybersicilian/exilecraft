@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.bestiary;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.Ecology;
 import com.cybersicilian.exile.rules.bestiary.SpawnRange;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.api.ExileServices;
@@ -13,6 +14,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -116,6 +118,8 @@ public final class Bestiary {
         SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
         int unstudied = 0;
+        Predicate<String> known = id -> studies(p).count(ResourceLocation.parse(id)) > 0;
+        Predicate<String> here = id -> BestiaryBook.get(ResourceLocation.parse(id)).filter(e -> range.canSpawn(e.entity(), e.habitat())).isPresent();
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
             int count = studies(p).count(e.getKey());
             BestiaryEntry entry = e.getValue();
@@ -132,6 +136,8 @@ public final class Bestiary {
                     body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
                     shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
+                    shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),
+                    shown.contains(Field.ECOLOGY) ? BestiaryNature.ecology(entry.entity()).seen(known, here) : Ecology.NONE,
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : ""));
         }
         return new BestiaryView(pages, unstudied);

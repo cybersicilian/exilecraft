@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the Bestiary's words: each creature's account, and the notes pointed at its anatomy.
+"""Generate the Bestiary's words: each creature's account, the notes pointed at its anatomy, and the traits' names.
 
   accounts.csv   of,account          (of: a scientific name, for every page of that taxon; or an entity id, for one page)
   anatomy.csv    of,part,term,note   (of: an entity id, or a name at any rank, species up to kingdom; part: one of PARTS)
+  traits.csv     id,name,meaning     (id: a BodyTrait's)
 
-Writes assets/exile_bestiary/lang/en_us.json in Exile Core: one exile_bestiary.account.<namespace>.<path> per page, and
-one exile_bestiary.anatomy.<of>.<part> per note. BestiaryPage shows the account with the LORE field; BestiaryAnatomy
+Writes assets/exile_bestiary/lang/en_us.json in Exile Core: one exile_bestiary.account.<namespace>.<path> per page,
+one exile_bestiary.anatomy.<of>.<part> per note, and exile_bestiary.trait.<id> with .meaning per trait. BestiaryPage shows the account with the LORE field; BestiaryAnatomy
 points the notes at the sketch, the closest rank's first. Usage:
 
   python3 tools/bestiary/gen_accounts.py            write the lang file
-  python3 tools/bestiary/gen_accounts.py --check    exit 1 if it is stale, or a page lacks an account or three notes, or
-                                                    a text speaks of drops
+  python3 tools/bestiary/gen_accounts.py --check    exit 1 if it is stale, or a page lacks an account or three notes, a
+                                                    text speaks of drops, or a trait has no name
 """
 import csv
 import json
@@ -21,6 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CORE = ROOT / "mods/exile-core/src/main/resources/assets"
+TRAITS = ROOT / "mods/exile-core/src/main/java/com/cybersicilian/exile_core/bestiary/BodyTrait.java"
 OUT = CORE / "exile_bestiary/lang/en_us.json"
 PARTS = "head eye mouth neck arm wing back belly leg foot tail".split()  # BestiaryAnatomy.Part
 NOTES = 3
@@ -60,6 +62,13 @@ def main():
             wrong.append(f"no such part: {of}, {part}")
         slug = of.lower().replace(":", ".").replace("/", ".").replace(" ", "_")
         lang[f"exile_bestiary.anatomy.{slug}.{part}"] = note
+    with open(HERE / "traits.csv", newline="") as f:
+        traits = {row["id"]: row for row in csv.DictReader(f)}
+    for trait, row in traits.items():
+        lang[f"exile_bestiary.trait.{trait}"] = row["name"]
+        lang[f"exile_bestiary.trait.{trait}.meaning"] = row["meaning"]
+    coded = {name.lower() for name in re.findall(r"^    ([A-Z_]+)\(Items\.", TRAITS.read_text(), re.M)}
+    wrong += [f"trait in only one of traits.csv and BodyTrait: {trait}" for trait in sorted(coded ^ set(traits))]
     wrong += [f"speaks of drops: {k}: {v}" for k, v in lang.items() if DROPS.search(v)]
     text = json.dumps(lang, indent=2, ensure_ascii=False) + "\n"
     for line in wrong:
@@ -73,7 +82,7 @@ def main():
         return 1 if stale or wrong else 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text)
-    print(f"{len(used)} accounts for {len(pages)} pages, {len(anatomy)} notes")
+    print(f"{len(used)} accounts for {len(pages)} pages, {len(anatomy)} notes, {len(traits)} traits")
     return 1 if wrong else 0
 
 

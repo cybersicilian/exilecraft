@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.bestiary;
 
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile.rules.bestiary.Drops.Drop;
+import com.cybersicilian.exile.rules.bestiary.Ecology;
+import com.cybersicilian.exile.rules.bestiary.Ecology.Side;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -32,10 +34,11 @@ public record BestiaryView(List<Page> pages, int unstudied) {
      * @param damage its blow, half hearts (0 when it strikes none or health is not yet known)
      * @param armour its armour points
      * @param drops  what it drops
+     * @param traits {@link BodyTrait#id()}s, rarest first
      */
     public record Page(String entity, String kind, StudyTrack track, int shown, int level, int health, int damage, int armour,
                        List<String> habitat, List<Drop> drops, List<String> weaknesses, List<String> resistances,
-                       String lore, String behaviour) {
+                       List<String> traits, Ecology ecology, String lore, String behaviour) {
         public boolean shows(Field f) { return (shown >> f.ordinal() & 1) != 0; }
     }
 
@@ -51,7 +54,7 @@ public record BestiaryView(List<Page> pages, int unstudied) {
         return mask;
     }
 
-    private static Set<Field> fields(int mask) {
+    static Set<Field> fields(int mask) {
         Set<Field> out = EnumSet.noneOf(Field.class);
         for (Field f : Field.values()) if ((mask >> f.ordinal() & 1) != 0) out.add(f);
         return out;
@@ -75,6 +78,11 @@ public record BestiaryView(List<Page> pages, int unstudied) {
             t.put("drops", drops(p.drops));
             t.put("weaknesses", strings(p.weaknesses));
             t.put("resistances", strings(p.resistances));
+            t.put("traits", strings(p.traits));
+            t.put("hunts", side(p.ecology.hunts()));
+            t.put("hunted_by", side(p.ecology.huntedBy()));
+            t.put("flees", side(p.ecology.flees()));
+            t.putIntArray("group", new int[] {p.ecology.least(), p.ecology.most()});
             t.putString("lore", p.lore);
             t.putString("behaviour", p.behaviour);
             list.add(t);
@@ -94,12 +102,13 @@ public record BestiaryView(List<Page> pages, int unstudied) {
                     t.getInt("health"), t.getInt("damage"), t.getInt("armour"),
                     strings(t.getList("habitat", Tag.TAG_STRING)), drops(t.getList("drops", Tag.TAG_COMPOUND)),
                     strings(t.getList("weaknesses", Tag.TAG_STRING)), strings(t.getList("resistances", Tag.TAG_STRING)),
+                    strings(t.getList("traits", Tag.TAG_STRING)), ecology(t),
                     t.getString("lore"), t.getString("behaviour")));
         }
         return new BestiaryView(pages, tag.getInt("unstudied"));
     }
 
-    private static StudyTrack track(CompoundTag t) {
+    static StudyTrack track(CompoundTag t) {
         int[] at = t.getIntArray("unlock_at"), shows = t.getIntArray("unlock_shows");
         List<StudyTrack.Unlock> unlocks = new ArrayList<>();
         for (int i = 0; i < Math.min(at.length, shows.length); i++) unlocks.add(new StudyTrack.Unlock(at[i], fields(shows[i])));
@@ -127,6 +136,21 @@ public record BestiaryView(List<Page> pages, int unstudied) {
         }
         return out;
     }
+
+    private static CompoundTag side(Side side) {
+        CompoundTag t = new CompoundTag();
+        t.put("known", strings(side.known()));
+        t.putInt("others", side.others());
+        return t;
+    }
+
+    private static Ecology ecology(CompoundTag t) {
+        int[] group = t.getIntArray("group");
+        return new Ecology(side(t.getCompound("hunts")), side(t.getCompound("hunted_by")), side(t.getCompound("flees")),
+                group.length == 2 ? group[0] : 0, group.length == 2 ? group[1] : 0);
+    }
+
+    private static Side side(CompoundTag t) { return new Side(strings(t.getList("known", Tag.TAG_STRING)), t.getInt("others")); }
 
     private static ListTag strings(List<String> values) {
         ListTag out = new ListTag();

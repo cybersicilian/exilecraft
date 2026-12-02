@@ -111,7 +111,12 @@
     "sky.ServerLevelSkyMixin",
     "sky.ServerPlayerSkyMixin",
     "sky.BlockEntityTickSkyMixin",
-    "sky.PhantomSpawnerSkyMixin"
+    "sky.PhantomSpawnerSkyMixin",
+    "nature.TargetGoalAccess",
+    "nature.TargetingAccess",
+    "nature.AvoidGoalAccess",
+    "nature.HurtByGoalAccess",
+    "nature.ZombieAccess"
   ],
   "client": [
     "AdvancementToastAccessor",
