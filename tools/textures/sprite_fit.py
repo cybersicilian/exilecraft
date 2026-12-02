@@ -86,8 +86,8 @@ def snap(part: np.ndarray, ramps: list[Ramp]) -> tuple[np.ndarray, np.ndarray]:
     return family, shade
 
 
-def fit(part: np.ndarray, ramps: list[Ramp], size: int = SIZE) -> Image.Image:
-    """The object on the size x size grid, in its ramps' colours only."""
+def fit(part: np.ndarray, ramps: list[Ramp], paint: list[Ramp] | None = None, size: int = SIZE) -> Image.Image:
+    """The object on the size x size grid, in its ramps' colours only, or in `paint`'s (the same shape, recoloured)."""
     h, w = part.shape[:2]
     scale = size / max(h, w)
     gw, gh = max(1, round(w * scale)), max(1, round(h * scale))
@@ -117,7 +117,7 @@ def fit(part: np.ndarray, ramps: list[Ramp], size: int = SIZE) -> Image.Image:
     rimmed(mat, idx)
     capped(mat, idx)
     out = np.zeros((size, size, 4), np.uint8)
-    for k, r in enumerate(ramps):
+    for k, r in enumerate(paint or ramps):
         out[mat == k] = np.hstack([r[idx[mat == k]], np.full(((mat == k).sum(), 1), 255)])
     return Image.fromarray(out, "RGBA")
 
