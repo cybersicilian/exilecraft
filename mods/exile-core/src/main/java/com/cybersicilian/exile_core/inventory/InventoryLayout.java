@@ -16,6 +16,8 @@ public final class InventoryLayout {
     public static final int OFFHAND_X = 77, OFFHAND_Y = 62;
     /** Your own grid, 3x3 at most ({@code CraftGrid.HAND_MAX}); cells past its ring show blocked. */
     public static final int CRAFT_X = 80, CRAFT_Y = 8, CRAFT_SIZE = 3, RESULT_X = 152, RESULT_Y = 26;
+    /** The Ledger's button, over the result, its edge in line with the result's well. */
+    public static final int LEDGER_X = RESULT_X - 1, LEDGER_Y = CRAFT_Y - 1;
     /** The pack's top row; rows open from the bottom (nearest your own row) up. */
     public static final int PACK_Y = 84, PACK_ROWS = 4;
     /** The head line over your own rows (the sort control's y), your own three rows (slots 9-35) and the hotbar. */
