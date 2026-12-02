@@ -73,7 +73,7 @@ export function renderReadout(table, info, world) {
   table.innerHTML = rows([
     ['Position', place(s.x, s.z, POLE)],
     ['From the Foundry', `${fmt(s.r)} blocks · ${bearingText(s.x, s.z)}`],
-    ['Ring', s.ring ? `${swatch(wash(s.ring.color, 0.3))}${s.ring.name} · Acts ${s.ring.acts}` : s.beyond ? 'The Boundary Seas' : '—'],
+    ['Ring', s.ring ? `${swatch(wash(s.ring.color, 0.3))}${s.ring.name} · Acts ${s.ring.acts}` : s.beyond ? 'Boundary Seas' : '—'],
     ['Surface', `${fmt(s.y - sea)} m <span class="muted">Y ${s.y}</span>`],
     ['Biome', biomeText(world, s.biome)],
     s.biome && ['Climate', `<span class="mono">T ${s.biome.temperature.toFixed(2)} · downfall ${s.biome.downfall.toFixed(2)}</span> · ${esc(s.biome.ground)}`],

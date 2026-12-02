@@ -80,8 +80,10 @@ public final class LandmarkDiscovery {
         if (all.contains(key)) {
             return;
         }
-        RandomSource rnd = RandomSource.create(player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode());
-        String name = String.format(entry.titles().get(rnd.nextInt(entry.titles().size())), LandmarkNames.name(entry.culture(), rnd));
+        long seed = player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode();
+        RandomSource rnd = RandomSource.create(seed);
+        String name = LandmarkNames.claim("landmark:" + key, String.format(entry.titles().get(rnd.nextInt(entry.titles().size())),
+                LandmarkNames.name(entry.culture(), rnd)), entry.culture(), entry.titles(), seed);
         record(player, all, key, name, id.toString(), at);
         announce(player, name, Discoveries.credit(player, key, "landmark", at, Component.literal("Landmark")));
     }

@@ -1,7 +1,7 @@
 {
   "_doc": "The Starwatch city (docs/capitals.md): a round walled city of spokes and rings round the Great Glass. Every room is judged by Jev (tools/capitals/jev_rooms.py) and items it added say so in 'by'.",
   "culture": "starwatch",
-  "titles": ["%s, Seat of the Starwatch", "The Star City of %s", "%s of the Great Glass"],
+  "titles": ["%s, Seat of the Starwatch", "Star City of %s", "%s of the Great Glass"],
   "brief": "The Starwatch are the astronomers who keep watch on the sky since the Starfall: scholars, lens-grinders and chart-keepers. Their city is round like the sky they read: pale stone brick, calcite and polished andesite, birch inside, weathered and oxidized copper domes, tinted glass for the observing rooms. Libraries and chart archives, lens works, observatories on every ring, a clock tower that keeps the city's hours. Quiet, learned and orderly.",
   "radius": 76,
   "target": 50,

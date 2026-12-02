@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntFunction;
 
 /**
  * The naming voices of the world's cultures, read from voices.json, plus which voices name the land in each ring.
@@ -55,6 +56,17 @@ public final class Voices {
             }
         }
         return fallback;
+    }
+
+    /**
+     * A feature's draws for {@link NameBook#claim}: roll 0 is the stem and form it has always had (the stem from
+     * mix(h, 1), the form from mix(h, 2)); each later roll a new stem and form, for when the name is taken.
+     */
+    public IntFunction<NameBook.Named> draws(Voice voice, String feature, long h) {
+        return roll -> {
+            String stem = voice.word("stem", Seeded.mix(h, roll == 0 ? 1 : 1000 + roll));
+            return new NameBook.Named(stem, name(voice, feature, stem, Seeded.mix(h, roll == 0 ? 2 : 2000 + roll)));
+        };
     }
 
     /** The feature's name in a voice, or in the fallback voice's form when the voice has none. */

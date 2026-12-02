@@ -4,7 +4,7 @@
     "minecraft:jungle_pyramid": {
       "culture": "artificer",
       "titles": [
-        "The Overgrown Reliquary of %s",
+        "Overgrown Reliquary of %s",
         "%s Temple"
       ],
       "label": "Jungle Temple"
@@ -13,14 +13,14 @@
       "culture": "hollowed",
       "titles": [
         "%s Manor",
-        "The Hollowed Hall of %s"
+        "Hollowed Hall of %s"
       ],
       "label": "Woodland Mansion"
     },
     "minecraft:monument": {
       "culture": "artificer",
       "titles": [
-        "The Drowned Resonator of %s",
+        "Drowned Resonator of %s",
         "%s Monument"
       ],
       "label": "Ocean Monument"
@@ -28,7 +28,7 @@
     "minecraft:ancient_city": {
       "culture": "artificer",
       "titles": [
-        "The Hushed City of %s",
+        "Hushed City of %s",
         "%s Below"
       ],
       "label": "Ancient City"
@@ -36,7 +36,7 @@
     "minecraft:trial_chambers": {
       "culture": "artificer",
       "titles": [
-        "The Proving Halls of %s",
+        "Proving Halls of %s",
         "%s Trials"
       ],
       "label": "Trial Chambers"
@@ -45,30 +45,30 @@
       "culture": "settler",
       "titles": [
         "Buried %s",
-        "The Ash-Buried Village of %s"
+        "Ash-Buried Village of %s"
       ],
       "label": "Trail Ruins"
     },
     "minecraft:shipwreck": {
       "culture": "settler",
       "titles": [
-        "The Wreck of the %s",
-        "The %s, Foundered"
+        "Wreck of the %s",
+        "%s, Foundered"
       ],
       "label": "Shipwreck"
     },
     "minecraft:shipwreck_beached": {
       "culture": "settler",
       "titles": [
-        "The Wreck of the %s",
-        "The %s, Run Aground"
+        "Wreck of the %s",
+        "%s, Run Aground"
       ],
       "label": "Shipwreck"
     },
     "minecraft:fortress": {
       "culture": "artificer",
       "titles": [
-        "The Burning Bridges of %s",
+        "Burning Bridges of %s",
         "Fortress %s"
       ],
       "label": "Nether Fortress"
@@ -77,14 +77,14 @@
       "culture": "hollowed",
       "titles": [
         "%s Bastion",
-        "The Gilded Hold of %s"
+        "Gilded Hold of %s"
       ],
       "label": "Bastion Remnant"
     },
     "minecraft:end_city": {
       "culture": "starwatch",
       "titles": [
-        "The Spires of %s",
+        "Spires of %s",
         "%s, City at the End"
       ],
       "label": "End City"
@@ -92,7 +92,7 @@
     "betteroceanmonuments:ocean_monument": {
       "culture": "artificer",
       "titles": [
-        "The Drowned Resonator of %s",
+        "Drowned Resonator of %s",
         "%s Monument"
       ],
       "label": "Ocean Monument"
@@ -100,7 +100,7 @@
     "betterjungletemples:jungle_temple": {
       "culture": "artificer",
       "titles": [
-        "The Overgrown Reliquary of %s",
+        "Overgrown Reliquary of %s",
         "%s Temple"
       ],
       "label": "Jungle Temple"
@@ -108,7 +108,7 @@
     "betterfortresses:fortress": {
       "culture": "artificer",
       "titles": [
-        "The Burning Bridges of %s",
+        "Burning Bridges of %s",
         "Fortress %s"
       ],
       "label": "Nether Fortress"
@@ -116,28 +116,28 @@
     "cataclysm:ruined_citadel": {
       "culture": "starwatch",
       "titles": [
-        "The Ruined Citadel of %s"
+        "Ruined Citadel of %s"
       ],
       "label": "Ruined Citadel"
     },
     "cataclysm:soul_black_smith": {
       "culture": "artificer",
       "titles": [
-        "The Soul Forge of %s"
+        "Soul Forge of %s"
       ],
       "label": "Soul Blacksmith"
     },
     "cataclysm:burning_arena": {
       "culture": "artificer",
       "titles": [
-        "The Burning Arena of %s"
+        "Burning Arena of %s"
       ],
       "label": "Burning Arena"
     },
     "cataclysm:ancient_factory": {
       "culture": "artificer",
       "titles": [
-        "The Engine Halls of %s",
+        "Engine Halls of %s",
         "%s Works"
       ],
       "label": "Ancient Factory"
@@ -146,14 +146,14 @@
       "culture": "artificer",
       "titles": [
         "Sunken %s",
-        "The Drowned City of %s"
+        "Drowned City of %s"
       ],
       "label": "Sunken City"
     },
     "cataclysm:cursed_pyramid": {
       "culture": "artificer",
       "titles": [
-        "The Cursed Reliquary of %s"
+        "Cursed Reliquary of %s"
       ],
       "label": "Cursed Pyramid"
     },
@@ -167,35 +167,35 @@
     "cataclysm:desert_site": {
       "culture": "artificer",
       "titles": [
-        "The Dig at %s"
+        "Dig at %s"
       ],
       "label": "Desert Site"
     },
     "cataclysm:desert_temple": {
       "culture": "artificer",
       "titles": [
-        "The Sun Shrine of %s"
+        "Sun Shrine of %s"
       ],
       "label": "Desert Temple"
     },
     "cataclysm:frosted_prison": {
       "culture": "artificer",
       "titles": [
-        "The Frozen Prison of %s"
+        "Frozen Prison of %s"
       ],
       "label": "Frosted Prison"
     },
     "cataclysm:abandoned_spire": {
       "culture": "artificer",
       "titles": [
-        "The Spire of %s"
+        "Spire of %s"
       ],
       "label": "Abandoned Spire"
     },
     "cataclysm:abandoned_temple": {
       "culture": "artificer",
       "titles": [
-        "The Cold Temple of %s"
+        "Cold Temple of %s"
       ],
       "label": "Abandoned Temple"
     },
@@ -209,21 +209,21 @@
     "cataclysm:acropolis": {
       "culture": "artificer",
       "titles": [
-        "The Acropolis of %s"
+        "Acropolis of %s"
       ],
       "label": "Acropolis"
     },
     "cataclysm:amethyst_nest": {
       "culture": "starwatch",
       "titles": [
-        "The Amethyst Nest of %s"
+        "Amethyst Nest of %s"
       ],
       "label": "Amethyst Nest"
     },
     "mowziesmobs:wrought_chamber": {
       "culture": "artificer",
       "titles": [
-        "The Wrought Chamber of %s"
+        "Wrought Chamber of %s"
       ],
       "label": "Wrought Chamber"
     },
@@ -237,35 +237,35 @@
     "mowziesmobs:umvuthana_grove": {
       "culture": "settler",
       "titles": [
-        "The Grove of %s"
+        "Grove of %s"
       ],
       "label": "Umvuthana Grove"
     },
     "mowziesmobs:monastery": {
       "culture": "starwatch",
       "titles": [
-        "The Monastery of %s"
+        "Monastery of %s"
       ],
       "label": "Sculptor's Monastery"
     },
     "irons_spellbooks:catacombs": {
       "culture": "artificer",
       "titles": [
-        "The Catacombs of %s"
+        "Catacombs of %s"
       ],
       "label": "Catacombs"
     },
     "irons_spellbooks:citadel": {
       "culture": "artificer",
       "titles": [
-        "The Citadel of %s"
+        "Citadel of %s"
       ],
       "label": "Citadel"
     },
     "irons_spellbooks:ancient_battleground": {
       "culture": "artificer",
       "titles": [
-        "The Battlefield of %s"
+        "Battlefield of %s"
       ],
       "label": "Ancient Battleground"
     },
@@ -273,70 +273,70 @@
       "culture": "hollowed",
       "titles": [
         "%s Keep",
-        "The Hollowed Fort at %s"
+        "Hollowed Fort at %s"
       ],
       "label": "Evoker Fort"
     },
     "irons_spellbooks:ice_spider_den": {
       "culture": "settler",
       "titles": [
-        "The Ice Den of %s"
+        "Ice Den of %s"
       ],
       "label": "Ice Spider Den"
     },
     "irons_spellbooks:impaled_icebreaker": {
       "culture": "settler",
       "titles": [
-        "The Wreck of the %s"
+        "Wreck of the %s"
       ],
       "label": "Impaled Icebreaker"
     },
     "irons_spellbooks:mangrove_hut": {
       "culture": "settler",
       "titles": [
-        "The Mangrove House at %s"
+        "Mangrove House at %s"
       ],
       "label": "Mangrove Hut"
     },
     "irons_spellbooks:mountain_tower": {
       "culture": "starwatch",
       "titles": [
-        "The Mountain Tower of %s"
+        "Mountain Tower of %s"
       ],
       "label": "Mountain Tower"
     },
     "irons_spellbooks:pyromancer_tower": {
       "culture": "artificer",
       "titles": [
-        "The Pyromancer's Tower at %s"
+        "Pyromancer's Tower at %s"
       ],
       "label": "Pyromancer Tower"
     },
     "apotheosis:tower_main": {
       "culture": "artificer",
       "titles": [
-        "The Tome Tower of %s"
+        "Tome Tower of %s"
       ],
       "label": "Tome Tower"
     },
     "apotheosis:tower_leaf": {
       "culture": "artificer",
       "titles": [
-        "The Tome Tower of %s"
+        "Tome Tower of %s"
       ],
       "label": "Tome Tower"
     },
     "apotheosis:tower_sand": {
       "culture": "artificer",
       "titles": [
-        "The Tome Tower of %s"
+        "Tome Tower of %s"
       ],
       "label": "Tome Tower"
     },
     "apotheosis:tower_spruce": {
       "culture": "artificer",
       "titles": [
-        "The Tome Tower of %s"
+        "Tome Tower of %s"
       ],
       "label": "Tome Tower"
     },
@@ -350,56 +350,56 @@
     "incendium:pipeline": {
       "culture": "artificer",
       "titles": [
-        "The Pipeline of %s"
+        "Pipeline of %s"
       ],
       "label": "Pipeline"
     },
     "incendium:quartz_kitchen": {
       "culture": "hollowed",
       "titles": [
-        "The Quartz Kitchen of %s"
+        "Quartz Kitchen of %s"
       ],
       "label": "Quartz Kitchen"
     },
     "incendium:abandoned_tower": {
       "culture": "artificer",
       "titles": [
-        "The Ash Tower of %s"
+        "Ash Tower of %s"
       ],
       "label": "Abandoned Tower"
     },
     "incendium:ruined_lab": {
       "culture": "artificer",
       "titles": [
-        "The Ruined Laboratory of %s"
+        "Ruined Laboratory of %s"
       ],
       "label": "Ruined Lab"
     },
     "incendium:nether_reactor": {
       "culture": "artificer",
       "titles": [
-        "The Reactor of %s"
+        "Reactor of %s"
       ],
       "label": "Nether Reactor"
     },
     "incendium:sanctum": {
       "culture": "hollowed",
       "titles": [
-        "The Sanctum of %s"
+        "Sanctum of %s"
       ],
       "label": "Sanctum"
     },
     "incendium:infernal_altar": {
       "culture": "hollowed",
       "titles": [
-        "The Infernal Altar of %s"
+        "Infernal Altar of %s"
       ],
       "label": "Infernal Altar"
     },
     "incendium:forbidden_castle": {
       "culture": "hollowed",
       "titles": [
-        "The Forbidden Castle of %s"
+        "Forbidden Castle of %s"
       ],
       "label": "Forbidden Castle"
     },
@@ -427,7 +427,7 @@
     "create_ltab:oil_rig": {
       "culture": "artificer",
       "titles": [
-        "The %s Rig"
+        "%s Rig"
       ],
       "label": "Oil Rig"
     },
@@ -448,21 +448,21 @@
     "create_ltab:the_bunker": {
       "culture": "artificer",
       "titles": [
-        "The Bunker at %s"
+        "Bunker at %s"
       ],
       "label": "Bunker"
     },
     "create_ltab:pillage": {
       "culture": "hollowed",
       "titles": [
-        "The Raided Works at %s"
+        "Raided Works at %s"
       ],
       "label": "Pillaged Works"
     },
     "trek:overworld/medium/all_abandoned": {
       "culture": "artificer",
       "titles": [
-        "The Abandoned Camp of %s",
+        "Abandoned Camp of %s",
         "%s Abandoned Camp"
       ],
       "label": "Abandoned Camp"
@@ -470,7 +470,7 @@
     "trek:overworld/medium/base_1": {
       "culture": "settler",
       "titles": [
-        "The Spruce Hold of %s",
+        "Spruce Hold of %s",
         "%s Spruce Hold"
       ],
       "label": "Spruce Hold"
@@ -478,7 +478,7 @@
     "trek:overworld/medium/base_2": {
       "culture": "settler",
       "titles": [
-        "The Pine Hold of %s",
+        "Pine Hold of %s",
         "%s Pine Hold"
       ],
       "label": "Pine Hold"
@@ -486,7 +486,7 @@
     "trek:overworld/medium/base_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raider Base of %s",
+        "Raider Base of %s",
         "%s Raider Base"
       ],
       "label": "Raider Base"
@@ -494,7 +494,7 @@
     "trek:overworld/medium/birch_fort": {
       "culture": "settler",
       "titles": [
-        "The Birch Fort of %s",
+        "Birch Fort of %s",
         "%s Birch Fort"
       ],
       "label": "Birch Fort"
@@ -502,7 +502,7 @@
     "trek:overworld/medium/bone_dragon": {
       "culture": "artificer",
       "titles": [
-        "The Bone Dragon of %s",
+        "Bone Dragon of %s",
         "%s Bone Dragon"
       ],
       "label": "Bone Dragon"
@@ -510,7 +510,7 @@
     "trek:overworld/medium/buried_village": {
       "culture": "artificer",
       "titles": [
-        "The Buried Village of %s",
+        "Buried Village of %s",
         "%s Buried Village"
       ],
       "label": "Buried Village"
@@ -518,7 +518,7 @@
     "trek:overworld/medium/church": {
       "culture": "settler",
       "titles": [
-        "The Church of %s",
+        "Church of %s",
         "%s Church"
       ],
       "label": "Church"
@@ -526,7 +526,7 @@
     "trek:overworld/medium/claw_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Claw Camp of %s",
+        "Claw Camp of %s",
         "%s Claw Camp"
       ],
       "label": "Claw Camp"
@@ -534,7 +534,7 @@
     "trek:overworld/medium/claw_spike": {
       "culture": "hollowed",
       "titles": [
-        "The Claw Spike of %s",
+        "Claw Spike of %s",
         "%s Claw Spike"
       ],
       "label": "Claw Spike"
@@ -542,7 +542,7 @@
     "trek:overworld/medium/cold_hideout": {
       "culture": "settler",
       "titles": [
-        "The Cold Hideout of %s",
+        "Cold Hideout of %s",
         "%s Cold Hideout"
       ],
       "label": "Cold Hideout"
@@ -550,7 +550,7 @@
     "trek:overworld/medium/cold_red_trade": {
       "culture": "settler",
       "titles": [
-        "The Red Trading Post of %s",
+        "Red Trading Post of %s",
         "%s Red Trading Post"
       ],
       "label": "Red Trading Post"
@@ -558,7 +558,7 @@
     "trek:overworld/medium/dark_oak_trade": {
       "culture": "settler",
       "titles": [
-        "The Dark Oak Trading Post of %s",
+        "Dark Oak Trading Post of %s",
         "%s Dark Oak Trading Post"
       ],
       "label": "Dark Oak Trading Post"
@@ -566,7 +566,7 @@
     "trek:overworld/medium/desert_ranch": {
       "culture": "settler",
       "titles": [
-        "The Desert Ranch of %s",
+        "Desert Ranch of %s",
         "%s Desert Ranch"
       ],
       "label": "Desert Ranch"
@@ -574,7 +574,7 @@
     "trek:overworld/medium/destroyed_house": {
       "culture": "artificer",
       "titles": [
-        "The Destroyed House of %s",
+        "Destroyed House of %s",
         "%s Destroyed House"
       ],
       "label": "Destroyed House"
@@ -582,7 +582,7 @@
     "trek:overworld/medium/dirt_hut": {
       "culture": "settler",
       "titles": [
-        "The Sod Hut of %s",
+        "Sod Hut of %s",
         "%s Sod Hut"
       ],
       "label": "Sod Hut"
@@ -590,7 +590,7 @@
     "trek:overworld/medium/enchanter": {
       "culture": "starwatch",
       "titles": [
-        "The Enchanter's Retreat of %s",
+        "Enchanter's Retreat of %s",
         "%s Enchanter's Retreat"
       ],
       "label": "Enchanter's Retreat"
@@ -598,7 +598,7 @@
     "trek:overworld/medium/explorer_cabin": {
       "culture": "settler",
       "titles": [
-        "The Explorer Cabin of %s",
+        "Explorer Cabin of %s",
         "%s Explorer Cabin"
       ],
       "label": "Explorer Cabin"
@@ -606,7 +606,7 @@
     "trek:overworld/medium/farm": {
       "culture": "settler",
       "titles": [
-        "The Farm of %s",
+        "Farm of %s",
         "%s Farm"
       ],
       "label": "Farm"
@@ -614,7 +614,7 @@
     "trek:overworld/medium/farm_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raided Farm of %s",
+        "Raided Farm of %s",
         "%s Raided Farm"
       ],
       "label": "Raided Farm"
@@ -622,7 +622,7 @@
     "trek:overworld/medium/fort": {
       "culture": "settler",
       "titles": [
-        "The Fort of %s",
+        "Fort of %s",
         "%s Fort"
       ],
       "label": "Fort"
@@ -630,7 +630,7 @@
     "trek:overworld/medium/frozen_tree": {
       "culture": "settler",
       "titles": [
-        "The Frozen Tree of %s",
+        "Frozen Tree of %s",
         "%s Frozen Tree"
       ],
       "label": "Frozen Tree"
@@ -638,7 +638,7 @@
     "trek:overworld/medium/haunted_house": {
       "culture": "artificer",
       "titles": [
-        "The Haunted House of %s",
+        "Haunted House of %s",
         "%s Haunted House"
       ],
       "label": "Haunted House"
@@ -646,7 +646,7 @@
     "trek:overworld/medium/hobbit_hole": {
       "culture": "settler",
       "titles": [
-        "The Hobbit Hole of %s",
+        "Hobbit Hole of %s",
         "%s Hobbit Hole"
       ],
       "label": "Hobbit Hole"
@@ -654,7 +654,7 @@
     "trek:overworld/medium/ice_fort": {
       "culture": "settler",
       "titles": [
-        "The Ice Fort of %s",
+        "Ice Fort of %s",
         "%s Ice Fort"
       ],
       "label": "Ice Fort"
@@ -662,7 +662,7 @@
     "trek:overworld/medium/jungle_trade": {
       "culture": "settler",
       "titles": [
-        "The Jungle Trading Post of %s",
+        "Jungle Trading Post of %s",
         "%s Jungle Trading Post"
       ],
       "label": "Jungle Trading Post"
@@ -670,7 +670,7 @@
     "trek:overworld/medium/jungle_treehouse": {
       "culture": "settler",
       "titles": [
-        "The Jungle Treehouse of %s",
+        "Jungle Treehouse of %s",
         "%s Jungle Treehouse"
       ],
       "label": "Jungle Treehouse"
@@ -678,7 +678,7 @@
     "trek:overworld/medium/lush_ice": {
       "culture": "settler",
       "titles": [
-        "The Thawed Grotto of %s",
+        "Thawed Grotto of %s",
         "%s Thawed Grotto"
       ],
       "label": "Thawed Grotto"
@@ -686,7 +686,7 @@
     "trek:overworld/medium/maison": {
       "culture": "settler",
       "titles": [
-        "The House of %s",
+        "House of %s",
         "%s House"
       ],
       "label": "House"
@@ -694,7 +694,7 @@
     "trek:overworld/medium/oasis": {
       "culture": "settler",
       "titles": [
-        "The Oasis of %s",
+        "Oasis of %s",
         "%s Oasis"
       ],
       "label": "Oasis"
@@ -702,7 +702,7 @@
     "trek:overworld/medium/offshore_platform_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raider Platform of %s",
+        "Raider Platform of %s",
         "%s Raider Platform"
       ],
       "label": "Raider Platform"
@@ -710,7 +710,7 @@
     "trek:overworld/medium/orbital": {
       "culture": "starwatch",
       "titles": [
-        "The Orbital Ring of %s",
+        "Orbital Ring of %s",
         "%s Orbital Ring"
       ],
       "label": "Orbital Ring"
@@ -718,7 +718,7 @@
     "trek:overworld/medium/pillager_old_camp": {
       "culture": "hollowed",
       "titles": [
-        "The Old Raider Camp of %s",
+        "Old Raider Camp of %s",
         "%s Old Raider Camp"
       ],
       "label": "Old Raider Camp"
@@ -726,7 +726,7 @@
     "trek:overworld/medium/pillager_weapons": {
       "culture": "hollowed",
       "titles": [
-        "The Raider Armoury of %s",
+        "Raider Armoury of %s",
         "%s Raider Armoury"
       ],
       "label": "Raider Armoury"
@@ -734,7 +734,7 @@
     "trek:overworld/medium/plains_cottage": {
       "culture": "settler",
       "titles": [
-        "The Plains Cottage of %s",
+        "Plains Cottage of %s",
         "%s Plains Cottage"
       ],
       "label": "Plains Cottage"
@@ -742,7 +742,7 @@
     "trek:overworld/medium/railroad": {
       "culture": "artificer",
       "titles": [
-        "The Railroad of %s",
+        "Railroad of %s",
         "%s Railroad"
       ],
       "label": "Railroad"
@@ -750,7 +750,7 @@
     "trek:overworld/medium/ritual": {
       "culture": "starwatch",
       "titles": [
-        "The Ritual of %s",
+        "Ritual of %s",
         "%s Ritual"
       ],
       "label": "Ritual"
@@ -758,7 +758,7 @@
     "trek:overworld/medium/ruine_bateaux": {
       "culture": "artificer",
       "titles": [
-        "The Boat Ruins of %s",
+        "Boat Ruins of %s",
         "%s Boat Ruins"
       ],
       "label": "Boat Ruins"
@@ -766,7 +766,7 @@
     "trek:overworld/medium/ruine_cabane": {
       "culture": "artificer",
       "titles": [
-        "The Cabin Ruins of %s",
+        "Cabin Ruins of %s",
         "%s Cabin Ruins"
       ],
       "label": "Cabin Ruins"
@@ -774,7 +774,7 @@
     "trek:overworld/medium/ruine_tour": {
       "culture": "artificer",
       "titles": [
-        "The Tower Ruins of %s",
+        "Tower Ruins of %s",
         "%s Tower Ruins"
       ],
       "label": "Tower Ruins"
@@ -782,7 +782,7 @@
     "trek:overworld/medium/ship_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raider Ship of %s",
+        "Raider Ship of %s",
         "%s Raider Ship"
       ],
       "label": "Raider Ship"
@@ -790,7 +790,7 @@
     "trek:overworld/medium/small_red_trade": {
       "culture": "settler",
       "titles": [
-        "The Small Trading Post of %s",
+        "Small Trading Post of %s",
         "%s Small Trading Post"
       ],
       "label": "Small Trading Post"
@@ -798,7 +798,7 @@
     "trek:overworld/medium/snow_cottage": {
       "culture": "settler",
       "titles": [
-        "The Snow Cottage of %s",
+        "Snow Cottage of %s",
         "%s Snow Cottage"
       ],
       "label": "Snow Cottage"
@@ -806,7 +806,7 @@
     "trek:overworld/medium/snowman": {
       "culture": "settler",
       "titles": [
-        "The Snowman of %s",
+        "Snowman of %s",
         "%s Snowman"
       ],
       "label": "Snowman"
@@ -814,7 +814,7 @@
     "trek:overworld/medium/sorcerers_house": {
       "culture": "starwatch",
       "titles": [
-        "The Sorcerer's House of %s",
+        "Sorcerer's House of %s",
         "%s Sorcerer's House"
       ],
       "label": "Sorcerer's House"
@@ -822,7 +822,7 @@
     "trek:overworld/medium/spruce_cottage": {
       "culture": "settler",
       "titles": [
-        "The Spruce Cottage of %s",
+        "Spruce Cottage of %s",
         "%s Spruce Cottage"
       ],
       "label": "Spruce Cottage"
@@ -830,7 +830,7 @@
     "trek:overworld/medium/star_spike": {
       "culture": "starwatch",
       "titles": [
-        "The Star Spike of %s",
+        "Star Spike of %s",
         "%s Star Spike"
       ],
       "label": "Star Spike"
@@ -838,7 +838,7 @@
     "trek:overworld/medium/stelzen": {
       "culture": "settler",
       "titles": [
-        "The Stilt House of %s",
+        "Stilt House of %s",
         "%s Stilt House"
       ],
       "label": "Stilt House"
@@ -846,7 +846,7 @@
     "trek:overworld/medium/stonehedge": {
       "culture": "starwatch",
       "titles": [
-        "The Stonehedge of %s",
+        "Stonehedge of %s",
         "%s Stonehedge"
       ],
       "label": "Stonehedge"
@@ -854,7 +854,7 @@
     "trek:overworld/medium/strange_house": {
       "culture": "artificer",
       "titles": [
-        "The Strange House of %s",
+        "Strange House of %s",
         "%s Strange House"
       ],
       "label": "Strange House"
@@ -862,7 +862,7 @@
     "trek:overworld/medium/street_vendor_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raider Market of %s",
+        "Raider Market of %s",
         "%s Raider Market"
       ],
       "label": "Raider Market"
@@ -870,7 +870,7 @@
     "trek:overworld/medium/three_finger_ice": {
       "culture": "starwatch",
       "titles": [
-        "The Three Ice Fingers of %s",
+        "Three Ice Fingers of %s",
         "%s Three Ice Fingers"
       ],
       "label": "Three Ice Fingers"
@@ -878,7 +878,7 @@
     "trek:overworld/medium/tower": {
       "culture": "settler",
       "titles": [
-        "The Tower of %s",
+        "Tower of %s",
         "%s Tower"
       ],
       "label": "Tower"
@@ -886,7 +886,7 @@
     "trek:overworld/medium/tower_of_ice": {
       "culture": "settler",
       "titles": [
-        "The Ice Tower of %s",
+        "Ice Tower of %s",
         "%s Ice Tower"
       ],
       "label": "Ice Tower"
@@ -894,7 +894,7 @@
     "trek:overworld/medium/underwater_sword": {
       "culture": "artificer",
       "titles": [
-        "The Drowned Blade of %s",
+        "Drowned Blade of %s",
         "%s Drowned Blade"
       ],
       "label": "Drowned Blade"
@@ -902,7 +902,7 @@
     "trek:overworld/medium/wandering_trader_dark_oak": {
       "culture": "settler",
       "titles": [
-        "The Trader Camp of %s",
+        "Trader Camp of %s",
         "%s Trader Camp"
       ],
       "label": "Trader Camp"
@@ -910,7 +910,7 @@
     "trek:overworld/medium/wandering_trader_oak": {
       "culture": "settler",
       "titles": [
-        "The Trader Camp of %s",
+        "Trader Camp of %s",
         "%s Trader Camp"
       ],
       "label": "Trader Camp"
@@ -918,7 +918,7 @@
     "trek:overworld/medium/wandering_trader_spruce": {
       "culture": "settler",
       "titles": [
-        "The Trader Camp of %s",
+        "Trader Camp of %s",
         "%s Trader Camp"
       ],
       "label": "Trader Camp"
@@ -926,7 +926,7 @@
     "trek:overworld/medium/water_reservoir_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raider Reservoir of %s",
+        "Raider Reservoir of %s",
         "%s Raider Reservoir"
       ],
       "label": "Raider Reservoir"
@@ -934,7 +934,7 @@
     "trek:overworld/medium/wild_stone": {
       "culture": "starwatch",
       "titles": [
-        "The Wild Stone of %s",
+        "Wild Stone of %s",
         "%s Wild Stone"
       ],
       "label": "Wild Stone"
@@ -942,7 +942,7 @@
     "trek:overworld/rare/abandoned_castle_pillager": {
       "culture": "hollowed",
       "titles": [
-        "The Raided Castle of %s",
+        "Raided Castle of %s",
         "%s Raided Castle"
       ],
       "label": "Raided Castle"
@@ -950,7 +950,7 @@
     "trek:overworld/rare/castle": {
       "culture": "settler",
       "titles": [
-        "The Castle of %s",
+        "Castle of %s",
         "%s Castle"
       ],
       "label": "Castle"
@@ -958,7 +958,7 @@
     "trek:overworld/rare/cottage_island": {
       "culture": "settler",
       "titles": [
-        "The Cottage Island of %s",
+        "Cottage Island of %s",
         "%s Cottage Island"
       ],
       "label": "Cottage Island"
@@ -966,7 +966,7 @@
     "trek:overworld/rare/elven_tree": {
       "culture": "starwatch",
       "titles": [
-        "The Elven Tree of %s",
+        "Elven Tree of %s",
         "%s Elven Tree"
       ],
       "label": "Elven Tree"
@@ -974,7 +974,7 @@
     "trek:overworld/rare/mushroom_island": {
       "culture": "settler",
       "titles": [
-        "The Mushroom Island of %s",
+        "Mushroom Island of %s",
         "%s Mushroom Island"
       ],
       "label": "Mushroom Island"
@@ -982,7 +982,7 @@
     "trek:overworld/rare/portal_sword": {
       "culture": "starwatch",
       "titles": [
-        "The Sword in the Stone of %s",
+        "Sword in the Stone of %s",
         "%s Sword in the Stone"
       ],
       "label": "Sword in the Stone"
@@ -990,7 +990,7 @@
     "trek:overworld/rare/sleepy_island": {
       "culture": "settler",
       "titles": [
-        "The Sleepy Island of %s",
+        "Sleepy Island of %s",
         "%s Sleepy Island"
       ],
       "label": "Sleepy Island"
@@ -998,7 +998,7 @@
     "trek:overworld/rare/sunken_city": {
       "culture": "artificer",
       "titles": [
-        "The Sunken City of %s",
+        "Sunken City of %s",
         "%s Sunken City"
       ],
       "label": "Sunken City"
@@ -1006,7 +1006,7 @@
     "trek:overworld/rare/tower_island": {
       "culture": "settler",
       "titles": [
-        "The Tower Island of %s",
+        "Tower Island of %s",
         "%s Tower Island"
       ],
       "label": "Tower Island"
@@ -1014,7 +1014,7 @@
     "trek:overworld/rare/villager_castle": {
       "culture": "settler",
       "titles": [
-        "The Villager Castle of %s",
+        "Villager Castle of %s",
         "%s Villager Castle"
       ],
       "label": "Villager Castle"
@@ -1022,7 +1022,7 @@
     "trek:overworld/rare/villager_fortress": {
       "culture": "settler",
       "titles": [
-        "The Villager Fortress of %s",
+        "Villager Fortress of %s",
         "%s Villager Fortress"
       ],
       "label": "Villager Fortress"
@@ -1030,7 +1030,7 @@
     "trek:overworld/rare/villager_island": {
       "culture": "settler",
       "titles": [
-        "The Villager Island of %s",
+        "Villager Island of %s",
         "%s Villager Island"
       ],
       "label": "Villager Island"
@@ -1038,7 +1038,7 @@
     "trek:overworld/rare/wooden_manor": {
       "culture": "settler",
       "titles": [
-        "The Wooden Manor of %s",
+        "Wooden Manor of %s",
         "%s Wooden Manor"
       ],
       "label": "Wooden Manor"
@@ -1046,7 +1046,7 @@
     "trek:overworld/very_rare/coves": {
       "culture": "settler",
       "titles": [
-        "The Coves of %s",
+        "Coves of %s",
         "%s Coves"
       ],
       "label": "Coves"
@@ -1054,7 +1054,7 @@
     "trek:overworld/very_rare/farm_island": {
       "culture": "settler",
       "titles": [
-        "The Farm Island of %s",
+        "Farm Island of %s",
         "%s Farm Island"
       ],
       "label": "Farm Island"
@@ -1063,14 +1063,14 @@
       "culture": "settler",
       "titles": [
         "%s Maple Hut",
-        "The Witch's Cottage of %s"
+        "Witch's Cottage of %s"
       ],
       "label": "Maple Hut"
     },
     "underground_bunkers:underground_bunker": {
       "culture": "artificer",
       "titles": [
-        "The Sealed Vault of %s",
+        "Sealed Vault of %s",
         "%s Vault"
       ],
       "label": "Buried Vault"

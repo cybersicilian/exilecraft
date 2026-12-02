@@ -55,7 +55,8 @@ public final class LandmarkPiece extends StructurePiece {
         // Announced landmarks take their title from their site when it has one; the draw order stays the same, so
         // founder and keeper don't change with it.
         String sited = siting == null || !kind.announce ? null : siting.title(kind.id, origin, place, seed ^ 0x517EL);
-        this.name = sited == null ? own : sited;
+        this.name = sited != null ? sited : LandmarkNames.claim("landmark:" + kind.id + ":" + origin.getX() + "," + origin.getZ(),
+                own, kind.culture, kind.titles, seed);
         this.founder = LandmarkNames.person(kind.culture, rnd);
         this.keeper = LandmarkNames.person(kind.culture, rnd);
     }

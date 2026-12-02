@@ -1,7 +1,7 @@
 {
   "_doc": "The Settler crown city (docs/capitals.md). A walled grid round the Crown Hall; every room is judged by Jev (tools/capitals/jev_rooms.py) and items it added say so in 'by'.",
   "culture": "settler",
-  "titles": ["%s, Seat of the Crown", "The Crown City of %s", "Royal %s"],
+  "titles": ["%s, Seat of the Crown", "Crown City of %s", "Royal %s"],
   "brief": "The Settlers are the survivors who came after the Starfall: practical, mended, proud of what they rebuilt. Their crown city is the one place they built to last: cobblestone and stone brick below, spruce timber frames above, dark oak for the crown's own rooms, red banners of the crown, iron and a little brass, roofs of spruce or patched copper sheet. Lived in and busy, never gaudy.",
   "radius": 78,
   "target": 60,

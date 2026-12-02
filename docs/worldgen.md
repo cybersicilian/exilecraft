@@ -753,8 +753,21 @@ more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing
 Ian (2026-11-29): "In the world gen, I'd like geography to have generated names and regions, just to make it feel
 alive, and have villages, landmarks, etc., key off of terrain and the names. Rivers should have names, etc." (#485)
 
-The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
-from the seed alone, so nothing is saved and every player sees the same map.
+The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position is
+drawn from the seed, and every player sees the same map.
+
+- **One name, one place; no articles** (Ian, 2026-12-01: "many of the locations are prefixed with 'the'. I don't like
+  that. Also make sure there are no duplicate location names"). No form starts with "the": a sea is "Marl Sea", a
+  river "Ashbourne" or "Aelys", the outer water "Boundary Seas", a landmark "Observatory on Greywether Pike".
+  Every namer claims its name in the server's register, `geo/NameBook` (regions and peaks, lands, rivers and lakes
+  traced or planned, landform sites, landmark and capital titles, adopted structures, a founded town's name): a place
+  whose draw another place already holds (case and spacing aside) takes its next draw, and past 48 draws a numeral
+  ("Oak Skerry II"). Founded towns' names are kept out of new draws, and a town's offered names leave out any a place
+  holds. Owners carry the feature's kind, so a region the terrain reads differently is named afresh. The register is
+  the one thing saved: `world/places/NameLedger` keeps it with the overworld, loaded before anything is named, so a
+  place keeps its name across restarts whatever order places are found in. On the 2026-12-01 BC2027 export, before
+  this, 694 of the 970 lands and waters began with "the" and 60 names repeated (Lake Cassium three times).
+  `NameBookTest`, `UniqueNamesTest`.
 
 - **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
   and it never crosses a ring. The regions are irregular on purpose (#1420), so they can carry baronies

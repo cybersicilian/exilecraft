@@ -3,12 +3,15 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 import com.cybersicilian.exile.rules.names.Peoples;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_wilderness.geo.NameBook;
 import com.cybersicilian.exile_wilderness.geo.Voice;
 import com.cybersicilian.exile_wilderness.geo.Voices;
+import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Locale;
 import java.util.SplittableRandom;
 import net.minecraft.util.RandomSource;
@@ -56,6 +59,21 @@ public final class LandmarkNames {
 
     static Voice voice(Culture culture) {
         return VOICES.get(culture.id());
+    }
+
+    /**
+     * A landmark's title claimed in the server's register of place names (Places.names), so no other place has it:
+     * the first title it always had, unless another place holds that, else a title on a fresh name of its culture
+     * drawn from the seed and the roll.
+     */
+    public static String claim(String owner, String first, Culture culture, List<String> titles, long seed) {
+        return Places.names().claim(owner, roll -> {
+            if (roll == 0) {
+                return new NameBook.Named("", first);
+            }
+            RandomSource r = RandomSource.create(seed ^ 0x9E3779B97F4A7C15L * roll);
+            return new NameBook.Named("", String.format(titles.get(r.nextInt(titles.size())), name(culture, r)));
+        }).name();
     }
 
     /** A place name in the culture's voice: Aelaris, Ashford, Vrakgath. */
