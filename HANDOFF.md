@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 09:58 MST, by local-agent-mode-eng-journal: Every creature in the Bestiary (Ian: "Beastiary should include critters; etc."): 387 new pages (f6658f52), critters a kind with their own filter (322 of 975), forms counted for their species, hand-written pages safe fro… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 09:59 MST, by local-agent-mode-eng-journal: Every skill, perk node, level unlock, passive bonus and boon has its own drawn 16x16 icon: 2,070 sprites from tools/skills/skill_icons.py (shapes and tables in tools/skills/icons; --check fails on one missing, shared or… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -241,7 +241,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 09:58 MST** · local-agent-mode-eng-journal · `h-827cb6` — Every creature in the Bestiary (Ian: "Beastiary should include critters; etc."): 387 new pages (f6658f52), critters a kind with their own filter (322 of 975), forms counted for their species, hand-written pages safe from the page tool. **Next:** #242: bestiary tour (critter filter, axolotl, cod, frog). **Issues:** opened #1766; closed #1547.
+- **2026-12-02 09:59 MST** · local-agent-mode-eng-journal · `h-1bf341` — Every skill, perk node, level unlock, passive bonus and boon has its own drawn 16x16 icon: 2,070 sprites from tools/skills/skill_icons.py (shapes and tables in tools/skills/icons; --check fails on one missing, shared or stale, and passes). **Next:** #740 stays open for the first look: Ian's playtest, or -PlensTour=skills -PlensMods=exile-core once boots are wanted again; then fix what is off and close it.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
