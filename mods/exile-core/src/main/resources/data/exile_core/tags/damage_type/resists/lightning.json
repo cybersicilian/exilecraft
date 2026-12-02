@@ -1,0 +1,66 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_lightning",
+    {
+      "id": "aether:thunder_crystal",
+      "required": false
+    },
+    {
+      "id": "createaddition:tesla_coil",
+      "required": false
+    },
+    {
+      "id": "goety:lightning",
+      "required": false
+    },
+    {
+      "id": "goety:shock",
+      "required": false
+    },
+    {
+      "id": "goety:direct_shock",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_shock",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:tesla",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:tesla_primary",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_shock",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:razor_shock",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:lightning_magic",
+      "required": false
+    },
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:electric_fence",
+      "required": false
+    },
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:electric_shock",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:shock",
+      "required": false
+    },
+    {
+      "id": "tconstruct:shock",
+      "required": false
+    }
+  ]
+}

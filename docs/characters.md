@@ -186,7 +186,7 @@ the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/R
 designs that need no pattern item. It starts on the background's clothes (`exile/characters/clothes.json`) and follows
 the background until something is picked; **Roll clothes** draws some at random.
 
-They are looks only: items in the vanity places, drawn over armour, giving nothing. The sheet's are given once, into
+They are items in the vanity places, drawn over armour, and give only their resistances (docs/resistances.md). The sheet's are given once, into
 empty places (`Wardrobe.dress`). A lost one is remade: a cap, a shirt, trousers or shoes on the stump, then any other
 of its place at Chipped's workbench; a dye recolours it (`exile_core:dye_clothes`). Using one puts it on.
 
