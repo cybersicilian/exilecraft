@@ -242,7 +242,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 11:22 MST** · local-agent-mode-eng-journal · `h-1affb5` — A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). **Next:** #1769: put the next exile_core in fg27-test-all when Ian's client is closed; Ian looks at the button on each inventory.
 <!-- /composite:deltas -->
 
