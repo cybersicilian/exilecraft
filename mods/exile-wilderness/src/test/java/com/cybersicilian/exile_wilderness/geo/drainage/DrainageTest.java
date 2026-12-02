@@ -24,10 +24,11 @@ class DrainageTest {
         return g;
     }
 
+    /** The test terrains' rims are sized for water tunnelling under more than five blocks of ground. */
     static DrainageConfig config(double streamArea, int lakeMaxDepth) {
         DrainageConfig d = DrainageConfig.DEFAULT;
         return new DrainageConfig(true, 16, streamArea, d.dryFloor(), d.lakeDepth(), d.lakeCells(), lakeMaxDepth,
-                d.lakeMaxCells(), d.minHalf(), d.widthScale(), streamArea, d.maxHalf(), d.tunnelCover(), d.headroom(),
+                d.lakeMaxCells(), d.minHalf(), d.widthScale(), streamArea, d.maxHalf(), 5, d.headroom(),
                 d.jitter(), d.bow(), d.current(), d.riverArea());
     }
 

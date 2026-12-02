@@ -43,6 +43,13 @@ public final class Channel {
         public final byte[] flow;
         /** The plan cell whose water runs here (a reach's first half is its upstream cell's), or -1. */
         public final int[] owner;
+        /**
+         * Beside a stream, the highest its valley's side may stand here (the top block's y), from the nearest water
+         * and how the reach bends there; {@link DrainagePlan#DRY} where no stream is near.
+         */
+        public final int[] bank;
+        /** How far beyond the water's edge the bank here was set from, in whole blocks (0 where there is none). */
+        public final byte[] off;
 
         public Columns(int x0, int z0, int w, int h) {
             this.x0 = x0;
@@ -54,7 +61,10 @@ public final class Channel {
             lake = new int[w * h];
             flow = new byte[w * h];
             owner = new int[w * h];
+            bank = new int[w * h];
+            off = new byte[w * h];
             java.util.Arrays.fill(level, DrainagePlan.DRY);
+            java.util.Arrays.fill(bank, DrainagePlan.DRY);
             java.util.Arrays.fill(flow, (byte) -1);
             java.util.Arrays.fill(owner, -1);
             java.util.Arrays.fill(lake, DrainagePlan.DRY);
@@ -146,9 +156,9 @@ public final class Channel {
     /** Fills a box's columns with the plan's streams and lakes. */
     public Columns paint(int x0, int z0, int w, int h) {
         Columns out = new Columns(x0, z0, w, h);
-        // The farthest, along either axis, a cell's reaches stray from its centre.
+        // The farthest, along either axis, a cell's reaches stray from its centre, their valley sides included.
         double reach = grid.cell() * (1 + config.jitter()) + Reach.MAX_MARGIN + Reach.MEANDER
-                + config.maxHalf() * Reach.WIDEST + 2;
+                + config.maxHalf() * Reach.WIDEST + Reach.BANK + 2;
         int i0 = grid.cellOf((int) Math.floor(x0 - reach));
         int i1 = grid.cellOf((int) Math.ceil(x0 + w + reach));
         int j0 = grid.cellOf((int) Math.floor(z0 - reach));

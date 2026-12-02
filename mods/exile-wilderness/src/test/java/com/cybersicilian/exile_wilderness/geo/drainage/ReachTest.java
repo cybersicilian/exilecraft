@@ -76,4 +76,74 @@ class ReachTest {
         }
         assertTrue(checked > 0);
     }
+
+    private static final TerrainLattice FLAT = new TerrainLattice((x, z, guess) -> 70);
+
+    /** The bank the reach leaves at {x, z}, painted over a box around the whole reach. */
+    private static Channel.Columns paint(Reach r) {
+        Channel.Columns cols = new Channel.Columns(-40, -60, 200, 120);
+        r.stamp(cols);
+        return cols;
+    }
+
+    @Test
+    void aStraightRunsSidesRiseAboutABlockABlock() {
+        Reach r = Reach.fit(new double[] {0, 0}, new double[] {120, 0}, 70, 70, 3, 3, 0, 5, 0, FLAT);
+        Channel.Columns cols = paint(r);
+        for (int x = 30; x <= 90; x += 10) {
+            int last = 0;
+            for (int z = 4; z <= 14; z++) { // the water reaches z = 3 (half-width 3, wandering a quarter)
+                int k = cols.index(x, z);
+                if (cols.level[k] != DrainagePlan.DRY) {
+                    continue;
+                }
+                int rise = cols.bank[k] - 70;
+                int out = cols.off[k];
+                assertTrue(rise >= 1 && rise >= last, "the side falls toward the stream at " + x + ", " + z);
+                assertTrue(rise <= Math.round(out * 1.45) + 1 && rise >= Math.round(out * 0.85) - 1,
+                        "rises " + rise + " over " + out + " blocks at " + x + ", " + z);
+                last = rise;
+            }
+        }
+    }
+
+    @Test
+    void aBendCutsItsOutsideAndLaysAFloodplainInside() {
+        Reach r = Reach.fit(new double[] {0, 0}, new double[] {120, 0}, 70, 70, 3, 3, 1.5, 5, 0, FLAT);
+        Channel.Columns cols = paint(r);
+        int checked = 0;
+        for (int i = r.x.length / 4; i < r.x.length * 3 / 4; i++) { // clear of the ends, where the winding eases in
+            if (Math.abs(r.bend[i]) < 0.8) {
+                continue;
+            }
+            double side = Math.signum(r.bend[i]);
+            double d = r.half[i] + 3;
+            int inner = cols.index((int) Math.floor(r.x[i] - side * r.tz[i] * d), (int) Math.floor(r.z[i] + side * r.tx[i] * d));
+            int outer = cols.index((int) Math.floor(r.x[i] + side * r.tz[i] * d), (int) Math.floor(r.z[i] - side * r.tx[i] * d));
+            if (cols.level[inner] != DrainagePlan.DRY || cols.level[outer] != DrainagePlan.DRY) {
+                continue; // another stretch of the stream lies there
+            }
+            assertTrue(cols.bank[inner] <= 71, "the inside of the bend at sample " + i + " stands " + (cols.bank[inner] - 70));
+            assertTrue(cols.bank[outer] >= 74, "the outside of the bend at sample " + i + " stands " + (cols.bank[outer] - 70));
+            checked++;
+        }
+        assertTrue(checked > 10, "only " + checked + " sharp bends");
+    }
+
+    @Test
+    void aTallFallLandsInAPoolWiderThanTheStream() {
+        TerrainLattice cliff = new TerrainLattice((x, z, guess) -> x < 60 ? 80 : 70);
+        Reach r = Reach.fit(new double[] {0, 0}, new double[] {120, 0}, 80, 70, 2, 2, 0, 3, 0, cliff);
+        int fall = -1;
+        for (int i = 1; i < r.level.length && fall < 0; i++) {
+            fall = r.level[i - 1] - r.level[i] >= 3 ? i : -1;
+        }
+        assertTrue(fall > 0, "no fall");
+        double widest = 0;
+        for (int i = fall; i < Math.min(r.half.length, fall + 20); i++) {
+            widest = Math.max(widest, r.half[i]);
+        }
+        assertTrue(widest > r.half[fall - 1] * 1.3, "the pool is " + widest + " across the half, the stream " + r.half[fall - 1]);
+        assertTrue(r.depth[fall + 2] >= 4, "the pool is only " + r.depth[fall + 2] + " deep");
+    }
 }

@@ -43,6 +43,14 @@ public final class TerrainLattice {
                 + (node(i, j + 1) * (1 - u) + node(i + 1, j + 1) * u) * v;
     }
 
+    /**
+     * The ground at the column holding a point, read from the land itself rather than the lattice (dearer, but true to
+     * a cliff the lattice blurs into a ramp), searched from the lattice's answer.
+     */
+    public int exact(double x, double z) {
+        return ground.at((int) Math.floor(x), (int) Math.floor(z), (int) Math.round(height(x, z)));
+    }
+
     private int[] tile(int ti, int tj) {
         long key = ((long) ti << 32) ^ (tj & 0xffffffffL);
         int[] t = tiles.get(key);

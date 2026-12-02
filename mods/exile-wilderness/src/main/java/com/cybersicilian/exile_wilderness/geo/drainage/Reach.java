@@ -12,7 +12,13 @@ import java.util.PriorityQueue;
  * water top follows the ground along the path, stepping down where the ground does and never rising, held between the
  * levels its two ends are given and ramped into the lower one; where the ground rises ahead the stream cuts through.
  * The width wanders a little along the way and narrows down steep runs, and a fall of two blocks or more digs a
- * plunge pool below it.
+ * plunge pool below it, wider than the stream where the fall is three or more.
+ *
+ * <p>Beside the water a reach shapes its valley: how high the ground may stand at each distance from the water's edge
+ * ({@link Channel.Columns#bank}). On a straight run the land rises about a block a block; through a bend the outside is
+ * a steeper cut bank and the inside a flat floodplain level with the water, wider the wider the stream, before it rises
+ * gently (the cross-section of delvr's MIT-licensed Streams, whose reaches slope 2 a block on the outside of a meander
+ * and lie flat for several blocks on the inside).
  *
  * <p>A reach depends only on its ends, their levels, widths and hash, and the land, so every chunk that asks gets the
  * same one. Pure: no Minecraft types.
@@ -39,6 +45,18 @@ public final class Reach {
     private static final double STRAY = 2;
     /** Blocks of run per block of drop where a reach must ramp down into its lower end. */
     private static final double RAMP = 2;
+    /** The farthest beyond the water's edge a reach shapes its valley's sides, in blocks. */
+    public static final int BANK = 12;
+    /** How much steeper a bend's outside bank is than a straight run's, at the sharpest bend. */
+    private static final double CUT = 1.5;
+    /** How wide a bend's inside floodplain lies, in blocks: this plus as much again per block of half-width. */
+    private static final double PLAIN = 1;
+    /** A fall at least this high digs its plunge pool wider than the stream. */
+    private static final int TALL = 3;
+    /** Where the lattice's ground falls faster than this, blocks a block, the profile reads the ground itself. */
+    private static final double STEEP = 0.25;
+    /** How far either side of a steep stretch the ground itself is read, in samples: to find its lip. */
+    private static final int LIP = 8;
 
     final float[] x;
     final float[] z;
@@ -46,17 +64,27 @@ public final class Reach {
     final int[] level;
     final byte[] depth;
     final byte[] heading;
+    /** The path's direction at each sample, a unit vector. */
+    final float[] tx;
+    final float[] tz;
+    /** How sharply the path bends at each sample: 0 straight to 1 at the sharpest, signed as the turn (toward +z). */
+    final float[] bend;
     final int owner;
     private final int minX;
     private final int minZ;
     private final int maxX;
     private final int maxZ;
 
-    private Reach(double[] xs, double[] zs, double[] halves, int[] level, byte[] depth, byte[] heading, int owner) {
+    private Reach(double[] xs, double[] zs, double[] halves, int[] level, byte[] depth, double[][] tangent,
+                  double[] bend, int owner) {
         int n = xs.length;
         this.x = new float[n];
         this.z = new float[n];
         this.half = new float[n];
+        this.tx = new float[n];
+        this.tz = new float[n];
+        this.bend = new float[n];
+        this.heading = new byte[n];
         int x0 = Integer.MAX_VALUE;
         int z0 = Integer.MAX_VALUE;
         int x1 = Integer.MIN_VALUE;
@@ -65,7 +93,11 @@ public final class Reach {
             x[i] = (float) xs[i];
             z[i] = (float) zs[i];
             half[i] = (float) halves[i];
-            int r = (int) Math.ceil(Math.max(halves[i], 0.6)) + 1;
+            tx[i] = (float) tangent[0][i];
+            tz[i] = (float) tangent[1][i];
+            this.bend[i] = (float) bend[i];
+            heading[i] = tx[i] == 0 && tz[i] == 0 ? -1 : Channel.heading(tx[i], tz[i]);
+            int r = (int) Math.ceil(Math.max(halves[i], 0.6)) + BANK + 1;
             x0 = Math.min(x0, (int) Math.floor(xs[i]) - r);
             z0 = Math.min(z0, (int) Math.floor(zs[i]) - r);
             x1 = Math.max(x1, (int) Math.floor(xs[i]) + r);
@@ -73,7 +105,6 @@ public final class Reach {
         }
         this.level = level;
         this.depth = depth;
-        this.heading = heading;
         this.owner = owner;
         this.minX = x0;
         this.minZ = z0;
@@ -107,21 +138,65 @@ public final class Reach {
             halves[i] = Math.max(0.9, trend * (1 + wobble) * clamp(1 - 1.5 * steep, 0.6, 1));
             depth[i] = (byte) DrainageConfig.depth(halves[i]);
         }
-        for (int i = 1; i < n; i++) {
+        for (int i = 1; i < n; i++) { // a plunge pool where a fall lands, rounder than the stream under a tall one
             int drop = level[i - 1] - level[i];
-            for (int k = i; drop >= 2 && k < Math.min(n, i + 6); k++) { // a plunge pool where a fall lands
+            if (drop < 2) {
+                continue;
+            }
+            double wide = halves[i];
+            int span = Math.max(6, (int) Math.ceil((2 + 2.5 * wide) / SAMPLE));
+            for (int k = i; k < Math.min(n, i + span); k++) {
+                if (drop >= TALL) {
+                    halves[k] = Math.max(halves[k], wide * (1 + 0.5 * Math.sin(Math.PI * (k - i + 1) / (span + 1))));
+                }
                 depth[k] = (byte) Math.max(depth[k], DrainageConfig.depth(halves[k]) + Math.min(3, drop));
             }
         }
-        byte[] heading = new byte[n];
+        double[][] tangent = tangents(xs, zs);
+        return new Reach(xs, zs, halves, level, depth, tangent, bends(tangent, s, halves), owner);
+    }
+
+    /** The path's unit direction at each sample, {0, 0} where it has no length. */
+    private static double[][] tangents(double[] xs, double[] zs) {
+        int n = xs.length;
+        double[][] t = new double[2][n];
         for (int i = 0; i < n; i++) {
             int p = Math.max(0, i - 1);
             int q = Math.min(n - 1, i + 1);
-            double tx = xs[q] - xs[p];
-            double tz = zs[q] - zs[p];
-            heading[i] = Math.hypot(tx, tz) < 1e-9 ? -1 : Channel.heading(tx, tz);
+            double dx = xs[q] - xs[p];
+            double dz = zs[q] - zs[p];
+            double l = Math.hypot(dx, dz);
+            if (l > 1e-9) {
+                t[0][i] = dx / l;
+                t[1][i] = dz / l;
+            }
         }
-        return new Reach(xs, zs, halves, level, depth, heading, owner);
+        return t;
+    }
+
+    /**
+     * How sharply the path bends at each sample against its width, smoothed: 0 where it runs straight or turns no
+     * tighter than twenty-five half-widths, 1 where it turns as tight as five; signed as the turn (toward +z).
+     */
+    private static double[] bends(double[][] t, double[] s, double[] halves) {
+        int n = s.length;
+        double[] angle = new double[n];
+        for (int i = 0; i < n; i++) {
+            angle[i] = Math.atan2(t[1][i], t[0][i]);
+            if (i > 0) { // unwrapped, so a turn through west reads as a turn
+                angle[i] += 2 * Math.PI * Math.round((angle[i - 1] - angle[i]) / (2 * Math.PI));
+            }
+        }
+        double[] bend = new double[n];
+        for (int i = 0; i < n; i++) {
+            int p = Math.max(0, i - 4);
+            int q = Math.min(n - 1, i + 4);
+            double curve = (angle[q] - angle[p]) / Math.max(1e-9, s[q] - s[p]);
+            double tight = (Math.abs(curve) * Math.max(1, halves[i]) - 0.04) / 0.16;
+            bend[i] = Math.signum(curve) * clamp(tight, 0, 1);
+        }
+        smooth(bend, 6);
+        return bend;
     }
 
     /** Marks the columns of a box this reach covers; where water overlaps, the lower sets the heading and owner. */
@@ -134,23 +209,36 @@ public final class Reach {
         }
     }
 
-    /** One sample's disc: the bed U-shaped, deepest in the middle and one block at the edge. */
+    /**
+     * One sample's disc: the bed U-shaped, deepest in the middle and one block at the edge; beyond the edge, out to
+     * {@link #BANK}, the highest the valley's side may stand.
+     */
     private void stampAt(int i, Channel.Columns out) {
         double hw = half[i];
         double r2 = Math.max(hw * hw, 0.3);
-        int r = (int) Math.ceil(Math.max(hw, 0.6));
+        int r = (int) Math.ceil(Math.max(hw, 0.6)) + BANK;
         int cx = (int) Math.floor(x[i]);
         int cz = (int) Math.floor(z[i]);
-        if (cx + r < out.x0 || cz + r < out.z0 || cx - r >= out.x0 + out.w || cz - r >= out.z0 + out.h) {
-            return;
-        }
-        for (int dz = -r; dz <= r; dz++) {
-            for (int dx = -r; dx <= r; dx++) {
+        int lx = Math.max(-r, out.x0 - cx);
+        int hx = Math.min(r, out.x0 + out.w - 1 - cx);
+        int lz = Math.max(-r, out.z0 - cz);
+        int hz = Math.min(r, out.z0 + out.h - 1 - cz);
+        for (int dz = lz; dz <= hz; dz++) {
+            for (int dx = lx; dx <= hx; dx++) {
                 double ex = cx + dx + 0.5 - x[i];
                 double ez = cz + dz + 0.5 - z[i];
                 double e2 = ex * ex + ez * ez;
-                int k = e2 > r2 ? -1 : out.index(cx + dx, cz + dz);
-                if (k < 0) {
+                int k = out.index(cx + dx, cz + dz);
+                if (e2 > r2) {
+                    double e = Math.sqrt(e2) - hw;
+                    if (e <= BANK) {
+                        int b = level[i] + rise(i, ex, ez, e, cx + dx, cz + dz);
+                        int o = (int) Math.ceil(e);
+                        if (b < out.bank[k] || b == out.bank[k] && o < out.off[k]) {
+                            out.bank[k] = b;
+                            out.off[k] = (byte) o;
+                        }
+                    }
                     continue;
                 }
                 if (level[i] <= out.level[k]) {
@@ -166,6 +254,24 @@ public final class Reach {
                 }
             }
         }
+    }
+
+    /**
+     * How high over the water the valley's side may stand e blocks beyond the water's edge, at offset {ex, ez} from
+     * sample i: about a block a block where the reach runs straight (the lean wandering from place to place, so the
+     * sides read as earth rather than stairs); through a bend, steeper on the outside and, on the inside, level with
+     * the water across the floodplain before rising gently.
+     */
+    private int rise(int i, double ex, double ez, double e, int x, int z) {
+        double lean = 0.85 + 0.6 * Seeded.noise(0xBA4C, x / 7.0, z / 7.0, 0x51);
+        // How squarely the column lies to the bend's inside (1), outside (-1), or ahead or behind the sample (0): a
+        // column off the end of a sample is the next sample's to shape.
+        double b = bend[i] * (tx[i] * ez - tz[i] * ex) / Math.max(1e-9, Math.hypot(ex, ez));
+        if (b > 0) { // the inside of the bend: the turn is toward this side
+            double plain = b * PLAIN * (1 + Math.max(1, half[i]));
+            return (int) Math.round(Math.max(0, e - plain) * lean * (1 - 0.3 * b));
+        }
+        return Math.max(1, (int) Math.round(e * lean * (1 - CUT * b)));
     }
 
     /** The cheapest way from a to b through the low ground of a corridor around the line, smoothed and resampled. */
@@ -305,7 +411,11 @@ public final class Reach {
         return resample(wx, wz);
     }
 
-    /** The water top along a path: the ground's, never rising, held between start and end, ramped into the end. */
+    /**
+     * The water top along a path: the ground's, never rising, held between start and end, ramped into the end. Where
+     * the land falls steeply the ground is read for itself rather than from the lattice, which blurs a cliff into a
+     * ramp, so the water holds to the lip and falls from it.
+     */
     private static int[] profile(double[] xs, double[] zs, double[] s, int start, int end, TerrainLattice land) {
         int n = xs.length;
         double len = s[n - 1];
@@ -314,6 +424,26 @@ public final class Reach {
             ground[i] = land.height(xs[i], zs[i]);
         }
         smooth(ground, 6);
+        boolean[] steep = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            int p = Math.max(0, i - 4);
+            int q = Math.min(n - 1, i + 4);
+            if ((ground[p] - ground[q]) / Math.max(1e-9, s[q] - s[p]) > STEEP) {
+                java.util.Arrays.fill(steep, Math.max(0, i - LIP), Math.min(n, i + LIP + 1), true);
+            }
+        }
+        long read = Long.MIN_VALUE;
+        int at = 0;
+        for (int i = 0; i < n; i++) {
+            if (steep[i]) {
+                long column = ((long) Math.floor(xs[i]) << 32) ^ ((long) Math.floor(zs[i]) & 0xffffffffL);
+                if (column != read) { // samples half a block apart mostly share a column
+                    read = column;
+                    at = land.exact(xs[i], zs[i]);
+                }
+                ground[i] = at;
+            }
+        }
         int[] w = new int[n];
         int run = start;
         for (int i = 0; i < n; i++) {

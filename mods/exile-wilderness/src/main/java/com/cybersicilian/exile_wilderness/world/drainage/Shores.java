@@ -24,8 +24,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * worked out over the whole painted box) and its own ground, so neighbouring chunks agree.
  */
 final class Shores {
-    /** Farthest the distance to a bank or to the water is worked out; the plan is painted at least this far out. */
-    private static final int FAR = 8;
+    /** Farthest the distance to a bank or to the water is worked out: as far as the plan is painted past a chunk. */
+    private static final int FAR = SpillPlan.REACH;
     /** The noise past which a bar grows in from the bank, and an island stands mid-stream. */
     private static final double BAR = 0.68;
     private static final double ISLE = 0.78;

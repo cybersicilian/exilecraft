@@ -30,9 +30,9 @@ public final class DrainageFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         ChunkPos chunk = new ChunkPos(ctx.origin());
-        // Past the chunk on each side, so the seals know where the neighbours' water will be, the banks can slope
-        // down to a stream just over the edge and a spill over the edge is worked out the same on both sides.
-        int r = Math.max(Banks.reach(planned.config()), SpillPlan.REACH);
+        // Past the chunk on each side, so the seals know where the neighbours' water will be and a spill or a shore
+        // over the edge is worked out the same on both sides (the valley sides come with each reach, however far).
+        int r = SpillPlan.REACH;
         Channel.Columns cols = planned.channel().paint(chunk.getMinBlockX() - r, chunk.getMinBlockZ() - r, 16 + 2 * r, 16 + 2 * r);
         return cols.any() && Carve.chunk(ctx.level(), chunk, cols, planned.config()) > 0;
     }
