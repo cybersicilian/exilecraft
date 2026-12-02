@@ -436,5 +436,6 @@
   {"id": "exile_herbarium:tuber_aestivum", "kind": "fungus", "latin": "Tuber aestivum", "lineage": ["Fungi", "Pezizomycetes", "Pezizales", "Tuberaceae", "Tuber", "Tuber aestivum"], "items": ["exile_wilderness:truffle", "exile_wilderness:truffle_earth"]},
   {"id": "exile_herbarium:entacmaea_quadricolor", "kind": "water", "latin": "Entacmaea quadricolor", "lineage": ["Animalia", "Anthozoa", "Actiniaria", "Actiniidae", "Entacmaea", "Entacmaea quadricolor"], "items": ["exile_wilderness:anemone"]},
   {"id": "exile_herbarium:gorgonia_ventalina", "kind": "water", "latin": "Gorgonia ventalina", "lineage": ["Animalia", "Anthozoa", "Malacalcyonacea", "Gorgoniidae", "Gorgonia", "Gorgonia ventalina"], "items": ["exile_wilderness:sea_fan"]},
-  {"id": "exile_herbarium:tripneustes_gratilla", "kind": "water", "latin": "Tripneustes gratilla", "lineage": ["Animalia", "Echinoidea", "Camarodonta", "Toxopneustidae", "Tripneustes", "Tripneustes gratilla"], "items": ["exile_wilderness:urchin", "exile_wilderness:urchin_roe"]}
+  {"id": "exile_herbarium:tripneustes_gratilla", "kind": "water", "latin": "Tripneustes gratilla", "lineage": ["Animalia", "Echinoidea", "Camarodonta", "Toxopneustidae", "Tripneustes", "Tripneustes gratilla"], "items": ["exile_wilderness:urchin", "exile_wilderness:urchin_roe"]},
+  {"id": "exile_herbarium:laetiporus_conifericola", "kind": "fungus", "latin": "Laetiporus conifericola", "lineage": ["Fungi", "Agaricomycetes", "Polyporales", "Laetiporaceae", "Laetiporus", "Laetiporus conifericola"], "items": ["exile_wilderness:sulphur_shelf"]}
  ]}

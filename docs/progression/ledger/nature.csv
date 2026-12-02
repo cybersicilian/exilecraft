@@ -1521,4 +1521,5 @@ exile_wilderness,exile_wilderness:anemone,Sea Anemone,block,0,Crests of the Barr
 exile_wilderness,exile_wilderness:sea_fan,Sea Fan,block,0,Crests of the Barrier Reef,,,,keep,none,,verb: dresses a tank: stands in any lit water (#1782)
 exile_wilderness,exile_wilderness:urchin,Sea Urchin,block,0,Crests of the Barrier Reef; tide pools,,,,keep,none,,verb: pricks what treads on it; broken open it gives roe (#1782)
 exile_wilderness,exile_wilderness:urchin_roe,Urchin Roe,item,0,Broken from a sea urchin,,,,keep,none,,verb: raw seafood (#1782)
+exile_wilderness,exile_wilderness:sulphur_shelf,Sulphur Shelf,block,1,"On fallen trunks in the Fogwood (its deadfall); spreads along dead wood",,,,keep,none,,verb: creeps along dead wood: set on a log it colonises the logs beside it (#1709); food and an Alchemy reagent with a road of its own
 exile_wilderness,exile_wilderness:salt_crust,Salt Crust,block,3,Saltcrust Flats surface and brine pools,,,,keep,none,,Shovel for 1-3 rock salt; Silk Touch preserves the crust. Animals visit it as a salt lick.
