@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 08:32 MST, by local-agent-mode-eng-journal: Act 0 starts with no crafting grid (099e56eb): your own grid is shut until Construction's Joinery opens it 2x2 (Fine Work 3x3); a knife on the top of a log cuts that wood's crafting stump in place, and breaking it drops… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 08:45 MST, by local-agent-mode-eng-journal: Rooms are read by quality (a count) and aesthetics (a Realtor's verdict through Jev, bounded by the decoration). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Rooms are read by quality and aesthetics, and a Realtor assesses how they look through Jev** (Ian; 807c14b2, [#1751](https://github.com/cybersicilian/exilecraft/issues/1751); [houses.md](docs/houses.md)): the Ledger's Home page draws the house by storeys with its rooms in a table; furniture items say what they add. An unassessed room adds no aesthetics, so homes score lower until seen. Seen in a client, the showing by GameTest; no real Jev answer yet.
+
 2026-12-02: **Act 0 starts with no crafting grid** (Ian; 099e56eb, [#1760](https://github.com/cybersicilian/exilecraft/issues/1760); [act0-first-hour.md](docs/act0-first-hour.md)): your own grid is shut until Construction's Joinery opens it 2x2 (Fine Work 3x3). Knap a blade, use it on the top of a log, and the log is its crafting stump; broken, it drops the stump. The crafting mat is cut; Landfall runs An edge, Somewhere to work, Hafted. `StumpCutGameTest` passes (the run's other 22 failures: [#1762](https://github.com/cybersicilian/exilecraft/issues/1762), [#1149](https://github.com/cybersicilian/exilecraft/issues/1149)); `StumpWoodsGameTest` and a client look not run.
 
 2026-12-02: **The Bestiary is an illustrated natural history, and every Ledger list searches and filters** (Ian; 5c1557ef, 79c3867b, [#242](https://github.com/cybersicilian/exilecraft/issues/242), [#1412](https://github.com/cybersicilian/exilecraft/issues/1412); [bestiary.md](docs/bestiary.md)): sketch plates with comic anatomy notes, diagrams, lineage, drops as items, uses and see-also, bars to each unlock; 545 scholarly accounts and 1,709 notes (`tools/bestiary/accounts.csv`, `anatomy.csv`) that never name a drop; `ListSearch` on seven lists (the menus outside the Ledger are [#1752](https://github.com/cybersicilian/exilecraft/issues/1752)). Builds and unit tests pass; not seen in a client (`:exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core`).
@@ -88,6 +90,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree: +8.4% and +9.6% a chunk at 9,000 and 2,500, or +18.4% and +35.7%. Rerun on a quiet machine, or Ian accepts about +9% (reads are +8.8%).
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot; their blocks and mechanics are in Open work.
 - Agents (one game slot): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: shoot the bestiary tour and fix what is off; done when the page, its notes and the search are seen in a client.
+- Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: rerun the home tour, then a showing from the talk box; done when its boxes are ticked (the real Jev answer needs a server with the key).
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) small: `StumpWoodsGameTest`, then a fresh player; done when each check there is seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
@@ -109,10 +112,8 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) medium: the creation sheet as icons (check who edits it), then Tinkers' 22 other modifiers without one; done when the issue's table is clear.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: how fast places train Exploration (option: worth x3 per ring, not +50%); agents then change `DiscoveryXp`.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
-- Agents (one game slot): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) small: `StaticTreesGameTest` in the full pack and one look at the biomes whose static trees went; done when each line on the issue is seen or fixed.
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
 - Blocked: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, after [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) runs the history at world creation; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts at their lairs, raids near players on-screen.
-- Blocked: [#1685](https://github.com/cybersicilian/exilecraft/issues/1685) medium: each capital at its faction's seat in the site ledger, after #1421.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -132,6 +133,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
+- [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: a real Jev answer, the talk box in a client, Ian's verdict.
+- [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: `StumpWoodsGameTest`, first client look.
 - [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap registers without its prefix, which drops Tinkers' modifiable and the armor tags (one line in `Prefabs.java`).
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
@@ -214,13 +217,12 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Decisions
 
 - 2026-12-02 (Ian: "I don't want the player to start with a crafting grid at all"; agents' defaults in DESIGN-CALLS § No crafting grid to start with, [#1760](https://github.com/cybersicilian/exilecraft/issues/1760)): Joinery opens the grid; bare hands still peel bark.
+- 2026-12-02 (Ian: "Aesthetics should be assesssed by a Realtor NPC (which invokes Jev)"; agents' defaults in DESIGN-CALLS § Rooms read by quality and aesthetics, [#1751](https://github.com/cybersicilian/exilecraft/issues/1751)): looks are a verdict, quality a count; the judge is bounded by the decoration because pictures come from a client.
 - 2026-12-02 (Ian, by card, [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)): the simulation runs in SpacetimeDB on Maincloud, divided with the sandbox engine ("automation, politics, etc."), rules in Rust. Agents' defaults: docs/spacetime.md § Defaults to overrule.
 - 2026-12-02 (Ian's asks under More looks above; agents' defaults in [characters.md](docs/characters.md) § Boxes, The Clothes page, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742)): clothes are vanity items in plain dyes, given once at the first wake and starting on the background's own; a lost one is remade and restyled. A slot's choices are pictures of the sleeper wearing each. Parts and clothes are our own mesh (`WornMesh`), so nothing depends on 3D Skin Layers.
 - 2026-12-02 (Ian: "There are still trees generating that aren't dynamic"; agents' defaults in DESIGN-CALLS § Every #minecraft:logs wood, 7 and 8): Exile Core's tree canceller names every decoration stage (not in lush caves); a tree in a patch or a structure pool is removed or grown by `exile_core:species`. Kept static: trees hanging from a ceiling, Alex's Caves' floor trees, shapes of stone, trees built into templates.
 - 2026-12-02 (Ian: "Slop everywhere in character creation and in the journal"; agents' defaults in [docs/feedback.md](docs/feedback.md) § Plain words): a player-facing line says what a thing does, with its number; no aphorisms, design notes or repeats. Bestiary lore stays as the last study's reward, in plain words.
 - 2026-12-02 (Ian: "Especially when looking at modifiers and attributes, favor iconography over text heavy designs"; agents' defaults in [docs/feedback.md](docs/feedback.md) § Icons before words, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): an attribute, modifier, trait or cost is its icon and figure, words on hover, one icon per meaning.
-- 2026-12-01 (Ian, Skald, [#1722](https://github.com/cybersicilian/exilecraft/issues/1722), docs/quest-script.md § Ian's calls): compiler in TypeScript to Java and TypeScript, Curve validates; compiled Java for our scripts plus IR JSON for overlays; a surface LLMs write well and code reads fast; patches by authors, agents and the AI writer; first laws L1-L6, L10.
-- 2026-12-01 (Ian, [#1729](https://github.com/cybersicilian/exilecraft/issues/1729), quest-script.md § Variety): storylines and questlines should be relatively unique in tone and tenor; archetypes may return, with regular variety. Agents' defaults: tenor picks the roads, tone the telling; a guard never leaves a hole; laws L11 and L12 await his review.
 - 2026-12-01 (Ian: "Merge the builds too", [#1705](https://github.com/cybersicilian/exilecraft/issues/1705)): the 19 included builds became one Gradle build. Each mod is a subproject named after its folder, ModDevGradle's version is set once in the root `build.gradle`, and cross-mod dependencies are `project(':…')`. Tide (Stonecutter), Oritech (Architectury) and the portals spike keep their own builds: different toolchains, or throwaway.
 - 2026-12-01 (Ian: "make fewer worktrees and gradle builds, and do things more in terms of monolith"): agents work in the main checkout on `main` and make no new worktrees unless Ian asks. Each task gets one root Gradle build, after all its edits. A task stays in one session, and subagents only read. Existing worktrees are landed, then removed. See AGENTS.md § Monolith.
 - Earlier and settled decisions: [docs/decisions.md](docs/decisions.md) (the 30 Nov ones moved by the issue sweep are its first part); the last three of 29 Nov (leads plot, engineering weave, kitchen by hand) in [pack-state/13](docs/handoff/pack-state/13-moved-from-handoffmd-current-state-2026-11-30-third-pass.md). Eleven more of 1 Dec (Monster Expansion's port to the Arcana bench) are in [pack-state/31](docs/handoff/pack-state/31-moved-from-handoffmd-current-state-2026-12-01-ninth-pass.md).
@@ -229,7 +231,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 08:32 MST** · local-agent-mode-eng-journal · `h-7bc897` — Act 0 starts with no crafting grid (099e56eb): your own grid is shut until Construction's Joinery opens it 2x2 (Fine Work 3x3); a knife on the top of a log cuts that wood's crafting stump in place, and breaking it drops the stump; the crafting mat is cut; Lan… **Next:** #1760: run StumpCutGameTest (:exile-tinkers:runGameTestServer) and StumpWoodsGameTest (:exile-core:runGameTestServer) once exile-core compiles in the shared tree, then look at it as a fresh player. **Issues:** opened #1760.
+- **2026-12-02 08:45 MST** · local-agent-mode-eng-journal · `h-79ea1c` — Rooms are read by quality (a count) and aesthetics (a Realtor's verdict through Jev, bounded by the decoration). **Next:** On #1751: rerun the home tour (shelter page and a hung painting), a showing from the talk box in a client, a real Jev answer on a server with the key, Ian's verdict on the page and the grades' worth. **Issues:** opened #1751, #1763.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
