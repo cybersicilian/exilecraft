@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:58 MST, by local-agent-mode-eng-journal: a61f4381: everyone who keeps a shop has Shop in their talk box and in the sneak-talk, sold out or not (TownShop.keeps, TownShop.serve); Happiness mentions prices only for them. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:00 MST, by local-agent-mode-eng-journal: Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
 
 2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
 
@@ -166,7 +168,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry); [#1714](https://github.com/cybersicilian/exilecraft/issues/1714) gen_wake.py strips polished chalk's connected textures.
 - The sky over the globe ([docs/sky.md](docs/sky.md); done, not booted): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) boot and look check, [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) our night systems off the world clock, [#1691](https://github.com/cybersicilian/exilecraft/issues/1691) star drift through the year, Lantern's tilt option, other mods' suns.
 - [#1648](https://github.com/cybersicilian/exilecraft/issues/1648) Biome expansion (`docs/biome-expansion.md`): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) slot sharing boot and tuning, [#1657](https://github.com/cybersicilian/exilecraft/issues/1657) less sea and sea sharing, [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) the ten drafted (built, export check left; their blocks and mechanics are #1708 to #1713 and #1715), [#1661](https://github.com/cybersicilian/exilecraft/issues/1661) Wake and Settling biomes, [#1663](https://github.com/cybersicilian/exilecraft/issues/1663) Frontier to Outlands biomes, [#1667](https://github.com/cybersicilian/exilecraft/issues/1667) sea and coast biomes, [#1668](https://github.com/cybersicilian/exilecraft/issues/1668) altitude bands, [#1669](https://github.com/cybersicilian/exilecraft/issues/1669) cave biomes, [#1670](https://github.com/cybersicilian/exilecraft/issues/1670) sub-biomes, [#1671](https://github.com/cybersicilian/exilecraft/issues/1671) microbiomes wave 2.
-- The natural world, eleven additions ([list](docs/progression/design-calls-biomes.md)): 1776 to 1779, 1782, 1784, 1785 on main, GameTests and looks owed, and 1782 its biome audit: [#1775](https://github.com/cybersicilian/exilecraft/issues/1775) to [#1785](https://github.com/cybersicilian/exilecraft/issues/1785).
+- The natural world, eleven additions ([list](docs/progression/design-calls-biomes.md)): 1776 to 1780, 1782, 1784, 1785 on main, GameTests and looks owed, 1781 proved on its issue only, and 1782 its biome audit: [#1775](https://github.com/cybersicilian/exilecraft/issues/1775) to [#1785](https://github.com/cybersicilian/exilecraft/issues/1785).
 - [#1803](https://github.com/cybersicilian/exilecraft/issues/1803) The wilderness GameTest server cannot start (five ring-biome features name absent mods).
 - [#1631](https://github.com/cybersicilian/exilecraft/issues/1631) Ingredient roles (done, not booted; the boot looks for `Ingredient roles re-pointed` in the log): [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) oils, [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) saltpeters, [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) recipes before their reagent's act, [#1624](https://github.com/cybersicilian/exilecraft/issues/1624) one-ingredient recipes (conductor caps, Tinkers' feather), [#1187](https://github.com/cybersicilian/exilecraft/issues/1187) the glue pot can take hide glue.
 - [#1799](https://github.com/cybersicilian/exilecraft/issues/1799) The character on every surface: the client look, and the third-party names still the account's.
@@ -256,9 +258,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-8431ca` — Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. **Next:** Ian looks in a client (foliage, birch, Dynamic Trees, Tide, flocks); #1781 needs a client look and art. **Issues:** closed #1780, #1786.
+- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-f3872f` — Songbirds and waders (#1777), singing insects (#1778) and salamanders and tree frogs (#1779) are on main in cbad3693 and c21588c7, not pushed. **Next:** Ian in game: spawns by biome, nesting and laying, catching, dawn and night choruses, looks and sounds. **Issues:** opened #1788.
 - **2026-12-02 12:58 MST** · local-agent-mode-eng-journal · `h-85157a` — a61f4381: everyone who keeps a shop has Shop in their talk box and in the sneak-talk, sold out or not (TownShop.keeps, TownShop.serve); Happiness mentions prices only for them. **Next:** #1801: a worker's prices don't follow their mood as they say. **Issues:** opened #1801.
-- **2026-12-02 12:58 MST** · local-agent-mode-eng-journal · `h-c5cf03` — The location tag names the building you are in and its owner, in every dimension (Ian; dc13c039, local main, not pushed). **Next:** #1798: see it in a client and measure the scan's server cost under forest canopy. **Issues:** opened #1798.
-- **2026-12-02 12:57 MST** · local-agent-mode-eng-journal · `h-ac3af8` — Players are shown as their character, by the name they chose (Ian; 78dcf7c4, #1799). **Next:** #1799: die as a built-look character in a client and tick each surface; then switch or write off the third-party names listed there. **Issues:** opened #1799.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
