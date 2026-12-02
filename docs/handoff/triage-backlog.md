@@ -2,7 +2,7 @@
 
 ## Found 2026-12-02 (sprite style guide)
 
-- Agents: [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) large (no game): one shared draft fitter that snaps to the ramps (after the vanity clothes land), then item icons set by set, exile-core first; done when each set is looked at on a 1x sheet and kept or redrawn.
+- Agents: [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) large (no game): one shared draft fitter that snaps to the ramps (the vanity clothes landed in a39af03f; 29 of their 48 icons are over 16 colours), then item icons set by set, exile-core first; done when each set is looked at on a 1x sheet and kept or redrawn.
 
 ## Moved from HANDOFF.md Triage (2026-12-02, dusk pass; Ian stopped tours)
 

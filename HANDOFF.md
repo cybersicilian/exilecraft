@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); nothing redrawn yet ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
+
 2026-12-02: **More day than night at every latitude** (Ian: the cycle "more "natural" at all latitudes", "more daylight than night especially in the starting area"; [sky.md](docs/sky.md) § More day than night): the sky's pole is turned off the Foundry, the sun shows half its seasonal climb and leans toward you. The Foundry has a day of its own (53% to 64% of the clock, sunrise in the map's east), the prime meridian's equator at an equinox is still vanilla's. Sky tests pass; not booted ([#1688](https://github.com/cybersicilian/exilecraft/issues/1688)).
 
 2026-12-02: **A new world's history is made at creation when the simulation is linked** (Ian: "Yes, start #1421"; b0ea3596, 8cbbe965, [#1421](https://github.com/cybersicilian/exilecraft/issues/1421); [lore-generation.md](docs/lore-generation.md)): `RealmLands` reads the map as lands, the four peoples are data (`legends/realm/peoples/`), `RealmHistory` waits for the link before the spawn is prepared, `/legends realm` shows who holds the land. `RealmLandsTest` (seed 2027): 101 lands, 475 sites, 405 Chronicle lines. Not seen in a world, not booted. The link ([#1755](https://github.com/cybersicilian/exilecraft/issues/1755), [spacetime.md](docs/spacetime.md)) is off by default, works against a local server, and nothing is on Maincloud.
@@ -169,6 +171,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - The Scintillant Sands and the ziggurat: [#1556](https://github.com/cybersicilian/exilecraft/issues/1556) first boot and GameTest, [#1557](https://github.com/cybersicilian/exilecraft/issues/1557) pack rosters for its themes, [#1558](https://github.com/cybersicilian/exilecraft/issues/1558) prefab loot in the upper bands, [#1559](https://github.com/cybersicilian/exilecraft/issues/1559) biome icon and art pass.
 - [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) Boot sweep: the 103 issues whose code waits on a game.
 - [#1749](https://github.com/cybersicilian/exilecraft/issues/1749) Townsfolk, travellers, specialists and shades on the character kit: the client check.
+- [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) Sprites to the style guide: shared draft fitter, then item icons set by set.
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
