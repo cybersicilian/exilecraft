@@ -232,7 +232,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1552](https://github.com/cybersicilian/exilecraft/issues/1552) Crime skills' new items: Firebomb, Fuse Trail and Plunder Sack, and the bonus stats that ride on them.
 - [#1553](https://github.com/cybersicilian/exilecraft/issues/1553) Crime skills' Legends pieces: First Pick, Trophy, Dread Name, Heirloom, Barrow King, Description, Stakeout and Trail.
 - [#1028](https://github.com/cybersicilian/exilecraft/issues/1028) Arcana: named cards and unravelling.
-- [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast, other mods.
+- [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
 - Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
