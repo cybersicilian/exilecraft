@@ -70,6 +70,19 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
   last eight turns. An older backup than that is refused with the turn it can go back to.
 - **What leaves the machine:** world rows, character ids and deeds. Never account names, chat, IPs or keys.
 
+## The web view
+
+Ian, 2026-12-02: "I would of course like a web view where I can see the simulation layer outside of the game".
+[libs/exile-sim/view](../libs/exile-sim/view/README.md), [#1770](https://github.com/cybersicilian/exilecraft/issues/1770), in steps:
+
+1. **Recorded histories**: done. A map and tables through time over the golden histories; no server.
+2. **Any season exactly**: the rules crate in Wasm folds the events between snapshots, so the page has no copy of the rules.
+3. **A live world**, with #1755: the same rows the game reads, over the WebSocket, read-only.
+4. **On the real map**: holdings on the world map export ([worldmap.md](worldmap.md)), once real worlds have lands (#1420, #1421).
+5. **Factory lines** nobody is near, as one more table (#1757).
+
+A live world is private, and its plots are secret, so reading one needs the owner's grant. The token is never in a URL.
+
 ## Cost
 
 Maincloud meters bytes scanned and written, egress and table storage; its "calls" figure is an average over them. The
@@ -136,3 +149,4 @@ Until phase 4, the Java rules are the truth, and work on them goes on as before.
 4. Singleplayer and dev worlds get their own identity in the same database. GameTests run without the link.
 5. A new world that can't reach Maincloud waits and says so, rather than being made without a past.
 6. Nothing is published to Maincloud until Ian says so.
+7. The web view is Ian's: it shows everything, plots included, so players get no access to it.
