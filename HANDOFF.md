@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:53 MST, by local-agent-mode-eng-journal: Main builds whole at 463f8523 (buildMods, 10:52; exile-rules 1,174 tests pass) and was pushed at 754edb1c; tours are cancelled at Ian's word. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:53 MST, by local-agent-mode-eng-journal: The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -243,9 +243,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-aca6b9` — Main builds whole at 463f8523 (buildMods, 10:52; exile-rules 1,174 tests pass) and was pushed at 754edb1c; tours are cancelled at Ian's word. **Next:** Push the commits since 754edb1c when Ian says so; #242's look is Ian's; #1764's nine Core GameTests are not rerun.
-- **2026-12-02 10:47 MST** · local-agent-mode-eng-journal · `h-b9e3e2` — The Bestiary's plate fixes (9aa8d72f) and plain, shared body-part names for all three books' notes (7436df9d, 85ff0971, #242, #1416). **Next:** #242: Ian opens the Bestiary in the playtest; then the held book and lectern, the level override and item art.
-- **2026-12-02 10:44 MST** · local-agent-mode-eng-journal · `h-35357d` — Founding couples are a woman and a man, and an heirloom made for a beast slain where nobody lives keeps the kill's site, in the Java and the Rust (463f8523, #1765). **Next:** #1755, the SpacetimeDB module and the game's link. **Issues:** closed #1765.
+- **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-4a43c4` — The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). **Next:** #1354: Ian quits, relaunches and joins localhost:25565.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
