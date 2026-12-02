@@ -127,7 +127,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
-| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
+| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures, recipe changes and welcome message off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
 | Incendium Legacy | `incendium` | 5.4.4 (alpha) | LicenseRef-Stardust-Labs-License | Alpha build. Brings its own weapons: convert or cut per the gear rule |
 | Amplified Nether | `amplified-nether` | 1.2.16 | LicenseRef-Stardust-Labs-License |  |

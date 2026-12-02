@@ -634,7 +634,7 @@ hash = "25bc82d82470ba7bda085bcef204608f24bad8d908ae4575f8e5f2b831389df5"
 
 [[files]]
 file = "config/terralith.json"
-hash = "9baea92b8b52c3fcf69f27aeae0ef8fe6b4b315d562b0311423a769894e63d94"
+hash = "1fabad19584b489c54043be22c5934771a7ac60f0f50c942a7c3f297c257b04a"
 
 [[files]]
 file = "config/tfmg-common.toml"
