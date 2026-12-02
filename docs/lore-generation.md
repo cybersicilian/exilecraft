@@ -182,8 +182,8 @@ runs after the wars each season:
   kill and may have a blade made for it; or dies in the den. A beast no hero kills lives on into the present, at its
   lair.
 
-On seed 1 of the 40-land fixture, 300 years give 12 beasts, about 115 raids, 11 slain and 21 people killed by beasts,
-with one beast still alive. The pack's own roster, live beasts at their lairs and on-screen raids are #1694.
+On seed 1 of the 40-land fixture, 300 years give 9 beasts, 129 raids, 9 slain and 18 people killed by beasts. The
+pack's own roster, live beasts at their lairs and on-screen raids are #1694.
 
 ## At world creation
 

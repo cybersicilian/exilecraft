@@ -239,9 +239,9 @@ history told.
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
 - **Variety** (designed, [#1729](https://github.com/cybersicilian/exilecraft/issues/1729)). Each questline gets a tone and a tenor, and the director remembers what
   each character and world has had, so they don't repeat: docs/quest-script.md § Variety.
-- **The test.** `StoryDirectorTest` prints seed 2027: 13 questlines, none turned down, read and planned in well
-  under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 24 questlines, and eight archetypes fire across them. Investigation needs a pact broken
-  between two living houses and has not fired yet. The same seed gives the same questlines.
+- **The test.** `StoryDirectorTest` prints seed 2027: 17 questlines, none turned down, read and planned in well
+  under a second. Seeds 7, 11, 2027, 3 and 42 give 16 to 24 questlines each, and ten archetypes fire across them
+  (Investigation among them). The same seed gives the same questlines.
 - **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
   raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
   wrongs and none between living houses. So the director also reads what outlives houses: towns in need, heirlooms,
@@ -399,7 +399,7 @@ forebear made). Each season the plot may be found
 (talk, a taken letter, a confession); ripe, it strikes as `PersonDied` (murder) or `ArtifactMoved` (stolen), or the
 plotter is caught. A wronged house swears a grudge on the plotter's. A plot that struck unseen stays a secret while
 its plotter lives. On a player's house a plot signs a season ahead and the realm never strikes; play stages it.
-Five seeded 300-year histories hatch 118 plots: 82 found, 49 struck (35 murders, 14 thefts), 33 abandoned when the
+Five seeded 300-year histories hatch 109 plots: 71 found, 54 struck (34 murders, 20 thefts), 34 abandoned when the
 plotter died first; wars stay within a few percent of a plot-free run's. Ten years of hot grudges on a player's house
 give 14 plots, and each of the 13 strikes had a sign at least a season earlier. In `story`, `Intrigues` opens Investigations from murder plots afoot
 (`PLOT_AFOOT`), struck unseen (`MURDER_UNSOLVED`) or found within memory short of catching the plotter
@@ -446,11 +446,11 @@ kin take it as a wrong done to them (a hook against the player, § Relationships
 **Built (#1695, `story` `Adapt`).** `Director.adapt(open, now)` returns an `Adapted` per questline: `STANDS`,
 `RECAST` (each `Recast` names the role, the dead and the successor; `dropped` names the roads that needed the dead) or
 `CLOSED` with a `Closure` whose key (`story.closed.*`) is the Journal's epilogue. `StoryAdaptTest` plans at year 300
-and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 21 questlines stand, 29 are recast (patrons,
-holders and rivals passed to heirs; an heirloom's rival following it to its new house), and 32 close (16 because the
-patron's line ended, 7 with too few roads left, 6 with their figure, 2 with their war, 1 settled). Killing each
-planned patron outright passes the ask to kin 53 times and never leaves a questline standing. Houses dying young
-([#1562](https://github.com/cybersicilian/exilecraft/issues/1562)) drive most closures.
+and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 23 questlines stand, 39 are recast (patrons,
+holders and rivals passed to heirs; an heirloom's rival following it to its new house), and 30 close (14 because the
+patron's line ended, 6 settled, 5 with their war, 2 with their figure, 2 with too few roads left, 1 with its heirloom
+home). Killing each planned patron outright passes the ask to kin 65 times and never leaves a questline standing.
+Houses dying young ([#1562](https://github.com/cybersicilian/exilecraft/issues/1562)) drive most closures.
 
 ## At world creation
 
