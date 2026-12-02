@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.dead;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -187,7 +188,7 @@ public final class DeadHooks implements TownEvents.Listener {
         FolkRules.headstone(d.id, d.name, folk.ofTown(d.town), day);
         folk.setDirty();
         Towns.town(server, d.town).ifPresent(t -> Towns.chronicle(server, t, "headstone_carved",
-                Map.of("carver", player.getName().getString(), "who", d.name, "town", t.settlement.name),
+                Map.of("carver", Characters.name(player), "who", d.name, "town", t.settlement.name),
                 List.of(d.id, player.getUUID()), false));
     }
 

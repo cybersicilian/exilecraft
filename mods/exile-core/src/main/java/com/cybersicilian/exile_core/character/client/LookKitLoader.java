@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.character.client;
 
+import com.cybersicilian.exile.rules.look.Build;
+import com.cybersicilian.exile.rules.look.Form;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.look.client.LookBaker;
@@ -65,7 +67,20 @@ public final class LookKitLoader extends SimplePreparableReloadListener<LookKit>
                         str(o, "view"))),
                 list(json, "parts", o -> new LookKit.Part(str(o, "id"), str(o, "name"), str(o, "slot"), strings(o, "species"),
                         list(o, "layers", LookKitLoader::layer), o.has("shape") ? shape(o.getAsJsonObject("shape")) : null)),
-                str(json, "iris"));
+                str(json, "iris"), list(json, "forms", LookKitLoader::form));
+    }
+
+    private static Form form(JsonObject o) {
+        Map<String, String> features = new LinkedHashMap<>();
+        if (o.has("features")) o.getAsJsonObject("features").entrySet().forEach(e -> features.put(e.getKey(), e.getValue().getAsString()));
+        JsonObject b = o.getAsJsonObject("build");
+        return new Form(str(o, "species"), new Build(scale(b, "head"), scale(b, "body"), scale(b, "arms"), scale(b, "legs")),
+                features, strings(o, "bare"));
+    }
+
+    private static Build.Scale scale(JsonObject build, String part) {
+        var xyz = build.getAsJsonArray(part);
+        return new Build.Scale(xyz.get(0).getAsFloat(), xyz.get(1).getAsFloat(), xyz.get(2).getAsFloat());
     }
 
     private static LookKit.Shape shape(JsonObject o) {

@@ -1,0 +1,60 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "minecraft:dragon_breath",
+    {
+      "id": "apotheosis:psychic",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:spell",
+      "required": false
+    },
+    {
+      "id": "goety:magic_bolt",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:dragon_breath_pool",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:eldritch_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ender_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:evocation_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:holy_magic",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_magic_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_magic_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:smeltery_magic",
+      "required": false
+    },
+    {
+      "id": "twilightforest:lich_bolt",
+      "required": false
+    },
+    {
+      "id": "twilightforest:twilight_scepter",
+      "required": false
+    }
+  ]
+}

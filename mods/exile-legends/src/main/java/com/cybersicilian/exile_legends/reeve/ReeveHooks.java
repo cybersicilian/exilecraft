@@ -182,7 +182,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("ask_met", 4, day, 6, Characters.id(player), what), day);
         folk.setDirty();
         Towns.chronicle(server, town.get(), "ask_met",
-                Map.of("who", player.getName().getString(), "town", s.name, "what", what),
+                Map.of("who", Characters.name(player), "town", s.name, "what", what),
                 List.of(player.getUUID()), false);
         Cue.done(level, pos);
         return true;

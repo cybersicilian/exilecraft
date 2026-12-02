@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.house;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.Aesthetics;
+import com.cybersicilian.exile.rules.BedRights;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
@@ -12,6 +13,7 @@ import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile.rules.RoomTyper;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -76,6 +78,7 @@ public final class Houses {
     private Houses() {}
 
     public static void init() {
+        OthersBeds.init();
         NeoForge.EVENT_BUS.addListener(Houses::onSetSpawn);
         NeoForge.EVENT_BUS.addListener((BlockEvent.EntityPlaceEvent e) -> changed(e.getLevel(), e.getPos()));
         NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> changed(e.getLevel(), e.getPos()));
@@ -108,6 +111,15 @@ public final class Houses {
     public record Scanned(HouseScan.House house, List<RoomSummary> summaries, List<HouseData.Room> rooms,
                           List<RoomScore> scores, double score, int[] frontDoors) {
         public static final Scanned NONE = new Scanned(new HouseScan.House(List.of(), List.of()), List.of(), List.of(), List.of(), 0, new int[0]);
+
+        /** A tenant's part of it: the bed's room (the first) and the rooms everyone shares, not the other bedrooms. */
+        Scanned lodging() {
+            List<Integer> in = java.util.stream.IntStream.range(0, rooms.size())
+                    .filter(i -> i == 0 || !rooms.get(i).type().equals("bedroom")).boxed().toList();
+            List<HouseData.Room> kept = in.stream().map(rooms::get).toList();
+            return new Scanned(house, in.stream().map(summaries::get).toList(), kept, in.stream().map(scores::get).toList(),
+                    HomeScore.houseScore(kept.stream().map(r -> new HomeScore.HouseRoom(r.type(), r.score(), r.bed())).toList()), frontDoors);
+        }
     }
 
     public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) {
@@ -160,16 +172,27 @@ public final class Houses {
         claim(player, level, bed.immutable());
     }
 
-    /** Makes the house around {@code bed} the player's home (or tells them, in the world, why it isn't one). */
+    /**
+     * Makes the house around {@code bed} the player's home (or tells them, in the world, why it isn't one). Someone
+     * else's bed or building ({@link OthersBeds}) makes no home, and leaves the one they have alone.
+     */
     public static void claim(ServerPlayer player, ServerLevel level, BlockPos bed) {
         HouseData data = HouseData.get(player.server);
         HouseData.House old = data.of(Characters.id(player));
         boolean same = old != null && bed.equals(old.bed) && level.dimension().location().toString().equals(old.dimension);
         if (same && old.found()) return; // sleeping in your own bed again: nothing to say
         Scanned s = scan(level, bed, System.currentTimeMillis());
+        boolean lodging = Leases.lodges(level, Characters.id(player), bed, s.house());
+        if (!lodging && (OthersBeds.theirs(level, bed, s.house(), player)
+                || OthersBeds.slept(level, bed, s.house(), BedRights.firstRoom(s.house())))) {
+            Cue.no(player, bed);   // a guest here; any home of theirs stays
+            return;
+        }
+        if (lodging) s = s.lodging();
         HouseData.House h = data.claim(Characters.id(player));
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
+        h.lodging = lodging;
         apply(h, s);
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
@@ -178,7 +201,7 @@ public final class Houses {
         Ledger.syncHud(player, false);
         if (s.house().valid()) {
             player.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.7f, 0.9f);
-            trace(player, level, s);
+            trace(player, level, lodging ? s.house().rooms().subList(0, 1) : s.house().rooms());
         } else {
             draught(player, level, bed);
         }
@@ -242,16 +265,19 @@ public final class Houses {
         long now = System.currentTimeMillis();
         LAST_SCAN.put(h.owner, now);
         if (!level.getBlockState(h.bed).is(BlockTags.BEDS)) {
-            data.forget(h.owner); // the bed is gone, and with it the home
-            if (owner != null) {
-                ExileXp.of(owner).setHouseScore(0);
-                Ledger.syncHud(owner, false);
-            }
+            lose(data, h, owner); // the bed is gone, and with it the home
             return;
         }
         double before = h.score;
         boolean wasFound = h.found();
         Scanned s = scan(level, h.bed, h.lastChangeMs);
+        boolean lodging = Leases.lodges(level, h.owner, h.bed, s.house());
+        if (!lodging && OthersBeds.theirs(level, h.bed, s.house(), owner)) {
+            lose(data, h, owner); // the lease ran out, or it was claimed before this was checked, or joined since to someone's house
+            return;
+        }
+        if (lodging) s = s.lodging();
+        h.lodging = lodging;
         apply(h, s);
         data.setDirty();
         if (h.rooms.stream().anyMatch(r -> r.source().equals("pending")) && h.pendingChecks < PENDING_CHECKS) {
@@ -272,7 +298,7 @@ public final class Houses {
             draught(owner, level, at);
         } else if (!wasFound && h.found()) {
             owner.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.6f, 0.9f);
-            trace(owner, level, s);
+            trace(owner, level, lodging ? s.house().rooms().subList(0, 1) : s.house().rooms());
         } else if (h.score - before >= NOTICE_DELTA) {
             int tier = HomeScore.tier(h.rooms.stream().mapToDouble(HouseData.Room::score).max().orElse(0));
             owner.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.45f, 0.8f + 0.1f * tier);
@@ -281,6 +307,21 @@ public final class Houses {
             owner.playNotifySound(SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
             motes(owner, level, at, ParticleTypes.SMOKE, 5);
         }
+    }
+
+    private static void lose(HouseData data, HouseData.House h, ServerPlayer owner) {
+        data.forget(h.owner);
+        if (owner == null) return;
+        ExileXp.of(owner).setHouseScore(0);
+        Ledger.syncHud(owner, false);
+    }
+
+    /** Whether the bed is the one some player's home is claimed by, or rented (townsfolk leave it alone). */
+    public static boolean isHomeBed(ServerLevel level, BlockPos bed) {
+        if (Leases.rented(level, bed)) return true;
+        String dim = level.dimension().location().toString();
+        return HouseData.get(level.getServer()).all().stream()
+                .anyMatch(h -> dim.equals(h.dimension) && h.bed != null && h.bed.distManhattan(bed) <= 1);
     }
 
     /** A player disputes what one of their rooms is: one more judge call, when the typer allows it. */
@@ -351,9 +392,9 @@ public final class Houses {
     // ---- Feedback in the world ---------------------------------------------------------------------------------
 
     /** A warm trace along the floor's edge of every room, seen only by the owner. */
-    static void trace(ServerPlayer player, ServerLevel level, Scanned s) {
+    static void trace(ServerPlayer player, ServerLevel level, List<RoomScan.Room> rooms) {
         Map<Long, Integer> floor = new HashMap<>();
-        for (RoomScan.Room room : s.house().rooms()) {
+        for (RoomScan.Room room : rooms) {
             for (Pos p : room.interior()) floor.merge(col(p.x(), p.z()), p.y(), Math::min);
         }
         Set<Long> cols = new HashSet<>(floor.keySet());
