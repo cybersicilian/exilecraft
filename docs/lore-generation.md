@@ -1,0 +1,126 @@
+# Lore and places, made together
+
+Ian, 2026-12-01: "When doing lore generation, locations should emerge from the lore and lore from the locations. It
+should be proper dwarf fortress lore generation."
+
+This is the contract every lore generator in the pack follows: the deep history (`docs/realms.md` R7), the Founding
+Record, landmarks and the wayside (`docs/worldgen.md`), lore books (#45), memorial stones, artifacts (R9), rumours and
+the Archive (R6). It is the method of Dwarf Fortress's world generation and Legends, not its content (realms rule 5:
+our peoples, our Starfall, nothing that reads as Dwarf Fortress).
+
+## The rule
+
+1. **Lore comes from places.** The history runs on the real map. Where a house founds its seat, what two realms
+   fight over, where a battle is fought, where a beast dens and which towns it preys on: all of it is decided by the
+   geography the seed already made (regions, rivers, passes, peaks, coasts, ore, caves, craters).
+2. **Places come from lore.** Every fact in the history that has a place leaves a place. A razed town is a ruin at
+   that town's site, built in its people's style and decayed by its years. A battle leaves a field with a cairn and
+   the losers' gear. A fallen hero has a tomb. A lost artifact lies where it was lost. Nothing the history tells of
+   is missing from the world, and no ruin in the world is missing from the history.
+3. **One ledger of sites.** Both directions meet in one record: the **site ledger**. Each site has a position, a
+   kind, a builder, the turns it was founded and fell, what holds it now and every event that happened there. Every
+   history event with a place names its site.
+4. **Text says only what happened.** A book, a lectern, a memorial stone, a rumour or a Chronicle entry renders
+   facts from the ledger and the geography. Templates choose the words; they never invent a fact. No name, number,
+   date or place appears in lore text unless the ledger or the geography holds it (today's `LandmarkLore` rolls
+   "winters" from a random number: that is what this rule ends).
+5. **Interleaved, not stapled on.** Sites are state inside the simulation, not output after it. A ruin can be
+   resettled, a mine runs out and its town shrinks, a lair draws heroes who die there and leave their gear, a
+   battlefield's name becomes a grudge's name. Each turn reads the sites the earlier turns made.
+6. **Names go both ways.** Places name events (the Siege of Ashford, the Greywether Pass war). Events rename places:
+   a ford where a house was wiped out becomes Widow's Ford, kept as "also called" beside its first name
+   (`docs/naming.md`, #485). Each name carries the era it was given in, so the Archive can say who called it what.
+
+## What the geography gives the history
+
+Each region becomes a `Land` (it already is one: ring, kind, capacity, free sites). Lands gain **features**, each
+with a position and a kind, read from the world plan at seed time, before any chunk generates:
+
+| Feature | From | What the history does with it |
+| --- | --- | --- |
+| River, ford, confluence | Drainage plan (#1578), named waters (#485) | Seats and towns found at fords and confluences; floods strike towns on the floodplain; a ford between two realms is where their wars are fought |
+| Pass | Regions grown on the ball (#1617), relief | The only easy link between two lands across a range: a chokepoint for wars and trade, a watchtower site |
+| Peak, high ground | Named peaks (#485) | Starwatch observatories, tuning towers, signal fires; a holdout's last stand |
+| Coast, harbour, cape | Shore and Boundary Seas (`docs/globe.md`) | Harbour towns, lighthouses, Deep One raids, shipwrecks |
+| Ore body | The globe's ore table (`docs/worldgen.md`) | Mines and the towns that live on them; wars over a silver vein; a mine abandoned when the vein ends |
+| Cave, hollow, deep shaft | Cave and carver plan | Beast lairs, kobold warrens, hermits, smugglers, vaults |
+| Marsh, floodplain | Region kind | Fevers and plagues start here; drowned towns |
+| Crater, volcanic ground | Starfall and caldera regions | Starfall shocks fall on real lands and leave real craters; eruptions bury towns |
+| The Foundry | (0, 0) | The fixed spine of the story (below) |
+| Other structures' sites | Potential structure starts, computed from the seed and the structure sets without generating chunks | The history adopts them: it decides who built each one and what became of it, so another mod's structure is a site with a past (#158) |
+
+A Land's neighbours gain a **link kind** (open ground, ford, bridge site, pass, sea lane), so wars, trade, settlers
+and beasts travel along the land as it lies.
+
+## What the history leaves in the world
+
+Each site kind is built by a builder we already have or a small one in the same style. The site's builder culture
+sets the style, its years since falling set the decay, and how it fell sets what is inside.
+
+| Site kind | Made by | Built as | What a player finds |
+| --- | --- | --- | --- |
+| Seat, town, hamlet | Founding, `HamletFounded` | Living: a Commons town. Fallen: a ruin of its peak size | A burnt shell (sacked), graves and a plague pit (plague), silt to the sills (flood), a lair (taken by a beast) |
+| Battlefield | `SiegeSettled`, a field battle | Cairn, memorial stone, scattered rusted gear in both sides' materials and colours | The names of the fallen on the stone; storied items of the dead |
+| Tomb | A figure of note dies (ruler, hero, maker) | A crypt in the dead's culture | Their name, deeds and grave goods, sometimes their artifact |
+| Mine | A town works an ore body | Adits, spoil heaps, a headframe; worked out or still open | The vein the history worked, and what's left of it |
+| Watchtower, observatory, tuning tower | A realm holds a pass or peak; the Starwatch and Artificer orders | The landmark builders (`LandmarkKind`) | The keeper's log, written from the site's events |
+| Lair | A beast or boss takes a cave, ruin or crater | The beast's den, with its victims' gear | The beast, if it still lives, and the towns it razed nearby |
+| Vault, shrine | A house hides treasure; a people keeps a holy place | Sealed rooms in the builder's style | Artifacts placed by `ArtifactMoved` |
+| Camp | War, exile, a wanderer's death | A cold camp (the wayside's survivor camps) | Whose it was and where they were going |
+| Road, bridge | Links between towns that traded | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
+
+The landmark roster (`docs/worldgen.md` § Landmarks) becomes a list of site kinds the history makes. A landmark is no
+longer placed at random by ring and handed a founder: the history founds it where its feature is, and the ring
+still sets its era and act (older and stronger toward the rim).
+
+## The fixed spine
+
+The Starfall stays authored: the Wandering Light, the Starwatch who watched it, the Artificers who tried to tune it,
+its fall into the Foundry, and the order's last years. That is the world's myth, as Dwarf Fortress's creation comes
+before its history. The generator fills in who, where and when around it. The Starfall shock at year −60 strikes
+real lands and leaves real craters, and the Founding Record (60 years) is the history's last chapter, its survey
+posts, towers and villages sites in the same ledger.
+
+## Bosses and beasts are figures
+
+A boss or miniboss with a lair is a historical figure (README "Epic, fair bosses"). The history gives it a den where
+the geography offers one (a cave, a crater, a caldera, a drowned ruin), and its deeds are sites: the towns it
+razed are ruins near its lair, the heroes who went after it lie in tombs or in its den. Rumours of it lead a player
+there. Its fight and placement rules don't change; only its past becomes real.
+
+## At world creation
+
+1. **World plan** (pure, from the seed): rings, regions on the ball, drainage, ore table, cave plan, potential
+   structure starts. Already computed by Exile Wilderness; nothing generates chunks.
+2. **Features** per Land from that plan (adapter in Exile Wilderness, records in `libs/exile-rules`).
+3. **Genesis** picks each founding house's seat by its people's needs (water, flat ground, the ore or coast it
+   lives by), not a random land.
+4. **History**, about 300 years at four turns a year (`History.run`), reading and writing sites each turn.
+5. **The Starfall and the Founding Record** as its last 60 years.
+6. **Freeze**: the site ledger is saved with the world. Structure placement reads it: a site's structure generates
+   when its chunk does, at the site's position, from the site's record. Text renders from it on demand.
+7. **After the Wake**, the live world turn (R4) keeps writing sites: a town burned this season is a ruin when its
+   chunk next loads (realms rule 4).
+
+Budget: the history's few seconds, off-thread. Site count is bounded and counted by ball area (`docs/globe.md`), so
+the outer rings hold fewer.
+
+## Checks
+
+- **Same seed, same sites.** A test runs the history twice and compares the ledgers.
+- **Every place is in the story.** A test over a seeded history: every event with a place names a site, every site
+  has at least one event, and every site's position lies on the feature its kind needs (a mine on ore, a ford town on
+  a ford).
+- **Every fact is in the ledger.** Lore renderers are tested against the ledger: every name, year, count and place
+  in the text resolves to a ledger or geography entry.
+- **In game:** fly to a ledger ruin (`/exile_wilderness goto`), and its structure, its book and the Chronicle tell
+  the same story.
+
+## Work
+
+- [#1632](https://github.com/cybersicilian/exilecraft/issues/1632) Lore from places: lands carry features and the history reads them.
+- [#1633](https://github.com/cybersicilian/exilecraft/issues/1633) Places from lore: the site ledger, and structures generated from it.
+- [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened.
+
+They feed Realms 3 ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)), which runs the history at
+world creation, and the Archive's site pages ([#1428](https://github.com/cybersicilian/exilecraft/issues/1428)).

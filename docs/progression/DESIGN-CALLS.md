@@ -5096,3 +5096,24 @@ with defaults (design: `docs/globe.md` § Coordinates):
 7. **Directions keep the map's compass.** F3's Facing and the Ledger's "a way NE" still call −z north, where the sun
    and the vanilla compass agree; only on the prime meridian is that the globe's north too. A geographic heading is
    Ian's call (#1630); the in-game look is #1629.
+
+## Lore and places, made together (#1632, #1633, #1634; 2026-12-01)
+
+Ian, 1 Dec: "When doing lore generation, locations should emerge from the lore and lore from the locations. It should
+be proper dwarf fortress lore generation." Calls made with defaults (contract: `docs/lore-generation.md`):
+
+1. **One rule for every lore generator**: the deep history, the Founding Record, landmarks and the wayside, lore
+   books, memorial stones, artifacts, rumours and the Archive.
+2. **Lore from places.** The history runs on lands that carry features read from the world plan at seed time
+   (rivers and fords, passes, peaks, coasts, ore bodies, caves, marshes, craters, other structures' potential
+   starts). Seats, wars, floods, plagues and lairs follow them (#1632).
+3. **Places from lore.** Every event with a place writes a site to one ledger, and structures generate from it:
+   ruins in their builders' style, decayed by their years, furnished by how they fell; battlefields, tombs, mines,
+   lairs, vaults and camps (#1633). The landmark roster becomes site kinds, founded where their feature is; the ring
+   still sets era and act. `RecordSites`' after-the-fact binding is replaced.
+4. **Text says only what happened.** Templates choose the words; names, years, counts and places come from the
+   ledger or the geography. `LandmarkLore`'s random "winters" and invented founders go (#1634).
+5. **The Starfall stays the authored spine.** The generator fills in who, where and when around it.
+6. **Bosses with lairs are historical figures.** Their dens and razed towns are sites; fight and placement rules are
+   unchanged.
+7. **Method, not content.** Realms rule 5 holds: our peoples and our Starfall, nothing that reads as Dwarf Fortress.

@@ -655,6 +655,11 @@ Ledger mark (#130).
 | Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
 | Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
 
+**Changing (2026-12-01):** landmarks become sites the history makes (`docs/lore-generation.md`). Each is founded
+where its feature is (a peak, a ford, a coast, a crater) and the ring sets its era and act; its founder, keeper,
+dates and book come from the site ledger, not from a random roll (#1633, #1634). The roster below is the list of
+site kinds.
+
 Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its lore
 pool lives in `LandmarkLore`. Issue #129 tracks the roster.
 
