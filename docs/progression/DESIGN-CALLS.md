@@ -5618,6 +5618,28 @@ together as well underneath these superskills". Built as [superskills.md](supers
    character XP from superskills.
 6. **The four areas are gone from the pages.** Skills is one page of the Ledger, by superskill and group.
 
+## Levels to 999 (2026-12-02)
+
+Ian, 2 Dec: "with a level cap of 999 globally ... the player is at level 999 when ALL skills and superskills are maxxed
+out", "NO skill should go above level 99 individually", "Areas should have recommended levels", then "Superskills should
+arrive at their maximum level when all of their subskills are at level 99". Built with these defaults:
+
+1. **Character XP is read off the skills, not added up.** A skill is worth the sum of the levels it has reached (4,949 at
+   99), the curve is Skyrim's shape scaled to skills x 4,949, and the count comes from the skills table, so a new skill
+   can't unbalance it. Nothing else gives character XP. A Legendary skill counts as 99, so a reset adds nothing.
+2. **Head starts still level no one**: the levels a skill skipped count only once it reaches 99, so every finished skill
+   is worth the same and all of them finished is 999.
+3. **A superskill's XP is the average of its skills' XP**, each counted to 99. It loses its Legendary, which would only
+   have been undone by the next gain (call 2 of § Superskills, a fixed third, is superseded).
+4. **Recommended levels are one band per ring**, in `ring_levels` (geography/overworld.json): Wake 1 to 60, Settling 60 to
+   180, Frontier 180 to 350, Hardlands 350 to 550, Outlands 550 to 800, past the last ring 800 to 999. They say, they never
+   lock. Option: a band per region by distance, and one for each dimension off the map.
+5. **About 400 stat increases at 999 (Ian, 2 Dec).** 998 level-ups give 1,996 picks (1,998 is 999 x 2). There are 1,019
+   perks and 29 feats, so 948 picks are stats today. Default for the rest: each of the 96 odd jobs gets a second branch of
+   five and each superskill six more (552 perks), which leaves 396. `tools/skills/perk_budget.py` prints the sum and what
+   each superskill owes; `--check` fails until it closes. Perks land in waves, one superskill at a time, each with its verb
+   in (#98's rule), never as cards that do nothing. Option: new skills instead of second branches, or smaller stats.
+
 ## Rooms read by quality and aesthetics (2026-12-02)
 
 Ian, 2 Dec: "We need a better UI for rooms; and quality and aesthetics", then "Aesthetics should be assessed by a

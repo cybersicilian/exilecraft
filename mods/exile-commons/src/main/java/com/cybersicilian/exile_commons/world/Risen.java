@@ -15,6 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -23,14 +24,18 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.ZombieVillager;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -40,7 +45,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * A townsperson a zombie kills rises as zombie townsfolk (Ian, #1815): a vanilla zombie villager with their id, so
  * their own face, that carries their ledger record. Struck down, they are dead for good; cured, they go back to their
- * town as they were. A specialist doesn't rise: they return to their town by themselves.
+ * town as they were. A specialist doesn't rise: they return to their town by themselves. The hungry dead ({@link #HUNTERS})
+ * hunt townsfolk as vanilla's hunt villagers.
  */
 @EventBusSubscriber(modid = ExileCommons.MOD_ID)
 public final class Risen {
@@ -58,6 +64,8 @@ public final class Risen {
     private record Rising(UUID town, Townsperson person) {
     }
 
+    /** Entity types that hunt townsfolk: no one's summons, and not the piglins that only answer a blow. */
+    public static final TagKey<EntityType<?>> HUNTERS = TagKey.create(Registries.ENTITY_TYPE, ExileCommons.id("hunts_townsfolk"));
     private static final String KEY = ExileCommons.MOD_ID + ":risen", TOWN = "town", PERSON = "person", TRADE = "trade";
     private static final List<Listener> LISTENERS = new CopyOnWriteArrayList<>();
     /** The one dying now: their own death takes them off the ledger before they rise. */
@@ -84,6 +92,14 @@ public final class Risen {
 
     private static boolean rises(TownspersonEntity t, DamageSource source) {
         return !t.isBound() && t.residentId().isEmpty() && source.getEntity() instanceof Zombie;
+    }
+
+    /** At the priority vanilla's zombies hunt villagers, and through walls as they do. */
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (!event.getLevel().isClientSide() && event.getEntity() instanceof Mob m && m.getType().is(HUNTERS)) {
+            m.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(m, TownspersonEntity.class, false));
+        }
     }
 
     /** Before the ledger lets them go. */

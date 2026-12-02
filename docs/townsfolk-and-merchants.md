@@ -54,6 +54,9 @@ clothes, on any difficulty. Specialists don't: they return to their town by them
 the coffin drops where the zombie falls, and until then no shade walks; the days of grace count from the fall. Cured, they
 go back on their town's ledger with their trade and name, though Legends draws their ties and memories anew.
 
+Zombies, husks, drowned and zombie townsfolk hunt townsfolk (Ian, 2 Dec 2026: "Yes, they hunt"), as vanilla's hunt
+villagers: `#exile_commons:hunts_townsfolk`, which a mod's own zombies join by tag. Townsfolk run, the watch fights.
+
 ## Villages are towns
 
 Vanilla villagers never enter the world. `VillagerConversion` refuses each one and puts a Commons townsperson in its

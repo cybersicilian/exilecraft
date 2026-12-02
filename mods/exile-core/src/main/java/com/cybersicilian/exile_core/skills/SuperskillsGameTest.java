@@ -57,12 +57,12 @@ public final class SuperskillsGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void aSkillFeedsItsSuperskillAThird(GameTestHelper helper) {
+    public static void aSuperskillFollowsItsSkills(GameTestHelper helper) {
         with(helper, "su_feed", null, (p, data) -> {
             Skill above = Skill.require("industrialist");
-            long before = data.progress().xp(above), given = ExileXp.award(p, Skill.MINING, 900);
-            long fed = data.progress().xp(above) - before;
-            return given > 0 && fed == (long) Math.floor(SkillTree.share(given)) ? null : given + " to Mining fed " + fed;
+            long given = ExileXp.award(p, Skill.MINING, 900);
+            long now = data.progress().xp(above), asked = SkillTable.tree().xpOf(data.progress(), above);
+            return given > 0 && now > 0 && now == asked ? null : given + " to Mining left " + now + " of " + asked;
         });
     }
 
