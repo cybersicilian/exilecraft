@@ -160,7 +160,7 @@ class StoryBondsTest {
                 ties.add(new Bond(ME, t.id(), Kind.RIVAL, "q0", "made", w.turn()));
             }
         }
-        Director.Plan mine = Director.planFor(w, cfg, choices, ties);
+        Director.Plan mine = Director.planFor(w, cfg, choices, ties, Variety.Memory.none());
         long before = plain.questlines().stream().filter(q -> casts(q, ties)).count();
         long after = mine.questlines().stream().filter(q -> casts(q, ties)).count();
         System.out.println("questlines with a friend asking or a rival to face: " + before + " planned plainly, "
@@ -179,7 +179,7 @@ class StoryBondsTest {
         assertTrue(Hooks.find(w, cfg).stream().anyMatch(l -> l.has(Role.WITNESS)), "a lead with a witness");
         for (Person friend : rulers(w)) {
             List<Bond> known = List.of(new Bond(ME, friend.id(), Kind.FRIEND, "q0", "made", w.turn()));
-            Director.Plan plan = Director.planFor(w, cfg, choices, known);
+            Director.Plan plan = Director.planFor(w, cfg, choices, known, Variety.Memory.none());
             assertEquals(List.of(), plan.rejected());
             List<Questline> open = plan.questlines().stream().filter(q -> q.role(Role.WITNESS).isPresent())
                     .filter(q -> q.cast().stream().noneMatch(c -> c.role() != Role.WITNESS

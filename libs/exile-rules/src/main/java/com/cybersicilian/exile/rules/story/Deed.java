@@ -10,6 +10,8 @@ import java.util.Optional;
 public record Deed(Kind kind, Ref subject, Optional<Ref> object) {
     public enum Kind {
         ARTIFACT_RETURNED, ARTIFACT_KEPT, ARTIFACT_RANSOMED,
+        /** Laid to rest in a land or a tomb, out of every hand. */
+        ARTIFACT_LAID,
         FIGURE_SLAIN, FIGURE_ATONED,
         GRUDGE_SETTLED, WEREGILD_PAID,
         TOWN_RELIEVED, TITHE_REMITTED, PETITION_CARRIED, UNREST_PUT_DOWN,

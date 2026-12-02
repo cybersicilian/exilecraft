@@ -149,7 +149,7 @@ public final class Adapt {
                 u.rewards())).toList();
         List<Ending> es = q.endings().stream().map(e -> new Ending(e.key(), e.verb(),
                 e.objectives().stream().map(o).toList(), e.deeds().stream().map(d).toList(), e.rewards())).toList();
-        return new Questline(q.id(), q.archetype(), q.wraps(), q.shape(), q.hook(), q.band(), cast, us, es, q.key());
+        return q.with(cast, us, es);
     }
 
     /** Drops the endings and stages that need someone dead (a witness to talk to, a claimant to escort). */
@@ -171,7 +171,6 @@ public final class Adapt {
         }
         dropped.addAll(gone);
         if (gone.isEmpty()) return q;
-        return new Questline(q.id(), q.archetype(), q.wraps(), q.shape(), q.hook(), q.band(), q.cast(), us, es,
-                q.key());
+        return q.with(q.cast(), us, es);
     }
 }

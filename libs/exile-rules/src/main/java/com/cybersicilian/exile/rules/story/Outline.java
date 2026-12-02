@@ -28,7 +28,7 @@ public final class Outline {
         b.append(q.archetype()).append(q.wraps().map(a -> " of " + a).orElse("")).append(" · ").append(q.shape())
                 .append(" · acts ").append(q.band().low()).append('-').append(q.band().high())
                 .append(" · hook ").append(q.hook().kind()).append(" in year ")
-                .append(q.hook().turn() / StoryWorld.TURNS_A_YEAR).append('\n');
+                .append(q.hook().turn() / StoryWorld.TURNS_A_YEAR).append(" · ").append(telling(q.telling())).append('\n');
         for (Cast c : q.cast()) {
             b.append("    ").append(c.role().name().toLowerCase(Locale.ROOT)).append(": ").append(name(c.ref(), w))
                     .append('\n');
@@ -47,6 +47,11 @@ public final class Outline {
                     .append(rewards(e.rewards(), w)).append('\n');
         }
         return b.toString();
+    }
+
+    private static String telling(Telling t) {
+        String s = t.tenor() + ", " + t.mood() + (t.moves() ? " to " + t.close() : "");
+        return s.toLowerCase(Locale.ROOT);
     }
 
     private static String objective(Objective o, StoryWorld w) {

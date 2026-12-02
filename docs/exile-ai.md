@@ -253,8 +253,10 @@ history told.
   Jev replaces (#1656).
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
-- **Variety** (designed, [#1729](https://github.com/cybersicilian/exilecraft/issues/1729)). Each questline gets a tone and a tenor, and the director remembers what
-  each character and world has had, so they don't repeat: docs/quest-script.md § Variety.
+- **Variety** (#1729). A questline has a tenor (the question it puts, which picks the roads that open) and a mood (how
+  it is told), both from its facts. `Variety` picks the telling least like what the plan and the memory hold, and a
+  storyline (an order line or a figure's arc) leads with a tenor no other does and moves from one mood to another.
+  Guards and tables: docs/quest-script.md § Variety. In play: [#1732](https://github.com/cybersicilian/exilecraft/issues/1732).
 - **The test.** `StoryDirectorTest` prints seed 2027: 17 questlines, none turned down, read and planned in well
   under a second. Seeds 7, 11, 2027, 3 and 42 give 16 to 24 questlines each, and ten archetypes fire across them
   (Investigation among them). The same seed gives the same questlines.

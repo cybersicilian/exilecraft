@@ -7,16 +7,31 @@ import java.util.TreeSet;
 
 /**
  * A questline as the director plans it (docs/exile-ai.md § What a questline is): a pure record that names only ledger
- * facts. {@code wraps} is the crisis an {@link Archetype#ORDER_LINE} climbs to. {@code key} is the template text key
+ * facts. {@code telling} is its tenor and mood (#1729). {@code wraps} is the crisis an {@link Archetype#ORDER_LINE} climbs to. {@code key} is the template text key
  * the writer replaces once it has written and checked its text (#1656); until then the templates tell it.
  */
 public record Questline(String id, Archetype archetype, Optional<Archetype> wraps, ArcShape shape, Hook hook,
                         ActBand band, List<Cast> cast, List<Undertaking> undertakings, List<Ending> endings,
-                        String key) {
+                        Telling telling, String key) {
     public Questline {
         cast = List.copyOf(cast);
         undertakings = List.copyOf(undertakings);
         endings = List.copyOf(endings);
+    }
+
+    /** The same questline with another cast, steps and roads. */
+    public Questline with(List<Cast> newCast, List<Undertaking> steps, List<Ending> roads) {
+        return new Questline(id, archetype, wraps, shape, hook, band, newCast, steps, roads, telling, key);
+    }
+
+    /** The same questline told another way. */
+    public Questline told(Telling t) {
+        return new Questline(id, archetype, wraps, shape, hook, band, cast, undertakings, endings, t, key);
+    }
+
+    /** A story told over several questlines' length, which moves from one mood to another: an order line or an arc. */
+    public boolean storyline() {
+        return archetype == Archetype.ORDER_LINE || archetype == Archetype.FIGURE_ARC;
     }
 
     public Optional<Ref> role(Role r) {

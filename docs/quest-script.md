@@ -174,10 +174,14 @@ patch exile.heirlooms 1.0 for culture frostmarch
 Ian, 2026-12-01: "each storyline and questline should be relatively unique at least in tone and tenor; so add
 protections to minimize redundancy, though the same archetypes and flavors can show up, we do want regular variety."
 
-**What repeats today.** The director uses each fact once, caps an archetype at four and picks the arc's shape by dice. It
-remembers nothing between plans, and a questline has no tone. Seed 2027's plan (the story test's print) has 17
-questlines. Only 13 differ in their steps and roads: three Recoveries share hook, shape and roads, and all four
-Successions offer the same three roads. So new words are not enough; the roads must vary too.
+**Built: the rules** ([#1729](https://github.com/cybersicilian/exilecraft/issues/1729), `libs/exile-rules` `story`: `Mood`, `Tenor`, `Telling`, `Signature`, `Tellings`, `Variety`). The
+director runs V1, V2, V4, V5 and V7, and V3 and V6 are pure functions (`Variety.offer`, `Variety.Memory`) nothing in
+game calls yet ([#1732](https://github.com/cybersicilian/exilecraft/issues/1732)). V8 to V10 wait on the text, the writer and Skald. Laws L11 and L12 are not in `LAWS.curve`.
+
+**What repeated before.** The director used each fact once, capped an archetype at four and picked the arc's shape by
+dice. Seed 2027's 17 questlines had 13 patterns of steps and roads: three Recoveries shared hook, shape and roads, and
+all four Successions offered the same three roads. New words are not enough, so the roads vary too. Now each of the 17
+differs from every other of its kind in its roads.
 
 ### Two axes
 
@@ -186,23 +190,24 @@ Successions offer the same three roads. So new words are not enough; the roads m
 - **Tenor** is the human question at stake: `duty`, `ambition`, `greed`, `grief`, `revenge`, `mercy`, `debt`, `truth`,
   `belonging`, `faith`.
 
-Both lists are vocabulary data. Each quest declares the ones it can play, and the facts pick among them: the hook, the
-cast's traits (a greedy patron makes it greed, a pious one faith), who died, the kind of place, the season. **Tenor
+They are Java enums now and vocabulary data in Skald. Each quest declares the ones it can play, and the facts pick
+among them: the hook, the cast's traits (a greedy patron leans to greed), who died and the kind of place. Some need a
+fact: grief someone dead or a tomb, faith a pious hand, revenge a wrong; farce is never told over the dead. **Tenor
 changes play:** it selects which roads open. **Tone changes telling:** template, scene, sound and the letter's hand.
 
 ```
 quest lost_heirloom on lead HEIRLOOM_LOST
-  tone tender eerie wry
-  tenor grief debt greed
+  tone tender eerie wry bitter
+  tenor belonging greed debt duty grief faith
   choose
     road return
-    road keep for greed
-    road bury for grief
-    road sell for debt greed
+    road keep for greed debt faith duty
+    road lay for belonging grief faith duty
+    road price for debt duty
 ```
 
-(`bury` and `sell` are examples of the extra roads an archetype needs. Every tenor must still leave two endings with
-different verbs, and the checker tests each one.)
+These are the roads `Arcs` has: bring the heirloom home, keep it, lay it to rest in a tomb, or name a price. Every tenor
+must leave two endings with different verbs; a test builds every tenor every lead allows and checks it.
 
 ### Guards
 
@@ -211,10 +216,10 @@ the weighted share of parts two signatures have in common. The numbers are first
 
 | # | Guard | Where |
 | --- | --- | --- |
-| V1 | No two questlines in a plan share archetype, shape, tenor and tone | director |
-| V2 | The same archetype returns only when at least two of shape, tenor, roads, place kind and twist differ | director |
+| V1 | No two questlines in a plan share archetype, shape, tenor and tone (the character's memory counts too) | director |
+| V2 | The same archetype returns only when at least two of shape, tenor, roads, place kind and twist differ; with the same roads, both tenor and tone differ | director |
 | V3 | A character's next questline differs from their last in tone **and** tenor, and from their last 3 in at least one | offer, per `Characters.id` |
-| V4 | No tone or tenor takes more than a quarter of a plan | director |
+| V4 | No tone or tenor takes more than a quarter of a plan, kept as the plan grows: the first four all differ | director |
 | V5 | A storyline (saga, order line, figure arc) has a leading tenor no other open storyline has, and its tone moves from start to end (hopeful to bitter). Its questlines may vary inside it | director |
 | V6 | Memory: the last 12 signatures of each character and the last 48 of the world weigh against a pick, less as seasons pass. A party shares a questline's memory | story ledger |
 | V7 | The shape, tenor, tone and roads are chosen together, as the fitting set least like what came before (dice break ties) | `Choices`, in place of dice alone |
@@ -223,16 +228,18 @@ the weighted share of parts two signatures have in common. The numbers are first
 | V10 | Two quests in a package with the same normalised flow and roads (names ignored) are an error unless one says `variant of` the other and differs in tone and tenor. Rechecked after patches, and a patch's `set tone` counts | Skald checker |
 
 **Never leave a hole.** A small world may have nothing different left. Then the least alike is taken, it is marked as a
-repeat, and the plan's report counts repeats so a test can watch them. The guards choose which facts become stories
+repeat, and `Plan.repeats` lists it so a test can watch. A lead that could only repeat something waits until every
+other lead has been taken. The guards choose which facts become stories
 and how they are told. They never stop an event, change the ledger or hold back a main line. The same seed and the same
 memory give the same plan.
 
 **The report.** `skald check --coverage` prints archetype by tone by tenor for a package, so a gap (nobody plays `farce`,
 every Bounty is `grim`) shows before players meet it.
 
-**Checks.** Over seeds 7, 11, 2027, 3 and 42: no repeated signature where an alternative fits, at least six tones and six
-tenors in a plan of 12 or more, no two questlines with the same steps and roads unless their tenors and tones
-both differ, and the plan is the same when run twice. Over ten played years, no character meets a signature twice in 12.
+**Checks** (`StoryVarietyTest`). Over seeds 7, 11, 2027, 3 and 42: no repeats, at least six tones and six tenors in a
+plan of 12 or more, no tone or tenor past its quarter, one leading tenor a storyline, and the plan is the same when run
+twice. All 3,076 builds of a lead in a tenor and shape pass `Checks`. Over ten played years, no character meets a
+signature twice in 12, and no tenor comes twice running.
 
 ## Curve: validation and support
 

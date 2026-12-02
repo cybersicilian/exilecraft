@@ -37,7 +37,8 @@ public record Epithet(String key, Set<TraitTag> traits, int weight) {
     /** The pack's table, lightest first; the play side may load its own in the same shape. */
     public static List<Rule> defaults() {
         return List.of(
-                rule("faithful", 30, 3, EnumSet.of(TraitTag.PIOUS), Deed.Kind.ARTIFACT_RETURNED),
+                rule("faithful", 30, 3, EnumSet.of(TraitTag.PIOUS), Deed.Kind.ARTIFACT_RETURNED,
+                        Deed.Kind.ARTIFACT_LAID),
                 rule("beastslayer", 30, 2, EnumSet.of(TraitTag.PROUD), Deed.Kind.BEAST_SLAIN),
                 rule("generous", 30, 3, EnumSet.of(TraitTag.GENEROUS), Deed.Kind.TOWN_RELIEVED,
                         Deed.Kind.TITHE_REMITTED),

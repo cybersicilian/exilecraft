@@ -32,7 +32,7 @@ final class Orders {
                 List.of(Reward.title(Rank.WARDEN, house)))));
         u.addAll(crisis.undertakings());
         return new Questline("order:" + crisis.id(), Archetype.ORDER_LINE, Optional.of(crisis.archetype()),
-                crisis.shape(), crisis.hook(), crisis.band(), crisis.cast(), u, crisis.endings(),
+                crisis.shape(), crisis.hook(), crisis.band(), crisis.cast(), u, crisis.endings(), crisis.telling(),
                 base + "." + crisis.archetype().name().toLowerCase(Locale.ROOT));
     }
 }

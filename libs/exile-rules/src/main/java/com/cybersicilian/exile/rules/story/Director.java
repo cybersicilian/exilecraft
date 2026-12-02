@@ -11,17 +11,20 @@ import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
 
 /**
  * Exile AI's director (docs/exile-ai.md): pure, seeded code that turns a history into questlines. It finds every lead
  * the ledger offers, weighs them (the history's weight plus a {@link Choices} nudge), and takes the strongest while
- * spreading them over houses (every house its share before any house more) and capping each archetype; then the most
- * powerful houses' crises become their order lines. Every
- * questline is checked; a failing one is rejected with its reasons, never shown.
+ * spreading them over houses (every house its share before any house more) and capping each archetype. Each is told
+ * the way least like what came before ({@link Variety}); a lead that could only repeat something waits until nothing
+ * else is left. Then the most powerful houses' crises become their order lines. Every questline is checked; a lead
+ * with no telling that passes is rejected with its reasons, never shown.
  */
 public final class Director {
     private Director() {
@@ -60,10 +63,12 @@ public final class Director {
         }
     }
 
-    public record Plan(List<Questline> questlines, List<String> rejected) {
+    /** {@code repeats} are the questlines that tell something again, taken because nothing else was left. */
+    public record Plan(List<Questline> questlines, List<String> rejected, List<String> repeats) {
         public Plan {
             questlines = List.copyOf(questlines);
             rejected = List.copyOf(rejected);
+            repeats = List.copyOf(repeats);
         }
     }
 
@@ -79,15 +84,16 @@ public final class Director {
     }
 
     public static Plan plan(StoryWorld w, Config cfg, Choices choices) {
-        return planFor(w, cfg, choices, List.of());
+        return planFor(w, cfg, choices, List.of(), Variety.Memory.none());
     }
 
     /**
      * Plans for one player (docs/exile-ai.md § Questlines from events, #1696): stories happen to people they know. A
      * lead whose cast holds one of their ties weighs more ({@link Config#tieWeight}), and where the ledger leaves the
-     * witness open (any third house's ruler), a figure they know is cast.
+     * witness open (any third house's ruler), a figure they know is cast. What they and the world have been told
+     * already ({@code memory}, #1729) is not told again while anything else is left.
      */
-    public static Plan planFor(StoryWorld w, Config cfg, Choices choices, List<Bond> ties) {
+    public static Plan planFor(StoryWorld w, Config cfg, Choices choices, List<Bond> ties, Variety.Memory memory) {
         List<Weighed> ranked = new ArrayList<>();
         for (Lead found : Hooks.find(w, cfg)) {
             Lead l = knownWitness(found, ties, w);
@@ -100,8 +106,15 @@ public final class Director {
         Map<Archetype, Integer> perArchetype = new EnumMap<>(Archetype.class);
         List<Questline> out = new ArrayList<>();
         List<String> rejected = new ArrayList<>();
-        // Spread over houses first; a world with few houses then fills its quota a house's share at a time.
-        for (int cap = cfg.perHouse(); out.size() < cfg.maxQuestlines(); cap += cfg.perHouse()) {
+        List<String> repeats = new ArrayList<>();
+        Map<Lead, List<Questline>> tellings = new HashMap<>();
+        Map<String, Lead> leads = new HashMap<>();
+        Variety variety = new Variety(memory, w);
+        boolean again = false;
+        int cap = cfg.perHouse();
+        // Spread over houses first; a world with few houses then fills its quota a house's share at a time. Only when
+        // nothing new is left are leads that would repeat something taken.
+        while (out.size() < cfg.maxQuestlines()) {
             int before = out.size();
             for (Weighed x : ranked) {
                 if (out.size() >= cfg.maxQuestlines()) break;
@@ -111,21 +124,33 @@ public final class Director {
                         || perArchetype.getOrDefault(l.archetype(), 0) >= cfg.perArchetype()) {
                     continue;
                 }
-                subjects.add(l.subject());
-                Questline q = Arcs.build(l, choices.shape(l), w, cfg);
-                List<String> bad = Checks.check(q, w);
-                if (!bad.isEmpty()) {
-                    rejected.add(q.id() + ": " + String.join("; ", bad));
+                List<Questline> options = tellings.get(l);
+                if (options == null) {
+                    options = Tellings.of(l, w, cfg, rejected);
+                    tellings.put(l, options);
+                }
+                if (options.isEmpty()) {
+                    subjects.add(l.subject());
                     continue;
                 }
+                Variety.Pick pick = variety.pick(l, options, choices);
+                if (pick.repeat() && !again) continue;
+                subjects.add(l.subject());
+                Questline q = pick.questline();
+                if (pick.repeat()) repeats.add(q.id());
+                if (q.storyline()) q = Variety.moved(q);
+                variety.take(q);
                 out.add(q);
+                leads.put(q.id(), l);
                 perHouse.merge(h, 1, Integer::sum);
                 perArchetype.merge(l.archetype(), 1, Integer::sum);
             }
-            if (out.size() == before) break;
+            if (out.size() > before) cap += cfg.perHouse();
+            else if (!again) again = true;
+            else break;
         }
-        orderLines(out, w, cfg, rejected);
-        return new Plan(out, rejected);
+        orderLines(out, q -> tellings.get(leads.get(q.id())), variety, w, cfg, rejected);
+        return new Plan(out, rejected, repeats);
     }
 
     private static final Set<Role> FOR = EnumSet.of(Role.PATRON, Role.CLAIMANT, Role.HEIR, Role.FIGURE, Role.FALLEN);
@@ -168,28 +193,56 @@ public final class Director {
         return new Lead(l.hook(), l.archetype(), l.subject(), recast, l.shapes(), l.weight());
     }
 
-    private record Crisis(int index, HouseId house, long power) {
+    /** A house's questlines by place in the plan, any of which could be the crisis its line climbs to. */
+    private record Line(HouseId house, long power, List<Integer> crises) {
     }
 
-    /** The most powerful patron houses' first crisis becomes their order line. A bargain is a people's offer, not a
-     * house's crisis, so it never does. */
-    private static void orderLines(List<Questline> out, StoryWorld w, Config cfg, List<String> rejected) {
-        List<Crisis> crises = new ArrayList<>();
-        Set<HouseId> seen = new HashSet<>();
+    /**
+     * The most powerful patron houses' crises become their order lines. A bargain is a people's offer, not a house's
+     * crisis, so it never does. A line leads with a tenor no other storyline does: the house's first crisis that can be
+     * told so is taken, and a house with none waits until every other house has been asked.
+     */
+    private static void orderLines(List<Questline> out, Function<Questline, List<Questline>> tellings,
+                                   Variety variety, StoryWorld w, Config cfg, List<String> rejected) {
+        Map<HouseId, Line> lines = new LinkedHashMap<>();
         for (int i = 0; i < out.size(); i++) {
             Questline q = out.get(i);
             if (q.archetype() == Archetype.BARGAIN) continue;
             HouseId h = w.houseOf(((Ref.PersonRef) q.role(Role.PATRON).orElseThrow()).id()).orElseThrow();
             Optional<Holding> realm = w.realm(h);
-            if (realm.isEmpty() || !seen.add(h)) continue;
-            crises.add(new Crisis(i, h, w.ix.power(realm.get())));
+            if (realm.isEmpty()) continue;
+            lines.computeIfAbsent(h, k -> new Line(k, w.ix.power(realm.get()), new ArrayList<>())).crises().add(i);
         }
-        crises.sort(Comparator.comparingLong(Crisis::power).reversed().thenComparing(Crisis::house));
-        for (Crisis c : crises.subList(0, Math.min(cfg.orderLines(), crises.size()))) {
-            Questline o = Orders.wrap(out.get(c.index()), w);
-            List<String> bad = Checks.check(o, w);
-            if (bad.isEmpty()) out.set(c.index(), o);
-            else rejected.add(o.id() + ": " + String.join("; ", bad));
+        List<Line> ranked = new ArrayList<>(lines.values());
+        ranked.sort(Comparator.comparingLong(Line::power).reversed().thenComparing(Line::house));
+        int left = cfg.orderLines();
+        List<Line> waiting = new ArrayList<>();
+        for (Line l : ranked) {
+            if (left == 0) return;
+            Optional<Integer> free = l.crises().stream()
+                    .filter(i -> variety.leading(out.get(i), tellings.apply(out.get(i))).isPresent()).findFirst();
+            if (free.isEmpty()) waiting.add(l);
+            else if (wrap(out, free.get(), tellings, variety, w, rejected)) left--;
         }
+        for (Line l : waiting) {
+            if (left == 0) return;
+            if (wrap(out, l.crises().get(0), tellings, variety, w, rejected)) left--;
+        }
+    }
+
+    private static boolean wrap(List<Questline> out, int i, Function<Questline, List<Questline>> tellings,
+                                Variety variety, StoryWorld w, List<String> rejected) {
+        Questline crisis = out.get(i);
+        Questline told = variety.leading(crisis, tellings.apply(crisis)).orElse(crisis);
+        Questline o = Variety.moved(Orders.wrap(told, w));
+        List<String> bad = Checks.check(o, w);
+        if (!bad.isEmpty()) {
+            rejected.add(o.id() + ": " + String.join("; ", bad));
+            return false;
+        }
+        variety.drop(crisis);
+        variety.take(o);
+        out.set(i, o);
+        return true;
     }
 }

@@ -5437,3 +5437,19 @@ Ian asked for both skills. Calls made with defaults (designs: `docs/history-skil
 5. **Three lore books are in other tongues**: A Reckoning of the Year (Vigil), Workshop Stoppage and A Measure of Bells
    (the Order's Cant). Books that point to a place stay in the common tongue.
 6. **The lines people mutter are true** (gifts they want, plans, fears), so understanding them pays.
+
+## Variety in Exile AI: a tone and a tenor for every questline (#1729; 2026-12-02)
+
+Ian, 1 Dec: "each storyline and questline should be relatively unique at least in tone and tenor; so add protections to
+minimize redundancy, though the same archetypes and flavors can show up, we do want regular variety." Calls made with
+defaults (contract: `docs/quest-script.md` § Variety):
+
+1. **Tenor changes what there is to do; tone only how it is told.** Every archetype now has roads only some tenors open,
+   all from verbs and deeds the pack had, but one: `ARTIFACT_LAID`, an heirloom laid to rest out of every hand.
+2. **The facts pick, not the dice.** Grief needs someone dead or a tomb, faith a pious hand, greed a greedy one or
+   something to keep, revenge a wrong. Farce is never told over the dead, a war or a hunt.
+3. **A plan's first four differ in both**, and no tone or tenor passes a quarter of a plan.
+4. **An order line may pass to the next most powerful house** when none of a house's own crises can lead in a tenor no
+   other storyline has. Every house is asked before any line shares one.
+5. **Twelve told questlines a character, forty-eight a world**, an eight-season-old one weighing half.
+6. **Repeats are the last thing taken, never refused**, and the plan lists them.

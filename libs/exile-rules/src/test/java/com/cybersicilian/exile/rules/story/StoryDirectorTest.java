@@ -105,13 +105,11 @@ class StoryDirectorTest {
         World x = history(2027);
         Questline q = plan(x).questlines().get(0);
         List<Ending> twice = List.of(q.endings().get(0), q.endings().get(0));
-        Questline sameVerb = new Questline(q.id(), q.archetype(), q.wraps(), q.shape(), q.hook(), q.band(), q.cast(),
-                q.undertakings(), twice, q.key());
+        Questline sameVerb = q.with(q.cast(), q.undertakings(), twice);
         assertTrue(Checks.check(sameVerb, x.w()).contains("two endings share a verb"));
         List<Cast> ghost = new ArrayList<>(q.cast());
         ghost.add(new Cast(Role.WITNESS, Ref.of(new PersonId(-5))));
-        Questline invented = new Questline(q.id(), q.archetype(), q.wraps(), q.shape(), q.hook(), q.band(), ghost,
-                q.undertakings(), q.endings(), q.key());
+        Questline invented = q.with(ghost, q.undertakings(), q.endings());
         assertTrue(Checks.check(invented, x.w()).stream().anyMatch(s -> s.startsWith("not in the ledger")));
     }
 
