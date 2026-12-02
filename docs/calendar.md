@@ -75,7 +75,8 @@ dedicated server left empty overnight, that is about 24 world days with no seaso
   rules, moon phases. **Calendar days** are what people read.
 - Each Chronicle entry carries both (`day` and `dated`), so its date stays exact however far the two drift apart.
   Other world-day stamps (storied items, reeve asks) are dated from today's gap, which is off only across an
-  empty-server stretch. Whether the whole world should wait for players is Ian's call: [#1642](https://github.com/cybersicilian/exilecraft/issues/1642).
+  empty-server stretch. Ian, 1 Dec 2026, settled it as it is ([#1642](https://github.com/cybersicilian/exilecraft/issues/1642)): on an
+  empty server the seasons wait and the rest of the world keeps its days.
 
 ## For other systems
 
@@ -103,6 +104,8 @@ write them through `recordOn`, so they read "In the autumn, 212 years before the
    reveal, so they are not on a calendar from day one.
 3. **Four feasts**, one a season, each one verb on an existing system. No feast adds a mechanic of its own.
 4. **The calendar follows the seasons**, so the calendar and the land never disagree. The cost is the drift above.
+   Ian kept it (1 Dec 2026, [#1642](https://github.com/cybersicilian/exilecraft/issues/1642)): the seasons wait on an
+   empty server; towns, rules and day time do not.
 5. **The Starfall moves to Starfall Night**, late summer of year 1 (it was a random spring day).
 6. **No weekdays.** A week would be vocabulary with nothing to do.
 
