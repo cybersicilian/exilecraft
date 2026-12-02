@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:05 MST, by local-agent-mode-eng-journal: The Caretaker (7cf20674, #1741): an old steam automaton in the Wake Hall that limps from pod to pod, leaks steam when touched and has four lines. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:06 MST, by local-agent-mode-eng-journal: Icons for Tinkers' material traits (#1733, 2f52470b): 135 drawn (tools/textures/modifier_icons_traits*.py, shared shapes in modifier_icons_shapes.py), 10 ids that repeat another modifier take its icon, iron_armor never… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Tinkers' material traits have icons** (Ian; 2f52470b, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): 135 drawn by `tools/textures/modifier_icons.py`, 10 repeats share one, so tool tooltips (1b5c0a0c, `IconLine`) are icons for every trait they list. `:exile-core:build :exile-tinkers:build` passes; not seen in a client.
 
 2026-12-02: **More looks, starting clothes and 3D parts for sleepers** (Ian: "more character customization options", "cosmetic options … which the player starts with in their vanity slots", "better assets … 3d layers"; 32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742); [characters.md](docs/characters.md) § The Look page, Boxes, The Clothes page): 14 look slots with about 200 parts, 48 clothes picked on a Clothes page and worn from the first wake, all drawn as boxes on the player model. exile-core builds by Gradle and its look and character tests pass; **not booted** ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)). Exile Commons and Frontier don't compile in the shared tree while other sessions edit them.
 
@@ -217,17 +219,13 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - 2026-12-01 (Ian: "character creation should be more baldur's gate 3 esque", [#1704](https://github.com/cybersicilian/exilecraft/issues/1704); by card "Built look, own skin optional"; then "DCSS is a major source of inspiration for races and backgrounds"): the creation sheet is a party-RPG creator (tabs, figure, character sheet, Look page); a sleeper's built look replaces the account skin for everyone, and Your own keeps it; no ability scores, class step or premade origins (README rules 1-2, lean). The screen follows BG3, the roster follows DCSS ([#1707](https://github.com/cybersicilian/exilecraft/issues/1707), all picked by card).
 - 2026-12-01 (Ian: "Merge the builds too", [#1705](https://github.com/cybersicilian/exilecraft/issues/1705)): the 19 included builds became one Gradle build. Each mod is a subproject named after its folder, ModDevGradle's version is set once in the root `build.gradle`, and cross-mod dependencies are `project(':…')`. Tide (Stonecutter), Oritech (Architectury) and the portals spike keep their own builds: different toolchains, or throwaway.
 - 2026-12-01 (Ian: "make fewer worktrees and gradle builds, and do things more in terms of monolith"): agents work in the main checkout on `main` and make no new worktrees unless Ian asks. Each task gets one root Gradle build, after all its edits. A task stays in one session, and subagents only read. Existing worktrees are landed, then removed. See AGENTS.md § Monolith.
-- 2026-12-01 (Ian: three faction capitals, "jev it up"; agents' defaults, docs/capitals.md § Decisions): one capital per faction per world, levelled to its site (wet or broken sites refused), planned from style and seed and drawn a chunk per piece; rooms are data Jev refined, a holdout seed audits; the Hollowed citadel is hostile; vanilla loot until #1687.
-- 2026-12-01 (Ian, by card, on the factions' races, [#1681](https://github.com/cybersicilian/exilecraft/issues/1681)): the Hush and the Biters get no playable race; prejudice doubled (townsfolk start −20 Deep One and Kobold, −30 Umvuthana, −50 Piglin and Endling, −60 Illager, so shops refuse an Illager until won over); kin are spared by their faction even in raids.
-- 2026-12-01 (Ian, by card, [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), docs/exile-ai.md § Emergent stories): events reach players as letters they answer, never an event window; players earn one epithet from deeds; plots on players may go as far as poison or a knife in the night, always after a sign they can act on. Agents' default: nobody is essential; a dead part passes to the house's ruler, else kin.
-- 2026-12-01 (Ian, by card, on characters: "Only at the Wake Hall pods", "Claims and standing per character", all six species kept and "More species"; DESIGN-CALLS § Characters): sleepers hand over only at a Wake Hall pod (anywhere in a world without one); homes, locks, deeds, hired hands, town standing and coin accounts, kin and crime records are keyed by character; ten species. Earlier defaults kept: swapped in place in the world, traits are point-buy on the feats table, players from before keep their self.
 - Earlier and settled decisions: [docs/decisions.md](docs/decisions.md) (the 30 Nov ones moved by the issue sweep are its first part); the last three of 29 Nov (leads plot, engineering weave, kitchen by hand) in [pack-state/13](docs/handoff/pack-state/13-moved-from-handoffmd-current-state-2026-11-30-third-pass.md). Eleven more of 1 Dec (Monster Expansion's port to the Arcana bench) are in [pack-state/31](docs/handoff/pack-state/31-moved-from-handoffmd-current-state-2026-12-01-ninth-pass.md).
 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:05 MST** · local-agent-mode-eng-journal · `h-e0186e` — The Caretaker (7cf20674, #1741): an old steam automaton in the Wake Hall that limps from pod to pod, leaks steam when touched and has four lines. **Next:** Run FoundryGameTest.theCaretakerKeepsTheHall once Frontier's test file compiles, then a client look (#1741). **Issues:** opened #1741.
+- **2026-12-02 07:06 MST** · local-agent-mode-eng-journal · `h-171429` — Icons for Tinkers' material traits (#1733, 2f52470b): 135 drawn (tools/textures/modifier_icons_traits*.py, shared shapes in modifier_icons_shapes.py), 10 ids that repeat another modifier take its icon, iron_armor never shows. **Next:** One client look at the 61 modifier icons, the 135 trait icons, the Self page and the icon tooltips.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
