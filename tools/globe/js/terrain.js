@@ -16,7 +16,9 @@ export const MOUNTAIN_Y = 150;
  * `sea` is the share of the ball that is sea; each seed's offset is set to meet it (Tectonic's continents are tuned
  * the same way for any seed, and a field on a ball this small swings more from seed to seed than on the flat map).
  */
-export const CONTINENTS = { sea: 0.62, amp: 2.2, foundry: 0.85, depth: 70, floor: -10, rise: 45, peaks: 250 };
+export const CONTINENTS = { sea: 0.35, amp: 2.2, depth: 70, floor: -10, rise: 45, peaks: 250 };
+/** The home land round the Foundry (boundary_sea.home): continentalness at least 0.1 within 1,000, easing off over 600. */
+export const HOME = { radius: 1000, shore: 600, floor: 0.1 };
 
 // kind feeds region naming: wood, marsh, snow, waste, downs, range, fells
 const F = (id, name, ring, T, H, kind, color, opts = {}) => ({ id, name, ring, T, H, kind, color, high: !!opts.high, gating: !!opts.gating });
@@ -82,10 +84,9 @@ export const WATER = {
 export function makeTerrain(seed) {
   const s = seed32(seed);
 
-  /** The field before its offset; the Foundry stands on land, in a Wake still part sea. */
-  function rawContinent(p, r) {
-    const c = fbm3(s, p, 2600, 5, 101) * CONTINENTS.amp + 0.1 * valueNoise3(s, p[0], p[1], p[2], 900, 109);
-    return c + CONTINENTS.foundry * (1 - smoothstep(300, 1400, r));
+  /** The field before its offset. */
+  function rawContinent(p) {
+    return fbm3(s, p, 2600, 5, 101) * CONTINENTS.amp + 0.1 * valueNoise3(s, p[0], p[1], p[2], 900, 109);
   }
 
   /** The offset that makes CONTINENTS.sea of the ball inside the shore band sea, from evenly spread points. */
@@ -98,7 +99,7 @@ export function makeTerrain(seed) {
       if (r >= LAND_R - SHORE) continue;
       const a = i * 2.399963229728653;
       const q = Math.sqrt(1 - y * y) * SPHERE_R;
-      v.push(rawContinent([q * Math.cos(a), y * SPHERE_R, q * Math.sin(a)], r));
+      v.push(rawContinent([q * Math.cos(a), y * SPHERE_R, q * Math.sin(a)]));
     }
     v.sort((a, b) => a - b);
     return -0.11 - v[Math.floor(CONTINENTS.sea * (v.length - 1))];
@@ -106,11 +107,13 @@ export function makeTerrain(seed) {
   const offset = seaOffset();
 
   /**
-   * Continentalness at sphere point p, r from the Foundry: eased to deep ocean over the shore band, sea past it.
-   * Tuned to the pack by CONTINENTS.
+   * Continentalness at sphere point p, r from the Foundry: lifted to land round the Foundry (HOME, as BoundarySea.Home),
+   * eased to deep ocean over the shore band, sea past it. Tuned to the pack by CONTINENTS.
    */
   function continentAt(p, r) {
-    let c = rawContinent(p, r) + offset;
+    let c = rawContinent(p) + offset;
+    const home = 1 - smoothstep(HOME.radius, HOME.radius + HOME.shore, r);
+    if (home > 0 && c < HOME.floor) c += (HOME.floor - c) * home;
     const t = smoothstep(LAND_R - SHORE, LAND_R, r);
     c += (-0.47 - c) * t;
     if (r >= LAND_R) c = Math.min(c, -0.6);

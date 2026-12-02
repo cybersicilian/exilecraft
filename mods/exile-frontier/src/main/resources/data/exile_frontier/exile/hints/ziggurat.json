@@ -1,0 +1,48 @@
+{
+  "_note": "The ziggurat (ziggurat/ZigguratRuns, docs/ziggurat.md): each moment of a climb is its sound; what it means is written once in the Ledger's Notes, never as a title card (#1701).",
+  "ziggurat_gathering": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "gathering",
+    "text": "exile_frontier.hint.ziggurat.gathering"
+  },
+  "ziggurat_trial_combat": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "trial.combat",
+    "text": "exile_frontier.hint.ziggurat.trial.combat"
+  },
+  "ziggurat_trial_parkour": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "trial.parkour",
+    "text": "exile_frontier.hint.ziggurat.trial.parkour"
+  },
+  "ziggurat_trial_glyphs": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "trial.glyphs",
+    "text": "exile_frontier.hint.ziggurat.trial.glyphs"
+  },
+  "ziggurat_cleared": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "cleared",
+    "text": "exile_frontier.hint.ziggurat.cleared"
+  },
+  "ziggurat_conquered": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "conquered",
+    "text": "exile_frontier.hint.ziggurat.conquered"
+  },
+  "ziggurat_left": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "left",
+    "text": "exile_frontier.hint.ziggurat.left"
+  },
+  "ziggurat_forsaken": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "forsaken",
+    "text": "exile_frontier.hint.ziggurat.forsaken"
+  },
+  "ziggurat_collapse": {
+    "trigger": "exile_frontier:ziggurat",
+    "match": "collapse",
+    "text": "exile_frontier.hint.ziggurat.collapse"
+  }
+}

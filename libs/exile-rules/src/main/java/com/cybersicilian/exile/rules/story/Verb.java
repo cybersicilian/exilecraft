@@ -22,7 +22,10 @@ public enum Verb {
     /** How a thing is done: by arms, by word, unseen, or by going and looking. */
     public enum Approach { FORCE, WORD, STEALTH, SEEK }
 
-    /** What the objective's target must be. */
+    /**
+     * What the objective's target must be. A {@code LAND} is a land or a site in one (a tomb, a battlefield, a lair); a
+     * {@code LIVING} target is a living person, or a living beast to find or slay.
+     */
     public enum Kind { LAND, LIVING, ARTIFACT, TOWN, ARTIFACT_OR_PROOF }
 
     private final Approach approach;

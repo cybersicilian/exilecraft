@@ -172,15 +172,45 @@ history told.
   Jev replaces (#1656).
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
-- **The test.** `StoryDirectorTest` prints seed 2027: 19 questlines (8 kinds plus order lines), none turned down,
-  read and planned in well under a second. Seeds 7, 11, 2027, 3 and 42 each give 14 to 20 questlines, and nine
-  archetypes fire across them. Investigation needs a pact broken between two living houses and has not fired yet.
-  The same seed gives the same questlines.
+- **The test.** `StoryDirectorTest` prints seed 2027: 13 questlines, none turned down, read and planned in well
+  under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 24 questlines, and eight archetypes fire across them
+  (fewer than before beasts joined the history, #1682, which changed who lives). Investigation needs a pact broken
+  between two living houses and has not fired yet. The same seed gives the same questlines.
 - **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
   raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
   wrongs and none between living houses. So the director also reads what outlives houses: towns in need, heirlooms,
   new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
-  Ruins, tombs, battlefields and lairs become hooks once the director reads the site ledger (#1633, #1680).
+  Tombs, battlefields, vaults, ruins and lairs are now hooks too (§ Places in the story).
+
+### Places in the story
+
+**Built (#1680, `story` `SiteLeads`).** The director reads the site ledger (lore-generation § sites, #1633) and the
+beasts (#1682), so a questline stands somewhere the history made.
+
+- **Leads pinned to places.** A lead whose fact happened at a storied site gets a `SITE` role: the field a parent fell
+  on, the ruin or field an heirloom was lost in. A recovery with no such site goes to the tomb of the heirloom's
+  maker. Storied sites are ruins (fallen seats and hamlets), battlefields, tombs, watchtowers, vaults, shrines, camps
+  and lairs. Standing towns, mines, order houses, roads and bridges are not, since every land's news happens in a
+  town. A pinned lead weighs 5 more.
+- **The reversal goes there.** Vengeance and Exile and Return reach the site. Betrayal, Inheritance, Curse and
+  Investigation read there, and a recovery reads the site on the way to its prize. Any other questline whose
+  objectives miss the site reaches it in its complication.
+- **Ruins are board jobs.** A town razed or ravaged within memory (30 years) is a Board lead for the nearest town
+  with a living lord (fewest hops, then lowest id), which took its survivors. The job is to reach the ruin, then
+  either see relief to the town or petition the lord's liege to remit its tithe. The sacker's ruler, when of another
+  house, is the target.
+- **Bounties** (a new archetype). A living beast that raided a house whose ruler lives is that house's bounty. It is
+  for the town the beast fell on, or the house's seat when that town is gone, and the kin it killed are the fallen.
+  The endings are to slay it in its lair (deed `BEAST_SLAIN`, a Champion's title and coin), to see relief to the town
+  (Reeve), or to petition for the tithe to be remitted. Its shapes are Vengeance and Restoration.
+- **Refs and checks.** The refs are `Ref.SiteRef` and `Ref.BeastRef`, in the roles `SITE` and `BEAST`. Reach and Read
+  take a site as a place; Slay and Find take a living beast. Every site and beast a questline names must be in the
+  ledger. A bounty closes when its beast dies by another hand (`Adapt`, `story.closed.beast_slain`).
+- **The test.** `StorySitesTest` runs seeds 1 to 3 of the featured fixture (40 lands with caves, fords, marsh and a
+  crater, 300 years). It finds 54 tomb, 42 battlefield, 23 vault and 3 lair leads. Each builds, passes `Checks` and
+  goes to its place, and the director plans with places and turns none down. Those histories raze no town, because
+  towns outgrow hamlets before a sack can raze them ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)).
+  So the ruin's board job is tested on a ruin made by hand.
 
 ## Deeds: the loop back into the world
 
@@ -313,10 +343,10 @@ kin take it as a wrong done to them (a hook against the player, § Relationships
 **Built (#1695, `story` `Adapt`).** `Director.adapt(open, now)` returns an `Adapted` per questline: `STANDS`,
 `RECAST` (each `Recast` names the role, the dead and the successor; `dropped` names the roads that needed the dead) or
 `CLOSED` with a `Closure` whose key (`story.closed.*`) is the Journal's epilogue. `StoryAdaptTest` plans at year 300
-and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 20 questlines stand, 30 are recast (patrons,
+and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 21 questlines stand, 29 are recast (patrons,
 holders and rivals passed to heirs; an heirloom's rival following it to its new house), and 32 close (16 because the
 patron's line ended, 7 with too few roads left, 6 with their figure, 2 with their war, 1 settled). Killing each
-planned patron outright passes the ask to kin 54 times and never leaves a questline standing. Houses dying young
+planned patron outright passes the ask to kin 53 times and never leaves a questline standing. Houses dying young
 ([#1562](https://github.com/cybersicilian/exilecraft/issues/1562)) drive most closures.
 
 ## At world creation

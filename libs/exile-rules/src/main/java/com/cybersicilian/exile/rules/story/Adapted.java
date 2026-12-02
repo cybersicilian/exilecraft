@@ -28,6 +28,8 @@ public record Adapted(Questline questline, Fate fate, List<Recast> recast, List<
         WAR_ENDED,
         /** The heirloom to be recovered is back with the patron's house. */
         HEIRLOOM_HOME,
+        /** The beast a bounty is about is dead, slain by another hand (#1680). */
+        BEAST_SLAIN,
         /** After adapting, the questline no longer passes the checks (fewer than two roads by different verbs). */
         TOO_FEW_ROADS;
 

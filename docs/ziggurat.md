@@ -78,8 +78,9 @@ Not every floor is a fight (`ZigguratTrials`). Each floor draws from three kinds
   play. The three columns in front of the panel are kept clear.
 
 Floor 1 always fights; so do the champion floors (9, 18, 27), first. Floors 2 to 4 show one of each kind; from floor 10
-a floor stacks two trials, from 19 three. The floor clears when all its trials are done, in any order. The floor's
-title names them (its theme when it fights, then "Cross the stones to the plate", "Light every glyph"). A parkour
+a floor stacks two trials, from 19 three. The floor clears when all its trials are done, in any order. No title card
+names them (docs/feedback.md): a floor wakes with its sound, and the Ledger's Notes say what each kind asks the first
+time a player meets it (`exile/hints/ziggurat.json`). A parkour
 floor has no pillars, haunting or hazards, only its lanterns; a combat-and-parkour floor raises its monsters on the
 sand (they walk on it) and its wards only on solid floor, where they can be struck.
 

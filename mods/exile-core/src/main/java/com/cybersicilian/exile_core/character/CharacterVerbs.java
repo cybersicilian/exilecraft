@@ -3,9 +3,11 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
-import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
@@ -78,7 +80,10 @@ final class CharacterVerbs {
         }
         d.dryTicks += 20;
         if (d.dryTicks < DRY_TICKS) return;
-        if (d.dryTicks == DRY_TICKS) p.displayClientMessage(Component.translatable("exile_core.character.drying"), true);
+        if (d.dryTicks == DRY_TICKS) {   // gills going dry flop like a landed fish; the Notes say why, once
+            p.playNotifySound(SoundEvents.COD_FLOP, SoundSource.PLAYERS, 0.8F, 0.8F);
+            ExileHints.fire(p, "exile_core:character", "drying");
+        }
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, true, false, true));
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false, true));
     }

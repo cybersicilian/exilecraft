@@ -52,8 +52,9 @@ public final class Checks {
     static boolean fits(Objective o, StoryWorld w) {
         Ref t = o.target();
         boolean target = switch (o.verb().target()) {
-            case LAND -> t instanceof Ref.LandRef;
-            case LIVING -> t instanceof Ref.PersonRef && w.alive(t);
+            case LAND -> t instanceof Ref.LandRef || t instanceof Ref.SiteRef;
+            case LIVING -> (t instanceof Ref.PersonRef
+                    || (t instanceof Ref.BeastRef && (o.verb() == Verb.SLAY || o.verb() == Verb.FIND))) && w.alive(t);
             case ARTIFACT -> t instanceof Ref.ArtifactRef;
             case TOWN -> t instanceof Ref.TownRef;
             case ARTIFACT_OR_PROOF -> t instanceof Ref.ArtifactRef

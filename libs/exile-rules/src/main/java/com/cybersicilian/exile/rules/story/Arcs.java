@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static com.cybersicilian.exile.rules.story.Deed.Kind.*;
 import static com.cybersicilian.exile.rules.story.Plot.deed;
@@ -35,9 +36,11 @@ final class Arcs {
             case INHERITANCE -> inheritance(p);
             case FIGURE_ARC -> figure(p, shape);
             case BARGAIN -> bargain(p);
+            case BOUNTY -> bounty(p);
             case ORDER_LINE -> throw new IllegalArgumentException("order lines wrap a crisis (Orders)");
         }
         reversal(p, shape);
+        if (l.has(SITE)) place(p);
         String sh = shape.name().toLowerCase(Locale.ROOT);
         List<Undertaking> u = new ArrayList<>();
         u.add(Undertaking.of(Beat.SETUP, p.base + ".setup", p.setup, List.of()));
@@ -72,17 +75,26 @@ final class Arcs {
         switch (shape) {
             case RESTORATION -> first(p, r, Verb.TALK, HOLDER, RIVAL, TARGET, LIEGE);
             case BETRAYAL -> {
-                if (!first(p, r, Verb.TALK, WITNESS, LIEGE)) first(p, r, Verb.READ, PLACE);
+                if (!first(p, r, Verb.TALK, WITNESS, LIEGE)) first(p, r, Verb.READ, SITE, PLACE);
             }
-            case VENGEANCE, EXILE_AND_RETURN -> first(p, r, Verb.REACH, PLACE);
+            case VENGEANCE, EXILE_AND_RETURN -> first(p, r, Verb.REACH, SITE, PLACE);
             case REDEMPTION -> first(p, r, Verb.TALK, TARGET, FIGURE);
             case SUCCESSION -> first(p, r, Verb.TALK, LIEGE, HOLDER);
-            case INHERITANCE, CURSE -> first(p, r, Verb.READ, PLACE);
+            case INHERITANCE, CURSE -> first(p, r, Verb.READ, SITE, PLACE);
             case INVESTIGATION -> {
-                if (!first(p, r, Verb.FIND, WITNESS)) first(p, r, Verb.READ, PLACE);
+                if (!first(p, r, Verb.FIND, WITNESS)) first(p, r, Verb.READ, SITE, PLACE);
             }
         }
         if (!r.isEmpty() && (p.setup.contains(r.get(0)) || p.complication.contains(r.get(0)))) r.clear();
+    }
+
+    /** A lead pinned to a place goes there: where the arc or the reversal already does, else in the complication. */
+    private static void place(Plot p) {
+        Ref site = p.r(SITE);
+        boolean goes = Stream.of(p.setup, p.complication, p.reversal).flatMap(List::stream)
+                .anyMatch(o -> o.target().equals(site))
+                || p.endings.stream().flatMap(e -> e.objectives().stream()).anyMatch(o -> o.target().equals(site));
+        if (!goes) p.complication.add(p.reach(SITE));
     }
 
     private static boolean first(Plot p, List<Objective> into, Verb v, Role... roles) {
@@ -97,6 +109,7 @@ final class Arcs {
 
     private static void recovery(Plot p) {
         p.setup.add(p.talk(PATRON));
+        if (p.has(SITE)) p.complication.add(p.read(SITE));
         Ref prize = p.r(PRIZE);
         if (p.has(RIVAL)) {
             p.complication.add(p.find(RIVAL));
@@ -108,7 +121,7 @@ final class Arcs {
                     pay(Optional.empty(), p.gain(PATRON), p.gain(RIVAL)));
             return;
         }
-        p.complication.add(p.reach(PLACE));
+        if (!p.has(SITE) || !p.at(p.r(SITE)).equals(p.at(p.r(PLACE)))) p.complication.add(p.reach(PLACE));
         p.complication.add(p.recover(PRIZE));
         p.end("return", List.of(p.deliver(PATRON, Carry.HEIRLOOM, PRIZE)),
                 List.of(deed(ARTIFACT_RETURNED, prize, p.house(PATRON))),
@@ -130,10 +143,11 @@ final class Arcs {
                 pay(Optional.empty(), p.gain(PATRON), p.gain(TARGET)));
     }
 
-    /** Relief by caravan, or the town's tithe remitted by its liege, else by the lord who asked. */
+    /** Relief by caravan, or the town's tithe remitted by its liege, else by the lord who asked; a ruin's survivors
+     * send the board to the ruin first. */
     private static void board(Plot p) {
         p.setup.add(p.talk(PATRON));
-        p.complication.add(p.reach(PLACE));
+        p.complication.add(p.reach(p.has(SITE) ? SITE : PLACE));
         Ref town = p.r(TOWN);
         p.end("relief", List.of(p.escort(TOWN, Carry.RELIEF)), List.of(deed(TOWN_RELIEVED, town)),
                 pay(p.coin(HOME), p.gain(PATRON), p.title(Rank.REEVE, TOWN)));
@@ -248,6 +262,23 @@ final class Arcs {
                 pay(Optional.empty(), p.gain(FIGURE), p.gain(TARGET), p.title(Rank.ENVOY, FIGURE)));
         p.end("duel", List.of(p.slay(TARGET)), List.of(deed(FIGURE_SLAIN, p.r(TARGET))),
                 pay(Optional.empty(), p.gain(FIGURE), p.title(Rank.CHAMPION, FIGURE), p.loss(TARGET)));
+    }
+
+    /**
+     * A beast that still raids, for the house it last wronged: slay it in its lair, carry relief to the town it fell on,
+     * or have that town's tithe remitted while it rebuilds.
+     */
+    private static void bounty(Plot p) {
+        p.setup.add(p.talk(PATRON));
+        p.complication.add(p.reach(SITE));
+        Ref town = p.r(TOWN);
+        p.end("slay", List.of(p.slay(BEAST)), List.of(deed(BEAST_SLAIN, p.r(BEAST), p.house(PATRON))),
+                pay(p.coin(HOME), p.gain(PATRON), p.title(Rank.CHAMPION, PATRON)));
+        p.end("relief", List.of(p.escort(TOWN, Carry.RELIEF)), List.of(deed(TOWN_RELIEVED, town)),
+                pay(Optional.empty(), p.gain(PATRON), p.title(Rank.REEVE, TOWN)));
+        Role lord = p.has(LIEGE) ? LIEGE : PATRON;
+        p.end("remit", List.of(p.deliver(lord, Carry.PETITION)), List.of(deed(TITHE_REMITTED, town, p.house(lord))),
+                pay(Optional.empty(), p.gain(PATRON)));
     }
 
     /** The offerer's relic, or a plot in its land and coin from its seat when it holds none. */
