@@ -122,6 +122,8 @@
   "client": [
     "AdvancementToastAccessor",
     "character.SleeperSkinMixin",
+    "character.SpeciesBodyMixin",
+    "character.SpeciesHandMixin",
     "ExileToastMixin",
     "ActionBarMixin",
     "GrimeTintMixin",

@@ -137,6 +137,32 @@ A look becomes `Layers` and is baked into one texture by `look/client/LookBaker`
 falls back to the own skin. `python3 tools/skins/build.py` draws all of it (`features.py`, `hair_art.py`,
 `body_parts.py`; `--check` in CI) and writes `sleepers.json`.
 
+### Species bodies
+
+Ian, 2 Dec 2026: "player models should differ with species", and "not every species shares human proportions". A species
+is told by its body, not only its colours:
+
+- **Build**: how many times a human's the head, body, arms and legs are across, long and deep (`Build`, pure; every
+  species but the Human has one). `SpeciesBody` scales and moves the posed player model's parts, in the world
+  (`SpeciesBodyMixin`), in the hand (`SpeciesHandMixin`) and on the sheet's figure; armour, clothes, features and held
+  things follow the parts. A build keeps about a human's height, so the hitbox and eyes fit; only `generic.scale`
+  (Smallfolk, Torfolk) changes those. The own skin has the build too.
+- **Features**: the parts it is born with (a Kobold's stubs, long muzzle, belly and tail). Picking the species puts them
+  on and takes the last one's off (`LookKit.become`); a rolled look always has something of its own in those slots. Any of
+  them can be changed or taken off on the Look page.
+- **Bare slots**: scaled, shelled and stony folk have no hair or beard unless picked. What they took off comes back with
+  the next species that has it.
+
+The table is `tools/skins/forms.py`, written as `forms` in `sleepers.json`; it fails on a species without a form.
+`python3 tools/skins/build.py --species out.png` draws every one, front and back.
+
+### Icons on the sheet
+
+Ian, 2 Dec 2026: "Species, backgrounds, traits good and bad, all need icons" (docs/feedback.md § Icons before words). Every
+row of the lists has one, and so do the names on the sheet at the right. A species' is its own head, drawn live from
+`LookKit.portrait` (`Figure.portrait`), so it can't differ from the body. Backgrounds (`background/<id>`), boons
+(`perk/<id>`) and flaws (`flaw/<id>`) are sprites from `tools/skills/skill_icons.py`, whose `--check` fails on one without.
+
 ### Boxes
 
 Ian, 2 Dec 2026: "better assets for this, and consider 3d layers". What stands clear of the body is boxes on the player

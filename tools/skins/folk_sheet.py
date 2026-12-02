@@ -88,8 +88,9 @@ class Files:
             out.append(tint(self.image(self.kit["iris"]), self.colour("eyes", look["eyes"])))
         return stack(*out, *(img for _, _, img, _ in self.picked(look, slim)))
 
-    def person(self, look: dict, wears: list[tuple[str, dict]], slim: bool, yaw=28, scale=4.2, size=(92, 160)) -> Image.Image:
-        scene = Scene(*size, scale, yaw)
+    def person(self, look: dict, wears: list[tuple[str, dict]], slim: bool, yaw=28, scale=4.2, size=(92, 160),
+               build: dict | None = None) -> Image.Image:
+        scene = Scene(*size, scale, yaw, build=build)
         scene.top = 16 * scale
         scene.skin(self.skin(look, slim), slim)
         crowned = any(g.get("covers") for _, g in wears)
@@ -102,6 +103,24 @@ class Files:
         for place, g in wears:
             scene.worn(self.layers(g["layers"], slim, None, "ffffff"), self.cubes(g["shape"], slim), slim, place)
         return scene.image()
+
+    def species(self) -> dict[str, Image.Image]:
+        """Each species in its own build and parts, front and back (LookKit.portrait, loosely)."""
+        out = {}
+        for f in [{"species": "human", "build": None, "features": {}, "bare": []}, *self.kit["forms"]]:
+            who = f["species"]
+            tone = next((t for t in self.kit["tones"] if who in t.get("species", [])), self.kit["tones"][0])
+            picks = {"outfit": {"part": next(p["id"] for p in self.kit["parts"] if p["slot"] == "outfit")}}
+            if "hair" not in f["bare"]:
+                picks["hair"] = {"part": "cropped", "colour": self.kit["palettes"]["hair"][0]["id"]}
+            picks |= {slot: {"part": part} for slot, part in f["features"].items()}
+            look = {"tone": tone["id"], "eyes": tone["eyes"][0], "picks": picks}
+            sides = [self.person(look, [], False, yaw, 3.6, (104, 150), f["build"]) for yaw in (28, 208)]
+            both = Image.new("RGBA", (208, 150))
+            for i, side in enumerate(sides):
+                both.paste(side, (i * 104, 0))
+            out[who] = both
+        return out
 
     # ---- casting
 
@@ -193,3 +212,15 @@ def review(path: Path, files: dict[Path, bytes]):
         d.text((x + 4, y + 1), name, fill="white")
         sheet.alpha_composite(f.person(look, wears, slim), (x + 3, y + 12))
     sheet.save(path)
+
+
+def species_sheet(path: Path, files: dict[Path, bytes], cols: int = 6) -> None:
+    """Every species side by side, on the creation sheet's paper."""
+    drawn = Files(files).species()
+    im = Image.new("RGBA", (cols * 208, -(-len(drawn) // cols) * 164), (234, 220, 184, 255))
+    d = ImageDraw.Draw(im)
+    for i, (name, one) in enumerate(drawn.items()):
+        x, y = i % cols * 208, i // cols * 164
+        im.alpha_composite(one, (x, y))
+        d.text((x + 4, y + 150), name, fill=(40, 28, 18, 255))
+    im.save(path)

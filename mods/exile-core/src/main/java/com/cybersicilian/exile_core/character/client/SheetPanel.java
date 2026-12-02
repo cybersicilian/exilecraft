@@ -9,6 +9,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -23,7 +24,10 @@ import net.minecraft.util.FormattedCharSequence;
  * points left. Scrolls when it runs long.
  */
 final class SheetPanel {
-    private record Row(FormattedCharSequence text, int colour) {}
+    /** A line of the sheet: an empty one (no text) is a gap, one with a picture is as tall as it. */
+    private record Row(FormattedCharSequence text, int colour, Icon icon) {
+        int tall() { return icon != null ? Icon.SIZE + 2 : text == null ? 4 : 10; }
+    }
 
     private final Draft draft;
     private int x, y, w, h, scroll, total;
@@ -39,13 +43,14 @@ final class SheetPanel {
 
     void render(GuiGraphics g, Font font) {
         List<Row> rows = rows(font);
-        total = rows.stream().mapToInt(r -> r.text() == null ? 4 : 10).sum();
+        total = rows.stream().mapToInt(Row::tall).sum();
         scroll = Math.max(0, Math.min(scroll, total - h));
         g.enableScissor(x, y, x + w, y + h);
         int yy = y - scroll;
         for (Row r : rows) {
-            if (r.text() != null) g.drawString(font, r.text(), x, yy, r.colour(), false);
-            yy += r.text() == null ? 4 : 10;
+            if (r.icon() != null && yy + r.tall() > y && yy < y + h) r.icon().draw(g, x, yy);
+            if (r.text() != null) g.drawString(font, r.text(), x + (r.icon() == null ? 0 : Icon.SIZE + 3), yy + (r.tall() - 8) / 2, r.colour(), false);
+            yy += r.tall();
         }
         g.disableScissor();
         if (total > h) {   // a thin rule shows where on the sheet the page is
@@ -71,27 +76,27 @@ final class SheetPanel {
         if (draft.species != null) {
             var s = draft.species;
             caption(out, font, "species");
-            add(out, font, Component.literal(s.name()), GOLD);
+            named(out, font, s.name(), GOLD, Icon.species(s.id()));
             add(out, font, Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()), INK);
             if (!s.price().isEmpty()) add(out, font, Component.translatable("exile_core.creation.price", s.price(), s.priceText()), RED_INK);
             if (s.points() > 0) add(out, font, Component.translatable("exile_core.creation.species_points", s.points()), INK);
-            out.add(new Row(null, 0));
+            out.add(new Row(null, 0, null));
         }
         if (draft.background != null) {
             var b = draft.background;
             caption(out, font, "background");
-            add(out, font, Component.literal(b.name()), GOLD);
+            named(out, font, b.name(), GOLD, Icon.background(b.id()));
             add(out, font, headStart(b), INK);
             add(out, font, Component.translatable("exile_core.creation.kit", b.kit()), INK);
             add(out, font, boon(b), INK);
             add(out, font, Component.translatable("exile_core.creation.flaw", b.flawText()), RED_INK);
-            out.add(new Row(null, 0));
+            out.add(new Row(null, 0, null));
         }
         caption(out, font, "boons");
-        names(out, font, draft.boons, draft::feat);
+        names(out, font, draft.boons, draft::feat, Icon::boon);
         caption(out, font, "flaws");
-        names(out, font, draft.flaws, draft::flaw);
-        out.add(new Row(null, 0));
+        names(out, font, draft.flaws, draft::flaw, Icon::flaw);
+        out.add(new Row(null, 0, null));
         add(out, font, Component.translatable("exile_core.creation.points", draft.pointsLeft(), draft.boons.size(),
                 draft.view.maxBoons(), draft.flaws.size(), draft.view.maxFlaws()), draft.pointsLeft() < 0 ? RED_INK : INK);
         return out;
@@ -101,15 +106,17 @@ final class SheetPanel {
         add(out, font, Component.translatable("exile_core.creation." + key), FADED);
     }
 
-    private void names(List<Row> out, Font font, Iterable<String> ids, Function<String, Optional<Line>> find) {
-        List<String> names = new ArrayList<>();
-        for (String id : ids) names.add(find.apply(id).map(Line::name).orElse(id));
-        add(out, font, names.isEmpty() ? Component.translatable("exile_core.creation.sheet_none")
-                : Component.literal(String.join(", ", names)), names.isEmpty() ? FADED : INK);
+    private void names(List<Row> out, Font font, Collection<String> ids, Function<String, Optional<Line>> find, Function<String, Icon> icon) {
+        if (ids.isEmpty()) add(out, font, Component.translatable("exile_core.creation.sheet_none"), FADED);
+        for (String id : ids) named(out, font, find.apply(id).map(Line::name).orElse(id), INK, icon.apply(id));
+    }
+
+    private void named(List<Row> out, Font font, String name, int colour, Icon icon) {
+        out.add(new Row(Component.literal(font.plainSubstrByWidth(name, w - Icon.SIZE - 3)).getVisualOrderText(), colour, icon));
     }
 
     private void add(List<Row> out, Font font, Component text, int colour) {
-        for (FormattedCharSequence line : font.split(text, w)) out.add(new Row(line, colour));
+        for (FormattedCharSequence line : font.split(text, w)) out.add(new Row(line, colour, null));
     }
 
     boolean mouseScrolled(double mx, double my, double dy) {
