@@ -177,6 +177,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
+        game.register(new com.cybersicilian.exile_core.event.GiantTrees()); // giant trees pay per tree (#71)
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
         game.register(new com.cybersicilian.exile_core.event.SkillActs());
