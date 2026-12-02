@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "b": {
-      "item": "oritech:basic_generator_block"
+      "item": "createaddition:alternator"
     },
     "c": {
       "item": "oritech:advanced_battery"
@@ -28,6 +28,10 @@
     "id": "oritech:big_solar_panel_block"
   },
   "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"

@@ -3,7 +3,7 @@
 #
 # What export.sh puts in a .mrpack, installed in place instead: packwiz-installer syncs the pinned mods, configs and
 # shader zip from pack/pack.toml (and removes what the pack dropped since the last sync), then our own jars
-# (mods/*/dist, minus Exile Lens) and the Tide fork are copied over. options.txt, saves and keybinds are left alone.
+# (mods/*/dist, minus Exile Lens), the Tide fork and our data packs are copied over. options.txt, saves and keybinds are left alone.
 # Used for the "Exilecraft · everything (test)" profile (fg27-build/instances/fg27-test-all).
 #
 #   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
@@ -29,7 +29,7 @@ fi
 
 STAMP="$(date +%Y-%m-%d-%H%M)"
 mkdir -p "$GAME/backups"
-tar -czf "$GAME/backups/mods-config-$STAMP.tgz" -C "$GAME" mods config
+tar -czf "$GAME/backups/mods-config-$STAMP.tgz" -C "$GAME" mods config $(cd "$GAME" && ls -d moonlight-global-datapacks 2>/dev/null)
 
 (cd "$ROOT/pack" && packwiz refresh)
 (cd "$GAME" && java -jar packwiz-installer-bootstrap.jar -g -s client "file://$ROOT/pack/pack.toml" | tee "install-$STAMP.log" | tail -3)
@@ -39,6 +39,12 @@ for jar in "$ROOT"/mods/*/dist/*.jar; do
   cp "$jar" "$GAME/mods/"
 done
 [ -f "$TIDE_JAR" ] && [ "$(wc -c < "$TIDE_JAR")" -gt 100000 ] && cp "$TIDE_JAR" "$GAME/mods/"
+
+# Our data packs, mirrored as boot-client.sh does: Moonlight's global data packs (packwiz does not carry them).
+mkdir -p "$GAME/moonlight-global-datapacks"
+for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
+  rsync -a --delete "$(dirname "$dp")/" "$GAME/moonlight-global-datapacks/$(basename "$(dirname "$dp")")/"
+done
 
 echo "Installed from $(git -C "$ROOT" rev-parse --short HEAD) on $STAMP" > "$GAME/VERSION.txt"
 cat "$GAME/VERSION.txt"

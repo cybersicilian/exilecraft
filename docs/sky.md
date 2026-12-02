@@ -49,7 +49,8 @@ vanilla's time-of-day curve at that local time, the curve that lingers round noo
 
 Ian's card: "Local sun drives the game".
 
-- **Server.** Whatever is being ticked asks the sun over itself (`sky/SkyContext`): entities (undead burn, endermen,
+- **Server.** Whatever is being ticked asks the sun over itself (`sky/SkyContext`, one stack per thread, since Async
+  ticks entities on several): entities (undead burn, endermen,
   foxes), players (sleep is kept up), block entities (daylight sensors, CelesTech's solar panels and star sights), and
   getting into bed. Monster spawning reads the sun over the very block. Anything asked outside a tick gets the world
   clock, the prime meridian's sun ([#1689](https://github.com/cybersicilian/exilecraft/issues/1689) moves our own

@@ -9,50 +9,56 @@ import org.jetbrains.annotations.Nullable;
  * {@code getTimeOfDay} answer for that place's sun ({@link LocalSky}); with none set they keep the world clock's.
  *
  * <p>A stack, because ticks nest (a passenger inside its vehicle's tick), kept in plain arrays so the hot paths
- * allocate nothing. Only the server thread sets places, and only that thread reads them.
+ * allocate nothing. Each thread has its own: Async (#896) ticks entities on several threads at once, and a shared stack
+ * lost its depth between them.
  */
 public final class SkyContext {
-    private static Level[] levels = new Level[8];
-    private static int[] xs = new int[8], zs = new int[8];
-    private static int depth;
-    private static @Nullable Thread owner;
+    private static final ThreadLocal<SkyContext> STACK = ThreadLocal.withInitial(SkyContext::new);
+
+    private Level[] levels = new Level[8];
+    private int[] xs = new int[8], zs = new int[8];
+    private int depth;
 
     private SkyContext() {
     }
 
-    /** Sets the place being ticked; every push is paired with a {@link #pop} in a {@code finally}. */
+    /** Sets the place being ticked on this thread; every push is paired with a {@link #pop} in a {@code finally}. */
     public static void push(Level level, int blockX, int blockZ) {
-        if (depth == 0) owner = Thread.currentThread();
-        if (depth == levels.length) {
-            levels = java.util.Arrays.copyOf(levels, depth * 2);
-            xs = java.util.Arrays.copyOf(xs, depth * 2);
-            zs = java.util.Arrays.copyOf(zs, depth * 2);
+        SkyContext s = STACK.get();
+        if (s.depth == s.levels.length) {
+            s.levels = java.util.Arrays.copyOf(s.levels, s.depth * 2);
+            s.xs = java.util.Arrays.copyOf(s.xs, s.depth * 2);
+            s.zs = java.util.Arrays.copyOf(s.zs, s.depth * 2);
         }
-        levels[depth] = level;
-        xs[depth] = blockX;
-        zs[depth] = blockZ;
-        depth++;
+        s.levels[s.depth] = level;
+        s.xs[s.depth] = blockX;
+        s.zs[s.depth] = blockZ;
+        s.depth++;
     }
 
     public static void pop() {
-        if (depth > 0) levels[--depth] = null;
+        SkyContext s = STACK.get();
+        if (s.depth > 0) s.levels[--s.depth] = null;
     }
 
     /** Whether a place in this level is set on this thread. */
     static boolean in(Level level) {
-        return depth > 0 && levels[depth - 1] == level && owner == Thread.currentThread();
+        return current() == level;
     }
 
     /** The level whose place is set on this thread, or null. */
     static @Nullable Level current() {
-        return depth > 0 && owner == Thread.currentThread() ? levels[depth - 1] : null;
+        SkyContext s = STACK.get();
+        return s.depth > 0 ? s.levels[s.depth - 1] : null;
     }
 
     static int x() {
-        return xs[depth - 1];
+        SkyContext s = STACK.get();
+        return s.xs[s.depth - 1];
     }
 
     static int z() {
-        return zs[depth - 1];
+        SkyContext s = STACK.get();
+        return s.zs[s.depth - 1];
     }
 }

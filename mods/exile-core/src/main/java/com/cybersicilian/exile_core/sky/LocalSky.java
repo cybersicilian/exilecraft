@@ -49,14 +49,18 @@ public final class LocalSky {
     /** The camera's whole sky on the client's render thread (installed by the client), or null. */
     private static volatile Supplier<Sky.@Nullable View> clientView = () -> null;
     /** The last sky worked out for a ticked place on the server: its level, day time and chunk. */
-    private static @Nullable Level hereLevel;
-    private static long hereTime, hereChunk;
-    private static Sky.@Nullable View here;
+    private record Here(Level level, long dayTime, long chunk, Sky.View view) {
+    }
+
+    private static volatile @Nullable Here here;
 
     private LocalSky() {
     }
 
-    /** What a level keeps for its sky: the frame and the moment, and each chunk's time of day, for one day time. */
+    /**
+     * What a level keeps for its sky: the frame and the moment, and each chunk's time of day, for one day time. The
+     * cache is its own lock: Async (#896) reads it from several ticking threads at once.
+     */
     public interface Holder {
         Cache exile$sky();
     }
@@ -104,14 +108,12 @@ public final class LocalSky {
         Cache c = cache(level);
         if (c.frame == null) return null;
         long chunk = ChunkPos.asLong(SkyContext.x() >> 4, SkyContext.z() >> 4);
-        if (level != hereLevel || c.dayTime != hereTime || chunk != hereChunk || here == null) {
+        Here last = here;
+        if (last == null || last.level != level || last.dayTime != c.dayTime || last.chunk != chunk) {
             Geo.Position p = Geo.at(c.frame, (SkyContext.x() & ~15) + 8, 0, (SkyContext.z() & ~15) + 8);
-            here = Sky.view(c.moment, p.latitude(), p.longitude());
-            hereLevel = level;
-            hereTime = c.dayTime;
-            hereChunk = chunk;
+            here = last = new Here(level, c.dayTime, chunk, Sky.view(c.moment, p.latitude(), p.longitude()));
         }
-        return here;
+        return last.view;
     }
 
     /** Whether a level's sky is drawn over its type's sun and moon at all (whether or not the globe has its frame). */
@@ -140,12 +142,14 @@ public final class LocalSky {
         Cache c = ((Holder) level).exile$sky();
         long now = level.getDayTime();
         int frames = GeoFrames.version();
-        if (c.dayTime != now || c.frames != frames) {
-            c.dayTime = now;
-            c.frames = frames;
-            c.frame = frame(level);
-            c.moment = c.frame == null ? null : moment(level, now);
-            c.chunks.clear();
+        synchronized (c) {
+            if (c.dayTime != now || c.frames != frames) {
+                c.dayTime = now;
+                c.frames = frames;
+                c.frame = frame(level);
+                c.moment = c.frame == null ? null : moment(level, now);
+                c.chunks.clear();
+            }
         }
         return c;
     }
@@ -160,13 +164,15 @@ public final class LocalSky {
         Cache c = cache(level);
         if (c.frame == null) return Double.NaN;
         long key = ChunkPos.asLong(blockX >> 4, blockZ >> 4);
-        double t = c.chunks.get(key);
-        if (Double.isNaN(t)) {
-            Geo.Position p = Geo.at(c.frame, (blockX & ~15) + 8, 0, (blockZ & ~15) + 8);
-            t = Sky.timeOfDay(c.moment, p.latitude(), p.longitude());
-            c.chunks.put(key, t);
+        synchronized (c) {
+            double t = c.chunks.get(key);
+            if (Double.isNaN(t)) {
+                Geo.Position p = Geo.at(c.frame, (blockX & ~15) + 8, 0, (blockZ & ~15) + 8);
+                t = Sky.timeOfDay(c.moment, p.latitude(), p.longitude());
+                c.chunks.put(key, t);
+            }
+            return t;
         }
-        return t;
     }
 
     /** Vanilla's sky darkness (0 to 11) over a block column, in the level's weather; -1 when not local. */
