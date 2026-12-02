@@ -1,0 +1,8 @@
+# the boons picked at creation and won in play
+[boons]
+iron_stomach=roast+shield night_eyes=crescent+eye diver=swimmer+eye light_sleeper=sleeper+alert polyglot=foreign_speech+two
+weatherwise=cloud+eye sure_footed=greaves+snow thick_skin=@spiny+shield unshaken=brain+shield overreach=runner+blood
+packrat=backpack+plus wayfinder=footprints+bed rally=banner+bolt resonant_body=cuirass~i:resonance+bolt barehanded=clenched_fist+burst
+hardy_traveller=backpack+zzz last_stand=hourglass+heart hard_landing=greaves+burst stock_still=croucher+mask beast_friend=antlers+heart
+loyal_beasts=hound+house flint_fingers=hand+flame grudge=skull+target sapper=dynamite+shield death_grip=blade+hand
+magpie=feathers+gem fire_blooded=fire+blood arrow_catcher=arrow+hand light_step=feathers+boot

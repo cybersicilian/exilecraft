@@ -47,31 +47,35 @@ def read(art: str) -> Grid:
 
 def draw(icon) -> Image.Image:
     art, swaps = icon if isinstance(icon, tuple) else (icon, {})
-    grid = read(art)
 
-    def ramp(ch: str) -> list[str]:
+    def cell(ch: str) -> tuple[str, str, bool]:
         letter = ch.lower()
-        return RAMPS[swaps.get(letter, LETTERS[letter])]
+        return letter, "#" if ch == "#" else swaps.get(letter, LETTERS[letter]), ch.isupper()
 
-    def same(x: int, y: int, ch: str) -> bool:
-        return grid.get((x, y), ".").lower() == ch.lower()
+    return paint({p: cell(ch) for p, ch in read(art).items()})
 
+
+def paint(grid: dict[tuple[int, int], tuple[str, str, bool]]) -> Image.Image:
+    """Shades a picture given as pixel -> (letter, ramp or "#" for ink, lit), and outlines it."""
     im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+
+    def same(x: int, y: int, letter: str) -> bool:
+        return grid.get((x, y), (".", "", False))[0] == letter
 
     def put(x: int, y: int, colour: str) -> None:
         im.putpixel((x, y), tuple(int(colour[i:i + 2], 16) for i in (0, 2, 4)) + (255,))
 
-    for (x, y), ch in grid.items():
-        if ch == "#":
+    for (x, y), (letter, ramp, bright) in grid.items():
+        if ramp == "#":
             put(x, y, INK)
             continue
-        r = ramp(ch)
+        r = RAMPS[ramp]
         mid = len(r) // 2
-        if ch.isupper():
+        if bright:
             put(x, y, r[-2])
             continue
-        lit = not same(x, y - 1, ch) or not same(x - 1, y, ch)
-        dim = not same(x, y + 1, ch) or not same(x + 1, y, ch)
+        lit = not same(x, y - 1, letter) or not same(x - 1, y, letter)
+        dim = not same(x, y + 1, letter) or not same(x + 1, y, letter)
         put(x, y, r[mid + (1 if lit and not dim else -1 if dim and not lit else 0)])
     for y in range(N):
         for x in range(N):
@@ -79,7 +83,7 @@ def draw(icon) -> Image.Image:
                 continue
             near = [grid[p] for p in ((x, y - 1), (x - 1, y), (x + 1, y), (x, y + 1)) if p in grid]
             if near:
-                put(x, y, INK if near[0] == "#" else ramp(near[0])[0])
+                put(x, y, INK if near[0][1] == "#" else RAMPS[near[0][1]][0])
     return im
 
 
