@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:59 MST, by local-agent-mode-eng-journal: Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:09 MST, by me: Foundry breaker drops now use the registered material predicate; generator emits the shared loot condition (#65). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -243,7 +243,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:59 MST** · local-agent-mode-eng-journal · `h-7cc7c6` — Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). **Next:** Install the next exile_core into fg27-test-all when Ian's client is closed; Ian sees the connecting screen on his next join.
+- **2026-12-02 11:09 MST** · me · `h-0e1b61` — Foundry breaker drops now use the registered material predicate; generator emits the shared loot condition (#65). **Next:** #65 remains open: guard Tinkers secondary mining and verify actual tools, Create contraption drills and loot in game; Gradle wrapper lock denied by sandbox.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
