@@ -86,6 +86,8 @@ def slug(text):
 
 
 def formula(text):
+    """Subscripts, and a charge raised: Al2O3 (Fe3+) is Al₂O₃ (Fe³⁺)."""
+    text = re.sub(r"(\d)\+", lambda m: "⁰¹²³⁴⁵⁶⁷⁸⁹"[int(m[1])] + "⁺", text)
     return re.sub(r"(?<=[A-Za-z)\]])(\d+)", lambda m: "".join("₀₁₂₃₄₅₆₇₈₉"[int(d)] for d in m[1]), text)
 
 
@@ -97,12 +99,12 @@ def plants(kept):
     genera = {r["genus"]: [r["kingdom"], r["class"], r["order"], r["family"]] for r in rows(HERE / "genera.csv")}
     out = {}
     for r in rows(HERE / "flora.csv"):
-        ids = [i for i in r["ids"].split() if kept(i)]
+        ids = list(dict.fromkeys(i for i in r["ids"].split() if kept(i)))
         if not ids:
             continue
         page = out.get(r["taxon"])
         if page:    # one plant, named and listed by two mods
-            page["items"] += ids
+            page["items"] += [i for i in ids if i not in page["items"]]
             continue
         genus = r["taxon"].split()[0]
         out[r["taxon"]] = {"id": "exile_herbarium:" + slug(r["taxon"]), "of": r["taxon"], "kind": r["kind"], "name": r["name"],

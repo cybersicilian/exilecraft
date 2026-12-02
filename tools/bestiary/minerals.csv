@@ -32,7 +32,7 @@ amethyst,gem,,,silicate,,7,,minecraft:amethyst_cluster minecraft:amethyst_shard 
 chrysoprase,gem,,,silicate,,7,,,
 bloodstone,gem,,,silicate,,7,,,
 rock_crystal,gem,,,silicate,,7,,exile_core:quartz_point,
-rose_quartz,gem,,,silicate,,7,,create:rose_quartz,
+rose_quartz,gem,,,silicate,,7,,create:rose_quartz,Quartz steeped in redstone
 smoky_quartz,gem,,,silicate,,7,,,
 agate,gem,,,silicate,,7,,exile_core:geode_nodule,
 jasper,gem,,,silicate,,7,,quark:jasper,"Badlands stone, y 32-128; the Banded Scarps"

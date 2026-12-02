@@ -616,7 +616,7 @@ Gentiana,Plantae,Magnoliopsida,Gentianales,Gentianaceae
 Lilium,Plantae,Liliopsida,Liliales,Liliaceae
 Saxifraga,Plantae,Magnoliopsida,Saxifragales,Saxifragaceae
 Helleborus,Plantae,Magnoliopsida,Ranunculales,Ranunculaceae
-Lucifloris,Plantae,Magnoliopsida,Asterales,Lucifloraceae
+Lucifloris,Plantae,Magnoliopsida,Lucifloriales,Lucifloraceae
 Setaria,Plantae,Liliopsida,Poales,Poaceae
 Viola,Plantae,Magnoliopsida,Malpighiales,Violaceae
 Aechoria,Plantae,Magnoliopsida,Caryophyllales,Aechoriaceae
@@ -644,7 +644,7 @@ Vitis,Plantae,Magnoliopsida,Vitales,Vitaceae
 Humulus,Plantae,Magnoliopsida,Rosales,Cannabaceae
 Mandragora,Plantae,Magnoliopsida,Solanales,Solanaceae
 Passiflora,Plantae,Magnoliopsida,Malpighiales,Passifloraceae
-Pluricultura,Plantae,Magnoliopsida,Poales,Pluriculturaceae
+Pluricultura,Plantae,Liliopsida,Poales,Pluriculturaceae
 Cortaderia,Plantae,Liliopsida,Poales,Poaceae
 Themeda,Plantae,Liliopsida,Poales,Poaceae
 Andropogon,Plantae,Liliopsida,Poales,Poaceae

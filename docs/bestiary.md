@@ -205,6 +205,34 @@ id in its `habitat` is one the game knows but this world lacks. The check errs t
 So a mob that only spawns by code, not by a biome's spawn list, needs a dimension or a structure in its `habitat`.
 The server log says how many biomes and structures the world can hold.
 
+## The Herbarium and the Lapidary
+
+Two more pages of the Ledger's nature chapter, in the Bestiary's form (#1416): the Herbarium has a page for each plant,
+fungus, seaweed and coral, the Lapidary for each gem, ore, mineral and rock. `Specimen` (`libs/exile-rules`, tested in
+`SpecimenTest`) is one page, `bestiary/SpecimenBook` reads `data/<namespace>/exile/cabinet/*.json`, `Specimens` counts
+the studies into the Bestiary's own record, and `client/SpecimenPage` draws both books. The frames, progress bars,
+lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and so are the search and filters.
+
+- **A study** is the first of it picked up in a day (not one another player threw down), or a sketch of it where it grows
+  or lies with the sketching kit. A gem cut by Apotheosis counts as its mineral (`GemStacks`).
+- **What a study shows**, at 1, 2, 4, 7 and 10: the name and sketch; where it is found, its lineage and a mineral's
+  hardness; its parts, its other forms and the notes on its sketch; its habit and uses; its account. `study_xp` pays as
+  it does for a creature.
+- **The page**: the sketch (`SpecimenScene`: a young tree of its own log and leaves, a crop in full growth, a crystal on
+  its rock, an outcrop, else the item) with up to four notes; the lineage with its studied kin; the forms strip (a
+  crop's stages, its items, the cut gem, the plant in a pot); the Mohs scale, with what it scratches on hover; where it is
+  found; its items, which a click opens in EMI; the habit, over icons for what it is good for (eaten, composted, burned,
+  what it does set as a gem and how it is grown) and the skill it feeds; what else grows in the same places; the account.
+- **Tables** (`tools/bestiary/`): `flora.csv` (`ids`, `name`, `kind`, `taxon`, `found`; one page for a taxon),
+  `minerals.csv` (a gem's blanks come from `docs/progression/gems.json`), `cabinet.csv` (`id`, `habits`, `account`) and
+  `cabinet_notes.csv` (`of`, `part`, `term`, `note`; `of` is a page, or a genus, family, class or kind for a note they
+  share). `gen_cabinet.py` writes the book files and `assets/exile_cabinet/lang/en_us.json`, and leaves out an item the
+  ledger cuts, hides or merges. `--check` fails on a stale file, a page without words or three notes, or talk of drops.
+  The accounts follow the Bestiary's voice rules above.
+
+To add a plant, give it a row in `flora.csv` (and its genus in `genera.csv`), a row in `cabinet.csv` and three notes, then
+run `gen_systema.py` and `gen_cabinet.py`; to add a mineral, the same in `minerals.csv` with `gen_cabinet.py` alone.
+
 ## Checklist for a new mob
 
 1. Register the entity and its attributes, renderer and loot table.
