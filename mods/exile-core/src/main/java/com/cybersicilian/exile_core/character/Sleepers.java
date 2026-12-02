@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.kit.StarterKits;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -15,7 +16,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +24,8 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * The sleepers' register at work (docs/characters.md): the first login, making a character, waking another and
  * retiring one. Every action answers by sending the register (or the creation screen) back, so the screen always
- * shows what is true.
+ * shows what is true: a refusal is the register's red line and a knock ({@code Cue.no}), and a wake is the pod's own
+ * cycle (Exile Frontier's {@code CryoWake}), never chat or action-bar text (docs/feedback.md).
  */
 public final class Sleepers {
     /** Accounts whose body waits in the pod for the creation screen: unharmed, and not yet woken by the Wake Hall. */
@@ -88,8 +89,7 @@ public final class Sleepers {
 
     /** The creation screen for a new sleeper, when there is room for one. */
     static void newSleeper(ServerPlayer p) {
-        if (!roster(p).canAdd(slots(p.getServer()))) say(p, "full");
-        else if (refusal(p).isPresent()) say(p, "refused." + refusal(p).get());
+        if (!roster(p).canAdd(slots(p.getServer())) || refusal(p).isPresent()) Cue.no(p);
         else CharacterNet.openCreation(p, false);
     }
 
@@ -97,7 +97,7 @@ public final class Sleepers {
     static void create(ServerPlayer p, Sheet sheet) {
         Optional<String> problem = Creation.problem(sheet, CharacterTable.catalog());
         if (problem.isPresent()) {
-            say(p, "problem." + problem.get());
+            Cue.no(p);   // the sheet names the problem itself (CreationScreen)
             CharacterNet.openCreation(p, awaitingCreation(p));
             return;
         }
@@ -110,12 +110,12 @@ public final class Sleepers {
             return;
         }
         if (!roster.canAdd(slots(p.getServer()))) {
-            say(p, "full");
+            Cue.no(p);
             return;
         }
         Optional<String> refused = refusal(p);
         if (refused.isPresent()) {
-            say(p, "refused." + refused.get());
+            Cue.no(p);
             return;
         }
         UUID current = Characters.id(p), made = UUID.randomUUID();
@@ -125,7 +125,7 @@ public final class Sleepers {
             body = SleeperSwap.swap(p, current, made, true);
         } catch (IOException e) {
             ExileCore.LOGGER.error("Could not put {} to sleep: {}", p.getGameProfile().getName(), e.getMessage());
-            say(p, "failed");
+            Cue.no(p);
             return;
         }
         fill(body, sheet, made);
@@ -144,7 +144,7 @@ public final class Sleepers {
         }
         Optional<String> refused = refusal(p);
         if (refused.isPresent()) {
-            say(p, "refused." + refused.get());
+            Cue.no(p);
             return;
         }
         roster.put(Characters.summary(p, System.currentTimeMillis()));
@@ -153,7 +153,7 @@ public final class Sleepers {
             body = SleeperSwap.swap(p, Characters.id(p), target, false);
         } catch (IOException e) {
             ExileCore.LOGGER.error("Could not wake sleeper {} of {}: {}", target, p.getGameProfile().getName(), e.getMessage());
-            say(p, "failed");
+            Cue.no(p);
             return;
         }
         body.getData(Characters.DATA).id = target;   // a body saved before ids existed takes the register's
@@ -197,11 +197,5 @@ public final class Sleepers {
         SleeperRegister.get(body.getServer()).setDirty();
         NeoForge.EVENT_BUS.post(new SleeperWokeEvent(body, id, fresh));
         body.getServer().getPlayerList().saveAll();
-        body.sendSystemMessage(Component.translatable(fresh ? "exile_core.sleepers.made" : "exile_core.sleepers.woke",
-                Characters.name(body)));
-    }
-
-    static void say(ServerPlayer p, String key) {
-        p.displayClientMessage(Component.translatable("exile_core.sleepers." + key), true);
     }
 }

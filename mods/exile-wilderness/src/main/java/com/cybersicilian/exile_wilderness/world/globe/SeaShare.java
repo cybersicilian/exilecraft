@@ -19,36 +19,49 @@ import org.jetbrains.annotations.Nullable;
  * swings from seed to seed far more than the map's did (the spike on seven seeds: 44% to 70% where the map had 57%;
  * 9 points less on the 2026-12-01 export seed). The globe tool holds its share the same way (CONTINENTS.sea in
  * tools/globe/js/terrain.js). So the continents' broadest noise is scaled until the ball's share of sea inside the
- * shore band, by ball area, is the map's by map area. Sea is a column whose smooth terrain is open at sea level, as
- * LandSurface reads the land; both shares use that test, so its bias cancels. Tectonic makes sea where its continents
- * noise is near nought and vanilla where it is low, so the direction of the scale is found, not assumed.
+ * shore band, by ball area, is the map's by map area. Sea is a column with no ground at the water's top (sea level
+ * less one) nor {@link #ABOVE} blocks over it (so a cave under high ground is not sea): the final terrain, as the world
+ * map's export reads the surface. (The smooth terrain's preliminary-surface test read about 20 points wetter, counting
+ * low coasts as sea, 2026-12-01: fine for matching map and ball, wrong for a target.) Tectonic makes sea where its
+ * continents noise is near nought and vanilla where it is low, so the direction of the scale is found, not assumed.
+ *
+ * <p>With {@code boundary_sea.sea_share} (Ian, 2026-12-01: "make the world more land") the ball holds that share
+ * instead, the same on every seed: the Boundary Seas' eased continentalness (SeaContinents) is lifted until it does.
+ * A lift is what Tectonic's {@code ocean_offset} does (raw continents = offset + a spline of the noise), so the coasts
+ * stay the noise's own; more lift is more land on vanilla's continents and Tectonic's alike, so it is found by halving.
  */
 final class SeaShare {
-    /** Where vanilla's preliminary surface counts the smooth terrain as solid. */
-    private static final double SOLID = 0.390625;
+    /** The second test height over the water's top: ground there is land even with a cave at the water's top. */
+    private static final int ABOVE = 12;
     private static final int POINTS = 3000;
     /** The scale stays between half and twice the noise. */
     private static final double RANGE = 2;
     /** Close enough without scaling: half a point. */
     private static final double NEAR = 0.005;
+    /** The lift stays within a whole unit of continentalness either way (Tectonic clamps raw continents to -1..2). */
+    private static final double LIFT = 1;
 
     private SeaShare() {
     }
 
     /**
-     * The scale on the continents' broadest noise that gives the ball of this radius the flat map's share of sea
-     * within {@code inner} of the centre; null when the continents read no 2D noise.
+     * The tuning that gives the ball of this radius {@code target} of sea within {@code inner} of the centre (a lift,
+     * when target is above 0), or else the flat map's share (a scale on the continents' broadest noise; null when the
+     * continents read no 2D noise).
      */
-    static @Nullable Tuning keep(NoiseRouter router, double radius, double inner, int seaLevel) {
+    static @Nullable Tuning keep(NoiseRouter router, double radius, double inner, int seaLevel, double target) {
+        DensityFunction terrain = router.finalDensity();
+        double[][] ball = SphereField.evenOnBall(inner, radius, POINTS);
+        double map = share(terrain, SphereField.evenOnMap(inner, POINTS), seaLevel);
+        if (target > 0) {
+            return lift(terrain, ball, radius, inner, seaLevel, map, target);
+        }
         ResourceKey<NormalNoise.NoiseParameters> broadest = broadest(router.continents());
         if (broadest == null) {
             return null;
         }
-        DensityFunction initial = router.initialDensityWithoutJaggedness();
-        double[][] ball = SphereField.evenOnBall(inner, radius, POINTS);
-        double map = share(initial, SphereField.evenOnMap(inner, POINTS), seaLevel);
-        DoubleUnaryOperator onBall = log -> share(initial.mapAll(new Mover(radius,
-                new Tuning(broadest, Math.exp(log)))), ball, seaLevel);
+        DoubleUnaryOperator onBall = log -> share(terrain.mapAll(new Mover(radius,
+                Tuning.scaled(broadest, Math.exp(log)))), ball, seaLevel);
         double plain = onBall.applyAsDouble(0);
         double scale = Math.abs(plain - map) <= NEAR ? 1
                 : Math.exp(SphereField.root(log -> onBall.applyAsDouble(log) - map, -Math.log(RANGE), Math.log(RANGE), 10));
@@ -56,13 +69,31 @@ final class SeaShare {
         ExileWilderness.LOGGER.info("Generated on the sphere: the flat map is {}% sea within {} of the Foundry and the "
                 + "ball {}% by area; {} scaled by {} for {}%.", pct(map), Math.round(inner), pct(plain),
                 broadest.location(), String.format("%.3f", scale), pct(kept));
-        return new Tuning(broadest, scale);
+        return Tuning.scaled(broadest, scale);
     }
 
-    /** The share of these columns whose smooth terrain is open at sea level. */
-    private static double share(DensityFunction initial, double[][] columns, int seaLevel) {
-        long sea = Arrays.stream(columns).parallel().filter(c -> initial.compute(new DensityFunction.SinglePointContext(
-                (int) Math.floor(c[0]), seaLevel, (int) Math.floor(c[1]))) <= SOLID).count();
+    /** The lift on the eased continents that makes {@code target} of the ball's columns sea. */
+    private static Tuning lift(DensityFunction terrain, double[][] ball, double radius, double inner, int seaLevel,
+                               double map, double target) {
+        DoubleUnaryOperator onBall = by -> share(terrain.mapAll(new Mover(radius, Tuning.lifted(by))), ball, seaLevel);
+        double plain = onBall.applyAsDouble(0);
+        double lift = Math.abs(plain - target) <= NEAR ? 0
+                : SphereField.root(by -> onBall.applyAsDouble(by) - target, -LIFT, LIFT, 12);
+        double kept = lift == 0 ? plain : onBall.applyAsDouble(lift);
+        ExileWilderness.LOGGER.info("Generated on the sphere: the flat map is {}% sea within {} of the Foundry and the "
+                + "ball {}% by area; the continents lifted by {} for {}% (sea_share {}%).", pct(map), Math.round(inner),
+                pct(plain), String.format("%.3f", lift), pct(kept), pct(target));
+        return Tuning.lifted(lift);
+    }
+
+    /** The share of these columns that are sea: no ground at the water's top, nor {@link #ABOVE} blocks over it. */
+    private static double share(DensityFunction terrain, double[][] columns, int seaLevel) {
+        long sea = Arrays.stream(columns).parallel().filter(c -> {
+            int x = (int) Math.floor(c[0]);
+            int z = (int) Math.floor(c[1]);
+            return terrain.compute(new DensityFunction.SinglePointContext(x, seaLevel - 1, z)) <= 0
+                    && terrain.compute(new DensityFunction.SinglePointContext(x, seaLevel - 1 + ABOVE, z)) <= 0;
+        }).count();
         return (double) sea / columns.length;
     }
 
