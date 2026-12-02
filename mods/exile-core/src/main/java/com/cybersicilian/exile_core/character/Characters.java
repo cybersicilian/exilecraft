@@ -21,6 +21,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
@@ -58,6 +59,7 @@ public final class Characters {
             GameRules.register("exileSleepers", GameRules.Category.PLAYER, GameRules.IntegerValue.create(3));
 
     private static final String MODIFIER_PREFIX = "character/";
+    private static volatile HandOverPlace place;
     /** The attribute lever set last put on each player, so a tick only touches modifiers when it changed. */
     private static final Map<UUID, List<Effects.AttributeMod>> APPLIED = new ConcurrentHashMap<>();
 
@@ -107,6 +109,18 @@ public final class Characters {
         String n = p.getData(DATA).name;
         return n.isEmpty() ? p.getGameProfile().getName() : n;
     }
+
+    /** Ties handing over between sleepers to a place (Exile Frontier: the Wake Hall's pods); call during setup. */
+    public static void handOverAt(HandOverPlace where) { place = where; }
+
+    /** Whether a sleeper may hand over wherever it stands (no place registered, or the place isn't built). */
+    public static boolean anywhere(MinecraftServer server) { return place == null || !place.active(server); }
+
+    /** Whether the player stands where a sleeper may hand over. */
+    static boolean atHandOverPlace(ServerPlayer p) { return anywhere(p.getServer()) || place.at(p); }
+
+    /** Opens the sleepers' register for the player (Exile Frontier: from a Wake Hall pod). */
+    public static void openRegister(ServerPlayer p) { CharacterNet.sendRegister(p); }
 
     /** Keeps an attachment with the account rather than the character (settings, tutorial state); call during setup. */
     public static void keepWithAccount(ResourceLocation attachment) { SleeperSwap.ACCOUNT_WIDE.add(attachment); }

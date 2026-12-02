@@ -672,6 +672,7 @@
   "exile_core.sleepers.refused.combat": "Not in a fight: ten quiet seconds first.",
   "exile_core.sleepers.refused.falling": "Find your feet first.",
   "exile_core.sleepers.refused.unmade": "Finish your own file first.",
+  "exile_core.sleepers.refused.away": "Only from a pod in the Wake Hall.",
   "exile_core.sleepers.problem.name": "That name won't do.",
   "exile_core.sleepers.problem.species": "No such species.",
   "exile_core.sleepers.problem.background": "No such background.",
