@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 21:41 MST, by local-agent-mode-eng-journal: Ran sphere bench 9000/2500 and survey in game on main a7bd348b (seed string BC2027, fresh world), posted on #1637 and #1673; no code. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 21:49 MST, by local-agent-mode-eng-journal: One pace for every people's blow (#1718, d78b1b5e): pure rules in libs/exile-rules story (Pacing, Tension, Blow, Tone; 8 tests over 20 seeded years) and Legends' pace/ (TownPace saved per town, PaceHooks counts seen day… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -214,11 +214,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 21:49 MST** · local-agent-mode-eng-journal · `h-4aac14` — One pace for every people's blow (#1718, d78b1b5e): pure rules in libs/exile-rules story (Pacing, Tension, Blow, Tone; 8 tests over 20 seeded years) and Legends' pace/ (TownPace saved per town, PaceHooks counts seen days). **Next:** #1719 (town wealth in the threat budget, eased by hurt; Pacing.ease is written, unused), then #1720 (townsfolk breaks). **Issues:** closed #1718.
 - **2026-12-01 21:41 MST** · local-agent-mode-eng-journal · `h-369e0b` — Ran sphere bench 9000/2500 and survey in game on main a7bd348b (seed string BC2027, fresh world), posted on #1637 and #1673; no code. **Next:** #1637 stays with h-c1669c: repeat the bench with nothing else building or booting. **Issues:** opened #1727.
 - **2026-12-01 21:41 MST** · local-agent-mode-eng-journal · `h-ff9abf` — #1717 done (515275c2): the globe tool's reference simulation names places from voices.json, the ring weights and Exile Core's cultures, with the name engine ported to js/naming.js. **Next:** Optional, Ian's call: in game a short ending on a long stem still glues (Silverhallowton); Voice.join could drop it. **Issues:** closed #1717.
-- **2026-12-01 21:37 MST** · local-agent-mode-eng-journal · `h-c6bfd2` — Skald, the quest scripting language, designed (docs/quest-script.md; docs and issues only). **Next:** #1723 (Skald P0): Curve IR, laws and the first compiler round trip, plus the syntax comparison. **Issues:** opened #1722, #1723.
-- **2026-12-01 21:36 MST** · local-agent-mode-eng-journal · `h-fd43c3` — Place names come from Exile Core's name engine (3d8fe82a): each culture has a new land part and a wider place part; PeopleWords feeds them to the geography's voices and the landmarks; glued names over 12 letters become two words. **Next:** See the new names in a world (next export or boot). **Issues:** opened #1717.
-- **2026-12-01 21:34 MST** · local-agent-mode-eng-journal · `h-1e0eb7` — RimWorld is worked into the Exile AI design (880c6bd9, docs only): docs/exile-ai.md § RimWorld's part maps the storyteller, threat points, incident mix, signs, breaks, memories, ties, backstories and tales onto what Legends has, and § The pace sets one tensio… **Next:** #1718 (one pace, pure rules first), then #1719 (riches and easing) and #1720 (breaks); #1721 (townsfolk with a past) waits on #1421. **Issues:** opened #1718, #1719, #1720, #1721.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
