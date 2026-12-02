@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -23,8 +24,9 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Who this body is (docs/characters.md): the character's id, name, species and the flaws taken as traits. It is a
  * player attachment, so it is saved in the character's snapshot with everything else on the body and swaps with it;
- * the background and the boons live in the character's Progress. Name, species and look are synced to every client
- * that sees the player: the nameplate, and the built look drawn in place of the account skin (SleeperSkins).
+ * the background and the boons live in the character's Progress. Name, species, look and verbs are synced to every
+ * client that sees the player: the nameplate, the built look drawn in place of the account skin (SleeperSkins), and the
+ * verbs both sides act on (a glide, digging bare-handed, a slot armour doesn't fit).
  */
 public final class CharacterData implements INBTSerializable<CompoundTag> {
     /** The character's id; null until the account's roster gives one (the first character's is the account's UUID). */
@@ -38,6 +40,12 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     Appearance look = Appearance.OWN;
     /** Ticks since a Tidekin was last wet ({@link CharacterVerbs}); saved so a relog doesn't dry them for free. */
     int dryTicks;
+    /** Deaths a Grimalkin's nine lives have taken back ({@link BodyVerbs}); saved. */
+    int livesSpent;
+    /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved. */
+    int turnings;
+    /** The named verbs the character carries now, from {@link Characters#effects}; synced, never saved. */
+    Set<String> verbs = Set.of();
 
     public @Nullable UUID id() { return id; }
 
@@ -62,6 +70,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         t.put("flaws", fl);
         t.putBoolean("created", created);
         if (dryTicks > 0) t.putInt("dry", dryTicks);
+        if (livesSpent > 0) t.putInt("lives_spent", livesSpent);
+        if (turnings > 0) t.putInt("turnings", turnings);
         if (!look.own()) t.put("look", lookTag(look));
         return t;
     }
@@ -75,6 +85,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         for (Tag f : t.getList("flaws", Tag.TAG_STRING)) flaws.add(f.getAsString());
         created = t.getBoolean("created");
         dryTicks = t.getInt("dry");
+        livesSpent = t.getInt("lives_spent");
+        turnings = t.getInt("turnings");
         look = t.contains("look", Tag.TAG_COMPOUND) ? lookOf(t.getCompound("look")) : Appearance.OWN;
     }
 
@@ -111,7 +123,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         return a.wellFormed() ? a : Appearance.OWN;
     }
 
-    /** Sends name, species and look to the player and those who see them; a client refreshes the nameplate once it lands. */
+    /** Sends name, species, look and verbs to the player and those who see them; a client refreshes the nameplate once it lands. */
     static final class Sync implements AttachmentSyncHandler<CharacterData> {
         @Override
         public void write(RegistryFriendlyByteBuf buf, CharacterData d, boolean initialSync) {
@@ -119,6 +131,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
             buf.writeUtf(d.species, 64);
             buf.writeBoolean(d.created);
             writeLook(buf, d.look);
+            buf.writeCollection(d.verbs, FriendlyByteBuf::writeUtf);
         }
 
         @Override
@@ -128,6 +141,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
             d.species = buf.readUtf(64);
             d.created = buf.readBoolean();
             d.look = readLook(buf);
+            d.verbs = Set.copyOf(buf.readList(FriendlyByteBuf::readUtf));
             if (holder instanceof Player p) {
                 // The display name is cached on the player; recompute it after this value is in place.
                 LogicalSidedProvider.WORKQUEUE.get(LogicalSide.CLIENT).execute(p::refreshDisplayName);

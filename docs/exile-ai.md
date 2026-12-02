@@ -132,7 +132,7 @@ riches, three breaks and townsfolk with a past. CK3's events (§ Emergent storie
 | RimWorld does | Exile AI does | Built from |
 | --- | --- | --- |
 | **A storyteller** paces everything: Cassandra rises and rests, Phoebe is quiet, Randy does as he likes | **One pace for every world** (Ian's card): rise, peak, rest, over all people's doings (§ The pace). No storyteller to pick | Raids' and invasions' rest days (built), § Narrative events' season budget, the event budget (#1698); new `Pacing`, [#1718](https://github.com/cybersicilian/exilecraft/issues/1718) |
-| **Threat points** from wealth and colonists, eased after losses | **Raid pressure** reads size, smoke and, new, the town's **riches**; a hurt town's pressure falls and climbs back (Ian's card). The act still picks who comes, and party scaling sizes bosses | Legends `ThreatPressure` (built: `SIZE`, `POLLUTION`, `EVOLUTION`); new `WEALTH` and easing, [#1719](https://github.com/cybersicilian/exilecraft/issues/1719) |
+| **Threat points** from wealth and colonists, eased after losses | **Raid pressure** reads size, smoke and, new, the town's **riches**; a hurt town's pressure falls and climbs back (Ian's card). The act still picks who comes, and party scaling sizes bosses | Legends `ThreatPressure` (built: `SIZE`, `POLLUTION`, `EVOLUTION`, `WEALTH`) and `Pacing.ease`, [#1719](https://github.com/cybersicilian/exilecraft/issues/1719) |
 | **A mix of incidents**, good ones among the bad | Each event has a **tone** (kindness, news, trouble, threat). In a rest only kindness and news come, and after a loss a kindness comes first: a friend's gift, a linked town's aid, a visitor | #1698's catalogue, relief's `TownTies` aid (built), travelling merchants (built) |
 | **Letters that say what is coming**, and quests that name their danger | **A sign before every strike**: the herald names an invasion's side and roles, a plot shows a sign, a black mood is said a day early. A letter that asks something **names its price** beside each reply (who will take it as a wrong, what it risks), from the ledger | Invasion herald (built), plots' sign (#1697, built), `Words.letter` replies (#1698) |
 | **Needs and moods, then mental breaks** | **Black moods**: refuse, sulk, quarrel (built), and Ian's three: **walk out, come to blows, drink the stores**. Each shows a sign and can be headed off; none kills | Legends `FolkRules` over Commons' needs and mood (built); new [#1720](https://github.com/cybersicilian/exilecraft/issues/1720) |
@@ -166,6 +166,23 @@ badly the town was hurt. Anything loud asks it first. Rules, with defaults to tu
    names what drew it, so it can be answered: spend it, guard it, clean the air.
 6. **The season's budget sits under it.** The director still opens at most two questlines a realm a season; the pace
    decides the day.
+
+**Built ([#1718](https://github.com/cybersicilian/exilecraft/issues/1718); rules tested, not booted).** `story` `Pacing` keeps a `Tension` per place: `may` (a `Blow`
+or an event's `Tone`), `blow`, `odds`, `hurt`, `relieved`, `ease`. A place just met starts with a rest. The same
+trouble going on (a herald, its night, its end) counts once, and its rest starts when it ends. After a peak's long
+rest the count starts over, so what always wants to come falls on seen days 5, 10, 20, 25, 35, 40. Legends
+`pace/TownPace` saves each town's. Raid bands and invasions ask it: a raid's five-day rest is now the town's shared
+one, and an invasion asks before its herald. A toll (the Long Toll) is the players' own choice, so it is counted and
+not asked. Hurts: a lost invasion 1, a disaster a half, lapsed relief a quarter, each townsperson killed under attack a
+fifth. `PacingTest` runs 20 seeded years. Still to ask it: plots' strikes and events
+([#1698](https://github.com/cybersicilian/exilecraft/issues/1698)), the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)).
+
+**Built ([#1719](https://github.com/cybersicilian/exilecraft/issues/1719); rules tested, not booted).** Riches are Commons' `Settlement.riches`: the treasury plus each
+good's stock over its own target, at base value. `ThreatPressure.WEALTH` reads them on a log curve: ten topaz draw
+about 6, a sapphire about 21, ten sapphires or more 40. `RaidDirector` reads every town's pressure through
+`Pacing.ease`, so a hurt town is likelier to be passed over and draws a smaller band. A raid's Chronicle line says
+what drew it most (`RaidCause`: its size, the smoke over it, the smoke of years, its riches). Invasions keep their
+own chances and read only the rest.
 
 ## What a questline is
 
@@ -220,6 +237,8 @@ history told.
   Jev replaces (#1656).
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
+- **Variety** (designed, [#1729](https://github.com/cybersicilian/exilecraft/issues/1729)). Each questline gets a tone and a tenor, and the director remembers what
+  each character and world has had, so they don't repeat: docs/quest-script.md § Variety.
 - **The test.** `StoryDirectorTest` prints seed 2027: 13 questlines, none turned down, read and planned in well
   under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 24 questlines, and eight archetypes fire across them. Investigation needs a pact broken
   between two living houses and has not fired yet. The same seed gives the same questlines.
@@ -324,6 +343,25 @@ it, and its other end acts on it every season.
 "Oathbreaker"), tagged with the realm's traits (`TraitTag`: cruel, just, generous...). Figures read it as they read
 each other's traits: a just reeve cools to a cruel player, a crafty one warms. Talk and rumours say it. A weightier
 deed replaces it.
+
+**Built ([#1696](https://github.com/cybersicilian/exilecraft/issues/1696), `story`; pure rules, play not wired).**
+`Bonds.after` reads a player's ties off the ending they chose, which already says whose standing it moves. Standing
+gained with a house warms its ruler; standing lost cools them. A house's title above friend, other than a town's reeve,
+swears the player to its ruler. A figure slain cools their successor, and leaves no new tie to the slain. Each figure
+takes the ending's strongest effect once. Warmth makes a friend, reconciles a rival and cools a nemesis to a rival; coldness
+makes a rival, turns a friend into one, and a rival wronged again into a nemesis. Wronging a figure the player is sworn
+to is a deed of its own (`OATH_BROKEN`). A `Bond` is one per pair and remembers the questline, ending and turn that made
+it; a deed that only confirms it leaves it as it was. Couple, mentor and apprentice come from Legends and deeds leave
+them be until they wrong one. A `Renown` tallies a player's deeds and holds the heaviest `Epithet` the tally has met
+(`Epithet.defaults()`, eleven names); a lighter or equal one never replaces it. An epithet carries `TraitTag`s, and
+`regard` reads it by `TraitTag.affinity`, the same sum the realm's `Opinion` uses between figures. `Director.planFor`
+plans for one player: a lead with their ties in the cast weighs `tieWeight` (30) more for a friend asking or fallen, or
+a rival to act against, and a third of it for any other tie; an open witness becomes a third house's ruler they
+know, a friend first. With no ties it plans as `plan` does. Over one 300-year history, six ties made of friends and rivals
+among the leads the plain plan passed over raise questlines with one of them asking or opposed from 9 to 11; over
+another, each of 20 rulers, as a friend, is the witness in every open investigation outside their house. Play keeps
+the ties and names the epithet in
+[#1716](https://github.com/cybersicilian/exilecraft/issues/1716).
 
 ### Events
 
@@ -502,7 +540,8 @@ wired in.
    landed 2026-12-01 (§ When the cast dies, Built).
 8. **Relationships with players**: Legends ties with a player's end, formed from deeds; earned epithets. Done when
    ties form from deeds and the director casts a player's friends and rivals.
-   [#1696](https://github.com/cybersicilian/exilecraft/issues/1696)
+   [#1696](https://github.com/cybersicilian/exilecraft/issues/1696), pure rules landed 2026-12-01 (§ Relationships,
+   Built); play is [#1716](https://github.com/cybersicilian/exilecraft/issues/1716)
 9. **Plots and secrets** (realm R1b): among figures and on players, a sign before every strike. Done when a seeded
    history shows plots found and resolved and the director opens Investigations from them.
    [#1697](https://github.com/cybersicilian/exilecraft/issues/1697), landed 2026-12-01 (§ Events, Built).
@@ -516,10 +555,10 @@ wired in.
    [#1665](https://github.com/cybersicilian/exilecraft/issues/1665)
 13. **One pace** (`story` `Pacing`): a tension per town that raids, invasions, plot strikes and trouble events ask
     first. Done when a seeded year keeps its rests and rises, and nothing heralded or signed is cancelled.
-    [#1718](https://github.com/cybersicilian/exilecraft/issues/1718)
+    [#1718](https://github.com/cybersicilian/exilecraft/issues/1718), landed 2026-12-01 (§ The pace, Built)
 14. **Riches and easing** (Legends raid pressure): `WEALTH`, hurt, and a raid that says what drew it. Done when
     unit tests show a hoard drawing more and a sacked town given time.
-    [#1719](https://github.com/cybersicilian/exilecraft/issues/1719)
+    [#1719](https://github.com/cybersicilian/exilecraft/issues/1719), landed 2026-12-01 (§ The pace, Built)
 15. **Breaks** (Legends folk): walk out, come to blows, drink the stores, each after a sign. Done when unit tests show
     each break and each way of heading it off. [#1720](https://github.com/cybersicilian/exilecraft/issues/1720)
 16. **Townsfolk with a past**: two ledger facts each, after the history runs in the world (#1421). Done when a hundred

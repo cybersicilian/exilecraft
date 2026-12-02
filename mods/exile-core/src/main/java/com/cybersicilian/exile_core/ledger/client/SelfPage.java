@@ -70,6 +70,7 @@ final class SelfPage {
         MutableComponent flaw = tr("flaw", s.flaw()).copy();
         if (s.flawOff()) flaw.withStyle(ChatFormatting.STRIKETHROUGH);
         y = c.wrap(flaw, x, y, s.flawOff() ? FADED : RED_INK);
+        if (!s.ownFlaws().isEmpty()) y = c.wrap(tr("own_flaws", s.ownFlaws()), x, y, RED_INK);
         if (s.canBuyFlaw()) {
             y += 3;
             Component buy = tr("buy_flaw");
@@ -85,10 +86,10 @@ final class SelfPage {
         for (LedgerView.BackgroundLine b : c.view().backgrounds()) {
             if (y > c.bottom() - 10) break;
             c.text(Component.literal("• " + b.name()), x, y, INK);
-            String[] head = b.headStart().split(",");
+            String[] head = b.headStart().split(",");   // none listed: they are drawn at random
             c.hot().add(x, y - 1, w(), 10, () -> c.send().accept(Ledger.Action.BACKGROUND, b.id()), List.of(
                     Component.literal(b.name()).withStyle(ChatFormatting.GOLD),
-                    tr("head_start", skillName(head[0]), head.length > 1 ? skillName(head[1]) : ""),
+                    head.length > 1 ? tr("head_start", skillName(head[0]), skillName(head[1])) : tr("head_start_drawn"),
                     tr("trait", b.trait()).copy().withStyle(ChatFormatting.GREEN),
                     tr("flaw", b.flaw()).copy().withStyle(ChatFormatting.RED),
                     tr("choose_once").copy().withStyle(ChatFormatting.GRAY)));

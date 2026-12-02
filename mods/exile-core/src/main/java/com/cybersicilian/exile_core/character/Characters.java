@@ -81,7 +81,7 @@ public final class Characters {
         });
         game.addListener((PlayerEvent.PlayerRespawnEvent e) -> {
             APPLIED.remove(e.getEntity().getUUID());
-            if (e.getEntity() instanceof ServerPlayer p) applyAttributes(p);
+            if (e.getEntity() instanceof ServerPlayer p) applyLevers(p);
         });
         game.addListener(SleeperSwap::onRespawnPosition);
         game.addListener(Characters::onDamage);
@@ -89,10 +89,11 @@ public final class Characters {
         game.addListener(Characters::onTabName);
         game.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
-                applyAttributes(p);
+                applyLevers(p);
                 CharacterVerbs.tick(p);
             }
         });
+        CharacterVerbs.init(modBus);
     }
 
     // ---- API -------------------------------------------------------------------------------------------------------
@@ -149,7 +150,9 @@ public final class Characters {
      */
     public static int regard(MinecraftServer server, UUID character, String people) {
         Species s = server == null ? null : species(server, character);
-        return s == null ? 0 : s.regard(people);
+        int regard = s == null ? 0 : s.regard(people);
+        // a linguist who speaks their tongue well is half forgiven for the rest (docs/languages.md, Fair Speech)
+        return regard < 0 && com.cybersicilian.exile_core.tongue.Hearing.speaksFair(awake(server, character), people) ? regard / 2 : regard;
     }
 
     /** Whether the player is, right now, the character with this id. */
@@ -197,14 +200,29 @@ public final class Characters {
         return Effects.combine(parts);
     }
 
+    /** The names of the flaws the character took at creation or woke to since (not its background's). */
+    public static List<String> flawNames(Player p) {
+        Map<String, Flaw> flaws = CharacterTable.flaws();
+        return p.getData(DATA).flaws.stream().filter(flaws::containsKey).map(f -> flaws.get(f).name()).toList();
+    }
+
+    /** Whether the character carries a named verb ({@link CharacterVerbs}); read on both sides. */
+    public static boolean has(Player p, String verb) { return p.getData(DATA).verbs.contains(verb); }
+
     /** The scale on exposure to a sickness, for body.ExileBody (0: this character never catches it). */
     public static double sicknessScale(ServerPlayer p, Sickness s) { return effects(p).sicknessScale(s); }
 
     // ---- levers ----------------------------------------------------------------------------------------------------
 
-    /** Puts the character's attribute modifiers on the body, replacing any it carried before; no-op when unchanged. */
-    static void applyAttributes(ServerPlayer p) {
-        List<Effects.AttributeMod> mods = effects(p).attributes();
+    /** Puts the character's attribute modifiers and verbs on the body, replacing any it carried; no-op when unchanged. */
+    static void applyLevers(ServerPlayer p) {
+        Effects fx = effects(p);
+        CharacterData d = p.getData(DATA);
+        if (!fx.verbs().equals(d.verbs)) {
+            d.verbs = fx.verbs();
+            p.syncData(DATA);
+        }
+        List<Effects.AttributeMod> mods = fx.attributes();
         if (mods.equals(APPLIED.get(p.getUUID()))) return;
         Modifiers.replace(p, MODIFIER_PREFIX, mods);
         APPLIED.put(p.getUUID(), mods);
@@ -213,7 +231,7 @@ public final class Characters {
     /** Forgets what was applied, so the next tick puts the levers on afresh (after a swap or a new sheet). */
     static void reapply(ServerPlayer p) {
         APPLIED.remove(p.getUUID());
-        applyAttributes(p);
+        applyLevers(p);
     }
 
     private static void onDamage(LivingIncomingDamageEvent e) {

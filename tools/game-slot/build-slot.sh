@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # build-slot.sh acquire <label> <owner-pid> | release <owner-pid> | status
 # A queue for this project's Gradle builds: at most EXILE_BUILD_SLOTS (default 2) run at once on this machine, counted
-# across every checkout, worktree and clone; the rest wait their turn in arrival order. Why (Ian, 2026-12-01): parallel
-# agents each running a full Gradle build drove the load average past 200 and rebooted the Mac. game-slot.init.gradle
-# calls it: a build takes a slot before it configures and gives it back when it ends, or when a run task starts (the
-# game slot governs the game). The owner is the build's Gradle daemon, which runs one build at a time; a slot whose
-# daemon has died (a crash, a reboot) is free again. `status` lists who builds and who waits.
+# across every checkout, worktree and clone, and one at a time in any one checkout, whose builds share their build/
+# folders (#1706); the rest wait their turn in arrival order. A build waiting only for its checkout keeps nobody else
+# out of a free slot. Why (Ian, 2026-12-01): parallel agents each running a full Gradle build drove the load average
+# past 200 and rebooted the Mac. game-slot.init.gradle calls it: a build takes a slot before its first task and gives
+# it back when it ends, or when a run task starts (the game slot governs the game). The owner is the build's Gradle
+# daemon, which runs one build at a time; a slot whose daemon has died (a crash, a reboot) is free again. `status`
+# lists who builds, who waits, and why.
 #
 #   EXILE_BUILD_SLOTS          how many builds may run at once (default 2)
 #   EXILE_BUILD_SLOT_WAIT      seconds to wait for a slot before giving up (default 3600)
@@ -35,11 +37,37 @@ prune() {
   done
 }
 count() { ls "$1" 2>/dev/null | wc -l | tr -d ' '; }
+line() { echo "  $(field "$1" 3), $(( $(age "$1") / 60 )) min, in $(field "$1" 4)"; }
 show() {
   local f
   for f in "$1"/*; do
+    [ -e "$f" ] && line "$f"
+  done
+}
+# The checkout a directory is in: the nearest folder at or above it with pack/pack.toml and mods/, else itself.
+root() {
+  local d
+  d="$(cd "$1" 2>/dev/null && pwd -P)" || d="$1"
+  while [ -n "$d" ]; do
+    if [ -f "$d/pack/pack.toml" ] && [ -d "$d/mods" ]; then echo "$d"; return; fi
+    d="${d%/*}"
+  done
+  echo "$1"
+}
+# Every waiting ticket in arrival order, with what it waits for: "go" (nothing), "checkout" (a build in its checkout,
+# or one waiting ahead of it there) or "slots" (a free slot).
+plan() {
+  local f r busy=$'\n' free
+  free=$(( slots - $(count "$dir/held") ))
+  for f in "$dir"/held/*; do
+    [ -e "$f" ] && busy="$busy$(root "$(field "$f" 4)")"$'\n'
+  done
+  for f in "$dir"/queue/*; do
     [ -e "$f" ] || continue
-    echo "  $(field "$f" 3), $(( $(age "$f") / 60 )) min, in $(field "$f" 4)"
+    r="$(root "$(field "$f" 4)")"
+    case "$busy" in *$'\n'"$r"$'\n'*) echo "checkout $f"; continue ;; esac
+    busy="$busy$r"$'\n'
+    if [ "$free" -gt 0 ]; then free=$((free - 1)); echo "go $f"; else echo "slots $f"; fi
   done
 }
 
@@ -62,7 +90,14 @@ case "${1:-status}" in
     take_lock && { prune; drop_lock; }
     echo "build-slot: $(count "$dir/held") of $slots building, $(count "$dir/queue") waiting."
     show "$dir/held"
-    [ "$(count "$dir/queue")" -gt 0 ] && { echo "waiting, first first:"; show "$dir/queue"; }
+    [ "$(count "$dir/queue")" -gt 0 ] && echo "waiting, first first:"
+    plan | while read -r why f; do
+      case "$why" in
+        checkout) echo "$(line "$f") (waits for its checkout)" ;;
+        slots) echo "$(line "$f") (waits for a free slot)" ;;
+        go) echo "$(line "$f") (next)" ;;
+      esac
+    done
     exit 0 ;;
   release)
     rm -f "$dir/held/${2:?owner pid}"
@@ -82,18 +117,19 @@ trap 'exit 1' INT TERM HUP
 
 deadline=$(( $(date +%s) + wait_s ))
 said=""
+tries=0
 while :; do
   if take_lock; then
     prune
     # Another build of the same tree (an included build) took the daemon's slot while this one waited.
     if [ -e "$held" ] && alive "$held"; then drop_lock; exit 0; fi
-    free=$(( slots - $(count "$dir/held") ))
     ahead=0
-    for f in "$dir"/queue/*; do
-      [ -e "$f" ] || continue
-      [[ "$f" < "$ticket" ]] && ahead=$((ahead + 1))
-    done
-    if [ "$ahead" -lt "$free" ]; then
+    why=""
+    while read -r w f; do
+      [ "$f" = "$ticket" ] && { why="$w"; break; }
+      ahead=$((ahead + 1))
+    done < <(plan)
+    if [ "$why" = go ]; then
       write "$held" "$owner" "$label" "$PWD"
       rm -f "$ticket"
       drop_lock
@@ -105,12 +141,15 @@ while :; do
   if [ "$(date +%s)" -ge "$deadline" ]; then
     echo "build-slot: gave up on $label after ${wait_s}s; building:"
     show "$dir/held"
-    echo "Wait for those, or raise EXILE_BUILD_SLOTS for this run."
+    echo "Run it again when those have finished."
     exit 1
   fi
-  now="$(ls "$dir/held" 2>/dev/null | tr '\n' ' ')|$ahead"
+  now="$(ls "$dir/held" 2>/dev/null | tr '\n' ' ')|$ahead|$why"
+  # The first look again is soon and silent: an included build's ticket waits here only for its own tree's.
+  if [ "$tries" -eq 0 ]; then tries=1; sleep 1; continue; fi
   if [ "$said" != "$now" ]; then
-    echo "build-slot: $label is waiting, $ahead ahead in the queue; building (limit $slots):"
+    [ "$why" = checkout ] && reason="for another build in its checkout" || reason="for a free slot"
+    echo "build-slot: $label is waiting $reason, $ahead ahead in the queue; building (limit $slots):"
     show "$dir/held"
     said="$now"
   fi

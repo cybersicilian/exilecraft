@@ -2,13 +2,21 @@ package com.cybersicilian.exile_wilderness.world.globe;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.SeamBlocks;
+import com.cybersicilian.exile_wilderness.world.noise.NoiseRewiring;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.CubicSpline;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions;
+import net.minecraft.world.level.levelgen.NoiseRouterData;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -84,6 +92,23 @@ public final class GlobeGameTest {
                 || far.yaw() != 180f || !hasLantern(far)) {
             helper.fail("Falling through the Core's floor at 300, 0 should come up at -325, 0 facing north, got "
                     + (far == null ? "nothing" : far.at() + " yaw " + far.yaw()));
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** A function read through a spline's coordinate is rewired like any other read of it (#1636). */
+    @GameTest(template = "empty")
+    public static void aSplineCoordinateReadsTheRewiredFunction(GameTestHelper helper) {
+        Holder<DensityFunction> continents = helper.getLevel().registryAccess()
+                .registryOrThrow(Registries.DENSITY_FUNCTION).getHolderOrThrow(NoiseRouterData.CONTINENTS);
+        DensityFunction spline = DensityFunctions.spline(CubicSpline.builder(
+                new DensityFunctions.Spline.Coordinate(continents)).addPoint(0f, 0f, 1f).addPoint(8f, 8f, 1f).build());
+        DensityFunction rewired = NoiseRewiring.during(Map.of(NoiseRouterData.CONTINENTS,
+                inner -> DensityFunctions.constant(5)), () -> spline.mapAll(f -> f));
+        double read = rewired.compute(new DensityFunction.SinglePointContext(0, 0, 0));
+        if (Math.abs(read - 5) > 1e-4) {
+            helper.fail("A spline over a rewired function should read its replacement, 5, got " + read);
             return;
         }
         helper.succeed();

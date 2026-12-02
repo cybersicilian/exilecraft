@@ -105,6 +105,15 @@ public final class Settlement {
         return Market.target(c, Math.max(1, population()), 0);
     }
 
+    /**
+     * What this town holds above its needs, in copper at base value: its treasury, and its stock over each good's
+     * {@link #target}. Only the town's own: never what a player carries, stores or banks (raids read it, #1719).
+     */
+    public double riches(CommodityRegistry goods) {
+        return market.treasury() + goods.all().stream()
+                .mapToDouble(c -> Math.max(0, market.stock(c.id()) - target(c)) * c.baseValue()).sum();
+    }
+
     /** Combined price factor for one player trading with one townsperson. */
     public double priceFactor(Townsperson seller, UUID player) {
         return Mood.priceFactor(seller.needs.mood()) * Relationship.priceFactor(seller.relationship(player));

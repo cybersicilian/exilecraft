@@ -3,10 +3,12 @@ package com.cybersicilian.exile.rules.story;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -34,9 +36,11 @@ public final class Director {
      * @param bargainers    peoples who deal with players and offer bargains (data: the pack's peoples)
      * @param ringActs      the first act of each ring, Wake out (docs/dyes.md: Wake 0, Settling 1, Frontier 3,
      *                      Hardlands 5, Outlands 7)
+     * @param tieWeight     what a player's tie in the cast adds to a lead's weight when planning for them: in full for
+     *                      a friend who asks or a fallen friend, a rival to act against; a third of it anywhere else
      */
     public record Config(int maxQuestlines, int perHouse, int perArchetype, int orderLines, int memoryYears,
-                         Set<CultureId> bargainers, List<Integer> ringActs) {
+                         Set<CultureId> bargainers, List<Integer> ringActs, int tieWeight) {
         public Config {
             bargainers = Set.copyOf(bargainers);
             ringActs = List.copyOf(ringActs);
@@ -44,7 +48,7 @@ public final class Director {
 
         public static Config defaults() {
             return new Config(24, 2, 4, 3, 30, Set.of(new CultureId("hollowed"), new CultureId("gleaning")),
-                    List.of(0, 1, 3, 5, 7));
+                    List.of(0, 1, 3, 5, 7), 30);
         }
 
         /** The acts a ring spans: from its first act to the act before the next ring's. */
@@ -75,8 +79,20 @@ public final class Director {
     }
 
     public static Plan plan(StoryWorld w, Config cfg, Choices choices) {
+        return planFor(w, cfg, choices, List.of());
+    }
+
+    /**
+     * Plans for one player (docs/exile-ai.md § Questlines from events, #1696): stories happen to people they know. A
+     * lead whose cast holds one of their ties weighs more ({@link Config#tieWeight}), and where the ledger leaves the
+     * witness open (any third house's ruler), a figure they know is cast.
+     */
+    public static Plan planFor(StoryWorld w, Config cfg, Choices choices, List<Bond> ties) {
         List<Weighed> ranked = new ArrayList<>();
-        for (Lead l : Hooks.find(w, cfg)) ranked.add(new Weighed(l, l.weight() + 20 * choices.score(l)));
+        for (Lead found : Hooks.find(w, cfg)) {
+            Lead l = knownWitness(found, ties, w);
+            ranked.add(new Weighed(l, l.weight() + 20 * choices.score(l) + tied(l, ties, cfg.tieWeight())));
+        }
         ranked.sort(Comparator.comparingDouble(Weighed::weight).reversed()
                 .thenComparing(x -> x.lead().subject()).thenComparing(x -> x.lead().archetype()));
         Set<String> subjects = new HashSet<>();
@@ -110,6 +126,46 @@ public final class Director {
         }
         orderLines(out, w, cfg, rejected);
         return new Plan(out, rejected);
+    }
+
+    private static final Set<Role> FOR = EnumSet.of(Role.PATRON, Role.CLAIMANT, Role.HEIR, Role.FIGURE, Role.FALLEN);
+    private static final Set<Role> AGAINST = EnumSet.of(Role.TARGET, Role.RIVAL, Role.HOLDER);
+
+    /** What the player's ties in the cast add: a friend asking or fallen, a rival to act against, anyone else known. */
+    private static int tied(Lead l, List<Bond> ties, int full) {
+        int add = 0;
+        for (Cast c : l.cast()) {
+            if (!(c.ref() instanceof Ref.PersonRef p)) continue;
+            Optional<Bond> b = Bonds.with(ties, p.id());
+            if (b.isEmpty()) continue;
+            boolean warm = b.get().kind().warm();
+            add += warm && FOR.contains(c.role()) || !warm && AGAINST.contains(c.role()) ? full : full / 3;
+        }
+        return add;
+    }
+
+    /** The lead with a figure the player knows as its witness, where one rules a third house: a friend first. */
+    private static Lead knownWitness(Lead l, List<Bond> ties, StoryWorld w) {
+        if (ties.isEmpty() || !l.has(Role.WITNESS)) return l;
+        Set<HouseId> away = new HashSet<>();
+        Set<PersonId> cast = new HashSet<>();
+        for (Cast c : l.cast()) {
+            if (c.ref() instanceof Ref.PersonRef p && c.role() != Role.WITNESS) {
+                cast.add(p.id());
+                w.houseOf(p.id()).ifPresent(away::add);
+            }
+        }
+        Optional<PersonId> known = ties.stream()
+                .sorted(Comparator.comparing((Bond b) -> !b.kind().warm()).thenComparingInt(b -> b.other().v()))
+                .map(Bond::other)
+                .filter(p -> !cast.contains(p) && w.alive(p))
+                .filter(p -> w.houseOf(p).filter(h -> !away.contains(h) && !w.ix.house(h).player()
+                        && w.ruler(h).filter(r -> r.id().equals(p)).isPresent()).isPresent())
+                .findFirst();
+        if (known.isEmpty()) return l;
+        List<Cast> recast = l.cast().stream()
+                .map(c -> c.role() == Role.WITNESS ? new Cast(Role.WITNESS, Ref.of(known.get())) : c).toList();
+        return new Lead(l.hook(), l.archetype(), l.subject(), recast, l.shapes(), l.weight());
     }
 
     private record Crisis(int index, HouseId house, long power) {

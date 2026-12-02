@@ -17,7 +17,9 @@ public record Deed(Kind kind, Ref subject, Optional<Ref> object) {
         CLAIM_PRESSED, CLAIM_BACKED, CLAIM_RENOUNCED, CLAIM_PROVEN,
         SIDE_TAKEN, PEACE_CARRIED, PACT_OFFERED,
         BARGAIN_KEPT, BARGAIN_REFUSED,
-        BEAST_SLAIN
+        BEAST_SLAIN,
+        /** Not an ending's: a deed that wronged a figure the player was sworn to ({@link Bonds}). */
+        OATH_BROKEN
     }
 
     public static Deed of(Kind kind, Ref subject) {

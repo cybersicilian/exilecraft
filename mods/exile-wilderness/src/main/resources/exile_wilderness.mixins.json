@@ -14,6 +14,7 @@
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "SeaHolderMixin",
+    "SeaCoordinateMixin",
     "StreamFlowMixin",
     "RandomStateAccessor"
   ],

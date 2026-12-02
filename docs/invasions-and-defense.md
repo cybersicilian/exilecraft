@@ -70,7 +70,8 @@ thing.
 **`when`.** Beside `unlock` (a flag) and `chance`: `night` (default), `thunder` (a thunderstorm night), `new_moon`,
 `day`, `pollution` (the region above Core's pollution line), and `first_on` (a flag whose setting brings the
 first one at once: a hangar opened, a Reach key taken; after that it recurs like the rest). The world holds at most
-one invasion a night, and a town rests 5 days after one. **Built (#1146):** the pollution line, as `min_pollution`
+one invasion a night, and a town rests 5 days after one, or after anything as loud (10 after two close together: the
+pace, [exile-ai.md](exile-ai.md) § The pace, #1718). **Built (#1146):** the pollution line, as `min_pollution`
 (an invasion is heralded only at a town whose air pressure, the mean over 4 chunks round its centre, clears it);
 `requires` (mods the file waits for); and `unlock` may name a Commons flag (`killed/minecraft:wither`) as well as
 Frontier's `boss/` flags. **Built (#1240):** `when: new_moon` (heralded the night before a new moon, day % 8 = 3, so
@@ -247,8 +248,9 @@ band role (melee, shielded, ranged, climber, sapper), each entry an entity id an
 `min_pollution` line, a `target` and `requires`. A town whose air clears a force's line, watched by a player who has
 reached the act of its first fighter (Exile Core's `Acts`), draws that force: the band's roles are filled from its
 lists (a role with nobody yet sends a melee kind), led by its latest-act leader, and they march on its target. The
-band's size is still `RaidDirector.bandSize` of the raid pressure, which already counts the town's air and the
-level's evolution (#1115), so no force scales its own numbers. A leader keeps its force when it comes back. The one
+band's size is still `RaidDirector.bandSize` of the raid pressure, which already counts the town's air, the
+level's evolution (#1115) and the town's riches, eased while the town is hurt (#1719), so no force scales its own
+numbers. A leader keeps its force when it comes back. The one
 force so far is **the biters** (`biters.json`, MineTorio): air pressure 0.1, on the polluter; small biters from
 Act 3, medium biters and spitters 4, chargers and burrowers (the sappers) 5, big biters, big spitters and
 bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber role; worms and flyers stay out.

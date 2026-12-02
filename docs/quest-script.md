@@ -51,34 +51,73 @@ It needs, and does not replace, the play-side runtime (#1660).
 - **Text** for authors and models: one statement per line, the first word is the keyword, two-space indentation, no
   braces, no closing words, no optional punctuation. The grammar is LL(1), so a parser reads it in one pass without
   lookahead, and `fmt` prints one canonical spelling, so a model's edit changes only the lines it means to. Names are
-  short dotted ids; ids are stable (`lost_heirloom/ask/letter`), which is also how a patch names a part.
+  short dotted ids; ids are stable (`lost_heirloom/setup/letter`), which is also how a patch names a part.
 - **IR** for code: flat tables of records indexed by integer id (conditions, beats, goals, endings, cues), content
   hashed, so the interpreter walks arrays instead of text. Every IR file can also be written as JSON with a published
   JSON Schema, so a model in structured-output mode can write a quest directly and code checks it the same way.
 - A published grammar (EBNF and the GBNF form used for constrained decoding) ships with the compiler.
 
+The sample follows `Arcs.recovery` (goals, deeds, rewards and endings as the Java has them), with two things Skald adds
+(the letter cue and the lapse) and two it leaves out (the shape's reversal, and skipping `reach` in the site's own
+land). No parser has read it yet, and the facts and events in `bad_harvest` are placeholders for the vocabulary (P1).
+
 ```
+package exile.heirlooms 1.0
+use exile.realm
+
 quest lost_heirloom on lead HEIRLOOM_LOST
-  when not player.house is patron.house
   cast
-    patron  = lead.patron
-    holder  = lead.holder
-    witness = known player | third_ruler patron holder
-  beat ask
-    cue letter patron player story.lost_heirloom.ask patron holder
-    goal recover lead.artifact at lead.land
-    goal talk witness
+    role patron lead.patron
+    role prize  lead.prize
+    role place  lead.place
+    role home   lead.home optional
+    role site   lead.site optional
+  beat setup
+    cue letter patron player story.recovery.setup patron prize
+    goal talk patron
+  beat complication
+    goal read site when cast site
+    goal reach place
+    goal recover prize
   choose
-    give_back patron -> returned
-      deed ARTIFACT_RETURNED patron
+    road return
+      goal deliver patron HEIRLOOM prize
+      deed ARTIFACT_RETURNED prize patron.house
+      coin home when cast home
       gain patron.house
-    keep -> kept
-      deed ARTIFACT_KEPT holder
+      title CHAMPION patron.house
+    road keep
+      goal recover prize
+      deed ARTIFACT_KEPT prize
+      heirloom prize
       loss patron.house
-    ransom holder -> ransomed
-      deed ARTIFACT_RANSOMED holder
-      coin holder
-  lapse after 12d -> lapsed
+  lapse after 12d
+
+quest taken_heirloom on lead HEIRLOOM_TAKEN
+  cast
+    role patron lead.patron
+    role rival  lead.rival
+    role prize  lead.prize
+    role place  lead.place
+  beat setup
+    goal talk patron
+  beat complication
+    goal find rival
+  choose
+    road steal
+      goal reach place
+      goal take prize
+      deed ARTIFACT_RETURNED prize patron.house
+      gain patron.house
+      title CHAMPION patron.house
+      loss rival.house
+    road ransom
+      goal talk rival
+      goal deliver rival ENVOY_OFFER
+      deed ARTIFACT_RANSOMED prize patron.house
+      gain patron.house
+      gain rival.house
+  lapse after 12d
 
 trigger bad_harvest on season.turn
   when unrest town >= 60
@@ -86,6 +125,8 @@ trigger bad_harvest on season.turn
   limit town 1 per year
   cue rumour town rumour.bad_harvest town
 ```
+
+Every road is an ending. Its goals come first, and its last goal is the ending's verb, as `Ending` requires.
 
 - **Facts and conditions.** A fact is a question with a typed answer: yes, no, or unknown (the chunk isn't loaded, the
   server can't say). Conditions are `all`, `any`, `not`, comparisons and counts over facts. A gate opens, and a trigger
@@ -110,15 +151,15 @@ A patch changes named parts of a package for a context, without copying it.
 
 ```
 patch exile.heirlooms 1.0 for culture frostmarch
-  set lost_heirloom/ask/letter/key story.lost_heirloom.ask_frost
-  add lost_heirloom/choose send_retainer -> ransomed
+  set lost_heirloom/setup/letter/key story.recovery.setup_frost
+  set lost_heirloom/lapse/after 30d
   disable bad_harvest
 ```
 
 - **Contexts, lowest to highest:** package base, datapack, ring, culture, realm, house, server, world. A patch
   declares its context and the package version range it is written against. The most specific patch wins. Two at the
   same level on the same part with different values are a conflict, and a conflict stops the build and says where.
-- **Ids are stable** (`quest/lost_heirloom/beat/ask`), so patches survive edits elsewhere in the file. A patch to a
+- **Ids are stable** (`lost_heirloom/setup`), so patches survive edits elsewhere in the file. A patch to a
   part that no longer exists is an error, not a no-op.
 - **A patch is checked after it is applied.** A patch can't leave a quest with one ending, or a verb with no target.
   The checker runs on the result.
@@ -127,6 +168,71 @@ patch exile.heirlooms 1.0 for culture frostmarch
 - **Who writes patches.** Pack authors and agents write text. Exile AI's writer (#1656) can propose a patch, which is
   accepted only if it parses, type-checks, passes the Curve checks and cites ledger facts: "rules own facts; AI
   proposes" (exile-ai.md rule 1).
+
+## Variety: tone and tenor
+
+Ian, 2026-12-01: "each storyline and questline should be relatively unique at least in tone and tenor; so add
+protections to minimize redundancy, though the same archetypes and flavors can show up, we do want regular variety."
+
+**What repeats today.** The director uses each fact once, caps an archetype at four and picks the arc's shape by dice. It
+remembers nothing between plans, and a questline has no tone. Seed 2027's plan (the story test's print) has 17
+questlines. Only 13 differ in their steps and roads: three Recoveries share hook, shape and roads, and all four
+Successions offer the same three roads. So new words are not enough; the roads must vary too.
+
+### Two axes
+
+- **Tone** is how it feels when told: `grim`, `wry`, `tender`, `eerie`, `grand`, `bitter`, `hopeful`, `farce`. In Java it
+  is `Mood`, because `Tone` is already the pace's word for an event (exile-ai.md § The pace).
+- **Tenor** is the human question at stake: `duty`, `ambition`, `greed`, `grief`, `revenge`, `mercy`, `debt`, `truth`,
+  `belonging`, `faith`.
+
+Both lists are vocabulary data. Each quest declares the ones it can play, and the facts pick among them: the hook, the
+cast's traits (a greedy patron makes it greed, a pious one faith), who died, the kind of place, the season. **Tenor
+changes play:** it selects which roads open. **Tone changes telling:** template, scene, sound and the letter's hand.
+
+```
+quest lost_heirloom on lead HEIRLOOM_LOST
+  tone tender eerie wry
+  tenor grief debt greed
+  choose
+    road return
+    road keep for greed
+    road bury for grief
+    road sell for debt greed
+```
+
+(`bury` and `sell` are examples of the extra roads an archetype needs. Every tenor must still leave two endings with
+different verbs, and the checker tests each one.)
+
+### Guards
+
+A questline's **signature** is its archetype, shape, tenor, tone, roads, hook kind, place kind and twist. Likeness is
+the weighted share of parts two signatures have in common. The numbers are first drafts.
+
+| # | Guard | Where |
+| --- | --- | --- |
+| V1 | No two questlines in a plan share archetype, shape, tenor and tone | director |
+| V2 | The same archetype returns only when at least two of shape, tenor, roads, place kind and twist differ | director |
+| V3 | A character's next questline differs from their last in tone **and** tenor, and from their last 3 in at least one | offer, per `Characters.id` |
+| V4 | No tone or tenor takes more than a quarter of a plan | director |
+| V5 | A storyline (saga, order line, figure arc) has a leading tenor no other open storyline has, and its tone moves from start to end (hopeful to bitter). Its questlines may vary inside it | director |
+| V6 | Memory: the last 12 signatures of each character and the last 48 of the world weigh against a pick, less as seasons pass. A party shares a questline's memory | story ledger |
+| V7 | The shape, tenor, tone and roads are chosen together, as the fitting set least like what came before (dice break ties) | `Choices`, in place of dice alone |
+| V8 | A template opening is not heard again by a character until the others have been (a shuffled bag). Two openings for each tone a key declares | text |
+| V9 | The writer is given the recent signatures and openings to differ from. Its text is turned down when it shares too many four-word runs with them, or when Jev answers that it is the same story told again. One rewrite, then the template | writer (#1656) |
+| V10 | Two quests in a package with the same normalised flow and roads (names ignored) are an error unless one says `variant of` the other and differs in tone and tenor. Rechecked after patches, and a patch's `set tone` counts | Skald checker |
+
+**Never leave a hole.** A small world may have nothing different left. Then the least alike is taken, it is marked as a
+repeat, and the plan's report counts repeats so a test can watch them. The guards choose which facts become stories
+and how they are told. They never stop an event, change the ledger or hold back a main line. The same seed and the same
+memory give the same plan.
+
+**The report.** `skald check --coverage` prints archetype by tone by tenor for a package, so a gap (nobody plays `farce`,
+every Bounty is `grim`) shows before players meet it.
+
+**Checks.** Over seeds 7, 11, 2027, 3 and 42: no repeated signature where an alternative fits, at least six tones and six
+tenors in a plan of 12 or more, no two questlines with the same steps and roads unless their tenors and tones
+both differ, and the plan is the same when run twice. Over ten played years, no character meets a signature twice in 12.
 
 ## Curve: validation and support
 
@@ -147,11 +253,12 @@ Curve is the reference meaning. The TypeScript compiler and the Java runtime mus
 `not not c = c` and De Morgan proven for every condition and every set of facts, and patches on different keys proven
 to commute for every base. `curve PROOF.curve --verdict` passes both. The emitted module was called from Bun.
 
-**Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases):
+**Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases; L11 and L12 came with § Variety and
+he has not seen them):
 
 | # | Law | Protects |
 | --- | --- | --- |
-| L1 | Every condition has an answer for every set of facts | No crash and no "can't tell" at run time |
+| L1 | Every condition comes to yes, no or unknown for every set of facts | No crash and no missing answer at run time |
 | L2 | Learning a fact never turns a yes into no or a no into yes (only unknown resolves) | Gates behave the same whether a chunk is loaded |
 | L3 | The compiler's simplifications keep the answer (for conditions and flow) | What we run is what was written |
 | L4 | Every run of a quest ends in an ending or a lapse | No dead ends (never leave a hole) |
@@ -161,6 +268,8 @@ to commute for every base. `curve PROOF.curve --verdict` passes both. The emitte
 | L8 | The most specific context wins, and a tie is a conflict | Nothing silently overrides |
 | L9 | A `once` trigger fires at most once; a cooldown holds | Cues don't spam |
 | L10 | Two checked conditions called disjoint can't both be yes | Replaces `keybinds.py`'s hand-written proof |
+| L11 | The picker never repeats a signature inside its memory when another fitting one is left | Variety (§ Variety) |
+| L12 | The picker returns a questline whenever a lead passes the checks | Variety never leaves a hole |
 
 ## The compiler (TypeScript)
 
@@ -197,8 +306,8 @@ Riskiest first. Each names how it is checked.
 | Phase | What lands | Done when |
 | --- | --- | --- |
 | P0 | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
-| P1 | Vocabulary `exile.realm` and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
-| P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10) | Laws proven; a seeded sample fails each check with a readable message |
+| P1 | Vocabulary `exile.realm` (tones and tenors with it) and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
+| P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10); the near-duplicate check and the coverage report (§ Variety, V10) | Laws proven; a seeded sample fails each check with a readable message |
 | P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |
 | P4 | TypeScript emitter, `simulate()`, `explain` | A quest plays through in `sim`; types need no hand-written declarations |
 | P5 | Contexts and patches (L7 to L9 and context order), datapack packages, conflict messages | Two patches on different parts commute in the built output; a conflict stops the build with both file positions |

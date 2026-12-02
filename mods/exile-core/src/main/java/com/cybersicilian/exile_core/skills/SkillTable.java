@@ -25,7 +25,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json}, feats from {@code data/<ns>/exile/feats/*.json}
  * and perk and feat icons from {@code data/<ns>/exile/perk_icons/*.json}. Players never see the constellations: they
  * decide what the level-up draft may deal ({@link SkillDraft}).
- * {@code tools/skills/gen_skills.py} writes the skills, backgrounds and feats files from the design tab.
+ * {@code tools/skills/gen_skills.py} writes the skills and feats files from the design tab; the backgrounds are kept
+ * by hand (docs/characters.md).
  */
 public final class SkillTable {
     public record Unlock(int level, String text) {}
@@ -47,6 +48,8 @@ public final class SkillTable {
     /** Replaced whole on each reload, so readers on other threads see one table or the next, never half of one. */
     private static volatile Map<Skill, Def> DEFS = Map.of();
     private static final Map<String, Background> BG = new LinkedHashMap<>();
+    /** Each background's kit, as item stacks still in JSON (kit.StarterKits). */
+    private static final Map<String, List<JsonElement>> KITS = new LinkedHashMap<>();
     private static final Map<String, Feats.Feat> FEAT_MAP = new LinkedHashMap<>();
     private static final Map<String, String> ICON_MAP = new LinkedHashMap<>();
 
@@ -94,6 +97,9 @@ public final class SkillTable {
     }
 
     public static Map<String, Background> backgrounds() { return BG; }
+
+    /** What a background hands over, as item stacks still in JSON. */
+    public static List<JsonElement> kit(String background) { return KITS.getOrDefault(background, List.of()); }
 
     /**
      * A perk's or feat's stand-in icon, an item id from {@code exile/perk_icons}, or "" when none is listed. A drawn
@@ -178,15 +184,18 @@ public final class SkillTable {
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
             BG.clear();
-            files.forEach((file, json) -> {
+            KITS.clear();
+            new java.util.TreeMap<>(files).forEach((file, json) -> {
                 try {
                     for (JsonElement e : json.getAsJsonObject().getAsJsonArray("backgrounds")) {
                         JsonObject b = e.getAsJsonObject();
                         List<Skill> head = new ArrayList<>();
                         for (JsonElement s : b.getAsJsonArray("head_start")) head.add(Skill.byId(s.getAsString()).orElseThrow());
-                        BG.put(b.get("id").getAsString(), new Background(b.get("id").getAsString(), b.get("name").getAsString(),
-                                head, b.get("trait").getAsString(), b.get("trait_text").getAsString(),
-                                b.get("flaw").getAsString(), b.get("flaw_text").getAsString()));
+                        Background bg = new Background(b.get("id").getAsString(), b.get("name").getAsString(),
+                                Background.Group.byId(b.get("group").getAsString()), head, b.get("kit_text").getAsString(),
+                                b.get("flaw").getAsString(), b.get("flaw_text").getAsString());
+                        BG.put(bg.id(), bg);
+                        if (b.has("kit")) KITS.put(bg.id(), List.copyOf(b.getAsJsonArray("kit").asList()));
                     }
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad backgrounds file {}: {}", file, ex.getMessage());

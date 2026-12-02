@@ -19,12 +19,15 @@ const CULTURES = Object.fromEntries(Object.keys(VOICES).map((id) => [id, makeCul
 const TRIES = 48; // NameBook's: draws before a taken name is set apart with a numeral
 const NUMERALS = ['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const GLUED_MAX = 12; // Voice's: a longer glued name is set apart, when its ending can stand as a word
+const SHORT_MAX = 10; // a longer one leaves off an ending too short to stand as a word
 const STANDALONE = 4;
 
-/** Glues an ending on, or sets it apart when the whole would run too long: Ashdale, but Witchridge Dale. */
+/** Glues an ending on, sets it apart or leaves it off when too long: Ashton, Witchridge Dale, Silverhallow. */
 function join(stem, after) {
-  const ending = /^[a-z]+/i.exec(after)[0].length;
-  return ending >= STANDALONE && stem.length + ending > GLUED_MAX ? `${stem} ${capitalise(after)}` : glue(stem, after);
+  const end = /^[a-z]+/i.exec(after)[0].length;
+  const length = stem.length + end;
+  if (end >= STANDALONE) return length > GLUED_MAX ? `${stem} ${capitalise(after)}` : glue(stem, after);
+  return length > SHORT_MAX ? stem + after.slice(end) : glue(stem, after);
 }
 
 /** How names compare: case, spacing and hyphens aside. */

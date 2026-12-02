@@ -171,7 +171,7 @@ public final class Sleepers {
         CharacterNet.sendRegister(p);
     }
 
-    /** Writes the sheet onto a newborn body: who it is, how it looks, its background's head start and its boons. */
+    /** Writes the sheet onto a newborn body: who it is, how it looks, its background's head start and kit, and its boons. */
     private static void fill(ServerPlayer p, Sheet sheet, UUID id) {
         CharacterData d = p.getData(Characters.DATA);
         d.id = id;
@@ -181,10 +181,12 @@ public final class Sleepers {
         d.flaws.addAll(sheet.flaws());
         d.created = true;
         d.dryTicks = 0;
+        d.livesSpent = 0;
+        d.turnings = 0;
         d.look = sheet.look();
         Progress progress = ExileXp.of(p).progress();
         Background bg = SkillTable.backgrounds().get(sheet.background());
-        if (bg != null) progress.chooseBackground(bg);
+        if (bg != null) BackgroundPick.take(p, bg);
         for (String boon : sheet.boons()) progress.takeBoon(boon);
     }
 

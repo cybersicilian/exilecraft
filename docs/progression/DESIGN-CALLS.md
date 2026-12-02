@@ -5205,6 +5205,23 @@ process - species / background / traits)". Calls made with defaults (design: `do
 10. **DCSS is the source for races and backgrounds** (Ian, 1 Dec: "DCSS is a major source of inspiration for races
    and backgrounds btw"). New and reworked species and backgrounds start from Crawl's roster and mechanics, under
    original names and the pack's levers (#1707).
+11. **The DCSS pass** (#1707; Ian, 1 Dec, by card: **all sixteen new species, all four reworks, all twelve new
+   backgrounds**). Species: Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Barrowkin,
+   Gravewoken, Smokeborn, Fellborn, Fenhulk, Torfolk, Scentfolk, Runehand. Reworks (were numbers or a doubled verb):
+   Smallfolk's price is now *grazer* and it runs; Graven is stone-fleshed; Shardborn drinks magic; the Kobold goes
+   unnoticed instead of digging faster. Applied with defaults:
+   - **Kits replace traits.** The fifteen older backgrounds' traits were text no code read; each now has a kit of
+     things it can use in Act 0, and the new twelve carry only flaws that act. Their missing flaws stay on #1644.
+   - **Groups as Crawl's**, named for the pack: warriors, zealots, spellblades (Crawl's warrior-mages), mages,
+     adventurers, and tradesfolk for our crafts.
+   - **The Runehand's verb covers the screens that charge Resonance.** Tinkers' benches charge none, so "forging costs
+     no Resonance" would have been empty. Its price is the spellbook only; scrolls, cards and imbued gear still cast.
+   - **Armour that doesn't fit.** Where a species' price is a piece of armour, its slot refuses it and a worn piece comes
+     off into the pack; a horn, wing or tail is the reason the player reads.
+   - **Nine lives are spent for good**, counted on the character; a command kill or the void takes no life.
+   - **Not taken from Crawl** (defaults, README rules): aptitude tables and stat gains (verbs, not numbers), gods and
+     piety (the zealots are a chorister and an ember acolyte), and species whose whole difference is a stat.
+   - **Features beyond colour** (wings, horns, tails) stay on #1647; the new species wear palettes.
 
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 
@@ -5371,6 +5388,12 @@ doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Cal
    happened; songs wait on the history's works (#1665).
 9. **Raid leaders with kin in town wait on exile facts (#1665).** Until the ledger holds exiles, a leader is nobody's
    brother.
+10. **A town just met rests first (#1718).** Its first five seen days bring no raid or herald, so a new base has a
+    breath, and old worlds get it once when they update.
+11. **One trouble counts once (#1718).** A herald, its night and its end are one blow, and the rest starts at the end.
+    A toll the players ring is their own choice: counted, never held.
+12. **Ten sapphires of riches weigh as full smoke (#1719).** Ten topaz draw about 6 of the 40, a sapphire about 21,
+    so two sapphires hoarded bring a band on a hamlet of four. A raid names its biggest draw only.
 
 ## The sky over the globe (2026-12-01)
 
@@ -5390,3 +5413,19 @@ defaults (design: `docs/sky.md`):
    the first Bellmorn rings a month before the first anniversary.
 6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
    as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.
+
+## History and Linguistics (#1724; 2026-12-01)
+
+Ian asked for both skills. Calls made with defaults (designs: `docs/history-skill.md`, `docs/languages.md`):
+
+1. **The timeline reads Legends' Chronicle**, not the realm history, which doesn't run in game yet (#1726 puts it on the
+   same page once #1421 lands).
+2. **Standing somewhere gives a glimpse, not the story.** A source tells it whole, and the level turns the ground into a
+   source. The Chronicle book teaches a few lines a day rather than everything at once.
+3. **Towns speak the common tongue.** Only the faction peoples speak their own, so trade, quests and the order's captives
+   (the Archivist, the Mechanist) stay readable. Options: (a) as applied; (b) townsfolk of Starwatch or artificer
+   heritage speak theirs among themselves. Recommend (a) until realms have cultures of their own.
+4. **A tongue is learned by living with it**, with no Linguistics at all; the skill only shortens the road.
+5. **Three lore books are in other tongues**: A Reckoning of the Year (Vigil), Workshop Stoppage and A Measure of Bells
+   (the Order's Cant). Books that point to a place stay in the common tongue.
+6. **The lines people mutter are true** (gifts they want, plans, fears), so understanding them pays.

@@ -1,0 +1,25 @@
+{
+  "name": "Hollowtongue",
+  "people": "exile_legends:hollowed",
+  "culture": "hollowed",
+  "cultures": [
+    "hollowed"
+  ],
+  "kin": [
+    "cinder"
+  ],
+  "speakers": [
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:evoker",
+    "irons_artifice:illificer",
+    "irons_spellbooks:magehunter_vindicator"
+  ],
+  "mutters": [
+    "exile_core.mutter.hollowed.1",
+    "exile_core.mutter.hollowed.2",
+    "exile_core.mutter.hollowed.3",
+    "exile_core.mutter.hollowed.4",
+    "exile_core.mutter.hollowed.5"
+  ]
+}

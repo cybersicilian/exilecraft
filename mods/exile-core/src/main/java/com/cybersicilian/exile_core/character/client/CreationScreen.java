@@ -109,9 +109,9 @@ final class CreationScreen extends Screen {
         lists.add(new PaperList(Component.translatable("exile_core.creation.species"),
                 draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()))).toList(),
                 id -> draft.species != null && draft.species.id().equals(id), id -> true, draft::species));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.background"),
-                draft.view.backgrounds().stream().map(b -> new PaperList.Row(b.id(), Component.literal(b.name()))).toList(),
-                id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background));
+        lists.add(new PaperList(Component.translatable("exile_core.creation.background"), backgroundRows(),
+                id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background)
+                .marking(draft::suits));
         lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), rows(draft.view.feats()),
                 draft.boons::contains, id -> draft.canTakeBoon(), id -> draft.toggle(draft.boons, id)));
         lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws()),
@@ -123,6 +123,18 @@ final class CreationScreen extends Screen {
         lists.get(3).place(leftX, top + half + 6, leftW, h - half - 6);
         look.place(leftX, top, leftW, h);
         turnTo(page);
+    }
+
+    /** The backgrounds under their groups' headings, in table order. */
+    private List<PaperList.Row> backgroundRows() {
+        List<PaperList.Row> rows = new ArrayList<>();
+        String group = null;
+        for (CharacterNet.BackgroundLine b : draft.view.backgrounds()) {
+            if (!b.group().equals(group)) rows.add(PaperList.Row.heading(Component.translatable("exile_core.creation.group." + b.group())));
+            group = b.group();
+            rows.add(new PaperList.Row(b.id(), Component.literal(b.name())));
+        }
+        return rows;
     }
 
     private static List<PaperList.Row> rows(List<Line> lines) {
@@ -263,9 +275,12 @@ final class CreationScreen extends Screen {
                 if (!s.price().isEmpty()) lines.add(Component.translatable("exile_core.creation.price", s.price(), s.priceText()));
             });
             case "background" -> draft.view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().ifPresent(b -> {
-                lines.add(Component.literal(b.name()).withStyle(st -> st.withColor(GOLD)));
-                lines.add(Component.translatable("exile_core.creation.head_start", b.headStart()));
-                lines.add(Component.translatable("exile_core.creation.trait", b.traitText()));
+                var title = Component.literal(b.name()).withStyle(st -> st.withColor(GOLD));
+                if (draft.suits(b.id())) title.append(Component.literal("  ").append(
+                        Component.translatable("exile_core.creation.suits", draft.species.name()).withStyle(st -> st.withColor(FADED))));
+                lines.add(title);
+                lines.add(SheetPanel.headStart(b));
+                lines.add(Component.translatable("exile_core.creation.kit", b.kit()));
             });
             case "boon" -> draft.feat(id).ifPresent(l -> trait(l, lines, "exile_core.creation.boon_cost"));
             default -> draft.flaw(id).ifPresent(l -> trait(l, lines, "exile_core.creation.flaw_gain"));

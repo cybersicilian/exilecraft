@@ -4,5 +4,30 @@
     "trigger": "exile_core:character",
     "match": "drying",
     "text": "exile_core.hint.character.drying"
+  },
+  "character_cold_blooded": {
+    "trigger": "exile_core:character",
+    "match": "cold_blooded",
+    "text": "exile_core.hint.character.cold_blooded"
+  },
+  "character_nine_lives": {
+    "trigger": "exile_core:character",
+    "match": "nine_lives",
+    "text": "exile_core.hint.character.nine_lives"
+  },
+  "character_last_life": {
+    "trigger": "exile_core:character",
+    "match": "last_life",
+    "text": "exile_core.hint.character.last_life"
+  },
+  "character_blood_fire": {
+    "trigger": "exile_core:character",
+    "match": "blood_fire",
+    "text": "exile_core.hint.character.blood_fire"
+  },
+  "character_turning": {
+    "trigger": "exile_core:character",
+    "match": "turning",
+    "text": "exile_core.hint.character.turning"
   }
 }

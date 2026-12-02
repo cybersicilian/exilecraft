@@ -1,28 +1,30 @@
 {
-  "_doc": "Playable species (docs/characters.md). Each has one verb and one price, carried out by its effects: attribute modifiers, sickness and damage scales, and named verbs with code of their own (exile_core.character.CharacterVerbs). The first species is the sheet's default and what characters from before species are. A faction's race names its kin (an Exile Legends faction id): that faction's members take the character for one of their own. regard gives first impressions by people (townsfolk, or a faction id for that faction's envoys), -100 to 100, before anything has happened between them (docs/characters.md, Prejudice).",
+  "_doc": "Playable species (docs/characters.md). Each has one verb and one price, carried out by its effects: attribute modifiers, sickness and damage scales, and named verbs with code of their own (exile_core.character.CharacterVerbs). The first species is the sheet's default and what characters from before species are. A faction's race names its kin (an Exile Legends faction id): that faction's members take the character for one of their own. regard gives first impressions by people (townsfolk, or a faction id for that faction's envoys), -100 to 100, before anything has happened between them (docs/characters.md, Prejudice). recommended names the backgrounds that suit it, starred on the creation sheet.",
   "species": [
     {
       "id": "human", "name": "Human", "culture": "settler",
       "text": "Settler stock, the most of any people in the pods.",
       "verb": "Many hands", "verb_text": "One more trait point: a boon with no flaw to pay for it.",
       "price": "", "price_text": "",
+      "recommended": ["sellsword", "hedge_mage", "drifter", "unremembered"],
       "effects": {"trait_points": 1}
     },
     {
       "id": "smallfolk", "name": "Smallfolk", "culture": "settler",
       "text": "Half a settler's height. The order sent them down the old workings.",
-      "verb": "Small", "verb_text": "Half height: walk upright through a one-block gap.",
-      "price": "Short reach", "price_text": "Blocks reach a block less far, and blows half a block.",
-      "effects": {"attributes": [
+      "verb": "Small and quick", "verb_text": "Half height: walk upright through a one-block gap, and run a third faster.",
+      "price": "Grazer", "price_text": "Meat and fish make you sick.",
+      "recommended": ["footpad", "cartographer", "woodsman", "drifter"],
+      "effects": {"verbs": ["grazer"], "attributes": [
         {"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_value"},
-        {"attribute": "minecraft:player.block_interaction_range", "amount": -1, "operation": "add_value"},
-        {"attribute": "minecraft:player.entity_interaction_range", "amount": -0.5, "operation": "add_value"}]}
+        {"attribute": "minecraft:generic.movement_speed", "amount": 0.33, "operation": "add_multiplied_base"}]}
     },
     {
       "id": "wrought", "name": "Wrought", "culture": "artificer",
       "text": "A body of brass and rivets the order built to carry a mind.",
       "verb": "Riveted", "verb_text": "No lungs to foul and no flesh to fester: lung, pressure and wound sickness never take you.",
       "price": "Heavy in water", "price_text": "You swim at a crawl and can hardly rise.",
+      "recommended": ["garrison_artificer", "field_engineer", "gunhand", "smith_s_apprentice"],
       "effects": {
         "sickness": {"lung_sickness": 0, "pressure_sickness": 0, "infection": 0},
         "attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.6, "operation": "add_multiplied_total"}]}
@@ -33,6 +35,7 @@
       "verb": "Sun-fed", "verb_text": "Daylight under open sky slowly fills your calories.",
       "price": "Kindling", "price_text": "Fire burns you half again as hard.",
       "regard": {"exile_legends:umvuthana": 10},
+      "recommended": ["homesteader", "stockman", "woodsman", "hedge_chemist"],
       "effects": {"verbs": ["sun_fed"], "damage": {"#minecraft:is_fire": 1.5}}
     },
     {
@@ -41,6 +44,7 @@
       "verb": "Gills", "verb_text": "Breathe under water, and swim half again as fast.",
       "price": "Dries out", "price_text": "Ten minutes out of water and rain leave you slow and weak until you are wet again.",
       "regard": {"exile_legends:deep_ones": 10},
+      "recommended": ["fisher", "pit_fighter", "skin_changer", "garrison_artificer"],
       "effects": {"verbs": ["dries_out"], "attributes": [
         {"attribute": "minecraft:generic.oxygen_bonus", "amount": 100, "operation": "add_value"},
         {"attribute": "neoforge:swim_speed", "amount": 0.5, "operation": "add_multiplied_base"}]}
@@ -50,6 +54,7 @@
       "text": "Starwatch blood, with the Starfall's Resonance in it.",
       "verb": "Light-bodied", "verb_text": "You fall slower, land softer and jump a little higher.",
       "price": "The Star's pull", "price_text": "Resonance sickness sets in twice as fast.",
+      "recommended": ["hedge_mage", "stormcaller", "hexshot", "cartographer"],
       "effects": {
         "sickness": {"resonance_sickness": 2},
         "attributes": [
@@ -62,6 +67,7 @@
       "verb": "Darksight", "verb_text": "With no sky overhead, underground or indoors, you see in the dark.",
       "price": "Sun-sapped", "price_text": "Open daylight leaves you weak.",
       "regard": {"exile_legends:kobolds": 10},
+      "recommended": ["potholer", "sexton", "footpad"],
       "effects": {"verbs": ["darksight", "sun_blind"]}
     },
     {
@@ -69,16 +75,18 @@
       "text": "Nether-touched: ember in the blood and ash in the hair.",
       "verb": "Fireproof", "verb_text": "Flame, embers and magma never burn you. Lava still does.",
       "price": "Doused", "price_text": "Water and rain leave you weak and slow while you are wet.",
+      "recommended": ["ember_acolyte", "smith_s_apprentice", "spellsword"],
       "effects": {"verbs": ["doused"], "damage": {"minecraft:on_fire": 0, "minecraft:in_fire": 0,
         "minecraft:hot_floor": 0, "minecraft:campfire": 0}}
     },
     {
       "id": "graven", "name": "Graven", "culture": "artificer",
       "text": "Hewn folk of the deep stone, slow to move and slower to fall over.",
-      "verb": "Stone-footed", "verb_text": "Nothing knocks you back, and you step up a block without jumping.",
-      "price": "Earthbound", "price_text": "You can hardly jump.",
+      "verb": "Stone flesh", "verb_text": "Poison, withering and festering wounds never take you, and nothing knocks you back.",
+      "price": "Earthbound", "price_text": "You can hardly jump; you step up a block instead.",
       "regard": {"exile_legends:kobolds": 10},
-      "effects": {"attributes": [
+      "recommended": ["sellsword", "pit_fighter", "cloistered", "smith_s_apprentice"],
+      "effects": {"verbs": ["stone_flesh"], "sickness": {"infection": 0}, "attributes": [
         {"attribute": "minecraft:generic.knockback_resistance", "amount": 1, "operation": "add_value"},
         {"attribute": "minecraft:generic.step_height", "amount": 0.5, "operation": "add_value"},
         {"attribute": "minecraft:generic.jump_strength", "amount": -0.6, "operation": "add_multiplied_total"}]}
@@ -86,9 +94,10 @@
     {
       "id": "shardborn", "name": "Shardborn", "culture": "starwatch",
       "text": "Grown round a splinter of the Star; it hums in the chest.",
-      "verb": "Attuned", "verb_text": "Resonance never sickens you.",
+      "verb": "Drinks magic", "verb_text": "Magic strikes you half as hard, and the half you drink fills your Resonance.",
       "price": "Brittle", "price_text": "Falls hurt twice as hard.",
-      "effects": {"sickness": {"resonance_sickness": 0}, "damage": {"#minecraft:is_fall": 2}}
+      "recommended": ["spellsword", "hedge_mage", "sexton", "jeweller"],
+      "effects": {"verbs": ["drinks_magic"], "damage": {"#minecraft:is_fall": 2}}
     },
     {
       "id": "deep_one", "name": "Deep One", "culture": "settler", "kin": "exile_legends:deep_ones",
@@ -96,15 +105,17 @@
       "verb": "Kin of the Deep", "verb_text": "The Deep Ones take you for one of their own: they leave you be unless struck, their envoys warm to you, and your gifts count double. You dig under water as fast as on land.",
       "price": "Fish-eyed", "price_text": "Townsfolk start uneasy with you.",
       "regard": {"townsfolk": -20},
+      "recommended": ["fisher", "sexton", "hedge_mage"],
       "effects": {"attributes": [{"attribute": "minecraft:player.submerged_mining_speed", "amount": 0.8, "operation": "add_value"}]}
     },
     {
       "id": "kobold", "name": "Kobold", "culture": "settler", "kin": "exile_legends:kobolds",
       "text": "A runaway of the Kobold Warrens, with an eye for ore and shiny things.",
-      "verb": "Kin of the Warrens", "verb_text": "Kobolds take you for one of their own: they leave you be unless struck, their delvers warm to you, and your gifts count double. You dig a third faster.",
+      "verb": "Kin of the Warrens", "verb_text": "Kobolds take you for one of their own: they leave you be unless struck, their delvers warm to you, and your gifts count double. Foes notice you from half as far.",
       "price": "Sneak-thief's name", "price_text": "Townsfolk start uneasy with you.",
       "regard": {"townsfolk": -20},
-      "effects": {"attributes": [{"attribute": "minecraft:player.block_break_speed", "amount": 0.33, "operation": "add_multiplied_base"}]}
+      "recommended": ["footpad", "sellsword", "hexshot", "jeweller", "potholer"],
+      "effects": {"verbs": ["unnoticed"]}
     },
     {
       "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
@@ -112,6 +123,7 @@
       "verb": "Kin of the Grove", "verb_text": "The Umvuthana take you for one of their own: they leave you be unless struck, their healers warm to you, and your gifts count double. Your spear-arm reaches a block further.",
       "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
       "regard": {"townsfolk": -30},
+      "recommended": ["pit_fighter", "woodsman", "chorister", "ember_acolyte"],
       "effects": {"attributes": [{"attribute": "minecraft:player.entity_interaction_range", "amount": 1, "operation": "add_value"}]}
     },
     {
@@ -120,6 +132,7 @@
       "verb": "Kin of the Cinder Host", "verb_text": "The Host's brutes, blazes and wildfires take you for one of their own and leave you be unless struck. Your blows knock foes further back.",
       "price": "Cinder-marked", "price_text": "The Host burns towns: townsfolk start wary of you, and slow to warm.",
       "regard": {"townsfolk": -50},
+      "recommended": ["sellsword", "pit_fighter", "ember_acolyte", "gunhand"],
       "effects": {"attributes": [{"attribute": "minecraft:generic.attack_knockback", "amount": 1, "operation": "add_value"}]}
     },
     {
@@ -128,6 +141,7 @@
       "verb": "Kin of the Gleaning", "verb_text": "Endermen and the Gleaning's scarabs and spirits take you for one of their own and leave you be unless struck, even when you meet their eyes. Your long arms reach blocks a block and a half further.",
       "price": "Gleaner's shadow", "price_text": "The Gleaning robs towns: townsfolk start wary of you, and slow to warm.",
       "regard": {"townsfolk": -50},
+      "recommended": ["footpad", "spellsword", "stormcaller", "relic_hunter"],
       "effects": {"attributes": [{"attribute": "minecraft:player.block_interaction_range", "amount": 1.5, "operation": "add_value"}]}
     },
     {
@@ -136,7 +150,143 @@
       "verb": "Kin of the Hollowed", "verb_text": "Pillagers, vindicators and evokers take you for one of their own and leave you be unless struck, even mid-raid. You move twice as fast sneaking.",
       "price": "Raider's face", "price_text": "The Hollowed raid towns: townsfolk start hostile, and won't serve you until you win them over.",
       "regard": {"townsfolk": -60},
+      "recommended": ["sellsword", "hexshot", "sexton", "footpad"],
       "effects": {"attributes": [{"attribute": "minecraft:player.sneaking_speed", "amount": 0.3, "operation": "add_value"}]}
+    },
+    {
+      "id": "grimalkin", "name": "Grimalkin", "culture": "settler",
+      "text": "A cat that walks upright, or a person with a cat's bones; they have stopped saying which.",
+      "verb": "Nine lives", "verb_text": "The first nine blows that would kill you leave you at one heart instead.",
+      "price": "Cat-boned", "price_text": "No chest or leg armour fits you.",
+      "recommended": ["footpad", "hedge_mage", "skin_changer", "stormcaller", "jeweller"],
+      "effects": {"verbs": ["nine_lives", "bare_chest", "bare_legs"]}
+    },
+    {
+      "id": "aerieborn", "name": "Aerieborn", "culture": "starwatch",
+      "text": "Hatched on the high ledges, under the Welkin's first islands.",
+      "verb": "Wings", "verb_text": "You glide as on an elytra, with none worn.",
+      "price": "Hollow-boned", "price_text": "No chest armour fits over wings.",
+      "recommended": ["spellsword", "hedge_mage", "stormcaller", "ember_acolyte"],
+      "effects": {"verbs": ["wings", "bare_chest"]}
+    },
+    {
+      "id": "marshling", "name": "Marshling", "culture": "settler",
+      "text": "Wide-mouthed folk of the reed flats, all leg.",
+      "verb": "Leap", "verb_text": "You jump two blocks high and a long way, and land soft.",
+      "price": "Ungainly", "price_text": "You walk a fifth slower.",
+      "recommended": ["sellsword", "spellsword", "hexshot", "garrison_artificer", "fisher"],
+      "effects": {"attributes": [
+        {"attribute": "minecraft:generic.jump_strength", "amount": 0.2, "operation": "add_value"},
+        {"attribute": "minecraft:generic.safe_fall_distance", "amount": 5, "operation": "add_value"},
+        {"attribute": "minecraft:generic.movement_speed", "amount": -0.2, "operation": "add_multiplied_base"}]}
+    },
+    {
+      "id": "aurochs", "name": "Aurochs", "culture": "settler",
+      "text": "Horned hill folk whose quarrels are short.",
+      "verb": "Horns", "verb_text": "Whoever strikes you up close is butted back and hurt.",
+      "price": "Crowned", "price_text": "No helm fits over horns.",
+      "recommended": ["sellsword", "pit_fighter", "cloistered", "woodsman"],
+      "effects": {"verbs": ["horns", "bare_head"]}
+    },
+    {
+      "id": "coilkin", "name": "Coilkin", "culture": "starwatch",
+      "text": "Serpent below the waist, and patient above it.",
+      "verb": "Coils", "verb_text": "A foe you strike up close is held fast for a moment.",
+      "price": "Legless", "price_text": "No leggings or boots fit you.",
+      "recommended": ["sellsword", "skin_changer", "hedge_chemist", "hedge_mage", "ember_acolyte"],
+      "effects": {"verbs": ["coils", "bare_legs", "bare_feet"]}
+    },
+    {
+      "id": "drakekin", "name": "Drakekin", "culture": "hollowed",
+      "text": "Scaled, with a banked fire behind the ribs.",
+      "verb": "Breath", "verb_text": "Sneak and use an empty hand to breathe a cone of flame, once in thirty seconds.",
+      "price": "Cold-blooded", "price_text": "Under open sky where snow falls you are slow and weak.",
+      "recommended": ["skin_changer", "stormcaller", "ember_acolyte", "hedge_mage", "hedge_chemist"],
+      "effects": {"verbs": ["breath", "cold_blooded"]}
+    },
+    {
+      "id": "mantlefolk", "name": "Mantlefolk", "culture": "settler",
+      "text": "Soft, many-armed and curious, up out of the tide pools.",
+      "verb": "Eight arms", "verb_text": "All six accessory slots are open to you from the start.",
+      "price": "Soft-bodied", "price_text": "No armour but a helm fits you.",
+      "recommended": ["footpad", "skin_changer", "hedge_mage", "hedge_chemist", "potholer"],
+      "effects": {"verbs": ["eight_arms", "bare_chest", "bare_legs", "bare_feet"]}
+    },
+    {
+      "id": "myrmid", "name": "Myrmid", "culture": "artificer",
+      "text": "Of the hives: six-limbed, shelled, and never in a hurry.",
+      "verb": "Mandibles", "verb_text": "Your bare hands dig as a stone pick and shovel do.",
+      "price": "Set pace", "price_text": "Nothing hastens you, slows you or moves you from place to place by magic.",
+      "recommended": ["sellsword", "woodsman", "hexshot", "hedge_chemist", "potholer"],
+      "effects": {"verbs": ["mandibles", "set_pace"]}
+    },
+    {
+      "id": "barrowkin", "name": "Barrowkin", "culture": "starwatch",
+      "text": "Wrapped and laid away before the Fall, and not quite asleep.",
+      "verb": "Unfed", "verb_text": "You never hunger or starve.",
+      "price": "Dry", "price_text": "No brew can be drunk, and no meal gives you hearts or experience.",
+      "recommended": ["sexton", "hedge_mage", "pit_fighter", "relic_hunter"],
+      "effects": {"verbs": ["unfed", "dry"]}
+    },
+    {
+      "id": "gravewoken", "name": "Gravewoken", "culture": "hollowed",
+      "text": "Died in the Fall, and got up again with something unfinished.",
+      "verb": "Fed by death", "verb_text": "Each kill mends your wounds.",
+      "price": "Unmendable", "price_text": "No medicine, brew or spell heals you.",
+      "recommended": ["pit_fighter", "cloistered", "sexton", "potholer"],
+      "effects": {"verbs": ["fed_by_death", "unmendable"]}
+    },
+    {
+      "id": "smokeborn", "name": "Smokeborn", "culture": "starwatch",
+      "text": "Smoke holding a shape, with an ember where the heart goes.",
+      "verb": "Blood-fire", "verb_text": "When your Resonance runs below a quarter, your hearts burn into it, never past half.",
+      "price": "Guttering", "price_text": "Your Resonance never refills by itself.",
+      "recommended": ["hedge_mage", "stormcaller", "ember_acolyte"],
+      "effects": {"verbs": ["blood_fire"], "attributes": [{"attribute": "irons_spellbooks:mana_regen", "amount": -1, "operation": "add_multiplied_total"}]}
+    },
+    {
+      "id": "fellborn", "name": "Fellborn", "culture": "hollowed",
+      "text": "Something bad was in the family, and it is waking up.",
+      "verb": "Turning blood", "verb_text": "A boon wakes in you at character levels 10, 25 and 45.",
+      "price": "Tainted", "price_text": "A flaw wakes in you at levels 10 and 45.",
+      "recommended": ["pit_fighter", "sellsword", "sexton", "hedge_mage", "ember_acolyte"],
+      "effects": {"verbs": ["turning_blood"]}
+    },
+    {
+      "id": "fenhulk", "name": "Fenhulk", "culture": "settler",
+      "text": "Big, green and hard to keep cut.",
+      "verb": "Knitting flesh", "verb_text": "Your wounds close by themselves, slowly, while you are fed.",
+      "price": "Bottomless", "price_text": "Calories burn twice as fast.",
+      "recommended": ["sellsword", "pit_fighter", "potholer", "skin_changer"],
+      "effects": {"verbs": ["knitting", "eats_for_two"]}
+    },
+    {
+      "id": "torfolk", "name": "Torfolk", "culture": "hollowed",
+      "text": "Giants' grandchildren from the high tors.",
+      "verb": "Towering", "verb_text": "A quarter taller than a settler, you reach a block further with tools and blows.",
+      "price": "Stoops", "price_text": "You go through a two-block doorway only crouching.",
+      "recommended": ["sellsword", "pit_fighter", "ember_acolyte", "stormcaller", "hedge_mage"],
+      "effects": {"attributes": [
+        {"attribute": "minecraft:generic.scale", "amount": 0.25, "operation": "add_value"},
+        {"attribute": "minecraft:player.block_interaction_range", "amount": 1, "operation": "add_value"},
+        {"attribute": "minecraft:player.entity_interaction_range", "amount": 1, "operation": "add_value"}]}
+    },
+    {
+      "id": "scentfolk", "name": "Scentfolk", "culture": "settler",
+      "text": "Dog-faced plains folk who trust a nose before a name.",
+      "verb": "Keen nose", "verb_text": "Crouch still a moment, and living things within sixteen blocks show through walls.",
+      "price": "Pack manners", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
+      "recommended": ["ember_acolyte", "spellsword", "hexshot", "skin_changer", "unremembered"],
+      "effects": {"verbs": ["keen_nose"]}
+    },
+    {
+      "id": "runehand", "name": "Runehand", "culture": "artificer",
+      "text": "Deep-hall smiths who write on metal and never on paper.",
+      "verb": "Rune-hand", "verb_text": "The enchanting table, the anvil, and reforging and augmenting cost you no Resonance.",
+      "price": "Tomeless", "price_text": "You can cast no spell from a tome.",
+      "recommended": ["sellsword", "cloistered", "spellsword", "ember_acolyte", "smith_s_apprentice"],
+      "effects": {"verbs": ["rune_hand", "tomeless"]}
     }
   ]
 }

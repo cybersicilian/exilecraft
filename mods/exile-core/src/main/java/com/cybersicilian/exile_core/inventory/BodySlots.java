@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.inventory;
 
 import com.cybersicilian.exile_core.accessory.ArmorSlots;
+import com.cybersicilian.exile_core.character.BareBody;
 
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.mojang.datafixers.util.Pair;
@@ -87,7 +88,7 @@ public final class BodySlots {
         public boolean mayPlace(ItemStack stack) {
             if (shut.getAsBoolean()) return false;
             if (!equipment.isArmor()) return true;
-            return stack.canEquip(equipment, owner()) && ArmorSlots.accepts(stack);
+            return stack.canEquip(equipment, owner()) && ArmorSlots.accepts(stack) && !BareBody.refuses(owner(), equipment);
         }
 
         @Override

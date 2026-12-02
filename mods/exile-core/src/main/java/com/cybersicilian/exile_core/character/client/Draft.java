@@ -57,6 +57,9 @@ final class Draft {
         flaws.remove(background.flaw());
     }
 
+    /** Whether a background suits the species picked. */
+    boolean suits(String background) { return species != null && species.recommended().contains(background); }
+
     void look(Appearance next) {
         boolean bodyChanged = next.slender() != look.slender() || next.own() != look.own();
         look = next;

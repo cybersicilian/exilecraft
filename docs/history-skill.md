@@ -1,0 +1,53 @@
+# The History skill (#1724)
+
+Ian, 2026-12-01: "let's add a history skill that shows information about the history, both locally and globally, and
+fills it in on a timeline."
+
+History is an Odd jobs skill. It shows what the world has on record, and only as much of it as the character has
+learned. The record is Exile Legends' Chronicle (the sixty years of the Fall from the Founding Record, then everything
+since the Wake); the realms' own 300 years join it when they run in game
+([#1726](https://github.com/cybersicilian/exilecraft/issues/1726), waits on #1421).
+
+## The timeline
+
+The Ledger's History page (Found; shown once there is something on it) is one timeline across both columns:
+
+- **Above the line, here:** events within 256 blocks of the reader. **Below it, everywhere.** Both are cut into the
+  same stretches of years, so they line up. A stretch is a column: inked for events known, blue for glimpsed, bare for
+  those yet to find (a level 45 unlock; before that the server sends no blanks).
+- **Under it, the events**, newest first: here on the left, everywhere else on the right. A known event reads as the
+  Chronicle writes it. A glimpsed one gives its year and sort (a fight, a death, something raised, word between
+  peoples, a disaster, something made, something happened).
+- Clicking a stretch shows only those years; clicking it again shows all. Hovering says what it holds.
+
+## How an event is learned
+
+| Way | What it gives |
+|---|---|
+| Standing where it happened (within 24 blocks, more with the bonus) | a glimpse; the whole of a major event from level 20, of any from level 70 |
+| Seeing it happen (within 64 blocks), or being in it | all of it |
+| A day's reading of the Chronicle (the bound journal) | the newest lines not known, major ones first: 4, and one more each ten levels |
+| Laying an empty hand on a carved memorial | the event carved on it |
+| Asking a townsperson for news, with Oral History | one event round their town, a day each |
+| A journal or letter never read | training only (its text is in the Library) |
+
+Glimpses and learning train the skill (`learn_history`, `glimpse_history`, `read_account` in `act_xp/niche.json`); a
+major event is worth more. The ground is looked over only when a player comes into a new chunk.
+
+## Unlocks, perks, bonus
+
+- **20 Footnote**, **45 Gaps in the Record** (the blanks), **70 Deep Reading**, **99 Word of the World** (every major
+  event is learned as it happens).
+- **Annals:** 15 Ground Sense (twice the reach) · 30 Oral History · 50 Annalist (twice the lines a day) · 70 Cold Trail
+  (glimpsed events say which way they lie) · 90 Lecture (players within 16 blocks learn what you learn).
+- **Bonus:** up to +100% reach.
+
+## Where it lives
+
+- Rules (`libs/exile-rules` `annals/`): `Event` (what a record is), `Recall` (the numbers above), `Timeline` (the
+  stretches), `EventSort`. A Chronicle entry is an `Event`.
+- Core: `history/History` (learning), `history/Annals` (per character, kept through death), `api/ChronicleAccess`
+  (Legends installs `world/ChronicleRecord`), `ledger/HistoryPage` and `ledger/client/HistorySpread`.
+- Anything that tells a player of an event calls `History.learn`, `History.read` (by id) or `History.tale` (one near a
+  place). Legends calls `History.happened` for each event it records.
+- Tests: `AnnalsTest` (rules), `HistoryGameTest` (Legends).

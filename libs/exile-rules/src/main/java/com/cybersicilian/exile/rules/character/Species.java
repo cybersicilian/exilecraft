@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.character;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -13,9 +14,10 @@ import java.util.Map;
  *               envoys. What a stranger of that people feels toward the character before anything has happened
  *               between them (−100 to 100, as a townsperson's relationship); a people not listed starts at 0, the
  *               kin faction at {@link #KIN_REGARD}
+ * @param recommended the backgrounds that suit it, by id: marked on the creation sheet, never forced
  */
 public record Species(String id, String name, String text, String verb, String verbText, String price, String priceText,
-                      String culture, Effects effects, String kin, Map<String, Integer> regard) {
+                      String culture, Effects effects, String kin, Map<String, Integer> regard, List<String> recommended) {
     /** The people key for a town's own townsfolk in {@link #regard}. */
     public static final String TOWNSFOLK = "townsfolk";
     /** What a faction's envoys feel at first for one of their own kin, unless {@link #regard} says otherwise. */
@@ -27,6 +29,13 @@ public record Species(String id, String name, String text, String verb, String v
         if (effects == null) effects = Effects.NONE;
         if (kin == null) kin = "";
         regard = regard == null ? Map.of() : Map.copyOf(regard);
+        recommended = recommended == null ? List.of() : List.copyOf(recommended);
+    }
+
+    /** A species no background suits better than another. */
+    public Species(String id, String name, String text, String verb, String verbText, String price, String priceText,
+                   String culture, Effects effects, String kin, Map<String, Integer> regard) {
+        this(id, name, text, verb, verbText, price, priceText, culture, effects, kin, regard, List.of());
     }
 
     /** A species with no kin faction and no prejudice either way. */

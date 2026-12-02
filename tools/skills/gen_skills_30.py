@@ -11,7 +11,6 @@ rewrite. This script:
   Enchanting, Gemcutting, Husbandry, Foraging, Hunting) and the changed branches of Channeling, Summoning, Arcana,
   Farming and Mining;
 - removes blades, blunt, polearms and defense (saves migrate in ProgressNbt);
-- rewrites backgrounds/landfall.json from the draft's fifteen backgrounds;
 - re-keys perk_icons/icons.json for nodes that moved, and drops icons of nodes that are gone.
 
 A cell written "Name (carried)" takes its text from the node of that name in the old files. Stat ids are code-facing
@@ -19,6 +18,8 @@ and fixed here (STATS); only their level-99 figures come from the draft. Rerun a
 
     python3 tools/skills/gen_skills_30.py            # writes
     python3 tools/skills/gen_skills_30.py --check    # fails if the files would change
+
+Backgrounds are not skills any more: backgrounds/landfall.json is kept by hand (#1707, docs/characters.md).
 """
 
 import json
@@ -313,26 +314,7 @@ def build():
             raise SystemExit(f"{skill}: a node id repeats: {sorted(i for i in ids if ids.count(i) > 1)}")
         if not d["branches"] or any(not 1 <= len(b["nodes"]) <= 5 for b in d["branches"]):  # branches may be short (#547)
             raise SystemExit(f"{skill}: expected branches of one to five nodes")
-    return files, moved, backgrounds(md, set(area_of))
-
-
-def backgrounds(md, skills):
-    body = md[md.index("## Backgrounds"):]
-    header, rows = tables(body)[0]
-    out = []
-    for r in rows:
-        name, head, trait, flaw = strip_paren(r[0]), r[1], r[2], r[3]
-        fname, _, ftext = flaw.partition(":")
-        heads = [snake(strip_paren(h)) for h in head.split(",")]
-        for h in heads:
-            if h not in skills:
-                raise SystemExit(f"background {name}: unknown skill {h}")
-        out.append({"id": snake(name), "name": name, "head_start": heads, "trait": snake(trait, 32),
-                    "trait_text": trait, "flaw": snake(fname), "flaw_text": ftext.strip()})
-    covered = sorted(h for b in out for h in b["head_start"])
-    if covered != sorted(skills):
-        raise SystemExit(f"backgrounds cover {covered}, not every skill once")
-    return out
+    return files, moved
 
 
 def icons(moved, files):
@@ -357,9 +339,8 @@ def dump(obj):
 
 def main():
     check = "--check" in sys.argv
-    files, moved, bgs = build()
+    files, moved = build()
     writes = {OUT / "skills" / f"{s}.json": dump(d) for s, d in files.items()}
-    writes[OUT / "backgrounds/landfall.json"] = dump({"backgrounds": bgs})
     ipath, idoc = icons(moved, files)
     writes[ipath] = dump(idoc)
     removes = [OUT / "skills" / f"{s}.json" for s in RETIRED if (OUT / "skills" / f"{s}.json").exists()]
@@ -373,7 +354,7 @@ def main():
     for p in removes:
         p.unlink()
     nodes = sum(len(b["nodes"]) for d in files.values() for b in d["branches"])
-    print(f"{len(files)} skills, {nodes} branch nodes, {len(bgs)} backgrounds, {len(moved)} carried nodes; "
+    print(f"{len(files)} skills, {nodes} branch nodes, {len(moved)} carried nodes; "
           f"{len(stale)} files changed", file=sys.stderr)
 
 

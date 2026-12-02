@@ -38,6 +38,8 @@ public final class LedgerClient {
             latest = LedgerView.read(p.data());
             com.cybersicilian.exile_core.ledger.FishingPage.latest = com.cybersicilian.exile_core.ledger.FishingPage.read(p.data().getCompound("fishing"));
             com.cybersicilian.exile_core.ledger.ChartPage.latest = com.cybersicilian.exile_core.ledger.ChartPage.read(p.data().getCompound("chart"));
+            com.cybersicilian.exile_core.ledger.HistoryPage.latest = com.cybersicilian.exile_core.ledger.HistoryPage.read(p.data().getCompound("history"));
+            com.cybersicilian.exile_core.ledger.TonguesPage.latest = com.cybersicilian.exile_core.ledger.TonguesPage.read(p.data());
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         BestiaryInit.openBook = LedgerClient::openBestiary;

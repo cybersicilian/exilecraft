@@ -15,7 +15,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Raid leaders and their memories, the raid under way, and each town's last raid; saved with the overworld. */
+/** Raid leaders and their memories, and the raid under way; saved with the overworld. */
 public final class RaidData extends SavedData {
     private static final String NAME = "exile_legends_raids";
 
@@ -50,7 +50,6 @@ public final class RaidData extends SavedData {
     public final Map<UUID, RaidLeader> leaders = new LinkedHashMap<>();
     /** Leader id to the entity standing in for it now (raiding, or at its lair). */
     public final Map<UUID, UUID> leaderEntities = new HashMap<>();
-    public final Map<UUID, Long> lastRaid = new HashMap<>();
     @Nullable
     public Active active;
     public long lastRollDay = -1;
@@ -89,9 +88,6 @@ public final class RaidData extends SavedData {
             list.add(c);
         }
         tag.put("leaders", list);
-        CompoundTag last = new CompoundTag();
-        lastRaid.forEach((k, v) -> last.putLong(k.toString(), v));
-        tag.put("lastRaid", last);
         tag.putLong("lastRollDay", lastRollDay);
         if (active != null) {
             CompoundTag a = new CompoundTag();
@@ -144,8 +140,6 @@ public final class RaidData extends SavedData {
             if (c.hasUUID("entity")) d.leaderEntities.put(l.id, c.getUUID("entity"));
             d.leaders.put(l.id, l);
         }
-        CompoundTag last = tag.getCompound("lastRaid");
-        for (String k : last.getAllKeys()) d.lastRaid.put(UUID.fromString(k), last.getLong(k));
         d.lastRollDay = tag.contains("lastRollDay") ? tag.getLong("lastRollDay") : -1;
         if (tag.contains("active")) {
             CompoundTag a = tag.getCompound("active");
