@@ -16,8 +16,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -146,7 +148,7 @@ public final class RoadWorks {
                 BlockPos ground = new BlockPos(px, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px, pz) - 1, pz);
                 WorldUpdates.settle(level.getChunkAt(ground)); // built on, so a world update never regenerates it (#1563)
                 BlockState top = level.getBlockState(ground);
-                if (top.is(Blocks.WATER)) {
+                if (top.getBlock() instanceof LiquidBlock && top.getFluidState().is(FluidTags.WATER)) { // still or running
                     level.setBlock(ground, DECK, Block.UPDATE_ALL); // a bridge at the water's surface
                     continue;
                 }
