@@ -1,0 +1,24 @@
+{
+  "_comment": "One mango (#1314): the same two code-added chest pools roll fishofthieves:mango, merged into Fruits Delight's; swapped as one_banana.json swaps the banana.",
+  "type": "mantle:replace_item",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/shipwreck_supply"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/jungle_temple"
+        }
+      ]
+    }
+  ],
+  "original": {
+    "item": "fishofthieves:mango"
+  },
+  "replacement": "fruitsdelight:mango",
+  "functions": []
+}

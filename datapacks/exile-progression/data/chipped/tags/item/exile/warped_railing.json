@@ -8,6 +8,10 @@
     {
       "id": "mcwstairs:warped_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:warped_banister",
+      "required": false
     }
   ]
 }

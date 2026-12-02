@@ -63320,18 +63320,18 @@
     },
     {
       "id": "createframed:horizontal_tinted_framed_glass",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:horizontal_tinted_framed_glass_pane",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
@@ -64748,50 +64748,50 @@
     },
     {
       "id": "createframed:tinted_framed_glass",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:tinted_framed_glass_door",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:tinted_framed_glass_pane",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:tinted_framed_glass_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:tinted_tiled_glass",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:tinted_tiled_glass_pane",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
@@ -65220,18 +65220,18 @@
     },
     {
       "id": "createframed:vertical_tinted_framed_glass",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
       "id": "createframed:vertical_tinted_framed_glass_pane",
-      "act": 1,
-      "change": "keep",
+      "act": 2,
+      "change": "gate",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:masonry_table"
     },
     {
@@ -118862,34 +118862,34 @@
     },
     {
       "id": "mcwholidays:blue_candy_cane_block",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_candy_cane_slab",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_candy_cane_slim",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_candy_cane_stairs",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -119507,34 +119507,34 @@
     },
     {
       "id": "mcwholidays:green_candy_cane_block",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_candy_cane_slab",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_candy_cane_slim",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_candy_cane_stairs",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -120205,34 +120205,34 @@
     },
     {
       "id": "mcwholidays:red_candy_cane_block",
-      "act": 5,
+      "act": 3,
       "change": "recipe",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_candy_cane_slab",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_candy_cane_slim",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_candy_cane_stairs",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -121159,34 +121159,34 @@
     },
     {
       "id": "mcwholidays:yellow_candy_cane_block",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_candy_cane_slab",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_candy_cane_slim",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_candy_cane_stairs",
-      "act": 5,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 30,
+      "level": 15,
       "station": "exile:workbench"
     },
     {

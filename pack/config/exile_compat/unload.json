@@ -1111,7 +1111,8 @@
   ],
   "bloomingnature": [
    "bloomingnature_banner",
-   "bloomingnature_wall_banner"
+   "bloomingnature_wall_banner",
+   "sunflower"
   ],
   "botania": [
    "assembly_halo",
@@ -2300,6 +2301,8 @@
    "ginger",
    "glow_squid",
    "glow_wine",
+   "lemon",
+   "lemon_crate",
    "marshmallow",
    "marshmallow_on_a_stick",
    "mead",
@@ -2672,6 +2675,7 @@
   "fishofthieves": [
    "acacia_fish_plaque",
    "bamboo_fish_plaque",
+   "banana",
    "birch_fish_plaque",
    "cherry_fish_plaque",
    "coconut_fish_plaque",
@@ -2749,6 +2753,8 @@
    "cranberry_bush",
    "cranberry_crate",
    "durian_helmet",
+   "lemon_seeds",
+   "lemon_tree",
    "potted_apple_sapling"
   ],
   "furniture": [
@@ -4037,6 +4043,7 @@
    "electric_valve",
    "gpu",
    "hazard_concrete",
+   "high_voltage_battery",
    "keyboard",
    "laptop",
    "laptop_case",
@@ -4067,6 +4074,7 @@
    "steel_hatch",
    "subsea_cable",
    "subsea_converter",
+   "transformer",
    "transistor",
    "usb_stick",
    "usb_stick_large",

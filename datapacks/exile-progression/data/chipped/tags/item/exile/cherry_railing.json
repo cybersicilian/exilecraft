@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:cherry_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:cherry_banister",
+      "required": false
     }
   ]
 }

@@ -98,8 +98,8 @@ Ian's card: "Local sun drives the game".
 - The stars keep their place against the sun through the year (the frame turns with the sun, as vanilla's and
   CelesTech's do), so the night sky doesn't change with the seasons.
   [#1691](https://github.com/cybersicilian/exilecraft/issues/1691)
-- Headings (F3 Facing, the Ledger) keep the map's compass (#1630), which the sun agrees with only on the prime
-  meridian now. [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)
+- Headings (F3 Facing, the Ledger) keep the map's compass (#1630; Ian, [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)),
+  so the sun rises in the map's east only on the prime meridian. Elsewhere it rises in true east, as the sky shows.
 - Not yet booted: [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) is the look and play check.
 
 ## Calls made by default

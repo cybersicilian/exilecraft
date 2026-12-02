@@ -66,6 +66,14 @@ public final class Director {
     private record Weighed(Lead lead, double weight) {
     }
 
+    /**
+     * Reads open questlines against the world as it is now (§ When the cast dies, #1695): each stands, is recast to
+     * the living, or closes with a reason. Run after every world turn and after a death in play.
+     */
+    public static List<Adapted> adapt(List<Questline> open, StoryWorld now) {
+        return Adapt.all(open, now);
+    }
+
     public static Plan plan(StoryWorld w, Config cfg, Choices choices) {
         List<Weighed> ranked = new ArrayList<>();
         for (Lead l : Hooks.find(w, cfg)) ranked.add(new Weighed(l, l.weight() + 20 * choices.score(l)));

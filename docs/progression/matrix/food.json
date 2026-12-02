@@ -23,6 +23,7 @@
           "role": "Forage cut on the board from rose bushes, cherry leaves and spruce saplings, cooked with acorns, sunflower seeds and pine nuts into jams, teas, pies and nut dishes.",
           "leaf": "dishes end in the body through the food table",
           "takes": [
+            {"from": "vinery:vineyard", "via": "material", "what": "the cherry is Vinery's (Seed Delight's merged into it)"},
             {"from": "minecraft:farming", "via": "material", "what": "rose bushes, cherry leaves, saplings, pumpkin and melon seeds"},
             {"from": "crittersandcompanions:animals", "via": "material", "what": "acorns from oak leaves"},
             {"from": "spawn:creatures", "via": "material", "what": "sunflower seeds and roasted seeds (Spawn's sunflower)"},
@@ -176,7 +177,8 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, milk teas 20"},
             {"from": "exile_core:food", "via": "hook", "what": "calories; caffeine is stripped by the eat hook"},
             {"from": "twilightforest:dimension", "via": "material", "what": "blackberry, blueberry and raspberry teas take Twilight's berries (#c:foods/*berry)", "optional": true},
-            {"from": "fruitsdelight:orchard", "via": "material", "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)"}
+            {"from": "fruitsdelight:orchard", "via": "material", "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)"},
+            {"from": "alexsmobs:creatures", "via": "material", "what": "banana tea and banana syrup take the pack's one banana, Alex's Mobs' (c:fruits/banana)"}
           ]}
       }
     },
@@ -362,6 +364,7 @@
           "role": "Cooks what the sniffer and the trail ruins turn up (cherry blossom, pitcher pods, torchflower seeds, the sniffer's ancient crops) at the Act 1 kitchen.",
           "leaf": "Ends in the body.",
           "takes": [
+            {"from": "expandeddelight:pantry", "via": "material", "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)", "optional": true},
             {"from": "minecraft:farming", "via": "material", "what": "the sniffer's ancient crops, cherry and pitcher"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board and cooking pot"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
@@ -375,6 +378,7 @@
           "role": "Gives the Twilight Forest's plants and mob meats (torchberries, liveroot, mushgloom, venison, the Labyrinth's and the Hydra's meat) a kitchen at their zone's act.",
           "leaf": "Ends in the body.",
           "takes": [
+            {"from": "create:processing", "via": "material", "what": "wheat dough (#c:foods/dough/wheat)"},
             {"from": "twilightforest:dimension", "via": "place", "what": "the forest's plants and creatures"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board and cooking pot"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}

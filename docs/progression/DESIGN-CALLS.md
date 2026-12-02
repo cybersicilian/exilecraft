@@ -5333,5 +5333,5 @@ defaults (design: `docs/sky.md`):
    the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
 5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
    the first Bellmorn rings a month before the first anniversary.
-6. **Headings keep the map's compass for now**: the sun rises in true east, so they agree only on the prime meridian.
-   Ian's call: #1690.
+6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
+   as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.

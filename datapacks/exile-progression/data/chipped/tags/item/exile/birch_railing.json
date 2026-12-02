@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:birch_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:birch_banister",
+      "required": false
     }
   ]
 }

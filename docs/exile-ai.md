@@ -3,7 +3,8 @@
 Ian, 2026-12-01: "Once the world is generated, I want you to use AI to generate questlines and flesh in the world.
 For this system I want you to use Dwarf Fortress to help generate history, and Skyrim to model inspiration for quest
 lines, character arcs, etc." Then: "this should synergize with Jev, btw, to wrap around Exile AI, a core of
-generative AI features to flesh out the world, orchestrate the story, and develop narrative events."
+generative AI features to flesh out the world, orchestrate the story, and develop narrative events." Later: emergent
+stories and events like CK3 and Skyrim, adapting when characters die (§ Emergent stories).
 
 Status: **planned**, with Ian's calls in (§ Calls for Ian). Epic [#1649](https://github.com/cybersicilian/exilecraft/issues/1649);
 phase issues under § Phases.
@@ -249,6 +250,105 @@ After each world turn (R4), the director reads the season's events and the open 
    Each one acts only through systems that already exist (talk, the board, raids and invasions, R4's events).
 4. **Write** the season's rumours, letters and journal lines.
 
+## Emergent stories: relationships, events, questlines
+
+Ian, 2026-12-01: "I want stories, quests like Skyrim. I want emergent stories and events like CK3 and Skyrim too."
+CK3 is an influence, not a template: he thinks "in terms of events, questlines, relationships". And: "Stories should
+also adapt to characters dying etc., questlines made impossible."
+
+Three layers, each feeding the next. **Relationships** say who cares about whom and why. They make **events**: small
+happenings with one choice. Events left open grow into **questlines** (§ What a questline is). What players do in
+them changes the relationships. All of it stands on the ledger and acts only through systems that exist.
+
+### Relationships
+
+| Between | Kept by | Kinds |
+| --- | --- | --- |
+| Townsfolk | Legends `Tie` (built) | friend, rival, couple, mentor, apprentice |
+| Houses | realm grudges, pacts and marriages (built) | grudge, pact, kin |
+| A player and a person | **new**: Legends ties with a player's end, keyed by `Characters.id` | friend, rival, couple (Legends family's marriage), mentor, apprentice, sworn (in a figure's service), nemesis (a rival wronged twice) |
+| A player and a house or faction | standing and titles (built, R8) | |
+
+A player's ties form from deeds, as townsfolk ties form from days together: carrying a figure's petition makes a
+friend; slaying their kin, exposing them or taking their title makes a rival. Each tie remembers the deed that made
+it, and its other end acts on it every season.
+
+**Epithets** (Ian's card): deeds earn a player one epithet the world uses ("the Kinslayer", "the Merciful",
+"Oathbreaker"), tagged with the realm's traits (`TraitTag`: cruel, just, generous...). Figures read it as they read
+each other's traits: a just reeve cools to a cruel player, a crafty one warms. Talk and rumours say it. A weightier
+deed replaces it.
+
+### Events
+
+An event is typed, cites the facts it rests on, and offers one choice by a verb the pack has.
+
+| From | Events | The choice |
+| --- | --- | --- |
+| A rival | slander (standing falls where it is heard), a bid against your title, blades on the road, poison at a feast, a knife in the night | heed the warning: guard, confront, expose, flee, pay |
+| A friend | a warning, a gift, an ask, an invitation | go, send, decline |
+| A death | a will read (an heirloom, coin or a place left to you), a funeral, an orphan's plea, a widow's claim | attend, take, refuse, take in |
+| A secret found | leverage over a figure | spend it once (back a claim, remit a tithe, free a prisoner, hand over an heirloom), or expose it |
+| Townsfolk ties | a quarrel that grows, a courtship, an apprentice's ambition, a sickness, a haunting (Legends' shades) | mediate, take a side, cure, lay to rest |
+| The road (Skyrim's world encounters) | a courier for you, a funeral procession of the season's dead, a raided caravan (R3), a prisoner under guard or a fugitive (R10), a duel between rival houses' men, exiles at a camp, pilgrims to a shrine, a beast's track to its lair | each its own verb |
+| A gathering | the calendar's feasts ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)), court days (R8), weddings and funerals seat figures in one place: plots ripen there, rivals meet, matches are made | attend |
+| The player's deeds (Skyrim's Story Manager) | a killing brings the kin's weregild demand or their blades; a famous deed a song, a challenger or a liege's summons; a crime seen the fence (R10) | answer |
+
+**Plots** (R1b's verb, *scheme*). Figures plot over seasons: murder, usurp, sway, slander, steal an heirloom. Traits
+and grudges start them (the crafty plot; the ambitious with a claim usurp; the cruel with a hot grudge murder). A plot
+moves on each world turn, can be found (a rumour, a letter taken, a confession in talk), and ends through events the
+realm already has (`PersonDied` by murder, `Usurped`, `ArtifactMoved`). Found, it is a hook: foil, warn, join or
+expose. Investigation gets its source here.
+
+**Plots on players** (Ian's card: anything, fairly warned). A figure with a grudge against a player may slander them,
+challenge them, send blades, poison them at a feast or come with a knife in the night. **A sign always comes first**
+that the player can read and act on: a friend's warning letter, a rumour, a stranger watching the house, a taster
+taken ill. No sign, no strike. Every strike can be met (a guard posted, a bed left empty, an antidote brewed), so it
+is fair as the player sees it.
+
+**How events reach the player** (Ian's card): **letters they answer**. `Words.letter` brings a sealed letter whose
+page ends in two or three replies, and picking one is the choice. Or a visitor at the gate, a scene on the road, a
+talk option. The Journal spread records each. No event window.
+
+**The storyteller.** Beside the season's questline budget, each player gets an event budget (defaults: one event a day
+near them at most, a quiet day after a loud one, and one plot a season per rival).
+
+### Questlines from events
+
+An event left open, or answered in a way that opens a road, becomes a questline through the director's archetypes. A
+plot found is an Investigation; a will with a disputed heirloom, an Inheritance; a rival's blades, a Vengeance (theirs
+on you, or yours on them); a quarrel that turns deadly, a figure arc. The director prefers a player's own friends and
+rivals for roles, so stories happen to people they know.
+
+### When the cast dies: stories adapt
+
+Nobody is essential. Anyone can die (of age, in a raid, by a plot, at a player's hand) and any war can end. A
+questline never breaks and never sits impossible in the Journal. `Director.adapt` reads the world as it is now and
+does one of three things: it lets the questline **stand**, **recasts** it, or **closes** it with an epilogue line.
+
+| What changed | What the questline does |
+| --- | --- |
+| A person in a role dies (patron, liege, holder, claimant, foe) | The role passes to whoever carries it now: the house's ruler, else their eldest living child, else their spouse, else the house's eldest. The letter says so ("my mother asked you; I ask it in her name"). A grudge passes to the heir, as the realm's grudges do |
+| The successor already plays another part | The world settled it (the claimant inherited, the heirloom came home): it closes |
+| The figure an arc is about dies | The arc ends with them: it closes |
+| A witness dies | What needed them drops; the rest stands if it still passes the checks |
+| An heirloom changes hands | Its rival is now the new holder's ruler; if it came home to the patron's house, it closes |
+| The war ends, or the patron's house dies out | It closes |
+| Too few roads remain | After adapting, a questline must still pass `Checks` (two endings by different verbs, every ref in the ledger). If it can't, it closes |
+
+A closed questline leaves its reason (a typed epilogue key) for the Journal. Deaths arrive two ways: each world turn's
+`PersonDied`, and deaths in play at once. A death the adaptation cannot absorb is still a new hook, and the next
+seasonal pass may open a questline from it. When a player kills a patron, the questline closes on that deed and the
+kin take it as a wrong done to them (a hook against the player, § Relationships).
+
+**Built (#1695, `story` `Adapt`).** `Director.adapt(open, now)` returns an `Adapted` per questline: `STANDS`,
+`RECAST` (each `Recast` names the role, the dead and the successor; `dropped` names the roads that needed the dead) or
+`CLOSED` with a `Closure` whose key (`story.closed.*`) is the Journal's epilogue. `StoryAdaptTest` plans at year 300
+and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 20 questlines stand, 30 are recast (patrons,
+holders and rivals passed to heirs; an heirloom's rival following it to its new house), and 32 close (16 because the
+patron's line ended, 7 with too few roads left, 6 with their figure, 2 with their war, 1 settled). Killing each
+planned patron outright passes the ask to kin 54 times and never leaves a questline standing. Houses dying young
+([#1562](https://github.com/cybersicilian/exilecraft/issues/1562)) drive most closures.
+
 ## At world creation
 
 1. The world plan and the history run as now (lore-generation § At world creation), and the ledger freezes.
@@ -328,7 +428,22 @@ wired in.
    budget. [#1662](https://github.com/cybersicilian/exilecraft/issues/1662)
 6. **The saga**: one central conflict per world, from its history, threaded across the act bands. Done when three
    seeds give three different sagas a test prints. [#1664](https://github.com/cybersicilian/exilecraft/issues/1664)
-7. **The DF yardstick** (`tools/df-yardstick/`): any time, beside the others. Done when it prints its three tables for
+7. **Stories adapt** (`story`): `Director.adapt` lets an open questline stand, recasts it, or closes it when its cast
+   dies or the world settles it. Done when a history run on past planning leaves every questline standing, recast
+   with checks passing, or closed with a reason. [#1695](https://github.com/cybersicilian/exilecraft/issues/1695),
+   landed 2026-12-01 (§ When the cast dies, Built).
+8. **Relationships with players**: Legends ties with a player's end, formed from deeds; earned epithets. Done when
+   ties form from deeds and the director casts a player's friends and rivals.
+   [#1696](https://github.com/cybersicilian/exilecraft/issues/1696)
+9. **Plots and secrets** (realm R1b): among figures and on players, a sign before every strike. Done when a seeded
+   history shows plots found and resolved and the director opens Investigations from them.
+   [#1697](https://github.com/cybersicilian/exilecraft/issues/1697)
+10. **Events and letters you answer**: the event catalogue and budget, `Words.letter` with replies, gatherings,
+    reactions to deeds. Done when a season of events stays in budget and one letter is answered in game.
+    [#1698](https://github.com/cybersicilian/exilecraft/issues/1698)
+11. **Road encounters**: scenes on Via Romana roads from the season's ledger. Done when a road shows two kinds in
+    game. [#1699](https://github.com/cybersicilian/exilecraft/issues/1699)
+12. **The DF yardstick** (`tools/df-yardstick/`): any time, beside the others. Done when it prints its three tables for
    one DF legends export against our seeded runs, and each confirmed gap is a realm issue.
    [#1665](https://github.com/cybersicilian/exilecraft/issues/1665)
 
@@ -340,4 +455,8 @@ wired in.
 | Jev | Exile AI wraps Jev: one core of generative features, with Jev as its judge (Ian, 2026-12-01) |
 | Writer | Claude Opus 5.5 (Ian, 2026-12-01, question card) |
 | Dwarf Fortress | The yardstick: a dev-time comparison with DF legends exports. DF never ships or runs per world (Ian, 2026-12-01, question card) |
+| Emergent stories | Skyrim-style quests, and emergent events like CK3 and Skyrim, as events, questlines and relationships; stories adapt when characters die (Ian, 2026-12-01) |
+| How events reach players | Letters you answer, visitors, scenes and talk; no event window (Ian, 2026-12-01, question card) |
+| Reputation | One earned epithet, tagged with realm traits, that figures, talk and rumours read (Ian, 2026-12-01, question card) |
+| Plots on players | Anything, fairly warned: up to poison at a feast or a knife in the night, always after a sign the player can act on (Ian, 2026-12-01, question card) |
 | Defaults (README rule 10; Ian can overrule any) | Write ahead of the players, not all at once; the Ledger's Journal spread and atlas pins, no quest log; figure arcs without followers; one saga per world; a storyteller budget of two new questlines per realm a season |
