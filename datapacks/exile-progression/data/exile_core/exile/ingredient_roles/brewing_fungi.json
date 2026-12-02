@@ -1,0 +1,16 @@
+{
+  "role": "#exile_core:brewing_fungi",
+  "stands_for": [
+    "minecraft:nether_wart",
+    "#c:crops/nether_wart"
+  ],
+  "recipes": [
+    "*"
+  ],
+  "except": [
+    "minecraft:nether_wart_block",
+    "minecraft:red_nether_bricks",
+    "quark:building/crafting/compressed/*",
+    "mysticalagriculture:nether_agglomeratio"
+  ]
+}

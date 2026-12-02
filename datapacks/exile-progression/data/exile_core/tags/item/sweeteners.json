@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:sugar",
+    {
+      "id": "complicated_bees:honey_droplet",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:sugar_brown",
+      "required": false
+    }
+  ]
+}

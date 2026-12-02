@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.wanderers;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.HashMap;
@@ -78,7 +79,7 @@ public final class WanderersEvents {
             if (!e.met) {
                 e.met = true;
                 data.setDirty();
-                ChronicleData.record(level, "wanderer_met", lair, Map.of("who", player.getGameProfile().getName(),
+                ChronicleData.record(level, "wanderer_met", lair, Map.of("who", Characters.name(player),
                         "wanderer", s.title(), "band", s.band().title()), List.of(player.getUUID()), false);
             }
         }
@@ -124,7 +125,7 @@ public final class WanderersEvents {
             WandererData.Entry e = data.entry(w.specId());
             if (e == null || e.ended) return;
             e.ended = true;
-            e.endedBy = killer instanceof Player p ? p.getGameProfile().getName() : "the deep itself";
+            e.endedBy = killer instanceof Player p ? Characters.name(p) : "the deep itself";
             e.endedDay = ChronicleData.day(level.getServer());
             data.setDirty();
             LIVE.remove(e.spec.id());
@@ -138,7 +139,7 @@ public final class WanderersEvents {
             e.kills++;
             data.setDirty();
             ChronicleData.record(level, "wanderer_killed", player.blockPosition(),
-                    Map.of("who", player.getGameProfile().getName(), "wanderer", e.spec.title(), "band", e.spec.band().title()),
+                    Map.of("who", Characters.name(player), "wanderer", e.spec.title(), "band", e.spec.band().title()),
                     List.of(player.getUUID()), false);
         }
     }

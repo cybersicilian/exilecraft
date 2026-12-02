@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.house;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.HouseScan;
@@ -79,7 +80,7 @@ public final class Houses {
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
-                HouseData.House h = HouseData.get(p.server).of(p.getUUID());
+                HouseData.House h = HouseData.get(p.server).of(Characters.id(p));
                 setScore(p, h == null ? 0 : h.score);
                 if (h != null) h.rescanAtMs = System.currentTimeMillis();
             }
@@ -152,17 +153,17 @@ public final class Houses {
     /** Makes the house around {@code bed} the player's home (or tells them, in the world, why it isn't one). */
     public static void claim(ServerPlayer player, ServerLevel level, BlockPos bed) {
         HouseData data = HouseData.get(player.server);
-        HouseData.House old = data.of(player.getUUID());
+        HouseData.House old = data.of(Characters.id(player));
         boolean same = old != null && bed.equals(old.bed) && level.dimension().location().toString().equals(old.dimension);
         if (same && old.found()) return; // sleeping in your own bed again: nothing to say
         Scanned s = scan(level, bed, System.currentTimeMillis());
-        HouseData.House h = data.claim(player.getUUID());
+        HouseData.House h = data.claim(Characters.id(player));
         h.dimension = level.dimension().location().toString();
         h.bed = bed;
         apply(h, s);
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
-        LAST_SCAN.put(player.getUUID(), System.currentTimeMillis());
+        LAST_SCAN.put(Characters.id(player), System.currentTimeMillis());
         setScore(player, h.score);
         Ledger.syncHud(player, false);
         if (s.house().valid()) {
@@ -201,7 +202,7 @@ public final class Houses {
         HouseData data = HouseData.get(server);
         long now = System.currentTimeMillis();
         for (HouseData.House h : List.copyOf(data.all())) {
-            ServerPlayer owner = server.getPlayerList().getPlayer(h.owner);
+            ServerPlayer owner = Characters.awake(server, h.owner);
             boolean change = h.rescanAtMs > 0 && now >= h.rescanAtMs;
             boolean settle = h.settleAtMs > 0 && now >= h.settleAtMs;
             boolean periodic = owner != null && now - LAST_SCAN.getOrDefault(h.owner, 0L) >= PERIODIC_MS;
@@ -262,7 +263,7 @@ public final class Houses {
     /** A player disputes what one of their rooms is: one more judge call, when the typer allows it. */
     public static boolean contest(ServerPlayer player, int roomIndex) {
         HouseData data = HouseData.get(player.server);
-        HouseData.House h = data.of(player.getUUID());
+        HouseData.House h = data.of(Characters.id(player));
         if (h == null || roomIndex < 0 || roomIndex >= h.rooms.size()) return false;
         ServerLevel level = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(h.dimension)));
         if (level == null) return false;

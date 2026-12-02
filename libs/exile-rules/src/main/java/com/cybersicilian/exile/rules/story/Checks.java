@@ -1,0 +1,73 @@
+package com.cybersicilian.exile.rules.story;
+
+import com.cybersicilian.exile.rules.story.Objective.Carry;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+/**
+ * What every planned questline must satisfy before anyone sees it (docs/exile-ai.md § Checks): one to seven
+ * undertakings; two or more endings, each by a different verb and between them two approaches; every reference in
+ * the ledger; every objective one the server can test (a living person to talk to, a town to defend, an heirloom to
+ * recover); a living patron; titles of a house, or Reeve of a town.
+ */
+public final class Checks {
+    private Checks() {
+    }
+
+    public static List<String> check(Questline q, StoryWorld w) {
+        List<String> bad = new ArrayList<>();
+        int n = q.undertakings().size();
+        if (n < 1 || n > 7) bad.add(n + " undertakings");
+        if (q.endings().size() < 2) bad.add(q.endings().size() + " endings");
+        if (q.endings().stream().map(Ending::verb).distinct().count() != q.endings().size()) {
+            bad.add("two endings share a verb");
+        }
+        if (q.endings().stream().map(e -> e.verb().approach()).distinct().count() < 2) {
+            bad.add("every ending by one approach");
+        }
+        for (Ref r : q.refs()) if (!w.resolves(r)) bad.add("not in the ledger: " + r);
+        if (!q.role(Role.PATRON).map(w::alive).orElse(false)) bad.add("no living patron");
+        objectives(q).forEach(o -> {
+            if (!fits(o, w)) bad.add(o.verb() + " cannot act on " + o.target() + " carrying " + o.carry());
+            if (q.role(Role.FALLEN).filter(o.target()::equals).isPresent()) bad.add("the fallen as a target");
+        });
+        Stream.concat(q.undertakings().stream().flatMap(u -> u.rewards().stream()),
+                q.endings().stream().flatMap(e -> e.rewards().stream())).forEach(r -> {
+            if (r instanceof Reward.Title t && !(t.rank() == Reward.Title.Rank.REEVE
+                    ? t.of() instanceof Ref.TownRef : t.of() instanceof Ref.HouseRef)) {
+                bad.add(t.rank() + " of " + t.of());
+            }
+        });
+        return bad;
+    }
+
+    private static Stream<Objective> objectives(Questline q) {
+        return Stream.concat(
+                q.undertakings().stream().flatMap(u -> u.stages().stream()).flatMap(s -> s.objectives().stream()),
+                q.endings().stream().flatMap(e -> e.objectives().stream()));
+    }
+
+    static boolean fits(Objective o, StoryWorld w) {
+        Ref t = o.target();
+        boolean target = switch (o.verb().target()) {
+            case LAND -> t instanceof Ref.LandRef;
+            case LIVING -> t instanceof Ref.PersonRef && w.alive(t);
+            case ARTIFACT -> t instanceof Ref.ArtifactRef;
+            case TOWN -> t instanceof Ref.TownRef;
+            case ARTIFACT_OR_PROOF -> t instanceof Ref.ArtifactRef
+                    || (o.carry() == Carry.PROOF && t instanceof Ref.LandRef);
+        };
+        boolean moved = switch (o.carry()) {
+            case NONE -> o.verb() != Verb.DELIVER && o.verb() != Verb.ESCORT && o.with().isEmpty();
+            case HEIRLOOM -> o.verb() == Verb.DELIVER && o.with().filter(x -> x instanceof Ref.ArtifactRef).isPresent();
+            case PERSON -> o.verb() == Verb.ESCORT && o.with().filter(x -> x instanceof Ref.PersonRef && w.alive(x))
+                    .isPresent();
+            case PROOF -> o.verb() == Verb.TAKE || o.verb() == Verb.DELIVER;
+            case RELIEF, LEVY -> o.verb() == Verb.ESCORT;
+            case PETITION, ENVOY_OFFER, WEREGILD, WARNING -> o.verb() == Verb.DELIVER;
+        };
+        return target && moved;
+    }
+}

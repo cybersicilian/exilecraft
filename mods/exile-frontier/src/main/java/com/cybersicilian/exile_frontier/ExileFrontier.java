@@ -64,6 +64,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
         NeoForge.EVENT_BUS.register(FoundryStone.class);
         NeoForge.EVENT_BUS.register(CryoWake.class);
+        com.cybersicilian.exile_core.character.Characters.handOverAt(CryoWake.AT_POD);   // sleepers hand over at the pods
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);

@@ -51,6 +51,7 @@
     "create.WaterWheelFirstWorkMixin",
     "create.SteamEngineFirstWorkMixin",
     "create.SchematicannonFirstWorkMixin",
+    "create.TrainBuilderMixin",
     "create.ContraptionPaintMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",

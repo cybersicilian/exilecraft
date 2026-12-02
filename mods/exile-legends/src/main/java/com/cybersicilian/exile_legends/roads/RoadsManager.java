@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
@@ -229,7 +230,7 @@ public final class RoadsManager {
             if (walker instanceof TravelerEntity w && w.isAlive()) {
                 t.syncTo(t.fractionAt(w.getX(), w.getZ()), now);
                 for (Player p : level.players()) {
-                    if (!p.isSpectator() && p.distanceToSqr(w) <= COMPANY_RANGE * COMPANY_RANGE) t.walkedWith(p.getUUID(), CHECK_SECONDS);
+                    if (!p.isSpectator() && p.distanceToSqr(w) <= COMPANY_RANGE * COMPANY_RANGE) t.walkedWith(Characters.id(p), CHECK_SECONDS);
                 }
                 dirty = true;
                 if (t.progress(now) >= 0.98 || !t.isStay() && Math.hypot(w.getX() - t.toX, w.getZ() - t.toZ) < 6) {
@@ -366,7 +367,7 @@ public final class RoadsManager {
                 if (!escorts.isEmpty() && t.purse > 0) {
                     long each = Math.max(1, t.purse / escorts.size());
                     for (UUID u : escorts) {
-                        ServerPlayer p = server.getPlayerList().getPlayer(u);
+                        ServerPlayer p = Characters.awake(server, u);
                         if (p != null) {
                             giveCoins(p, each);
                             p.playNotifySound(SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.7F, 1.6F);
@@ -457,7 +458,7 @@ public final class RoadsManager {
             RoadsData.get(server).setDirty();
             if (source.getEntity() instanceof ServerPlayer killer) {
                 SettlementData towns = SettlementData.get(server);
-                towns.town(t.from).ifPresent(f -> feel(f.settlement, killer.getUUID(), Relationship.Event.HARMED));
+                towns.town(t.from).ifPresent(f -> feel(f.settlement, Characters.id(killer), Relationship.Event.HARMED));
                 towns.setDirty();
             }
             return;
@@ -485,15 +486,15 @@ public final class RoadsManager {
         }
         SettlementData towns = SettlementData.get(server);
         Relationship.Event wrong = t.role == Traveler.Role.PEDDLER ? Relationship.Event.THEFT : Relationship.Event.HARMED;
-        towns.town(t.from).ifPresent(f -> feel(f.settlement, killer.getUUID(), wrong));
-        if (t.to != null) towns.town(t.to).ifPresent(f -> feel(f.settlement, killer.getUUID(), wrong));
+        towns.town(t.from).ifPresent(f -> feel(f.settlement, Characters.id(killer), wrong));
+        if (t.to != null) towns.town(t.to).ifPresent(f -> feel(f.settlement, Characters.id(killer), wrong));
         towns.setDirty();
         String kind = switch (t.role) {
             case PEDDLER -> "peddler_robbed";
             case REFUGEE -> "refugees_slain";
             case PILGRIM -> "pilgrims_slain";
         };
-        if (t.merchant == null) record(level, kind, at, Map.of("who", killer.getGameProfile().getName(), "from", t.fromName,
+        if (t.merchant == null) record(level, kind, at, Map.of("who", Characters.name(killer), "from", t.fromName,
                 "to", t.toName, "count", String.valueOf(t.people)), List.of(killer.getUUID()), t.role != Traveler.Role.PEDDLER);
     }
 
@@ -517,8 +518,8 @@ public final class RoadsManager {
 
     static String names(MinecraftServer server, List<UUID> players) {
         return players.stream().map(u -> {
-            ServerPlayer p = server.getPlayerList().getPlayer(u);
-            return p != null ? p.getGameProfile().getName() : "a stranger";
+            ServerPlayer p = Characters.awake(server, u);
+            return p != null ? Characters.name(p) : "a stranger";
         }).collect(Collectors.joining(" and "));
     }
 

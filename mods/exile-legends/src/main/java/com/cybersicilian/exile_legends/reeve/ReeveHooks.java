@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.reeve;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -155,7 +156,7 @@ public final class ReeveHooks implements TownEvents.Listener {
         if (ask == null) return false;
         int took = ReeveRules.deliver(ask, stack.getCount());
         if (took <= 0) return false;
-        ask.givers.merge(player.getUUID(), took, Integer::sum);
+        ask.givers.merge(Characters.id(player), took, Integer::sum);   // thanked by character (ReliefHooks#closed)
         if (!player.getAbilities().instabuild) stack.shrink(took);
         s.market.addStock(ask.commodity, took);
         SettlementData.get(server).setDirty();
@@ -175,10 +176,10 @@ public final class ReeveHooks implements TownEvents.Listener {
             if (player instanceof ServerPlayer sp) Cue.read(sp, List.of(Component.translatable("exile_legends.relief.met", s.name)));
             return true;
         }
-        for (Townsperson p : s.people) p.feel(player.getUUID(), Relationship.Event.WORK_ORDER_DONE);
+        for (Townsperson p : s.people) p.feel(Characters.id(player), Relationship.Event.WORK_ORDER_DONE);
         String what = what(ask);
         FolkData folk = FolkData.get(server);
-        for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("ask_met", 4, day, 6, player.getUUID(), what), day);
+        for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("ask_met", 4, day, 6, Characters.id(player), what), day);
         folk.setDirty();
         Towns.chronicle(server, town.get(), "ask_met",
                 Map.of("who", player.getName().getString(), "town", s.name, "what", what),

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile.rules.EngineeringLedger;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.carry.Carrying;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -37,7 +38,7 @@ public final class MachineBuilding {
         BlockPos pos = event.getPos();
         BlockEntity be = level.getBlockEntity(pos);
         if (be != null) {
-            be.setData(CompatAttachments.MACHINE_OWNER, player.getUUID());
+            be.setData(CompatAttachments.MACHINE_OWNER, Characters.id(player));
             be.setChanged();
         }
         double xp = ledger(player).place(id.toString(), positionKey(level, pos), machine.build());
@@ -47,7 +48,7 @@ public final class MachineBuilding {
     /**
      * A machine at {@code pos} finished {@code recipeId}. Pays its owner the machine's {@code first_run} XP times the
      * firsts multiplier the first time they run that recipe; afterwards nothing. Call on the server thread. Returns the
-     * XP given. Nothing is recorded while the owner is offline, so they still get it on a later run.
+     * XP given. Nothing is recorded while the owner is offline or asleep, so they still get it on a later run.
      */
     public static long firstRun(ServerLevel level, BlockPos pos, ResourceLocation recipeId) {
         BlockEntity be = level.getBlockEntity(pos);
@@ -55,7 +56,7 @@ public final class MachineBuilding {
         MachineXpTable.Machine machine = MachineXpTable.INSTANCE.get(BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock()));
         if (machine == null || machine.firstRun() <= 0) return 0;
         UUID ownerId = be.getData(CompatAttachments.MACHINE_OWNER);
-        ServerPlayer owner = level.getServer().getPlayerList().getPlayer(ownerId);
+        ServerPlayer owner = Characters.awake(level.getServer(), ownerId);   // a sleeper earns nothing for its machine
         if (owner == null) return 0;
         double xp = ledger(owner).firstRun(recipeId.toString(), machine.firstRun());
         return xp > 0 ? ExileXp.award(owner, Skill.ENGINEERING, xp) : 0;

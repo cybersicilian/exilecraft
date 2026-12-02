@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.RankNames;
 import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
 import com.cybersicilian.exile.rules.realm.people.TraitTag;
+import com.cybersicilian.exile.rules.realm.world.Feature.Kind;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
 
@@ -100,7 +101,7 @@ public final class RealmFixture {
         }
     }
 
-    private static double d2(double[] a, double[] b) {
+    static double d2(double[] a, double[] b) {
         return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]);
     }
 
@@ -126,7 +127,7 @@ public final class RealmFixture {
         return out;
     }
 
-    private static CultureId peopleAt(double[] xy) {
+    static CultureId peopleAt(double[] xy) {
         if (xy[0] > 0.72) return HOLLOWED;
         if (xy[0] < 0.3) return xy[1] < 0.5 ? ARTIFICER : GLEANING;
         return SETTLER;
@@ -152,7 +153,8 @@ public final class RealmFixture {
                         List.of("fall", "grove", "water", "reach", "hollow", "mantle", "mere", "spire", "wick",
                                 "moor", "ford", "field", "holt", "combe", "ley", "stead", "wood", "gate", "crest",
                                 "well")),
-                List.of("#c:ingots/iron", "#c:ingots/silver", "#c:gems/amethyst")));
+                List.of("#c:ingots/iron", "#c:ingots/silver", "#c:gems/amethyst"),
+                List.of(Kind.FORD, Kind.CONFLUENCE, Kind.HARBOUR, Kind.RIVER)));
         m.put(HOLLOWED, new Culture(HOLLOWED, SuccessionLaw.APPOINTED, 300, 220, -10, 1000, true, true, 80, 1, 20,
                 140, 3, true, new TreeSet<>(Set.of(HOLLOWED)), new TreeSet<>(Set.of(SETTLER)), List.of("ridge", "marsh"),
                 weights(3, 0, 4, 1, 4, 0, 0, 4, 1, 3),
@@ -166,8 +168,9 @@ public final class RealmFixture {
                                 "the Cold ", "the Sunken ", "the Veiled ", "the Bleak ", "the Waning ", "the Grey "),
                         List.of("Choir", "Ring", "Bell", "Lantern", "Vigil", "Crown", "Mask", "Hand", "Door", "Well",
                                 "Tide", "Lamp")),
-                List.of("#c:ingots/lead", "#c:gems/obsidian")));
+                List.of("#c:ingots/lead", "#c:gems/obsidian"), List.of(Kind.CAVE, Kind.CRATER, Kind.MARSH)));
         m.put(ARTIFICER, faction(ARTIFICER, SuccessionLaw.ELECTIVE, friendly, List.of("ridge", "coast"),
+                List.of(Kind.ORE, Kind.PASS, Kind.HARBOUR),
                 names("Works", "Guildhold", "Grand Works", "Foreman", "Guildmaster", "Archwright",
                         List.of("Cogsworth", "Brassa", "Tinne", "Rivet", "Gimble", "Solder", "Ferrule", "Tappet",
                                 "Wicket", "Sprocket", "Cotter", "Bezel", "Pinion", "Ratchet", "Shim", "Tamper",
@@ -180,6 +183,7 @@ public final class RealmFixture {
                                 "ward", "crank")),
                 List.of("#c:ingots/copper", "#c:ingots/brass")));
         m.put(GLEANING, faction(GLEANING, SuccessionLaw.ELDEST_KIN, friendly, List.of("marsh", "forest"),
+                List.of(Kind.FLOODPLAIN, Kind.MARSH, Kind.RIVER),
                 names("Glean", "Reach", "Great Reach", "Gleaner", "Reachwarden", "Harvest-Queen",
                         List.of("Reed", "Barley", "Wick", "Sorrel", "Tansy", "Hollin", "Clover", "Rowan", "Sedge",
                                 "Yarrow", "Fennel", "Heather", "Bryony", "Teasel", "Burdock", "Mallow", "Rue", "Sloe",
@@ -197,15 +201,15 @@ public final class RealmFixture {
                                 "Parallax", "Nadir", "Meridian", "Azimuth", "Halo", "Corona", "Perigee", "Solstice",
                                 "Equinox", "Gnomon"),
                         List.of("the Starwatch"), List.of("the Far ", "the High ", "the Long "),
-                        List.of("Watch", "Vigil", "Orrery")), List.of("#c:gems/quartz")));
+                        List.of("Watch", "Vigil", "Orrery")), List.of("#c:gems/quartz"), List.of(Kind.PEAK)));
         return new TurnConfig(RealmVersion.CURRENT, seed, m, Tuning.DEFAULTS);
     }
 
     private static Culture faction(CultureId id, SuccessionLaw law, Set<CultureId> friendly, List<String> prefers,
-                                   RankNames names, List<String> materials) {
+                                   List<Kind> settlesBy, RankNames names, List<String> materials) {
         return new Culture(id, law, 150, 120, 20, 600, false, false, 160, 2, 16, 160, 3, true,
                 new TreeSet<>(friendly), new TreeSet<>(), prefers, weights(2, 2, 2, 3, 1, 2, 3, 1, 2, 3), names,
-                materials);
+                materials, settlesBy);
     }
 
     private static SortedMap<TraitTag, Integer> weights(int... w) {

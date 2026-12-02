@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat.cif;
 
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.Optional;
@@ -69,7 +70,7 @@ public final class FishTrapsGameTest {
         if (FishTraps.takeSetter(h.getLevel(), at).isPresent()) { h.fail("no trap was set, so none should be remembered"); return; }
         ServerPlayer trapper = angler(h, "netter_50", "fishing.cast_net", FishTraps.FISH_TRAPS);
         if (!FishTraps.set(h.getLevel(), at, trapper)) { h.fail("Fish Traps should make the net a trap"); return; }
-        if (!FishTraps.takeSetter(h.getLevel(), at).equals(Optional.of(trapper.getUUID()))) {
+        if (!FishTraps.takeSetter(h.getLevel(), at).equals(Optional.of(Characters.id(trapper)))) {
             h.fail("the trap should remember who set it"); return;
         }
         if (FishTraps.takeSetter(h.getLevel(), at).isPresent()) { h.fail("a taken trap mark is gone from the world"); return; }

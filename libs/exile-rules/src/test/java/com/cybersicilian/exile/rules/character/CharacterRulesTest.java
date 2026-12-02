@@ -102,4 +102,17 @@ class CharacterRulesTest {
         assertTrue(r.retire(first));
         assertEquals(1, r.sleepers().size());
     }
+
+    @Test
+    void factionRacesCarryPrejudice() {
+        Species kobold = new Species("kobold", "Kobold", "", "Kin of the Warrens", "", "Distrusted", "", "settler",
+                Effects.NONE, "exile_legends:kobolds", Map.of(Species.TOWNSFOLK, -10));
+        assertTrue(kobold.hasKin());
+        assertEquals(-10, kobold.regard(Species.TOWNSFOLK));
+        assertEquals(Species.KIN_REGARD, kobold.regard("exile_legends:kobolds"));   // its own envoys warm to it
+        assertEquals(0, kobold.regard("exile_legends:deep_ones"));                  // other factions: no view
+        Species human = new Species("human", "Human", "", "Many hands", "", "", "", "settler", Effects.NONE);
+        assertFalse(human.hasKin());
+        assertEquals(0, human.regard(Species.TOWNSFOLK));
+    }
 }
