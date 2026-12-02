@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:01 MST, by local-agent-mode-eng-journal: Bestiary: favourite foods are learned by offering them (f65a2e21, not pushed). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:01 MST, by local-agent-mode-eng-journal: Reset for Ian ("Let's get all current changes wried in, reset the server and client"; "Fresh world"). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -95,7 +95,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Zombie villagers are zombie townsfolk** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id. Compiled, unit tested, not seen in a client.
 
-2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
+2026-12-02: **The playtest server is up on a fresh world** (Done 14:01, `PLAY_WORLD=playtest-2026-12-02`, the old `playtest` folder untouched; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` starts it with `PLAY_WORLD` set (the default is the old `playtest`), `stop`, `cmd TEXT`. While it runs it holds the game slot. Jars: buildMods of 2f72b600 (13:05) and Tide of 13:37; `fg27-test-all` has the same jars (checked byte for byte, but no client has joined yet). Later commits (#1807, #1708, #1812, #1815 and others) are not in them, so a newer `exile_core`, `exile_wilderness` or `exile_legends` must go to both. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
@@ -277,7 +277,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-5f41cb` — Bestiary: favourite foods are learned by offering them (f65a2e21, not pushed). **Next:** #1817: a client look and a GameTest. **Issues:** opened #1817.
+- **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-7b4be3` — Reset for Ian ("Let's get all current changes wried in, reset the server and client"; "Fresh world").
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
