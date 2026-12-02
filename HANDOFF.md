@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:16 MST, by local-agent-mode-eng-journal: Townsfolk, travellers, Frontier's 13 specialists and Legends' shades are drawn from the players' look kit with 3D hair, hats and clothes (e85f0698, #1749): pure `Casting` in exile-rules, Commons `Looks`/`FolkRenderer`/`… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:17 MST, by local-agent-mode-eng-journal: No decor palette places a block the ledger cuts (51072aa2, closed #1748): six Wilderness palettes swapped, and check_decor_palettes.py reads the generated ledger and runs in regen.sh --check (32 problems before, none of… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,6 +68,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 2026-12-02: **Townsfolk and other people are drawn by the character kit** (Ian: "use this character customizer engine for townsfolk, etc. too (and NPCs, etc. wherever possible)"; e85f0698, [#1749](https://github.com/cybersicilian/exilecraft/issues/1749); [townsfolk-and-merchants.md](docs/townsfolk-and-merchants.md) § Looks): townsfolk, travellers, the 13 specialists and shades are cast from the sleepers' look kit (32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742): 14 look slots, 48 clothes, 3D parts; unbooted too, [#1645](https://github.com/cybersicilian/exilecraft/issues/1645)) and wear 3D hair, hats and clothes (`FolkRenderer`, `FolkLayer`; tables and art in `tools/skins/folk*.py`). Builds and unit tests pass; not booted.
 
 2026-12-02: **The Wake Hall's library reads as a library, and its bays differ** (Ian; 4d3fb3a4, [#1521](https://github.com/cybersicilian/exilecraft/issues/1521); [DESIGN-CALLS.md](docs/progression/DESIGN-CALLS.md) § The library reads as a library): stalls, nooks and a loft (`foundry/WakeStalls`), four of every guide in uneven, mixed piles (`exile-rules` `Shelving`), a fate per cryopod and corner scenes (`WakeBays`), the walled-in supply barrels freed. New worlds only. Unit tests and both GameTests pass; seen only in offline renders with vanilla stand-ins, not in a client.
+
+2026-12-02: **No decor palette places a cut block** (Ian's yes; 51072aa2, closed [#1748](https://github.com/cybersicilian/exilecraft/issues/1748)): six Wilderness palettes swapped; `check_decor_palettes.py` reads the generated ledger and runs in `regen.sh --check`. New worlds only; not seen in a client.
 
 2026-12-02: **The Sunken Foundry uses the whole pack** (Ian; 23478dfa, [#1198](https://github.com/cybersicilian/exilecraft/issues/1198)): labyrinth rooms furnished by purpose from four decor palettes (`FoundrySuite`; `DecorPalettes` is Exile Core's now), twelve loot tables by place at Acts 1, 4 and 5 from `tools/progression/site_loot.py`. New worlds only. Builds; Foundry GameTests pass, two others fail ([#1746](https://github.com/cybersicilian/exilecraft/issues/1746), [#1556](https://github.com/cybersicilian/exilecraft/issues/1556)); not seen in a client.
 
@@ -159,7 +161,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
-- [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) Decor palettes place blocks the ledger cuts.
 - [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) The Wake Hall's library and bays: the first look in a client with the pack's mods, and `noGuideOnFirstLogin`.
 - [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) A queued GameTest run wipes the running one's world, then starts on its leftovers.
 - [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: a new world's look, Lootr chests, the Lens tour, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's client look; [#1747](https://github.com/cybersicilian/exilecraft/issues/1747) two boss GameTests.
@@ -226,7 +227,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:16 MST** · local-agent-mode-eng-journal · `h-13874b` — Townsfolk, travellers, Frontier's 13 specialists and Legends' shades are drawn from the players' look kit with 3D hair, hats and clothes (e85f0698, #1749): pure `Casting` in exile-rules, Commons `Looks`/`FolkRenderer`/`FolkLayer`, tables and art in `tools/ski… **Next:** Boot #1749's checks (best with #1645, the sleepers). **Issues:** opened #1749.
+- **2026-12-02 07:17 MST** · local-agent-mode-eng-journal · `h-4a3f22` — No decor palette places a block the ledger cuts (51072aa2, closed #1748): six Wilderness palettes swapped, and check_decor_palettes.py reads the generated ledger and runs in regen.sh --check (32 problems before, none of 11 palettes now). **Next:** See the capitals, ruins and homesteads' new pieces in a client with the next world (#1684, #602). **Issues:** closed #1748.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
