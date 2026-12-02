@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 20:45 MST, by local-agent-mode-eng-journal: Land structures start on dry land (on main at b269bde9; compiled, 189 exile-wilderness tests pass, not booted). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 21:02 MST, by local-agent-mode-eng-journal: #1697 landed (fd6b5c40): plots and secrets in the realm. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -214,11 +214,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 21:02 MST** · local-agent-mode-eng-journal · `h-2581cf` — #1697 landed (fd6b5c40): plots and secrets in the realm. **Next:** #1696 (player ties and epithets, pure rules first), then #1698 (events as letters; it stages plots' signs and strikes on players). **Issues:** opened #1702; closed #1697.
 - **2026-12-01 20:45 MST** · local-agent-mode-eng-journal · `h-2b55ea` — Land structures start on dry land (on main at b269bde9; compiled, 189 exile-wilderness tests pass, not booted). **Next:** One export on a fresh level of pack-run/worldmap-server (one game slot, ~40 min; level-name is now worldmap-land, datapacks must be mirrored into a fresh level) to check: wet sites by kind (land-only… **Issues:** opened #1683.
 - **2026-12-01 20:40 MST** · local-agent-mode-eng-journal · `h-fe4458` — #1637 lever 2 landed (f3d2d163): SphereField.point(blockX, blockZ, radius) keeps each thread's last column's sphere point, and every Sphere* read goes through it. **Next:** One game slot, fresh world: `/exile_wilderness sphere bench 9000` (and 2500), posted on #1637.
 - **2026-12-01 20:37 MST** · local-agent-mode-eng-journal · `h-777db0` — Ian's "make the world more land" / "go for 65% land" / "the starting ring starts with land" landed as 3a19db48 (#1673 levers 2 and 3; rules tested, not booted): boundary_sea.home holds continentalness inland within 1,000 blocks of the Foundry (easing off over… **Next:** Check 3a19db48 on a fresh world: the "Generated on the sphere: ...
 - **2026-12-01 20:36 MST** · local-agent-mode-eng-journal · `h-13a4d2` — Palette-only biomes built (#1654, 0472f864, landed 38fe66fd): #exile_wilderness:palette_only drives it; Exile Wilderness's TerraBlender region adds each tagged biome at a climate point nothing reaches (world/PaletteOnly: 5.0 on all six axes, offset 20), so it… **Next:** #1659: the ten drafted biomes, each a palette_only tag row plus a like row and ring entry; its export check now also covers #1654 (each appears only on its like ground). **Issues:** closed #1654.
-- **2026-12-01 20:34 MST** · local-agent-mode-eng-journal · `h-67defe` — #1637 lever 1 landed (77526e23). **Next:** On a fresh world, run `sphere bench 9000` (one game slot) and compare against BC2027's 1,193 ns a read and +14.5% a chunk.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
