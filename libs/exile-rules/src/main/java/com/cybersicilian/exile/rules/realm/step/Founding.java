@@ -22,6 +22,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Stream;
 
 /**
  * Step 12: a full, fed realm (people at 80% of its lands' capacity, fed 900‰ or better) sends settlers to the free site
@@ -95,14 +96,17 @@ final class Founding {
 
     /**
      * A land of the realm's own whose town is gone (razed or ravaged, #1700): a generation after it fell its survivors
-     * go back, full realm or not, before the realm reaches for new land, under the barony it still holds.
+     * go back, full realm or not, before the realm reaches for new land, under the barony it still holds: to the very
+     * place it stood once no one living remembers the ruin, else to another free site.
      */
     private static Optional<Settling.Site> home(Ctx x, Culture cu, List<LandId> lands, Set<Integer> taken) {
         Index ix = x.ix;
-        return Settling.best(cu, lands.stream().filter(l -> ix.towns(l).isEmpty() && !taken.contains(l.v()))
+        List<Land> own = lands.stream().filter(l -> ix.towns(l).isEmpty() && !taken.contains(l.v()))
                 .filter(l -> ix.sites().on(l).stream().filter(s -> s.settlement() && s.fell().isPresent())
                         .allMatch(s -> x.turn - s.fell().get().by().turn() >= GENERATION))
-                .map(ix.geo::land).toList(), (l, s) -> open(x, l, s));
+                .map(ix.geo::land).toList();
+        return Settling.best(cu, own, (l, s) -> open(x, l, s) && stood(ix, l, s).findAny().isPresent())
+                .or(() -> Settling.best(cu, own, (l, s) -> open(x, l, s)));
     }
 
     /**
@@ -110,11 +114,13 @@ final class Founding {
      * beast dens in; a ruin everyone has forgotten is a site like any other.
      */
     private static boolean open(Ctx x, Land l, Land.SiteSlot s) {
-        Index ix = x.ix;
-        Optional<Integer> slot = Optional.of(s.index());
-        return ix.sites().on(l.id()).stream().filter(k -> k.settlement() && k.slot().equals(slot))
-                .allMatch(k -> k.fell().filter(f -> x.turn - f.by().turn() > MEMORY).isPresent())
-                && ix.s.beasts().stream().filter(Beast::alive).map(b -> ix.sites().get(b.lair()))
-                .noneMatch(k -> k.land().equals(l.id()) && k.slot().equals(slot));
+        return stood(x.ix, l, s).allMatch(k -> k.fell().filter(f -> x.turn - f.by().turn() > MEMORY).isPresent())
+                && x.ix.s.beasts().stream().filter(Beast::alive).map(b -> x.ix.sites().get(b.lair()))
+                .noneMatch(k -> k.land().equals(l.id()) && k.slot().equals(Optional.of(s.index())));
+    }
+
+    /** The settlements that ever stood at this site. */
+    private static Stream<Site> stood(Index ix, Land l, Land.SiteSlot s) {
+        return ix.sites().on(l.id()).stream().filter(k -> k.settlement() && k.slot().equals(Optional.of(s.index())));
     }
 }

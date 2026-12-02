@@ -5341,10 +5341,13 @@ Ruins):
    resettles it, full or not, before reaching for new land, under the barony it kept.
 4. **No one builds on a ruin within memory.** For 30 years (the director's memory) settlers take another free site,
    so a fresh ruin stays a place to find, and they never build where a living beast dens. A forgotten ruin is a site
-   like any other. The first cut, which never built on any ruin, kept 15 heirlooms on `RealmHistoryTest`'s seed 1
-   (47 with no #1700 rules; the test wants 20 to 80) and left featured seeds 1 to 3 no ruin under 30 years old.
+   like any other, and the first a realm goes back to on its own land. The first cut, which never built on any ruin,
+   kept 15 heirlooms on `RealmHistoryTest`'s seed 1 (47 with no #1700 rules; the test wants 20 to 80) and left featured
+   seeds 1 to 3 no ruin under 30 years old.
 5. **The target is a handful.** Featured seeds 1 to 3 (40 lands, 300 years) each leave 3 to 15 ruins, and at least
    one has a ruin within the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
+   Histories are chaotic: over featured seeds 1 to 16, the probe's version of these rules left 3 to 15 ruins on 10
+   seeds, fewer than 3 on the other 6 and never more than 9, and 6 seeds had one within 30 years.
 
 ## RimWorld in Exile AI: one pace, riches, breaks, pasts (#1718-#1721; 2026-12-01)
 
