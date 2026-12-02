@@ -44,6 +44,7 @@ final class TownTalk {
         List<Talk.Option> options = new ArrayList<>();
         if (!e.getOffers().isEmpty()) options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop")));
         verb(player, e).ifPresent(v -> options.add(v.verb().button(v.context())));
+        Lettings.option(player, e).ifPresent(options::add);
         if (e.talkPerson(player.serverLevel()).isPresent()) {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
         }
@@ -79,6 +80,7 @@ final class TownTalk {
                 if (reply == null) e.listenTo(null);
                 else say(player, e, reply);
             });
+            case Lettings.RENT -> say(player, e, Lettings.rent(player, e));
             default -> { }
         }
     }

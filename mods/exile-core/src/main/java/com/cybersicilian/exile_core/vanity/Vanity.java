@@ -45,7 +45,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 /**
  * Vanity: four places mirroring the armour column and a cape place, in every inventory menu (vanilla's, Exile's, a worn
  * backpack's), each view placing them by its {@link VanityLayout}. What is in them is drawn instead of the armour, but
- * it gives nothing. Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and
+ * it gives nothing; only clothes and cloaks resist what they resist there ({@code resist/Resistances}). Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and
  * pattern; clothes ({@link Clothes}) are worn in the other four. Items tagged {@code exile_core:vanity_only} are
  * cosmetics the gear rule keeps out of the armour slots: equipping one puts it in its vanity place instead. Each place has a dye slot too ({@link Dyes}): what it holds
  * colours that row.

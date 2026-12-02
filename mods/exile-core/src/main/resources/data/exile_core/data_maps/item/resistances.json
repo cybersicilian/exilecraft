@@ -1,0 +1,171 @@
+{
+  "values": {
+    "exile_core:clothes/cap": {
+      "air": 1
+    },
+    "exile_core:clothes/wide_brim": {
+      "fire": 1
+    },
+    "exile_core:clothes/tricorn": {
+      "lightning": 1
+    },
+    "exile_core:clothes/tall_hat": {
+      "arcane": 1
+    },
+    "exile_core:clothes/beret": {
+      "cold": 1
+    },
+    "exile_core:clothes/kerchief": {
+      "air": 1
+    },
+    "exile_core:clothes/headscarf": {
+      "air": 1
+    },
+    "exile_core:clothes/hood": {
+      "cold": 1
+    },
+    "exile_core:clothes/skullcap": {
+      "arcane": 1
+    },
+    "exile_core:clothes/wool_hat": {
+      "cold": 1,
+      "fire": -1
+    },
+    "exile_core:clothes/headband": {
+      "fire": 1
+    },
+    "exile_core:clothes/circlet": {
+      "arcane": 1
+    },
+    "exile_core:clothes/spectacles": {
+      "acid": 1
+    },
+    "exile_core:clothes/eyepatch": {
+      "poison": 1
+    },
+    "exile_core:clothes/face_scarf": {
+      "air": 2
+    },
+    "exile_core:clothes/shirt": {
+      "poison": 1
+    },
+    "exile_core:clothes/smock": {
+      "acid": 1
+    },
+    "exile_core:clothes/tunic": {
+      "poison": 1
+    },
+    "exile_core:clothes/blouse": {
+      "arcane": 1
+    },
+    "exile_core:clothes/jerkin": {
+      "acid": 1
+    },
+    "exile_core:clothes/waistcoat": {
+      "decay": 1
+    },
+    "exile_core:clothes/doublet": {
+      "cold": 1
+    },
+    "exile_core:clothes/jacket": {
+      "cold": 1
+    },
+    "exile_core:clothes/long_coat": {
+      "cold": 1,
+      "acid": 1
+    },
+    "exile_core:clothes/robe": {
+      "arcane": 2,
+      "fire": -1
+    },
+    "exile_core:clothes/apron": {
+      "fire": 1,
+      "acid": 1
+    },
+    "exile_core:clothes/poncho": {
+      "acid": 1,
+      "cold": 1
+    },
+    "exile_core:clothes/shawl": {
+      "decay": 1
+    },
+    "exile_core:clothes/scarf": {
+      "air": 1,
+      "cold": 1
+    },
+    "exile_core:clothes/bandolier": {
+      "lightning": 1
+    },
+    "exile_core:clothes/tabard": {
+      "decay": 1
+    },
+    "exile_core:clothes/fur_mantle": {
+      "cold": 2,
+      "fire": -1
+    },
+    "exile_core:clothes/trousers": {
+      "poison": 1
+    },
+    "exile_core:clothes/work_trousers": {
+      "fire": 1
+    },
+    "exile_core:clothes/striped_trousers": {
+      "decay": 1
+    },
+    "exile_core:clothes/breeches": {
+      "acid": 1
+    },
+    "exile_core:clothes/baggy_trousers": {
+      "air": 1
+    },
+    "exile_core:clothes/kilt": {
+      "cold": 1
+    },
+    "exile_core:clothes/long_skirt": {
+      "arcane": 1
+    },
+    "exile_core:clothes/short_skirt": {
+      "fire": 1
+    },
+    "exile_core:clothes/leg_wraps": {
+      "poison": 1
+    },
+    "exile_core:clothes/shoes": {
+      "decay": 1
+    },
+    "exile_core:clothes/boots": {
+      "acid": 1
+    },
+    "exile_core:clothes/tall_boots": {
+      "poison": 1
+    },
+    "exile_core:clothes/sandals": {
+      "fire": 1,
+      "poison": -1
+    },
+    "exile_core:clothes/foot_wraps": {
+      "cold": 1
+    },
+    "exile_core:clothes/fur_boots": {
+      "cold": 2,
+      "fire": -1
+    },
+    "exile_core:clothes/clogs": {
+      "lightning": 1
+    },
+    "exile_core:cloak": {
+      "cold": 1
+    },
+    "create:copper_diving_helmet": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "create"
+        }
+      ],
+      "value": {
+        "pressure": 1
+      }
+    }
+  }
+}

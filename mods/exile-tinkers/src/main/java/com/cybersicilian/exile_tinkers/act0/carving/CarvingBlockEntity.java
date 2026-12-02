@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.knapping.CarveGrid;
@@ -205,7 +206,7 @@ public class CarvingBlockEntity extends BlockEntity {
             ForgeQuality grade = CarveGrid.grade(work.nicks(), clean, masterwork);
             int hash = material.indexOf('#');
             ResourceLocation base = ResourceLocation.parse(hash < 0 ? material : material.substring(0, hash));
-            part.set(Forge.FORGED.get(), Forged.byHand(grade, player.getGameProfile().getName(), base, craft));
+            part.set(Forge.FORGED.get(), Forged.byHand(grade, Characters.name(player), base, craft));
         });
         Carved marks = new Carved(work.piece(), work.missing(), work.rough());
         if (marks.marked()) {

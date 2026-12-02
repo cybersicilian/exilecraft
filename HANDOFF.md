@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:47 MST, by claude-code: #80 audited item by item. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:52 MST, by local-agent-mode-eng-journal: Traits show icons on the Ledger's Self page (Ian: "traits need icons"; d9b35b83, #1733). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,17 +66,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **The inventory panel is as tall as its open rows** (Ian: "Yes, shrink it"; [#1795](https://github.com/cybersicilian/exilecraft/issues/1795)). `inventory/InventoryRows` closes Exile's inventory up over pack and own rows not open, `PackInventoryScreen.cut` does the same for your own rows with a backpack worn; both grow as pockets and packs open rows. Built, unit-tested, not seen in a client. Detail: [hud-and-inventory.md](docs/handoff/hud-and-inventory.md).
+2026-12-02: **Every species has its own body, and the creation sheet has icons** (Ian; c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802), [#1733](https://github.com/cybersicilian/exilecraft/issues/1733); [characters.md](docs/characters.md) § Species bodies): builds and `LookKitTest` passes, not seen in a client. Cloaks and held items don't follow the build yet, and Coilkin still have legs.
 
-2026-12-02: **Streams and rivers are wider** (Ian; [worldgen.md](docs/worldgen.md) § Streams): 4 blocks only at a creek's head, 32 at the widest. Unit tests pass; not seen in a world, needs a fresh one ([#1579](https://github.com/cybersicilian/exilecraft/issues/1579)).
+2026-12-02: **The inventory panel is as tall as its open rows** (Ian: "Yes, shrink it"; [#1795](https://github.com/cybersicilian/exilecraft/issues/1795)). `inventory/InventoryRows` closes Exile's inventory up over pack and own rows not open, `PackInventoryScreen.cut` does the same for your own rows with a backpack worn; both grow as pockets and packs open rows. Built, unit-tested, not seen in a client. Detail: [hud-and-inventory.md](docs/handoff/hud-and-inventory.md).
 
 2026-12-02: **Speech bubbles are dark panels, Jade's box is at the top left** (Ian; 3b1110fd; `cue/client/SpeechRenderer`, `pack/config/jade`): compiled, not seen in a client ([#672](https://github.com/cybersicilian/exilecraft/issues/672)).
 
 2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
-
-2026-12-02: **New icons for all 48 vanity clothes** (Ian; a39af03f, 92bcae45; [characters.md](docs/characters.md)); not seen in a client ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
-
-2026-12-02: **More day than night at every latitude** (Ian: the cycle "more "natural" at all latitudes", "more daylight than night especially in the starting area"; [sky.md](docs/sky.md) § More day than night): the sky's pole is turned off the Foundry, the sun shows half its seasonal climb and leans toward you. The Foundry has a day of its own (53% to 64% of the clock, sunrise in the map's east), the prime meridian's equator at an equinox is still vanilla's. Sky tests pass; not booted ([#1688](https://github.com/cybersicilian/exilecraft/issues/1688)).
 
 2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); 63 Exile Core items are redrawn to it from ChatGPT sheets (83da908e, `tools/textures/item_drafts.py`), not yet seen in a client ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
 
@@ -84,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 80 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 81 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -116,7 +112,8 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
-- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) medium: the creation sheet as icons (check who edits it), then Tinkers' 22 other modifiers without one; done when the issue's table is clear.
+- Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client (sheet, third person, hand); agents fix what he reports, then cloaks, held items and Coilkin.
+- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) small: Tinkers' 22 other modifiers without an icon; done when the issue's table is clear.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
@@ -157,7 +154,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1795](https://github.com/cybersicilian/exilecraft/issues/1795) The inventory panel at the height of its open rows: first client look.
 - [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
-- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are the creation sheet, trait and flaw lines, 22 Tinkers modifiers without an icon, and one client look at the 61 modifier and 135 trait icons, the Self page and the icon tooltips.
+- [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) Species bodies: the client look, and cloaks, held items and Coilkin's legs.
+- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 22 Tinkers modifiers without an icon, and one client look at the 61 modifier, 135 trait and 63 species icons, the Self page and the icon tooltips.
 - Static trees (#812): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) see the 2 Dec sweep in game ([#1375](https://github.com/cybersicilian/exilecraft/issues/1375) sepia fungus with it), [#1735](https://github.com/cybersicilian/exilecraft/issues/1735) trees built into structure templates.
 - [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry); [#1714](https://github.com/cybersicilian/exilecraft/issues/1714) gen_wake.py strips polished chalk's connected textures.
 - The sky over the globe ([docs/sky.md](docs/sky.md); done, not booted): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) boot and look check, [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) our night systems off the world clock, [#1691](https://github.com/cybersicilian/exilecraft/issues/1691) star drift through the year, Lantern's tilt option, other mods' suns.
@@ -252,6 +250,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 12:52 MST** · local-agent-mode-eng-journal · `h-cc1075` — Traits show icons on the Ledger's Self page (Ian: "traits need icons"; d9b35b83, #1733). **Next:** h-87f2b8 commits its flaw and background sprites, creation.txt and its skill_icons.py lines (until then a flaw row has no icon in a build from main); then look at the Self page in a client with the c…
 - **2026-12-02 12:47 MST** · claude-code · `h-291fda` — #80 audited item by item. **Next:** Ian answers the cures question (card c-ac62c3), then close #80. **Issues:** opened #1796.
 - **2026-12-02 12:44 MST** · local-agent-mode-eng-journal · `h-6dcaa0` — Streams and rivers are wider: 4 blocks only at a creek's head, 7 at 40 cells, 14 at 200, 32 from about 1,000 (drainage/overworld.json, DrainageConfig, docs/worldgen.md). **Next:** #1579: look at wide rivers in a fresh world.
 <!-- /composite:deltas -->

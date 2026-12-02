@@ -43,6 +43,8 @@ final class Draft {
     BackgroundLine background;
     final Set<String> boons = new LinkedHashSet<>(), flaws = new LinkedHashSet<>();
     Appearance look;
+    /** What a species without hair took off the look, for the next that has it. */
+    private final Map<String, Appearance.Pick> shed = new HashMap<>();
     /** The clothes picked, by vanity place ({@link Garment#PLACES}); the background's until one is. */
     private Map<String, Garment> clothes = Map.of();
     private boolean dressed;
@@ -65,9 +67,15 @@ final class Draft {
     String speciesId() { return species == null ? "" : species.id(); }
 
     void species(String id) {
+        String from = speciesId();
+        Appearance whole = look;
+        for (String slot : kit().form(from).bare()) {
+            if (whole.pick(slot).isNone()) whole = whole.with(slot, shed.getOrDefault(slot, Appearance.Pick.NONE));
+        }
         species = view.species().stream().filter(s -> s.id().equals(id)).findFirst().orElse(species);
         if (species != null) flaws.removeAll(species.spared());
-        look = kit().fit(look, speciesId(), rng);
+        for (String slot : kit().form(speciesId()).bare()) shed.put(slot, whole.pick(slot));
+        look = kit().become(whole, from, speciesId(), rng);
         renameIfRolled();
     }
 

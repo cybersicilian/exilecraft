@@ -137,6 +137,32 @@ A look becomes `Layers` and is baked into one texture by `look/client/LookBaker`
 falls back to the own skin. `python3 tools/skins/build.py` draws all of it (`features.py`, `hair_art.py`,
 `body_parts.py`; `--check` in CI) and writes `sleepers.json`.
 
+### Species bodies
+
+Ian, 2 Dec 2026: "player models should differ with species", and "not every species shares human proportions". A species
+is told by its body, not only its colours:
+
+- **Build**: how many times a human's the head, body, arms and legs are across, long and deep (`Build`, pure; every
+  species but the Human has one). `SpeciesBody` scales and moves the posed player model's parts, in the world
+  (`SpeciesBodyMixin`), in the hand (`SpeciesHandMixin`) and on the sheet's figure; armour, clothes, features and held
+  things follow the parts. A build keeps about a human's height, so the hitbox and eyes fit; only `generic.scale`
+  (Smallfolk, Torfolk) changes those. The own skin has the build too.
+- **Features**: the parts it is born with (a Kobold's stubs, long muzzle, belly and tail). Picking the species puts them
+  on and takes the last one's off (`LookKit.become`); a rolled look always has something of its own in those slots. Any of
+  them can be changed or taken off on the Look page.
+- **Bare slots**: scaled, shelled and stony folk have no hair or beard unless picked. What they took off comes back with
+  the next species that has it.
+
+The table is `tools/skins/forms.py`, written as `forms` in `sleepers.json`; it fails on a species without a form.
+`python3 tools/skins/build.py --species out.png` draws every one, front and back.
+
+### Icons on the sheet
+
+Ian, 2 Dec 2026: "Species, backgrounds, traits good and bad, all need icons" (docs/feedback.md § Icons before words). Every
+row of the lists has one, and so do the names on the sheet at the right. A species' is its own head, drawn live from
+`LookKit.portrait` (`Figure.portrait`), so it can't differ from the body. Backgrounds (`background/<id>`), boons
+(`perk/<id>`) and flaws (`flaw/<id>`) are sprites from `tools/skills/skill_icons.py`, whose `--check` fails on one without.
+
 ### Boxes
 
 Ian, 2 Dec 2026: "better assets for this, and consider 3d layers". What stands clear of the body is boxes on the player
@@ -160,7 +186,7 @@ the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/R
 designs that need no pattern item. It starts on the background's clothes (`exile/characters/clothes.json`) and follows
 the background until something is picked; **Roll clothes** draws some at random.
 
-They are looks only: items in the vanity places, drawn over armour, giving nothing. The sheet's are given once, into
+They are items in the vanity places, drawn over armour, and give only their resistances (docs/resistances.md). The sheet's are given once, into
 empty places (`Wardrobe.dress`). A lost one is remade: a cap, a shirt, trousers or shoes on the stump, then any other
 of its place at Chipped's workbench; a dye recolours it (`exile_core:dye_clothes`). Using one puts it on.
 
@@ -416,6 +442,24 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 | Vertigo | At the edge of a drop of 10 blocks or more, you can only creep. | Myrmid | Cartographer |
 
 `python3 tools/skills/check_traits.py` checks that species, backgrounds, boons, flaws, icons and code agree.
+
+## Wherever you are shown
+
+A player is shown as their character: the look they built (body, boxes, species build) and the name they chose (Ian,
+2 Dec 2026: "obituary and any other surfaces should show my character as rendered; with the name I chose").
+
+- **Without the entity**: the server tells every client each online account's face (`CharacterNet.Faces`: name, species,
+  look) at login and at every wake, so `KnownFaces` draws the tab list, chat heads, player heads and any skin asked for
+  by account (`PlayerInfo#getSkin`, `SkinManager#getInsecureSkin`) in the character's look. The creation sheet's own
+  skin is still the account's.
+- **Stand-ins**: a client player made for a screen takes its account's face as it is made, so every layer draws it.
+- **The dead**: a GraveStone death keeps the character's `Likeness` (name, species, look, vanity), so its obituary,
+  grave and skull show who died, as they looked then. A death from before that shows the account's character now
+  in the obituary.
+- **Names**: the nameplate, chat and death messages (`NameFormat`); signed books; maker's marks, chronicle lines,
+  memorials, storied items, discoveries and town charters (`Characters.name`); other mods' books, letters, codices,
+  safes and parcels (Exile Compat's `names.ChosenNameMixin`, display uses only). The tab list keeps the account in grey
+  after the name; commands, logs and anything a mod compares by name keep the account's.
 
 ## Levers (data format)
 

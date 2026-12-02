@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.memorial;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.hooks.PlaceNames;
@@ -57,12 +58,12 @@ public class CarvingChiselItem extends Item {
             Optional<Chronicle.Entry> entry = chronicle.byId(memorial.shown());
             if (entry.isEmpty()) return InteractionResult.CONSUME;
             String line = ChronicleTemplates.INSTANCE.render(entry.get());
-            memorial.carve(entry.get().id(), line, player.getName().getString());
+            memorial.carve(entry.get().id(), line, Characters.name(player));
             context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
             level.playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
             Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos), SoundEvents.STONE_PLACE, 0.6F, 0.8F,
                     new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, level.getBlockState(pos)), 12);
-            ChronicleData.record(level, "memorial_carved", pos, Map.of("who", player.getName().getString(),
+            ChronicleData.record(level, "memorial_carved", pos, Map.of("who", Characters.name(player),
                     "where", PlaceNames.of(level, pos)), List.of(player.getUUID()), false);
             return InteractionResult.CONSUME;
         }
