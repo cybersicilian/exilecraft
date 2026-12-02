@@ -1,0 +1,37 @@
+{
+  "_comment": "The binder role (docs/progression/design-calls-ingredient-roles.md): what holds things together where a recipe asked for a slime ball as glue. Exile Core's IngredientRoles points those slots here (exile/ingredient_roles/binders.json).",
+  "replace": false,
+  "values": [
+    "minecraft:slime_ball",
+    {
+      "id": "#c:slime_balls",
+      "required": false
+    },
+    {
+      "id": "#c:slimeballs",
+      "required": false
+    },
+    {
+      "id": "#c:foods/dough",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rice_ball",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rice_ball",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:steamed_sticky_rice",
+      "required": false
+    },
+    {
+      "id": "alexscaves:pewen_sap",
+      "required": false
+    },
+    "exile_core:hide_glue",
+    "exile_core:congealed_blood"
+  ]
+}

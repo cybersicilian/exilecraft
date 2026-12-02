@@ -1,0 +1,18 @@
+{
+  "_comment": "Slime ball as the thing that sets a jelly: jellos, jellies, puddings, marshmallow. docs/progression/design-calls-ingredient-roles.md",
+  "role": "#exile_core:gelling_agents",
+  "stands_for": [
+    "minecraft:slime_ball",
+    "#c:slime_balls",
+    "#c:slimeballs"
+  ],
+  "recipes": [
+    "fruitsdelight:mixing/*_jello",
+    "twilightdelight:cooking/*_jelly",
+    "goetydelight:cooking/ectoplasm_jelly",
+    "goetydelight:cooking/void_gel_jelly_block",
+    "goetydelight:cooking/sweet_berry_pudding",
+    "amcdelight:cooking/hemolymph_jelly",
+    "create_confectionery:marshmallow_recipe"
+  ]
+}

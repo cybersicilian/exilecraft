@@ -217,6 +217,18 @@ carry a count dated 2026-12-01, from that day's scan of 4,440 recipes (it counts
 | Titanium | What takes rocket exhaust: nozzles | Hull plates, tier gates | 1: the titanium nozzle. The magnetic stabilizer keeps its own titanium casing; its two loose plates went to iron (C17) |
 | Aluminium | Light airframes and rocket hulls: what flies | | 3: the spidertron, its remote and the sputnik; the flight tiara and focus are C17's open move |
 
+**Shared roles, on purpose (#1631).** A metal owns its part role alone. A few everyday jobs are the other way round:
+several materials fill one job, each from a different road (rule 13's lens), so a player can do the job the way
+their game is going. They are role tags that Exile Core's `IngredientRoles` points recipes at, only where the item
+does that job ([design-calls-ingredient-roles.md](design-calls-ingredient-roles.md)). They pass the swap test because
+the roads differ (where you get it, what you risk), not the numbers. A material that exists only to be one more road
+to a shared role (hide glue, congealed blood) has the road as its signature.
+
+| Role tag | Job | Members and their roads |
+| --- | --- | --- |
+| `#exile_core:binders` | Holds things together: leads, glue, tape, sealant, bobbers, book binding | Slime ball (fight slimes, Act 1), dough (kitchen, Act 0), rice balls and sticky rice (paddy and kitchen, Act 2), pewen sap (forage, Act 2), hide glue (husbandry: hooves in the pot, Act 1), congealed blood (blood magic: the Ara Vitae, Act 5) |
+| `#exile_core:gelling_agents` | Sets a jelly: jellos, jellies, puddings, marshmallow | Slime ball, hide glue (gelatin) |
+
 ## Collisions
 
 Each call gives the options and a recommendation. **Every recommendation was applied as the default on 2026-11-30**
