@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.realm.step;
 
+import com.cybersicilian.exile.rules.realm.calc.Crossings;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.calc.Power;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
@@ -12,6 +13,7 @@ import com.cybersicilian.exile.rules.realm.model.PendingSiege;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.War;
 import com.cybersicilian.exile.rules.realm.people.Culture;
+import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.SiegeOutcome;
 import com.cybersicilian.exile.rules.realm.world.TownRank;
 import com.cybersicilian.exile.rules.realm.world.TownView;
@@ -24,7 +26,9 @@ import java.util.Optional;
  * One siege per war per season, against the goal's weakest town on land bordering the attacker, the seat last. Near
  * players it is raised and fought on-screen, with a deadline; otherwise it settles at p = A²/(A² + D²), where
  * A = 0.6·P_a·fed·e(h) (h: hops from the attacker's seat to the town, so power wanes far from home) and
- * D = D_t + 0.4·(P_d + allies). Taking the seat ends the war.
+ * D = (D_t + 0.4·(P_d + allies))·c, c the defence of the crossing the attacker comes in by (a pass 1.5, a ford, bridge
+ * or sea lane 1.25, open ground 1). The siege is placed at that crossing's feature, so a war over a ford is fought at
+ * the ford. Taking the seat ends the war.
  */
 public final class Siege {
     private Siege() {
@@ -52,7 +56,7 @@ public final class Siege {
         if (t.nearPlayers()) {
             PendingSiege ps = new PendingSiege(w.id(), t.id(), x.turn, x.turn + x.t.siegeDeadline());
             x.emit(new SiegeRaised(x.head(Ctx.sal(30, goal.rank()), t.land(), List.of(w.cause()), w.attacker().v(),
-                    w.defender().v()), ps));
+                    w.defender().v()).at(way(ix, realmA, t).flatMap(Land.Link::feature)), ps));
             return;
         }
         settle(x, w, realmA, goal, t, offScreen(x, w, realmA, goal, t));
@@ -83,8 +87,14 @@ public final class Siege {
         int fed = ix.seatTown(realmA).map(TownView::fedPermille).orElse(1000);
         int reach = Power.reach(ix.geo.hops(ix.seat(realmA), t.land()));
         long attack = pa * 6 / 10 * fed / 1000 * reach / 1000;
-        long defence = Power.defence(t, ix.culture(goal.culture())) + pd * 4 / 10;
+        long defence = (Power.defence(t, ix.culture(goal.culture())) + pd * 4 / 10)
+                * Crossings.defence(way(ix, realmA, t)) / 1000;
         return Power.siegeOdds(attack, defence);
+    }
+
+    /** The crossing the attacker comes in by. */
+    private static Optional<Land.Link> way(Index ix, Holding realmA, TownView t) {
+        return Crossings.into(ix.geo, t.land(), ix.lands(realmA));
     }
 
     private static void settle(Ctx x, War w, Holding realmA, Holding goal, TownView t, boolean won) {
@@ -116,7 +126,8 @@ public final class Siege {
         }
         Optional<Person> victor = won ? ix.ruler(w.attacker()) : Optional.empty();
         SiegeSettled ev = x.emit(new SiegeSettled(x.head(Ctx.sal(35, goal.rank()) + (seat ? 10 : 0), t.land(),
-                List.of(w.cause()), w.attacker().v(), w.defender().v(), t.id().v()), w.id(), t.id(), out, loot, lootTo,
+                List.of(w.cause()), w.attacker().v(), w.defender().v(), t.id().v())
+                .at(way(ix, realmA, t).flatMap(Land.Link::feature)), w.id(), t.id(), out, loot, lootTo,
                 dead, Math.max(-100, Math.min(100, score)), victor.map(Person::id)));
         if (out == Outcome.SACKED || out == Outcome.RAZED) {
             x.grudge(w.defender(), w.attacker(), Grudge.Tag.SACKED, 50, ix.ruler(w.defender()).map(Person::id),
@@ -131,8 +142,8 @@ public final class Siege {
         Optional<Person> fallen = ix.members(w.defender()).stream()
                 .filter(p -> ix.adult(p) && ix.heldBy(p.id()).isEmpty()).findFirst();
         if (fallen.isEmpty()) return;
-        PersonDied d = x.emit(new PersonDied(x.head(30, where, List.of(ev.cause()), fallen.get().id().v()),
-                fallen.get().id(), Death.WAR));
+        PersonDied d = x.emit(new PersonDied(x.head(30, where, List.of(ev.cause()), fallen.get().id().v())
+                .at(ev.head().feature()), fallen.get().id(), Death.WAR));
         x.grudge(w.defender(), w.attacker(), Grudge.Tag.KIN_SLAIN, 80, ix.ruler(w.defender()).map(Person::id),
                 d.cause(), where);
     }

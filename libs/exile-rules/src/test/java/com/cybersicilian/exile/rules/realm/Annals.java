@@ -124,6 +124,7 @@ final class Annals {
                 case PLAGUE -> " died of plague";
                 case STARFALL -> " was killed by the Starfall";
                 case WAR -> " fell in battle";
+                case FLOOD -> " drowned when the river rose";
             };
             case Married m -> who(m.a()) + " wed " + who(m.b());
             case HeirSucceeded h -> who(h.heir()) + " succeeded to " + holding(h.holding())

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.realm.RealmVersion;
 import com.cybersicilian.exile.rules.realm.TurnConfig;
 import com.cybersicilian.exile.rules.realm.calc.Dice;
 import com.cybersicilian.exile.rules.realm.calc.Geo;
+import com.cybersicilian.exile.rules.realm.calc.Settling;
 import com.cybersicilian.exile.rules.realm.model.*;
 import com.cybersicilian.exile.rules.realm.model.Ids.*;
 import com.cybersicilian.exile.rules.realm.people.Culture;
@@ -18,7 +19,7 @@ import java.util.*;
 /**
  * The first page of history: the fixed de jure map, then founding houses (no two of one name), each a named ruling
  * couple with a few named children holding one barony (landless peoples get a small order and no land), and the
- * towns on their seats.
+ * towns on their seats. {@link #seats} chooses those seats by what each people wants of the land.
  */
 public final class Genesis {
     private static final int STEP = 97;
@@ -28,6 +29,57 @@ public final class Genesis {
 
     /** A founding house: its people and its seat. Landless peoples ignore the seat. */
     public record Founder(CultureId culture, LandId seat) {
+    }
+
+    /**
+     * How many founding houses a people gets, and its homeland (the lands its houses may seat on; empty for
+     * anywhere). Landless peoples are listed with no seat.
+     */
+    public record Quota(CultureId people, int houses, Set<LandId> homeland) {
+        public Quota {
+            homeland = Set.copyOf(homeland);
+        }
+    }
+
+    /**
+     * Founding seats: the peoples take turns (in quota order), each house choosing the most appealing free site in its
+     * homeland at least {@code gap} hops from every seat already chosen. The gap narrows by one when no land is left,
+     * so every house is seated if the map has room. Landless peoples get {@link LandId#NONE}.
+     */
+    public static List<Founder> seats(List<Land> lands, List<Quota> quotas, TurnConfig c, int gap) {
+        Geo geo = Geo.of(lands);
+        List<Founder> out = new ArrayList<>();
+        List<LandId> taken = new ArrayList<>();
+        int[] left = quotas.stream().mapToInt(Quota::houses).toArray();
+        boolean any = true;
+        while (any) {
+            any = false;
+            for (int q = 0; q < quotas.size(); q++) {
+                if (left[q] <= 0) continue;
+                any = true;
+                left[q]--;
+                Quota quota = quotas.get(q);
+                Culture cu = c.culture(quota.people());
+                if (!cu.landed()) {
+                    out.add(new Founder(cu.id(), LandId.NONE));
+                    continue;
+                }
+                for (int g = gap; g >= 1; g--) {
+                    int min = g;
+                    List<Land> open = lands.stream()
+                            .filter(l -> quota.homeland().isEmpty() || quota.homeland().contains(l.id()))
+                            .filter(l -> taken.stream().allMatch(t -> geo.hops(t, l.id()) >= min))
+                            .toList();
+                    Optional<Settling.Site> site = Settling.best(cu, open);
+                    if (site.isPresent()) {
+                        taken.add(site.get().land().id());
+                        out.add(new Founder(cu.id(), site.get().land().id()));
+                        break;
+                    }
+                }
+            }
+        }
+        return out;
     }
 
     public static RealmState build(List<Land> lands, List<Founder> founders, TurnConfig c) {
