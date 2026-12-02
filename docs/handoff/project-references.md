@@ -1,0 +1,6 @@
+# Project references
+
+- [#1790](https://github.com/cybersicilian/exilecraft/issues/1790) Map: theodolite, star chart and graticule layers.
+- [#1532](https://github.com/cybersicilian/exilecraft/issues/1532) Dyes and paint: [work and issue links](docs/handoff/dyes-open-work.md); design in `docs/dyes.md`.
+- Tightening follow-ups (#1403): [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) what the fourth round found and did not apply (with its in-game checks), #1528 hook rows, #1529 Queen and Overmind trophies, #1545 and #1624 audit blind spots, #1546 empty End landmarks, #1547 bestiary pages, #1548 loose ends, #1589 Store 6 has no verb, #620 template contents, #1408 Act 8's last node and Act 10.
+- [#1469](https://github.com/cybersicilian/exilecraft/issues/1469) Monster Expansion: boot and regen; [#1470](https://github.com/cybersicilian/exilecraft/issues/1470) prefabs, [#1471](https://github.com/cybersicilian/exilecraft/issues/1471) elements from Tinkers, [#1472](https://github.com/cybersicilian/exilecraft/issues/1472) bounties and bestiary, [#1473](https://github.com/cybersicilian/exilecraft/issues/1473) organs in Alchemy, [#1474](https://github.com/cybersicilian/exilecraft/issues/1474) the one dodge's checks.
