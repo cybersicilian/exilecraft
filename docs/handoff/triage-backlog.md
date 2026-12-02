@@ -291,3 +291,9 @@ Human (Ian), older:
 - Human (Ian): [#1264](https://github.com/cybersicilian/exilecraft/issues/1264) small: Every Compat's Handcrafted furniture for every wood (287K states) or a short list.
 - Agents: [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) small: one recipe-viewer index (EMI keeps JEI's plugins, JEI builds no ingredient list); done when the histogram shows one.
 - Agents: [#1266](https://github.com/cybersicilian/exilecraft/issues/1266) medium: the skill passives still waiting on systems (Arcana resonance and crystals, machine speed, survey radius, tailoring quality); wire each when its system exists, or rewrite it as a verb.
+
+## Moved from HANDOFF.md Triage (2026-12-02)
+
+- Human (Ian): [#1611](https://github.com/cybersicilian/exilecraft/issues/1611) small: crossings with shaders on: an Iris mixin that keeps the globe's pipelines (VRAM), or accept a ~2-4 s freeze.
+- Human (Ian): [#1522](https://github.com/cybersicilian/exilecraft/issues/1522) small: look at the redrawn Specimen Glass (verdigris reliquary on a deepslate plinth) and Reckoning Board (deepslate dial, ten studs) in a client.
+- Human (Ian): [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) small: playtest look at the Twilight Forest with Dynamic Trees (structures, dark forest canopy).
