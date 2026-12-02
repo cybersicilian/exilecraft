@@ -893,8 +893,10 @@ drawn from the seed, and every player sees the same map.
     (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
     it, the location tag says "Discovered by" them under the place's name.
   - **Exploration XP** (Ian, 2026-11-29). Finding a place for the first time yourself trains Exploration; being first
-    on the server adds a bonus (`first_bonus`, half again). Coming back gives nothing. The XP is sized from a budget,
-    not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
+    on the server adds a bonus (`first_bonus`, half again). Coming back gives nothing. The region and the land that hold
+    the world spawn give nothing either (Ian, 2026-12-02: characters began at Exploration 20 to 25): every character
+    wakes in them, so nobody finds them. They are still recorded, named and credited (`Geography.holds`). The XP is
+    sized from a budget, not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
     - Each kind's density per square kilometre over the area inside the border, times its weight and its ring's
       factor (`ring_step`: each ring out is worth half again), adds up to twice the XP of level 99 (13,034,431). So
       everyone could reach 99 by finding everything, and nobody needs to.

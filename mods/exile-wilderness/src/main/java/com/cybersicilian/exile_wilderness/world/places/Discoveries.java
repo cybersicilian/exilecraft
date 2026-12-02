@@ -20,7 +20,8 @@ import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
  * finds for themselves (a region, river, lake, peak, village or landmark) comes here once: the first on the server is
  * written down by name, and the place's title says "Discovered by" them for everyone after. XP goes through Exile
  * Core, which hands over its award over IMC ("exploration_xp": a BiConsumer of ServerPlayer and base XP), so neither
- * mod needs the other; without Core no XP is given and the names are still kept.
+ * mod needs the other; without Core no XP is given and the names are still kept. The region and the land that hold the
+ * world spawn are written down like the rest but train nothing: every character wakes in them.
  */
 public final class Discoveries extends SavedData {
     private static final String FILE = "exile_wilderness_discoveries";
@@ -84,7 +85,7 @@ public final class Discoveries extends SavedData {
             d.firsts.put(key, e);
             d.setDirty();
         }
-        double xp = xp(player, kind, at, first);
+        double xp = xp(player, key, kind, at, first);
         if (xp > 0 && award != null) {
             award.accept(player, xp);
         }
@@ -99,10 +100,11 @@ public final class Discoveries extends SavedData {
         return line.copy().append(Component.literal(" · ")).append(Component.translatable("exile_wilderness.discovered_by", by));
     }
 
-    private static double xp(ServerPlayer player, String kind, BlockPos at, boolean first) {
+    private static double xp(ServerPlayer player, String key, String kind, BlockPos at, boolean first) {
         DiscoveryXp rule = Places.discoveryXp();
         Geography g = Places.of(player.server.overworld());
-        if (rule == null || g == null) {
+        BlockPos wake = player.server.overworld().getSharedSpawnPos();
+        if (rule == null || g == null || g.holds(key, wake.getX(), wake.getZ())) {
             return 0;
         }
         if (unit <= 0) {

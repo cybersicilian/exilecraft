@@ -217,6 +217,17 @@ public final class Geography {
         return Optional.ofNullable(land.at(x, z, false));
     }
 
+    /**
+     * Whether the region or land recorded under this key ("region:<id>", "land:<key>") is the one (x, z) lies in:
+     * false for every other kind of place, and while that is worked out.
+     */
+    public boolean holds(String key, int x, int z) {
+        if (key.startsWith("region:")) {
+            return keyNow(x, z).filter(k -> key.equals("region:" + k.id())).isPresent();
+        }
+        return key.startsWith("land:") && landNow(x, z).filter(l -> key.equals("land:" + l.key())).isPresent();
+    }
+
     /** Every piece of land with a coarse sample within radius of (cx, cz), nearest first: for maps and tours. */
     public List<Landmass> landWithin(int cx, int cz, int radius) {
         return land.within(cx, cz, radius);

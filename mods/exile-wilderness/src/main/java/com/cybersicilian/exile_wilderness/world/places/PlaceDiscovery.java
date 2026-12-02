@@ -83,7 +83,8 @@ public final class PlaceDiscovery {
         if (region.isPresent()) {
             Region r = region.get();
             regionName = r.title();
-            if (!r.key().equals(was.region())) {
+            BlockPos wake = player.serverLevel().getSharedSpawnPos(); // its region trains nothing: known before any is credited
+            if (!r.key().equals(was.region()) && g.keyNow(wake.getX(), wake.getZ()).isPresent()) {
                 regionKey = r.key();
                 arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
                         new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(r.kind().label));
