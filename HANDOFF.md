@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:49 MST, by claude-code: Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:42 MST, by claude-code: #79 Jev follow-ups (2fa4509f, 27006d7d): one budget, Core's. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -240,11 +240,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:49 MST** · claude-code · `h-f0107f` — Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41a` is still on `main`.
-- **2026-12-02 11:49 MST** · claude-code · `h-97f000` — Asked: When doing lore generation, locations should emerge from the lore and lore from the locations.
-- **2026-12-02 11:49 MST** · claude-code · `h-b79f75` — Asked: can we optimize details about the world since we know it is a finite scope?
-- **2026-12-02 11:49 MST** · claude-code · `h-8feb2b` — Asked: character creation should be more baldur's gate 3 esque Ended with: I've been checking the DCSS session's report against the repo, and that check is now done: the species and backgrounds pass is on `main` and pushed.
-- **2026-12-02 11:49 MST** · claude-code · `h-6e951c` — Asked: Background (from the session that started this one): Exilecraft is a NeoForge 1.21.1 modpack (repo cybersicilian/exilecraft).
+- **2026-12-02 12:42 MST** · claude-code · `h-5d6e54` — #79 Jev follow-ups (2fa4509f, 27006d7d): one budget, Core's. **Next:** Ian, on the server host once it is chosen, with TYPESAFE_API_KEY: run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection`.
+- **2026-12-02 12:41 MST** · local-agent-mode-eng-journal · `h-f07879` — Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. **Next:** Look at the bubble near and far with shaders on, and at Jade's place, in the next client session (#672).
+- **2026-12-02 12:40 MST** · local-agent-mode-eng-journal · `h-0bfb7a` — First Aid's pain blur, red edge and wash, and the medicines' colour shader show at 30% for everyone (Ian: "let's lighten up the first aid shaders please too"; bc755d6c, #1740): compat mixin PainDisplayMixin. **Next:** #1740's client look, now with pain and morphine; install the rebuilt exile_core jar in Ian's client.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
