@@ -33,3 +33,5 @@ Initial project scaffolding.
 
 - **2026-12-02 11:09 MST** · me · `h-0e1b61` — Foundry breaker drops now use the registered material predicate; generator emits the shared loot condition (#65). **Next:** #65 remains open: guard Tinkers secondary mining and verify actual tools, Create contraption drills and loot in game; Gradle wrapper lock denied by sandbox.
 - **2026-12-02 11:08 MST** · local-agent-mode-eng-journal · `h-9ebfc6` — Ian quit the client and jd_resource_nodes.jar moved out of fg27-test-all/mods to .jar-backups at 11:07; mods/.exile-ours is seeded (#1354). **Next:** #1354: Ian relaunches and joins localhost:25565; no join has been seen yet.
+
+- **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.

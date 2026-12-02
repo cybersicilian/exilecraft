@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:13 MST, by local-agent-mode-eng-journal: The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:22 MST, by local-agent-mode-eng-journal: A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **EMI is out; the Ledger is the recipe viewer** (Ian; 22a0edd1, 4beab46c, [#1758](https://github.com/cybersicilian/exilecraft/issues/1758); DESIGN-CALLS § The Ledger's recipes): Craft has Catalogue, Recipes and Plan; R, U and A work over a slot; JEI only reads the other mods' plugins, with no screen of its own. Built with tests; **not seen in a client** (Ian stopped all tours).
 
-2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says. On the connecting screen Cancel stays under the status in a tall window (`ui/client/ConnectCancel`); in `fg27-test-all` since 11:08, not seen yet.
+2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says. On the connecting screen Cancel stays under the status in a tall window (`ui/client/ConnectCancel`); in `fg27-test-all` since 11:08, not seen yet. A book button on the inventory opens the Ledger in place of the red ribbon (`ledger/client/LedgerButton`; Ian); built, not in `fg27-test-all` yet, not seen.
 
 2026-12-02: **The Bestiary has every creature, and every Ledger list searches and filters** (Ian; 5c1557ef, 143a7d55, f6658f52, [#242](https://github.com/cybersicilian/exilecraft/issues/242); [bestiary.md](docs/bestiary.md)): 975 pages (322 critters, own filter; forms count for their species) with accounts and notes. The notes are anatomical highlights under plain, shared part names, in the Herbarium and Lapidary too (Ian; 7436df9d, 85ff0971). The page was seen in a client at 08:17; the fixes since (9aa8d72f: notes beside their parts, inked leaders, boxes that fit what is drawn), traits, folds and critters were not: Ian stopped all tours (10:13). Guessed facts: [#1766](https://github.com/cybersicilian/exilecraft/issues/1766).
 
@@ -240,7 +240,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.
+- **2026-12-02 11:22 MST** · local-agent-mode-eng-journal · `h-1affb5` — A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). **Next:** #1769: put the next exile_core in fg27-test-all when Ian's client is closed; Ian looks at the button on each inventory.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
