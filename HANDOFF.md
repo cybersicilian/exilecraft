@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:23 MST, by local-agent-mode-eng-journal: Everything settled is on main and a playtest server runs it: pack-run/playtest/server on port 25565 (localhost, or 192.168.68.50 on the LAN), fresh world, RogueAustralian opped, diegetics kit in it. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:24 MST, by local-agent-mode-eng-journal: A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -42,7 +42,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, spoilage, crafting grid cells, room scan, home score,
   multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
-- `libs/exile-sim/`: the simulation in Rust, outside Gradle: `rules` (its README; `cargo test`) and the finished `spike`.
+- `libs/exile-sim/`: the simulation in Rust, outside Gradle: `rules` (its README; `cargo test`), `view` (its web page, `preview.sh`) and the finished `spike`.
 - `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice merged
   2026-11-28: builds and passes 25 tests on the Mac; not yet run in a server (#24).
 - `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build` (about 5 min warm; `:neoforge:runServer` boots in about 3 min, run dir `neoforge/run`, gitignored). FORK.md lists every pack change. Recipe cuts for Oritech live in `user/Ian`'s `datapacks/exile-progression`, not in the fork.
@@ -184,7 +184,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
 - [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) Systema: re-run the creature audit with `--log` after the next full pack boot (six mods pinned 2026-12-01 unscanned).
 - [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) Calendar feasts do their verbs ([calendar.md](docs/calendar.md)).
-- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): #1755 module and link, #1756 story rules, #1757 unloaded factory lines; #1421 and #1423 wait for #1755. [#1765](https://github.com/cybersicilian/exilecraft/issues/1765) Genesis gives a founding couple one sex.
+- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): #1755 module and link, #1756 story rules, #1757 unloaded factory lines; #1421 and #1423 wait for #1755. [#1770](https://github.com/cybersicilian/exilecraft/issues/1770) the web view: recorded histories done, a live world with #1755. [#1765](https://github.com/cybersicilian/exilecraft/issues/1765) Genesis gives a founding couple one sex.
 - [#1418](https://github.com/cybersicilian/exilecraft/issues/1418) Realms epic ([realms.md](docs/realms.md)), phases #1419-#1428; #1459 regional staples into towns; #1634, #1674, #1677, #1694, #1730 lore and places ([lore-generation.md](docs/lore-generation.md)).
 - [#1649](https://github.com/cybersicilian/exilecraft/issues/1649) Exile AI epic ([exile-ai.md](docs/exile-ai.md)): #1655 director, #1695 adapt and #1680 places (landed), #1696 player ties and epithets (landed; in play #1716), #1697 plots (landed), #1702 usurp, sway and slander plots, #1698 events and letters, #1699 road encounters, #1656 service (writer, fact check, `ExileServices.ai()`), #1658 fleshing, #1660 undertakings in play, #1662 deeds and seasonal events, #1664 the saga, #1729 variety (landed; in play #1732), #1665 DF yardstick (needs a DF legends export); from RimWorld: #1718 one pace, #1719 riches and #1720 breaks (landed), #1721 townsfolk with a past (after #1421).
 - [#1722](https://github.com/cybersicilian/exilecraft/issues/1722) Skald, the quest language ([quest-script.md](docs/quest-script.md)): [#1723](https://github.com/cybersicilian/exilecraft/issues/1723) P0, the rest in the epic.
@@ -241,9 +241,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 10:24 MST** · local-agent-mode-eng-journal · `h-18d09a` — A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. **Next:** #1770: any season exactly (the rules crate in Wasm), then a live world with #1755. **Issues:** opened #1770.
 - **2026-12-02 10:23 MST** · local-agent-mode-eng-journal · `h-4a4880` — Everything settled is on main and a playtest server runs it: pack-run/playtest/server on port 25565 (localhost, or 192.168.68.50 on the LAN), fresh world, RogueAustralian opped, diegetics kit in it. **Next:** Ian plays; agents fix what is reported first (#1354). **Issues:** opened #1772.
 - **2026-12-02 10:23 MST** · local-agent-mode-eng-journal · `h-65290c` — EMI and its addon mods are out of the pack and our code; the Ledger's Craft chapter (Catalogue, Recipes, Plan; R/U/A over a slot) is the recipe viewer, with JEI only reading the other mods' plugins (22a0edd1). **Next:** When Ian wants a client look: `:exile-tinkers:runClient -PlensTour=recipes` (all page kinds), then the full pack (AE2 and Create pages, pattern writing, clipboard) and a joined server; close #1758. **Issues:** opened #1758, #1771.
-- **2026-12-02 10:18 MST** · local-agent-mode-eng-journal · `h-3127eb` — The dusk look: grey GUI textures inked at load in every mod, a crown HUD, rank marks, item cards that nest on Alt and compare gear, boss bar, name plate, portrait dialogue box (e7d3cc51, 13431f2a). **Next:** #1769 in Ian's play (or tours once he allows them); #1768 so queued tours run their own. **Issues:** opened #1768, #1769; closed #1241.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
