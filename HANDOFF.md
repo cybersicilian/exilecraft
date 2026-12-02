@@ -251,7 +251,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 12:44 MST** · local-agent-mode-eng-journal · `h-6dcaa0` — Streams and rivers are wider: 4 blocks only at a creek's head, 7 at 40 cells, 14 at 200, 32 from about 1,000 (drainage/overworld.json, DrainageConfig, docs/worldgen.md). **Next:** #1579: look at wide rivers in a fresh world.
 <!-- /composite:deltas -->
 
