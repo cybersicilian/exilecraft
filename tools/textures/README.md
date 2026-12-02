@@ -66,7 +66,7 @@ python3 tools/textures/style_audit.py mods/exile-*/src/main/resources/assets --o
 
 ## How Chipped variants work
 
-Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Redwood's Chipped variants come from Every Compat (#91).
+Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Every Compat's Chipped modules are disabled for modded woods, including redwood, following Ian's 2026-12-01 vanilla-only decision (see `docs/progression/design-calls-tightening-1201.md`, call 49).
 
 ## Logical completion
 

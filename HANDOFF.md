@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:27 MST, by claude-code: #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/p… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:43 MST, by codex-mcp-client: Audited #91: foundry and forge Chipped groups and menu exception already exist; corrected stale redwood documentation. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Chipped coverage #91 needs reconciliation**: foundry and forge stone have generated Chipped tags and workbench recipes; the bench menu exception is in the archived Design tab. Every Compat’s Chipped modules are disabled for modded woods by Ian’s later vanilla-only decision (2026-12-01, tightening call 49); the older #91 request asks for redwood and all pack woods. No in-game verification was performed.
 
 2026-12-02: **Item cards show no sentences at rest; tips and screens are shorter** (Ian; [#1807](https://github.com/cybersicilian/exilecraft/issues/1807); [feedback.md](docs/feedback.md) § The look of a screen): prose waits for Alt (`CardFold`, `Prose`), 46 tips cut, tactical and atlas key help are hovers, the reckoning note is gone. Compiled, `ProseTest` passes; not seen in a client, not in the playtest jars.
 
@@ -271,6 +273,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 13:43 MST** · codex-mcp-client · `h-333361` — Audited #91: foundry and forge Chipped groups and menu exception already exist; corrected stale redwood documentation. **Next:** Resolve older #91 wood coverage against the 2026-12-01 vanilla-only decision; verify stone conversions in a client and audit remaining custom stone families.
+- **2026-12-02 13:29 MST** · local-agent-mode-eng-journal · `h-280332` — Item cards show no sentences at rest (CardFold + Prose: prose waits for Alt, figures and icons stay), 46 exile_core and exile_tinkers tips shortened (generators too), tactical and atlas key help moved to hovers, reckoning board note removed. **Next:** See folded cards in a client; shorten exile_tinkers modifier descriptions and frontier bestiary behaviours; a length check for new tips (#1807). **Issues:** opened #1807.
 - **2026-12-02 13:27 MST** · claude-code · `h-9b0cd6` — #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/peat_fibre ramps); ledger row; Blackmoss… **Next:** See the fen ground in a booted world (best with #1659/#1653's export). **Issues:** opened #1806; closed #1708.
 - **2026-12-02 13:11 MST** · claude-code · `h-73b85a` — Asked: We don't need the knockdown rules popup Ended with: The knockdown rules popup is off: First Aid's notice is now cancelled as it opens, so you'll never see it and it won't come back on later joins.
 - **2026-12-02 13:11 MST** · claude-code · `h-3ac01f` — Asked: The Jade popup is occluded by the compass, please fix Ended with: I'll find where each of the two overlays is placed.
