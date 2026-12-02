@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 21:29 MST, by local-agent-mode-eng-journal: The ten ring biomes are on main (c6ca190f, #1659): palette-only, ground by the new ground_cover feature; built, 196 tests pass, not booted. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 21:29 MST, by local-agent-mode-eng-journal: Late delta: place names have no leading "the" and no two share a name (4079cac7; docs fbb4fc67): geo/NameBook, saved by world/places/NameLedger. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -209,11 +209,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 21:29 MST** · local-agent-mode-eng-journal · `h-724aae` — Late delta: place names have no leading "the" and no two share a name (4079cac7; docs fbb4fc67): geo/NameBook, saved by world/places/NameLedger. **Next:** Names and the queue's run-task path are unbooted; a fresh world-map export shows the names. **Late for:** `h-2b55ea`.
 - **2026-12-01 21:29 MST** · local-agent-mode-eng-journal · `h-cd3db0` — The ten ring biomes are on main (c6ca190f, #1659): palette-only, ground by the new ground_cover feature; built, 196 tests pass, not booted. **Next:** Export a fresh world and check the ten stand on their like ground and are no ghosts (#1659). **Issues:** opened #1708, #1709, #1710, #1711, #1712, #1713, #1714, #1715.
 - **2026-12-01 21:15 MST** · local-agent-mode-eng-journal · `h-28e851` — Character creation is BG3-style (#1704, 17677ed0): page tabs (Species, Background, Traits, Look), the sleeper on its plinth in the middle (drag to turn, species height), a character sheet on the right, Wake from any page, Next, Roll all. **Next:** #1645: boot the sleepers with the new sheet's checks (commented on the issue). **Issues:** opened #1704, #1707.
 - **2026-12-01 21:02 MST** · local-agent-mode-eng-journal · `h-2581cf` — #1697 landed (fd6b5c40): plots and secrets in the realm. **Next:** #1696 (player ties and epithets, pure rules first), then #1698 (events as letters; it stages plots' signs and strikes on players). **Issues:** opened #1702; closed #1697.
 - **2026-12-01 20:45 MST** · local-agent-mode-eng-journal · `h-2b55ea` — Land structures start on dry land (on main at b269bde9; compiled, 189 exile-wilderness tests pass, not booted). **Next:** One export on a fresh level of pack-run/worldmap-server (one game slot, ~40 min; level-name is now worldmap-land, datapacks must be mirrored into a fresh level) to check: wet sites by kind (land-only… **Issues:** opened #1683.
-- **2026-12-01 20:40 MST** · local-agent-mode-eng-journal · `h-fe4458` — #1637 lever 2 landed (f3d2d163): SphereField.point(blockX, blockZ, radius) keeps each thread's last column's sphere point, and every Sphere* read goes through it. **Next:** One game slot, fresh world: `/exile_wilderness sphere bench 9000` (and 2500), posted on #1637.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
