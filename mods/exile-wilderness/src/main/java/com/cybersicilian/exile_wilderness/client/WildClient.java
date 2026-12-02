@@ -14,6 +14,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -53,6 +54,12 @@ public final class WildClient {
     @SubscribeEvent
     static void mapLabels(RegisterMapDecorationRenderersEvent event) {
         MapLabels.register(event);
+    }
+
+    /** Running water's foam, spray, bubbles and drifting leaves and twigs. */
+    @SubscribeEvent
+    static void particles(RegisterParticleProvidersEvent event) {
+        com.cybersicilian.exile_wilderness.client.stream.StreamParticles.register(event);
     }
 
     /** The Foxfire Hollows' glowworm. */
