@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:03 MST, by local-agent-mode-eng-journal: Ian's rule recorded: favor iconography over text-heavy designs, above all for modifiers and attributes (docs/feedback.md § Icons before words). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:14 MST, by local-agent-mode-eng-journal: Plain words on the creation sheet, the Ledger (skill pages, page labels, Notes) and the bestiary (070e69f9). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Plain words on the creation sheet and in the Ledger** (Ian: "slop everywhere"; 070e69f9; rule in [feedback.md](docs/feedback.md) § Plain words). Species, flaws, kits, page labels, Notes, skill pages and the bestiary (Core, Frontier, Legends) are rewritten. Skill pages print `tools/skills/player_text.json`, not the docs' notes; the generators stop on a design note. 82 bestiary pages had lost their language lines and printed raw keys; restored. **No Gradle build passed:** it stopped in the Look page's files, half-changed by another session; our three Java files compile alone. Not booted ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
+
 2026-12-02: **The land change works, and the globe shows it** ([#1673](https://github.com/cybersicilian/exilecraft/issues/1673); 73b2d21d; [#1636](https://github.com/cybersicilian/exilecraft/issues/1636) closed). On a fresh BC2027 world the export reads 70.1% land by ball area (46.0% before), the Wake 91.1% (2.6%), the Foundry on land at Y 156, and no dry column past 9,763. The target is 65%: caves at both of `SeaShare.share`'s test heights count 3.8% of the ball as sea. Export: `pack-run/globe-server/globe/exile_worldmap/` (gitignored), copied to `tools/globe/worldmap.json`, published at https://claude.ai/artifact/BRTMUD33KUadDoFV4zAWBU (not looked at rendered). Not run: the game test `aSplineCoordinateReadsTheRewiredFunction`. The rings audit of the same boot, for [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) and [#1659](https://github.com/cybersicilian/exilecraft/issues/1659): 71.3% of land columns swapped, unfit 127, snow breaks 0, frozen beside hot 53, gating biomes 22 of 22.
 
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); da34b6c2, full `buildMods`, 435 jars, our jars and data packs compared equal to the checkout; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
@@ -72,11 +74,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Townsfolk breaks** ([exile-ai.md](docs/exile-ai.md) § The pace, Built; [#1720](https://github.com/cybersicilian/exilecraft/issues/1720); unit-tested, not booted). Legends `folk/Breaks`: walk out, come to blows, drink the stores, each said a day before and headed off. Commons' clock asks Legends first; people on the road arrive as themselves.
 
-2026-12-02: **World map quick mode** ([worldmap.md](docs/worldmap.md); 28b742eb; compiled, not yet run to the end in a game). `/exile_wilderness worldmap quick [step] [radius]` maps the surface, sites and names only. Its first export is for [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) (land share, the Wake) and [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) (sites in water): level `worldmap-65`, seed 7345393490440590965, in `pack-run/worldmap-server`. A first boot with 73b2d21d logged "lifted by 0.454 for 35.0% (sea_share 35.0%)" and was stopped before the server was up, because the Mac's lid was shut and it kept sleeping. That server's `max-tick-time` is -1 for this run; put it back to 60000 after.
-
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 58 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 59 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -199,6 +199,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 ## Decisions
 
+- 2026-12-02 (Ian: "Slop everywhere in character creation and in the journal"; agents' defaults in [docs/feedback.md](docs/feedback.md) § Plain words): a player-facing line says what a thing does, with its number; no aphorisms, design notes or repeats. Bestiary lore stays as the last study's reward, in plain words.
 - 2026-12-02 (Ian: "Especially when looking at modifiers and attributes, favor iconography over text heavy designs"; agents' defaults in [docs/feedback.md](docs/feedback.md) § Icons before words, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): an attribute, modifier, trait or cost is its icon and figure, words on hover, one icon per meaning.
 - 2026-12-01 (agents' defaults, [#1696](https://github.com/cybersicilian/exilecraft/issues/1696), docs/exile-ai.md § Relationships): a player's ties are keyed by `Characters.id`, one per pair, remembering the ending that made them; an ending counts once per figure, at its strongest; a rival wronged again is a nemesis; one epithet, replaced only by a heavier, read by its `TraitTag`s.
 - 2026-12-01 (Ian, Skald, [#1722](https://github.com/cybersicilian/exilecraft/issues/1722), docs/quest-script.md § Ian's calls): compiler in TypeScript to Java and TypeScript, Curve validates; compiled Java for our scripts plus IR JSON for overlays; a surface LLMs write well and code reads fast; patches by authors, agents and the AI writer; first laws L1-L6, L10.
@@ -213,14 +214,13 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - 2026-12-01 (agents' defaults, [#1655](https://github.com/cybersicilian/exilecraft/issues/1655), docs/exile-ai.md § Built): an unsettled wrong is a hook while both houses have rulers, however cold its grudge. Board jobs come from towns in need or sacks within 30 years. Each house gets two questlines before any gets more, and the cap lifts in small worlds. Each archetype is capped at four; a bargainer with no relic offers a plot and coin.
 - 2026-12-01 (Ian, by card, [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), docs/exile-ai.md § Emergent stories): events reach players as letters they answer, never an event window; players earn one epithet from deeds; plots on players may go as far as poison or a knife in the night, always after a sign they can act on. Agents' default: nobody is essential; a dead part passes to the house's ruler, else kin.
 - 2026-12-01 (Ian, by card, on characters: "Only at the Wake Hall pods", "Claims and standing per character", all six species kept and "More species"; DESIGN-CALLS § Characters): sleepers hand over only at a Wake Hall pod (anywhere in a world without one); homes, locks, deeds, hired hands, town standing and coin accounts, kin and crime records are keyed by character; ten species. Earlier defaults kept: swapped in place in the world, traits are point-buy on the feats table, players from before keep their self.
-- 2026-12-01 (Ian, [#1642](https://github.com/cybersicilian/exilecraft/issues/1642): "Keep the default"): on an empty server the seasons wait and the calendar with them; towns, rules and day time run on ([docs/calendar.md](docs/calendar.md) § How the clock keeps time).
 - Earlier and settled decisions: [docs/decisions.md](docs/decisions.md) (the 30 Nov ones moved by the issue sweep are its first part); the last three of 29 Nov (leads plot, engineering weave, kitchen by hand) in [pack-state/13](docs/handoff/pack-state/13-moved-from-handoffmd-current-state-2026-11-30-third-pass.md). Eleven more of 1 Dec (Monster Expansion's port to the Arcana bench) are in [pack-state/31](docs/handoff/pack-state/31-moved-from-handoffmd-current-state-2026-12-01-ninth-pass.md).
 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:03 MST** · local-agent-mode-eng-journal · `h-003742` — Ian's rule recorded: favor iconography over text-heavy designs, above all for modifiers and attributes (docs/feedback.md § Icons before words). **Next:** #1733: icons for the 48 iconless exile_tinkers modifiers, then the Self page and creation sheet once the sessions editing them (h-ec3082, h-634b6a) land. **Issues:** opened #1733.
+- **2026-12-02 06:14 MST** · local-agent-mode-eng-journal · `h-ec3082` — Plain words on the creation sheet, the Ledger (skill pages, page labels, Notes) and the bestiary (070e69f9). **Next:** A full Gradle build once the Look page rework lands (it covers 070e69f9), then #1645's look at the sheet and Ledger.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
