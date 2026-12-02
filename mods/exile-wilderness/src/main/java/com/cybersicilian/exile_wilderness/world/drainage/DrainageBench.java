@@ -13,13 +13,17 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /exile_wilderness drainage bench [cells]} (op 2): the plan's terrain read, plain against column-cached
- * ({@link LandSurface#forThread}), on the same cells of the running overworld, one thread each, so a change to the
- * read can be measured and checked to give the same answers. Reports to the caller and the log ({@code [bench]}).
+ * ({@link LandSurface#forThread}), on the same cells of the running overworld, one thread each: time a cell, how often
+ * they differ (they do where a {@code flat_cache} hides a y, which the cached read takes as chunk fill does), and how
+ * far each strays from the real ground ({@code baseHeight}), which is what says whether the cached read is the better
+ * one. Reports to the caller and the log ({@code [bench]}).
  */
 final class DrainageBench {
     private static final int WARM = 100;
     private static final int CELL = 32;
     private static final int BLOCK = 50;
+    /** How many of the cells are compared with the real ground (dear: a noise chunk each). */
+    private static final int TRUTH = 300;
 
     private DrainageBench() {
     }
@@ -70,11 +74,15 @@ final class DrainageBench {
         long plainNs = 0;
         long cachedNs = 0;
         int heightOff = 0;
+        int heightFar = 0;
         int rainOff = 0;
+        Stray plainStray = new Stray();
+        Stray cachedStray = new Stray();
         for (int from = 0; from < cells; from += BLOCK) {
             int to = Math.min(cells, from + BLOCK);
             int[] heights = new int[to - from];
             float[] rain = new float[to - from];
+            int[] cachedHeights = new int[to - from];
             long t0 = System.nanoTime();
             for (int i = from; i < to; i++) {
                 heights[i - from] = plain.surface(xs[i], zs[i]);
@@ -82,9 +90,7 @@ final class DrainageBench {
             }
             long t1 = System.nanoTime();
             for (int i = from; i < to; i++) {
-                if (cached.surface(xs[i], zs[i]) != heights[i - from]) {
-                    heightOff++;
-                }
+                cachedHeights[i - from] = cached.surface(xs[i], zs[i]);
                 if (cached.rain(xs[i], zs[i]) != rain[i - from]) {
                     rainOff++;
                 }
@@ -92,11 +98,43 @@ final class DrainageBench {
             long t2 = System.nanoTime();
             plainNs += t1 - t0;
             cachedNs += t2 - t1;
+            for (int i = from; i < to; i++) {
+                int off = Math.abs(cachedHeights[i - from] - heights[i - from]);
+                heightOff += off > 0 ? 1 : 0;
+                heightFar += off > 1 ? 1 : 0;
+                if (i < TRUTH) {
+                    int truth = plain.baseHeight(xs[i], zs[i]);
+                    plainStray.add(heights[i - from] - truth);
+                    cachedStray.add(cachedHeights[i - from] - truth);
+                }
+            }
         }
         double plainMs = plainNs / 1e6 / cells;
         double cachedMs = cachedNs / 1e6 / cells;
         return String.format("Drainage bench: %d cells; plain %.3f ms a cell, column-cached %.3f ms (%.1fx); "
-                        + "%d heights and %d rains differ.", cells, plainMs, cachedMs, plainMs / Math.max(1e-9, cachedMs),
-                heightOff, rainOff);
+                        + "%d heights differ (%d by more than a block) and %d rains differ; from the real ground over %d "
+                        + "cells plain strays %s, cached %s.", cells, plainMs, cachedMs,
+                plainMs / Math.max(1e-9, cachedMs), heightOff, heightFar, rainOff, plainStray.n, plainStray, cachedStray);
+    }
+
+    /** How far a reading is from the real ground: mean absolute, mean signed and worst, in blocks. */
+    private static final class Stray {
+        private int n;
+        private long abs;
+        private long sum;
+        private int worst;
+
+        void add(int off) {
+            n++;
+            abs += Math.abs(off);
+            sum += off;
+            worst = Math.max(worst, Math.abs(off));
+        }
+
+        @Override
+        public String toString() {
+            return n == 0 ? "(none)" : String.format("%.2f blocks on average (%+.2f), %d at worst",
+                    (double) abs / n, (double) sum / n, worst);
+        }
     }
 }

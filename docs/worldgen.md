@@ -99,8 +99,12 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   that asks, if anything asks sooner), the whole disc is read from the terrain noise on a 32-block grid, on all but
   two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; a chunk that
   wants its water waits. Each thread reads with its own column-cached copy of the router (`world/noise/ColumnReads`:
-  what is marked `flat_cache` or `cache_2d` once per column, a shared holder once per point; the same values), and
-  the loading screen counts its cells off (`WorldPrep`, below). The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
+  what is marked `flat_cache` once per 4x4 column at y = 0, as chunk fill takes it; `cache_2d` once per column; a shared
+  holder once per point), and the loading screen counts its cells off (`WorldPrep`, below). Reading a `flat_cache` at
+  the height being tried instead is further off wherever one hides a y (Tectonic's mountain ridges, a noise with
+  `y_scale` 1): on BC2027, `/exile_wilderness drainage bench` found 187 of 1,500 heights different, and over 300 cells
+  the plain read 2.3 blocks from the real ground on average (97 at worst) against the cached read's 0.8 (17 at worst,
+  0.7 low on average), at a fortieth of the time. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
   and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
   worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
   the climate's humidity.

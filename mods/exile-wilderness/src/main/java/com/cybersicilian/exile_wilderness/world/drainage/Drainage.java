@@ -45,7 +45,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Drainage {
     static final ResourceLocation CONFIG = ExileWilderness.id("drainage/overworld.json");
     /** Bump when the plan reads the land differently, so cached readings are dropped. */
-    private static final int VERSION = 2; // 2: the surface from the final density, not the smooth one
+    private static final int VERSION = 3; // 2: the surface from the final density; 3: flat_cache at y = 0, as chunk fill
 
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
     public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);

@@ -9,11 +9,11 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
 
 /**
  * A router's density functions for reading single points down a column, as a probe does that works heights out from
- * the seed (the drainage plan, a terrain height), with the repeats chunk fill never pays: what's marked
- * {@code flat_cache} or {@code cache_2d} (the continents, erosion, ridges, the warp and the splines built on them, all
- * read on the ball here) is worked out once per column instead of at every height tried, and a function the graph
- * reaches twice (a shared holder, {@code cache_once}) once per point. The values are the plain function's, exactly:
- * a 2D-marked function doesn't read y, and the rest is pure in the point.
+ * the seed (the drainage plan, a terrain height), with the repeats chunk fill never pays, and the markers read as chunk
+ * fill reads them: what's marked {@code flat_cache} is worked out once per 4x4 column at y = 0 (NoiseChunk.FlatCache),
+ * so a function under it that does read y (Tectonic's mountain ridges) gives the terrain's value, not one for whatever
+ * height was tried; {@code cache_2d} once per column; and a function the graph reaches twice (a shared holder,
+ * {@code cache_once}) once per point. Every other value is the plain function's.
  *
  * <p>The caches keep the last column and point, so each thread needs its own copy ({@link #of} makes one).
  */
@@ -51,7 +51,10 @@ public final class ColumnReads {
         private static DensityFunction wrap(DensityFunction f) {
             if (f instanceof DensityFunctions.MarkerOrMarked m) {
                 KeyDispatchDataCodec<?> codec = m.codec();
-                if (codec == FLAT || codec == TWO_D) {
+                if (codec == FLAT) {
+                    return new Flat(m.wrapped());
+                }
+                if (codec == TWO_D) {
                     return new Column(m.wrapped());
                 }
                 if (codec == ONCE) {
@@ -59,6 +62,29 @@ public final class ColumnReads {
                 }
             }
             return f instanceof DensityFunctions.HolderHolder ? new Point(f) : f;
+        }
+    }
+
+    /** The value at y = 0 of the last 4x4 column, as NoiseChunk.FlatCache fills it. */
+    private static final class Flat extends Cached {
+        private int x = Integer.MIN_VALUE;
+        private int z = Integer.MIN_VALUE;
+        private double value;
+
+        Flat(DensityFunction wrapped) {
+            super(wrapped);
+        }
+
+        @Override
+        public double compute(FunctionContext ctx) {
+            int qx = ctx.blockX() & ~3;
+            int qz = ctx.blockZ() & ~3;
+            if (qx != x || qz != z) {
+                value = wrapped.compute(new SinglePointContext(qx, 0, qz));
+                x = qx;
+                z = qz;
+            }
+            return value;
         }
     }
 

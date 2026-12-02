@@ -58,8 +58,9 @@ final class LandSurface {
     }
 
     /**
-     * The same reading for one thread, with each column's 2D noise worked out once instead of at every height tried
-     * ({@link ColumnReads}): the same answers, a fraction of the noise.
+     * The reading for one thread, with each column's 2D noise worked out once instead of at every height tried, and
+     * flat-cached functions taken at y = 0 as chunk fill takes them ({@link ColumnReads}): a fraction of the noise, and
+     * the terrain's own value where the plain read takes a flat-cached function at the height it happens to try.
      */
     LandSurface forThread() {
         UnaryOperator<DensityFunction> cached = ColumnReads.shared();
