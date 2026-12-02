@@ -106,9 +106,10 @@ is closed (ARR, obfuscated), so this one is written from its public description,
 - **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (8) cells of
   it has a stream (12 until 1 Dec, about 350 km of them on seed 2027's disc; lowered so the network is as dense as
   Streams Reflowing's, most small valleys carrying one). Width grows with the square root of what it carries over
-  `width_area`: about 4 blocks at its head, 6 once it carries 160 cells, 16 at the widest (Ian, 1 Dec: "streams
-  should be wider"). Width is laid when a chunk carves, so change it before a world is started, or old and new land
-  meet at a seam. It never rises downstream.
+  `width_area`: about 5 blocks at its head, 9 once it carries 100 cells, 11 for a river (200 cells), 24 at the widest
+  (Ian, 1 Dec: "streams should be wider", then "still very unimpressive rivers compared to the streams mod"; until
+  the second, 4, 6 at 160 cells and 16). A river runs up to five deep. Width is laid when a chunk carves, so change
+  it before a world is started, or old and new land meet at a seam. It never rises downstream.
 - **Course** (`Reach`, `TerrainLattice`). The plan's cells only say where water goes; between them each stretch is
   fitted to the land, the way the water would find it. The ground is read on an 8-block lattice from the terrain
   noise (each node searched from its neighbour's answer, a handful of density readings where the land is smooth;
@@ -119,10 +120,13 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   blocks and longer for wider water; less on steep runs; never up the valley's side; `bow` scales it). Its water top
   follows the ground along the path: level with it (flush with the land), stepping down where the ground does,
   never rising, kept between the levels its ends are given and ramped into the lower one at no more than a block
-  in two; where the ground rises ahead it cuts through. Where stretches meet, the water stands as high as the
+  in two; where the ground rises ahead it cuts through. Where the lattice's ground falls faster than a block in four
+  it is read for itself along the path, 4 blocks either side (the lattice blurs a cliff into an 8-block ramp, so a
+  stream used to step down a notch it cut in the cliff's top): the water holds to the lip and falls from it. Where stretches meet, the water stands as high as the
   ground there, held between the plan's levels for the cells either side, so both agree. The width wanders a
   quarter about its trend and narrows to 0.6 down steep runs; the bed is U-shaped (deepest mid-stream, a block at
-  the edges), and a fall of two or more digs a plunge pool up to three deeper below it. Every column still depends
+  the edges), and a fall of two or more digs a plunge pool up to three deeper below it, half as wide again as the
+  stream under a fall of three or more. Every column still depends
   only on the plan, the seed and the terrain noise, so neighbouring chunks carve the same stream.
 - **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
   source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
@@ -151,11 +155,18 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   of those), debris 1 in 48. Floating things read the water under them every 4 ticks and never collide. Caps (vanilla
   `ParticleGroup`s): 64 foam, 64 spray, 96 bubbles, 24 leaves and twigs. Particles: Minimal shows none and Decreased
   halves the odds; sounds play at any setting.
-- **Banks** (`Banks`). Beside an open stream, ground steeper than one to two blocks a block (the lean wanders from
-  place to place) is cut down to that, up to `tunnel_cover` blocks out, so a cut through rising ground opens into a
-  small valley rather than a slot; gentler ground is left as the terrain made it (the 1 Dec look boot: a fixed block
-  a block stepped every slope into stairs along the stream). Never under a tree, into anything
-  built, or where it would let a pond out.
+- **Valley sides** (`Reach.rise`, `Channel.Columns.bank`, `Banks`). Each reach shapes the land out to 12 blocks
+  beyond its water: on a straight run the side may stand about a block over the water for each block out (0.85 to
+  1.45, wandering from place to place so it reads as earth, not stairs); through a bend the outside is a cut bank up
+  to two and a half times as steep, and the inside a floodplain level with the water, as wide as the stream's
+  half-width and a block more, before it rises gently. How much a column takes of the bend goes by how squarely it
+  lies to the bend's side. Ground over that is cut down to it, at most `tunnel_cover` (8) blocks by the water and
+  less further out, nothing at 12, so the cut meets the untouched land without a step and higher ground stands over
+  it as a gorge's wall; ground already lower is left as the terrain made it. Never under a tree, into anything
+  built, or where it would let a pond out. The cross-section is the one delvr's MIT-licensed Streams gives its
+  rivers (a reach sloping two a block on a meander's outside and lying flat for several blocks on its inside), read
+  from its source (github.com/delvr/Farseek-Mods); before 1 Dec's second look, only ground steeper than one to two
+  blocks a block was cut, five blocks out, so a stream ran in a ditch.
 - **Shores** (`Shores`). Along wide, slow reaches (five blocks and more, no step near) gravel and sand bars grow in
   from a bank in places and islands stand mid-stream, the biggest crowned with grass, always with water running
   between; at a low waterline the bank turns to gravel or
@@ -171,8 +182,9 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   out over a rim cell and back in looped, and seed 2027's plan failed outright (#1579; `LakeOutletsTest`).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
-- **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
-  tunnel with `headroom` of air; less than that, the ground is cut open over it. It comes out where the land falls
+- **Underground.** Where a stream's planned top is more than `tunnel_cover` (8; 5 until 1 Dec's second look) blocks
+  below the ground it runs in a tunnel with `headroom` of air; less than that, the ground is cut open over it, a
+  gorge where it is deep. It comes out where the land falls
   below its level again, as a spring in a hillside.
 - **Carving** (`DrainageFeature`, last of the top-layer step in every overworld biome; `Carve`). Each chunk carves its
   own columns from the plan, so neighbours agree across their edge whichever generates first. Reaches are Bezier

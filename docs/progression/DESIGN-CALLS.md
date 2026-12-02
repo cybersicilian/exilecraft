@@ -5222,3 +5222,27 @@ with full-block steps, between stair-cut banks. Calls made with defaults (`docs/
    sprites drawn by vanilla's rules.
 6. **Not done:** a frozen stream's steps stay as ice terraces (a sheet over ice would run off); Sodium's look at the
    turned flow is still unchecked (#1579).
+
+## Rivers in valleys: wider, cut banks and floodplains, gorges and true falls (2026-12-01)
+
+Ian, 1 Dec, after the fitted-streams boot: "Those are still very unimpressive rivers compared to the streams mod",
+then "Look at the bytecode of the river mod for its generation techniques and use that as inspiration". Streams
+Reflowing is all rights reserved and its licence forbids reverse engineering, so its bytecode stays unread. The
+techniques come from delvr's original Streams instead (MIT, github.com/delvr/Farseek-Mods, read as source and not
+copied), and the targets from Streams Reflowing's public gallery: wide rivers whose whole surface runs, streams in
+winding valleys with stone showing, tall waterfalls into pools. Calls made with defaults (`docs/worldgen.md` § Water):
+
+1. **Wider:** about 5 blocks at a head, 9 at 100 cells, 11 for a river, 24 at the widest (`min_half_width` 2.2,
+   `width_scale` 2.4, `width_area` 100, `max_half_width` 12); up to five deep.
+2. **Valley sides by the bend** (`Reach.rise`): a straight run's side rises about a block a block; a bend's outside is
+   a cut bank up to 2.5 a block, its inside a floodplain level with the water before it rises gently. This is Streams'
+   meander cross-section. Cut at most `tunnel_cover` by the water, tapering to nothing 12 blocks out, so it never
+   leaves a step where it stops.
+3. **Gorges, not culverts:** `tunnel_cover` 8 (was 5), so a stream cuts open through more ground before it tunnels.
+4. **True falls:** where the land falls steeply the profile reads the ground itself rather than the 8-block lattice,
+   so a stream holds to a cliff's lip and falls from it (it used to cut a stepped notch). A fall of three or more digs
+   its plunge pool half as wide again as the stream (Streams makes falls of three or more, with pools).
+5. **Kept as they were:** running water's heading and the spill sheets (they already give the flowing, sloped surface
+   the gallery shows); the particles; bars and islands.
+6. **Not taken:** Streams' alternating meanders by cell parity and its fixed-level segments (our reaches follow the
+   ground); its invisible air-flow blocks (our water block keeps its own heading).
