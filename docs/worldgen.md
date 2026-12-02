@@ -569,11 +569,12 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
     climate all see the coast, and no land or Tectonic island stands past the circle. In code rather than a data
     pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
     the land's own lie; the circle itself is always sea.
-  - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land", "make sure that the starting ring
-    starts with land"; #1673; designed in h-2b55ea). The same wrap lifts the continentalness round the Foundry, the
-    north pole: within 1,000 blocks it is at least 0.1 (mid-inland in Tectonic's raw continents, whose coast is near
-    -0.15), and the floor eases off over the next 600, so the whole Wake (out to 1,200) is land and the home land's
-    coast, in the Settling, is the noise's own and not a circle. Ground already higher keeps its own. Lakes and rivers
+  - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land"; then "the wake doesn't have to be
+    all land - in fact, it can even have ocean, it just has to be mostly land"; #1673; designed in h-2b55ea). The same
+    wrap lifts the continentalness round the Foundry, the north pole: within 300 blocks it is at least 0.1 (mid-inland in
+    Tectonic's raw continents, whose coast is near -0.15), and the pull eases off over the next 1,500. Even deep sea is
+    land 600 out; by 900 a middling sea is land and a deep one coast; at the Wake's edge (1,200) deep sea stays sea. So
+    the Foundry stands on land, the Wake is mostly land, and its coasts are the noise's own, not a circle. Ground already higher keeps its own. Lakes and rivers
     still cut it. `boundary_sea.home` in the ring data (`radius`, `shore`, `continentalness`); `BoundarySea.Home`.
     The ball's noise drew the Wake mostly sea on both seeds measured (93% within 300 blocks on 7345393490440590965,
     95% on BC2027), with the Foundry under water.
