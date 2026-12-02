@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** Sneak and use with an empty hand on a townsperson to talk (#674); a plain use stays a gift or the shop. */
+/** Sneak and use with an empty hand on a townsperson to talk (#674); a plain use stays a gift or their talk box. */
 public final class TalkInit {
     private TalkInit() {}
 

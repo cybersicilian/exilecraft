@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/travertine_terraces",
+  "features": "exile_wilderness:travertine_terraces",
+  "step": "top_layer_modification"
+}
