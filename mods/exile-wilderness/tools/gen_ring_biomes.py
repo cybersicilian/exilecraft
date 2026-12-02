@@ -227,7 +227,8 @@ biome("stormglass_erg", "Stormglass Erg", "frontier", "desert", "desert", 2.0, 0
                         clear=True)]},
       creatures=[mob("minecraft:rabbit", 3, 1, 2)],
       mods={"alexsmobs": [mob("alexsmobs:roadrunner", 6, 1, 2), mob("alexsmobs:emu", 6, 2, 4)]},
-      tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld"], precipitation=False)
+      tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld",
+            "exile_wilderness:lightning_prone"], precipitation=False)
 
 biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "snowy_taiga", "snowy_plains", 0.0, 0.6,
       {"water": 0x3FA3A0, "water_fog": 0x103838, "grass_color": 0x6FA35A, "foliage_color": 0x5E9A4E, "fog": 0xD6DEE2},
