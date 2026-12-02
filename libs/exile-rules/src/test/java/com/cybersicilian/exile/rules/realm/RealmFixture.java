@@ -50,7 +50,7 @@ public final class RealmFixture {
         return new Setup(lands, c, g, Genesis.world(lands, g, c));
     }
 
-    static double[][] points(long seed, int n) {
+    public static double[][] points(long seed, int n) {
         double[][] p = new double[n][2];
         for (int i = 0; i < n; i++) {
             p[i][0] = Dice.roll(seed, i, 1, 0, 0);
