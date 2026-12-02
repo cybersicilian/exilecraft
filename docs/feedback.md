@@ -29,6 +29,21 @@ Portals, Iron's Spells, Moonlight, Mantle, Tinkers, Neovitae, Patchouli, Sophist
 Supplementaries. All of it is dropped on the client. Which of these carry information a player needs is for a
 playthrough to say (grep `Dropped action-bar text` in `logs/latest.log`); those get a cue, the rest stay dropped.
 
+## Icons before words
+
+Ian, 2026-12-02: "Especially when looking at modifiers and attributes, favor iconography over text heavy designs."
+It holds for every surface that may carry detail at all (the Ledger, tooltips, station and creation screens, the wiki).
+How, as agents' defaults:
+
+- An attribute, modifier, trait, flaw, cost or bonus is **its icon and its figure**; the name and the sentence wait on
+  hover. A page never spells out what an icon with a number says ("+10 stamina, +5 carry" is two icons).
+- **One icon per meaning, everywhere.** Use the icon the pack already has (vanilla's and Quark's attribute icons, the
+  skill's, the perk's, the Tinkers modifier's) before drawing one; two meanings never share one.
+- Text stays where the words are the thing: names, letters, lore, the Systema, a rule with no shorter form.
+- Every icon has a hover that names it, and colour is never its only tell.
+
+Where the pack falls short today: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733).
+
 ## Use the cue kit (`exile_core/cue/Cue.java`)
 
 | Call | When | What the player sees |
