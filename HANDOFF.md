@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:57 MST, by local-agent-mode-eng-journal: Players are shown as their character, by the name they chose (Ian; 78dcf7c4, #1799). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:58 MST, by local-agent-mode-eng-journal: a61f4381: everyone who keeps a shop has Shop in their talk box and in the sneak-talk, sold out or not (TownShop.keeps, TownShop.serve); Happiness mentions prices only for them. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,15 +66,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **The location tag names the building and its owner** (Ian; dc13c039, [#1798](https://github.com/cybersicilian/exilecraft/issues/1798); [houses.md](docs/houses.md)): builds and tests pass, unseen in a client.
-
-2026-12-02: **Everyone who keeps a shop has Shop in both talk boxes, and only they speak of prices** (Ian; a61f4381; `TownShop.keeps`, `TownShop.serve`): built, unit tests pass; its GameTest (`TownShopGameTest`) not run, not booted. Next: [#1801](https://github.com/cybersicilian/exilecraft/issues/1801), a worker's prices don't follow their mood as they say.
-
 2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
+
+2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
 
 2026-12-02: **Townsfolk's and pre-placed beds don't make a home, and inns let rooms** (Ian; 9e5646bf, [#1793](https://github.com/cybersicilian/exilecraft/issues/1793); [houses.md](docs/houses.md)): the place is judged, not the bed (`OthersBeds`, `BedRights`), so breaking and re-placing it changes nothing. Anyone of the town inside an inn lets its nearest free room for a week (`Lettings`, `Leases`). Compiles, unit tests pass, not seen in a game ([#1804](https://github.com/cybersicilian/exilecraft/issues/1804)).
 
-2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
+2026-12-02: **Everyone who keeps a shop has Shop in both talk boxes, and only they speak of prices** (Ian; a61f4381; `TownShop.keeps`, `TownShop.serve`): built, unit tests pass; its GameTest (`TownShopGameTest`) not run, not booted. Next: [#1801](https://github.com/cybersicilian/exilecraft/issues/1801), a worker's prices don't follow their mood as they say.
+
+2026-12-02: **The location tag names the building and its owner** (Ian; dc13c039, [#1798](https://github.com/cybersicilian/exilecraft/issues/1798); [houses.md](docs/houses.md)): builds and tests pass, unseen in a client.
 
 2026-12-02: **Every species has its own body, and the creation sheet has icons** (c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802)): builds, not seen in a client.
 
@@ -256,8 +256,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 12:58 MST** · local-agent-mode-eng-journal · `h-85157a` — a61f4381: everyone who keeps a shop has Shop in their talk box and in the sneak-talk, sold out or not (TownShop.keeps, TownShop.serve); Happiness mentions prices only for them. **Next:** #1801: a worker's prices don't follow their mood as they say. **Issues:** opened #1801.
+- **2026-12-02 12:58 MST** · local-agent-mode-eng-journal · `h-c5cf03` — The location tag names the building you are in and its owner, in every dimension (Ian; dc13c039, local main, not pushed). **Next:** #1798: see it in a client and measure the scan's server cost under forest canopy. **Issues:** opened #1798.
 - **2026-12-02 12:57 MST** · local-agent-mode-eng-journal · `h-ac3af8` — Players are shown as their character, by the name they chose (Ian; 78dcf7c4, #1799). **Next:** #1799: die as a built-look character in a client and tick each surface; then switch or write off the third-party names listed there. **Issues:** opened #1799.
-- **2026-12-02 12:52 MST** · local-agent-mode-eng-journal · `h-cc1075` — Traits show icons on the Ledger's Self page (Ian: "traits need icons"; d9b35b83, #1733). **Next:** h-87f2b8 commits its flaw and background sprites, creation.txt and its skill_icons.py lines (until then a flaw row has no icon in a build from main); then look at the Self page in a client with the c…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
