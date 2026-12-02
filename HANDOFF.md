@@ -202,6 +202,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1749](https://github.com/cybersicilian/exilecraft/issues/1749) Townsfolk, travellers, specialists and shades on the character kit: the client check.
 - [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) Sprites to the style guide: shared draft fitter, then item icons set by set.
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
+- [#1836](https://github.com/cybersicilian/exilecraft/issues/1836) Apothic table's Eterna and Quanta on Tinkers tools (split from #145).
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
 - [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) The Wake Hall's library and bays: the first look in a client with the pack's mods, and `noGuideOnFirstLogin`.
