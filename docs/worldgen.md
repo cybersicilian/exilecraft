@@ -14,8 +14,9 @@ judged by features:
 1. **Every change is looked at.** Exile Lens (`mods/exile-lens`) flies a camera tour of a fresh world and saves
    screenshots. A world-gen change lands with a tour from before and after it. Nothing ships on "it should look fine".
 2. **Vanilla-plus, not a theme park.** Terrain is big and believable (Tectonic), biomes are vanilla-plus (Terralith).
-   No neon biomes, no candy palettes, no floating junk. The bible's look holds: physical, made by hand, materials tell
-   the act.
+   No neon biomes, no candy palettes, no floating junk: the one floating thing in the overworld's sky is the minor
+   floating island, a clod of the land below it (Ian, 2026-12-01; `docs/welkin.md`, "Floating islands"). The bible's
+   look holds: physical, made by hand, materials tell the act.
 3. **Sparse structures, each one worth finding.** A world dotted with a hundred unrelated buildings reads as a mod
    list. We keep few structure families, spread them out, and make each fit the Starfall story.
 4. **One palette for things people built.** Every generated building, ruin or village uses the bible's act materials:

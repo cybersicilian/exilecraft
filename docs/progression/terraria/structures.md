@@ -73,7 +73,7 @@ Status: covered (the pack already does this verb), partial (something nearby, sh
 | Terraria | Underground cabins | Stumble on a small furnished room with a chest while caving | covered | Alex's Caves underground cabin (`docs/progression/ledger/depths.csv` l.390); D&T deepslate camp (`bosses.csv` l.520) | None | — |
 | Terraria | Mineshafts | Follow rails through old workings | covered | YUNG's Better Mineshafts (`bosses.csv` l.122); Old Workings planned (`docs/worldgen.md`) | None | — |
 | Terraria | Living trees and their rooms | Climb inside a giant tree to a root room | partial | Twilight Forest hollow trees and hills (`docs/progression/ledger/twilight.csv` l.450-454); Deadfall microbiome (`docs/biomes.md`) | Skip: Dynamic Trees owns trees; Twilight covers the verb at Act 4 | — |
-| Terraria | Floating islands, skyware houses, sky lakes | Get up there first, for a mobility chest | partial | The Aether at Acts 5-7 with outposts (`docs/progression/ledger/aether.csv` l.506-530); Skyland anchor planned for Act 9 (`docs/worldgen.md` l.498) | Fine as is. Note the Aether is a dimension, so no overworld sky chest exists before Act 9 | — |
+| Terraria | Floating islands, skyware houses, sky lakes | Get up there first, for a mobility chest | covered | Major floating islands in the Welkin, each with an aerie and its sky chest (a mobility accessory, glowstone), and sky lakes spilling waterfalls; minor islands in the overworld's sky (`docs/welkin.md` "Floating islands", 2026-12-01); the Aether at Acts 5-7 | None | Wilderness |
 | Terraria | Underworld ruined houses | Loot burnt houses in hell | covered | Incendium structures (`bosses.csv` l.78-86), Eternal Nether (`docs/progression/ledger/nether.csv` l.22-24) | None | — |
 | Terraria | Enchanted sword shrine | Find a hidden cave and pull a sword from stone | partial | Terramity sword shrine "to port", slice S7 (`mods/terramity/FORK.md`) | Port it as a legendary find (rule 6: a prefab found with rolled materials). Act 3, Frontier ring | Terramity port, gear family |
 | Terraria | Spider caves | Clear a web-choked cave | covered | Goety spider den, Act 3 (`docs/progression/ledger/goety.csv` l.435); Iron's ice spider den (`magic.csv` l.274); Splinter Matriarch's heart-hollow (`docs/bosses/03-splinter-matriarch.md`) | None | — |
@@ -285,8 +285,8 @@ first into layout, passages and rooms, each under 600 lines, per #602), `Foundry
    Spire (S5), the hangar keys (Act 9). The verb exists only as the Cast Key, found in the Foundry itself.
 7. **Nothing changes in the Foundry after the Second Starfall.** Terraria's dungeon gets new monsters after Plantera.
    One roster file per act fixes it.
-8. **No sky chest before the Aether.** The overworld's only floating-island piece is the Act 9 Skyland anchor; flight
-   items have no early reward to fly to. Low priority: the Aether covers it at Acts 5-7.
+8. ~~**No sky chest before the Aether.**~~ Closed 2026-12-01: the Welkin's major floating islands hold the sky chest,
+   and minor islands float in the overworld's sky (`docs/welkin.md`, "Floating islands").
 
 ## Calls for Ian (ruled 2026-11-30)
 
