@@ -18,7 +18,7 @@ public final class RoadsClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(RoadsInit.PEDDLER.get(), FolkRenderer::new);
-        event.registerEntityRenderer(RoadsInit.WAYFARER.get(), FolkRenderer::new);
+        event.registerEntityRenderer(RoadsInit.PEDDLER.get(), FolkRenderer::of);
+        event.registerEntityRenderer(RoadsInit.WAYFARER.get(), FolkRenderer::of);
     }
 }

@@ -70,6 +70,7 @@ public final class DeadInit {
         }
 
         TownEvents.register(DeadHooks.INSTANCE);
+        com.cybersicilian.exile_commons.world.Risen.listen(DeadHooks.INSTANCE);
         MoodModifiers.register(DeadHooks::moodOffset);
         NeoForge.EVENT_BUS.addListener(DeadHooks::onServerTick);
     }

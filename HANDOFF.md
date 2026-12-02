@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:27 MST, by claude-code: #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/p… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:06 MST, by local-agent-mode-eng-journal: One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -69,6 +69,24 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The family audit passes: every family member is filled, cut with a reason, or open on an issue** ([#90](https://github.com/cybersicilian/exilecraft/issues/90); [tools/pack-audit/README.md](tools/pack-audit/README.md); DESIGN-CALLS § Logical completion: the family audit). `family_fill.py` fills the manifest from the content index (hidden items never count); `check.py` (now whole in CI) has 0 gaps, and `--strict` lists 252 members open on 12 issues (#1826-#1833, #1468, #88, #683, #1517); `--index` proves members against the pack. Exile Core compiles; FamilyGameTest (it now skips cut, open and non-item members) not run.
 
+2026-12-02: **No cloud walls round floating islands, and a smoother Welkin crossing** (Ian; 11b0f27b, [#1635](https://github.com/cybersicilian/exilecraft/issues/1635), [#1609](https://github.com/cybersicilian/exilecraft/issues/1609); [welkin.md](docs/welkin.md) § The cloud deck): built and unit tested, not seen in a client; that the banks are the boxes Ian saw is inferred from code.
+
+2026-12-02: **Rivers flow** (Ian; 56b2a9ee, [#1581](https://github.com/cybersicilian/exilecraft/issues/1581); [worldgen.md](docs/worldgen.md) § Water): new chunks lay the top two blocks of river-biome rivers as running water; built and unit tested, not seen in a world.
+
+2026-12-02: **Favourite foods are learned by offering them** ([#1817](https://github.com/cybersicilian/exilecraft/issues/1817); [bestiary.md](docs/bestiary.md)): `bestiary/Diet`; a food used on a creature, or that it comes to, is recorded and is one study. `:exile-core:build` passed; not seen in a game.
+
+2026-12-02: **Level-up banners and skill XP rows** (Ian; 75849976, [#1816](https://github.com/cybersicilian/exilecraft/issues/1816); `LevelBanner`, `SkillRows`): `exile-core` tests pass, not seen in a client.
+
+2026-12-02: **The atlas lists its landmarks** (Ian; [#1814](https://github.com/cybersicilian/exilecraft/issues/1814); [worldgen.md](docs/worldgen.md) § Maps and the atlas): a searchable column of the peaks, villages, landmarks and landforms its maps letter; hovering one rings it on the plate or points to it from the edge, clicking centres on it. `exile-wilderness` builds and `AtlasPlacesTest` passes; not seen in a client.
+
+2026-12-02: **One talk box with many more topics; quest and shop marks over NPCs** (Ian; [#1810](https://github.com/cybersicilian/exilecraft/issues/1810), [#1811](https://github.com/cybersicilian/exilecraft/issues/1811); cf4a75e9): built, Commons unit tests pass; not booted, no GameTest, unseen in a client. Left: greetings by relationship, envoy and delver lines.
+
+2026-12-02: **The Abyssal Chasm has a range it can reach** ([#1812](https://github.com/cybersicilian/exilecraft/issues/1812)): open sea under -0.2, since the sea lift keeps inland seas over -0.35 (worked out from Tectonic's formulas and the server log, not generated). Simple Voice Chat's leftover jar is out of `fg27-test-all`. A fresh world to prove all six is still wanted.
+
+2026-12-02: **Alex's Caves can find the overworld again; its Tectonic warning and Better Clouds' GPU message are off** ([#1812](https://github.com/cybersicilian/exilecraft/issues/1812)): `RingBiomeSource` hid the level from the mod, and 0 of 36,344 generated chunks held a cave biome; `RingInstaller` samples the climate map before wrapping it. Compiled, not booted; fresh-world check, CSC's notice and voice chat's macOS message are open there.
+
+2026-12-02: **Join chat is quieter** (Ian's screenshot; left: [#1808](https://github.com/cybersicilian/exilecraft/issues/1808)): First Aid's admin command list is off (`commandTipsEnabled`), its login line is cancelled (`mixin/compat/firstaid/client/LoginTipMixin`), and Enhanced Celestials' translation settings ship (`config/enhancedcelestials2core/translations.json`). The mixin is not compiled or seen in a client; it waits for the next build.
+
 2026-12-02: **Item cards show no sentences at rest; tips and screens are shorter** (Ian; [#1807](https://github.com/cybersicilian/exilecraft/issues/1807); [feedback.md](docs/feedback.md) § The look of a screen): prose waits for Alt (`CardFold`, `Prose`), 46 tips cut, tactical and atlas key help are hovers, the reckoning note is gone. Compiled, `ProseTest` passes; not seen in a client, not in the playtest jars.
 
 2026-12-02: **Right-click harvest integration is incomplete** ([#101](https://github.com/cybersicilian/exilecraft/issues/101), reopened). The pinned jar's event order, seedless replanting and possible repeated-harvest XP suppression need fixes and in-game tests; soil N-P-K and its harvest integration remain in [#979](https://github.com/cybersicilian/exilecraft/issues/979) and [#924](https://github.com/cybersicilian/exilecraft/issues/924). The jar audit is in `pack/BOOT-TEST.md`.
@@ -77,29 +95,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **A Create contraption's storage is nearby storage; Tom's Simple Storage and Contraption Terminals are cut** ([#73](https://github.com/cybersicilian/exilecraft/issues/73); `compat/ContraptionStores`, `PackAnimals.addSource`, `storage/ItemsOnlyHandler`): riding or standing by a contraption puts its chests and vaults in the nearby panel, craft from nearby, porters and towns; items-only mounts keep the chest rule. Compiled, not seen in a client.
 
-2026-12-02: **F3 is an instrument roll in survival; the compass bar and map follow technology** (Ian; 28718c50, [#1789](https://github.com/cybersicilian/exilecraft/issues/1789); DESIGN-CALLS § Instruments). Unit tested, not seen in a client.
+2026-12-02: **Zombie villagers are zombie townsfolk, and townsfolk a zombie kills rise as them** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id; `Risen`. Built, unit tested, not seen in a game.
 
-2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
-
-2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
-
-2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
-
-2026-12-02: **Townsfolk's and pre-placed beds don't make a home, and inns let rooms** (Ian; 9e5646bf, [#1793](https://github.com/cybersicilian/exilecraft/issues/1793); [houses.md](docs/houses.md)): the place is judged, not the bed (`OthersBeds`, `BedRights`), so breaking and re-placing it changes nothing. Anyone of the town inside an inn lets its nearest free room for a week (`Lettings`, `Leases`). Compiles, unit tests pass, not seen in a game ([#1804](https://github.com/cybersicilian/exilecraft/issues/1804)).
-
-2026-12-02: **Everyone who keeps a shop has Shop in both talk boxes, and only they speak of prices** (Ian; a61f4381; `TownShop.keeps`, `TownShop.serve`): built, unit tests pass; its GameTest (`TownShopGameTest`) not run, not booted. Next: [#1801](https://github.com/cybersicilian/exilecraft/issues/1801), a worker's prices don't follow their mood as they say.
-
-2026-12-02: **The location tag names the building and its owner** (Ian; dc13c039, [#1798](https://github.com/cybersicilian/exilecraft/issues/1798); [houses.md](docs/houses.md)): builds and tests pass, unseen in a client.
-
-2026-12-02: **Every species has its own body, and the creation sheet has icons** (c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802)): builds, not seen in a client.
-
-2026-12-02: **Peat lies under the Blackmoss Fen's moss and burns as a slow fuel** ([#1708](https://github.com/cybersicilian/exilecraft/issues/1708); `RingBlocks`, `gen_ring_biomes.py`, `tools/textures/designs_rings.py`): 2-4 deep in place of mud, shovel, 2400 ticks; the fen is now guaranteed in the Settling ring (design call 16). Compiles; the ring tests pass (the guaranteed list still fits its anchors); not booted, so the fen ground is unseen in a world. Jet finds and cold-smoking: [#1806](https://github.com/cybersicilian/exilecraft/issues/1806).
-
-2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
+2026-12-02: **The playtest server is up on a fresh world** (Done 14:01, `PLAY_WORLD=playtest-2026-12-02`, the old `playtest` folder untouched; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` starts it with `PLAY_WORLD` set (the default is the old `playtest`), `stop`, `cmd TEXT`. While it runs it holds the game slot. Jars: buildMods of 2f72b600 (13:05) and Tide of 13:37; `fg27-test-all` has the same jars (checked byte for byte, but no client has joined yet). Later commits (#1807, #1708, #1812, #1815 and others) are not in them, so a newer `exile_core`, `exile_wilderness` or `exile_legends` must go to both. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 82 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 84 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -128,18 +130,16 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
-- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk); agents fix what he reports.
+- Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
+- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
 - Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
-- Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
 - Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
-- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) small: Tinkers' 22 other modifiers without an icon; done when the issue's table is clear.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
-- Agents: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, from `RealmData.sites`; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts, raids near players.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -157,9 +157,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#1808](https://github.com/cybersicilian/exilecraft/issues/1808): CSC's whitelist notice and other mods' join messages still show in chat.
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#90](https://github.com/cybersicilian/exilecraft/issues/90) Logical completion: manifest, audit and fill tool done; the content gaps are split into [#1826](https://github.com/cybersicilian/exilecraft/issues/1826) metal decor and forms, [#1827](https://github.com/cybersicilian/exilecraft/issues/1827) Tinkers materials, [#1828](https://github.com/cybersicilian/exilecraft/issues/1828) grain, [#1829](https://github.com/cybersicilian/exilecraft/issues/1829) dairy, [#1830](https://github.com/cybersicilian/exilecraft/issues/1830) fruit forms, [#1831](https://github.com/cybersicilian/exilecraft/issues/1831) holy and blood schools, [#1832](https://github.com/cybersicilian/exilecraft/issues/1832) decor leftovers, [#1833](https://github.com/cybersicilian/exilecraft/issues/1833) meat, fish and brew inventory; `check.py --strict` lists them.
+- [#1817](https://github.com/cybersicilian/exilecraft/issues/1817) Bestiary foods: a client look and a GameTest.
+- [#1810](https://github.com/cybersicilian/exilecraft/issues/1810) NPC dialogue: greetings by relationship, envoy and delver lines, a client look; [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) quest and shop marks: a client look.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
@@ -175,7 +178,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
 - [#1795](https://github.com/cybersicilian/exilecraft/issues/1795) The inventory panel at the height of its open rows: first client look.
-- [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
+- [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1816](https://github.com/cybersicilian/exilecraft/issues/1816) Level-up banners, skill XP rows: client look. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
 - [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) Species bodies: client look, cloaks, held items, Coilkin's legs.
 - [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 22 Tinkers modifiers without an icon, and one client look at the 61 modifier, 135 trait and 63 species icons, the Self page and the icon tooltips.
@@ -202,6 +205,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1517](https://github.com/cybersicilian/exilecraft/issues/1517) Gemstones, every gem a mineral: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) rename, [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) new kinds, [#1511](https://github.com/cybersicilian/exilecraft/issues/1511) hook bonuses, [#1508](https://github.com/cybersicilian/exilecraft/issues/1508) sprites, [#1512](https://github.com/cybersicilian/exilecraft/issues/1512) finds, [#683](https://github.com/cybersicilian/exilecraft/issues/683) parcels on the wheel, [#1513](https://github.com/cybersicilian/exilecraft/issues/1513) pockets, [#1514](https://github.com/cybersicilian/exilecraft/issues/1514) critters, [#1515](https://github.com/cybersicilian/exilecraft/issues/1515) staves, [#1516](https://github.com/cybersicilian/exilecraft/issues/1516) ruby rod and sapphire glass, [#1527](https://github.com/cybersicilian/exilecraft/issues/1527) grown stones.
 - The Scintillant Sands and the ziggurat: [#1556](https://github.com/cybersicilian/exilecraft/issues/1556) first boot and GameTest, [#1557](https://github.com/cybersicilian/exilecraft/issues/1557) pack rosters for its themes, [#1558](https://github.com/cybersicilian/exilecraft/issues/1558) prefab loot in the upper bands, [#1559](https://github.com/cybersicilian/exilecraft/issues/1559) biome icon and art pass.
 - [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) Boot sweep: the 103 issues whose code waits on a game.
+- [#1815](https://github.com/cybersicilian/exilecraft/issues/1815) Zombie townsfolk: see the look, a rising, a fall and a cure.
 - [#1749](https://github.com/cybersicilian/exilecraft/issues/1749) Townsfolk, travellers, specialists and shades on the character kit: the client check.
 - [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) Sprites to the style guide: shared draft fitter, then item icons set by set.
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
@@ -224,12 +228,14 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1446](https://github.com/cybersicilian/exilecraft/issues/1446) Rogue: Stealth Strike and Vanish on thrown blades.
 - [#1449](https://github.com/cybersicilian/exilecraft/issues/1449) Lockpicking follow-ups: client look, lock sync, hopper bypass, padlock.
 - [#1447](https://github.com/cybersicilian/exilecraft/issues/1447) Pickpocketing: lifted items sell for more; #1448 the client look.
+- [#1814](https://github.com/cybersicilian/exilecraft/issues/1814) Atlas landmarks: built; a client look left (column, ring, edge pointer, search keys).
 - [#1452](https://github.com/cybersicilian/exilecraft/issues/1452) Region gazetteer: holding, law, trade and history sections after the realms phases.
 - [#1724](https://github.com/cybersicilian/exilecraft/issues/1724) History and Linguistics: built, a client look left; next [#1725](https://github.com/cybersicilian/exilecraft/issues/1725) more in other tongues (landmark books, talk box), [#1726](https://github.com/cybersicilian/exilecraft/issues/1726) the realms' history on the timeline.
 - [#1501](https://github.com/cybersicilian/exilecraft/issues/1501) Niche skills wave 5, crime ([skills-niche-6.md](docs/progression/skills-niche-6.md)): all 16 tables in; Looting, Plundering, Grave Robbing, Arson and Bounty Hunting train, with their unlocks and perks (`exile_core/crime/`). Next: the five's law-bound pieces and the other 11 once the law (#1427) lands.
 - [#1552](https://github.com/cybersicilian/exilecraft/issues/1552) Crime skills' new items: Firebomb, Fuse Trail and Plunder Sack, and the bonus stats that ride on them.
 - [#1553](https://github.com/cybersicilian/exilecraft/issues/1553) Crime skills' Legends pieces: First Pick, Trophy, Dread Name, Heirloom, Barrow King, Description, Stakeout and Trail.
 - [#1028](https://github.com/cybersicilian/exilecraft/issues/1028) Arcana: named cards and unravelling.
+- [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
 - Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
@@ -275,9 +281,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 13:27 MST** · claude-code · `h-9b0cd6` — #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/peat_fibre ramps); ledger row; Blackmoss… **Next:** See the fen ground in a booted world (best with #1659/#1653's export). **Issues:** opened #1806; closed #1708.
-- **2026-12-02 13:11 MST** · claude-code · `h-73b85a` — Asked: We don't need the knockdown rules popup Ended with: The knockdown rules popup is off: First Aid's notice is now cancelled as it opens, so you'll never see it and it won't come back on later joins.
-- **2026-12-02 13:11 MST** · claude-code · `h-3ac01f` — Asked: The Jade popup is occluded by the compass, please fix Ended with: I'll find where each of the two overlays is placed.
+- **2026-12-02 14:06 MST** · local-agent-mode-eng-journal · `h-018fe0` — One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! **Next:** See the marks and the talk box in a client, as HANDOFF allows boots (#1811, #1810); greetings by relationship level, envoy and delver lines (#1810); a line on marks in docs/feedback.md. **Issues:** opened #1810, #1811.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

@@ -23766,6 +23766,18 @@
       "required": false
     },
     {
+      "id": "exile_core:bayberry_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:blood_mushroom_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:bloodshroom_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:blue_archwood_branch",
       "required": false
     },
@@ -23798,6 +23810,10 @@
       "required": false
     },
     {
+      "id": "exile_core:crystal_crabapple_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:cypress_branch",
       "required": false
     },
@@ -23814,6 +23830,10 @@
       "required": false
     },
     {
+      "id": "exile_core:durian_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:ebony_branch",
       "required": false
     },
@@ -23826,11 +23846,19 @@
       "required": false
     },
     {
+      "id": "exile_core:enderbark_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
       "required": false
     },
     {
       "id": "exile_core:fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:fig_branch",
       "required": false
     },
     {
@@ -23850,6 +23878,10 @@
       "required": false
     },
     {
+      "id": "exile_core:greenheart_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:grongle_branch",
       "required": false
     },
@@ -23858,7 +23890,19 @@
       "required": false
     },
     {
+      "id": "exile_core:hawthorn_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:hunt_banner",
+      "required": false
+    },
+    {
+      "id": "exile_core:indigo_mushroom_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:ink_mushroom_branch",
       "required": false
     },
     {
@@ -23867,6 +23911,18 @@
     },
     {
       "id": "exile_core:lemon_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:lychee_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:mango_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:mangosteen_branch",
       "required": false
     },
     {
@@ -23882,6 +23938,10 @@
       "required": false
     },
     {
+      "id": "exile_core:mushgloom_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:nut_branch",
       "required": false
     },
@@ -23894,11 +23954,31 @@
       "required": false
     },
     {
+      "id": "exile_core:peach_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:pear_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:puff_mushroom_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:purple_archwood_branch",
       "required": false
     },
     {
       "id": "exile_core:red_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:redwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:redwood_root",
       "required": false
     },
     {
@@ -23922,11 +24002,19 @@
       "required": false
     },
     {
+      "id": "exile_core:sepia_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:servo",
       "required": false
     },
     {
       "id": "exile_core:skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:slime_skyroot_branch",
       "required": false
     },
     {
@@ -23943,6 +24031,14 @@
     },
     {
       "id": "exile_core:stripped_baobab_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_bayberry_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_bloodshroom_branch",
       "required": false
     },
     {
@@ -23966,6 +24062,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_crystal_crabapple_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_cypress_branch",
       "required": false
     },
@@ -23978,6 +24078,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_durian_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_ebony_branch",
       "required": false
     },
@@ -23986,7 +24090,15 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_enderbark_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_fig_branch",
       "required": false
     },
     {
@@ -24006,11 +24118,31 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_greenheart_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_grongle_branch",
       "required": false
     },
     {
+      "id": "exile_core:stripped_hawthorn_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_larch_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_lychee_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_mango_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_mangosteen_branch",
       "required": false
     },
     {
@@ -24034,6 +24166,14 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_peach_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_pear_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_purple_archwood_branch",
       "required": false
     },
@@ -24042,11 +24182,23 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_redwood_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_rotten_branch",
       "required": false
     },
     {
+      "id": "exile_core:stripped_sepia_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_slime_skyroot_branch",
       "required": false
     },
     {
@@ -24099,6 +24251,10 @@
     },
     {
       "id": "exile_core:twilight_oak_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:veil_mushroom_branch",
       "required": false
     },
     {

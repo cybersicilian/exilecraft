@@ -162,9 +162,15 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
   sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
   set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
-- **Currents** (`Currents`). Streams carry what floats in them by their running water. A river biome's water is plain
-  sea-level water, so there items, mobs, an empty boat and a swimming player are pushed the way the land drains, at
-  `current`. Fish and squid hold; lakes are still. A boat someone steers on a river is not pushed yet (#1581).
+- **Rivers** (`Rivers`, `geo/drainage/RiverHeading`). Ian, 2 Dec: "Rivers should ideally have flows". The top two
+  blocks of a river biome's sea-level water are laid as running water too, so a river shows the flowing texture, has the
+  streams' bubbles and leaves, and carries a boat someone steers (#1581). Downstream is the way the land drains there
+  (`Channel.drift`, the four nearest cells blended), bent within about 70 degrees to the heading with the most open
+  water ahead, so it follows the river's own bends. Only the top two, because vanilla's fish and squid spawn only under
+  plain water. Laid as chunks are made, so older chunks keep their plain rivers.
+- **Currents** (`Currents`). Streams and the top of rivers carry what floats in them by their running water. A river's
+  deeper water, and all of it in older chunks, is plain, so there items, mobs, an empty boat and a swimming player are
+  pushed the way the land drains, at `current`. Fish and squid hold; lakes are still.
 - **Names** (`geo/drainage/Watercourses`, `geo/PlannedWater`). Each stream's course is named, from its source to
   where it ends (the sea, a lake, or the bigger stream it joins; at a fork the branch that gathers the most rain keeps
   the course), and each lake the carving floods. A course that has gathered `river_area` (200) cells of rain by its
@@ -990,6 +996,9 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
     letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
     last edge to edge.
+  - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the
+    list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
+    rings it on the plate, or points to it from the edge; clicking brings it to the middle.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with

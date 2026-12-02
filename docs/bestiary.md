@@ -135,6 +135,10 @@ The client gets only the creatures the player has studied by name; the rest of t
 - **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
   jar and cage, the water bucket for fish, axolotls and tadpoles) used on a creature that is then taken, not killed
   (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+- **Foods are found by offering them** (`bestiary/Diet`): a creature's foods are the items it breeds on
+  or follows (read with its traits). A player learns one by using it on the creature or when the creature comes to it
+  in hand; each new one is a study, so a page can be filled by husbandry. The page shows the known foods and a `?` for
+  the rest, and a full page shows them all. Known foods are kept in `exile_core:bestiary_studies`.
 - **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, with a page-turn
   sound (no text: the Ledger shows what was learned). The numbers live in `config/exile_core-bestiary.toml`.
 - **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, by name, each over a bar to its
@@ -157,7 +161,7 @@ The client gets only the creatures the player has studied by name; the rest of t
 | Range | `habitat` | An icon per biome, structure or dimension (`BestiaryRange`), its name on hover |
 | Drops | `drops` | The items of its loot table (`BestiaryDrops` and `Drops`), each with its count and chance; a click opens what it is used for in the Ledger's recipes |
 | Traits | `traits` | Over the habits, each trait's icon and scholarly name; on hover what it means and how many you have studied share it, and a click lists them |
-| Habits and uses | `behaviour` | The behaviour line, over a row of icons for what the creature is good for (`BestiaryUses`): what it eats to breed, whether it can be tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy. They are read off the creature, so no page lists them |
+| Habits and uses | `behaviour` | The behaviour line, over a row of icons for what the creature is good for (`BestiaryUses`): the foods you know it likes (above), whether it can be tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy. They are read off the creature, so no page lists them |
 | See also | | After the uses: your books about it, and the skills you have trained that it feeds; under them, the creatures you know from the same grounds. Each opens what it names |
 | Account | `lore` | The account |
 | Predators and prey | `ecology` | A row under both columns (`BestiaryEcology`): what it hunts, what hunts it and what it flees, each a small sketch that opens its page (you among them), `+n` for the rest, and how many keep together |
