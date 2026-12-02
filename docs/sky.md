@@ -1,0 +1,116 @@
+# The sky over the globe
+
+Ian, 2026-12-01: "celestial bodies - especially with celestech, we should now properly model day and night and
+celestial bodies based on where you are on the sphere. Perfectly calibrate rotation and positional speeds of course
+though to match the standard Minecraft day / night cycle."
+
+The overworld is a sphere ([globe.md](globe.md)), so the sun, moon and stars stand where they would over each place on
+it, and day and night follow the sun over you, not one world clock.
+
+## The planet
+
+- **It spins round the Foundry.** The spin axis runs through the Foundry (90° N) and the Rising (90° S), once every
+  24,000 ticks, vanilla's day. The stars wheel round the point over the Foundry, which stands as high in the sky as
+  your latitude, toward the Foundry.
+- **It is tilted like Earth**, 23.44° (Ian's card: "Foundry pole, start at equinox"). The sun goes round the ecliptic
+  once a calendar year (168 days, [calendar.md](calendar.md)):
+
+  | Day | Sun | At the Foundry |
+  |---|---|---|
+  | 7th of Sowing | spring equinox | the sun circles the horizon; the midnight sun begins |
+  | 7th of Highsun | longest day (summer solstice) | the sun circles 23.4° up all day |
+  | Harvest Home | autumn equinox | the sun circles the horizon; the long night begins |
+  | Hearthwatch, 7th of Longnight | longest night (winter solstice) | the sun circles 23.4° down |
+
+  Away from the poles the days lengthen toward summer and toward the pole; the south has its summer in Longnight.
+- **New worlds wake on the 1st of Sowing** (Serene Seasons `starting_sub_season = 2`), a week before the equinox: at
+  the Foundry the sun stands 5.5° under the horizon, so the Wake opens in twilight, too bright for monsters in the open,
+  and the midnight sun rises a week later.
+- **The moon** goes round its phases every 8 days, vanilla's: full when vanilla draws it full, with each phase 45° of
+  elongation from the sun. Its orbit is tilted 5.14° to the ecliptic. It is no longer always opposite the sun: a
+  waxing crescent follows the sun down in the evening.
+
+## Calibration
+
+A place's **local time** is the world clock shifted by its longitude, a day per 360°. The sun's hour angle follows
+vanilla's time-of-day curve at that local time, the curve that lingers round noon so days run longer than nights.
+
+- **On the equator at an equinox**, every place has vanilla's day exactly, at its own local time.
+- **On the prime meridian** (due south of the Foundry, where the map's compass and the globe's agree) the world clock
+  is the local time: on its equator at an equinox the sun, the light and every darkness rule are vanilla's, tick for
+  tick, and sleep ends at 24,000 as vanilla's does.
+- **Toward the poles** the curve fades to a steady turn (weighted by the cosine of the latitude), because local time
+  means nothing where the meridians meet; the sky stays continuous over the pole.
+- **Light is vanilla's formula on the real sun.** Every vanilla rule that reads the time of day (sky colour, light
+  level, darkness, stars, fog, clouds) reads the time of day whose sun stands as high as the real one, on the same side
+  of noon. Full day from 14.5° up, vanilla's "day" from about 4° up, full night from 14.5° down.
+
+## The local sun drives the game
+
+Ian's card: "Local sun drives the game".
+
+- **Server.** Whatever is being ticked asks the sun over itself (`sky/SkyContext`): entities (undead burn, endermen,
+  foxes), players (sleep is kept up), block entities (daylight sensors, CelesTech's solar panels and star sights), and
+  getting into bed. Monster spawning reads the sun over the very block. Anything asked outside a tick gets the world
+  clock, the prime meridian's sun ([#1689](https://github.com/cybersicilian/exilecraft/issues/1689) moves our own
+  night systems over).
+- **Sleep** opens by your local night. When everyone sleeping is asleep, the clock runs on to the last sleeper's own
+  morning: the sun as high as vanilla's at waking (12.4°), or its highest that day if it climbs no higher, at most a
+  day. A sleeper in a polar night sleeps one day round. Asleep by day (through a storm), you wake the morning after the
+  night to come, as in vanilla.
+- **Phantoms** skip vanilla's world-wide darkness gate and come only where it is dark over the player (vanilla's
+  darkness 5).
+- **Client.** The camera's sky is worked out once per tick and chunk (`sky/client/ClientSky`); every colour and light
+  level reads it, and the sky renderer turns the sun, moon and stars by its frame.
+
+## What draws it
+
+- **Vanilla's renderer**: the sky frame replaces `rotY(-90) rotX(timeOfDay)`; the moon is turned to its place with its
+  lit limb toward the sun (on the texture's left while waning, its right while waxing); the sunrise glow and the fog's
+  sunrise tint open under the sun wherever it rises.
+- **CelesTech**: `Cielo.giro`, the one turn every CelesTech body is placed by, answers with the same frame when asked
+  for the time of day the level gives here, so its sun, planets, catalogue stars, comets, deep sky, solar panels and
+  star sights all agree. Its detailed moon stands at the globe's moon, lit toward the sun.
+- **Enhanced Celestials** keeps retexturing and sizing the moon; only where it stands changes.
+- **Iris and Exile Lantern**: Iris's sun and moon positions and its shadow camera follow the frame (the real tilt,
+  not the pack's Sun Path Tilt); four uniforms carry the frame to shader packs (`exileSkyX`, `exileSkyY`, `exileSkyZ`,
+  `exileNorthPole`, zero off the globe). Exile Lantern wheels its stars in it and sets the **Hollow Star at the
+  celestial pole**, the star the others wheel round (default call 4 below).
+- **Holds**: a place can hold the sun at one height for the camera, turning the whole sky up or down the sun's
+  vertical circle (`ClientSky.hold`). The Scintillant Sands hold it 2.9° down, eternal dusk; the server's day goes on.
+
+## Where the code lives
+
+- `libs/exile-rules` `sky/`: `Sky` (the planet, calibration, views, time of day, waking), `SkyCalibration` (Earth's
+  tilt on the Reckoning of the Fall), `Rotation`, `Dir`. Tested in `SkyTest`.
+- Exile Core `sky/LocalSky` (which levels, the day-of-year clock, per-chunk cache, sleep and phantoms),
+  `sky/SkyContext` (the ticked place), `sky/client/ClientSky` (camera view and holds); mixins in `mixin/sky/` (Level,
+  ServerLevel, ServerPlayer, block entity ticks, PhantomSpawner, LevelRenderer, FogRenderer) and
+  `mixin/compat/celestech/`, `mixin/compat/iris/`. The season clock comes from `compat/sereneseasons/Seasons`.
+- A level's sun is local when it has sky light and a turning day, draws the overworld's sky (overworld effects, or a
+  layer that shares them: the Welkin, registered by Exile Wilderness) and the globe has its frame. Anywhere else the
+  sky is vanilla's.
+- Exile Frontier's `client/SandsTwilight` is a hold.
+- Exile Lantern: `lib/common.glsl` (the uniforms), `lib/stars.glsl`.
+
+## Limits
+
+- The stars keep their place against the sun through the year (the frame turns with the sun, as vanilla's and
+  CelesTech's do), so the night sky doesn't change with the seasons.
+  [#1691](https://github.com/cybersicilian/exilecraft/issues/1691)
+- Headings (F3 Facing, the Ledger) keep the map's compass (#1630), which the sun agrees with only on the prime
+  meridian now. [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)
+- Not yet booted: [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) is the look and play check.
+
+## Calls made by default
+
+1. **The world clock is the prime meridian's sun.** Systems that ask outside a tick get it, so nothing breaks before
+   it moves to the local sun.
+2. **Waking matches vanilla's sun** (12.4° up), not "first light", so the prime meridian's equator sleeps exactly as
+   vanilla does.
+3. **The moon's lit limb faces the real sun**, and the moon's slot in shader packs stays opposite the sun, as packs
+   expect for night shadows.
+4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe: "it never moves: the other stars wheel
+   round it", toward the Foundry, as high as your latitude. Below the horizon south of the equator. Off the globe it
+   hangs in the north as before.
+5. **The Sands hold keeps the sun's bearing**: dusk where the sun really is, so in the morning it is a held dawn.

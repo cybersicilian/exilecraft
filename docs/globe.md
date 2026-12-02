@@ -124,7 +124,15 @@ server start (`world/globe/GlobeFrames`) and Exile Core sends them to every clie
 Shown on vanilla's F3 (`geo/client/GeoClient`), BetterF3's coordinate lines and the Gravestone obituary (Exile Compat
 `mixin/betterf3`, `mixin/gravestone`), the Ledger's places and library finds, and both web maps (`tools/globe`,
 the world map viewer), which keep the blocks beside it in grey. Directions (F3's Facing, the Ledger's "a way NE")
-keep the map's compass (Ian, #1630): north is −z, where the sun and the vanilla compass agree.
+keep the map's compass (Ian, #1630): north is −z, where the vanilla compass agrees. The sun now follows the globe
+([sky.md](sky.md)) and rises in true east, so it agrees with the map's compass only on the prime meridian; whether
+headings follow it is [#1690](https://github.com/cybersicilian/exilecraft/issues/1690).
+
+## The sky
+
+The sun, moon and stars stand where they would over each place on the sphere, and day and night follow the sun over
+you: the spin axis runs through the Foundry, tilted like Earth's, calibrated so the prime meridian's equator at an
+equinox has vanilla's day tick for tick. See [sky.md](sky.md).
 
 ## The poles
 
