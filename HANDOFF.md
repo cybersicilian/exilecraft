@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 17:28 MST, by local-agent-mode-eng-journal: Floating islands in two kinds (13ee74de): exile_wilderness:sky_island, one structure type whose JSON is the kind. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 17:36 MST, by local-agent-mode-eng-journal: A lore-friendly calendar and a dated history. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -92,7 +92,6 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1606](https://github.com/cybersicilian/exilecraft/issues/1606) and [#1635](https://github.com/cybersicilian/exilecraft/issues/1635) small: boot a new world, `/locate` the floating islands, look at the cloud deck from both sides under Sodium and Iris, cross up and down a piercing mountain, light an Aether portal in the Welkin, run `/exile_wilderness welkin survey 8000` and `WelkinGameTest`; done with screenshots and the survey numbers in docs/welkin.md.
 - Agents (one game slot): [#1604](https://github.com/cybersicilian/exilecraft/issues/1604) small: in a world, `/exile_wilderness places` on an island names the land with a small land timing; landing on an islet or bigger rings the bell and records `land/<size>`; a held map letters islands and bays and straits as seas; done with screenshots or log lines.
 - Agents (one game slot): [#1563](https://github.com/cybersicilian/exilecraft/issues/1563) small: on a pregenerated dedicated server add a test world update listing an ore; done when unvisited land regenerates and visited land gains the ore.
-- Agents: [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) small: the calendar's feasts do their verbs; done when each shows on its date.
 - Human (Ian): [#1611](https://github.com/cybersicilian/exilecraft/issues/1611) small: crossings with shaders on: an Iris mixin that keeps the globe's pipelines (VRAM), or accept a ~2-4 s freeze.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
 - Agents: [#1601](https://github.com/cybersicilian/exilecraft/issues/1601) medium: Exile Lantern lights window geometry by the far world's rules; done as the issue says.
@@ -104,11 +103,11 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1531](https://github.com/cybersicilian/exilecraft/issues/1531) small: one boot checks that cut vanilla stays out (Tinkers armour on mobs, no bow or trident drops, no lifted bow, inert church brewing stand with its cue, temple piston breaks into nothing); done when the issue's seven checks hold.
 - Agents (one game slot): [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) small: town roads pave, chart and carry travelers on Via Romana in game; done when the issue's four checks are seen.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
-- Human (Ian): [#1642](https://github.com/cybersicilian/exilecraft/issues/1642) small: empty server: towns run while seasons wait (default), all waits, or seasons run.
+- Human (Ian): [#1642](https://github.com/cybersicilian/exilecraft/issues/1642) small: the empty-server clock (default: seasons wait).
 - Human (Ian): [#1522](https://github.com/cybersicilian/exilecraft/issues/1522) small: look at the redrawn Specimen Glass (verdigris reliquary on a deepslate plinth) and Reckoning Board (deepslate dial, ten studs) in a client.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play the "everything (test)" profile; agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) small: playtest look at the Twilight Forest with Dynamic Trees (structures, dark forest canopy).
-- Agents: [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) medium: the tightening pass's leftovers (chest generator out of step, cobbled blackstone, cask Cooking XP, Mantle's tooltip); done per line.
+- Agents: [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) medium: the tightening pass's leftovers; done per line.
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
 - Blocked: [#1603](https://github.com/cybersicilian/exilecraft/issues/1603) small: the web world map letters islands and lands (`Geography.landWithin`) and the new sea kinds; waits on an export of a world generated on the ball (#1614-#1618); the code is on main.
 - Blocked: [#478](https://github.com/cybersicilian/exilecraft/issues/478) medium: the gun turret waits for `claude/gunsmithing` to merge.
@@ -263,9 +262,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 17:36 MST** · local-agent-mode-eng-journal · `h-1912dc` — A lore-friendly calendar and a dated history. **Next:** #1641: the feasts do their verbs (bells aloud, Starfall Night shards from Act 1, Hearthwatch's Hollowed muster; Harvest Home is #1181's festival). **Issues:** opened #1641, #1642.
 - **2026-12-01 17:28 MST** · local-agent-mode-eng-journal · `h-e5da04` — Floating islands in two kinds (13ee74de): exile_wilderness:sky_island, one structure type whose JSON is the kind. **Next:** #1635 (one game slot, with #1606's boot): /locate the three structures, look at shape, aerie, waterfalls, Sky Isle biome and chunk seams; tune spacing/sizes in worldgen/structure_set and worldgen/str… **Issues:** opened #1635.
 - **2026-12-01 17:21 MST** · local-agent-mode-eng-journal · `h-8acb4b` — Ian's call that lore and places are generated together, DF-style, is now the contract for every lore generator: docs/lore-generation.md (06c56fe2). **Next:** #1632 first (pure rules: Land features and link kinds, Genesis/Founding/Wars reading them, JUnit history over a featured fixture map), then #1633 (site ledger, ledger-placed structures, landmark rost… **Issues:** opened #1632, #1633, #1634.
-- **2026-12-01 17:14 MST** · local-agent-mode-eng-journal · `h-5e1f11` — Places on the globe show as latitude, longitude and altitude (5c4a64c6). **Next:** #1629 (one game slot): one client look at BetterF3 and vanilla F3, the Ledger, the obituary, in the overworld, a lower layer, the Welkin and the End. **Issues:** opened #1629, #1630.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
