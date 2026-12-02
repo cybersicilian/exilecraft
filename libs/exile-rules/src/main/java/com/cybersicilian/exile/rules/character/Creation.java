@@ -51,10 +51,12 @@ public final class Creation {
 
     /**
      * The first thing wrong with the sheet, as a short key ({@code name}, {@code species}, {@code background},
-     * {@code boon}, {@code boons}, {@code flaw}, {@code flaws}, {@code points}), or empty when it can be made.
+     * {@code boon}, {@code boons}, {@code flaw}, {@code flaws}, {@code points}, {@code look}), or empty when it can be
+     * made. The look is checked for shape only: what tones and parts exist is the client's art.
      */
     public static Optional<String> problem(Sheet sheet, Catalog catalog) {
         if (Naming.clean(sheet.name()).isEmpty()) return Optional.of("name");
+        if (!sheet.look().wellFormed()) return Optional.of("look");
         Species species = catalog.species().get(sheet.species());
         if (species == null) return Optional.of("species");
         Background background = catalog.backgrounds().get(sheet.background());

@@ -2,12 +2,10 @@ package com.cybersicilian.exile_commons.client;
 
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.look.Looks;
+import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -16,18 +14,12 @@ import net.minecraft.util.profiling.ProfilerFiller;
 public final class LooksLoader extends SimplePreparableReloadListener<Looks> {
     public static final LooksLoader INSTANCE = new LooksLoader();
     private static volatile Looks current = Looks.EMPTY;
-    private static final Map<String, ResourceLocation> IDS = new ConcurrentHashMap<>();
 
     private LooksLoader() {
     }
 
     public static Looks current() {
         return current;
-    }
-
-    /** A texture id string as a ResourceLocation, parsed once. */
-    public static ResourceLocation id(String texture) {
-        return IDS.computeIfAbsent(texture, ResourceLocation::parse);
     }
 
     @Override

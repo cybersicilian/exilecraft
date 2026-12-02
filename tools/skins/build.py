@@ -1,4 +1,5 @@
-"""Writes the townsfolk skin layers, the looks tables the game reads, Frontier's specialist skins and a review sheet.
+"""Writes the townsfolk skin layers, the looks tables the game reads, Frontier's specialist skins, the sleepers' look kit
+(Exile Core's exile_appearance: species palettes and the parts a player builds a look from) and a review sheet.
 
     python3 tools/skins/build.py                  # write everything
     python3 tools/skins/build.py --sheet out.png  # also a contact sheet of sample townsfolk
@@ -18,12 +19,14 @@ from pathlib import Path
 from PIL import Image
 
 import folk_designs as D
-from garments import HAIR_COLOURS, HAIR_STYLES, IRISES, RAMPS, SKIN_TONES, body, hair, hair_tint
+from garments import (HAIR_COLOURS, HAIR_STYLES, IRISES, RAMPS, SKIN_TONES, SLEEPER_HAIR_COLOURS, SPECIES_EYES,
+                      SPECIES_IRISES, SPECIES_TONES, body, hair, hair_tint)
 from skin_kit import Layer, build, sheet, stack, tint
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMONS = ROOT / "mods/exile-commons/src/main/resources/assets/exile_commons"
 LEGENDS = ROOT / "mods/exile-legends/src/main/resources/assets/exile_legends"
+CORE = ROOT / "mods/exile-core/src/main/resources/assets/exile_core"
 FRONTIER = ROOT / "mods/exile-frontier/src/main/resources/assets/exile_frontier/textures/entity/resident"
 SEED = 2027
 SEXES = ("female", "male")
@@ -39,10 +42,14 @@ def lip_ramp(skin: list[str]) -> list[str]:
 
 
 def body_image(tone: str, eyes: str, female: bool) -> Image.Image:
-    skin = SKIN_TONES[tone]
-    ramps = dict(RAMPS, skin=skin, iris=IRISES[eyes], lip=lip_ramp(skin))
+    if tone in SKIN_TONES:
+        skin, seed = SKIN_TONES[tone], SEED + list(SKIN_TONES).index(tone)
+    else:
+        skin, seed = SPECIES_TONES[tone][1], SEED + 50 + list(SPECIES_TONES).index(tone)
+    iris = IRISES.get(eyes) or SPECIES_IRISES[eyes]
+    ramps = dict(RAMPS, skin=skin, iris=iris, lip=lip_ramp(skin))
     with build("slim" if female else "wide"):
-        return body(SEED + list(SKIN_TONES).index(tone), female).render(ramps)
+        return body(seed, female).render(ramps)
 
 
 def hair_image(style: str) -> Image.Image:
@@ -113,6 +120,39 @@ def outputs() -> dict[Path, bytes]:
     out[LEGENDS / "exile_looks/travellers.json"] = (json.dumps(legends, indent=2) + "\n").encode()
     for name, (skin, _) in specialists().items():
         out[FRONTIER / f"{name}.png"] = png(skin)
+    out.update(sleeper_kit())
+    return out
+
+
+def nice(ident: str) -> str:
+    return ident.replace("_", " ").capitalize()
+
+
+def sleeper_kit() -> dict[Path, bytes]:
+    """Species bodies and the look kit sleepers build a look from (docs/characters.md, The Look page). Common tones
+    reuse the townsfolk bodies; species tones are drawn here, into Exile Core."""
+    out: dict[Path, bytes] = {}
+    folk = "exile_commons:textures/entity/folk"
+    tones = [{"id": t, "name": nice(t), "swatch": "#" + ramp[3], "species": [], "eyes": list(IRISES),
+              "body": f"{folk}/body/{t}_{{eyes}}_{{sex}}.png"} for t, ramp in SKIN_TONES.items()]
+    for t, (species, ramp) in SPECIES_TONES.items():
+        eyes = SPECIES_EYES[species]
+        for e in eyes:
+            for sex in SEXES:
+                out[CORE / f"textures/entity/sleeper/body/{t}_{e}_{sex}.png"] = png(body_image(t, e, sex == "female"))
+        tones.append({"id": t, "name": nice(t), "swatch": "#" + ramp[3], "species": [species], "eyes": eyes,
+                      "body": f"exile_core:textures/entity/sleeper/body/{t}_{{eyes}}_{{sex}}.png"})
+    irises = {**IRISES, **SPECIES_IRISES}
+    kit = {
+        "tones": tones,
+        "eyes": [{"id": e, "name": nice(e), "colour": "#" + ramp[1]} for e, ramp in irises.items()],
+        "hair": [{"id": h, "name": nice(h), "texture": f"{folk}/hair/{h}.png"} for h in HAIR_STYLES],
+        "hair_colours": [{"id": c, "name": nice(c), "colour": "#" + hair_tint(c)}
+                         for c in [*HAIR_COLOURS, *SLEEPER_HAIR_COLOURS]],
+        "outfits": [{"id": n, "name": nice(n.removeprefix("commoner_")), "texture": f"{folk}/outfit/{n}.png",
+                     "slim": f"{folk}/outfit/{n}_slim.png"} for n, _ in D.TOWNSFOLK[""]],
+    }
+    out[CORE / "exile_appearance/sleepers.json"] = (json.dumps(kit, indent=2) + "\n").encode()
     return out
 
 
