@@ -2,7 +2,7 @@
   "group": "candy_block",
   "key": {
     "F": {
-      "item": "aether:candy_cane"
+      "item": "create_confectionery:candy_cane"
     }
   },
   "pattern": [

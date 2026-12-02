@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -22,24 +23,29 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * folds, yards) skips spots whose footprint rises or falls more than that. min_radius and max_radius keep a
  * structure placed by vanilla's spread inside a band of distance from the Foundry, which is how the wayside
  * follows the rings. The search itself is {@link SiteSearch}: it reads a height only where it can change the pick.
+ * A landmark with a "summit" ({@link SummitSite}) stands instead on the top of the mountain its chunk owns, and takes
+ * the peak's name from the geography under it (the overworld's, for the Welkin).
  */
 public final class LandmarkStructure extends Structure {
     public static final MapCodec<LandmarkStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             Codec.STRING.fieldOf("landmark").forGetter(s -> s.kind),
             Codec.INT.optionalFieldOf("min_radius", 0).forGetter(s -> s.minRadius),
-            Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius)
+            Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius),
+            SummitSite.CODEC.optionalFieldOf("summit").forGetter(s -> s.summit)
     ).apply(i, LandmarkStructure::new));
 
     final String kind;
     final int minRadius;
     final int maxRadius;
+    final Optional<SummitSite> summit;
 
-    public LandmarkStructure(StructureSettings settings, String kind, int minRadius, int maxRadius) {
+    public LandmarkStructure(StructureSettings settings, String kind, int minRadius, int maxRadius, Optional<SummitSite> summit) {
         super(settings);
         this.kind = kind;
         this.minRadius = minRadius;
         this.maxRadius = maxRadius;
+        this.summit = summit;
     }
 
     @Override
@@ -56,6 +62,9 @@ public final class LandmarkStructure extends Structure {
         ChunkGenerator gen = ctx.chunkGenerator();
         LevelHeightAccessor height = ctx.heightAccessor();
         RandomState noise = ctx.randomState();
+        if (summit.isPresent()) {
+            return onSummit(ctx, k, summit.get());
+        }
         SiteSearch.Site site = SiteSearch.find(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ(), k.wetDepth, k.maxSlope, k.reach,
                 new SiteSearch.Ground() {
                     @Override
@@ -76,6 +85,23 @@ public final class LandmarkStructure extends Structure {
         // Its title from where it stands (the region, peak or river it is in), when the world has named geography.
         Geography g = k.announce ? Places.of(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;
         LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
+        return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
+    }
+
+    /** On the summit the chunk owns, titled with the peak's name ({summit} in its kind's sited titles). */
+    private Optional<GenerationStub> onSummit(GenerationContext ctx, LandmarkKind k, SummitSite site) {
+        SummitSite.Found found = site.find(ctx.chunkPos(), ctx.chunkGenerator(), ctx.heightAccessor(), ctx.randomState());
+        if (found == null) {
+            return Optional.empty();
+        }
+        BlockPos origin = new BlockPos(found.top().x(), found.top().y() + 1, found.top().z());
+        long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
+        Geography g = k.announce ? Places.under(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;
+        LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> {
+            String peak = SummitSite.name(g, found.broad());
+            Map<String, String> tokens = peak == null ? Map.of("name", own) : Map.of("name", own, "summit", peak);
+            return g.landmarkTitle(id, o.getX(), o.getZ(), tokens, draw);
+        };
         return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
     }
 

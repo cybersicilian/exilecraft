@@ -1,0 +1,18 @@
+{
+  "_comment": "Fauna (#1403): the automaton gear takes the pack's bronze. The jar's recipe asked for #c:bronze_ingots, which holds only Mobs of Mythology's own ingot, merged into Alloyed's.",
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "pattern": [
+    " # ",
+    "# #",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mobs_of_mythology:gear"
+  }
+}

@@ -5,7 +5,8 @@
 
 The woods are gen_drying_racks.pack_woods(): every pack planks whose mod also registers its log or stem. Skipped: woods
 with a crate already (StorageRegistry.WOODS: vanilla's and redwood) and woods whose planks the ledger cuts, merges or
-hides. A wood whose name two mods share gets the mod in its id (`aether_skyroot_crate`) and in its name.
+hides. A wood whose name two mods share gets the mod in its id (`aether_skyroot_crate`) and in its name, and keeps
+that id if its namesake is later merged away (issued_ids).
 
 Textures: the crate is our own design (a framed box of boards with a hand-hole; a lid of boards under a batten), drawn
 by pixel_style's vanilla rules in a 7-shade ramp taken from that wood's own planks texture in its jar. Not a recolour of
@@ -188,14 +189,25 @@ def core_woods() -> list[str]:
     return re.findall(r'"([a-z_]+)"', m.group(1))
 
 
+def issued_ids() -> set[str]:
+    """The crate ids PackWoodCrates.java already registers (empty before the first run)."""
+    if not os.path.exists(JAVA):
+        return set()
+    m = re.search(r"List\.of\((.*?)\);", open(JAVA).read(), re.S)
+    return set(re.findall(r'"([a-z0-9_]+)"', m.group(1))) if m else set()
+
+
 def crates(index: str, acts: dict) -> list[dict]:
     have = set(core_woods())
     woods = [(ns, w) for ns, w in pack_woods(index) if not (ns == "exile_wilderness" and w in have)]  # redwood
     woods = [(ns, w) for ns, w in woods if acts.get(f"{ns}:{w}_planks", (0, "keep"))[1] not in GONE]
     names = [w for _, w in woods] + sorted(have)
+    issued = issued_ids()
     out = []
     for ns, w in woods:
-        shared = names.count(w) > 1
+        # a wood keeps the id it was registered with: when its namesake is merged away (Goety's pine into Meadow's,
+        # #1626) it does not lose its prefix, and a registered id never changes under a world
+        shared = names.count(w) > 1 or f"{ns}_{w}" in issued
         out.append({"ns": ns, "wood": w, "id": f"{ns}_{w}" if shared else w, "shared": shared,
                     "planks": f"{ns}:{w}_planks", "act": acts.get(f"{ns}:{w}_planks", (0, "keep"))[0]})
     return out

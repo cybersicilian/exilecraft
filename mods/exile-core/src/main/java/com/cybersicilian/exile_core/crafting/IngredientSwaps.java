@@ -64,9 +64,12 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
         swaps = Map.copyOf(out);
     }
 
-    /** Registers the table and the rewrite on the game bus. */
+    /** Registers the table, the ingredient roles ({@link IngredientRoles}) and the rewrite on the game bus. */
     public static void register(net.neoforged.bus.api.IEventBus gameBus) {
-        gameBus.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
+        gameBus.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(INSTANCE);
+            e.addListener(IngredientRoles.INSTANCE);
+        });
         gameBus.register(new Rewriter());
     }
 
@@ -88,7 +91,8 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
 
     static void rewrite(MinecraftServer server) {
         Map<Item, String> table = INSTANCE.swaps;
-        if (table.isEmpty()) return;
+        IngredientRoles roles = IngredientRoles.INSTANCE;
+        if (table.isEmpty() && !roles.active()) return;
         Map<Item, Ingredient> resolved = new HashMap<>();
         int changed = 0;
         for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
@@ -99,21 +103,35 @@ public final class IngredientSwaps extends SimpleJsonResourceReloadListener {
             } catch (RuntimeException ex) {
                 continue;
             }
+            String id = holder.id().toString();
             for (int i = 0; i < list.size(); i++) {
                 Item cut = onlyCut(list.get(i), table);
-                if (cut == null) continue;
-                Ingredient to = resolved.computeIfAbsent(cut, c -> target(table.get(c)));
+                IngredientRoles.Role role = cut == null && roles.active() ? roles.match(id, list.get(i)) : null;
+                Ingredient to = cut != null ? resolved.computeIfAbsent(cut, c -> target(table.get(c)))
+                        : role != null ? Ingredient.of(role.to()) : null;
                 if (to == null) continue;
+                boolean set;
                 try {
                     list.set(i, to);
+                    // Stonecutting, smelting and other single-ingredient recipes hand out a fresh list on every call,
+                    // so the set above lands on a copy: look again before counting it (#1624).
+                    NonNullList<Ingredient> after = recipe.getIngredients();
+                    set = i < after.size() && after.get(i) == to;
+                } catch (RuntimeException ex) {
+                    set = false;
+                }
+                if (role != null) {
+                    roles.landed(role, set);   // a role's one-ingredient recipes wait for #1624; check_roles.py lists them
+                } else if (set) {
                     changed++;
-                } catch (UnsupportedOperationException ex) {
-                    ExileCore.LOGGER.warn("Recipe {} asks for the cut {} but its ingredients can't be re-pointed", holder.id(),
-                            BuiltInRegistries.ITEM.getKey(cut));
+                } else {
+                    ExileCore.LOGGER.warn("Recipe {} asks for the cut {} but its ingredients can't be re-pointed: give it"
+                            + " an override", holder.id(), BuiltInRegistries.ITEM.getKey(cut));
                 }
             }
         }
         if (changed > 0) ExileCore.LOGGER.info("Re-pointed {} ingredients that asked for cut parts", changed);
+        roles.report();
     }
 
     /** Runs the rewrite once recipes and tags are in: at server start and after every /reload. */

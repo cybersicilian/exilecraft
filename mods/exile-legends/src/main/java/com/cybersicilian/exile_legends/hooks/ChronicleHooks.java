@@ -89,10 +89,10 @@ public final class ChronicleHooks {
     private static void playerDied(ServerLevel level, ServerPlayer player, DamageSource source) {
         BlockPos at = player.blockPosition();
         Map<String, String> args = new HashMap<>();
-        args.put("who", player.getName().getString());
+        args.put("who", player.getDisplayName().getString());   // the character's name (docs/characters.md)
         args.put("how", source.getLocalizedDeathMessage(player).getString());
         args.put("where", PlaceNames.of(level, at));
-        int iteration = iteration(level.getServer(), player.getUUID());
+        int iteration = iteration(level.getServer(), com.cybersicilian.exile_core.character.Characters.id(player));
         String kind = "player_died";
         if (iteration > 0) {
             args.put("iteration", Notables.ordinal(iteration));

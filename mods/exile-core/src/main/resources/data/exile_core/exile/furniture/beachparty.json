@@ -81,7 +81,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 1
+    "act": 2
   },
   "beachparty:tall_palm_torch": {
     "category": "lamp",

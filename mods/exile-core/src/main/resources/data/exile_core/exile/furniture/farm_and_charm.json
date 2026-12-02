@@ -3,19 +3,19 @@
     "category": "rug",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "farm_and_charm:potato_with_roast_meat_block": {
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "farm_and_charm:stable_floor": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "farm_and_charm:stove": {
     "category": "stove",

@@ -22,7 +22,6 @@
     "createmadlab"
   ],
   "priority_overrides": {
-    "c:dusts/steel": "alloyed",
     "c:gems/fluix": "ae2",
     "c:ingots/cobalt": "tconstruct",
     "c:ingots/knightmetal": "twilightforest",
@@ -41,6 +40,7 @@
     "c:raw_materials/nickel": "oritech",
     "c:raw_materials/platinum": "oritech",
     "c:raw_materials/uranium": "oritech",
+    "c:silicon": "ae2",
     "c:storage_blocks/cobalt": "tconstruct",
     "c:storage_blocks/fluix": "ae2",
     "c:storage_blocks/knightmetal": "twilightforest",
@@ -59,7 +59,12 @@
     "diorite",
     "granite",
     "netherrack",
-    "end_stone"
+    "end_stone",
+    "depthrock",
+    "shiverstone",
+    "gloomslate",
+    "sculk_stone",
+    "galena"
   ],
   "tags": [
     "c:dusts/{material}",

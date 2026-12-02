@@ -194,6 +194,17 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
   blocks, about 1,000 states) though Twilight's own are hidden for Quark's hollow log; blacklisting those entry sets
   would save the states and leave one hollow log per wood. Twilight's banisters stand beside Macaw's railings for
   every wood (rule 1).
+  - What switches it off (#1591; read from Every Compat 2.11.62's `TwilightForestModule`, not applied, not booted):
+    four entries in `pack/config/everycomp-hazardous.toml`, `[entryset]` `blacklist`:
+    `"twilightforest:hollow_log_horizontal"`, `"twilightforest:hollow_log_vertical"`,
+    `"twilightforest:hollow_log_climbable"` and the item's set, `"twilightforest:hollow_log"`. All four together: the
+    item is built from the three blocks with no null check, and the climbable block from the vertical one.
+  - Why `unload.py` does not write them itself: an entry set is out when every vanilla-wood original is cut or hidden
+    for a replacement, and Twilight's own mangrove hollow logs are `merge` rows (into Quark's), which it does not
+    count. Seven of the eight originals are out. It also reads blocks only, so the item's set is by hand either way.
+- **Permafrost twice (#1591).** Quark's Permafrost is a stone (`#c:stones`, a brick set, a stone tool material);
+  Immersive Weathering's Permafrost is a soil (`#minecraft:dirt`, with a grassy form). Same name, different thing: no
+  merge. A rename is proposed to the coordinator; nothing was renamed.
 
 ## Requests to other families
 

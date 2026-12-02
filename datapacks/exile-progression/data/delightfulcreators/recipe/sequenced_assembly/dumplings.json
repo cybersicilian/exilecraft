@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:foods/dough/wheat"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "count": 2,
+      "id": "farmersdelight:dumplings"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_dumplings"
+        },
+        {
+          "tag": "c:crops/onion"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_dumplings"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_dumplings"
+        },
+        {
+          "children": [
+            {
+              "tag": "c:foods/raw_chicken"
+            },
+            {
+              "tag": "c:foods/raw_pork"
+            },
+            {
+              "tag": "c:foods/raw_beef"
+            },
+            {
+              "item": "minecraft:brown_mushroom"
+            }
+          ],
+          "type": "neoforge:compound"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_dumplings"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "delightfulcreators:incomplete_dumplings"
+        },
+        {
+          "tag": "c:foods/cabbage"
+        }
+      ],
+      "results": [
+        {
+          "id": "delightfulcreators:incomplete_dumplings"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "delightfulcreators:incomplete_dumplings"
+  }
+}

@@ -856,7 +856,7 @@
     {
       "id": "chemlib:aluminum_dust",
       "act": 9,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chemlib:aluminum_hydroxide",
@@ -2640,8 +2640,8 @@
     },
     {
       "id": "chemlib:lead_dust",
-      "act": 2,
-      "change": "hide"
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "chemlib:lead_ingot",
@@ -3473,7 +3473,7 @@
     {
       "id": "chemlib:platinum_plate",
       "act": 8,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chemlib:plutonium",
@@ -4063,8 +4063,8 @@
     },
     {
       "id": "chemlib:silver_dust",
-      "act": 2,
-      "change": "hide"
+      "act": 7,
+      "change": "keep"
     },
     {
       "id": "chemlib:silver_ingot",
@@ -6567,6 +6567,23 @@
       "change": "merge"
     },
     {
+      "id": "exile_core:congealed_blood",
+      "act": 5,
+      "change": "keep",
+      "station": "neovitae:ara_vitae"
+    },
+    {
+      "id": "exile_core:hide_glue",
+      "act": 1,
+      "change": "keep",
+      "station": "farmersdelight:cooking_pot"
+    },
+    {
+      "id": "exile_core:hoof",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ultramarine",
       "act": 7,
       "change": "recipe",
@@ -7085,8 +7102,8 @@
     },
     {
       "id": "tfmg:aluminum_wire",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep"
     },
     {
       "id": "tfmg:asphalt",
@@ -7570,9 +7587,7 @@
     {
       "id": "tfmg:cinder_block",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22
+      "change": "merge"
     },
     {
       "id": "tfmg:cinderblock",
@@ -10127,17 +10142,17 @@
     {
       "id": "tfmg:slag",
       "act": 4,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "tfmg:slag_block",
-      "act": 4,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:slag_bricks",
       "act": 4,
-      "change": "hook"
+      "change": "merge"
     },
     {
       "id": "tfmg:small_bauxite_brick_slab",

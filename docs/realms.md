@@ -37,8 +37,8 @@ a ruin where a town used to be, and rumours in a tavern. This plan adds that, in
 
 1. **Ledger, not entities.** Realms, wars and trade are rows in saved data. Entities show up only near players
    (as roads/ already does). Nothing loads a chunk.
-2. **Two clocks.** Towns keep Commons' daily step. Realms get a **world turn**, once a season (8 in-game days by
-   default), which settles growth, feuds, wars and founding. The rules are pure code in `libs/exile-rules`
+2. **Two clocks.** Towns keep Commons' daily step. Realms get a **world turn**, once a season (42 in-game days: three
+   14-day months of the calendar, [calendar.md](calendar.md)), which settles growth, feuds, wars and founding. The rules are pure code in `libs/exile-rules`
    (`realm` package, no Minecraft types, JUnit-tested). That makes them reusable as a general polity simulation
    and fast enough to run off the main thread.
 3. **Broken, never gone, for player work.** NPC towns can burn, fall and become ruins. A town players built or
@@ -218,6 +218,8 @@ The Chronicle becomes the pack's quest system, without quest books (README rule 
 - **The Archive.** A new room type (study plus shelves of Chronicle volumes) in a town of tier town or higher. In
   it, a lectern opens the Chronicle as a legends browser by **figure, site, realm, artifact and war**, which the
   Chronicle doesn't have yet. Skeuomorphic: you read bound volumes, never a menu tree.
+- **Questlines.** Exile AI ([exile-ai.md](exile-ai.md), #1649) builds questlines, figure arcs and each season's
+  narrative events on the Chronicle, rumours and the site ledger, and players' deeds in them feed the next world turn.
 
 ### R7. Deep history: a few centuries (L): *(at worldgen)*
 
@@ -225,8 +227,9 @@ Ian, 2026-12-01: a few centuries. At world creation, the world turn's own rules 
 handful of founding houses per people. They run on regions only: no blocks, a seeded and pure core, off-thread,
 with a budget of a few seconds. What comes out is today's holdings tree, the living houses with their family trees,
 claims and grudges, the kingdoms that rose and fell, wars and their battlefields, and the artifacts made and lost
-(R9). The existing 60-year Founding Record becomes the last chapter of that history. The Chronicle opens with that
-history, so the Archive (R6) can be read from the first day.
+(R9). The existing 60-year Founding Record becomes the last chapter of that history (years 1 to 60 of the Fall; the
+deep history is years 240 to 1 before it, dated in the calendar's Reckoning, [lore/history.md](lore/history.md)). The
+Chronicle opens with that history, so the Archive (R6) can be read from the first day.
 
 **Places and history are made together** (Ian, 2026-12-01: "locations should emerge from the lore and lore from the
 locations. It should be proper dwarf fortress lore generation"). The history runs on lands that carry their real

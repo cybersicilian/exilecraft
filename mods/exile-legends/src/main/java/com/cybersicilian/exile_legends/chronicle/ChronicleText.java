@@ -1,40 +1,37 @@
 package com.cybersicilian.exile_legends.chronicle;
 
 import java.util.Map;
+import com.cybersicilian.exile.rules.calendar.CalendarDate;
+import com.cybersicilian.exile.rules.calendar.Reckoning;
+import com.cybersicilian.exile.rules.calendar.Reckonings;
 
 /**
- * Turns an entry into a line in the lore voice: "In the second winter, Mara of Saltmarsh fell to the Tolling Ring
- * near Copper Ridge." Templates are data (data/exile_legends/legends/chronicle_templates.json), keyed by kind, with
- * {@code {name}} placeholders filled from the entry's args. An unknown placeholder is left as written so a missing
- * arg shows up in testing instead of vanishing.
+ * Turns an entry into a line in the lore voice: "On the 9th of Haying, year 62 of the Fall, Mara of Saltmarsh fell to
+ * the Tolling Ring near Copper Ridge." Dates are the calendar's (docs/calendar.md, {@link Reckonings#FALL}); years
+ * before the Fall are told by season only. Templates are data (data/exile_legends/legends/chronicle/*.json), keyed by
+ * kind, with {@code {name}} placeholders filled from the entry's args. An unknown placeholder is left as written so a
+ * missing arg shows up in testing instead of vanishing.
  */
 public final class ChronicleText {
-    /** Days per season and seasons per year, matching Serene Seasons' default (8-day sub-seasons, 3 per season). */
-    public static final int DAYS_PER_SEASON = 24;
-    public static final String[] SEASONS = {"spring", "summer", "autumn", "winter"};
-    private static final String[] ORDINALS = {"first", "second", "third", "fourth", "fifth", "sixth", "seventh",
-            "eighth", "ninth", "tenth"};
+    private static final Reckoning R = Reckonings.FALL;
 
     private ChronicleText() {}
 
-    public static String season(long day) {
-        return SEASONS[(int) Math.floorMod(Math.floorDiv(day, DAYS_PER_SEASON), 4L)];
+    /** The season's id ("spring") on a calendar day. */
+    public static String season(long dated) {
+        return R.season(dated).id();
     }
 
-    /** 1-based year since the first wake; negative days (the Founding Record) count back as "years before the Wake". */
-    public static long year(long day) {
-        return Math.floorDiv(day, (long) DAYS_PER_SEASON * 4) + 1;
+    /** The year of the Fall a calendar day is in (0 and below are before the Fall). */
+    public static long year(long dated) {
+        return R.date(dated).year();
     }
 
-    /** "In the second winter" for year 2; "Twelve years before the Wake" for the prehistory. */
-    public static String when(long day) {
-        long y = year(day);
-        if (day < 0) {
-            long back = -Math.floorDiv(day, (long) DAYS_PER_SEASON * 4);
-            return back == 1 ? "The year before the Wake" : back + " years before the Wake";
-        }
-        String ord = y <= ORDINALS.length ? ORDINALS[(int) y - 1] : y + "th";
-        return "In the " + ord + " " + season(day);
+    /** "On the 9th of Haying, year 62 of the Fall"; before the Fall, "In the spring, 212 years before the Fall". */
+    public static String when(long dated) {
+        CalendarDate d = R.date(dated);
+        if (!d.beforeEra()) return "On " + R.format(dated);
+        return "In the " + season(dated) + (d.yearsBefore() == 1 ? " of " : ", ") + R.yearName(d.year());
     }
 
     public static String fill(String template, Map<String, String> args) {
@@ -60,6 +57,6 @@ public final class ChronicleText {
     public static String render(Chronicle.Entry e, Map<String, String> templates) {
         String t = templates.get(e.kind());
         String body = t != null ? fill(t, e.args()) : e.kind().replace('_', ' ');
-        return when(e.day()) + ", " + body;
+        return when(e.dated()) + ", " + body;
     }
 }

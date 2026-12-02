@@ -78,6 +78,30 @@ public final class ClimateMatch {
         return out;
     }
 
+    /**
+     * The candidates within {@code reach} of {@code original}, nearest first (ties in the candidates' order), at most
+     * {@code max}: the biomes that may share its climate slot (docs/biome-expansion.md). Unlike
+     * {@link #nearest}, the limit is absolute, so the original itself (distance 0) doesn't shut its neighbours out.
+     */
+    public static <T> List<T> within(Niche original, Collection<T> candidates, java.util.function.Function<T, Niche> niche,
+                                     double reach, int max) {
+        record Scored<T>(T value, double d) {
+        }
+        List<Scored<T>> scored = new ArrayList<>();
+        for (T c : candidates) {
+            double d = distance(original, niche.apply(c));
+            if (d <= reach) {
+                scored.add(new Scored<>(c, d));
+            }
+        }
+        scored.sort(Comparator.comparingDouble(Scored::d));
+        List<T> out = new ArrayList<>();
+        for (int i = 0; i < scored.size() && out.size() < max; i++) {
+            out.add(scored.get(i).value());
+        }
+        return out;
+    }
+
     /** True when {@code stand} may stand in for {@code original} without the place reading wrong. */
     public static boolean fits(Niche original, Niche stand) {
         return distance(original, stand) <= FITS;

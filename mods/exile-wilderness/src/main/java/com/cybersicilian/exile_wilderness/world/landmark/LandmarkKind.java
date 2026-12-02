@@ -53,7 +53,15 @@ public enum LandmarkKind {
     /** A line of the Artificers' relay pylons along a ridge, pointing at the Foundry; more of them fallen the farther out. */
     RELAY_PYLON("relay_pylon", LandmarkNames.Culture.ARTIFICER, List.of("%s Relay"), 40, 4, 14, Siting.WAYSIDE_HIGH, RelayPylonBuilder::build),
     /** A surveyor's post fallen in: a cold lamp, a chart table and the last survey note. */
-    SURVEY_POST("survey_post", LandmarkNames.Culture.ARTIFICER, List.of("Survey Post %s"), 5, 4, 7, Siting.WAYSIDE_FLAT, SurveyPostBuilder::build);
+    SURVEY_POST("survey_post", LandmarkNames.Culture.ARTIFICER, List.of("Survey Post %s"), 5, 4, 7, Siting.WAYSIDE_FLAT, SurveyPostBuilder::build),
+
+    // The Welkin's summits (docs/welkin.md, "Summits"): sited on a great peak's top by their structure's "summit"
+    // field and titled with the peak's own name from the overworld's geography.
+    /** A climbers' cairn with its flag, its register and a sign: the peak's name and height. */
+    SUMMIT_CAIRN("summit_cairn", LandmarkNames.Culture.SETTLER, List.of("%s Cairn"), 3, 8, 6, 0, SummitBuilders::cairn),
+    /** The Artificers' storm-watch on a summit broad enough to hold the Gale Orrery: its rod and the pins' footings. */
+    STORM_WATCH("storm_watch", LandmarkNames.Culture.ARTIFICER, List.of("The Storm-Watch of %s", "%s Storm-Watch"), 8, 12, 4, 0,
+            SummitBuilders::stormWatch);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:

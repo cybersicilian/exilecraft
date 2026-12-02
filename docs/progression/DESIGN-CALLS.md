@@ -5093,9 +5093,9 @@ with defaults (design: `docs/globe.md` § Coordinates):
 6. **Where:** vanilla's F3 and BetterF3 (the XYZ line becomes `Lat Long Alt` to 0.0001°, the Block line the block's
    centre to 0.001° and whole metres), the Gravestone obituary, the Ledger's places and library finds (0.01°), and both
    web maps, which keep the blocks beside it in grey because they are used to find places to teleport to.
-7. **Directions keep the map's compass.** F3's Facing and the Ledger's "a way NE" still call −z north, where the sun
-   and the vanilla compass agree; only on the prime meridian is that the globe's north too. A geographic heading is
-   Ian's call (#1630); the in-game look is #1629.
+7. **Directions keep the map's compass** (Ian, 1 Dec, #1630: "Keep map compass"). F3's Facing and the Ledger's "a way
+   NE" call −z north, where the sun and the vanilla compass agree; only on the prime meridian is that the globe's north
+   too. No true bearing on the globe. The in-game look is #1629.
 
 ## Lore and places, made together (#1632, #1633, #1634; 2026-12-01)
 
@@ -5148,3 +5148,51 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
    islands (ledger `replaced_by`); Trek's floating farm stays cut.
 8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).
+
+## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
+
+Ian, 1 Dec: "I'd like players to have multiple character slots, please (we will also need a proper character creation
+process - species / background / traits)". Calls made with defaults (design: `docs/characters.md`):
+
+1. **Characters are sleepers in their pods.** The slots are diegetic: an account keeps up to `exileSleepers` (default
+   3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
+   (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
+   in and a server needs no new login flow.
+2. **Per character: the whole body.** Inventory, ender chest, effects, every attachment (skills, background, feats,
+   ailments, the Ledger), advancements, spawn point, Frontier's pod and Iteration. **Per account:** world data keyed by
+   account UUID (homes, claims, town standing, statistics) and attachments marked `keepWithAccount` (hints seen).
+   Options: give claims and standing per character too. Applied: shared, since a town that trusts one of your hands
+   trusts the account that owns them; a mod that should differ switches to `Characters.id`.
+3. **Switch anywhere, out of trouble.** The pause menu's Sleepers button; refused while dead, asleep, in combat (ten
+   seconds) or falling. Options: only at a bed, or only at the Wake Hall's pods. Applied: anywhere (fewer clicks); the
+   sleeper left behind is not in the world, so there is nothing to grief.
+4. **Six species, each one verb and one price.** Human (one more trait point), Smallfolk (half height / short
+   reach), Wrought (no lung, pressure or wound sickness / heavy in water), Mosskin (sun-fed / fire ×1.5), Tidekin
+   (gills / dries out), Starborn (light-bodied / Resonance ×2). No new art; they differ by what they do (#1647).
+5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
+   Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
+   draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.
+6. **Players from before characters keep their self.** A save with a background, a character level above 1 or a
+   minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
+   account UUID, so nothing keyed by UUID moves.
+7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+
+## The Welkin's summits and life (#1608, #1672; 2026-12-01)
+
+Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults
+(design: `docs/welkin.md`, "Summits"), held to the lore contract (sites come from the geography, text states only
+what the geography holds):
+
+1. **Every great peak is named, and its top is a landmark.** One per summit above the cloud sea, titled with the
+   peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
+   recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
+   stand on summits.
+2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+   writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
+3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
+   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   unchanged.
+4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
+   Sky Isles: their mountain spawns carried up, no new mobs or materials.
+5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
+   from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.

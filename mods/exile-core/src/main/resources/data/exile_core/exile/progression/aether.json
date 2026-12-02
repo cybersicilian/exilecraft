@@ -228,7 +228,7 @@
     {
       "id": "aether:candy_cane",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "aether:candy_cane_sword",

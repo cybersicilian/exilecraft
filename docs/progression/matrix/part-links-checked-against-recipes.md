@@ -37,8 +37,8 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `brewinandchewin:keg` | `farmersdelight:crops` | crops and mushrooms as ingredients | 12 recipes, e.g. `#c:crops/tomato`, `#c:foods/cabbage`, `#c:foods/onion` |
 | OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 1 recipes, e.g. `create:brass_hand` |
 | OK | `celestech:implants` | `chemlib:elements` | iridium plates in the upper implant tables | `celestech:mesa/mesa_implantes_4` (Act 9 into Act 9) |
-| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 98 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
-| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 98 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 103 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
+| OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 103 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
 | OK | `celestech:refining` | `create:kinetics` | a mechanical piston in the rolling mill and the resonant pulverizer | `celestech:mesa/compresor` (Act 0 into Act 8) |
 | OK | `celestech:refining` | `rocketnautics:titanium_ore` | raw titanium crushes to ilmenite dust (weave) | `celestech:crushing/raw_titanium` (Act 8 into Act 8) |
 | OK | `celestech:refining` | `tfmg:industry` | fireproof bricks line the plasma arc furnace (weave) | `celestech:mesa/horno_arco` (Act 1 into Act 9) |
@@ -49,10 +49,10 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `clay:warband` | `irons_spellbooks:scribing` | common ink writes the word on the clay | 13 recipes, e.g. `irons_spellbooks:common_ink` |
 | OK | `complicated_bees:apiary` | `chemlib:elements` | silver (stand-in for the Royal Comb) | 3 recipes, e.g. `#c:ingots/silver` |
 | OK | `complicated_bees:apiary` | `create:processing` | brass for the analyzer | 5 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass`, `#c:plates/copper` |
-| OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 3 recipes, e.g. `#c:ingots/steel`, `#c:plates/bronze`, `#c:plates/steel` |
+| OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 4 recipes, e.g. `#c:ingots/bronze`, `#c:ingots/steel`, `#c:plates/bronze` |
 | OK | `computercraft:colour` | `create:processing` | a precision mechanism | 18 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
 | OK | `computercraft:computers` | `create:processing` | an electron tube for the logic | 18 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
-| OK | `crabbersdelight:crab_trap` | `farmersdelight:kitchen` | a safety net in the trap | 9 recipes, e.g. `#c:foods/onion`, `#c:foods/tomato`, `farmersdelight:cooked_rice` |
+| OK | `crabbersdelight:crab_trap` | `farmersdelight:kitchen` | a safety net in the trap | 10 recipes, e.g. `#c:foods/onion`, `#c:foods/tomato`, `farmersdelight:cooked_rice` |
 | OK | `create:contraptions` | `simulated:vehicles` | a symmetric sail turns back into a Create sail | 7 recipes, e.g. `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail` |
 | OK | `create:food` | `create_confectionery:decor` | chocolate bricks melt back into chocolate | 4 recipes, e.g. `create_confectionery:chocolate_bricks`, `create_confectionery:chocolate_bricks_slab`, `create_confectionery:chocolate_bricks_stairs` |
 | OK | `create:palette` | `createframed:framed_glass_and_cardboard` | dyed cardboard and stained framed glass wash back to Create's plain ones | 12 recipes, e.g. `#createframed:dyed_bound_cardboard_blocks`, `#createframed:dyed_cardboard_blocks`, `#createframed:horizontal_stained_framed_glass` |
@@ -109,7 +109,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `createpropulsion:cockpit` | `simulated:sensors` | an optical sensor in the lidar; Simulated's gyroscopic mechanism and redstone magnets in the vectoring and ion thrusters | 10 recipes, e.g. `simulated:gyroscopic_mechanism`, `simulated:optical_sensor`, `simulated:redstone_accumulator` |
 | OK | `createrailwaysnavigator:navigator` | `create:trains` | railway casing, display board, precision mechanism | 5 recipes, e.g. `#c:ingots/zinc`, `#c:plates/copper`, `#c:plates/iron` |
 | OK | `culturaldelights:kitchen` | `expandeddelight:pantry` | the cask's cheese in crackers, chips and wraps (one cheese maker, #1384) | 3 recipes, e.g. `#c:dusts/cinnamon` |
-| OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 4 recipes, e.g. `#c:plates/iron`, `create:andesite_casing`, `create:shaft` |
+| OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 7 recipes, e.g. `#c:foods/dough/wheat`, `#c:plates/iron`, `create:andesite_casing` |
 | OK | `delightfulcreators:kitchen` | `farmersdelight:kitchen` | the dishes and intermediates it automates | 110 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/cabbage` |
 | OK | `dndecor:containers` | `create:logistics` | a Create item vault (Act 3) | 172 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
 | OK | `dndecor:palette` | `create:kinetics` | andesite alloy, brass and sheets | 172 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:nuggets/brass` |
@@ -125,7 +125,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `everycomp:wood_sets` | `bloomingnature:biomes` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 11 recipes, e.g. `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks` |
 | OK | `everycomp:wood_sets` | `botania:stones` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 2 recipes, e.g. `botania:dreamwood_planks`, `botania:livingwood_planks` |
 | OK | `everycomp:wood_sets` | `garnished:nuts` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 2 recipes, e.g. `garnished:nut_planks`, `garnished:sepia_planks` |
-| OK | `everycomp:wood_sets` | `goety:decor` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 7 recipes, e.g. `goety:chorus_planks`, `goety:corrupt_chorus_planks`, `goety:haunted_planks` |
+| OK | `everycomp:wood_sets` | `goety:decor` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 6 recipes, e.g. `goety:chorus_planks`, `goety:corrupt_chorus_planks`, `goety:haunted_planks` |
 | OK | `everycomp:wood_sets` | `quark:woods` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 3 recipes, e.g. `quark:ancient_planks`, `quark:azalea_planks`, `quark:blossom_planks` |
 | OK | `everycomp:wood_sets` | `spawn:islands` | a drying rack in date wood and in the forests' rotten wood | 2 recipes, e.g. `spawn:date_planks`, `spawn:rotten_planks` |
 | OK | `everycomp:wood_sets` | `tconstruct:slime_islands` | a drying rack in each of its woods (our recipes for Every Compat's Twilight rack) | 4 recipes, e.g. `tconstruct:bloodshroom_planks`, `tconstruct:enderbark_planks`, `tconstruct:greenheart_planks` |
@@ -138,7 +138,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `exile_core:stockpiles` | `tconstruct:slime_islands` | a crate from each slime-island wood's planks | `exile_core:greenheart_crate` (Act 0 into Act 1) |
 | OK | `expandeddelight:pantry` | `farmersdelight:kitchen` | the pot and board | 10 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/pasta` |
 | OK | `exposure:photography` | `create:processing` | sequenced assembly develops film faster | 1 recipes, e.g. `#c:ingots/brass` |
-| OK | `extendedae:addons` | `ae2:network` | interfaces, pattern providers, cables and processors | 46 recipes, e.g. `#ae2:all_certus_quartz`, `#ae2:all_quartz_dust`, `#ae2:glass_cable` |
+| OK | `extendedae:addons` | `ae2:network` | interfaces, pattern providers, cables and processors | 48 recipes, e.g. `#ae2:all_certus_quartz`, `#ae2:all_quartz_dust`, `#ae2:glass_cable` |
 | OK | `extendedae:addons` | `create:kinetics` | a mechanical piston in the extended machines | 4 recipes, e.g. `create:mechanical_piston` |
 | OK | `farmers_spell:gluttony` | `farmersdelight:kitchen` | the cooking pot, dough and sauces | 12 recipes, e.g. `#c:crops/onion`, `farmersdelight:apple_cider`, `farmersdelight:bone_broth` |
 | OK | `farmersdelight:feasts` | `delightfulcreators:kitchen` | from Act 3 a Create line assembles the same dishes step by step (its incomplete dishes) | 28 recipes, e.g. `delightfulcreators:incomplete_apple_pie`, `delightfulcreators:incomplete_bacon_and_eggs`, `delightfulcreators:incomplete_bacon_sandwich` |
@@ -160,6 +160,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `hearth_and_timber:timber` | `bloomingnature:biomes` | each Blooming Nature wood's planks, slabs and stripped logs make its beams, boards, pillars and railings | 76 recipes, e.g. `bloomingnature:aspen_planks`, `bloomingnature:aspen_slab`, `bloomingnature:baobab_planks` |
 | OK | `hearth_and_timber:timber` | `meadow:alpine` | pine planks and slabs | 6 recipes, e.g. `meadow:pine_planks`, `meadow:pine_slab` |
 | OK | `hexalia:herbcraft` | `butterflies:bugs` | silk moth silk (Hexalia's own silk merged into it) in the silk idol | 1 recipes, e.g. `butterflies:silk` |
+| OK | `hexalia:herbcraft` | `chemlib:elements` | those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's | `hexalia:fire_node_from_ritual_table` (Act 0 into Act 1) |
 | OK | `interiors:seats` | `create:kinetics` | a Create seat in each colour | 32 recipes, e.g. `create:black_seat`, `create:blue_seat`, `create:brown_seat` |
 | OK | `irons_spellbooks:elixirs` | `farmers_spell:gluttony` | the alchemist's pot cooks an oakskin elixir with foodgeist seasoning; a wheat book cuts back to dough and arcane essence | 2 recipes, e.g. `farmers_spell:foodgeist_seasoning`, `farmers_spell:wheat_book` |
 | OK | `irons_spellbooks:scribing` | `chemlib:elements` | silver in uncommon ink | 7 recipes, e.g. `#c:ingots/silver`, `chemlib:iron_ii_sulfate_dust` |
@@ -219,9 +220,10 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `simulated:autopilot` | `create:processing` | brass in sequenced assembly | 41 recipes, e.g. `#c:nuggets/brass`, `#c:nuggets/copper`, `#c:plates/brass` |
 | OK | `simulated:vehicles` | `create:processing` | brass and andesite casing, iron sheet and the engine's sequenced assembly | `simulated:analog_transmission` (Act 1 into Act 3) |
 | OK | `storagedrawers:drawers` | `create:processing` | brass in the controller and controller IO | `exile_core:mechanical/storagedrawers/controller` (Act 1 into Act 3) |
-| OK | `superbwarfare:emplacements` | `create:processing` | precision mechanisms | 14 recipes, e.g. `#c:plates/brass`, `#c:plates/copper`, `create:precision_mechanism` |
-| OK | `superbwarfare:vehicles` | `createaddition:power` | electric motors | 2 recipes, e.g. `createaddition:electric_motor` |
+| OK | `superbwarfare:emplacements` | `create:processing` | precision mechanisms | 15 recipes, e.g. `#c:plates/brass`, `#c:plates/copper`, `create:precision_mechanism` |
+| OK | `superbwarfare:vehicles` | `createaddition:power` | electric motors | 4 recipes, e.g. `createaddition:electric_motor` |
 | OK | `superbwarfare:vehicles` | `createbigcannons:munitions` | Big Cannons' shot, shells, powder charges and impact fuzes make its large shells; an autocannon cartridge makes a small shell | 3 recipes, e.g. `#createbigcannons:big_cannon_propellant_bags`, `createbigcannons:ap_shot`, `createbigcannons:autocannon_cartridge` |
+| OK | `superbwarfare:vehicles` | `oritech:machines` | Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers) | 28 recipes, e.g. `#c:dusts/coal`, `oritech:motor` |
 | OK | `tconstruct:modifiers` | `create:kinetics` | a mechanical piston in the spring modifiers (double jump, knockback, punch, reach, multishot, bounce) | 21 recipes, e.g. `#c:dusts/obsidian`, `#c:ingots/brass`, `#c:ingots/zinc` |
 | OK | `tconstruct:smeltery` | `mysticalagriculture:resource_crops` | cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8) | 7 recipes, e.g. `mysticalagriculture:amethyst_bronze_essence`, `mysticalagriculture:cobalt_essence`, `mysticalagriculture:hepatizon_essence` |
 | OK | `tfmg:concrete` | `create:processing` | Create limestone crushed to limesand, cinder flour | `tfmg:crushing/limestone` (Act 1 into Act 1) |

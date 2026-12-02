@@ -1,0 +1,17 @@
+{
+  "_comment": "Twilight (#1403): one blueberry, as the island mango (#1314). The Twilight bush stays and gives Fruits Delight's blueberry, whether broken or picked by right click (the bush's own table rolls this one).",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "fruitsdelight:blueberry",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "twilightforest:blocks/blueberry_bush_berries",
+  "type": "minecraft:empty"
+}

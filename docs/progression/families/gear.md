@@ -385,3 +385,37 @@ Look-alikes and dead ends in the Move and Fight pillars, read from the jars. Not
 - **Clear item frame:** not a dead end, a placed frame that turns invisible while it holds an item; its row says so.
 - `immersiveengineering:molten_uranium` is not a thing: only a stray line in IE's own lang file. IE registers no such
   fluid, block or item, so it needs no row. Tinkers' molten uranium is the pack's.
+
+## Loose ends: one soup, and the wing membrane copy (2026-12-01, #1623, #1624)
+
+Read from the jars and the index. Nothing was booted.
+
+- **Soup and stew fluids are one soup now, at one bowl, 333 mB.** The data pack adds Delightful Creators' fluids to
+  `#c:beetroot_soup`, `#c:mushroom_stew` and `#c:rabbit_stew` (Tinkers' jar already puts its own there), and its three
+  spout recipes take the tag instead of their own fluid id. Every place a bowl becomes fluid or fluid a bowl is 333:
+  the spout (Delightful Creators' `filling`), the item drain (Exile Core's `beverage/emptying`, which pours Delightful
+  Creators' fluid and already was 333), Tinkers' bowl casts (were 250) and Mantle's bowl on a tank, both ways
+  (`mantle/fluid_transfer/*_fill` and `*_empty`, were 250; the first read missed these six). Tinkers' sip of soup
+  (`tinkering/fluid_effects`, slurping and spilling) is 67 mB, a fifth of a bowl as its 50 was of 250, so a drained
+  bowl never feeds more as a drink than it did as a bowl.
+- **Which fluid a tag makes.** Where Tinkers writes a fluid by tag (melting beetroot and mushrooms, a bowl emptied
+  into a tank) Mantle picks by `tagPreferences` (`mantle-server.toml`, default order, `tconstruct` listed and
+  `delightfulcreators` not), so those stay Tinkers' fluid; the mixer and the item drain make Delightful Creators'.
+  Either fills a bowl anywhere. Tinkers' rabbit stew had a source after all, a bowl emptied into a tank; nothing melts
+  into it, and the mixer's rabbit stew now casts the same.
+- **Left as they were:** Tinkers' melting yields (50 mB a beetroot, 125 mB a mushroom), so a bowl from the melter
+  takes seven beetroots or three mushrooms where it took five and two; Moonlight's soft-fluid soups (a jar's bowl; its
+  only NeoForge twin is Inspirations', which the pack does not have); and Mantle's tank tooltip, which still counts a
+  bowl as 250 mB and a sip as 50 (a client asset, `assets/mantle/mantle/fluid_tooltips/soup.json`).
+- **The wing membrane is copied at the grand assembly table.** `tconstruct:tools/building/elytra_copying` (Exile
+  Tinkers' override) is now a ring-6 `exile_core:shaped` recipe, the pack's grid for an Act 8 piece: 32 dragon scales
+  round one wing membrane give two, Tinkers' own price. The part-builder recipe
+  could not be made for two reasons: `ItemPartRecipe.matches` needs a `tconstruct:material` recipe for the item in the
+  slot and the only one is removed with the material, and the part builder's pattern slot takes only
+  `#tconstruct:patterns`, where the elytra sits (`patterns/reusable`) and the membrane does not. Keeping the material
+  recipe was not the fix: dragon scale is craftable with maille and arrow head stats, and the part builder's maille,
+  arrow head and repair kit recipes are live, so two scales would have made dragonborn maille again (the ledger cuts
+  the material for the modifier).
+- **Five beetroots or two mushrooms still melt to a bowl.** With the bowl at 333 mB, Tinkers' melting yields are 67 mB a
+  beetroot and 167 mB a mushroom (they were 50 and 125 for a 250 mB bowl); `smeltery/melting/slime/{beetroot_soup,
+  mushroom_stew}` in the data pack.

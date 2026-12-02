@@ -138,7 +138,6 @@
           "takes": [
             {"from": "betterdungeons", "via": "host", "what": "dungeon chests"},
             {"from": "bettermineshafts", "via": "host", "what": "minecart chests"},
-            {"from": "betterstrongholds", "via": "host", "what": "stronghold chests"},
             {"from": "betterjungletemples", "via": "host", "what": "temple chests"},
             {"from": "betteroceanmonuments", "via": "host", "what": "monument chests"},
             {"from": "betterfortresses", "via": "host", "what": "fortress chests"},
@@ -200,16 +199,6 @@
             {"from": "tectonic:terrain", "via": "place", "what": "rivers and canyons"},
             {"from": "tectonic:terrain", "via": "place", "what": "rivers"},
             {"from": "terralith:biomes", "via": "place", "what": "the biome picks the bridge's wood or stone"}
-          ]}
-      }
-    },
-    "betterstrongholds": {
-      "name": "YUNG's Better Strongholds",
-      "subsystems": {
-        "strongholds": {"name": "Strongholds", "pillar": "explore", "act": 4,
-          "role": "The Act 4 strongholds that hold the way to the End, with Act 4 loot, empty armour stands and no weapon frames.",
-          "takes": [
-            {"from": "terralith:biomes", "via": "place", "what": "Frontier ring and out"}
           ]}
       }
     },
@@ -317,20 +306,11 @@
             {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
           ]}
       }
-    },
-    "streamsreflowing": {
-      "name": "Streams Reflowing",
-      "subsystems": {
-        "streams": {"name": "Streams, tiered lakes and river currents", "pillar": "explore", "act": 0,
-          "role": "Water that goes somewhere: streams follow the land downhill into rivers and the sea, lakes sit at their own heights, and rivers carry a current to the ocean that carries boats. Plain water, so a bucketed stream stays empty and fluids stay finite.",
-          "leaf": "Scenery that moves boats: nothing is made from it.",
-          "takes": [
-            {"from": "tectonic:terrain", "via": "place", "what": "the land it runs down"}
-          ]}
-      }
     }
   },
   "excluded": {
+    "betterstrongholds": "Left the pack with strongholds (Ian, 2026-12-01: ditch strongholds); the Sealed Gate, built by Exile Wilderness, holds the End portal and the stronghold's chests.",
+    "streamsreflowing": "Left the pack (Ian, 2026-12-01): every body of water joins Exile Wilderness's drainage plan to the Boundary Seas (#1578).",
     "yungsbridges": "No longer in the pack: replaced by Abridged (Ian, 2026-11-29).",
     "lithostitched": "World generation library; no content.",
     "betterdeserttemples": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour.",
