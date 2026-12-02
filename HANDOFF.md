@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:24 MST, by local-agent-mode-eng-journal: A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:29 MST, by local-agent-mode-eng-journal: Waiting for a build slot is cheap (c5c385a1, #1706): eight waiting builds start about 5 processes a second instead of over 100. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -79,6 +79,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Its 11 GameTests pass; no client look yet.
 
 2026-12-02: **The Bestiary has every creature, and every Ledger list searches and filters** (Ian; 5c1557ef, 143a7d55, f6658f52, [#242](https://github.com/cybersicilian/exilecraft/issues/242); [bestiary.md](docs/bestiary.md)): 975 pages (322 critters, own filter; forms count for their species) with accounts and notes. Tests pass; traits, folds and critters not seen in a client. Guessed facts: [#1766](https://github.com/cybersicilian/exilecraft/issues/1766).
+
+2026-12-02: **Waiting for a build slot is cheap** (c5c385a1, [#1706](https://github.com/cybersicilian/exilecraft/issues/1706)): eight waiting builds start 5 processes a second, not 100. Same rules and messages; `python3 tools/game-slot/test_build_slot.py` passes.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
@@ -243,9 +245,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-02 10:29 MST** · local-agent-mode-eng-journal · `h-aab19d` — Waiting for a build slot is cheap (c5c385a1, #1706): eight waiting builds start about 5 processes a second instead of over 100. **Next:** Nothing left.
 - **2026-12-02 10:24 MST** · local-agent-mode-eng-journal · `h-18d09a` — A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. **Next:** #1770: any season exactly (the rules crate in Wasm), then a live world with #1755. **Issues:** opened #1770.
 - **2026-12-02 10:23 MST** · local-agent-mode-eng-journal · `h-4a4880` — Everything settled is on main and a playtest server runs it: pack-run/playtest/server on port 25565 (localhost, or 192.168.68.50 on the LAN), fresh world, RogueAustralian opped, diegetics kit in it. **Next:** Ian plays; agents fix what is reported first (#1354). **Issues:** opened #1772.
-- **2026-12-02 10:23 MST** · local-agent-mode-eng-journal · `h-65290c` — EMI and its addon mods are out of the pack and our code; the Ledger's Craft chapter (Catalogue, Recipes, Plan; R/U/A over a slot) is the recipe viewer, with JEI only reading the other mods' plugins (22a0edd1). **Next:** When Ian wants a client look: `:exile-tinkers:runClient -PlensTour=recipes` (all page kinds), then the full pack (AE2 and Create pages, pattern writing, clipboard) and a joined server; close #1758. **Issues:** opened #1758, #1771.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
