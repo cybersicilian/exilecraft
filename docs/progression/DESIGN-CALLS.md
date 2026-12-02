@@ -5186,13 +5186,15 @@ process - species / background / traits)". Calls made with defaults (design: `do
    represented as options and how those affect prejudices and relationships"). Six added, one per faction that is a
    people: Deep One, Kobold, Umvuthana (open factions), Piglin (Cinder Host), Endling (Gleaning), Illager (Hollowed).
    Each one's verb is kinship with its faction plus one small body trait (underwater digging, dig speed, reach,
-   knockback, block reach, sneak speed); its price is townsfolk's first impression (−10, −10, −15, −25, −25, −30:
-   unease for open peoples, wariness for those who raid towns). Kinship: the faction's members, raiders included,
+   knockback, block reach, sneak speed); its price is townsfolk's first impression (Ian, by card: "Stronger
+   (doubled)": −20, −20, −30, −50, −50, −60; an Illager starts below wary, so shops refuse them until gifts, courting,
+   relief or escorts win a person over). Kinship: the faction's members, raiders included,
    leave the character be until struck (30 s grudge after striking any of them), its envoy starts friendly (+25), and
    gifts to an open kin faction count double. Prejudice is where a feeling starts and where the daily drift returns
    it, so deeds still win a town over. Options: (a) a standing penalty applied once; (b) separate prejudice meters;
    (c) a first impression the drift returns to. Applied: (c), one number on the relationship scale we have, and no new
-   state. **Not playable:** the Hush and the Biters (not peoples). Older species got small likings: Tidekin, Mosskin,
+   state. Kin are spared even in raids (Ian, by card). **Not playable** (Ian, by card): the Hush and the Biters (not
+   peoples). Older species got small likings: Tidekin, Mosskin,
    Duskfolk and Graven +10 with the Deep Ones', Umvuthana's and kobolds' envoys.
 
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)

@@ -94,48 +94,48 @@
       "id": "deep_one", "name": "Deep One", "culture": "settler", "kin": "exile_legends:deep_ones",
       "text": "Born of the Deep Ones under the sea, and come up into the light.",
       "verb": "Kin of the Deep", "verb_text": "The Deep Ones take you for one of their own: they leave you be unless struck, their envoys warm to you, and your gifts count double. You dig under water as fast as on land.",
-      "price": "Fish-eyed", "price_text": "Townsfolk start a little uneasy with you.",
-      "regard": {"townsfolk": -10},
+      "price": "Fish-eyed", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
       "effects": {"attributes": [{"attribute": "minecraft:player.submerged_mining_speed", "amount": 0.8, "operation": "add_value"}]}
     },
     {
       "id": "kobold", "name": "Kobold", "culture": "settler", "kin": "exile_legends:kobolds",
       "text": "A runaway of the Kobold Warrens, with an eye for ore and shiny things.",
       "verb": "Kin of the Warrens", "verb_text": "Kobolds take you for one of their own: they leave you be unless struck, their delvers warm to you, and your gifts count double. You dig a third faster.",
-      "price": "Sneak-thief's name", "price_text": "Townsfolk start a little uneasy with you.",
-      "regard": {"townsfolk": -10},
+      "price": "Sneak-thief's name", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
       "effects": {"attributes": [{"attribute": "minecraft:player.block_break_speed", "amount": 0.33, "operation": "add_multiplied_base"}]}
     },
     {
       "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
       "text": "Masked, of the sun-grove tribes, who serve Umvuthi.",
       "verb": "Kin of the Grove", "verb_text": "The Umvuthana take you for one of their own: they leave you be unless struck, their healers warm to you, and your gifts count double. Your spear-arm reaches a block further.",
-      "price": "Masked stranger", "price_text": "Townsfolk start uneasy with you.",
-      "regard": {"townsfolk": -15},
+      "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
+      "regard": {"townsfolk": -30},
       "effects": {"attributes": [{"attribute": "minecraft:player.entity_interaction_range", "amount": 1, "operation": "add_value"}]}
     },
     {
       "id": "piglin", "name": "Piglin", "culture": "settler", "kin": "exile_legends:cinder_host",
       "text": "Out of the Cinder Host's ranks: a captive who walked free, or a deserter.",
       "verb": "Kin of the Cinder Host", "verb_text": "The Host's brutes, blazes and wildfires take you for one of their own and leave you be unless struck. Your blows knock foes further back.",
-      "price": "Cinder-marked", "price_text": "The Host burns towns: townsfolk start wary of you.",
-      "regard": {"townsfolk": -25},
+      "price": "Cinder-marked", "price_text": "The Host burns towns: townsfolk start wary of you, and slow to warm.",
+      "regard": {"townsfolk": -50},
       "effects": {"attributes": [{"attribute": "minecraft:generic.attack_knockback", "amount": 1, "operation": "add_value"}]}
     },
     {
       "id": "endling", "name": "Endling", "culture": "starwatch", "kin": "exile_legends:gleaning",
       "text": "Gaunt, long-armed, of the Gleaning that steals what it touches.",
       "verb": "Kin of the Gleaning", "verb_text": "Endermen and the Gleaning's scarabs and spirits take you for one of their own and leave you be unless struck, even when you meet their eyes. Your long arms reach blocks a block and a half further.",
-      "price": "Gleaner's shadow", "price_text": "The Gleaning robs towns: townsfolk start wary of you.",
-      "regard": {"townsfolk": -25},
+      "price": "Gleaner's shadow", "price_text": "The Gleaning robs towns: townsfolk start wary of you, and slow to warm.",
+      "regard": {"townsfolk": -50},
       "effects": {"attributes": [{"attribute": "minecraft:player.block_interaction_range", "amount": 1.5, "operation": "add_value"}]}
     },
     {
       "id": "illager", "name": "Illager", "culture": "hollowed", "kin": "exile_legends:hollowed",
       "text": "Hollowed-born, who left the raiders' camps.",
       "verb": "Kin of the Hollowed", "verb_text": "Pillagers, vindicators and evokers take you for one of their own and leave you be unless struck, even mid-raid. You move twice as fast sneaking.",
-      "price": "Raider's face", "price_text": "The Hollowed raid towns: townsfolk start wary of you.",
-      "regard": {"townsfolk": -30},
+      "price": "Raider's face", "price_text": "The Hollowed raid towns: townsfolk start hostile, and won't serve you until you win them over.",
+      "regard": {"townsfolk": -60},
       "effects": {"attributes": [{"attribute": "minecraft:player.sneaking_speed", "amount": 0.3, "operation": "add_value"}]}
     }
   ]
