@@ -14,7 +14,8 @@ public final class CommonsClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(CommonsRegistries.TOWNSPERSON.get(), FolkRenderer::new);
+        event.registerEntityRenderer(CommonsRegistries.TOWNSPERSON.get(), FolkRenderer::of);
+        event.registerEntityRenderer(net.minecraft.world.entity.EntityType.ZOMBIE_VILLAGER, ZombieFolkRenderer::new);
         event.registerEntityRenderer(CommonsRegistries.COIN_SHOT.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
     }
 
