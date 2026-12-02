@@ -87,7 +87,7 @@ final class MapLabels {
     }
 
     /** What kind of place name this decoration is, or null for any other decoration. */
-    private static Label label(MapDecoration d) {
+    static Label label(MapDecoration d) {
         for (Map.Entry<Label, DeferredHolder<MapDecorationType, MapDecorationType>> e : PlaceMaps.TYPE.entrySet()) {
             if (d.type().is(e.getValue().getKey())) {
                 return e.getKey();
