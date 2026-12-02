@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile.rules.world.Geo;
+import com.cybersicilian.exile_core.geo.GeoFrames;
+import com.cybersicilian.exile_core.geo.GeoText;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import net.minecraft.client.DeltaTracker;
@@ -11,12 +16,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * The compass bar: always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"),
- * a thin gilt line across the top of the screen shows which way you face, as a compass card unrolled (the dusk look,
+ * The compass bar: needs a compass, carried or worn (Ian, 2026-12-02: "needs a compass, place names do show up
+ * regardless, and a gps gets you coordinates"). A thin gilt line across the top of the screen shows which way you face, as a compass card unrolled (the dusk look,
  * 2026-12-02). Cardinals are letters (north in red, as on the needle), the points between are ticks, and the places you
  * have found nearby (villages, landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location tag names the region
  * you're in and the river or lake you're standing in; it shows for a few seconds when you arrive somewhere, then fades
- * (Ian, 2026-12-01: "it should show briefly"). Outside the overworld the card swings about, as a compass does there,
+ * (Ian, 2026-12-01: "it should show briefly"), compass or not. A GPS writes your coordinates under the line. Outside the overworld the card swings about, as a compass does there,
  * and marks nothing.
  *
  * Words on the HUD are against the pack's rule (docs/feedback.md); the location tag is Ian's exception (2026-11-29).
@@ -48,13 +53,42 @@ public final class CompassBar {
         if (mc.options.hideGui || player == null || mc.level == null) {
             return;
         }
+        int x0 = (g.guiWidth() - WIDTH) / 2;
+        int y0 = 3 + bossBars(mc) * 19;
+        int cx = x0 + WIDTH / 2;
+        boolean compass = Survey.carries(player, Instrument.COMPASS);
+        if (compass) {
+            bar(g, mc, player, delta, x0, y0);
+        }
+        int y = compass ? y0 + HEIGHT + 4 : y0;
+        if (coordinates(g, mc.font, player, cx, y)) {
+            y += 10;
+        }
+        float fade = brief();
+        if (fade > 0) {
+            tag(g, mc.font, PlaceSync.current(), cx, y, fade);
+        }
+    }
+
+    /** A GPS's fix, under the line: latitude and longitude, anywhere on the globe. */
+    private static boolean coordinates(GuiGraphics g, Font font, LocalPlayer player, int cx, int y) {
+        Geo.Frame frame = GeoFrames.client(player.level().dimension().location());
+        if (frame == null || !Survey.carries(player, Instrument.GPS)) {
+            return false;
+        }
+        GeoText.Parts p = GeoText.parts(frame, player.getX(), player.getY(), player.getZ(), GeoText.PLACE, 0);
+        String fix = p.first() + "  " + p.second();
+        g.drawString(font, fix, cx - font.width(fix) / 2, y, TAG, true);
+        return true;
+    }
+
+    /** The unrolled card. */
+    private static void bar(GuiGraphics g, Minecraft mc, LocalPlayer player, DeltaTracker delta, int x0, int y0) {
         float facing = Mth.wrapDegrees(player.getViewYRot(delta.getGameTimeDeltaPartialTick(true)) + 180); // 0 = north
         if (!mc.level.dimensionType().natural()) {
             long t = mc.level.getGameTime();
             facing += (float) (Math.sin(t * 0.05) * 140 + Math.sin(t * 0.13) * 60); // no north here
         }
-        int x0 = (g.guiWidth() - WIDTH) / 2;
-        int y0 = 3 + bossBars(mc) * 19;
         int line = y0 + LINE;
         g.fill(x0, line + 1, x0 + WIDTH, line + 2, 0x78 << 24 | SHADE);
         g.fill(x0, line, x0 + WIDTH, line + 1, 0xC8 << 24 | GILT);
@@ -93,10 +127,6 @@ public final class CompassBar {
         int cx = x0 + WIDTH / 2;
         diamond(g, cx, line, 2, 0xFF << 24 | SHADE);
         diamond(g, cx, line, 1, GOLD);
-        float fade = brief();
-        if (fade > 0) {
-            tag(g, font, here, cx, y0 + HEIGHT + 4, fade);
-        }
     }
 
     /** How much of the tag shows (1 full, 0 none): a few seconds after arriving somewhere, then fading. */

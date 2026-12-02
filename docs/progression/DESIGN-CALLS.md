@@ -4907,7 +4907,7 @@ Ian: "Geographical locations should also have names; not just buildings, etc., a
 The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
 them unless they carried a vanilla compass. Calls:
 
-1. **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
+1. **Replaced 2026-12-02: the bar needs a compass** (see *Instruments: F3, the compass bar and the map by technology*). **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
    while you carried something tagged `exile_wilderness:shows_compass_bar`, which took only `#minecraft:compasses`, so
    the pack's own Act 1 compass (`exile_core:brass_compass`) showed nothing. **Ian, 2026-12-01, asked whether a new
    place's name should show briefly on arrival without a compass: first "Keep compass-only", then "it should show
@@ -5713,3 +5713,29 @@ viewer" and the EMI calls of 29 Nov (8 above under processing; "EMI Discovery" a
    ledger cuts its forge.
 7. **The biome pictures are ours**: EMI Ores drew the game's own biomes, which the Bestiary used; `tools/biome-icons` now
    draws all of them and Core registers the folder.
+
+## Instruments: F3, the compass bar and the map by technology (2026-12-02)
+
+Ian: "I want to skeumorphize F3 menu please", "position, direction, etc. to be based on technology level and actively
+skeumorphized. Same thing with the map, btw", in conjunction with the natural-world list (moss on the shaded side
+#1785, the cricket's chirp #1778). His answers by card: F3 is the **leather roll**; the bar "needs a compass, place
+names do show up regardless, and a gps gets you coordinates"; the text F3 is for **nobody in survival**; "You need to
+have an atlas to see your map at all." His word on art: "Remember to use ChatGPT to help generate art".
+
+1. **F3 in survival and adventure unrolls the instruments you carry or wear** (`survey/client/InstrumentRoll`): loops for
+   compass, watch, depth meter, sextant, theodolite, star chart and GPS, empty until you own one. Each reads on itself
+   (a turning needle, two hands, a mercury column) with its figure on a brass plate. The debug text shows only in
+   creative and spectator (`mixin/DebugInstrumentsMixin`); reduced debug info and F3+key shortcuts are vanilla's.
+2. **What reads what** (pure, tested: `libs/exile-rules survey/Readings`): compass, the way you face (eight points;
+   degrees once a theodolite reads); watch, the local hour by the place's sun; depth meter, altitude; sextant, latitude
+   and longitude to a degree, with open sky, no rain and the sun up (or the stars, with a star chart); theodolite, the
+   same to 0.01 degree; GPS, 0.01 degree anywhere on the globe, the combination of a pocket watch and a depth meter.
+3. **The compass bar needs a compass carried or worn; place names always show on arriving; a GPS writes latitude and
+   longitude under the bar** (replaces the 2026-12-01 "always show it").
+4. **No map without an atlas** (already so). What it shows follows the survey ladder (`SurveyRules`, design bible):
+   outline (coasts, water, path) from the atlas alone; a compass adds your arrow and north; a compass and chain with
+   Exploration 15 add shading, contours and borders; the sextant with Exploration 30 adds found sites' names and icons.
+   An outline pixel fills in when someone better equipped walks it. Theodolite ores and levels and the star chart's
+   craters are not drawn yet.
+5. **Defaults taken:** the atlas counts as charcoal and paper; a vanilla compass is not a compass here (the brass one
+   is); sextant, theodolite and star chart give nothing under cover.
