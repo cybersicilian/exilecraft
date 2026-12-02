@@ -45,7 +45,6 @@ REMAP = {
     "key.parcool.hide_in_block": (U, "C is crawl, always live"),
     "key.loadToolbarActivator": (U, "creative hotbar saving; the pack is survival"),
     "key.saveToolbarActivator": (U, "creative hotbar saving; the pack is survival"),
-    "key.toms_storage.open_terminal": (U, "storage terminals are opened in the world (#73)"),
     "mod.chiselsandbits.keys.reset-caches": (U, "debug"),
     "petrolpark.key.qEFFWE": (U, "debug"),
     "petrolpark.key.deleteItem": (U, "debug"),

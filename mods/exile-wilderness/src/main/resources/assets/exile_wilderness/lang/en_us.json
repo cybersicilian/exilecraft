@@ -427,5 +427,6 @@
   "block.exile_wilderness.sea_fan": "Sea Fan",
   "block.exile_wilderness.urchin": "Sea Urchin",
   "item.exile_wilderness.urchin_roe": "Urchin Roe",
-  "block.exile_wilderness.sulphur_shelf": "Sulphur Shelf"
+  "block.exile_wilderness.sulphur_shelf": "Sulphur Shelf",
+  "block.exile_wilderness.salt_crust": "Salt Crust"
 }

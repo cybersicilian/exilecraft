@@ -181,7 +181,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
 | Create: Pattern Schematics | `create-pattern-schematics` | 2.0.10 | MIT |  |
 | Create: SchematicChecker | `createschematicchecker` | 1.21.1-3.30.63-6.0-neoforge | GPL-3.0-only |  |
 | Create Smart Bounds | `create-smart-bounds` | 1.0.0 | MIT |  |
@@ -537,7 +536,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | CodxLib | `codxlib` | 1.6.1-neoforge+1.21.1 | CC-BY-NC-ND-4.0 | alexs-mobs-continued, alexs-caves-continued, both Alex's Delight bridges |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
-| Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 | Bookshelf | `bookshelf-lib` | 21.1.81 | LGPL-2.1-only | distracting-trims |

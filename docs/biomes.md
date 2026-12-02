@@ -106,8 +106,11 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Shelf fungus** is the sulphur shelf (Laetiporus, #1709): an orange bracket on the deadfall's logs, food and an
   Alchemy reagent, that creeps along dead wood, so a shelf set on a log colonises the logs beside it
   (`SulphurShelfBlock`; art `tools/textures/designs_fogwood.py`).
-- **Peat, salt crust and the petrified wood family**, and the Erg's extra lightning and the Fogwood's fog distance,
-  come next (#1659 follow-ups); until then mud, calcite and terracotta stand in.
+- **Peat, salt crust and the petrified wood family**, and the Erg's extra lightning, come next (#1659 follow-ups);
+  until then mud, calcite and terracotta stand in.
+- **The Fogwood's fog** is its grey fog colour and, in biomes tagged `#exile_wilderness:dense_fog`, a nearer fog: it
+  starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
+  `client/sky/DenseFog`, #1713). Client only.
 
 ### Settling (Acts 1 to 2)
 
