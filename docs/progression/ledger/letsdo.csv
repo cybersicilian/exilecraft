@@ -44,7 +44,7 @@ alpinewhispers,alpinewhispers:cooked_reindeer,Cooked Reindeer,item,0,"Act 0 carp
 alpinewhispers,alpinewhispers:cooked_reindeer_dish,Cooked Reindeer Dish,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:fireplace_cornice,Fireplace Cornice,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 alpinewhispers,alpinewhispers:frozen_dirt,Frozen Dirt,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:garland,Garland,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+alpinewhispers,alpinewhispers:garland,Garland,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:hoarfrost_grass,Hoarfrost Grass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:homespun_carpet,Homespun Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:homespun_wool,Homespun Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -67,11 +67,11 @@ alpinewhispers,alpinewhispers:reindeer,Reindeer,item,0,"Act 0 carpentry bench, C
 alpinewhispers,alpinewhispers:reindeer_spawn_egg,Reindeer Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 alpinewhispers,alpinewhispers:snow_gentian,Snow Gentian,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:snow_globe,Snow Globe,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:star_topper,Star Topper,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+alpinewhispers,alpinewhispers:star_topper,Star Topper,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:stripped_arolla_pine_log,Stripped Arolla Pine Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:stripped_arolla_pine_wood,Stripped Arolla Pine Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:tall_hoarfrost_grass,Tall Hoarfrost Grass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:tree_baubles,Tree Baubles,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+alpinewhispers,alpinewhispers:tree_baubles,Tree Baubles,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:wall_wreath,Wall Wreath,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:winter_hat,Winter Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 alpinewhispers,alpinewhispers:winter_magic_music_disc,Music Disc,item,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
@@ -1947,7 +1947,7 @@ meadow,meadow:bed,Bed,item,0,"Act 0 carpentry bench, Construction 1",exile:carpe
 meadow,meadow:big_flower_pot,Big Flower Pot,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:buffalo_cheese_slice,Buffalo Cheese Slice,item,0,Merged into expandeddelight:cheese_slice,,,,merge,datapack,expandeddelight:cheese_slice,Recipes off; recipes that took it take the pack's item
 meadow,meadow:buffalo_cheese_wheel,Buffalo Cheese Wheel,block,0,Merged into expandeddelight:cheese_wheel,,,,merge,datapack,expandeddelight:cheese_wheel,Recipes off; recipes that took it take the pack's item
-meadow,meadow:camera,Camera,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
+meadow,meadow:camera,Camera,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
 meadow,meadow:chambray_bed,Chambray Wool Bed,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:chambray_carpet,Chambray Wool Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:chambray_wool,Chambray Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

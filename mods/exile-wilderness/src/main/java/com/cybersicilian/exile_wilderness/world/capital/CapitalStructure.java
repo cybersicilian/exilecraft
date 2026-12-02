@@ -1,0 +1,150 @@
+package com.cybersicilian.exile_wilderness.world.capital;
+
+import com.cybersicilian.exile_wilderness.city.CityStyle;
+import com.cybersicilian.exile_wilderness.world.landmark.LandmarkNames;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+
+/**
+ * A faction capital: one walled city per style ({@code "capital": "settler"}), placed like a landmark by ring
+ * (exile_wilderness:landmark placement). The start looks for dry, fairly level ground round its chunk: a few candidate
+ * centres, each sampled across the city's whole footprint, the flattest dry one wins and the city is levelled to its
+ * median ground. The city is cut into one piece per chunk ({@link CapitalPiece}), each replanning the same city from
+ * the style and seed and laying its own share.
+ */
+public final class CapitalStructure extends Structure {
+    public static final MapCodec<CapitalStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            settingsCodec(i),
+            Codec.STRING.fieldOf("capital").forGetter(s -> s.capital),
+            Codec.INT.optionalFieldOf("min_radius", 0).forGetter(s -> s.minRadius),
+            Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius)
+    ).apply(i, CapitalStructure::new));
+
+    /** Blocks past the wall's foot over which the levelled city eases back into the land. */
+    static final int SKIRT = 8;
+    /** Height of each piece above and below the city's ground, room for the spire and the fill. */
+    static final int BELOW = 24;
+    static final int ABOVE = 64;
+    /** Ground sample spacing, and how much of the footprint may be water or how far its ground may spread. */
+    private static final int STEP = 14;
+    private static final double MAX_WET = 0.06;
+    private static final int MAX_SPREAD = 16;
+    /** Candidate centres round the chunk; small, so every piece stays inside the eight chunks a start may reach. */
+    private static final int[][] OFFSETS = {{0, 0}, {20, 0}, {-20, 0}, {0, 20}, {0, -20}};
+
+    final String capital;
+    final int minRadius;
+    final int maxRadius;
+
+    public CapitalStructure(StructureSettings settings, String capital, int minRadius, int maxRadius) {
+        super(settings);
+        this.capital = capital;
+        this.minRadius = minRadius;
+        this.maxRadius = maxRadius;
+    }
+
+    @Override
+    public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
+        CityStyle style = Capitals.style(capital);
+        if (style == null) {
+            return Optional.empty();
+        }
+        ChunkPos chunk = ctx.chunkPos();
+        double r = Math.hypot(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
+        if (r < minRadius || r > maxRadius) {
+            return Optional.empty();
+        }
+        int reach = style.radius() + SKIRT;
+        Site best = null;
+        for (int[] o : OFFSETS) {
+            Site s = survey(ctx, chunk.getMiddleBlockX() + o[0], chunk.getMiddleBlockZ() + o[1], reach);
+            if (s != null && (best == null || s.spread < best.spread)) {
+                best = s;
+            }
+        }
+        if (best == null) {
+            return Optional.empty();
+        }
+        int baseY = Math.max(best.median + 1, ctx.chunkGenerator().getSeaLevel() + 2);
+        BlockPos origin = new BlockPos(best.x, baseY, best.z);
+        long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
+        RandomSource rnd = RandomSource.create(seed);
+        LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
+        String name = String.format(style.titles().get(rnd.nextInt(style.titles().size())), LandmarkNames.name(culture, rnd));
+        return Optional.of(new GenerationStub(origin, builder -> {
+            for (BoundingBox tile : tiles(origin, reach)) {
+                builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));
+            }
+        }));
+    }
+
+    /** One box per chunk column the city and its skirt touch. */
+    static List<BoundingBox> tiles(BlockPos origin, int reach) {
+        List<BoundingBox> out = new ArrayList<>();
+        int cx0 = (origin.getX() - reach) >> 4;
+        int cx1 = (origin.getX() + reach) >> 4;
+        int cz0 = (origin.getZ() - reach) >> 4;
+        int cz1 = (origin.getZ() + reach) >> 4;
+        for (int cx = cx0; cx <= cx1; cx++) {
+            for (int cz = cz0; cz <= cz1; cz++) {
+                int x0 = cx << 4;
+                int z0 = cz << 4;
+                int nx = Math.clamp(origin.getX(), x0, x0 + 15) - origin.getX();
+                int nz = Math.clamp(origin.getZ(), z0, z0 + 15) - origin.getZ();
+                if (Math.max(Math.abs(nx), Math.abs(nz)) <= reach) {
+                    out.add(new BoundingBox(x0, origin.getY() - BELOW, z0, x0 + 15, origin.getY() + ABOVE, z0 + 15));
+                }
+            }
+        }
+        return out;
+    }
+
+    private record Site(int x, int z, int median, int spread) {
+    }
+
+    /** The ground under a candidate centre's footprint, or null when too much of it is water or it is too uneven. */
+    private static Site survey(GenerationContext ctx, int x, int z, int reach) {
+        ChunkGenerator gen = ctx.chunkGenerator();
+        LevelHeightAccessor height = ctx.heightAccessor();
+        RandomState noise = ctx.randomState();
+        int n = (2 * reach / STEP + 1) * (2 * reach / STEP + 1);
+        int[] floors = new int[n];
+        int count = 0;
+        int wet = 0;
+        int allowed = (int) Math.ceil(n * MAX_WET);
+        for (int dx = -reach; dx <= reach; dx += STEP) {
+            for (int dz = -reach; dz <= reach; dz += STEP) {
+                int floor = gen.getFirstOccupiedHeight(x + dx, z + dz, Heightmap.Types.OCEAN_FLOOR_WG, height, noise);
+                int surface = gen.getFirstOccupiedHeight(x + dx, z + dz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
+                if (surface > floor && ++wet > allowed) {
+                    return null;
+                }
+                floors[count++] = floor;
+            }
+        }
+        int[] sorted = Arrays.copyOf(floors, count);
+        Arrays.sort(sorted);
+        int spread = sorted[count * 9 / 10] - sorted[count / 10];
+        return spread > MAX_SPREAD ? null : new Site(x, z, sorted[count / 2], spread);
+    }
+
+    @Override
+    public StructureType<?> type() {
+        return Capitals.STRUCTURE.get();
+    }
+}

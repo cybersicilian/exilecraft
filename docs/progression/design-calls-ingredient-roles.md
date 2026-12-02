@@ -114,7 +114,7 @@ Every high-demand ingredient was read for "does it do one job here, and does the
 | Feather: fletch, quill | Built (feathers) |
 | Blaze powder in WP rounds | Built (phosphorus) |
 | Sugar: sweeten | Built (maple syrup to sugar; sweeteners, Ian) |
-| Glowstone dust: light | Built (luminants, Ian); the lights' acts wait on [#1675](https://github.com/cybersicilian/exilecraft/issues/1675) |
+| Glowstone dust: light | Built (luminants, Ian); the lights ledger at Acts 1-3 ([#1675](https://github.com/cybersicilian/exilecraft/issues/1675)) |
 | Blaze rod and powder, ghast tear, nether wart, echo shard | Built (Ian): fire rods, fire reagents, the Ara Vitae's tear, ergot, Goety's brazier |
 | Shulker shell | Left: fix the end fluid cannon's act instead ([#1652](https://github.com/cybersicilian/exilecraft/issues/1652)) |
 | Paper: write on | Built (parchment, Ian) |
@@ -136,18 +136,23 @@ blaze rods and powder, ghast tears, nether wart and echo shards, and the three n
 
 | Role | Re-points | Except | Members (road, act) |
 | --- | --- | --- | --- |
-| `#exile_core:luminants` | 93 lighting recipes (allowlist: Macaw's lights, string lights, frontlights, Quark lamps, fairy lights, glimmering flowers, lumen paintballs, glow foci) | everything else: the glowstone block, AE2 parts, foci, food | glowstone dust (Nether, 4), phosphorus dust (the retort, 2), glow ink (glow squids, 1) |
+| `#exile_core:luminants` | 85 lighting recipes (allowlist: Macaw's lights, string lights, Quark lamps, fairy lights, glimmering flowers, lumen paintballs, glow foci) | everything else: the glowstone block, AE2 parts, foci, food; Design n' Decor's frontlights already take glowstone, prismarine or a blaze rod in one slot, which Core leaves alone | glowstone dust (Nether, 4), phosphorus dust (the retort, 2), glow ink (glow squids, 1) |
 | `#exile_core:fire_reagents` | 38 blaze-powder recipes: hellshelves, tomes, the heating cask, fire charges, magma cream, flares, fiery foods | eyes of ender (the Sealed Gate finder stays Act 4) | blaze powder (4), fire essence (Ars, mana pool over magma, 3) |
-| `#exile_core:fire_rods` | 123 blaze-rod recipes: Rails' 68 boilers, frontlights, Ars glyphs, Apothic tomes, Goety foci | grinding a rod to powder, the blaze trophy | blaze rod (Nether fortresses, 4), scorchsteel ingot (the Foundry Keeper, 4) |
+| `#exile_core:fire_rods` | 115 blaze-rod recipes: Rails' 68 boilers, Ars glyphs, Apothic tomes, Goety foci | grinding a rod to powder, the blaze trophy | blaze rod (Nether fortresses, 4), scorchsteel ingot (the Foundry Keeper, 4) |
 | `#exile_core:brewing_fungi` | 17 recipes: Brewin's ferments, stews, Goety's rituals and warts | the wart block, red nether bricks, compressed sacks, nether agglomeratio | nether wart (fortress gardens, 4), ergot (ripe wheat, 0) |
 | `#exile_core:sweeteners` | 364 sugar recipes | speed reagents, chemistry, sugar as material, brown sugar's own recipes | sugar, honey droplet (apiary, 2), brown sugar |
 | `#exile_core:writing_surfaces` | 261 recipes: scrolls, maps, books, blueprints, charters, ID cards, filters, calendars | paper as material (lanterns, wrappers, walls) is outside the allowlist | paper, parchment (raw hide and slaked lime, 0) |
 | `#exile_core:gelling_agents` | (above) | | adds agar (three kelp in the cooking pot, 1) |
 
 **Call 13. Lights take any luminant.** Phosphorus is the chemistry road, glow ink the sea's. The glowstone block stays
-glowstone (dust to block to dust would launder the Nether). The lights' ledger rows are generated from their inputs by
-tooling that does not apply roles yet, so they keep Act 4 and Construction 22 until
-[#1675](https://github.com/cybersicilian/exilecraft/issues/1675) teaches it; in game the workbench level still gates them till then.
+glowstone (dust to block to dust would launder the Nether). The tooling applies roles and swaps as Core does
+(`tools/progression/ingredient_rewrite.py`, read by `world.load` and `act_audit.py`,
+[#1675](https://github.com/cybersicilian/exilecraft/issues/1675)), so the lights ledger at the act their earliest luminant
+allows: Macaw's lights, string lights and garlands, fairy lights, Alpine Whispers' baubles and glimmering flowers at Act 1
+(glow ink); glimmering livingwood, floating flowers, the illumination upgrade, Bits 'n Bobs' lightbulb and headlamp and
+the tracer tip at Act 3, where their other inputs open. The Create Additions exit sign keeps Act 4: it runs on that
+network. Design n' Decor's frontlights are off the list: their glowstone shares one slot with prismarine and a blaze rod,
+which Core leaves alone ([#1652](https://github.com/cybersicilian/exilecraft/issues/1652) places them).
 
 **Call 14. Two fire roads, split by job.** Powder kindles and heats; fire essence (Act 3, magic) stands in. Rods are
 heating elements and focus cores; scorchsteel from the Foundry Keeper stands in, so the road is the overworld boss of

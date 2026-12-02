@@ -1,5 +1,17 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, sky pass)
+
+- Agents (one game slot): [#1565](https://github.com/cybersicilian/exilecraft/issues/1565) small: client look at dyed armour (plain, mordants, blend, glow, flow, ember, stars, a status dye, Tinkers, the cloak, the Iris fallback), the vanity and dye strip, and Sodium's cost; done with screenshots.
+- Agents (one game slot): [#1595](https://github.com/cybersicilian/exilecraft/issues/1595) small: paint in a client (pot, roller, sprayer, soap, Glow at night, Ghost with a wrench, a chest, a shaft, a moving contraption); done with screenshots.
+- Agents: [#1585](https://github.com/cybersicilian/exilecraft/issues/1585) medium: the rare dye plants as alchemy ingredients, one verb each; done when each feeds a brew or is recorded dye-only.
+- Agents (one game slot): [#1579](https://github.com/cybersicilian/exilecraft/issues/1579) small: running water under Sodium and Iris in the pack profile, a tunnel coming out as a spring (`nearest tunnel above`) and a boat afloat on a brook (`drainage-look`); done with screenshots.
+
+## Moved from HANDOFF.md Triage (2026-12-01, capitals pass)
+
+- Agents: [#1644](https://github.com/cybersicilian/exilecraft/issues/1644) medium: give the seven text-only flaws one verb each (or cut them) so the sheet can offer them; done when flaws.json has no inert entry.
+- Agents: [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) medium: the tightening pass's leftovers; done per line.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile AI pass)
 
 - Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.

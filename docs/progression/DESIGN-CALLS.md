@@ -5300,3 +5300,22 @@ Ian, 1 Dec: "Yes, start #1682", after the site ledger deepened (#1678). Calls ma
    on-screen (#1694).
 7. **Named by the first to suffer it.** The people of the land it woke on, else the first people it raided, name
    it; the ledger keeps the people, and the spelling comes from the Peoples data by the world seed.
+
+## The sky over the globe (2026-12-01)
+
+Ian, 1 Dec: "properly model day and night and celestial bodies based on where you are on the sphere", calibrated to
+vanilla's day. His cards: **Foundry pole, start at equinox** and **local sun drives the game**. Calls made with
+defaults (design: `docs/sky.md`):
+
+1. **The world clock is the prime meridian's sun.** Vanilla's day and darkness answer for the place being ticked;
+   anything asked outside a tick gets the prime meridian's, so systems keep working until they move over (#1689).
+2. **Sleep wakes as vanilla's does**: at the last sleeper's own morning, with the sun 12.4° up (vanilla's at 24,000),
+   or at its highest if it climbs no higher; at most a day; a polar night sleeps one day round.
+3. **The moon is no longer opposite the sun**: each phase is 45° of elongation, its lit limb toward the real sun. The
+   moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
+4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
+   the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
+5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+   the first Bellmorn rings a month before the first anniversary.
+6. **Headings keep the map's compass for now**: the sun rises in true east, so they agree only on the prime meridian.
+   Ian's call: #1690.

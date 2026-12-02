@@ -33,6 +33,7 @@ public final class Seasons {
         Wildfires.installSeasons(Seasons::at);
         RoomClimates.installOutdoor(Seasons::celsius);
         com.cybersicilian.exile_core.calendar.WorldCalendar.installSource(Seasons::dayOfYear);
+        com.cybersicilian.exile_core.sky.LocalSky.installDayOfYear(Seasons::yearClock);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
     }
 
@@ -73,6 +74,16 @@ public final class Seasons {
     static int dayOfYear(Level level) {
         var state = SeasonHelper.getSeasonState(level);
         return state.getSeasonCycleTicks() / Math.max(1, state.getDayDuration());
+    }
+
+    /**
+     * The season clock's day of the year with the fraction of the day, for the sun's place in the sky (docs/sky.md):
+     * the overworld's clock on the server; on the client its own, which it runs on smoothly between syncs.
+     */
+    static double yearClock(Level level) {
+        Level clock = level instanceof net.minecraft.server.level.ServerLevel sl ? sl.getServer().overworld() : level;
+        var state = SeasonHelper.getSeasonState(clock);
+        return state.getSeasonCycleTicks() / (double) Math.max(1, state.getDayDuration());
     }
 
     static Wildfire.Season at(Level level) {

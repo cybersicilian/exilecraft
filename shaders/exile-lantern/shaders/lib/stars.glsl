@@ -3,8 +3,10 @@
 #ifndef EL_STARS
 #define EL_STARS
 
-// Celestial frame: the sky turns with the sun about the east-west axis, tilted like the sun path.
+// Celestial frame: the stars keep their place in it. On the globe it is the sky over the camera (Exile Core sends
+// its axes); elsewhere the sky turns with the sun about the east-west axis, tilted like the sun path.
 vec3 celestial(vec3 dir) {
+    if (dot(exileSkyY, exileSkyY) > 0.5) return vec3(dot(exileSkyX, dir), dot(exileSkyY, dir), dot(exileSkyZ, dir));
     float a = sunAngle * TAU;
     float r = radians(sunPathRotation);
     // undo the sun path tilt (rotation about the Z axis), then the daily turn (about X)
@@ -42,19 +44,20 @@ vec3 starfield(vec3 dir, float visibility) {
 
 // The Hollow Star: the one star that never fell. A dark disc that drinks the sky, ringed in a thin
 // starglass corona that curls inward. It never moves: the other stars wheel round it, and it is
-// always in the northern sky, day and night.
+// always in the northern sky, day and night. On the globe it is the celestial pole, over the Foundry:
+// toward it, as high as your latitude (docs/sky.md). Off the globe it hangs in the north.
 const vec3 HOLLOW_STAR_DIR = vec3(0.26, 0.82, -0.51);
 
 vec3 hollowStar(vec3 dir, vec3 bg, float nightness, out float cover) {
     vec3 c = dir;
-    vec3 hs = normalize(HOLLOW_STAR_DIR);
+    vec3 hs = dot(exileNorthPole, exileNorthPole) > 0.5 ? exileNorthPole : normalize(HOLLOW_STAR_DIR);
     float cosA = dot(c, hs);
     float ang = acos(clamp(cosA, -1.0, 1.0));
     const float R = 0.028; // angular radius
     cover = 0.0;
     if (ang > R * 6.0) return bg;
     // tangent frame for the swirl
-    vec3 t1 = normalize(cross(hs, vec3(0.0, 0.0, 1.0)));
+    vec3 t1 = normalize(cross(hs, abs(hs.z) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0)));
     vec3 t2 = cross(hs, t1);
     float theta = atan(dot(c, t2), dot(c, t1));
     float r = ang / R;

@@ -520,10 +520,10 @@
     },
     {
       "id": "bits_n_bobs:headlamp",
-      "act": 4,
+      "act": 3,
       "change": "gate",
       "skill": "engineering",
-      "level": 22,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -656,10 +656,10 @@
     },
     {
       "id": "bits_n_bobs:lightbulb",
-      "act": 4,
+      "act": 3,
       "change": "gate",
       "skill": "engineering",
-      "level": 22,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -101290,10 +101290,10 @@
     },
     {
       "id": "dustydecorations:fairy_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -102792,10 +102792,10 @@
     },
     {
       "id": "dustydecorations:stellar_wallpaper",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -104510,18 +104510,18 @@
     },
     {
       "id": "framedblocks:framed_glowing_cube",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "framedblocks:framed_glowing_item_frame",
-      "act": 4,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -118894,10 +118894,10 @@
     },
     {
       "id": "mcwholidays:blue_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -118987,18 +118987,18 @@
     },
     {
       "id": "mcwholidays:blue_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119129,10 +119129,10 @@
     },
     {
       "id": "mcwholidays:colorful_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119185,18 +119185,18 @@
     },
     {
       "id": "mcwholidays:colorful_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:colorful_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119371,50 +119371,50 @@
     },
     {
       "id": "mcwholidays:garland_blue_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:garland_colorful_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:garland_green_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:garland_orange_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:garland_purple_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:garland_red_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119427,10 +119427,10 @@
     },
     {
       "id": "mcwholidays:garland_yellow_lights",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119539,10 +119539,10 @@
     },
     {
       "id": "mcwholidays:green_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119632,18 +119632,18 @@
     },
     {
       "id": "mcwholidays:green_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119843,10 +119843,10 @@
     },
     {
       "id": "mcwholidays:orange_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119872,26 +119872,26 @@
     },
     {
       "id": "mcwholidays:orange_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:orange_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:orn_blue_garland",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119904,10 +119904,10 @@
     },
     {
       "id": "mcwholidays:orn_golden_garland",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119920,10 +119920,10 @@
     },
     {
       "id": "mcwholidays:orn_red_garland",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -119936,10 +119936,10 @@
     },
     {
       "id": "mcwholidays:orn_silver_garland",
-      "act": 4,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -120088,10 +120088,10 @@
     },
     {
       "id": "mcwholidays:purple_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -120173,18 +120173,18 @@
     },
     {
       "id": "mcwholidays:purple_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:purple_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -120237,10 +120237,10 @@
     },
     {
       "id": "mcwholidays:red_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -120343,18 +120343,18 @@
     },
     {
       "id": "mcwholidays:red_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -120831,58 +120831,58 @@
     },
     {
       "id": "mcwholidays:wavy_garland_blue_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:wavy_garland_colorful_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:wavy_garland_green_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:wavy_garland_orange_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:wavy_garland_purple_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:wavy_garland_red_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:wavy_garland_yellow_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -120903,58 +120903,58 @@
     },
     {
       "id": "mcwholidays:white_garland_blue_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_garland_colorful_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_garland_green_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_garland_orange_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_garland_purple_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_garland_red_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_garland_yellow_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -121039,58 +121039,58 @@
     },
     {
       "id": "mcwholidays:white_wavy_garland_blue_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_wavy_garland_colorful_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_wavy_garland_green_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_wavy_garland_orange_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_wavy_garland_purple_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_wavy_garland_red_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:white_wavy_garland_yellow_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -121191,10 +121191,10 @@
     },
     {
       "id": "mcwholidays:yellow_cube_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -121292,26 +121292,26 @@
     },
     {
       "id": "mcwholidays:yellow_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_tiny_string_lights",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "mcwlights:acacia_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -121348,10 +121348,10 @@
     },
     {
       "id": "mcwlights:birch_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -121452,10 +121452,10 @@
     },
     {
       "id": "mcwlights:cherry_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -121540,10 +121540,10 @@
     },
     {
       "id": "mcwlights:covered_garden_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 5,
       "station": "exile:forge"
     },
     {
@@ -121620,10 +121620,10 @@
     },
     {
       "id": "mcwlights:dark_oak_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -121668,10 +121668,10 @@
     },
     {
       "id": "mcwlights:garden_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 5,
       "station": "exile:forge"
     },
     {
@@ -121860,10 +121860,10 @@
     },
     {
       "id": "mcwlights:jungle_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -121980,10 +121980,10 @@
     },
     {
       "id": "mcwlights:mangrove_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -121996,10 +121996,10 @@
     },
     {
       "id": "mcwlights:oak_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -122121,10 +122121,10 @@
     },
     {
       "id": "mcwlights:round_garden_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 5,
       "station": "exile:forge"
     },
     {
@@ -122257,10 +122257,10 @@
     },
     {
       "id": "mcwlights:spruce_ceiling_fan_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -122281,10 +122281,10 @@
     },
     {
       "id": "mcwlights:striped_garden_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 5,
       "station": "exile:forge"
     },
     {
@@ -122321,18 +122321,18 @@
     },
     {
       "id": "mcwlights:thin_garden_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 5,
       "station": "exile:forge"
     },
     {
       "id": "mcwlights:tower_garden_light",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 22,
+      "level": 5,
       "station": "exile:forge"
     },
     {

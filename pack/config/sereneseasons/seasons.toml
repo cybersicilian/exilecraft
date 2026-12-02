@@ -5,3 +5,6 @@
 	sub_season_duration = 14
 	# A casual world waits for its players: no season passes on an empty server.
 	progress_season_while_offline = false
+	# New worlds wake on the 1st of Sowing, a week before the spring equinox (docs/sky.md): the sun at the Foundry
+	# stands just under the horizon, so the Wake opens in twilight and the midnight sun rises a week later (Ian, 2026-12-01).
+	starting_sub_season = 2
