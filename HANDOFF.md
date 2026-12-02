@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 19:57 MST, by local-agent-mode-eng-journal: Sphere generation landed on main (dedcdbc8): every terrain noise read on the ball with no flat-map fallback (Ian's distortion call), ring and region cells on the ball, drainage by ball area, globe_spread/globe_density t… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 20:02 MST, by local-agent-mode-eng-journal: Ian's "everything (test)" launcher profile (fg27-build/instances/fg27-test-all) is reinstalled from main ca8f4a7c via pack/tools/install-instance.sh: full buildMods + Tide fork, packwiz sync, 435 jars; old mods/config b… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -107,13 +107,13 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1697](https://github.com/cybersicilian/exilecraft/issues/1697) large (no game): plots and secrets in `libs/exile-rules` `realm` (R1b), then Investigation hooks in `story`; done when a seeded history shows plots found and resolved, and every plot on a player has a sign before its strike.
 - Agents: [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) small: one saltpeter (Core's into chemlib's); then [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) small: one cooking-oil tag, one fish oil with a job; [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) medium: recipes ledgered before their reagent's act, plus a check.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from ca8f4a7c; starts at sea until #1673); agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Human (Ian): [#1611](https://github.com/cybersicilian/exilecraft/issues/1611) small: crossings with shaders on: an Iris mixin that keeps the globe's pipelines (VRAM), or accept a ~2-4 s freeze.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
 - Human (Ian): [#1647](https://github.com/cybersicilian/exilecraft/issues/1647) small: species looks (a render layer each) or players keep their own skin.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
 - Human (Ian): [#1522](https://github.com/cybersicilian/exilecraft/issues/1522) small: look at the redrawn Specimen Glass (verdigris reliquary on a deepslate plinth) and Reckoning Board (deepslate dial, ten studs) in a client.
-- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play the "everything (test)" profile; agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) small: playtest look at the Twilight Forest with Dynamic Trees (structures, dark forest canopy).
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
 - Blocked: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, after [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) runs the history at world creation; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts at their lairs, raids near players on-screen.
@@ -214,11 +214,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 20:02 MST** · local-agent-mode-eng-journal · `h-97490c` — Ian's "everything (test)" launcher profile (fg27-build/instances/fg27-test-all) is reinstalled from main ca8f4a7c via pack/tools/install-instance.sh: full buildMods + Tide fork, packwiz sync, 435 jars; old mods/config backed up in the instance's backups/. **Next:** Ian plays #1354; agents turn each crash or bug he reports into its own issue and fix it first.
 - **2026-12-01 19:57 MST** · local-agent-mode-eng-journal · `h-e0e1aa` — Sphere generation landed on main (dedcdbc8): every terrain noise read on the ball with no flat-map fallback (Ian's distortion call), ring and region cells on the ball, drainage by ball area, globe_spread/globe_density thinning. **Next:** #1673 first: choose the ball's orientation per seed, scored by each ring's sea share against the flat map, so the Wake is land; then re-export BC2027 and republish the globe. **Issues:** opened #1628, #1636, #1637, #1638, #1639; closed #1614, #1615, #1616, #1617, #1618.
 - **2026-12-01 19:50 MST** · local-agent-mode-eng-journal · `h-861e44` — Ledger acts now agree with the played recipes (#1693). **Next:** #1701: make main's CI green (action-bar text in ZigguratRuns, CharacterVerbs and Sleepers; the monster-expansion ko_kr.json; 11 block entities without KeepsState). **Issues:** opened #1701; closed #1693.
 - **2026-12-01 19:46 MST** · local-agent-mode-eng-journal · `h-e7297f` — Ian's emergent stories are designed in docs/exile-ai.md § Emergent stories. **Next:** #1697: plots and secrets in the realm (R1b), with a sign before every strike on a player; it is also the Investigation source. **Issues:** opened #1695, #1696, #1697, #1698, #1699; closed #1695.
 - **2026-12-01 19:41 MST** · local-agent-mode-eng-journal · `h-fcc750` — Ian's answers to the tightening pass's fourth round, applied (#1403, c9dcf650; data and lang, not booted). **Next:** #1640 for what was found and not applied, with the in-game checks. **Late for:** `h-c84219`.
-- **2026-12-01 19:38 MST** · local-agent-mode-eng-journal · `h-2f7112` — #1690 closed on Ian's card "Keep map compass": F3 Facing and the Ledger keep north as −z (#1630) while the sun rises in true east, so they agree only on the prime meridian. **Next:** #1688 boot the local sky (one game slot); #1689 our night systems onto LocalSky; #1691 sky refinements. **Issues:** closed #1690.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
