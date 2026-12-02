@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
+
 2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Rules tests pass; no GameTest or client look yet.
 
 2026-12-02: **The Herbarium and the Lapidary open beside the Bestiary** (Ian: "let's do something similar with the herbarium, etc."; aa2790fc, af5324c2, 9f62ee86; [bestiary.md](docs/bestiary.md)): 428 plants, 159 minerals (`gen_cabinet.py`); a study is picking one up, once a day, or sketching it. Seen in a client (`-PlensTour=cabinet -PlensMods=exile-core`), not in the full pack; GameTests not run.
@@ -95,6 +97,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
+- Agents (one game slot): [#740](https://github.com/cybersicilian/exilecraft/issues/740) small: run the skills tour (`-PlensTour=skills -PlensMods=exile-core`), look at the icons and fix what is off; done when the Growth page, the skill list, a skill's page and its hovers are seen.
 - Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
@@ -140,6 +143,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
 - [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap's prefix, which dropped Tinkers' modifiable and the armor tags: fixed (cc00be37); left is one Tinkers GameTest run.
+- [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
