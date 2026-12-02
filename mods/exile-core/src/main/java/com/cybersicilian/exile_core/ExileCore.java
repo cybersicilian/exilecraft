@@ -196,6 +196,7 @@ public final class ExileCore {
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);
             e.addListener(SkillTable.ICONS);
+            e.addListener(com.cybersicilian.exile_core.world.decor.DecorPalettes.INSTANCE);   // structure decor (#602)
             e.addListener(com.cybersicilian.exile_core.naming.PeopleNames.INSTANCE);   // every people's names (docs/naming.md)
         });
         game.addListener((RegisterCommandsEvent e) -> {

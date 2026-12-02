@@ -125,6 +125,7 @@ final class FoundryStair {
             }
         }
         FoundryPalette.Mix wall = FoundryPalette.CRYPT_WALL;
+        FoundryFurnish furnish = new FoundryFurnish(b);
         switch (kind) {
             case 0 -> { // the crew's bones, laid in the wall
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);
@@ -136,11 +137,18 @@ final class FoundryStair {
             }
             case 1 -> {
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);
-                b.set(wx, e, wz, Blocks.LANTERN);
+                b.set(wx, e, wz, Blocks.AIR);
+                if (!furnish.put(FoundrySuite.ARCHIVE.palette, "lamp_table", wx, e, wz, out.getOpposite())) {
+                    b.set(wx, e, wz, Blocks.LANTERN);
+                }
             }
-            case 2 -> { // an empty slot, dark
+            case 2 -> { // an urn's slot: dark, or holding what was left in it
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);
-                b.set(wx, e, wz, b.chance(wx, e, wz, 2) ? Blocks.COBWEB : Blocks.AIR);
+                b.set(wx, e, wz, b.chance(wx, e, wz, 3) ? Blocks.COBWEB : Blocks.AIR);
+                if (b.chance(wx, e + 1, wz, 2)) {
+                    furnish.put(FoundrySuite.CRYPT.palette, b.chance(wx, e + 2, wz, 2) ? "skull" : "pot", wx, e, wz,
+                            out.getOpposite());
+                }
             }
             case 3 -> {
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);

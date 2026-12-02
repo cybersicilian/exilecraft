@@ -2,7 +2,7 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import java.util.function.Function;
-import com.cybersicilian.exile_wilderness.world.decor.DecorPalettes;
+import com.cybersicilian.exile_core.world.decor.DecorPalettes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;

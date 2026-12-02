@@ -1,0 +1,308 @@
+{
+  "values": [
+    {
+      "id": "goety:arrow_rain_focus",
+      "required": false
+    },
+    {
+      "id": "goety:biting_focus",
+      "required": false
+    },
+    {
+      "id": "goety:bombardment_focus",
+      "required": false
+    },
+    {
+      "id": "goety:bouldering_focus",
+      "required": false
+    },
+    {
+      "id": "goety:bulwark_focus",
+      "required": false
+    },
+    {
+      "id": "goety:buried_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:burrowing_focus",
+      "required": false
+    },
+    {
+      "id": "goety:bygone_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:call_focus",
+      "required": false
+    },
+    {
+      "id": "goety:charge_focus",
+      "required": false
+    },
+    {
+      "id": "goety:chilling_focus",
+      "required": false
+    },
+    {
+      "id": "goety:command_focus",
+      "required": false
+    },
+    {
+      "id": "goety:corruption_focus",
+      "required": false
+    },
+    {
+      "id": "goety:crafting_focus",
+      "required": false
+    },
+    {
+      "id": "goety:cushion_focus",
+      "required": false
+    },
+    {
+      "id": "goety:dark_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:earth_punch_focus",
+      "required": false
+    },
+    {
+      "id": "goety:electrocute_focus",
+      "required": false
+    },
+    {
+      "id": "goety:empty_focus",
+      "required": false
+    },
+    {
+      "id": "goety:ender_chest_focus",
+      "required": false
+    },
+    {
+      "id": "goety:feast_focus",
+      "required": false
+    },
+    {
+      "id": "goety:fire_breath_focus",
+      "required": false
+    },
+    {
+      "id": "goety:fireball_focus",
+      "required": false
+    },
+    {
+      "id": "goety:floral_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:forbidden_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:front_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:frost_breath_focus",
+      "required": false
+    },
+    {
+      "id": "goety:frost_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:glow_light_focus",
+      "required": false
+    },
+    {
+      "id": "goety:haunting_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:hunting_focus",
+      "required": false
+    },
+    {
+      "id": "goety:ice_spike_focus",
+      "required": false
+    },
+    {
+      "id": "goety:ignite_focus",
+      "required": false
+    },
+    {
+      "id": "goety:illuminate_focus",
+      "required": false
+    },
+    {
+      "id": "goety:iron_hide_focus",
+      "required": false
+    },
+    {
+      "id": "goety:magic_bolt_focus",
+      "required": false
+    },
+    {
+      "id": "goety:mauling_focus",
+      "required": false
+    },
+    {
+      "id": "goety:ministrous_focus",
+      "required": false
+    },
+    {
+      "id": "goety:mistral_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:order_focus",
+      "required": false
+    },
+    {
+      "id": "goety:poison_dart_focus",
+      "required": false
+    },
+    {
+      "id": "goety:prisma_beam_focus",
+      "required": false
+    },
+    {
+      "id": "goety:pulverize_focus",
+      "required": false
+    },
+    {
+      "id": "goety:quaking_focus",
+      "required": false
+    },
+    {
+      "id": "goety:ravaging_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:recall_focus",
+      "required": false
+    },
+    {
+      "id": "goety:replication_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:rotation_focus",
+      "required": false
+    },
+    {
+      "id": "goety:scatter_focus",
+      "required": false
+    },
+    {
+      "id": "goety:sensing_focus",
+      "required": false
+    },
+    {
+      "id": "goety:shocking_focus",
+      "required": false
+    },
+    {
+      "id": "goety:shockwave_focus",
+      "required": false
+    },
+    {
+      "id": "goety:shredding_focus",
+      "required": false
+    },
+    {
+      "id": "goety:smack_stone_focus",
+      "required": false
+    },
+    {
+      "id": "goety:sonic_boom_focus",
+      "required": false
+    },
+    {
+      "id": "goety:soul_bolt_focus",
+      "required": false
+    },
+    {
+      "id": "goety:soul_heal_focus",
+      "required": false
+    },
+    {
+      "id": "goety:soul_light_focus",
+      "required": false
+    },
+    {
+      "id": "goety:sprightly_focus",
+      "required": false
+    },
+    {
+      "id": "goety:steaming_focus",
+      "required": false
+    },
+    {
+      "id": "goety:surging_focus",
+      "required": false
+    },
+    {
+      "id": "goety:swarm_focus",
+      "required": false
+    },
+    {
+      "id": "goety:sword_focus",
+      "required": false
+    },
+    {
+      "id": "goety:teeth_focus",
+      "required": false
+    },
+    {
+      "id": "goety:telekinesis_focus",
+      "required": false
+    },
+    {
+      "id": "goety:terminus_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:thunderbolt_focus",
+      "required": false
+    },
+    {
+      "id": "goety:transfer_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:troop_focus",
+      "required": false
+    },
+    {
+      "id": "goety:tunnel_focus",
+      "required": false
+    },
+    {
+      "id": "goety:updraft_focus",
+      "required": false
+    },
+    {
+      "id": "goety:warred_scroll",
+      "required": false
+    },
+    {
+      "id": "goety:water_jet_focus",
+      "required": false
+    },
+    {
+      "id": "goety:water_whip_focus",
+      "required": false
+    },
+    {
+      "id": "goety:weakening_focus",
+      "required": false
+    },
+    {
+      "id": "goety:wind_blast_focus",
+      "required": false
+    }
+  ]
+}

@@ -119,8 +119,7 @@ public final class FoundryBuilder {
         FoundryLabyrinth maze = new FoundryLabyrinth(this, level, seed, keeperFloor - 6, mazeStyles.length,
                 k -> mazeStyles[Math.min(k, mazeStyles.length - 1)],
                 k -> k == 0 ? FoundryLabyrinth.Theme.PRISON
-                        : k >= 3 ? FoundryLabyrinth.Theme.DEEP : FoundryLabyrinth.Theme.FORGE,
-                LOWER_LOOT);
+                        : k >= 3 ? FoundryLabyrinth.Theme.DEEP : FoundryLabyrinth.Theme.FORGE);
         FoundryLabyrinth.Result labyrinth = maze.build();
         int entryFloor = labyrinth.entry().f;
         Hall entry = halls.get(halls.size() - 1);
@@ -369,6 +368,19 @@ public final class FoundryBuilder {
         for (int[] p : new int[][]{{-9, -5}, {9, 5}, {-9, 5}, {9, -5}}) {
             set(p[0], f + 1, p[1], Blocks.WAXED_EXPOSED_COPPER);
             set(p[0], f + 2, p[1], Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB);
+        }
+        // The smiths' benches, boilers and tools, in the bays between the pilasters, clear of the fight. The hall is
+        // reached before the Keeper falls, so its stores are the Archive's.
+        FoundryFurnish furnish = new FoundryFurnish(this);
+        FoundrySuite[] shops = {FoundrySuite.SMITHY, FoundrySuite.BOILERS, FoundrySuite.PATTERNS, FoundrySuite.SCRAPHEAP};
+        for (int t = -12; t <= 12; t++) {
+            if (Math.floorMod(t + 13, 4) != 0) {
+                FoundrySuite shop = shops[Math.floorMod(t + 13, 16) / 4];
+                furnish.wallCell(shop, t, f, -13, Direction.SOUTH, Math.abs(t) > 3 ? 55 : 0, 35, false, FoundryLoot.ARCHIVE_STORE);
+                furnish.wallCell(shop, t, f, 13, Direction.NORTH, 55, 35, false, FoundryLoot.ARCHIVE_STORE);
+                furnish.wallCell(shop, -13, f, t, Direction.EAST, 55, 35, false, FoundryLoot.ARCHIVE_STORE);
+                furnish.wallCell(shop, 13, f, t, Direction.WEST, 55, 35, false, FoundryLoot.ARCHIVE_STORE);
+            }
         }
     }
 

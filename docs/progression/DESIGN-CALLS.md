@@ -5509,3 +5509,21 @@ and classes". Calls made with defaults (design and tables: `docs/characters.md` 
    about, Scentfolk fear thunder, Torfolk can't ride. Smallfolk lost the speed a half-height body had on top of its gaps;
    Tidekin dry out in twenty minutes, not ten; a Myrmid's mandibles keep up with the picks of later acts.
 8. **Three new backgrounds** for the thinnest groups: Blood-oathed and Vigilkeeper (Zealots), Threadwalker (Spellblades).
+
+## The Foundry's loot and dressing use the whole pack (#1198, #602; 2026-12-02)
+
+Ian, 2 Dec: "Loot in the sunken foundry and decorations should leverage the full extent" (read as: of the pack's kept
+content). Calls made with defaults:
+
+1. **Acts by place.** The Archive, its stair and the Keeper's Hall are reached before the Keeper, so Act 1; the
+   labyrinth's prison and forge layers are behind it, Act 4; the deep layer and the Cast Lock vaults Act 5. Nothing a
+   later act owns is in a chest, and metals and nuggets keep to the last three acts so an Act 4 chest isn't copper.
+2. **Every chest is a kind of place.** A layer's chests, stacks, graves, vaults, pots and the stores (barrel, crate,
+   cask, cupboard) of each layer have their own table; a purpose the room has shows in what stands in it.
+3. **Not in any of them**: vanilla gear, emeralds, bottles of enchanting, cut, hidden or merged items, what the purpose
+   audit finds no use for, boss-eyes and boss components, the Tinkers legendary prefabs (they need a rolled tool).
+   Money is coins, at the act's worth; a vault three times that, as before.
+4. **Accessories turn up at the odd roll** (a fifth to under half of chests), one in every vault; hats and discs are
+   common small finds.
+5. **The Wake Hall is not touched** (its own pass, #1521), nor its supplies.
+6. New worlds only, as for the dungeon itself.

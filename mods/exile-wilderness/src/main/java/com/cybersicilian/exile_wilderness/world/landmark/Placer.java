@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
-import com.cybersicilian.exile_wilderness.world.decor.DecorPalettes;
+import com.cybersicilian.exile_core.world.decor.DecorPalettes;
 import java.util.HashMap;
 import java.util.Map;
 

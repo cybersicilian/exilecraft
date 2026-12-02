@@ -1,4 +1,4 @@
-package com.cybersicilian.exile_wilderness.world.decor;
+package com.cybersicilian.exile_core.world.decor;
 
 import com.google.gson.JsonElement;
 import java.util.HashMap;
@@ -13,25 +13,22 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The decor palettes from data ({@code data/<ns>/exile/decor_palettes/<style>.json}, see {@link DecorPalette}), and
- * how a pick becomes a block state: literal properties set by name, then the facing turned to the world. Ids that
- * aren't registered (a decor mod that isn't installed) are skipped, so the role falls back.
+ * The decor palettes from data ({@code data/<ns>/exile/decor_palettes/<style>.json}, see {@link DecorPalette}), shared
+ * by every mod that builds in code (Exile Wilderness's landmarks and capitals, Exile Frontier's Foundry), and how a
+ * pick becomes a block state: literal properties set by name, then the facing turned to the world. Ids that aren't
+ * registered (a decor mod that isn't installed) are skipped, so the role falls back.
  */
 public final class DecorPalettes extends SimpleJsonResourceReloadListener {
-    private static final Logger LOG = LoggerFactory.getLogger("exile_wilderness/decor");
+    private static final Logger LOG = LoggerFactory.getLogger("exile_core/decor");
+    public static final DecorPalettes INSTANCE = new DecorPalettes();
     private static volatile Map<ResourceLocation, DecorPalette> palettes = Map.of();
 
     private DecorPalettes() {
         super(new com.google.gson.Gson(), "exile/decor_palettes");
-    }
-
-    public static void onAddReloadListeners(AddReloadListenerEvent event) {
-        event.addListener(new DecorPalettes());
     }
 
     @Override
@@ -72,7 +69,7 @@ public final class DecorPalettes extends SimpleJsonResourceReloadListener {
         for (Map.Entry<String, String> p : c.state().entrySet()) {
             s = with(s, p.getKey(), p.getValue());
         }
-        if (worldFacing != null) {
+        if (worldFacing != null && !c.state().containsKey("facing")) { // a facing the palette writes out stays
             s = with(s, "facing", worldFacing.getSerializedName());
         }
         return s;

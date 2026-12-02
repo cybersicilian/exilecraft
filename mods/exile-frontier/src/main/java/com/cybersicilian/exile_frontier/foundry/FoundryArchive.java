@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.foundry;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LecternBlock;
@@ -15,7 +16,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * cell block, where the Archivist is chained to his ledgers between two cells whose prisoners never left; arcades
  * of round arches on columns open on low aisles packed with shelf stacks, each bay a carrel (a reading desk, a
  * chest, a heap where the shelves came down, a reader who died at their books). Light is candles and two lamps on
- * chains, in pools, with dark between; the stone is cracked and damp and the corners full of webs.
+ * chains, in pools, with dark between; the stone is cracked and damp and the corners full of webs. Its furniture
+ * comes from the {@code foundry_archive} decor palette ({@link FoundryFurnish}).
  *
  * <p>The footprint is the old one (23 by 23, 8 high, two-thick walls) and the Archivist still stands at
  * (0, f + 1, -9), so the Keeper's summons and its GameTests are unchanged.
@@ -25,16 +27,19 @@ final class FoundryArchive {
     static final int H = 8;        // interior height
     private static final int ARCADE = 7;   // the arcades stand at x = ±7; the aisles run outside them
     private static final int CELLS = -7;   // the cell block's bars; the cells run north of it to the wall
+    private static final ResourceLocation STYLE = FoundrySuite.ARCHIVE.palette;
     private static final int[] COLUMNS = {-10, -6, -2, 2, 6, 10};
 
     private final FoundryBuilder b;
     private final int f;
     private final Block bricks;
+    private final FoundryFurnish furnish;
 
     private FoundryArchive(FoundryBuilder b, int f) {
         this.b = b;
         this.f = f;
         this.bricks = FoundryPalette.shape("foundry_brick_stairs");
+        this.furnish = new FoundryFurnish(b);
     }
 
     static FoundryBuilder.Hall build(FoundryBuilder b, int f) {
@@ -46,6 +51,7 @@ final class FoundryArchive {
         }
         a.nave();
         a.cells();
+        a.fittings();
         a.decay();
         FoundryBuilder.Hall hall = new FoundryBuilder.Hall(-R, f + 1, -R, R, f + H, R);
         b.addHall(hall);
@@ -162,7 +168,8 @@ final class FoundryArchive {
 
     private void shelf(int x, int z) {
         for (int y = f + 1; y <= f + 3; y++) {
-            b.set(x, y, z, b.chance(x, y, z, 3) ? Blocks.CHISELED_BOOKSHELF : Blocks.BOOKSHELF);
+            b.set(x, y, z, Blocks.AIR); // furnish only fills open space, and the arcade may have walled it
+            furnish.put(STYLE, "bookcase", x, y, z, x > 0 ? Direction.WEST : Direction.EAST);
         }
     }
 
@@ -178,6 +185,7 @@ final class FoundryArchive {
             case 1 -> {
                 b.set(x, f + 1, z, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, in));
                 FoundryDecor.candleCluster(b, x, f + 1, z - 1);
+                desk(x, z + 1, in);
             }
             case 2 -> { // the shelves came down
                 for (int dz = -1; dz <= 1; dz++) {
@@ -196,12 +204,21 @@ final class FoundryArchive {
                 FoundryDecor.skull(b, x, f + 2, z);
                 b.set(x, f + 1, z + 1, Blocks.CANDLE.defaultBlockState());
             }
-            default -> {
+            default -> { // a keeper's corner: a desk, a cupboard of stores, something kept on it
+                desk(x, z, in);
+                furnish.stocked(STYLE, "cabinet", x, f + 1, z + 1, in, FoundryLoot.ARCHIVE_STORE);
+                furnish.put(STYLE, "instrument", x, f + 2, z + 1, in);
                 if (b.chance(x, f + 5, z, 2)) {
                     b.set(x - sx, f + 5, z, Blocks.COBWEB);
                 }
             }
         }
+    }
+
+    /** A desk facing into the aisle with a light or papers on it. */
+    private void desk(int x, int z, Direction in) {
+        furnish.put(STYLE, "desk", x, f + 1, z, in);
+        furnish.put(STYLE, b.chance(x, f + 2, z, 2) ? "lamp_table" : "papers", x, f + 2, z, in);
     }
 
     /** The nave's cornice and ribs, two lamps on long chains, and the reading tables at the south end. */
@@ -221,7 +238,8 @@ final class FoundryArchive {
             }
         }
         FoundryDecor.chainDown(b, 0, f + H + 1, -4, 3, Blocks.LANTERN);
-        FoundryDecor.chainDown(b, 0, f + H, 6, 2, Blocks.LANTERN);
+        FoundryDecor.chainDown(b, 0, f + H, 6, 2, null);
+        furnish.put(STYLE, "chandelier", 0, f + H - 3, 6, Direction.NORTH);
         // Two reading tables, desk-high, with stools and candles.
         for (int sx : new int[]{-1, 1}) {
             int x = sx * 4;
@@ -236,7 +254,28 @@ final class FoundryArchive {
             FoundryDecor.candleCluster(b, x, f + 3, 7);
             b.set(x, f + 3, 8, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING,
                     sx > 0 ? Direction.EAST : Direction.WEST));
+            furnish.put(STYLE, "books", x, f + 3, 6, sx > 0 ? Direction.EAST : Direction.WEST);
+            furnish.put(STYLE, "papers", x, f + 3, 9, sx > 0 ? Direction.EAST : Direction.WEST);
         }
+    }
+
+    /**
+     * What the order kept: a light on every other column, the founders' statues and pots along the south wall, stores
+     * in its corners, and charts between.
+     */
+    private void fittings() {
+        for (int sx : new int[]{-1, 1}) {
+            Direction in = sx > 0 ? Direction.WEST : Direction.EAST;
+            for (int z : new int[]{-6, 2, 10}) {
+                furnish.put(STYLE, "lamp_wall", sx * (ARCADE - 1), f + 4, z, in);
+            }
+            furnish.put(STYLE, "statue", sx * 2, f + 1, R, Direction.NORTH);
+            furnish.stocked(STYLE, "pot", sx * 3, f + 1, R, Direction.NORTH, null);
+            furnish.stocked(STYLE, "barrel", sx * 5, f + 1, R, Direction.NORTH, FoundryLoot.ARCHIVE_STORE);
+            furnish.stocked(STYLE, "pot", sx * 5, f + 1, CELLS + 1, Direction.SOUTH, null);
+            furnish.put(STYLE, "banner_wall", sx * 3, f + 3, R, Direction.NORTH);
+        }
+        furnish.put(STYLE, "banner_wall", 0, f + 3, R, Direction.NORTH);
     }
 
     /**
@@ -288,7 +327,8 @@ final class FoundryArchive {
             b.set(x + sx, f + 3, -R, Blocks.CHAIN);
             b.set(x + sx, f + 2, -R, Blocks.CHAIN);
             b.set(x - sx, f + 3, -R, Blocks.CHAIN);
-            b.set(x + sx, f + 1, CELLS - 1, sx > 0 ? Blocks.CAULDRON : Blocks.COBWEB);
+            furnish.put(FoundrySuite.IRONS.palette, "cell_floor", x + sx, f + 1, CELLS - 1, Direction.NORTH);
+            furnish.put(FoundrySuite.IRONS.palette, "cell_wall", x - sx, f + 2, -R, Direction.SOUTH);
             b.set(x - sx, f + 3, CELLS - 1, Blocks.COBWEB);
         }
         b.set(5, f + 1, CELLS, Blocks.AIR); // a bar long since worked loose

@@ -381,6 +381,7 @@ dependencies {
     // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
     // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testImplementation 'com.google.code.gson:gson:2.11.0' // DecorPalette.parse reads JSON
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

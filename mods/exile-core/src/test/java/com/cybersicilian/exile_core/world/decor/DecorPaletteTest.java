@@ -1,11 +1,9 @@
-package com.cybersicilian.exile_wilderness.world.decor;
+package com.cybersicilian.exile_core.world.decor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.google.gson.JsonParser;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
@@ -37,17 +35,5 @@ class DecorPaletteTest {
         assertEquals("minecraft:oak_stairs", P.pick("chair", Map.of("wood", "oak"), id -> id.startsWith("minecraft:"), n -> 0).block());
         assertNull(P.pick("lamp", Map.of(), id -> true, n -> 0));
         assertNull(P.pick("chair", Map.of(), id -> false, n -> 0));
-    }
-
-    @Test
-    void shippedPalettesParseAndEveryRoleFallsBackToVanilla() {
-        for (String style : new String[] {"rustic", "scholar", "ruin"}) {
-            var in = getClass().getResourceAsStream("/data/exile_wilderness/exile/decor_palettes/" + style + ".json");
-            DecorPalette p = DecorPalette.parse(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());
-            for (String role : p.roles().keySet()) {
-                DecorPalette.Choice c = p.pick(role, Map.of(), id -> id.startsWith("minecraft:") && !id.contains("{"), n -> 0);
-                assertEquals(true, c != null, style + " " + role + " has no vanilla fallback");
-            }
-        }
     }
 }

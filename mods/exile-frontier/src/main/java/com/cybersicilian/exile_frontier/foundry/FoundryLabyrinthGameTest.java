@@ -35,7 +35,7 @@ public final class FoundryLabyrinthGameTest {
 
     private static void check(GameTestHelper helper, long worldSeed) {
         FoundryLabyrinth maze = new FoundryLabyrinth(null, helper.getLevel(), FoundryBuilder.labyrinthSeed(worldSeed),
-                TOP, LAYERS, k -> null, k -> null, FoundryLabyrinth.VAULT_LOOT);
+                TOP, LAYERS, k -> null, k -> null);
         FoundryLabyrinth.Plan plan = maze.layOut();
         helper.assertTrue(plan.rooms() >= FoundryLabyrinth.MIN_ROOMS,
                 "seed " + worldSeed + " reached only " + plan.rooms() + " rooms");

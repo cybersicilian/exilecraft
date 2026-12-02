@@ -1,4 +1,4 @@
-package com.cybersicilian.exile_wilderness.world.decor;
+package com.cybersicilian.exile_core.world.decor;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "exile_core:dried_herbs",
+      "required": false
+    },
+    {
+      "id": "exile_core:herb_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:dried_black_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:dried_green_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:dried_oolong_tea",
+      "required": false
+    },
+    {
+      "id": "species:youth_potion",
+      "required": false
+    }
+  ]
+}

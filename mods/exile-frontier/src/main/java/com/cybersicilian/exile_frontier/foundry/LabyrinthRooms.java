@@ -11,36 +11,35 @@ import java.util.Set;
 import java.util.function.IntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DripstoneThickness;
-import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * Dresses each labyrinth room by its kind once the maze is cut. The prison layer at the top has its own kinds:
  * cell blocks whose prisoners never left, ossuaries of the crew's bones, the order's archive stacks, and the
  * warders' room. There a lamp hangs only where the warders kept one; candles light the rest, or nothing does.
+ * Every room but the Descent is then furnished as the place it was ({@link FoundrySuite}, {@link FoundryFurnish}).
  */
 final class LabyrinthRooms {
     private final FoundryBuilder b;
     private final ServerLevel level;
     private final IntFunction<FoundryBuilder.Style> styleFor;
     private final IntFunction<Theme> themeFor;
-    private final ResourceKey<LootTable> loot;
+    private final FoundryFurnish furnish;
 
     LabyrinthRooms(FoundryLabyrinth maze) {
         this.b = maze.b;
         this.level = maze.level;
         this.styleFor = maze.styleFor;
         this.themeFor = maze.themeFor;
-        this.loot = maze.loot;
+        this.furnish = new FoundryFurnish(maze.b);
     }
 
     /** Dresses one room; returns {gate, mechanist} for the Descent chamber, else null. */
@@ -57,13 +56,15 @@ final class LabyrinthRooms {
             cells(r, cellSide); // before the pillars, which would stand in its rows
         }
         pillars(r);
+        List<int[]> openings = openings(r); // before a vault bars its own way in
         switch (r.kind) {
             case PLAIN -> plain(r);
-            case LOOT -> loot(r, loot);
+            case LOOT -> loot(r);
             case LAVA -> lava(r);
             case WEBS -> webs(r);
             case COLLAPSE -> collapse(r);
-            case THEMED -> themed(r);
+            case THEMED -> {
+            }
             case VAULT -> vault(r);
             case ENTRY -> entryHall(r);
             case DESCENT -> points = descentChamber(r);
@@ -75,11 +76,38 @@ final class LabyrinthRooms {
         if (lamp(r) && air(r.cx, r.f + r.h, r.cz)) {
             b.set(r.cx, r.f + r.h, r.cz, FoundryBuilder.hanging(styleFor.apply(r.node.k()).hangingLight()));
         }
+        furnish(r, openings);
         return points;
     }
 
+    /** Furnishes the room as its suite, as thickly as its kind asks; the Descent chamber is dressed by hand. */
+    private void furnish(Room r, List<int[]> openings) {
+        Theme theme = theme(r);
+        FoundrySuite suite = FoundrySuite.of(theme, r.kind, b.roll(r.cx, r.f + 51, r.cz, 1 << 20));
+        int[] share = switch (r.kind) { // floor, wall and ceiling, in a hundred cells
+            case THEMED -> new int[]{60, 40, 7};
+            case LOOT -> new int[]{34, 30, 5};
+            case VAULT -> new int[]{30, 40, 5};
+            case OSSUARY -> new int[]{30, 14, 4};
+            case STACKS -> new int[]{22, 26, 3};
+            case PLAIN -> new int[]{24, 18, 4};
+            case COLLAPSE, WEBS -> new int[]{14, 12, 3};
+            case CELLS -> new int[]{16, 18, 3};
+            case LAVA -> new int[]{0, 30, 8};
+            case ENTRY -> new int[]{0, 10, 2};
+            case DESCENT -> new int[]{0, 0, 0};
+        };
+        if (share[1] > 0) {
+            furnish.room(r, suite, theme, openings, share[0], share[1], share[2], r.kind == Kind.THEMED);
+        }
+    }
+
+    private Theme theme(Room r) {
+        return themeFor.apply(r.node.k());
+    }
+
     private boolean prison(Room r) {
-        return themeFor.apply(r.node.k()) == Theme.PRISON;
+        return theme(r) == Theme.PRISON;
     }
 
     /** Whether a lamp hangs in the middle of the room. */
@@ -119,24 +147,19 @@ final class LabyrinthRooms {
         if (prison(r) && b.chance(r.cx, f + 3, r.cz, 2)) {
             FoundryDecor.remains(b, r.cx - r.hx + 1, f + 1, r.cz - r.hz + 1);
         }
-        if (b.chance(r.cx, f, r.cz, 2)) {
-            b.set(r.cx - r.hx + 1, f + 1, r.cz + r.hz - 1, Blocks.BARREL);
-        }
         if (b.chance(r.cx, f + 1, r.cz, 2)) {
             b.set(r.cx + r.hx - 1, f + 1, r.cz - r.hz + 1, Blocks.COBWEB);
         }
-        if (b.chance(r.cx, f + 2, r.cz, 3)) {
-            b.set(r.cx + r.hx - 1, f + 1, r.cz + r.hz - 1, Blocks.DECORATED_POT);
-        }
     }
 
-    private void loot(Room r, ResourceKey<LootTable> table) {
+    private void loot(Room r) {
         int f = r.f;
         int z = r.cz - r.hz + 1;
-        b.chest(r.cx, f + 1, z, table);
+        FoundrySuite suite = FoundrySuite.of(theme(r), Kind.LOOT, b.roll(r.cx, f, r.cz, 1 << 20));
+        b.chest(r.cx, f + 1, z, FoundryLoot.chest(theme(r)));
         b.set(r.cx - 1, f + 1, z, FoundryBuilder.candles(2));
-        b.set(r.cx + 1, f + 1, z, Blocks.BARREL);
-        b.set(r.cx - r.hx + 1, f + 1, r.cz + r.hz - 1, Blocks.DECORATED_POT);
+        furnish.stocked(suite.palette, "barrel", r.cx + 1, f + 1, z, Direction.SOUTH, FoundryLoot.store(theme(r)));
+        furnish.stocked(suite.palette, "pot", r.cx - r.hx + 1, f + 1, r.cz + r.hz - 1, Direction.NORTH, null);
     }
 
     /** The air gaps in a room's walls: where passages (or a crossing gallery) come in. */
@@ -217,38 +240,6 @@ final class LabyrinthRooms {
         }
     }
 
-    private void themed(Room r) {
-        int f = r.f, cx = r.cx, cz = r.cz;
-        int ex = r.hx - 1, ez = r.hz - 1;
-        FoundryBuilder.Style style = styleFor.apply(r.node.k());
-        switch (themeFor.apply(r.node.k())) {
-            case PRISON -> { // the warders' room: a table with a candle and a stool, a barrel, chains on the wall
-                b.set(cx + ex, f + 1, cz - ez, Blocks.DARK_OAK_FENCE);
-                b.set(cx + ex, f + 2, cz - ez, Blocks.DARK_OAK_SLAB.defaultBlockState()
-                        .setValue(SlabBlock.TYPE, SlabType.TOP));
-                FoundryDecor.candleCluster(b, cx + ex, f + 3, cz - ez);
-                b.set(cx + ex - 1, f + 1, cz - ez, FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS, Direction.WEST, false));
-                b.set(cx - ex, f + 1, cz - ez, Blocks.BARREL);
-                FoundryDecor.chainDown(b, cx - ex, f + r.h + 1, cz + ez, 2, null);
-                FoundryDecor.chainDown(b, cx + ex, f + r.h + 1, cz + ez, 2, null);
-                FoundryDecor.skull(b, cx - ex, f + 1, cz + ez);
-            }
-            case FORGE -> {
-                b.set(cx - ex, f + 1, cz - ez, Blocks.LAVA_CAULDRON);
-                b.set(cx + ex, f + 1, cz - ez, Blocks.ANVIL);
-                b.set(cx - ex, f + 1, cz + ez, Blocks.BLAST_FURNACE);
-                b.set(cx + ex, f + 1, cz + ez, Blocks.WATER_CAULDRON);
-            }
-            case DEEP -> {
-                for (int[] p : new int[][]{{-ex, -ez}, {ex, -ez}, {-ex, ez}, {ex, ez}}) {
-                    b.set(cx + p[0], f, cz + p[1], Blocks.AMETHYST_BLOCK);
-                    b.set(cx + p[0], f + 1, cz + p[1], Blocks.AMETHYST_CLUSTER);
-                }
-                b.set(cx, f + 1, cz, Blocks.SOUL_CAMPFIRE);
-            }
-        }
-    }
-
     /**
      * A dead-end vault: two good chests behind Cast Lock bars across its way in. If anything else turned out
      * to cut into it, it stays an open loot room instead, so a lock never blocks a through route.
@@ -259,7 +250,7 @@ final class LabyrinthRooms {
         gaps.forEach(g -> columns.add(BlockPos.asLong(g[0], 0, g[2])));
         if (columns.size() > 3) {
             r.kind = Kind.LOOT;
-            loot(r, loot);
+            loot(r);
             return;
         }
         int f = r.f;
@@ -345,10 +336,14 @@ final class LabyrinthRooms {
             }
         }
         b.set(cx - 6, f + 1, cz - 2, Blocks.SMITHING_TABLE);
-        b.set(cx - 6, f + 1, cz + 2, Blocks.BARREL);
+        furnish.stocked(FoundrySuite.LABORATORY.palette, "barrel", cx - 6, f + 1, cz + 2, Direction.EAST,
+                FoundryLoot.store(Theme.DEEP));
         b.set(cx - 6, f + 2, cz + 2, FoundryBuilder.candles(1));
-        b.chest(cx + 3, f + 1, cz - 5, FoundryBuilder.LOWER_LOOT);
-        b.chest(cx + 3, f + 1, cz + 5, FoundryBuilder.LOWER_LOOT);
+        furnish.put(FoundrySuite.LABORATORY.palette, "lab", cx - 6, f + 2, cz - 2, Direction.EAST);
+        furnish.put(FoundrySuite.LABORATORY.palette, "desk", cx - 6, f + 1, cz, Direction.EAST);
+        furnish.put(FoundrySuite.LABORATORY.palette, "papers", cx - 6, f + 2, cz, Direction.EAST);
+        b.chest(cx + 3, f + 1, cz - 5, FoundryLoot.chest(Theme.DEEP));
+        b.chest(cx + 3, f + 1, cz + 5, FoundryLoot.chest(Theme.DEEP));
         // Amethyst growing in the corners: Starfall residue.
         for (int[] p : new int[][]{{-6, -6}, {6, -6}, {-6, 6}, {6, 6}}) {
             b.set(cx + p[0], f, cz + p[1], Blocks.AMETHYST_BLOCK);
@@ -386,6 +381,11 @@ final class LabyrinthRooms {
         int half = side.getAxis() == Direction.Axis.Z ? r.hx : r.hz;
         int f = r.f;
         int door = b.roll(r.cx, f, r.cz, 2 * half + 1) - half;
+        ResourceLocation palette = FoundrySuite.IRONS.palette;
+        BlockState bars = furnish.pick(palette, "bars", r.cx, f, r.cz, null); // a cell block's bars are all one make
+        if (bars == null) {
+            bars = Blocks.IRON_BARS.defaultBlockState();
+        }
         for (int t = -half; t <= half; t++) {
             boolean divider = Math.floorMod(t + half, 4) == 0;
             for (int d = 0; d <= 2; d++) {
@@ -397,16 +397,17 @@ final class LabyrinthRooms {
                                 .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y)
                                 : FrontierRegistries.POLISHED_FOUNDRY_STONE.get().defaultBlockState());
                     } else if (d == 2) {
-                        b.set(x, y, z, t == door && y < f + 3 ? Blocks.AIR : Blocks.IRON_BARS);
+                        b.set(x, y, z, t == door && y < f + 3 ? Blocks.AIR.defaultBlockState() : bars);
                     }
                 }
                 b.set(x, f + 4, z, d == 2 ? FrontierRegistries.CUT_FOUNDRY_STONE.get()
                         : FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
                 if (!divider && d == 0) {
-                    switch (b.roll(x, f, z, 5)) {
+                    switch (b.roll(x, f, z, 7)) {
                         case 0, 1 -> FoundryDecor.remains(b, x, f + 1, z);
                         case 2 -> FoundryDecor.chainDown(b, x, f + 4, z, 2, null);
-                        case 3 -> b.set(x, f + 1, z, Blocks.CAULDRON);
+                        case 3, 4 -> furnish.put(palette, "cell_floor", x, f + 1, z, side.getOpposite());
+                        case 5 -> furnish.put(palette, "cell_wall", x, f + 2, z, side.getOpposite());
                         default -> {
                         }
                     }
@@ -491,6 +492,10 @@ final class LabyrinthRooms {
                 FoundryDecor.candleCluster(b, x, f + 1, z);
             }
         }
+        int gx = r.cx - r.hx + 1, gz = r.cz + r.hz - 1;
+        if (b.chance(r.cx, f + 4, r.cz, 2) && air(gx, f + 1, gz)) {
+            b.chest(gx, f + 1, gz, FoundryLoot.GRAVE); // what they were buried with
+        }
         if (air(r.cx + r.hx, f + r.h, r.cz - r.hz + 1)) {
             b.set(r.cx + r.hx, f + r.h, r.cz - r.hz + 1, Blocks.COBWEB);
         }
@@ -509,7 +514,7 @@ final class LabyrinthRooms {
                     continue;
                 }
                 for (int y = f + 1; y <= f + 3; y++) {
-                    b.set(x, y, z, b.chance(x, y, z, 3) ? Blocks.CHISELED_BOOKSHELF : Blocks.BOOKSHELF);
+                    furnish.put(FoundrySuite.SCRIPTORIUM.palette, "bookcase", x, y, z, Direction.SOUTH);
                 }
                 if (r.h >= 5 && b.chance(x, f + 4, z, 4)) {
                     FoundryDecor.candleCluster(b, x, f + 4, z);
@@ -521,6 +526,9 @@ final class LabyrinthRooms {
             b.set(r.cx, f + 1, lz, Blocks.LECTERN.defaultBlockState()
                     .setValue(LecternBlock.FACING, Direction.SOUTH));
             FoundryDecor.candleCluster(b, r.cx + 1, f + 1, lz);
+            if (air(r.cx - 1, f + 1, lz)) {
+                b.chest(r.cx - 1, f + 1, lz, FoundryLoot.STACKS);
+            }
         }
         if (air(r.cx + r.hx, f + r.h, r.cz + r.hz)) {
             b.set(r.cx + r.hx, f + r.h, r.cz + r.hz, Blocks.COBWEB);

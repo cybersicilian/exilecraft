@@ -175,13 +175,19 @@ final class LabyrinthCarver {
         return out;
     }
 
+    /** Where the shaft between two rooms comes down: {x, z} in the lower one. */
+    static int[] shaftAt(Room upper, Room lower) {
+        return new int[]{Math.max(lower.cx - lower.hx + 1, Math.min(lower.cx + lower.hx - 1, upper.cx)),
+                Math.max(lower.cz - lower.hz + 2, Math.min(lower.cz + lower.hz - 1, upper.cz))};
+    }
+
     /**
      * A ladder shaft from an upper room down to the room below. It drops at the point of the lower room nearest
      * the upper one's center, with a short level run to reach it; the ladder climbs a post on its north side.
      */
     void shaft(Room upper, Room lower) {
-        int px = Math.max(lower.cx - lower.hx + 1, Math.min(lower.cx + lower.hx - 1, upper.cx));
-        int pz = Math.max(lower.cz - lower.hz + 2, Math.min(lower.cz + lower.hz - 1, upper.cz));
+        int[] at = shaftAt(upper, lower);
+        int px = at[0], pz = at[1];
         FoundryBuilder.Style style = styleFor.apply(upper.node.k());
         // Level run from the upper room to the shaft head, if the head is outside it.
         for (int[] p : route(upper.cx, upper.cz, px, pz, true)) {

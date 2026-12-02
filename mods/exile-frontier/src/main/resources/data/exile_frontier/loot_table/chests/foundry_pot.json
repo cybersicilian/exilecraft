@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/sherds_act1",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/nuggets_act1",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/charms_act1",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/light_act1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/minerals_act1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/herbs_act1",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/specimens_act1",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/hats_act1",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -41,6 +41,7 @@ if [ "$CHECK" = 1 ]; then
   tools/progression/generators/check_folded.sh --index "$IDX" || status=1   # #1292, #1293
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
+  python3 tools/progression/site_loot.py --index "$IDX" --check || status=1   # our own places' loot (tools/progression/site_loot/)
   python3 tools/progression/coin_worth.py --check || status=1   # coins by worth, never by act
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
   python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --check || status=1
@@ -57,6 +58,7 @@ fi
 python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay: generators may have written rows back
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
+python3 tools/progression/site_loot.py --index "$IDX"
 python3 tools/progression/scrub_gear_loot.py --run "$RUN"
 python3 tools/progression/scrub_purposeless_loot.py --run "$RUN"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py

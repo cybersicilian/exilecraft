@@ -1,0 +1,108 @@
+{
+  "values": [
+    {
+      "id": "bits_n_bobs:andesite_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:andesite_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:brass_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:brass_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:small_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:andesite_casing",
+      "required": false
+    },
+    {
+      "id": "create:belt_connector",
+      "required": false
+    },
+    {
+      "id": "create:brass_casing",
+      "required": false
+    },
+    {
+      "id": "create:chain_conveyor",
+      "required": false
+    },
+    {
+      "id": "create:cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:copper_casing",
+      "required": false
+    },
+    {
+      "id": "create:fluid_pipe",
+      "required": false
+    },
+    {
+      "id": "create:large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:metal_girder",
+      "required": false
+    },
+    {
+      "id": "create:shaft",
+      "required": false
+    },
+    {
+      "id": "create_connected:parallel_gearbox",
+      "required": false
+    },
+    {
+      "id": "create_connected:six_way_gearbox",
+      "required": false
+    },
+    {
+      "id": "create_connected:vertical_parallel_gearbox",
+      "required": false
+    },
+    {
+      "id": "create_connected:vertical_six_way_gearbox",
+      "required": false
+    },
+    {
+      "id": "tconstruct:copper_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:obsidian_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_fuel_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_ingot_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_fuel_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_ingot_gauge",
+      "required": false
+    }
+  ]
+}
