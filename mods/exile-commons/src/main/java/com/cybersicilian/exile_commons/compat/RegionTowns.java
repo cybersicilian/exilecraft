@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -64,7 +65,7 @@ public final class RegionTowns {
                 continue;
             }
             Settlement s = t.settlement;
-            double standing = s.standing(player.getUUID());
+            double standing = s.standing(Characters.id(player));
             out.add(Map.ofEntries(
                     Map.entry("name", s.name),
                     Map.entry("tier", s.tier.name().toLowerCase(Locale.ROOT)),
@@ -73,7 +74,7 @@ public final class RegionTowns {
                     Map.entry("food_days", foodDays(s)),
                     Map.entry("mood", s.averageMood()),
                     Map.entry("standing", standing),
-                    Map.entry("acquainted", t.accounts.containsKey(player.getUUID()) || standing != 0),
+                    Map.entry("acquainted", t.accounts.containsKey(Characters.id(player)) || standing != 0),
                     Map.entry("x", t.center.getX()),
                     Map.entry("z", t.center.getZ())));
         }

@@ -5158,17 +5158,22 @@ process - species / background / traits)". Calls made with defaults (design: `do
    3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
    (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
    in and a server needs no new login flow.
-2. **Per character: the whole body.** Inventory, ender chest, effects, every attachment (skills, background, feats,
-   ailments, the Ledger), advancements, spawn point, Frontier's pod and Iteration. **Per account:** world data keyed by
-   account UUID (homes, claims, town standing, statistics) and attachments marked `keepWithAccount` (hints seen).
-   Options: give claims and standing per character too. Applied: shared, since a town that trusts one of your hands
-   trusts the account that owns them; a mod that should differ switches to `Characters.id`.
-3. **Switch anywhere, out of trouble.** The pause menu's Sleepers button; refused while dead, asleep, in combat (ten
-   seconds) or falling. Options: only at a bed, or only at the Wake Hall's pods. Applied: anywhere (fewer clicks); the
-   sleeper left behind is not in the world, so there is nothing to grief.
-4. **Six species, each one verb and one price.** Human (one more trait point), Smallfolk (half height / short
-   reach), Wrought (no lung, pressure or wound sickness / heavy in water), Mosskin (sun-fed / fire ×1.5), Tidekin
-   (gills / dries out), Starborn (light-bodied / Resonance ×2). No new art; they differ by what they do (#1647).
+2. **Per character: the whole body, its claims and its standing** (Ian, by card: "Claims and standing per
+   character"). Inventory, ender chest, effects, every attachment, advancements, spawn point, Frontier's pod and
+   Iteration; homes, fitted locks, outpost deeds and upkeep, hired hands, town coin accounts, every townsperson's
+   feelings, refusals, grudges, Legends' kin and faction standing, and the law's crime records. **Per account:**
+   statistics, scoreboard teams (an account's other sleepers never pass its locks) and attachments marked
+   `keepWithAccount` (hints seen). XP credit for built machines still goes by account (#1676).
+3. **Switch only at the Wake Hall's pods** (Ian, by card). Using a pod that isn't mid-wake opens the register;
+   refused more than 4.5 blocks from a pod, dead, asleep, in combat (ten seconds) or falling. A kept sleeper steps out
+   of its own pod as in a recall (no new Iteration); a new one wakes with the first wake's scene. A world without the
+   Wake Hall keeps the pause-menu button and switches anywhere.
+4. **Ten species, each one verb and one price** (Ian, by card: all six kept, "More species"). Human (one more trait
+   point), Smallfolk (half height / short reach), Wrought (no lung, pressure or wound sickness / heavy in water),
+   Mosskin (sun-fed / fire ×1.5), Tidekin (gills / dries out), Starborn (light-bodied / Resonance ×2), and four added
+   with defaults: Delver (darksight with no sky overhead / weak in open daylight), Cinderborn (flame and magma never
+   burn / weak and slow while wet), Graven (no knockback, steps up a block / can hardly jump), Shardborn (Resonance
+   never sickens / falls ×2). No new art; they differ by what they do (#1647).
 5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
    Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
    draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.

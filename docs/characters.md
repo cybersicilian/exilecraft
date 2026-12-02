@@ -14,14 +14,19 @@ Data: `mods/exile-core/src/main/resources/data/exile_core/exile/characters/`.
 
 ## What is per character, what is the account's
 
-| Kept per character (swapped with the body) | Kept by the account (shared by every sleeper) |
-|---|---|
-| Everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Data other mods key by account UUID in the world: homes, claims, town standing, statistics |
-| Every attachment (Exile skills, background, feats, body ailments, the Ledger, Jade/Curios data on the entity) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
-| Advancements (each sleeper's own file) | The account name in the tab list and server logs |
-| Exile Frontier's cryo pod and Iteration count, Exile Legends' chronicle line (keyed by `Characters.id`) | |
+Ian, 1 Dec 2026: claims and standing are per character, like the body.
 
-The first character's id is the account UUID, so everything keyed by UUID before characters existed stays with it.
+| Kept per character | Kept by the account (shared by every sleeper) |
+|---|---|
+| Everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Statistics, and the account name in the tab list and server logs |
+| Every attachment (Exile skills, background, feats, body ailments, the Ledger, Curios) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
+| Advancements (each sleeper's own file) | Scoreboard teams: a lock's team pass is the owner's account's team, but never for the account's other sleepers |
+| Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
+| Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges, Legends' kin and faction standing | |
+| Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
+
+Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id
+is the account UUID, so everything keyed by UUID before characters existed stays with the first sleeper.
 
 ## The register (switching)
 
@@ -107,7 +112,10 @@ of their own keep it.
 
 ## API for other mods
 
-- `Characters.id(player)`: key anything kept per character by this, not `getUUID()`.
+- `Characters.id(player)`: key anything kept per character by this, not `getUUID()`; `Characters.idOf(entity)` for
+  an entity that may be a player.
+- `Characters.awake(server, id)`: the online player playing that character, or null (asleep or offline).
+- `Characters.is(player, id)`, `Characters.account(server, id)`: compare with a stored id; the account it belongs to.
 - `Characters.keepWithAccount(attachmentId)`: an attachment that stays with the account across swaps.
 - `SleeperWokeEvent`: after a wake or a new character (`fresh`).
 - `Characters.sicknessScale(player, sickness)`, `Characters.effects(player)`: the character's levers.
@@ -124,5 +132,5 @@ of their own keep it.
 
 - No boot or GameTest has run yet (#1645).
 - Species have no look of their own beyond Smallfolk's scale (#1647).
-- Mods that key world data by account UUID (claims, homes) share it across sleepers by design; a mod that should keep
-  it per character needs `Characters.id`.
+- Third-party mods that key data by account UUID share it across sleepers; ours key ownership and standing by
+  `Characters.id`. XP credit for player-built machines and programs still finds the awake player by account (#1676).

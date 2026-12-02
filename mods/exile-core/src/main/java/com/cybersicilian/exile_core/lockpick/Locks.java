@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.lockpick.LockRules;
 import com.cybersicilian.exile.rules.lockpick.LockTier;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.character.Characters;
 import com.mojang.serialization.Codec;
 import java.util.HashMap;
 import java.util.List;
@@ -150,13 +151,15 @@ public final class Locks {
 
     /** Whether {@code player} holds the key: the owner or someone on the owner's team. */
     public static boolean keyHolder(ServerLevel level, LockRecord lock, ServerPlayer player) {
-        if (player.getUUID().equals(lock.owner())) return true;
+        if (Characters.is(player, lock.owner())) return true;
         if (!lock.player()) return false;
+        UUID account = Characters.account(level.getServer(), lock.owner());   // teams are the account's
+        if (account.equals(player.getUUID())) return false;   // the account's other sleepers hold no key (Ian, 1 Dec)
         PlayerTeam mine = player.getTeam();
         if (mine == null) return false;
-        ServerPlayer online = level.getServer().getPlayerList().getPlayer(lock.owner());
+        ServerPlayer online = level.getServer().getPlayerList().getPlayer(account);
         if (online != null) return mine.equals(online.getTeam());
-        return level.getServer().getProfileCache() != null && level.getServer().getProfileCache().get(lock.owner())
+        return level.getServer().getProfileCache() != null && level.getServer().getProfileCache().get(account)
                 .map(profile -> mine.equals(level.getScoreboard().getPlayersTeam(profile.getName()))).orElse(false);
     }
 
@@ -196,6 +199,7 @@ public final class Locks {
     /** A UUID the server knows as a player's (online or in its profile cache). */
     public static boolean isPlayer(ServerLevel level, UUID id) {
         var server = level.getServer();
+        if (!Characters.account(server, id).equals(id)) return true;   // a sleeper in the register
         if (server.getPlayerList().getPlayer(id) != null) return true;
         return server.getProfileCache() != null && server.getProfileCache().get(id).isPresent();
     }

@@ -9,6 +9,8 @@
 - Agents (one game slot): [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) small: town roads pave, chart and carry travelers on Via Romana in game; done when the issue's four checks are seen.
 - Agents: [#1601](https://github.com/cybersicilian/exilecraft/issues/1601) medium: Exile Lantern lights window geometry by the far world's rules; done as the issue says.
 - Agents: [#1613](https://github.com/cybersicilian/exilecraft/issues/1613) small (no game): sphere primitives in `GlobeMap` (`toSphere`, `arc`, `areaScale`, `stepLen`) with GlobeMapTest cases; then [#1614](https://github.com/cybersicilian/exilecraft/issues/1614) medium (one game slot): spike a density function that samples Tectonic's fields at the sphere point and report its cost; done as each issue says.
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
 
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile Portals spike pass)
 

@@ -26,6 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.IEventBus;
@@ -38,6 +39,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Characters (docs/characters.md): an account keeps up to {@code exileSleepers} sleepers, one awake at a time, each
@@ -100,6 +102,32 @@ public final class Characters {
         UUID id = p.getData(DATA).id;
         return id != null ? id : p.getUUID();
     }
+
+    /**
+     * The online player whose awake character this is, or null: for anything that stored a character id (an owner,
+     * a debtor) and needs the player back. A sleeper is not in the world, so it resolves to null like a logged-out one.
+     */
+    public static @Nullable ServerPlayer awake(MinecraftServer server, UUID character) {
+        if (character == null) return null;
+        ServerPlayer direct = server.getPlayerList().getPlayer(character);   // the first character's id is the account's
+        if (direct != null && character.equals(id(direct))) return direct;
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (character.equals(id(p))) return p;
+        return null;
+    }
+
+    /** An entity's id for anything kept about it: a player's character id, any other entity's own UUID. */
+    public static UUID idOf(Entity e) { return e instanceof Player p ? id(p) : e.getUUID(); }
+
+    /**
+     * The account a character id belongs to, from the sleepers' register; an id the register doesn't know is taken as
+     * an account's own (the first character's id is its account's, and data from before characters is keyed so).
+     */
+    public static UUID account(MinecraftServer server, UUID character) {
+        return SleeperRegister.get(server).accountOf(character);
+    }
+
+    /** Whether the player is, right now, the character with this id. */
+    public static boolean is(Player p, UUID character) { return character != null && character.equals(id(p)); }
 
     /** Whether the character is made; until then the body waits (immune to harm) for the creation screen. */
     public static boolean created(Player p) { return p.getData(DATA).created; }

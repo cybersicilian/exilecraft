@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Talk;
 import java.util.List;
 import java.util.function.Predicate;
@@ -35,7 +36,7 @@ public interface Verb {
         /** A key in the town's daily tally ({@code waresSold}) for this verb, per player when {@code perPlayer}. */
         public String tally(boolean perPlayer) {
             town.rollWares(town.settlement.day);
-            return "verb:" + person.specialist + (perPlayer ? "#" + player.getUUID() : "");
+            return "verb:" + person.specialist + (perPlayer ? "#" + Characters.id(player) : "");
         }
 
         public int used(String key) { return town.waresSold.getOrDefault(key, 0); }
