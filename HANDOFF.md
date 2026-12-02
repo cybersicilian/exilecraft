@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 04:57 MST, by local-agent-mode-eng-journal: Variety in Exile AI landed as pure rules (#1729; libs/exile-rules story: Mood, Tenor, Telling, Signature, Tellings, Variety). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 05:03 MST, by local-agent-mode-eng-journal: Main made ready for Ian's playtest: built and installed from da34b6c2 into fg27-test-all (435 jars, jars and four data packs compared equal). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); da34b6c2, full `buildMods`, 435 jars, our jars and data packs compared equal to the checkout; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
+
 2026-12-02: **Variety in Exile AI** ([quest-script.md](docs/quest-script.md) § Variety; [#1729](https://github.com/cybersicilian/exilecraft/issues/1729) closed; unit-tested rules, nothing in game calls them yet: [#1732](https://github.com/cybersicilian/exilecraft/issues/1732)). Every questline has a tenor, which picks its roads, and a mood; the director repeats nothing while anything else is left. Every archetype has roads only some tenors open.
 
 2026-12-02: **Townsfolk breaks** ([exile-ai.md](docs/exile-ai.md) § The pace, Built; [#1720](https://github.com/cybersicilian/exilecraft/issues/1720); unit-tested, not booted). Legends `folk/Breaks`: walk out, come to blows, drink the stores, each said a day before and headed off. Commons' clock asks Legends first; people on the road arrive as themselves.
@@ -72,11 +74,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **World map quick mode** ([worldmap.md](docs/worldmap.md); 28b742eb; compiled, not yet run to the end in a game). `/exile_wilderness worldmap quick [step] [radius]` maps the surface, sites and names only. Its first export is for [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) (land share, the Wake) and [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) (sites in water): level `worldmap-65`, seed 7345393490440590965, in `pack-run/worldmap-server`. A first boot with 73b2d21d logged "lifted by 0.454 for 35.0% (sea_share 35.0%)" and was stopped before the server was up, because the Mac's lid was shut and it kept sleeping. That server's `max-tick-time` is -1 for this run; put it back to 60000 after.
 
-2026-12-01: **The DCSS pass** ([characters.md](docs/characters.md) § Species, § Backgrounds; [#1707](https://github.com/cybersicilian/exilecraft/issues/1707) closed; compiled and unit-tested, not booted). Ian's picks: 32 species (verbs in `character/*Verbs`, `BareBody`), 27 backgrounds with kits in six groups (`BackgroundPick`), ★ on those that suit a species. In-game checks: [#1645](https://github.com/cybersicilian/exilecraft/issues/1645).
-
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 Dec, a file per pass:** parts 21 to 56 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 Dec, a file per pass:** parts 21 to 57 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -99,7 +99,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first, no game): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
-- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from cbb977f9, exile_wilderness from e9f4069f); agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from da34b6c2 on 2 Dec; make a new world); agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Human (Ian): [#1611](https://github.com/cybersicilian/exilecraft/issues/1611) small: crossings with shaders on: an Iris mixin that keeps the globe's pipelines (VRAM), or accept a ~2-4 s freeze.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
@@ -148,6 +148,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1560](https://github.com/cybersicilian/exilecraft/issues/1560) The Scintillant Sands and the ziggurat: [#1556](https://github.com/cybersicilian/exilecraft/issues/1556) first boot and GameTest, [#1557](https://github.com/cybersicilian/exilecraft/issues/1557) pack rosters for its themes, [#1558](https://github.com/cybersicilian/exilecraft/issues/1558) prefab loot in the upper bands, [#1559](https://github.com/cybersicilian/exilecraft/issues/1559) biome icon and art pass.
 - [#1506](https://github.com/cybersicilian/exilecraft/issues/1506) Boot sweep: the 103 issues whose code waits on a game.
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
+- [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
 - [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers.
 - [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) Fruit woods: boot look and index regen; #1468 stumps and crates for seven pack woods.
@@ -217,9 +218,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 04:57 MST** · local-agent-mode-eng-journal · `h-ee36d6` — Variety in Exile AI landed as pure rules (#1729; libs/exile-rules story: Mood, Tenor, Telling, Signature, Tellings, Variety). **Next:** #1732 (memory per character, offers that differ, lang keys for the new roads, text openings), after #1660. **Issues:** opened #1732; closed #1729.
-- **2026-12-02 04:49 MST** · local-agent-mode-eng-journal · `h-8d14a1` — Townsfolk breaks (#1720): Legends folk/Breaks, BreakHooks. **Next:** #1698 takes the breaks as events and the letters as its first; #1721 waits on #1421. **Issues:** closed #1720.
-- **2026-12-02 00:58 MST** · local-agent-mode-eng-journal · `h-e5f7b0` — World making is staged (Exile Core world/prep/WorldPrep) with a loading bar laid out like Terraria's; the drainage read is 3 to 11 s on BC2027 (164 to 294 s before), flat_cache at y = 0 as chunk fill reads it (0.8 blocks from the real ground against 2.3), pla… **Next:** Ian's look at the loading screen in a new singleplayer world (#1703).
+- **2026-12-02 05:03 MST** · local-agent-mode-eng-journal · `h-907c57` — Main made ready for Ian's playtest: built and installed from da34b6c2 into fg27-test-all (435 jars, jars and four data packs compared equal). **Next:** Ian plays (#1354) in a new world; a dedicated server boot to confirm no "Error in async entity tick" (#896); export.sh to carry the data packs (#1731). **Issues:** opened #1731.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
