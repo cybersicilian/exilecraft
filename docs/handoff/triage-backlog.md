@@ -1,5 +1,9 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, RimWorld pass)
+
+- Agents: [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) small: one saltpeter (Core's into chemlib's); then [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) small: one cooking-oil tag, one fish oil with a job; [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) medium: recipes ledgered before their reagent's act, plus a check.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, sky pass)
 
 - Agents (one game slot): [#1565](https://github.com/cybersicilian/exilecraft/issues/1565) small: client look at dyed armour (plain, mordants, blend, glow, flow, ember, stars, a status dye, Tinkers, the cloak, the Iris fallback), the vanity and dye strip, and Sodium's cost; done with screenshots.
