@@ -51,9 +51,11 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
                 if (root.get("version").getAsInt() != 1) throw new IllegalArgumentException("unknown version");
                 for (var family : root.getAsJsonObject("families").entrySet()) {
                     JsonObject spec = family.getValue().getAsJsonObject();
+                    if (!spec.has("variants")) continue;
                     for (var variant : spec.getAsJsonObject("variants").entrySet()) {
                         String prefix = family.getKey() + "/" + variant.getKey();
                         JsonObject members = variant.getValue().getAsJsonObject().getAsJsonObject("members");
+                        if (members == null) continue; // a variant cut whole
                         // Inventory completeness is checked by tools/pack-audit; an
                         // unlisted member has no namespace to check at runtime.
                         for (var member : members.entrySet()) {
@@ -67,7 +69,12 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
         });
     }
 
+    /**
+     * A member that names an item is checked; one that is cut, open on an issue, or proved by a data file, recipe or
+     * repository file (tools/pack-audit/check.py checks those offline) has nothing to check in the registry.
+     */
     void checkMember(List<String> gaps, String prefix, JsonObject member) {
+        if (!member.has("item")) return;
         ResourceLocation id = ResourceLocation.parse(member.get("item").getAsString());
         if (!present(id)) return; // its mod isn't here
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
