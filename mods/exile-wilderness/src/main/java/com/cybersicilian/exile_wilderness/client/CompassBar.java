@@ -106,37 +106,46 @@ public final class CompassBar {
     }
 
     /**
-     * The location tag, innermost place first: the village or landmark you stand in (if any) or else the region, and
-     * beneath it, smaller, what that lies in (the region) and the water you're on, and for a few seconds after the name
+     * The location tag, innermost place first: the building you stand in, the village or landmark (if any) or else the
+     * region, and beneath it, smaller, whose the building is, what it all lies in and the water you're on, and for a few seconds after the name
      * changes, who discovered it first on the server. It brightens for a moment when a name changes; fade (1 = full)
      * dims it all as it goes.
      */
     private static void tag(GuiGraphics g, Font font, PlaceSync here, int cx, int y, float fade) {
-        String top = !here.place().isEmpty() ? here.place() : here.region();
+        PlaceSync.Building in = here.building();
+        String top = !in.none() ? in.what().getString() : !here.place().isEmpty() ? here.place() : here.region();
         if (top.isEmpty()) {
             return;
         }
-        String under = String.join(" \u00b7 ", java.util.stream.Stream.of(here.place().isEmpty() ? "" : here.region(), here.water())
+        String under = String.join(" \u00b7 ", java.util.stream.Stream.of(in.none() ? "" : here.place(),
+                        in.none() && here.place().isEmpty() ? "" : here.region(), here.water())
                 .filter(s -> !s.isEmpty()).toList());
         long since = System.currentTimeMillis() - PlaceSync.changedAt();
         float bright = since < 600 ? since / 600f : since < 6000 ? 1f : Math.max(0.7f, 1f - (since - 6000) / 3000f);
         int alpha = Math.max(8, (int) (bright * fade * 255)) << 24;
         g.drawString(font, top, cx - font.width(top) / 2, y, alpha | (TAG & 0xFFFFFF), true);
+        int line = y + 10;
+        if (!in.none()) {
+            small(g, font, in.owner().getString(), cx, line, alpha | (TAG & 0xFFFFFF));
+            line += 8;
+        }
         if (!under.isEmpty()) {
-            g.pose().pushPose();
-            g.pose().translate(cx, y + 10, 0);
-            g.pose().scale(0.75f, 0.75f, 1);
-            g.drawString(font, under, -font.width(under) / 2, 0, alpha | (WATER & 0xFFFFFF), true);
-            g.pose().popPose();
+            small(g, font, under, cx, line, alpha | (WATER & 0xFFFFFF));
+            line += 8;
         }
         if (!here.by().isEmpty() && since < 9000) { // who found it first, while the name is fresh
             String by = net.minecraft.network.chat.Component.translatable("exile_wilderness.discovered_by", here.by()).getString();
-            g.pose().pushPose();
-            g.pose().translate(cx, y + (under.isEmpty() ? 10 : 18), 0);
-            g.pose().scale(0.75f, 0.75f, 1);
-            g.drawString(font, by, -font.width(by) / 2, 0, alpha | (BY & 0xFFFFFF), true);
-            g.pose().popPose();
+            small(g, font, by, cx, line, alpha | (BY & 0xFFFFFF));
         }
+    }
+
+    /** A centred line of the tag's small print. */
+    private static void small(GuiGraphics g, Font font, String text, int cx, int y, int argb) {
+        g.pose().pushPose();
+        g.pose().translate(cx, y, 0);
+        g.pose().scale(0.75f, 0.75f, 1);
+        g.drawString(font, text, -font.width(text) / 2, 0, argb, true);
+        g.pose().popPose();
     }
 
     /** A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry. */

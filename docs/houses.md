@@ -104,7 +104,28 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   and its value (for decoration, what it counts for, the Realtor's guide); Alt gives the words. `ViewerTables` carries the furniture table to clients on a server.
 - `/exile scanroom` stays as a debug readout of the room you stand in; it no longer records anything.
 
+## What a building is
+
+The location tag names the building you stand in and its owner (Exile Core `house/Buildings`, asked by Exile
+Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
+
+- **What**: the house `HouseScan` finds round you, if it has a door and most of its walls are worked (so a cave is not
+  one). `BuildingRules.kind` picks its most telling room: a tavern with bedrooms is a tavern, a house with a storeroom a
+  house. A home is "Home". A capital's buildings come from its plan (`CapitalBuildings`). Rooms are typed by the rules,
+  never the judge.
+- **Whose**, the first that answers: the character whose bed claims it as a home (not
+  one who only lodges there); the holder of a lock on one of its
+  doors; in a town (`exile_commons` `TownBuildings`) the town for civic buildings, then whoever sleeps there, then
+  whoever's trade has its work site there, then the town; a capital for its own; else nobody. Townsfolk without a name
+  are named by trade ("Farmer of Ashford").
+- **Cost**: asked each second, but scanned only under a roof with something on all four sides within 48 blocks; a scan
+  is shared and kept for a minute, an answer for five seconds. It never loads a chunk.
+- **Limits**: a building with an open doorway isn't enclosed, so only the village, landmark or capital plan names it. A
+  player's unlocked building with no claimed bed in a town's ground reads as the town's.
+
 ## For other mods
+
+A mod names who owns a building with `Buildings.landlord`, or whole buildings it knows with `Buildings.known`.
 
 - `Houses.scan(ServerLevel, BlockPos, lastChangeMs)` returns the rooms, their summaries, scores and the house score
   from any start position. Commons can use it for town buildings and townsperson housing (#27).

@@ -946,6 +946,10 @@ drawn from the seed, and every player sees the same map.
 - Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
   brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
   The server sends it as a `PlaceSync` payload when it changes.
+- In a building (Ian, 2026-12-02: "When you're in a building, it should show what the building is and who owns it as
+  part of the location"), the tag names it first, with its owner beneath ("Tavern", "Owner: Baker of Ashford"), then the
+  landmark or village, the region and the water. This works in every dimension. Going in counts as arriving. What a
+  building is and whose: [houses.md](houses.md) § What a building is.
 - Outside the overworld the card swings, as a compass does there, and marks nothing.
 - The tag shows for four seconds when you arrive somewhere (Ian, 2026-12-01: "it should show briefly"), then fades
   over one and a half; until then it stayed up, and only while you carried a compass (the item tag

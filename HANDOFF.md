@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **The location tag names the building you are in and its owner** (Ian; [#1798](https://github.com/cybersicilian/exilecraft/issues/1798)): Exile Core `house/Buildings`, Commons `TownBuildings`, Wilderness `CapitalBuildings`; rules in [docs/houses.md](docs/houses.md) § What a building is. Built and unit-tested, not seen in a client, server cost not measured. `PlaceSync` is version 2, so client and server take the same jars.
+
 2026-12-02: **Everyone who keeps a shop has Shop in their talk, and only they speak of prices** (Ian: "NPCs with a shop should have a shop option in their dialogue; and if they don't have a shop, they shouldn't mention their prices"): `TownShop.keeps` (sold out or not) decides the talk box's Shop button, the sneak-talk's "Let's see your shop." and the price sentence of Happiness; `TownShop.serve` opens it, or they say they've nothing to trade. Built, unit tests pass; `TownShopGameTest.aShopkeeperKeepsTheirShopWhileItIsSoldOut` not run, not booted. A worker's prices don't follow their mood as they say ([#1801](https://github.com/cybersicilian/exilecraft/issues/1801)).
 
 2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
