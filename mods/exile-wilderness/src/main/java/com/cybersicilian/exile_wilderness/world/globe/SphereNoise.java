@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
  * out and a data pack may use it.
  */
 public record SphereNoise(NoiseHolder noise, double xzScale, double yScale, DensityFunction shiftX,
-                          DensityFunction shiftY, DensityFunction shiftZ, double radius) implements DensityFunction {
+                          DensityFunction shiftY, DensityFunction shiftZ, Ball ball) implements DensityFunction {
     public static final MapCodec<SphereNoise> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             NoiseHolder.CODEC.fieldOf("noise").forGetter(SphereNoise::noise),
             Codec.DOUBLE.fieldOf("xz_scale").forGetter(SphereNoise::xzScale),
@@ -22,14 +22,14 @@ public record SphereNoise(NoiseHolder noise, double xzScale, double yScale, Dens
             DensityFunction.HOLDER_HELPER_CODEC.optionalFieldOf("shift_x", DensityFunctions.zero()).forGetter(SphereNoise::shiftX),
             DensityFunction.HOLDER_HELPER_CODEC.optionalFieldOf("shift_y", DensityFunctions.zero()).forGetter(SphereNoise::shiftY),
             DensityFunction.HOLDER_HELPER_CODEC.optionalFieldOf("shift_z", DensityFunctions.zero()).forGetter(SphereNoise::shiftZ),
-            Codec.DOUBLE.fieldOf("sphere_radius").forGetter(SphereNoise::radius)
+            Ball.MAP.forGetter(SphereNoise::ball)
     ).apply(i, SphereNoise::new));
     public static final KeyDispatchDataCodec<SphereNoise> CODEC = KeyDispatchDataCodec.of(DATA);
 
     @Override
     public double compute(FunctionContext ctx) {
-        double[] p = SphereField.point(ctx.blockX(), ctx.blockZ(), radius);
-        return SphereField.sample(noise::getValue, p, radius, xzScale, ctx.blockY() * yScale,
+        double[] p = ball.point(ctx.blockX(), ctx.blockZ());
+        return SphereField.sample(noise::getValue, p, ball.radius(), xzScale, ctx.blockY() * yScale,
                 shiftX.compute(ctx), shiftY.compute(ctx), shiftZ.compute(ctx));
     }
 
@@ -41,7 +41,7 @@ public record SphereNoise(NoiseHolder noise, double xzScale, double yScale, Dens
     @Override
     public DensityFunction mapAll(Visitor visitor) {
         return visitor.apply(new SphereNoise(visitor.visitNoise(noise), xzScale, yScale, shiftX.mapAll(visitor),
-                shiftY.mapAll(visitor), shiftZ.mapAll(visitor), radius));
+                shiftY.mapAll(visitor), shiftZ.mapAll(visitor), ball));
     }
 
     @Override

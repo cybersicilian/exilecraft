@@ -66,9 +66,14 @@ roads and spacing all fan in round the Rising. So every generator works on the b
    (x, z) (#1614). Ian, 2026-12-01: "we need to apply a distortion factor so it looks uniform as a sphere". So every
    noise is sampled this way, 2D and 3D, detail noise included, with no flat-map fallback. A 3D noise reads the
    block at `(R·xzScale + y·yScale)·n`, where n is the column's unit direction on the ball. A 2D field reads
-   `R·xzScale·n`. Shifted noise moves along the column's local east and north. On the ball every feature then has
+   `R·xzScale·n`. The warp has three components, its part along the radius dropped, so it moves a read across the
+   surface the same way everywhere (east and north are undefined at the poles). On the ball every feature then has
    the same size everywhere. On the map it is stretched by `1 / k` along the rim, which is the distortion the map
-   must show.
+   must show. **The ball is turned per seed** (#1673, `Ball`, `BallOrientation`). Read unturned, the Foundry's cap
+   reads a part of the noise the map never did, and the Wake came out 89% and 98% sea on two seeds where the map had
+   47% and 46%. So at load the overworld tries 64 pole directions and keeps the one whose rings' shares of sea, by
+   ball area, are closest to the flat map's. Then `SeaShare` holds the total. A turn bends no field, so the globe
+   stays uniform. The log line "the ball turned so the Foundry's pole reads ..." gives the rings' shares.
 2. **Great-circle distances.** Spacing, reach and path lengths are measured on the ball: `arc` for distances,
    `stepLen` for steps (#1613).
 3. **Cells on the ball.** Ring and region cells come from a 3D jittered lattice whose centres are projected onto the

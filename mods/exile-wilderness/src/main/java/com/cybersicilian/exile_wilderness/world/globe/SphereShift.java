@@ -14,24 +14,24 @@ import net.minecraft.world.level.levelgen.DensityFunction;
  * @param turn   which component: SphereField.SHIFT_X, SHIFT_Y or SHIFT_Z
  * @param lifted read at the block's height along the radius, as the 3D {@code shift} reads its y; else on the ball
  */
-public record SphereShift(NoiseHolder offset, int turn, boolean lifted, double radius) implements DensityFunction {
+public record SphereShift(NoiseHolder offset, int turn, boolean lifted, Ball ball) implements DensityFunction {
     public static final MapCodec<SphereShift> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             NoiseHolder.CODEC.fieldOf("argument").forGetter(SphereShift::offset),
             Codec.intRange(0, 2).fieldOf("turn").forGetter(SphereShift::turn),
             Codec.BOOL.optionalFieldOf("lifted", false).forGetter(SphereShift::lifted),
-            Codec.DOUBLE.fieldOf("sphere_radius").forGetter(SphereShift::radius)
+            Ball.MAP.forGetter(SphereShift::ball)
     ).apply(i, SphereShift::new));
     public static final KeyDispatchDataCodec<SphereShift> CODEC = KeyDispatchDataCodec.of(DATA);
 
     /** The same warp's next component (SHIFT_X to SHIFT_Y, as vanilla's shift_b is shift_a turned). */
     public SphereShift turned() {
-        return new SphereShift(offset, (turn + 1) % 3, lifted, radius);
+        return new SphereShift(offset, (turn + 1) % 3, lifted, ball);
     }
 
     @Override
     public double compute(FunctionContext ctx) {
-        double[] p = SphereField.point(ctx.blockX(), ctx.blockZ(), radius);
-        return SphereField.shift(offset::getValue, lifted ? SphereField.lift(p, radius, 1, ctx.blockY()) : p, turn);
+        double[] p = ball.point(ctx.blockX(), ctx.blockZ());
+        return SphereField.shift(offset::getValue, lifted ? SphereField.lift(p, ball.radius(), 1, ctx.blockY()) : p, turn);
     }
 
     @Override
@@ -41,7 +41,7 @@ public record SphereShift(NoiseHolder offset, int turn, boolean lifted, double r
 
     @Override
     public DensityFunction mapAll(Visitor visitor) {
-        return visitor.apply(new SphereShift(visitor.visitNoise(offset), turn, lifted, radius));
+        return visitor.apply(new SphereShift(visitor.visitNoise(offset), turn, lifted, ball));
     }
 
     @Override

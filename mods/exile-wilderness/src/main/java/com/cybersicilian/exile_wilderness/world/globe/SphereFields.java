@@ -71,31 +71,33 @@ public final class SphereFields {
 
     /**
      * The overworld (SeaWiring's pass, on its freshly wired state): its noise on the sphere of the Boundary Seas'
-     * radius, with the share of sea inside the shore band that the flat map gave this seed (SeaShare).
+     * radius, turned so each ring (outer radii {@code rings}) keeps the flat map's share of sea (BallOrientation,
+     * #1673), with the share of sea inside the shore band that the flat map gave this seed (SeaShare).
      */
-    public static void putOverworld(RandomState into, RandomState from, BoundarySea sea, NoiseGeneratorSettings settings) {
-        double radius = sea.sphere();
-        put(into, from, radius, "the overworld", settings,
-                SeaShare.keep(from.router(), radius, sea.radius() - sea.shore(), settings.seaLevel()));
+    public static void putOverworld(RandomState into, RandomState from, BoundarySea sea, NoiseGeneratorSettings settings,
+                                    int[] rings) {
+        double inner = sea.radius() - sea.shore();
+        Ball ball = BallOrientation.choose(from.router(), Ball.of(sea.sphere()), rings, inner, settings.seaLevel());
+        put(into, from, ball, "the overworld", settings,
+                SeaShare.keep(from.router(), ball, inner, settings.seaLevel()));
     }
 
     /**
-     * Gives {@code into} the router and climate sampler of {@code from} with every noise read on a sphere of this
-     * radius, the tuned noise (if any) scaled, and its surface's noises on the same ball. Moving a moved state again
-     * changes nothing.
+     * Gives {@code into} the router and climate sampler of {@code from} with every noise read on this ball, the tuned
+     * noise (if any) scaled, and its surface's noises on the same ball. Moving a moved state again changes nothing.
      */
-    static void put(RandomState into, RandomState from, double radius, String layer, NoiseGeneratorSettings settings,
+    static void put(RandomState into, RandomState from, Ball ball, String layer, NoiseGeneratorSettings settings,
                     @Nullable Tuning tuning) {
-        Mover mover = new Mover(radius, tuning);
+        Mover mover = new Mover(ball, tuning);
         Climate.Sampler s = from.sampler();
         Climate.Sampler sampler = new Climate.Sampler(s.temperature().mapAll(mover), s.humidity().mapAll(mover),
                 s.continentalness().mapAll(mover), s.erosion().mapAll(mover), s.depth().mapAll(mover),
                 s.weirdness().mapAll(mover), s.spawnTarget());
         ((RandomStateAccessor) (Object) into).exile$setRouter(from.router().mapAll(mover));
         ((RandomStateAccessor) (Object) into).exile$setSampler(sampler);
-        SphereSurface.put(into, radius, settings);
+        SphereSurface.put(into, ball, settings);
         ExileWilderness.LOGGER.info("Generated on the sphere: {} reads {} noises, and its surface's, on a ball of "
-                + "radius {}: {}.", layer, mover.moved.size(), Math.round(radius), mover.moved);
+                + "radius {}: {}.", layer, mover.moved.size(), Math.round(ball.radius()), mover.moved);
         if (!mover.left.isEmpty()) {
             ExileWilderness.LOGGER.warn("Generated on the sphere: {} keeps {} as they are (density function types the "
                     + "globe doesn't know; any noise they read stays on the map).", layer, mover.left);
@@ -121,7 +123,7 @@ public final class SphereFields {
             return;
         }
         RandomState state = level.getChunkSource().randomState();
-        put(state, state, sea.sphere() * share, level.dimension().location().toString(),
+        put(state, state, Ball.of(sea.sphere() * share), level.dimension().location().toString(),
                 noise.generatorSettings().value(), null);
     }
 
@@ -151,15 +153,15 @@ public final class SphereFields {
 
     /** Moves every noise read onto the ball (see the class comment); everything else maps to itself. */
     static final class Mover implements DensityFunction.Visitor {
-        private final double radius;
+        private final Ball ball;
         private final @Nullable Tuning tuning;
         /** The noises now read on the ball. */
         private final Set<String> moved = new TreeSet<>();
         /** Other mods' density function types, left as they are. */
         private final Set<String> left = new TreeSet<>();
 
-        Mover(double radius, @Nullable Tuning tuning) {
-            this.radius = radius;
+        Mover(Ball ball, @Nullable Tuning tuning) {
+            this.ball = ball;
             this.tuning = tuning;
         }
 
@@ -172,14 +174,14 @@ public final class SphereFields {
                         onBall(s.noise(), s.xzScale(), s.yScale(), s.shiftX(), s.shiftY(), s.shiftZ());
                 case DensityFunctions.Noise n -> onBall(n.noise(), n.xzScale(), n.yScale(), DensityFunctions.zero(),
                         DensityFunctions.zero(), DensityFunctions.zero());
-                case DensityFunctions.ShiftA a -> new SphereShift(note(a.offsetNoise()), SphereField.SHIFT_X, false, radius);
-                case DensityFunctions.ShiftB b -> new SphereShift(note(b.offsetNoise()), SphereField.SHIFT_Z, false, radius);
-                case DensityFunctions.Shift s -> new SphereShift(note(s.offsetNoise()), SphereField.SHIFT_X, true, radius);
+                case DensityFunctions.ShiftA a -> new SphereShift(note(a.offsetNoise()), SphereField.SHIFT_X, false, ball);
+                case DensityFunctions.ShiftB b -> new SphereShift(note(b.offsetNoise()), SphereField.SHIFT_Z, false, ball);
+                case DensityFunctions.Shift s -> new SphereShift(note(s.offsetNoise()), SphereField.SHIFT_X, true, ball);
                 case DensityFunctions.WeirdScaledSampler w ->
-                        new SphereWeird(w.input(), note(w.noise()), w.rarityValueMapper(), radius);
+                        new SphereWeird(w.input(), note(w.noise()), w.rarityValueMapper(), ball);
                 case BlendedNoise b -> {
                     moved.add("old_blended_noise");
-                    yield new SphereBlended(b, radius);
+                    yield new SphereBlended(b, ball);
                 }
                 default -> unmoved(f);
             };
@@ -188,7 +190,7 @@ public final class SphereFields {
         private DensityFunction onBall(NoiseHolder noise, double xzScale, double yScale, DensityFunction shiftX,
                                        DensityFunction shiftY, DensityFunction shiftZ) {
             DensityFunction sphere = new SphereNoise(note(noise), xzScale, yScale, shiftX, third(shiftX, shiftY),
-                    shiftZ, radius);
+                    shiftZ, ball);
             return tuning != null && noise.noiseData().is(tuning.noise())
                     ? DensityFunctions.mul(sphere, DensityFunctions.constant(tuning.factor())) : sphere;
         }

@@ -30,7 +30,7 @@ public final class SeaWiring {
     private SeaWiring() {
     }
 
-    public static void install(ServerLevel level, BoundarySea sea) {
+    public static void install(ServerLevel level, BoundarySea sea, int[] rings) {
         if (!sea.on() || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator noise)) {
             return;
         }
@@ -62,7 +62,7 @@ public final class SeaWiring {
         }
         // Generated on the sphere (docs/globe.md, #1614): every noise is read on the ball; the coast stays on the map.
         com.cybersicilian.exile_wilderness.world.globe.SphereFields.putOverworld(state, fresh, sea,
-                noise.generatorSettings().value());
+                noise.generatorSettings().value(), rings);
         com.cybersicilian.exile_wilderness.world.globe.SphereBench.remember(fresh, sea.sphere(), sea.radius());
         com.cybersicilian.exile_wilderness.world.sky.SkyWiring.logged();
         ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, over the south"

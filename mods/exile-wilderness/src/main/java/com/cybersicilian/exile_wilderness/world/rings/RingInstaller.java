@@ -98,7 +98,8 @@ public final class RingInstaller {
                     : BoundarySea.NONE;
             rings.setSea(sea);
             rings.setLike(likes(biomes, json, rings));
-            SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
+            // before the niches are sampled: they see the coast, and the ball turned to keep each ring's sea (#1673)
+            SeaWiring.install(level, sea, list.stream().mapToInt(RingLayout.Ring::outer).toArray());
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
                     RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer()),
                     intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list, sharing(json));

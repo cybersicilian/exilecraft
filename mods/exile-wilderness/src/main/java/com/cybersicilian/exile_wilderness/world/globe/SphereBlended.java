@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_wilderness.world.globe;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.KeyDispatchDataCodec;
@@ -18,16 +17,17 @@ import net.minecraft.world.level.levelgen.synth.PerlinNoise;
  *
  * @param noise the seeded BlendedNoise of the wired router
  */
-public record SphereBlended(BlendedNoise noise, double radius) implements DensityFunction.SimpleFunction {
+public record SphereBlended(BlendedNoise noise, Ball ball) implements DensityFunction.SimpleFunction {
     public static final MapCodec<SphereBlended> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             BlendedNoise.CODEC.codec().codec().fieldOf("noise").forGetter(SphereBlended::noise),
-            Codec.DOUBLE.fieldOf("sphere_radius").forGetter(SphereBlended::radius)
+            Ball.MAP.forGetter(SphereBlended::ball)
     ).apply(i, SphereBlended::new));
     public static final KeyDispatchDataCodec<SphereBlended> CODEC = KeyDispatchDataCodec.of(DATA);
 
     @Override
     public double compute(FunctionContext ctx) {
-        double[] p = SphereField.point(ctx.blockX(), ctx.blockZ(), radius);
+        double[] p = ball.point(ctx.blockX(), ctx.blockZ());
+        double radius = ball.radius();
         double y = ctx.blockY();
         double[] m = SphereField.lift(p, radius, noise.xzMultiplier / noise.xzFactor, y * noise.yMultiplier / noise.yFactor);
         double main = 0;

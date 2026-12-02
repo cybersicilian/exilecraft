@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_wilderness.world.globe;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.KeyDispatchDataCodec;
@@ -12,13 +11,13 @@ import net.minecraft.world.level.levelgen.DensityFunctions.WeirdScaledSampler.Ra
  * on its shell divided by the rarity its input picks, as vanilla divides the block position. Registered as
  * {@code exile_wilderness:sphere_weird_scaled_sampler}.
  */
-public record SphereWeird(DensityFunction input, NoiseHolder noise, RarityValueMapper rarity, double radius)
+public record SphereWeird(DensityFunction input, NoiseHolder noise, RarityValueMapper rarity, Ball ball)
         implements DensityFunction {
     public static final MapCodec<SphereWeird> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("input").forGetter(SphereWeird::input),
             NoiseHolder.CODEC.fieldOf("noise").forGetter(SphereWeird::noise),
             RarityValueMapper.CODEC.fieldOf("rarity_value_mapper").forGetter(SphereWeird::rarity),
-            Codec.DOUBLE.fieldOf("sphere_radius").forGetter(SphereWeird::radius)
+            Ball.MAP.forGetter(SphereWeird::ball)
     ).apply(i, SphereWeird::new));
     public static final KeyDispatchDataCodec<SphereWeird> CODEC = KeyDispatchDataCodec.of(DATA);
 
@@ -37,13 +36,13 @@ public record SphereWeird(DensityFunction input, NoiseHolder noise, RarityValueM
 
     private double transform(FunctionContext ctx, double value) {
         double scale = rarity.mapper.get(value);
-        double[] p = SphereField.point(ctx.blockX(), ctx.blockZ(), radius);
-        return scale * Math.abs(SphereField.sample(noise::getValue, p, radius, 1 / scale, ctx.blockY() / scale, 0, 0, 0));
+        double[] p = ball.point(ctx.blockX(), ctx.blockZ());
+        return scale * Math.abs(SphereField.sample(noise::getValue, p, ball.radius(), 1 / scale, ctx.blockY() / scale, 0, 0, 0));
     }
 
     @Override
     public DensityFunction mapAll(Visitor visitor) {
-        return visitor.apply(new SphereWeird(input.mapAll(visitor), visitor.visitNoise(noise), rarity, radius));
+        return visitor.apply(new SphereWeird(input.mapAll(visitor), visitor.visitNoise(noise), rarity, ball));
     }
 
     @Override

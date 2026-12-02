@@ -36,19 +36,19 @@ final class SeaShare {
     }
 
     /**
-     * The scale on the continents' broadest noise that gives the ball of this radius the flat map's share of sea
-     * within {@code inner} of the centre; null when the continents read no 2D noise.
+     * The scale on the continents' broadest noise that gives this ball the flat map's share of sea within
+     * {@code inner} of the centre; null when the continents read no 2D noise.
      */
-    static @Nullable Tuning keep(NoiseRouter router, double radius, double inner, int seaLevel) {
+    static @Nullable Tuning keep(NoiseRouter router, Ball ball, double inner, int seaLevel) {
         ResourceKey<NormalNoise.NoiseParameters> broadest = broadest(router.continents());
         if (broadest == null) {
             return null;
         }
         DensityFunction initial = router.initialDensityWithoutJaggedness();
-        double[][] ball = SphereField.evenOnBall(inner, radius, POINTS);
+        double[][] columns = SphereField.evenOnBall(inner, ball.radius(), POINTS);
         double map = share(initial, SphereField.evenOnMap(inner, POINTS), seaLevel);
-        DoubleUnaryOperator onBall = log -> share(initial.mapAll(new Mover(radius,
-                new Tuning(broadest, Math.exp(log)))), ball, seaLevel);
+        DoubleUnaryOperator onBall = log -> share(initial.mapAll(new Mover(ball,
+                new Tuning(broadest, Math.exp(log)))), columns, seaLevel);
         double plain = onBall.applyAsDouble(0);
         double scale = Math.abs(plain - map) <= NEAR ? 1
                 : Math.exp(SphereField.root(log -> onBall.applyAsDouble(log) - map, -Math.log(RANGE), Math.log(RANGE), 10));
@@ -60,7 +60,7 @@ final class SeaShare {
     }
 
     /** The share of these columns whose smooth terrain is open at sea level. */
-    private static double share(DensityFunction initial, double[][] columns, int seaLevel) {
+    static double share(DensityFunction initial, double[][] columns, int seaLevel) {
         long sea = Arrays.stream(columns).parallel().filter(c -> initial.compute(new DensityFunction.SinglePointContext(
                 (int) Math.floor(c[0]), seaLevel, (int) Math.floor(c[1]))) <= SOLID).count();
         return (double) sea / columns.length;

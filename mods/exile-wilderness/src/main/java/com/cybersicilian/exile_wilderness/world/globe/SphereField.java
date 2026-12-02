@@ -79,9 +79,14 @@ public final class SphereField {
 
     /** {@code n} map columns spread evenly by map area over the disc of this radius (a sunflower), as {x, z}. */
     public static double[][] evenOnMap(double reach, int n) {
+        return evenOnMap(0, reach, n);
+    }
+
+    /** {@code n} map columns spread evenly by map area over the band from {@code from} to {@code to}, as {x, z}. */
+    public static double[][] evenOnMap(double from, double to, int n) {
         double[][] out = new double[n][];
         for (int i = 0; i < n; i++) {
-            double r = reach * Math.sqrt((i + 0.5) / n);
+            double r = Math.sqrt(from * from + (to * to - from * from) * (i + 0.5) / n);
             double a = i * GOLDEN;
             out[i] = new double[] {r * Math.cos(a), r * Math.sin(a)};
         }
@@ -90,12 +95,31 @@ public final class SphereField {
 
     /** {@code n} map columns spread evenly by ball area over the cap within {@code reach} of the centre, as {x, z}. */
     public static double[][] evenOnBall(double reach, double sphereRadius, int n) {
-        double low = Math.cos(Math.min(Math.PI, reach / sphereRadius));
+        return evenOnBall(0, reach, sphereRadius, n);
+    }
+
+    /** {@code n} map columns spread evenly by ball area over the band from {@code from} to {@code to}, as {x, z}. */
+    public static double[][] evenOnBall(double from, double to, double sphereRadius, int n) {
+        double high = Math.cos(Math.min(Math.PI, from / sphereRadius));
+        double low = Math.cos(Math.min(Math.PI, to / sphereRadius));
         double[][] out = new double[n][];
         for (int i = 0; i < n; i++) {
-            double r = sphereRadius * Math.acos(1 - (1 - low) * (i + 0.5) / n);
+            double r = sphereRadius * Math.acos(high - (high - low) * (i + 0.5) / n);
             double a = i * GOLDEN;
             out[i] = new double[] {r * Math.cos(a), r * Math.sin(a)};
+        }
+        return out;
+    }
+
+    /** {@code n} directions spread evenly over the unit sphere (a Fibonacci sphere), the first straight up (+Y). */
+    public static double[][] evenDirections(int n) {
+        double[][] out = new double[n][];
+        out[0] = new double[] {0, 1, 0};
+        for (int i = 1; i < n; i++) {
+            double y = 1 - 2 * (i + 0.5) / n;
+            double s = Math.sqrt(Math.max(0, 1 - y * y));
+            double a = i * GOLDEN;
+            out[i] = new double[] {s * Math.cos(a), y, s * Math.sin(a)};
         }
         return out;
     }

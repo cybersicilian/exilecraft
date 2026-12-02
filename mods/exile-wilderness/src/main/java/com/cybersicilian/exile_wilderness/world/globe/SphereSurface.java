@@ -28,12 +28,12 @@ final class SphereSurface {
     private SphereSurface() {
     }
 
-    /** Gives this RandomState's surface the ball of this radius; once only. */
-    static void put(RandomState state, double radius, NoiseGeneratorSettings settings) {
+    /** Gives this RandomState's surface this ball; once only. */
+    static void put(RandomState state, Ball ball, NoiseGeneratorSettings settings) {
         if (state.noiseIntances instanceof OnBall) {
             return;
         }
-        OnBall noises = new OnBall(radius);
+        OnBall noises = new OnBall(ball);
         state.noiseIntances.forEach((key, noise) -> noises.put(key, noises.wrap(key, noise)));
         state.noiseIntances = noises;
         state.surfaceSystem = new SurfaceSystem(state, settings.defaultBlock(), settings.seaLevel(), state.random);
@@ -42,14 +42,14 @@ final class SphereSurface {
     /** A RandomState's noises by key, each read on the ball. */
     @SuppressWarnings("serial")
     private static final class OnBall extends ConcurrentHashMap<ResourceKey<NoiseParameters>, NormalNoise> {
-        private final double radius;
+        private final Ball ball;
 
-        OnBall(double radius) {
-            this.radius = radius;
+        OnBall(Ball ball) {
+            this.ball = ball;
         }
 
         NormalNoise wrap(ResourceKey<NoiseParameters> key, NormalNoise flat) {
-            return flat instanceof Read ? flat : new Read(flat, SCALES.getOrDefault(key, 1.0), radius);
+            return flat instanceof Read ? flat : new Read(flat, SCALES.getOrDefault(key, 1.0), ball);
         }
 
         @Override
@@ -63,18 +63,18 @@ final class SphereSurface {
     private static final class Read extends NormalNoise {
         private final NormalNoise flat;
         private final double scale;
-        private final double radius;
+        private final Ball ball;
 
-        Read(NormalNoise flat, double scale, double radius) {
+        Read(NormalNoise flat, double scale, Ball ball) {
             super(new XoroshiroRandomSource(0L), flat.parameters(), true); // octaves unused: every read goes to flat
             this.flat = flat;
             this.scale = scale;
-            this.radius = radius;
+            this.ball = ball;
         }
 
         @Override
         public double getValue(double x, double y, double z) {
-            double[] q = SphereField.read(x, y, z, scale, radius);
+            double[] q = ball.read(x, y, z, scale);
             return flat.getValue(q[0], q[1], q[2]);
         }
 
