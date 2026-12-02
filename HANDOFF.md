@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:47 MST, by local-agent-mode-eng-journal: #1782: biome_audit.py reads the Barrier Reef as sea and --check flags a shared sea biome that is a ghost (8ea98165, not pushed; tried on a made-up export only). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:50 MST, by local-agent-mode-eng-journal: b54733a2: RingInstaller samples the climate map before wrapping it, so Alex's Caves can find the overworld (0 of 36,344 generated chunks held its biomes); its Tectonic warning off; Better Clouds' GPU message key correct… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -276,11 +276,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 13:47 MST** · local-agent-mode-eng-journal · `h-93a346` — #1782: biome_audit.py reads the Barrier Reef as sea and --check flags a shared sea biome that is a ghost (8ea98165, not pushed; tried on a made-up export only). **Next:** #1782, on Ian's word: a fresh world export with biome_audit.py --check (and #1659's ring biomes), the barrier-reef tour, the tide-pool critter to tank.
-- **2026-12-02 13:46 MST** · claude-code · `h-e21024` — #1709: the sulphur shelf (exile_wilderness:sulphur_shelf, Laetiporus conifericola) is built: a bracket fungus that stands on log tops and creeps along dead wood, dressing on the Fogwood deadfall, food (its item is the block) and an Alchemy reagent; art in too… **Next:** See it in a client (game slot): shelves on Fogwood deadfall, eat one, the model and icon at 1x; then close #1709.
-- **2026-12-02 13:43 MST** · codex-mcp-client · `h-333361` — Audited #91: foundry and forge Chipped groups and menu exception already exist; corrected stale redwood documentation. **Next:** Resolve older #91 wood coverage against the 2026-12-01 vanilla-only decision; verify stone conversions in a client and audit remaining custom stone families.
-- **2026-12-02 13:29 MST** · local-agent-mode-eng-journal · `h-280332` — Item cards show no sentences at rest (CardFold + Prose: prose waits for Alt, figures and icons stay), 46 exile_core and exile_tinkers tips shortened (generators too), tactical and atlas key help moved to hovers, reckoning board note removed. **Next:** See folded cards in a client; shorten exile_tinkers modifier descriptions and frontier bestiary behaviours; a length check for new tips (#1807). **Issues:** opened #1807.
-- **2026-12-02 13:27 MST** · claude-code · `h-9b0cd6` — #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/peat_fibre ramps); ledger row; Blackmoss… **Next:** See the fen ground in a booted world (best with #1659/#1653's export). **Issues:** opened #1806; closed #1708.
+- **2026-12-02 13:50 MST** · local-agent-mode-eng-journal · `h-148e68` — b54733a2: RingInstaller samples the climate map before wrapping it, so Alex's Caves can find the overworld (0 of 36,344 generated chunks held its biomes); its Tectonic warning off; Better Clouds' GPU message key corrected. **Next:** #1812: fresh-world check that cave biomes generate, CSC notice, voice chat macOS message (Ian's call). **Issues:** opened #1812.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
