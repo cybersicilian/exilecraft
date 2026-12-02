@@ -215,6 +215,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - A mod that compiles `libs/exile-rules` in and loads exile_core at runtime clashes on its package; use `compileOnly` plus `localRuntime` exile_core, as Frontier does ([gotchas](docs/handoff/gotchas.md)).
 - A worktree or branch that seems to have vanished may be in `refs/backup/worktrees/<name>` or `refs/backup/branches/<name>` (30 Nov cleanup): `git worktree add <dir> refs/backup/worktrees/<name>` restores the snapshot, uncommitted files included.
 - The shared `pack-run/content-index` is from 29 Nov and lacks several mods: re-index into a scratch folder before trusting `build.py --index`.
+- A build no longer rewrites a jar a running game has open: the root `build.gradle` deletes the old jar first (a world hung for good at "Making the world" on 2 Dec, its Wilderness jar rewritten under it; Core's `WorldgenErrorMixin` turns such an Error into a crash report). A run's own `build/classes` and `build/resources` are still live, so a build of that module can still break it. Never run `./gradlew --stop`: it stops every session's builds of that Gradle version.
 - `tools/game-slot/game-slot.sh` has no status mode: any call (even `status`) takes the 90 s launch lock, holding up everyone's launch. Look with `pgrep -f 'fml\.modFolders|unix_args'` instead.
 
 ## Decisions

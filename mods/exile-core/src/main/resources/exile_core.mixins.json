@@ -102,6 +102,7 @@
     "world.ChunkStorageScanMixin",
     "world.ServerLevelUpdateMixin",
     "world.PrepareLevelsMixin",
+    "world.WorldgenErrorMixin",
     "world.EntitySectionsAccess",
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",
