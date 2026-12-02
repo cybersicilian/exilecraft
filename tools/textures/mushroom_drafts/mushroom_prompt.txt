@@ -1,0 +1,18 @@
+Use your image generation tool once to draw one 1024x1024 sheet and save it as mushroom_draft.png in the current folder. Do nothing else.
+The sheet: flat pure #FF00FF magenta background, an even grid of 4 columns by 3 rows, one object a cell, centred, filling about 85% of its cell, none touching, no text, no shadow, no ground.
+Minecraft-style pixel art, as if each were a 16x16 texture drawn by Mojang and enlarged with hard square pixels. One closed dark outline one pixel wide, darkest shade of its own material, never black. Light from the top left, 4 to 6 clear shades a material, clean clusters. No gradients, dithering, noise or blur. Each is told apart by its outline alone.
+Row 1, single caps, item icons:
+1. Chanterelle: one golden-orange funnel, wavy flared rim, a few thick ridges running down the stem.
+2. Oyster mushroom: one grey-mauve shell-shaped fan cap on a short side stem, pale gills below.
+3. Puffball: one round creamy white ball, no stem, a short pale foot.
+4. Ink cap: one tall narrow bell cap, pale grey-brown, black dripping lower edge, thin pale stem.
+Row 2:
+5. Death cap: one creamy white domed cap with the faintest green tinge, straight pale stem with a ring, a swollen cup at its foot.
+6. Truffle: one knobbly dark brown-black lump with lighter warty facets.
+7. Chanterelles growing, side view on the bottom edge: a clump of three golden funnels.
+8. Oyster mushrooms growing, side view: three overlapping grey-mauve fans stacked in a bracket, one stem at the bottom edge.
+Row 3:
+9. Puffballs growing, side view on the bottom edge: one big and one small creamy white ball.
+10. Ink caps growing, side view on the bottom edge: three narrow bells of different heights with black lower edges.
+11. Death caps growing, side view on the bottom edge: one tall and one small creamy white dome on ringed stems with cups.
+12. Leave this cell empty magenta.

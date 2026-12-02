@@ -294,7 +294,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "b0ce1ed7ec0670f60f02470ca426fa0133909c60a49cbcd2c06cb72ce3bbc3a8"
+hash = "52e8a6efbdcd7344d9acd9b6b794a9ddb0220880f1d20f2271dbeb274f19cb2f"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -315,6 +315,10 @@ hash = "6cb62d9431d9a5ed243713da1d31481bbdeeec5e2aae652519432b8b1688c775"
 [[files]]
 file = "config/dynamictrees-server.toml"
 hash = "e31c2c821c4cc5ce1f16270829657bba3aa6eba652fd7db0213bebeb1cd143a7"
+
+[[files]]
+file = "config/enhancedcelestials2core/translations.json"
+hash = "ea7c963ce83be425b53929bc8d4334b7b74c30a158e96eaad339f3786c7c0125"
 
 [[files]]
 file = "config/essential-mod-partner/hide_buttons.txt"
@@ -422,7 +426,7 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 
 [[files]]
 file = "config/firstaid-server.toml"
-hash = "e45193e7aa94a1dbf0259cf9326c5cd7bcecaeb7f01b4705ceee7d0986cf412f"
+hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"
@@ -1161,11 +1165,6 @@ metafile = true
 [[files]]
 file = "mods/create-connected.pw.toml"
 hash = "9a8d8543f796a15a67f2e03acb9395cda6eadfe6d6a69a0e5cf479c60b3245ff"
-metafile = true
-
-[[files]]
-file = "mods/create-contraption-terminals.pw.toml"
-hash = "0eaabd71feeb13bb51455fc6528adf953639fe70b17d9bb90d54bacd8f6377a8"
 metafile = true
 
 [[files]]
@@ -2556,11 +2555,6 @@ metafile = true
 [[files]]
 file = "mods/the-undergarden.pw.toml"
 hash = "cf08653612ce37b29ebabf07c5dfce80c493927d4cb7760d68a361738fb54d1d"
-metafile = true
-
-[[files]]
-file = "mods/toms-storage.pw.toml"
-hash = "a303683e4c74640f419c31db329e9afc3ee8f388abc5c6a536dc6169c274b5c6"
 metafile = true
 
 [[files]]
