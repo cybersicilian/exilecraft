@@ -20,6 +20,11 @@ disasters: **wildfire, flash flood, tornado, and blizzard and sandstorm**.
 Without WS&T (Core's dev run, tests) `Sky` falls back to vanilla weather: rain everywhere at once, thunder as one
 world-wide storm (a snowstorm over cold biomes), no wind. Every rule still runs.
 
+**Levels with weather of their own.** WS&T runs in the overworld only. A level may install its own `Sky.Source`
+(`Sky.install(level, source)`), which answers there in place of the engine: the Welkin's thunderheads over the cloud
+sea (#1608, `docs/welkin.md`, rules `weather/CloudSea`), dry thunder cells that build over summits, so the Storm Lens,
+the Gale Orrery's call and lightning seeking metal work above the clouds.
+
 ## The disasters
 
 **Tornadoes.** WS&T forms them where hot and cold air meet. Core caps each funnel by its straight-line distance from
@@ -120,7 +125,7 @@ Smaller shares, and shares of relief that lapsed, count as a kindness (+5).
 Frontier's Gale Orrery and the Recurrence asked vanilla for thunder, which WS&T locks off. They now ask `Sky`: the Storm
 Lens works under a thunderstorm over the player, the Orrery flees when the storm over it passes, and the Recurrence
 summons a WS&T thunderstorm over its arena (`Sky.summonThunder`, as WS&T's own `/weather2 summon storm_lightning`) and
-clears it at the end.
+clears it at the end. Above the clouds the Welkin's own sky answers the same calls with its thunderheads.
 
 ## Data and config
 
