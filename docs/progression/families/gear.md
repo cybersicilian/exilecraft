@@ -109,7 +109,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      spawn with Tinkers builds; enchantments to modifiers (Eterna tier, Quanta bonus slot or curse; Mending,
      Life-Mending and Capturing map to nothing; Twilight's fire_react, chill_aura, renewal and destruction too); gems to
      socket modifiers.
-   - Why: 96 affix loot entries are off and trial-chamber equipment tables are empty, so nothing rolls gear today.
+   - Why: 96 affix loot entries were off and trial-chamber equipment tables were empty, so nothing rolled gear.
    - Where: `mods/exile-tinkers` (#6).
    - Done when: a Frontier-band chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
    - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
@@ -118,8 +118,10 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). 2026-12-01: spawn armour too (zombies, skeletons and
      piglins wear the Tinkers piece, with the same tier table as loot, `vanilla_armor.json`). Bows, tridents and
      crossbows stay vanilla in mobs' hands (their AI checks the vanilla item), but they never drop
-     (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`). Open:
-     trial-chamber tables, the Eterna/Quanta mapping.
+     (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`).
+     2026-12-02: the trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; the vanilla
+     tables stand and `tools/progression/scrub_gear_loot.py` rebuilds their swords and armour as Tinkers builds, as
+     for every other table. Open: the Eterna/Quanta mapping (#1836).
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and

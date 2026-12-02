@@ -2012,7 +2012,8 @@ generator for Trek, Explorify and Moog's; don't rerun its D&T part over these fi
    archaeology and trial spawner table (228), graded by the ring each chest stands in. So the ring floors above are
    what put a fort's chests at its act. This generator writes only the 42 tables that writer leaves alone:
    - the seven mob equipment tables are emptied (no vanilla gear, rule 6), as the vanilla family does for trial
-     chambers;
+     chambers (2026-12-02, #145: no longer; both keep their tables and scrub_gear_loot.py rebuilds the gear as
+     Tinkers builds, so these mobs are armed again);
    - keys, special items and mob drops are rewritten by gen_loot.py's rules. Only the three tipped-arrow tables
      changed: vanilla arrows give way to the act's materials, since Tinkers arrows replace them.
 7. **D&T's `minecraft:` loot tables are new paths.** The 19 tables cover the manor, its fortress pieces, the jungle and

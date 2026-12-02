@@ -67,7 +67,8 @@ templates belong to the gear family, so this ledger has no rows for them.
   - A material from a later act is swapped for one from the table's own act. For example, diamonds become iron in
     mineshafts and lapis in desert temples. Gold becomes iron at Act 1, and obsidian becomes flint before Act 4.
   - Structure chests get coin pools, with silver, gold and diamond chip chances by act.
-  - The trial-chamber equipment tables are emptied.
+  - The trial-chamber equipment tables keep their shape; scrub_gear_loot.py rebuilds their swords and armor as
+    Tinkers builds (#145). Bows stay for the skeletons' AI.
   - Mob drops:
     - Zombie and zombie-villager rare drops give copper, not iron.
     - Witches no longer drop glowstone.
@@ -230,7 +231,7 @@ run from the repo root). The older `vanilla-family-x7/` copy there is superseded
 - Write rows for the 18 trim templates and for iron, golden and diamond horse armor. They are the last uncovered
   vanilla ids.
 - Confirm that Tinkers armor takes trims. If it doesn't, the trim templates in loot should go.
-- Equip Tinkers builds on trial-chamber mobs. Their equipment tables are now empty.
+- Equip Tinkers builds on trial-chamber mobs. Done 2026-12-02 (#145): scrub_gear_loot.py rebuilds their tables.
 - The heavy core becomes the hammer (mace) head material.
 - The enchanting table's act: it stays at vanilla diamonds (Act 6). Move it if Apothic enchanting should come earlier.
 - `apothic_enchanting:sightshelf_t2` needs an emerald block.

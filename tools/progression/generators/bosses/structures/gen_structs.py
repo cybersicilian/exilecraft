@@ -428,14 +428,11 @@ for tid, (ns, t) in sorted(ALL_LOOT.items()):
     act = TACT[tid]
     tns, path = tid.split(":", 1)
     if path.startswith("equipment/"):
-        new = {"type": t.get("type", "minecraft:equipment"), "pools": []}  # as the vanilla family does for trial chambers
-    else:
-        new = fix(t, act)
+        continue  # mob gear: scrub_gear_loot.py rebuilds it as Tinkers builds (#145)
+    new = fix(t, act)
     if new == t:
         continue
     out = {"_comment": CMT + f"Act {act} ({'; '.join(TSRC[tid])[:160]}). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.", **new}
-    if path.startswith("equipment/"):
-        out["_comment"] = CMT + "mob equipment emptied: no vanilla gear (rule 6), as the vanilla family does for trial chambers."
     if tns == "minecraft":
         REQ_MC[tid] = out  # vanilla family's folder: requested, not written
         continue
@@ -484,7 +481,7 @@ for ns in FILES:
     lt = sorted(LOOT_ROWS[ns])
     if lt:
         acts = sorted(set(a for _, a in lt))
-        rows.append([ns, f"loot:{ns}:*", f"{MODNAME[ns]} chests, vaults, keys and archaeology", "loot", str(min(acts)), f"per structure (Acts {acts[0]}-{acts[-1]})", "", "", "", "loot", "datapack", "", f"{len(lt)} tables rewritten by the pack's loot rules at their structure's act; mob equipment emptied"])
+        rows.append([ns, f"loot:{ns}:*", f"{MODNAME[ns]} chests, vaults, keys and archaeology", "loot", str(min(acts)), f"per structure (Acts {acts[0]}-{acts[-1]})", "", "", "", "loot", "datapack", "", f"{len(lt)} tables rewritten by the pack's loot rules at their structure's act; mob equipment by scrub_gear_loot.py as Tinkers builds"])
 json.dump({"written": WRITTEN, "xstats": XSTATS, "vl_stats": VL.STATS, "requests_minecraft_loot": sorted(REQ_MC),
            "table_acts": TACT, "table_src": TSRC, "files": FILES_OUT,
            "floors": {s: (p["act"], p["floor"], p.get("floor_biomes")) for s, p in POL.items() if p["floor"] is not None}},
