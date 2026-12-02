@@ -51,9 +51,6 @@ REMAP = {
     "petrolpark.key.deleteItem": (U, "debug"),
     # Always-live keys that shared a letter with another always-live key.
     "supplementaries.keybind.quiver": ("key.keyboard.v", "mod default; listed so a later change is noticed"),
-    "key.voice_chat": ("key.keyboard.n:CONTROL", "V is spell casting; the N family is voice chat"),
-    "key.voice_chat_group": (U, "reached from the voice chat menu"),
-    "key.hide_icons": (U, "reached from the voice chat menu"),
     "key.sophisticatedbackpacks.inventory_interaction": ("key.keyboard.c:SHIFT", "C is crawl"),
     "keybinds.give_up": ("key.keyboard.g:CONTROL", "G is accessories; giving up should take two keys"),
     "create_mobile_packages.keyinfo.open_portable_stock_ticker": ("key.keyboard.apostrophe", "G is accessories"),

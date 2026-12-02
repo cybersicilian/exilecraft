@@ -130,7 +130,7 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Tectonic | In | Terrain shape only, so it leaves biomes to Frontier and ores to the ore pack |
 | Supplementaries and Amendments | In | Rope, jars, hanging signs and tactile vanilla blocks; their redstone bits are cut |
 | Lootr | In | Loot chests are per player, so friends don't race each other for loot |
-| Simple Voice Chat | In | Proximity voice for a friend group |
+| Simple Voice Chat | Dropped | Ian, 2 Dec 2026 |
 | Polymorph | In | Settles recipe conflicts that unification leaves |
 | Chunky | In | Server pre-generation for the finite world |
 | Distant Horizons | Dropped | Ian, 30 Nov 2026: far terrain is not worth its cost; render distance and fog set the view |

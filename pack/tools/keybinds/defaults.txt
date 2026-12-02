@@ -60,11 +60,6 @@ mod.chiselsandbits.keys.key.redo:key.keyboard.y:CONTROL
 mod.chiselsandbits.keys.key.zoom:key.keyboard.z
 mod.chiselsandbits.keys.reset-caches:key.keyboard.c
 mod.chiselsandbits.keys.remove-from-clipboard:key.keyboard.d:SHIFT
-key.mute_microphone:key.keyboard.m
-key.disable_voice_chat:key.keyboard.n
-key.hide_icons:key.keyboard.h
-key.voice_chat:key.keyboard.v
-key.voice_chat_group:key.keyboard.g
 key.ponder.ponder:key.keyboard.w
 create_mobile_packages.keyinfo.open_portable_stock_ticker:key.keyboard.g
 create_mobile_packages.keyinfo.open_player_networks_screen:key.keyboard.h
