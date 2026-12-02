@@ -247,7 +247,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 12:40 MST** · local-agent-mode-eng-journal · `h-0bfb7a` — First Aid's pain blur, red edge and wash, and the medicines' colour shader show at 30% for everyone (Ian: "let's lighten up the first aid shaders please too"; bc755d6c, #1740): compat mixin PainDisplayMixin. **Next:** #1740's client look, now with pain and morphine; install the rebuilt exile_core jar in Ian's client.
 <!-- /composite:deltas -->
 
