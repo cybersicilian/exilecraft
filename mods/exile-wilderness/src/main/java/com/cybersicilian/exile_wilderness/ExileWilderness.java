@@ -39,6 +39,8 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
