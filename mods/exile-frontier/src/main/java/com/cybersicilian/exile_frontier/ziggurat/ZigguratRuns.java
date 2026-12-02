@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.ziggurat;
 import com.cybersicilian.exile.rules.ziggurat.ZigguratPlan;
 import com.cybersicilian.exile.rules.ziggurat.ZigguratRun;
 import com.cybersicilian.exile.rules.ziggurat.ZigguratTrials;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -11,11 +12,6 @@ import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,12 +38,15 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * The run (docs/ziggurat.md, {@link ZigguratRun}): gathering at the gate, sealing, waking each floor as the party
  * reaches it, clearing it when its trials are done ({@link TrialRooms}: its monsters and wards gone, its stones
- * crossed, its glyphs lit), leaving by the Egress Stone, and collapse on a death.
+ * crossed, its glyphs lit), leaving by the Egress Stone, and collapse on a death. Each moment is its sound; what it
+ * means is written once in the Ledger's Notes ({@link #HINT}), never on screen (docs/feedback.md).
  * Ticks twice a second for loaded ziggurats with a player near.
  */
 public final class ZigguratRuns {
     /** The gate stays open this long after the first step inside, so a party can follow. */
     static final int GATHER_TICKS = 200;
+    /** The Notes' trigger: gathering, trial.&lt;kind&gt;, cleared, conquered, left, forsaken, collapse (exile/hints/ziggurat.json). */
+    static final String HINT = "exile_frontier:ziggurat";
     private static final int NEAR = 160;
     /** Keeps the whole ziggurat (and every monster in it) loaded while a climb is under way; refreshed each pass. */
     private static final TicketType<ChunkPos> RUN_TICKET =
@@ -118,7 +117,7 @@ public final class ZigguratRuns {
         zg.party.clear();
         in.forEach(p -> zg.party.add(p.getUUID()));
         level.playSound(null, zg.foot(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 3.0F, 0.4F);
-        in.forEach(p -> send(p, "ziggurat.exile_frontier.gathering", "ziggurat.exile_frontier.gathering.sub"));
+        in.forEach(p -> ExileHints.fire(p, HINT, "gathering"));
         data.changed();
     }
 
@@ -201,17 +200,9 @@ public final class ZigguratRuns {
             zg.wards.clear();
             level.playSound(null, zg.egress(floor), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 2.0F, 0.5F);
         }
-        // The subtitle names what the floor asks: its theme when it fights, then each other trial.
-        MutableComponent sub = Component.empty();
-        for (ZigguratTrials.Trial t : trials) {
-            if (!sub.getSiblings().isEmpty()) {
-                sub.append(" \u00b7 ");
-            }
-            sub.append(t == ZigguratTrials.Trial.COMBAT ? Component.translatable(zg.theme)
-                    : Component.translatable("ziggurat.exile_frontier.trial." + t.name().toLowerCase(Locale.ROOT)));
-        }
+        // The Notes say what each kind of floor asks, the first time a player meets it.
         for (ServerPlayer p : party) {
-            send(p, Component.translatable("ziggurat.exile_frontier.floor", floor), sub);
+            trials.forEach(t -> ExileHints.fire(p, HINT, "trial." + t.name().toLowerCase(Locale.ROOT)));
         }
     }
 
@@ -227,9 +218,9 @@ public final class ZigguratRuns {
         RandomizableContainer.setBlockEntityLootTable(level, level.random, chest, loot(floor));
         zg.chests.add(chest.immutable());
         level.playSound(null, zg.egress(floor), SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0F, 1.2F);
-        String sub = floor == ZigguratPlan.FLOORS ? "ziggurat.exile_frontier.conquered" : "ziggurat.exile_frontier.cleared.sub";
+        String why = floor == ZigguratPlan.FLOORS ? "conquered" : "cleared";
         for (ServerPlayer p : party(level, zg)) {
-            send(p, Component.translatable("ziggurat.exile_frontier.cleared", floor), Component.translatable(sub));
+            ExileHints.fire(p, HINT, why);
         }
     }
 
@@ -256,19 +247,19 @@ public final class ZigguratRuns {
             level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1.0F, 0.5F);
             return;
         }
-        spend(level, zg, "ziggurat.exile_frontier.left");
+        spend(level, zg, "left");
         data.changed();
     }
 
     /** The party escaped without the Egress: spent all the same. */
     static void forsake(ServerLevel level, Ziggurat zg) {
         if (zg.run.forsake()) {
-            spend(level, zg, "ziggurat.exile_frontier.forsaken");
+            spend(level, zg, "forsaken");
         }
     }
 
     /** Everyone inside is put out, and nothing is left to fight or find: an abandoned ziggurat is a plain ruin. */
-    private static void spend(ServerLevel level, Ziggurat zg, String title) {
+    private static void spend(ServerLevel level, Ziggurat zg, String why) {
         ZigguratMonsters.purge(level, zg);
         List<BlockPos> seals = new ArrayList<>(zg.gate());
         for (int f = 1; f < ZigguratPlan.FLOORS; f++) {
@@ -297,7 +288,7 @@ public final class ZigguratRuns {
         for (ServerPlayer p : level.players()) {
             if (playing(p) && zg.within(p.blockPosition())) {
                 putOut(level, zg, p);
-                send(p, Component.translatable(title), Component.translatable(title + ".sub"));
+                ExileHints.fire(p, HINT, why);
             }
         }
         level.playSound(null, zg.foot(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 4.0F, 0.6F);
@@ -328,8 +319,7 @@ public final class ZigguratRuns {
         for (ServerPlayer p : level.players()) {
             if (p != dead && zg.within(p.blockPosition())) {
                 putOut(level, zg, p);
-                send(p, Component.translatable("ziggurat.exile_frontier.collapse"),
-                        Component.translatable("ziggurat.exile_frontier.collapse.sub", dead.getDisplayName()));
+                ExileHints.fire(p, HINT, "collapse");
             }
         }
         level.playSound(null, zg.foot(), SoundEvents.WITHER_DEATH, SoundSource.BLOCKS, 4.0F, 0.4F);
@@ -374,15 +364,5 @@ public final class ZigguratRuns {
             e.teleportTo(to.x, to.y, to.z);
         }
         e.resetFallDistance();
-    }
-
-    private static void send(ServerPlayer p, String title, String sub) {
-        send(p, Component.translatable(title), Component.translatable(sub));
-    }
-
-    private static void send(ServerPlayer p, Component title, Component sub) {
-        p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 60, 20));
-        p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
-        p.connection.send(new ClientboundSetTitleTextPacket(title));
     }
 }
