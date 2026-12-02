@@ -4,10 +4,10 @@ import com.cybersicilian.exile_wilderness.geo.Seeded;
 
 /**
  * The plan drawn at block scale. Each wet cell has a node near its centre (jittered from the seed); a stream runs from
- * the midpoint shared with each wet cell flowing into it to the midpoint shared with the cell it flows to, bent
- * through its own node (a quadratic Bezier, so reaches join smoothly at the midpoints) and bowed a little off the
- * chord. A headwater starts at its own node; a mouth runs on to the node of the sea cell it reaches. The water top
- * falls from the cell's level to the next cell's along the way, and the width grows with the catchment.
+ * the midpoint shared with each wet cell flowing into it to its node, and on to the midpoint shared with the cell it
+ * flows to, each stretch a {@link Reach} fitted to the ground between (through the low ground, winding, its water
+ * stepping down with the land). A headwater starts at its own node; a mouth runs on to the node of the sea cell it
+ * reaches. The width grows with the catchment.
  *
  * <p>Every column's answer depends only on the plan and the seed, never on which chunk asks first, so neighbouring
  * chunks carve the same stream across their shared edge. Pure: no Minecraft types.
@@ -20,6 +20,12 @@ public final class Channel {
     private final DrainageGrid grid;
     private final DrainageConfig config;
     private final long seed;
+    private final TerrainLattice land;
+    private final java.util.concurrent.ConcurrentHashMap<Integer, Reach[]> fitted = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Cells whose reaches are kept fitted: a few hundred kilobytes each thousand. */
+    private static final int MAX_FITTED = 4096;
+    /** How far above its cell's level a headwater's spring may stand where the ground is higher. */
+    private static final int HEAD_RISE = 6;
 
     /**
      * What the plan asks of each column of a box: its water top, depth and heading if a stream runs there, its lake's
@@ -78,11 +84,21 @@ public final class Channel {
         return (byte) Math.floorMod(Math.round(Math.atan2(z, x) / (2 * Math.PI / HEADINGS)), HEADINGS);
     }
 
+    /** A channel over the plan's own reading of the land: each cell's ground level across it (for tests and tools). */
     public Channel(DrainagePlan plan, long seed) {
+        this(plan, seed, null);
+    }
+
+    /** A channel whose reaches are fitted to the ground as it reads, or to the plan's cells when that's null. */
+    public Channel(DrainagePlan plan, long seed, Ground ground) {
         this.plan = plan;
         this.grid = plan.grid();
         this.config = plan.config();
         this.seed = seed;
+        this.land = new TerrainLattice(ground != null ? ground : (x, z, guess) -> {
+            int c = cellAt(x, z);
+            return c < 0 ? grid.seaLevel() - 20 : grid.surface()[c];
+        });
     }
 
     public DrainagePlan plan() {
@@ -130,7 +146,9 @@ public final class Channel {
     /** Fills a box's columns with the plan's streams and lakes. */
     public Columns paint(int x0, int z0, int w, int h) {
         Columns out = new Columns(x0, z0, w, h);
-        double reach = grid.cell() * (1.5 + config.jitter() + config.bow()) + config.maxHalf() + 2;
+        // The farthest, along either axis, a cell's reaches stray from its centre.
+        double reach = grid.cell() * (1 + config.jitter()) + Reach.MAX_MARGIN + Reach.MEANDER
+                + config.maxHalf() * Reach.WIDEST + 2;
         int i0 = grid.cellOf((int) Math.floor(x0 - reach));
         int i1 = grid.cellOf((int) Math.ceil(x0 + w + reach));
         int j0 = grid.cellOf((int) Math.floor(z0 - reach));
@@ -142,7 +160,9 @@ public final class Channel {
                     paintLake(c, out);
                 }
                 if (plan.wet(c)) {
-                    paintReaches(c, out);
+                    for (Reach r : reaches(c)) {
+                        r.stamp(out);
+                    }
                 }
             }
         }
@@ -161,18 +181,39 @@ public final class Channel {
         }
     }
 
-    private void paintReaches(int c, Columns out) {
+    /** A wet cell's reaches, fitted on first use and kept a while: one from each wet cell flowing in, one out. */
+    Reach[] reaches(int c) {
+        Reach[] r = fitted.get(c);
+        if (r != null) {
+            return r;
+        }
+        r = fit(c);
+        if (fitted.size() >= MAX_FITTED) {
+            thin();
+        }
+        Reach[] had = fitted.putIfAbsent(c, r);
+        return had != null ? had : r;
+    }
+
+    /**
+     * Fits a cell's reaches. Each wet cell flowing in runs from the midpoint it shares with this one to this cell's
+     * node, and this cell runs on from its node to the midpoint it shares with the next (a mouth to the sea cell's
+     * node). Where reaches meet, the water stands as high as the ground there, kept between the plan's levels for the
+     * cells either side, so it never rises downstream and both reaches that share a point agree on its level.
+     */
+    private Reach[] fit(int c) {
         int p = plan.parent(c);
         boolean mouth = p < 0 || plan.sea(p);
         double[] here = node(c);
-        double[] next = p < 0 ? here : node(p);
-        double[] end = mouth ? next : mid(here, next);
-        int fromLevel = plan.level(c);
-        int toLevel = mouth ? grid.seaLevel() - 1 : plan.level(p);
+        double[] end = p < 0 ? here : mouth ? node(p) : mid(here, node(p));
+        int endLevel = mouth ? grid.seaLevel() - 1 : junction(end, plan.level(p), plan.level(c));
         double halfHere = config.halfWidth(plan.catchment(c));
         int i = grid.col(c);
         int j = grid.row(c);
-        boolean fed = false;
+        int[] from = new int[DI.length];
+        int[] tops = new int[DI.length];
+        int fed = 0;
+        int top = Integer.MAX_VALUE;
         for (int d = 0; d < DI.length; d++) {
             int ui = i + DI[d];
             int uj = j + DJ[d];
@@ -181,84 +222,46 @@ public final class Channel {
             }
             int u = grid.index(ui, uj);
             if (plan.parent(u) == c && plan.wet(u)) {
-                fed = true;
-                double half = config.halfWidth(plan.catchment(u));
-                reach(mid(node(u), here), here, end, fromLevel, toLevel, half, halfHere, Seeded.hash(seed, i, j, 0xB0 + d),
-                        u, c, out);
+                tops[d] = junction(mid(node(u), here), plan.level(c), plan.level(u));
+                top = Math.min(top, tops[d]);
+                from[fed++] = d;
             }
         }
-        if (!fed) {
-            reach(here, here, end, fromLevel, toLevel, halfHere, halfHere, Seeded.hash(seed, i, j, 0xBF), c, c, out);
+        int nodeLevel = junction(here, plan.level(c), fed > 0 ? top : plan.level(c) + HEAD_RISE);
+        Reach[] out = new Reach[fed + 1];
+        for (int k = 0; k < fed; k++) {
+            int d = from[k];
+            int u = grid.index(i + DI[d], j + DJ[d]);
+            out[k] = Reach.fit(mid(node(u), here), here, tops[d], nodeLevel, config.halfWidth(plan.catchment(u)), halfHere,
+                    wind(), Seeded.hash(seed, i, j, 0xB0 + d), u, land);
+        }
+        out[fed] = Reach.fit(here, end, nodeLevel, endLevel, halfHere, halfHere, wind(), Seeded.hash(seed, i, j, 0xBF), c, land);
+        return out;
+    }
+
+    /** How much reaches wind: the config's bow against its default. */
+    private double wind() {
+        return config.bow() / DrainageConfig.DEFAULT.bow();
+    }
+
+    /** The water top where reaches meet at a point: the ground's there, kept between lo and hi. */
+    private int junction(double[] at, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, (int) Math.round(land.height(at[0], at[1]))));
+    }
+
+    /** Drops every other fitted cell; the next paint that needs one fits it again. */
+    private void thin() {
+        boolean drop = false;
+        for (java.util.Iterator<Integer> it = fitted.keySet().iterator(); it.hasNext(); ) {
+            it.next();
+            if (drop) {
+                it.remove();
+            }
+            drop = !drop;
         }
     }
 
     private static double[] mid(double[] a, double[] b) {
         return new double[] {(a[0] + b[0]) / 2, (a[1] + b[1]) / 2};
-    }
-
-    /**
-     * One reach: a Bezier from a through control c to b, sampled every half block onto the columns it covers. Its first
-     * half is the water of ownerIn (the cell flowing in), the rest of ownerOut (the cell it runs through).
-     */
-    private void reach(double[] a, double[] c, double[] b, int fromLevel, int toLevel, double fromHalf, double toHalf,
-                       long hash, int ownerIn, int ownerOut, Columns out) {
-        double len = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]);
-        int steps = Math.max(2, (int) Math.ceil(len / 0.5));
-        double bow = (Seeded.unit(hash) * 2 - 1) * config.bow() * grid.cell();
-        int drop = fromLevel - toLevel;
-        for (int s = 0; s <= steps; s++) {
-            double t = (double) s / steps;
-            double u = 1 - t;
-            double px = u * u * a[0] + 2 * u * t * c[0] + t * t * b[0];
-            double pz = u * u * a[1] + 2 * u * t * c[1] + t * t * b[1];
-            double tx = 2 * u * (c[0] - a[0]) + 2 * t * (b[0] - c[0]);
-            double tz = 2 * u * (c[1] - a[1]) + 2 * t * (b[1] - c[1]);
-            double tl = Math.hypot(tx, tz);
-            byte heading = -1;
-            if (tl > 1e-9) {
-                double off = bow * Math.sin(Math.PI * t);
-                px += -tz / tl * off;
-                pz += tx / tl * off;
-                heading = heading(tx, tz);
-            }
-            int lvl = fromLevel - (int) Math.floor(drop * t);
-            double half = fromHalf + (toHalf - fromHalf) * t;
-            stamp(px, pz, half, lvl, (byte) DrainageConfig.depth(half), heading, t < 0.5 ? ownerIn : ownerOut, out);
-        }
-    }
-
-    /** Marks the columns within half of a point; where reaches overlap, the lower water (further down) sets the heading. */
-    private static void stamp(double px, double pz, double half, int lvl, byte depth, byte heading, int owner,
-                              Columns out) {
-        double r2 = Math.max(half * half, 0.3);
-        int r = (int) Math.ceil(Math.max(half, 0.6));
-        int cx = (int) Math.floor(px);
-        int cz = (int) Math.floor(pz);
-        if (cx + r < out.x0 || cz + r < out.z0 || cx - r >= out.x0 + out.w || cz - r >= out.z0 + out.h) {
-            return; // nowhere near the box
-        }
-        for (int dz = -r; dz <= r; dz++) {
-            for (int dx = -r; dx <= r; dx++) {
-                double ex = cx + dx + 0.5 - px;
-                double ez = cz + dz + 0.5 - pz;
-                if (ex * ex + ez * ez > r2) {
-                    continue;
-                }
-                int k = out.index(cx + dx, cz + dz);
-                if (k < 0) {
-                    continue;
-                }
-                if (lvl <= out.level[k]) {
-                    out.level[k] = lvl;
-                    if (heading >= 0) {
-                        out.flow[k] = heading;
-                    }
-                    out.owner[k] = owner;
-                }
-                if (depth > out.depth[k]) {
-                    out.depth[k] = depth;
-                }
-            }
-        }
     }
 }

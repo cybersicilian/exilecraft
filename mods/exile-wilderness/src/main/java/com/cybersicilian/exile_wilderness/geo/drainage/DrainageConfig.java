@@ -20,7 +20,8 @@ import com.google.gson.JsonObject;
  * @param tunnelCover ground deeper than this over the water makes a tunnel rather than an open cut
  * @param headroom    air over a tunnel's water
  * @param jitter      how far a cell's node wanders from its centre, as a share of the cell
- * @param bow         how far a reach bends off its chord, as a share of the cell
+ * @param bow         how much reaches wind from side to side: 0.15 the usual swing, 0 straight, at most 1.5 times
+ *                    the usual
  * @param current     the push a river biome's current gives what floats or swims in it, blocks per tick per tick (the
  *                    plan's own streams run by their water)
  * @param riverArea   catchment at its end that makes a stream's course a river, for its name

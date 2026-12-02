@@ -213,9 +213,11 @@ class DrainageTest {
             if (plan.wet(k) && !plan.sea(plan.parent(k))) {
                 double[] n = ch.node(k);
                 Channel.Columns c = ch.paint((int) Math.floor(n[0]) - 6, (int) Math.floor(n[1]) - 6, 13, 13);
+                // At its node the water stands as high as the ground there, between the plan's level for the cell
+                // and the highest it could have come in at.
                 boolean near = false;
                 for (int v : c.level) {
-                    near |= v != DrainagePlan.DRY && v <= plan.level(k);
+                    near |= v != DrainagePlan.DRY && v >= plan.level(plan.parent(k)) && v <= plan.level(k) + 6;
                 }
                 assertTrue(near, "no water painted at the node of wet cell " + k);
                 painted++;

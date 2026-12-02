@@ -177,7 +177,7 @@ public final class Drainage {
             if (!cached) {
                 compare(grid, land);
             }
-            Channel channel = new Channel(plan, seed);
+            Channel channel = new Channel(plan, seed, land::surfaceNear);
             return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
         } catch (RuntimeException ex) {
             ExileWilderness.LOGGER.error("Drainage: the plan failed; the overworld keeps the terrain's own water.", ex);

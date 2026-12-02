@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.geo.drainage.Ground;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -24,6 +25,10 @@ final class LandSurface {
     private static final int REACH = 80;
     /** The fine scan's step before bisecting; thinner than any terrain feature that matters to a stream. */
     private static final int FINE = 8;
+    /** The near search's step from its guess before bisecting. */
+    private static final int NEAR = 4;
+    /** How far the near search walks from its guess before reading the column the long way. */
+    private static final int FAR = 48;
 
     private final ChunkGenerator generator;
     private final RandomState random;
@@ -79,6 +84,54 @@ final class LandSurface {
                 lo = mid;
             } else {
                 hi = mid;
+            }
+        }
+        return lo;
+    }
+
+    /**
+     * The top solid block of the column, searched from a nearby column's answer: steps from the guess to where the
+     * ground turns open and bisects, so smooth land costs a handful of readings rather than {@link #surface}'s thirty.
+     * A ledge over the answer, a long walk or no guess reads the column the long way.
+     */
+    int surfaceNear(int x, int z, int guess) {
+        if (initial == null || guess == Ground.NO_GUESS || guess <= minY || guess >= maxY) {
+            return surface(x, z);
+        }
+        int lo;
+        int hi;
+        if (solid(x, guess, z)) {
+            lo = guess;
+            hi = guess + NEAR;
+            while (hi >= maxY || solid(x, hi, z)) {
+                if (hi >= maxY || hi - guess > FAR) {
+                    return surface(x, z);
+                }
+                lo = hi;
+                hi += NEAR;
+            }
+        } else {
+            hi = guess;
+            lo = guess - NEAR;
+            while (lo <= minY || !solid(x, lo, z)) {
+                if (lo <= minY || guess - lo > FAR) {
+                    return surface(x, z);
+                }
+                hi = lo;
+                lo -= NEAR;
+            }
+        }
+        while (hi - lo > 1) { // solid at lo, open at hi
+            int mid = (lo + hi) >>> 1;
+            if (solid(x, mid, z)) {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        for (int up = FINE; up <= 3 * FINE && hi + up < maxY; up += FINE) {
+            if (solid(x, hi + up, z)) {
+                return surface(x, z); // under a ledge: the long way finds the top
             }
         }
         return lo;
