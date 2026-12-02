@@ -280,6 +280,16 @@ Dynamic Trees fruit, sweet berries and glow berries are vanilla-style "use" harv
 
 This was a class scan; nobody has right-clicked anything in game yet.
 
+**Integration audit, 2026-12-02:** inspection of the pinned 4.7.2 NeoForge jar confirms it posts a break event,
+then a place event, then computes normal block drops and resets the crop. Core pays the break event; however, that
+payment precedes the place check, so a denied place can still pay. The synthetic place event snapshots the ripe crop,
+which may cause Core's placed-block tracking to suppress XP on the next harvest. Green Thumb also intercepts the
+synthetic break event. These interactions need in-game regression tests and a fix before XP parity is established.
+The jar subtracts one matching seed when present but resets the crop even when no seed dropped, so it does not enforce
+seed-funded replanting. Dynamic Trees fruit and saplings are outside the supported crop classes in the class scan;
+their own use behavior still needs an in-game check. Soil N-P-K is not implemented yet (#979); its right-click hook
+and parity test remain open in #924. Quark Simple Harvest and RCH hunger are disabled in the pack configs.
+
 Covered since (#101): Exile Core's `event/HarvestEvents` harvests rice from its lower half
 (`#exile_core:harvest/lower_half`) and pays Farming XP for plants that pick themselves on use
 (`#exile_core:harvest/on_use`: sweet berries, Stats & Power blueberries, FD tomatoes, cave vines). The pack test

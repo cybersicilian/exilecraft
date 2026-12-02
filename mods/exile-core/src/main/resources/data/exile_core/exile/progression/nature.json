@@ -11931,6 +11931,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:peat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:polished_chalk",
       "act": 0,
       "change": "hook",

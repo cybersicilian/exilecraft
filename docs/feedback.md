@@ -68,6 +68,10 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
 - **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as
   gems. `ItemRank` is the game's rarity or a finer one a mod adds (`ItemRank.add`); the same rank glows in the slot.
   Words keep vanilla's sixteen colours' meaning in muted shades, the name its rank's (`CardInk`); a mod's own colour stays.
+- **A card at rest has no sentences** (`CardFold`; Ian, 2026-12-02: "Tooltips are too verbose"): name, figures and icons
+  show, and any line of prose, whichever mod wrote it, waits for Alt (`Prose` in exile-rules tells them apart; Shift and
+  Control keep it too). Write the line for Alt short: one thing it does, its number, no list of cases. Keys and controls
+  are a hover, not a printed line.
 - **Cards in cards** (`CardStack`): holding Alt shows a card's icons as words and keeps the card still; pointing at an
   underlined word opens its own card, and so on. A word joins by having a description line beside its name in its
   language file (`Glossary`), so a new modifier, effect, enchantment, attribute or spell gets one by being described.
