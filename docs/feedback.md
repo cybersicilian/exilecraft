@@ -86,6 +86,21 @@ Refusals and glances go only to the acting player; successes are heard by all ne
 Bubbles are dialogue only, never figures or instructions; lists and figures go on a page. A merchant naming a price
 is dialogue (the market stall's quote, #1112); a table of prices is a page.
 
+## Choosing from many things: a board in the world (`exile_core/ui/client/board`)
+
+Ian, 2026-12-02, on the recipe cards' and stockpile's boxes: "these menus look like shit and don't feel like diegetic
+designs". A list to pick from stands on its block instead of opening a screen.
+
+- `WorldBoard` is one block square: six by five places, scrolled by the wheel (`BoardGrid` in exile-rules). Extend it,
+  say what hangs on it and what a pick does, and call `WorldBoards.open`; it stands up on the far side of the block,
+  or hangs on the near side when something is on top.
+- Point with the crosshair; use picks, sneaking for the larger amount; a hit, using the block again, walking off or
+  turning away folds it. You can keep working the block meanwhile.
+- No instructions on it. What can be had is lit, the rest is in shade; the name of what you point at is written on the
+  board, and nothing is drawn on the HUD.
+- The two so far: `CardRack` (stump, benches, workshop tables, Cook's Table) and `TallyBoard` (a stockpile's corner
+  post). Art: `tools/gui/world_boards.py`.
+
 ## Other homes for information
 
 - **Progression is advancements** (`docs/progression/advancements.md`, since 2026-11-30 in place of the Leads): one tab

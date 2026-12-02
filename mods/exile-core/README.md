@@ -319,9 +319,10 @@ world, not in a menu: its 3x3 grid is inlaid on its top (`StumpRenderer`), start
   cell (`CraftGrid` in `libs/exile-rules`). The cells stay on the item when the stump is broken (`exile_core:craft_cells`).
 - Use a side to work the recipe on the grid (sneak with an empty hand: as many as the grid allows); the result floats
   over the grid while it matches. Every craft trains the station's skill (Construction) through `ExileXp`.
-- With nothing laid out, using a side opens the recipe-card rack (`RackScreen`, the one menu, for choosing only):
-  cards lit when everything is in your inventory or containers within 4 blocks, dimmed when one ingredient short.
-  Click lays a set out on the owned cells (`CraftGrid.place`, sliding and mirroring); shift-click as many as you can.
+- With nothing laid out, using a side stands the recipe-card rack up on the stump (`CardRack`, a `WorldBoard`: no
+  screen opens): cards lit when everything is in your inventory or containers within 4 blocks, in shade when one
+  ingredient short. Point at a card and it ghosts on the grid; use it to lay a set out on the owned cells
+  (`CraftGrid.place`, sliding and mirroring), sneaking for as many as you can; a short card shows what it wants.
 
 Stations come from `data/<ns>/exile/stations/*.json` (`StationAssignments`): recipe ids (or `prefix*`), output tags
 and mods per station, with a default station for the rest. A recipe crafts only at its station; your own grid

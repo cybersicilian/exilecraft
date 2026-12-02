@@ -5,14 +5,14 @@ import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.RackPayloads;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
-import net.minecraft.client.Minecraft;
+import com.cybersicilian.exile_core.ui.client.board.WorldBoards;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** Client side of crafting: the stump's grid renderer, your own grid's locked cells blocked out, and the rack screen. */
+/** Client side of crafting: the stump's grid renderer, your own grid's locked cells blocked out, and the card rack. */
 public final class CraftingClient {
     private CraftingClient() {}
 
@@ -28,6 +28,6 @@ public final class CraftingClient {
     }
 
     public static void openRack(RackPayloads.Cards msg) {
-        Minecraft.getInstance().setScreen(new RackScreen(msg));
+        WorldBoards.open(new CardRack(msg));
     }
 }

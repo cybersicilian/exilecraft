@@ -111,8 +111,25 @@ public final class RecipeRack {
         if (!(level.getBlockEntity(pick.pos()) instanceof CraftingStumpBlockEntity stump)) return;
         stump.returnAll(player);
         if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1, pick.kind()) == 0) {
-            Cue.no(player, pick.pos());   // not enough in reach for one set
+            Cue.want(player, pick.pos(), wanted(player, stump, pick.recipe()));   // not enough in reach for one set
         }
+    }
+
+    /** What would fill the first ingredient one set of this recipe can't find in reach; nothing when none is short. */
+    static ItemStack[] wanted(ServerPlayer player, CraftingStumpBlockEntity stump, ResourceLocation id) {
+        Level level = player.level();
+        RecipeHolder<?> any = level.getRecipeManager().byKey(id).orElse(null);
+        if (any == null || !(any.value() instanceof CraftingRecipe recipe)) return new ItemStack[0];
+        List<Source> pool = pool(player, level, stump.getBlockPos());
+        int[] left = new int[pool.size()];
+        for (int j = 0; j < left.length; j++) left[j] = pool.get(j).stack().getCount();
+        for (Ingredient ing : ingredients(recipe)) {
+            int found = -1;
+            for (int j = 0; j < left.length && found < 0; j++) if (left[j] > 0 && ing.test(pool.get(j).stack())) found = j;
+            if (found < 0) return ing.getItems();
+            left[found]--;
+        }
+        return new ItemStack[0];
     }
 
     /** {@link #layOut(ServerPlayer, CraftingStumpBlockEntity, ResourceLocation, int, Item)} of any kind. */

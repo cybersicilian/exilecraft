@@ -18,7 +18,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * The Cook's Table, the kitchen's hub (food tab: Building a kitchen). It reads every appliance that touches it or
- * touches one that does. Right-click to open the recipe rack (the one menu, for choosing: a pick cooks the dish);
+ * touches one that does. Right-click to open the recipe rack (for choosing: a pick cooks the dish);
  * sneak-right-click with an empty hand to cook the last dish again.
  */
 public final class CooksTableBlock extends BaseEntityBlock {

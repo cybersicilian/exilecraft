@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The recipe-card rack on a workshop's table (docs/workshops-in-the-world.md, #1157): the stump's rack screen and
+ * The recipe-card rack on a workshop's table (docs/workshops-in-the-world.md, #1157): the stump's card rack and
  * messages ({@code crafting/RackPayloads}), with a workshop's recipes as its cards. Lit cards can be made in this room
  * now from the worker's inventory, the <i>in</i> crates and the room's storage; dimmed ones are one ingredient short.
  * A pick comes back to the table as a {@link com.cybersicilian.exile_core.crafting.RackHost} and starts the batch.
