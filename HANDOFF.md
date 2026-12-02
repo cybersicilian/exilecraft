@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **A Create contraption's storage is nearby storage; Tom's Simple Storage and Contraption Terminals are cut** ([#73](https://github.com/cybersicilian/exilecraft/issues/73); `compat/ContraptionStores`, `PackAnimals.addSource`, `storage/ItemsOnlyHandler`): riding or standing by a contraption puts its chests and vaults in the nearby panel, craft from nearby, porters and towns; items-only mounts keep the chest rule. Compiled, not seen in a client.
+
 2026-12-02: **Speech bubbles are dark panels, Jade's box is at the top left** (Ian; 3b1110fd; `cue/client/SpeechRenderer`, `pack/config/jade`): compiled, not seen in a client ([#672](https://github.com/cybersicilian/exilecraft/issues/672)).
 
 2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
@@ -228,6 +230,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 ## Decisions
 
+- 2026-12-02 (agents' default for Ian's "keep Contraption Terminals but work out how to retool it", [#73](https://github.com/cybersicilian/exilecraft/issues/73)): the addon only made Tom's terminals work on contraptions, so it was cut with Tom's Simple Storage. Its job is kept with no terminal to place or open (fewer clicks): a contraption's mounted storage joins Exile Core's moving storage like a pack animal's packs. Docked, AE2 reaches it through Create's portable storage interface and an ME storage bus, so no AE2 code was needed.
 - 2026-12-02 (Ian: "let's ditch simple voice chat"): Simple Voice Chat is out of the pack, with its five key bindings and `boot-test.sh`'s `BOOT_VOICE_PORT`. Nothing replaces it. Steam 'n' Rails names it only as an optional dependency; the Warden-hears-you idea (docs/inspiration) goes with it.
 - 2026-12-02 (agents' default, [#1730](https://github.com/cybersicilian/exilecraft/issues/1730); DESIGN-CALLS § Ruins in the history, 6 and 7): a history with few ruins is accepted, not fixed. Ruins come only from the Hollowed winning against strangers' villages and hamlets, so a quiet frontier leaves few. Tests hold the ruin count over featured seeds 1 to 16 (2 to 10 a world), not per seed.
 - 2026-12-02 (Ian, by card: dusk panels, the crown, four touches; agents' defaults in [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § Dusk, the crown and cards): textures are inked at load, not redrawn one by one; the HUD faces and the parchment kit are gone; the Ledger stays paper.

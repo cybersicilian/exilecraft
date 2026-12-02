@@ -111,7 +111,7 @@ Every niche has a lead pick and alternates. Nothing is final until it passes the
 | Tech, early to mid | Create 6 plus Crafts & Additions, Enchantment Industry, Deco, Steam 'n' Rails | Create: New Age | To check |
 | Tech, late | Oritech (private fork, multiblocks) | Immersive Engineering | Decided: Oritech; Mekanism skipped |
 | Storage network | Applied Energistics 2 | Refined Storage 2 (pick one network, not both) | To check |
-| Storage QoL | Sophisticated Backpacks and Storage | Functional Storage, Tom's Simple Storage for early game | To check |
+| Storage QoL | Sophisticated Backpacks and Storage | Functional Storage, Tom's Simple Storage for early game | Tom's cut (#73); stockpiles and drawers early |
 | Tech, endgame (space) | [CelesTech](https://www.curseforge.com/minecraft/mc-mods/celestech) 0.1.8 alpha: star power, asteroid mining rockets, implants, drones | Oritech's top tier, if CelesTech isn't ready | Checked: NeoForge 1.21.1 only, All Rights Reserved, 9 days old |
 | Multiplayer and QoL | e4mc, FTB Teams and Chunks, JEI or EMI, Jade, Xaero's maps |  | To check |
 
@@ -372,7 +372,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Power and electricity | Crafts & Additions, New Age, Power Grid, Advanced Electricity, Diesel Generators, Better Motors, Stats & Power | Four electricity systems. All stay, but they convert through FE and sit at stated tech tiers |
 | Processing and industry | The Factory Must Grow, Metallurgy, Alloyed, Mechanical Extruder, Diamond & Factory, Biomass, Mad Lab, Broken Bad, Chromatic Return, Dreams & Desires, Ultimate Factory, Cobblestone | Alloys join the shared material ladder. Diamond & Factory and Extruder outputs are gated by tier |
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
-| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Contraption Terminals, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals ties into AE2 storage QoL |
+| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals was cut: a contraption's storage counts as nearby storage (#73) |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
 | Vehicles and flight | Aeronautics (+ Sable), Ballast, Ornithopter Glider, Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |

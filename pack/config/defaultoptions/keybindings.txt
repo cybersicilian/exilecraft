@@ -139,7 +139,6 @@ key_key.swapOffhand:key.keyboard.f:NONE
 key_key.tconstruct.helmet_interact:key.keyboard.z:NONE
 key_key.tconstruct.leggings_interact:key.keyboard.i:NONE
 key_key.togglePerspective:key.keyboard.f5:NONE
-key_key.toms_storage.open_terminal:key.keyboard.unknown:NONE
 key_key.twilightforest.item_display_map_cycle:key.keyboard.c:NONE
 key_key.twilightforest.swap_hotbar:key.keyboard.unknown:NONE
 key_key.twilightforest.zoom:key.keyboard.unknown:NONE
