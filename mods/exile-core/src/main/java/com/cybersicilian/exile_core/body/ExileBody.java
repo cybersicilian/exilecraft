@@ -146,8 +146,8 @@ public final class ExileBody {
     }
 
     /**
-     * A healing flask's heal through the body (#80): the most hurt part a flask treats (head or torso, by the table)
-     * takes it; hurt limbs want splints and bandages. Returns false without part health, so the caller heals as usual.
+     * A healing flask's heal through the body (#80): the most hurt part takes it. Returns false without part health,
+     * so the caller heals as usual.
      */
     public static boolean flask(ServerPlayer target, double heal) {
         BodyHealth body = backend.read(target);
