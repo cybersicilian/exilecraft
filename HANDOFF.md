@@ -93,7 +93,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree (numbers on the issue): rerun on a quiet machine, or Ian accepts about +9%.
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot.
 - Agents (one game slot): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: the bestiary tour (check its name in the log, #1750); done when the page, filters, traits and folds are seen.
-- Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: rerun the home tour, then a showing from the talk box; done when its boxes are ticked (the real Jev answer needs a server with the key).
+- Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
@@ -137,7 +137,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
-- [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: a real Jev answer, the talk box in a client, Ian's verdict.
+- [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: GameTests, a client look, untested perks.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
