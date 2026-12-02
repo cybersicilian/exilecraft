@@ -149,6 +149,8 @@ public final class SicknessSources {
     public static void expose(ServerPlayer player, Source s, double amount) {
         for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
         if (s.protectedBy() != null && shield(player, s.protectedBy())) amount *= 1 - s.protection();
+        var resist = com.cybersicilian.exile.rules.resist.Resist.against(s.sickness());
+        if (amount > 0 && resist.isPresent()) amount *= com.cybersicilian.exile_core.resist.Resistances.lands(player, resist.get());
         if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
     }
 

@@ -122,6 +122,11 @@ public final class LedgerInk {
     /** A skill's bonus, by its stat ({@code <skill>.<stat>}). */
     static void bonus(GuiGraphics g, String stat, int x, int y) { icon(g, "bonus/" + stat.replaceFirst("\\.", "/"), x, y); }
 
+    /** A trait of the character: its species' gift or price, a boon or a flaw. Drawn only once it has its sprite. */
+    static void trait(GuiGraphics g, String path, int x, int y) {
+        if (!path.isEmpty() && has(ResourceLocation.fromNamespaceAndPath("exile_core", path))) icon(g, path, x, y);
+    }
+
     private static void icon(GuiGraphics g, String path, int x, int y) {
         g.blitSprite(ResourceLocation.fromNamespaceAndPath("exile_core", path), x, y, 16, 16);
     }

@@ -340,7 +340,7 @@ public final class FolkHooks implements TownEvents.Listener {
 
     static String how(DamageSource source) {
         Entity by = source.getEntity();
-        if (by != null) return "slain by " + by.getName().getString();
+        if (by != null) return "slain by " + (by instanceof Player p ? Characters.name(p) : by.getName().getString());
         String id = source.getMsgId();
         return switch (id) {
             case "drown" -> "drowned";
