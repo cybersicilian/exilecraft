@@ -5633,8 +5633,11 @@ arrive at their maximum level when all of their subskills are at level 99". Buil
 4. **Recommended levels are one band per ring**, in `ring_levels` (geography/overworld.json): Wake 1 to 60, Settling 60 to
    180, Frontier 180 to 350, Hardlands 350 to 550, Outlands 550 to 800, past the last ring 800 to 999. They say, they never
    lock. Option: a band per region by distance, and one for each dimension off the map.
-5. **Perks and stats don't close yet.** 998 level-ups give 1,996 picks (1,998 is 999 x 2). There are 1,019 perks and 29
-   feats, so 948 picks would be stats, 316 for each of the three. Every perk can be taken, but that is too many stats.
+5. **About 400 stat increases at 999 (Ian, 2 Dec).** 998 level-ups give 1,996 picks (1,998 is 999 x 2). There are 1,019
+   perks and 29 feats, so 948 picks are stats today. Default for the rest: each of the 96 odd jobs gets a second branch of
+   five and each superskill six more (552 perks), which leaves 396. `tools/skills/perk_budget.py` prints the sum and what
+   each superskill owes; `--check` fails until it closes. Perks land in waves, one superskill at a time, each with its verb
+   in (#98's rule), never as cards that do nothing. Option: new skills instead of second branches, or smaller stats.
 
 ## Rooms read by quality and aesthetics (2026-12-02)
 
