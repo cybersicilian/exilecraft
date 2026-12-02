@@ -71,9 +71,6 @@ public final class NearbyPanel {
     /** What the stockpiles and containers within reach held when last asked. */
     public static Map<ResourceLocation, Long> contents() { return contents; }
 
-    /** What the stockpiles and containers within reach held when last asked. */
-    public static Map<ResourceLocation, Long> contents() { return contents; }
-
     public static void init() {
         NearbyStorage.onContents = c -> {
             contents = c.items();
