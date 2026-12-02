@@ -155,12 +155,13 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   of those), debris 1 in 48. Floating things read the water under them every 4 ticks and never collide. Caps (vanilla
   `ParticleGroup`s): 64 foam, 64 spray, 96 bubbles, 24 leaves and twigs. Particles: Minimal shows none and Decreased
   halves the odds; sounds play at any setting.
-- **Valley sides** (`Reach.rise`, `Channel.Columns.bank`, `Banks`). Each reach shapes the land out to 12 blocks
-  beyond its water: on a straight run the side may stand about a block over the water for each block out (0.85 to
+- **Valley sides** (`Reach.rise`, `Channel.Columns.shapeBanks`, `Banks`). The land out to 12 blocks beyond the water
+  takes its shape from the nearest stretch of it (each stream column's nearest reach sample handed out across the
+  painted box in two raster passes: 25 microseconds a box, where stamping a 12-block skirt round every sample cost
+  1.2 ms): on a straight run the side may stand about a block over the water for each block out (0.85 to
   1.45, wandering from place to place so it reads as earth, not stairs); through a bend the outside is a cut bank up
   to two and a half times as steep, and the inside a floodplain level with the water, as wide as the stream's
-  half-width and a block more, before it rises gently. How much a column takes of the bend goes by how squarely it
-  lies to the bend's side. Ground over that is cut down to it, at most `tunnel_cover` (8) blocks by the water and
+  half-width and a block more, before it rises gently. Ground over that is cut down to it, at most `tunnel_cover` (8) blocks by the water and
   less further out, nothing at 12, so the cut meets the untouched land without a step and higher ground stands over
   it as a gorge's wall; ground already lower is left as the terrain made it. Never under a tree, into anything
   built, or where it would let a pond out. The cross-section is the one delvr's MIT-licensed Streams gives its
