@@ -150,18 +150,6 @@ public enum CompatPatch {
     ELECTRICITY_LAZY_TEXTURES(Set.of("BlockTextureSamplerMixin", "BlockTextureSamplerAccess", "BlockTexturesMixin"),
             Set.of(), Mods.ADVANCED_ELECTRICITY),
     /**
-     * JEI builds no GUI of its own beside EMI: no ingredient list, search index or overlay, only the library EMI reads
-     * its plugins from ({@code jei.EmiOnlyJei}, #1263). No mixin: JEI's own {@code IJeiFeatures.disableJeiGui}.
-     */
-    JEI_GUI_OFF(Set.of(), Set.of(), Mods.JEI, Mods.EMI),
-    /**
-     * EMI builds the stacks of each tag once and shares them across every recipe that shows the tag, instead of a fresh
-     * copy per ingredient: 6.26 million {@code ItemEmiStack}s, about 300 MB in world ({@code emi.SharedTagStacks}, #1358).
-     * The two EMI places that mark a tag's stacks for one recipe get their own copies.
-     */
-    EMI_SHARED_TAG_STACKS(Set.of("SharedTagValuesMixin", "UnshareMarkedStacksMixin", "UnshareCatalystsMixin"), Set.of(),
-            Mods.EMI),
-    /**
      * Quark's wooden posts are never registered, and tag entries for them count as present (Ian, 1 Dec, #1360): 28
      * blocks, 122,472 block states ({@code quark.SkippedPosts}).
      */
@@ -251,8 +239,6 @@ public enum CompatPatch {
         public static final String IRIS = "iris";
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
-        public static final String JEI = "jei";
-        public static final String EMI = "emi";
         public static final String QUARK = "quark";
         public static final String MORE_CULLING = "moreculling";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";

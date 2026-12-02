@@ -57,7 +57,7 @@ public final class AlchemyComponents {
             lasting = Math.max(1f, lasting);
         }
 
-        /** A vial no skill lengthened (shop wares, tests, EMI pages). */
+        /** A vial no skill lengthened (shop wares, tests, recipe pages). */
         public Brew(String kind, String map, List<BrewEffect> effects, boolean sludge, boolean masterwork,
                     List<String> finishes, int charges, int maxCharges, long seed) {
             this(kind, map, effects, sludge, masterwork, finishes, charges, maxCharges, seed, 1f);

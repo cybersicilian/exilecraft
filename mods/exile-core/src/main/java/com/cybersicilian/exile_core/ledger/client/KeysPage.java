@@ -41,9 +41,8 @@ final class KeysPage {
         this.x = x;
         int y = c.top();
         c.header(tr("settings.keys_list"), x);
-        KeyMapping[] all = Minecraft.getInstance().options.keyMappings.clone();
-        Arrays.sort(all);
-        int listTop = search.draw(c.g(), c.font(), x, y + 21, LedgerCtx.w(), List.of(all), List.of(
+        List<KeyMapping> all = Arrays.stream(Minecraft.getInstance().options.keyMappings).filter(KeysPage::listed).sorted().toList();
+        int listTop = search.draw(c.g(), c.font(), x, y + 21, LedgerCtx.w(), all, List.of(
                 new Filter<>("state", "clash", Items.FLINT_AND_STEEL, tr("settings.keys_clashing"), KeysPage::clash),
                 new Filter<>("state", "changed", Items.NAME_TAG, tr("settings.keys_changed"), k -> !k.isDefault())), c.hot());
         search.focus(choosing == null);
@@ -85,9 +84,12 @@ final class KeysPage {
         c.hot().add(x, resetY - 1, c.font().width(reset), 10, null, List.of(tr("settings.keys_reset_tip")));
     }
 
+    /** Every key but JEI's: its screens are off ({@code compat/jei}), so none of them does anything. */
+    private static boolean listed(KeyMapping k) { return !k.getCategory().startsWith("jei.key.category"); }
+
     private static boolean clash(KeyMapping k) {
         if (k.isUnbound()) return false;
-        for (KeyMapping o : Minecraft.getInstance().options.keyMappings) if (o != k && k.same(o)) return true;
+        for (KeyMapping o : Minecraft.getInstance().options.keyMappings) if (o != k && listed(o) && k.same(o)) return true;
         return false;
     }
 

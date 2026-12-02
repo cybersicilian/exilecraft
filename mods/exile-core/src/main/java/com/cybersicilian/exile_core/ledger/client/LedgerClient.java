@@ -5,10 +5,13 @@ import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import com.cybersicilian.exile_core.recipes.RecipeBook;
+import com.cybersicilian.exile_core.recipes.page.CorePages;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
@@ -54,6 +57,8 @@ public final class LedgerClient {
         NeoForge.EVENT_BUS.addListener(LedgerClient::ribbonClick);
         NearbyPanel.init();
         BodyPlates.init(modBus);
+        RecipeKeys.init(modBus);
+        RecipeBook.add(CorePages::write);
         NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
     }
 
@@ -69,6 +74,14 @@ public final class LedgerClient {
     public static void open() {
         Minecraft.getInstance().setScreen(new LedgerScreen(latest));
         PacketDistributor.sendToServer(new Ledger.Open());
+    }
+
+    /** The Ledger open over another screen, which it goes back to when it closes. */
+    static LedgerScreen over(Screen parent) {
+        LedgerScreen s = LedgerScreen.over(parent);
+        Minecraft.getInstance().setScreen(s);
+        PacketDistributor.sendToServer(new Ledger.Open());
+        return s;
     }
 
     /** Called when the Ledger shows its Diary. */

@@ -8,8 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Vanilla's effect list is not drawn beside an inventory: the buff tray ({@code ui/client/BuffTray}) shows them. The
- * call is left out, not the method emptied, so EMI's row over the tabs, which it draws from inside, goes with it
- * whatever its {@code effect-location} says.
+ * call is left out, not the method emptied, so whatever another mod draws from inside it goes too.
  */
 @Mixin(EffectRenderingInventoryScreen.class)
 public abstract class EffectsInTrayMixin {

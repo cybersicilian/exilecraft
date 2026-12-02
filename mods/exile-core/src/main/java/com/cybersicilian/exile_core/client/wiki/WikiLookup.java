@@ -25,7 +25,7 @@ import org.lwjgl.glfw.GLFW;
  *
  * <p>The binding is a screen key: its own context is GUI, and the pack's key rules
  * ({@code assets/exile_core/exile_keys/pack.json}) give it the {@code screen} condition. I ("information") because
- * W is Ponder's and G the guide's in screens, and EMI and JEI keep R, U and A.
+ * W is Ponder's and G the guide's in screens, and R, U and A are the Ledger's.
  */
 public final class WikiLookup {
     /** The published wiki (tools/wiki/README.md, "Publish"). */

@@ -105,6 +105,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.Fishing.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
+        com.cybersicilian.exile_core.recipes.Met.init(modBus);
+        com.cybersicilian.exile_core.recipes.found.Found.init(modBus);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
         com.cybersicilian.exile_core.budget.StateCensus.init();

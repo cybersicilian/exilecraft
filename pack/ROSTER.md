@@ -17,8 +17,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md). Kept with Accessories on purpose (Ian, 2026-11-29, #516): our pool, combinations, HUD plate row and ammo slots are written against `CuriosApi`, and the Accessories Compatibility Layer runs every Curios slot on Accessories, so the player sees one slot system. Boot check: #632 |
 | Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
-| EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
-| JEI | `jei` | 19.76.1.484 | MIT | Never seen: EMI hides its UI and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more JEI-only mods show in EMI |
+| JEI | `jei` | 19.76.1.484 | MIT | Never seen: the Ledger turns its screens off and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more mods' recipes show in the Ledger (#1758). Both sides |
 | Jade 🔍 | `jade` | 15.10.6+neoforge | CC-BY-NC-SA-4.0 |  |
 | Storage Drawers | `storagedrawers` | 1.21.1-13.11.4 | MIT | Bulk storage for blocks and items; counts as a stockpile. Compacting drawers and the conversion and void upgrades stay; recipes need resonance crystals or another magical element; AE2 disks take over at higher tiers (Ian, 2026-11-28; #76) |
 | Sophisticated Backpacks | `sophisticated-backpacks` | 1.21.1-3.26.23.2263 | ARR | Worn in a Curios slot; tiers and upgrades on the act ladder (#95) |
@@ -26,17 +25,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 | Crafting Tweaks | `crafting-tweaks` | 21.1.11+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Rotate, balance, clear and spread buttons and keys on crafting grids. Grids are bought cell by cell (#20), so check it never moves items into locked cells (#571). Needs Balm |
 | Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Kept as shipped (#608, DESIGN-CALLS). Whether it pulls from backpacks or Curios slots is a playtest item (#632). Needs Collective |
-| EMI Loot | `emi-loot` | 0.7.10+1.21+neoforge | MIT | Both sides (the server sends loot tables). Chest, block and mob drops as EMI recipes. Our mob-loot filter (LivingDropsEvent, #16) runs after loot tables, so EMI may show drops the filter strips (#588). Needs Fzzy Config |
-| EMI Ores | `emi-ores` | 1.3+1.21.1+neoforge | LGPL-3.0-only | Both sides. Ore heights and biomes read from placed features, so `datapacks/exile-ores` shows as written |
-| EMIffect | `emiffect` | 2.1.6+mc1.21.1 | MIT | Client. Status effects as EMI entries with descriptions |
-| Universal Enchantment Info | `uei` | 1.6.0-neoforge+1.21.1 | MIT | Client. Enchantment pages (items, exclusions, levels); chosen over EMI Enchanting (last build 2024) |
-| EMI Professions | `emi-professions-emip` | 1.0.3 | MIT | Client. Villager workstations per profession |
-| EMI Addon: Extra Mod Integrations | `extra-mod-integrations` | 1.0.3+1.21.1.neoforge | MIT | Client. EMI categories for mods that ship none |
-| Let's Do EMI Compat | `lets-do-emi-compat` | 2.0.3 | MIT | Client. Native EMI recipes for Let's Do Vinery |
-| EMI: Create Schematics | `emi-create-schematics` | 1.1.0 | MIT | Client. Schematics in EMI favourites |
-| EMI For Create Stock | `emi-for-create-stock` | 1.0.8 (beta) | MIT | Client. Request and craft from EMI in Create's Stock Keeper screen |
-| EMI Patternizer | `emi-patternizer` | 1.1.3 (beta) | LGPL-3.0-only | Client. Encodes AE2 patterns from EMI's recipe tree |
-| EMI Discovery | `emi-discovery` | 2.2.0+1.21.1 | MIT | Both sides (Ian, 2026-11-29). EMI shows only items the player has held, and recipes made wholly from known items; known items are kept per player and world on the client. Advancements can unlock items, tags or mods (`config/emi_discovery/`), a hook for the acts; pre-discovered items in `config/emi_discovery_pre_discovered.json` (#588). Needs Cloth Config, already in |
+| Universal Enchantment Info | `uei` | 1.6.0-neoforge+1.21.1 | MIT | Client. Enchantment pages (items, exclusions, levels); read through JEI into the Ledger |
 
 ## Magic (rooted in tech)
 
@@ -350,7 +339,7 @@ upstream ships them; Vinery's row stays under food. Each still needs its fit pas
 fermenter, one fishing engine, one animal per mod, the furniture catalogue, worldgen rings), tracked by area: kitchen #579, drinks #580,
 worldgen #581, fauna #582, decor #583, gear #584. Bakery, Brewery and Candlelight are the "Farm & Charm compat" lines, the only 1.21.1 builds
 (the plain ones are Legacy, 1.20.1). NetherVinery has no 1.21.1 build. The community addons (Ninjdai's and others)
-are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
+are not part of this set.
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
@@ -500,7 +489,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Integrated API | `integrated-api` | 1.21.1-1.10.0 | AGPL-3.0-only | integrated-aether |
 | Kiwi | `kiwi` | 15.8.7 | MIT | For Fast Scrolling; client only |
 | OctoLib (ShatterLib) | `shatterbyte-lib` | 0.6.3.3+1.21 | ARR | For Immersive UI; client only |
-| Fzzy Config | `fzzy-config` | 0.7.7+fix1+1.21+neoforge | LicenseRef-TDL-M | emi-loot (both sides) |
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |

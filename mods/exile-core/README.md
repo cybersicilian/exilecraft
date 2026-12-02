@@ -195,7 +195,7 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
   four; Sophisticated's settings tabs start below it), the cape's pair in the band's free row under the arrow and result.
 - Vanilla's (`InventoryMenuVanityMixin`, rarely shown now): the places right of the narrowed preview, the dyes left of
   them, the cape's pair under the crafting grid and the offhand moved beside it (152,62). Its recipe-book button,
-  which stood over the cape's dye, is gone (EMI is the recipe viewer; `InventoryScreenDyeMixin`).
+  which stood over the cape's dye, is gone (the Ledger shows recipes; `InventoryScreenDyeMixin`).
 
 - Storage: the `exile_core:vanity` attachment (`vanity/VanityItems`, copied on death), read through
   `VanityContainer` by ten slots (`Vanity.slots`) each menu adds after its own, so none of its indices move.
@@ -204,7 +204,7 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
   gathering a stack leaves them alone. The creative inventory leaves the slots out (it lays slots out by index).
 - Frames, empty-slot tooltips and the strip's backing (`vanity/client/VanityClient`, the strip's pieces in Exile's
   inventory texture from `tools/gui/dusk_textures.py`) follow every `InventoryViews` view; the strip's width is the
-  views' right inset, so the nearby-storage sheet and EMI keep clear of it.
+  views' right inset, so the nearby-storage sheet keeps clear of it.
 - Drawing: `ArmorLayerVanityMixin` and `HeadLayerVanityMixin` swap the stack the armour and head layers draw.
   `VanityPayload` sends a player's vanity to everyone tracking them on start-tracking and on every change.
 - Cloaks: `exile_core:cloak` carries a banner's `base_color` and `banner_patterns`. Design the banner at the loom,
@@ -358,7 +358,7 @@ bench). Each grows from its 2x2 by bought cells exactly as the stump does; cell 
 Recipes up to 6x6 are `exile_core:shaped` (`GridShapedRecipe`: vanilla's shaped JSON with that type; NeoForge's
 pattern limit is raised to 6x6 in `CraftingRegistry.init`). A recipe's ring is its longer side
 (`StationAssignments.ring`); one too big for the station it was assigned to goes to the smallest station that fits it
-(`StationKind.forRing`), unless its file's station is big enough. EMI draws them on a `side` x `side` page per station
+(`StationKind.forRing`), unless its file's station is big enough. The Ledger draws them on a `side` x `side` page per station
 (`StationPages.Grid.side`). `BigGridGameTest` covers parsing, routing and a placed workbench. Retooled third-party
 recipes come from `tools/progression/big_recipes.py`, which also writes each one's Create mechanical-crafting mirror.
 Not yet: multiblock caps, skill-level and part gates on rings 4-6, and drawn art (#723).
@@ -400,16 +400,23 @@ spreaders), so a pump loop can never make or lose Resonance.
   on the magic mods' blocks by design with it. The transfers use `FluidUtil.tryFluidTransfer` between the tank's and
   the vessel's capabilities, the capability a Create pump uses; a powered pipe run is checked in the pack.
 
-## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/exilecraft/issues/253))
+## The Ledger's recipes ([#253](https://github.com/cybersicilian/exilecraft/issues/253), [#1758](https://github.com/cybersicilian/exilecraft/issues/1758))
 
-Every hands-on process gets an EMI page in `compat/emi`, so a player can look up a verb the way they look up a
-recipe. The pattern for a new system:
+The Ledger is the pack's recipe viewer; there is no other. `recipes/` is the mechanism: a `Thing` (item, fluid, effect), a
+`Leaf` (one recipe as drawn), a `PageKind`, and `RecipeBook`, which joins the pack's own pages with other mods' recipes
+read through JEI (`compat/jei`; JEI's own screens are off). `recipes/page` draws the pack's pages, `recipes/found` asks the
+server for loot and ores, `ledger/client/{CataloguePage,RecipesPage,PlanPage,RecipeKeys}` are the pages and keys. The
+Plan's arithmetic and the Catalogue's search language are pure (`libs/exile-rules` `rules/recipes`). Another mod adds pages
+with `RecipeBook.add(writer -> …)`, screens it can fill or read with `RecipeBook.screens`, and written lists with
+`RecipeBook.lists`.
 
-- Extend `ExileEmi.Page` (it draws the paper; you draw the rest with `ExileEmi`'s ink, slot and block-top helpers).
+Every hands-on process gets a page, so a player can look up a verb the way they look up a recipe. For a new system:
+
+- Extend `recipes/page/Page`, or lay one out with `LaidPage` (it draws the paper; you draw the rest with `Paper`'s ink).
 - Read the numbers from the system's own data table, never copies of them, so the page follows a datapack change.
-- Add the page from the matching section of `ExileEmiPlugin` (or a new `category`), with the block or tool as the
-  workstation or catalyst, and its text under `exile_core.emi.*` in `en_us.json`.
-- Return `false` from `supportsRecipeTree` when the page is a verb rather than a recipe.
+- Add the page in `CorePages` (or a new `PageKind`), with the block or tool as the maker or catalyst, and its text under
+  `exile_core.recipes.*` (a kind's name under `recipe_kind.<ns>.<path>`) in `en_us.json`.
+- A page that is a verb rather than a recipe is left out of the Plan (`Leaf.plans`).
 
 Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
 pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,

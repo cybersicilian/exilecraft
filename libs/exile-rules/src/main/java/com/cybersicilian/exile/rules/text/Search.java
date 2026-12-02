@@ -22,7 +22,8 @@ public record Search(List<String> words) {
         return words.stream().allMatch(in::contains);
     }
 
-    private static String plain(String s) {
+    /** Lower case without accents: the form both sides of a search are compared in. */
+    public static String plain(String s) {
         return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT);
     }
 }

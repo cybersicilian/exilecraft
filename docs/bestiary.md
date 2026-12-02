@@ -155,7 +155,7 @@ The client gets only the creatures the player has studied by name; the rest of t
 | Lineage | `taxon` | The tree from kingdom to species, with its studied kin |
 | Anatomy | `poses` | Up to four notes beside the sketch, each joined by a line to the part it names (`BestiaryAnatomy`), and the creature from the front, side and back |
 | Range | `habitat` | An icon per biome, structure or dimension (`BestiaryRange`), its name on hover |
-| Drops | `drops` | The items of its loot table (`BestiaryDrops` and `Drops`), each with its count and chance; a click shows what it is used for (EMI) |
+| Drops | `drops` | The items of its loot table (`BestiaryDrops` and `Drops`), each with its count and chance; a click opens what it is used for in the Ledger's recipes |
 | Traits | `traits` | Over the habits, each trait's icon and scholarly name; on hover what it means and how many you have studied share it, and a click lists them |
 | Habits and uses | `behaviour` | The behaviour line, over a row of icons for what the creature is good for (`BestiaryUses`): what it eats to breed, whether it can be tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy. They are read off the creature, so no page lists them |
 | See also | | After the uses: your books about it, and the skills you have trained that it feeds; under them, the creatures you know from the same grounds. Each opens what it names |
@@ -235,7 +235,7 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
 - **The page**: the sketch (`SpecimenScene`: a young tree of its own log and leaves, a crop in full growth, a crystal on
   its rock, an outcrop, else the item) with up to four notes; the lineage with its studied kin; the forms strip (a
   crop's stages, its items, the cut gem, the plant in a pot); the Mohs scale, with what it scratches on hover; where it is
-  found; its items, which a click opens in EMI; the habit, over icons for what it is good for (eaten, composted, burned,
+  found; its items, which a click opens in the Ledger's recipes; the habit, over icons for what it is good for (eaten, composted, burned,
   what it does set as a gem and how it is grown) and the skill it feeds; what else grows in the same places; the account.
 - **Tables** (`tools/bestiary/`): `flora.csv` (`ids`, `name`, `kind`, `taxon`, `found`; one page for a taxon),
   `minerals.csv` (a gem's blanks come from `docs/progression/gems.json`), `cabinet.csv` (`id`, `habits`, `account`) and

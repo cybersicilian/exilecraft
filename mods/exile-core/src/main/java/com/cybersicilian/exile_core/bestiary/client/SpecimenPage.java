@@ -15,10 +15,12 @@ import com.cybersicilian.exile_core.bestiary.SpecimenView;
 import com.cybersicilian.exile_core.bestiary.SpecimenView.Page;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage.Hot;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage.Links;
-import com.cybersicilian.exile_core.compat.emi.EmiUses;
 import com.cybersicilian.exile_core.ledger.client.LedgerInk;
+import com.cybersicilian.exile_core.ledger.client.LedgerRecipes;
 import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
+import com.cybersicilian.exile_core.recipes.ItemThing;
+import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -216,8 +218,8 @@ public final class SpecimenPage {
             ItemStack stack = stack(id);
             g.renderItem(stack, x + 1, y + 4);
             List<Component> tip = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
-            if (EmiUses.here()) tip.add(tr("bestiary.uses").withStyle(ChatFormatting.DARK_GRAY));
-            hot.add(x, y + 3, 18, 18, EmiUses.here() ? () -> EmiUses.show(stack) : null, tip);
+            tip.add(tr("bestiary.uses").withStyle(ChatFormatting.DARK_GRAY));
+            hot.add(x, y + 3, 18, 18, () -> LedgerRecipes.show(ItemThing.of(stack), Look.USING), tip);
             x += 20;
         }
     }

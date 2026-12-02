@@ -141,7 +141,7 @@ def keep_absent(idx, per_id, path, key, values, id_of):
 
 
 # Namespaces with ids that are libraries or engines, not content a player meets: no family needs them.
-LIBRARY_NAMESPACES = {"emi", "moonlight", "ftblibrary", "irons_patreon_lib", "dragonlib", "azimuth", "scena",
+LIBRARY_NAMESPACES = {"moonlight", "ftblibrary", "irons_patreon_lib", "dragonlib", "azimuth", "scena",
                       "vslab_compat", "destroy", "immersive_portals", "neoforge", "c"}
 
 
@@ -310,7 +310,7 @@ def main(argv):
             for i in expand(r["item"], idx):
                 per_id[i] = r
         # Only real resource locations go in the tag: one malformed id (a capital, a glob left unexpanded) makes
-        # Minecraft drop the whole tag at load, and every cut item shows in EMI again.
+        # Minecraft drop the whole tag at load, and every cut item shows in the Catalogue again.
         hidden = sorted(i for i, r in per_id.items() if r["change"] in HIDDEN and VALID_ID.fullmatch(i))
         tag = os.path.join(DP, "data/c/tags/item/hidden_from_recipe_viewers.json")
         write_json(tag, {"replace": False, "values": keep_absent(

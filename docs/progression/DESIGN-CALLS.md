@@ -173,7 +173,7 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Oil refining (R1).** Oritech's refinery turns crude into heavy oil and heavy oil into diesel, so it is the one
    refinery; Diesel's distillation stays cut and gasoline is cut (Oritech makes none). Asphalt is Diesel's, bound with
    Oritech heavy oil.
-8. **JEI beside EMI for Create Horse Power (#338, 2026-11-29).** Modrinth lists JEI as a required dependency of Create
+8. **JEI beside EMI for Create Horse Power (#338, 2026-11-29; EMI is out since 2 Dec, #1758).** Modrinth lists JEI as a required dependency of Create
    Horse Power; its `neoforge.mods.toml` requires only Create and it has no JEI plugin. JEI is in the pack anyway
    (`pack/ROSTER.md`, Core): EMI hides JEI's screens and reads its plugins, so ~30 JEI-only mods show in EMI. One mod
    per job holds: EMI is the one recipe viewer the player sees, and JEI is a plugin source, not a second viewer.
@@ -1214,12 +1214,12 @@ Ian asked for Magnum Torch, Additional Structures, Flerovium, EMI Discovery and 
 4. **What the torch blocks.** Natural spawns only: patrols (the Hollowed) and structure spawns (portal piglins) are
    taken off its defaults, so the Hollow Star's servants still walk, as with the trophy ward. Our invasions, boss
    summons and Frontier events don't spawn as natural, so it can't stop them (to see in the boot after the wave, #632).
-5. **EMI Discovery, as it comes.** EMI shows an item once a player has held it, and recipes made only from known items.
+5. **EMI Discovery, as it comes** (reversed 2 Dec, #1758: the Ledger keeps what is met). EMI shows an item once a player has held it, and recipes made only from known items.
    No pre-discovered list and no advancement unlocks: what a player holds already follows the acts, and Act 0's
    knapping and stump recipes show as soon as a stick and a flint are picked up. Blackout mode off (unknown items stay
    hidden, not silhouetted). Options for later: silhouettes as a tease of what an act holds; act advancements
    unlocking a tier's items.
-6. **The EMI plugins are views.** EMI Loot, EMI Ores, EMIffect, Universal Enchantment Info, EMI Professions, Extra Mod
+6. **The EMI plugins are views** (reversed 2 Dec, #1758: the Ledger shows these). EMI Loot, EMI Ores, EMIffect, Universal Enchantment Info, EMI Professions, Extra Mod
    Integrations, Let's Do EMI Compat, EMI: Create Schematics, EMI For Create Stock and EMI Patternizer add no content,
    so they need no ledger rows. Each shows one thing EMI didn't: drops, ore heights, effects, enchantments,
    workstations, other mods' recipes, Let's Do recipes, schematics, the Stock Keeper's requests, AE2 patterns. Left
@@ -2778,7 +2778,7 @@ written at every server start) names the cost per mod. Defaults applied; each is
     Undo: drop the enum entry.
 16. **Contextual keys compile each glob once** (`IdPattern`): the per-tick key arbitration compiled a regex per glob
     per binding, 1.6% of the render thread; the compiled patterns are now shared.
-17. **EMI builds each tag's stacks once** (Exile Compat `EMI_SHARED_TAG_STACKS`, #1358): every recipe ingredient that
+17. **EMI builds each tag's stacks once** (gone with EMI, 2 Dec, #1758) (Exile Compat `EMI_SHARED_TAG_STACKS`, #1358): every recipe ingredient that
     resolved to a tag got its own fresh copy of the tag's stacks, 6.26 million `ItemEmiStack`s (300 MB) in world. One
     list per tag is shared; EMI's damaged-tool remainders and world-interaction catalysts mark copies of their own.
     Undo: drop the enum entry.
@@ -5662,3 +5662,27 @@ the crown HUD, and all four touches. Calls made with defaults:
    of the same kind, or the first of that kind on the hotbar. Weight, cost, cooldown, draw time, reload, recoil and spread
    count as better smaller.
 9. **Quark keeps vanilla attribute icons**; the comparison covers what it doesn't (Tinkers figures, accessories).
+
+## The Ledger's recipes (2026-12-02)
+
+Ian, 2 Dec: "I'd like to actually remove EMI altogether and put it all inside of this skeumorphized journal / ledger while
+maintaining the functionality and feature" ([#1758](https://github.com/cybersicilian/exilecraft/issues/1758)). EMI and its
+eleven companions (and Fzzy Config, which only EMI Loot needed) are out. This reverses #338's "EMI is the one recipe
+viewer" and the EMI calls of 29 Nov (8 above under processing; "EMI Discovery" and "The EMI plugins are views").
+
+1. **The Ledger is the recipe viewer.** Three pages in the Craft chapter: the **Catalogue** (everything met, searched),
+   **Recipes** (what makes a thing, what it makes) and the **Plan** (things wanted, worked out to what to gather).
+2. **JEI stays, unseen**, as the reader of other mods' plugins (`compat/jei`): the Ledger draws their recipes. Its own
+   list, overlay and search are never built, whether or not anything else is installed.
+3. **Keys as they were**: over a thing on any screen, R for what makes it, U for what it makes, A to mark it; J there opens
+   the Catalogue. A over a written list (a Create clipboard) puts what is unticked on the Plan.
+4. **Met, not known**: the rule is EMI Discovery's (a recipe shows when its ingredients, its tools and something that does
+   the work have been met), now kept per character on the server. What EMI Discovery recorded on each client is not carried
+   over. No silhouettes, no advancement unlocks, as before.
+5. **Marks, the Plan and chosen ways are the client's** (`config/exile_core/recipes.json`), as EMI's favourites were.
+6. **What the addons showed is the Ledger's own**: drops, loot and ore heights (asked of the server per thing), effects,
+   professions, AE2's and Immersive Weathering's work, AE2 pattern writing, clipboards. Enchantments stay with Universal
+   Enchantment Info's JEI pages, the Stock Keeper's requests with Create's own. Alloyed's forge pages are not ported: the
+   ledger cuts its forge.
+7. **The biome pictures are ours**: EMI Ores drew the game's own biomes, which the Bestiary used; `tools/biome-icons` now
+   draws all of them and Core registers the folder.

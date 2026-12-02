@@ -71,6 +71,9 @@
      "why": "Over an item in a screen, G opens its guide, P shows a pattern and W ponders; in the world they are accessories, social and walking."},
     {"bindings": ["key.exile_core.wiki"],
      "priority": 1, "when": {"screen": true},
-     "why": "Over an item in a screen, I opens its wiki page (#456); in the world I is the Tinkers leggings' ability."}
+     "why": "Over an item in a screen, I opens its wiki page (#456); in the world I is the Tinkers leggings' ability."},
+    {"bindings": ["key.exile_core.recipes", "key.exile_core.uses", "key.exile_core.mark"],
+     "priority": 1, "when": {"screen": true},
+     "why": "Over an item in a screen, R opens what makes it, U what it makes and A marks it (#1758); in the world they are the spell wheel, a gun's unload and walking."}
   ]
 }

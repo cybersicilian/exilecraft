@@ -23,7 +23,8 @@ mkdir -p "$dir/held" "$dir/queue"
 started() { ps -o lstart= -p "$1" 2>/dev/null | tr -s ' '; }
 write() { printf '%s\n%s\n%s\n%s\n%s\n' "$2" "$(started "$2")" "$3" "$4" "$(date +%s)" > "$1"; }
 field() { sed -n "${2}p" "$1" 2>/dev/null; }
-alive() { local pid; pid="$(field "$1" 1)"; [ -n "$pid" ] && [ "$(started "$pid")" = "$(field "$1" 2)" ]; }
+# An entry whose owner died before its start was written has a blank one: no running process matches it.
+alive() { local now; now="$(started "$(field "$1" 1)")"; [ -n "$now" ] && [ "$now" = "$(field "$1" 2)" ]; }
 age() { echo $(( $(date +%s) - $(field "$1" 5) )); }
 prune() {
   local f

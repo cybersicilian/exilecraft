@@ -58,7 +58,7 @@ armour row with its dye on its right, the cape's pair last. With a backpack worn
 rows beside the body band, and the cape's pair sits in the band's free row under the crafting arrow and result. On
 vanilla's inventory screen (rarely shown now) the four body slots sit in a column between the player preview and the
 vanity column (the preview narrows to make room), the cape's dye slot left of the cape, and the recipe-book button
-that stood over it is gone (EMI is the recipe viewer). A dye in a row colours whatever is drawn in that row: the
+that stood over it is gone (the Ledger shows recipes). A dye in a row colours whatever is drawn in that row: the
 vanity item if there is one, else the armour; the cape row colours the cloak. A slot takes any of the 16 plain dyes
 (drawn as a tint) or a wearable dye. Dyes are not used up. Everyone who can see the wearer sees the dyes (they travel
 with the vanity payload). Shift-clicking a dye from the bag puts one in the first empty dye slot. The dyes are kept in

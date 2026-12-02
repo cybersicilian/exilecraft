@@ -23,8 +23,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.biome.Biome;
 
 /**
- * Where a creature is found, as pictures: a biome's own icon (the blocks atlas's {@code biome/} sprites the pack draws
- * for EMI Ores, {@code tools/biome-icons}), a biome tag's by the first of its biomes that has one, a dimension's ground.
+ * Where a creature is found, as pictures: a biome's own icon (the blocks atlas's {@code biome/} sprites the pack draws,
+ * {@code tools/biome-icons}), a biome tag's by the first of its biomes that has one, a dimension's ground.
  * A place with no picture is only its name.
  */
 record BestiaryRange(List<Place> places) {

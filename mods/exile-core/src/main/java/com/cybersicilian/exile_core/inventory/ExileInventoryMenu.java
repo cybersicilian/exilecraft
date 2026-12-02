@@ -27,7 +27,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * vanilla's inventory ({@link ExileInventory#open}), unless the worn pack hosts the inventory in its own menu (a
  * Sophisticated backpack, {@code compat/pack}); vanilla's menu stays the player's own.
  */
-public final class ExileInventoryMenu extends AbstractContainerMenu implements HandGrid.Host {
+public final class ExileInventoryMenu extends AbstractContainerMenu implements HandGrid.Host, CarriedSlots {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, OWN = 15, HOTBAR = 42, PACK = 51;
     public static final int ACCESSORIES = PACK + PackRows.MAX;
 
@@ -88,6 +88,9 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
 
     @Override
     public List<Slot> handCells() { return slots.subList(CRAFT, CRAFT + CRAFT_SIZE * CRAFT_SIZE); }
+
+    @Override
+    public List<Slot> carriedSlots() { return slots.subList(OWN, Math.min(slots.size(), ACCESSORIES)); }
 
     /** Each server tick: the worn pack's slots, your own grid's ring and its work. */
     private void measure() {

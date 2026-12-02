@@ -16,7 +16,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /** What a bestiary page's drops table holds, read from the server's loot tables ({@link Drops}) once per data load. */
-final class BestiaryDrops {
+public final class BestiaryDrops {
     private static Object loadedFrom;
     private static final Map<String, List<Drop>> READ = new HashMap<>();
 
@@ -29,15 +29,18 @@ final class BestiaryDrops {
             READ.clear();
             loadedFrom = holder;
         }
-        return READ.computeIfAbsent(table, id -> {
-            try {
-                String json = json(server, id);
-                return json.isEmpty() ? List.of() : Drops.read(json, nested -> json(server, nested));
-            } catch (RuntimeException unreadable) {   // an odd table costs its drops line, not the book
-                ExileCore.LOGGER.warn("Bestiary: could not read drops table {}: {}", id, unreadable.getMessage());
-                return List.of();
-            }
-        });
+        return READ.computeIfAbsent(table, id -> read(server, id));
+    }
+
+    /** The same, kept nowhere. */
+    public static List<Drop> read(MinecraftServer server, String table) {
+        try {
+            String json = json(server, table);
+            return json.isEmpty() ? List.of() : Drops.read(json, nested -> json(server, nested));
+        } catch (RuntimeException unreadable) {   // an odd table costs its drops line, not the book
+            ExileCore.LOGGER.warn("Bestiary: could not read drops table {}: {}", table, unreadable.getMessage());
+            return List.of();
+        }
     }
 
     private static String json(MinecraftServer server, String table) {

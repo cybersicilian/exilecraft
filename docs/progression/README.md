@@ -52,9 +52,9 @@ single rows wherever an item has its own place on the ladder.
 - `loot`: loot table changed (act-appropriate drops, cut items removed).
 - `worldgen`: where or whether it generates changed.
 - `merge`: the item stays for compatibility but is unified into another (Almost Unified or a recipe that converts it);
-  hidden from EMI.
-- `hide`: still exists (needed by another mod or a structure) but is not offered: recipe removed, hidden from EMI.
-- `cut`: removed from play: recipes and loot removed, hidden from EMI; `replaced_by` says what does the job.
+  hidden from the Catalogue.
+- `hide`: still exists (needed by another mod or a structure) but is not offered: recipe removed, hidden from the Catalogue.
+- `cut`: removed from play: recipes and loot removed, hidden from the Catalogue; `replaced_by` says what does the job.
 - `hook`: needs Exile Core (or another of our mods) to do it; the row names the issue.
 
 ## Acts
@@ -129,7 +129,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
-   benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
+   benches, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
    a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).
 5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
    generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
@@ -225,7 +225,7 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
     hand: `tools/tags/audit_tags.py` generates them into `datapacks/exile-tags/` (regen.sh runs it).
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
-- **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
+- **Generated from the ledger** (never by hand): the hidden-from-the-Catalogue tag `c:hidden_from_recipe_viewers`, the
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
   `python3 tools/progression/build.py --index DIR --write` (it also validates every row; without `--write` it only
   reports what would change).

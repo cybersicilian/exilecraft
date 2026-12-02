@@ -294,7 +294,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "b33256fbda6b2e10d23336f7446a197712ceafaf45b0109ea73de763a65bbf5f"
+hash = "6d8cc20885ec20df563406db04f210b000adf7d49434c352789d7922ab92653f"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -410,7 +410,7 @@ hash = "27f3c30f70608a6ca1f130eb094194097673b2322c913c168e17ca56692a385d"
 
 [[files]]
 file = "config/farmersdelight-common.toml"
-hash = "a0316f4935c5d7139246d87ba8cd951db6bd74b3e30f65f0d34da84c792813df"
+hash = "872dee9f3ad663eaed7978c4babdf6fa91a4e7520e4beec255c30c82e8262a4f"
 
 [[files]]
 file = "config/ferritecore-mixin.toml"
@@ -490,7 +490,7 @@ hash = "7a8e524036f2d27b047ac7c96ead951ec5ebbc4788e937b8c9b71fc4416cd1a0"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "c66ce679d342b4a67ed7fda7d6b305033e5557f373b74533a7bbec0294250333"
+hash = "e79d73bc6dc52b9d7fb0f6ccbda8ce0505ad72473524c5d25ac7f56bb10bd4c5"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
@@ -550,7 +550,7 @@ hash = "3cbc806270915da4da1e8a3d44112deafc1628a66d3690f79647e03eadd7e666"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "4f5563889c929d7e0c27f563d5a44a3d32fa908e2b83b4d72a2c3dee72e5fbae"
+hash = "abe831eff923acbdb5050da91d04e1fc8a56ef16e778be811baae5aa29b55e8b"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -1505,51 +1505,6 @@ hash = "acca756841ee5e088eaec9474758e402247965f3adf6d7ccd612bb715aa836c9"
 metafile = true
 
 [[files]]
-file = "mods/emi-create-schematics.pw.toml"
-hash = "e0da63d5ba6b0649e29325584dd15046070f7b5b251f41fc7e33ce85be240f8f"
-metafile = true
-
-[[files]]
-file = "mods/emi-discovery.pw.toml"
-hash = "6b0ee667fa691345dba67e3623c36f612d9e7b6202e6113b9cf9519e5d579eca"
-metafile = true
-
-[[files]]
-file = "mods/emi-for-create-stock.pw.toml"
-hash = "cd3ffc95761459e2c509135f4178d317024ada24c345d19d1cc0dac3f70b9b0a"
-metafile = true
-
-[[files]]
-file = "mods/emi-loot.pw.toml"
-hash = "1f7ee5ea0a84276fa059773e57e6b14c76ce1cf2954fe0b3cce938f268047c6e"
-metafile = true
-
-[[files]]
-file = "mods/emi-ores.pw.toml"
-hash = "f2cbcb3d01017133313e1594cb89f052923592b7fa0c78eb9b6d09fb6e03bfb5"
-metafile = true
-
-[[files]]
-file = "mods/emi-patternizer.pw.toml"
-hash = "d80e811774e8a7ce54650d2aaa68aee7588ef3ae746d3165f6c33e9e220a9138"
-metafile = true
-
-[[files]]
-file = "mods/emi-professions-emip.pw.toml"
-hash = "0477d572817d9de3a5569109a8d07a2e519af9ccf0e8236cae621369afbc6e4c"
-metafile = true
-
-[[files]]
-file = "mods/emi.pw.toml"
-hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
-metafile = true
-
-[[files]]
-file = "mods/emiffect.pw.toml"
-hash = "b53c40130b7c2f91237cf62480877414296fbea3525f2c824351c0c07f136ddb"
-metafile = true
-
-[[files]]
 file = "mods/ender-zoology.pw.toml"
 hash = "5ecdb238120cf3760132f7d7960401999cda6a9f7a0f26bb4724fc2715469354"
 metafile = true
@@ -1622,11 +1577,6 @@ metafile = true
 [[files]]
 file = "mods/extended-wrenches.pw.toml"
 hash = "59cfcbd44968549b7dc2f6e13b691d50c9c65af6bad966b47e097c7c937e6cfc"
-metafile = true
-
-[[files]]
-file = "mods/extra-mod-integrations.pw.toml"
-hash = "1c516c3cdedc1a2b6bdd4d7ab12469142d5ee9dadc03e815be3f2a04b95f7135"
 metafile = true
 
 [[files]]
@@ -1707,11 +1657,6 @@ metafile = true
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
 hash = "3529bc9c3a7b54933869be1d1d84a948d091c3d6064bbb6b17874d7c153b4dca"
-metafile = true
-
-[[files]]
-file = "mods/fzzy-config.pw.toml"
-hash = "f2849c357f9c82d017ff71c6d5e91ac8e51d6b0f2de9e7ae8d95bfb81759cd63"
 metafile = true
 
 [[files]]
@@ -1972,11 +1917,6 @@ metafile = true
 [[files]]
 file = "mods/lets-do-candlelight-farmcharm-compat.pw.toml"
 hash = "7de945741c35a7162ffe6b03ef1a2ad371784be665aa6b8be8cc04b59c0b432a"
-metafile = true
-
-[[files]]
-file = "mods/lets-do-emi-compat.pw.toml"
-hash = "a3290784b22069ccc1936eb2b0408ae6ecea4b5e58bc972cff35cd078df46aec"
 metafile = true
 
 [[files]]

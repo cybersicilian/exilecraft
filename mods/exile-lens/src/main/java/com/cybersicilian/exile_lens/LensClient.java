@@ -32,6 +32,7 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -55,8 +56,8 @@ import java.util.UUID;
  * "@key <mapping name>" presses a key binding; "@close" closes any open screen.
  *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id; "@emi category|recipe <id>" opens an EMI recipe page
- * (LensEmi) and "@close" closes it. A stop may give "phases" instead of "commands". "@use" right-clicks the block or
+ * "@biome <id>" flies to the nearest biome of that id; "@recipes kind|recipe <id>", "@recipes catalogue [words]" and
+ * "@recipes plan" open the Ledger's recipe pages (LensRecipes) and "@close" closes them. A stop may give "phases" instead of "commands". "@use" right-clicks the block or
  * entity under the crosshair (else the nearest entity), "@use <dx> <dy> <dz>" right-clicks a block near the player,
  * "@cursor <x> <y>" moves the mouse, "@key <name>" presses a key binding by its mapping name (key.exile_core.ledger)
  * or else that key in the open screen (tab, period), and "@drag <x1> <y1> <x2> <y2>" drags the left button across
@@ -424,11 +425,11 @@ final class LensClient {
             cursor(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
             return;
         }
-        if (c.startsWith("@emi ")) {
-            // "@emi category <id>" / "@emi recipe <id>": a recipe page instead of a view (LensEmi)
-            String[] a = c.substring("@emi ".length()).trim().split("\\s+");
-            if (a.length == 2 && ModList.get().isLoaded("emi")) LensEmi.open(a[0], a[1]);
-            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' (EMI missing or bad step)", c);
+        if (c.startsWith("@recipes ")) {
+            // a page of the Ledger's recipes instead of a view (LensRecipes)
+            String[] a = c.substring("@recipes ".length()).trim().split("\\s+", 2);
+            if (ModList.get().isLoaded("exile_core")) LensRecipes.open(a[0], a.length > 1 ? a[1] : "");
+            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' without Exile Core", c);
             return;
         }
         if (c.startsWith("@use ")) {
@@ -518,7 +519,7 @@ final class LensClient {
         }
         int code = com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard." + name).getValue();
         var screen = mc.screen; // the press may close it (escape)
-        screen.keyPressed(code, 0, 0);
+        if (!ClientHooks.onScreenKeyPressedPre(screen, code, 0, 0)) screen.keyPressed(code, 0, 0);   // keys mods answer over any screen
         screen.keyReleased(code, 0, 0);
     }
 

@@ -34,9 +34,8 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(len(local_tag_gaps(data, root)), 1)
 
     def test_conflicts_and_approved_choices(self):
-        self.assertEqual(mod_gaps({'chipped', 'sophisticated-backpacks', 'emi'}), [])
-        self.assertEqual(mod_gaps({'emi', 'jei'}), [])  # JEI is EMI's hidden plugin source (#338)
-        self.assertEqual(mod_gaps({'emi', 'rei'}), ['recipe viewer: forbidden system rei'])
+        self.assertEqual(mod_gaps({'chipped', 'sophisticated-backpacks', 'jei'}), [])  # JEI is the Ledger's hidden plugin source (#1758)
+        self.assertEqual(mod_gaps({'emi', 'jei'}), ['recipe viewer: forbidden system emi'])
 
 if __name__ == '__main__':
     unittest.main()

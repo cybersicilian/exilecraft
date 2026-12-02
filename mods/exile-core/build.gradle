@@ -285,10 +285,10 @@ dependencies {
     compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
     compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
 
-    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
-    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
-    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl: the file pack/mods/jei.pw.toml pins), read for the other mods'
+    // recipes the Ledger shows (#1758); its own screens stay off. Optional: only compat/jei names its classes.
+    compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
     // In the dev run only with -PwithRamps (runs RecipeRackGameTest's ramp case, #398): Exile Ramps' jar, built first
     // with `./gradlew :exile-ramps:jar`. Core never compiles against Ramps; the rack reads its recipe like any other.
     if (project.hasProperty('withRamps')) {

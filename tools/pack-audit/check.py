@@ -10,10 +10,10 @@ MANIFEST = ROOT / 'mods/exile-core/src/main/resources/data/exile_core/exile/fami
 
 # The redundancy audit (design doc, 01-how-to-use-this-bible.md#redundancy-audit) as data: per job, the packwiz
 # identities (file stems, not always NeoForge mod ids) of the systems the pack does not keep beside its one choice.
-# Kept on purpose, so not here: JEI (EMI's hidden plugin source, DESIGN-CALLS #338), Ars Nouveau (brought back on
+# Kept on purpose, so not here: JEI (the Ledger's hidden plugin source, #1758), Ars Nouveau (brought back on
 # Iron's schools, 2026-11-29, #382), Sophisticated Backpacks and Chipped (approved later decisions).
 FORBIDDEN = {
-    'recipe viewer': ['rei', 'roughly-enough-items'], 'block variety': ['rechiseled'],
+    'recipe viewer': ['rei', 'roughly-enough-items', 'emi'], 'block variety': ['rechiseled'],
     'power and ore processing': ['mekanism'], 'item transport': ['pipez', 'mekanism-generators'],
     'seasons': ['primal-winter', 'fabric-seasons'], 'health': ['body-health'],
     'movement': ['smart-moving'], 'maps': ['journeymap', 'xaeros-minimap', 'xaeros-world-map', 'ftb-chunks-forge'],

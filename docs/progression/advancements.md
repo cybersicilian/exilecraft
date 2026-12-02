@@ -48,7 +48,7 @@ before it is parsed, by the rules in `data/exile_core/exile/advancement_filter.j
   that code or other advancements read (Twilight Forest's progress locks, our dimension locks).
 - An advancement with **no `display`** that isn't a recipe unlock is kept as is: it is already invisible, and mods use
   such advancements as switches.
-- Everything else is dropped, recipe unlocks (`*:recipes/*`) included (EMI is the pack's recipe viewer). The log
+- Everything else is dropped, recipe unlocks (`*:recipes/*`) included (the Ledger is the pack's recipe viewer). The log
   states how many were kept, silenced and dropped.
 
 ## Authoring a tab

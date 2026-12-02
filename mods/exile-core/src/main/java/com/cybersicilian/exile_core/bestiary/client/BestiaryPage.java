@@ -17,14 +17,16 @@ import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.BestiaryView.Page;
 import com.cybersicilian.exile_core.bestiary.BodyTrait;
-import com.cybersicilian.exile_core.compat.emi.EmiUses;
 import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
 import com.cybersicilian.exile_core.ledger.client.LedgerInk;
+import com.cybersicilian.exile_core.ledger.client.LedgerRecipes;
 import com.cybersicilian.exile_core.ledger.client.ListFold;
 import com.cybersicilian.exile_core.ledger.client.ListFold.Group;
 import com.cybersicilian.exile_core.ledger.client.ListFold.Line;
 import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
+import com.cybersicilian.exile_core.recipes.ItemThing;
+import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -411,8 +413,8 @@ public final class BestiaryPage {
             List<Component> tip = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
             if (!count.isEmpty()) tip.add(Component.literal(count).withStyle(ChatFormatting.GRAY));
             if (!chance.isEmpty()) tip.add(Component.literal(chance).withStyle(ChatFormatting.GRAY));
-            if (EmiUses.here()) tip.add(tr("bestiary.uses").withStyle(ChatFormatting.DARK_GRAY));
-            hot.add(ix, y, w, 26, EmiUses.here() ? () -> EmiUses.show(stack) : null, tip);
+            tip.add(tr("bestiary.uses").withStyle(ChatFormatting.DARK_GRAY));
+            hot.add(ix, y, w, 26, () -> LedgerRecipes.show(ItemThing.of(stack), Look.USING), tip);
             ix += w + 5;
         }
     }

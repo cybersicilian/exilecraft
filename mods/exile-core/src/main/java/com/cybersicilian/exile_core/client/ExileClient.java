@@ -66,6 +66,11 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) {
             com.cybersicilian.exile_core.compat.pack.client.PackClient.init(modBus);
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) com.cybersicilian.exile_core.compat.ae2.Ae2Screens.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("immersive_weathering")) {
+            com.cybersicilian.exile_core.recipes.RecipeBook.add(com.cybersicilian.exile_core.compat.weathering.WeatheringPages::write);
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
     }
 
     /**

@@ -122,16 +122,9 @@ live JFR. Compiled, not booted (the game-slot hold was on); the savings are esti
 
 | Cut | Where | Holder | Expected saving |
 |---|---|---|---|
-| EMI shares each tag's stacks across recipes | Exile Compat `EMI_SHARED_TAG_STACKS` (`emi.SharedTagStacks`) | `ItemEmiStack` 6.26 M, 300 MB | about 250 to 300 MB: one list per tag instead of one per ingredient (the stacks left are recipe outputs and plain item lists) |
+| EMI is out (#1758, 2 Dec 2026) | the Ledger's recipes: pages are drawn from each recipe when shown | `ItemEmiStack` 6.26 M, 300 MB | all of EMI's recipe and stack index, not measured yet |
 | G1 string deduplication | `-XX:+UseStringDeduplication` (launch flags) | `String` 7.87 M (189 MB) and most of `byte[]` (1.07 GB) | not measured; equal strings that survive a few collections share one `byte[]`. `-Xlog:stringdedup` in the GC log reports the bytes saved |
 | Soft caches let go sooner | `-XX:SoftRefLRUPolicyMSPerMB=100` (launch flags; default 1000) | ModernFix's on-demand models, other soft caches (up to 950,000 soft references per collection) | not measured; a soft reference unused for 100 ms per free MB is cleared (200 s with 2 GB free, 50 s with 500 MB), so a heap near the cap drops caches untouched for a minute or two instead of half an hour. Models dropped this way are rebaked when next drawn |
-
-How the EMI cut works: EMI resolved a recipe ingredient to a tag (`#minecraft:planks`, `#minecraft:logs` and so on, large
-with Every Compat's woods) and then built a fresh list of fresh stacks for the whole tag for that one recipe
-(`EmiTags.getValues`, from every `TagEmiIngredient`). The values of a tag are the same everywhere, so the first list is
-kept per tag and cleared on EMI's reload. EMI's stacks are mutable; the two EMI code paths that mark a tag's stacks for one
-recipe (damaged-tool remainders and world-interaction catalysts) get their own copies. AE2's inscriber, Botania's runic
-altar and Ars Nouveau's imbuement mark stacks too, but only of single items, which EMI copies rather than shares.
 
 The launch flags are in `pack/tools/boot-test.sh` and `pack/tools/client-launch.py` (`JVM_FLAGS`), and
 `pack/README.md` tells players to add them in their launcher; a .mrpack cannot carry them.
@@ -185,15 +178,11 @@ What else holds memory, and where it is tracked:
   on `Block`, `BlockState`, `ItemStack` or `ResourceLocation` methods that is gigabytes a minute, and G1 then runs
   full collections. Exile Compat replaces or cancels such mixins (`CompatPatch`, MixinSquared) and uses
   `@ModifyReturnValue`, which allocates nothing. A JFR `allocation-by-site` view names the culprit.
-- **One recipe-viewer index (#1263).** EMI is the recipe viewer; JEI is only a plugin source for it (DESIGN-CALLS
-  #338). JEI's own GUI is off beside EMI (Exile Compat `JEI_GUI_OFF`, `jei.EmiOnlyJei`, through JEI's own
-  `IJeiFeatures.disableJeiGui`), so JEI builds no ingredient list, search index (`IngredientFilter`, its
-  `ListElement`/`IngredientListElement` entries and prefix trees), overlay or bookmarks. JEI's library half still runs:
-  EMI's JEMI reads the JEI plugins' recipes, categories and non-item ingredients from it, so JEI's registered-ingredient
-  index (one `NormalizedTypedItem` per item, about 56,000) stays. Saving: not measured yet. To measure, in a client
-  in a world after join, `jcmd <pid> GC.class_histogram | grep -E 'mezz.jei|ItemEmiStack'` with and without the patch
-  (without: drop the `JEI_GUI_OFF` entry, or remove `exile_compat`'s `jei/EmiOnlyJei` class); the `mezz.jei.gui`
-  rows should be gone and the log should say "JEI GUI is being disabled by exile_compat:emi_only".
+- **One recipe-viewer index (#1263, #1758).** The Ledger is the recipe viewer; JEI is only its reader of other mods'
+  plugins. JEI's own GUI is off (Core's `compat/jei/LedgerJeiPlugin`, JEI's own `IJeiFeatures.disableJeiGui`), so JEI
+  builds no ingredient list, search index, overlay or bookmarks. Its library half runs: recipes, categories and its
+  registered-ingredient index (one `NormalizedTypedItem` per item, about 56,000) stay. Saving: not measured yet. To
+  measure, in a client in a world after join, `jcmd <pid> GC.class_histogram | grep mezz.jei`.
 - A mod that pushes the live set above about 6 GB (75% of the cap) needs a measurement and a decision before it
   goes in; the boot test's GC log is the first place to see it.
 

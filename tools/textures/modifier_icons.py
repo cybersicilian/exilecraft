@@ -1,6 +1,6 @@
 """Icons for exile_tinkers' Tinkers modifiers, and for Tinkers' own material traits that came without one (#1733,
 docs/feedback.md § Icons before words): one 16x16 sprite each, so no two modifiers share a picture. Tinkers shows them
-wherever it lists a modifier (station, EMI, books), and a tool's tooltip draws them in place of the names.
+wherever it lists a modifier (station, recipe pages, books), and a tool's tooltip draws them in place of the names.
 
     python3 tools/textures/modifier_icons.py                  # write the sprites and modifier_icons.json
     python3 tools/textures/modifier_icons.py --check          # exit 1 if any is stale, missing or drawn twice

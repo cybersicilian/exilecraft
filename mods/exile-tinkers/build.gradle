@@ -30,8 +30,8 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=emi runs an Exile Lens tour (mods/exile-lens/tours)
-            // in this client, which has Core, Tinkers and EMI: it makes a world, shoots each stop and quits.
+            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=recipes runs an Exile Lens tour (mods/exile-lens/tours)
+            // in this client, which has Core, Tinkers and JEI: it makes a world, shoots each stop and quits.
             systemProperty 'exile.lens.tours', file('../exile-lens/tours').absolutePath
             systemProperty 'exile.lens.autotour', (project.findProperty('lensTour') ?: '').toString()
         }
@@ -110,10 +110,9 @@ dependencies {
     // AccessoryCategoryGameTest checks. No class here names Curios'.
     localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
 
-    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
-    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
-    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl: the file pack/mods/jei.pw.toml pins), dev runtime only: the
+    // other mods' recipes in the Ledger (Core's compat/jei).
+    localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
 
     // Guns (docs/guns-and-brewing.md): Iron's Arms 'n Artifice 1.2.0 (Modrinth yOy4oSzi, version ulTMIOdu) and NTGL
     // 3.2.0 (5m2kV8xK, zd7xJnqO), the files pack/mods pins. Optional: only compat/irons and compat/ntgl name their

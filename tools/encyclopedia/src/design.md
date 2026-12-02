@@ -55,7 +55,7 @@ The pack today, one job per row, with the single choice that stays:
 | Seasons and climate | Serene Seasons, other season or temperature mods | Serene Seasons plus Exile Core's climate | No second season mod |
 | Health | First Aid, other body or health mods | First Aid New | No second health mod |
 | Movement | Parkour mods, Smart Moving | One Agility fork | No second movement mod |
-| Recipe viewer | JEI, REI, EMI | EMI | JEI and REI are not added |
+| Recipe viewer | JEI, REI, EMI | The Ledger | JEI is only read for other mods' recipes; EMI and REI are not added |
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
@@ -145,7 +145,7 @@ Ian asked for an audit to make sure no mechanic or component is done in two simi
 | Weapons and maps, small | Supplementaries' cannon, slingshot and globe | Cut. Create Big Cannons, Tinkers and the Core map cover them | Config |
 | Redstone | Supplementaries' redstone blocks; wiring | Cut; wiring replaces redstone | Config |
 | Soap | Supplementaries' soap; chemistry's lye and soap | One soap, made from lye | Config and recipe |
-| Recipe viewers | EMI; Oritech's built-in JEI and REI support | EMI only; JEI and REI never ship | Pack (#4) |
+| Recipe viewers | EMI; Oritech's built-in JEI and REI support | The Ledger only; JEI is read unseen, EMI and REI never ship | Pack (#4, #1758) |
 | Money | Coins; PoE-style orbs | Kept: different jobs. Coins buy things; orbs are consumed in crafting. Neither turns into the other | Commons; Core |
 | Bestiary | Frontier's bestiary entries; Core's bestiary | One bestiary, in Core's format; Frontier ships the data | Core |
 
@@ -207,7 +207,7 @@ Ian's rule: no menus. Every interface is a surface in the world: a screen, dial,
 
 1. The player's own inventory, drawn as the pack frame.
 2. Typing: signs, names and search boxes.
-3. EMI, as the out-of-character recipe reference.
+3. The Ledger's Catalogue, Recipes and Plan, as the recipe reference.
 4. The deeper AE2, Tinkers and Apotheosis screens. In-world surfaces still replace them where one gets built.
 
 Game settings, the pause screen and server lists are outside the world and stay menus.
@@ -440,7 +440,7 @@ How skills shape it:
 
 **Automation versus hand crafting.** Create's mechanical crafters and Oritech's assemblers work recipes at their base cost, with no skill bonus. Early on, crafting by hand with a good skill level beats automation; later, upgraded machines catch up and win on volume. Automation stays possible but never trivial, as the finite-world rules want.
 
-Exile Core builds the station menu and craft-from-nearby, since no existing mod does both with stations and skills. EMI stays as the recipe viewer, and it shows each recipe's station and skill level.
+Exile Core builds the station menu and craft-from-nearby, since no existing mod does both with stations and skills. The Ledger is the recipe viewer, and it shows each recipe's station and skill level.
 
 **Crafting in the world, not in menus.** The menu is for choosing what to make. Making it should happen in the world, with Minecraft's own tricks wherever they fit:
 
@@ -759,7 +759,7 @@ As in Factorio, the pack measures energy in one set of units, and every fuel, ma
 
 **Conversion costs something.** Each step between rotation, electricity and heat goes through a machine with an efficiency below one (alternators, electric motors, boilers). Better tiers convert with less loss. That is the Eco rule again, and it means no loop makes free power. The power column of the redundancy audit stays: Create's rotation comes first, electricity starts at the Oritech tier, and both are measured in watts.
 
-**Where it shows.** Every tooltip, the factory planner, Create's goggles, the Oritech fork's screens and EMI all show the same units, through the UI kit. Machines show what they use and what they make (“Uses 90 kW”, “Makes 1.6 MW”). Fuels show their value (“Fuel value 4 MJ”). Vehicles show their engine power and their fuel per kilometre. Multiblocks show their rated power. The style guide sets the number format.
+**Where it shows.** Every tooltip, the factory planner, Create's goggles, the Oritech fork's screens and the Ledger's recipes all show the same units, through the UI kit. Machines show what they use and what they make (“Uses 90 kW”, “Makes 1.6 MW”). Fuels show their value (“Fuel value 4 MJ”). Vehicles show their engine power and their fuel per kilometre. Multiblocks show their rated power. The style guide sets the number format.
 
 ### Shaders and performance
 
@@ -887,7 +887,7 @@ The act line is the most important part: it tells players at a glance where an i
 - One pack theme across screens: dark parchment panels, brass trim, the Resonance blue-white for highlights.
 - The Ledger (Exile Core's book and screen) holds every progression surface: skills, meals, home score, talents, the progression map, and objectives. There is no separate quest book.
 - Numbers players need to plan with (multipliers, home score, pollution where you stand) are always one key away in the Ledger, never hidden in a debug screen.
-- EMI is the one recipe viewer, and every recipe shows its act.
+- The Ledger is the one recipe viewer, and every recipe shows its act.
 
 ## Integration pass
 

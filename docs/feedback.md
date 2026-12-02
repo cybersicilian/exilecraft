@@ -143,6 +143,11 @@ designs". A list to pick from stands on its block instead of opening a screen.
   page one click away by hovering a tab. A new page joins a chapter (`LedgerScreen.Spread`); it is not a ninth tab. Its
   art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species, `tools/gui/body_plates.py` (its
   `--check` fails for a species with no plate).
+- **Recipes are the Ledger's** (EMI is out, #1758): Catalogue, Recipes and Plan in the Craft chapter, drawn on its paper
+  (`recipes/`, `ledger/client/{CataloguePage,RecipesPage,PlanPage}`). Over a thing on any screen R, U and A open what
+  makes it, what it makes, and mark it; J opens the Catalogue and Escape goes back. A recipe is laid out, put on the Plan
+  or chosen as the way to make a thing from the marks in its margin. Other mods' recipes are read through JEI, which
+  shows nothing of its own.
 - **First-steps hints** are written into the Ledger's **Diary** by the day they were met (`hints/ExileHints`, data in
   `exile/hints/*.json`), beside the places found that day.
   The HUD shows only a quill mark. Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,

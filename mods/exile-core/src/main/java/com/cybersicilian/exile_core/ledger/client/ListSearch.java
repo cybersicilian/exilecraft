@@ -34,7 +34,7 @@ import org.lwjgl.glfw.GLFW;
  * rows each time it draws and lists what {@link #kept} gives back. Also holds how far each of the list's columns is
  * scrolled, since a new search starts at the top.
  */
-public final class ListSearch<T> {
+public class ListSearch<T> {
     /** One filter: its group and id, the icon it shows, its name and the rows it keeps. */
     public record Filter<T>(String group, String id, ItemLike icon, Component name, Predicate<T> keeps) {
         String key() { return group + "/" + id; }
@@ -68,12 +68,15 @@ public final class ListSearch<T> {
     /** The rows the search and the filters keep, in their own order. */
     public List<T> kept() { return kept; }
 
+    /** Whether any filter is on. */
+    protected boolean narrowing() { return !on.isEmpty(); }
+
     /** Whether anything is typed or any filter is on. */
     public boolean active() { return !typed.isBlank() || !on.isEmpty(); }
 
     /** Draws the line and the filters across {@code w} and sifts {@code all}; returns the y under them. */
     public int draw(GuiGraphics g, Font font, int x, int y, int w, List<T> all, List<Filter<T>> filters, Hot hot) {
-        List<Filter<T>> useful = filters.stream().filter(f -> on.contains(f.key()) || splits(all, f)).toList();
+        List<Filter<T>> useful = filters.stream().filter(f -> on.contains(f.key()) || splits(count(f, all), all)).toList();
         on.retainAll(useful.stream().map(Filter::key).collect(Collectors.toSet()));
         int chips = useful.size() * CHIP;
         boolean beside = w - chips - 6 >= LEAST_FIELD;
@@ -84,10 +87,18 @@ public final class ListSearch<T> {
             chip(g, f, all, cx, cy, hot);
             cx += CHIP;
         }
-        Search search = Search.of(typed);
-        kept = all.stream().filter(row -> passes(row, useful) && (search.empty() || search.finds(found.computeIfAbsent(row, words)))).toList();
+        kept = sift(all, typed, row -> passes(row, useful));
         return y + (chips == 0 || beside ? 14 : 28);
     }
+
+    /** The rows the words and the filters keep. */
+    protected List<T> sift(List<T> all, String typed, Predicate<T> filters) {
+        Search search = Search.of(typed);
+        return all.stream().filter(row -> filters.test(row) && (search.empty() || search.finds(found.computeIfAbsent(row, words)))).toList();
+    }
+
+    /** How many rows a filter keeps; asked as each is drawn. */
+    protected long count(Filter<T> f, List<T> all) { return all.stream().filter(f.keeps()).count(); }
 
     private void line(GuiGraphics g, Font font, int x, int y, int w, Hot hot) {
         if (box == null) {
@@ -97,6 +108,7 @@ public final class ListSearch<T> {
             box.setTextColor(INK);
             box.setMaxLength(40);
             box.setHint(hint.copy().withStyle(s -> s.withColor(FADED & 0xFFFFFF)));
+            box.setValue(typed);
             box.setResponder(q -> {
                 if (!q.equals(typed)) changed();
                 typed = q;
@@ -122,13 +134,11 @@ public final class ListSearch<T> {
         g.pose().scale(0.625f, 0.625f, 1f);
         g.renderItem(new ItemStack(f.icon()), 0, 0);
         g.pose().popPose();
-        long n = all.stream().filter(f.keeps()).count();
+        long n = count(f, all);
         hot.add(x, y, CHIP - 1, CHIP - 1, () -> toggle(f), List.of(f.name(), Component.literal(Long.toString(n)).withStyle(ChatFormatting.GRAY)));
     }
 
-    private static <T> boolean splits(List<T> all, Filter<T> f) {
-        return all.stream().anyMatch(f.keeps()) && !all.stream().allMatch(f.keeps());
-    }
+    private static boolean splits(long kept, List<?> all) { return kept > 0 && kept < all.size(); }
 
     /** Kept by at least one filter of every group that has one on. */
     private boolean passes(T row, List<Filter<T>> filters) {
@@ -146,9 +156,14 @@ public final class ListSearch<T> {
         changed();
     }
 
+    public String typed() { return typed; }
+
     /** Searches for {@code words}, as if they had been typed. */
     public void find(String words) {
-        if (box == null) return;
+        if (box == null) {
+            typed = words;
+            return;
+        }
         on.clear();
         box.setValue(words);
         changed();
@@ -160,7 +175,8 @@ public final class ListSearch<T> {
         changed();
     }
 
-    private void changed() {
+    /** The words or the filters changed. */
+    protected void changed() {
         scrolls.forEach(ListScroll::home);
         reread();
     }

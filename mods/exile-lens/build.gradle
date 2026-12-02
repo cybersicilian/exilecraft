@@ -99,9 +99,9 @@ configurations {
 }
 
 dependencies {
-    // EMI (the pin in pack/mods/emi.pw.toml), for the "@emi" tour step (LensEmi). Optional: the client that runs
-    // the tour brings EMI; Lens only names it behind ModList.isLoaded("emi").
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // Exile Core, for the "@recipes" tour step (LensRecipes). Optional: Lens only names it behind
+    // ModList.isLoaded("exile_core").
+    compileOnly project(':exile-core')
 
     if (!lensPack) {
         // The world generation stack, as pinned in pack/mods/ (Modrinth version ids). Create: Let The Adventure Begin

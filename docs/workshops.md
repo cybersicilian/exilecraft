@@ -47,7 +47,7 @@ appliances (docs/workshops-in-the-world.md).
 | Appliances | `ApplianceBlock` (its `Look`: working and done particles, sounds), `ApplianceBlockEntity` (the batch, products, funnel output), `Batch`, `client/ApplianceRenderer` |
 | The rack | `WorkshopRack.java` on the stump's `crafting/client/CardRack` and `RackPayloads`, through `crafting/RackHost` |
 | Progression guard | `tools/progression/check_workshops.py` against `docs/progression/workshops-baseline.json` |
-| Recipe viewer | one EMI category per table (`ExileEmiPlugin.workshops`), with the kinds as tooltips (`exile_core.emi.workshop.<domain>.kind.<kind>`) |
+| Recipe viewer | one kind of recipe page per table (`CorePages`), with the kinds as tooltips (`exile_core.recipes.workshop.<domain>.kind.<kind>`) |
 
 A recipe whose result or byproduct item is missing is skipped, so a domain can name optional mods' items. `smoke` is
 air pollution added to the chunk per batch. `perks` maps a skill node id to `half_time`, `half_smoke` or `one_more`,

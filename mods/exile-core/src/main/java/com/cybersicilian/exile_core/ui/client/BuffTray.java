@@ -33,7 +33,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * Your buffs on the inventory: a dark tray hung under the panel ({@link BuffLayout}), one well each with its icon,
  * its level and its time, harmful ones last in red wells; point at one for its name and what it does. On every
  * inventory view ({@link InventoryViews}) and every screen vanilla draws effects on (creative, Curios'), in place of
- * vanilla's and EMI's frames ({@code mixin/EffectsInTrayMixin}).
+ * vanilla's frames ({@code mixin/EffectsInTrayMixin}).
  */
 public final class BuffTray {
     private static final ResourceLocation SHEET = sprite("sheet"), SLOT = sprite("slot");
