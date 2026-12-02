@@ -20,6 +20,9 @@ public final class WildFeatures {
     /** A biome's own ground without a surface rule (#1659): layers, strata and dunes drawn from data (GroundCoverConfig). */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.ground.GroundCoverFeature> GROUND_COVER =
             FEATURES.register("ground_cover", com.cybersicilian.exile_wilderness.world.ground.GroundCoverFeature::new);
+    /** Moss on rocks' and thick trunks' shaded side (#1785). */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.moss.ShadeMossFeature> SHADE_MOSS =
+            FEATURES.register("shade_moss", com.cybersicilian.exile_wilderness.world.moss.ShadeMossFeature::new);
     /** The globe's layer seams (#1574): bedrock turned to seam where a floor or roof opens onto another layer. */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature> LAYER_SEAMS =
             FEATURES.register("layer_seams", com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature::new);

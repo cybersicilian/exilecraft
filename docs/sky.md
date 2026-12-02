@@ -123,6 +123,15 @@ Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphe
 - Rules: `libs/exile-rules` `weather/DawnMist` and `weather/Rainbow` (`DawnMistRainbowTest`). Drawing: Exile Wilderness
   `client/sky/DawnMistClient`, `client/sky/RainbowClient`. The mist reads sixteen heights a second, and only at dawn.
 
+## Moss on the shaded side (#1785)
+
+Rock faces and thick trunks in damp, mild country carry moss on the side away from the sun's path: toward the Foundry
+north of the equator, toward the rim south of it (`ShadedSide` in `libs/exile-rules` `sky/`, checked against the noon sun
+in `ShadedSideTest`). It thins toward the equator and is not laid within about 6 degrees of it. Exile Wilderness
+`world/moss/ShadeMossFeature` lays it once a chunk in the last generation step, on `#exile_wilderness:moss_rock` and on
+logs at least two across. The moss is Immersive Weathering's thin layer, the one owner of moss; without that mod none is
+laid. Land generated before this keeps its bare rocks.
+
 ## Where the code lives
 
 - `libs/exile-rules` `sky/`: `Sky` (the planet, calibration, views, time of day, waking), `SkyCalibration` (Earth's
