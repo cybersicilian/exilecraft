@@ -22,6 +22,7 @@
   "foxfire_stem": ["4f5d63", "7f9196", "b3c4c4", "dde9e4"],
   "foxfire_skin": ["0c1c2c", "13283c", "1a344c", "22415a", "2b4f68"],
   "glowworm_silk": ["5f7f88", "8fb1b8", "b8d6da", "e2f3f2"],
+  "sulphur_shelf": ["6a2a0c", "9c3d10", "cf5c16", "ea8420", "f4b434", "f9db6a"],
   "spore_hide": ["13293a", "1a3a4e", "214d63", "2a6378", "357b8d", "4594a2"],
   "stake": ["211b17", "302822", "41372e", "554a3e", "6b5f50"],
   "withy_bark": ["2a1f16", "3c2d1f", "52402a", "685335", "7d6641", "937a50", "a88f62"],
@@ -237,6 +238,11 @@
    {"out": "block/foxfire_cap", "draw": "foxfire_cap", "compare": "block/red_mushroom_block"},
    {"out": "item/glowworm", "draw": "glowworm", "compare": "item/glow_ink_sac"},
    {"out": "entity/glowworm", "draw": "glowworm_entity", "compare": "item/glow_berries"}
+  ]},
+  {"name": "fogwood", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "_doc": "The Fogwood's own (#1709): designs_fogwood.py. The sulphur shelf's model and data are hand-written beside it.", "members": [
+   {"out": "block/sulphur_shelf_top", "draw": "sulphur_shelf_top", "compare": "block/red_mushroom_block"},
+   {"out": "block/sulphur_shelf_under", "draw": "sulphur_shelf_under", "compare": "block/mushroom_block_inside"},
+   {"out": "item/sulphur_shelf", "draw": "sulphur_shelf", "compare": "item/brown_mushroom"}
   ]},
   {"name": "dye_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "_doc": "The eighteen rare dye plants (#1536) and cochineal (#1533): designs_dyeplants.py; models, loot and worldgen from mods/exile-wilderness/tools/gen_dye_plants.py.", "members": [
    {"out": "block/pearlrush", "draw": "pearlrush", "compare": "block/short_grass"},

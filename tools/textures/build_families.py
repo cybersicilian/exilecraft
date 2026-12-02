@@ -38,12 +38,13 @@ from designs_redwood_items import DESIGNS as REDWOOD_ITEMS  # noqa: E402
 from designs_palms import DESIGNS as PALM_DESIGNS  # noqa: E402
 from designs_fruitwoods import DESIGNS as FRUITWOOD_DESIGNS  # noqa: E402
 from designs_dyeplants import DESIGNS as DYEPLANT_DESIGNS  # noqa: E402
+from designs_fogwood import DESIGNS as FOGWOOD_DESIGNS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
 import blockdata  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DESIGNS = {**DESIGNS, **WILD_DESIGNS, **HOLLOW_DESIGNS, **TOWN_DESIGNS, **REDWOOD_ITEMS, **PALM_DESIGNS, **FRUITWOOD_DESIGNS,
-           **DYEPLANT_DESIGNS}
+           **DYEPLANT_DESIGNS, **FOGWOOD_DESIGNS}
 DIRS = ("north", "south", "east", "west", "up", "down")
 
 
