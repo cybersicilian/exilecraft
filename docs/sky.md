@@ -23,6 +23,8 @@ it, and day and night follow the sun over you, not one world clock.
   | Hearthwatch, 7th of Longnight | longest night (winter solstice) | the sun circles 23.4° down |
 
   Away from the poles the days lengthen toward summer and toward the pole; the south has its summer in Longnight.
+  Ian, 2026-12-02: seasons are meant to differ by hemisphere too. Serene Seasons' season is still one for the world
+  ([#1786](https://github.com/cybersicilian/exilecraft/issues/1786)).
 - **New worlds wake on the 1st of Sowing** (Serene Seasons `starting_sub_season = 2`), a week before the equinox: at
   the Foundry the sun stands 5.5° under the horizon, so the Wake opens in twilight, too bright for monsters in the open,
   and the midnight sun rises a week later.

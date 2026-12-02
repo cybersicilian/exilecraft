@@ -37,7 +37,7 @@ public final class FeaturedFixture {
         return new RealmFixture.Setup(lands, c, g, Genesis.world(lands, g, c));
     }
 
-    static List<Genesis.Quota> quotas(double[][] p) {
+    public static List<Genesis.Quota> quotas(double[][] p) {
         Map<CultureId, Set<LandId>> home = new HashMap<>();
         for (int i = 0; i < p.length; i++) home.computeIfAbsent(RealmFixture.peopleAt(p[i]), k -> new TreeSet<>()).add(new LandId(i));
         return List.of(

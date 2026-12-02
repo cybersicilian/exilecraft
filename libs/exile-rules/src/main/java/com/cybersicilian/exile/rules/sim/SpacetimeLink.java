@@ -14,8 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * SpacetimeDB over plain HTTP: an identity, reducer calls, and reads of public views by SQL (there is no Java SDK). Numbers
- * come back as doubles, so a database it reads sends no 64-bit hashes and no doubles that must keep their bits.
+ * SpacetimeDB over plain HTTP: an identity, reducer calls, and reads of public views by SQL (there is no Java SDK).
+ * Whole numbers come back exact, 64-bit ones too; doubles may lose bits, so a database it reads sends none that matter.
  */
 public final class SpacetimeLink implements SimWire {
     private static final Duration CONNECT = Duration.ofSeconds(10);

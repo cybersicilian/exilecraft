@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **the spike (locally and on Maincloud) and the realm rules in Rust are done (2026-12-02); no game code yet.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **the realm rules in Rust, the module and the game's link are done (2026-12-02), on a local server; nothing is on Maincloud, and no world uses it until #1421 and #1423.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -53,14 +53,18 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 - **One database, many worlds.** Every row carries its world's id, and a world belongs to the identity that created it.
   Reducers check the caller. Tables are private, and views show a caller only its own worlds, so plots stay secret.
   Reducers in one database run one at a time, so none may run long.
-- **The game's link** is one service in Exile Core, `ExileServices.sim()`. There is no Java SDK, so it is
-  `java.net.http`: reducer calls over HTTP (`POST /v1/database/:name/call/:reducer`), rows over the `v1.json` WebSocket.
-  It never runs on a tick, and waits on nothing. No doubles on the wire.
-- **Events are taken in, then let go.** The game's view holds only events after the last turn it acknowledged; the rest
-  of the Chronicle is read when a page asks for it.
-- **Deeds go through an outbox** saved with the world, each with its own id. The module ignores an id it has seen, so a
-  call whose outcome is unknown is simply sent again.
-- **The game's calendar is the clock.** The module advances a world only to the day the game reports. Nothing happens
+- **The game's link** is one service in Exile Core, `ExileServices.sim()`, off until `config/exile_core-sim.toml` names a
+  server. There is no Java SDK, so it is `java.net.http`: reducer calls (`POST /v1/database/:name/call/:reducer`) and SQL
+  reads of the caller's views (`POST …/sql`). No WebSocket: only the game turns its own world, so nothing arrives that it
+  did not ask for. Its own thread does the asking; a tick only takes in what came back (`SimEvents`).
+- **A season is one row**, its events as JSON. The view shows the last season turned, or the ones last asked for
+  (`look`, at most 400), so a long Chronicle costs a turn nothing.
+- **Each world has its own identity**, made with it. Its token is kept in the world's save, so whoever has the save has
+  the world, and a copied save shares the original's ledger ([#1774](https://github.com/cybersicilian/exilecraft/issues/1774)).
+- **Deeds and turns go through an outbox** saved with the world, each deed with its own id, and stay there until their
+  season has come back. The module ignores an id or a turn it has had, so a call whose outcome is unknown is simply sent
+  again. A deed it refuses is dropped with a line in the log.
+- **The game's calendar is the clock.** The module advances a world only by the season the game reports (#1423). Nothing happens
   while the server is off, and nothing ticks, which is also what keeps Maincloud cheap.
 - **Unreachable is a mode.** The off-screen world stands still, deeds wait in the outbox, lines near players and the
   measured clock run as they do now, and text falls back to templates. A new world needs the link once, for its history.
@@ -77,7 +81,7 @@ Ian, 2026-12-02: "I would of course like a web view where I can see the simulati
 
 1. **Recorded histories**: done. A map and tables through time over the golden histories; no server.
 2. **Any season exactly**: the rules crate in Wasm folds the events between snapshots, so the page has no copy of the rules.
-3. **A live world**, with #1755: the same rows the game reads, over the WebSocket, read-only.
+3. **A live world**: the same rows the game reads, read-only.
 4. **On the real map**: holdings on the world map export ([worldmap.md](worldmap.md)), once real worlds have lands (#1420, #1421).
 5. **Factory lines** nobody is near, as one more table (#1757).
 
@@ -119,8 +123,12 @@ Mac was busy (load average about 30), so times are rough.
 | How big may a call be? | 2 MB over HTTP, as locally |
 | What does it cost? | **Not known.** A turn's header reports about 3,700 units of energy and a second of work about 8 billion, but Maincloud charges for bytes scanned, written and sent, which the header leaves out, and the real charge shows only on a signed-in dashboard |
 
-Still open: the charge for a played world, read from the dashboard in
-[#1755](https://github.com/cybersicilian/exilecraft/issues/1755), and rewind, which is untried.
+Still open: the charge for a played world, read from the dashboard once one is published.
+
+**The module** (2026-12-02, local, [its README](../libs/exile-sim/module/README.md)): 1,200 seasons of history in 7.8 s,
+the same events as the Java's golden history; a season 32 ms over HTTP; the ledger after it (224 KB, 298 sites) read in
+29 ms. Through the game's own link: the history, a Starfall and a season on reported towns end in the Java's exact
+records, a cut link loses nothing, an older save rewinds, and a second identity sees nothing (`SimLiveTest`).
 
 ## Phases
 
@@ -131,8 +139,9 @@ fixtures the Java prints, before any Java is deleted.
 2. **Realm rules in Rust** (L): done 2026-12-02, [libs/exile-sim/rules](../libs/exile-sim/rules/README.md), from
    6,644 lines of Java. Its README has the golden histories and how to change a rule while the Java is the truth.
    Left in Java on purpose: spelling names, which no event carries. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
-3. **The module and the link** (L): tables, worlds, the turn, history in slices, `ExileServices.sim()`, outbox, rewind.
-   #1421 and #1423 build on this. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
+3. **The module and the link** (L): done 2026-12-02, [libs/exile-sim/module](../libs/exile-sim/module/README.md) and
+   `rules.sim` in `libs/exile-rules`. #1421 and #1423 build on it. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
+   Before Maincloud: who may make worlds, [#1773](https://github.com/cybersicilian/exilecraft/issues/1773).
 4. **Story rules in Rust** (L): 3,833 lines of Java `story`, last because sessions are still extending it; then the
    Java of both packages goes. Skald ([quest-script.md](quest-script.md), #1722) compiles scripts to Java today: its IR
    JSON runs in the module, and whether it also needs a Rust target is settled here. [#1756](https://github.com/cybersicilian/exilecraft/issues/1756)
@@ -149,4 +158,5 @@ Until phase 4, the Java rules are the truth, and work on them goes on as before.
 4. Singleplayer and dev worlds get their own identity in the same database. GameTests run without the link.
 5. A new world that can't reach Maincloud waits and says so, rather than being made without a past.
 6. Nothing is published to Maincloud until Ian says so.
-7. The web view is Ian's: it shows everything, plots included, so players get no access to it.
+7. A world's token is kept in its save, not on the machine, so a world moved to another computer keeps its history.
+8. The web view is Ian's: it shows everything, plots included, so players get no access to it.
