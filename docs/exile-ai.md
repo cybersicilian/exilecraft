@@ -172,7 +172,7 @@ history told.
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
 - **The test.** `StoryDirectorTest` prints seed 2027: 19 questlines (8 kinds plus order lines), none turned down,
-  read and planned in well under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 21 questlines, and nine
+  read and planned in well under a second. Seeds 7, 11, 2027, 3 and 42 each give 14 to 20 questlines, and nine
   archetypes fire across them. Investigation needs a pact broken between two living houses and has not fired yet.
   The same seed gives the same questlines.
 - **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
