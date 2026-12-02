@@ -321,9 +321,11 @@ public final class BestiaryPage {
     private void size(GuiGraphics g, Font font, Page p, LivingEntity model, int x, int y, int w, int h) {
         LocalPlayer you = Minecraft.getInstance().player;
         float tall = model.getBbHeight(), wide = model.getBbWidth();
+        PlateInk.Box drawn = plates.reach(p.entity(), model, BestiaryPlates.FRONT);
+        float high = Math.max(tall, drawn.y1() - drawn.y0()), across = Math.max(wide, drawn.x1() - drawn.x0()), under = Math.max(0, drawn.y1());
         float yours = you == null ? 0 : you.getBbHeight(), yourW = you == null ? 0 : you.getBbWidth();
         int ground = y + h - 14, x0 = x + 9;
-        float s = Math.min((ground - y - 8) / Math.max(0.5f, Math.max(tall, yours)), (w - 22) / (wide + yourW + 0.8f));
+        float s = Math.min((ground - y - 8) / Math.max(0.5f, Math.max(high, yours)), (w - 22) / (across + yourW + 0.8f));
         int every = s >= 8 ? 1 : s >= 2 ? 5 : 10;
         g.vLine(x0 - 4, y + 4, ground, FADED);
         for (int block = 0; ground - block * s > y + 4; block += every) {
@@ -331,9 +333,9 @@ public final class BestiaryPage {
             g.hLine(x0 - 4, x0 - (block % (every * 5) == 0 ? 0 : 2), ty, FADED);
         }
         g.hLine(x0 - 4, x + w - 5, ground, FADED);
-        float room = w - 14, used = (wide + yourW + 0.6f) * s, left = x0 + 2 + Math.max(0, (room - used) / 2);
+        float room = w - 14, used = (across + yourW + 0.6f) * s, left = x0 + 2 + Math.max(0, (room - used) / 2);
         if (you != null) plates.add("you", you, x + 2, y + 2, w - 4, h - 4, left + yourW * s / 2, ground, s, BestiaryPlates.FRONT);
-        plates.add(p.entity(), model, x + 2, y + 2, w - 4, h - 4, left + (yourW + 0.6f + wide / 2) * s, ground, s, BestiaryPlates.FRONT);
+        plates.add(p.entity(), model, x + 2, y + 2, w - 4, h - 4, left + (yourW + 0.6f + across / 2 - (drawn.x0() + drawn.x1()) / 2) * s, ground - under * s, s, BestiaryPlates.FRONT);
         Component caption = tr("bestiary.size", round(tall), round(wide));
         LedgerInk.text(g, font, caption, x + (w - font.width(caption)) / 2, y + h - 11, FADED);
     }

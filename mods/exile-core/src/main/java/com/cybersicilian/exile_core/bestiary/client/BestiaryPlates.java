@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.bestiary.client;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -35,6 +36,7 @@ final class BestiaryPlates {
 
     private final List<Figure> figures = new ArrayList<>();
     private final Set<String> unrenderable = new HashSet<>();
+    private final Map<String, PlateInk.Box> reaches = new HashMap<>();
     private final Map<String, LivingEntity> models = new LinkedHashMap<>(MODELS, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, LivingEntity> eldest) { return size() > MODELS; }
@@ -59,34 +61,48 @@ final class BestiaryPlates {
         return null;
     }
 
-    /** Page units to a block at which the creature fills most of a frame. */
-    static float fit(LivingEntity who, int w, int h) {
-        return Math.min(w * 0.72f / Math.max(0.1f, who.getBbWidth()), h * 0.78f / Math.max(0.1f, who.getBbHeight()));
+    /** How far the creature's drawing reaches round its feet, in blocks, turned to {@code yaw}; y runs down the page. */
+    PlateInk.Box reach(String id, LivingEntity who, float yaw) {
+        return reaches.computeIfAbsent(id + " " + yaw, k -> {
+            List<Vector2f> seen = points(id, who, 0, 0, 1, yaw);
+            float half = who.getBbWidth() / 2;
+            return seen.isEmpty() ? new PlateInk.Box(-half, -who.getBbHeight(), half, 0) : PlateInk.Box.of(seen);
+        });
     }
 
-    /** Stands the creature in a frame, as large as fits, turned to {@code yaw}. */
-    void stand(String id, LivingEntity who, int x, int y, int w, int h, float yaw) {
-        float s = fit(who, w, h);
-        add(id, who, x, y, w, h, x + w / 2f, y + h / 2f + who.getBbHeight() * s / 2, s, yaw);
+    /** Stands the creature in the middle of a frame, as large as fits, turned to {@code yaw}. */
+    void stand(String id, LivingEntity who, int x, int y, int w, int h, float yaw) { figures.add(figure(id, who, x, y, w, h, yaw)); }
+
+    private Figure figure(String id, LivingEntity who, int x, int y, int w, int h, float yaw) {
+        PlateInk.Box reach = reach(id, who, yaw);
+        float s = Math.min(w * 0.92f / Math.max(0.1f, reach.x1() - reach.x0()), h * 0.92f / Math.max(0.1f, reach.y1() - reach.y0()));
+        float cx = x + w / 2f - s * (reach.x0() + reach.x1()) / 2, feet = y + h / 2f - s * (reach.y0() + reach.y1()) / 2;
+        return new Figure(id, who, x, y, w, h, cx, feet, s, yaw);
     }
 
-    /** Where each point of the creature lands on the page, stood as {@link #stand} stands it; none when it cannot be drawn. */
+    /** Points all over the creature, where they land on the page, stood as {@link #stand} stands it; none when it cannot be drawn. */
     List<Vector2f> outline(String id, LivingEntity who, int x, int y, int w, int h, float yaw) {
-        float s = fit(who, w, h);
-        Figure f = new Figure(id, who, x, y, w, h, x + w / 2f, y + h / 2f + who.getBbHeight() * s / 2, s, yaw);
-        PlateInk.Points pen = new PlateInk.Points(x, y, x + w, y + h);
-        PoseStack at = new PoseStack();
-        at.translate(f.cx, f.feet, 0);
-        at.scale(s, s, -s);
-        at.mulPose(new Quaternionf().rotateZ((float) Math.PI));
+        Figure f = figure(id, who, x, y, w, h, yaw);
+        return points(id, who, f.cx, f.feet, f.perBlock, yaw);
+    }
+
+    private List<Vector2f> points(String id, LivingEntity who, float cx, float feet, float s, float yaw) {
+        Figure f = new Figure(id, who, 0, 0, 0, 0, cx, feet, s, yaw);
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
+        List<Vector2f> out = new ArrayList<>();
         posed(f, () -> {
+            PlateOutline pen = new PlateOutline(dispatcher.getRenderer(who).getTextureLocation(who));
+            PoseStack at = new PoseStack();
+            at.translate(cx, feet, 0);
+            at.scale(s, s, -s);
+            at.mulPose(new Quaternionf().rotateZ((float) Math.PI));
             dispatcher.overrideCameraOrientation(new Quaternionf().rotateY((float) Math.PI));
             dispatcher.setRenderShadow(false);
-            dispatcher.render(who, 0, 0, 0, 0f, 1f, at, type -> pen, LightTexture.FULL_BRIGHT);
+            dispatcher.render(who, 0, 0, 0, 0f, 1f, at, pen::pen, LightTexture.FULL_BRIGHT);
             dispatcher.setRenderShadow(true);
+            out.addAll(pen.points());
         });
-        return unrenderable.contains(id) ? List.of() : pen.at;
+        return out;
     }
 
     void add(String id, LivingEntity who, int x, int y, int w, int h, float cx, float feet, float perBlock, float yaw) {
