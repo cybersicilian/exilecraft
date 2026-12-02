@@ -2,6 +2,8 @@ package com.cybersicilian.exile_wilderness.world.sea;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.mixin.RandomStateAccessor;
+import com.cybersicilian.exile_wilderness.world.globe.SphereCommands;
+import com.cybersicilian.exile_wilderness.world.globe.SphereFields;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -10,8 +12,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
 
 /**
@@ -31,7 +35,11 @@ public final class SeaWiring {
     private SeaWiring() {
     }
 
-    public static void install(ServerLevel level, BoundarySea sea) {
+    /**
+     * @param onSphere read every 2D field at the sphere point (docs/globe.md § Generated on the sphere, #1614), on the
+     *                 sphere the sea's pole makes; else the fields lie on the flat map
+     */
+    public static void install(ServerLevel level, BoundarySea sea, boolean onSphere) {
         if (!sea.on() || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator noise)) {
             return;
         }
@@ -61,8 +69,19 @@ public final class SeaWiring {
         } finally {
             ACTIVE.remove();
         }
-        ((RandomStateAccessor) (Object) state).exile$setRouter(fresh.router());
-        ((RandomStateAccessor) (Object) state).exile$setSampler(fresh.sampler());
+        NoiseRouter router = fresh.router();
+        Climate.Sampler sampler = fresh.sampler();
+        if (onSphere) {
+            SphereFields.Sphering ball = SphereFields.onSphere(sea.sphere());
+            router = ball.router(router);
+            sampler = ball.sampler(sampler);
+            com.cybersicilian.exile_wilderness.world.sky.SkyWiring.reroute(ball::function);
+            ExileWilderness.LOGGER.info("Fields on the ball (a sphere of radius {}): {}.", Math.round(sea.sphere()),
+                    ball.census());
+        }
+        SphereCommands.remember(fresh, sea.sphere(), sea.radius(), onSphere);
+        ((RandomStateAccessor) (Object) state).exile$setRouter(router);
+        ((RandomStateAccessor) (Object) state).exile$setSampler(sampler);
         com.cybersicilian.exile_wilderness.world.sky.SkyWiring.logged();
         ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, over the south"
                 + " pole at {} (a sphere of radius {}).", target.location(), sea.radius() - sea.shore(), sea.radius(),

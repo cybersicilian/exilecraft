@@ -76,6 +76,9 @@ public final class ExileWilderness {
         // The Boundary Seas past the land's circle, and sailing over the square's edge to the opposite one (2026-12-01).
         com.cybersicilian.exile_wilderness.world.sea.SeaContinents.register(modBus);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.sea.SeaWrap::onPlayerTick);
+        // Fields on the ball (docs/globe.md § Generated on the sphere, #1614): the sphere noise types and their bench.
+        com.cybersicilian.exile_wilderness.world.globe.SphereFields.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.SphereCommands::register);
         // The globe's layers (docs/globe.md, #1574, #1575): down through a floor, up through a roof, through the Core.
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onEntityTick);

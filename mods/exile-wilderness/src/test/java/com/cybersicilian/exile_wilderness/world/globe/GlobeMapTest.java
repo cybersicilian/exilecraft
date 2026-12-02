@@ -139,4 +139,27 @@ class GlobeMapTest {
         assertEquals(GlobeMap.chord2For(d, BALL), GlobeMap.chord2(GlobeMap.toSphere(0, 0, BALL), GlobeMap.toSphere(d, 0, BALL)), 1e-6);
         assertTrue(GlobeMap.chord2For(d + 1, BALL) > GlobeMap.chord2For(d, BALL), "chords grow with the arc");
     }
+
+    /**
+     * #1614's done check, its geometry: a chunk at r 9,000 and the one 16 blocks round the parallel on the ball, about
+     * 144 blocks (9x) round on the map. The fields read at toSphere, which lies on the ball and matches the globe
+     * tool's sphere.js (the same formula; a point checked by hand from node is pinned here).
+     */
+    @Test
+    void nineThousandOutTheNeighbourRoundTheParallelIsNineTimesFurtherOnTheMap() {
+        double r = 9000;
+        double turn = 16 / (BALL * Math.sin(r / BALL));
+        double[] b = {r * Math.sin(turn), r * Math.cos(turn)};
+        assertEquals(16, GlobeMap.arc(0, r, b[0], b[1], BALL), 1e-3, "one chunk apart on the ball");
+        assertEquals(8.99, r * turn / 16, 0.01, "nine chunks apart on the map");
+        assertEquals(1 / GlobeMap.areaScale(r, BALL), r * turn / 16, 1e-9);
+        double[] p = GlobeMap.toSphere(b[0], b[1], BALL);
+        assertEquals(BALL, Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]), 1e-9, "on the ball");
+        double k = GlobeMap.areaScale(r, BALL);
+        assertArrayEquals(new double[] {b[0] * k, GlobeMap.sphereY(r, BALL), b[1] * k}, p, 1e-9);
+        assertArrayEquals(SPHERE_JS_AT_0_9000, GlobeMap.toSphere(0, 9000, BALL), 1e-9, "sphere.js toSphere(0, 9000)");
+    }
+
+    /** node: toSphere(0, 9000) from tools/globe/js/sphere.js. */
+    private static final double[] SPHERE_JS_AT_0_9000 = {0, -3027.721769906716, 1001.3100838566164};
 }

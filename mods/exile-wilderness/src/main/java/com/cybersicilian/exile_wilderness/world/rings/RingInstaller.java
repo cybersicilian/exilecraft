@@ -96,7 +96,9 @@ public final class RingInstaller {
             sea = json.has("boundary_sea") ? BoundarySea.parse(json.getAsJsonObject("boundary_sea"), borderRadius)
                     : BoundarySea.NONE;
             rings.setSea(sea);
-            SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
+            // Before the niches are sampled: they see the coast too, and the fields on the ball (#1614).
+            boolean onSphere = json.has("generated_on_sphere") && json.get("generated_on_sphere").getAsBoolean();
+            SeaWiring.install(level, sea, onSphere);
             RingLayout layout = new RingLayout(rings.seed,
                     intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
                     intOr(json, "anchors_per_biome", 2), list);
@@ -117,7 +119,8 @@ public final class RingInstaller {
             }
             int sampleRadius = Math.max(borderRadius, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
             rings.setNiches(RingNiches.sample(rings.delegate(), level.getChunkSource().randomState().sampler(),
-                    sampleRadius, 384, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
+                    sampleRadius, 384, onSphere && sea.on() ? sea.sphere() : 0,
+                    b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
             ExileWilderness.LOGGER.info("Overworld rings: {} biome niches sampled in {} ms.", rings.niches().size(),
                     (System.nanoTime() - t0) / 1_000_000);
             t0 = System.nanoTime();

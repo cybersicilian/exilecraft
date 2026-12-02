@@ -100,6 +100,14 @@ public final class SkyWiring {
                 Welkin.FLOOR, Welkin.SEA_TOP);
     }
 
+    /** For SeaWiring, when the fields go onto the ball (#1614): the lift and the natural ground follow them. */
+    public static void reroute(UnaryOperator<DensityFunction> fields) {
+        DensityFunction up = lifted;
+        DensityFunction was = natural;
+        lifted = up == null ? null : fields.apply(up);
+        natural = was == null ? null : fields.apply(was);
+    }
+
     /** For SeaWiring, after its pass: says what the wiring did. */
     public static void logged() {
         Lift s = config.uplift();

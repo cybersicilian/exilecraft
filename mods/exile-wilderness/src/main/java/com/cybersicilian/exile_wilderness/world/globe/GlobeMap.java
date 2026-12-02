@@ -70,11 +70,20 @@ public final class GlobeMap {
         return Math.max(0, Math.sin(r / sphereRadius) / (r / sphereRadius));
     }
 
-    /** The point on the ball (blocks, +Y toward the Foundry) a map position stands for. */
+    /**
+     * The point on the ball (blocks, +Y toward the Foundry) a map position stands for. SphereNoise and SphereShift
+     * unroll it on their hot path, from {@link #areaScale} and {@link #sphereY} (with sqrt for hypot: the same to
+     * an ulp, which only matters to an arc between near-antipodes).
+     */
     public static double[] toSphere(double x, double z, double sphereRadius) {
         double r = Math.hypot(x, z);
         double t = areaScale(r, sphereRadius);
-        return new double[] {x * t, sphereRadius * Math.cos(r / sphereRadius), z * t};
+        return new double[] {x * t, sphereY(r, sphereRadius), z * t};
+    }
+
+    /** How far toward the Foundry's pole a point {@code r} out lies on the ball: R cos(r/R). */
+    public static double sphereY(double r, double sphereRadius) {
+        return sphereRadius * Math.cos(r / sphereRadius);
     }
 
     /** The map position of a point on the ball (any length; only its direction counts). The south pole maps due south. */

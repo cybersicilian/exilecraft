@@ -63,7 +63,14 @@ Content laid out on the flat map comes back onto the ball as slivers pinched int
 roads and spacing all fan in round the Rising. So every generator works on the ball, and the map only draws it:
 
 1. **Fields on the ball.** Terrain, climate and warp noise are sampled at the sphere point `toSphere(x, z)`, not at
-   (x, z) (#1614).
+   (x, z) (#1614). Done in `world/globe/SphereFields`, switched on by `generated_on_sphere` in rings/overworld.json:
+   once the overworld's router is wired (SeaWiring), every 2D noise leaf in it becomes `exile_wilderness:on_sphere`
+   (vanilla's `shifted_noise` and `noise` with y_scale 0, Tectonic's `config_noise`) and the warp (`shift_x`,
+   `shift_z`) becomes `exile_wilderness:sphere_shift`. Continentalness, erosion, ridges, temperature, vegetation,
+   Tectonic's islands and regions and the terrain's detail noises all move; 3D noises (caves, aquifers, veins) stay
+   per block. Every cache above a leaf stays where it was, and the new leaf depends on its column alone, so the
+   caches still hit. The climate sampler, the Welkin's lift and RingNiches (weighted by ball area) follow.
+   `/exile_wilderness sphere bench|check|survey` measures it against the flat map.
 2. **Great-circle distances.** Spacing, reach and path lengths are measured on the ball: `arc` for distances,
    `stepLen` for steps (#1613).
 3. **Cells on the ball.** Ring and region cells come from a 3D jittered lattice whose centres are projected onto the

@@ -32,6 +32,12 @@ public final class RingLayout implements Cells {
     final int cellSize;
     final int warp;
     final List<Ring> rings;
+
+    /** The rings, inside out. */
+    public List<Ring> rings() {
+        return rings;
+    }
+
     /** For ring k: every biome a ring up to k introduces, plus unlisted biomes once k reaches unlistedFrom. */
     final List<Set<Holder<Biome>>> allowed = new ArrayList<>();
     final Set<Holder<Biome>> listed = new HashSet<>();
