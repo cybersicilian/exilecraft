@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:44 MST, by local-agent-mode-eng-journal: Founding couples are a woman and a man, and an heirloom made for a beast slain where nobody lives keeps the kill's site, in the Java and the Rust (463f8523, #1765). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:47 MST, by local-agent-mode-eng-journal: The Bestiary's plate fixes (9aa8d72f) and plain, shared body-part names for all three books' notes (7436df9d, 85ff0971, #242, #1416). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Its 11 GameTests pass; no client look yet.
 
-2026-12-02: **The Bestiary has every creature, and every Ledger list searches and filters** (Ian; 5c1557ef, 143a7d55, f6658f52, [#242](https://github.com/cybersicilian/exilecraft/issues/242); [bestiary.md](docs/bestiary.md)): 975 pages (322 critters, own filter; forms count for their species) with accounts and notes. Tests pass; traits, folds and critters not seen in a client. Guessed facts: [#1766](https://github.com/cybersicilian/exilecraft/issues/1766).
+2026-12-02: **The Bestiary has every creature, and every Ledger list searches and filters** (Ian; 5c1557ef, 143a7d55, f6658f52, [#242](https://github.com/cybersicilian/exilecraft/issues/242); [bestiary.md](docs/bestiary.md)): 975 pages (322 critters, own filter; forms count for their species) with accounts and notes. The notes are anatomical highlights under plain, shared part names, in the Herbarium and Lapidary too (Ian; 7436df9d, 85ff0971). The page was seen in a client at 08:17; the fixes since (9aa8d72f: notes beside their parts, inked leaders, boxes that fit what is drawn), traits, folds and critters were not: Ian stopped all tours (10:13). Guessed facts: [#1766](https://github.com/cybersicilian/exilecraft/issues/1766).
 
 2026-12-02: **Waiting for a build slot is cheap** (c5c385a1, [#1706](https://github.com/cybersicilian/exilecraft/issues/1706)): eight waiting builds start 5 processes a second, not 100. Same rules and messages; `python3 tools/game-slot/test_build_slot.py` passes.
 
@@ -94,7 +94,6 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: test more heights up the column in `SeaShare.share`, then boot and export; done when an export reads 63 to 67% land by ball area, the Wake mostly land, the Foundry on land. Lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown.
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree (numbers on the issue): rerun on a quiet machine, or Ian accepts about +9%.
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot.
-- Agents (one game slot): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: the bestiary tour (check its name in the log, #1750); done when the page, filters, traits and folds are seen.
 - Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
@@ -109,6 +108,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
 - Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk); agents fix what he reports.
+- Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
@@ -243,9 +243,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 10:47 MST** · local-agent-mode-eng-journal · `h-b9e3e2` — The Bestiary's plate fixes (9aa8d72f) and plain, shared body-part names for all three books' notes (7436df9d, 85ff0971, #242, #1416). **Next:** #242: Ian opens the Bestiary in the playtest; then the held book and lectern, the level override and item art.
 - **2026-12-02 10:44 MST** · local-agent-mode-eng-journal · `h-35357d` — Founding couples are a woman and a man, and an heirloom made for a beast slain where nobody lives keeps the kill's site, in the Java and the Rust (463f8523, #1765). **Next:** #1755, the SpacetimeDB module and the game's link. **Issues:** closed #1765.
 - **2026-12-02 10:29 MST** · local-agent-mode-eng-journal · `h-aab19d` — Waiting for a build slot is cheap (c5c385a1, #1706): eight waiting builds start about 5 processes a second instead of over 100. **Next:** Nothing left.
-- **2026-12-02 10:24 MST** · local-agent-mode-eng-journal · `h-18d09a` — A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. **Next:** #1770: any season exactly (the rules crate in Wasm), then a live world with #1755. **Issues:** opened #1770.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
