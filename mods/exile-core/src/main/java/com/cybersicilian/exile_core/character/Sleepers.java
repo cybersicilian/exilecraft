@@ -68,6 +68,7 @@ public final class Sleepers {
             CharacterNet.openCreation(p, true);
         }
         ToClient.send(p, new CharacterNet.Rules(Characters.anywhere(p.getServer())));
+        CharacterNet.showFace(p, true);
     }
 
     static void onLogout(ServerPlayer p) {
@@ -197,6 +198,7 @@ public final class Sleepers {
         body.getRecipeBook().sendInitialRecipeBook(body);
         body.refreshDisplayName();
         body.refreshTabListName();
+        CharacterNet.showFace(body, false);
         Characters.reapply(body);
         SleeperRegister.get(body.getServer()).setDirty();
         NeoForge.EVENT_BUS.post(new SleeperWokeEvent(body, id, fresh));

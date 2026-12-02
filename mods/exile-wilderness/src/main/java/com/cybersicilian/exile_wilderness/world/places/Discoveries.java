@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
@@ -79,7 +80,7 @@ public final class Discoveries extends SavedData {
         boolean first = !d.firsts.contains(key);
         if (first) {
             CompoundTag e = new CompoundTag();
-            e.putString("by", player.getGameProfile().getName());
+            e.putString("by", Characters.name(player));
             e.putUUID("uuid", player.getUUID());
             e.putLong("day", server.overworld().getDayTime() / 24000L);
             d.firsts.put(key, e);

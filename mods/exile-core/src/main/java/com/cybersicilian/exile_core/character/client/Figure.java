@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.look.client.WornMesh;
+import com.cybersicilian.exile_core.mixin.character.PlayerInfoAccessor;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
 import com.cybersicilian.exile_core.vanity.client.CloakLayer;
@@ -65,7 +66,7 @@ final class Figure {
         Minecraft mc = Minecraft.getInstance();
         var uuid = mc.getUser().getProfileId();
         PlayerInfo info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(uuid);
-        return info != null ? info.getSkin() : DefaultPlayerSkin.get(uuid);
+        return info != null ? ((PlayerInfoAccessor) info).exile$ownSkin().get() : DefaultPlayerSkin.get(uuid);
     }
 
     /**

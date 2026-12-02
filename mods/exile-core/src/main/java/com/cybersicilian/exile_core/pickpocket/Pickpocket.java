@@ -242,7 +242,7 @@ public final class Pickpocket {
     private static void lift(ServerLevel level, ServerPlayer p, LivingEntity v, Session s) {
         ItemStack got = Pockets.take(level, v, s.mark(), s.slot());
         if (got.isEmpty()) return; // an empty pocket: nothing to show for it, nothing learned
-        if (!ExileSkills.has(p, CLEAN_HANDS)) LiftedMark.mark(got, Characters.idOf(v), v.getName().getString());
+        if (!ExileSkills.has(p, CLEAN_HANDS)) LiftedMark.mark(got, Characters.idOf(v), (v instanceof Player vp ? Characters.name(vp) : v.getName().getString()));
         if (!p.getInventory().add(got)) p.drop(got, false);
         NicheActs.credit(p, LIFT, BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()), 0);
     }

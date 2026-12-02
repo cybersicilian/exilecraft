@@ -443,6 +443,24 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 
 `python3 tools/skills/check_traits.py` checks that species, backgrounds, boons, flaws, icons and code agree.
 
+## Wherever you are shown
+
+A player is shown as their character: the look they built (body, boxes, species build) and the name they chose (Ian,
+2 Dec 2026: "obituary and any other surfaces should show my character as rendered; with the name I chose").
+
+- **Without the entity**: the server tells every client each online account's face (`CharacterNet.Faces`: name, species,
+  look) at login and at every wake, so `KnownFaces` draws the tab list, chat heads, player heads and any skin asked for
+  by account (`PlayerInfo#getSkin`, `SkinManager#getInsecureSkin`) in the character's look. The creation sheet's own
+  skin is still the account's.
+- **Stand-ins**: a client player made for a screen takes its account's face as it is made, so every layer draws it.
+- **The dead**: a GraveStone death keeps the character's `Likeness` (name, species, look, vanity), so its obituary,
+  grave and skull show who died, as they looked then. A death from before that shows the account's character now
+  in the obituary.
+- **Names**: the nameplate, chat and death messages (`NameFormat`); signed books; maker's marks, chronicle lines,
+  memorials, storied items, discoveries and town charters (`Characters.name`); other mods' books, letters, codices,
+  safes and parcels (Exile Compat's `names.ChosenNameMixin`, display uses only). The tab list keeps the account in grey
+  after the name; commands, logs and anything a mod compares by name keep the account's.
+
 ## Levers (data format)
 
 Species, flaws and feats carry the same `effects` object, combined per character (`Characters.effects`):
