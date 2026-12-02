@@ -3,7 +3,7 @@
     python3 tools/textures/item_drafts_bind.py <sheet> <columns> <cells.json> [--skip ns:item/name ...]
 
 cells.json lists [texture, current file] in reading order. A sprite keeps the palette ramps its current texture is drawn
-in, or takes up to four that come nearest to the draft's colours. One whose new colours stray far from its current ones
+in, or takes up to four that come nearest to the draft's colours, or failing that its own. One whose new colours stray far from its current ones
 (a wrong cell, a lost identity) is left unbound and named.
 """
 from __future__ import annotations
@@ -56,6 +56,29 @@ def nearest(part: np.ndarray) -> list[str]:
     return chosen
 
 
+def own(old: np.ndarray) -> list[list[str]]:
+    """Up to three six-shade ramps of the current texture's own colours, for one no palette ramp comes near."""
+    px = solid(old)
+    hue = lab(px)[:, 1:]
+    centres = hue[[0]]
+    while len(centres) < 3:
+        far = np.linalg.norm(hue[:, None] - centres[None], axis=2).min(1)
+        if far.max() < 18:
+            break
+        centres = np.vstack([centres, hue[far.argmax()]])
+    group = np.linalg.norm(hue[:, None] - centres[None], axis=2).argmin(1)
+    ramps = []
+    for g in np.unique(group):
+        mine = px[group == g]
+        mine = mine[np.argsort(mine.mean(1))]
+        ramps.append([bytes(mine[round(i * (len(mine) - 1) / 5)].astype(np.uint8)).hex() for i in range(6)])
+    return ramps
+
+
+def colours(ramps: list) -> list[np.ndarray]:
+    return [ramp(RAMPS[r] if isinstance(r, str) else r) for r in ramps]
+
+
 def stray(old: np.ndarray, new: np.ndarray) -> float:
     """How far each set of colours lies from the other, at worst."""
     a, b = lab(solid(old)), lab(solid(new))
@@ -78,9 +101,11 @@ def main() -> None:
         bound.append({})
         if part is None or name in args.skip:
             continue
-        ramps = kept(old) or nearest(part)
-        far = stray(old, np.array(fit(part, [ramp(RAMPS[r]) for r in ramps])))
-        if far > STRAY:
+        for ramps in (kept(old) or nearest(part), own(old)):
+            far = stray(old, np.array(fit(part, colours(ramps))))
+            if far <= STRAY:
+                break
+        else:
             print(f"left as it is: {name} (strays {far:.0f})")
             continue
         bound[-1] = {name: ramps}
