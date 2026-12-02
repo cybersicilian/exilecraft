@@ -1,5 +1,8 @@
 """Greyscale part templates for our own Tinkers tools (#144): the spear and the warhammer.
 
+The tool sprites themselves now come from ChatGPT drafts (tools/textures/tinkers_tool_drafts.py, #1794), which lie in these
+shapes' frame; this script writes the gun parts only, and its tool shapes place the modifier overlays.
+
 Run from the repo root: python3 mods/exile-tinkers/tools/part_art.py [--check] [--sheet out.png]
 
 Tinkers draws a tool as greyscale part sprites that gen_part_sprites.py recolours per material. These are our own
@@ -224,6 +227,8 @@ def sheet(images: dict[str, Image.Image]) -> Image.Image:
 def main(argv: list[str]) -> int:
     imgs, stale = outputs(), []
     for rel, img in imgs.items():
+        if rel.startswith("tool/"):  # drawn by tools/textures/tinkers_tool_drafts.py; the shapes still place overlays
+            continue
         path = os.path.join(ITEM, rel + ".png")
         buf = io.BytesIO()
         img.save(buf, "PNG")
