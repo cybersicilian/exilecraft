@@ -169,6 +169,71 @@ patch exile.heirlooms 1.0 for culture frostmarch
   accepted only if it parses, type-checks, passes the Curve checks and cites ledger facts: "rules own facts; AI
   proposes" (exile-ai.md rule 1).
 
+## Variety: tone and tenor
+
+Ian, 2026-12-01: "each storyline and questline should be relatively unique at least in tone and tenor; so add
+protections to minimize redundancy, though the same archetypes and flavors can show up, we do want regular variety."
+
+**What repeats today.** The director uses each fact once, caps an archetype at four and picks the arc's shape by dice. It
+remembers nothing between plans, and a questline has no tone. Seed 2027's plan (the story test's print) has 17
+questlines. Only 13 differ in their steps and roads: three Recoveries share hook, shape and roads, and all four
+Successions offer the same three roads. So new words are not enough; the roads must vary too.
+
+### Two axes
+
+- **Tone** is how it feels when told: `grim`, `wry`, `tender`, `eerie`, `grand`, `bitter`, `hopeful`, `farce`. In Java it
+  is `Mood`, because `Tone` is already the pace's word for an event (exile-ai.md § The pace).
+- **Tenor** is the human question at stake: `duty`, `ambition`, `greed`, `grief`, `revenge`, `mercy`, `debt`, `truth`,
+  `belonging`, `faith`.
+
+Both lists are vocabulary data. Each quest declares the ones it can play, and the facts pick among them: the hook, the
+cast's traits (a greedy patron makes it greed, a pious one faith), who died, the kind of place, the season. **Tenor
+changes play:** it selects which roads open. **Tone changes telling:** template, scene, sound and the letter's hand.
+
+```
+quest lost_heirloom on lead HEIRLOOM_LOST
+  tone tender eerie wry
+  tenor grief debt greed
+  choose
+    road return
+    road keep for greed
+    road bury for grief
+    road sell for debt greed
+```
+
+(`bury` and `sell` are examples of the extra roads an archetype needs. Every tenor must still leave two endings with
+different verbs, and the checker tests each one.)
+
+### Guards
+
+A questline's **signature** is its archetype, shape, tenor, tone, roads, hook kind, place kind and twist. Likeness is
+the weighted share of parts two signatures have in common. The numbers are first drafts.
+
+| # | Guard | Where |
+| --- | --- | --- |
+| V1 | No two questlines in a plan share archetype, shape, tenor and tone | director |
+| V2 | The same archetype returns only when at least two of shape, tenor, roads, place kind and twist differ | director |
+| V3 | A character's next questline differs from their last in tone **and** tenor, and from their last 3 in at least one | offer, per `Characters.id` |
+| V4 | No tone or tenor takes more than a quarter of a plan | director |
+| V5 | A storyline (saga, order line, figure arc) has a leading tenor no other open storyline has, and its tone moves from start to end (hopeful to bitter). Its questlines may vary inside it | director |
+| V6 | Memory: the last 12 signatures of each character and the last 48 of the world weigh against a pick, less as seasons pass. A party shares a questline's memory | story ledger |
+| V7 | The shape, tenor, tone and roads are chosen together, as the fitting set least like what came before (dice break ties) | `Choices`, in place of dice alone |
+| V8 | A template opening is not heard again by a character until the others have been (a shuffled bag). Two openings for each tone a key declares | text |
+| V9 | The writer is given the recent signatures and openings to differ from. Its text is turned down when it shares too many four-word runs with them, or when Jev answers that it is the same story told again. One rewrite, then the template | writer (#1656) |
+| V10 | Two quests in a package with the same normalised flow and roads (names ignored) are an error unless one says `variant of` the other and differs in tone and tenor. Rechecked after patches, and a patch's `set tone` counts | Skald checker |
+
+**Never leave a hole.** A small world may have nothing different left. Then the least alike is taken, it is marked as a
+repeat, and the plan's report counts repeats so a test can watch them. The guards choose which facts become stories
+and how they are told. They never stop an event, change the ledger or hold back a main line. The same seed and the same
+memory give the same plan.
+
+**The report.** `skald check --coverage` prints archetype by tone by tenor for a package, so a gap (nobody plays `farce`,
+every Bounty is `grim`) shows before players meet it.
+
+**Checks.** Over seeds 7, 11, 2027, 3 and 42: no repeated signature where an alternative fits, at least six tones and six
+tenors in a plan of 12 or more, no two questlines with the same steps and roads unless their tenors and tones
+both differ, and the plan is the same when run twice. Over ten played years, no character meets a signature twice in 12.
+
 ## Curve: validation and support
 
 Curve is the reference meaning. The TypeScript compiler and the Java runtime must agree with it.
@@ -188,7 +253,8 @@ Curve is the reference meaning. The TypeScript compiler and the Java runtime mus
 `not not c = c` and De Morgan proven for every condition and every set of facts, and patches on different keys proven
 to commute for every base. `curve PROOF.curve --verdict` passes both. The emitted module was called from Bun.
 
-**Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases):
+**Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases; L11 and L12 came with § Variety and
+he has not seen them):
 
 | # | Law | Protects |
 | --- | --- | --- |
@@ -202,6 +268,8 @@ to commute for every base. `curve PROOF.curve --verdict` passes both. The emitte
 | L8 | The most specific context wins, and a tie is a conflict | Nothing silently overrides |
 | L9 | A `once` trigger fires at most once; a cooldown holds | Cues don't spam |
 | L10 | Two checked conditions called disjoint can't both be yes | Replaces `keybinds.py`'s hand-written proof |
+| L11 | The picker never repeats a signature inside its memory when another fitting one is left | Variety (§ Variety) |
+| L12 | The picker returns a questline whenever a lead passes the checks | Variety never leaves a hole |
 
 ## The compiler (TypeScript)
 
@@ -238,8 +306,8 @@ Riskiest first. Each names how it is checked.
 | Phase | What lands | Done when |
 | --- | --- | --- |
 | P0 | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
-| P1 | Vocabulary `exile.realm` and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
-| P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10) | Laws proven; a seeded sample fails each check with a readable message |
+| P1 | Vocabulary `exile.realm` (tones and tenors with it) and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
+| P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10); the near-duplicate check and the coverage report (§ Variety, V10) | Laws proven; a seeded sample fails each check with a readable message |
 | P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |
 | P4 | TypeScript emitter, `simulate()`, `explain` | A quest plays through in `sim`; types need no hand-written declarations |
 | P5 | Contexts and patches (L7 to L9 and context order), datapack packages, conflict messages | Two patches on different parts commute in the built output; a conflict stops the build with both file positions |
