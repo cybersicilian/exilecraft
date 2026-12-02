@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Join notices and Lens boot** ([#1259](https://github.com/cybersicilian/exilecraft/issues/1259)): EC 6 was replaced by EC2, and Core already cancels First Aid's notice per Ian. Lens now closes an existing non-pause screen during unattended startup as well as cancelling modded screens on opening. Build could not enter the sandbox-denied machine queue; the game slot was occupied, so no fresh join or `lens-boot` screenshot was verified. Build Lens and run `pack/tools/boot-client.sh` with the full pack when the slot and queue are available; leave #1259 open until verified.
+
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 870a5ef3); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).
