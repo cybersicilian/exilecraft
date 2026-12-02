@@ -1,4 +1,4 @@
-"""Night soil and the unfired toilet (items, 16x16) and Soiled (mob effect, 18x18), hand-placed pixel maps in vanilla's item style:
+"""Soiled (mob effect, 18x18), a hand-placed pixel map in vanilla's item style:
 a dark outline, light from the top left, four to five shades per material. Run from the repo root."""
 from pathlib import Path
 from PIL import Image
@@ -13,24 +13,6 @@ PALETTE = {
     "O": (44, 42, 41), "D": (71, 67, 63), "M": (138, 132, 123), "L": (176, 170, 159),
 }
 
-NIGHT_SOIL = [
-    "................",
-    "................",
-    "................",
-    "................",
-    "......oooo......",
-    ".....o4543o.....",
-    "....o454332o....",
-    "...oo43s3321o...",
-    "..o4543322211o..",
-    ".o453s33222s11o.",
-    ".o44332222s111o.",
-    "o45332222111111o",
-    "o3322s2211111s1o",
-    "o2221111111111oo",
-    ".oo1111111111oo.",
-    "...oooooooooo...",
-]
 
 SOILED = [
     "..................",
@@ -55,24 +37,6 @@ SOILED = [
 
 
 # side view: tank at the back (left), bowl and seat to the right, a narrow foot
-UNFIRED_TOILET = [
-    "................",
-    "..OOOOO.........",
-    ".OLLLLLO........",
-    ".OOOOOOO........",
-    "..OLMMO.........",
-    "..OLMMO.........",
-    "..OLMMOOOOOOOOO.",
-    "..OLMMLLLLLLLLLO",
-    "..OLMMOOOOOOOOOO",
-    "..OLMMMMMMMMMMDO",
-    "...OLMMMMMMMMDO.",
-    "....OOMMMMMMDO..",
-    "......OLMMDO....",
-    "......OLMMDO....",
-    ".....OLMMMDDO...",
-    ".....OOOOOOOO...",
-]
 
 
 def draw(rows: list[str], path: Path) -> None:
@@ -88,6 +52,4 @@ def draw(rows: list[str], path: Path) -> None:
 
 
 if __name__ == "__main__":
-    draw(NIGHT_SOIL, OUT / "item/night_soil.png")
     draw(SOILED, OUT / "mob_effect/soiled.png")
-    draw(UNFIRED_TOILET, OUT / "item/unfired_toilet.png")
