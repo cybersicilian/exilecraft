@@ -691,7 +691,7 @@ minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,
 minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,"verb: fetcher: handed an item, it gathers matching drops and brings them to its note block. Jarred too (#supplementaries:jar_catchable); Item fetcher"
 minecraft,mob:minecraft:skeleton_horse,Skeleton Horse,mob,1,Spawns: lightning traps,,,,keep,none,,
 minecraft,mob:minecraft:zombie_horse,Zombie Horse,mob,1,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring),,,,keep,none,,"verb: milked with a bucket, and sheds its horn when it rams a block. Kids are caged (#supplementaries:cage_baby_catchable); Horns"
+minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring) and the Welkin's peaks above the clouds,,,,keep,none,,"verb: milked with a bucket, and sheds its horn when it rams a block. Kids are caged (#supplementaries:cage_baby_catchable); Horns"
 minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,"verb: critter: caged (#supplementaries:cage_catchable). Fed raw fish it comes to trust, and creepers keep away from it"
 minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount

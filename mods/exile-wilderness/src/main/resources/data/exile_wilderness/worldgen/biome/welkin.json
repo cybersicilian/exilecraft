@@ -30,6 +30,10 @@
       "minecraft:freeze_top_layer"
     ]
   ],
-  "spawners": {},
+  "spawners": {
+    "creature": [
+      { "type": "minecraft:goat", "weight": 5, "minCount": 1, "maxCount": 3 }
+    ]
+  },
   "spawn_costs": {}
 }

@@ -5176,3 +5176,23 @@ process - species / background / traits)". Calls made with defaults (design: `do
    minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
    account UUID, so nothing keyed by UUID moves.
 7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+
+## The Welkin's summits and life (#1608, #1672; 2026-12-01)
+
+Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults
+(design: `docs/welkin.md`, "Summits"), held to the lore contract (sites come from the geography, text states only
+what the geography holds):
+
+1. **Every great peak is named, and its top is a landmark.** One per summit above the cloud sea, titled with the
+   peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
+   recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
+   stand on summits.
+2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+   writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
+3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
+   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   unchanged.
+4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
+   Sky Isles: their mountain spawns carried up, no new mobs or materials.
+5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
+   from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.

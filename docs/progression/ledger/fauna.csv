@@ -108,7 +108,7 @@ endermanoverhaul,endermanoverhaul:corrupted_pearl,Corrupted Pearl,item,8,End end
 alexsmobs,mob:alexsmobs:alligator_snapping_turtle,Alligator Snapping Turtle,mob,1,Found in swamp; level band 10,,,,keep,none,,"verb: sheared for spiked scutes (Alex's Mobs code), which give Tinkers armour and shields Thorns (fauna/thorns_spiked_scute, #1237); Scientific name Macrochelys temminckii"
 alexsmobs,mob:alexsmobs:anaconda,Anaconda,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Eunectes murinus
 alexsmobs,mob:alexsmobs:anteater,Anteater,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Myrmecophaga tridactyla
-alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Haliaeetus leucocephalus
+alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain and above the clouds (the Welkin's peaks and Sky Isles); level band 20,,,,keep,none,,Scientific name Haliaeetus leucocephalus
 alexsmobs,mob:alexsmobs:banana_slug,Banana Slug,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Ariolimax columbianus
 alexsmobs,mob:alexsmobs:bison,Bison,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Bison bison
 alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Psychrolutes marcidus
@@ -175,7 +175,7 @@ alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 10,,,
 alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Ossipiscis gladius
 alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 60,,,,keep,none,,Scientific name Stridulator ululans
 alexsmobs,mob:alexsmobs:skunk,Skunk,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Mephitis mephitis
-alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Panthera uncia
+alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain and on the Welkin's peaks; level band 20,,,,keep,none,,Scientific name Panthera uncia
 alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valley; level band 50,,,,keep,none,,Scientific name Gyps animarum
 alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 80,,,,loot,datapack,,verb: drops phantom membrane (#1237): alchemy's reagent for slow fall and the levity curse; Scientific name Spectrimanta pellucida
 alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
@@ -718,7 +718,7 @@ mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in te
 mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,keep,none,,Scientific name Drakon minor
 mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,keep,none,,Scientific name Koboldus palustris
 mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,keep,none,,Scientific name Koboldus palustris bellator
-mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain and on the Welkin's Sky Isles; level band 20,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
 mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Amanita ambulans
 species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,

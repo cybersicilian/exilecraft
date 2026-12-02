@@ -2454,6 +2454,8 @@
   "exile_core.ledger.place_kind.sealed_gate": "Sealed gate",
   "exile_core.ledger.place_kind.hollowed_watch": "Hollowed watch",
   "exile_core.ledger.place_kind.trapper_lodge": "Trapper's lodge",
+  "exile_core.ledger.place_kind.summit_cairn": "Summit",
+  "exile_core.ledger.place_kind.storm_watch": "Storm-watch",
   "exile_core.ledger.tab.fishing": "Fish",
   "exile_core.ledger.tab.brews": "Brews",
   "exile_core.ledger.tab.chart": "Chart",

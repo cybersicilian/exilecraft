@@ -662,6 +662,12 @@ Ledger mark (#130).
 | Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
 | Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
 | Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
+| **Summit cairn** (built) | The Welkin (2) | Great peaks above the clouds | Settler | One per great peak, named for it; a flag, a sign with its height, the Summit Register a party signs (`docs/welkin.md`, "Summits") |
+| **Storm-watch** (built) | The Welkin (5) | Broad summits above the clouds | Artificer | Its rod is a place to call the Gale Orrery; pin footings and a fallen ring arc. No loot |
+
+**Summits.** A landmark structure with a `summit` field skips the ring placement and the highest-dry-ground search:
+it stands on the top block of the summit its chunk owns, and takes the peak's name for `{summit}` in its sited titles
+(`SummitSite`, `SummitSearch`). The Welkin's cairns and storm-watches use it; any kind can.
 
 **Changing (2026-12-01):** landmarks become sites the history makes (`docs/lore-generation.md`). Each is founded
 where its feature is (a peak, a ford, a coast, a crater) and the ring sets its era and act; its founder, keeper,
