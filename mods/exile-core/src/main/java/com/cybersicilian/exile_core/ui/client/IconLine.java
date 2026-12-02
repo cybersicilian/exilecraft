@@ -61,8 +61,11 @@ public record IconLine(List<Piece> pieces) implements TooltipComponent {
         modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> e.register(IconLine.class, Client::new));
     }
 
-    /** Whether the player holds the key that shows words for icons. */
-    public static boolean words() { return Screen.hasAltDown(); }
+    /** For screenshots ({@code -Dexile.words=true}): as if the key were held. */
+    private static final boolean ALWAYS_WORDS = Boolean.getBoolean("exile.words");
+
+    /** Whether the player holds the key that shows words for icons, and keeps a card still ({@code dusk/CardStack}). */
+    public static boolean words() { return ALWAYS_WORDS || Screen.hasAltDown(); }
 
     /** Draws {@code pieces} in place of the line {@code words}, if the tooltip holds it and Alt is up. */
     public static boolean swap(List<Either<FormattedText, TooltipComponent>> tooltip, Component words, List<Piece> pieces) {

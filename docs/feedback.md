@@ -49,6 +49,33 @@ How, as agents' defaults:
 
 Where the pack falls short today: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733).
 
+## The look of a screen (dusk)
+
+Ian, 2026-12-02: "I'd like the UI to feel more RPG", and "a simpler; more aesthetic UI in general". His picks by question
+card (mock-ups in `docs/media/gui/rpg/`): dusk panels, the crown HUD, rarity glow, item cards, dialogue with a portrait,
+the boss bar and the name plate; then "nested tooltips, gear comparisons, all of that".
+
+- **Dusk**: a flat dark warm panel, one thin gilt line, a small diamond at each corner, flat dark slots, cream text. No
+  bevel, rivet, band or texture. The colours are `ui/client/dusk/Dusk.java` and nowhere else.
+- **A screen in vanilla's greys needs nothing.** `DuskInk` re-inks the texture as it loads, whichever mod it is from, and
+  `DuskText` lightens the labels written on it. Exceptions are data: `assets/exile_core/dusk.json` (`skip` a file that
+  only looks grey, `force` one it misses, `dark` one already dark). Look at the whole pack offline with
+  `tools/gui/DuskSheet.java`. A screen drawn in code uses `DuskArt` (panel, slot, bar, rule, diamond, spaced heading).
+- **What is paper stays paper**: the Ledger, letters, registers, toasts. So do world boards and the lockpick.
+- **The crown** (`hud/client/HudPlate`): health and mana over the hotbar, stamina and calories as thin lines under them.
+  Anything else (body figure, armour, air, adrenaline, continence, the skill you train) shows only while it matters, and
+  a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
+- **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as
+  gems. `ItemRank` is the game's rarity or a finer one a mod adds (`ItemRank.add`); the same rank glows in the slot.
+- **Cards in cards** (`CardStack`): holding Alt shows a card's icons as words and keeps the card still; pointing at an
+  underlined word opens its own card, and so on. A word joins by having a description line beside its name in its
+  language file (`Glossary`), so a new modifier, effect, enchantment, attribute or spell gets one by being described.
+- **Gear against gear** (`GearCompare`): pointing at gear you could wear or hold shows the piece it would replace beside
+  it, and each shared figure's difference (▲ or ▼, coloured). It reads the cards' own lines; `GearCompare.add` says what
+  is worn where for a new kind of slot. Attribute icons and their arrows on vanilla gear stay Quark's.
+- **Dialogue** (`ui/client/dusk/TalkBox`): low over the hotbar, the speaker's portrait and name, the line, the answers
+  numbered by the keys that give them. Use it for anyone who talks.
+
 ## Plain words
 
 Ian, 2026-12-02: "Slop everywhere in character creation and in the journal." It holds for every line a player reads on

@@ -97,8 +97,8 @@ final class CounterView {
     }
 
     private static void button(GuiGraphics g, Font font, Component text, int x, int y, int w, boolean live, boolean hover) {
-        ShopDraw.slot(g, x, y, w, BUTTON_H, !live ? ShopDraw.SLOT : hover ? ShopDraw.HOVER : 0xFFA9A9A9);
-        g.drawString(font, text, x + (w - font.width(text)) / 2, y + 2, live ? ShopDraw.TEXT : 0xFF6A6A6A, false);
+        ShopDraw.slot(g, x, y, w, BUTTON_H, !live ? ShopDraw.SLOT : hover ? ShopDraw.HOVER : 0xFF2A2118);
+        g.drawString(font, text, x + (w - font.width(text)) / 2, y + 2, live ? ShopDraw.TEXT : 0xFF6B5C44, false);
     }
 
     static int returnX(int x, int w) { return x + w - RETURN_W; }

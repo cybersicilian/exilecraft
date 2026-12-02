@@ -5,10 +5,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * A slot you don't have yet, shown in its place and blocked out: the well filled level with the panel's parchment and
- * hatched, so every slot you can grow into is visible and none reads as usable. One look for the inventory's pack
+ * A slot you don't have yet, shown in its place and blocked out: the well filled level with the panel and a
+ * dot left in it, so every slot you can grow into is visible and none reads as usable. One look for the inventory's pack
  * rows, its accessory places, your own grid's other cells, and locked rows in any screen. The sprite is drawn by
- * {@code tools/gui/kit_textures.py}.
+ * {@code tools/gui/dusk_textures.py}.
  */
 public final class BlockedSlot {
     public static final ResourceLocation SPRITE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "inventory/blocked");

@@ -107,8 +107,8 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: what the HUD shows without the book (the multiplier, how many level-up offers wait). */
-    public record Hud(float multiplier, float meals, float home, int drafts, boolean noCalories)
+    /** Server to client: what the HUD shows without the book (the multiplier, your level, how many level-up offers wait). */
+    public record Hud(float multiplier, float meals, float home, int level, int drafts, boolean noCalories)
             implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(id("ledger_hud"));
         public static final StreamCodec<FriendlyByteBuf, Hud> CODEC = StreamCodec.of(
@@ -116,19 +116,20 @@ public final class Ledger {
                     buf.writeFloat(h.multiplier);
                     buf.writeFloat(h.meals);
                     buf.writeFloat(h.home);
+                    buf.writeVarInt(h.level);
                     buf.writeVarInt(h.drafts);
                     buf.writeBoolean(h.noCalories);
                 },
-                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean()));
+                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
 
-        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, false);
+        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, 0, false);
 
         public boolean waiting() { return drafts > 0; }
 
         /** Equal up to rounding the HUD can't show. */
         boolean sameAs(Hud o) {
             return o != null && Math.abs(multiplier - o.multiplier) < 0.005f && Math.abs(meals - o.meals) < 0.005f
-                    && Math.abs(home - o.home) < 0.005f && drafts == o.drafts && noCalories == o.noCalories;
+                    && Math.abs(home - o.home) < 0.005f && level == o.level && drafts == o.drafts && noCalories == o.noCalories;
         }
 
         @Override
@@ -198,7 +199,7 @@ public final class Ledger {
         PlayerData d = ExileXp.of(player);
         Progress p = d.progress();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                p.draftsPending(), d.starvedOfXp());
+                p.characterLevel(), p.draftsPending(), d.starvedOfXp());
     }
 
     public static void syncHud(ServerPlayer player, boolean force) {

@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.purse.client;
 import com.cybersicilian.exile.rules.Coins;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,7 +17,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The purse beside every container window (the inventory, chests, trade windows): a leather strip hanging off the
+ * The purse beside every container window (the inventory, chests, trade windows): a small dark strip off the
  * window's left edge (past an inventory's accessory column) with the four coins and how many of each the purse holds. Click a coin to take one out onto the
  * cursor (shift: ten); click the purse with coins on the cursor to put them back.
  */
@@ -23,9 +25,9 @@ public final class PurseClient {
     static final int W = 26;
     static final int ROW = 19;
     static final int H = 8 + ROW * 4;
+    /** The purse as the Ledger draws it. */
     public static final int LEATHER = 0xFF6B4A2E;
     public static final int LEATHER_DARK = 0xFF3E2A18;
-    static final int STITCH = 0xFFB08A5A;
 
     private PurseClient() {}
 
@@ -64,13 +66,7 @@ public final class PurseClient {
         if (x < 0) return;
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);
-        g.fill(x, y, x + W, y + H, LEATHER_DARK);
-        g.fill(x + 1, y + 1, x + W - 1, y + H - 1, LEATHER);
-        for (int i = y + 3; i < y + H - 3; i += 3) {
-            g.fill(x + 2, i, x + 3, i + 1, STITCH);
-            g.fill(x + W - 3, i, x + W - 2, i + 1, STITCH);
-        }
-        g.fill(x + 4, y + 2, x + W - 4, y + 4, LEATHER_DARK); // the drawstring
+        DuskArt.panel(g, x, y, W, H, 255);
         long[] counts = counts();
         int hovered = -1;
         for (int i = 0; i < 4; i++) {
@@ -83,8 +79,8 @@ public final class PurseClient {
             String n = counts[kind] > 999 ? "999+" : Long.toString(counts[kind]);
             g.pose().pushPose();
             g.pose().translate(0, 0, 200); // above the item, as vanilla draws stack counts
-            if (none) g.fill(x + 5, cy, x + 21, cy + 16, 0x88402A18);
-            g.drawString(mc.font, n, x + 22 - mc.font.width(n), cy + 9, none ? 0xFF8A7560 : 0xFFFFF0D0, true);
+            if (none) g.fill(x + 5, cy, x + 21, cy + 16, DuskArt.argb(Dusk.PANEL, 150));
+            g.drawString(mc.font, n, x + 22 - mc.font.width(n), cy + 9, DuskArt.opaque(none ? Dusk.MUTED : Dusk.TEXT), true);
             g.pose().popPose();
             if (inside(event.getMouseX(), event.getMouseY(), x + 3, cy - 1, W - 6, ROW - 1)) hovered = kind;
         }

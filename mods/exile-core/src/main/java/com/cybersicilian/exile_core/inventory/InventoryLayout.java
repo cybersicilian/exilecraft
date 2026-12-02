@@ -7,7 +7,7 @@ import com.cybersicilian.exile_core.vanity.VanityLayout;
  * one inside its well). The top is vanilla's (armour, the player, the offhand) with your own 3x3 grid; below it the
  * worn pack's four rows, then a head line (the sort control), your own three rows and the hotbar, so every slot you
  * can carry shows at once. The accessory column stands left of the panel, an eye gutter left of each place; the vanity
- * strip right of it. {@code tools/gui/kit_textures.py} draws the texture to these numbers.
+ * strip right of it. {@code tools/gui/dusk_textures.py} draws the texture to these numbers.
  */
 public final class InventoryLayout {
     public static final int WIDTH = 176, HEIGHT = 254;

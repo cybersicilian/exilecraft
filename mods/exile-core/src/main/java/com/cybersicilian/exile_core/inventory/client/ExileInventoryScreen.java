@@ -37,7 +37,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     /** The column's pieces are 32 wide plus the eye gutter; a place sits that far in from the piece's left. */
     private static final int COLUMN_U = 176, COLUMN_W = 32 + InventoryControls.GUTTER, CAP = 7,
             COLUMN_INSET = 8 + InventoryControls.GUTTER;
-    /** The arrow between your grid and its result, in the texture (kit_textures.py pastes it there). */
+    /** The arrow between your grid and its result, in the texture (dusk_textures.py draws it there). */
     private static final int ARROW_X = 134, ARROW_Y = 28;
 
     public ExileInventoryScreen(ExileInventoryMenu menu, Inventory inv, Component title) {
@@ -94,7 +94,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         List<AccessorySlots.Place> column = menu.column();
-        for (int c = columns() - 1; c >= 0; c--) {   // under the panel, so it tucks beneath the brass edge; nearer ones on top
+        for (int c = columns() - 1; c >= 0; c--) {   // under the panel, so it tucks beneath its edge; nearer ones on top
             int n = Math.min(COLUMN_SLOTS, column.size() - c * COLUMN_SLOTS), cx = x + columnX(c * COLUMN_SLOTS) - COLUMN_INSET;
             g.blit(TEXTURE, cx, y, COLUMN_U, 0, COLUMN_W, CAP);
             for (int k = 0; k < n; k++) g.blit(TEXTURE, cx, y + CAP + k * SLOT, COLUMN_U, CAP, COLUMN_W, SLOT);

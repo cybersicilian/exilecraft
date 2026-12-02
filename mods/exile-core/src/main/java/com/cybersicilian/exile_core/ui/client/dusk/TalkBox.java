@@ -1,0 +1,123 @@
+package com.cybersicilian.exile_core.ui.client.dusk;
+
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * A conversation, low on the screen over the hotbar: the speaker's portrait with the name under it, what is said, and
+ * the answers under a rule, numbered as the keys that give them. Drawn on a screen that leaves the world in view.
+ */
+public final class TalkBox {
+    /** An answer: its words, and items to show after them. */
+    public record Answer(Component words, List<ItemStack> icons) {
+        public Answer(Component words) { this(words, List.of()); }
+    }
+
+    private static final int WIDTH = 328, PAD = 11, ROW = 11, ANSWER = 12, BOTTOM = 48;
+    private static final int PORTRAIT_W = 60, PORTRAIT_H = 66, PORTRAIT_GAP = 10, HEAD_SCALE = 62, MARK_W = 10, ICON = 10;
+
+    private final Font font;
+    private final List<Answer> answers;
+    private final List<FormattedCharSequence> lines, nameRows;
+    @Nullable private final LivingEntity speaker;
+    private final int x, y, w, h, textX, textW, answersY;
+
+    /** @param line what is said, or empty for a speaker who waits for you to begin */
+    public TalkBox(Font font, int screenW, int screenH, @Nullable Entity speaker, Component name, Component line, List<Answer> answers) {
+        this.font = font;
+        this.answers = List.copyOf(answers);
+        this.speaker = speaker instanceof LivingEntity l ? l : null;
+        w = Math.min(WIDTH, screenW - 12);
+        x = (screenW - w) / 2;
+        textX = x + PAD + (this.speaker == null ? 0 : PORTRAIT_W + PORTRAIT_GAP);
+        textW = x + w - PAD - textX;
+        nameRows = font.split(name, this.speaker == null ? textW : PORTRAIT_W + 4);
+        lines = line.getString().isEmpty() ? List.of() : font.split(line, textW);
+        int said = (this.speaker == null ? nameRows.size() * ROW + 2 : 0) + (lines.isEmpty() ? 0 : lines.size() * ROW + 7);
+        int text = said + answers.size() * ANSWER;
+        int portrait = this.speaker == null ? 0 : PORTRAIT_H + 4 + nameRows.size() * 10;
+        h = Math.max(text, portrait) + 2 * PAD;
+        y = Math.max(4, screenH - BOTTOM - h);
+        answersY = y + PAD + said;
+    }
+
+    /** The answer under the pointer, or -1. */
+    public int at(double mx, double my) {
+        if (mx < textX - 3 || mx > textX + textW + 3 || my < answersY - 2) return -1;
+        int i = Mth.floor((my - answersY + 2) / ANSWER);
+        return i < answers.size() ? i : -1;
+    }
+
+    public void draw(GuiGraphics g, int mx, int my) {
+        DuskArt.panel(g, x, y, w, h, 238);
+        int ty = y + PAD;
+        if (speaker != null) {
+            portrait(g, mx, my);
+            int ny = y + PAD + PORTRAIT_H + 5;
+            for (FormattedCharSequence row : nameRows) {
+                g.drawString(font, row, x + PAD + (PORTRAIT_W - font.width(row)) / 2, ny, DuskArt.opaque(Dusk.HEADING), true);
+                ny += 10;
+            }
+        } else {
+            for (FormattedCharSequence row : nameRows) {
+                g.drawString(font, row, textX, ty, DuskArt.opaque(Dusk.HEADING), true);
+                ty += ROW;
+            }
+            ty += 2;
+        }
+        for (FormattedCharSequence row : lines) {
+            g.drawString(font, row, textX, ty, DuskArt.opaque(Dusk.TEXT), true);
+            ty += ROW;
+        }
+        if (!lines.isEmpty()) g.fill(textX, ty + 1, textX + textW, ty + 2, DuskArt.opaque(Dusk.LINE));
+        int over = at(mx, my);
+        for (int i = 0; i < answers.size(); i++) answer(g, i, i == over);
+    }
+
+    private void answer(GuiGraphics g, int i, boolean over) {
+        Answer a = answers.get(i);
+        int ay = answersY + i * ANSWER, ax = textX + MARK_W;
+        if (over) {
+            g.fill(textX - 2, ay - 2, textX + textW + 2, ay + ANSWER - 2, DuskArt.argb(Dusk.BUTTON_LIT, 170));
+            DuskArt.diamond(g, textX + 3, ay + 3, 2, DuskArt.opaque(Dusk.GILT_HI));
+        }
+        String key = i < 9 ? String.valueOf(i + 1) : "";
+        int icons = a.icons().isEmpty() ? 0 : 3 + a.icons().size() * ICON;
+        int room = textW - MARK_W - 12 - icons;
+        FormattedCharSequence words = font.width(a.words()) <= room ? a.words().getVisualOrderText()
+                : net.minecraft.locale.Language.getInstance().getVisualOrder(font.substrByWidth(a.words(), room));
+        g.drawString(font, words, ax, ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.TEXT), true);
+        int ix = ax + font.width(words) + 3;
+        for (ItemStack icon : a.icons()) {
+            g.pose().pushPose();
+            g.pose().translate(ix, ay - 1, 0);
+            g.pose().scale(0.625f, 0.625f, 1f);
+            g.renderItem(icon, 0, 0);
+            g.renderItemDecorations(font, icon, 0, 0);
+            g.pose().popPose();
+            ix += ICON;
+        }
+        g.drawString(font, key, textX + textW - font.width(key), ay, DuskArt.opaque(Dusk.MUTED), true);
+    }
+
+    /** Head and shoulders, turned to the pointer. */
+    private void portrait(GuiGraphics g, int mx, int my) {
+        int px = x + PAD, py = y + PAD;
+        g.fillGradient(px, py, px + PORTRAIT_W, py + PORTRAIT_H, 0xFF241A11, DuskArt.opaque(Dusk.SLOT));
+        float tall = speaker.getBbHeight(), eye = speaker.getEyeHeight();
+        int scale = Math.round(HEAD_SCALE * Mth.clamp(1.9f / tall, 0.35f, 1.6f));
+        float look = (float) Math.atan((px + PORTRAIT_W / 2f - mx) / 160f), nod = (float) Math.atan((py + PORTRAIT_H / 2f - my) / 160f);
+        InventoryScreen.renderEntityInInventoryFollowsAngle(g, px + 1, py + 1, px + PORTRAIT_W - 1, py + PORTRAIT_H - 1, scale,
+                (eye - tall / 2 - 0.08f) / speaker.getScale(), look, nod, speaker);
+        DuskArt.box(g, px, py, PORTRAIT_W, PORTRAIT_H, DuskArt.opaque(Dusk.LINE));
+    }
+}

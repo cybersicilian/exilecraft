@@ -12,9 +12,9 @@ import net.minecraft.util.Mth;
 
 /**
  * The compass bar: always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"),
- * a strip across the top of the screen shows which way you face, as a compass card unrolled. Cardinals are letters
- * (north in red, as on the needle), the points between are ticks, and the places you have found nearby (villages,
- * landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location tag names the region
+ * a thin gilt line across the top of the screen shows which way you face, as a compass card unrolled (the dusk look,
+ * 2026-12-02). Cardinals are letters (north in red, as on the needle), the points between are ticks, and the places you
+ * have found nearby (villages, landmarks) and the Foundry are pips along it, fading toward the ends. Under it, the location tag names the region
  * you're in and the river or lake you're standing in; it shows for a few seconds when you arrive somewhere, then fades
  * (Ian, 2026-12-01: "it should show briefly"). Outside the overworld the card swings about, as a compass does there,
  * and marks nothing.
@@ -28,10 +28,10 @@ public final class CompassBar {
     private static final int HEIGHT = 11;
     private static final float SPAN = 100; // degrees from the centre to either end
     private static final String[] POINTS = {"N", "", "E", "", "S", "", "W", ""};
-    private static final int FRAME = 0xFF2A1E12;
-    private static final int CARD = 0xB0140E08;
-    private static final int TICK = 0xFFB8A888;
-    private static final int GOLD = 0xFFE8C66A;
+    private static final int LINE = 9; // the gilt line's place, under the letters
+    private static final int SHADE = 0x0A0705;
+    private static final int GILT = 0xC9A45A;
+    private static final int GOLD = 0xFFF0D58E;
     private static final int TAG = 0xFFEADFB8;
     private static final int WATER = 0xFF9CC4E4;
     private static final int BY = 0xFFB8B0A0;
@@ -55,8 +55,11 @@ public final class CompassBar {
         }
         int x0 = (g.guiWidth() - WIDTH) / 2;
         int y0 = 3 + bossBars(mc) * 19;
-        g.fill(x0 - 1, y0 - 1, x0 + WIDTH + 1, y0 + HEIGHT + 1, FRAME);
-        g.fill(x0, y0, x0 + WIDTH, y0 + HEIGHT, CARD);
+        int line = y0 + LINE;
+        g.fill(x0, line + 1, x0 + WIDTH, line + 2, 0x78 << 24 | SHADE);
+        g.fill(x0, line, x0 + WIDTH, line + 1, 0xC8 << 24 | GILT);
+        diamond(g, x0 - 1, line, 1, 0xFF << 24 | GILT);
+        diamond(g, x0 + WIDTH, line, 1, 0xFF << 24 | GILT);
         Font font = mc.font;
         for (int deg = 0; deg < 360; deg += 15) {
             float rel = Mth.wrapDegrees(deg - facing);
@@ -68,10 +71,10 @@ public final class CompassBar {
             if (deg % 45 == 0 && !POINTS[deg / 45].isEmpty()) {
                 String p = POINTS[deg / 45];
                 int colour = deg == 0 ? 0xE05A48 : 0xF0E8D8;
-                g.drawString(font, p, x - font.width(p) / 2 + 1, y0 + 2, alpha << 24 | colour, false);
+                g.drawString(font, p, x - font.width(p) / 2 + 1, y0, alpha << 24 | colour, true);
             } else {
-                int h = deg % 45 == 0 ? 5 : 3;
-                g.fill(x, y0 + (HEIGHT - h) / 2, x + 1, y0 + (HEIGHT + h) / 2, alpha << 24 | (TICK & 0xFFFFFF));
+                int h = deg % 45 == 0 ? 4 : 2;
+                g.fill(x, line - h, x + 1, line, alpha << 24 | GILT);
             }
         }
         PlaceSync here = PlaceSync.current();
@@ -83,15 +86,13 @@ public final class CompassBar {
             }
             float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(dx, -dz)) - facing);
             if (Math.abs(rel) <= SPAN) {
-                pip(g, column(x0, rel), y0 + HEIGHT / 2, m.kind(), fade(rel));
+                pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, m.kind(), fade(rel));
             }
         }
-        // The lubber line: where you face, a gold notch above and below the card.
+        // The lubber mark: where you face, a gold diamond on the line.
         int cx = x0 + WIDTH / 2;
-        g.fill(cx - 1, y0 - 2, cx + 2, y0 - 1, GOLD);
-        g.fill(cx, y0 - 1, cx + 1, y0 + 1, GOLD);
-        g.fill(cx, y0 + HEIGHT - 1, cx + 1, y0 + HEIGHT + 1, GOLD);
-        g.fill(cx - 1, y0 + HEIGHT + 1, cx + 2, y0 + HEIGHT + 2, GOLD);
+        diamond(g, cx, line, 2, 0xFF << 24 | SHADE);
+        diamond(g, cx, line, 1, GOLD);
         float fade = brief();
         if (fade > 0) {
             tag(g, font, here, cx, y0 + HEIGHT + 4, fade);
@@ -161,6 +162,13 @@ public final class CompassBar {
                 g.fill(x - 1, y - 1, x + 2, y + 2, c);
                 g.fill(x - 2, y, x + 3, y + 1, c);
             }
+        }
+    }
+
+    private static void diamond(GuiGraphics g, int cx, int cy, int r, int argb) {
+        for (int d = -r; d <= r; d++) {
+            int half = r - Math.abs(d);
+            g.fill(cx - half, cy + d, cx + half + 1, cy + d + 1, argb);
         }
     }
 

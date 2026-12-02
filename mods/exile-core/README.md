@@ -203,7 +203,7 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
   vanity-only cosmetic or a cloak to its free place, a dye to the first empty dye slot, one per click. A double-click
   gathering a stack leaves them alone. The creative inventory leaves the slots out (it lays slots out by index).
 - Frames, empty-slot tooltips and the strip's backing (`vanity/client/VanityClient`, the strip's pieces in Exile's
-  inventory texture from `tools/gui/kit_textures.py`) follow every `InventoryViews` view; the strip's width is the
+  inventory texture from `tools/gui/dusk_textures.py`) follow every `InventoryViews` view; the strip's width is the
   views' right inset, so the nearby-storage sheet and EMI keep clear of it.
 - Drawing: `ArmorLayerVanityMixin` and `HeadLayerVanityMixin` swap the stack the armour and head layers draw.
   `VanityPayload` sends a player's vanity to everyone tracking them on start-tracking and on every change.

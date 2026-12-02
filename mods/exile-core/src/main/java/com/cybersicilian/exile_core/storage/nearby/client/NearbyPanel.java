@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.storage.nearby.client;
 
-import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.storage.nearby.NearbyStorage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -14,6 +13,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -36,22 +37,21 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Nearby storage beside your inventory (any inventory view, {@link InventoryViews}): a parchment sheet pinned right of it listing what the
+ * Nearby storage beside your inventory (any inventory view, {@link InventoryViews}): a dark panel right of it listing what the
  * stockpiles and containers within reach hold. Type to search (the containers and stockpile cells holding a match
  * light up in the world, and stay lit a few seconds after you close the inventory, so you can walk to them); click
- * an item to take a stack; the brass button stacks your loose items (not the hotbar) into the storage that already
+ * an item to take a stack; the button stacks your loose items (not the hotbar) into the storage that already
  * holds them.
  */
 public final class NearbyPanel {
     static final int W = 104, CELL = 18, COLS = 5, ROWS = 6;
-    static final int PAPER = 0xFFEADCB8, EDGE = 0xFFC8B488, SHADE = 0xFFD9C79E, INK = 0xFF3A2A1A, FADED = 0xFF8C785A;
-    static final int BRASS = 0xFFB8913E, BRASS_DARK = 0xFF7A5A22, PIN = 0xFF7A2A1A;
-    /** The kit's sprites (tools/gui/ledger_sprites.py); the fills above stand in when a pack lacks them. */
+    static final int EDGE = DuskArt.opaque(Dusk.SLOT_EDGE), SHADE = DuskArt.opaque(Dusk.SLOT), INK = DuskArt.opaque(Dusk.TEXT), FADED = DuskArt.opaque(Dusk.MUTED);
+    /** The dusk look's small pieces (tools/gui/dusk_textures.py). */
     static final ResourceLocation SHEET = sprite("sheet"), SLOT = sprite("slot"), SLOT_HOVER = sprite("slot_hover"),
             BUTTON = sprite("button"), BUTTON_HOVER = sprite("button_hover");
 
     private static ResourceLocation sprite(String name) {
-        return ResourceLocation.fromNamespaceAndPath("exile_core", "nearby/" + name);
+        return ResourceLocation.fromNamespaceAndPath("exile_core", "dusk/" + name);
     }
     static final long LINGER_MS = 8000, REFRESH_TICKS = 40;
 
@@ -67,6 +67,9 @@ public final class NearbyPanel {
     static long ticks;
 
     private NearbyPanel() {}
+
+    /** What the stockpiles and containers within reach held when last asked. */
+    public static Map<ResourceLocation, Long> contents() { return contents; }
 
     public static void init() {
         NearbyStorage.onContents = c -> {
@@ -163,13 +166,7 @@ public final class NearbyPanel {
         g.pose().pushPose();
         g.pose().translate(0, 0, 100);
         g.fill(x + 1, y + 1, x + W + 1, y + h + 1, 0x40000000);   // shadow
-        if (Bezel.hasSprite(SHEET)) {
-            g.blitSprite(SHEET, x, y, W, h);
-        } else {
-            g.fill(x, y, x + W, y + h, EDGE);
-            g.fill(x + 1, y + 1, x + W - 1, y + h - 1, PAPER);
-        }
-        g.fill(x + W / 2 - 2, y + 2, x + W / 2 + 2, y + 6, PIN);    // pinned to the window
+        g.blitSprite(SHEET, x, y, W, h);
         g.drawString(font, Component.translatable("exile_core.nearby.title", reach), x + 6, y + 7, INK, false);
         g.fill(x + 5, y + 16, x + W - 5, y + 29, SHADE);
         g.fill(x + 5, y + 28, x + W - 5, y + 29, EDGE);
@@ -199,9 +196,7 @@ public final class NearbyPanel {
             int cx = gx + (i % COLS) * CELL, cy = gy + (i / COLS) * CELL;
             ItemStack st = shown.get(idx);
             boolean over = e.getMouseX() >= cx && e.getMouseX() < cx + CELL && e.getMouseY() >= cy && e.getMouseY() < cy + CELL;
-            ResourceLocation tile = over ? SLOT_HOVER : SLOT;
-            if (Bezel.hasSprite(tile)) g.blitSprite(tile, cx, cy, CELL - 1, CELL - 1);
-            else g.fill(cx, cy, cx + CELL - 1, cy + CELL - 1, over ? EDGE : SHADE);
+            g.blitSprite(over ? SLOT_HOVER : SLOT, cx, cy, CELL, CELL);
             g.renderItem(st, cx + 1, cy + 1);
             String n = compact(contents.getOrDefault(BuiltInRegistries.ITEM.getKey(st.getItem()), 0L));
             g.pose().pushPose();
@@ -216,21 +211,15 @@ public final class NearbyPanel {
             int knobH = Math.max(6, trackH * ROWS / rowsTotal);
             int knobY = trackY + (trackH - knobH) * scroll / Math.max(1, rowsTotal - ROWS);
             g.fill(x + W - 4, trackY, x + W - 2, trackY + trackH, EDGE);
-            g.fill(x + W - 4, knobY, x + W - 2, knobY + knobH, BRASS_DARK);
+            g.fill(x + W - 4, knobY, x + W - 2, knobY + knobH, DuskArt.opaque(Dusk.GILT_DIM));
         }
 
-        // The brass button: stack to nearby.
+        // Stack to nearby.
         int bx = x + 6, by = y + h - 18, bw = W - 12;
         boolean overButton = e.getMouseX() >= bx && e.getMouseX() < bx + bw && e.getMouseY() >= by && e.getMouseY() < by + 13;
-        ResourceLocation btn = overButton ? BUTTON_HOVER : BUTTON;
-        if (Bezel.hasSprite(btn)) {
-            g.blitSprite(btn, bx, by, bw, 13);
-        } else {
-            g.fill(bx, by, bx + bw, by + 13, BRASS_DARK);
-            g.fill(bx + 1, by + 1, bx + bw - 1, by + 12, overButton ? 0xFFD0A850 : BRASS);
-        }
+        g.blitSprite(overButton ? BUTTON_HOVER : BUTTON, bx, by, bw, 13);
         Component label = Component.translatable("exile_core.nearby.stack");
-        g.drawString(font, label, bx + (bw - font.width(label)) / 2, by + 3, 0xFF2A1A0A, false);
+        g.drawString(font, label, bx + (bw - font.width(label)) / 2, by + 3, INK, false);
         g.pose().popPose();
 
         if (!hovered.isEmpty()) {

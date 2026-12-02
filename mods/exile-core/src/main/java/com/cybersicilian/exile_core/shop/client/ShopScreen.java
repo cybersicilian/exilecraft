@@ -200,7 +200,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         ShopDraw.panel(g, x, y, imageWidth, imageHeight);
-        ShopDraw.slot(g, x + PAD - 1, y + TOP - 1, GRID_W + 1, viewH + 2, 0xFFAEAEAE);
+        ShopDraw.slot(g, x + PAD - 1, y + TOP - 1, GRID_W + 1, viewH + 2, 0xFF130E0A);
         Layout l = layout();
         scroll = Mth.clamp(scroll, 0, maxScroll(l));
         hovered = tileAt(mouseX, mouseY);
@@ -247,7 +247,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         if (!can) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 300);
-            g.fill(x + 1, y + 1, x + TILE_W - 2, y + TILE_H - 2, 0x705A5A5A);
+            g.fill(x + 1, y + 1, x + TILE_W - 2, y + TILE_H - 2, 0x90120D0A);
             g.pose().popPose();
         }
     }
@@ -270,12 +270,12 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     private void scrollbar(GuiGraphics g, Layout l) {
         int max = maxScroll(l);
         int bx = leftPos + BAR_X, by = topPos + TOP;
-        g.fill(bx, by, bx + BAR_W, by + viewH, 0xFF6F6F6F);
+        g.fill(bx, by, bx + BAR_W, by + viewH, 0xFF0E0A08);
         if (max == 0) return;
         int th = Math.max(10, viewH * viewH / l.height);
         int ty = by + (viewH - th) * scroll / max;
-        g.fill(bx, ty, bx + BAR_W, ty + th, ShopDraw.LIGHT);
-        g.fill(bx + 1, ty + 1, bx + BAR_W, ty + th, 0xFFA0A0A0);
+        g.fill(bx, ty, bx + BAR_W, ty + th, 0xFFC9A45A);
+        g.fill(bx + 1, ty + 1, bx + BAR_W, ty + th, 0xFF7D6334);
     }
 
     @Override

@@ -41,6 +41,11 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.SketchFrame.init(modBus);
         com.cybersicilian.exile_core.ui.client.IconLine.init(modBus);
         com.cybersicilian.exile_core.ui.client.BuffTray.init();
+        com.cybersicilian.exile_core.ui.client.dusk.DuskText.init();
+        com.cybersicilian.exile_core.ui.client.dusk.DuskCard.init();
+        com.cybersicilian.exile_core.ui.client.dusk.CardStack.init();
+        com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
+        com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);

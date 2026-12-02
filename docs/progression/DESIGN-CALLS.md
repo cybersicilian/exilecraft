@@ -1767,6 +1767,8 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
 
 ## Exile Core HUD faces (#306)
 
+> Superseded 2026-12-02: the crown has no faces ("Dusk, the crown and cards").
+
 1. **Dial glass is Create's Engineer's Goggles** (Ian, 2026-11-29): `hud_face/gauge` keeps `create:goggles`, the
    pack's mechanical instrument.
 2. **The amber lamp face stays empty until an electric-era instrument exists.** Default applied: `hud_face/lamp` has
@@ -5639,3 +5641,24 @@ log should drop a crafting stump".
    Option: make bark a knife's work too.
 6. **Landfall's order follows**: An edge (knap a blade), then Somewhere to work (the stump), then Hafted (a Tinker
    Station and a dagger, which An edge asked for before). 21 required nodes.
+
+## Dusk, the crown and cards (2026-12-02)
+
+Ian, 2 Dec: "In general I'd like the UI to feel more RPG", "a simpler; more aesthetic UI in general", then "Nested tooltips,
+gear comparisons, all of that is good shit". Picked by question card from mock-ups (`docs/media/gui/rpg/`): dusk panels,
+the crown HUD, and all four touches. Calls made with defaults:
+
+1. **One ink for every mod's screens.** Vanilla-grey GUI textures are re-inked as they load, in place of recoloured copies
+   of chosen mods' files, so a new mod's screens match without work. Coloured art in a texture is left alone.
+2. **Paper stays paper**: the Ledger, letters, registers and toasts keep their parchment; so do the world boards.
+3. **The HUD's faces are gone** (slate, dial glass, amber) with the wings. The crown has no instrument to swap, and a
+   carried instrument's reading belongs in that instrument. Option: an instrument that adds a row to the crown.
+4. **A reading at rest is off the screen**, including armour at full repair and a healthy body figure.
+5. **Rank is the game's rarity, or Apotheosis's when higher** (common to mythic is 0 to 4), always pips and colour both.
+6. **Alt holds a card open** for nested cards, because Alt already showed a card's words; no new key. Letting go closes them.
+7. **A word has a card when its language file describes it**; nothing is written for this. About 40 mod
+   attributes have no description anywhere, so they have none yet.
+8. **Comparison is automatic, in container screens only**, against what is worn in the same place, the held tool or weapon
+   of the same kind, or the first of that kind on the hotbar. Weight, cost, cooldown, draw time, reload, recoil and spread
+   count as better smaller.
+9. **Quark keeps vanilla attribute icons**; the comparison covers what it doesn't (Tinkers figures, accessories).

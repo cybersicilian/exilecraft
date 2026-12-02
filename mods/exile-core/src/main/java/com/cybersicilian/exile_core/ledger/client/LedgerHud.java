@@ -10,18 +10,16 @@ import net.minecraft.util.Mth;
  * The Ledger's part of the HUD plate ({@code hud/client/HudPlate}), with no words or numbers (one-mod rule:
  * feedback is diegetic). Exact XP, levels and multipliers are the Ledger's.
  * <ul>
- *   <li><b>The skill you're training</b>: the last skill that gained XP, read by the plate as its icon and a pointer
- *       riding a scale under the plate's brass rule (brighter, with a hop, on a level-up). It is the plate's smallest
- *       piece on purpose, and it stays, dimmed, once you stop.</li>
- *   <li><b>A red bookmark</b> stands out of the plate's top edge while a level-up draft waits, fluttering for a
- *       few seconds when one becomes free.</li>
- *   <li><b>A quill</b> beside it for a moment when a note is written.</li>
+ *   <li><b>The skill you're training</b>: the last skill that gained XP, its icon and a line with a pointer over the
+ *       crown (brighter, with a hop, on a level-up), gone once it goes quiet.</li>
+ *   <li><b>A red heart</b> to the crown's diamond while a level-up draft waits, beating for a few seconds when one
+ *       becomes free.</li>
+ *   <li><b>A quill</b> for a moment when a note is written.</li>
  * </ul>
  */
 public final class LedgerHud {
     static final long SHOW_MS = 3500, LEVEL_MS = 6000, REMIND_MS = 8000, NOTE_MS = 4000, FADE_MS = 600;
-    static final int IDLE_ALPHA = 140;
-    static final int LEVEL = 0xFFFFD27A, RIBBON = 0xFF8A2A22, PAPER = 0xFFEADCB8, INK = 0xFF8C785A;
+    static final int PAPER = 0xFFEADCB8, INK = 0xFF8C785A;
 
     /** One skill's recent gains, merged. */
     static final class Line {
@@ -59,6 +57,9 @@ public final class LedgerHud {
         training = line;
     }
 
+    /** Your character's level, 0 until the server has said. */
+    public static int characterLevel() { return hud.level(); }
+
     static void hud(Ledger.Hud h) {
         boolean more = h.drafts() > hud.drafts();
         if (more && h.waiting()) remindUntil = System.currentTimeMillis() + REMIND_MS;
@@ -82,16 +83,15 @@ public final class LedgerHud {
 
     // ---- Drawing, called by the plate --------------------------------------------------------------------------
 
-    /** What the plate shows for the skill you're training: {@code alpha} is full while it's gaining, dimmed after. */
+    /** What the plate shows for the skill you're training: {@code alpha} is full while it's gaining, then falls to nothing. */
     public record Training(Skill skill, float fraction, boolean levelled, int alpha) {}
 
-    /** The skill you're training now, or null before the first gain. */
+    /** The skill you're training now, or null once it has gone quiet. */
     public static Training training(long now) {
         Line l = training;
         if (l == null) return null;
-        boolean live = l.until > now;
-        int alpha = Math.max(IDLE_ALPHA, Math.round(255 * Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f)));
-        return new Training(l.skill, l.fraction, live && l.leveled, alpha);
+        int alpha = Math.round(255 * Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f));
+        return alpha <= 8 ? null : new Training(l.skill, l.fraction, l.leveled, alpha);
     }
 
     /** A hop for a fresh level-up, 0..2 pixels. */
@@ -99,10 +99,14 @@ public final class LedgerHud {
         return t.levelled() ? Math.round(Math.abs(Mth.sin((now % 700) / 700f * Mth.PI)) * 2) : 0;
     }
 
-    /** What stands above the plate whose top left is x, top and which is {@code w} wide. */
-    public static void renderAbove(GuiGraphics g, int x, int top, int w, long now) {
-        if (hud.waiting()) bookmark(g, x + w - 12, top, now < remindUntil ? now : -1);
-        if (now < noteUntil) quill(g, x + w - 27, top, Math.round(255 * Mth.clamp((noteUntil - now) / (float) FADE_MS, 0f, 1f)));
+    /** Whether a level-up draft waits: the crown's diamond shows it, beating while it is fresh. */
+    public static boolean draftWaiting() { return hud.waiting(); }
+
+    public static boolean draftFresh(long now) { return now < remindUntil; }
+
+    /** The quill for a moment after a note is written, standing on {@code top}. */
+    public static void quillAbove(GuiGraphics g, int x, int top, long now) {
+        if (now < noteUntil) quill(g, x, top, Math.round(255 * Mth.clamp((noteUntil - now) / (float) FADE_MS, 0f, 1f)));
     }
 
     /** A skill's icon at {@code size} x {@code size}. */

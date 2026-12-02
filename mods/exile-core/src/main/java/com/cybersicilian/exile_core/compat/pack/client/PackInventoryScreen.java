@@ -3,13 +3,13 @@ package com.cybersicilian.exile_core.compat.pack.client;
 import static com.cybersicilian.exile_core.inventory.InventoryLayout.*;
 
 import com.cybersicilian.exile_core.compat.pack.PackInventoryMenu;
-import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.inventory.client.InventoryControls;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.client.VanityClient;
 import java.util.List;
@@ -148,14 +148,13 @@ public final class PackInventoryScreen extends BackpackScreen {
         int x = leftPos, y = topPos, bx = x + bandX(), band = y + bandY();
         List<AccessorySlots.Place> column = pack().column();
         if (!column.isEmpty()) frame(g, x + frameLeft(), y + railTop(), FRAME_RIGHT - frameLeft(), railBody(Math.min(perColumn(), column.size())));
-        g.fill(x + 7, y - 3, x + imageWidth - 7, y - 2, Bezel.BRASS_DARK);   // the rule over the backpack: an engraved line
-        g.fill(x + 7, y - 2, x + imageWidth - 7, y - 1, Bezel.BRASS_HI);
+        DuskArt.rule(g, x + 7, y - 2, imageWidth - 14);   // over the backpack
         GuiHelper.renderSlotsBackground(g, bx + ARMOR_X - 1, band - 1, 1, BodySlots.ARMOUR_SLOTS);
         GuiHelper.renderSlotsBackground(g, bx + CRAFT_X - 1, band - 1, HandGrid.SIZE, HandGrid.SIZE);
         GuiHelper.renderSlotsBackground(g, bx + RESULT_X - 1, band + SLOT - 1, 1, 1);
         GuiHelper.renderSlotsBackground(g, bx + OFFHAND_X - 1, band + 3 * SLOT - 1, 1, 1);
         g.blit(ARROW, bx + CRAFT_X + HandGrid.SIZE * SLOT + 1, band + SLOT + 2, 135, 29, 16, 13);
-        g.fill(bx + 26, band - 1, bx + 75, band + 4 * SLOT - 1, Bezel.OUTLINE);   // the kit's backdrop
+        g.blit(VanityClient.KIT, bx + 25, band - 1, 25, 7, 51, 72);   // the alcove the player stands in
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, bx + 26, band - 1, bx + 75, band + 4 * SLOT - 1, 30,
                 0.0625F, mouseX, mouseY, minecraft.player);
         blocked((px, py, why) -> BlockedSlot.draw(g, x + px, y + py));

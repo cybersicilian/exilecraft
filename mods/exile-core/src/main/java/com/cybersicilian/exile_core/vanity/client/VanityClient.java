@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.vanity.client;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.Vanity;
@@ -35,12 +37,12 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class VanityClient {
     private VanityClient() {}
 
-    private static final int DARK = 0xFF373737, LIGHT = 0xFFFFFFFF, INNER = 0xFF8B8B8B, VANITY_INNER = 0xFF8E8296;
-    private static final int PANEL = 0xFFC6C6C6, CORNER = 0xFF8B8B8B;
+    /** A well's inside; a vanity place's is plum, so it reads as a look and not as armour. */
+    private static final int INNER = DuskArt.opaque(Dusk.SLOT), VANITY_INNER = 0xFF1A1018;
     /** Where vanilla's inventory screen starts the player preview's box, from the panel's left. */
     private static final int PREVIEW_X = 26;
-    /** The strip's pieces in Exile's inventory texture (kit_textures.py): top cap, one slot row's band, bottom cap. */
-    private static final ResourceLocation KIT = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/container/inventory.png");
+    /** The strip's pieces in Exile's inventory texture (tools/gui/dusk_textures.py): top cap, one slot row's band, bottom cap. */
+    public static final ResourceLocation KIT = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/container/inventory.png");
     private static final int STRIP_U = 176, STRIP_V = 32, CAP = 7, SLOT = 18, TUCK = 3;
 
     public static void init(IEventBus modBus) {
@@ -73,8 +75,7 @@ public final class VanityClient {
     }
 
     private static void frame(GuiGraphics g, int x, int y, int inner) {
-        g.fill(x - 1, y - 1, x + 17, y + 17, DARK);
-        g.fill(x, y, x + 17, y + 17, LIGHT);
+        DuskArt.slot(g, x - 1, y - 1, 18, 18);
         g.fill(x, y, x + 16, y + 16, inner);
     }
 
@@ -101,9 +102,8 @@ public final class VanityClient {
      */
     public static int narrowPreview(GuiGraphics g, int x1, int y1, int x2, int y2) {
         int edge = x1 - PREVIEW_X + VanityLayout.VANILLA.dyeX() - 2;   // the box's frame: a dark row above y1, a light column and row at x2, y2
-        g.fill(edge + 1, y1 - 1, x2 + 1, y2 + 1, PANEL);
-        g.fill(edge, y1 - 1, edge + 1, y1, CORNER);
-        g.fill(edge, y1, edge + 1, y2 + 1, LIGHT);
+        g.fill(edge + 1, y1 - 1, x2 + 1, y2 + 1, DuskArt.opaque(Dusk.PANEL));
+        g.fill(edge, y1 - 1, edge + 1, y2 + 1, DuskArt.opaque(Dusk.SLOT_EDGE));
         return Math.min(edge, x2);
     }
 

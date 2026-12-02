@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.Coins;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
@@ -12,32 +14,22 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Drawing for the shop window: vanilla-style panels and slots, and prices as coin icons with counts (Ian: icons,
+ * Drawing for the shop window: dusk panels and slots, and prices as coin icons with counts (Ian: icons,
  * not letters), the same coins the purse shows.
  */
 final class ShopDraw {
-    static final int PANEL = 0xFFC6C6C6, LIGHT = 0xFFFFFFFF, SHADE = 0xFF555555, EDGE = 0xFF000000;
-    static final int SLOT = 0xFF8B8B8B, SLOT_DARK = 0xFF373737;
-    static final int HOVER = 0xFFB4B4B4, WANTED = 0xFF7FA36B, SOLD_OUT = 0xFF6E5252;
-    static final int TEXT = 0xFF404040, COUNT = 0xFFFFFFFF;
+    static final int SLOT = DuskArt.opaque(Dusk.SLOT), SLOT_DARK = DuskArt.opaque(Dusk.SLOT_EDGE);
+    static final int HOVER = DuskArt.opaque(Dusk.BUTTON_LIT), WANTED = 0xFF3E5A2C, SOLD_OUT = 0xFF3A1F1C;
+    static final int TEXT = DuskArt.opaque(Dusk.TEXT), COUNT = 0xFFFFFFFF;
 
     private ShopDraw() {}
 
-    /** The window: grey with a light top-left and dark bottom-right bevel, like vanilla's inventory. */
-    static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x + 1, y, x + w - 1, y + h, EDGE);
-        g.fill(x, y + 1, x + w, y + h - 1, EDGE);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PANEL);
-        g.fill(x + 1, y + 1, x + w - 2, y + 3, LIGHT);
-        g.fill(x + 1, y + 1, x + 3, y + h - 2, LIGHT);
-        g.fill(x + 2, y + h - 3, x + w - 1, y + h - 1, SHADE);
-        g.fill(x + w - 3, y + 2, x + w - 1, y + h - 1, SHADE);
-    }
+    /** The window: the pack's dusk panel. */
+    static void panel(GuiGraphics g, int x, int y, int w, int h) { DuskArt.panel(g, x, y, w, h, 255); }
 
-    /** A sunken slot: dark top-left edge, white bottom-right edge, {@code fill} inside. */
+    /** A flat slot: one edge line, {@code fill} inside. */
     static void slot(GuiGraphics g, int x, int y, int w, int h, int fill) {
         g.fill(x, y, x + w, y + h, SLOT_DARK);
-        g.fill(x + 1, y + 1, x + w, y + h, LIGHT);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
     }
 

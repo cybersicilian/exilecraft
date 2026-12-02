@@ -30,21 +30,22 @@ import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtension
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Your buffs on the inventory: a parchment tray hung under the panel ({@link BuffLayout}), one well each with its icon,
+ * Your buffs on the inventory: a dark tray hung under the panel ({@link BuffLayout}), one well each with its icon,
  * its level and its time, harmful ones last in red wells; point at one for its name and what it does. On every
  * inventory view ({@link InventoryViews}) and every screen vanilla draws effects on (creative, Curios'), in place of
  * vanilla's and EMI's frames ({@code mixin/EffectsInTrayMixin}).
  */
 public final class BuffTray {
     private static final ResourceLocation SHEET = sprite("sheet"), SLOT = sprite("slot");
-    private static final int INK = 0xFF3A2A1A, HARM = 0xFF8A2A22, ICON = 18, LAST_SECONDS = 10;
+    private static final ResourceLocation PAPER_SLOT = ResourceLocation.fromNamespaceAndPath("exile_core", "nearby/slot");
+    private static final int INK = 0xFFE8DCC0, PAPER_INK = 0xFF3A2A1A, HARM = 0xFFE0604A, PAPER_HARM = 0xFF8A2A22, ICON = 18, LAST_SECONDS = 10;
     /** The creative screen's tabs reach this far under its panel. */
     private static final int CREATIVE_TABS = 28;
 
     private BuffTray() {}
 
     private static ResourceLocation sprite(String name) {
-        return ResourceLocation.fromNamespaceAndPath("exile_core", "nearby/" + name);
+        return ResourceLocation.fromNamespaceAndPath("exile_core", "dusk/" + name);
     }
 
     public static void init() {
@@ -102,7 +103,7 @@ public final class BuffTray {
         g.fill(at.x() + 1, at.y() + 1, at.x() + at.width() + 1, at.y() + at.height() + 1, 0x40000000);   // shadow
         g.blitSprite(SHEET, at.x(), at.y(), at.width(), at.height());
         int whole = buffs.size() > at.cells() ? at.cells() - 1 : at.cells();   // the last cell counts what has no room
-        for (int i = 0; i < whole; i++) cell(g, buffs.get(i), at.cellX(i), at.cellY(i));
+        for (int i = 0; i < whole; i++) cell(g, buffs.get(i), at.cellX(i), at.cellY(i), false);
         Font font = Minecraft.getInstance().font;
         if (whole < at.cells()) {
             String rest = "+" + (buffs.size() - whole);
@@ -118,13 +119,16 @@ public final class BuffTray {
         g.renderTooltip(font, tip, Optional.empty(), event.getMouseX(), event.getMouseY());
     }
 
-    /** A buff in its well with its time under it, at the top left of its cell. */
-    public static void cell(GuiGraphics g, MobEffectInstance e, int cx, int cy) {
+    /** A buff in its well with its time under it, at the top left of its cell, as a page of the Ledger shows it. */
+    public static void cell(GuiGraphics g, MobEffectInstance e, int cx, int cy) { cell(g, e, cx, cy, true); }
+
+    private static void cell(GuiGraphics g, MobEffectInstance e, int cx, int cy, boolean paper) {
+        int ink = paper ? PAPER_INK : INK, harmInk = paper ? PAPER_HARM : HARM;
         Minecraft mc = Minecraft.getInstance();
         int x = cx + (BuffLayout.CELL_W - BuffLayout.WELL) / 2, y = cy;
         boolean harm = rank(e) == 2;
-        g.blitSprite(SLOT, x, y, BuffLayout.WELL, BuffLayout.WELL);
-        if (harm) g.renderOutline(x, y, BuffLayout.WELL, BuffLayout.WELL, HARM);
+        g.blitSprite(paper ? PAPER_SLOT : SLOT, x, y, BuffLayout.WELL, BuffLayout.WELL);
+        if (harm) g.renderOutline(x, y, BuffLayout.WELL, BuffLayout.WELL, harmInk);
         int ix = x + (BuffLayout.WELL - ICON) / 2, iy = y + (BuffLayout.WELL - ICON) / 2;
         // the HUD's hook (its frame starts 3 px out), since the inventory's needs vanilla's own screen
         if (!IClientMobEffectExtensions.of(e).renderGuiIcon(e, mc.gui, g, ix - 3, iy - 3, 0, 1f)) {
@@ -141,7 +145,7 @@ public final class BuffTray {
         String time = e.isInfiniteDuration() ? Component.translatable("effect.duration.infinite").getString() : BuffLayout.time(e.getDuration(), rate);
         boolean ending = !e.isInfiniteDuration() && e.getDuration() <= LAST_SECONDS * rate;
         g.drawString(mc.font, time, cx + (BuffLayout.CELL_W - mc.font.width(time) + 1) / 2, y + BuffLayout.WELL + 1,
-                ending ? HARM : INK, false);
+                ending ? harmInk : ink, false);
     }
 
     private static float rate() { return Minecraft.getInstance().level.tickRateManager().tickrate(); }
