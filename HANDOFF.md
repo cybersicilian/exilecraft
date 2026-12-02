@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:53 MST, by local-agent-mode-eng-journal: The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:59 MST, by local-agent-mode-eng-journal: Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **EMI is out; the Ledger is the recipe viewer** (Ian; 22a0edd1, 4beab46c, [#1758](https://github.com/cybersicilian/exilecraft/issues/1758); DESIGN-CALLS § The Ledger's recipes): Craft has Catalogue, Recipes and Plan; R, U and A work over a slot; JEI only reads the other mods' plugins, with no screen of its own. Built with tests; **not seen in a client** (Ian stopped all tours).
 
-2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says.
+2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says. On the connecting screen Cancel stays under the status in a tall window (`ui/client/ConnectCancel`); built, not in `fg27-test-all` yet.
 
 2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
 
@@ -243,7 +243,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-4a43c4` — The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). **Next:** #1354: Ian quits, relaunches and joins localhost:25565.
+- **2026-12-02 10:59 MST** · local-agent-mode-eng-journal · `h-7cc7c6` — Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). **Next:** Install the next exile_core into fg27-test-all when Ian's client is closed; Ian sees the connecting screen on his next join.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
