@@ -28,7 +28,7 @@ import net.minecraft.network.chat.MutableComponent;
  * @param labels where the book's field names are: {@code exile_core.ledger.<labels>.field.<id>}
  */
 record StudyInk(String labels) {
-    /** A page of the same genus or family, one click away. */
+    /** Another page, one click away. */
     record Kin(Component name, Runnable open) {}
 
     MutableComponent field(Field f) { return Component.translatable("exile_core.ledger." + labels + ".field." + f.id()); }
@@ -116,6 +116,20 @@ record StudyInk(String labels) {
             Kin k = kin.get(i);
             LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(k.name().getString(), x + w - ix - 10)), ix + 6, ly, RESONANT);
             hot.add(ix, ly - 1, x + w - ix - 4, 10, k.open(), null);
+        }
+    }
+
+    /** Other pages by name after {@code lead}, as many as fit, each one click away. */
+    static void beside(GuiGraphics g, Font font, Component lead, List<Kin> near, int x, int y, int x1, Hot hot) {
+        if (near.isEmpty()) return;
+        LedgerInk.text(g, font, lead, x, y, FADED);
+        int at = x + font.width(lead) + 4;
+        for (Kin k : near) {
+            int w = font.width(k.name());
+            if (at + w > x1) return;
+            LedgerInk.text(g, font, k.name(), at, y, RESONANT);
+            hot.add(at, y - 1, w, 10, k.open(), null);
+            at += w + 6;
         }
     }
 

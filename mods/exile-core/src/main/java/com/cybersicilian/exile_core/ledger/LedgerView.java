@@ -15,6 +15,8 @@ import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
+import com.cybersicilian.exile_core.bestiary.SpecimenView;
+import com.cybersicilian.exile_core.bestiary.Specimens;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
@@ -38,7 +40,7 @@ import net.minecraft.server.level.ServerPlayer;
 public record LedgerView(Self character, List<Card> offer, List<SkillPage> skills, List<FeatLine> feats,
                          List<BackgroundLine> backgrounds, Meals meals, List<LedgerNotes.Note> notes,
                          List<TableLine> table, Home home,
-                         List<LedgerPlaces.Place> places, BestiaryView bestiary, List<LibraryPage.Book> library) {
+                         List<LedgerPlaces.Place> places, BestiaryView bestiary, SpecimenView specimens, List<LibraryPage.Book> library) {
 
     public record Self(int level, double xp, double from, double to, int drafts, int[] attributes, int limbBonus,
                             int stamina, int carry, int mana,
@@ -300,6 +302,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put(HistoryPage.KEY, HistoryPage.write(player));
         t.put(TonguesPage.KEY, TonguesPage.write(player));
         t.put("bestiary", Bestiary.view(player).write());
+        t.put("specimens", Specimens.view(player).write());
         t.put("library", com.cybersicilian.exile_core.lore.LoreBooks.writeLibrary(player));
         return t;
     }
@@ -461,7 +464,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
         return new LedgerView(ch, offer, skills, feats, bgs, meals, notes, table, readHome(t.getCompound("home")),
                 LedgerPlaces.read(t.getList("places", Tag.TAG_COMPOUND)),
-                BestiaryView.read(t.getCompound("bestiary")), LibraryPage.read(t.getList("library", Tag.TAG_COMPOUND)));
+                BestiaryView.read(t.getCompound("bestiary")), SpecimenView.read(t.getCompound("specimens")), LibraryPage.read(t.getList("library", Tag.TAG_COMPOUND)));
     }
 
     static Home readHome(CompoundTag h) {

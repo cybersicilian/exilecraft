@@ -1,8 +1,6 @@
 package com.cybersicilian.exile_core.bestiary.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
@@ -15,7 +13,6 @@ import com.cybersicilian.exile_core.critters.Gilding;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
-import com.cybersicilian.exile_core.ledger.client.LedgerInk;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -49,8 +46,8 @@ import net.neoforged.neoforge.common.IShearable;
 final class BestiaryUses {
     private static final int STEP = 18, FOODS = 8, NEIGHBOURS = 4;
 
-    /** One icon of the row; a click, where it leads anywhere. */
-    private record Mark(ItemStack icon, List<Component> tip, Runnable click) {}
+    /** One icon of a row of uses; a click, where it leads anywhere. */
+    record Mark(ItemStack icon, List<Component> tip, Runnable click) {}
 
     private String of = "";
     private List<Mark> uses = List.of();
@@ -70,7 +67,7 @@ final class BestiaryUses {
         marks(g, also, at, y, x1, hot);
     }
 
-    private static int marks(GuiGraphics g, List<Mark> marks, int x, int y, int x1, Hot hot) {
+    static int marks(GuiGraphics g, List<Mark> marks, int x, int y, int x1, Hot hot) {
         for (Mark m : marks) {
             if (x + 16 > x1) return x;
             g.renderItem(m.icon, x, y);
@@ -130,18 +127,7 @@ final class BestiaryUses {
         Set<String> here = Set.copyOf(p.habitat());
         List<Page> near = view.pages().stream().filter(o -> !o.entity().equals(p.entity()) && o.shows(Field.HABITAT) && shared(here, o) > 0)
                 .sorted(Comparator.comparingDouble((Page o) -> -shared(here, o) / (double) (here.size() + o.habitat().size()))).limit(NEIGHBOURS).toList();
-        if (near.isEmpty()) return;
-        Component lead = tr("beside");
-        LedgerInk.text(g, font, lead, x, y, FADED);
-        int at = x + font.width(lead) + 4;
-        for (Page o : near) {
-            Component name = BestiaryPage.name(o);
-            int w = font.width(name);
-            if (at + w > x1) return;
-            LedgerInk.text(g, font, name, at, y, RESONANT);
-            hot.add(at, y - 1, w, 10, () -> open.accept(o), null);
-            at += w + 6;
-        }
+        StudyInk.beside(g, font, tr("beside"), near.stream().map(o -> new StudyInk.Kin(BestiaryPage.name(o), () -> open.accept(o))).toList(), x, y, x1, hot);
     }
 
     private static long shared(Set<String> here, Page o) { return o.habitat().stream().filter(here::contains).count(); }

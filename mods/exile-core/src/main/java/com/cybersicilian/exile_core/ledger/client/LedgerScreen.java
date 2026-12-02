@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.bestiary.Specimen;
 import com.cybersicilian.exile.rules.chemistry.ElementChart;
 import com.cybersicilian.exile_core.alchemy.RememberedBrews;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
+import com.cybersicilian.exile_core.bestiary.client.SpecimenPage;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
@@ -42,7 +44,7 @@ import org.lwjgl.glfw.GLFW;
  * read that width from {@link #pageW()}. Everything a page draws is clipped to the paper. Tooltips are drawn afterwards
  * at the screen's own size. Each page lives in its own class ({@link DiaryPage}, {@link SelfPage}, {@link GrowthPage}, {@link SkillPages},
  * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread},
- * {@link HistorySpread}, {@link TonguesSpread}, {@link LibraryPage}, {@link BestiaryPage}, {@link SettingsPages}).
+ * {@link HistorySpread}, {@link TonguesSpread}, {@link LibraryPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
  */
 public final class LedgerScreen extends Screen {
     // The UI kit: brass, parchment, ink, and Resonance blue for what grows.
@@ -81,7 +83,7 @@ public final class LedgerScreen extends Screen {
         HOME(Chapter.HOME), MEALS(Chapter.HOME),
         SETTLE(Chapter.SKILLS), MAKE(Chapter.SKILLS), FIGHT(Chapter.SKILLS), ODD(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
-        BESTIARY(Chapter.NATURE), FISHING(Chapter.NATURE),
+        BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
         BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), KEYS(Chapter.SETTINGS), CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS);
 
@@ -91,6 +93,9 @@ public final class LedgerScreen extends Screen {
 
         /** One of the game's settings pages. */
         boolean settings() { return chapter == Chapter.SETTINGS; }
+
+        /** A plate across both pages, beside its narrow list. */
+        boolean plate() { return this == BESTIARY || this == HERBARIUM || this == LAPIDARY; }
 
         Skill.Area area() {
             return switch (this) {
@@ -119,6 +124,7 @@ public final class LedgerScreen extends Screen {
     private final DiaryPage diaryPage = new DiaryPage();
     private final SelfPage selfPage = new SelfPage();
     private final BestiaryPage bestiaryPage = new BestiaryPage();
+    private final SpecimenPage herbarium = new SpecimenPage(Specimen.Book.HERBARIUM), lapidary = new SpecimenPage(Specimen.Book.LAPIDARY);
     private final GrowthPage growthPage = new GrowthPage();
     private final SkillPages skillPages = new SkillPages();
     private final LogPages logPages = new LogPages();
@@ -243,9 +249,9 @@ public final class LedgerScreen extends Screen {
             case HISTORY -> historySpread.draw(c);
             case TONGUES -> TonguesSpread.draw(c);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lx, rx, top, bottom, this::hot, id -> send(Ledger.Action.READ_BOOK, id));
-            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot,
-                    new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
-                            s -> new ItemStack(LedgerHud.ICONS.getOrDefault(s, Items.WRITABLE_BOOK)), id -> send(Ledger.Action.READ_BOOK, id), this::toSkill));
+            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot, links());
+            case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
+            case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
             case TREE -> { }
         }
@@ -257,6 +263,12 @@ public final class LedgerScreen extends Screen {
         book.drawOver(g, waiting(Spread.DRAFT), mouseX, mouseY, this::hot, () -> turnTo(Spread.DRAFT, null), () -> turn(-1), () -> turn(1));
         under = under(overX, overY);
         return under == null ? null : under.tip;
+    }
+
+    /** What else of the Ledger a nature page leads to. */
+    private BestiaryPage.Links links() {
+        return new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
+                s -> new ItemStack(LedgerHud.ICONS.getOrDefault(s, Items.WRITABLE_BOOK)), id -> send(Ledger.Action.READ_BOOK, id), this::toSkill);
     }
 
     private Hotspot under(int x, int y) { return hotspots.stream().filter(h -> h.in(x, y)).findFirst().orElse(null); }
@@ -305,6 +317,8 @@ public final class LedgerScreen extends Screen {
             case SETTLE, MAKE, FIGHT, ODD -> view.skills().stream().anyMatch(p -> p.skill().area() == s.area());
             case PLACES -> !view.places().isEmpty();
             case BESTIARY -> !view.bestiary().pages().isEmpty();
+            case HERBARIUM -> !view.specimens().pages(Specimen.Book.HERBARIUM).isEmpty();
+            case LAPIDARY -> !view.specimens().pages(Specimen.Book.LAPIDARY).isEmpty();
             case FISHING -> !FishingPage.latest.caught().isEmpty();
             case LIBRARY -> !view.library().isEmpty();
             case HISTORY -> !HistoryPage.latest.rows().isEmpty();
@@ -353,6 +367,8 @@ public final class LedgerScreen extends Screen {
     private ListSearch<?> search() {
         return switch (spread) {
             case BESTIARY -> bestiaryPage.search;
+            case HERBARIUM -> herbarium.search;
+            case LAPIDARY -> lapidary.search;
             case PLACES -> logPages.places;
             case FISHING -> logPages.fish;
             case LIBRARY -> libraryPage.search;

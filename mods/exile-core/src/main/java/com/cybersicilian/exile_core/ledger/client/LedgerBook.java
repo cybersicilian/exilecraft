@@ -124,7 +124,7 @@ final class LedgerBook {
         for (Chapter ch : Chapter.values()) if (screen.shown(ch)) tab(g, ch, open.chapter == ch, hot);
         slips(g, open, hot);
         g.blitSprite(sprite("cover"), x0, y0, x1 - x0, y1 - y0);
-        if (open == Spread.BESTIARY) {   // a fold-out plate, creased where its list ends
+        if (open.plate()) {   // a fold-out plate, creased where its list ends
             g.blitSprite(sprite("plate"), px0, py0, px1 - px0, py1 - py0);
             int crease = lx + BestiaryPage.LIST + 8;
             g.fill(crease, top, crease + 1, bottom, PAPER_EDGE);

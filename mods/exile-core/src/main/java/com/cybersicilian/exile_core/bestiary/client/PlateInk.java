@@ -28,6 +28,20 @@ final class PlateInk {
         }
     }
 
+    /** The box round some points. */
+    record Box(float x0, float y0, float x1, float y1) {
+        static Box of(List<Vector2f> points) {
+            float x0 = Float.MAX_VALUE, y0 = Float.MAX_VALUE, x1 = -Float.MAX_VALUE, y1 = -Float.MAX_VALUE;
+            for (Vector2f p : points) {
+                x0 = Math.min(x0, p.x);
+                y0 = Math.min(y0, p.y);
+                x1 = Math.max(x1, p.x);
+                y1 = Math.max(y1, p.y);
+            }
+            return new Box(x0, y0, x1, y1);
+        }
+    }
+
     /** Inks what {@code draw} draws, inside the page box {@code x, y, w, h}; it draws unscaled, at the page's scaled size. */
     static void draw(GuiGraphics g, int x, int y, int w, int h, BiConsumer<GuiGraphics, Page> draw) {
         Matrix4f m = g.pose().last().pose();

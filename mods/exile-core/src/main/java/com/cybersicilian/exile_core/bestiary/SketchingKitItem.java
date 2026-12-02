@@ -18,9 +18,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 
 /**
- * The sketching kit (design bible, Act 1): use it on a creature in sight, within the configured reach, to study it
- * without killing it. One study per use, then a cooldown; the kit wears out. A creature with no page teaches nothing
- * and costs nothing.
+ * The sketching kit (design bible, Act 1): use it on a creature in sight, or the plant or rock you look at
+ * ({@link Specimens}), within the configured reach, to study it. One study per use, then a cooldown; the kit wears out.
+ * What has no page teaches nothing and costs nothing.
  */
 public final class SketchingKitItem extends Item {
     /** Sketches in one kit. */
@@ -33,9 +33,8 @@ public final class SketchingKitItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.pass(stack);
         LivingEntity target = target(sp);
-        if (target == null || !Bestiary.study(sp, BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()), 1)) {
-            return InteractionResultHolder.fail(stack);
-        }
+        boolean sketched = target != null ? Bestiary.study(sp, BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()), 1) : Specimens.sketch(sp);
+        if (!sketched) return InteractionResultHolder.fail(stack);
         sp.getCooldowns().addCooldown(this, BestiaryConfig.sketchCooldown());
         stack.hurtAndBreak(1, sp, LivingEntity.getSlotForHand(hand));
         return InteractionResultHolder.success(stack);
