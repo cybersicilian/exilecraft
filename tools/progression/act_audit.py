@@ -7,7 +7,8 @@ A row's *material act* is the earliest act at which some recipe for it can be ma
 its ingredients (an ingredient slot with alternatives, or a tag, takes its earliest member), and over the item's
 recipes, the earliest. Ingredient acts are the ledger's, in one pass (see the comment in main); `--why ITEM` follows the
 latest ingredient down. Recipes are the jars' (from the content index) under our
-data packs, minus what the recipe rules remove (`recipe_rules.load().drop`).
+data packs, minus what the recipe rules remove (`recipe_rules.load().drop`), re-pointed as Exile Core does at load (cut
+parts swapped, ingredient roles applied: ingredient_rewrite.py); tags are the jars' plus our data packs' and mods'.
 
 A row whose ledger act is below its material act is placed too early: the game already holds it back by its materials,
 so the ledger (and the pacing report) count it in the wrong act. Rows that also come from loot, drops, trades or the
@@ -18,7 +19,7 @@ import csv, fnmatch, glob, json, os, re, sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import recipe_rules  # noqa: E402
+import ingredient_rewrite, recipe_rules, world  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEDGER = os.path.join(ROOT, "docs/progression/ledger")
@@ -73,6 +74,21 @@ def load_index(index):
             recipes[f"{ns}:{rel}"] = j
     recipe_rules.load().drop(recipes)
     recipes = {k: v for k, v in recipes.items() if not recipe_rules.is_removal(v)}
+    # our data packs' and mods' item tags (an ingredient role's tag lives there), then Core's load-time rewrite: cut
+    # parts swapped, ingredient roles applied (ingredient_rewrite.py, #1675), so a material act is the game's
+    for base in recipe_rules.data_roots():
+        for f in glob.glob(os.path.join(base, "*/tags/item/**/*.json"), recursive=True):
+            ns, rel = re.search(r"/data/([^/]+)/tags/item/(.+)\.json$", f).groups()
+            try:
+                j = json.load(open(f, encoding="utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue
+            vals = {v if isinstance(v, str) else v.get("id", "") for v in j.get("values", [])}
+            if j.get("replace"):
+                tags[f"{ns}:{rel}"] = vals
+            else:
+                tags[f"{ns}:{rel}"] |= vals
+    ingredient_rewrite.Rewriter(items, lambda t: tag_members(t, tags), world.OUT_KEYS, world.IN_KEYS).all(recipes)
     return items, tags, recipes
 
 

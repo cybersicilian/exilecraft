@@ -7,7 +7,6 @@
   "recipes": [
     "mcwlights:*",
     "mcwholidays:*_string_lights",
-    "dndecor:crafting/*_frontlight",
     "quark:building/crafting/lamps/*",
     "alpinewhispers:*",
     "dustydecorations:fairy_lights",
