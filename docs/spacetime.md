@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **planned; the spike is done, locally and on Maincloud (2026-12-02); no game code yet.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **the spike (locally and on Maincloud) and the realm rules in Rust are done (2026-12-02); no game code yet.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -115,8 +115,9 @@ Riskiest first. The rules crate must reproduce the Java: **the same seed gives t
 fixtures the Java prints, before any Java is deleted.
 
 1. **Spike** (S): done 2026-12-02, § What the spike found. [#1753](https://github.com/cybersicilian/exilecraft/issues/1753)
-2. **Realm rules in Rust** (L): 6,644 lines of Java `realm`, with golden fixtures. The Wasm target is rustup's,
-   beside Homebrew's Rust: `export PATH=/opt/homebrew/opt/rustup/bin:$PATH`. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
+2. **Realm rules in Rust** (L): done 2026-12-02, [libs/exile-sim/rules](../libs/exile-sim/rules/README.md), from
+   6,644 lines of Java. Its README has the golden histories and how to change a rule while the Java is the truth.
+   Left in Java on purpose: spelling names, which no event carries. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
 3. **The module and the link** (L): tables, worlds, the turn, history in slices, `ExileServices.sim()`, outbox, rewind.
    #1421 and #1423 build on this. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
 4. **Story rules in Rust** (L): 3,833 lines of Java `story`, last because sessions are still extending it; then the
