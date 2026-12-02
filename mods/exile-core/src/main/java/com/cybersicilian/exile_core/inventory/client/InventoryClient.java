@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * Client side of the inventory: its screen, and the inventory key opening it in place of vanilla's (the server opens
  * the menu and sends the screen back). Creative keeps its own screen. It counts as the inventory for what sits on the
- * inventory ({@link InventoryViews}: the Ledger's ribbon, the nearby-storage sheet, which pins past the vanity strip).
+ * inventory ({@link InventoryViews}: the name plate, the nearby-storage sheet, which pins past the vanity strip).
  */
 public final class InventoryClient {
     private InventoryClient() {}

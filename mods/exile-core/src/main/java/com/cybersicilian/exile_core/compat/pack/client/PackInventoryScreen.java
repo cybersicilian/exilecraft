@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.inventory.client.InventoryControls;
+import com.cybersicilian.exile_core.ledger.client.LedgerButton;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -29,7 +30,7 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  * order of Exile's inventory, the body first, then what you carry.
  *
  * <ul>
- *   <li>Top, the body ({@link #BAND}): armour, the player, your own 3x3 grid, its arrow and result, the offhand, centred
+ *   <li>Top, the body ({@link #BAND}): armour, the player, your own 3x3 grid, its arrow and result, the Ledger's button over it, the offhand, centred
  *       over your rows (so a wide, 12-column backpack keeps it in line), and left of it the accessories, in one frame
  *       of Sophisticated's upgrade-column kind, four places to a column, each with its eye in a gutter on its left.
  *       Right of the panel, the vanity strip beside the armour rows, each look with its dye ({@link #looks}); the
@@ -73,6 +74,7 @@ public final class PackInventoryScreen extends BackpackScreen {
             height -= BAND;
         }
         addRenderableWidget(InventoryControls.sort(leftPos + inventoryLabelX, topPos + inventoryLabelY - 2));
+        addRenderableWidget(new LedgerButton(leftPos + bandX() + LEDGER_X, topPos + bandY() - CRAFT_Y + LEDGER_Y));
         PackInventoryMenu m = pack();
         addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT + 1 + InventoryControls.UNDER_ARROW,
                 topPos + bandY() + (HandGrid.SIZE - 1) * SLOT + 3, m, m));
