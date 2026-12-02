@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 00:58 MST, by local-agent-mode-eng-journal: World making is staged (Exile Core world/prep/WorldPrep) with a loading bar laid out like Terraria's; the drainage read is 3 to 11 s on BC2027 (164 to 294 s before), flat_cache at y = 0 as chunk fill reads it (0.8 block… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 04:49 MST, by local-agent-mode-eng-journal: Townsfolk breaks (#1720): Legends folk/Breaks, BreakHooks. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -217,7 +217,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 04:49 MST** · local-agent-mode-eng-journal · `h-8d14a1` — Townsfolk breaks (#1720): Legends folk/Breaks, BreakHooks. **Next:** #1698 takes the breaks as events and the letters as its first; #1721 waits on #1421. **Issues:** closed #1720.
 - **2026-12-02 00:58 MST** · local-agent-mode-eng-journal · `h-e5f7b0` — World making is staged (Exile Core world/prep/WorldPrep) with a loading bar laid out like Terraria's; the drainage read is 3 to 11 s on BC2027 (164 to 294 s before), flat_cache at y = 0 as chunk fill reads it (0.8 blocks from the real ground against 2.3), pla… **Next:** Ian's look at the loading screen in a new singleplayer world (#1703).
+- **2026-12-02 00:04 MST** · local-agent-mode-eng-journal · `h-a870d2` — Histories leave ruins (#1700): a sacking people burns another people's village or hamlet it sacks; a generation later the realm that still holds the land goes back, to its own forgotten ruin first; no one builds on a ruin within 30 years or one a living beast… **Next:** #1730: some seeds leave fewer than 3 ruins, and the seed 1-3 checks are fragile. **Issues:** opened #1730; closed #1700.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
