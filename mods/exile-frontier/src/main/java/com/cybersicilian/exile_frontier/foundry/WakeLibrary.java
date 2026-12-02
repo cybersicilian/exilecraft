@@ -39,6 +39,7 @@ final class WakeLibrary {
     static final int HALF = 6; // the side walls stand this far out from the axis, clear of the south pods' backs
     static final int NORTH = WakeHall.R + 1; // the line of the hall's portal; the hall's south wall closes the room
     static final int SOUTH = NORTH + 10; // the south wall, with the door out to the grass
+    static final int APRON = 3; // rows of worn ground before the door, as far as the Wake Grove's pad
     private static final int HALLS_OWN = NORTH + 1; // up to here the portal and the pods' backs are the hall's
     static final int COPIES = 4;
     private static final int[] SHELVES = {2, 4}; // the piles' heights over the floor
@@ -101,7 +102,7 @@ final class WakeLibrary {
      */
     private void plot(int y) {
         for (int x = -HALF - 3; x <= HALF + 3; x++) {
-            for (int z = NORTH; z <= SOUTH + 2; z++) {
+            for (int z = NORTH; z <= SOUTH + APRON; z++) {
                 if (z > HALLS_OWN) {
                     for (int dy = 1; dy <= 24; dy++) {
                         b.set(x, y + dy, z, Blocks.AIR);

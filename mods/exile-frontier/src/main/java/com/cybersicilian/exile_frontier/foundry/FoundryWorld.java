@@ -169,8 +169,10 @@ public final class FoundryWorld {
         overworld.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
-        DropFreeBuild.run(overworld,
-                () -> WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), WakeLibrary.SOUTH)));
+        DropFreeBuild.run(overworld, () -> {
+            WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), WakeLibrary.SOUTH));
+            WakeStair.ensure(overworld, layout.spawn().getY() - 1, layout.keeper().getY() - 1); // out past the grove
+        });
         ExileFrontier.LOG.info("Built the Sunken Foundry in {} ms", Util.getMillis() - started);
     }
 

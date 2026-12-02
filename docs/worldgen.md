@@ -68,6 +68,8 @@ blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Fr
 ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
 must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
 within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+Where you can't walk from that door to the land, Frontier builds a stair to the surface, up or down (`WakeStair`; Ian,
+2026-12-02).
 The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
 a ticket, never on the start-up tick (#424).
 

@@ -86,7 +86,7 @@ public final class FoundryBuilder {
     }
 
     public Layout build() {
-        int surface = Math.max(groundAt(0, 0), level.getSeaLevel());
+        int surface = Math.max(groundAt(level, 0, 0), level.getSeaLevel());
         int upperFloor = Math.min(24, surface - 16);
         int keeperFloor = upperFloor - 28;
 
@@ -156,13 +156,16 @@ public final class FoundryBuilder {
 
     static final int WAKE_R = WakeHall.R; // the Wake Hall's walls stand this far out from the shaft
 
-    /** The real ground at a column: the heightmap counts tree trunks and plants, so walk down past them. */
-    private int groundAt(int x, int z) {
+    /**
+     * The real ground at a column, or the water over it: the heightmap counts tree trunks and plants, so walk down
+     * past them.
+     */
+    static int groundAt(ServerLevel level, int x, int z) {
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         while (y > level.getMinBuildHeight()) {
             BlockState below = level.getBlockState(new BlockPos(x, y - 1, z));
-            if (below.isAir() || below.is(BlockTags.LOGS) || below.is(BlockTags.LEAVES) || below.canBeReplaced()
-                    || below.is(BlockTags.FLOWERS) || below.is(BlockTags.SAPLINGS)) {
+            if (below.getFluidState().isEmpty() && (below.isAir() || below.is(BlockTags.LOGS) || below.is(BlockTags.LEAVES)
+                    || below.canBeReplaced() || below.is(BlockTags.FLOWERS) || below.is(BlockTags.SAPLINGS))) {
                 y--;
             } else {
                 break;

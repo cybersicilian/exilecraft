@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:52 MST, by local-agent-mode-eng-journal: Tooltips in icons (#1733, 1b5c0a0c): Exile Core's ui/client/IconLine swaps a tooltip's words for icons and figures (Alt shows the words; searches still find them). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:49 MST, by local-agent-mode-eng-journal: Diegetics test kit (Ian; 6540ce14): tools/diegetics, a test-only data pack with 13 functions (/function diegetics:<name>), one per hand-worked station group, for creative mode. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,10 +65,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Tooltips in icons** (Ian; 1b5c0a0c, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): Tinkers tool modifiers, gun parts, spell components and fuel draw as icons and figures, Alt for words, through Exile Core's `ui/client/IconLine`. My classes compile alone; **the Gradle build fails in another session's uncommitted Look page edits (`Appearance`, `LookKit`)**, so not built whole, not seen.
-
-2026-12-02: **Explosions should no longer black out the screen** (Ian; 9d944437, [#1738](https://github.com/cybersicilian/exilecraft/issues/1738)): Perception's chromatic aberration is off; not seen in a client.
-
 2026-12-02: **Cinematics own the screen** (Ian; 313e3639; [score-and-scenes.md](docs/score-and-scenes.md)): scenes, kill cams and act cards share one thin letterbox (5% bars, was 11%), and the whole GUI goes while one plays, chat and other mods' HUDs included (`scene/client/Cinematics`, `mixin/CinematicScreenMixin`). The changed classes compile against Core's last good ones (Core itself is held up by the Look page edits); not booted or installed, the client look is two boxes on [#1255](https://github.com/cybersicilian/exilecraft/issues/1255).
 
 2026-12-02: **The recipe cards and the stockpile's tally stand in the world** (Ian: "don't feel like diegetic designs"; 7d1442e1, [#1737](https://github.com/cybersicilian/exilecraft/issues/1737)). A card rack rises on the station, a slate on the corner post: point, use, sneak for more; no screen. Reusable: `exile_core/ui/client/board`, `BoardGrid` in exile-rules ([feedback.md](docs/feedback.md) § Choosing from many things). Rules tests pass; Core's new classes compile alone; no client look, not installed, and no full `:exile-core:build` while the Look page edits are in the tree.
@@ -101,10 +97,10 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first, no game): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
-- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from da34b6c2 on 2 Dec; make a new world); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)) (logs in `fg27-build/instances/fg27-test-all`).
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from da34b6c2 on 2 Dec; make a new world); agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
-- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) medium: icons for the 145 Tinkers material traits without one, then the creation sheet as icons (check who edits it); done when the issue's table is clear.
+- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) medium: the creation sheet's verb, price, head start and kit as icons (check who edits it), then modifier icons in Tinkers tool tooltips; done when the issue's table is clear.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: how fast places train Exploration (option: worth x3 per ring, not +50%); agents then change `DiscoveryXp`.
 - Human (Ian): [#1647](https://github.com/cybersicilian/exilecraft/issues/1647) small: species looks (a render layer each) or players keep their own skin.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
@@ -133,7 +129,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
-- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 145 trait icons, the creation sheet, trait and flaw lines, and one build and client look at the 61 modifier icons, the Self page and the icon tooltips.
+- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are the creation sheet, trait and flaw lines, and tooltips (Tinkers tools, guns, spell components, fuel), with one client look at the 61 modifier icons and the Ledger's Self page.
 - Static trees (#812): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) see the 2 Dec sweep in game ([#1375](https://github.com/cybersicilian/exilecraft/issues/1375) sepia fungus with it), [#1735](https://github.com/cybersicilian/exilecraft/issues/1735) trees built into structure templates.
 - [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry); [#1714](https://github.com/cybersicilian/exilecraft/issues/1714) gen_wake.py strips polished chalk's connected textures.
 - The sky over the globe ([docs/sky.md](docs/sky.md); done, not booted): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) boot and look check, [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) our night systems off the world clock, [#1691](https://github.com/cybersicilian/exilecraft/issues/1691) star drift through the year, Lantern's tilt option, other mods' suns.
@@ -223,7 +219,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:52 MST** · local-agent-mode-eng-journal · `h-f36df4` — Tooltips in icons (#1733, 1b5c0a0c): Exile Core's ui/client/IconLine swaps a tooltip's words for icons and figures (Alt shows the words; searches still find them). **Next:** One :exile-core and :exile-tinkers build once the Look page edits compile, and one client look at the 61 modifier icons, the Self page and the tooltips.
+- **2026-12-02 06:49 MST** · local-agent-mode-eng-journal · `h-2631e3` — Diegetics test kit (Ian; 6540ce14): tools/diegetics, a test-only data pack with 13 functions (/function diegetics:<name>), one per hand-worked station group, for creative mode. **Next:** Ian runs /reload (or a new world) and the functions; grep logs/latest.log for "Failed to load function".
+- **2026-12-02 06:44 MST** · local-agent-mode-eng-journal · `h-e0259e` — MineTorio's Power suit and Research tabs hidden beside the inventory too (Ian; 508a324b): HiddenTabsMixin, patch MINETORIO_HIDDEN_TABS. **Next:** The next full build and install carries it; then #1335's hand-crafting box.
+- **2026-12-02 06:41 MST** · local-agent-mode-eng-journal · `h-85ffd7` — No static trees left that a check can find (Ian: "There are still trees generating that aren't dynamic"; 74fd9f20, #812). **Next:** #1736: boot a fresh world, look at the biomes, run StaticTreesGameTest in the full pack; then close #1375. **Issues:** opened #1735, #1736.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
