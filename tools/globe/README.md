@@ -52,7 +52,8 @@ The export has no drainage streams or lakes yet, only the sea and the River biom
 | `js/drainage.js` | priority flood, one outlet per lake (`oneOutlet`), catchments weighted by ball area | `geo/drainage/DrainagePlan`, `PriorityFlood`, `LakeOutlets` | #1616 |
 | `js/geography.js` | regions grown on the ball, rivers, lakes, peaks | `geo/RegionClaims`, `RegionGrowth` | #1617 |
 | `js/sites.js` | settlements, roads, landmarks, ziggurats, wayside, all spaced on the ball | `town/RoutePlanner`, `world/landmark/*` | #1617 |
-| `js/names.js` | place names from the geography voices and ring weights | `data/exile_wilderness/geography/voices.json` | none |
+| `js/names.js` | place names from the pack's own files, read in Node: the voices' forms, the ring weights, the cultures' `land` and `place` words | `geography/voices.json`, `world/places/PeopleWords`, `geo/NameBook` | none |
+| `js/naming.js` | the name engine: list, syllabic, Markov, derived and mix generators, spelling rules (the same odds, not the same draws) | `libs/exile-rules` `names`, `geo/Voice` | none |
 
 The terrain stand-in is tuned (`CONTINENTS` in `js/terrain.js`) to the 2026-12-01 export of the real generator: about
 60% of the ball is sea, ring by ring as in the game, and land heights match its spread.

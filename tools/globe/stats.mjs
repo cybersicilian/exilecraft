@@ -12,6 +12,8 @@ console.log('lakes', S.lakes.length, S.lakes.filter((l) => l.cells > 3).slice(0,
 console.log('settlements', S.settlements.length, S.settlements.map((p) => `${p.size[0]}:${p.name}${p.ok ? '' : '?'}`).join(', '));
 console.log('roads', S.roads.length, 'km', Math.round(S.roads.reduce((a, r) => a + r.length, 0) / 1000), 'bridges', S.roads.reduce((a, r) => a + r.bridges, 0));
 console.log('landmarks', S.landmarks.length, S.landmarks.map((l) => `${l.name}${l.fits ? '' : '?'} (${Math.round(Math.hypot(l.x, l.z))})`).join('; '));
+const named = [...S.live.flatMap((r) => [r.name, ...(r.peak ? [r.peak.name] : [])]), ...S.rivers.map((r) => r.name), ...S.lakes.map((l) => l.name), ...S.settlements.map((p) => p.name)];
+console.log('names', named.length, 'repeated', named.length - new Set(named).size, 'with an article', named.filter((n) => /^the /i.test(n)).length);
 console.log('wayside', S.wayside.length, 'ziggurats', S.ziggurats.map((z) => z.name + ' ' + Math.round(Math.hypot(z.x, z.z))));
 const counts = {}; for (let k = 0; k < w.N * w.N; k++) { if (w.fam[k] >= 0 && !w.water[k]) counts[w.fam[k]] = (counts[w.fam[k]] || 0) + 1; }
 const { FAMILIES } = await import('./js/terrain.js');
