@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:13 MST, by local-agent-mode-eng-journal: The Sunken Foundry uses the whole pack (23478dfa, #1198, #602): labyrinth rooms, Archive, stair and Keeper's Hall bays furnished by purpose from four decor palettes (about 300 blocks, 29 mods; DecorPalettes moved to Exi… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:15 MST, by local-agent-mode-eng-journal: The Wake Hall's library reads as a library and its bays differ (4d3fb3a4, #1521): stalls, nooks and a loft; four of every guide in uneven, mixed piles (exile-rules Shelving); a fate per cryopod, corner scenes, the walle… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,11 +65,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **The Wake Hall's library reads as a library, and its bays differ** (Ian; 4d3fb3a4, [#1521](https://github.com/cybersicilian/exilecraft/issues/1521); [DESIGN-CALLS.md](docs/progression/DESIGN-CALLS.md) § The library reads as a library): stalls, nooks and a loft (`foundry/WakeStalls`), four of every guide in uneven, mixed piles (`exile-rules` `Shelving`), a fate per cryopod and corner scenes (`WakeBays`), the walled-in supply barrels freed. New worlds only. Unit tests and both GameTests pass; seen only in offline renders with vanilla stand-ins, not in a client.
+
 2026-12-02: **The Sunken Foundry uses the whole pack** (Ian; 23478dfa, [#1198](https://github.com/cybersicilian/exilecraft/issues/1198)): labyrinth rooms furnished by purpose from four decor palettes (`FoundrySuite`; `DecorPalettes` is Exile Core's now), twelve loot tables by place at Acts 1, 4 and 5 from `tools/progression/site_loot.py`. New worlds only. Builds; Foundry GameTests pass, two others fail ([#1746](https://github.com/cybersicilian/exilecraft/issues/1746), [#1556](https://github.com/cybersicilian/exilecraft/issues/1556)); not seen in a client.
-
-2026-12-02: **Fights shake and pale less; Bravery takes down the rest** (Ian; 2e393985, [#1740](https://github.com/cybersicilian/exilecraft/issues/1740); [skills-niche-8.md](docs/progression/skills-niche-8.md)): First Aid's adrenaline display at 30%, Perception's shake at half, `skills/Bravery` softens both. `:exile-core:build` passes; not booted, GameTests not run.
-
-2026-12-02: **Tinkers' material traits have icons** (Ian; 2f52470b, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): 135 drawn by `tools/textures/modifier_icons.py`, 10 repeats share one, so tool tooltips (1b5c0a0c, `IconLine`) are icons for every trait they list. `:exile-core:build :exile-tinkers:build` passes; not seen in a client.
 
 2026-12-02: **More looks, starting clothes and 3D parts for sleepers** (Ian: "more character customization options", "cosmetic options … which the player starts with in their vanity slots", "better assets … 3d layers"; 32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742); [characters.md](docs/characters.md) § The Look page, Boxes, The Clothes page): 14 look slots with about 200 parts, 48 clothes picked on a Clothes page and worn from the first wake, all drawn as boxes on the player model. exile-core builds by Gradle and its look and character tests pass; **not booted** ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)). Exile Commons and Frontier don't compile in the shared tree while other sessions edit them.
 
@@ -77,7 +75,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 67 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 69 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -90,6 +88,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree: +8.4% and +9.6% a chunk at 9,000 and 2,500, or +18.4% and +35.7%. Rerun on a quiet machine, or Ian accepts about +9% (reads are +8.8%).
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot; their blocks and mechanics are in Open work.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) small: boot the sleepers and the BG3-style sheet (#1704); done when the issue's checks (sleepers, the 32 species, kits, the sheet, looks, clothes and 3D parts) are seen.
+- Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
 - Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
@@ -97,7 +96,6 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1629](https://github.com/cybersicilian/exilecraft/issues/1629) small: one client look at latitude, longitude and altitude on BetterF3 and vanilla F3, the Ledger and the obituary, in the overworld, a lower layer, the Welkin and the End; done with screenshots.
 - Agents (one game slot): [#1469](https://github.com/cybersicilian/exilecraft/issues/1469) small: boot Monster Expansion (mixins apply, the seven creatures spawn, a roll evades), then regen the index-backed outputs; then [#1470](https://github.com/cybersicilian/exilecraft/issues/1470) medium: its gear as Tinkers prefabs.
 - Agents (one game slot): [#1551](https://github.com/cybersicilian/exilecraft/issues/1551) small: one boot checks the disc world (the coast, the crossing over the south pole at 10,019 by boat, swimming and elytra, scaled borders, Twilight Forest 1:8, Sealed Gate eyes, `/locate`); done when its boxes are ticked.
-- Agents (one game slot): [#1606](https://github.com/cybersicilian/exilecraft/issues/1606), [#1635](https://github.com/cybersicilian/exilecraft/issues/1635) and [#1672](https://github.com/cybersicilian/exilecraft/issues/1672) small: boot a new world, climb a summit past y 600 in a thunderhead, `/locate` the floating islands, look at the cloud deck from both sides under Sodium and Iris, cross up and down a piercing mountain, light an Aether portal in the Welkin, run `/exile_wilderness welkin survey 8000` and `WelkinGameTest`; done with screenshots and the survey numbers in docs/welkin.md.
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first, no game): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
@@ -161,6 +159,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
 - [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) Decor palettes place blocks the ledger cuts.
+- [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) The Wake Hall's library and bays: the first look in a client with the pack's mods, and `noGuideOnFirstLogin`.
+- [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) A queued GameTest run wipes the running one's world, then starts on its leftovers.
 - [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: a new world's look, Lootr chests, the Lens tour, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's client look; [#1747](https://github.com/cybersicilian/exilecraft/issues/1747) two boss GameTests.
 - [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) Fruit woods: boot look and index regen; #1468 stumps and crates for seven pack woods.
 - [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) Tighten the content in phases ([TIGHTENING.md](docs/progression/TIGHTENING.md)).
@@ -225,7 +225,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:13 MST** · local-agent-mode-eng-journal · `h-4fa22f` — The Sunken Foundry uses the whole pack (23478dfa, #1198, #602): labyrinth rooms, Archive, stair and Keeper's Hall bays furnished by purpose from four decor palettes (about 300 blocks, 29 mods; DecorPalettes moved to Exile Core); twelve loot tables by place fr… **Next:** See the furnished rooms in a client in a new world and that Lootr makes the chests and stores per-player (#1198); fix palettes that place cut blocks (#1748); capitals' loot with site_loot.py (#1687);… **Issues:** opened #1748.
+- **2026-12-02 07:15 MST** · local-agent-mode-eng-journal · `h-958f13` — The Wake Hall's library reads as a library and its bays differ (4d3fb3a4, #1521): stalls, nooks and a loft; four of every guide in uneven, mixed piles (exile-rules Shelving); a fate per cryopod, corner scenes, the walled-in supply barrels freed. **Next:** Look at the library and the hall in a new world with the pack's mods (#1521). **Issues:** opened #1750.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

@@ -1,5 +1,9 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-02, library pass)
+
+- Agents (one game slot): [#1606](https://github.com/cybersicilian/exilecraft/issues/1606), [#1635](https://github.com/cybersicilian/exilecraft/issues/1635) and [#1672](https://github.com/cybersicilian/exilecraft/issues/1672) small: boot a new world, climb a summit past y 600 in a thunderhead, `/locate` the floating islands, look at the cloud deck from both sides under Sodium and Iris, cross up and down a piercing mountain, light an Aether portal in the Welkin, run `/exile_wilderness welkin survey 8000` and `WelkinGameTest`; done with screenshots and the survey numbers in docs/welkin.md.
+
 ## Added 2026-12-01 (History and Linguistics)
 
 - Agents (one game slot): [#1724](https://github.com/cybersicilian/exilecraft/issues/1724) small: client look at the Ledger's History and Tongues pages, a bubble and a lore book in a tongue, and `HistoryGameTest` and `LinguisticsGameTest`; done when its checks are ticked.
@@ -52,7 +56,7 @@
 
 ## Moved from HANDOFF.md Triage (2026-12-01, named-geography pass)
 
-- Agents (one game slot): [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) small: run `libraryHoldsFourOfEveryGuide` and `noGuideOnFirstLogin`, then a new world's library in a client; done with screenshots.
+- Agents (one game slot): [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) small: run `noGuideOnFirstLogin`, then look at the Wake Hall's library and bays in a new world with the pack's mods; done when the issue's newest comment's checks are seen or have an issue each.
 - Agents (one game slot): [#1038](https://github.com/cybersicilian/exilecraft/issues/1038) small: run `aTorRecordsItsSite` (exile-wilderness) and `placesNewestFirstAndNotedOnce` (exile-core), then in a new world carry a brass compass onto a region, a river and a tor: the location tag names each, the Ledger's Places lists them, a held map letters the tor; done with screenshots.
 - Agents (one game slot): [#1556](https://github.com/cybersicilian/exilecraft/issues/1556) small: run `ZigguratGameTest` and climb floors 1 to 4 in a client; done when the three tests pass and the trials play as docs/ziggurat.md says.
 
