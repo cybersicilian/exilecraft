@@ -55,6 +55,8 @@ public final class ExileWilderness {
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
+        // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
+        com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);

@@ -5117,3 +5117,34 @@ be proper dwarf fortress lore generation." Calls made with defaults (contract: `
 6. **Bosses with lairs are historical figures.** Their dens and razed towns are sites; fight and placement rules are
    unchanged.
 7. **Method, not content.** Realms rule 5 holds: our peoples and our Starfall, nothing that reads as Dwarf Fortress.
+
+## Floating islands: minor in the overworld, major in the Welkin (#1635; 2026-12-01)
+
+Ian, 1 Dec: "Floating islands should come in Minor and Major varieties. Minor ones are accessible in the main surface
+dimension, major ones are in the welkin", then "I'm thinking Terraria style floating islands as "major" with skylakes
+etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
+
+1. **One mechanism, two kinds.** A structure type, `exile_wilderness:sky_island`, whose JSON is the kind (size, height,
+   palette, lake, aerie, islets, biome). Minor and major differ only in data; a third kind is a JSON file.
+2. **Minor: a clod of the land below.** The overworld's sky over dry land, radius 5 to 12, level 150 to 226: 24 clear of
+   the ground and never into the cloud deck's fog. Its blocks follow the ground under it (grass, sand in deserts and on
+   beaches, red sand and terracotta in badlands) and the biome's own plants, trees and ores dress it. Nothing else on
+   it: its one verb is *reach* (climb, build, glide), the early taste of the sky. Worldgen rule 2 ("no floating junk")
+   now names it as the one floating thing in the overworld.
+3. **Minor islands stay dry.** Every overworld water joins the drainage plan, so no lakes or waterfalls on them.
+4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 330 to 620 with the
+   underside above 304, up to three islets round each. Every major island has **an aerie** (Terraria's every island has
+   its house), the old artificer order's lookout in the bible's ruin palette, and 2 in 5 a pond. **Sky lakes** are their
+   own kind (3 islands to 2 lakes): a lake about half the island across on a clay bed, no aerie. Every lake spills over
+   the rim and falls through the cloud sea.
+5. **The Sky Isle, painted.** Major islands carry their own biome, temperate and rainless under the Welkin's sky, so
+   birch, oak, meadow flowers and grass grow and lakes don't freeze; the Welkin paints it over each island's box
+   (`PaintedBiomeSource`). No spawns yet: a creature for the islands belongs to #1608.
+6. **The sky chest is mobility and the way up.** One of the Lucky Horseshoe, Cloud in a Bottle, Bunny Hoppers or
+   Helium Flamingo (Terraria's sky-chest job, items the ledger keeps), and 3 to 8 glowstone: a start on an Aether
+   portal's frame without the Nether's (rule 13, many roads); 10 to 30 coins, as the elder redwoods' chambers. Our own
+   tables are hand-written for where they stand (the structure-loot pass skips `exile_*:*`).
+7. **The other floating things stay as they are.** Tinkers' sky slime islands (slime's source), Terralith's Outlands
+   skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
+   islands (ledger `replaced_by`); Trek's floating farm stays cut.
+8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).

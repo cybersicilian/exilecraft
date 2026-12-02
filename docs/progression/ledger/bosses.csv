@@ -201,7 +201,7 @@ mvs,structure:mvs:diorite_and_deepslate_house,Diorite and deepslate house,struct
 mvs,structure:mvs:diorite_tower,Diorite tower,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
 mvs,structure:mvs:duck,Duck,structure,0,"from wake, levels 1-5",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:fire_camp,Fire camp,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:cold_camp,a campsite: our wayside Cold Camp
-mvs,structure:mvs:floating_islands,Floating islands,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
+mvs,structure:mvs:floating_islands,Floating islands,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:minor_sky_island,a floating island: our minor floating islands (Ian 2026-12-01)
 mvs,structure:mvs:flower_hole,Flower hole,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:fox_hut,Fox hut,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,paced: settling-structures
 mvs,structure:mvs:gallows,Gallows,structure,1,"from wake, levels 1-5",,,,keep,none,,paced: wayside-structures
@@ -217,7 +217,7 @@ mvs,structure:mvs:jungle_well,Jungle well,structure,-,from frontier,,,,cut,datap
 mvs,structure:mvs:lamp_chest,Lamp chest,structure,1,"from wake, levels 1-5",,,,keep,none,,"verb: wayside find: a lamp post and a chest with fixed contents (four bread and a charcoal), not a loot table; paced: wayside-structures"
 mvs,structure:mvs:large_cart_1,Large cart 1,structure,0,"from wake, levels 1-5",,,,keep,none,,
 mvs,structure:mvs:large_cart_2,Large cart 2,structure,0,"from wake, levels 1-5",,,,keep,none,,
-mvs,structure:mvs:large_floating_island,Large floating island,structure,-,from wake,,,,cut,datapack,none (docs/worldgen.md rule 2: no floating junk),floating junk (worldgen rule 2)
+mvs,structure:mvs:large_floating_island,Large floating island,structure,-,from wake,,,,cut,datapack,structure:exile_wilderness:minor_sky_island,a floating island: our minor floating islands (Ian 2026-12-01)
 mvs,structure:mvs:large_mushroom,Large mushroom,structure,5,"from hardlands, levels 36-45",,,,keep,none,,"verb: set dressing: a small landmark with no chest (a boulder, statue, fountain, fossil, well or folly)"
 mvs,structure:mvs:large_warped_tower,Large warped tower,structure,3,"from wake, levels 1-5",,,,keep,none,,paced: landmark-structures
 mvs,structure:mvs:lecturn_garden,Lecturn garden,structure,2,"from settling (its far side), levels 10-15",,,,keep,none,,"verb: set dressing: a reading corner whose lectern and shelves hold blank books (fixed contents, no loot table); paced: settling-structures"

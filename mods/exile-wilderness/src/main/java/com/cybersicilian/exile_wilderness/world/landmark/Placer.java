@@ -36,7 +36,7 @@ public final class Placer {
     final BlockPos origin;
     final Direction facing;
 
-    Placer(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, BlockPos origin, Direction facing) {
+    public Placer(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, BlockPos origin, Direction facing) {
         this(level, generator, Ground.generated(level, generator), chunkBox, origin, facing);
     }
 
