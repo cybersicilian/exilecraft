@@ -435,3 +435,6 @@ exile_wilderness:puffball,Puffball,fungus,Calvatia utriformis,"Woods and meadows
 exile_wilderness:ink_cap,Ink cap,fungus,Coprinopsis picacea,"Woods, after rain"
 exile_wilderness:death_cap,Death cap,fungus,Amanita phalloides,"Woods, after autumn rain"
 exile_wilderness:truffle exile_wilderness:truffle_earth,Truffle,fungus,Tuber aestivum,Under woodland soil
+exile_wilderness:anemone,Sea anemone,water,Entacmaea quadricolor,Reef crests and tide pools
+exile_wilderness:sea_fan,Sea fan,water,Gorgonia ventalina,Reef crests
+exile_wilderness:urchin exile_wilderness:urchin_roe,Sea urchin,water,Tripneustes gratilla,Reef crests and tide pools

@@ -169,6 +169,8 @@ S = {
                                  'feats': [T('cone', [2, 7, 12], 1.2, 'F', 'spruce'), ('rocks', 'moss', [10], 2)]},
     'exile_wilderness:banded_scarps': {'land': ('cliff', 8, 5, 13), 'layers': [(1, 'gravel'), (99, 'stone')],
                                        'strata': ['5a5a60', 'd8d0b8', 'b5502e', '5a5a60', '2e2e32', 'd8d0b8']},
+    'exile_wilderness:barrier_reef': {'water': (6, 'warm'), 'land': ('hills', 12, 2), 'layers': [(1, ['e0567a', 'e8b838', '8a4ad0']), (99, 'sand')],
+                                      'feats': [('dots', 6, ['f06a8a', 'f0c040', '9a50e0'], 9, 13)]},
     'exile_wilderness:saltcrust_flats': {'land': ('flat', 12, 0), 'layers': [(1, 'calcite'), (99, 'sand')],
                                          'feats': [('pool', 4, 7, ['c9a3a0', 'd8b4b0']), ('tufts', 2, '9ca38a')]},
     'exile_wilderness:sinkwater_karst': {'land': ('hills', 11, 1), 'layers': [(1, 'G'), (1, 'dirt'), (99, 'limestone')],
