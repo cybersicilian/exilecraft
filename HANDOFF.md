@@ -69,7 +69,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **More looks, starting clothes and 3D parts for sleepers** (Ian: "more character customization options", "cosmetic options … which the player starts with in their vanity slots", "better assets … 3d layers"; 32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742); [characters.md](docs/characters.md) § The Look page, Boxes, The Clothes page): 14 look slots with about 200 parts, 48 clothes picked on a Clothes page and worn from the first wake, all drawn as boxes on the player model. exile-core builds by Gradle and its look and character tests pass; **not booted** ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)). Exile Commons and Frontier don't compile in the shared tree while other sessions edit them.
 
-2026-12-02: **The Caretaker stands in the Wake Hall** (Ian: "a old, decrepit steampunk robot … that doesn't do much or have much dialogue"; 7cf20674, [#1741](https://github.com/cybersicilian/exilecraft/issues/1741)): `foundry/CaretakerEntity` limps from pod to pod and has four lines; older halls get one on their next start. `Cue.say` takes a speaker's own voice. Compiles; GameTest `theCaretakerKeepsTheHall` not run, not seen in a client.
+2026-12-02: **The Caretaker stands in the Wake Hall** (Ian: "a old, decrepit steampunk robot … that doesn't do much or have much dialogue"; 7cf20674, [#1741](https://github.com/cybersicilian/exilecraft/issues/1741)): `foundry/CaretakerEntity` limps from pod to pod and has four lines; older halls get one on their next start. `Cue.say` takes a speaker's own voice. GameTest `theCaretakerKeepsTheHall` passes; not seen in a client.
 
 2026-12-02: **Buffs on the inventory hang in a parchment tray**, not EMI's frames over the tabs (Ian; a2305e99, [#1745](https://github.com/cybersicilian/exilecraft/issues/1745); [hud-and-inventory.md](docs/handoff/hud-and-inventory.md)); the purse and tabs tidied with it. Compiled and unit-tested; not booted or installed.
 
@@ -135,7 +135,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
-- [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: its GameTest and first client look.
+- [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
+- [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
 - [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are the creation sheet, trait and flaw lines, 22 Tinkers modifiers without an icon, and one client look at the 61 modifier and 135 trait icons, the Self page and the icon tooltips.
