@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from item_drafts import DRAFTS, RAMPS, SHEETS
+from item_drafts import DRAFTS, RAMPS, SHEETS, colours
 from sprite_fit import DARK, cells, fit, keyed, lab, ramp
 
 STRAY = 24.0  # mean Lab distance between the old sprite's colours and the new one's
@@ -73,10 +73,6 @@ def own(old: np.ndarray) -> list[list[str]]:
         mine = mine[np.argsort(mine.mean(1))]
         ramps.append([bytes(mine[round(i * (len(mine) - 1) / 5)].astype(np.uint8)).hex() for i in range(6)])
     return ramps
-
-
-def colours(ramps: list) -> list[np.ndarray]:
-    return [ramp(RAMPS[r] if isinstance(r, str) else r) for r in ramps]
 
 
 def stray(old: np.ndarray, new: np.ndarray) -> float:
