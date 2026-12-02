@@ -46,7 +46,7 @@ hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
 file = "config/alexscaves-general.toml"
-hash = "fe8c7bc9a0d7d05403b35bfe33fd4219da77639935a146054d1704814a6aa3ab"
+hash = "cc32f0367f82a1b0c64add5e6478a4894bc01bc0e622b8e2333b2dab26c237d6"
 
 [[files]]
 file = "config/almostunified/placeholders.json"
@@ -282,7 +282,7 @@ hash = "86999b4a0bebc591bc8a307bd9530b90124db66de56a301b3dbdc7fa8483fbec"
 
 [[files]]
 file = "config/defaultoptions/extra/config/betterclouds-v1.json"
-hash = "335a610c1cb42f5db0af87ca296425d0e2621f8761826d7094c1aa7bb5cf59e5"
+hash = "11138c2993ee68d3e3538fd55da87731d40714780678331340b37e5835d2c054"
 
 [[files]]
 file = "config/defaultoptions/extra/config/dynamic_fps.json"
