@@ -568,6 +568,15 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
     pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
     the land's own lie; the circle itself is always sea.
   - *Ocean structures* (shipwrecks, ruins, monuments) may stand in the Boundary Seas, as in any deep ocean.
+- **Land structures start on dry land** (Ian, 2026-12-01: "there are a number of places here that can't spawn in
+  water; so you'll need to fix that"). Many mods' structures list broad biome tags (`#c:is_overworld` and the like),
+  so their starts would stand on the open sea, a lake or a river. `DryLand` (run after
+  `Structure.findValidGenerationPoint` by `DryLandMixin`, so generation, `/locate` and the world map agree) refuses a
+  start that stands in or on water (the column's surface above its floor, the start within 8 blocks of either), unless
+  the structure belongs there: every biome it may stand in is ocean, river, shore or marsh (`LevelTerrain`); or it is
+  tagged `#exile_wilderness:starts_on_water` (ships, sea islands, bridges, swamp huts, ice structures whose biome
+  lists also name land); or it is an Exile landmark or sky island, which site themselves. Starts far below the water
+  (dungeons under the sea) or far above it (sky islands) are untouched.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's overworld border to
   a square 1,024 blocks past the pole (11,043 each way) once the server has started: a backstop for what drifts, its
   wall never seen, since players cross the pole first. A border set with `/worldborder` is left alone, save the land-sized one
