@@ -49,6 +49,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
+        com.cybersicilian.exile_core.survey.client.InstrumentRoll.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {

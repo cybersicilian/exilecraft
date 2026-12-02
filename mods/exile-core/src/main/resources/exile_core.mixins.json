@@ -122,6 +122,7 @@
   ],
   "client": [
     "AdvancementToastAccessor",
+    "DebugInstrumentsMixin",
     "character.SleeperSkinMixin",
     "character.PlayerInfoSkinMixin",
     "character.PlayerInfoAccessor",
