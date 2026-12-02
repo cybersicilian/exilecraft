@@ -6,7 +6,6 @@ import com.cybersicilian.exile.rules.scene.SceneTime;
 import com.cybersicilian.exile.rules.scene.V3;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.killcam.client.KillCamClient;
-import com.cybersicilian.exile_core.progress.client.ActCardClient;
 import com.cybersicilian.exile_core.scene.SceneSpec;
 import com.cybersicilian.exile_core.scene.Scenes;
 import com.google.gson.JsonParser;
@@ -34,28 +33,21 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.SelectMusicEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Plays the scenes the server sends ({@link Scenes}): the camera follows the scene's track (through
  * {@link CameraDirector}), letterbox bars slide in, a fade to black and frost on the glass come and go, sounds and
- * names in the letterbox land on their ticks. While it plays the player's body stays where it is and their input is
- * held; holding Sneak for a second skips their own view. A scene waits while the world is still loading, and takes
- * over from a kill cam.
+ * names over the lower bar land on their ticks. While it plays nothing else is on the screen ({@link Cinematics}), the
+ * player's body stays where it is and their input is held; holding Sneak for a second skips their own view. A scene
+ * waits while the world is still loading, and takes over from a kill cam.
  */
 public final class SceneClient {
-    static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "scene");
     private static final ResourceLocation FROST = ResourceLocation.withDefaultNamespace("textures/misc/powder_snow_outline.png");
     /** The anchor's eye: where clipping is measured from, so the camera never ends up inside a wall. */
     private static final double EYE = 1.6;
@@ -75,17 +67,10 @@ public final class SceneClient {
 
     private SceneClient() {}
 
-    public static void init(IEventBus modBus) {
+    public static void init() {
         Scenes.onClient(play -> pending = play);
-        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, SceneClient::render));
+        Cinematics.add(SceneClient::active, SceneClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
-        NeoForge.EVENT_BUS.addListener((RenderHandEvent e) -> { if (now != null) e.setCanceled(true); });
-        NeoForge.EVENT_BUS.addListener((RenderHighlightEvent.Block e) -> { if (now != null) e.setCanceled(true); });
-        NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
-            if (now == null) return;
-            ResourceLocation n = e.getName();
-            if (!n.equals(LAYER) && !n.equals(VanillaGuiLayers.CHAT) && !n.equals(ActCardClient.LAYER)) e.setCanceled(true);
-        });
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> {
             if (now == null || !e.usedConfiguredFov()) return;
             pose((float) e.getPartialTick()).ifPresent(p -> e.setFOV(e.getFOV() * p.fov()));
@@ -233,8 +218,7 @@ public final class SceneClient {
 
     static void render(GuiGraphics g, DeltaTracker delta) {
         Playing p = now;
-        Minecraft mc = Minecraft.getInstance();
-        if (p == null || mc.options.hideGui) return;
+        if (p == null) return;
         double t = time(delta.getGameTimeDeltaPartialTick(false));
         int w = g.guiWidth(), h = g.guiHeight();
         float frost = (float) Mth.clamp(p.spec().frost().at(t), 0, 1);
@@ -251,20 +235,11 @@ public final class SceneClient {
         double black = Mth.clamp(p.spec().black().at(t), 0, 1);
         if (black > 0.004) g.fill(0, 0, w, h, (int) Math.round(black * 255) << 24);
         if (!p.spec().letterbox()) return;
-        int bar = (int) Math.round(h * 0.11 * SceneTime.letterbox(t, p.length(), p.spec().barIn(), p.spec().barOut()));
-        if (bar <= 0) return;
-        g.fill(0, 0, w, bar, 0xFF000000);
-        g.fill(0, h - bar, w, h, 0xFF000000);
+        int bar = Letterbox.bars(g, SceneTime.letterbox(t, p.length(), p.spec().barIn(), p.spec().barOut()));
         SceneSpec.Card c = card;
-        if (c == null) return;
+        if (bar <= 0 || c == null) return;
         double in = t - cardAt;
         double fade = Mth.clamp(Math.min(in, c.length() - in) / CARD_FADE, 0.0, 1.0);
-        int alpha = (int) (255 * fade) << 24;
-        if ((alpha >>> 24) < 8) return;
-        g.pose().pushPose();
-        g.pose().translate(w / 2.0F, h - bar + (bar - mc.font.lineHeight * 1.5F) / 2.0F, 0);
-        g.pose().scale(1.5F, 1.5F, 1.0F);
-        g.drawCenteredString(mc.font, Component.translatable(c.key()), 0, 0, 0xFFD27A | alpha);
-        g.pose().popPose();
+        Letterbox.caption(g, bar, fade, null, Component.translatable(c.key()), null);
     }
 }

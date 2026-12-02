@@ -92,6 +92,9 @@ below); **Music** the cue; **After** what the score does next.
 - **Skippable, one input.** Holding Sneak for a second skips your own view; the letterbox closes. In a group scene
   the others keep watching and the fight still waits for the scene's end, so a skip never costs anyone. A scene you
   have seen plays its short form after that (a reveal is 3 s; a vista is skipped).
+- **Nothing else on screen.** Chat, the HUD, toasts, name tags, the hand: all hidden while a scene, kill cam or act
+  card plays (Ian, 2 Dec 2026; `scene/client/Cinematics`). The bars are thin, 5% of the screen each, and names stand on
+  the lower one (`scene/client/Letterbox`). An act card with no scene behind it ends at a blow.
 - **No narration text.** The letterbox may carry a name (an act, a boss, a place), as the kill cam and act card
   already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen.
 - **The world keeps running** for a personal scene (as the kill cam's does). Your body stays where it is and is drawn

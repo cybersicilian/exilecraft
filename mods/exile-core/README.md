@@ -23,8 +23,8 @@ model, timeouts, 50 calls a day, cache) are in `serverconfig/exile_core-server.t
 ## Kill cam
 
 `killcam/`. Every so often a particularly spectacular kill gets a two-and-a-half-second cinematic: the view cuts to a
-slow orbit around the victim (the player's own body in shot), letterbox bars come in, and the shot is named under
-them ("Long shot · 62 m", "Triple kill", "The Wither falls"), with the other feats small beneath ("headshot · from
+slow orbit around the victim (the player's own body in shot), thin letterbox bars come in, and the shot is named over
+the lower one ("Long shot · 62 m", "Triple kill", "The Wither falls"), with the other feats small beneath ("headshot · from
 the air"). It is a view only: the world keeps running, nothing slows, and the cam ends at once if the player is hit
 or presses any key they were not already holding.
 
@@ -38,8 +38,10 @@ or presses any key they were not already holding.
   a streak plays on the kill that ends the fight. Fake players (deployers, turrets) never earn one.
 - **How often** (`client/KillCamConfig`, `config/exile_core-killcam.toml`, each player's own): on by default, 50
   ticks long, at least 240 seconds between cams. A boss's cam ignores the cooldown and runs half again as long.
-- The camera is placed by `mixin/KillCamCameraMixin` after vanilla's setup; the hand, block outline and HUD (but not
-  chat) are hidden while it plays.
+- The camera is placed by `mixin/KillCamCameraMixin` after vanilla's setup. While it plays (and while a scene or act
+  card does) nothing else is on the screen: `scene/client/Cinematics` draws the frame as if F1 were pressed and
+  `mixin/CinematicScreenMixin` replaces the whole GUI, chat included; the bars and names are `scene/client/Letterbox`
+  (each bar 5% of the screen).
 - Other mods can hear every kill shot with `KillCams.listen((player, shot) -> …)` (a chronicle entry, a title).
 - `/exile killcam preview` (op) plays it on the nearest living thing within 32 blocks, ignoring the cooldown.
 - `KillCamGameTest`: a 55-block arrow to a zombie's head is a long shot with a headshot; a sword at arm's length is

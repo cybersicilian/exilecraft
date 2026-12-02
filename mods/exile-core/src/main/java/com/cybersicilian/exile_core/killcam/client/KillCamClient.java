@@ -2,9 +2,12 @@ package com.cybersicilian.exile_core.killcam.client;
 
 import com.cybersicilian.exile.rules.killcam.KillShot;
 import com.cybersicilian.exile.rules.killcam.KillShot.Feat;
-import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile.rules.scene.SceneTime;
 import com.cybersicilian.exile_core.killcam.KillCams;
 import com.cybersicilian.exile_core.killcam.KillCams.Shot;
+import com.cybersicilian.exile_core.scene.client.Cinematics;
+import com.cybersicilian.exile_core.scene.client.Letterbox;
+import com.cybersicilian.exile_core.scene.client.SceneClient;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.DeltaTracker;
@@ -15,7 +18,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -25,16 +27,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -46,7 +42,6 @@ import net.neoforged.neoforge.common.NeoForge;
  * {@code mixin/KillCamCameraMixin}.
  */
 public final class KillCamClient {
-    static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "kill_cam");
     /** Radians the orbit turns over one cam. */
     private static final double SWEEP = 0.9;
     private static final int FADE_TICKS = 6;
@@ -64,16 +59,11 @@ public final class KillCamClient {
 
     private KillCamClient() {}
 
-    public static void init(IEventBus modBus, ModContainer container) {
+    public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, KillCamConfig.SPEC, "exile_core-killcam.toml");
         KillCams.onClient(KillCamClient::receive);
-        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, KillCamClient::render));
+        Cinematics.add(KillCamClient::active, KillCamClient::render);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
-        NeoForge.EVENT_BUS.addListener((RenderHandEvent e) -> { if (cam != null) e.setCanceled(true); });
-        NeoForge.EVENT_BUS.addListener((RenderHighlightEvent.Block e) -> { if (cam != null) e.setCanceled(true); });
-        NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
-            if (cam != null && !e.getName().equals(LAYER) && !e.getName().equals(VanillaGuiLayers.CHAT)) e.setCanceled(true);
-        });
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> {
             if (cam != null && e.usedConfiguredFov()) e.setFOV(e.getFOV() * (1.0 - 0.18 * ease(progress(e.getPartialTick()))));
         });
@@ -88,7 +78,7 @@ public final class KillCamClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if ((!KillCamConfig.enabled() && !shot.preview()) || player == null || mc.level == null) return;
-        if (com.cybersicilian.exile_core.scene.client.SceneClient.active()) return;   // a scene has the view
+        if (SceneClient.active()) return;   // a scene has the view
         if (cam != null) {
             if (shot.score() > cam.shot().score()) cam = new Cam(shot, cam.anchor(), cam.radius(), cam.startAngle(),
                     cam.start(), cam.ticks(), cam.held(), cam.level());
@@ -185,26 +175,11 @@ public final class KillCamClient {
 
     static void render(GuiGraphics g, DeltaTracker delta) {
         Cam c = cam;
-        Minecraft mc = Minecraft.getInstance();
-        if (c == null || mc.options.hideGui) return;
-        float partial = delta.getGameTimeDeltaPartialTick(false);
-        double in = clock - c.start() + partial;
-        double fade = Mth.clamp(Math.min(in, c.ticks() - in) / FADE_TICKS, 0.0, 1.0);
-        int bar = (int) Math.round(g.guiHeight() * 0.11 * ease(fade));
-        if (bar <= 0) return;
-        g.fill(0, 0, g.guiWidth(), bar, 0xFF000000);
-        g.fill(0, g.guiHeight() - bar, g.guiWidth(), g.guiHeight(), 0xFF000000);
-        int alpha = (int) (255 * fade) << 24;
-        if (alpha == 0) return;
-        Shot s = c.shot();
-        int y = g.guiHeight() - bar + (bar - mc.font.lineHeight * 2 - 2) / 2;
-        g.pose().pushPose();
-        g.pose().translate(g.guiWidth() / 2.0F, y, 0);
-        g.pose().scale(1.5F, 1.5F, 1.0F);
-        g.drawCenteredString(mc.font, headline(s), 0, -2, 0xFFD27A | alpha);
-        g.pose().popPose();
-        Component tags = tags(s);
-        if (tags != null) g.drawCenteredString(mc.font, tags, g.guiWidth() / 2, y + mc.font.lineHeight + 4, 0xB8B0A0 | alpha);
+        if (c == null) return;
+        double t = clock - c.start() + delta.getGameTimeDeltaPartialTick(false);
+        double in = SceneTime.letterbox(t, c.ticks(), FADE_TICKS, FADE_TICKS);
+        int bar = Letterbox.bars(g, in);
+        if (bar > 0) Letterbox.caption(g, bar, in, null, headline(c.shot()), tags(c.shot()));
     }
 
     static Component headline(Shot s) {

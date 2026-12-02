@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.cue.client;
 
 import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_core.scene.client.Cinematics;
 import com.cybersicilian.exile_core.tongue.client.TongueText;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -99,7 +100,7 @@ public final class SpeechRenderer {
             LIVE.clear();
             return;
         }
-        if (mc.options.hideGui) return;
+        if (Cinematics.guiHidden()) return;   // speech shows in scenes
         long now = System.currentTimeMillis();
         Camera cam = e.getCamera();
         Vec3 c = cam.getPosition();

@@ -81,8 +81,9 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init(modBus);
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(modBus, container);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.Cinematics.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(container);
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
@@ -121,7 +122,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            com.cybersicilian.exile_core.progress.client.ActCardClient.init(modBus);
+            com.cybersicilian.exile_core.progress.client.ActCardClient.init();
             com.cybersicilian.exile_core.progress.client.ActFogClient.init();
         }
         com.cybersicilian.exile_core.automata.Automata.init(modBus);

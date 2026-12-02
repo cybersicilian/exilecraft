@@ -121,6 +121,7 @@
     "CampfireSmokeMixin",
     "SwingStartMixin",
     "KillCamCameraMixin",
+    "CinematicScreenMixin",
     "vanity.ArmorLayerVanityMixin",
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
