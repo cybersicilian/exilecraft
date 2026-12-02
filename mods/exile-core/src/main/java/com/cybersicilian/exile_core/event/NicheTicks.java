@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.event;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.Footing;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -109,7 +110,11 @@ public final class NicheTicks {
             t.add(p, SWIM, moved, METRES);
         } else if (p.onGround() && moved >= SKATE_SPEED && p.level().getBlockState(p.getOnPos()).is(BlockTags.ICE)) {
             t.add(p, SKATE, moved, METRES);
+        } else if (p.isSprinting()) {
+            t.add(p, Footing.SPRINT, moved, METRES);
         }
+        Footing.second(p);
+        if (moved > MOVED && Footing.unseen(p)) t.add(p, Footing.SNEAK, 1, SECONDS);
 
         Level level = p.level();
         BlockPos at = p.blockPosition();

@@ -151,7 +151,9 @@ public final class SicknessSources {
         if (s.protectedBy() != null && shield(player, s.protectedBy())) amount *= 1 - s.protection();
         var resist = com.cybersicilian.exile.rules.resist.Resist.against(s.sickness());
         if (amount > 0 && resist.isPresent()) amount *= com.cybersicilian.exile_core.resist.Resistances.lands(player, resist.get());
-        if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
+        if (amount <= 0) return;
+        resist.ifPresent(r -> com.cybersicilian.exile_core.skills.Affinities.dosed(player, r));
+        ExileBody.expose(player, s.sickness(), amount);
     }
 
     /** Whether the player wears armour of {@code tag}, or protection registered to count as it ({@link #shielding}). */

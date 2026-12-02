@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 15:09 MST, by local-agent-mode-eng-journal: Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-0… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 15:12 MST, by local-agent-mode-eng-journal: 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -136,7 +136,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1810](https://github.com/cybersicilian/exilecraft/issues/1810) NPC dialogue: greetings by relationship, envoy and delver lines, a client look; [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) quest and shop marks: a client look.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
-- [#1824](https://github.com/cybersicilian/exilecraft/issues/1824) Perks at 999: 709 more perks or feats for up to 240 stat picks (Ian), one superskill a wave (`tools/skills/perk_budget.py`), Magic first (17).
+- [#1824](https://github.com/cybersicilian/exilecraft/issues/1824) Perks at 999: 638 more perks or feats for up to 240 stat picks (Ian), one superskill a wave (`tools/skills/perk_budget.py`), Magic first (12). [#1837](https://github.com/cybersicilian/exilecraft/issues/1837): verbs for the 70 wave 9 perks.
 - [#1825](https://github.com/cybersicilian/exilecraft/issues/1825) Recommended levels: dimensions, the map viewer, a client look.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
 - [#1772](https://github.com/cybersicilian/exilecraft/issues/1772) The brass horn names a Tinkers part that is gone.
@@ -253,6 +253,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 15:12 MST** · local-agent-mode-eng-journal · `h-f998b2` — 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). **Next:** #1837: verbs for the 70 wave 9 perks. **Issues:** opened #1837.
+- **2026-12-02 15:10 MST** · local-agent-mode-eng-journal · `h-753082` — Country rock (#1775, b23b8c4d) and rock landforms (#1783, 5b0ddce9) on main, GameTests pass; looks, seam and pack boot owed. **Next:** Ian: country-rock and microbiomes tours, pack boot, seam; say when the shade-moss tour may run.
 - **2026-12-02 15:09 MST** · local-agent-mode-eng-journal · `h-bf671d` — Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-02b, Done 15:03), fg27-test-all installed… **Next:** Repackage when the work landed after 21e27cfd (icon batches #1794, country rock #1775, redwoods #71) should reach players; country rock is a world update. **Issues:** closed #1834.
 - **2026-12-02 15:02 MST** · claude-code · `h-a5bd84` — #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk blocks pay calories but no XP per log; G… **Next:** #71: run `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`, judge the great and elder trees in the shots, grow a 7x7 sapling square, and fel… **Issues:** opened #1805.
 - **2026-12-02 14:28 MST** · claude-code · `h-26c9b6` — Asked: rebuild everything so I can test it Ended with: Everything is rebuilt and installed in your "Exilecraft · everything (test)" profile, so you can play it now.
@@ -261,9 +263,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
 - **2026-12-02 14:28 MST** · claude-code · `h-332ca2` — Asked: The sunken foundry - if it doesn't have a clear exit to the surface level - should have a stair case Ended with: The Wake Hall (the sunken foundry's entrance) now gets a staircase to the surface whenever you can't walk from its door to open land.
 - **2026-12-02 14:28 MST** · claude-code · `h-fd5d58` — Asked: The screen shake and white border effect is intense.
-- **2026-12-02 14:28 MST** · claude-code · `h-706522` — Asked: I'd like a old, decrepit steampunk robot in the wakehall that doesn't do much or have much dialogue that is called the "Caretaker" Ended with: The Caretaker's GameTest passes: there is one Caretaker in the hall, hitting it does nothing, and it can walk…
-- **2026-12-02 14:28 MST** · claude-code · `h-6b2540` — Asked: Especially when looking at modifiers and attributes, favor iconography over text heavy designs (+3 follow-up requests) Ended with: All of Tinkers' material traits that show on a tool or part now have an icon, committed on `main` (2f52470b, not pushed).
-- **2026-12-02 14:26 MST** · claude-code · `h-42c1cd` — #145 closed: trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; scrub_gear_loot.py rebuilds their swords and armour as Tinkers builds (bows stay for the AI). **Next:** #1531 in-game check now also covers trial-chamber and D&T mobs wearing Tinkers gear; #1836 Apothic Eterna/Quanta on Tinkers tools. **Issues:** opened #1836; closed #145.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

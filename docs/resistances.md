@@ -27,6 +27,9 @@ holds the rules and `ResistsTest` checks them.
 A sickness's dose is cut after a shield's (`protected_by`, lead lining), so the two multiply. A resistance is only listed
 if the pack has the danger; thin air, hunger and falling have none.
 
+A player's **affinity** for a harm ([skills-niche-9.md](progression/skills-niche-9.md)) multiplies with the pips:
+`Resistances.lands` takes both, so every harm and dose above meets them alike.
+
 ## What counts
 
 - **Armour** from its armour slot. Armour in a vanity place is a look and gives nothing.

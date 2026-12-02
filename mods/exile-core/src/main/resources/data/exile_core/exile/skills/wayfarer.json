@@ -22,7 +22,10 @@
         "agility",
         "swimming",
         "skating",
-        "falling"
+        "falling",
+        "jumping",
+        "sneaking",
+        "sprinting"
       ]
     },
     {

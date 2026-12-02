@@ -5651,12 +5651,26 @@ arrive at their maximum level when all of their subskills are at level 99". Buil
    180, Frontier 180 to 350, Hardlands 350 to 550, Outlands 550 to 800, past the last ring 800 to 999. They say, they never
    lock. Option: a band per region by distance, and one for each dimension off the map.
 5. **Up to 240 stat increases by 999 (Ian, 2 Dec; first "about 400", then "About 176").** 998 level-ups give 1,996 picks
-   (1,998 is 999 x 2). There are 1,019 perks and 29 feats today, so 948 picks are left over. Default for the rest: 96 odd
-   jobs to ten perks, 12 superskills to fifteen and 17 odd jobs on to fifteen, 709 in all, which leaves 239 for stats.
+   (1,998 is 999 x 2). There are 1,089 perks and 29 feats today, so 878 picks are left over. Default for the rest: every odd
+   job and superskill to ten perks and four more feats, 638 in all, which leaves exactly 240 for stats.
    `tools/skills/perk_budget.py` prints the sum and what each superskill owes; `--check` fails until it closes. Perks land
    in waves, one superskill at a time, each with its verb in (#98's rule).
 6. **Stats stop at 240, or at what the perks and feats leave if that is less**, and with that spent an offer waits, pending,
    until two cards are worth keeping (`Draft.STAT_CAP`, `Progress.deal`), so every perk can be taken by 999.
+
+## Wave 9 skills: Resilience, affinities, footing, Recovery (2026-12-02)
+
+Ian, 2 Dec: "Let's add Resilience (taking damage), and then skills for each environmental affinity as well, as well as
+Swimming, Jumping, Sneaking, etc.", then "Maybe skills as well for regenerating health, eating food, etc." Fourteen new
+skills ([skills-niche-9.md](skills-niche-9.md)). Defaults:
+
+1. **The affinities are the ten harms of resistances.md**, on one ladder in one class. Cold stays Shivering's. Emberskin,
+   Grounding, Antivenom, Corrosion, Rotproof, Spellshock, Deep Breaths, Afterglow and Under Pressure are new.
+2. **Level 99 shrugs off a harm only when no foe is behind it**, so bosses' fire and spells still hurt.
+3. **Swimming and Eating already exist** and are unchanged. Sprinting is the "etc."; no Medicine skill, since treating
+   wounds trains nothing by an older call (`TreatmentItem`). Option: add it.
+4. **Unlocks and bonuses act; the 70 perks wait** (#1837).
+5. **Second branches close the perk sum**: every odd job and superskill to ten perks and four feats more.
 
 ## Rooms read by quality and aesthetics (2026-12-02)
 

@@ -190,6 +190,9 @@ public final class ExileCore {
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
         game.register(new com.cybersicilian.exile_core.skills.SettlePerks());   // Settle perk verbs (#98)
+        game.register(new com.cybersicilian.exile_core.skills.Affinities());   // docs/progression/skills-niche-9.md
+        game.register(new com.cybersicilian.exile_core.skills.Hardiness());
+        game.register(new com.cybersicilian.exile_core.skills.Footing());
         com.cybersicilian.exile_core.skills.superskill.SuperPerks.init(game);   // docs/progression/superskills.md
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);
