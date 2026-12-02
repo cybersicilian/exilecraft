@@ -1,0 +1,43 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 729.1 attempts on the ball at spacing 26: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "apotheosis:tower_leaf",
+      "weight": 1
+    },
+    {
+      "structure": "apotheosis:tower_main",
+      "weight": 1
+    },
+    {
+      "structure": "apotheosis:tower_sand",
+      "weight": 1
+    },
+    {
+      "structure": "apotheosis:tower_spruce",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 12121818,
+    "spacing": 26,
+    "separation": 18,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Apotheosis-1.21.1-8.9.0.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 26,
+      "separation": 18,
+      "salt": 12121818
+    }
+  }
+}

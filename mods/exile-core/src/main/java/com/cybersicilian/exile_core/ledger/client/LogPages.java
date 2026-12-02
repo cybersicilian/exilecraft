@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
+import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import java.util.ArrayList;
@@ -48,7 +49,7 @@ final class LogPages {
             c.text(Component.literal(c.font().plainSubstrByWidth(line, w() - 4)), x + 4, y + 10, FADED);
             List<Component> tip = new ArrayList<>(List.of(Component.literal(p.name()), kind.copy().withStyle(ChatFormatting.GRAY)));
             if (!p.in().isEmpty()) tip.add(tr("place_in", p.in()).copy().withStyle(ChatFormatting.GRAY));
-            tip.add(tr("place_at", p.x(), p.y(), p.z()).copy().withStyle(ChatFormatting.GRAY));
+            tip.add(tr("place_at", GeoText.clientPlace(Level.OVERWORLD.location(), p.x(), p.y(), p.z())).copy().withStyle(ChatFormatting.GRAY));
             c.hot().add(x, y - 1, w(), 20, null, tip);
             y += 22;
             shown++;

@@ -1,0 +1,59 @@
+{
+  "type": "exile_wilderness:sky_island",
+  "biomes": "#exile_wilderness:has_structure/minor_sky_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 5,
+    "max_inclusive": 12
+  },
+  "depth": 1.1,
+  "level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 150,
+    "max_inclusive": 215
+  },
+  "ceiling": 226,
+  "clearance": 24,
+  "dry_land": true,
+  "palettes": [
+    {
+      "biomes": "#minecraft:is_badlands",
+      "top": {
+        "Name": "minecraft:red_sand"
+      },
+      "filler": {
+        "Name": "minecraft:terracotta"
+      },
+      "body": {
+        "Name": "minecraft:terracotta"
+      }
+    },
+    {
+      "biomes": "#c:is_desert",
+      "top": {
+        "Name": "minecraft:sand"
+      },
+      "filler": {
+        "Name": "minecraft:sand"
+      },
+      "body": {
+        "Name": "minecraft:sandstone"
+      }
+    },
+    {
+      "biomes": "#minecraft:is_beach",
+      "top": {
+        "Name": "minecraft:sand"
+      },
+      "filler": {
+        "Name": "minecraft:sand"
+      },
+      "body": {
+        "Name": "minecraft:sandstone"
+      }
+    }
+  ]
+}

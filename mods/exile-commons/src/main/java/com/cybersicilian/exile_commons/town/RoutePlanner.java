@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.world.SurfaceMetric;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,6 +14,10 @@ import java.util.PriorityQueue;
  * gentle noise on the ground's cost lets even a road on flat land wander instead of running ruler-straight. The cell
  * path is then smoothed and cut into points {@link Route#SPACING} blocks apart. No Minecraft types: the ground comes
  * through {@link Terrain}.
+ *
+ * <p>Step costs and the heuristic count true lengths through a {@link SurfaceMetric} (#1617): on the overworld's sphere
+ * a step along the rim covers less ground than its map length, so a road there runs as straight on the ball as one
+ * near the Foundry. The bends, the smoothing and the points stay in map blocks: they are what a walker sees.
  */
 public final class RoutePlanner {
     /** What the planner needs to know about the ground. Called off the server thread. */
@@ -46,13 +51,18 @@ public final class RoutePlanner {
     private RoutePlanner() {
     }
 
-    /** The road from (ax, az) to (bx, bz); a straight route when no path is found within the search limit. */
+    /** The road from (ax, az) to (bx, bz) on flat ground; a straight route when no path is found in the search limit. */
     public static Route plan(int ax, int az, int bx, int bz, Terrain terrain, long seed) {
+        return plan(ax, az, bx, bz, terrain, SurfaceMetric.FLAT, seed);
+    }
+
+    /** The road from (ax, az) to (bx, bz), with lengths counted on the ground the map stands for. */
+    public static Route plan(int ax, int az, int bx, int bz, Terrain terrain, SurfaceMetric metric, long seed) {
         double dist = Math.hypot(bx - ax, bz - az);
         if (dist < CELL * 3) return Route.straight(ax, az, bx, bz);
         int margin = (int) Math.max(64, dist * 0.35);
         Grid g = new Grid(Math.min(ax, bx) - margin, Math.min(az, bz) - margin, Math.max(ax, bx) + margin,
-                Math.max(az, bz) + margin, terrain, seed);
+                Math.max(az, bz) + margin, terrain, metric, seed);
         List<int[]> cells = search(g, g.cellX(ax), g.cellZ(az), g.cellX(bx), g.cellZ(bz));
         if (cells == null) return Route.straight(ax, az, bx, bz);
         List<double[]> points = new ArrayList<>(cells.size() + 2);
@@ -68,7 +78,7 @@ public final class RoutePlanner {
         PriorityQueue<double[]> open = new PriorityQueue<>((p, q) -> Double.compare(p[0], q[0]));
         long start = key(sx, sz), goal = key(gx, gz);
         cost.put(start, 0.0);
-        open.add(new double[] {heuristic(sx, sz, gx, gz), sx, sz});
+        open.add(new double[] {g.heuristic(sx, sz, gx, gz), sx, sz});
         int expanded = 0;
         while (!open.isEmpty() && expanded++ < MAX_EXPANDED) {
             double[] top = open.poll();
@@ -76,7 +86,7 @@ public final class RoutePlanner {
             long at = key(cx, cz);
             if (at == goal) return walkBack(came, start, goal);
             double here = cost.get(at);
-            if (top[0] - heuristic(cx, cz, gx, gz) > here + 1e-6) continue; // stale entry
+            if (top[0] - g.heuristic(cx, cz, gx, gz) > here + 1e-6) continue; // stale entry
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     if (dx == 0 && dz == 0) continue;
@@ -88,16 +98,11 @@ public final class RoutePlanner {
                     if (old != null && old <= next) continue;
                     cost.put(k, next);
                     came.put(k, at);
-                    open.add(new double[] {next + heuristic(nx, nz, gx, gz), nx, nz});
+                    open.add(new double[] {next + g.heuristic(nx, nz, gx, gz), nx, nz});
                 }
             }
         }
         return null;
-    }
-
-    /** Straight-line cells to the goal: never more than the real cost, since every step costs at least its length. */
-    private static double heuristic(int x, int z, int gx, int gz) {
-        return Math.hypot(gx - x, gz - z) * CELL;
     }
 
     private static List<int[]> walkBack(Map<Long, Long> came, long start, long goal) {
@@ -204,15 +209,17 @@ public final class RoutePlanner {
     private static final class Grid {
         final int minX, minZ, w, h;
         final Terrain terrain;
+        final SurfaceMetric metric;
         final long seed;
         final Map<Long, int[]> samples = new HashMap<>();
 
-        Grid(int x0, int z0, int x1, int z1, Terrain terrain, long seed) {
+        Grid(int x0, int z0, int x1, int z1, Terrain terrain, SurfaceMetric metric, long seed) {
             this.minX = x0;
             this.minZ = z0;
             this.w = (x1 - x0) / CELL + 1;
             this.h = (z1 - z0) / CELL + 1;
             this.terrain = terrain;
+            this.metric = metric;
             this.seed = seed;
         }
 
@@ -244,8 +251,16 @@ public final class RoutePlanner {
             });
         }
 
+        /**
+         * The ground between a cell and the goal, as the crow flies: never more than the real cost, since every step
+         * costs at least its true length.
+         */
+        double heuristic(int x, int z, int gx, int gz) {
+            return metric.bound(blockX(x), blockZ(z), blockX(gx), blockZ(gz));
+        }
+
         double step(int cx, int cz, int nx, int nz) {
-            double len = Math.hypot(nx - cx, nz - cz) * CELL;
+            double len = metric.step(blockX(cx), blockZ(cz), (nx - cx) * CELL, (nz - cz) * CELL);
             int[] a = sample(cx, cz), b = sample(nx, nz);
             double rise = b[0] - a[0];
             double c = len * (1 + WANDER * wander(blockX(nx), blockZ(nz))) + CLIMB * rise * rise;

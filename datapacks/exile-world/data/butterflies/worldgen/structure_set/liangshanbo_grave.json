@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 1,925.2 attempts on the ball at spacing 16: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "butterflies"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "butterflies:liangshanbo_grave",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 94425281,
+    "spacing": 16,
+    "separation": 12,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:butterflies-7.10.12.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 94425281,
+      "spacing": 16,
+      "separation": 12
+    }
+  }
+}

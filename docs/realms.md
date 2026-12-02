@@ -225,9 +225,15 @@ Ian, 2026-12-01: a few centuries. At world creation, the world turn's own rules 
 handful of founding houses per people. They run on regions only: no blocks, a seeded and pure core, off-thread,
 with a budget of a few seconds. What comes out is today's holdings tree, the living houses with their family trees,
 claims and grudges, the kingdoms that rose and fell, wars and their battlefields, and the artifacts made and lost
-(R9). The existing 60-year Founding Record becomes the last chapter of that history. Fallen seats are bound to real
-ruins (the rebuilt Artificer and Settler structures, as the Record already does), and the lore books are written
-from it. The Chronicle opens with that history, so the Archive (R6) can be read from the first day.
+(R9). The existing 60-year Founding Record becomes the last chapter of that history. The Chronicle opens with that
+history, so the Archive (R6) can be read from the first day.
+
+**Places and history are made together** (Ian, 2026-12-01: "locations should emerge from the lore and lore from the
+locations. It should be proper dwarf fortress lore generation"). The history runs on lands that carry their real
+features (rivers and fords, passes, peaks, coasts, ore, caves, craters), so seats, wars and lairs follow the land.
+Every event with a place writes a site to one ledger, and the ruins, battlefields, tombs, mines and lairs generate
+from that ledger where the history put them, instead of being bound afterwards to structures placed on their own.
+Lore text renders only facts the ledger holds. The contract is `docs/lore-generation.md` (#1632, #1633, #1634).
 
 ### R8. Titles (M): *hold*
 

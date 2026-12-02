@@ -13,6 +13,7 @@
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "SeaHolderMixin",
+    "StreamFlowMixin",
     "RandomStateAccessor"
   ],
   "injectors": {

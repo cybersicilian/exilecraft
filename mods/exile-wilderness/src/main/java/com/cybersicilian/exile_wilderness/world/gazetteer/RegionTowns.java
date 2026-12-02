@@ -5,8 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
 
@@ -16,10 +18,12 @@ import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
  * {@code BiFunction<ServerPlayer, Predicate<BlockPos>, List<Map<String, Object>>>}: for the asking player, every town
  * whose centre passes the test, one map per town with the keys of {@link Town#from}. This class turns those maps into
  * typed rows at the border and drops any it can't read, so a changed sender can only lose rows, never crash the atlas.
- * Without a sender, a region has no towns.
+ * Without a sender, a region has no towns. A second reader ("towns", {@code Function<MinecraftServer, List<Map<String,
+ * Object>>>}) lists every founded town with no player asking, for the world map ({@link Founded#from}).
  */
 public final class RegionTowns {
     private static volatile BiFunction<ServerPlayer, Predicate<BlockPos>, List<Map<String, Object>>> reader;
+    private static volatile Function<MinecraftServer, List<Map<String, Object>>> lister;
 
     private RegionTowns() {
     }
@@ -53,6 +57,19 @@ public final class RegionTowns {
         }
     }
 
+    /** A town that has been founded, wherever it is: name, tier, population, dimension and its centre. */
+    public record Founded(String name, String tier, int population, String dimension, int x, int z) {
+        /** Reads one sender row (name, tier, dimension: String; population, x, z: Number); null when it can't. */
+        static Founded from(Map<String, Object> row) {
+            if (row.get("name") instanceof String name && row.get("tier") instanceof String tier
+                    && row.get("dimension") instanceof String dimension && row.get("population") instanceof Number pop
+                    && row.get("x") instanceof Number x && row.get("z") instanceof Number z) {
+                return new Founded(name, tier, pop.intValue(), dimension, x.intValue(), z.intValue());
+            }
+            return null;
+        }
+    }
+
     @SuppressWarnings("unchecked")
     public static void onImc(InterModProcessEvent event) {
         event.getIMCStream("region_towns"::equals).forEach(m -> {
@@ -61,6 +78,31 @@ public final class RegionTowns {
                 ExileWilderness.LOGGER.info("Gazetteer: towns come from {}", m.senderModId());
             }
         });
+        event.getIMCStream("towns"::equals).forEach(m -> {
+            if (m.messageSupplier().get() instanceof Function<?, ?> f) {
+                lister = (Function<MinecraftServer, List<Map<String, Object>>>) f;
+            }
+        });
+    }
+
+    /** Every founded town in every dimension; none without a sender. Call on the server thread. */
+    public static List<Founded> founded(MinecraftServer server) {
+        var f = lister;
+        if (f == null) {
+            return List.of();
+        }
+        List<Founded> out = new ArrayList<>();
+        try {
+            for (Map<String, Object> row : f.apply(server)) {
+                Founded t = Founded.from(row);
+                if (t != null) {
+                    out.add(t);
+                }
+            }
+        } catch (RuntimeException e) {
+            ExileWilderness.LOGGER.warn("Gazetteer: the town lister failed", e);
+        }
+        return out;
     }
 
     /** The towns whose centres pass the test, for this player. Call on the server thread. */

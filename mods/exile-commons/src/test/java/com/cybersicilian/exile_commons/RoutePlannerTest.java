@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.cybersicilian.exile.rules.world.SurfaceMetric;
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.RoutePlanner;
 import org.junit.jupiter.api.Test;
@@ -86,5 +87,40 @@ class RoutePlannerTest {
         Route over = RoutePlanner.plan(0, 0, 400, 0, river, 1L);
         assertEquals(400, over.x(over.size() - 1), "it crosses (a bridge) rather than giving up");
         assertTrue(maxOff(over) < 120);
+    }
+
+    /**
+     * Ground where east-west steps beyond 40 blocks from z = 0 cover a third of their map length, as along the rim of
+     * the overworld's sphere map, and every other step its full length.
+     */
+    private static final SurfaceMetric SQUEEZED = new SurfaceMetric() {
+        public double step(double x, double z, double dx, double dz) {
+            double k = Math.min(k(z), k(z + dz));
+            return Math.hypot(k * dx, dz);
+        }
+
+        public double distance(double ax, double az, double bx, double bz) {
+            return Math.hypot((bx - ax) / 3, bz - az); // a lower bound: no step is shorter than this
+        }
+    };
+
+    private static double k(double z) {
+        return Math.abs(z) >= 40 ? 1 / 3.0 : 1;
+    }
+
+    @Test
+    void theFlatMetricPlansTheSameRoadAsBefore() {
+        Route plain = RoutePlanner.plan(0, 0, 400, 0, flat(), 42L);
+        Route flat = RoutePlanner.plan(0, 0, 400, 0, flat(), SurfaceMetric.FLAT, 42L);
+        assertArrayEquals(plain.flat(), flat.flat());
+    }
+
+    @Test
+    void stepsCountTheGroundTheMapStandsFor() {
+        // 800 map blocks east at z = 0 cost 800; out 40, along at a third and back costs about 350, so the road goes out.
+        Route squeezed = RoutePlanner.plan(0, 0, 800, 0, flat(), SQUEEZED, 7L);
+        assertTrue(maxOff(squeezed) >= 40, "it takes the shorter ground: " + maxOff(squeezed));
+        assertEquals(800, squeezed.x(squeezed.size() - 1));
+        assertTrue(maxOff(RoutePlanner.plan(0, 0, 800, 0, flat(), 7L)) < 40, "on flat ground it keeps near the line");
     }
 }

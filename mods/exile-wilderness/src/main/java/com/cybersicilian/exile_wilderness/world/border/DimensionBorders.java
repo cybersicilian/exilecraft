@@ -9,6 +9,7 @@ import com.google.gson.JsonParser;
 import java.io.Reader;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -36,9 +37,16 @@ public final class DimensionBorders {
     /** Vanilla's own border size, i.e. none. */
     private static final double NO_BORDER = 5.9999968E7;
 
-    /** One dimension's rule: its scale from the overworld and whether it sits at the origin, or exempt. */
-    record Rule(double scale, boolean exempt, boolean origin, boolean square) {
-        static final Rule SAME = new Rule(1.0, false, false, false);
+    /**
+     * One dimension's rule: its scale from the overworld, whether it sits at the origin, or exempt, and whether it has
+     * the overworld's heights (the Welkin), so its altitude reads from the overworld's sea level.
+     */
+    record Rule(double scale, boolean exempt, boolean origin, boolean square, boolean overworldHeights) {
+        static final Rule SAME = new Rule(1.0, false, false, false, false);
+    }
+
+    /** How a dimension's map stands for the overworld's sphere (docs/globe.md § Coordinates). */
+    public record OnGlobe(double scale, boolean overworldHeights) {
     }
 
     private static volatile Map<ResourceLocation, Rule> rules = Map.of();
@@ -109,6 +117,19 @@ public final class DimensionBorders {
         }
     }
 
+    /**
+     * A listed dimension whose disc follows the overworld's centre maps the overworld's sphere at its scale: the
+     * layers below, the sky's layers, and the 1:1 worlds whose portals keep x and z. Others (centred on their own
+     * origin, square, exempt, or unlisted) are places of their own, off the globe. Read after the server started.
+     */
+    public static Optional<OnGlobe> onGlobe(ResourceLocation dimension) {
+        Rule rule = rules.get(dimension);
+        if (rule == null || rule.exempt() || rule.origin() || rule.square()) {
+            return Optional.empty();
+        }
+        return Optional.of(new OnGlobe(rule.scale(), rule.overworldHeights()));
+    }
+
     private static Rule rule(ServerLevel level) {
         return rules.getOrDefault(level.dimension().location(), fallback);
     }
@@ -139,7 +160,8 @@ public final class DimensionBorders {
         double scale = o.has("scale") ? o.get("scale").getAsDouble() : 1.0;
         boolean origin = o.has("centre") && "origin".equals(o.get("centre").getAsString());
         boolean square = o.has("shape") && "square".equals(o.get("shape").getAsString());
-        return new Rule(scale, exempt, origin, square);
+        boolean overworldHeights = o.has("heights") && "overworld".equals(o.get("heights").getAsString());
+        return new Rule(scale, exempt, origin, square, overworldHeights);
     }
 
     /** Re-applies every dimension after any change to the overworld's border (vanilla's copy runs first). */

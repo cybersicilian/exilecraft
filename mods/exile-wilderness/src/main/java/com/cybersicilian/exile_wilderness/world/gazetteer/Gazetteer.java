@@ -115,7 +115,7 @@ public final class Gazetteer {
         List<RegionReport.Water> waters = new ArrayList<>();
         for (WaterBody w : g.waterWithin(r.x(), r.z(), g.regions().size())) {
             if (w.kind() != WaterBody.Kind.SEA && g.regions().keyAt(w.x(), w.z()).equals(key)) {
-                waters.add(new RegionReport.Water(w.kind(), w.title(), w.kind() == WaterBody.Kind.RIVER ? w.length() : 0));
+                waters.add(new RegionReport.Water(w.kind(), w.title(), w.runs() ? w.length() : 0));
             }
         }
         waters.sort(Comparator.comparing(RegionReport.Water::kind).thenComparing(Comparator.comparingInt(RegionReport.Water::length).reversed()));

@@ -1,11 +1,9 @@
 // The layers under the crust (docs/globe.md): each a smaller sphere round the same centre, mapped the same way as the
 // overworld (the Foundry's axis at the north pole), at the portal scale the pack already uses. Their surface maps are
-// stand-ins (seeded climate noise over each dimension's own biome list, sampled on each layer's own sphere); the
-// scales, poles and mouths are the plan's (docs/globe.md: discs of 2,505, 1,252 and 626, a quarter, an eighth and a
-// sixteenth of the pole's 10,019).
-import { fbm3, valueNoise3 } from './hash.js';
-import { POLE, toSphere } from './sphere.js';
-import { wash } from './paint.js';
+// the export's own (version 2 maps each loaded layer); the scales, poles and mouths are the plan's (docs/globe.md:
+// discs of 2,505, 1,252 and 626, a quarter, an eighth and a sixteenth of the pole's 10,019).
+import { fbm3 } from './hash.js';
+import { POLE } from './sphere.js';
 
 export const SHELLS = [
   { id: 'overworld', name: 'Overworld', part: 'crust', scale: 1, disc: POLE, sphere: 1, acts: '0–9' },
@@ -28,92 +26,41 @@ export const BANDS = [
   { name: 'Core roof', inner: 0.0625, outer: 0.07, peel: 2, color: [208, 162, 88] },
 ];
 
-const B = (name, color, T, H, extra = {}) => ({ name, color, T, H, ...extra });
-const UNDERGARDEN = [
-  B('Forgotten Field', [146, 156, 136], 0.5, 0.3),
-  B('Dense Forest', [42, 92, 82], 0.5, 0.8),
-  B('Gronglegrowth', [112, 82, 134], 0.72, 0.7),
-  B('Smogstem Forest', [98, 92, 76], 0.66, 0.42),
-  B('Wigglewood Forest', [150, 98, 150], 0.34, 0.66),
-  B('Frostfields', [200, 214, 226], 0.05, 0.4),
-  B('Barren Abyss', [38, 34, 40], 0.5, 0.05),
-  B('Indigo Mushroom Bog', [74, 72, 150], 0.3, 0.95),
-  B('Blood Mushroom Bog', [128, 44, 48], 0.85, 0.95),
-];
-const NETHER = [
-  B('Nether Wastes', [112, 42, 36], 0.6, 0.4),
-  B('Crimson Forest', [152, 32, 42], 0.75, 0.75),
-  B('Warped Forest', [32, 110, 102], 0.3, 0.75),
-  B('Soul Sand Valley', [92, 76, 62], 0.3, 0.2),
-  B('Basalt Deltas', [72, 72, 78], 0.85, 0.15),
-  B('Quartz Flats (Incendium)', [198, 180, 170], 0.5, 0.05),
-  B('Infernal Dunes (Incendium)', [182, 120, 60], 0.95, 0.3),
-  B('Toxic Heap (Incendium)', [118, 150, 52], 0.15, 0.55),
-  B('Weeping Valley (Incendium)', [122, 60, 92], 0.6, 0.95),
-];
-const CORE = [B('The Core (endgame, its own plan)', [255, 214, 140], 0.5, 0.5)];
-const SEA = {
-  undergarden: { name: 'Ancient Sea', color: [30, 58, 82], cut: -0.32 },
-  nether: { name: 'Lava sea', color: [240, 112, 32], cut: -0.26 },
-};
-export const LAYER_BIOMES = { undergarden: UNDERGARDEN, nether: NETHER, core: CORE };
+const SOLID = -32768; // a ceilinged map's column that is rock all the way down (docs/worldmap.md)
 
-/** The biome at (x, z) in a layer's own coordinates. */
-export function layerBiome(shell, s, x, z) {
-  const list = LAYER_BIOMES[shell.id];
-  if (!list) return null;
-  const r = Math.hypot(x, z);
-  if (r > shell.disc) return { name: 'Past the rim', color: [10, 10, 12] };
-  if (shell.id === 'core') return list[0];
-  const sc = shell.disc / 2.2;
-  const salt = shell.scale * 1000;
-  const sea = SEA[shell.id];
-  const p = toSphere(x, z, shell.disc / Math.PI); // this layer's own sphere
-  if (sea && fbm3(s, p, sc * 0.7, 3, salt + 3) < sea.cut) return sea;
-  const T = 0.5 + fbm3(s, p, sc, 3, salt + 1) * 1.15;
-  const H = 0.5 + fbm3(s, p, sc, 3, salt + 2) * 1.15;
-  let best = list[0];
-  let bd = Infinity;
-  for (const b of list) {
-    const d = (b.T - T) ** 2 + (b.H - H) ** 2;
-    if (d < bd) {
-      bd = d;
-      best = b;
-    }
-  }
-  return best;
-}
-
-/** Paints a layer's disc onto a square canvas over [-disc, disc], with its centre landing and rim mouth marked. */
-export function paintLayer(canvas, shell, s, size = 768) {
+/**
+ * Paints a layer's disc onto a square canvas over [-disc, disc] from the export's own map of it (version 2), each
+ * biome in its wash and rock where the column is solid, with its centre landing and rim mouth marked. A layer the
+ * export didn't map is left as blank, hatched parchment: nothing is made up for it.
+ */
+export function paintLayer(canvas, shell, world, palette, size = 768) {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(size, size);
   const d = img.data;
   const D = shell.disc;
+  const L = world.layers[shell.id];
+  const G = L && L.grid;
   for (let py = 0; py < size; py++) {
     for (let px = 0; px < size; px++) {
       const x = ((px + 0.5) / size) * 2 * D - D;
       const z = ((py + 0.5) / size) * 2 * D - D;
       const o = (py * size + px) * 4;
-      let c;
-      let m;
-      if (shell.id === 'core') {
-        const r = Math.hypot(x, z) / D;
-        const p = toSphere(x + 40 * Math.sin(z / 50), z, D / Math.PI);
-        const swirl = 0.5 + 0.5 * fbm3(s, p, 90, 4, 16001);
-        c = [255, 196 + 50 * swirl, 110 + 120 * swirl * (1 - r)];
-        m = 0.65 + 0.45 * swirl;
-      } else {
-        const b = layerBiome(shell, s, x, z);
-        c = wash(b.color, 0.28);
-        const p = toSphere(x, z, D / Math.PI);
-        m = 0.82 + 0.3 * (0.5 + 0.5 * valueNoise3(s, p[0], p[1], p[2], D / 60, shell.scale * 1000 + 9));
-      }
-      d[o] = c[0] * m;
-      d[o + 1] = c[1] * m;
-      d[o + 2] = c[2] * m;
+      let c = [214, 200, 170];
+      if (G) {
+        const i = Math.round((x - G.origin) / G.step); // the map is in the layer's own blocks
+        const j = Math.round((z - G.origin) / G.step);
+        const s = i >= 0 && j >= 0 && i < G.size && j < G.size ? j * G.size + i : -1;
+        const b = s >= 0 ? G.biome[s] : world.meta.VOID;
+        if (b !== world.meta.VOID) {
+          c = palette[b];
+          if (G.height[s] === SOLID) c = [c[0] * 0.45 + 66, c[1] * 0.45 + 62, c[2] * 0.45 + 58];
+        }
+      } else if ((px + py) % 14 < 1.5) c = [180, 164, 134]; // hatching: not in this export
+      d[o] = c[0];
+      d[o + 1] = c[1];
+      d[o + 2] = c[2];
       d[o + 3] = 255;
     }
   }

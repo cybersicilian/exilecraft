@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.geo;
 
 import com.cybersicilian.exile_wilderness.geo.RegionSites.Site;
 import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
+import com.cybersicilian.exile_wilderness.world.globe.GlobeMap;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,6 +15,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * shores and ridges. Each
  * site's map depends on the seed and the terrain alone (never on who asks), so ownership is pure and the same on
  * every run and thread. Maps and tile probes are cached; the caches only spare work and are dropped when large.
+ *
+ * <p>On the ball (docs/globe.md § Generated on the sphere) the tiles stay on the map, but a step costs its true
+ * length (GlobeMap.stepLen: along the rim the map stretches, so a step there is shorter than it looks) and the reach
+ * is great-circle distance. A site near the rim reaches far round it on the map, as far as it would on the ball.
  */
 final class RegionGrowth {
     /** Cost of stepping onto or off water, in tiles of plain walking. */
@@ -28,25 +33,39 @@ final class RegionGrowth {
     static final double ROUGH_SCALE = 4.0;
     /** The cheapest going any tile can have (open ground at the bottom of the roughness): bounds must use it. */
     static final double MIN_GOING = 0.5;
+    /**
+     * On the ball, bound() is shaded this much under the great circle: a path's steps, each measured at its middle,
+     * can sum a little under the arc they follow.
+     */
+    static final double BOUND_SLACK = 0.95;
+    /** The shortest a step on the ball counts, in tiles: along the rim near the south pole a map step is next to none. */
+    static final double MIN_STEP = 1e-3;
+    private static final double DIAGONAL = Math.sqrt(2);
     private static final int TILE_CACHE = 400_000;
     private static final int MAP_CACHE = 2_000;
 
     private static final int WET = 1;
     private static final int SEA = 2;
 
+    /** A site's cost map: w by h tiles from (ox, oz); infinite past its reach. */
+    private record Window(int ox, int oz, int w, int h, float[] cost) {
+    }
+
     private final long seed;
     private final Terrain terrain;
     private final int tile;
     private final int reach;
+    private final Ball ball;
     private final Map<Long, Integer> tiles = new ConcurrentHashMap<>();
-    private final Map<Long, float[]> maps = new ConcurrentHashMap<>();
+    private final Map<Long, Window> maps = new ConcurrentHashMap<>();
 
-    /** tile: blocks per grid tile; reach: blocks a site's claim can run before it gives out. */
-    RegionGrowth(long seed, Terrain terrain, int tile, int reach) {
+    /** tile: blocks per grid tile; reach: blocks (on the ball) a site's claim can run before it gives out. */
+    RegionGrowth(long seed, Terrain terrain, int tile, int reach, Ball ball) {
         this.seed = seed;
         this.terrain = terrain;
         this.tile = tile;
         this.reach = reach;
+        this.ball = ball;
     }
 
     int tile() {
@@ -68,32 +87,36 @@ final class RegionGrowth {
 
     /** The site's cost to claim tile (tx, tz), already divided by its reach weight; infinite past its reach. */
     double cost(Site s, int tx, int tz) {
-        int k = radius();
-        int ox = tileOf(s.x()) - k;
-        int oz = tileOf(s.z()) - k;
-        int i = tx - ox;
-        int j = tz - oz;
-        int side = 2 * k + 1;
-        if (i < 0 || j < 0 || i >= side || j >= side) {
+        Window m = map(s);
+        int i = tx - m.ox();
+        int j = tz - m.oz();
+        if (i < 0 || j < 0 || i >= m.w() || j >= m.h()) {
             return Double.POSITIVE_INFINITY;
         }
-        return map(s)[i * side + j] / s.weight();
+        return m.cost()[i * m.h() + j] / s.weight();
     }
 
-    /** A cheap lower bound on cost: no path is shorter than the straight line over the easiest going. */
+    /** A cheap lower bound on cost: no path is shorter than the great circle (a straight line) over the easiest going. */
     double bound(Site s, int tx, int tz) {
-        double dx = tx - tileOf(s.x());
-        double dz = tz - tileOf(s.z());
-        return Math.sqrt(dx * dx + dz * dz) * MIN_GOING / s.weight();
+        int sx = tileOf(s.x());
+        int sz = tileOf(s.z());
+        if (ball.flat()) {
+            double dx = tx - sx;
+            double dz = tz - sz;
+            return Math.sqrt(dx * dx + dz * dz) * MIN_GOING / s.weight();
+        }
+        double d = ball.dist((sx + 0.5) * tile, (sz + 0.5) * tile, (tx + 0.5) * tile, (tz + 0.5) * tile) / tile;
+        return d * BOUND_SLACK * MIN_GOING / s.weight();
     }
 
+    /** The reach in whole tiles. */
     private int radius() {
         return (int) Math.ceil((double) reach / tile);
     }
 
-    private float[] map(Site s) {
+    private Window map(Site s) {
         long key = spread(s.sx(), s.sz());
-        float[] m = maps.get(key);
+        Window m = maps.get(key);
         if (m == null) {
             if (maps.size() > MAP_CACHE) {
                 maps.clear();
@@ -104,26 +127,38 @@ final class RegionGrowth {
         return m;
     }
 
-    private float[] grow(Site s) {
+    private Window grow(Site s) {
         int k = radius();
-        int side = 2 * k + 1;
-        int ox = tileOf(s.x()) - k;
-        int oz = tileOf(s.z()) - k;
-        int[] probes = new int[side * side];
-        float[] going = new float[side * side];
-        for (int i = 0; i < side; i++) {
-            for (int j = 0; j < side; j++) {
-                if (inDisc(i, j, k)) {
-                    probes[i * side + j] = probe(ox + i, oz + j);
-                    going[i * side + j] = (float) going(ox + i, oz + j, probes[i * side + j]);
+        int t0x = tileOf(s.x());
+        int t0z = tileOf(s.z());
+        int ox = t0x - k;
+        int oz = t0z - k;
+        int w = 2 * k + 1;
+        int h = w;
+        if (!ball.flat()) { // the map box of the reach, with a tile to spare: long round the rim
+            double[] box = ball.box((t0x + 0.5) * tile, (t0z + 0.5) * tile, (k + 1.0) * tile);
+            ox = tileOf(box[0]);
+            oz = tileOf(box[1]);
+            w = tileOf(box[2]) - ox + 1;
+            h = tileOf(box[3]) - oz + 1;
+        }
+        boolean[] in = inReach(ox, oz, w, h, t0x, t0z, k);
+        int[] probes = new int[w * h];
+        float[] going = new float[w * h];
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < h; j++) {
+                if (in[i * h + j]) {
+                    probes[i * h + j] = probe(ox + i, oz + j);
+                    going[i * h + j] = (float) going(ox + i, oz + j, probes[i * h + j]);
                 }
             }
         }
-        float[] cost = new float[side * side];
+        float[] cost = new float[w * h];
         Arrays.fill(cost, Float.POSITIVE_INFINITY);
-        Heap open = new Heap(side * 4);
-        cost[k * side + k] = 0f;
-        open.push(0f, k * side + k);
+        Heap open = new Heap((w + h) * 2);
+        int start = (t0x - ox) * h + (t0z - oz);
+        cost[start] = 0f;
+        open.push(0f, start);
         while (open.size > 0) {
             long e = open.pop();
             float c0 = Float.intBitsToFloat((int) (e >>> 32));
@@ -131,32 +166,58 @@ final class RegionGrowth {
             if (c0 > cost[at]) {
                 continue;
             }
-            int i = at / side;
-            int j = at % side;
+            int i = at / h;
+            int j = at % h;
             int here = probes[at];
             for (int di = -1; di <= 1; di++) {
                 for (int dj = -1; dj <= 1; dj++) {
                     int ni = i + di;
                     int nj = j + dj;
-                    if ((di | dj) == 0 || !inDisc(ni, nj, k)) {
+                    if ((di | dj) == 0 || ni < 0 || nj < 0 || ni >= w || nj >= h || !in[ni * h + nj]) {
                         continue;
                     }
-                    int there = probes[ni * side + nj];
+                    int there = probes[ni * h + nj];
                     if (di != 0 && dj != 0 && !wet(here) && !wet(there)
-                            && wet(probes[(i + di) * side + j]) && wet(probes[i * side + j + dj])) {
+                            && wet(probes[(i + di) * h + j]) && wet(probes[i * h + j + dj])) {
                         continue; // no slipping dry-shod between two water tiles that touch at a corner
                     }
-                    double len = di != 0 && dj != 0 ? Math.sqrt(2) : 1;
-                    double walk = len * (going[at] + going[ni * side + nj]) / 2;
+                    double len = len(ox + i, oz + j, di, dj);
+                    double walk = len * (going[at] + going[ni * h + nj]) / 2;
                     float c = (float) (c0 + walk + step(here, there, len));
-                    if (c < cost[ni * side + nj]) {
-                        cost[ni * side + nj] = c;
-                        open.push(c, ni * side + nj);
+                    if (c < cost[ni * h + nj]) {
+                        cost[ni * h + nj] = c;
+                        open.push(c, ni * h + nj);
                     }
                 }
             }
         }
-        return cost;
+        return new Window(ox, oz, w, h, cost);
+    }
+
+    /**
+     * Which tiles of the window lie within the site tile's reach of k whole tiles: a disc on a flat map, a circle of
+     * the ball (and short of the south pole) on a sphere's.
+     */
+    private boolean[] inReach(int ox, int oz, int w, int h, int t0x, int t0z, int k) {
+        boolean[] in = new boolean[w * h];
+        double[] home = ball.point((t0x + 0.5) * tile, (t0z + 0.5) * tile);
+        double limit = ball.chord2For((double) k * tile);
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < h; j++) {
+                double x = (ox + i + 0.5) * tile;
+                double z = (oz + j + 0.5) * tile;
+                in[i * h + j] = ball.on(x, z) && GlobeMap.chord2(home, ball.point(x, z)) <= limit;
+            }
+        }
+        return in;
+    }
+
+    /** The true length, in tiles, of the step (di, dj) out of tile (tx, tz), measured at its middle. */
+    private double len(int tx, int tz, int di, int dj) {
+        if (ball.flat()) {
+            return di != 0 && dj != 0 ? DIAGONAL : 1;
+        }
+        return Math.max(MIN_STEP, ball.step((tx + 0.5 + di / 2.0) * tile, (tz + 0.5 + dj / 2.0) * tile, di, dj));
     }
 
     /**
@@ -204,11 +265,6 @@ final class RegionGrowth {
         }
     }
 
-    /** Whether grid index (i, j) lies in the disc of radius k round (k, k), the reach a map covers. */
-    private static boolean inDisc(int i, int j, int k) {
-        return (i - k) * (i - k) + (j - k) * (j - k) <= k * k;
-    }
-
     /** How hard a tile is to cross, per tile walked: its ground's weight times the seeded roughness. */
     private double going(int tx, int tz, int probe) {
         double ground = switch (Ground.values()[(probe >> 2) & 15]) {
@@ -219,7 +275,9 @@ final class RegionGrowth {
             case MARSH -> 2.0;
             case PEAK -> 2.5;
         };
-        return ground * (MIN_GOING + 1.0 * Seeded.noise(seed, tx / ROUGH_SCALE, tz / ROUGH_SCALE, 115));
+        double rough = ball.flat() ? Seeded.noise(seed, tx / ROUGH_SCALE, tz / ROUGH_SCALE, 115)
+                : ball.field(seed, (tx + 0.5) * tile, (tz + 0.5) * tile, ROUGH_SCALE * tile, 115);
+        return ground * (MIN_GOING + 1.0 * rough);
     }
 
     /**
@@ -260,7 +318,8 @@ final class RegionGrowth {
             if (wet(prev) != wet(here)) {
                 return true;
             }
-            if (!wet(prev) && Math.abs((prev >> 8) - (here >> 8)) / (Math.hypot(tx - px, tz - pz) * tile) > FLAT) {
+            double run = Math.max(MIN_STEP, ball.step((px + tx + 1) * tile / 2.0, (pz + tz + 1) * tile / 2.0, tx - px, tz - pz));
+            if (!wet(prev) && Math.abs((prev >> 8) - (here >> 8)) / (run * tile) > FLAT) {
                 return true;
             }
             px = tx;

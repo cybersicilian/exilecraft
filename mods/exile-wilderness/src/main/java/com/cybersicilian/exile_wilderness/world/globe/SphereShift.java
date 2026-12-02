@@ -1,0 +1,61 @@
+package com.cybersicilian.exile_wilderness.world.globe;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.world.level.levelgen.DensityFunction;
+
+/**
+ * One component of vanilla's warp read on a layer's ball ({@link SphereField#shift}): what {@code shift_a},
+ * {@code shift_b} and the 3D {@code shift} become, with a third component turned from the first for the ball's third
+ * axis. Registered as {@code exile_wilderness:sphere_shift}.
+ *
+ * @param turn   which component: SphereField.SHIFT_X, SHIFT_Y or SHIFT_Z
+ * @param lifted read at the block's height along the radius, as the 3D {@code shift} reads its y; else on the ball
+ */
+public record SphereShift(NoiseHolder offset, int turn, boolean lifted, double radius) implements DensityFunction {
+    public static final MapCodec<SphereShift> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
+            NoiseHolder.CODEC.fieldOf("argument").forGetter(SphereShift::offset),
+            Codec.intRange(0, 2).fieldOf("turn").forGetter(SphereShift::turn),
+            Codec.BOOL.optionalFieldOf("lifted", false).forGetter(SphereShift::lifted),
+            Codec.DOUBLE.fieldOf("sphere_radius").forGetter(SphereShift::radius)
+    ).apply(i, SphereShift::new));
+    public static final KeyDispatchDataCodec<SphereShift> CODEC = KeyDispatchDataCodec.of(DATA);
+
+    /** The same warp's next component (SHIFT_X to SHIFT_Y, as vanilla's shift_b is shift_a turned). */
+    public SphereShift turned() {
+        return new SphereShift(offset, (turn + 1) % 3, lifted, radius);
+    }
+
+    @Override
+    public double compute(FunctionContext ctx) {
+        double[] p = SphereField.point(ctx.blockX(), ctx.blockZ(), radius);
+        return SphereField.shift(offset::getValue, lifted ? SphereField.lift(p, radius, 1, ctx.blockY()) : p, turn);
+    }
+
+    @Override
+    public void fillArray(double[] array, ContextProvider provider) {
+        provider.fillAllDirectly(array, this);
+    }
+
+    @Override
+    public DensityFunction mapAll(Visitor visitor) {
+        return visitor.apply(new SphereShift(visitor.visitNoise(offset), turn, lifted, radius));
+    }
+
+    @Override
+    public double minValue() {
+        return -maxValue();
+    }
+
+    @Override
+    public double maxValue() {
+        return offset.maxValue() * 4.0;
+    }
+
+    @Override
+    public KeyDispatchDataCodec<? extends DensityFunction> codec() {
+        return CODEC;
+    }
+}

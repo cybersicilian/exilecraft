@@ -85,7 +85,7 @@ function growRegions(world, s, sites) {
       for (let a = 0; a < TILE_CELLS && !wet; a++) {
         for (let b = 0; b < TILE_CELLS; b++) {
           const k = Math.min(N - 1, tj * TILE_CELLS + b) * N + Math.min(N - 1, ti * TILE_CELLS + a);
-          if (drain.kind[k] === 3 && drain.acc[k] >= 6 * DRAIN.streamArea) wet = true;
+          if (drain.kind[k] === 3 && drain.acc[k] >= 6 * DRAIN.widthArea) wet = true;
         }
       }
       tWater[t] = wet ? 1 : 0;
@@ -276,7 +276,7 @@ function describeRegions(world, sites, regionOf, namer) {
       maxY[r] = top[k];
       peakK[r] = k;
     }
-    if (drain.kind[k] === 3 && drain.acc[k] >= 8 * DRAIN.streamArea) river[r] = 1;
+    if (drain.kind[k] === 3 && drain.acc[k] >= 8 * DRAIN.widthArea) river[r] = 1;
     const kd = FAMILIES[fam[k]].kind;
     kinds[r][kd] = (kinds[r][kd] || 0) + 1;
   }
@@ -338,7 +338,7 @@ function nameRivers(world, namer) {
       upAcc[p] = acc[c];
       mainUp[p] = c;
     }
-    if (acc[c] >= 6 * DRAIN.streamArea) cand.push(c);
+    if (acc[c] >= 6 * DRAIN.widthArea) cand.push(c);
   }
   cand.sort((a, b) => acc[b] - acc[a]);
   const riverOf = new Int32Array(n).fill(-1);

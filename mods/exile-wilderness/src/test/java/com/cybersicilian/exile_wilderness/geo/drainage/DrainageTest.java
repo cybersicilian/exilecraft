@@ -11,9 +11,9 @@ import java.util.function.IntBinaryOperator;
 import org.junit.jupiter.api.Test;
 
 class DrainageTest {
-    private static final int SEA = 63;
+    static final int SEA = 63;
 
-    private static DrainageGrid grid(int radius, int cell, IntBinaryOperator surface) {
+    static DrainageGrid grid(int radius, int cell, IntBinaryOperator surface) {
         DrainageGrid g = DrainageGrid.around(radius, cell, SEA, 2);
         for (int j = 0; j < g.size(); j++) {
             for (int i = 0; i < g.size(); i++) {
@@ -24,20 +24,20 @@ class DrainageTest {
         return g;
     }
 
-    private static DrainageConfig config(double streamArea, int lakeMaxDepth) {
+    static DrainageConfig config(double streamArea, int lakeMaxDepth) {
         DrainageConfig d = DrainageConfig.DEFAULT;
         return new DrainageConfig(true, 16, streamArea, d.dryFloor(), d.lakeDepth(), d.lakeCells(), lakeMaxDepth,
-                d.lakeMaxCells(), d.minHalf(), d.widthScale(), d.maxHalf(), d.tunnelCover(), d.headroom(), d.jitter(),
-                d.bow(), d.current());
+                d.lakeMaxCells(), d.minHalf(), d.widthScale(), streamArea, d.maxHalf(), d.tunnelCover(), d.headroom(),
+                d.jitter(), d.bow(), d.current(), d.riverArea());
     }
 
     /** A cone: highest in the middle, falling to the sea at the edge. Its rim gathers about r/2 cells of rain (12 at r 25). */
-    private static int cone(int x, int z) {
+    static int cone(int x, int z) {
         return SEA + (int) ((400 - Math.hypot(x, z)) / 8);
     }
 
     /** Every wet cell's way to the sea runs through wet cells, never rising. */
-    private static void assertDrains(DrainagePlan plan) {
+    static void assertDrains(DrainagePlan plan) {
         DrainageGrid g = plan.grid();
         for (int k = 0; k < g.cells(); k++) {
             if (!plan.wet(k)) {
@@ -85,7 +85,7 @@ class DrainageTest {
     }
 
     /** A crater: a rim at r 150, a bowl inside it, the land falling to the sea outside. */
-    private static int crater(int x, int z) {
+    static int crater(int x, int z) {
         double r = Math.hypot(x, z);
         return r < 150 ? 90 + (int) (r / 15) : SEA + 40 - (int) ((r - 150) / 8);
     }
@@ -195,6 +195,8 @@ class DrainageTest {
                         assertEquals(whole.level[a], part.level[b]);
                         assertEquals(whole.depth[a], part.depth[b]);
                         assertEquals(whole.lake[a], part.lake[b]);
+                        assertEquals(whole.flow[a], part.flow[b]);
+                        assertEquals(whole.owner[a], part.owner[b]);
                     }
                 }
             }
@@ -224,11 +226,13 @@ class DrainageTest {
 
     @Test
     void configReadsOnlyWhatItNames() {
-        DrainageConfig c = DrainageConfig.parse(JsonParser.parseString("{\"cell\": 48, \"stream_area\": 90}").getAsJsonObject());
+        DrainageConfig c = DrainageConfig.parse(JsonParser.parseString("{\"cell\": 48, \"stream_area\": 30, \"width_area\": 90}").getAsJsonObject());
         assertEquals(48, c.cell());
-        assertEquals(90, c.streamArea());
+        assertEquals(30, c.streamArea());
         assertEquals(DrainageConfig.DEFAULT.lakeMaxDepth(), c.lakeMaxDepth());
         assertTrue(c.enabled());
-        assertArrayEquals(new double[] {0.8 + 0.9, 7.0}, new double[] {c.halfWidth(90), c.halfWidth(1e9)}, 1e-9);
+        DrainageConfig d = DrainageConfig.DEFAULT;
+        assertArrayEquals(new double[] {d.minHalf() + d.widthScale(), d.maxHalf()}, new double[] {c.halfWidth(90), c.halfWidth(1e9)},
+                1e-9);
     }
 }

@@ -1,0 +1,39 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 4,928.4 attempts on the ball at spacing 1: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "structures": [
+    {
+      "structure": "minecraft:buried_treasure",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 0,
+    "spacing": 1,
+    "separation": 0,
+    "frequency_reduction_method": "legacy_type_2",
+    "frequency": 0.01,
+    "locate_offset": [
+      9,
+      0,
+      9
+    ],
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:1.21.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "frequency": 0.01,
+      "frequency_reduction_method": "legacy_type_2",
+      "locate_offset": [
+        9,
+        0,
+        9
+      ],
+      "salt": 0,
+      "separation": 0,
+      "spacing": 1
+    }
+  }
+}

@@ -102,3 +102,34 @@ export function metricFrame(n, step, half, R = SPHERE_R) {
   f.chord = (a, b) => Math.hypot(f.sx[a] - f.sx[b], f.sy[a] - f.sy[b], f.sz[a] - f.sz[b]);
   return f;
 }
+
+// Latitude and longitude as the game shows them (docs/globe.md § Coordinates; Exile's rules `world/Geo`): 90° N at the
+// Foundry, the equator half the pole distance out, 90° S at the rim; longitude east positive from the meridian due
+// south (+z) of the Foundry, 180° due north (−z). A layer passes its own pole distance (its disc).
+
+/** Degrees north (+) and east (+) of a map position, over the pole when it lies past the rim. */
+export function latLong(x, z, pole = POLE) {
+  let r = Math.hypot(x, z);
+  let lon = r < 1e-9 ? 0 : (Math.atan2(x, z) * 180) / Math.PI;
+  if (r > pole) {
+    r = Math.max(0, 2 * pole - r);
+    lon += lon > 0 ? -180 : 180;
+  }
+  if (lon <= -180) lon += 360;
+  return { lat: 90 - (180 * r) / pole, lon };
+}
+
+const hemisphere = (v, d, pos, neg, plain) => {
+  const units = Math.round(Math.abs(v) * 10 ** d);
+  const text = `${(units / 10 ** d).toFixed(d)}°`;
+  return units === 0 || plain(units) ? text : `${text} ${v > 0 ? pos : neg}`;
+};
+/** `12.35° N`, no letter on the equator. */
+export const latText = (lat, d = 2) => hemisphere(lat, d, 'N', 'S', () => false);
+/** `45.68° E`, no letter on the prime meridian or its antimeridian. */
+export const lonText = (lon, d = 2) => hemisphere(lon, d, 'E', 'W', (u) => u === 180 * 10 ** d);
+/** `12.35° N, 45.68° E` for a map position. */
+export function geoText(x, z, pole = POLE, d = 2) {
+  const { lat, lon } = latLong(x, z, pole);
+  return `${latText(lat, d)}, ${lonText(lon, d)}`;
+}

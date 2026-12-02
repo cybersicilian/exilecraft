@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 232.9 attempts on the ball at spacing 46: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterdungeons"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "betterdungeons:skeleton_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 732581671,
+    "spacing": 46,
+    "separation": 23,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+    "placement": {
+      "salt": 732581671,
+      "spacing": 46,
+      "separation": 23,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

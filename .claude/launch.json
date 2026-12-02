@@ -18,6 +18,15 @@
         "exec python3 -m http.server \"${PORT:-8772}\" --directory docs/progression/map"
       ],
       "port": 8772
+    },
+    {
+      "name": "worldmap",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "mkdir -p pack-run/worldmap && exec python3 -m http.server \"${PORT:-8773}\" --directory pack-run/worldmap"
+      ],
+      "port": 8773
     }
   ]
 }

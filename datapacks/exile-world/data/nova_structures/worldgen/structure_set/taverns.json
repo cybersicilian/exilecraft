@@ -1,0 +1,79 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 308.0 attempts on the ball at spacing 40: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtaverns"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "nova_structures:tavern_acacia",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_birch",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_cherry",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_dark_oak",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_desert",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_mangrove",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_oak",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_snowy",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_spruce",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:tavern_swamp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 783,
+    "spacing": 40,
+    "separation": 15,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:dungeons-and-taverns-v4.4.4.jar",
+    "placement": {
+      "exclusion_zone": {
+        "other_set": "minecraft:villages",
+        "chunk_count": 10
+      },
+      "spacing": 40,
+      "separation": 15,
+      "salt": 783,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

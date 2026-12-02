@@ -143,7 +143,9 @@ cut(" ".join("mvs:" + v for v in "acacia_tree big_oak_tree birch_tree cherry_tre
              "oak_tree spruce_tree dead_tree_acacia dead_tree_birch dead_tree_cherry dead_tree_dark_oak dead_tree_jungle "
              "dead_tree_mangrove dead_tree_oak dead_tree_spruce".split()), "mod:dynamictrees",
     "a static tree: Dynamic Trees owns trees (nature family)")
-cut("mvs:floating_islands mvs:large_floating_island trek:overworld/very_rare/floating_farm_large",
+cut("mvs:floating_islands mvs:large_floating_island", "structure:exile_wilderness:minor_sky_island",
+    "a floating island: our minor floating islands (Ian 2026-12-01)")
+cut("trek:overworld/very_rare/floating_farm_large",
     "none (docs/worldgen.md rule 2: no floating junk)", "floating junk (worldgen rule 2)")
 cut("mvs:crimson_enchanting_table", "structure:incendium:*", "a shrine to the enchanting table, which the pack holds back (hook)")
 

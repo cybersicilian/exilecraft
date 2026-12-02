@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:major_sky_island",
+      "weight": 3
+    },
+    {
+      "structure": "exile_wilderness:sky_lake",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 6,
+    "salt": 905317442
+  }
+}

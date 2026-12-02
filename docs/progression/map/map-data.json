@@ -1665,6 +1665,11 @@
      "what": "a bestiary page per mob, weaknesses from the Systema"
     },
     {
+     "to": "naturalist:animals",
+     "via": "drop",
+     "what": "Alex's blobfish cooks into the cooked blobfish (Naturalist's own fish merged into Alex's)"
+    },
+    {
      "to": "betterfishtanks:tanks",
      "via": "host",
      "what": "small sea creatures go in a tank"
@@ -7933,6 +7938,27 @@
      "optional": false
     },
     {
+     "from": "twilightforest:woods",
+     "via": "material",
+     "what": "any log stripped on a cutting board gives bark strips, the pack's one bark",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "culturaldelights:woods",
+     "via": "material",
+     "what": "avocado and lemon logs give bark strips",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "spawn:creatures",
+     "via": "material",
+     "what": "date and rotten logs give bark strips",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "exile_core:pottery",
      "via": "part",
      "what": "copper cast in moulds",
@@ -12214,6 +12240,13 @@
      "optional": false
     },
     {
+     "from": "alexsmobs:creatures",
+     "via": "drop",
+     "what": "Alex's blobfish cooks into the cooked blobfish (Naturalist's own fish merged into Alex's)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "accdelight:dishes",
      "via": "part",
      "what": "gloom cut and vesper strips render to fat",
@@ -12987,6 +13020,11 @@
      "to": "exile_frontier:bestiary",
      "via": "host",
      "what": "a bestiary page per mob, weaknesses from the Systema"
+    },
+    {
+     "to": "exile_tinkers:act0_tools",
+     "via": "material",
+     "what": "date and rotten logs give bark strips"
     },
     {
      "to": "seeddelight:forage",
@@ -14543,6 +14581,13 @@
      "from": "farm_and_charm:crops",
      "via": "material",
      "what": "flour, strawberries",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "fruitsdelight:preserves",
+     "via": "material",
+     "what": "apple, glowberry and sweetberry jam are Fruits Delight's (Bakery's merged into them) on its cupcakes, cakes and cookies",
      "known": true,
      "optional": false
     },
@@ -16482,6 +16527,11 @@
      "to": "displaydelight:plates",
      "via": "host",
      "what": "Cultural Delights' rolls, tacos and plates"
+    },
+    {
+     "to": "rusticdelight:kitchen",
+     "via": "material",
+     "what": "the pack's one cooking oil (Rustic Delight's merged into it) fries its six dishes"
     }
    ]
   },
@@ -16518,7 +16568,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_tinkers:act0_tools",
+     "via": "material",
+     "what": "avocado and lemon logs give bark strips"
+    }
+   ]
   },
   {
    "id": "decocraft:ornaments",
@@ -17441,7 +17497,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "bakery:baking",
+     "via": "material",
+     "what": "apple, glowberry and sweetberry jam are Fruits Delight's (Bakery's merged into them) on its cupcakes, cakes and cookies"
+    }
+   ]
   },
   {
    "id": "ftbultimine:veinmining",
@@ -18379,6 +18441,13 @@
      "from": "farmersdelight:kitchen",
      "via": "gate",
      "what": "cutting board, cooking pot and campfire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "culturaldelights:kitchen",
+     "via": "material",
+     "what": "the pack's one cooking oil (Rustic Delight's merged into it) fries its six dishes",
      "known": true,
      "optional": false
     },
@@ -25304,6 +25373,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_tinkers:act0_tools",
+     "via": "material",
+     "what": "any log stripped on a cutting board gives bark strips, the pack's one bark"
+    },
+    {
      "to": "railways:trains",
      "via": "part",
      "what": "Twilight wood slabs for its tracks"
@@ -32004,13 +32078,13 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1765,
+   "links": 1771,
    "mods": 261
   },
   "ledger": {
-   "rows": 23750,
+   "rows": 23755,
    "byChange": {
-    "keep": 10944,
+    "keep": 10945,
     "loot": 529,
     "cut": 5620,
     "hide": 2329,
@@ -32020,7 +32094,7 @@
     "recipe": 1697,
     "config": 86,
     "gate": 836,
-    "worldgen": 156
+    "worldgen": 160
    },
    "byActChange": {
     "1": {
@@ -32053,7 +32127,7 @@
      "merge": 98,
      "recipe": 210,
      "keep": 1027,
-     "worldgen": 14,
+     "worldgen": 17,
      "hook": 26,
      "cut": 3,
      "hide": 94,
@@ -32092,7 +32166,7 @@
     "0": {
      "hide": 1097,
      "hook": 74,
-     "keep": 3746,
+     "keep": 3747,
      "merge": 225,
      "loot": 52,
      "config": 24,
@@ -32100,7 +32174,7 @@
      "cut": 4,
      "gate": 9,
      "retag": 14,
-     "worldgen": 27
+     "worldgen": 28
     },
     "3": {
      "keep": 1010,
@@ -32424,8 +32498,8 @@
      "6": 4
     },
     "nature": {
-     "0": 451,
-     "4": 51,
+     "0": 453,
+     "4": 54,
      "1": 104,
      "8": 215,
      "2": 44,

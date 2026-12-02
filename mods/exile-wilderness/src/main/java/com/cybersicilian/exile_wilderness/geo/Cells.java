@@ -19,6 +19,14 @@ public interface Cells {
     /** The ring's name ("wake", "settling"), or "beyond" past the last ring. */
     String ringName(int ring);
 
+    /**
+     * The radius of the sphere the map draws (docs/globe.md § Generated on the sphere): spacing, reach and amounts are
+     * then measured on the ball. 0 for a flat map (test grids), measured on the map itself.
+     */
+    default double sphereRadius() {
+        return 0;
+    }
+
     /** True for a point in the Boundary Seas, past the land's circle; never on a map without them. */
     default boolean boundarySea(double x, double z) {
         return false;

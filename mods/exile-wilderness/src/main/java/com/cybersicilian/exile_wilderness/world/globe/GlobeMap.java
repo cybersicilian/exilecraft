@@ -3,7 +3,8 @@ package com.cybersicilian.exile_wilderness.world.globe;
 /**
  * The geometry of a layer's disc read as a sphere map (docs/globe.md): an azimuthal-equidistant map with the north
  * pole at the centre, so a point's distance from the centre is its true distance from the pole and the rim is the
- * south pole. Pure: no Minecraft classes, so it can move to the rules library unchanged.
+ * south pole. Generators measure on the ball through the sphere primitives (areaScale, toSphere, arc, stepLen; #1613).
+ * Pure: no Minecraft classes, so it can move to the rules library unchanged.
  */
 public final class GlobeMap {
     /** Closer to the centre than this, a point is the pole itself. */
@@ -53,5 +54,119 @@ public final class GlobeMap {
      */
     public static float flipYaw(float yaw) {
         return 180f - yaw;
+    }
+
+    // Generated on the sphere (docs/globe.md, #1612): every generator works on the ball and the map only draws it.
+    // These mirror tools/globe/js/sphere.js; R is the layer's sphere radius (3,189 for the overworld).
+
+    /**
+     * Sphere area per map area, and the rim's shrink, at {@code r} from the centre: sin(r/R)/(r/R). 1 at the
+     * Foundry, 2/pi at the equator, 0 at the south pole. A map block {@code r} out stands for this much ball.
+     */
+    public static double areaScale(double r, double sphereRadius) {
+        if (r < 1e-6) {
+            return 1;
+        }
+        return Math.max(0, Math.sin(r / sphereRadius) / (r / sphereRadius));
+    }
+
+    /** The point on the ball (blocks, +Y toward the Foundry) a map position stands for. */
+    public static double[] toSphere(double x, double z, double sphereRadius) {
+        double r = Math.hypot(x, z);
+        double t = areaScale(r, sphereRadius);
+        return new double[] {x * t, sphereRadius * Math.cos(r / sphereRadius), z * t};
+    }
+
+    /** The map position of a point on the ball (any length; only its direction counts). The south pole maps due south. */
+    public static double[] fromSphere(double sx, double sy, double sz, double sphereRadius) {
+        double m = Math.sqrt(sx * sx + sy * sy + sz * sz);
+        double phi = Math.acos(Math.max(-1, Math.min(1, m == 0 ? 1 : sy / m)));
+        double h = Math.hypot(sx, sz);
+        double r = sphereRadius * phi;
+        if (h < 1e-9) {
+            return new double[] {0, phi > Math.PI / 2 ? r : 0};
+        }
+        return new double[] {sx / h * r, sz / h * r};
+    }
+
+    /** Great-circle distance between two map positions: spacing, reach and route lengths are measured with this. */
+    public static double arc(double ax, double az, double bx, double bz, double sphereRadius) {
+        return arcOf(toSphere(ax, az, sphereRadius), toSphere(bx, bz, sphereRadius), sphereRadius);
+    }
+
+    /** Great-circle distance between two points on the ball. */
+    public static double arcOf(double[] a, double[] b, double sphereRadius) {
+        double chord = Math.sqrt(chord2(a, b));
+        return 2 * sphereRadius * Math.asin(Math.min(1, chord / (2 * sphereRadius)));
+    }
+
+    /** Squared straight-line distance between two points on the ball. */
+    public static double chord2(double[] a, double[] b) {
+        double dx = a[0] - b[0];
+        double dy = a[1] - b[1];
+        double dz = a[2] - b[2];
+        return dx * dx + dy * dy + dz * dz;
+    }
+
+    /** The squared chord spanning a great-circle distance: compare squared chords in loops instead of calling arc. */
+    public static double chord2For(double distance, double sphereRadius) {
+        double c = 2 * sphereRadius * Math.sin(Math.min(Math.PI, distance / sphereRadius) / 2);
+        return c * c;
+    }
+
+    /**
+     * The true length of a short map step ({@code dx}, {@code dz}) taken at ({@code x}, {@code z}): the part toward
+     * the centre is true, the part along the rim shrinks by {@link #areaScale}.
+     */
+    public static double stepLen(double x, double z, double dx, double dz, double sphereRadius) {
+        double r = Math.hypot(x, z);
+        if (r < 1e-6) {
+            return Math.hypot(dx, dz);
+        }
+        double ux = x / r;
+        double uz = z / r;
+        double k = areaScale(r, sphereRadius);
+        double along = ux * dx + uz * dz;
+        double across = ux * dz - uz * dx;
+        return Math.sqrt(along * along + k * k * across * across);
+    }
+
+    /**
+     * The map box {minX, minZ, maxX, maxZ} holding every point within great-circle distance {@code d} of
+     * ({@code x}, {@code z}), for scanning a grid by reach. Out from the centre the reach is true; round it, a circle
+     * of the ball spans the bearings within asin(sin(d/R) / sin(r/R)). A circle round either pole takes every bearing.
+     */
+    public static double[] reachBox(double x, double z, double d, double sphereRadius) {
+        double pole = poleDistance(sphereRadius);
+        double r = Math.hypot(x, z);
+        double r0 = Math.max(0, r - d);
+        double r1 = Math.min(pole, r + d);
+        double s = Math.sin(d / sphereRadius) / Math.sin(r / sphereRadius);
+        if (r - d <= 0 || r + d >= pole || !(s < 1)) {
+            return new double[] {-r1, -r1, r1, r1};
+        }
+        double half = Math.asin(s);
+        double at = Math.atan2(z, x);
+        double[] box = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+        for (double a : new double[] {at - half, at + half}) {
+            widen(box, r0, a);
+            widen(box, r1, a);
+        }
+        for (int q = -3; q <= 3; q++) { // the outer arc bulges past its ends where it crosses an axis
+            double a = q * Math.PI / 2;
+            if (a > at - half && a < at + half) {
+                widen(box, r1, a);
+            }
+        }
+        return box;
+    }
+
+    private static void widen(double[] box, double r, double bearing) {
+        double x = r * Math.cos(bearing);
+        double z = r * Math.sin(bearing);
+        box[0] = Math.min(box[0], x);
+        box[1] = Math.min(box[1], z);
+        box[2] = Math.max(box[2], x);
+        box[3] = Math.max(box[3], z);
     }
 }

@@ -12072,6 +12072,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:stream_water",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:stripped_bayberry_log",
       "act": 0,
       "change": "keep"

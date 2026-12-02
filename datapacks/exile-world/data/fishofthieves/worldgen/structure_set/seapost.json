@@ -1,0 +1,43 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 72.2 attempts on the ball at spacing 64: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fishofthieves"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "fishofthieves:seapost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 26384127,
+    "spacing": 64,
+    "separation": 32,
+    "frequency_reduction_method": "legacy_type_3",
+    "frequency": 0.6,
+    "exclusion_zone": {
+      "chunk_count": 8,
+      "other_set": "minecraft:ocean_monuments"
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:fish_of_thieves-mc1.21.1-v21.1.3.1-neoforge.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "exclusion_zone": {
+        "chunk_count": 8,
+        "other_set": "minecraft:ocean_monuments"
+      },
+      "frequency": 0.6,
+      "frequency_reduction_method": "legacy_type_3",
+      "salt": 26384127,
+      "separation": 32,
+      "spacing": 64
+    }
+  }
+}

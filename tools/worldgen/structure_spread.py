@@ -14,9 +14,15 @@ over them at the same data path (datapacks/*/data, mods/*/src/*/resources/data),
      allows its own biomes and every inner ring's; oceans, rivers, beaches and caves pass everywhere; unlisted biomes
      from ring unlisted_from), the minimum rings (rings/structures.json) and the Foundry clearing. Elsewhere it is the
      whole disc (the End from 1,024 out, past the main island);
-  3. expects area / (spacing * 16)^2 * frequency placement attempts there;
+  3. expects area / (spacing * 16)^2 * frequency placement attempts there. The overworld is the map of a sphere
+     (docs/globe.md, "Generated on the sphere"): its area is counted on the ball for every set that stands evenly on
+     it (steps 4 and 5), as LandmarkPlacement and GlobeSpreadPlacement place them;
   4. turns a set expecting fewer than MIN_ATTEMPTS into exile_wilderness:landmark with spread "even": count copies
-     spread evenly by area over the annulus, each steered toward the set's own biomes.
+     spread evenly by area over the annulus (by ball area, "globe" set, in the overworld), each steered toward the
+     set's own biomes;
+  5. thins every other overworld minecraft:random_spread set on the ball (#1617): the same spread as
+     exile_wilderness:globe_spread, which keeps each candidate with probability k = sin(r/R)/(r/R), so it stands as
+     thick per area of ball from the Wake to the Outlands. Sets on a mod's own placement type are kept as they are.
 
 Skipped and listed in the report: strongholds (being removed), other concentric_rings sets, switched-off sets (no
 biomes, frequency 0), our exile_* sets, Twilight Forest's, sets spanning two dimensions or in one with no disc, and
@@ -53,6 +59,8 @@ DENSE_ATTEMPTS = 2000   # sets expecting this many attempts or more are listed a
 DEFAULT_STEER_Y = 64
 GOLDEN = math.pi * (3 - math.sqrt(5))
 LANDMARK = "exile_wilderness:landmark"
+GLOBE_SPREAD = "exile_wilderness:globe_spread"
+OVERWORLD = "minecraft:overworld"
 # dimension -> clear centre: no structure starts within this radius
 CLEAR = {
     "minecraft:overworld": 724,         # the Foundry clearing, 32 chunks on either axis (FoundryClearing.RADIUS)
@@ -77,6 +85,17 @@ def discs():
 
 
 DISCS = discs()
+
+
+def spheres():
+    """dimension -> the radius of the sphere its map stands for (0: flat). The overworld's is boundary_sea's
+    sphere_radius, read as BoundarySea does: the pole rounded to a whole block, over pi."""
+    sea = json.load(open(RINGS)).get("boundary_sea") or {}
+    r = sea.get("sphere_radius")
+    return {OVERWORLD: round(math.pi * r) / math.pi} if r else {}
+
+
+SPHERES = spheres()
 OWN_PLACEMENT = {"twilightforest:twilight_forest"}  # places its own progression
 PASSING = ["#minecraft:is_ocean", "#minecraft:is_deep_ocean", "#minecraft:is_river", "#minecraft:is_beach",
            "#c:is_cave", "#c:is_underground", "#exile_wilderness:rings_pass"]  # RingBiomeSource.classify: these cross every ring
@@ -146,6 +165,7 @@ class Pack:
         self.conflicts = {}
         repo_mods = {m for f in glob.glob(os.path.join(ROOT, "mods", "*", "gradle.properties"))
                      for m in re.findall(r"^mod_id\s*=\s*(\S+)", open(f).read(), re.M)}
+        self.repo_mods = repo_mods
         self.mods = {"minecraft", "neoforge", "c"} | repo_mods
         for rank, jar in ((0, vanilla), (1, neoforge)):
             if jar:
@@ -393,33 +413,62 @@ def start_y(st, dim_type):
     return anchor(h)
 
 
-def area(inner, outer):
-    return math.pi * max(0, outer * outer - inner * inner)
+# ---------------------------------------------------------------- the sphere (world/globe/GlobeMap, GlobeDensity)
+def area(inner, outer, sphere=0):
+    """The ground between two circles round the centre: on the ball on a sphere's map (GlobeDensity.annulusArea)."""
+    if sphere <= 0:
+        return math.pi * max(0, outer * outer - inner * inner)
+    return 2 * math.pi * sphere * sphere * max(0, math.cos(inner / sphere) - math.cos(outer / sphere))
 
 
-def sunflower_gap(inner, outer, n, trials=64):
+def equal_area_radius(inner, outer, share, sphere=0):
+    """The circle enclosing share of the ground between two circles (GlobeDensity.equalAreaRadius)."""
+    if sphere <= 0:
+        return math.sqrt(inner * inner + share * (outer * outer - inner * inner))
+    a, b = math.cos(inner / sphere), math.cos(min(outer, math.pi * sphere) / sphere)
+    return sphere * math.acos(max(-1, min(1, a - share * (a - b))))
+
+
+def to_sphere(x, z, sphere):
+    """The point on the ball a map position stands for (GlobeMap.toSphere)."""
+    r = math.hypot(x, z)
+    t = 1 if r < 1e-6 else max(0, math.sin(r / sphere) / (r / sphere))
+    return x * t, sphere * math.cos(r / sphere), z * t
+
+
+def distance(a, b, sphere=0):
+    """Between two map positions: the great circle on a sphere's map (GlobeMap.arc), else the straight line."""
+    if sphere <= 0:
+        return math.dist(a, b)
+    chord = math.dist(to_sphere(*a, sphere), to_sphere(*b, sphere))
+    return 2 * sphere * math.asin(min(1, chord / (2 * sphere)))
+
+
+def sunflower_gap(inner, outer, n, sphere=0, trials=64):
     """How close two of n copies come when spread evenly by area as LandmarkPlacement does (golden angle, with its
-    jitter of 0.3 of a share and 0.2 radians): the 10th percentile of the closest pair over seeds."""
+    jitter of 0.3 of a share and 0.2 radians): the 10th percentile of the closest pair over seeds, by great circle
+    on a sphere's map."""
     rng, gaps = random.Random(n), []
     for _ in range(trials):
         turn, pts = rng.random(), []
         for i in range(n):
             share = (i + 0.5 + 0.3 * (rng.random() - 0.5)) / n
-            r = math.sqrt(inner * inner + share * (outer * outer - inner * inner))
+            r = equal_area_radius(inner, outer, share, sphere)
             a = 2 * math.pi * turn + i * GOLDEN + 0.2 * (rng.random() - 0.5)
             pts.append((r * math.cos(a), r * math.sin(a)))
-        gaps.append(min(math.dist(a, b) for i, a in enumerate(pts) for b in pts[i + 1:]))
+        gaps.append(min(distance(a, b, sphere) for i, a in enumerate(pts) for b in pts[i + 1:]))
     return sorted(gaps)[trials // 10]
 
 
-def even_spread(inner, outer, n):
+def even_spread(inner, outer, n, sphere=0):
     """outer_radius, min_spacing and steer_radius for n copies spread evenly by area from inner out: the outer edge
     EDGE_MARGIN inside the disc, and no steering that could bring two copies within min_spacing or take one out of
-    the annulus (LandmarkPlacement's jitter keeps the copies between 0.35/n and (n - 0.35)/n of the area)."""
+    the annulus (LandmarkPlacement's jitter keeps the copies between 0.35/n and (n - 0.35)/n of the area). On a
+    sphere's map the area and the spacing are the ball's."""
     hi = outer - EDGE_MARGIN
-    spacing = SPACING_SHARE * math.sqrt(area(inner, hi) / n)
-    ring = lambda share: math.sqrt(inner * inner + share * (hi * hi - inner * inner))
-    room = [STEER_MAX, hi - ring((n - 0.35) / n), (sunflower_gap(inner, hi, n) - spacing) / 2]
+    spacing = SPACING_SHARE * math.sqrt(area(inner, hi, sphere) / n)
+    ring = lambda share: equal_area_radius(inner, hi, share, sphere)
+    room = [STEER_MAX, hi - ring((n - 0.35) / n), (sunflower_gap(inner, hi, n, sphere) - spacing) / 2]
     if inner > 0:
         room.append(ring(0.35 / n) - inner)
     snap = lambda v: max(0, int(v // 16 * 16))
@@ -493,11 +542,13 @@ def analyse(sid, entry, world):
         row["dimensions"] = sorted(discs)
 
     def attempts(dim):
+        # counted on the ball where the set will stand evenly on it: thinned (step 5) or converted (step 4)
         ring_biomes = {s: {x for x in b if world.home.get(x) == dim} for s, b in biomes.items()}
         span = world.annulus(dim, {s: b for s, b in ring_biomes.items() if b}, p)
         if span is None or not spacing:
             return span, (0.0 if spacing else None)
-        return span, area(*span) / (spacing * 16) ** 2 * freq
+        sphere = SPHERES.get(dim, 0) if p.get("type") in ("minecraft:random_spread", GLOBE_SPREAD) else 0
+        return span, area(*span, sphere) / (spacing * 16) ** 2 * freq
 
     for d in discs:
         span, a = attempts(d)
@@ -543,8 +594,13 @@ def analyse(sid, entry, world):
     if row["annulus"] is None:
         return done("skip", "no allowed area: none of its biomes may stand inside the disc")
     a = row["attempts"]
+    if a >= MIN_ATTEMPTS and SPHERES.get(row["dimension"]) and p.get("type") == "minecraft:random_spread":
+        if owner:
+            return done("keep", f"{a:,.1f} attempts on the ball, but its override is {owner}'s: thin it there")
+        return thin_on_ball(row, eff, entry, world)
     if a >= MIN_ATTEMPTS:
-        return done("keep", f"{a:,.1f} attempts expected in its area")
+        flat = " (its own placement type, not thinned on the ball)" if SPHERES.get(row["dimension"]) else ""
+        return done("keep", f"{a:,.1f} attempts expected in its area{flat}")
     if owner:
         return done("skip", f"{a:,.1f} attempts, but its override is {owner}'s: change it there")
     return convert(row, eff, entry, world, biomes, starts)
@@ -555,7 +611,7 @@ def convert(row, eff, entry, world, biomes, starts):
     radius = DISCS[dim][0]
     n = max(MIN_COUNT, min(MAX_COUNT, int(round(row["attempts"]))))
     lo = row["annulus"][0]
-    hi, spacing, steer = even_spread(lo, row["annulus"][1], n)
+    hi, spacing, steer = even_spread(lo, row["annulus"][1], n, SPHERES.get(dim, 0))
     dim_type = world.dim_type(dim)
     ys = [start_y(st, dim_type) for st in starts.values()]
     steer_y = int(sorted(ys)[len(ys) // 2]) if ys and None not in ys else DEFAULT_STEER_Y
@@ -569,6 +625,8 @@ def convert(row, eff, entry, world, biomes, starts):
                      min_spacing=spacing, steer_radius=steer)
     if steer_y != DEFAULT_STEER_Y:
         placement["steer_y"] = steer_y
+    if SPHERES.get(dim):
+        placement["globe"] = dim
     placement["preferred_biomes"] = sorted(set(preferred))
     dropped = sorted(set(p) - SPREAD_FIELDS)
     reason = (f"{row['attempts']:,.1f} placement attempts expected in its area at spacing {row['spacing']}, so "
@@ -578,11 +636,36 @@ def convert(row, eff, entry, world, biomes, starts):
     row.update(decision="convert", reason=reason, count=n, landmark={
         k: placement[k] for k in ("inner_radius", "outer_radius", "min_spacing", "steer_radius")})
     row["landmark"]["steer_y"] = steer_y
-    adopted = not entry.source.startswith("jar:")
+    return row, override(row, eff, entry, world, placement, reason)
+
+
+def thin_on_ball(row, eff, entry, world):
+    """The set as exile_wilderness:globe_spread: its random spread, each candidate kept with probability k."""
+    p = eff["placement"]
+    placement = {"type": GLOBE_SPREAD}
+    placement.update((k, p[k]) for k in ("salt", "spacing", "separation", "spread_type", *KEPT_FIELDS) if k in p)
+    if placement.get("exclusion_zone", {}).get("other_set") in REMOVED_SETS:
+        del placement["exclusion_zone"]  # nothing of that set generates any more
+    placement["globe"] = row["dimension"]
+    dropped = sorted(set(p) - SPREAD_FIELDS)
+    reason = (f"{row['attempts']:,.1f} attempts on the ball at spacing {row['spacing']}: thinned to stand evenly on it "
+              f"(globe_spread keeps a candidate with probability k)")
+    if dropped:
+        reason += " (dropped " + ", ".join(dropped) + ")"
+    row.update(decision="thin", reason=reason)
+    return row, override(row, eff, entry, world, placement, reason)
+
+
+def override(row, eff, entry, world, placement, reason):
+    """(path, json) of the file that puts this placement on the set: the repo's own override, else a new one in
+    datapacks/exile-world, keeping what it replaced under _original."""
+    p = eff["placement"]
+    adopted = not entry.source.startswith("jar:") and not own_data(world, row["set"], entry.source)
     target = entry.source if adopted else os.path.relpath(
         os.path.join(OUT, row["set"].split(":")[0], "worldgen", "structure_set", row["set"].split(":", 1)[1] + ".json"), ROOT)
     row["file"] = target
-    out = {"_comment": f"{MARK} (finite discs): {reason}. Rerun the script to change it; don't edit by hand."}
+    why = "on the ball" if row["decision"] == "thin" else "finite discs"
+    out = {"_comment": f"{MARK} ({why}): {reason}. Rerun the script to change it; don't edit by hand."}
     conditions = list(eff.get("neoforge:conditions") or [])
     if not adopted:
         conditions += [{"type": "neoforge:mod_loaded", "modid": m} for m in mods_needed(world, row["set"], eff)]
@@ -593,7 +676,13 @@ def convert(row, eff, entry, world, biomes, starts):
     out["_original"] = {"source": entry.source, "placement": p}
     if adopted and "_comment" in eff:
         out["_original"]["comment"] = eff["_comment"]
-    return row, (target, out)
+    return target, out
+
+
+def own_data(world, sid, source):
+    """True for a repo mod's own set (a port's data, in its own namespace): it is overridden from a data pack, never
+    edited, so the port keeps no tie to Exile Wilderness's placement types."""
+    return source.startswith("mods/") and sid.split(":")[0] in world.pack.repo_mods
 
 
 def mods_needed(world, sid, eff):
@@ -604,6 +693,8 @@ def mods_needed(world, sid, eff):
         e = world.pack.entry(kind, rid)
         mods = world.pack.jar_mods.get(e.source[4:], []) if e and e.source.startswith("jar:") else []
         ns = rid.split(":")[0]
+        if e and own_data(world, rid, e.source):
+            mods = [ns]  # a port's own data: the override goes with the port
         if mods:
             need.add(ns if ns in mods else mods[0])
     return sorted(need - {"minecraft", "neoforge"})
@@ -725,7 +816,8 @@ def plan(mods_dir):
         "_comment": f"Written by {MARK}; see its docstring. Every structure set the pack ships, with what was decided.",
         "thresholds": {"min_attempts": MIN_ATTEMPTS, "count": [MIN_COUNT, MAX_COUNT], "spacing_share": SPACING_SHARE,
                        "steer_max": STEER_MAX, "edge_margin": EDGE_MARGIN, "dense_attempts": DENSE_ATTEMPTS},
-        "discs": {d: {"radius": r, "clear": c} for d, (r, c) in DISCS.items()},
+        "discs": {d: {"radius": r, "clear": c, **({"sphere": round(SPHERES[d], 2)} if d in SPHERES else {})}
+                  for d, (r, c) in DISCS.items()},
         "summary": {d: dict(sorted(c.items())) for d, c in sorted(summary.items())},
         "written": sorted(k for k, v in files.items() if v is not None),
         "conflicts": dict(sorted((k, v) for k, v in pack.conflicts.items() if k.startswith("worldgen/structure"))),
@@ -739,9 +831,10 @@ def plan(mods_dir):
 
 
 def print_summary(report):
-    print(f"{'dimension':28} {'sets':>5} {'convert':>8} {'keep':>5} {'skip':>5}")
+    print(f"{'dimension':28} {'sets':>5} {'convert':>8} {'thin':>5} {'keep':>5} {'skip':>5}")
     for d, c in report["summary"].items():
-        print(f"{d:28} {sum(c.values()):5} {c.get('convert', 0):8} {c.get('keep', 0):5} {c.get('skip', 0):5}")
+        print(f"{d:28} {sum(c.values()):5} {c.get('convert', 0):8} {c.get('thin', 0):5} {c.get('keep', 0):5} "
+              f"{c.get('skip', 0):5}")
     conv = [r for r in report["sets"] if r["decision"] == "convert"]
     if conv:
         print(f"\nconverted to {LANDMARK} (spread even):")
