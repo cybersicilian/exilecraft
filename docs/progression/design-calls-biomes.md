@@ -63,7 +63,8 @@ still preserving expansiveness and immersiveness".
 15. **No coal seam.** The Scarps' dark band is deepslate and tuff: ore placement stays exile-ores' (its coal row).
     Limestone is Create's (Quark's limestone is off); jasper and shale are Quark's.
 16. **Not guaranteed yet.** Blackmoss Fen and Saltcrust Flats join their rings' `guaranteed` lists when peat and the
-    salt crust land, since only then do they gate a material found nowhere else.
+    salt crust land, since only then do they gate a material found nowhere else. Peat landed (#1708, 2026-12-02), so
+    Blackmoss Fen is now guaranteed in the Settling ring; Saltcrust Flats still waits on its crust.
 
 ## The natural world, eleven additions (Ian, 2026-12-02)
 
