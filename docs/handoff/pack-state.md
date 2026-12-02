@@ -232,3 +232,5 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - [73-moved-from-handoffmd-current-state-2026-12-02-twentieth-pass](pack-state/73-moved-from-handoffmd-current-state-2026-12-02-twentieth-pass.md)
 - [74-moved-from-handoffmd-current-state-2026-12-02-twenty-first-pass](pack-state/74-moved-from-handoffmd-current-state-2026-12-02-twenty-first-pass.md)
 - [75-moved-from-handoffmd-current-state-2026-12-02-twenty-second-pass](pack-state/75-moved-from-handoffmd-current-state-2026-12-02-twenty-second-pass.md)
+
+- [Exile AI open-work detail](pack-state/76-exile-ai-open-work-2026-12-02.md)

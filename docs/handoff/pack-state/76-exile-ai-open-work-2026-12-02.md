@@ -1,0 +1,3 @@
+# Exile AI open-work detail, 2026-12-02
+
+- [#1649](https://github.com/cybersicilian/exilecraft/issues/1649) Exile AI epic ([exile-ai.md](docs/exile-ai.md)): #1655 director, #1695 adapt and #1680 places (landed), #1696 player ties and epithets (landed; in play #1716), #1697 plots (landed), #1702 usurp, sway and slander plots, #1698 events and letters, #1699 road encounters, #1656 service (writer, fact check, `ExileServices.ai()`), #1658 fleshing, #1660 undertakings in play, #1662 deeds and seasonal events, #1664 the saga, #1729 variety (landed; in play #1732), #1665 DF yardstick (needs a DF legends export); from RimWorld: #1718 one pace, #1719 riches and #1720 breaks (landed), #1721 townsfolk with a past (after #1421).
