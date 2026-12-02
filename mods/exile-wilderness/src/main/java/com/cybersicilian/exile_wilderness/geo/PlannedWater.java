@@ -48,6 +48,19 @@ final class PlannedWater {
         return w;
     }
 
+    /** The plan as it stands, or null while there is none. */
+    Watercourses current() {
+        return courses();
+    }
+
+    /** A body of a plan, named: kept while that plan stands, made afresh for any other. */
+    WaterBody named(Watercourses w, Watercourses.Ref r) {
+        if (courses() == w) {
+            return body(w, r);
+        }
+        return make(w, r, id(r));
+    }
+
     /** The planned body whose water is at (x, z), or null. */
     WaterBody at(int x, int z) {
         Watercourses w = courses();
@@ -78,8 +91,11 @@ final class PlannedWater {
     }
 
     private WaterBody body(Watercourses w, Watercourses.Ref r) {
-        long id = PLANNED | (r.kind() == WaterBody.Kind.LAKE ? LAKE : 0) | r.id();
-        return made.computeIfAbsent(id, k -> make(w, r, k));
+        return made.computeIfAbsent(id(r), k -> make(w, r, k));
+    }
+
+    private static long id(Watercourses.Ref r) {
+        return PLANNED | (r.kind() == WaterBody.Kind.LAKE ? LAKE : 0) | r.id();
     }
 
     private WaterBody make(Watercourses w, Watercourses.Ref r, long id) {

@@ -60,6 +60,7 @@ public final class Geography {
     private final Voices voices;
     private final Config config;
     private final Executor executor;
+    private final PlannedWater planned;
     private final WaterIndex water;
     private final LandIndex land;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
@@ -80,8 +81,8 @@ public final class Geography {
         this.voices = voices;
         this.config = config;
         this.executor = executor;
-        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor,
-                new PlannedWater(seed, cells, voices, planned));
+        this.planned = new PlannedWater(seed, cells, voices, planned);
+        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor, this.planned);
         this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor);
     }
 
@@ -165,6 +166,16 @@ public final class Geography {
             }
         });
         return made;
+    }
+
+    /** The drainage plan whose streams and lakes this geography names, or empty while there is none. */
+    public Optional<Watercourses> watercourses() {
+        return Optional.ofNullable(planned.current());
+    }
+
+    /** A course or lake of a plan, named as the place index names it: the body waterAt finds on its water. */
+    public WaterBody planned(Watercourses plan, Watercourses.Ref ref) {
+        return planned.named(plan, ref);
     }
 
     /** The river or lake whose water is at (x, z), or null (open sea, or dry land). */
