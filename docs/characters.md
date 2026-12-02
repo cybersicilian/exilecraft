@@ -14,24 +14,32 @@ Data: `mods/exile-core/src/main/resources/data/exile_core/exile/characters/`.
 
 ## What is per character, what is the account's
 
-| Kept per character (swapped with the body) | Kept by the account (shared by every sleeper) |
-|---|---|
-| Everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Data other mods key by account UUID in the world: homes, claims, town standing, statistics |
-| Every attachment (Exile skills, background, feats, body ailments, the Ledger, Jade/Curios data on the entity) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
-| Advancements (each sleeper's own file) | The account name in the tab list and server logs |
-| Exile Frontier's cryo pod and Iteration count, Exile Legends' chronicle line (keyed by `Characters.id`) | |
+Ian, 1 Dec 2026: claims and standing are per character, like the body.
 
-The first character's id is the account UUID, so everything keyed by UUID before characters existed stays with it.
+| Kept per character | Kept by the account (shared by every sleeper) |
+|---|---|
+| Everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Statistics, and the account name in the tab list and server logs |
+| Every attachment (Exile skills, background, feats, body ailments, the Ledger, Curios) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
+| Advancements (each sleeper's own file) | Scoreboard teams: a lock's team pass is the owner's account's team, but never for the account's other sleepers |
+| Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
+| Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
+| Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
+
+Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id
+is the account UUID, so everything keyed by UUID before characters existed stays with the first sleeper.
 
 ## The register (switching)
 
-The pause menu's **Sleepers** button opens the register: a table of the account's sleepers (name, species, background,
-level, where they sleep by latitude, longitude and altitude, last awake) with **Wake** and **Retire** on each row and
-**New sleeper** under it. Waking is one click; retiring asks twice (the body and its advancements are deleted for
-good).
+Sleepers hand over only at the Wake Hall's pods (Ian, 1 Dec 2026). Using a pod that isn't mid-wake opens the
+register: a table of the account's sleepers (name, species, background, level, where they sleep by latitude, longitude
+and altitude, last awake) with **Wake** and **Retire** on each row and **New sleeper** under it. Waking is one click;
+retiring asks twice (the body and its advancements are deleted for good). The sleeper handing over lies down in the
+pod; a kept sleeper steps out of its own pod as in a recall (no new Iteration), and a new one wakes in its pod with the
+first wake's scene.
 
-A sleeper can hand over anywhere, but not when dead, asleep in a bed, in combat (hurt or hurting in the last ten
-seconds) or falling. The Wake button says why when it can't.
+Hand-over is refused away from a pod (within 4.5 blocks of one), dead, asleep in a bed, in combat (hurt or hurting in
+the last ten seconds) or falling; the Wake button says why. A world without the Wake Hall (no pods recorded, or no
+Exile Frontier) lets sleepers hand over anywhere, from a **Sleepers** button on the pause menu.
 
 How a swap works (`SleeperSwap`): the awake body is written to `<world>/exile_sleepers/<account>/<id>.dat` and its
 advancements stashed beside it; then the body is emptied (inventory, effects, every attachment, attributes, tags,
@@ -64,6 +72,10 @@ Each has one verb and one price (README rule 1: one job; rule 2: verbs, not numb
 | Mosskin | Sun-fed: daylight under open sky slowly fills calories | Kindling: fire hurts ×1.5 | settler |
 | Tidekin | Gills: breathe under water, swim +50% | Dries out: after ten minutes dry, slow and weak until wet | settler |
 | Starborn | Light-bodied: falls slower, lands softer | The Star's pull: Resonance sickness ×2 | starwatch |
+| Delver | Darksight: sees in the dark with no sky overhead | Sun-sapped: weak in open daylight | settler |
+| Cinderborn | Fireproof: flame, embers and magma never burn (lava does) | Doused: weak and slow while wet | settler |
+| Graven | Stone-footed: no knockback, steps up a block without jumping | Earthbound: can hardly jump | artificer |
+| Shardborn | Attuned: Resonance never sickens | Brittle: falls hurt ×2 | starwatch |
 
 No species art yet: they differ by what they do (see Limits).
 
@@ -91,7 +103,8 @@ Species, flaws and feats carry the same `effects` object, combined per character
 - **attributes**: transient modifiers, id `exile_core:character/<n>`, reapplied when the set changes.
 - **sickness**: a scale on exposure to an Exile Body sickness (`Sickness` ids); 0 means never.
 - **damage**: a scale by damage type id or `#tag`; 0 cancels it.
-- **verbs**: named behaviours with code of their own (`CharacterVerbs`: `sun_fed`, `dries_out`).
+- **verbs**: named behaviours with code of their own (`CharacterVerbs`: `sun_fed`, `dries_out`, `darksight`,
+  `sun_blind`, `doused`).
 - **trait_points**: extra points on the creation sheet.
 
 Feats with a lever-only verb get it from `exile/characters/feats.json` (`iron_stomach`, `thick_skin`); feats with code
@@ -99,11 +112,16 @@ of their own keep it.
 
 ## API for other mods
 
-- `Characters.id(player)`: key anything kept per character by this, not `getUUID()`.
+- `Characters.id(player)`: key anything kept per character by this, not `getUUID()`; `Characters.idOf(entity)` for
+  an entity that may be a player.
+- `Characters.awake(server, id)`: the online player playing that character, or null (asleep or offline).
+- `Characters.is(player, id)`, `Characters.account(server, id)`: compare with a stored id; the account it belongs to.
 - `Characters.keepWithAccount(attachmentId)`: an attachment that stays with the account across swaps.
 - `SleeperWokeEvent`: after a wake or a new character (`fresh`).
 - `Characters.sicknessScale(player, sickness)`, `Characters.effects(player)`: the character's levers.
 - `Sleepers.awaitingCreation(player)`: the body waits for its first sheet; hold first-login scenes until it's done.
+- `Characters.handOverAt(HandOverPlace)`: ties hand-over to a place (Exile Frontier registers the pods);
+  `Characters.openRegister(player)` opens the register from it.
 
 ## Settings
 
@@ -114,5 +132,5 @@ of their own keep it.
 
 - No boot or GameTest has run yet (#1645).
 - Species have no look of their own beyond Smallfolk's scale (#1647).
-- Mods that key world data by account UUID (claims, homes) share it across sleepers by design; a mod that should keep
-  it per character needs `Characters.id`.
+- Third-party mods that key data by account UUID share it across sleepers; ours key ownership and standing by
+  `Characters.id`. XP credit for player-built machines and programs still finds the awake player by account (#1676).

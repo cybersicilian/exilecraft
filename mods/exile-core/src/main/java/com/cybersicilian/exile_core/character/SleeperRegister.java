@@ -28,6 +28,13 @@ public final class SleeperRegister extends SavedData {
     /** The account's roster, or null when it has never been given one. */
     public Roster find(UUID account) { return rosters.get(account); }
 
+    /** The account whose register holds this character, or the id itself when none does. */
+    public UUID accountOf(UUID character) {
+        if (rosters.containsKey(character)) return character;
+        for (Map.Entry<UUID, Roster> e : rosters.entrySet()) if (e.getValue().find(character).isPresent()) return e.getKey();
+        return character;
+    }
+
     /** The account's roster, made empty when it has none yet. */
     public Roster of(UUID account) {
         setDirty();

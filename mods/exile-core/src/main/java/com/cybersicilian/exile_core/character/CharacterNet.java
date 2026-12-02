@@ -89,6 +89,16 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The world's rules for sleepers the client needs before any screen: whether the pause menu carries the register. */
+    public record Rules(boolean anywhere) implements CustomPacketPayload {
+        public static final Type<Rules> TYPE = payloadType("sleeper_rules");
+        public static final StreamCodec<FriendlyByteBuf, Rules> CODEC =
+                StreamCodec.of((b, r) -> b.writeBoolean(r.anywhere), b -> new Rules(b.readBoolean()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     // ---- client to server ------------------------------------------------------------------------------------------
 
     /** Opens the register ({@code NEW} asks for the creation screen of a new sleeper). */
@@ -132,7 +142,10 @@ public final class CharacterNet {
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
+                r.playToClient(Rules.TYPE, Rules.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.rules(msg)));
             } else {
+                r.playToClient(Rules.TYPE, Rules.CODEC, (msg, ctx) -> {});
                 r.playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }

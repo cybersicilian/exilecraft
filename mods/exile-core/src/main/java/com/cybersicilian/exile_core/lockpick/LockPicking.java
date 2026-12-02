@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.lockpick.PickSession;
 import com.cybersicilian.exile.rules.lockpick.PickSession.Feel;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -212,7 +213,7 @@ public final class LockPicking {
         double radius = ExileSkills.has(p, "lockpicking.quiet_pick") ? WITNESS_RADIUS / 2 : WITNESS_RADIUS;
         List<UUID> witnesses = ExileServices.sight().witnesses(level, p, radius).stream()
                 .map(LivingEntity::getUUID).toList();
-        ExileServices.crimes().report(level, pos, Crime.of(kind, p.getUUID(), owner, 0), witnesses);
+        ExileServices.crimes().report(level, pos, Crime.of(kind, Characters.id(p), owner, 0), witnesses);
     }
 
     private static void send(ServerPlayer p, PickSession s, LockTier tier, Feel feel, int state) {

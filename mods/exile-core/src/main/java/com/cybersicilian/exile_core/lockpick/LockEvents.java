@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.lockpick;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.lockpick.LockTier;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -88,12 +89,12 @@ final class LockEvents {
         Optional<LockRecord> there = Locks.at(level, pos);
         Optional<UUID> lawOwner = ExileServices.crimes().ownerOf(level, Locks.key(level, pos));
         boolean theirs = there.isPresent() && !Locks.keyHolder(level, there.get(), p)
-                || lawOwner.isPresent() && !lawOwner.get().equals(p.getUUID());
+                || lawOwner.isPresent() && !Characters.is(p, lawOwner.get());
         if (theirs) {
             level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 0.8f, 0.7f);
             return;
         }
-        Locks.fit(level, pos, new LockRecord(p.getUUID(), tier, true, false, level.random.nextLong()))
+        Locks.fit(level, pos, new LockRecord(Characters.id(p), tier, true, false, level.random.nextLong()))
                 .filter(LockRecord::player)
                 .ifPresent(old -> Block.popResource(level, pos, new ItemStack(LockItems.lock(old.tier()))));
         if (!p.isCreative()) held.shrink(1);

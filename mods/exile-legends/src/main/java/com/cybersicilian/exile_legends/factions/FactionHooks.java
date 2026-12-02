@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.factions;
 import com.cybersicilian.exile.rules.FactionStanding;
 import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
@@ -144,7 +145,7 @@ public final class FactionHooks {
         // One player's kill costs the whole town (co-op shares towns), and the herald says so once a day.
         if (c.moved() && FactionStandings.get(level.getServer()).herald(town.get().settlement.id, f, ChronicleData.day(level.getServer()))) {
             ChronicleData.record(level, "faction_remembers", dead.blockPosition(), Map.of("faction", f.name(),
-                    "town", town.get().settlement.name, "by", killer.getGameProfile().getName()), List.of(killer.getUUID()), false);
+                    "town", town.get().settlement.name, "by", Characters.name(killer)), List.of(killer.getUUID()), false);
         }
     }
 

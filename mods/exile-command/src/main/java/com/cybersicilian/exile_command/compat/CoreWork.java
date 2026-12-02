@@ -47,6 +47,11 @@ public final class CoreWork {
         return ModList.get().isLoaded("exile_core");
     }
 
+    /** Who hires: the player's awake character (docs/characters.md), so a hand's employer is per character. */
+    public static java.util.UUID employer(net.minecraft.world.entity.player.Player player) {
+        return com.cybersicilian.exile_core.character.Characters.id(player);
+    }
+
     public static boolean isStation(BlockGetter level, BlockPos pos) {
         return Workables.is(level, pos);
     }

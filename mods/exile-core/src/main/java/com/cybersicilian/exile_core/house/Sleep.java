@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.Rest;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.ledger.Ledger;
@@ -61,7 +62,7 @@ public final class Sleep {
     }
 
     static boolean sleptAtHome(ServerPlayer player, BlockPos at) {
-        HouseData.House h = HouseData.get(player.server).of(player.getUUID());
+        HouseData.House h = HouseData.get(player.server).of(Characters.id(player));
         return h != null && h.bed != null && h.bed.distManhattan(at) <= 1
                 && player.level().dimension().location().toString().equals(h.dimension);
     }

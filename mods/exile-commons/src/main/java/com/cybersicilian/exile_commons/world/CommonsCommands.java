@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_core.character.Characters;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -115,8 +116,8 @@ public final class CommonsCommands {
                             .append(" @ ").append(Coins.format(price)).append("  ");
                 });
         src.sendSuccess(() -> Component.literal(stock.toString().strip()), false);
-        if (src.getEntity() != null) {
-            var player = src.getEntity().getUUID();
+        if (src.getEntity() instanceof net.minecraft.world.entity.player.Player who) {
+            var player = Characters.id(who);
             src.sendSuccess(() -> Component.translatable("command.exile_commons.info.you",
                     Coins.format(SettlementData.get(src.getServer()).balance(town, player)),
                     Math.round(s.standing(player))), false);

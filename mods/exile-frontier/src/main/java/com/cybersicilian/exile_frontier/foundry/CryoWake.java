@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.HandOverPlace;
 import com.cybersicilian.exile_core.character.SleeperWokeEvent;
 import com.cybersicilian.exile_core.character.Sleepers;
 import com.cybersicilian.exile_core.scene.Scenes;
@@ -54,14 +55,44 @@ public final class CryoWake {
         }
     }
 
-    /** A character just made (an account's first, or a new sleeper) wakes in its own pod, the first wake's scene and all. */
+    /**
+     * A sleeper hands over in the Wake Hall (docs/characters.md): a character just made wakes in its own pod, the first
+     * wake's scene and all; a kept sleeper steps out of its pod as in a recall, with no new Iteration.
+     */
     @SubscribeEvent
     public static void sleeperWoke(SleeperWokeEvent event) {
         ServerPlayer player = event.player();
-        if (event.fresh() && !player.isSpectator() && CryoData.get(player.getServer()).iteration(event.character()) == 0) {
+        if (player.isSpectator()) {
+            return;
+        }
+        if (CryoData.get(player.getServer()).iteration(event.character()) == 0) {
             wake(player);
+        } else {
+            recall(player);
         }
     }
+
+    /** Sleepers hand over only at a pod in the Wake Hall, once the hall is built (Ian, 1 Dec 2026). */
+    public static final HandOverPlace AT_POD = new HandOverPlace() {
+        @Override
+        public boolean active(MinecraftServer server) {
+            return !CryoData.get(server).pods().isEmpty();
+        }
+
+        @Override
+        public boolean at(ServerPlayer player) {
+            if (player.level() != player.getServer().overworld()) {
+                return false;
+            }
+            for (CryoData.Pod pod : CryoData.get(player.getServer()).pods()) {
+                if (pod.at().closerToCenterThan(player.position(), POD_REACH)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
+    private static final double POD_REACH = 4.5;
 
     /** Moves the player on an Iteration and wakes them in their pod (or a free one, if theirs is mid-cycle). */
     static void wake(ServerPlayer player) {

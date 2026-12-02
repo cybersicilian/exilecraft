@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
@@ -117,23 +118,24 @@ public final class FamilyHooks implements TownEvents.Listener {
         Townsperson p = found.get().person();
         Folk f = FolkHooks.ensure(server, s, p);
         FamilyData data = FamilyData.get(server);
-        data.tree.member(player.getUUID(), player.getGameProfile().getName(), true);
+        UUID me = Characters.id(player);   // kin and marriage are the character's
+        data.tree.member(me, Characters.name(player), true);
         data.tree.member(f.id, f.name, false);
-        Optional<String> no = FamilyRules.refusesProposal(f, p, player.getUUID(), data.tree, s.day);
+        Optional<String> no = FamilyRules.refusesProposal(f, p, me, data.tree, s.day);
         if (no.isPresent()) {
             Cue.no(player, target);
             Cue.say(target, Component.translatable("exile_legends.family.proposal." + no.get()));
             return;
         }
         long day = Towns.day(server);
-        data.tree.marry(player.getUUID(), f.id);
-        p.relationships.put(player.getUUID(), 100);
-        f.remember(new Memory("wedding", 15, day, 30, player.getUUID(), player.getGameProfile().getName()), day);
+        data.tree.marry(me, f.id);
+        p.relationships.put(me, 100);
+        f.remember(new Memory("wedding", 15, day, 30, me, Characters.name(player)), day);
         if (!player.getAbilities().instabuild) player.getMainHandItem().shrink(1);
         Cue.say(target, Component.translatable("exile_legends.family.proposal.yes"));
         player.serverLevel().sendParticles(ParticleTypes.HEART, target.getX(), target.getEyeY() + 0.4, target.getZ(),
                 8, 0.4, 0.3, 0.4, 0);
-        Towns.chronicle(server, found.get().town(), "townsfolk_wedding", Map.of("a", player.getGameProfile().getName(),
+        Towns.chronicle(server, found.get().town(), "townsfolk_wedding", Map.of("a", Characters.name(player),
                 "b", f.name, "town", s.name), new ArrayList<>(List.of(f.id)), false);
         data.setDirty();
         FolkData.get(server).setDirty();

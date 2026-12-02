@@ -53,6 +53,38 @@
         "attributes": [
           {"attribute": "minecraft:generic.gravity", "amount": -0.25, "operation": "add_multiplied_base"},
           {"attribute": "minecraft:generic.safe_fall_distance", "amount": 4, "operation": "add_value"}]}
+    },
+    {
+      "id": "delver", "name": "Delver", "culture": "settler",
+      "text": "Born under the Undergarden's roof, in the dark between the layers.",
+      "verb": "Darksight", "verb_text": "With no sky overhead, underground or indoors, you see in the dark.",
+      "price": "Sun-sapped", "price_text": "Open daylight leaves you weak.",
+      "effects": {"verbs": ["darksight", "sun_blind"]}
+    },
+    {
+      "id": "cinderborn", "name": "Cinderborn", "culture": "settler",
+      "text": "Nether-touched: ember in the blood and ash in the hair.",
+      "verb": "Fireproof", "verb_text": "Flame, embers and magma never burn you. Lava still does.",
+      "price": "Doused", "price_text": "Water and rain leave you weak and slow while you are wet.",
+      "effects": {"verbs": ["doused"], "damage": {"minecraft:on_fire": 0, "minecraft:in_fire": 0,
+        "minecraft:hot_floor": 0, "minecraft:campfire": 0}}
+    },
+    {
+      "id": "graven", "name": "Graven", "culture": "artificer",
+      "text": "Hewn folk of the deep stone, slow to move and slower to fall over.",
+      "verb": "Stone-footed", "verb_text": "Nothing knocks you back, and you step up a block without jumping.",
+      "price": "Earthbound", "price_text": "You can hardly jump.",
+      "effects": {"attributes": [
+        {"attribute": "minecraft:generic.knockback_resistance", "amount": 1, "operation": "add_value"},
+        {"attribute": "minecraft:generic.step_height", "amount": 0.5, "operation": "add_value"},
+        {"attribute": "minecraft:generic.jump_strength", "amount": -0.6, "operation": "add_multiplied_total"}]}
+    },
+    {
+      "id": "shardborn", "name": "Shardborn", "culture": "starwatch",
+      "text": "Grown round a splinter of the Star; it hums in the chest.",
+      "verb": "Attuned", "verb_text": "Resonance never sickens you.",
+      "price": "Brittle", "price_text": "Falls hurt twice as hard.",
+      "effects": {"sickness": {"resonance_sickness": 0}, "damage": {"#minecraft:is_fall": 2}}
     }
   ]
 }

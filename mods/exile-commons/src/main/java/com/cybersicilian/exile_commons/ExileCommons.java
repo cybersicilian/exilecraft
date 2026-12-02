@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.world.VillagerConversion;
 import com.cybersicilian.exile_commons.world.Workplaces;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_core.character.Characters;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import com.cybersicilian.exile_commons.world.CoinDrops;
 import com.cybersicilian.exile_commons.world.CommonsCommands;
@@ -79,7 +80,7 @@ public final class ExileCommons {
     /** Trade's {@code trade.relationships} bonus of an online player; 0 for anyone offline. */
     private static double tradeWarmth(java.util.UUID player) {
         net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        net.minecraft.server.level.ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
+        net.minecraft.server.level.ServerPlayer p = server == null ? null : Characters.awake(server, player);
         return p == null ? 0 : com.cybersicilian.exile_core.skills.ExileSkills.bonus(p, "trade.relationships");
     }
 
