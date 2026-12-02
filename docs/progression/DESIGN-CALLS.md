@@ -4854,6 +4854,7 @@ placeable_books". Calls made with defaults:
 2. **The library is the Wake Hall's antechamber**, in front of the south door: the crypt's skull portal is its inner
    door, and the backs of the two south pods stand in its north end. Bookcases on three walls, two shelves, 44 pile
    spots; each shelved book is one upright Supplementaries pile of four copies, so "at least four" is exactly four.
+   (Its shelves and furniture: § The library reads as a library, below.)
    Order: the Survivalist's Guide, the Bug Collector's Bible, then the mods' guides (Tinkers' five and encyclopedia,
    Alex's, Wilder Nature, the fish guides, Lexica Botania, Ars' notebook, Neo Vitae, IE, AE2, MineTorio, Alex's Caves,
    Aether, ParCool, then ten Patchouli books). The list is data (`exile/library/*.json`), written by
@@ -5509,6 +5510,30 @@ and classes". Calls made with defaults (design and tables: `docs/characters.md` 
    about, Scentfolk fear thunder, Torfolk can't ride. Smallfolk lost the speed a half-height body had on top of its gaps;
    Tidekin dry out in twenty minutes, not ten; a Myrmid's mandibles keep up with the picks of later acts.
 8. **Three new backgrounds** for the thinnest groups: Blood-oathed and Vigilkeeper (Zealots), Threadwalker (Spellblades).
+
+## The library reads as a library; no two bays of the hall alike (#1521; 2026-12-02)
+
+Ian, 2 Dec: "books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
+also the wake hall in general could use more variety". Calls made with defaults:
+
+1. **Still four of every guide, but shelved by readers.** 48 places; piles are uneven and mixed, some places are bare,
+   and a title's copies are spread through its section (`exile-rules` `Shelving`). The list's order still holds, so the
+   Survivalist's Guide and the Bug Collector's Bible are in the first stalls from the hall's door. A written guide also
+   lies open on a lectern there, over the four.
+2. **Guides stand upright; only plain books lie down.** Supplementaries draws a lying pile for a book typed as lying,
+   and all 59 of ours are typed upright, so a lying guide would draw as a blank book. Loose stacks on tables and the floor
+   are Handcrafted's decorative books, which nobody can read.
+3. **The room**: bookcase presses make three stalls a side off an aisle, under an open roof with a truss, gable window
+   and lanterns; four nooks (writing, reading, charts, relics) dealt by the world's seed, card drawers, one stall
+   whose books were never put up, and a ladder to a loft with a desk. Cases are gapped, webbed or curious by place.
+4. **Each cryopod has its own fate** from a deck dealt by the seed: tended, frozen, rooted, seeping, spent, mended,
+   watched, the rest plain; its copper greens to its own age. Two of three scenes (a vigil, a camp, a fall of earth)
+   stand in the north corners. A pod's mouth and the cell before it are never blocked.
+5. **No work stations among the furniture** (no crafting, cartography or loom table, no campfire): the hall hands out
+   no step of the progression. Furniture is data: `exile/decor_palettes/wake_hall.json`, pack mods' blocks each with a
+   vanilla stand-in.
+6. **The two supply barrels were walled in** behind the corner piers since the hall was built. They stand in the open now.
+7. New worlds only, as for the library itself: a hall that stands isn't rebuilt.
 
 ## The Foundry's loot and dressing use the whole pack (#1198, #602; 2026-12-02)
 

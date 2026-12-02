@@ -178,6 +178,29 @@ public final class FoundryGameTest {
         });
     }
 
+    /** Whatever its bay looks like, every pod opens on clear floor, and the supply barrels can be reached. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void podsAndSuppliesStandInTheOpen(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        for (CryoData.Pod pod : cryo.pods()) {
+            for (int step = 1; step <= 3; step++) {
+                for (int dy = 0; dy <= 1; dy++) {
+                    BlockPos at = pod.at().relative(pod.out(), step).above(dy);
+                    helper.assertTrue(level.getBlockState(at).getCollisionShape(level, at).max(Direction.Axis.Y) < 0.3,
+                            level.getBlockState(at) + " stands in the way of the pod at " + pod.at());
+                }
+            }
+        }
+        for (BlockPos barrel : WakeHall.supplies(cryo.pods().get(0).at().getY() - 1)) {
+            helper.assertTrue(level.getBlockEntity(barrel) instanceof Container, "no supply barrel at " + barrel);
+            helper.assertTrue(Direction.Plane.HORIZONTAL.stream().anyMatch(d -> level.getBlockState(barrel.relative(d)).isAir()),
+                    "the supply barrel at " + barrel + " is walled in");
+        }
+        helper.succeed();
+    }
+
     /** The library in front of the Wake Hall holds four copies of every shelved book this game has. */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void libraryHoldsFourOfEveryGuide(GameTestHelper helper) {
@@ -189,7 +212,7 @@ public final class FoundryGameTest {
         helper.assertTrue(books.size() >= 2, "only " + books.size() + " books to shelve (the pack's own guides are two)");
         for (ItemStack book : books) {
             int copies = 0;
-            for (WakeLibrary.Spot spot : WakeLibrary.spots(y)) {
+            for (WakeLibrary.Spot spot : WakeStalls.spots(y)) {
                 if (level.getBlockEntity(spot.at()) instanceof Container shelf) {
                     for (int i = 0; i < shelf.getContainerSize(); i++) {
                         if (ItemStack.isSameItemSameComponents(shelf.getItem(i), book)) {

@@ -14,6 +14,7 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CopperBulbBlock;
@@ -25,9 +26,9 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 /**
  * The Wake Hall over the shaft, where everyone starts: an old barrow, half sunk in a mound of earth, under a hipped
  * roof of deepslate tiles. Inside it reads as a crypt. Eleven cryopods sleep in the walls like the dead in their
- * bays, each under a cold soul flame; ribs cross a low ceiling, roots and cobwebs hang from it, and one of the
- * crew lies where they fell. In the middle of the worn floor the Foundry's stair drops into the dark, under a
- * lamp on a chain. The pods start sealed. Beside the door, the Resonance panel sets the world's mode.
+ * bays, each under its own flame and worn its own way ({@link WakeBays}); ribs cross a low ceiling, and roots and
+ * cobwebs hang from it. In the middle of the worn floor the Foundry's stair drops into the dark, under a lamp on a
+ * chain. The pods start sealed. Beside the door, the Resonance panel sets the world's mode.
  *
  * <p>It is vanilla stone, unlike the Foundry under it, so it can be worked. Every floor block stays lit (the pods
  * glow), so nothing spawns at the world spawn.
@@ -127,7 +128,8 @@ final class WakeHall {
                 put(p.relative(along, s), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
             }
         }
-        put(inside, Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState());
+        double age = WakeBays.age(b, inside.above());
+        put(inside, FoundryPalette.copperTrim(Math.min(1.0, age + 0.3)).defaultBlockState());
         BlockState podState = FrontierRegistries.CRYOPOD.get().defaultBlockState()
                 .setValue(CryopodBlock.FACING, side.getOpposite());
         put(inside.above(), podState.setValue(CryopodBlock.HALF, DoubleBlockHalf.LOWER));
@@ -138,7 +140,7 @@ final class WakeHall {
         put(back.above(3), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
         put(wall.above(), Blocks.AIR.defaultBlockState());
         put(wall.above(2), Blocks.AIR.defaultBlockState());
-        put(wall.above(3), FoundryPalette.copperTrim(0.0).defaultBlockState());
+        put(wall.above(3), FoundryPalette.copperTrim(age).defaultBlockState());
         return new CryoData.Pod(inside.above(), side.getOpposite());
     }
 
@@ -218,7 +220,8 @@ final class WakeHall {
             Direction along = side.getClockWise();
             int[] piers = side == Direction.SOUTH ? new int[]{-6, 6} : new int[]{-6, -2, 2, 6};
             for (int t : piers) {
-                pier(y, side.getStepX() * (R - 1) + along.getStepX() * t, side.getStepZ() * (R - 1) + along.getStepZ() * t);
+                WakeBays.pier(b, side.getStepX() * (R - 1) + along.getStepX() * t, y,
+                        side.getStepZ() * (R - 1) + along.getStepZ() * t);
             }
             if (side == Direction.SOUTH) {
                 continue;
@@ -228,15 +231,8 @@ final class WakeHall {
                         + along.getStepZ() * t, along, y + 4, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICKS);
             }
         }
-        pier(y, -R + 1, -R + 1); // the north corners close in solid
-        pier(y, R - 1, -R + 1);
-    }
-
-    private void pier(int y, int x, int z) {
-        b.set(x, y + 1, z, Blocks.CHISELED_DEEPSLATE);
-        for (int dy = 2; dy <= 5; dy++) {
-            b.set(x, y + dy, z, Blocks.DEEPSLATE_BRICKS);
-        }
+        WakeBays.pier(b, -R + 1, y, -R + 1); // the north corners close in solid
+        WakeBays.pier(b, R - 1, y, -R + 1);
     }
 
     /** A cornice round the walls, ribs across the ceiling, and a lamp on a chain over the stair. */
@@ -268,12 +264,11 @@ final class WakeHall {
         FoundryDecor.chainDown(b, 0, y + 7, 0, 4, Blocks.SOUL_LANTERN);
     }
 
-    /** Supply barrels and the wake log by the door, the devices, frost by the pods, and the crypt's dust. */
+    /** Supply barrels and the wake log by the door, the devices, the bays and corners, and the crypt's dust. */
     private void furnish(int y, List<CryoData.Pod> pods) {
-        for (int bx : new int[]{-R + 1, R - 1}) {
-            b.set(bx, y + 1, R - 1, Blocks.BARREL);
-            RandomizableContainer.setBlockEntityLootTable(level, level.random, new BlockPos(bx, y + 1, R - 1),
-                    FoundryBuilder.WAKE_SUPPLIES);
+        for (BlockPos at : supplies(y)) {
+            b.set(at.getX(), at.getY(), at.getZ(), Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+            RandomizableContainer.setBlockEntityLootTable(level, level.random, at, FoundryBuilder.WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, R - 2));
         // The Resonance panel beside the door, facing in: the group sets the world's mode here (#183).
@@ -281,19 +276,10 @@ final class WakeHall {
                 .setValue(ResonancePanelBlock.FACING, Direction.NORTH));
         // Across the door from those two, their pair: the Specimen Glass and the Reckoning Board.
         WakeDevices.place(level, y);
-        b.set(R - 1, y + 2, R - 1, FoundryBuilder.candles(3));
-        for (CryoData.Pod pod : pods) {
-            BlockPos front = pod.at().relative(pod.out(), 2);
-            if (b.chance(front.getX(), y, front.getZ(), 2)) {
-                level.setBlock(front, Blocks.SNOW.defaultBlockState(), Block.UPDATE_CLIENTS);
-            }
-        }
-        // One of the crew never reached a pod. Cobwebs and candle stubs in the corners.
-        FoundryDecor.remains(b, -R + 2, y + 1, -R + 2);
-        FoundryDecor.candleCluster(b, R - 2, y + 1, -R + 2);
-        for (int[] c : new int[][]{{-R + 2, -R + 2}, {R - 2, -R + 2}, {-R + 2, R - 2}, {R - 2, R - 2}}) {
-            if (c[1] < 0 || b.chance(c[0], y + 5, c[1], 2)) {
-                b.set(c[0], y + 5, c[1], Blocks.COBWEB);
+        new WakeBays(b).dress(y, pods);
+        for (int cx : new int[]{-R + 2, R - 2}) { // cobwebs over the barrels
+            if (b.chance(cx, y + 5, R - 2, 2)) {
+                b.set(cx, y + 5, R - 2, Blocks.COBWEB);
             }
         }
         for (int x = -R + 1; x <= R - 1; x++) {
@@ -305,6 +291,11 @@ final class WakeHall {
                 }
             }
         }
+    }
+
+    /** The two supply barrels, in the south corners in front of the piers (which wall in the corner cells). */
+    static List<BlockPos> supplies(int y) {
+        return List.of(new BlockPos(-R + 2, y + 1, R - 2), new BlockPos(R - 2, y + 1, R - 2));
     }
 
     /**
