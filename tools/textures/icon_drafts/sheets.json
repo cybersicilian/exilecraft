@@ -35,5 +35,6 @@
   "redo_03": {"grid": [2, 2], "cells": ["grimoire", "target_ring", "@decay", "@turtles_grace"]},
   "mark_01": {"grid": [6, 5], "cells": ["+up", "+down", "+plus", "+two", "+three", "+half", "+clock", "+eye", "+ear", "+heart", "+shield", "+bolt", "+flame", "+snow", "+drop", "+blood", "+venom", "+mana", "+coin", "+moon", "+sun", "+skull", "+lock", "+open", "+key", "+hand", "+boot", "+speech", "+note", "+no"]},
   "mark_02": {"grid": [6, 5], "cells": ["+check", "+loop", "+link", "+right", "+left", null, "+burst", "+target", "+pin", "+leaf", "+gem", "+gear", "+house", "+zzz", "+paw", "+fish", "+bone", "+book", "+spark", "+wing", "+person", "+people", "+crown", "+bag", "+sword", "+hammer", "+quill", "+question", "+alert", "+web"]},
-  "mark_03": {"grid": [6, 5], "cells": ["+bell", "+arrow", "+star", "+ghost", "+wind", "+swirl", "+pick", "+axe", "+mask", "+bed", "+scroll", "+wave", "+tree", "+pot", "+food", "+slow", "+haste", "+bomb", "+spyglass", "+fume", "+magnify", "+bubbly", "+swap", "+chain", "+calendar"]}
+  "mark_03": {"grid": [6, 5], "cells": ["+bell", "+arrow", "+star", "+ghost", "+wind", "+swirl", "+pick", "+axe", "+mask", "+bed", "+scroll", "+wave", "+tree", "+pot", "+food", "+slow", "+haste", "+bomb", "+spyglass", "+fume", "+magnify", "+bubbly", "+swap", "+chain", "+calendar"]},
+  "mark_04": {"grid": [1, 1], "cells": ["+out"]}
 }
