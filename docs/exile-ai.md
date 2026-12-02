@@ -167,6 +167,17 @@ badly the town was hurt. Anything loud asks it first. Rules, with defaults to tu
 6. **The season's budget sits under it.** The director still opens at most two questlines a realm a season; the pace
    decides the day.
 
+**Built ([#1718](https://github.com/cybersicilian/exilecraft/issues/1718); rules tested, not booted).** `story` `Pacing` keeps a `Tension` per place: `may` (a `Blow`
+or an event's `Tone`), `blow`, `odds`, `hurt`, `relieved`, `ease`. A place just met starts with a rest. The same
+trouble going on (a herald, its night, its end) counts once, and its rest starts when it ends. After a peak's long
+rest the count starts over, so what always wants to come falls on seen days 5, 10, 20, 25, 35, 40. Legends
+`pace/TownPace` saves each town's. Raid bands and invasions ask it: a raid's five-day rest is now the town's shared
+one, and an invasion asks before its herald. A toll (the Long Toll) is the players' own choice, so it is counted and
+not asked. Hurts: a lost invasion 1, a disaster a half, lapsed relief a quarter, each townsperson killed under attack a
+fifth. `PacingTest` runs 20 seeded years. Still to ask it: plots' strikes and events
+([#1698](https://github.com/cybersicilian/exilecraft/issues/1698)), the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)); `ease` waits for
+[#1719](https://github.com/cybersicilian/exilecraft/issues/1719).
+
 ## What a questline is
 
 A `Questline` is a pure record in `libs/exile-rules` `story`:
@@ -517,7 +528,7 @@ wired in.
    [#1665](https://github.com/cybersicilian/exilecraft/issues/1665)
 13. **One pace** (`story` `Pacing`): a tension per town that raids, invasions, plot strikes and trouble events ask
     first. Done when a seeded year keeps its rests and rises, and nothing heralded or signed is cancelled.
-    [#1718](https://github.com/cybersicilian/exilecraft/issues/1718)
+    [#1718](https://github.com/cybersicilian/exilecraft/issues/1718), landed 2026-12-01 (§ The pace, Built)
 14. **Riches and easing** (Legends raid pressure): `WEALTH`, hurt, and a raid that says what drew it. Done when
     unit tests show a hoard drawing more and a sacked town given time.
     [#1719](https://github.com/cybersicilian/exilecraft/issues/1719)

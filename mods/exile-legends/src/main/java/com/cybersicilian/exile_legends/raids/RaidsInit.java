@@ -71,6 +71,7 @@ public final class RaidsInit {
         game.addListener((AddReloadListenerEvent e) -> e.addListener(com.cybersicilian.exile_legends.factions.Factions.INSTANCE));
         com.cybersicilian.exile_legends.factions.FactionHooks.register(game);
         game.addListener((RegisterCommandsEvent e) -> RaidManager.registerCommand(e.getDispatcher()));
+        com.cybersicilian.exile_legends.pace.PaceHooks.register(game); // the one pace over raids and invasions (#1718)
         game.addListener(RaidManager::onServerTick);
         game.addListener(ForceHabits::onServerTick);
         game.addListener(RaidManager::onDeath);

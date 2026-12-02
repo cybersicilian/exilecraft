@@ -5348,6 +5348,10 @@ doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Cal
    happened; songs wait on the history's works (#1665).
 9. **Raid leaders with kin in town wait on exile facts (#1665).** Until the ledger holds exiles, a leader is nobody's
    brother.
+10. **A town just met rests first (#1718).** Its first five seen days bring no raid or herald, so a new base has a
+    breath, and old worlds get it once when they update.
+11. **One trouble counts once (#1718).** A herald, its night and its end are one blow, and the rest starts at the end.
+    A toll the players ring is their own choice: counted, never held.
 
 ## The sky over the globe (2026-12-01)
 

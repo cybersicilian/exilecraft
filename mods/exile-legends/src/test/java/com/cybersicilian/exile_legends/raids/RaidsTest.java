@@ -3,9 +3,10 @@ package com.cybersicilian.exile_legends.raids;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.HashMap;
+import com.cybersicilian.exile.rules.story.Blow;
+import com.cybersicilian.exile.rules.story.Pacing;
+import com.cybersicilian.exile.rules.story.Tension;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
@@ -49,17 +50,44 @@ class RaidsTest {
     }
 
     @Test
-    void oneRaidAtATimeAndTownsCoolDown() {
+    void oneRaidAtATimeAndTownsRest() {
         ThreatPressure.TownThreat t = town(3, 35);
+        Pacing pace = Pacing.defaults();
         Random rng = new Random(5);
-        assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), Map.of(), 10, true, rng));
-        Map<UUID, Long> last = new HashMap<>(Map.of(t.id(), 8L));
+        Tension rested = seen(pace, pace.fresh(), 5);
+        assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), pace, id -> rested, true, rng));
+        Tension flooded = pace.blow(rested, Blow.DISASTER, "flood");
         for (int i = 0; i < 50; i++) {
-            assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), last, 10, false, rng));
+            assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), pace, id -> flooded, false, rng),
+                    "a town rests after anything loud, not only after a raid");
         }
+        Tension after = seen(pace, flooded, 5);
         boolean hit = false;
-        for (int i = 0; i < 50 && !hit; i++) hit = RaidDirector.choose(List.of(t), last, 20, false, rng).isPresent();
+        for (int i = 0; i < 50 && !hit; i++) hit = RaidDirector.choose(List.of(t), pace, id -> after, false, rng).isPresent();
         assertTrue(hit);
+    }
+
+    @Test
+    void aLongQuietRaisesTheChanceToItsCap() {
+        ThreatPressure.TownThreat t = town(1, 10); // just over the threshold
+        Pacing pace = Pacing.defaults();
+        Tension rested = seen(pace, pace.fresh(), 5), quiet = seen(pace, rested, 30);
+        assertTrue(raids(t, pace, quiet) > raids(t, pace, rested) * 1.3, "a long quiet ends by itself");
+        ThreatPressure.TownThreat city = town(3, 60);
+        assertEquals(RaidDirector.MAX_CHANCE, RaidDirector.chance(RaidDirector.pressure(city)), 1e-9);
+        assertEquals(raids(city, pace, rested), raids(city, pace, quiet), "never past the cap");
+    }
+
+    private static int raids(ThreatPressure.TownThreat t, Pacing pace, Tension tension) {
+        Random rng = new Random(7);
+        int n = 0;
+        for (int i = 0; i < 20_000; i++) if (RaidDirector.choose(List.of(t), pace, id -> tension, false, rng).isPresent()) n++;
+        return n;
+    }
+
+    private static Tension seen(Pacing pace, Tension t, int days) {
+        for (int i = 0; i < days; i++) t = pace.seen(t, t.lastDay() == Tension.NO_DAY ? 0 : t.lastDay() + 1);
+        return t;
     }
 
     @Test

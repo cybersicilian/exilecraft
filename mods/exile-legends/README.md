@@ -22,6 +22,7 @@ job at world creation.
 | `roads/` | 5 | Travelling merchants who work circuits between linked towns (named, with a purse, goodwill and a half-day stay at each square; they replace the wandering trader), refugees and pilgrims; all drawn by Commons' folk renderer. Design: `docs/townsfolk-and-merchants.md` |
 | `raids/` | 6 | Raid bands with named leaders that learn a trick and return; lairs; trophies (`/legends raid`) |
 | `raids/invasion/` | 6+ | Terraria-style invasions: unlocked by a world flag, heralded the night before, waves from different sides under a boss bar, breachers that break doors and planks, victory sets `invasion/<id>`; data in `data/*/legends/invasions/*.json`, design in `docs/invasions-and-command.md` (`/legends invasion start\|herald <id> <town>`, `stop`) |
+| `pace/` | 6+ | One tension per town (exile-rules `story.Pacing`): raids and invasions ask it before they start, disasters count toward it; design in `docs/exile-ai.md` § The pace |
 | `record/` | 7 | The Founding Record: the sixty years before the Wake, bound to real sites; authored lore books (`/legends record`) |
 | `calling/` | 8 | The Calling: a crafter's list, a deadline, a relic with one verb |
 | `reeve/` | 9 | The reeve's asks on a notice board |

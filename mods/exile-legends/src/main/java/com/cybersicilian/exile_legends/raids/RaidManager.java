@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids;
 
 import com.cybersicilian.exile.rules.names.Sex;
+import com.cybersicilian.exile.rules.story.Blow;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -8,6 +9,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
+import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
@@ -112,12 +114,13 @@ public final class RaidManager {
             watched.add(threat(level, t));
         }
         boolean busy = data.active != null || InvasionData.get(server).busy(); // never beside an invasion
-        RaidDirector.choose(watched, data.lastRaid, day, busy, RNG)
+        RaidDirector.choose(watched, TownPace.PACE, TownPace.get(server)::tension, busy, RNG)
                 .flatMap(id -> SettlementData.get(server).town(id))
                 .ifPresent(t -> start(server, data, t, day));
     }
 
-    private static boolean watched(ServerLevel level, BlockPos center) {
+    /** Whether a player is near enough to a town for a raid on it to be seen. */
+    public static boolean watched(ServerLevel level, BlockPos center) {
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator()) continue;
             double dx = p.getX() - center.getX(), dz = p.getZ() - center.getZ();
@@ -214,7 +217,7 @@ public final class RaidManager {
         }
         raid.bandTotal = raid.band.size();
         data.active = raid;
-        data.lastRaid.put(s.id, day);
+        TownPace.get(server).blow(s.id, Blow.RAID, raid.id.toString());
         data.setDirty();
 
         Map<String, String> args = new HashMap<>(Map.of("who", leader.name, "town", s.name,

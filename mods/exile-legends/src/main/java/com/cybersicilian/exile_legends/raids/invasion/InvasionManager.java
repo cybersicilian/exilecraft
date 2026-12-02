@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile.rules.story.Blow;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.factions.FactionHooks;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_legends.pace.PaceHooks;
+import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.raids.ForceHabits;
 import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidManager;
@@ -109,15 +112,18 @@ public final class InvasionManager {
             if (level != null && !watchers(level, t.center).isEmpty()) watched.add(t);
         }
         if (watched.isEmpty()) return;
+        TownPace pace = TownPace.get(server);
         for (InvasionDefinition def : InvasionDefinitions.INSTANCE.all()) {
-            if (!unlocked(server, def) || !rested(data, def, day)) continue;
-            if (!InvasionPlan.heralds(def.when(), day) || RNG.nextDouble() >= def.chance()) continue;
+            if (!unlocked(server, def) || !rested(data, def, day) || !InvasionPlan.heralds(def.when(), day)) continue;
             List<SettlementData.Town> fit = watched.stream()
+                    .filter(t -> pace.may(t.settlement.id, Blow.INVASION)) // its pace holds it back, never once heralded (#1718)
                     .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def)
                             && (def.block().isEmpty() || machine(server, t, def).isPresent()))
                     .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())).toList(); // #1239
             if (fit.isEmpty()) continue;
-            herald(server, data, def, fit.get(RNG.nextInt(fit.size())), day);
+            SettlementData.Town town = fit.get(RNG.nextInt(fit.size()));
+            if (RNG.nextDouble() >= TownPace.PACE.odds(pace.tension(town.settlement.id), def.chance(), 1)) continue;
+            herald(server, data, def, town, day);
             return;
         }
     }
@@ -151,6 +157,7 @@ public final class InvasionManager {
         if (level != null && def.fromWater()) angle = InvasionSpawner.waterSide(level, town.center, angle).orElse(angle);
         data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle);
         data.setDirty();
+        TownPace.get(server).blow(town.settlement.id, Blow.INVASION, def.id());
         if (level == null) return;
         String toward = InvasionPlan.compass(angle);
         ChronicleData.record(level, "invasion_heralded", town.center,
@@ -187,6 +194,7 @@ public final class InvasionManager {
         data.active.targetY = goal.getY();
         data.active.targetZ = goal.getZ();
         data.setDirty();
+        TownPace.get(server).blow(town.settlement.id, Blow.INVASION, def.id());
         ChronicleData.record(level, "invasion_begun", town.center,
                 Map.of("invasion", def.name(), "town", town.settlement.name), List.of(), true);
         level.playSound(null, town.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 96F, 0.7F);
@@ -302,6 +310,9 @@ public final class InvasionManager {
         data.active = null;
         data.lastEnded.put(a.id, day);
         data.setDirty();
+        TownPace pace = TownPace.get(server);
+        pace.blow(a.town, Blow.INVASION, a.id); // the rest starts when it ends
+        if (how == InvasionPlan.Step.LOST) pace.hurt(a.town, PaceHooks.SACKED);
         if (bar != null) {
             bar.removeAllPlayers();
             bar = null;

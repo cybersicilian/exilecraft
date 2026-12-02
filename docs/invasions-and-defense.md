@@ -70,7 +70,8 @@ thing.
 **`when`.** Beside `unlock` (a flag) and `chance`: `night` (default), `thunder` (a thunderstorm night), `new_moon`,
 `day`, `pollution` (the region above Core's pollution line), and `first_on` (a flag whose setting brings the
 first one at once: a hangar opened, a Reach key taken; after that it recurs like the rest). The world holds at most
-one invasion a night, and a town rests 5 days after one. **Built (#1146):** the pollution line, as `min_pollution`
+one invasion a night, and a town rests 5 days after one, or after anything as loud (10 after two close together: the
+pace, [exile-ai.md](exile-ai.md) § The pace, #1718). **Built (#1146):** the pollution line, as `min_pollution`
 (an invasion is heralded only at a town whose air pressure, the mean over 4 chunks round its centre, clears it);
 `requires` (mods the file waits for); and `unlock` may name a Commons flag (`killed/minecraft:wither`) as well as
 Frontier's `boss/` flags. **Built (#1240):** `when: new_moon` (heralded the night before a new moon, day % 8 = 3, so
