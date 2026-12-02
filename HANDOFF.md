@@ -241,7 +241,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 12:35 MST** · me · `h-e931c8` — Fixed #1714: Wake generation leaves the polished chalk CTM blockstate to the texture family; both generators and the family check pass. **Next:** Close #1714 after this branch lands.
 - **2026-12-02 12:34 MST** · local-agent-mode-eng-journal · `h-b04409` — #1784 dawn mist and rainbows (2c1987bc), #1785 moss on the shaded side (95e5ffb8) and #1776 woodland mushrooms (a37f129f, with c21588c7 restoring six shared files' lines a37f129f dropped) are on main; rules tests pass, no GameTest of theirs or client look rec… **Next:** Read ShadeMossGameTest and WildMushroomGameTest in the next wilderness GameTest run, the client look at mist, rainbow and moss, run tools/progression/regen.sh, then build #1782 from its comment once…
 - **2026-12-02 12:33 MST** · local-agent-mode-eng-journal · `h-5e045b` — More day than night at every latitude (c3644bea): the sky's pole is turned off the Foundry (poleTurn 50°), the sun shows half its seasonal climb (sunSwing) and leans 20° toward each place (sunLean), in libs/exile-rules sky/ (Sky, SkyCalibration, ShadedSide). **Next:** #1688 boot and look check (sunrise at the Foundry, dark nights, no jump round the still point).
