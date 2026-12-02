@@ -18,7 +18,7 @@ public final class Shocks {
     private static final int STEP = 31;
     /** Chance a season that a plague starts somewhere. */
     private static final double PLAGUE = 0.004;
-    /** Chance a season that a floodplain floods (about one spring in ten). */
+    /** Chance a season that a floodplain floods: about once a decade. */
     private static final double FLOOD = 0.025;
     /** Plague and flood death chance per person, permille. */
     private static final int PLAGUE_SEVERITY = 25;

@@ -52,6 +52,27 @@ with a position and a kind, read from the world plan at seed time, before any ch
 A Land's neighbours gain a **link kind** (open ground, ford, bridge site, pass, sea lane), so wars, trade, settlers
 and beasts travel along the land as it lies.
 
+**Built in the rules (#1632, `libs/exile-rules` `realm`):**
+
+- `world/Feature` and `Land`'s `links` (each a `Crossing` and the feature it is at) and `features`; a free site
+  names the feature it sits on. A land built the old way has open links and no features, and its history is
+  unchanged to the event.
+- `Culture.settlesBy`: the features a people seats and founds by, most wanted first, as data. The fixture's: Settlers
+  ford, confluence, harbour, river; Hollowed cave, crater, marsh; Artificers ore, pass, harbour; Gleaning floodplain,
+  marsh, river.
+- `calc/Settling`: a site's appeal (a wanted feature, then a preferred land kind). `Genesis.seats` seats each
+  people's houses by it inside their homeland, spaced apart; Founding (step 11) founds hamlets by it.
+- `calc/Crossings`: a war comes into a land by the crossing nearest the attacker's lands. A pass lends the defender
+  1.5 times its defence, a ford, bridge or sea lane 1.25; the siege, and anyone who falls in it, is placed there.
+  War goals weigh the crossing too.
+- `history/Shocks`: plagues start in a marsh or floodplain land and reach its neighbours; floodplains flood about
+  once a decade (people drown, a tenth of the town and a quarter of its stores go); the Starfall strikes the
+  crater lands.
+- Every event `Head` can name the feature of its land it happened at, which the site ledger (#1633) builds on.
+- `RealmPlacesTest` runs 300 years over a featured fixture map: 55 of 72 seats on a feature their people want,
+  hamlets on fords, harbours and ore, about half of all sieges at a pass, ford, bridge or harbour, floods only on
+  floodplains, and the same seed giving the same history.
+
 ## What the history leaves in the world
 
 Each site kind is built by a builder we already have or a small one in the same style. The site's builder culture
