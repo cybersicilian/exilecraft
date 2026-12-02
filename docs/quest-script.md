@@ -46,44 +46,45 @@ It needs, and does not replace, the play-side runtime (#1660).
 
 ## The language
 
-A file holds packages, vocabulary, quests, triggers and patches. Blocks are braces, so a patch can name any part.
+**Surface (Ian, 2026-12-01: "something efficient for LLMs to write and for code to interpret").** Two forms, one meaning:
+
+- **Text** for authors and models: one statement per line, the first word is the keyword, two-space indentation, no
+  braces, no closing words, no optional punctuation. The grammar is LL(1), so a parser reads it in one pass without
+  lookahead, and `fmt` prints one canonical spelling, so a model's edit changes only the lines it means to. Names are
+  short dotted ids; ids are stable (`lost_heirloom/ask/letter`), which is also how a patch names a part.
+- **IR** for code: flat tables of records indexed by integer id (conditions, beats, goals, endings, cues), content
+  hashed, so the interpreter walks arrays instead of text. Every IR file can also be written as JSON with a published
+  JSON Schema, so a model in structured-output mode can write a quest directly and code checks it the same way.
+- A published grammar (EBNF and the GBNF form used for constrained decoding) ships with the compiler.
 
 ```
-package exile.heirlooms 1.0
-use exile.realm            # facts, verbs, cues and triggers: a vocabulary file (§ Vocabulary)
-
-quest lost_heirloom {
-  on lead(HEIRLOOM_LOST) as lead
-  when not patron.house is player_house
-
-  cast {
+quest lost_heirloom on lead HEIRLOOM_LOST
+  when not player.house is patron.house
+  cast
     patron  = lead.patron
     holder  = lead.holder
-    witness = known(player) else ruler_of_third(patron, holder)     # ties first (#1696)
-  }
+    witness = known player | third_ruler patron holder
+  beat ask
+    cue letter patron player story.lost_heirloom.ask patron holder
+    goal recover lead.artifact at lead.land
+    goal talk witness
+  choose
+    give_back patron -> returned
+      deed ARTIFACT_RETURNED patron
+      gain patron.house
+    keep -> kept
+      deed ARTIFACT_KEPT holder
+      loss patron.house
+    ransom holder -> ransomed
+      deed ARTIFACT_RANSOMED holder
+      coin holder
+  lapse after 12d -> lapsed
 
-  beat ask {
-    cue letter from patron to player "story.lost_heirloom.ask" { patron, holder }
-    goal recover(lead.artifact) at lead.land
-    goal talk(witness)
-    then choose
-  }
-
-  choose {
-    give back to patron   -> ending returned { deed ARTIFACT_RETURNED(patron) ; reward gain(patron.house) }
-    keep it               -> ending kept     { deed ARTIFACT_KEPT(holder)     ; reward loss(patron.house) }
-    sell it back          -> ending ransomed { deed ARTIFACT_RANSOMED(holder) ; reward coin(holder) }
-  }
-
-  lapse after 12 days -> ending lapsed
-}
-
-trigger bad_harvest {
-  on season.turn
-  when unrest(town) >= 60 and unknown harvest_failed(town) is no
-  limit once per town per year
-  do cue rumour in town "rumour.bad_harvest" { town }
-}
+trigger bad_harvest on season.turn
+  when unrest town >= 60
+  when harvest_failed town is no
+  limit town 1 per year
+  cue rumour town rumour.bad_harvest town
 ```
 
 - **Facts and conditions.** A fact is a question with a typed answer: yes, no, or unknown (the chunk isn't loaded, the
@@ -108,11 +109,10 @@ trigger bad_harvest {
 A patch changes named parts of a package for a context, without copying it.
 
 ```
-patch exile.heirlooms 1.0 for culture frostmarch {
-  set quest lost_heirloom / beat ask / cue letter / key = "story.lost_heirloom.ask_frost"
-  add choose / option "send a retainer" -> ending ransomed
-  disable trigger bad_harvest
-}
+patch exile.heirlooms 1.0 for culture frostmarch
+  set lost_heirloom/ask/letter/key story.lost_heirloom.ask_frost
+  add lost_heirloom/choose send_retainer -> ransomed
+  disable bad_harvest
 ```
 
 - **Contexts, lowest to highest:** package base, datapack, ring, culture, realm, house, server, world. A patch
@@ -147,7 +147,7 @@ Curve is the reference meaning. The TypeScript compiler and the Java runtime mus
 `not not c = c` and De Morgan proven for every condition and every set of facts, and patches on different keys proven
 to commute for every base. `curve PROOF.curve --verdict` passes both. The emitted module was called from Bun.
 
-**Laws proposed for Ian's `LAWS.curve`** (he owns the file; these are the claims, with what each protects):
+**Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases):
 
 | # | Law | Protects |
 | --- | --- | --- |
@@ -196,20 +196,18 @@ Riskiest first. Each names how it is checked.
 
 | Phase | What lands | Done when |
 | --- | --- | --- |
-| P0 | Spike in the repo: `skald/curve` with the IR, the condition algebra and the patch laws, a compiler that turns a small `.skald` file into IR, and the emitted module | `curve PROOF.curve --verdict` passes; `bun test` checks the sample; the emitted module matches its receipt |
+| P0 | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
 | P1 | Vocabulary `exile.realm` and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
 | P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10) | Laws proven; a seeded sample fails each check with a readable message |
 | P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |
 | P4 | TypeScript emitter, `simulate()`, `explain` | A quest plays through in `sim`; types need no hand-written declarations |
-| P5 | Contexts and patches (L6 to L9), datapack packages, conflict messages | Two patches on different parts commute in the built output; a conflict stops the build with both file positions |
+| P5 | Contexts and patches (L7 to L9 and context order), datapack packages, conflict messages | Two patches on different parts commute in the built output; a conflict stops the build with both file positions |
 | P6 | One archetype (Recovery) written in Skald, next to `Arcs`' Java | On the seeds the story tests use, Skald's questlines equal Java's |
 | P7 | Play side: triggers, cues and endings in game | Needs #1660; done with its criteria |
 
-## Calls for Ian
+## Ian's calls (2026-12-01, by card)
 
-- What the Java output is (compiled classes for the pack's scripts with IR JSON for overlays, the default here; or IR
-  JSON only; or Java only, with no datapack overlays).
-- Whether the language is its own text (the default), or a TypeScript embedded form.
-- Who may write patches (pack authors, agents and the AI writer, all through the checker, is the default; or authors
-  only; or players in game too).
-- Which laws go into `LAWS.curve` (L1 to L10 are proposed; he owns the file).
+- **Java output:** compiled Java for the pack's own scripts, and IR JSON for datapack overlays; both on one interpreter.
+- **Surface:** "something efficient for LLMs to write and for code to interpret" (§ The language: Surface).
+- **Patch authors:** pack authors, agents and Exile AI's writer, all through the same checks.
+- **First laws (P0):** L1 to L6 and L10. He owns `LAWS.curve`, so P0 drafts the laws' text for his review.
