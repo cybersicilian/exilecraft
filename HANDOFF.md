@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 20:36 MST, by local-agent-mode-eng-journal: Palette-only biomes built (#1654, 0472f864, landed 38fe66fd): #exile_wilderness:palette_only drives it; Exile Wilderness's TerraBlender region adds each tagged biome at a climate point nothing reaches (world/PaletteOnly… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 20:37 MST, by local-agent-mode-eng-journal: Ian's "make the world more land" / "go for 65% land" / "the starting ring starts with land" landed as 3a19db48 (#1673 levers 2 and 3; rules tested, not booted): boundary_sea.home holds continentalness inland within 1,00… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-01: **65% land, and the Wake starts on land** ([#1673](https://github.com/cybersicilian/exilecraft/issues/1673), 3a19db48; docs/globe.md § Land and sea; rules tested, not booted). Ian: "make the world more land", "go for 65% land", "the starting ring starts with land". `boundary_sea.home` holds continentalness inland within 1,000 blocks of the Foundry, easing off over 600; `boundary_sea.sea_share` 0.35 lifts the continents until the ball is 35% sea on every seed. SeaShare now reads the final terrain (its old test read about 20 points too wet). Ian's profile has it (cbb977f9).
+
 2026-12-01: **Palette-only biomes** ([#1654](https://github.com/cybersicilian/exilecraft/issues/1654); docs/biome-expansion.md § 3): a biome in `#exile_wilderness:palette_only` is possible (TerraBlender region, an unreachable climate point, `world/PaletteOnly`) but placed only by slot sharing on its `like` ground. The tag is empty until [#1659](https://github.com/cybersicilian/exilecraft/issues/1659)'s ten biomes join it. Compiled and unit-tested, not booted.
 
 2026-12-01: **The director's questlines stand in places** ([exile-ai.md](docs/exile-ai.md) § Places in the story; [#1680](https://github.com/cybersicilian/exilecraft/issues/1680) closed; unit-tested, no game). `SiteLeads` pins leads to the tomb, battlefield or vault their fact happened at, makes a recent ruin a board job for the nearest town, and makes a beast that still raids a Bounty (new archetype) for the house it wronged. Histories leave almost no ruins yet: [#1700](https://github.com/cybersicilian/exilecraft/issues/1700).
@@ -87,7 +89,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 ## Triage
 
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (#1614 landed; best after #1673, or BC2027's export).
-- Agents: [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) medium: the Wake is 95-98% sea on the ball; pick the ball's orientation per seed by each ring's sea share (`SeaShare`); done when `sphere survey` on a fresh world puts every ring within a few points of flat.
+- Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: check 3a19db48 on a fresh world (the "lifted by" log line, a land Wake, 35% sea by ball area in an export); lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown since the 20:17 reboot, and must merge main first.
 - Agents: [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: noise fill +14.5% a chunk at r 9,000 (+5% a read; most is more reads on other ground). atan2 `arcOf` and sqrt `toSphere` landed (77526e23, about 35 ns a read). Left: a per-column cache of the sphere point, after the `sphere-1673` worktree's Ball orientation lands or is dropped. Done when `sphere bench` on a fresh world is within 10% or Ian accepts it.
 - Agents: [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) large: the ten drafted biomes, each a row in `#exile_wilderness:palette_only` (built, #1654) with its `like` row (dye plants #1536 and gem homes wait on them); done when all ten appear in an export only on their `like` ground, no ghosts.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) small: boot the sleepers (first-login sheet in the pod, an old save skips it, a new sleeper, waking back, refusals, each species' verb, retire); done when the issue's checks (sleepers, species, faction races) are seen.
@@ -102,7 +104,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1697](https://github.com/cybersicilian/exilecraft/issues/1697) large (no game): plots and secrets in `libs/exile-rules` `realm` (R1b), then Investigation hooks in `story`; done when a seeded history shows plots found and resolved, and every plot on a player has a sign before its strike.
 - Agents: [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) small: one saltpeter (Core's into chemlib's); then [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) small: one cooking-oil tag, one fish oil with a job; [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) medium: recipes ledgered before their reagent's act, plus a check.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
-- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from ca8f4a7c; starts at sea until #1673); agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from cbb977f9, with the land Wake); agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Human (Ian): [#1611](https://github.com/cybersicilian/exilecraft/issues/1611) small: crossings with shaders on: an Iris mixin that keeps the globe's pipelines (VRAM), or accept a ~2-4 s freeze.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
@@ -210,6 +212,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 20:37 MST** · local-agent-mode-eng-journal · `h-777db0` — Ian's "make the world more land" / "go for 65% land" / "the starting ring starts with land" landed as 3a19db48 (#1673 levers 2 and 3; rules tested, not booted): boundary_sea.home holds continentalness inland within 1,000 blocks of the Foundry (easing off over… **Next:** Check 3a19db48 on a fresh world: the "Generated on the sphere: ...
 - **2026-12-01 20:36 MST** · local-agent-mode-eng-journal · `h-13a4d2` — Palette-only biomes built (#1654, 0472f864, landed 38fe66fd): #exile_wilderness:palette_only drives it; Exile Wilderness's TerraBlender region adds each tagged biome at a climate point nothing reaches (world/PaletteOnly: 5.0 on all six axes, offset 20), so it… **Next:** #1659: the ten drafted biomes, each a palette_only tag row plus a like row and ring entry; its export check now also covers #1654 (each appears only on its like ground). **Issues:** closed #1654.
 - **2026-12-01 20:34 MST** · local-agent-mode-eng-journal · `h-67defe` — #1637 lever 1 landed (77526e23). **Next:** On a fresh world, run `sphere bench 9000` (one game slot) and compare against BC2027's 1,193 ns a read and +14.5% a chunk.
 - **2026-12-01 20:10 MST** · local-agent-mode-eng-journal · `h-07ba8e` — Main's CI checks all pass locally again (#1701, ec1a2aae; compiled, not booted). **Next:** Confirm a checks.yml run on main goes green after the push. **Issues:** closed #1701.
@@ -219,7 +222,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-01 19:50 MST** · local-agent-mode-eng-journal · `h-861e44` — Ledger acts now agree with the played recipes (#1693). **Next:** #1701: make main's CI green (action-bar text in ZigguratRuns, CharacterVerbs and Sleepers; the monster-expansion ko_kr.json; 11 block entities without KeepsState). **Issues:** opened #1701; closed #1693.
 - **2026-12-01 19:46 MST** · local-agent-mode-eng-journal · `h-e7297f` — Ian's emergent stories are designed in docs/exile-ai.md § Emergent stories. **Next:** #1697: plots and secrets in the realm (R1b), with a sign before every strike on a player; it is also the Investigation source. **Issues:** opened #1695, #1696, #1697, #1698, #1699; closed #1695.
 - **2026-12-01 19:41 MST** · local-agent-mode-eng-journal · `h-fcc750` — Ian's answers to the tightening pass's fourth round, applied (#1403, c9dcf650; data and lang, not booted). **Next:** #1640 for what was found and not applied, with the in-game checks. **Late for:** `h-c84219`.
-- **2026-12-01 19:38 MST** · local-agent-mode-eng-journal · `h-2f7112` — #1690 closed on Ian's card "Keep map compass": F3 Facing and the Ledger keep north as −z (#1630) while the sun rises in true east, so they agree only on the prime meridian. **Next:** #1688 boot the local sky (one game slot); #1689 our night systems onto LocalSky; #1691 sky refinements. **Issues:** closed #1690.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
