@@ -299,7 +299,7 @@ Human (Ian), older:
 
 - Agents: [#1319](https://github.com/cybersicilian/exilecraft/issues/1319) small: stop Seamless Loading Screen crashing on world leave; done when leaving a world in a client doesn't crash. [#1320](https://github.com/cybersicilian/exilecraft/issues/1320) small: keep armour and heads out of `exile_tinkers:accessory` and cover every rarity it rolls; done when a 10-min idle logs no AffixLootRule errors. [#1317](https://github.com/cybersicilian/exilecraft/issues/1317) medium: world generation keeps up with fast flight.
 - Human (Ian): [#1264](https://github.com/cybersicilian/exilecraft/issues/1264) small: Every Compat's Handcrafted furniture for every wood (287K states) or a short list.
-- Agents: [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) small: one recipe-viewer index (EMI keeps JEI's plugins, JEI builds no ingredient list); done when the histogram shows one.
+- Agents: [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) small: measure the heap with one recipe index (EMI is out); done when the histogram is in docs/memory-budget.md.
 - Agents: [#1266](https://github.com/cybersicilian/exilecraft/issues/1266) medium: the skill passives still waiting on systems (Arcana resonance and crystals, machine speed, survey radius, tailoring quality); wire each when its system exists, or rewrite it as a verb.
 
 ## Moved from HANDOFF.md Triage (2026-12-02)

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exilecraft Simulation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Simulation</h1>
+  <label>World <select id="world"></select></label>
+  <label class="file">Open a file<input id="file" type="file" accept=".gz,.jsonl"></label>
+  <span id="status" role="status"></span>
+</header>
+<div class="time">
+  <button id="play">Play</button>
+  <input id="time" type="range" step="1" aria-label="Season">
+  <output id="when"></output>
+  <small id="asof"></small>
+</div>
+<main>
+  <section class="left">
+    <svg id="map" role="img" aria-label="Who holds each land"></svg>
+    <div id="legend"></div>
+  </section>
+  <section class="right">
+    <nav id="tabs" role="tablist"></nav>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search" aria-label="Search this table">
+      <select id="kind" aria-label="Kind of event"></select>
+      <select id="loud" aria-label="How much to show">
+        <option value="notable">Notable events</option>
+        <option value="great">Great events</option>
+        <option value="all">All events</option>
+      </select>
+      <span id="chosen"></span>
+      <small id="count"></small>
+    </div>
+    <div id="table"></div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
