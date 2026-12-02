@@ -279,7 +279,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 14:06 MST** · local-agent-mode-eng-journal · `h-018fe0` — One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! **Next:** See the marks and the talk box in a client, as HANDOFF allows boots (#1811, #1810); greetings by relationship level, envoy and delver lines (#1810); a line on marks in docs/feedback.md. **Issues:** opened #1810, #1811.
 <!-- /composite:deltas -->
 
