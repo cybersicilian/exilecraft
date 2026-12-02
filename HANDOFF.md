@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:34 MST, by local-agent-mode-eng-journal: #1784 dawn mist and rainbows (2c1987bc), #1785 moss on the shaded side (95e5ffb8) and #1776 woodland mushrooms (a37f129f, with c21588c7 restoring six shared files' lines a37f129f dropped) are on main; rules tests pass,… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:36 MST, by local-agent-mode-eng-journal: New item icons for all 48 vanity clothes (a39af03f, 92bcae45): ChatGPT drafts fitted to 16 px by tools/skins/clothes_fit.py, trim on the pack ramps, at most 16 colours. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,9 +66,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); nothing redrawn yet ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
+2026-12-02: **New icons for all 48 vanity clothes** (Ian; a39af03f, 92bcae45; [characters.md](docs/characters.md)); not seen in a client ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **More day than night at every latitude** (Ian: the cycle "more "natural" at all latitudes", "more daylight than night especially in the starting area"; [sky.md](docs/sky.md) § More day than night): the sky's pole is turned off the Foundry, the sun shows half its seasonal climb and leans toward you. The Foundry has a day of its own (53% to 64% of the clock, sunrise in the map's east), the prime meridian's equator at an equinox is still vanilla's. Sky tests pass; not booted ([#1688](https://github.com/cybersicilian/exilecraft/issues/1688)).
+
+2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); nothing redrawn yet ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
 
 2026-12-02: **A new world's history is made at creation when the simulation is linked** (Ian: "Yes, start #1421"; b0ea3596, 8cbbe965, [#1421](https://github.com/cybersicilian/exilecraft/issues/1421); [lore-generation.md](docs/lore-generation.md)): `RealmLands` reads the map as lands, the four peoples are data (`legends/realm/peoples/`), `RealmHistory` waits for the link before the spawn is prepared, `/legends realm` shows who holds the land. `RealmLandsTest` (seed 2027): 101 lands, 475 sites, 405 Chronicle lines. Not seen in a world, not booted. The link ([#1755](https://github.com/cybersicilian/exilecraft/issues/1755), [spacetime.md](docs/spacetime.md)) is off by default, works against a local server, and nothing is on Maincloud.
 
@@ -242,7 +244,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 12:34 MST** · local-agent-mode-eng-journal · `h-b04409` — #1784 dawn mist and rainbows (2c1987bc), #1785 moss on the shaded side (95e5ffb8) and #1776 woodland mushrooms (a37f129f, with c21588c7 restoring six shared files' lines a37f129f dropped) are on main; rules tests pass, no GameTest of theirs or client look rec… **Next:** Read ShadeMossGameTest and WildMushroomGameTest in the next wilderness GameTest run, the client look at mist, rainbow and moss, run tools/progression/regen.sh, then build #1782 from its comment once…
+- **2026-12-02 12:36 MST** · local-agent-mode-eng-journal · `h-4b8e92` — New item icons for all 48 vanity clothes (a39af03f, 92bcae45): ChatGPT drafts fitted to 16 px by tools/skins/clothes_fit.py, trim on the pack ramps, at most 16 colours. **Next:** See them in a client (#1645) after the next exile_core build and install.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
