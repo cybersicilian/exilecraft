@@ -172,10 +172,10 @@ history told.
   Jev replaces (#1656).
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
-- **The test.** `StoryDirectorTest` prints seed 2027: 19 questlines (8 kinds plus order lines), none turned down,
-  read and planned in well under a second. Seeds 7, 11, 2027, 3 and 42 each give 14 to 20 questlines, and nine
-  archetypes fire across them. Investigation needs a pact broken between two living houses and has not fired yet.
-  The same seed gives the same questlines.
+- **The test.** `StoryDirectorTest` prints seed 2027: 13 questlines, none turned down, read and planned in well
+  under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 24 questlines, and eight archetypes fire across them
+  (fewer than before beasts joined the history, #1682, which changed who lives). Investigation needs a pact broken
+  between two living houses and has not fired yet. The same seed gives the same questlines.
 - **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
   raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
   wrongs and none between living houses. So the director also reads what outlives houses: towns in need, heirlooms,
@@ -205,7 +205,7 @@ beasts (#1682), so a questline stands somewhere the history made.
   (Reeve), or to petition for the tithe to be remitted. Its shapes are Vengeance and Restoration.
 - **Refs and checks.** The refs are `Ref.SiteRef` and `Ref.BeastRef`, in the roles `SITE` and `BEAST`. Reach and Read
   take a site as a place; Slay and Find take a living beast. Every site and beast a questline names must be in the
-  ledger, and a bounty closes when its beast dies (`Adapt`, `story.closed.beast_slain`).
+  ledger. A bounty closes when its beast dies by another hand (`Adapt`, `story.closed.beast_slain`).
 - **The test.** `StorySitesTest` runs seeds 1 to 3 of the featured fixture (40 lands with caves, fords, marsh and a
   crater, 300 years). It finds 54 tomb, 42 battlefield, 23 vault and 3 lair leads. Each builds, passes `Checks` and
   goes to its place, and the director plans with places and turns none down. Those histories raze no town, because
@@ -343,10 +343,10 @@ kin take it as a wrong done to them (a hook against the player, § Relationships
 **Built (#1695, `story` `Adapt`).** `Director.adapt(open, now)` returns an `Adapted` per questline: `STANDS`,
 `RECAST` (each `Recast` names the role, the dead and the successor; `dropped` names the roads that needed the dead) or
 `CLOSED` with a `Closure` whose key (`story.closed.*`) is the Journal's epilogue. `StoryAdaptTest` plans at year 300
-and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 20 questlines stand, 30 are recast (patrons,
+and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 21 questlines stand, 29 are recast (patrons,
 holders and rivals passed to heirs; an heirloom's rival following it to its new house), and 32 close (16 because the
 patron's line ended, 7 with too few roads left, 6 with their figure, 2 with their war, 1 settled). Killing each
-planned patron outright passes the ask to kin 54 times and never leaves a questline standing. Houses dying young
+planned patron outright passes the ask to kin 53 times and never leaves a questline standing. Houses dying young
 ([#1562](https://github.com/cybersicilian/exilecraft/issues/1562)) drive most closures.
 
 ## At world creation

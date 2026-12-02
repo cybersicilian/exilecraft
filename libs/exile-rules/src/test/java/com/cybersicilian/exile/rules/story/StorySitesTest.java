@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.story;
 
 import com.cybersicilian.exile.rules.realm.FeaturedFixture;
 import com.cybersicilian.exile.rules.realm.RealmFixture;
+import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiegeSettled;
@@ -10,6 +11,7 @@ import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.WarId;
+import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.world.TownView;
@@ -148,6 +150,32 @@ class StorySitesTest {
             }
         }
         assertTrue(bounties >= 1, "a beast still raids somewhere");
+    }
+
+    @Test
+    void aBountyClosesWhenItsBeastIsSlainByAnotherHand() {
+        Director.Config cfg = Director.Config.defaults();
+        for (long seed : SEEDS) {
+            StoryWorld w = world(seed);
+            Optional<Lead> bounty = Hooks.find(w, cfg).stream().filter(l -> l.archetype() == Archetype.BOUNTY)
+                    .findFirst();
+            if (bounty.isEmpty()) continue;
+            Questline q = Arcs.build(bounty.get(), Choices.seeded(seed).shape(bounty.get()), w, cfg);
+            assertEquals(Adapted.Fate.STANDS, Adapt.adapt(q, w).fate(), q.id());
+            Ref.BeastRef b = (Ref.BeastRef) q.role(Role.BEAST).orElseThrow();
+            RealmState st = w.s;
+            Person hero = st.people().stream().filter(Person::alive).findFirst().orElseThrow();
+            List<com.cybersicilian.exile.rules.realm.model.Beast> beasts = st.beasts().stream()
+                    .map(x -> x.id().equals(b.id()) ? x.slainBy(hero.id(), new Cause(st.nextId(), w.turn())) : x)
+                    .toList();
+            RealmState after = new RealmState(st.version(), st.turn(), st.nextId() + 1, st.holdings(), st.houses(),
+                    st.people(), st.lineages(), st.claims(), st.grudges(), st.wars(), st.pacts(), st.pending(),
+                    st.artifacts(), st.sites(), beasts, st.deJure());
+            Adapted a = Adapt.adapt(q, new StoryWorld(after, w.w, w.c, w.history()));
+            assertEquals(Optional.of(Adapted.Closure.BEAST_SLAIN), a.closure(), q.id());
+            return;
+        }
+        throw new AssertionError("no bounty in seeds 1-3");
     }
 
     @Test
