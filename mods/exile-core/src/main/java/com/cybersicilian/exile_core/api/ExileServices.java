@@ -21,6 +21,7 @@ public final class ExileServices {
     private static volatile CrimeAccess crimes = CrimeAccess.NONE;
     private static volatile ChronicleAccess chronicle = ChronicleAccess.NONE;
     private static volatile SimService sim = SimService.NONE;
+    private static volatile LandSurveyor lands = LandSurveyor.NONE;
     private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
 
     private ExileServices() {}
@@ -96,6 +97,13 @@ public final class ExileServices {
     /** Exile Core's SimSetup calls it on server start and stop (#1755). */
     public static void installSim(SimService s) {
         sim = s == null ? SimService.NONE : s;
+    }
+
+    /** The map as the history's lands; {@link LandSurveyor#NONE} until Exile Wilderness installs its regions. */
+    public static LandSurveyor lands() { return lands; }
+
+    public static void installLands(LandSurveyor l) {
+        lands = l == null ? LandSurveyor.NONE : l;
     }
 
     /**

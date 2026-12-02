@@ -144,7 +144,7 @@ the settlement. What the history makes today:
   people, `Beast.WILD`), and the lair is cleared (`Site.How.CLEARED`) when the beast is slain. A hamlet a beast left
   too few to stand is ravaged to a ruin (`Site.How.RAVAGED`). See "Bosses and beasts are figures".
 
-Nothing in game builds from the ledger until the history runs at world creation (#1421); the structures are #1677.
+The history runs at world creation (#1421) and its sites are saved with the world; nothing builds from them yet (#1677).
 
 The landmark roster (`docs/worldgen.md` § Landmarks) becomes a list of site kinds the history makes. A landmark is no
 longer placed at random by ring and handed a founder: the history founds it where its feature is, and the ring
@@ -195,7 +195,10 @@ pack's own roster, live beasts at their lairs and on-screen raids are #1694.
    lives by), not a random land.
 4. **History**, about 300 years at four turns a year (`History.run`), reading and writing sites each turn.
 5. **The Starfall and the Founding Record** as its last 60 years.
-6. **Freeze**: the site ledger is saved with the world. Structure placement reads it: a site's structure generates
+6. **Freeze**: the site ledger is saved with the world (`RealmData` in Exile Legends; the records stay in the simulation).
+   `RealmHistory` does 2 to 6 before the spawn is prepared: `RealmLands` reads the regions as lands, the simulation makes
+   the seasons, and events of salience 50 and up go into the Chronicle by the calendar ([spacetime.md](spacetime.md)).
+   The peoples and the years are data: `legends/realm/peoples/*.json` and `legends/realm/ages.json`. Structure placement reads it: a site's structure generates
    when its chunk does, at the site's position, from the site's record. Text renders from it on demand.
 7. **After the Wake**, the live world turn (R4) keeps writing sites: a town burned this season is a ruin when its
    chunk next loads (realms rule 4).
