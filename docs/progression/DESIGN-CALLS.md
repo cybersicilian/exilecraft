@@ -5640,21 +5640,22 @@ arrive at their maximum level when all of their subskills are at level 99". Buil
 1. **Character XP is read off the skills, not added up.** A skill is worth the sum of the levels it has reached (4,949 at
    99), the curve is Skyrim's shape scaled to skills x 4,949, and the count comes from the skills table, so a new skill
    can't unbalance it. Nothing else gives character XP. A Legendary skill counts as 99, so a reset adds nothing.
-2. **Head starts still level no one**: the levels a skill skipped count only once it reaches 99, so every finished skill
-   is worth the same and all of them finished is 999.
+2. **A new character starts at level 1 and starting levels never count** (Ian, 2 Dec, through a side chat, confirmed
+   there). Each character's total leaves out its own starting levels (a background's two skills at 5 are 28, a head start
+   at 10 is 54), so 999 still lands exactly when everything is at 99. Finding a skill that starts high shrinks the total, which can only raise
+   the level. A superskill a background opens above level 1 counts as starting there.
 3. **A superskill's XP is the average of its skills' XP**, each counted to 99. It loses its Legendary, which would only
    have been undone by the next gain (call 2 of § Superskills, a fixed third, is superseded).
 4. **Recommended levels are one band per ring**, in `ring_levels` (geography/overworld.json): Wake 1 to 60, Settling 60 to
    180, Frontier 180 to 350, Hardlands 350 to 550, Outlands 550 to 800, past the last ring 800 to 999. They say, they never
    lock. Option: a band per region by distance, and one for each dimension off the map.
-5. **About 176 stat increases at 999 (Ian, 2 Dec; first "about 400", then "About 176"), everything else perks, feats and
-   the like.** 998 level-ups give 1,996 picks (1,998 is 999 x 2). There are 1,019 perks and 29 feats, so 948 picks are
-   stats today. Default for the rest: 96 odd jobs to ten perks, 12 superskills to fifteen and 30 odd jobs on to fifteen,
-   774 in all, which leaves 174. `tools/skills/perk_budget.py` prints the sum and what each superskill owes; `--check`
-   fails until it closes. Perks land in waves, one superskill at a time, each with its verb in (#98's rule).
-6. **Stats are capped at what the perks and feats leave**, and with that spent an offer waits, pending, until two cards are
-   worth keeping (`Draft.statBudget`, `Progress.deal`), so every perk can be taken by 999. With 948 left today it never
-   binds. Option: let a stat be taken past the budget and some perks be missed.
+5. **Up to 240 stat increases by 999 (Ian, 2 Dec; first "about 400", then "About 176").** 998 level-ups give 1,996 picks
+   (1,998 is 999 x 2). There are 1,019 perks and 29 feats today, so 948 picks are left over. Default for the rest: 96 odd
+   jobs to ten perks, 12 superskills to fifteen and 17 odd jobs on to fifteen, 709 in all, which leaves 239 for stats.
+   `tools/skills/perk_budget.py` prints the sum and what each superskill owes; `--check` fails until it closes. Perks land
+   in waves, one superskill at a time, each with its verb in (#98's rule).
+6. **Stats stop at 240, or at what the perks and feats leave if that is less**, and with that spent an offer waits, pending,
+   until two cards are worth keeping (`Draft.STAT_CAP`, `Progress.deal`), so every perk can be taken by 999.
 
 ## Rooms read by quality and aesthetics (2026-12-02)
 

@@ -31,14 +31,17 @@ public final class Draft {
     /** Buying off a background's flaw spends this many whole offers (both picks of each). */
     public static final int FLAW_BUYOFF_DRAFTS = 1;
 
+    /** The most stat boosts a character may take by level 999 (Ian, 2 Dec 2026). */
+    public static final int STAT_CAP = 240;
+
     private Draft() {}
 
     /**
-     * How many stat boosts a character may take by level 999, so that every perk and feat can be taken too: the picks
-     * that are left ({@link #PICKS} for each level past the first) when all of them have been counted (#1824).
+     * How many stat boosts a character may take: {@link #STAT_CAP}, or fewer when more would leave no picks for every
+     * perk and feat ({@link #PICKS} for each level past the first, #1824).
      */
     public static int statBudget(int perks, int feats) {
-        return Math.max(0, PICKS * (CharacterLevel.MAX_LEVEL - 1) - perks - feats);
+        return Math.max(0, Math.min(STAT_CAP, PICKS * (CharacterLevel.MAX_LEVEL - 1) - perks - feats));
     }
 
     public enum Kind {

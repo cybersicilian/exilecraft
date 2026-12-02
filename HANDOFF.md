@@ -170,7 +170,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1810](https://github.com/cybersicilian/exilecraft/issues/1810) NPC dialogue: greetings by relationship, envoy and delver lines, a client look; [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) quest and shop marks: a client look.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
-- [#1824](https://github.com/cybersicilian/exilecraft/issues/1824) Perks at 999: 774 more perks or feats for about 176 stat picks (Ian), one superskill a wave (`tools/skills/perk_budget.py`), Magic first (17).
+- [#1824](https://github.com/cybersicilian/exilecraft/issues/1824) Perks at 999: 709 more perks or feats for up to 240 stat picks (Ian), one superskill a wave (`tools/skills/perk_budget.py`), Magic first (17).
 - [#1825](https://github.com/cybersicilian/exilecraft/issues/1825) Recommended levels: dimensions, the map viewer, a client look.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
 - [#1772](https://github.com/cybersicilian/exilecraft/issues/1772) The brass horn names a Tinkers part that is gone.

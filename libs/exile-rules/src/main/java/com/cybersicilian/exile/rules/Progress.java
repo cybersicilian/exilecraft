@@ -99,6 +99,13 @@ public final class Progress {
         characterXp = -1;
     }
 
+    /** Counts a skill's present level as the one it began at, so those levels give no character XP. */
+    void markStart(Skill s) {
+        if (level(s) <= 1) return;
+        starts.put(s, level(s));
+        characterXp = -1;
+    }
+
     /** The level a skill began at, 1 for most. */
     public int start(Skill s) { return starts.getOrDefault(s, 1); }
 
@@ -117,7 +124,14 @@ public final class Progress {
         return characterXp;
     }
 
-    public int characterLevel() { return CharacterLevel.levelForXp(characterXp()); }
+    public int characterLevel() { return CharacterLevel.levelForXp(characterXp(), characterTotal()); }
+
+    /** What level 999 takes of this character: every skill at 99, less the levels its skills began with. */
+    public double characterTotal() {
+        double left = CharacterLevel.total();
+        for (int start : starts.values()) left -= CharacterLevel.startXp(start);
+        return left;
+    }
 
     /** Offers earned: one per character level past the first, plus any credit (a reset refunds picks as offers). */
     public int draftsEarned() { return characterLevel() - 1 + draftCredit; }

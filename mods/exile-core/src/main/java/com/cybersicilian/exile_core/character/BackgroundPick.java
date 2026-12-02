@@ -23,7 +23,7 @@ public final class BackgroundPick {
         Progress progress = ExileXp.of(p).progress();
         List<Skill> pool = Arrays.stream(Skill.values()).filter(s -> !s.isSuper()).toList();
         if (!progress.chooseBackground(b, b.draw(pool, rng))) return false;
-        SkillTable.tree().seed(progress);   // the superskills over its head start
+        SkillTable.tree().open(progress);   // the superskills over its head start, which began there
         Background kit = b;
         if (b.draws()) {   // what an unremembered life left in its hands was some other one's
             List<Background> others = SkillTable.backgrounds().values().stream().filter(o -> !o.draws()).toList();

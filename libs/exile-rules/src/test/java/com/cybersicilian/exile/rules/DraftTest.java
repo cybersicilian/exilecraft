@@ -177,6 +177,7 @@ class DraftTest {
     @Test
     void theStatBudgetIsWhatThePerksAndFeatsLeave() {
         assertEquals(174, Draft.statBudget(1793, 29));
+        assertEquals(240, Draft.statBudget(1019, 29), "the cap");
         assertEquals(0, Draft.statBudget(5000, 29));
         Progress p = atLevel(999);
         p.restoreAttribute(Attribute.VITALITY, 1);
