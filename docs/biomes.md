@@ -204,7 +204,7 @@ change. Terralith's volcanic peaks, volcanic crater and caldera stay as they are
 small cone and crater below put the same kind of place in every ring, at a walk's distance.
 
 Each is lean by the same rule as the biomes: one thing to do, through a system we already have, no new block family
-unless noted (#503). Each is named by the named-geography thread (#485) when it is found ("Ashcone", "the Kettle"), and
+unless noted (#503). Each is named by the named-geography thread (#485) when it is found ("Ashcone", "Kettle"), and
 counts as a place the Lens can tour.
 
 | Microbiome | Where (biome kind, ring) | Shape | The one thing it gives | Plugs into |
@@ -237,7 +237,7 @@ within 19 blocks of their chunk's centre, the most a feature may write. Design c
 that survives into the finished chunk and the save). Walking onto one finds it like a river or a peak: the arrival
 bell, a record in `exile_wilderness:places` (`site/<kind>`), Exploration XP (kind `site`, a fortieth of a region), the
 location tag, the Ledger's Places and your maps. Its name is drawn from the seed in its region's voice, a third of the
-time on the region's stem: "Hazelwynd Tor", "Bramley Tarn", "the Harrow Reeks" (forms per kind in `voices.json`; a
+time on the region's stem: "Hazelwynd Tor", "Bramley Tarn", "Harrow Reeks" (forms per kind in `voices.json`; a
 kind without forms stays unnamed). Only chunks generated after this landed carry sites.
 
 **Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
