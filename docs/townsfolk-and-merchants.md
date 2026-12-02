@@ -49,6 +49,11 @@ Zombie villagers are zombie townsfolk (#1815): `ZombieFolkRenderer` draws `minec
 was, in its trade's clothes and village's accent, with the skin and arms of the dead. It keeps its id, and a cure gives
 a townsperson.
 
+A townsperson any zombie kills rises as one (Ian, 2 Dec 2026: "Yes, they rise"; `world/Risen`), with their own face and
+clothes, on any difficulty. Specialists don't: they return to their town by themselves. The town mourns at the death, but
+the coffin drops where the zombie falls, and until then no shade walks; the days of grace count from the fall. Cured, they
+go back on their town's ledger with their trade and name, though Legends draws their ties and memories anew.
+
 ## Villages are towns
 
 Vanilla villagers never enter the world. `VillagerConversion` refuses each one and puts a Commons townsperson in its

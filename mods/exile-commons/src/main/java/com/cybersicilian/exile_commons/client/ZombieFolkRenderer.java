@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.client;
 
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_commons.world.Risen;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.client.model.AnimationUtils;
@@ -18,7 +19,7 @@ import net.minecraft.world.entity.monster.ZombieVillager;
  * Zombie villagers are zombie townsfolk: drawn as the townsperson they were, in their trade's clothes and their
  * village's accent, with the skin and the reach of the dead. The entity stays {@code minecraft:zombie_villager}, so
  * every spawn, tag, loot table and mod that names it still means it; cured, it is a villager for a tick and
- * {@code VillagerConversion} makes it a townsperson.
+ * {@code VillagerConversion} makes it a townsperson. One a zombie killed ({@link Risen}) is drawn as themselves.
  */
 public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
     /** The dead's skin and eyes, from the look kit. */
@@ -31,7 +32,7 @@ public final class ZombieFolkRenderer extends FolkRenderer<ZombieVillager> {
     private record Was(UUID lookSeed, String outfit, String village) implements Wearer {
         static Was of(ZombieVillager z) {
             String trade = BuiltInRegistries.VILLAGER_PROFESSION.getKey(z.getVillagerData().getProfession()).getPath();
-            return new Was(z.getUUID(), TRADES.getOrDefault(trade, trade),
+            return new Was(z.getUUID(), Risen.trade(z.getUUID()).orElseGet(() -> TRADES.getOrDefault(trade, trade)),
                     BuiltInRegistries.VILLAGER_TYPE.getKey(z.getVillagerData().getType()).getPath());
         }
     }
