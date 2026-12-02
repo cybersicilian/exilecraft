@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 20:10 MST, by local-agent-mode-eng-journal: Main's CI checks all pass locally again (#1701, ec1a2aae; compiled, not booted). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 20:34 MST, by local-agent-mode-eng-journal: #1637 lever 1 landed (77526e23). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -88,7 +88,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (#1614 landed; best after #1673, or BC2027's export).
 - Agents: [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) medium: the Wake is 95-98% sea on the ball; pick the ball's orientation per seed by each ring's sea share (`SeaShare`); done when `sphere survey` on a fresh world puts every ring within a few points of flat.
-- Agents: [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: noise fill +14.5% a chunk at r 9,000; atan2 `arcOf`, sqrt `toSphere`, a column cache; done when `sphere bench` is within 10% or Ian accepts it.
+- Agents: [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: noise fill +14.5% a chunk at r 9,000 (+5% a read; most is more reads on other ground). atan2 `arcOf` and sqrt `toSphere` landed (77526e23, about 35 ns a read). Left: a per-column cache of the sphere point, after the `sphere-1673` worktree's Ball orientation lands or is dropped. Done when `sphere bench` on a fresh world is within 10% or Ian accepts it.
 - Agents: [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) large: the ten drafted biomes, each a row in `#exile_wilderness:palette_only` (built, #1654) with its `like` row (dye plants #1536 and gem homes wait on them); done when all ten appear in an export only on their `like` ground, no ghosts.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) small: boot the sleepers (first-login sheet in the pod, an old save skips it, a new sleeper, waking back, refusals, each species' verb, retire); done when the issue's checks (sleepers, species, faction races) are seen.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
@@ -210,11 +210,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 20:34 MST** · local-agent-mode-eng-journal · `h-67defe` — #1637 lever 1 landed (77526e23). **Next:** On a fresh world, run `sphere bench 9000` (one game slot) and compare against BC2027's 1,193 ns a read and +14.5% a chunk.
 - **2026-12-01 20:10 MST** · local-agent-mode-eng-journal · `h-07ba8e` — Main's CI checks all pass locally again (#1701, ec1a2aae; compiled, not booted). **Next:** Confirm a checks.yml run on main goes green after the push. **Issues:** closed #1701.
 - **2026-12-01 20:08 MST** · local-agent-mode-eng-journal · `h-f8d1b8` — #1680 done: the Exile AI director reads the site ledger and beasts. **Next:** #1700: make ruins happen in realm histories (towns outgrow hamlets before a sack or raid can raze them); then StorySitesTest should find a ruin board job unaided. **Issues:** opened #1700; closed #1680.
 - **2026-12-01 20:02 MST** · local-agent-mode-eng-journal · `h-97490c` — Ian's "everything (test)" launcher profile (fg27-build/instances/fg27-test-all) is reinstalled from main ca8f4a7c via pack/tools/install-instance.sh: full buildMods + Tide fork, packwiz sync, 435 jars; old mods/config backed up in the instance's backups/. **Next:** Ian plays #1354; agents turn each crash or bug he reports into its own issue and fix it first.
 - **2026-12-01 19:57 MST** · local-agent-mode-eng-journal · `h-e0e1aa` — Sphere generation landed on main (dedcdbc8): every terrain noise read on the ball with no flat-map fallback (Ian's distortion call), ring and region cells on the ball, drainage by ball area, globe_spread/globe_density thinning. **Next:** #1673 first: choose the ball's orientation per seed, scored by each ring's sea share against the flat map, so the Wake is land; then re-export BC2027 and republish the globe. **Issues:** opened #1628, #1636, #1637, #1638, #1639; closed #1614, #1615, #1616, #1617, #1618.
-- **2026-12-01 19:50 MST** · local-agent-mode-eng-journal · `h-861e44` — Ledger acts now agree with the played recipes (#1693). **Next:** #1701: make main's CI green (action-bar text in ZigguratRuns, CharacterVerbs and Sleepers; the monster-expansion ko_kr.json; 11 block entities without KeepsState). **Issues:** opened #1701; closed #1693.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
