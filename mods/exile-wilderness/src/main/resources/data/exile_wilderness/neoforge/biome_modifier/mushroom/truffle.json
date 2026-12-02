@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_mushroom/truffle",
+  "features": "exile_wilderness:mushroom/truffle",
+  "step": "vegetal_decoration"
+}

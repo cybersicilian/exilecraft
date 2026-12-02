@@ -24,6 +24,9 @@ public final class SkyLayer {
         NeoForge.EVENT_BUS.addListener(WelkinCommands::register);
         // Thunderheads over the cloud sea (#1608): the Welkin's own weather, which the overworld-only engine never makes.
         WelkinSky.register();
+        // Rain starting and stopping over a player, for the client's rainbow and wet ground (#1784).
+        RainSync.init();
+        modBus.addListener(RainSync::register);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             SkyCrossing.onServerStopped();
             SkyWiring.onServerStopped();

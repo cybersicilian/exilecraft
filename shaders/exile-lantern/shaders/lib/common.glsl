@@ -85,6 +85,7 @@ uniform vec3 exileSkyX;
 uniform vec3 exileSkyY;
 uniform vec3 exileSkyZ;
 uniform vec3 exileNorthPole;
+uniform vec2 exileMist; // ground mist round the camera: thickness 0..1, height of its top
 uniform float screenBrightness;
 
 uniform int worldTime;

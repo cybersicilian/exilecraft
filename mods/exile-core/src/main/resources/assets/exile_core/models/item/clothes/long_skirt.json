@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "exile_core:item/clothes/long_skirt"
+    "layer0": "exile_core:item/clothes/long_skirt",
+    "layer1": "exile_core:item/clothes/long_skirt_trim"
   }
 }

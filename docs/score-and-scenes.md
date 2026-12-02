@@ -160,8 +160,7 @@ Place, Event and Boss music loop while they last.
 **Breath.** After a boss falls, an event ends or a story scene closes, no ground music for 90 s (60 s after a death).
 The bed comes back first, so the breath is quiet but never dead air.
 
-**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, while the Pod Log plays, and (later)
-while someone talks in Simple Voice Chat near you.
+**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, and while the Pod Log plays.
 
 **Sections.** A looping track is cut into section files by a cue sheet: `intro`, `loop` (or `phase1` to `phase3`
 for a boss), `end`. The sheet sits beside the track at `assets/<mod>/exile_music/<track>.json`: bpm, beats per bar
@@ -200,8 +199,6 @@ timeline for each scene.
   untouched; a scene's foley that should feel in the room (the pod's door, a page) is played at its block.
 - **One slider.** Music, beds and stings are all in the Music category; scene foley stays in its natural category
   (blocks, hostile, neutral). The letterbox's slide is silent.
-- **Voices.** Simple Voice Chat's voices are positional and stay above music; the director's ducking for them comes
-  later (#1256).
 
 ### Cueing
 

@@ -15,7 +15,7 @@ Four layers on one line of days, oldest first. Only the first is the same in eve
 | Layer | Years | Written by | In game |
 | --- | --- | --- | --- |
 | **Canon anchors** | Fixed dates below | The Founding Record's canon events and `legends/chronicle/calendar.json` | Yes: the Starfall, the Ring's fall, the Wake |
-| **The Houses** (deep history) | 240 to 1 before the Fall | The realms' world turn, run at world creation from founding houses (realms R7, `libs/exile-rules` `realm/history`), writing its places to the site ledger ([../lore-generation.md](../lore-generation.md)) | Rules built and tested; not yet run in a world ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)) |
+| **The Houses** (deep history) | 240 to 1 before the Fall | The realms' world turn, run at world creation from founding houses (realms R7, `libs/exile-rules` `realm/history`), writing its places to the site ledger ([../lore-generation.md](../lore-generation.md)) | Rules built and tested; run in a new world whose simulation is linked (#1421), not yet seen in a world |
 | **The Sixty Years** | Years 1 to 60 of the Fall | The Founding Record (Legends `record/`): a few dozen figures of the order and the survivors, bound to real ruins | Yes, written into the Chronicle on a world's first start |
 | **After the Wake** | Year 61 on | Every Legends system, and the calendar's Bellmorn lines | Yes |
 
@@ -89,8 +89,8 @@ These dates are the players' own. Two worlds share the years up to the Wake's an
 
 - **A new canon anchor** goes in the Founding Record (`FoundingRecord.run`, an `eventOn` on a fixed date) with its
   line in `legends/chronicle/record.json`, and in the tables above. Only things a townsperson could have written down.
-- **The deep history** lands with [#1421](https://github.com/cybersicilian/exilecraft/issues/1421): each world turn's
-  lines dated to the first day of its season (`Reckonings.FALL.seasonStart`), written through
-  `ChronicleData.recordOn`.
+- **The deep history** ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)) writes itself: each turn's events of
+  salience 50 and up (`legends/realm/ages.json` `told`), dated to the first day of their season, as kinds `realm.*`
+  (`legends/chronicle/realm.json`). A new event kind needs a line in `Annals` and a template there.
 - **Lore books** quote dates as the world writes them: "the 7th of Reaping, year 1 of the Fall", "the sixty-first year
   of the Fall". A book is written in a year; say which if it matters.
