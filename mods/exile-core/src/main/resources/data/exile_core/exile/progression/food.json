@@ -7876,201 +7876,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "exile_core:hay_albatross_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_alexsmobs_emu_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_bald_eagle_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_blue_jay_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_cardinal_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_cassowary_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_cockatrice_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_crow_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_dodo_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_duckling_duck_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_enderzoology_owl_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_flaminco_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_friendsandfoes_penguin_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_gull_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_hummingbird_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_hybrid_birds_goose_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_hybrid_birds_guinea_fowl_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_hybrid_birds_peacock_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_hybrid_birds_swan_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_hybrid_birds_turkey_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_naturalist_duck_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_naturalist_ostrich_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_parrot_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_pelican_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_penguin_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_potoo_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_puffin_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_quackling_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_raven_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_roadrunner_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_shima_enaga_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_shoebill_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_soul_vulture_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_sparrow_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_spawn_booby_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_species_birt_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_sunbird_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_toucan_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:hay_vulture_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:heron_egg",
       "act": 0,
       "change": "keep"
@@ -8232,201 +8037,6 @@
     },
     {
       "id": "exile_core:toucan_egg",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_albatross_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_alexsmobs_emu_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_bald_eagle_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_blue_jay_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_cardinal_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_cassowary_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_cockatrice_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_crow_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_dodo_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_duckling_duck_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_enderzoology_owl_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_flaminco_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_friendsandfoes_penguin_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_gull_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_hummingbird_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_hybrid_birds_goose_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_hybrid_birds_guinea_fowl_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_hybrid_birds_peacock_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_hybrid_birds_swan_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_hybrid_birds_turkey_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_naturalist_duck_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_naturalist_ostrich_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_parrot_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_pelican_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_penguin_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_potoo_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_puffin_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_quackling_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_raven_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_roadrunner_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_shima_enaga_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_shoebill_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_soul_vulture_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_sparrow_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_spawn_booby_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_species_birt_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_sunbird_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_toucan_nest",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:twig_vulture_nest",
       "act": 0,
       "change": "keep"
     },
@@ -23453,6 +23063,38 @@
       "change": "keep",
       "skill": "cooking",
       "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "hexalia:chillberry_pie",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "hexalia:galeberries_cookie",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "hexalia:mandrake_stew",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "hexalia:spicy_sandwich",
+      "act": 0,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
