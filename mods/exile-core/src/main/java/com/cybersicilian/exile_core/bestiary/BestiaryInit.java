@@ -63,6 +63,7 @@ public final class BestiaryInit {
         NeoForge.EVENT_BUS.addListener(BestiaryInit::onDeath);
         NeoForge.EVENT_BUS.addListener(CritterCatch::onInteract);
         NeoForge.EVENT_BUS.addListener(CritterCatch::onAttack);
+        NeoForge.EVENT_BUS.addListener(Diet::onInteract);
         NeoForge.EVENT_BUS.addListener(CritterCatch::settle);
         NeoForge.EVENT_BUS.addListener(WorldRange::onStarted);
         NeoForge.EVENT_BUS.addListener(WorldRange::onStopped);

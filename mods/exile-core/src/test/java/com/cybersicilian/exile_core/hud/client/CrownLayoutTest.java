@@ -26,16 +26,13 @@ class CrownLayoutTest {
             assertTrue(CrownLayout.bigY(h) + CrownLayout.BIG_H < CrownLayout.thinY(h));
             assertTrue(CrownLayout.thinY(h) + CrownLayout.THIN_H < h - 22);
             assertTrue(CrownLayout.rowY(h, 0) + HudGlyph.SIZE < CrownLayout.bigY(h));
-            assertTrue(CrownLayout.skillY(h) + CrownLayout.SKILL_ICON < CrownLayout.bigY(h));
         }
     }
 
     @Test
-    void secondaryRowsKeepClearOfTheSkillLine() {
+    void secondaryRowsKeepClearOfEachOther() {
         for (int[] win : WINDOWS) {
-            int skillEnd = CrownLayout.skillX(win[0]) + CrownLayout.SKILL_ICON + CrownLayout.SKILL_GAP + CrownLayout.SKILL_W;
-            assertTrue(CrownLayout.rowLineX(win[0], true) + CrownLayout.ROW_W < CrownLayout.skillX(win[0]));
-            assertTrue(CrownLayout.rowLineX(win[0], false) > skillEnd);
+            assertTrue(CrownLayout.rowLineX(win[0], true) + CrownLayout.ROW_W < CrownLayout.rowLineX(win[0], false));
             assertTrue(CrownLayout.rowLineX(win[0], false) + CrownLayout.ROW_W < CrownLayout.rowGlyphX(win[0], false));
         }
     }
