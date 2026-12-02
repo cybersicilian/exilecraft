@@ -45,7 +45,7 @@ public final class LedgerHud {
     static Line training;
     static Ledger.Hud hud = Ledger.Hud.EMPTY;
     static long remindUntil, noteUntil;
-    /** A note was written and the Notes page has not been opened since: the inventory ribbon shows a quill dot. */
+    /** A note was written and the Diary has not been opened since: the inventory ribbon shows a quill dot. */
     static boolean notesUnread;
 
     /** Stand-in icons per skill until the Ledger's skill sprites land (#218): {@code ledger/skill/<id>} wins when present. */
@@ -116,7 +116,7 @@ public final class LedgerHud {
         else notesUnread = true;
     }
 
-    /** Called when the Ledger shows its Notes page. */
+    /** Called when the Ledger shows its Diary. */
     static void notesRead() { notesUnread = false; }
 
     /** Called when the Ledger shows its Places page. */

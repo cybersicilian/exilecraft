@@ -49,7 +49,7 @@ Where the pack falls short today: [#1733](https://github.com/cybersicilian/exile
 ## Plain words
 
 Ian, 2026-12-02: "Slop everywhere in character creation and in the journal." It holds for every line a player reads on
-the creation sheet and in the Ledger (skills, Notes, bestiary, page labels). How, as agents' defaults:
+the creation sheet and in the Ledger (skills, Diary, bestiary, page labels). How, as agents' defaults:
 
 - A line says what a thing is, does or needs, with its number. No aphorism, punchline or second sentence that turns the
   first around ("Its owner disagrees with taking it").
@@ -108,10 +108,16 @@ designs". A list to pick from stands on its block instead of opening a screen.
 - **Progression is advancements** (`docs/progression/advancements.md`, since 2026-11-30 in place of the Leads): one tab
   per act and per trade, opened with L or the Ledger's Tree entry, and the pack's own parchment toast, never tracker
   text.
-- **First-steps hints** are written into the Ledger's **Notes** spread (`hints/ExileHints`, data in `exile/hints/*.json`).
+- **The Ledger** (J, `ledger/client/LedgerBook`) is an open journal filling the screen, in eight chapters (Diary, Self,
+  Home, Skills, World, Nature, Craft, Settings): a cloth tab each, the chapter's pages on slips along the top, and every
+  page one click away by hovering a tab. A new page joins a chapter (`LedgerScreen.Spread`); it is not a ninth tab. Its
+  art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species, `tools/gui/body_plates.py` (its
+  `--check` fails for a species with no plate).
+- **First-steps hints** are written into the Ledger's **Diary** by the day they were met (`hints/ExileHints`, data in
+  `exile/hints/*.json`), beside the places found that day.
   The HUD shows only a quill mark. Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
   and so is the *why* behind a refusal the player meets again and again: fire a hint trigger beside the `Cue.no`
-  (a craft below its skill, a Trading Post outside a Market Hall) and the Notes say it once.
+  (a craft below its skill, a Trading Post outside a Market Hall) and the Diary says it once.
 - **The HUD** (`ledger/client/LedgerClient`): skill ticker is icon plus bar; a red bookmark flutters when picks wait;
   sickness is coloured drops by the body figure; the full adrenaline bar glints.
 - **Readable things are drawn on the block**: memorial and headstone text (`exile_legends/memorial/client/CarvedTextRenderer`).

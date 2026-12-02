@@ -191,8 +191,8 @@ Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Empl
   the in crates as the fewest coins. A townsperson no town has on its books works unpaid, since nobody could pay them.
 - While hired they are left out of the job market, the watch and their trade's daily output, and `FolkDay`'s
   work-phase leash points at the station.
-- Quitting: the worker says so aloud (`Cue.say`, `exile_commons.work.quit`). The line in the employer's Ledger Notes
-  waits for #694, since Notes hold only hint text today.
+- Quitting: the worker says so aloud (`Cue.say`, `exile_commons.work.quit`). The line goes to the employer's Ledger Diary
+  (`LedgerNotes.add`, #694).
 
 - `Settlement.hire(person, station, employer)` / `release(person)`. A hired person is left out of the daily job
   choice, the way `Duties` leaves out guards, and `FolkDay`'s work-phase leash points at the station instead of a POI.
@@ -204,7 +204,7 @@ Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Empl
   through `Coins`, and goes into the town's treasury.
 - **Unpaid:** no work that day. A ghost copper coin bobs over the in-crate (`Cue.want`), and the roster shows `UNPAID`.
   After three unpaid days in a row they quit. Their role goes back to its default, and a line goes to the employer's
-  Ledger Notes.
+  Ledger Diary.
 - Coins reach the crate by hand, by Create, or by haulers when a coin is the in-crate's lid sample.
 
 ### 5. Haulers stock and empty crates (Exile Command)

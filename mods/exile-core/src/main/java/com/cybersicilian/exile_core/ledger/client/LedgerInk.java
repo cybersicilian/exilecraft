@@ -1,12 +1,14 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.pageW;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Skill;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -43,20 +45,38 @@ public final class LedgerInk {
         return y;
     }
 
+    /** A heading in the pen's larger hand, its first letter in red, over a pen stroke across the column. */
     public static void header(GuiGraphics g, Font font, Component c, int x, int y) {
+        String words = c.getString();
+        int first = words.isEmpty() ? 0 : Character.charCount(words.codePointAt(0));
+        String initial = words.substring(0, first);
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(1.25f, 1.25f, 1f);
-        g.drawString(font, c, 0, 0, INK, false);
+        g.drawString(font, initial, 0, 0, RED_INK, false);
+        g.drawString(font, words.substring(first), font.width(initial), 0, INK, false);
         g.pose().popPose();
-        g.fill(x, y + 13, x + pageW() - 6, y + 14, PAPER_EDGE);
+        g.blitSprite(LedgerScreen.sprite("flourish"), x, y + 12, pageW() - 6, 5);
     }
 
+    /** A bar drawn with the pen: an inked outline with open corners, its fill hatched. */
     public static void bar(GuiGraphics g, int x, int y, int w, int h, float f, int colour) {
-        g.fill(x, y, x + w, y + h, PAPER_EDGE);
+        g.fill(x + 1, y, x + w - 1, y + 1, FADED);
+        g.fill(x + 1, y + h - 1, x + w - 1, y + h, FADED);
+        g.fill(x, y + 1, x + 1, y + h - 1, FADED);
+        g.fill(x + w - 1, y + 1, x + w, y + h - 1, FADED);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PAPER_SHADE);
         int fill = Math.round((w - 2) * Math.max(0, Math.min(1, f)));
-        if (fill > 0) g.fill(x + 1, y + 1, x + 1 + fill, y + h - 1, colour);
+        if (fill <= 0) return;
+        g.fill(x + 1, y + 1, x + 1 + fill, y + h - 1, colour);
+        if (h < 5) return;
+        RenderSystem.enableBlend();
+        g.blitSprite(LedgerScreen.sprite("hatch"), x + 1, y + 1, fill, h - 2);
+    }
+
+    /** A slip of paper pasted to the page, {@code on} when it is the chosen one. */
+    public static void slip(GuiGraphics g, int x, int y, int w, int h, boolean on) {
+        g.blitSprite(LedgerScreen.sprite(on ? "note_on" : "note"), x, y, w, h);
     }
 
     /** An attribute's 16x16 icon ({@code ledger/attribute/<id>}, drawn by tools/textures/stat_icons.py). */

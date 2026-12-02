@@ -5552,3 +5552,22 @@ content). Calls made with defaults:
    common small finds.
 5. **The Wake Hall is not touched** (its own pass, #1521), nor its supplies.
 6. New worlds only, as for the dungeon itself.
+
+## The Ledger as a journal (#1503; 2026-12-02)
+
+Ian, 2 Dec: "I'd like the journal to be better organized, and to look more... journally"; then "Self / Growth / Body also
+need some love", and "the body should change depending on what species you are". Calls made with defaults:
+
+1. **Eight chapters in place of 24 sidebar rows**: Diary, Self, Home, Skills, World, Nature, Craft, Settings. A tab opens
+   the chapter where something waits, else on the page it was left on; hovering a tab lists its pages, so any page is
+   still one click away. It stays the full screen Ian chose in #1503; only the frame is a book again.
+2. **The Diary replaces Notes** and opens first: the hints met and the places found, by day, newest first. Places keep
+   their own page in World, where they are searched. Lines from before they were dated are under "Earlier".
+3. **Growth shows the offer on the left and what you kept on the right**, a row of icons per skill, so a choice is made
+   in sight of what it adds to. The two picks stand in mounts at the foot.
+4. **Self is a table beside a portrait**: species, background, level, then traits (the species' verb and price, boons,
+   flaws) and your best skills. The starting kit is on the background's hover.
+5. **Body draws your species' own body**, 32 plates, from behind as the HUD's figure is (left is left). Each part keeps
+   First Aid's six; a Coilkin's two legs are its upper and lower coils, a Mantlefolk's limbs its eight arms in fours.
+   The HUD's small figure is the same for everyone.
+6. **The effects on you stand on the Body page** as the inventory tray draws them.

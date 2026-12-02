@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.hints.Hint;
 import com.cybersicilian.exile.rules.hints.HintBook;
 import com.cybersicilian.exile.rules.hints.HintQueue;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -30,7 +31,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * First steps: one-line hints, each written into the Ledger's Notes page the first time its trigger happens to a
+ * First steps: one-line hints, each written into the Ledger's Diary the first time its trigger happens to a
  * player and never again (Design: Style guide, UI; skeuomorphic, so no popups, quest book or on-screen text). The
  * HUD shows only a small quill mark for a moment when a note is written. The lines are data
  * ({@link HintTable}, {@code exile/hints/*.json}); the seen-set is saved on the player ({@link HintsSeen}); the
@@ -40,7 +41,7 @@ import org.jetbrains.annotations.Nullable;
  * item), {@code place} (subject: the block), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}),
  * {@code night}, {@code hungry} and {@code respawn} (no subject). Other
  * mods fire their own with {@link #fire(ServerPlayer, String, String)}, such as Frontier's {@code
- * exile_frontier:wake} (subject: the Iteration). The Ledger's Notes page lists every hint seen, newest first.
+ * exile_frontier:wake} (subject: the Iteration). The Ledger's Diary lists every hint seen, newest first.
  */
 public final class ExileHints {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -177,9 +178,9 @@ public final class ExileHints {
         if (next == null) return;
         HintsSeen seen = player.getData(SEEN);
         if (seen.has(next.id()) || !enabled()) return;
-        seen.add(next.id());
+        seen.add(next.id(), WorldCalendar.today(player.server));
         player.setData(SEEN, seen);
-        // written into the Ledger's Notes, never onto the screen (one-mod rule: no expository on-screen text)
+        // written into the Ledger's Diary, never onto the screen (one-mod rule: no expository on-screen text)
         com.cybersicilian.exile_core.ledger.Ledger.noted(player);
     }
 

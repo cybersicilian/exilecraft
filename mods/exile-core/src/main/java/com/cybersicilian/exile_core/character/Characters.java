@@ -203,12 +203,6 @@ public final class Characters {
         return Effects.combine(parts);
     }
 
-    /** The names of the flaws the character took at creation or woke to since (not its background's). */
-    public static List<String> flawNames(Player p) {
-        Map<String, Flaw> flaws = CharacterTable.flaws();
-        return p.getData(DATA).flaws.stream().filter(flaws::containsKey).map(f -> flaws.get(f).name()).toList();
-    }
-
     /** Whether the character carries a named verb ({@link CharacterVerbs}); read on both sides. */
     public static boolean has(Player p, String verb) { return p.getData(DATA).verbs.contains(verb); }
 

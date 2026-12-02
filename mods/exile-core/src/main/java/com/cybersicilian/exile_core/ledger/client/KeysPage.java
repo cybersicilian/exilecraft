@@ -43,7 +43,7 @@ final class KeysPage {
         c.header(tr("settings.keys_list"), x);
         KeyMapping[] all = Minecraft.getInstance().options.keyMappings.clone();
         Arrays.sort(all);
-        int listTop = search.draw(c.g(), c.font(), x, y + 18, LedgerCtx.w(), List.of(all), List.of(
+        int listTop = search.draw(c.g(), c.font(), x, y + 21, LedgerCtx.w(), List.of(all), List.of(
                 new Filter<>("state", "clash", Items.FLINT_AND_STEEL, tr("settings.keys_clashing"), KeysPage::clash),
                 new Filter<>("state", "changed", Items.NAME_TAG, tr("settings.keys_changed"), k -> !k.isDefault())), c.hot());
         search.focus(choosing == null);
@@ -70,7 +70,7 @@ final class KeysPage {
             boolean hover = c.mouseX() >= x && c.mouseX() < x + LedgerCtx.w() && c.mouseY() >= ry - 1 && c.mouseY() < ry + ROW - 1;
             Component keyText = k == choosing ? Component.literal("> ? <") : k.getTranslatedKeyMessage();
             int colour = k == choosing ? GOLD : clash(k) ? RED_INK : k.isDefault() ? INK : 0xFF3E6A2A;
-            String keyStr = c.font().plainSubstrByWidth(keyText.getString(), 54);
+            String keyStr = c.font().plainSubstrByWidth(keyText.getString(), LedgerCtx.w() / 3);
             int kw = c.font().width(keyStr);
             c.text(Component.literal(c.font().plainSubstrByWidth(Component.translatable(k.getName()).getString(), LedgerCtx.w() - kw - 8)),
                     x + 3, ry, INK);

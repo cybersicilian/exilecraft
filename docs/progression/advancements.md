@@ -88,7 +88,7 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `hidden` | Shown only once earned. Use it for nodes found by stumbling on their subject. |
 | `any` | `true`: any one criterion completes the node (default: all). |
 | `required` | Act tabs: counts toward opening the next act (default `true`). |
-| `notes` | Hint ids written into the Ledger's Notes when earned. |
+| `notes` | Hint ids written into the Ledger's Diary when earned. |
 | `flags` | Old Lead flags other systems ask for (`Progress.knows(player, "fire")`). New readers name the advancement. |
 | `exists` | Items that must be registered for the node to load (`neoforge:item_exists`): a node for content not built yet, such as an unbuilt boss's kill keyed on its core. Until then it is dropped, and a dropped `required` or `after` node counts as met, so it never blocks the act chain. Its children must carry the same `exists`; hang other nodes from it by `after`. |
 | `pillar` | Act tabs: required on every node, one of the ten pillars. Source only (never written to the generated files); the coverage check reads it. A trade node may carry one. |

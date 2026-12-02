@@ -53,6 +53,7 @@ public final class LedgerClient {
         NeoForge.EVENT_BUS.addListener(LedgerClient::ribbon);
         NeoForge.EVENT_BUS.addListener(LedgerClient::ribbonClick);
         NearbyPanel.init();
+        BodyPlates.init(modBus);
         NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
     }
 
@@ -70,7 +71,7 @@ public final class LedgerClient {
         PacketDistributor.sendToServer(new Ledger.Open());
     }
 
-    /** Called when the Ledger shows its Notes page. */
+    /** Called when the Ledger shows its Diary. */
     static void notesRead() { LedgerHud.notesRead(); }
 
     /** The Artificer's Bestiary in hand: the Ledger, opened on its Bestiary spread. */

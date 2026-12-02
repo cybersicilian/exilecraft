@@ -24,3 +24,11 @@ Dev-only camera tours of a fresh world, for judging world generation by eye. Not
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# After Wilderness, so src/alone's stand-ins for its features win (build.gradle).
+[[dependencies.${mod_id}]]
+    modId="exile_wilderness"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

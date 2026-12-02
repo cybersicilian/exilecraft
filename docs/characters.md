@@ -436,6 +436,10 @@ Species, flaws and feats carry the same `effects` object, combined per character
   its client; code anywhere asks `Characters.has(player, verb)`.
 - **trait_points**: extra points on the creation sheet.
 
+A species also needs a body for the Ledger's Body page: a plan in `tools/gui/body_plates.py` (run it to draw the plate;
+`--check` fails when one is missing), and the names of any parts that aren't a person's
+(`exile_core.body.part.<part>.<species>`). Without a plate it is drawn as a human.
+
 A species also takes `kin` (an Exile Legends faction id) and `regard` (`{"townsfolk": -25, "<faction id>": 10}`)
 (§ Prejudice), and `recommended` (background ids, § Backgrounds); all optional.
 

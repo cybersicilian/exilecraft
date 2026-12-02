@@ -116,7 +116,7 @@ final class SettingsPages {
                 case Head(String key) -> {
                     if (y == c.top()) {
                         c.header(tr("settings." + key), x);
-                        y += 18;
+                        y += 21;
                     } else {
                         c.text(tr("settings." + key), x, y + 2, FADED);
                         y += 13;

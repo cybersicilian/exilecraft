@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * The Ledger's running logs, each newest first: the Places found, land and buildings alike (#348), from the left page onto
- * the right; the Notes written instead of shown on screen; and the Fish caught (#350) with the waters fishing opens.
+ * the right; and the Fish caught (#350) with the waters fishing opens.
  */
 final class LogPages {
     private static final String[] COMPASS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
@@ -106,30 +106,6 @@ final class LogPages {
         if (d < 32) return tr("place_here");
         int octant = Math.floorMod(Math.round((float) (Math.toDegrees(Math.atan2(dx, -dz)) / 45.0)), 8);
         return tr("place_way", num(Math.round(d / 10.0) * 10.0), tr("dir." + COMPASS[octant]));
-    }
-
-    /** The first-steps hints, written down instead of shown on screen; the newest in ink, older ones faded. */
-    static void notes(LedgerCtx c) {
-        LedgerClient.notesRead();
-        c.header(tr("notes"), c.lx());
-        int x = c.lx(), y = c.top() + 20;
-        if (c.view().notes().isEmpty()) {
-            c.wrap(tr("no_notes"), x, y, FADED);
-            return;
-        }
-        boolean right = false, first = true;
-        for (String key : c.view().notes()) {
-            Component line = Component.literal("· ").append(Component.translatable(key));
-            int h = c.font().split(line, w()).size() * c.font().lineHeight;
-            if (y + h > c.bottom()) {
-                if (right) break;
-                right = true;
-                x = c.rx();
-                y = c.top();
-            }
-            y = c.wrap(line, x, y, first ? INK : FADED) + 4;
-            first = false;
-        }
     }
 
     private static Component fishName(FishingPage.Caught f) {

@@ -27,6 +27,9 @@ sourceSets.main.resources {
     if (!(project.findProperty('lensPack') ?: '').toString()) {
         exclude('data/minecraft/worldgen/structure/pillager_outpost_*.json')
         exclude('data/minecraft/worldgen/structure/stronghold_big.json')
+        // Exile Wilderness's ground made of Create, Quark and Expanded Delight blocks, stood in for by nothing (#1659):
+        // a configured feature naming a block that isn't there stops every world from loading.
+        srcDir('src/alone/resources')
     }
 }
 

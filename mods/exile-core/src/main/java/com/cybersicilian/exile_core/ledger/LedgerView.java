@@ -13,6 +13,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -35,13 +36,13 @@ import net.minecraft.server.level.ServerPlayer;
  * and only the unlocks already reached; the perk trees themselves never leave the server.
  */
 public record LedgerView(Self character, List<Card> offer, List<SkillPage> skills, List<FeatLine> feats,
-                         List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
+                         List<BackgroundLine> backgrounds, Meals meals, List<LedgerNotes.Note> notes,
                          List<TableLine> table, Home home,
                          List<LedgerPlaces.Place> places, BestiaryView bestiary, List<LibraryPage.Book> library) {
 
     public record Self(int level, double xp, double from, double to, int drafts, int[] attributes, int limbBonus,
                             int stamina, int carry, int mana,
-                            String background, String trait, String flaw, boolean flawOff, boolean canBuyFlaw, String ownFlaws) {}
+                            String species, String speciesText, String background, String kit, List<Trait> traits) {}
 
     public record Bonus(String text, String value) {}
 
@@ -139,12 +140,14 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Background bg = p.background() == null ? null : SkillTable.backgrounds().get(p.background());
         if (bg != null) {
             c.putString("bg", bg.name());
-            c.putString("trait", bg.kitText());
-            c.putString("flaw", bg.flawText());
+            c.putString("kit", bg.kitText());
         }
-        c.putBoolean("flaw_off", p.flawBoughtOff());
-        c.putBoolean("can_buy_flaw", bg != null && p.canBuyOffFlaw());
-        c.putString("own_flaws", String.join(", ", Characters.flawNames(player)));
+        Species species = Characters.species(player);
+        if (species != null) {
+            c.putString("species", species.name());
+            c.putString("species_text", species.text());
+        }
+        c.put("traits", Trait.write(player, p, bg));
         t.put("character", c);
 
         ListTag offer = new ListTag();
@@ -269,14 +272,15 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         m.put("recent", recent);
         t.put("meals", m);
 
-        // Notes: lines other systems wrote (a worker who quit, #694), then the first-steps hints this player has met,
-        // newest first, as translation keys (they were never shown on screen; the book is where they are written down)
+        // the Diary's notes: lines other systems wrote (a worker who quit, #694), then the first-steps hints this player has
+        // met, newest first, as translation keys with their day (never shown on screen; the book is where they are written)
         ListTag notes = new ListTag();
-        for (String key : LedgerNotes.of(player.server, Characters.id(player))) notes.add(net.minecraft.nbt.StringTag.valueOf(key));
-        List<String> seen = new ArrayList<>(player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN).ids());
+        for (LedgerNotes.Note n : LedgerNotes.of(player.server, Characters.id(player))) notes.add(n.save());
+        com.cybersicilian.exile_core.hints.HintsSeen met = player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN);
+        List<String> seen = new ArrayList<>(met.ids());
         for (int i = seen.size() - 1; i >= 0; i--) {
             com.cybersicilian.exile.rules.hints.Hint h = com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId(seen.get(i));
-            if (h != null) notes.add(net.minecraft.nbt.StringTag.valueOf(h.text()));
+            if (h != null) notes.add(new LedgerNotes.Note(h.text(), met.day(h.id()).orElse(LedgerNotes.UNDATED)).save());
         }
         t.put("notes", notes);
 
@@ -384,8 +388,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         if (attrs.length < Attribute.values().length) attrs = new int[Attribute.values().length];
         Self ch = new Self(c.getInt("level"), c.getDouble("xp"), c.getDouble("from"), c.getDouble("to"),
                 c.getInt("drafts"), attrs, c.getInt("limb"), c.getInt("stamina"), c.getInt("carry"), c.getInt("mana"),
-                c.contains("bg") ? c.getString("bg") : null, c.getString("trait"), c.getString("flaw"),
-                c.getBoolean("flaw_off"), c.getBoolean("can_buy_flaw"), c.getString("own_flaws"));
+                c.getString("species"), c.getString("species_text"), c.contains("bg") ? c.getString("bg") : null,
+                c.getString("kit"), Trait.read(c.getList("traits", Tag.TAG_COMPOUND)));
 
         List<SkillPage> skills = new ArrayList<>();
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
@@ -449,9 +453,9 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
                 m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent, m.getBoolean("needs_off"));
-        List<String> notes = new ArrayList<>();
-        ListTag nl = t.getList("notes", Tag.TAG_STRING);
-        for (int i = 0; i < nl.size(); i++) notes.add(nl.getString(i));
+        List<LedgerNotes.Note> notes = new ArrayList<>();
+        ListTag nl = t.getList("notes", Tag.TAG_COMPOUND);
+        for (int i = 0; i < nl.size(); i++) notes.add(LedgerNotes.Note.load(nl.getCompound(i)));
         List<TableLine> table = new ArrayList<>();
         ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));

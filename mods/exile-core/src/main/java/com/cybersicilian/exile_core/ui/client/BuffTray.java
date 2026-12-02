@@ -59,7 +59,7 @@ public final class BuffTray {
     }
 
     /** Good first, then neutral, then harmful; the longest lasting first in each. */
-    private static List<MobEffectInstance> buffs() {
+    public static List<MobEffectInstance> buffs() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return List.of();
         return mc.player.getActiveEffects().stream().filter(ClientHooks::shouldRenderEffect)
@@ -118,7 +118,8 @@ public final class BuffTray {
         g.renderTooltip(font, tip, Optional.empty(), event.getMouseX(), event.getMouseY());
     }
 
-    private static void cell(GuiGraphics g, MobEffectInstance e, int cx, int cy) {
+    /** A buff in its well with its time under it, at the top left of its cell. */
+    public static void cell(GuiGraphics g, MobEffectInstance e, int cx, int cy) {
         Minecraft mc = Minecraft.getInstance();
         int x = cx + (BuffLayout.CELL_W - BuffLayout.WELL) / 2, y = cy;
         boolean harm = rank(e) == 2;
@@ -159,12 +160,18 @@ public final class BuffTray {
         return MobEffectUtil.formatDuration(e, 1f, rate()).copy().withStyle(ChatFormatting.GRAY);
     }
 
-    /** Its name and level, its time, then each attribute it changes; with whatever other mods add. */
-    private static List<Component> tooltip(AbstractContainerScreen<?> s, MobEffectInstance e) {
+    /** Its name and level, its time, then each attribute it changes. */
+    public static List<Component> lines(MobEffectInstance e) {
         List<Component> lines = new ArrayList<>(List.of(title(e), clock(e)));
         MobEffect effect = e.getEffect().value();
         effect.createModifiers(e.getAmplifier(), (attribute, modifier) ->
                 lines.add(attribute.value().toComponent(modifier, TooltipFlag.NORMAL)));
+        return lines;
+    }
+
+    /** Its {@link #lines}, with whatever other mods add. */
+    private static List<Component> tooltip(AbstractContainerScreen<?> s, MobEffectInstance e) {
+        List<Component> lines = lines(e);
         return s instanceof EffectRenderingInventoryScreen<?> v ? ClientHooks.getEffectTooltip(v, e, lines) : lines;
     }
 
