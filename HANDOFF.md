@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:04 MST, by me: Rivers flow (Ian): the top two blocks of river-biome rivers are laid as running water in new chunks (11b0f27b, #1581); roads bridge running water. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:05 MST, by local-agent-mode-eng-journal: Welkin: the overworld's cloud banks gather only over ground, so floating islands, skylands and towers get no chunk-wide cloud walls; the deck crossing opens no terrain screen between y 256 and 296, tickets the far side'… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **No cloud walls round floating islands, and a smoother Welkin crossing** (Ian; 11b0f27b, [#1635](https://github.com/cybersicilian/exilecraft/issues/1635), [#1609](https://github.com/cybersicilian/exilecraft/issues/1609); [welkin.md](docs/welkin.md) § The cloud deck): built and unit tested, not seen in a client; that the banks are the boxes Ian saw is inferred from code.
+
 2026-12-02: **Rivers flow** (Ian; 11b0f27b, [#1581](https://github.com/cybersicilian/exilecraft/issues/1581); [worldgen.md](docs/worldgen.md) § Water): new chunks lay the top two blocks of river-biome rivers as running water; built and unit tested, not seen in a world.
 
 2026-12-02: **Favourite foods are learned by offering them** ([#1817](https://github.com/cybersicilian/exilecraft/issues/1817); [bestiary.md](docs/bestiary.md)): `bestiary/Diet`; a food used on a creature, or that it comes to, is recorded and is one study. `:exile-core:build` passed; not seen in a game.
@@ -89,21 +91,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **A Create contraption's storage is nearby storage; Tom's Simple Storage and Contraption Terminals are cut** ([#73](https://github.com/cybersicilian/exilecraft/issues/73); `compat/ContraptionStores`, `PackAnimals.addSource`, `storage/ItemsOnlyHandler`): riding or standing by a contraption puts its chests and vaults in the nearby panel, craft from nearby, porters and towns; items-only mounts keep the chest rule. Compiled, not seen in a client.
 
-2026-12-02: **F3 is an instrument roll in survival; the compass bar and map follow technology** (Ian; 28718c50, [#1789](https://github.com/cybersicilian/exilecraft/issues/1789); DESIGN-CALLS § Instruments). Unit tested, not seen in a client.
-
-2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
-
-2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
-
-2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
-
 2026-12-02: **Zombie villagers are zombie townsfolk** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id. Compiled, unit tested, not seen in a client.
 
 2026-12-02: **The playtest server is up on a fresh world** (Done 14:01, `PLAY_WORLD=playtest-2026-12-02`, the old `playtest` folder untouched; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` starts it with `PLAY_WORLD` set (the default is the old `playtest`), `stop`, `cmd TEXT`. While it runs it holds the game slot. Jars: buildMods of 2f72b600 (13:05) and Tide of 13:37; `fg27-test-all` has the same jars (checked byte for byte, but no client has joined yet). Later commits (#1807, #1708, #1812, #1815 and others) are not in them, so a newer `exile_core`, `exile_wilderness` or `exile_legends` must go to both. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 83 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 84 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -279,6 +273,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 14:05 MST** · local-agent-mode-eng-journal · `h-fcde14` — Welkin: the overworld's cloud banks gather only over ground, so floating islands, skylands and towers get no chunk-wide cloud walls; the deck crossing opens no terrain screen between y 256 and 296, tickets the far side's chunks ahead, and its fog closes evenl… **Next:** Look in a client (#1609, #1635): cross up and down walking, gliding and falling, with and without shaders; no bank round a floating island reaching 256, banks still over real mountains.
 - **2026-12-02 14:04 MST** · me (after claude-code) · `h-8e7ced` — Rivers flow (Ian): the top two blocks of river-biome rivers are laid as running water in new chunks (11b0f27b, #1581); roads bridge running water. **Next:** #1581: see a river in fresh chunks (ridden boat, bends, sea join).
 - **2026-12-02 14:04 MST** · local-agent-mode-eng-journal · `h-60bdda` — Item sprites redrawn to docs/sprite-style.md from ChatGPT sheets: 714 across Exile Core, Tide, Oritech, Monster Expansion and ten smaller mods (83da908e to 36727922). **Next:** See the sprites in a client; then, if Ian wants them, the kinds left out (#1794).
 - **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-7b4be3` — Reset for Ian ("Let's get all current changes wried in, reset the server and client"; "Fresh world").
