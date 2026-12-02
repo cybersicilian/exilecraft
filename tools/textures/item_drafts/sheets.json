@@ -923,7 +923,7 @@
     {"tide:item/midas_fishing_rod_cast": ["gold", "sunwort"]},
     {"tide:item/mirage_catfish": [["999999", "999999", "999999", "b0b0b0", "b0b0b0", "c1c1c1"], ["e1dfc7", "e1dfc7", "f3f1d2", "fff2cc", "fffdd8", "fffdd8"]]},
     {"tide:item/mirage_catfish_spawn_egg": [["999999", "b0b0b0", "e1dfc7", "f3f1d2", "fff2cc", "fffdd8"], ["3e76a3", "3e76a3", "4b98c4", "4b98c4", "63c9ff", "63c9ff"], ["2f457a", "2f457a", "2f457a", "2f457a", "355a8b", "355a8b"]]},
-    {"tide:item/netherite_fishing_rod": ["cast_iron", "cinderite"]},
+    {},
     {},
     {"tide:item/obsidian_fragment": ["ergot"]},
     {"tide:item/obsidian_pike": ["frostspine", "ergot"]},
