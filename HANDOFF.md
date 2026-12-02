@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 17:28 MST, by local-agent-mode-eng-journal: Floating islands in two kinds (13ee74de): exile_wilderness:sky_island, one structure type whose JSON is the kind. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 17:36 MST, by local-agent-mode-eng-journal: A lore-friendly calendar and a dated history. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -260,9 +260,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 17:36 MST** · local-agent-mode-eng-journal · `h-1912dc` — A lore-friendly calendar and a dated history. **Next:** #1641: the feasts do their verbs (bells aloud, Starfall Night shards from Act 1, Hearthwatch's Hollowed muster; Harvest Home is #1181's festival). **Issues:** opened #1641, #1642.
 - **2026-12-01 17:28 MST** · local-agent-mode-eng-journal · `h-e5da04` — Floating islands in two kinds (13ee74de): exile_wilderness:sky_island, one structure type whose JSON is the kind. **Next:** #1635 (one game slot, with #1606's boot): /locate the three structures, look at shape, aerie, waterfalls, Sky Isle biome and chunk seams; tune spacing/sizes in worldgen/structure_set and worldgen/str… **Issues:** opened #1635.
 - **2026-12-01 17:21 MST** · local-agent-mode-eng-journal · `h-8acb4b` — Ian's call that lore and places are generated together, DF-style, is now the contract for every lore generator: docs/lore-generation.md (06c56fe2). **Next:** #1632 first (pure rules: Land features and link kinds, Genesis/Founding/Wars reading them, JUnit history over a featured fixture map), then #1633 (site ledger, ledger-placed structures, landmark rost… **Issues:** opened #1632, #1633, #1634.
-- **2026-12-01 17:14 MST** · local-agent-mode-eng-journal · `h-5e1f11` — Places on the globe show as latitude, longitude and altitude (5c4a64c6). **Next:** #1629 (one game slot): one client look at BetterF3 and vanilla F3, the Ledger, the obituary, in the overworld, a lower layer, the Welkin and the End. **Issues:** opened #1629, #1630.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
