@@ -106,11 +106,12 @@ Each also owes:
 - a Lens tour stop;
 - a biome icon (#1261).
 
-### 3a. The ten already drafted (#1659)
+### 3a. The ten already drafted (#1659, built 2026-12-01)
 
 Blackmoss Fen, Heathmoor and Fogwood (Settling); Banded Scarps, Saltcrust Flats, Sinkwater Karst and Stormglass Erg
 (Frontier); Smokewater Hollows and Tusk Steppe (Hardlands); Stonewood Barrens (Outlands). Their designs are in
-biomes.md. They come first because other work already waits on them:
+biomes.md, with how they were built ("The ten ring biomes: as built"); `tools/gen_ring_biomes.py` writes them. They
+came first because other work already waited on them:
 
 - nine of the eighteen rare dye plants (dyes.md, #1536) grow in them;
 - gem homes (gemstones.md), such as the Saltcrust Flats' evaporites.

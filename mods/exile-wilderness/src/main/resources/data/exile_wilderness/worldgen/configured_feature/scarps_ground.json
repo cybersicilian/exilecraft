@@ -1,0 +1,113 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:banded_scarps",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1661,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:coarse_dirt"
+            },
+            {
+              "Name": "minecraft:gravel"
+            },
+            {
+              "Name": "minecraft:coarse_dirt"
+            }
+          ]
+        },
+        "depth": 1
+      }
+    ],
+    "strata": {
+      "depth": 48,
+      "dip": 3,
+      "bands": [
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "quark:shale"
+            }
+          },
+          "thickness": 3
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "create:limestone"
+            }
+          },
+          "thickness": 2
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "quark:jasper"
+            }
+          },
+          "thickness": 2
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "quark:shale"
+            }
+          },
+          "thickness": 2
+        },
+        {
+          "state": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 3,
+                "data": {
+                  "Name": "minecraft:deepslate"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "minecraft:tuff"
+                }
+              }
+            ]
+          },
+          "thickness": 1
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "create:limestone"
+            }
+          },
+          "thickness": 3
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "quark:jasper"
+            }
+          },
+          "thickness": 1
+        }
+      ]
+    }
+  }
+}

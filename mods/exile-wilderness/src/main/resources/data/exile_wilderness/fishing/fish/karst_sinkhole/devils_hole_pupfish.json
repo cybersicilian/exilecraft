@@ -1,0 +1,45 @@
+{
+  "fish": "tide:devils_hole_pupfish",
+  "bucket": "tide:devils_hole_pupfish_bucket",
+  "strength": 0.8,
+  "speed": 2.1,
+  "behavior": "jitter",
+  "size": {
+    "record_high_cm": 4.3,
+    "typical_high_cm": 2.6,
+    "typical_low_cm": 1.4
+  },
+  "display_data": {
+    "entity": "tide:devils_hole_pupfish",
+    "x": -0.12,
+    "y": 0.05
+  },
+  "selection_quality": 0.5,
+  "parent": "tide:devils_hole_pupfish",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 20
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/karst_sinkhole",
+      "radius": 8
+    }
+  ],
+  "selection_weight": 20
+}

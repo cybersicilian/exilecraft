@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:stormglass_erg",
+      "required": false
+    },
+    {
       "id": "minecraft:desert",
       "required": false
     },
