@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 15:21 MST, by local-agent-mode-eng-journal: Sprites redrawn to the style guide with ChatGPT (#1794): 2,379 skill/perk/modifier icons from 600 drafts (icon_drafts.py), 10 Tinkers tools (2,708 files), 86 larger sprites, 135 layered, animated and effect sprites. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 16:14 MST, by local-agent-mode-eng-journal: Packaged main at 486bdc41 (icons #1794, country rock #1775, redwoods #71, wave 9): all pack checks passed, buildMods with tests and Tide built, playtest server restarted on playtest-2026-12-02b (Done 16:09; world update… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -253,6 +253,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 16:14 MST** · local-agent-mode-eng-journal · `h-d2732f` — Packaged main at 486bdc41 (icons #1794, country rock #1775, redwoods #71, wave 9): all pack checks passed, buildMods with tests and Tide built, playtest server restarted on playtest-2026-12-02b (Done 16:09; world update 2 pregenerates again), fg27-test-all in… **Next:** Join the server with a client. **Issues:** opened #1841.
+- **2026-12-02 16:13 MST** · claude-code · `h-1eae61` — #1762 verified and closed: two Tinkers GameTest runs after cc00be37 log no tconstruct:modifiable tag error, and failures went from 22 to 4. **Next:** #1840 (data only: add post_conditions to the two gun loot modifiers). **Issues:** opened #1839, #1840; closed #1762.
 - **2026-12-02 15:21 MST** · local-agent-mode-eng-journal · `h-8256a3` — Sprites redrawn to the style guide with ChatGPT (#1794): 2,379 skill/perk/modifier icons from 600 drafts (icon_drafts.py), 10 Tinkers tools (2,708 files), 86 larger sprites, 135 layered, animated and effect sprites. **Next:** See them in a client (skill tree, Tinkers tools with an overlay, tinted vessels, strips); brew_bottles.py's placed bottles still follow the old vessels.
 - **2026-12-02 15:12 MST** · local-agent-mode-eng-journal · `h-f998b2` — 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). **Next:** #1837: verbs for the 70 wave 9 perks. **Issues:** opened #1837.
 - **2026-12-02 15:10 MST** · local-agent-mode-eng-journal · `h-753082` — Country rock (#1775, b23b8c4d) and rock landforms (#1783, 5b0ddce9) on main, GameTests pass; looks, seam and pack boot owed. **Next:** Ian: country-rock and microbiomes tours, pack boot, seam; say when the shade-moss tour may run.
@@ -261,8 +263,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-02 14:28 MST** · claude-code · `h-26c9b6` — Asked: rebuild everything so I can test it Ended with: Everything is rebuilt and installed in your "Exilecraft · everything (test)" profile, so you can play it now.
 - **2026-12-02 14:28 MST** · claude-code · `h-32e46d` — Asked: Loot in the sunken foundry and decorations should leverage the full extent (+1 follow-up request) Ended with: [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) is fixed and closed.
 - **2026-12-02 14:28 MST** · claude-code · `h-32243f` — Asked: [image] buffs and shit look shit (+1 follow-up request) Ended with: I've told [Test rebuild](#local_e4acd766-e9ea-4c21-ab6e-3e2df2d939f9) that my build and install are done, so it can start its own.
-- **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
-- **2026-12-02 14:28 MST** · claude-code · `h-332ca2` — Asked: The sunken foundry - if it doesn't have a clear exit to the surface level - should have a stair case Ended with: The Wake Hall (the sunken foundry's entrance) now gets a staircase to the surface whenever you can't walk from its door to open land.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
