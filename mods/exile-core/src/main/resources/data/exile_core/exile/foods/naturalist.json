@@ -1,14 +1,4 @@
 {
-  "naturalist:anglerfish": {
-    "calories": 180,
-    "carbs": 0,
-    "protein": 8,
-    "fat": 2,
-    "vitamins": 1,
-    "tier": "raw",
-    "group": "raw_fish",
-    "poison": 0.1
-  },
   "naturalist:bass": {
     "calories": 200,
     "carbs": 0,
@@ -19,16 +9,6 @@
     "group": "raw_fish",
     "poison": 0.1
   },
-  "naturalist:blobfish": {
-    "calories": 100,
-    "carbs": 0,
-    "protein": 4,
-    "fat": 2,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_fish",
-    "poison": 0.3
-  },
   "naturalist:bushmeat": {
     "calories": 240,
     "carbs": 0,
@@ -38,35 +18,6 @@
     "tier": "raw",
     "group": "raw_meat",
     "poison": 0.3
-  },
-  "naturalist:catfish": {
-    "calories": 200,
-    "carbs": 0,
-    "protein": 8,
-    "fat": 3,
-    "vitamins": 1,
-    "tier": "raw",
-    "group": "raw_fish",
-    "poison": 0.1
-  },
-  "naturalist:clam_meat": {
-    "calories": 90,
-    "carbs": 0,
-    "protein": 6,
-    "fat": 1,
-    "vitamins": 2,
-    "tier": "raw",
-    "group": "raw_fish",
-    "poison": 0.3
-  },
-  "naturalist:cooked_anglerfish": {
-    "calories": 280,
-    "carbs": 0,
-    "protein": 11,
-    "fat": 3,
-    "vitamins": 2,
-    "tier": "campfire",
-    "group": "cooked"
   },
   "naturalist:cooked_bass": {
     "calories": 300,
@@ -95,24 +46,6 @@
     "tier": "campfire",
     "group": "cooked"
   },
-  "naturalist:cooked_catfish": {
-    "calories": 300,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 5,
-    "vitamins": 2,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "naturalist:cooked_clam_meat": {
-    "calories": 160,
-    "carbs": 2,
-    "protein": 8,
-    "fat": 1,
-    "vitamins": 3,
-    "tier": "campfire",
-    "group": "cooked"
-  },
   "naturalist:cooked_crab_meat": {
     "calories": 200,
     "carbs": 0,
@@ -128,24 +61,6 @@
     "protein": 12,
     "fat": 4,
     "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "naturalist:cooked_duck": {
-    "calories": 360,
-    "carbs": 0,
-    "protein": 11,
-    "fat": 9,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "naturalist:cooked_egg": {
-    "calories": 160,
-    "carbs": 1,
-    "protein": 7,
-    "fat": 6,
-    "vitamins": 2,
     "tier": "campfire",
     "group": "cooked"
   },
@@ -200,16 +115,6 @@
     "carbs": 0,
     "protein": 9,
     "fat": 3,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_meat",
-    "poison": 0.3
-  },
-  "naturalist:duck": {
-    "calories": 240,
-    "carbs": 0,
-    "protein": 8,
-    "fat": 6,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",

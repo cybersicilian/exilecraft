@@ -255,3 +255,14 @@ The line, all on machines the pack already has:
 - **Verified from the jars (29 Nov):** Diesel's `fuel_type/*` read tags (`#c:diesel`, `#c:biodiesel`, ...), and
   Oritech's jar puts `oritech:still_diesel` in `#c:diesel`, so the engines burn Oritech's diesel. That settles the
   open check in Wave 3b above.
+
+## Loose ends of the tightening pass (2026-12-01, #1403)
+
+- **One chocolate cake, Bakery's.** `createaddition:chocolate_cake` merges into `bakery:chocolate_cake`; the spout
+  still fills a baked cake base with chocolate and gives Bakery's cake (a Create road to the same cake). The honey
+  cake has no twin and stays.
+- **One hazard concrete, MineTorio's.** Advanced Electricity's block is the same yellow and black striped block
+  without the paving floor's verb; it merges and its recipe is removed.
+- **Two transformers, not settled.** IE's steps between its LV and MV wire; Advanced Electricity's joins its high
+  voltage grid (made high voltage by its HV battery) to a low voltage one at 2% loss. Since the pylons carry IE's wire
+  (Ian, 1 Dec), whether the second grid still has a line to stand on needs a look in game.

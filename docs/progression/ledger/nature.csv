@@ -182,7 +182,7 @@ butterflies,butterflies:bud_*,"Flower buds (poppy, dandelion, tulips, orchid...)
 butterflies,butterflies:butterfly_book,Lepidopterist's Book,item,0,Filled from scrolls through the microscope,,,,keep,none,,"Kept as the bug collection log, not a guide: it fills in as you catch. Design call for Ian (rule 4, guide books are hidden)"
 butterflies,butterflies:butterfly_microscope,Lepidopterist's Microscope,block,2,"Spyglass (Act 2), stick and stone slab",,,,keep,none,,Decor 1 in a study; the Lepidopterist's job site
 butterflies,butterflies:butterfly_feeder,Butterfly Feeder,block,1,"Iron, bamboo and string",,farming,5,keep,none,,Automates breeding with one stack of the species' food
-butterflies,butterflies:silk,Silk,item,0,Silk moth cocoons (kills the moth),,tailoring,1,keep,none,,Crafts into string or paper and the butterfly banner pattern. Spider silk (Critters and Companions) is the same material: request a shared #c: silk tag (families/nature.md)
+butterflies,butterflies:silk,Silk,item,0,Silk moth cocoons (kills the moth),,tailoring,1,keep,none,,"The pack's one silk (#1403): string, paper, the butterfly banner pattern, the grappling hook and the silk lead. Jumping spiders and their cocoons drop it too, since Critters and Companions' silk is merged into it"
 butterflies,butterflies:butterfly_origami_*,Butterfly origami,block,0,Paper and dye,,,,keep,none,,Decor 1 (#exile_core:butterfly_origami)
 butterflies,butterflies:banner_pattern_butterfly,Butterfly banner pattern,item,0,Silk,,,,keep,none,,
 butterflies,butterflies:butterfly_pottery_sherd,Butterfly pottery sherd,item,0,The Lepidopterist's gift (hero of the village) and the grave,,,,keep,none,,In #minecraft:decorated_pot_sherds

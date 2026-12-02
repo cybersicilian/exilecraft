@@ -1,0 +1,22 @@
+{
+  "_comment": "Fauna (#1403): one cut bronze. A placed Mobs of Mythology cut bronze block drops Alloyed's cut bronze.",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "name": "alloyed:cut_bronze",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "mobs_of_mythology:blocks/cut_bronze_block",
+  "type": "minecraft:block"
+}

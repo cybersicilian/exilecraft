@@ -297,3 +297,32 @@ Every flagged fauna item and mob has a call (`check_purpose.py`; the uses below 
   stays is a call for Ian (gear's notes have the facts).
 - **Same name, different thing:** Species' ichor is the youth potion's base, bottled from the Mammutilation; Tinkers'
   ichor is a slime.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+`consolidate.py`'s list for fauna: 46 shared names or tags and one dead end. Same thing twice, now one:
+
+- **Catfish and blobfish.** Naturalist's two mobs lost their spawns to Alex's on 29 Nov (#426), but their raw catfish,
+  cooked catfish, blobfish and two buckets stayed `keep` with no source. They are `merge` rows onto Alex's. The cooked
+  catfish recipes are off; the cooked blobfish stays and is cooked from Alex's blobfish (overrides in
+  `data/naturalist/recipe`, since a cooking recipe's ingredient cannot be re-pointed by a swap, #1624); the two mobs'
+  tables give Alex's fish if one comes from a spawn egg.
+- **Silk.** Critters and Companions' silk is Bok's Butterflies' (nature's row; the earlier call shared a `c:silk` tag
+  no recipe read). The jumping spider and the silk cocoon drop it, the grappling hook and silk lead take it, and the
+  1-to-2 string recipe is off. Lost: the hook's anvil repair with silk, which names the old id in code.
+- **Clam chowder.** Spawn's is Crabber's Delight's. Spawn's pot recipe stays and gives Crabber's chowder from a cooked
+  clam, onion, potato and milk, so the pack's clam animal still makes it; its two grid recipes are off.
+- **Fish bones.** Alex's are Tide's fish bone (as Crabber's became on 29 Nov): the skelewag drops it, the pupfish
+  locator takes it, the bone meal recipe is off.
+- **Bronze.** Mobs of Mythology's ingot and block are `merge` rows onto Alloyed's (Almost Unified already unified
+  them; the rows said `keep`). The automaton's table and the two block tables name Alloyed's outright, the cut bronze
+  block (uncraftable once its only input was unified) merges into Alloyed's cut bronze, and the gear's recipe takes
+  `#c:ingots/bronze`. `bronze_block_cut` is a stray item model, not an item: `hide`.
+- **Bananas feed the apes.** `#alexsmobs:bananas` held only Alex's banana; Fish of Thieves' and Oritech's are in it.
+
+Not merged, with the reason: Alex's banana (the leaf drop and the gorilla's foraging name it in code); the river
+pearl beside Alex's Caves' pearl (Act 0 trade good against Act 4 abyssal goods; the otter's drop is code); the two
+sombreros (Core's vanity tag is built on Alex's, Simple Hats' comes from its bags in code); the maracas (each plays
+with its own mob); Spawn's sunflower, a crop that turns with the sun, beside vanilla's and Blooming Nature's.
+The dead end, the automaton gear, already had its verb (`AutomatonEntity` names it with taming and healing).
+The shared names that are different things, and the choices left for Ian, are in the pass's report.

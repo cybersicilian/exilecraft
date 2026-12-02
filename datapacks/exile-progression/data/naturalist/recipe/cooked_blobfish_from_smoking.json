@@ -1,0 +1,13 @@
+{
+  "_comment": "Fauna (#1403): Naturalist's blobfish is merged into Alex's Mobs' (the pack's blobfish, whose mob is the one that spawns), so the cooked blobfish is cooked from that. An override, since a cooking recipe's ingredient cannot be re-pointed by an ingredient swap (#1624).",
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "alexsmobs:blobfish"
+  },
+  "result": {
+    "id": "naturalist:cooked_blobfish"
+  }
+}

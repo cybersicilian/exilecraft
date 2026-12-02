@@ -5,5 +5,11 @@
       "id": "celestech:spodumene",
       "required": false
     }
+  ],
+  "remove": [
+    {
+      "id": "tfmg:raw_lithium",
+      "required": false
+    }
   ]
 }

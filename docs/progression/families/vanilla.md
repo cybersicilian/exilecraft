@@ -19,7 +19,8 @@ templates belong to the gear family, so this ledger has no rows for them.
   - Create: Let The Adventure Begin adds Create items to the mineshaft, bastion-treasure, buried-treasure,
     cartographer and fishing tables. My rewrites start from its versions.
   - Incendium's `minecraft:dispenser` uses a bow. My dispenser recipe replaces it.
-  - Oritech's `blocks/jungle_leaves` adds bananas. I left it alone, so it stays as Oritech wrote it.
+  - Oritech's `blocks/jungle_leaves` adds bananas. The pack's table is NeoForge's plus that pool, and since 1 Dec
+    (#1403) the pool gives `fishofthieves:banana`, the pack's one banana.
 - **Already done elsewhere**, recorded here and not redone:
   - Exile Core: no vanilla XP (`VanillaXpRemoval`) and no brewing-stand recipe (Core's
     `data/minecraft/recipe/brewing_stand.json`).

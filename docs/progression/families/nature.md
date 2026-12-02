@@ -492,3 +492,14 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
 - **Same name, different thing:** the growth accelerators. AE2's speeds the budding quartz beside it; Mystical
   Agriculture's one kept accelerator grows the plant above it. Both read "Growth Accelerator" at Act 7, since Exile
   Core's lang shortened the second's name.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **One silk.** `butterflies:silk` is the pack's silk and Critters and Companions' spider silk is merged into it
+  (fauna's row), so the earlier default, a shared `c:silk` tag, is superseded: no recipe read the tag.
+- **Not merges:** the bee nests (Complicated Bees' holds a species), the drones, the microscopes and calendars (Deco
+  Craft's are props), the two watering cans (Meadow's wooden can wears out and is refilled at Act 0; Mystical
+  Agriculture's is the Act 7 can of bronze and star grit), Dynamic Trees' mangrove seed beside vanilla's propagule (every vanilla
+  sapling has a seed; only this pair shares a name), and the island mango's leaves beside the grafted mango's (two
+  varieties of one family, on one wood, with one fruit).
+- **Left for Ian:** three sunflowers (vanilla's, Blooming Nature's and Spawn's crop); facts in the pass's report.

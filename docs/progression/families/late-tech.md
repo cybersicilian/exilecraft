@@ -179,11 +179,12 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 - **gear**: Tinkers modifiers to carry on Oritech's drill head and jetpack module, and a magnetic-anchor boots modifier;
   no vacuum-breathing helmet modifier (the hermetic seal implant is the one way); Tinkers rows for adamant, duratium and
   titanium alloy if they are to be gear.
-- **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (adds `oritech:banana`); mining-tier tags so
+- **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (done; since 1 Dec its banana pool gives
+  `fishofthieves:banana`, which `oritech:banana` merges into, #1403); mining-tier tags so
   ilmenite and spodumene (tagged `needs_iron_tool`) and platinum need the Act 8 tier.
 - **create-power**: CelesTech's kinetic transducers are cut for Crafts and Additions; check Diesel Generators against
   Oritech's fuel generator (done: Oritech's is cut); decide design call 8 with me.
-- **food**: calories for `oritech:banana`; Creating Space's space food is cut, so Act 9 rations are the food family's.
+- **food**: `oritech:banana` is merged into Fish of Thieves' banana (1 Dec), so its food row is dead; Creating Space's space food is cut, so Act 9 rations are the food family's.
 - **vehicles**: Cosmonautics rides on Aeronautics and Sable: keep them reaching Act 9; the vehicles table's
   "9 | CelesTech rockets" becomes Cosmonautics rockets.
 - **docs**: `docs/wiring.md` gains CelesTech and Cosmonautics rows (machine_xp and skill_xp now exist); the design's
@@ -374,3 +375,7 @@ Look-alikes in the Move pillar, read from the jars and the Oritech fork's source
 - **Vector Thruster: one name, two engines, both kept.** Cosmonautics' is a steerable liquid rocket engine (redstone
   on its sides tilts the nozzle; rocket thruster plus redstone); Create Propulsion's is the ion thruster that yaws and
   pitches on FE. `rocketnautics:vector_thruster` has its own row with that verb. A rename is the coordinator's.
+- **Loose ends (2026-12-01, #1403).** One banana: `oritech:banana` merges into `fishofthieves:banana` (the default
+  DESIGN-CALLS left for this family), and jungle leaves shake down that one. Oritech's steel and electrum dust have no
+  job (nothing took them but the smelt back), so the grinder and pulverizer recipes that made them from ingots are
+  removed. Same name, different thing, left for a rename: CelesTech's and Oritech's "Foundry", Cyberspace's "Wrench".
