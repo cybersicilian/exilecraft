@@ -4,6 +4,22 @@
   "warp": 96,
   "anchors_per_biome": 2,
   "unlisted_from": 3,
+  "country_rock": {
+    "floor": 32,
+    "since": 2,
+    "rocks": {
+      "minecraft:stone": 2,
+      "minecraft:granite": 3,
+      "minecraft:diorite": 2,
+      "minecraft:andesite": 2,
+      "minecraft:tuff": 2,
+      "minecraft:smooth_basalt": 2,
+      "minecraft:sandstone": 2,
+      "create:limestone": 3,
+      "quark:shale": 2,
+      "bloomingnature:cragstone": 2
+    }
+  },
   "slot_sharing": {
     "ecoregion_size": 640,
     "reach": 0.45,
