@@ -1,0 +1,19 @@
+package com.cybersicilian.exile_core.mixin.character;
+
+import com.cybersicilian.exile_core.character.client.SleeperSkins;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.PlayerSkin;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** A sleeper with a built look wears it instead of the account skin, on every client (docs/characters.md). */
+@Mixin(AbstractClientPlayer.class)
+public abstract class SleeperSkinMixin {
+    @Inject(method = "getSkin", at = @At("RETURN"), cancellable = true)
+    private void exile$sleeperLook(CallbackInfoReturnable<PlayerSkin> cir) {
+        PlayerSkin look = SleeperSkins.skin((AbstractClientPlayer) (Object) this, cir.getReturnValue());
+        if (look != null) cir.setReturnValue(look);
+    }
+}

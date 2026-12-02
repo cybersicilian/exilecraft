@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
@@ -34,8 +35,9 @@ public final class CharacterNet {
 
     // ---- server to client ------------------------------------------------------------------------------------------
 
+    /** A species as the sheet shows it; {@code scale} is its body's height against a Human's (Smallfolk 0.5). */
     public record SpeciesLine(String id, String name, String text, String verb, String verbText, String price,
-                              String priceText, String culture, int points) {}
+                              String priceText, String culture, int points, float scale) {}
 
     public record BackgroundLine(String id, String name, String headStart, String traitText, String flaw, String flawText) {}
 
@@ -48,14 +50,14 @@ public final class CharacterNet {
         public static final StreamCodec<FriendlyByteBuf, CreationView> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.first);
             list(b, v.species, (o, s) -> strings(o, s.id, s.name, s.text, s.verb, s.verbText, s.price, s.priceText, s.culture)
-                    .writeVarInt(s.points));
+                    .writeVarInt(s.points).writeFloat(s.scale));
             list(b, v.backgrounds, (o, g) -> strings(o, g.id, g.name, g.headStart, g.traitText, g.flaw, g.flawText));
             list(b, v.feats, (o, l) -> strings(o, l.id, l.name, l.text));
             list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text));
             b.writeVarInt(v.maxBoons);
             b.writeVarInt(v.maxFlaws);
         }, b -> new CreationView(b.readBoolean(),
-                list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt())),
+                list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat())),
                 list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
@@ -118,7 +120,9 @@ public final class CharacterNet {
             strings(b, c.sheet.name(), c.sheet.species(), c.sheet.background());
             list(b, c.sheet.boons(), FriendlyByteBuf::writeUtf);
             list(b, c.sheet.flaws(), FriendlyByteBuf::writeUtf);
-        }, b -> new Create(new Sheet(s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s))));
+            CharacterData.writeLook(b, c.sheet.look());
+        }, b -> new Create(new Sheet(s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s),
+                CharacterData.readLook(b))));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -170,7 +174,7 @@ public final class CharacterNet {
     static void openCreation(ServerPlayer p, boolean first) {
         List<SpeciesLine> species = new ArrayList<>();
         for (Species s : CharacterTable.species().values()) species.add(new SpeciesLine(s.id(), s.name(), s.text(), s.verb(),
-                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints()));
+                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s)));
         List<BackgroundLine> backgrounds = new ArrayList<>();
         for (Background b : SkillTable.backgrounds().values()) backgrounds.add(new BackgroundLine(b.id(), b.name(),
                 headStart(b), b.traitText(), b.flaw(), b.flawText()));
@@ -179,6 +183,15 @@ public final class CharacterNet {
         List<Line> flaws = new ArrayList<>();
         for (Flaw f : CharacterTable.flaws().values()) if (f.pickable()) flaws.add(new Line(f.id(), f.name(), f.text()));
         ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS));
+    }
+
+    /** A species' height against a Human's, from its scale modifiers (added to the base scale of 1). */
+    private static float scale(Species s) {
+        double scale = 1;
+        for (Effects.AttributeMod m : s.effects().attributes()) {
+            if (m.attribute().equals("minecraft:generic.scale") && m.operation() == Effects.Operation.ADD_VALUE) scale += m.amount();
+        }
+        return (float) Math.max(0.1, scale);
     }
 
     private static String headStart(Background b) {

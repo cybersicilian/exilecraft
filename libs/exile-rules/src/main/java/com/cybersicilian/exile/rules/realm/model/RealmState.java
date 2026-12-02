@@ -14,7 +14,7 @@ import java.util.function.Function;
 public record RealmState(int version, int turn, int nextId, List<Holding> holdings, List<House> houses,
                          List<Person> people, List<Lineage> lineages, List<Claim> claims, List<Grudge> grudges,
                          List<War> wars, List<Pact> pacts, List<PendingSiege> pending, List<Artifact> artifacts,
-                         List<Site> sites, List<Beast> beasts, DeJure deJure) {
+                         List<Site> sites, List<Beast> beasts, List<Plot> plots, DeJure deJure) {
     public RealmState {
         holdings = List.copyOf(holdings);
         houses = List.copyOf(houses);
@@ -28,6 +28,7 @@ public record RealmState(int version, int turn, int nextId, List<Holding> holdin
         artifacts = List.copyOf(artifacts);
         sites = List.copyOf(sites);
         beasts = List.copyOf(beasts);
+        plots = List.copyOf(plots);
     }
 
     /** Throws if any list is out of order or holds a duplicate key. */
@@ -41,6 +42,7 @@ public record RealmState(int version, int turn, int nextId, List<Holding> holdin
         byId(artifacts, Artifact::id, "artifacts");
         byId(sites, Site::id, "sites");
         byId(beasts, Beast::id, "beasts");
+        byId(plots, Plot::id, "plots");
         strict(claims, Claim.ORDER, "claims");
         strict(pacts, Pact.ORDER, "pacts");
         strict(pending, PendingSiege.ORDER, "pending");

@@ -1,0 +1,788 @@
+{
+  "tones": [
+    {
+      "id": "fair",
+      "name": "Fair",
+      "swatch": "#e8b496",
+      "species": [],
+      "eyes": [
+        "brown",
+        "blue",
+        "green"
+      ],
+      "body": "exile_commons:textures/entity/folk/body/fair_{eyes}_{sex}.png"
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "swatch": "#da9e7c",
+      "species": [],
+      "eyes": [
+        "brown",
+        "blue",
+        "green"
+      ],
+      "body": "exile_commons:textures/entity/folk/body/light_{eyes}_{sex}.png"
+    },
+    {
+      "id": "tan",
+      "name": "Tan",
+      "swatch": "#c68c64",
+      "species": [],
+      "eyes": [
+        "brown",
+        "blue",
+        "green"
+      ],
+      "body": "exile_commons:textures/entity/folk/body/tan_{eyes}_{sex}.png"
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "swatch": "#a8744e",
+      "species": [],
+      "eyes": [
+        "brown",
+        "blue",
+        "green"
+      ],
+      "body": "exile_commons:textures/entity/folk/body/olive_{eyes}_{sex}.png"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "swatch": "#82543a",
+      "species": [],
+      "eyes": [
+        "brown",
+        "blue",
+        "green"
+      ],
+      "body": "exile_commons:textures/entity/folk/body/brown_{eyes}_{sex}.png"
+    },
+    {
+      "id": "deep",
+      "name": "Deep",
+      "swatch": "#5c3a2a",
+      "species": [],
+      "eyes": [
+        "brown",
+        "blue",
+        "green"
+      ],
+      "body": "exile_commons:textures/entity/folk/body/deep_{eyes}_{sex}.png"
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "swatch": "#5a723e",
+      "species": [
+        "mosskin"
+      ],
+      "eyes": [
+        "amber",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/moss_{eyes}_{sex}.png"
+    },
+    {
+      "id": "lichen",
+      "name": "Lichen",
+      "swatch": "#7a845e",
+      "species": [
+        "mosskin"
+      ],
+      "eyes": [
+        "amber",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/lichen_{eyes}_{sex}.png"
+    },
+    {
+      "id": "fern",
+      "name": "Fern",
+      "swatch": "#407246",
+      "species": [
+        "mosskin"
+      ],
+      "eyes": [
+        "amber",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/fern_{eyes}_{sex}.png"
+    },
+    {
+      "id": "brass",
+      "name": "Brass",
+      "swatch": "#b08432",
+      "species": [
+        "wrought"
+      ],
+      "eyes": [
+        "lamp",
+        "glass"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/brass_{eyes}_{sex}.png"
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "swatch": "#a8603a",
+      "species": [
+        "wrought"
+      ],
+      "eyes": [
+        "lamp",
+        "glass"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/copper_{eyes}_{sex}.png"
+    },
+    {
+      "id": "gunmetal",
+      "name": "Gunmetal",
+      "swatch": "#767a80",
+      "species": [
+        "wrought"
+      ],
+      "eyes": [
+        "lamp",
+        "glass"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/gunmetal_{eyes}_{sex}.png"
+    },
+    {
+      "id": "tide",
+      "name": "Tide",
+      "swatch": "#3a7280",
+      "species": [
+        "tidekin"
+      ],
+      "eyes": [
+        "sea",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/tide_{eyes}_{sex}.png"
+    },
+    {
+      "id": "kelp",
+      "name": "Kelp",
+      "swatch": "#3e725c",
+      "species": [
+        "tidekin"
+      ],
+      "eyes": [
+        "sea",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/kelp_{eyes}_{sex}.png"
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "swatch": "#a6b6be",
+      "species": [
+        "tidekin"
+      ],
+      "eyes": [
+        "sea",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/pearl_{eyes}_{sex}.png"
+    },
+    {
+      "id": "starlit",
+      "name": "Starlit",
+      "swatch": "#8a82a8",
+      "species": [
+        "starborn"
+      ],
+      "eyes": [
+        "violet",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/starlit_{eyes}_{sex}.png"
+    },
+    {
+      "id": "moonpale",
+      "name": "Moonpale",
+      "swatch": "#b6bac4",
+      "species": [
+        "starborn"
+      ],
+      "eyes": [
+        "violet",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/moonpale_{eyes}_{sex}.png"
+    },
+    {
+      "id": "dawn",
+      "name": "Dawn",
+      "swatch": "#c69e9c",
+      "species": [
+        "starborn"
+      ],
+      "eyes": [
+        "violet",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/dawn_{eyes}_{sex}.png"
+    },
+    {
+      "id": "ash",
+      "name": "Ash",
+      "swatch": "#62606a",
+      "species": [
+        "duskfolk"
+      ],
+      "eyes": [
+        "pale",
+        "amber"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/ash_{eyes}_{sex}.png"
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "swatch": "#5a4c6e",
+      "species": [
+        "duskfolk"
+      ],
+      "eyes": [
+        "pale",
+        "amber"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/dusk_{eyes}_{sex}.png"
+    },
+    {
+      "id": "umber",
+      "name": "Umber",
+      "swatch": "#624638",
+      "species": [
+        "duskfolk"
+      ],
+      "eyes": [
+        "pale",
+        "amber"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/umber_{eyes}_{sex}.png"
+    },
+    {
+      "id": "cinder",
+      "name": "Cinder",
+      "swatch": "#4e322c",
+      "species": [
+        "cinderborn"
+      ],
+      "eyes": [
+        "ember",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/cinder_{eyes}_{sex}.png"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "swatch": "#8c3018",
+      "species": [
+        "cinderborn"
+      ],
+      "eyes": [
+        "ember",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/ember_{eyes}_{sex}.png"
+    },
+    {
+      "id": "slag",
+      "name": "Slag",
+      "swatch": "#5e5450",
+      "species": [
+        "cinderborn"
+      ],
+      "eyes": [
+        "ember",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/slag_{eyes}_{sex}.png"
+    },
+    {
+      "id": "granite",
+      "name": "Granite",
+      "swatch": "#787270",
+      "species": [
+        "graven"
+      ],
+      "eyes": [
+        "amber",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/granite_{eyes}_{sex}.png"
+    },
+    {
+      "id": "sandstone",
+      "name": "Sandstone",
+      "swatch": "#b09060",
+      "species": [
+        "graven"
+      ],
+      "eyes": [
+        "amber",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/sandstone_{eyes}_{sex}.png"
+    },
+    {
+      "id": "basalt",
+      "name": "Basalt",
+      "swatch": "#3e434a",
+      "species": [
+        "graven"
+      ],
+      "eyes": [
+        "amber",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/basalt_{eyes}_{sex}.png"
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "swatch": "#c6c2cc",
+      "species": [
+        "shardborn"
+      ],
+      "eyes": [
+        "violet",
+        "sea"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/quartz_{eyes}_{sex}.png"
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "swatch": "#764e98",
+      "species": [
+        "shardborn"
+      ],
+      "eyes": [
+        "violet",
+        "sea"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/amethyst_{eyes}_{sex}.png"
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "swatch": "#428c72",
+      "species": [
+        "shardborn"
+      ],
+      "eyes": [
+        "violet",
+        "sea"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/jade_{eyes}_{sex}.png"
+    },
+    {
+      "id": "abyss",
+      "name": "Abyss",
+      "swatch": "#30505e",
+      "species": [
+        "deep_one"
+      ],
+      "eyes": [
+        "sea",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/abyss_{eyes}_{sex}.png"
+    },
+    {
+      "id": "brine",
+      "name": "Brine",
+      "swatch": "#4c6e52",
+      "species": [
+        "deep_one"
+      ],
+      "eyes": [
+        "sea",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/brine_{eyes}_{sex}.png"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "swatch": "#984a28",
+      "species": [
+        "kobold"
+      ],
+      "eyes": [
+        "gold",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/rust_{eyes}_{sex}.png"
+    },
+    {
+      "id": "ochre",
+      "name": "Ochre",
+      "swatch": "#aa7c2e",
+      "species": [
+        "kobold"
+      ],
+      "eyes": [
+        "gold",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/ochre_{eyes}_{sex}.png"
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "swatch": "#7e4632",
+      "species": [
+        "umvuthana"
+      ],
+      "eyes": [
+        "brown",
+        "amber"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/clay_{eyes}_{sex}.png"
+    },
+    {
+      "id": "ebony",
+      "name": "Ebony",
+      "swatch": "#463026",
+      "species": [
+        "umvuthana"
+      ],
+      "eyes": [
+        "brown",
+        "amber"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/ebony_{eyes}_{sex}.png"
+    },
+    {
+      "id": "pink",
+      "name": "Pink",
+      "swatch": "#c4746e",
+      "species": [
+        "piglin"
+      ],
+      "eyes": [
+        "brown",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/pink_{eyes}_{sex}.png"
+    },
+    {
+      "id": "bristle",
+      "name": "Bristle",
+      "swatch": "#a6724e",
+      "species": [
+        "piglin"
+      ],
+      "eyes": [
+        "brown",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/bristle_{eyes}_{sex}.png"
+    },
+    {
+      "id": "void",
+      "name": "Void",
+      "swatch": "#2a2034",
+      "species": [
+        "endling"
+      ],
+      "eyes": [
+        "void",
+        "violet"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/void_{eyes}_{sex}.png"
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "swatch": "#3c2c6c",
+      "species": [
+        "endling"
+      ],
+      "eyes": [
+        "void",
+        "violet"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/warp_{eyes}_{sex}.png"
+    },
+    {
+      "id": "pallid",
+      "name": "Pallid",
+      "swatch": "#8a8e94",
+      "species": [
+        "illager"
+      ],
+      "eyes": [
+        "grey",
+        "brown"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/pallid_{eyes}_{sex}.png"
+    },
+    {
+      "id": "sallow",
+      "name": "Sallow",
+      "swatch": "#a69e84",
+      "species": [
+        "illager"
+      ],
+      "eyes": [
+        "grey",
+        "brown"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/sallow_{eyes}_{sex}.png"
+    }
+  ],
+  "eyes": [
+    {
+      "id": "brown",
+      "name": "Brown",
+      "colour": "#4a3020"
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "colour": "#3c6aa0"
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "colour": "#467a4a"
+    },
+    {
+      "id": "amber",
+      "name": "Amber",
+      "colour": "#b07418"
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "colour": "#70767c"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "colour": "#7a52b4"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "colour": "#f08a28"
+    },
+    {
+      "id": "pale",
+      "name": "Pale",
+      "colour": "#dce4e8"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "colour": "#dcb432"
+    },
+    {
+      "id": "sea",
+      "name": "Sea",
+      "colour": "#2c9890"
+    },
+    {
+      "id": "void",
+      "name": "Void",
+      "colour": "#d27cf8"
+    },
+    {
+      "id": "red",
+      "name": "Red",
+      "colour": "#b02424"
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp",
+      "colour": "#fae27a"
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "colour": "#b8d8e6"
+    }
+  ],
+  "hair": [
+    {
+      "id": "cropped",
+      "name": "Cropped",
+      "texture": "exile_commons:textures/entity/folk/hair/cropped.png"
+    },
+    {
+      "id": "parted",
+      "name": "Parted",
+      "texture": "exile_commons:textures/entity/folk/hair/parted.png"
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "texture": "exile_commons:textures/entity/folk/hair/bob.png"
+    },
+    {
+      "id": "long",
+      "name": "Long",
+      "texture": "exile_commons:textures/entity/folk/hair/long.png"
+    },
+    {
+      "id": "tied",
+      "name": "Tied",
+      "texture": "exile_commons:textures/entity/folk/hair/tied.png"
+    },
+    {
+      "id": "curly",
+      "name": "Curly",
+      "texture": "exile_commons:textures/entity/folk/hair/curly.png"
+    },
+    {
+      "id": "balding",
+      "name": "Balding",
+      "texture": "exile_commons:textures/entity/folk/hair/balding.png"
+    },
+    {
+      "id": "braid",
+      "name": "Braid",
+      "texture": "exile_commons:textures/entity/folk/hair/braid.png"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "texture": "exile_commons:textures/entity/folk/hair/bun.png"
+    },
+    {
+      "id": "cropped_beard",
+      "name": "Cropped beard",
+      "texture": "exile_commons:textures/entity/folk/hair/cropped_beard.png"
+    }
+  ],
+  "hair_colours": [
+    {
+      "id": "black",
+      "name": "Black",
+      "colour": "#483730"
+    },
+    {
+      "id": "dark_brown",
+      "name": "Dark brown",
+      "colour": "#735348"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "colour": "#ac7553"
+    },
+    {
+      "id": "chestnut",
+      "name": "Chestnut",
+      "colour": "#d9804c"
+    },
+    {
+      "id": "auburn",
+      "name": "Auburn",
+      "colour": "#f56b3e"
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "colour": "#ffa548"
+    },
+    {
+      "id": "sandy",
+      "name": "Sandy",
+      "colour": "#ffd683"
+    },
+    {
+      "id": "blond",
+      "name": "Blond",
+      "colour": "#ffffb7"
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "colour": "#eeeee7"
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "colour": "#ffffff"
+    },
+    {
+      "id": "moss_green",
+      "name": "Moss green",
+      "colour": "#80b753"
+    },
+    {
+      "id": "kelp",
+      "name": "Kelp",
+      "colour": "#48b79b"
+    },
+    {
+      "id": "frost",
+      "name": "Frost",
+      "colour": "#d2f5ff"
+    },
+    {
+      "id": "flame",
+      "name": "Flame",
+      "colour": "#ff6e30"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "colour": "#b764ee"
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "colour": "#485aa5"
+    }
+  ],
+  "outfits": [
+    {
+      "id": "commoner_linen",
+      "name": "Linen",
+      "texture": "exile_commons:textures/entity/folk/outfit/commoner_linen.png",
+      "slim": "exile_commons:textures/entity/folk/outfit/commoner_linen_slim.png"
+    },
+    {
+      "id": "commoner_tunic",
+      "name": "Tunic",
+      "texture": "exile_commons:textures/entity/folk/outfit/commoner_tunic.png",
+      "slim": "exile_commons:textures/entity/folk/outfit/commoner_tunic_slim.png"
+    },
+    {
+      "id": "commoner_jerkin",
+      "name": "Jerkin",
+      "texture": "exile_commons:textures/entity/folk/outfit/commoner_jerkin.png",
+      "slim": "exile_commons:textures/entity/folk/outfit/commoner_jerkin_slim.png"
+    },
+    {
+      "id": "commoner_smock",
+      "name": "Smock",
+      "texture": "exile_commons:textures/entity/folk/outfit/commoner_smock.png",
+      "slim": "exile_commons:textures/entity/folk/outfit/commoner_smock_slim.png"
+    },
+    {
+      "id": "commoner_dress",
+      "name": "Dress",
+      "texture": "exile_commons:textures/entity/folk/outfit/commoner_dress.png",
+      "slim": "exile_commons:textures/entity/folk/outfit/commoner_dress_slim.png"
+    },
+    {
+      "id": "commoner_kirtle",
+      "name": "Kirtle",
+      "texture": "exile_commons:textures/entity/folk/outfit/commoner_kirtle.png",
+      "slim": "exile_commons:textures/entity/folk/outfit/commoner_kirtle_slim.png"
+    }
+  ]
+}

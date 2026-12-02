@@ -5,156 +5,194 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import com.cybersicilian.exile.rules.Naming;
-import com.cybersicilian.exile.rules.character.Sheet;
-import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_core.character.CharacterNet;
-import com.cybersicilian.exile_core.character.CharacterNet.BackgroundLine;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
-import com.cybersicilian.exile_core.character.CharacterNet.SpeciesLine;
-import com.cybersicilian.exile_core.naming.PeopleNames;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The sleeper's file (docs/characters.md): one sheet with four ruled columns, Species, Background, Boons and Flaws,
- * a name with a roll from the species' people, and what the hovered entry does written underneath. Everything starts
- * filled in (the first species and background, a rolled name), so Wake is one click away.
+ * The sleeper's file (docs/characters.md, The creation sheet), laid out as a party-RPG character creator: page tabs
+ * across the top (Species, Background, Traits, Look), the page's choices on the left, the sleeper itself in the middle
+ * on its pod's plinth (drag to turn; the hovered choice written out under it), and its character sheet on the right,
+ * with the name. Everything starts filled in, so Wake works from any page; Next walks the pages in order, and Roll all
+ * draws a whole sleeper at random.
  */
 final class CreationScreen extends Screen {
     static final int LEATHER_DARK = 0xFF1E120A;
+    private static final int MARGIN = 20, GUTTER = 10, TAB_H = 16;
 
-    private final CharacterNet.CreationView view;
-    private final Random rng = new Random();
-    private SpeciesLine species;
-    private BackgroundLine background;
-    private final Set<String> boons = new LinkedHashSet<>(), flaws = new LinkedHashSet<>();
+    private enum Page {
+        SPECIES("species"), BACKGROUND("background"), TRAITS("traits"), LOOK("look");
+        final String key;
+
+        Page(String key) { this.key = key; }
+
+        Component label() { return Component.translatable("exile_core.creation." + key); }
+    }
+
+    private final Draft draft;
+    private final Figure figure = new Figure();
+    private final SheetPanel sheet;
+    private final LookPage look;
+    private Page page = Page.SPECIES;
+    private final List<PaperList> lists = new ArrayList<>();
     private EditBox name;
-    private Button wake;
-    private final List<PaperList> columns = new ArrayList<>();
-    /** The entry whose text the foot of the sheet shows: kind and id ("species:human"). */
+    private Button wake, next;
+    /** The entry whose text the foot of the figure shows: kind and id ("species:human"), or null. */
     private String focus;
-    /** The last rolled name: while the field still holds it, picking another species rolls one from its people. */
-    private String lastRoll = "";
+    private boolean turning;
+    // Laid out by init: the tab strip, the three columns, and the top and bottom of the columns.
+    private int tabsX, tabsY, top, bottom, leftX, leftW, midX0, midX1, rightX, rightW;
 
     CreationScreen(CharacterNet.CreationView view) {
         super(Component.translatable(view.first() ? "exile_core.creation.title_first" : "exile_core.creation.title"));
-        this.view = view;
-        species = view.species().isEmpty() ? null : view.species().get(0);
-        background = view.backgrounds().isEmpty() ? null : view.backgrounds().get(0);
-        focus = species == null ? null : "species:" + species.id();
+        draft = new Draft(view);
+        sheet = new SheetPanel(draft);
+        look = new LookPage(draft);
     }
 
     @Override
     protected void init() {
-        String typed = name == null ? rollName() : name.getValue();
-        name = new EditBox(font, 52, 34, 170, 16, Component.translatable("exile_core.creation.name"));
+        int titleW = (int) (font.width(title) * 1.25f);
+        int tabsW = 0;
+        for (Page p : Page.values()) tabsW += font.width(p.label()) + 18;
+        boolean oneRow = MARGIN + titleW + 16 + tabsW <= width - MARGIN;
+        tabsX = oneRow ? MARGIN + titleW + 16 : MARGIN;
+        tabsY = oneRow ? 14 : 30;
+        top = tabsY + TAB_H + 10;
+        bottom = height - 48;   // room under the columns for what stops Wake
+        int inner = width - MARGIN * 2;
+        leftX = MARGIN;
+        leftW = Mth.clamp(inner * 32 / 100, 120, 210);
+        rightW = Mth.clamp(inner * 30 / 100, 120, 200);
+        rightX = width - MARGIN - rightW;
+        midX0 = leftX + leftW + GUTTER;
+        midX1 = rightX - GUTTER;
+
+        String typed = name == null ? draft.name : name.getValue();
+        name = new EditBox(font, rightX, top + 10, rightW - 40, 16, Component.translatable("exile_core.creation.name"));
         name.setMaxLength(Naming.MAX_LENGTH);
         name.setValue(typed);
-        name.setResponder(s -> refresh());
+        name.setResponder(s -> draft.name = s);
         addRenderableWidget(name);
-        addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.roll"), b -> name.setValue(rollName()))
-                .bounds(226, 32, 50, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.roll"), b -> {
+            draft.rollName();
+            name.setValue(draft.name);
+        }).bounds(rightX + rightW - 36, top + 8, 36, 20).build());
+        sheet.place(rightX, top + 34, rightW - 6, bottom - top - 34);
+
+        int by = height - 30;
+        if (!draft.view.first()) addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose())
+                .bounds(MARGIN, by, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.roll_all"), b -> {
+            draft.rollAll();
+            name.setValue(draft.name);
+        }).bounds(MARGIN + (draft.view.first() ? 0 : 76), by, 80, 20).build());
         wake = addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.wake"), b -> send())
-                .bounds(width - 116, height - 30, 100, 20).build());
-        if (!view.first()) addRenderableWidget(Button.builder(Component.translatable("gui.back"), b -> onClose())
-                .bounds(16, height - 30, 80, 20).build());
+                .bounds(width - MARGIN - 90, by, 90, 20).build());
+        next = addRenderableWidget(Button.builder(Component.translatable("exile_core.creation.next"), b -> turnTo(next(page)))
+                .bounds(width - MARGIN - 90 - 6 - 70, by, 70, 20).build());
 
-        columns.clear();
-        columns.add(new PaperList(Component.translatable("exile_core.creation.species"),
-                view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()))).toList(),
-                id -> species != null && species.id().equals(id), id -> true,
-                id -> {
-                    species = view.species().stream().filter(s -> s.id().equals(id)).findFirst().orElse(species);
-                    if (name.getValue().equals(lastRoll)) name.setValue(rollName());
-                    refresh();
-                }));
-        columns.add(new PaperList(Component.translatable("exile_core.creation.background"),
-                view.backgrounds().stream().map(b -> new PaperList.Row(b.id(), Component.literal(b.name()))).toList(),
-                id -> background != null && background.id().equals(id), id -> true,
-                id -> { background = view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().orElse(background);
-                        flaws.remove(background.flaw()); refresh(); }));
-        columns.add(new PaperList(Component.translatable("exile_core.creation.boons"),
-                view.feats().stream().map(f -> new PaperList.Row(f.id(), Component.literal(f.name()))).toList(),
-                boons::contains, id -> boons.size() < view.maxBoons(), id -> toggle(boons, id)));
-        columns.add(new PaperList(Component.translatable("exile_core.creation.flaws"),
-                view.flaws().stream().map(f -> new PaperList.Row(f.id(), Component.literal(f.name()))).toList(),
-                flaws::contains, id -> flaws.size() < view.maxFlaws() && (background == null || !background.flaw().equals(id)),
-                id -> toggle(flaws, id)));
-        int top = 60, bottom = height - 96, gap = 8, x0 = 20, colW = (width - 40 - gap * 3) / 4;
-        for (int i = 0; i < columns.size(); i++) columns.get(i).place(x0 + i * (colW + gap), top, colW, bottom - top);
-        refresh();
+        lists.clear();
+        lists.add(new PaperList(Component.translatable("exile_core.creation.species"),
+                draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()))).toList(),
+                id -> draft.species != null && draft.species.id().equals(id), id -> true, draft::species));
+        lists.add(new PaperList(Component.translatable("exile_core.creation.background"),
+                draft.view.backgrounds().stream().map(b -> new PaperList.Row(b.id(), Component.literal(b.name()))).toList(),
+                id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background));
+        lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), rows(draft.view.feats()),
+                draft.boons::contains, id -> draft.canTakeBoon(), id -> draft.toggle(draft.boons, id)));
+        lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws()),
+                draft.flaws::contains, draft::canTakeFlaw, id -> draft.toggle(draft.flaws, id)));
+        int h = bottom - top, half = (h - 6) / 2;
+        lists.get(0).place(leftX, top, leftW, h);
+        lists.get(1).place(leftX, top, leftW, h);
+        lists.get(2).place(leftX, top, leftW, half);
+        lists.get(3).place(leftX, top + half + 6, leftW, h - half - 6);
+        look.place(leftX, top, leftW, h);
+        turnTo(page);
     }
 
-    private void toggle(Set<String> set, String id) {
-        if (!set.remove(id)) set.add(id);
-        refresh();
+    private static List<PaperList.Row> rows(List<Line> lines) {
+        return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()))).toList();
     }
 
-    private String rollName() {
-        String culture = species == null || species.culture().isEmpty() ? "settler" : species.culture();
-        lastRoll = PeopleNames.peoples().person(culture, Sex.of(rng.nextBoolean()), rng);
-        return lastRoll;
+    private static Page next(Page p) { return Page.values()[Math.min(p.ordinal() + 1, Page.values().length - 1)]; }
+
+    private void turnTo(Page p) {
+        page = p;
+        if (next != null) next.visible = p != Page.LOOK;
     }
 
-    /** Trait points left: the species' plus one per flaw, less one per boon. */
-    private int pointsLeft() { return (species == null ? 0 : species.points()) + flaws.size() - boons.size(); }
-
-    /** What stops the sheet now, as a lang key suffix, or null when it can be woken. */
-    private String problem() {
-        if (species == null) return "species";
-        if (background == null) return "background";
-        if (name == null || Naming.clean(name.getValue()).isEmpty()) return "name";
-        if (pointsLeft() < 0) return "points";
-        return null;
-    }
-
-    private void refresh() {
-        if (wake != null) wake.active = problem() == null;
+    /** The lists shown on the current page. */
+    private List<PaperList> shown() {
+        return switch (page) {
+            case SPECIES -> List.of(lists.get(0));
+            case BACKGROUND -> List.of(lists.get(1));
+            case TRAITS -> List.of(lists.get(2), lists.get(3));
+            case LOOK -> List.of();
+        };
     }
 
     private void send() {
-        if (problem() != null) return;
-        PacketDistributor.sendToServer(new CharacterNet.Create(new Sheet(name.getValue(), species.id(), background.id(),
-                List.copyOf(boons), List.copyOf(flaws))));
+        if (draft.problem() != null) return;
+        PacketDistributor.sendToServer(new CharacterNet.Create(draft.sheet()));
         onClose();
     }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
+        wake.active = draft.problem() == null;
+        if (!name.getValue().equals(draft.name)) name.setValue(draft.name);   // a new species or body re-rolled it
         g.fill(0, 0, width, height, LEATHER_DARK);
         g.fill(10, 10, width - 10, height - 10, PAPER_EDGE);
         g.fill(11, 11, width - 11, height - 11, PAPER);
         g.pose().pushPose();
-        g.pose().translate(20, 16, 0);
+        g.pose().translate(MARGIN, 16, 0);
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, title, 0, 0, INK, false);
         g.pose().popPose();
-        String points = Component.translatable("exile_core.creation.points", pointsLeft(), boons.size(), view.maxBoons(),
-                flaws.size(), view.maxFlaws()).getString();
-        g.drawString(font, points, width - 20 - font.width(points), 18, pointsLeft() < 0 ? RED_INK : INK, false);
-        g.drawString(font, Component.translatable("exile_core.creation.name"), 20, 38, INK, false);
-        for (PaperList c : columns) {
+        tabs(g, mx, my);
+
+        focus = null;
+        for (PaperList c : shown()) {
             c.render(g, font, mx, my);
             if (c.hovered != null) focus = kind(c) + ":" + c.hovered;
         }
-        g.fill(20, height - 92, width - 20, height - 91, PAPER_EDGE);
-        details(g, 20, height - 86, width - 40);
-        String problem = problem();
+        if (page == Page.LOOK) {
+            look.render(g, font, mx, my);
+            look.hover(mx, my);
+        }
+
+        int footH = 52, feetY = bottom - footH - 16, cx = (midX0 + midX1) / 2;
+        int tall = Math.min(feetY - top - 8, (midX1 - midX0) * 3 / 2);
+        float scale = draft.species == null ? 1f : draft.species.scale();
+        figure.render(g, Figure.skin(draft), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
+        String hint = Component.translatable("exile_core.creation.turn").getString();
+        g.drawString(font, hint, cx - font.width(hint) / 2, feetY + 5, FADED, false);
+        g.fill(midX0, bottom - footH, midX1, bottom - footH + 1, PAPER_EDGE);
+        details(g, midX0, bottom - footH + 4, midX1 - midX0);
+
+        g.drawString(font, Component.translatable("exile_core.creation.name"), rightX, top, FADED, false);
+        g.fill(rightX, top + 30, rightX + rightW, top + 31, PAPER_EDGE);
+        sheet.render(g, font);
+
+        String problem = draft.problem();
         if (problem != null) {
             String why = Component.translatable("exile_core.creation.problem." + problem).getString();
-            g.drawString(font, why, width - 124 - font.width(why), height - 24, RED_INK, false);
+            g.drawString(font, why, wake.getX() + wake.getWidth() - font.width(why), height - 42, RED_INK, false);
         }
         super.render(g, mx, my, pt);
     }
@@ -162,30 +200,50 @@ final class CreationScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {}
 
-    private String kind(PaperList c) {
-        return switch (columns.indexOf(c)) { case 0 -> "species"; case 1 -> "background"; case 2 -> "boon"; default -> "flaw"; };
+    /** The page tabs, ruled like the Ledger's: the open page is paper joined to the sheet, the others shaded. */
+    private void tabs(GuiGraphics g, int mx, int my) {
+        int x = tabsX;
+        for (Page p : Page.values()) {
+            int w = font.width(p.label()) + 14;
+            boolean open = p == page, over = mx >= x && mx < x + w && my >= tabsY && my < tabsY + TAB_H;
+            g.fill(x, tabsY, x + w, tabsY + TAB_H, PAPER_EDGE);
+            g.fill(x + 1, tabsY + 1, x + w - 1, tabsY + TAB_H, open ? PAPER : over ? PAPER_SHADE : 0xFFDCCCA4);
+            if (open) g.fill(x + 1, tabsY + 1, x + w - 1, tabsY + 3, GOLD);
+            g.drawString(font, p.label(), x + 7, tabsY + 5, open ? INK : FADED, false);
+            x += w + 4;
+        }
+        g.fill(MARGIN, tabsY + TAB_H, width - MARGIN, tabsY + TAB_H + 1, PAPER_EDGE);
     }
 
-    /** The focused entry, written out: what a species does and costs, what a background starts with, a trait's text. */
+    private Page tabAt(double mx, double my) {
+        if (my < tabsY || my >= tabsY + TAB_H) return null;
+        int x = tabsX;
+        for (Page p : Page.values()) {
+            int w = font.width(p.label()) + 14;
+            if (mx >= x && mx < x + w) return p;
+            x += w + 4;
+        }
+        return null;
+    }
+
+    private String kind(PaperList c) {
+        return switch (lists.indexOf(c)) { case 0 -> "species"; case 1 -> "background"; case 2 -> "boon"; default -> "flaw"; };
+    }
+
+    /** The hovered entry written out; with nothing hovered, the page's own choice, or how its points work. */
     private void details(GuiGraphics g, int x, int y, int w) {
-        if (focus == null) return;
-        String kind = focus.substring(0, focus.indexOf(':')), id = focus.substring(focus.indexOf(':') + 1);
         List<Component> lines = new ArrayList<>();
-        switch (kind) {
-            case "species" -> view.species().stream().filter(s -> s.id().equals(id)).findFirst().ifPresent(s -> {
-                lines.add(Component.literal(s.name()).withStyle(st -> st.withColor(GOLD)).append(Component.literal("  " + s.text()).withStyle(st -> st.withColor(INK))));
-                lines.add(Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()));
-                if (!s.price().isEmpty()) lines.add(Component.translatable("exile_core.creation.price", s.price(), s.priceText()));
-                if (s.points() > 0) lines.add(Component.translatable("exile_core.creation.species_points", s.points()));
-            });
-            case "background" -> view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().ifPresent(b -> {
-                lines.add(Component.literal(b.name()).withStyle(st -> st.withColor(GOLD)));
-                lines.add(Component.translatable("exile_core.creation.head_start", b.headStart()));
-                lines.add(Component.translatable("exile_core.creation.trait", b.traitText()));
-                lines.add(Component.translatable("exile_core.creation.flaw", b.flawText()));
-            });
-            case "boon" -> line(view.feats(), id, lines, "exile_core.creation.boon_cost");
-            default -> line(view.flaws(), id, lines, "exile_core.creation.flaw_gain");
+        String f = focus != null ? focus : switch (page) {
+            case SPECIES -> draft.species == null ? null : "species:" + draft.species.id();
+            case BACKGROUND -> draft.background == null ? null : "background:" + draft.background.id();
+            default -> null;
+        };
+        if (page == Page.LOOK) {
+            if (look.hovered != null) lines.add(look.hovered.copy().withStyle(s -> s.withColor(GOLD)));
+        } else if (f == null) {
+            if (page == Page.TRAITS) lines.add(Component.translatable("exile_core.creation.traits_text").withStyle(s -> s.withColor(FADED)));
+        } else {
+            entry(f, lines);
         }
         for (Component c : lines) {
             for (var seq : font.split(c, w)) {
@@ -195,28 +253,69 @@ final class CreationScreen extends Screen {
         }
     }
 
-    private static void line(List<Line> from, String id, List<Component> lines, String costKey) {
-        from.stream().filter(l -> l.id().equals(id)).findFirst().ifPresent(l -> {
-            lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(GOLD)));
-            lines.add(Component.literal(l.text()));
-            lines.add(Component.translatable(costKey).withStyle(st -> st.withColor(FADED)));
-        });
+    private void entry(String f, List<Component> lines) {
+        String kind = f.substring(0, f.indexOf(':')), id = f.substring(f.indexOf(':') + 1);
+        switch (kind) {
+            case "species" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst().ifPresent(s -> {
+                lines.add(Component.literal(s.name()).withStyle(st -> st.withColor(GOLD))
+                        .append(Component.literal("  " + s.text()).withStyle(st -> st.withColor(INK))));
+                lines.add(Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()));
+                if (!s.price().isEmpty()) lines.add(Component.translatable("exile_core.creation.price", s.price(), s.priceText()));
+            });
+            case "background" -> draft.view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().ifPresent(b -> {
+                lines.add(Component.literal(b.name()).withStyle(st -> st.withColor(GOLD)));
+                lines.add(Component.translatable("exile_core.creation.head_start", b.headStart()));
+                lines.add(Component.translatable("exile_core.creation.trait", b.traitText()));
+            });
+            case "boon" -> draft.feat(id).ifPresent(l -> trait(l, lines, "exile_core.creation.boon_cost"));
+            default -> draft.flaw(id).ifPresent(l -> trait(l, lines, "exile_core.creation.flaw_gain"));
+        }
+    }
+
+    private static void trait(Line l, List<Component> lines, String costKey) {
+        lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(GOLD))
+                .append(Component.literal("  ").append(Component.translatable(costKey).withStyle(st -> st.withColor(FADED)))));
+        lines.add(Component.literal(l.text()));
     }
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        for (PaperList c : columns) if (c.mouseClicked(mx, my)) return true;
-        return super.mouseClicked(mx, my, button);
+        Page tab = tabAt(mx, my);
+        if (tab != null) {
+            turnTo(tab);
+            return true;
+        }
+        for (PaperList c : shown()) if (c.mouseClicked(mx, my)) return true;
+        if (page == Page.LOOK && look.mouseClicked(mx, my)) return true;
+        if (super.mouseClicked(mx, my, button)) return true;
+        turning = mx >= midX0 && mx < midX1 && my >= top && my < bottom;
+        return turning;
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (turning) {
+            figure.drag(dx);
+            return true;
+        }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        turning = false;
+        return super.mouseReleased(mx, my, button);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        for (PaperList c : columns) if (c.mouseScrolled(mx, my, dy)) return true;
+        for (PaperList c : shown()) if (c.mouseScrolled(mx, my, dy)) return true;
+        if (sheet.mouseScrolled(mx, my, dy)) return true;
         return super.mouseScrolled(mx, my, dx, dy);
     }
 
     @Override
-    public boolean shouldCloseOnEsc() { return !view.first(); }
+    public boolean shouldCloseOnEsc() { return !draft.view.first(); }
 
     @Override
     public boolean isPauseScreen() { return false; }

@@ -94,7 +94,8 @@ public final class WorldMapCommand {
         // The overworld carries the globe: its underground, the layers below, and the sites on it.
         boolean globe = level.dimension() == Level.OVERWORLD;
         WorldMapVolume volume = globe ? new WorldMapVolume(source, 2 * step, radius, 8, 32, biomes) : null;
-        WorldMapPlaces places = globe ? new WorldMapPlaces(level.getChunkSource().getGeneratorState(), source, radius) : null;
+        WorldMapPlaces places = globe ? new WorldMapPlaces(level.getChunkSource().getGeneratorState(), source, radius,
+                level.registryAccess(), server.getStructureManager()) : null;
         List<RegionTowns.Founded> towns = globe ? RegionTowns.founded(server).stream()
                 .filter(t -> t.dimension().equals(level.dimension().location().toString())).toList() : List.of();
         List<Lower> lower = new ArrayList<>();

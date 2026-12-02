@@ -92,7 +92,7 @@ final class Hand {
         Comparator<Person> byId = Comparator.comparing(Person::id);
         return new RealmState(RealmVersion.CURRENT, TURN, next, holdings.stream().sorted(Comparator.comparing(
                 Holding::id)).toList(), houses, people.stream().sorted(byId).toList(), List.of(), List.of(),
-                grudges, wars, pacts.stream().sorted(Pact.ORDER).toList(), List.of(), List.of(), sites, List.of(),
+                grudges, wars, pacts.stream().sorted(Pact.ORDER).toList(), List.of(), List.of(), sites, List.of(), List.of(),
                 new DeJure(new TreeMap<>(), new TreeMap<>()));
     }
 

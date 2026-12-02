@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -84,7 +79,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     // -PwithCore (dev only): Exile Core in the run, so #exile_scp:tainted_ground has its blocks for
     // MutationTriggerGameTest (#822). Without it that test passes as skipped.
-    if (project.hasProperty('withCore')) localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    if (project.hasProperty('withCore')) localRuntime project(':exile-core')
 }
 
 tasks.named('test', Test) {

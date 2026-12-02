@@ -21,8 +21,8 @@ published.
 | `pack/` | The modpack as a packwiz manifest (third-party mods, configs) |
 | `datapacks/exile-ores/` | The one ore data pack: all ore placement, keyed to the boss ladder |
 
-Each mod is a standalone ModDevGradle 2 project made from Composite Modlab's `neoforge-mod` template; the root
-`settings.gradle` includes them all.
+Each mod is a ModDevGradle 2 project made from Composite Modlab's `neoforge-mod` template, and a subproject of the
+one root build: the root `settings.gradle` includes them all (`:exile-core` is `mods/exile-core`, #1705).
 
 ## Build
 

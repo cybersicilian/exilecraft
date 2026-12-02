@@ -85,6 +85,8 @@ said=""
 while :; do
   if take_lock; then
     prune
+    # Another build of the same tree (an included build) took the daemon's slot while this one waited.
+    if [ -e "$held" ] && alive "$held"; then drop_lock; exit 0; fi
     free=$(( slots - $(count "$dir/held") ))
     ahead=0
     for f in "$dir"/queue/*; do

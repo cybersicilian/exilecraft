@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -127,10 +122,10 @@ dependencies {
         localRuntime 'maven.modrinth:abridged:5Tdb8ziQ'
         // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
         localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
-        // Wilderness requires Exile Core (its name engine names landmark founders, #1541): from this composite,
+        // Wilderness requires Exile Core (its name engine names landmark founders, #1541): from the root build,
         // unless -PlensMods brings Core's own built jar (two copies would clash).
         if (!(project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
-            localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
+            localRuntime project(':exile-core')
         }
     }
     // More of our mods, opt in from their last builds: -PlensMods=exile-core[,exile-frontier] (run their `jar` first).
@@ -139,16 +134,16 @@ dependencies {
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
     }
     // A built jar carries none of its mod's dependencies, so Core's required playerAnimator (the pack's pin) comes
-    // here; the composite Core above brings it itself, and a -PlensPack install has it in its mods/.
+    // here; the project Core above brings it itself, and a -PlensPack install has it in its mods/.
     if (!lensPack && (project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
         localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA'
     }
-    // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from this composite) and
+    // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from the root build) and
     // Immersive Portals with its Cloth Config, for tours of the Foundry and the Descent drop (tours/descent.json).
     if (project.hasProperty('lensWithFoundry')) {
-        localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
-        localRuntime 'com.cybersicilian.exile_commons:exile_commons:0.1.0'
-        localRuntime 'com.cybersicilian.exile_frontier:exile_frontier:0.1.0'
+        localRuntime project(':exile-core')
+        localRuntime project(':exile-commons')
+        localRuntime project(':exile-frontier')
         localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
     }

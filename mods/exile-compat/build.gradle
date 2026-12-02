@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -46,7 +41,7 @@ neoForge {
             server()
             programArgument '--nogui'
         }
-        // ./gradlew :exile_compat:runGameTestServer -PwithNumismatics runs the Numismatics bridge's GameTests.
+        // ./gradlew :exile-compat:runGameTestServer -PwithNumismatics runs the Numismatics bridge's GameTests.
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -106,8 +101,8 @@ dependencies {
 
     // The Numismatics bridge (NumismaticsCompat, mixin/numismatics): Create: Numismatics on the pack's coins, the Core
     // purse and the Exile Commons Town Ledger. Only compiled against; each mixin applies only when all of them load.
-    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
-    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+    compileOnly project(':exile-core')
+    compileOnly project(':exile-commons')
     // Accessories 1.1.0-beta.54 (project jtmvUHXj, version dy9BbDEy: the file pack/mods/accessories.pw.toml pins), only
     // compiled against: accessories.PoolKinds asks its slot kinds what an item is made for.
     compileOnly 'maven.modrinth:jtmvUHXj:dy9BbDEy'
@@ -138,22 +133,22 @@ dependencies {
     // More Mob Variants: Renewed V1.0.0 (project 2RlpMp81; CC0-1.0), the file pack/mods pins: only compiled against, for
     // its server-safe payload registration (mixin/moremobvariants, #631).
     compileOnly "maven.modrinth:more-mob-variants-renewed:${more_mob_variants_version}"
-    // Manifold (mods/manifold, MIT; resolved from the root composite): only compiled against, for the pollution bridge
+    // Manifold (mods/manifold, MIT; a project in the root build): only compiled against, for the pollution bridge
     // (manifold.ManifoldAir). In the dev run only with -PwithManifold (runs ManifoldAirGameTest).
-    compileOnly "io.github.stainlessstasis:manifold:${manifold_version}"
-    // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; resolved from the root composite):
+    compileOnly project(':manifold')
+    // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; a project in the root build):
     // only compiled against, for its PlayerRollEvent (monsterexpansion.OneDodge, #1474).
-    compileOnly "net.saksolm.monsterexpansion:monster-expansion:0.7.6-fg.1"
+    compileOnly project(':monster-expansion')
     if (project.hasProperty('withManifold')) {
-        localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
-        localRuntime "io.github.stainlessstasis:manifold:${manifold_version}"
+        localRuntime project(':exile-core')
+        localRuntime project(':manifold')
     }
     // Fuzs' Trading Post v21.1.1 (project 8pcjMDgj, version iAzPpBdI; MPL-2.0) and Puzzles Lib v21.1.66 (QAGBst4M,
     // kmN5PWk9; MPL-2.0), the files pack/mods pins. TradingPostHallMixin names no class of theirs (a @Pseudo target), so
     // nothing is compiled against them. In the dev run only with -PwithTradingPost (runs TradingPostGameTest).
     if (project.hasProperty('withTradingPost')) {
-        localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
-        localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+        localRuntime project(':exile-core')
+        localRuntime project(':exile-commons')
         localRuntime 'maven.modrinth:8pcjMDgj:iAzPpBdI'
         localRuntime 'maven.modrinth:QAGBst4M:kmN5PWk9'
     }
@@ -162,8 +157,8 @@ dependencies {
     if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
     // In the dev run only with -PwithNumismatics (runs NumismaticsGameTest), so the Sable patches' runs stay as they were.
     if (project.hasProperty('withNumismatics')) {
-        localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
-        localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+        localRuntime project(':exile-core')
+        localRuntime project(':exile-commons')
         localRuntime "maven.modrinth:numismatics:${numismatics_version}"
         localRuntime "maven.modrinth:create:${create_version}"
     }

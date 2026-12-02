@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.client;
 
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.Map;
@@ -79,7 +80,7 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
 
     @Override
     public ResourceLocation getTextureLocation(T entity) {
-        return entity.skin().orElseGet(() -> LookBaker.texture(look(entity), FALLBACK));
+        return entity.skin().orElseGet(() -> LookBaker.texture(look(entity).layers(), FALLBACK));
     }
 
     /** A pack, barrel or bundle carried between the shoulders. */

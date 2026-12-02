@@ -17,8 +17,8 @@ export const MOUNTAIN_Y = 150;
  * the same way for any seed, and a field on a ball this small swings more from seed to seed than on the flat map).
  */
 export const CONTINENTS = { sea: 0.35, amp: 2.2, depth: 70, floor: -10, rise: 45, peaks: 250 };
-/** The home land round the Foundry (boundary_sea.home): continentalness at least 0.1 within 1,000, easing off over 600. */
-export const HOME = { radius: 1000, shore: 600, floor: 0.1 };
+/** The home land round the Foundry (boundary_sea.home): continentalness at least 0.1 within 300, the pull easing off over 1,500. */
+export const HOME = { radius: 300, shore: 1500, floor: 0.1 };
 
 // kind feeds region naming: wood, marsh, snow, waste, downs, range, fells
 const F = (id, name, ring, T, H, kind, color, opts = {}) => ({ id, name, ring, T, H, kind, color, high: !!opts.high, gating: !!opts.gating });

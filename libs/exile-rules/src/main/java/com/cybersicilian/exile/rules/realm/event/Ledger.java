@@ -27,6 +27,7 @@ public final class Ledger {
     private final TreeMap<Integer, Artifact> artifacts = new TreeMap<>();
     private final TreeMap<Integer, Site> sites = new TreeMap<>();
     private final TreeMap<Integer, Beast> beasts = new TreeMap<>();
+    private final TreeMap<Integer, Plot> plots = new TreeMap<>();
     private final DeJure deJure;
 
     private Ledger(RealmState s) {
@@ -46,6 +47,7 @@ public final class Ledger {
         s.artifacts().forEach(a -> artifacts.put(a.id().v(), a));
         s.sites().forEach(x -> sites.put(x.id().v(), x));
         s.beasts().forEach(b -> beasts.put(b.id().v(), b));
+        s.plots().forEach(p -> plots.put(p.id().v(), p));
     }
 
     public static Ledger of(RealmState s) {
@@ -57,7 +59,7 @@ public final class Ledger {
                 List.copyOf(people.values()), List.copyOf(lineages.values()), List.copyOf(claims.values()),
                 List.copyOf(grudges.values()), List.copyOf(wars.values()), List.copyOf(pacts.values()),
                 List.copyOf(pending.values()), List.copyOf(artifacts.values()), List.copyOf(sites.values()),
-                List.copyOf(beasts.values()), deJure);
+                List.copyOf(beasts.values()), List.copyOf(plots.values()), deJure);
     }
 
     /** Ends the season: the turn advances and pacts past their term lapse. */
@@ -196,6 +198,22 @@ public final class Ledger {
                 beasts.computeIfPresent(sl.beast().v(), (k, b) -> b.slainBy(sl.hero(), e.cause()));
                 person(sl.hero(), p -> p.withDeed("beast"));
             }
+            case PlotHatched h -> {
+                plots.put(h.plot().id().v(), h.plot());
+                bump(h.plot().id().v());
+            }
+            case PlotSigned g -> plots.computeIfPresent(g.plot().v(), (k, p) -> p.signed(g.sign(), turn));
+            case PlotStruck st -> {
+                Plot p = plots.get(st.plot().v());
+                if (p != null && houses.get(p.against().v()) != null && houses.get(p.against().v()).player()) {
+                    plots.remove(st.plot().v());
+                } else {
+                    plots.computeIfPresent(st.plot().v(), (k, x) -> x.struck(turn));
+                }
+                if (p != null) person(p.plotter(), x -> x.withDeed("plot"));
+            }
+            case PlotFound f -> plots.remove(f.plot().v());
+            case PlotAbandoned a -> plots.remove(a.plot().v());
             case Drifted d -> drift(d);
         }
     }

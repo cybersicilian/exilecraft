@@ -2,30 +2,90 @@
 // applies to every checkout, worktree and clone, old branches included. Two queues (Ian: one game at a time, 29 Nov;
 // a queue for the builds, 2026-12-01, after parallel builds rebooted the Mac):
 //  - The build slot (build-slot.sh beside this file): an exilecraft build (a directory with pack/pack.toml and mods/
-//    at or above where Gradle starts) waits for a slot before it configures and frees it when the build ends.
+//    at or above where Gradle starts) takes a slot when its first task runs and frees it when the build ends. The
+//    wait happens in a task action, not while the build configures, so it works under the configuration cache
+//    (which forbids starting a process during configuration, and skips configuration on a cache hit).
 //  - The game slot (game-slot.sh): every NeoForge ModDevGradle run task (runClient, runServer, runGameTestServer,
 //    runData) waits for this machine's game slot first. A run task frees its build slot before that wait, so a game
 //    never holds up the builds.
-// Builds of other projects are untouched. If a script is missing or fails to start, the build goes on with a warning.
+// Builds of other projects are untouched. If a script is missing, the build goes on with a warning.
+import org.gradle.api.logging.Logging
 import org.gradle.api.provider.Property
+import org.gradle.api.provider.Provider
 import org.gradle.api.services.BuildService
 import org.gradle.api.services.BuildServiceParameters
 
 def here = buildscript.sourceFile.canonicalFile.parentFile
 def slotScript = new File(here, 'game-slot.sh')
 def buildScript = new File(here, 'build-slot.sh')
-def owner = ProcessHandle.current().pid().toString()
 
-/** Frees the build's slot when the build ends: Gradle closes every build service it made as the build finishes. */
+/** Runs a slot script, its lines into the build log; a cancelled build kills the wait. */
+class SlotScript {
+    static void run(List<String> command, File dir, String failure) {
+        def proc = new ProcessBuilder(command).directory(dir).redirectErrorStream(true).start()
+        def log = Logging.getLogger('exile-slot')
+        def pump = Thread.start { proc.inputStream.eachLine { log.lifecycle(it) } }
+        try {
+            int code = proc.waitFor()
+            pump.join()
+            if (code != 0) {
+                throw new GradleException(failure)
+            }
+        } catch (InterruptedException e) {
+            proc.destroy()
+            Thread.currentThread().interrupt()
+            throw new GradleException('Cancelled while waiting: ' + failure, e)
+        }
+    }
+
+    /** Frees the build slot of this daemon's build; harmless when it holds none. */
+    static void release(String script) {
+        new ProcessBuilder('bash', script, 'release', ProcessHandle.current().pid().toString()).start().waitFor()
+    }
+}
+
+/**
+ * This build's place in the queue: taken by the first task that runs, freed when the build ends (Gradle closes every
+ * build service then). The owner is the Gradle daemon, which runs one build at a time.
+ */
 abstract class ExileBuildSlot implements BuildService<Params>, AutoCloseable {
     interface Params extends BuildServiceParameters {
         Property<String> getScript()
-        Property<String> getOwner()
+        Property<String> getLabel()
+        Property<String> getDir()
+    }
+
+    private boolean asked
+
+    synchronized void hold() {
+        if (asked) {
+            return
+        }
+        asked = true
+        String label = parameters.label.get()
+        SlotScript.run(['bash', parameters.script.get(), 'acquire', label, ProcessHandle.current().pid().toString()],
+                new File(parameters.dir.get()), "No free build slot for ${label}; see the build-slot lines above.")
     }
 
     @Override
     void close() {
-        new ProcessBuilder('bash', parameters.script.get(), 'release', parameters.owner.get()).start().waitFor()
+        if (asked) {
+            SlotScript.release(parameters.script.get())
+        }
+    }
+}
+
+/** The task action that waits for the slot: a class, not a closure, so the configuration cache can store it. */
+class TakeBuildSlot implements Action<Task> {
+    private final Provider<ExileBuildSlot> slot
+
+    TakeBuildSlot(Provider<ExileBuildSlot> slot) {
+        this.slot = slot
+    }
+
+    @Override
+    void execute(Task task) {
+        slot.get().hold()
     }
 }
 
@@ -38,47 +98,50 @@ def exileRoot = { File from ->
     return null
 }
 
-def runScript = { File script, List<String> args, String failure ->
-    def proc = new ProcessBuilder(['bash', script.path] + args).redirectErrorStream(true).start()
-    try {
-        proc.inputStream.eachLine { logger.lifecycle(it) }
-        if (proc.waitFor() != 0) {
-            throw new GradleException(failure)
-        }
-    } catch (InterruptedException e) {
-        proc.destroy()
-        throw new GradleException('Cancelled while waiting: ' + failure, e)
-    }
-}
+def isRunTask = { Task t -> t.class.name.startsWith('net.neoforged.moddevgradle.internal.RunGameTask') }
 
-// Only the root build of a tree takes a slot; included builds and buildSrc run inside it, in the same daemon.
-def root = exileRoot(gradle.startParameter.currentDir)
-if (gradle.parent == null && root != null && System.getenv('EXILE_BUILD_SLOT_OFF') == null) {
+// Every build of the tree (the root, included builds, buildSrc) registers the slot; all ask for it with the same
+// owner, the daemon, so the tree holds one slot between them.
+def top = gradle
+while (top.parent != null) {
+    top = top.parent
+}
+def start = top.startParameter.currentDir
+if (exileRoot(start) != null && System.getenv('EXILE_BUILD_SLOT_OFF') == null) {
     if (buildScript.isFile()) {
-        def tasks = gradle.startParameter.taskNames.join(' ') ?: '(default tasks)'
-        def label = "${gradle.startParameter.currentDir.name}: ${tasks}".toString()
-        runScript(buildScript, ['acquire', label, owner], "No free build slot for ${label}; see the build-slot lines above.")
-        gradle.sharedServices.registerIfAbsent('exileBuildSlot', ExileBuildSlot) {
+        def requested = top.startParameter.taskNames.join(' ') ?: '(default tasks)'
+        def slot = gradle.sharedServices.registerIfAbsent('exileBuildSlot', ExileBuildSlot) {
             it.parameters.script = buildScript.path
-            it.parameters.owner = owner
-        }.get()
-    } else {
+            it.parameters.label = "${start.name}: ${requested}".toString()
+            it.parameters.dir = start.path
+        }
+        def take = new TakeBuildSlot(slot)
+        allprojects {
+            tasks.configureEach { Task t ->
+                if (!isRunTask(t)) {
+                    t.usesService(slot)
+                    t.doFirst(take)
+                }
+            }
+        }
+    } else if (gradle.parent == null) {
         logger.warn("build-slot: ${buildScript} is missing; building without waiting.")
     }
 }
 
 allprojects {
     plugins.withId('net.neoforged.moddev') {
-        tasks.matching { it.class.name.startsWith('net.neoforged.moddevgradle.internal.RunGameTask') }.configureEach { run ->
+        tasks.matching { isRunTask(it) }.configureEach { run ->
             run.doFirst {
                 if (buildScript.isFile()) {
-                    new ProcessBuilder('bash', buildScript.path, 'release', owner).start().waitFor()
+                    SlotScript.release(buildScript.path)
                 }
                 if (!slotScript.isFile()) {
                     logger.warn("game-slot: ${slotScript} is missing; starting ${run.path} without waiting.")
                     return
                 }
-                runScript(slotScript, [run.path], "No free game slot for ${run.path}; see the game-slot lines above.")
+                SlotScript.run(['bash', slotScript.path, run.path], null,
+                        "No free game slot for ${run.path}; see the game-slot lines above.")
             }
         }
     }

@@ -569,17 +569,27 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
     climate all see the coast, and no land or Tectonic island stands past the circle. In code rather than a data
     pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
     the land's own lie; the circle itself is always sea.
-  - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land", "make sure that the starting ring
-    starts with land"; #1673; designed in h-2b55ea). The same wrap lifts the continentalness round the Foundry, the
-    north pole: within 1,000 blocks it is at least 0.1 (mid-inland in Tectonic's raw continents, whose coast is near
-    -0.15), and the floor eases off over the next 600, so the whole Wake (out to 1,200) is land and the home land's
-    coast, in the Settling, is the noise's own and not a circle. Ground already higher keeps its own. Lakes and rivers
+  - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land"; then "the wake doesn't have to be
+    all land - in fact, it can even have ocean, it just has to be mostly land"; #1673; designed in h-2b55ea). The same
+    wrap lifts the continentalness round the Foundry, the north pole: within 300 blocks it is at least 0.1 (mid-inland in
+    Tectonic's raw continents, whose coast is near -0.15), and the pull eases off over the next 1,500. Even deep sea is
+    land 600 out; by 900 a middling sea is land and a deep one coast; at the Wake's edge (1,200) deep sea stays sea. So
+    the Foundry stands on land, the Wake is mostly land, and its coasts are the noise's own, not a circle. Ground already higher keeps its own. Lakes and rivers
     still cut it. `boundary_sea.home` in the ring data (`radius`, `shore`, `continentalness`); `BoundarySea.Home`.
     The ball's noise drew the Wake mostly sea on both seeds measured (93% within 300 blocks on 7345393490440590965,
     95% on BC2027), with the Foundry under water.
   - *More land* (Ian, 2026-12-01: "go for 65% land"). `boundary_sea.sea_share` 0.35 holds the ball at 35% sea on
     every seed by lifting the continents (docs/globe.md § Land and sea).
   - *Ocean structures* (shipwrecks, ruins, monuments) may stand in the Boundary Seas, as in any deep ocean.
+- **Land structures start on dry land** (Ian, 2026-12-01: "there are a number of places here that can't spawn in
+  water; so you'll need to fix that"). Many mods' structures list broad biome tags (`#c:is_overworld` and the like),
+  so their starts would stand on the open sea, a lake or a river. `DryLand` (run after
+  `Structure.findValidGenerationPoint` by `DryLandMixin`, so generation, `/locate` and the world map agree) refuses a
+  start that stands in or on water (the column's surface above its floor, the start within 8 blocks of either), unless
+  the structure belongs there: every biome it may stand in is ocean, river, shore or marsh (`LevelTerrain`); or it is
+  tagged `#exile_wilderness:starts_on_water` (ships, sea islands, bridges, swamp huts, ice structures whose biome
+  lists also name land); or it is an Exile landmark or sky island, which site themselves. Starts far below the water
+  (dungeons under the sea) or far above it (sky islands) are untouched.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's overworld border to
   a square 1,024 blocks past the pole (11,043 each way) once the server has started: a backstop for what drifts, its
   wall never seen, since players cross the pole first. A border set with `/worldborder` is left alone, save the land-sized one

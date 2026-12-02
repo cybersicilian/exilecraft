@@ -5196,6 +5196,15 @@ process - species / background / traits)". Calls made with defaults (design: `do
    state. Kin are spared even in raids (Ian, by card). **Not playable** (Ian, by card): the Hush and the Biters (not
    peoples). Older species got small likings: Tidekin, Mosskin,
    Duskfolk and Graven +10 with the Deep Ones', Umvuthana's and kobolds' envoys.
+9. **Creation is laid out as a party-RPG creator** (Ian, 1 Dec: "character creation should be more baldur's gate 3
+   esque", #1704): page tabs (Species, Background, Traits, Look), the choices on the left, the sleeper on its plinth
+   in the middle (drag to turn), a character sheet on the right; Wake from any page, Next, Roll all. **A built look
+   replaces the account skin on that character** (Ian, by card: "Built look, own skin optional"; options: own skin by
+   default, or a preview only). Species get colour palettes now (#1647's colour half). Not taken (defaults, README
+   rules 1-2 and lean): ability scores, a class step, premade origins.
+10. **DCSS is the source for races and backgrounds** (Ian, 1 Dec: "DCSS is a major source of inspiration for races
+   and backgrounds btw"). New and reworked species and backgrounds start from Crawl's roster and mechanics, under
+   original names and the pack's levers (#1707).
 
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 

@@ -18,7 +18,7 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 
 | Kept per character | Kept by the account (shared by every sleeper) |
 |---|---|
-| Everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Statistics, and the account name in the tab list and server logs |
+| The look (own skin or a built look) and everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Statistics, and the account name in the tab list and server logs |
 | Every attachment (Exile skills, background, feats, body ailments, the Ledger, Curios) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
 | Advancements (each sleeper's own file) | Scoreboard teams: a lock's team pass is the owner's account's team, but never for the account's other sleepers |
 | Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
@@ -51,11 +51,57 @@ every wake and every new character, for mods that keep per-character state.
 
 ## The creation sheet
 
-One sheet, four ruled columns: **Species, Background, Boons, Flaws**, a name with a **Roll** button (a name from the
-species' people, `docs/naming.md`), and the hovered entry's text at the foot. Everything starts filled in (first
-species, first background, a rolled name), so **Wake** is one click away. A player's first character is made in the
-pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene plays
-once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human.
+Laid out as a party-RPG character creator (Ian, 1 Dec 2026: "more baldur's gate 3 esque", #1704). Page tabs across
+the top, **Species, Background, Traits, Look**; the page's choices in a ruled list on the left; the sleeper itself in
+the middle, standing on its pod's plinth in its look and at its species' height (drag to turn it; its head follows the
+pointer), with the hovered choice written out under it; and its **character sheet** on the right, filling in as you
+choose: the name with a **Roll** button (a name from the species' people, `docs/naming.md`; a slender body draws a
+woman's name, a broad one a man's), the species' verb and price, the background's head start, trait and flaw, the
+boons and flaws taken and the points left. Everything starts filled in (first species, first background, a rolled
+look and name), so **Wake** works from any page; **Next** walks the pages in order, and **Roll all** draws a whole
+sleeper at random (species, background, traits within the budget, look and name). A player's first character is made
+in the pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene
+plays once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human
+in their own skin.
+
+Not taken from the party RPGs (README rules): no ability scores (rule 2, verbs not numbers), no class step
+(backgrounds and skills are the class), no premade origin characters (lean; Roll all instead).
+
+**Where races and backgrounds come from** (Ian, 1 Dec 2026): "DCSS is a major source of inspiration for races and
+backgrounds". The screen follows BG3; the roster follows Dungeon Crawl Stone Soup: species with a few strong quirks
+and a price, backgrounds as a starting kit and skills, translated into original names and the pack's levers. The
+DCSS pass over species and backgrounds is #1707.
+
+Code: `client/CreationScreen` (frame, tabs, columns), `Draft` (the choices so far), `Figure` (the sleeper on the
+plinth), `SheetPanel` (the character sheet), `LookPage`, and `PaperList` (a ruled list).
+
+### The Look page
+
+Ian, 1 Dec 2026, by card: **a built look, own skin optional**. A sleeper wears either the account's own skin or a look
+built here, and a built look replaces the account skin on that character for everyone who sees it (body, first-person
+hand, wide or slim arms; the account's cape and elytra stay). The page starts on a rolled look in the species'
+palette; **Your own** keeps the account skin.
+
+A built look is a **body** (broad, or slender with the slim arms and a softer face), a **skin tone** and **eyes** from
+the species' palette, a **hair** style (or none) and its **colour**, and **clothes** (the common folk's six). Colours
+are swatches, styles step with arrows; every change shows on the figure at once. Changing species keeps the look and
+moves only a tone (and eyes) the new species can't wear.
+
+**Species palettes** (#1647, colour half): Humans and Smallfolk wear the six common tones with brown, blue or green
+eyes. Every other species has a palette of its own, two or three tones and two eye colours: Mosskin moss, lichen and
+fern; Wrought brass, copper and gunmetal with lamp or glass eyes; Tidekin tide, kelp and pearl; Starborn starlit,
+moonpale and dawn; Duskfolk ash, dusk and umber with pale eyes; Cinderborn cinder, ember and slag with ember eyes;
+Graven granite, sandstone and basalt; Shardborn quartz, amethyst and jade; Deep Ones abyss and brine; Kobolds rust and
+ochre; Umvuthana clay and ebony; Piglins pink and bristle; Endlings void and warp with void eyes; Illagers pallid and
+sallow. Features beyond colour (ears, gills, horns, snouts) are still #1647.
+
+How it works: the look is `Appearance` (pure, `libs/exile-rules/.../character/`), kept in the character attachment
+(saved, and synced to everyone who sees the player) and carried on the sheet. The kit it is built from is
+`LookKit`, read from `assets/<ns>/exile_appearance/*.json` (tables merge); `python3 tools/skins/build.py` writes
+Exile Core's (`sleepers.json`) and the species bodies (`textures/entity/sleeper/body/`), reusing the townsfolk's
+bodies, hair and clothes from Exile Commons. A look becomes `Layers` (body, clothes, tinted hair) and is baked into one
+texture by `look/client/LookBaker`, the same baker townsfolk use; `SleeperSkinMixin` hands it to
+`AbstractClientPlayer#getSkin`. A look the kit can't draw (a resource pack without it) falls back to the own skin.
 
 **Points.** A boon is any feat from the feats table and costs one point; each flaw gives one. Humans start with one
 point. At most two boons and two flaws. A flaw must act in play (no text-only flaws), and a background's own flaw
@@ -96,7 +142,7 @@ body trait, and its price is how townsfolk first take it.
 The Hush and the Biters have no playable race: they are not peoples. Older species have small likings of their own:
 Tidekin +10 with the Deep Ones' envoy, Mosskin +10 with the Umvuthana's, Duskfolk and Graven +10 with the kobolds'.
 
-No species art yet: they differ by what they do (see Limits).
+Each species has a palette of its own on the Look page (below); features beyond colour wait on #1647.
 
 ### Prejudice
 
@@ -173,6 +219,7 @@ of their own keep it.
 ## Limits
 
 - No boot or GameTest has run yet (#1645).
-- Species have no look of their own beyond Smallfolk's scale (#1647).
+- Species differ by colour (their palettes) and Smallfolk by scale; ears, gills, horns and snouts are #1647.
+- The register lists sleepers by name; it doesn't show their figures.
 - Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
   credit by `Characters.id`.

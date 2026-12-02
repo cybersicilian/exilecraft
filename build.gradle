@@ -1,12 +1,26 @@
+// The one build over every mod (settings.gradle, #1705). ModDevGradle's version lives here only: each mod applies
+// `net.neoforged.moddev` without one, so every mod shares one copy of the plugin.
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    gradleVersion = '9.2.1'
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+// The mods are the subprojects under mods/ (exile-rules, under libs/, is not one).
+def mods = subprojects.findAll { it.projectDir.parentFile.name == 'mods' }
+
 // `./gradlew buildMods` builds every mod; each copies its jar to mods/<mod>/dist/<modid>.jar.
 tasks.register('buildMods') {
     group = 'build'
     description = 'Builds every mod in mods/.'
-    dependsOn gradle.includedBuilds.collect { it.task(':build') }
+    dependsOn mods.collect { "${it.path}:build" }
 }
 
 tasks.register('cleanMods') {
     group = 'build'
     description = 'Cleans every mod in mods/.'
-    dependsOn gradle.includedBuilds.collect { it.task(':clean') }
+    dependsOn mods.collect { "${it.path}:clean" }
 }
