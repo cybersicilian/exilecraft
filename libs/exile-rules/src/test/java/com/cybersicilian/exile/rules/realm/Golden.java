@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.realm;
 
+import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.calc.Dice;
 import com.cybersicilian.exile.rules.realm.calc.Geo;
 import com.cybersicilian.exile.rules.realm.calc.Index;
@@ -234,51 +235,11 @@ final class Golden {
         }
 
         private void line(Map<String, Object> m) {
-            json(m);
-            b.append('\n');
+            b.append(Json.write(m)).append('\n');
         }
 
         String text() {
             return b.toString();
-        }
-
-        private void json(Object o) {
-            if (o instanceof Map<?, ?> m) {
-                b.append('{');
-                String sep = "";
-                for (Map.Entry<?, ?> e : m.entrySet()) {
-                    b.append(sep);
-                    string((String) e.getKey());
-                    b.append(':');
-                    json(e.getValue());
-                    sep = ",";
-                }
-                b.append('}');
-            } else if (o instanceof List<?> l) {
-                b.append('[');
-                String sep = "";
-                for (Object x : l) {
-                    b.append(sep);
-                    json(x);
-                    sep = ",";
-                }
-                b.append(']');
-            } else if (o instanceof String s) {
-                string(s);
-            } else {
-                b.append(o);
-            }
-        }
-
-        private void string(String s) {
-            b.append('"');
-            for (int i = 0; i < s.length(); i++) {
-                char ch = s.charAt(i);
-                if (ch == '"' || ch == '\\') b.append('\\').append(ch);
-                else if (ch < ' ') b.append(String.format("\\u%04x", (int) ch));
-                else b.append(ch);
-            }
-            b.append('"');
         }
     }
 }

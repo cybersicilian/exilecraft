@@ -72,6 +72,39 @@ public final class Json {
         return sb.append('"').toString();
     }
 
+    /** A tree of maps, lists, strings, numbers, booleans and null as JSON text. */
+    public static String write(Object v) {
+        StringBuilder sb = new StringBuilder();
+        write(v, sb);
+        return sb.toString();
+    }
+
+    private static void write(Object v, StringBuilder sb) {
+        if (v instanceof Map<?, ?> m) {
+            sb.append('{');
+            String sep = "";
+            for (Map.Entry<?, ?> e : m.entrySet()) {
+                sb.append(sep).append(quote((String) e.getKey())).append(':');
+                write(e.getValue(), sb);
+                sep = ",";
+            }
+            sb.append('}');
+        } else if (v instanceof Iterable<?> l) {
+            sb.append('[');
+            String sep = "";
+            for (Object x : l) {
+                sb.append(sep);
+                write(x, sb);
+                sep = ",";
+            }
+            sb.append(']');
+        } else if (v instanceof String t) {
+            sb.append(quote(t));
+        } else {
+            sb.append(v);
+        }
+    }
+
     private static final int MAX_DEPTH = 64;
 
     private Object value(int depth) {
