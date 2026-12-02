@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.pageW;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
 
+import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Skill;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -56,6 +57,33 @@ final class LedgerInk {
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PAPER_SHADE);
         int fill = Math.round((w - 2) * Math.max(0, Math.min(1, f)));
         if (fill > 0) g.fill(x + 1, y + 1, x + 1 + fill, y + h - 1, colour);
+    }
+
+    /** An attribute's 16x16 icon ({@code ledger/attribute/<id>}, drawn by tools/textures/stat_icons.py). */
+    static void attribute(GuiGraphics g, Attribute a, int x, int y) {
+        g.blitSprite(ResourceLocation.fromNamespaceAndPath("exile_core", "ledger/attribute/" + a.id()), x, y, 16, 16);
+    }
+
+    /** What an attribute gives, each figure beside its stat's icon, on a 16 px row; a stat it never gives is left out. */
+    static void gains(GuiGraphics g, Font font, Attribute a, int health, int stamina, int carry, int mana, int x, int y, int colour) {
+        if (a.limbHealth > 0) x = gain(g, font, "health", health, x, y, colour);
+        if (a.stamina > 0) x = gain(g, font, "stamina", stamina, x, y, colour);
+        if (a.carry > 0) x = gain(g, font, "carry", carry, x, y, colour);
+        if (a.mana > 0) gain(g, font, "mana", mana, x, y, colour);
+    }
+
+    /** One figure and its stat's icon (health is vanilla's heart); returns the x after them. */
+    private static int gain(GuiGraphics g, Font font, String stat, int n, int x, int y, int colour) {
+        String figure = "+" + n;
+        g.drawString(font, figure, x, y + 4, colour, false);
+        x += font.width(figure) + 1;
+        if (stat.equals("health")) {
+            g.blitSprite(ResourceLocation.withDefaultNamespace("hud/heart/container"), x + 2, y + 3, 9, 9);
+            g.blitSprite(ResourceLocation.withDefaultNamespace("hud/heart/full"), x + 2, y + 3, 9, 9);
+        } else {
+            g.blitSprite(ResourceLocation.fromNamespaceAndPath("exile_core", "ledger/stat/" + stat), x, y, 16, 16);
+        }
+        return x + 18;
     }
 
     /**

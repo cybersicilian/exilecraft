@@ -97,12 +97,13 @@ final class SelfPage {
         }
     }
 
-    /** The attribute table: one row each, its picks and what they give in all; returns the y under it. */
+    /** The attribute table in icons and figures: a row each, its picks and what they give in all, the words on hover
+     * (docs/feedback.md § Icons before words); returns the y under it. */
     private static int attributes(LedgerCtx c, LedgerView.Self s, int x, int y) {
         c.header(tr("attributes"), x);
         y += 20;
-        int picksX = x + 64, givesX = x + 88;
-        c.text(tr("attr_col.picks"), picksX - 4, y, FADED);
+        int picksX = x + 18, givesX = x + 46;
+        c.text(tr("attr_col.picks"), picksX, y, FADED);
         c.text(tr("attr_col.gives"), givesX, y, FADED);
         y += 10;
         c.g().fill(x, y, x + w(), y + 1, PAPER_EDGE);
@@ -114,11 +115,12 @@ final class SelfPage {
                 case STAMINA -> tr("attr_gives.stamina", s.stamina(), s.carry());
                 case FOCUS -> tr("attr_gives.focus", s.mana());
             };
-            c.text(name, x, y, INK);
-            c.right(Integer.toString(s.attributes()[a.ordinal()]), picksX + 16, y, INK);
-            c.text(Component.literal(c.font().plainSubstrByWidth(gives.getString(), x + w() - givesX)), givesX, y, FADED);
-            c.hot().add(x, y - 1, w(), 11, null, List.of(name.copy().withStyle(ChatFormatting.GOLD), tr("attribute." + a.id())));
-            y += 12;
+            LedgerInk.attribute(c.g(), a, x, y);
+            c.right(Integer.toString(s.attributes()[a.ordinal()]), picksX + 16, y + 4, INK);
+            LedgerInk.gains(c.g(), c.font(), a, s.limbBonus(), s.stamina(), s.carry(), s.mana(), givesX, y, INK);
+            c.hot().add(x, y, w(), 16, null, List.of(name.copy().withStyle(ChatFormatting.GOLD), tr("attribute." + a.id()),
+                    tr("attr_col.gives").copy().append(": ").append(gives).withStyle(ChatFormatting.GRAY)));
+            y += 17;
         }
         return y;
     }

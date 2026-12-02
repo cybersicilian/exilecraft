@@ -1,0 +1,152 @@
+"""Icons for exile_tinkers' Tinkers modifiers (#1733, docs/feedback.md § Icons before words): one 16x16 sprite each, so
+no two modifiers share a picture. Tinkers shows them wherever it lists a modifier (station, EMI, books).
+
+    python3 tools/textures/modifier_icons.py                  # write the sprites and modifier_icons.json
+    python3 tools/textures/modifier_icons.py --check          # exit 1 if any is stale, missing or drawn twice
+    python3 tools/textures/modifier_icons.py --sheet out.png  # every icon at 6x, named
+
+The art is in modifier_icons_art.py (one letter per material, ramps from palette.json). Shading is done here, by
+vanilla's rules: light from the top-left, and a 1 px outline in the darkest shade of the material it bounds.
+Every modifier named in the lang file must have art, and every drawing a modifier.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from modifier_icons_art import ICONS, LETTERS  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+NS = "exile_tinkers"
+ASSETS = ROOT / "mods/exile-tinkers/src/main/resources/assets" / NS
+SPRITES = ASSETS / "textures/gui/modifiers"
+TABLE = ASSETS / "tinkering/modifier_icons.json"
+RAMPS: dict[str, list[str]] = json.loads((ROOT / "tools/textures/palette.json").read_text())["ramps"]
+INK = "140c07"
+N = 16
+Grid = dict[tuple[int, int], str]
+
+
+def read(art: str) -> Grid:
+    """The art's letters by pixel, centred on the 16x16 sprite."""
+    rows = art.strip("\n").split("\n")
+    w, h = max(map(len, rows)), len(rows)
+    assert w <= 14 and h <= 14, f"art is {w}x{h}, at most 14x14 so the outline fits"
+    ox, oy = (N - w) // 2, (N - h) // 2
+    return {(x + ox, y + oy): ch for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "."}
+
+
+def draw(icon) -> Image.Image:
+    art, swaps = icon if isinstance(icon, tuple) else (icon, {})
+    grid = read(art)
+
+    def ramp(ch: str) -> list[str]:
+        letter = ch.lower()
+        return RAMPS[swaps.get(letter, LETTERS[letter])]
+
+    def same(x: int, y: int, ch: str) -> bool:
+        return grid.get((x, y), ".").lower() == ch.lower()
+
+    im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+
+    def put(x: int, y: int, colour: str) -> None:
+        im.putpixel((x, y), tuple(int(colour[i:i + 2], 16) for i in (0, 2, 4)) + (255,))
+
+    for (x, y), ch in grid.items():
+        if ch == "#":
+            put(x, y, INK)
+            continue
+        r = ramp(ch)
+        mid = len(r) // 2
+        if ch.isupper():
+            put(x, y, r[-2])
+            continue
+        lit = not same(x, y - 1, ch) or not same(x - 1, y, ch)
+        dim = not same(x, y + 1, ch) or not same(x + 1, y, ch)
+        put(x, y, r[mid + (1 if lit and not dim else -1 if dim and not lit else 0)])
+    for y in range(N):
+        for x in range(N):
+            if (x, y) in grid:
+                continue
+            near = [grid[p] for p in ((x, y - 1), (x - 1, y), (x + 1, y), (x, y + 1)) if p in grid]
+            if near:
+                put(x, y, INK if near[0] == "#" else ramp(near[0])[0])
+    return im
+
+
+def png(im: Image.Image) -> bytes:
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def modifiers() -> set[str]:
+    lang = json.loads((ASSETS / "lang/en_us.json").read_text())
+    return {k.split(".")[2] for k in lang if k.startswith(f"modifier.{NS}.")}
+
+
+def outputs() -> dict[Path, bytes]:
+    out = {SPRITES / f"{k}.png": png(draw(v)) for k, v in ICONS.items()}
+    table = {f"{NS}:{k}": f"{NS}:gui/modifiers/{k}" for k in ICONS}
+    out[TABLE] = (json.dumps(table, indent=2) + "\n").encode()
+    return out
+
+
+def problems() -> list[str]:
+    named, found = modifiers(), []
+    found += [f"{k}: no icon" for k in sorted(named - set(ICONS))]
+    found += [f"{k}: drawn, but no modifier has that name" for k in sorted(set(ICONS) - named)]
+    seen: dict[bytes, str] = {}
+    for k, v in ICONS.items():
+        pixels = draw(v).tobytes()
+        if pixels in seen:
+            found.append(f"{k}: the same picture as {seen[pixels]}")
+        seen[pixels] = k
+    return found
+
+
+def sheet(path: Path) -> None:
+    s, cols = 6, 10
+    cw, ch = N * s + 14, N * s + 26
+    names = list(ICONS)
+    im = Image.new("RGBA", (cols * cw, -(-len(names) // cols) * ch), (46, 40, 34, 255))
+    d = ImageDraw.Draw(im)
+    for i, k in enumerate(names):
+        x, y = (i % cols) * cw + 7, (i // cols) * ch + 4
+        d.rectangle((x, y, x + N * s, y + N * s), fill=(139, 139, 139, 255))
+        one = draw(ICONS[k])
+        im.alpha_composite(one.resize((N * s, N * s), Image.NEAREST), (x, y))
+        im.alpha_composite(one, (x + N * s - 14, y + N * s + 4))
+        d.text((x, y + N * s + 6), k[:13], fill=(230, 220, 200, 255))
+    im.save(path)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--sheet", type=Path)
+    args = ap.parse_args()
+    bad = problems()
+    out = outputs()
+    if args.sheet:
+        sheet(args.sheet)
+        return 0
+    if args.check:
+        bad += [f"{p.relative_to(ROOT)}: stale" for p, b in out.items() if not p.exists() or p.read_bytes() != b]
+        bad += [f"{p.relative_to(ROOT)}: nothing draws it" for p in sorted(SPRITES.glob("*.png")) if p not in out]
+    elif not bad:
+        for p, b in out.items():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b)
+    print("\n".join(bad) or f"{len(ICONS)} modifier icons, one each")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

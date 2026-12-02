@@ -10,6 +10,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 
+import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ledger.Ledger;
@@ -89,17 +90,17 @@ final class SkillPages {
         }
     }
 
-    /** A stat card: the attribute, what one more gives, and how many you have. Returns the y under it. */
+    /** A stat card in icons: the attribute, what one more gives, and how many you have; words on hover. Returns the y under it. */
     private int stat(LedgerCtx c, LedgerView.Card card, int x, int y) {
         int h = 21;
         boolean on = picked.contains(card.key());
         box(c, x, y, h, on);
         Component name = Component.translatable("exile_core.attribute." + card.id());
-        LedgerInk.text(c.g(), c.font(), name, x + 3, y + 2, on ? GOLD : INK);
-        int idx = com.cybersicilian.exile.rules.Attribute.byId(card.id()).map(Enum::ordinal).orElse(0);
-        LedgerInk.right(c.g(), c.font(), Integer.toString(c.view().character().attributes()[idx]), x + w() - 3, y + 2, FADED);
-        String what = c.font().plainSubstrByWidth(tr("attribute." + card.id()).getString(), w() - 6);
-        c.g().drawString(c.font(), what, x + 3, y + 11, FADED, false);
+        Attribute.byId(card.id()).ifPresent(a -> {
+            LedgerInk.attribute(c.g(), a, x + 3, y + 2);
+            LedgerInk.gains(c.g(), c.font(), a, a.limbHealth, a.stamina, a.carry, a.mana, x + 26, y + 2, on ? GOLD : INK);
+            LedgerInk.right(c.g(), c.font(), Integer.toString(c.view().character().attributes()[a.ordinal()]), x + w() - 3, y + 6, FADED);
+        });
         c.hot().add(x, y, w(), h, () -> toggle(card.key()), List.of(name.copy().withStyle(ChatFormatting.GOLD),
                 tr("attribute." + card.id()), tr(on ? "draft.unpick" : "draft.pick").copy().withStyle(ChatFormatting.GRAY)));
         return y + h;
