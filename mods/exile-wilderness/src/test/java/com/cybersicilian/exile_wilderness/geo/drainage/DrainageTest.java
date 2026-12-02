@@ -235,4 +235,15 @@ class DrainageTest {
         assertArrayEquals(new double[] {d.minHalf() + d.widthScale(), d.maxHalf()}, new double[] {c.halfWidth(90), c.halfWidth(1e9)},
                 1e-9);
     }
+
+    /** Only a headwater is a creek (Ian, 2 Dec 2026): streams soon pass 4 blocks, and rivers are wide. */
+    @Test
+    void onlyHeadwatersAreNarrow() {
+        DrainageConfig d = DrainageConfig.DEFAULT;
+        double head = 2 * d.halfWidth(d.streamArea());
+        assertTrue(head >= 4 && head < 5, "a headwater is " + head + " wide");
+        assertTrue(2 * d.halfWidth(40) >= 6.5, "a stream of 40 cells is " + 2 * d.halfWidth(40) + " wide");
+        assertTrue(2 * d.halfWidth(d.riverArea()) >= 14, "a river is " + 2 * d.halfWidth(d.riverArea()) + " wide");
+        assertEquals(32, 2 * d.halfWidth(5_000), 1e-9);
+    }
 }

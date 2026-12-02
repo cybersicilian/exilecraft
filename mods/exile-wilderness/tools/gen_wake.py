@@ -131,7 +131,9 @@ def title(name):
 for base, prefix in SETS:
     tex = b(base)
     model(base, {"parent": "minecraft:block/cube_all", "textures": {"all": tex}})
-    states(base, {"variants": {"": {"model": b(base)}}})
+    # The texture family owns polished chalk's Athena connected-texture blockstate.
+    if base != "polished_chalk":
+        states(base, {"variants": {"": {"model": b(base)}}})
     item_model(base, {"parent": b(base)})
     drop_self(base)
     LANG[f"block.{NS}.{base}"] = title(base)
