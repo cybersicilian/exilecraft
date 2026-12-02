@@ -78,10 +78,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The inventory panel is as tall as its open rows** (Ian: "Yes, shrink it"; [#1795](https://github.com/cybersicilian/exilecraft/issues/1795)). `inventory/InventoryRows` closes Exile's inventory up over pack and own rows not open, `PackInventoryScreen.cut` does the same for your own rows with a backpack worn; both grow as pockets and packs open rows. Built, unit-tested, not seen in a client. Detail: [hud-and-inventory.md](docs/handoff/hud-and-inventory.md).
 
-2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
-
-2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); 63 Exile Core items are redrawn to it from ChatGPT sheets (83da908e, `tools/textures/item_drafts.py`), not yet seen in a client ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
-
 2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
