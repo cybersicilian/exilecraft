@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class FoodStackMergeMixin {
     @Inject(method = "isSameItemSameComponents", at = @At("RETURN"), cancellable = true)
     private static void exile$sameButStamp(ItemStack a, ItemStack b, CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ() && FoodMerge.sameButStamp(a, b)) cir.setReturnValue(true);
+        if (cir.getReturnValueZ()) FoodMerge.sameExactly();
+        else if (FoodMerge.sameButStamp(a, b)) cir.setReturnValue(true);
     }
 
     /** Exact matching (slot sync to the client, change checks) still sees the stamp. */

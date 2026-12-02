@@ -16,8 +16,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * {@code ItemStack.matches} stays strict, so a stamp change still syncs to the client.
  *
  * <p>The grow is matched to the comparison just before it on the same thread, by identity or by stamp (a dropped item
- * merges into a copy of its stack), and only within {@link #PENDING_NANOS}, so a stale comparison never touches a
- * later, unrelated stack.
+ * merges into a copy of its stack), and only until the next exact comparison or {@link #PENDING_NANOS}, so a stale
+ * comparison never touches a later, unrelated stack.
  */
 public final class FoodMerge {
     /** How long a stamp-only comparison waits for its grow: well under a tick. */
@@ -53,6 +53,11 @@ public final class FoodMerge {
         if (!stampsDiffer(a, b) || !FoodStacks.sameButStamp(a, b)) return false;
         PENDING.set(new Pending(a.getItem(), a, b, stamp(a), stamp(b), System.nanoTime()));
         return true;
+    }
+
+    /** Two stacks compared equal outright: the grow that follows is theirs, not a stamp merge's. */
+    public static void sameExactly() {
+        if (PENDING.get() != null) PENDING.remove();
     }
 
     /** {@code stack} is about to hold {@code count}: when that is a merge just compared, it takes the merged stamp. */

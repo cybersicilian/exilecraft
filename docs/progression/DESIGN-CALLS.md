@@ -5692,3 +5692,25 @@ viewer" and the EMI calls of 29 Nov (8 above under processing; "EMI Discovery" a
    ledger cuts its forge.
 7. **The biome pictures are ours**: EMI Ores drew the game's own biomes, which the Bestiary used; `tools/biome-icons` now
    draws all of them and Core registers the folder.
+
+## Food stacks and storage rooms (#84, 2026-12-02)
+
+1. **Batches stack anywhere.** Two stacks of one food that differ only by their stamp (batch day, grade, cook level,
+   storage mark) stack in every container: the inventory, chests, hoppers, item handlers, dropped items
+   (`FoodStackMergeMixin`, `FoodMerge`). The stack that grows takes the older day (settled out of storage first) and
+   the lower grade and cook level, whichever way round they meet, so topping up old food with fresh never freshens it.
+   Exact matching (`ItemStack.matches`, which drives slot sync) still tells them apart. Options: a mixin, or merging only
+   on insert into our own containers. Applied: the mixin, since "every container" includes other mods' storage.
+2. **Storage is a mark on the stamp, not a block.** Any block with an item handler (chest, barrel, cabinet, crate,
+   modded storage) marks its food as stored from today at its room's rate (`RoomClimate.Reading.storage`: hot 150%,
+   warm 100%, cellar 50%, ice box 25%, cold room 10%), times a crock's (50%) or storage jar's (75%) own factor
+   (`FoodKeeping`). The mark rides on the stack, so food keeps its rate while its chunk is unloaded. Leaving storage
+   settles it to a plain batch day (inventory pass, dropped item, ender chest). Marks are made when a player closes a
+   container (blocks within 8) and by a sweep of the blocks within 40 of each player once a minute, which also re-marks
+   food whose room changed. So the larder, ice box and cold room are rooms made cold, not blocks to build: the room
+   scanner already reads them. A warm room needs no mark. Known gap: food carried off in a backpack keeps its mark
+   until it reaches the inventory (#1792).
+3. **Left over from #84:** tastes and cravings (#1791); the Cook's Table renderer, kitchen room value, dish research,
+   Farmer's Delight's other stations, Create mixers, food-mod rows and variety hearts with First Aid (#1792); Signature
+   Dish and Master Chef with the perk verbs (#98). The body links (starving hurts the torso, a bad meal gives food
+   poisoning) were already live (`SicknessSources`).
