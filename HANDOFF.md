@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Buffs on the inventory hang in a parchment tray**, not EMI's frames over the tabs (Ian; a2305e99, [#1745](https://github.com/cybersicilian/exilecraft/issues/1745); [hud-and-inventory.md](docs/handoff/hud-and-inventory.md)); the purse and tabs tidied with it. Compiled and unit-tested; not booted or installed.
+
 2026-12-02: **Boons, flaws, species and backgrounds on one scale** (Ian: "more unique and interesting … more balanced"; 717ce8c7, [#1644](https://github.com/cybersicilian/exilecraft/issues/1644); [characters.md](docs/characters.md) § Boons and flaws): 29 boons and 20 flaws all act, each background has its own, three new backgrounds. Rules tests and `tools/skills/check_traits.py` pass; exile-core compiles alone over `main`, not by Gradle while the Look page edits are in the tree; not booted ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **A stair out of the Wake Hall** (Ian; 40a453c7, [#1739](https://github.com/cybersicilian/exilecraft/issues/1739)): where you can't walk from the door to the land, `foundry/WakeStair` builds a stair to it. New worlds only. Unit tests pass, classes compile alone; GameTest not run (the Look page edits again).
@@ -132,6 +134,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
+- [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
 - [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 145 trait icons, the creation sheet, trait and flaw lines, and one build and client look at the 61 modifier icons, the Self page and the icon tooltips.
 - Static trees (#812): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) see the 2 Dec sweep in game ([#1375](https://github.com/cybersicilian/exilecraft/issues/1375) sepia fungus with it), [#1735](https://github.com/cybersicilian/exilecraft/issues/1735) trees built into structure templates.
