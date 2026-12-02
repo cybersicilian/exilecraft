@@ -232,6 +232,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 09:11 MST** · me (after codex-mcp-client) · `h-eb039e` — Resumed the stale #4 fork and confirmed the first-wave manifest was completed on main and #4 closed; pack/BOOT-TEST.md records successful server boots, and pack/tools/export.sh builds the full mrpack. **Next:** Current pack export omits datapacks (#1731); client and current-build playtesting remain tracked by #1354 and the boot backlog #1506.
+- **2026-12-02 09:09 MST** · local-agent-mode-eng-journal · `h-fe8ddd` — Terralith's welcome chat message is off in the pack (intro_message: false in pack/config/terralith.json, f250631e); the local Lens, pack-run/client and pack-run/server copies are set too. **Next:** Nothing left; the next fresh world should join without the message.
+- **2026-12-02 08:45 MST** · local-agent-mode-eng-journal · `h-79ea1c` — Rooms are read by quality (a count) and aesthetics (a Realtor's verdict through Jev, bounded by the decoration). **Next:** On #1751: rerun the home tour (shelter page and a hung painting), a showing from the talk box in a client, a real Jev answer on a server with the key, Ian's verdict on the page and the grades' worth. **Issues:** opened #1751, #1763.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
