@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **planned; the spike is done (2026-12-02), no game code yet.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **planned; the spike is done, locally and on Maincloud (2026-12-02); no game code yet.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -72,8 +72,8 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 
 ## Cost
 
-Maincloud meters reducer calls, egress and table storage. The free plan's monthly credit is about 3 million calls,
-12.5 GB out and 1 GB stored, and pauses a database after a week idle; Pro is $25 with about 40 times the credit. One
+Maincloud meters bytes scanned and written, egress and table storage; its "calls" figure is an average over them. The
+free plan's monthly credit is about 3 million calls, 12.5 GB out and 1 GB stored, and pauses a database after a week idle; Pro is $25 with about 40 times the credit. One
 call every second for a whole month is 2.6 million, so the rule is: **nothing calls per tick**, deeds are batched, and a
 line calls only when it changes hands.
 
@@ -96,10 +96,18 @@ Mac was busy (load average about 30), so times are rough.
 | What does a long chronicle cost? | **A view over all of it slows every turn**: 1.5 ms empty, 11 ms at 6,200 events, 42 ms at 26,300, and 300 years write 13,000 to 51,000. A view of only what the game has not taken in (`fresh_events`, by an index on world and turn) read 2 to 8 ms with 26,000 old events behind it |
 | Does a cut link lose anything? | **No.** Restarting the server under a live client: calls failed until it was back, the same token worked, and the deed sent again counted once |
 
-Not answered, because nothing has been published to Maincloud: its round trip, how long it lets a reducer run, what a
-turn costs there (standalone reports 52 units of energy a Dice round), and whether its newer servers still take
-`v1.json`. Rewind is not tried either. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755) starts with these, on
-Ian's word.
+**On Maincloud** (Ian's yes; the same toy, published as `exile-sim-spike`, measured and deleted 2026-12-02):
+
+| Question | Answer |
+| --- | --- |
+| Does it take the protocol plain Java needs? | **Yes**, `v1.json` (not `v2.json` or `v3.json`). Fresh identities, kept-apart worlds and deeds that count once behave as on the local server |
+| How far away is it? | A turn over HTTP: median 99 ms, p95 147 ms, worst 390 ms, and its rows are in hand by the time the call answers. `confirmed=false` is no quicker. So a line loading waits about a tenth of a second for its state, which is why it rests until then |
+| How long may a reducer run? | 13 s passed; no limit was met. The same slices as above arrived in 2.7 s, the worst turn among them 345 ms |
+| How big may a call be? | 2 MB over HTTP, as locally |
+| What does it cost? | **Not known.** A turn's header reports about 3,700 units of energy and a second of work about 8 billion, but Maincloud charges for bytes scanned, written and sent, which the header leaves out, and the real charge shows only on a signed-in dashboard |
+
+Still open: the charge for a played world, read from the dashboard in
+[#1755](https://github.com/cybersicilian/exilecraft/issues/1755), and rewind, which is untried.
 
 ## Phases
 
@@ -126,4 +134,4 @@ Until phase 4, the Java rules are the truth, and work on them goes on as before.
 3. Commons' daily step for townsfolk stays in the game; only a town's aggregate goes up.
 4. Singleplayer and dev worlds get their own identity in the same database. GameTests run without the link.
 5. A new world that can't reach Maincloud waits and says so, rather than being made without a past.
-6. Nothing is published to Maincloud until Ian says so; the spike runs locally.
+6. Nothing is published to Maincloud until Ian says so.

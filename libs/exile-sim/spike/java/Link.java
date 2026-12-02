@@ -8,12 +8,12 @@ import java.util.function.Consumer;
 /** The smallest link to SpacetimeDB from plain Java: an identity, reducer calls over HTTP, rows over the JSON WebSocket. */
 final class Link {
     static final HttpClient HTTP = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
-    final String host, db, token, identity;
+    final String base, db, token, identity;
 
-    Link(String host, String db) throws Exception {
-        this.host = host;
+    Link(String base, String db) throws Exception {
+        this.base = base;
         this.db = db;
-        HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create("http://" + host + "/v1/identity"))
+        HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create(base + "/v1/identity"))
                 .POST(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString());
         JsonObject o = JsonParser.parseString(r.body()).getAsJsonObject();
         identity = o.get("identity").getAsString();
@@ -21,7 +21,7 @@ final class Link {
     }
 
     HttpResponse<String> call(String reducer, Object... args) throws Exception {
-        return HTTP.send(HttpRequest.newBuilder(URI.create("http://" + host + "/v1/database/" + db + "/call/" + reducer))
+        return HTTP.send(HttpRequest.newBuilder(URI.create(base + "/v1/database/" + db + "/call/" + reducer))
                 .header("Authorization", "Bearer " + token).header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(new Gson().toJson(args))).build(),
                 HttpResponse.BodyHandlers.ofString());
@@ -33,7 +33,7 @@ final class Link {
 
     WebSocket subscribeAs(String protocol, Consumer<String> onMessage, String... queries) throws Exception {
         WebSocket ws = HTTP.newWebSocketBuilder().subprotocols(protocol).header("Authorization", "Bearer " + token)
-                .buildAsync(URI.create("ws://" + host + "/v1/database/" + db + "/subscribe?compression=None"),
+                .buildAsync(URI.create(base.replaceFirst("^http", "ws") + "/v1/database/" + db + "/subscribe?compression=None"),
                         new WebSocket.Listener() {
                             final StringBuilder buf = new StringBuilder();
                             public CompletionStage<?> onText(WebSocket w, CharSequence d, boolean last) {

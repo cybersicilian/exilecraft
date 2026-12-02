@@ -17,7 +17,7 @@ public final class Spike {
     }
 
     public static void main(String[] x) throws Exception {
-        Link a = new Link("127.0.0.1:3197", "exile-sim-spike"), b = new Link("127.0.0.1:3197", "exile-sim-spike");
+        Link a = new Link("http://127.0.0.1:3197", "exile-sim-spike"), b = new Link("http://127.0.0.1:3197", "exile-sim-spike");
         System.out.println("== subscribe (my_worlds, my_events)");
         a.subscribe(A::add, "SELECT * FROM my_worlds", "SELECT * FROM my_events");
         b.subscribe(B::add, "SELECT * FROM my_worlds", "SELECT * FROM my_events");
