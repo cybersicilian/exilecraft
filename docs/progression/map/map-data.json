@@ -1675,6 +1675,11 @@
      "what": "small sea creatures go in a tank"
     },
     {
+     "to": "createcafe:drinks",
+     "via": "material",
+     "what": "banana tea and banana syrup take the pack's one banana, Alex's Mobs' (c:fruits/banana)"
+    },
+    {
      "to": "amcdelight:dishes",
      "via": "drop",
      "what": "meats, eggs and parts"
@@ -22607,6 +22612,13 @@
      "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "alexsmobs:creatures",
+     "via": "material",
+     "what": "banana tea and banana syrup take the pack's one banana, Alex's Mobs' (c:fruits/banana)",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": []
@@ -32078,30 +32090,30 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1771,
+   "links": 1772,
    "mods": 261
   },
   "ledger": {
-   "rows": 23758,
+   "rows": 23808,
    "byChange": {
-    "keep": 10945,
+    "keep": 10975,
     "loot": 529,
-    "cut": 5620,
-    "hide": 2329,
+    "cut": 5624,
+    "hide": 2331,
     "hook": 555,
-    "merge": 948,
+    "merge": 952,
     "retag": 50,
-    "recipe": 1700,
+    "recipe": 1708,
     "config": 86,
     "gate": 836,
-    "worldgen": 160
+    "worldgen": 162
    },
    "byActChange": {
     "1": {
      "keep": 2046,
      "hook": 74,
      "merge": 243,
-     "hide": 409,
+     "hide": 410,
      "recipe": 385,
      "loot": 54,
      "worldgen": 27,
@@ -32112,12 +32124,12 @@
     },
     "2": {
      "loot": 67,
-     "merge": 85,
-     "keep": 1140,
+     "merge": 87,
+     "keep": 1174,
      "hook": 38,
      "recipe": 118,
      "hide": 38,
-     "worldgen": 15,
+     "worldgen": 16,
      "config": 13,
      "gate": 45,
      "retag": 1
@@ -32125,7 +32137,7 @@
     "4": {
      "loot": 140,
      "merge": 98,
-     "recipe": 212,
+     "recipe": 210,
      "keep": 1025,
      "worldgen": 17,
      "hook": 26,
@@ -32145,11 +32157,11 @@
      "merge": 47,
      "gate": 85,
      "hook": 37,
-     "worldgen": 20
+     "worldgen": 21
     },
     "8": {
      "loot": 26,
-     "keep": 425,
+     "keep": 426,
      "recipe": 55,
      "gate": 149,
      "hide": 139,
@@ -32161,28 +32173,28 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5605
+     "cut": 5609
     },
     "0": {
      "hide": 1097,
      "hook": 74,
-     "keep": 3747,
-     "merge": 225,
+     "keep": 3743,
+     "merge": 227,
      "loot": 52,
      "config": 24,
-     "recipe": 478,
+     "recipe": 488,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1010,
+     "keep": 1009,
      "merge": 64,
      "hook": 47,
      "recipe": 151,
      "gate": 112,
-     "hide": 210,
+     "hide": 211,
      "loot": 43,
      "worldgen": 19,
      "config": 10,
@@ -32323,7 +32335,7 @@
      "2": 7,
      "0": 3,
      "6": 1,
-     "4": 18,
+     "4": 16,
      "7": 15
     },
     "decor": {
@@ -32358,7 +32370,7 @@
      "2": 1
     },
     "fauna": {
-     "0": 280,
+     "0": 283,
      "1": 138,
      "5": 30,
      "3": 136,
@@ -32383,12 +32395,12 @@
      "9": 1
     },
     "food": {
-     "1": 376,
+     "1": 377,
      "3": 518,
-     "0": 475,
+     "0": 471,
      "4": 111,
-     "8": 64,
-     "2": 557,
+     "8": 65,
+     "2": 593,
      "6": 37,
      "7": 1,
      "5": 88,
@@ -32502,10 +32514,10 @@
      "4": 54,
      "1": 104,
      "8": 215,
-     "2": 44,
+     "2": 45,
      "3": 30,
      "7": 226,
-     "5": 11,
+     "5": 12,
      "6": 2,
      "10": 21,
      "9": 47
@@ -32543,7 +32555,7 @@
     },
     "twilight": {
      "4": 284,
-     "0": 32,
+     "0": 41,
      "5": 82,
      "6": 58,
      "7": 46,

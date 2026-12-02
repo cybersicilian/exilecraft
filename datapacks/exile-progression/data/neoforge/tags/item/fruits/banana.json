@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "fishofthieves:banana",
+      "id": "#c:fruits/banana",
       "required": false
     }
   ]

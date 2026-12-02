@@ -18,7 +18,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:banana",
+          "name": "alexsmobs:banana",
           "weight": 12
         },
         {
@@ -230,7 +230,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:banana",
+          "name": "alexsmobs:banana",
           "weight": 12
         },
         {
@@ -466,7 +466,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:banana",
+          "name": "alexsmobs:banana",
           "weight": 12
         },
         {
@@ -729,7 +729,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:banana",
+          "name": "alexsmobs:banana",
           "weight": 12
         },
         {
@@ -1015,7 +1015,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "fishofthieves:banana",
+          "name": "alexsmobs:banana",
           "weight": 12
         },
         {

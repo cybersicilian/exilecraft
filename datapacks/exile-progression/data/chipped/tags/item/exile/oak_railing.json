@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:oak_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:oak_banister",
+      "required": false
     }
   ]
 }

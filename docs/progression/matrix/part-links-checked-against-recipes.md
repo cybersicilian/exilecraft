@@ -170,7 +170,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `legendary_monsters:side_bosses` | `alexscaves:tech` | scarlet neodymium in the eyes of magma and moss (Act 3) | 2 recipes, e.g. `alexscaves:scarlet_neodymium_ingot` |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 2 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
-| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 26 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
+| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 24 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
 | OK | `light_bulb_addon_create_crafts_and__addions:high_voltage` | `immersiveengineering:wires` | an IE MV connector in every pylon arm | `light_bulb_addon_create_crafts_and__addions:pylon_arm` (Act 4 into Act 4) |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 43 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `createdieselgenerators:asphalt` | asphalt in the painted road lines (Act 7) | 2 recipes, e.g. `createdieselgenerators:asphalt_block` |

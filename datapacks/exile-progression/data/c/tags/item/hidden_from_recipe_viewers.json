@@ -5718,6 +5718,10 @@
       "required": false
     },
     {
+      "id": "bloomingnature:sunflower",
+      "required": false
+    },
+    {
       "id": "bloomingnature:termite_spawn_egg",
       "required": false
     },
@@ -19942,6 +19946,14 @@
       "required": false
     },
     {
+      "id": "culturaldelights:fruiting_avocado_leaves",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:fruiting_lemon_leaves",
+      "required": false
+    },
+    {
       "id": "culturaldelights:ginger",
       "required": false
     },
@@ -19951,6 +19963,14 @@
     },
     {
       "id": "culturaldelights:glow_wine",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon_crate",
       "required": false
     },
     {
@@ -25018,6 +25038,10 @@
       "required": false
     },
     {
+      "id": "fishofthieves:banana",
+      "required": false
+    },
+    {
       "id": "fishofthieves:banana_blossom_plant",
       "required": false
     },
@@ -26019,6 +26043,14 @@
     },
     {
       "id": "fruitsdelight:kiwi_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_seeds",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_tree",
       "required": false
     },
     {
@@ -34294,6 +34326,10 @@
       "required": false
     },
     {
+      "id": "light_bulb_addon_create_crafts_and__addions:high_voltage_battery",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:keyboard",
       "required": false
     },
@@ -34419,6 +34455,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:tab_icon",
+      "required": false
+    },
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:transformer",
       "required": false
     },
     {

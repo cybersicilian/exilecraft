@@ -176,7 +176,8 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, milk teas 20"},
             {"from": "exile_core:food", "via": "hook", "what": "calories; caffeine is stripped by the eat hook"},
             {"from": "twilightforest:dimension", "via": "material", "what": "blackberry, blueberry and raspberry teas take Twilight's berries (#c:foods/*berry)", "optional": true},
-            {"from": "fruitsdelight:orchard", "via": "material", "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)"}
+            {"from": "fruitsdelight:orchard", "via": "material", "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)"},
+            {"from": "alexsmobs:creatures", "via": "material", "what": "banana tea and banana syrup take the pack's one banana, Alex's Mobs' (c:fruits/banana)"}
           ]}
       }
     },

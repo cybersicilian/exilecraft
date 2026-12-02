@@ -13,7 +13,7 @@
     "avocado": {"family": "avocado", "leaves": "avocado", "sapling": "culturaldelights:avocado_sapling", "name": "Avocado", "seed_name": "Avocado Stone", "fruit": "avocado", "season": "summer", "extra": {"tapering": 0.3, "signal_energy": 10.0, "up_probability": 1, "lowest_branch_height": 2, "growth_rate": 0.7, "preferred_climate": "tropical", "climate_tolerance": 0.4}}
   },
   "fruits": {
-    "lemon": {"item": "culturaldelights:lemon"},
+    "lemon": {"item": "fruitsdelight:lemon", "mod": "culturaldelights"},
     "avocado": {"item": "culturaldelights:avocado"}
   }
 }

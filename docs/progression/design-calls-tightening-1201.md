@@ -383,3 +383,14 @@ Not applied, with their reasons, on [#1640](https://github.com/cybersicilian/exi
 the structure chest tables (81 differ from the generator, which would bring back splash potions and bundles), the
 cobbled blackstone merge, Cooking XP at the cask (Java), Mantle's tank tooltip, and the pairs that are Ian's to
 choose.
+
+## Ian's answers to the fourth round, by card (2026-12-01)
+
+| Call | Answer | What changed |
+| --- | --- | --- |
+| Three sunflowers | **Vanilla's, with Spawn's as a crop** | Sunflower plains grow vanilla's; Blooming Nature's merges into it; Spawn's stays as the seed crop and no longer replaces the patch |
+| Three bananas | **Alex's Mobs' banana** | One banana item; Fish of Thieves' plant gives it; Oritech's and Fish of Thieves' are merge rows |
+| Two lemons | **"One lemon, on the tree, and move the lemon slice to that lemon"** | One lemon item, grown on the Dynamic Trees lemon, and the slice is cut from it; the bush, its wild patches and its seeds are cut |
+| TFMG's dyed concrete | **Rename TFMG's** | Its 16 blocks and their slabs, stairs and walls are "... Poured Concrete" in the one_name pack; both sets stay |
+| Two transformers | **Immersive Engineering's only** | Advanced Electricity's transformer and High Voltage Battery are cut (their recipes go by output); its Transformer Station, a decor block, stays |
+| Twilight's banisters | **Join the looks** | Its ten vanilla-wood banisters are looks of Macaw's railing at a Chipped bench, recipes off; bamboo has no railing and stays crafted, as do the eight Twilight-wood ones |

@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "culturaldelights:lemon",
+      "id": "#c:crops/strawberry",
       "required": false
     }
   ]

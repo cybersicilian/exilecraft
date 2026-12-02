@@ -1,0 +1,9 @@
+{
+  "_comment": "Loose ends of the tightening pass (#1403), orchard lane: Ian's card answer \"One lemon, on the tree, and move the lemon slice to that lemon\" (2026-12-01). Cultural Delights' lemon and lemon crate merge into Fruits Delight's, so its two crate recipes go (nine lemons pack into fruitsdelight:lemon_crate); Fruits Delight's lemon bush is cut, so the grid recipe that turned a lemon into fruitsdelight:lemon_seeds goes (the cutting board's seed is dropped by an override, fruitsdelight/recipe/cutting/lemon.json). Hand-kept.",
+  "remove": [
+    "culturaldelights:lemon",
+    "culturaldelights:lemon_crate",
+    "fruitsdelight:lemon_seeds"
+  ],
+  "remove_outputs": []
+}

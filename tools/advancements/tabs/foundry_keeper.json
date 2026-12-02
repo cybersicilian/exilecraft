@@ -110,7 +110,7 @@
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "light_bulb_addon_create_crafts_and__addions:transformer"
+          "match": "immersiveengineering:transformer"
         }
       ]
     },

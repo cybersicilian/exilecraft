@@ -24,7 +24,9 @@
     {
       "id": "alexsmobs:banana",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
     },
     {
       "id": "alexsmobs:banana_peel",
@@ -5475,7 +5477,9 @@
     {
       "id": "spawn:sunflower",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
     },
     {
       "id": "spawn:sunflower_plant",
@@ -5485,7 +5489,9 @@
     {
       "id": "spawn:sunflower_seeds",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
     },
     {
       "id": "spawn:sunstone",

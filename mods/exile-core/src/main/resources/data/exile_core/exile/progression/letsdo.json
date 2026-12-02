@@ -5502,10 +5502,7 @@
     {
       "id": "bloomingnature:sunflower",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "bloomingnature:sungrass",

@@ -1,0 +1,34 @@
+{
+  "_comment": "One sunflower (Ian, 2026-12-01; #1403): bloomingnature:sunflower merges into minecraft:sunflower, so this patch places vanilla's wherever it is placed. Sunflower plains no longer list it (removals_sunflower_plains.json): vanilla's own patch grows there again.",
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:sunflower",
+              "Properties": {
+                "half": "lower"
+              }
+            }
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    },
+    "tries": 96,
+    "xz_spread": 7,
+    "y_spread": 3
+  }
+}
