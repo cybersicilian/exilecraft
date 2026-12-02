@@ -79,6 +79,10 @@ public final class BestiaryGameTest {
             helper.fail("The Ledger page leaks or omits fields: " + page);
             return;
         }
+        if (page.track().studies() != 5 || page.track().reached() != 2 || page.track().next().map(u -> u.at()).orElse(0) != 10) {
+            helper.fail("The Ledger page's bar should stand at 5 of the 10 studies its next unlock needs: " + page.track());
+            return;
+        }
         helper.succeed();
     }
 

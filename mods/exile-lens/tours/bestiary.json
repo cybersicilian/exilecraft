@@ -1,0 +1,300 @@
+{
+  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): eight creatures studied from once to fully, then each one's page. Clicks assume a 1280x720 Retina window at GUI scale 3. ./gradlew :exile-lens:runClient -PlensTour=bestiary",
+  "hud": true,
+  "render_distance": 4,
+  "wait_ticks": 20,
+  "setup": [
+    "gamerule doDaylightCycle false",
+    "gamerule doMobSpawning false",
+    "gamerule doMobLoot false",
+    "difficulty normal",
+    "time set 6000",
+    "weather clear",
+    "@ground 0 0 10"
+  ],
+  "stops": [
+    {
+      "name": "studied",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "summon minecraft:bee ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:bee] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:cow ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:cow] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:creeper ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:creeper] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:enderman ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:enderman] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:ghast ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:ghast] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:spider ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:spider ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:spider ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:spider ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:spider ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:spider ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:spider] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:villager ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:villager ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:villager ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:villager ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:villager ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:villager] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:zombie ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:zombie] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "gamemode creative",
+            "item replace entity @s weapon.mainhand with exile_core:artificers_bestiary"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "@key key.use"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
+    {
+      "name": "row0",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -181 -227 -181"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row1",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -164 -227 -164"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row2",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -147 -227 -147"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row3",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -129 -227 -129"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row4",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -112 -227 -112"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row5",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -95 -227 -95"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row6",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -77 -227 -77"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "row7",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -227 -60 -227 -60"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "tip",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@cursor 100 -178"
+          ],
+          "wait_ticks": 10
+        }
+      ]
+    }
+  ]
+}

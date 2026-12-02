@@ -4,27 +4,39 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
+import com.cybersicilian.exile.rules.annals.EventSort;
 import com.cybersicilian.exile.rules.annals.Timeline;
 import com.cybersicilian.exile_core.ledger.HistoryPage;
+import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 
 /**
  * The Ledger's History spread (docs/history-skill.md): one timeline across both pages, what happened here above the line
  * and everywhere below it, filling in as events are learned (inked), glimpsed (shaded) and, for a historian who sees the
  * gaps, yet to find (bare). Under it the events themselves, newest first: here on the left, everywhere else on the right.
- * Choosing a stretch of years shows only those; choosing it again shows all. Reads {@link HistoryPage#latest}.
+ * Choosing a stretch of years shows only those; choosing it again shows all. A search and the sorts of event narrow both. Reads {@link HistoryPage#latest}.
  */
 final class HistorySpread {
     static final int BAND = 22, AXIS = 11, LEAST_BIN = 5;
 
-    /** The chosen stretch's first year, or null for every year; and how far each list is scrolled. */
+    private static final Map<EventSort, ItemLike> SORTS = new EnumMap<>(Map.of(EventSort.BATTLE, Items.IRON_SWORD, EventSort.DEATH, Items.SKELETON_SKULL,
+            EventSort.FOUNDING, Items.BRICKS, EventSort.PEOPLES, Items.WHITE_BANNER, EventSort.DISASTER, Items.FIRE_CHARGE,
+            EventSort.MAKING, Items.ANVIL, EventSort.LIFE, Items.BELL));
+
+    /** The chosen stretch's first year, or null for every year. */
     private Long chosen;
-    private final int[] offset = new int[2];
+    /** Searches both lists; each scrolls on its own. */
+    final ListSearch<HistoryPage.Row> search = new ListSearch<>(Component.translatable("exile_core.ledger.search"),
+            r -> text(r).getString() + " " + sort(r.sort()).getString(), 2);
 
     void draw(LedgerCtx c) {
         HistoryPage page = HistoryPage.latest;
@@ -54,14 +66,15 @@ final class HistorySpread {
         Component mid = open == null ? tr("history.all") : span(open);
         c.text(mid, (x0 + x1 - c.font().width(mid)) / 2, axis + 2, open == null ? FADED : INK);
 
-        int top = down + BAND + 8;
+        int top = search.draw(c.g(), c.font(), c.lx(), down + BAND + 8, w(), page.rows(), filters(), c.hot()) + 2;
         list(c, page, open, true, c.lx(), top);
         list(c, page, open, false, c.rx(), top);
     }
 
     private void choose(Long year) {
         chosen = year;
-        offset[0] = offset[1] = 0;
+        search.scroll(0).home();
+        search.scroll(1).home();
     }
 
     private static int known(List<Timeline.Year> years) { return years.stream().mapToInt(Timeline.Year::known).sum(); }
@@ -99,15 +112,21 @@ final class HistorySpread {
     /** A year of the Fall; those before it are counted back from it. */
     private static String year(long year) { return year > 0 ? Long.toString(year) : tr("history.before", 1 - year).getString(); }
 
-    /** The events of the chosen years, newest first, from this list's scroll on; arrows at the foot scroll it. */
+    private static List<Filter<HistoryPage.Row>> filters() {
+        return SORTS.entrySet().stream().map(e -> new Filter<HistoryPage.Row>("sort", e.getKey().name(), e.getValue(), sort(e.getKey()),
+                r -> r.sort() == e.getKey())).toList();
+    }
+
+    private static Component sort(EventSort s) { return tr("history.sort." + s.name().toLowerCase(Locale.ROOT)); }
+
+    /** The events of the chosen years that the search keeps, newest first, from this list's scroll on. */
     private void list(LedgerCtx c, HistoryPage page, Timeline.Bin open, boolean here, int x, int top) {
-        List<HistoryPage.Row> rows = page.rows().stream().filter(r -> r.here() == here && (open == null || open.holds(r.year()))).toList();
+        List<HistoryPage.Row> rows = search.kept().stream().filter(r -> r.here() == here && (open == null || open.holds(r.year()))).toList();
         if (rows.isEmpty()) {
-            c.wrap(tr(here && open == null ? "history.none_here" : "history.none"), x, top, FADED);
+            c.wrap(tr(here && open == null && !search.active() ? "history.none_here" : "history.none"), x, top, FADED);
             return;
         }
-        int which = here ? 0 : 1, y = top, i = offset[which] = Math.min(offset[which], rows.size() - 1);
-        int foot = c.bottom() - 11;
+        int foot = c.bottom() - 11, y = top, first = search.scroll(here ? 0 : 1).from(rows.size(), 1, x, top, w(), c.bottom() - top), i = first;
         for (; i < rows.size(); i++) {
             HistoryPage.Row r = rows.get(i);
             List<FormattedCharSequence> lines = c.font().split(text(r), w() - 2);
@@ -119,23 +138,15 @@ final class HistorySpread {
             }
             y += 4;
         }
-        if (offset[which] > 0) {
-            c.text(Component.literal("▲"), x, foot + 2, FADED);
-            c.hot().add(x, foot + 1, 20, 10, () -> offset[which] = Math.max(0, offset[which] - 4), null);
-        }
-        if (i < rows.size()) {
-            int next = i;
-            Component more = Component.literal("▼ ").append(tr("history.more", rows.size() - i));
-            c.text(more, x + 24, foot + 2, FADED);
-            c.hot().add(x + 24, foot + 1, c.font().width(more), 10, () -> offset[which] = next, null);
-        }
+        search.scroll(here ? 0 : 1).arrows(c.g(), c.font(), x, foot + 2, Math.max(1, i - first), c.hot());
+        if (i < rows.size()) c.text(tr("history.more", rows.size() - i), x + 44, foot + 2, FADED);
     }
 
     /** A known event's own line; a glimpsed one's year and sort, and which way it lies for a historian on its trail. */
     private static Component text(HistoryPage.Row r) {
         if (r.known()) return Component.literal(r.line());
         var out = Component.empty().append(tr("history.year", year(r.year()))).append(": ")
-                .append(tr("history.sort." + r.sort().name().toLowerCase(Locale.ROOT)));
+                .append(sort(r.sort()));
         var player = Minecraft.getInstance().player;
         if (r.trail() && player != null) out.append(", ").append(LogPages.way(r.x() - player.getX(), r.z() - player.getZ()));
         return out;

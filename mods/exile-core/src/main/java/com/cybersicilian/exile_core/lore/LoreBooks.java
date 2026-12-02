@@ -137,6 +137,7 @@ public final class LoreBooks {
             if (def == null) continue;
             CompoundTag row = library.entries.getCompound(id).copy();
             row.putString("id", id); row.putString("kind", def.kind()); row.putString("title", def.title()); row.putString("author", def.author()); row.putInt("act", def.act());
+            if (def.entity() != null) row.putString("entity", def.entity().toString());
             ListTag pages = new ListTag(); for (String page : def.text()) pages.add(StringTag.valueOf(page)); row.put("text", pages);
             result.add(row);
         }

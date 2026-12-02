@@ -6,8 +6,10 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyMemory;
 import com.cybersicilian.exile_core.alchemy.RememberedBrews;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage.Hot;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -16,16 +18,30 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 
 /**
- * The Ledger's Brews spread (#1220): every brew you remember, listed by base, each with its ribbon; the chosen one's
+ * The Ledger's Brews spread (#1220): every brew you remember, listed by base, searched and filtered, each with its ribbon; the chosen one's
  * makings on the right, with the three things you can do with it: bookmark it, brew it at the cauldron in front of
  * you, or write it out to a card for a sheet of paper. Reads {@link RememberedBrews#latest}, which the server sends
  * on login and whenever a brew is remembered or bookmarked.
  */
 final class BrewsPage {
+    private static final Map<String, ItemLike> BASES = new LinkedHashMap<>();
+
+    static {
+        BASES.put("water", Items.WATER_BUCKET);
+        BASES.put("tincture", Items.GLASS_BOTTLE);
+        BASES.put("oil", Items.HONEY_BOTTLE);
+        BASES.put("resonant", Items.AMETHYST_SHARD);
+        BASES.put("milk", Items.MILK_BUCKET);
+        BASES.put("brine", Items.PRISMARINE_CRYSTALS);
+        BASES.put("gravewater", Items.BONE);
+    }
+
     private String selected;
-    private int offset;
+    final ListSearch<AlchemyMemory.Recipe> search = new ListSearch<>(BrewsPage::words);
 
     /** A row on the left page: a base's heading (recipe null) or one recipe under it. */
     private record Row(String map, AlchemyMemory.Recipe recipe) {}
@@ -38,19 +54,20 @@ final class BrewsPage {
             return;
         }
         all.sort(Comparator.comparing(AlchemyMemory.Recipe::mapId));   // stable: by base, then in the order remembered
+        int y = search.draw(g, font, lx, top + 14, pageW() - 6, all, filters(), hot);
+        List<AlchemyMemory.Recipe> kept = search.kept();
         List<Row> rows = new ArrayList<>();
-        for (AlchemyMemory.Recipe r : all) {
+        for (AlchemyMemory.Recipe r : kept) {
             if (rows.isEmpty() || !rows.get(rows.size() - 1).map().equals(r.mapId())) rows.add(new Row(r.mapId(), null));
             rows.add(new Row(r.mapId(), r));
         }
-        AlchemyMemory.Recipe open = all.stream().filter(r -> r.key().equals(selected)).findFirst().orElse(all.get(0));
+        AlchemyMemory.Recipe open = all.stream().filter(r -> r.key().equals(selected)).findFirst().orElse(kept.isEmpty() ? all.get(0) : kept.get(0));
 
-        int y = top + 16, per = Math.max(1, (bottom - 12 - y) / 11);
-        offset = Math.max(0, Math.min(offset, Math.max(0, rows.size() - per)));
-        for (int i = offset; i < Math.min(rows.size(), offset + per); i++, y += 11) {
+        int per = Math.max(1, (bottom - 12 - y) / 11), from = search.scroll().from(rows.size(), per, lx, y, pageW() - 6, bottom - y);
+        for (int i = from; i < Math.min(rows.size(), from + per); i++, y += 11) {
             Row row = rows.get(i);
             if (row.recipe() == null) {
-                ink(g, font, Component.translatable("exile_core.alchemy.map." + row.map()), lx, y, FADED);
+                ink(g, font, base(row.map()), lx, y, FADED);
                 continue;
             }
             AlchemyMemory.Recipe r = row.recipe();
@@ -61,34 +78,47 @@ final class BrewsPage {
             ink(g, font, Component.literal(name), lx + 10, y, r == open ? GOLD : INK);
             hot.add(lx + 10, y - 1, pageW() - 16, 10, () -> selected = r.key(), null);
         }
-        int rowsPer = per;
-        if (offset > 0) {
-            ink(g, font, Component.literal("▲"), lx, bottom - 10, FADED);
-            hot.add(lx, bottom - 10, 40, 10, () -> offset = Math.max(0, offset - rowsPer), null);
-        }
-        if (offset + per < rows.size()) {
-            ink(g, font, Component.literal("▼"), lx + 50, bottom - 10, FADED);
-            hot.add(lx + 50, bottom - 10, 40, 10, () -> offset += rowsPer, null);
-        }
+        search.scroll().arrows(g, font, lx, bottom - 9, per, hot);
         recipe(g, font, open, rx, top, hot, send);
     }
+
+    /** Marked or not, and the base it is brewed on. */
+    private static List<Filter<AlchemyMemory.Recipe>> filters() {
+        List<Filter<AlchemyMemory.Recipe>> out = new ArrayList<>();
+        out.add(new Filter<>("mark", "bookmarked", Items.RED_BANNER, tr("bookmarked"), AlchemyMemory.Recipe::bookmarked));
+        BASES.forEach((id, icon) -> out.add(new Filter<>("base", id, icon, base(id), r -> r.mapId().equals(id))));
+        return out;
+    }
+
+    /** What a brew is found by: its effects, its base and its makings. */
+    private static String words(AlchemyMemory.Recipe r) {
+        StringBuilder out = new StringBuilder(name(r).getString()).append(' ').append(base(r.mapId()).getString());
+        r.card().ingredients().keySet().forEach(id -> out.append(' ').append(ingredient(id).getString()));
+        r.card().salts().keySet().forEach(id -> out.append(' ').append(salt(id).getString()));
+        return out.toString();
+    }
+
+    private static Component base(String map) { return Component.translatable("exile_core.alchemy.map." + map); }
+
+    private static Component ingredient(String id) { return Component.translatable("exile_core.alchemy.ingredient." + id); }
+
+    private static Component salt(String id) { return Component.translatable("item.exile_core." + id.substring(id.indexOf(':') + 1)); }
 
     /** The right page: what the brew makes, on what, how true it landed, its makings, and what you can do with it. */
     private static void recipe(GuiGraphics g, Font font, AlchemyMemory.Recipe r, int x, int y, Hot hot,
                                BiConsumer<Ledger.Action, String> send) {
         y = wrap(g, font, name(r), x, y, INK) + 2;
-        ink(g, font, Component.translatable("exile_core.alchemy.card_base", Component.translatable("exile_core.alchemy.map." + r.mapId())), x, y, FADED);
+        ink(g, font, Component.translatable("exile_core.alchemy.card_base", base(r.mapId())), x, y, FADED);
         y += 10;
         ink(g, font, tr("accuracy", Math.round(r.accuracy() * 100)), x, y, FADED);
         y += 14;
         ink(g, font, tr("makings"), x, y, INK);
         y += 10;
         for (Map.Entry<String, Integer> e : r.card().ingredients().entrySet()) {
-            y = making(g, font, Component.translatable("exile_core.alchemy.ingredient." + e.getKey()), e.getValue(), x, y);
+            y = making(g, font, ingredient(e.getKey()), e.getValue(), x, y);
         }
         for (Map.Entry<String, Integer> e : r.card().salts().entrySet()) {
-            String salt = e.getKey().contains(":") ? e.getKey().substring(e.getKey().indexOf(':') + 1) : e.getKey();
-            y = making(g, font, Component.translatable("item.exile_core." + salt), e.getValue(), x, y);
+            y = making(g, font, salt(e.getKey()), e.getValue(), x, y);
         }
         y += 6;
         y = action(g, font, hot, tr(r.bookmarked() ? "unbookmark" : "bookmark"), tr("bookmark_tip"), x, y,

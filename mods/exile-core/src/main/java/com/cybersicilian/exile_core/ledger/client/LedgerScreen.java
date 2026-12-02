@@ -20,6 +20,8 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
@@ -105,6 +107,7 @@ public final class LedgerScreen extends Screen {
     private final SelfPage selfPage = new SelfPage();
     private final BestiaryPage bestiaryPage = new BestiaryPage();
     private final SkillPages skillPages = new SkillPages();
+    private final LogPages logPages = new LogPages();
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ChartSpread chartSpread = new ChartSpread();
@@ -227,15 +230,17 @@ public final class LedgerScreen extends Screen {
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
             case BODY -> BodyPage.draw(c);
-            case PLACES -> LogPages.places(c);
+            case PLACES -> logPages.places(c);
             case NOTES -> LogPages.notes(c);
-            case FISHING -> LogPages.fishing(c);
+            case FISHING -> logPages.fishing(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
             case HISTORY -> historySpread.draw(c);
             case TONGUES -> TonguesSpread.draw(c);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lx, rx, top, bottom, this::hot, id -> send(Ledger.Action.READ_BOOK, id));
-            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lx, rx, top, bottom, this::hot);
+            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot,
+                    new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
+                            s -> new ItemStack(LedgerHud.ICONS.getOrDefault(s, Items.WRITABLE_BOOK)), id -> send(Ledger.Action.READ_BOOK, id), this::toSkill));
             case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
             case TREE -> { }
         }
@@ -249,12 +254,12 @@ public final class LedgerScreen extends Screen {
         return null;
     }
 
-    /** The parchment panel the pages write on, with a faint rule between its two columns. */
+    /** The parchment panel the pages write on, with a faint rule between its two columns (the bestiary's list is narrow). */
     private void panel(GuiGraphics g) {
         g.fill(panelX0 - 1, panelY0 - 1, panelX1 + 1, panelY1 + 1, LEATHER_DARK);
         g.fill(panelX0, panelY0, panelX1, panelY1, PAPER_EDGE);
         g.fill(panelX0 + 1, panelY0 + 1, panelX1 - 1, panelY1 - 1, PAPER);
-        int mid = rx - GAP / 2;
+        int mid = spread == Spread.BESTIARY ? lx + BestiaryPage.LIST + GAP / 2 : rx - GAP / 2;
         g.fill(mid, panelY0 + PAD, mid + 1, panelY1 - PAD, PAPER_EDGE);
     }
 
@@ -334,9 +339,29 @@ public final class LedgerScreen extends Screen {
 
     // ---- Input -----------------------------------------------------------------------------------------------
 
+    /** Opens a skill's page. */
+    private void toSkill(Skill skill) {
+        for (Spread s : Spread.values()) if (s.area() == skill.area()) turnTo(s, skill);
+    }
+
+    /** The open page's search line; null on a page that is not a list. */
+    private ListSearch<?> search() {
+        return switch (spread) {
+            case BESTIARY -> bestiaryPage.search;
+            case PLACES -> logPages.places;
+            case FISHING -> logPages.fish;
+            case LIBRARY -> libraryPage.search;
+            case BREWS -> brewsPage.search;
+            case HISTORY -> historySpread.search;
+            default -> settings.search(spread);
+        };
+    }
+
     @Override
     public boolean mouseClicked(double screenX, double screenY, int button) {
         double mouseX = screenX / k, mouseY = screenY / k;
+        ListSearch<?> search = search();
+        if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread.settings() && settings.mouseClicked(spread, mouseX, mouseY, button)) return true;
         if (button == 1 && open != null) {   // right-click closes a skill's page, back to the area
             turnTo(spread, null);
@@ -353,13 +378,15 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (spread.settings() && settings.scrolled(spread, mouseX / k, mouseY / k, scrollY)) return true;
+        ListSearch<?> search = search();
+        if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         turn(scrollY < 0 ? 1 : -1);
         return true;
     }
 
     /** Steps to the next or previous page showing in the sidebar, passing over the Tree (a screen of its own). */
     private void turn(int dir) {
+        if (search() != null) search().focus(false);
         int n = Spread.values().length;
         Spread next = spread;
         for (int i = 0; i < n; i++) {
@@ -386,12 +413,15 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean charTyped(char ch, int modifiers) {
-        return settings.charTyped(spread, ch) || super.charTyped(ch, modifiers);
+        ListSearch<?> search = search();
+        return settings.charTyped(spread) || search != null && search.charTyped(ch, modifiers) || super.charTyped(ch, modifiers);
     }
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
+        ListSearch<?> search = search();
+        if (search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
         if (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)) {
             onClose();
             return true;

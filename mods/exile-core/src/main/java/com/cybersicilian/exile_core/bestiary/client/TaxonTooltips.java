@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.bestiary.client;
 
+import com.cybersicilian.exile.rules.bestiary.Systema;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.google.gson.JsonElement;
@@ -45,6 +46,7 @@ public final class TaxonTooltips {
     static final List<String> TREE_PARTS = List.of("_leaves", "_wood", "_log", "_hyphae", "_stem");
 
     private static Map<String, String> entities = Map.of();
+    private static Systema systema = new Systema(Map.of(), Map.of());
     private static Map<String, String> items = Map.of();
 
     private TaxonTooltips() {}
@@ -59,17 +61,32 @@ public final class TaxonTooltips {
         Optional<Resource> res = rm.getResource(TABLE);
         if (res.isEmpty()) {
             entities = items = Map.of();
+            systema = new Systema(Map.of(), Map.of());
             return;
         }
         try (Reader r = res.get().openAsReader()) {
             JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
             entities = strings(root, "entities");
             items = strings(root, "items");
+            systema = new Systema(lineages(root), entities);
         } catch (Exception ex) { // a broken table should cost the Latin line, not the game
             ExileCore.LOGGER.warn("Could not read {}: {}", TABLE, ex.getMessage());
             entities = items = Map.of();
+            systema = new Systema(Map.of(), Map.of());
         }
     }
+
+    private static Map<String, List<String>> lineages(JsonObject root) {
+        if (!root.has("genera")) return Map.of();
+        Map<String, List<String>> out = new HashMap<>();
+        for (Map.Entry<String, JsonElement> en : root.getAsJsonObject("genera").entrySet()) {
+            out.put(en.getKey(), en.getValue().getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList());
+        }
+        return out;
+    }
+
+    /** The client's copy of the Systema: every creature's name and the tree above its genus. */
+    public static Systema systema() { return systema; }
 
     private static Map<String, String> strings(JsonObject root, String key) {
         if (!root.has(key)) return Map.of();

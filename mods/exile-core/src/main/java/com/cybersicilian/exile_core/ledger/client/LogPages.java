@@ -7,39 +7,65 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces;
+import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 
 /**
- * The Ledger's running logs, each newest first and flowing from the left page onto the right: the Places found, land
- * and buildings alike (#348), the Notes written instead of shown on screen, and the Fish caught (#350) with the waters fishing opens.
+ * The Ledger's running logs, each newest first: the Places found, land and buildings alike (#348), from the left page onto
+ * the right; the Notes written instead of shown on screen; and the Fish caught (#350) with the waters fishing opens.
  */
 final class LogPages {
     private static final String[] COMPASS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+    private static final int PLACE = 22;
+    /** The kinds of land that are not filed under {@code region/} or {@code site/}; any other kind is a building. */
+    private static final Set<String> LAND = Set.of("river", "lake", "stream", "peak");
+    private static final Map<String, ItemLike> WATERS = new LinkedHashMap<>();
 
-    private LogPages() {}
+    static {
+        WATERS.put("river", Items.SALMON);
+        WATERS.put("sea", Items.COD);
+        WATERS.put("lava", Items.LAVA_BUCKET);
+        WATERS.put("night_storm", Items.LIGHTNING_ROD);
+        WATERS.put("void", Items.ENDER_PEARL);
+        WATERS.put("legendary", Items.HEART_OF_THE_SEA);
+    }
+
+    final ListSearch<LedgerPlaces.Place> places = new ListSearch<>(p -> p.name() + " " + placeKind(p.kind()).getString() + " " + p.in());
+    final ListSearch<FishingPage.Caught> fish = new ListSearch<>(f -> fishName(f).getString() + " " + tr("fishing.water." + f.water()).getString()
+            + " " + f.hours() + " " + f.weather() + " " + f.moon());
 
     /** Each place's name, then its kind, the day it was found and which way it lies; the coordinates are in its tooltip. */
-    static void places(LedgerCtx c) {
+    void places(LedgerCtx c) {
         LedgerClient.placesRead();
         List<LedgerPlaces.Place> all = c.view().places();
         c.header(tr("places"), c.lx());
-        int x = c.lx(), y = c.top() + 20, shown = 0;
+        int x = c.lx(), y = c.top() + 20;
         if (all.isEmpty()) {
             c.wrap(tr("no_places"), x, y, FADED);
             return;
         }
-        boolean right = false;
-        for (LedgerPlaces.Place p : all) {
-            if (y + 20 > c.bottom()) {
-                if (right) break;
-                right = true;
+        y = places.draw(c.g(), c.font(), x, y, w(), all, List.of(
+                new Filter<>("kind", "land", Items.GRASS_BLOCK, tr("places.land"), p -> land(p.kind())),
+                new Filter<>("kind", "building", Items.BRICKS, tr("places.building"), p -> !land(p.kind()))), c.hot());
+        List<LedgerPlaces.Place> kept = places.kept();
+        int onLeft = Math.max(1, (c.bottom() - y) / PLACE), fits = onLeft + Math.max(1, (c.bottom() - 11 - c.top()) / PLACE);
+        int from = places.scroll().from(kept.size(), fits, c.lx(), c.top(), c.rx() + w() - c.lx(), c.bottom() - c.top());
+        places.scroll().arrows(c.g(), c.font(), c.rx(), c.bottom() - 9, fits, c.hot());
+        for (int i = from; i < Math.min(kept.size(), from + fits); i++) {
+            LedgerPlaces.Place p = kept.get(i);
+            if (i == from + onLeft) {
                 x = c.rx();
                 y = c.top();
             }
@@ -51,11 +77,11 @@ final class LogPages {
             if (!p.in().isEmpty()) tip.add(tr("place_in", p.in()).copy().withStyle(ChatFormatting.GRAY));
             tip.add(tr("place_at", GeoText.clientPlace(Level.OVERWORLD.location(), p.x(), p.y(), p.z())).copy().withStyle(ChatFormatting.GRAY));
             c.hot().add(x, y - 1, w(), 20, null, tip);
-            y += 22;
-            shown++;
+            y += PLACE;
         }
-        if (shown < all.size()) c.right(tr("places_more", all.size() - shown).getString(), c.rx() + w(), c.bottom() - 8, FADED);
     }
+
+    private static boolean land(String kind) { return kind.contains("/") || LAND.contains(kind); }
 
     /**
      * A landmark kind ({@code observatory}), another mod's structure id, or a kind of land ({@code region/fells},
@@ -106,21 +132,27 @@ final class LogPages {
         }
     }
 
+    private static Component fishName(FishingPage.Caught f) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(f.item())).getDescription();
+    }
+
     /** Catches on the left, waters on the right; Tide's own journal stays out of play. */
-    static void fishing(LedgerCtx c) {
+    void fishing(LedgerCtx c) {
         FishingPage page = FishingPage.latest;
         c.header(tr("fishing.caught", page.caught().size()), c.lx());
         int x = c.lx(), y = c.top() + 20;
         if (page.caught().isEmpty()) c.wrap(tr("fishing.none"), x, y, FADED);
-        boolean right = false;   // a long catch list takes the right page too, in place of the waters
-        for (FishingPage.Caught f : page.caught()) {
-            if (y + 10 > c.bottom()) {
-                if (right) break;
-                right = true;
-                x = c.rx();
-                y = c.top();
-            }
-            Component name = BuiltInRegistries.ITEM.get(ResourceLocation.parse(f.item())).getDescription();
+        else {
+            List<Filter<FishingPage.Caught>> filters = new ArrayList<>();
+            WATERS.forEach((id, icon) -> filters.add(new Filter<>("water", id, icon, tr("fishing.water." + id), f -> f.water().equals(id))));
+            y = fish.draw(c.g(), c.font(), x, y, w(), page.caught(), filters, c.hot());
+        }
+        List<FishingPage.Caught> kept = fish.kept();
+        int rows = Math.max(1, (c.bottom() - 11 - y) / 10), from = fish.scroll().from(kept.size(), rows, x, y, w(), c.bottom() - y);
+        fish.scroll().arrows(c.g(), c.font(), x, c.bottom() - 9, rows, c.hot());
+        for (int i = from; i < Math.min(kept.size(), from + rows); i++) {
+            FishingPage.Caught f = kept.get(i);
+            Component name = fishName(f);
             c.text(Component.literal(c.font().plainSubstrByWidth(name.getString(), w())), x, y, INK);
             List<Component> tip = new ArrayList<>(List.of(name, tr("fishing.water." + f.water()).copy().withStyle(ChatFormatting.GRAY)));
             if (!f.hours().isEmpty()) tip.add(tr("fishing.hours", f.hours()));
@@ -129,7 +161,6 @@ final class LogPages {
             c.hot().add(x, y - 1, w(), 10, null, tip);
             y += 10;
         }
-        if (right) return;
         x = c.rx();
         y = c.top() + 20;
         c.header(tr("fishing.waters"), x);

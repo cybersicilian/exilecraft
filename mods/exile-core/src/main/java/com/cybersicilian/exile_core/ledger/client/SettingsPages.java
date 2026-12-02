@@ -197,9 +197,8 @@ final class SettingsPages {
 
     boolean mouseReleased(double mx, double my) { return ink.release(mx, my); }
 
-    boolean scrolled(LedgerScreen.Spread s, double mx, double my, double dy) {
-        return s == LedgerScreen.Spread.KEYS && keys.scrolled(mx, my, dy);
-    }
+    /** The keys' search line, on the page that lists them; null on the others. */
+    ListSearch<?> search(LedgerScreen.Spread s) { return s == LedgerScreen.Spread.KEYS ? keys.search : null; }
 
     boolean keyPressed(LedgerScreen.Spread s, int keyCode, int scanCode) {
         return s == LedgerScreen.Spread.KEYS && keys.keyPressed(keyCode, scanCode);
@@ -209,5 +208,5 @@ final class SettingsPages {
         return s == LedgerScreen.Spread.KEYS && keys.keyReleased(keyCode, scanCode);
     }
 
-    boolean charTyped(LedgerScreen.Spread s, char ch) { return s == LedgerScreen.Spread.KEYS && keys.charTyped(ch); }
+    boolean charTyped(LedgerScreen.Spread s) { return s == LedgerScreen.Spread.KEYS && keys.charTyped(); }
 }

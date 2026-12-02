@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile.rules.bestiary.SpawnRange;
+import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -12,6 +13,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +22,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 
@@ -121,24 +124,25 @@ public final class Bestiary {
                 if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
                 continue;
             }
-            int mask = 0;
-            for (Field f : shown) mask |= 1 << f.ordinal();
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
-            pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), count,
-                    entry.stageReached(count, fill, one), entry.stages().size(), mask,
-                    shown.contains(Field.LEVEL) ? entry.level() : 0, shown.contains(Field.HEALTH) ? health(e.getKey()) : 0,
-                    shown.contains(Field.HABITAT) ? entry.habitat() : List.of(), shown.contains(Field.DROPS) ? entry.drops() : "",
+            boolean body = shown.contains(Field.HEALTH);
+            pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
+                    BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
+                    body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
+                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
+                    shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : ""));
         }
         return new BestiaryView(pages, unstudied);
     }
 
-    /** A creature's base health, from its type's default attributes (0 when unknown). */
+    /** A creature's base value of an attribute, rounded up, from its type's defaults (0 when it has none). */
     @SuppressWarnings("unchecked")
-    static int health(ResourceLocation entity) {
+    static int base(ResourceLocation entity, Holder<Attribute> attribute) {
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(entity);
         if (!DefaultAttributes.hasSupplier((EntityType<? extends LivingEntity>) type)) return 0;
-        return (int) Math.ceil(DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) type).getBaseValue(Attributes.MAX_HEALTH));
+        var supplier = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) type);
+        return supplier.hasAttribute(attribute) ? (int) Math.ceil(supplier.getBaseValue(attribute)) : 0;
     }
 }
