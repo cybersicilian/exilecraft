@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Every skill in the third draft has its XP sources** (ad91a6db; [#99](https://github.com/cybersicilian/exilecraft/issues/99) closed; [wiring.md](docs/wiring.md)): the scroll forge pays Arcana, Neo Vitae sigils paid from the bar pay Channeling, minion kills use the level gap, and tanning plus Create's wool steps pay Tailoring. A machine's first run now trains the skill `recipe_skills` names for that recipe, else Engineering. The four new GameTests pass with `-PwithMagic`; not seen in a client. Sewing has nothing to hook yet ([#1809](https://github.com/cybersicilian/exilecraft/issues/1809)).
+
 2026-12-02: **F3 is an instrument roll in survival; the compass bar and map follow technology** (Ian; 28718c50, [#1789](https://github.com/cybersicilian/exilecraft/issues/1789); DESIGN-CALLS § Instruments). Unit tested, not seen in a client.
 
 2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
@@ -147,6 +149,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
+- [#1809](https://github.com/cybersicilian/exilecraft/issues/1809) Tailoring's sewing act: nothing in the pack sews yet (the sewing kit has no craft); add a sewing step or record that the loom and stump cover it.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
