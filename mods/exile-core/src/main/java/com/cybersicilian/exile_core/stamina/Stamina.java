@@ -249,7 +249,8 @@ public final class Stamina {
                     meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
                     if (player.tickCount % 20 == 0) strain(player);
                 } else if (player.isSwimming() || !ExileSkills.has(player, PACE_SETTER)) {
-                    spend(player, (player.isSwimming() ? SWIM_PER_SECOND : SPRINT_PER_SECOND) / TICKS_PER_SECOND);
+                    spend(player, (player.isSwimming() ? SWIM_PER_SECOND
+                            : SPRINT_PER_SECOND * (float) (1 - ExileSkills.bonus(player, "sprinting.stamina_spent_sprinting"))) / TICKS_PER_SECOND);
                 }
             } else if (!FlawVerbs.tight(player)
                     && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)) {

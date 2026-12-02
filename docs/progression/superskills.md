@@ -42,12 +42,13 @@ sees them.
 |  | Water | Fishing |
 |  | Seasons | Storm Chasing, Allergies |
 | **Wayfarer** | Roads | Exploration, Getting Lost, Caravaneering, Spelunking |
-|  | Footing | Agility, Swimming, Skating, Falling |
+|  | Footing | Agility, Swimming, Skating, Falling, Jumping, Sneaking, Sprinting |
 |  | Passage | Riding, Helm, Gliding, Hitchhiking |
 |  | Perils | Trapfinding, Getting Ambushed |
 | **Survivor** | Camp | Bushcraft, Firemaking |
-|  | Endurance | Last Legs, Running Away, Shivering, Fasting, Clumsiness |
-|  | Rest | Napping, Insomnia, Standing Still |
+|  | Endurance | Resilience, Last Legs, Running Away, Fasting, Clumsiness |
+|  | Affinities | Emberskin, Shivering, Grounding, Antivenom, Corrosion, Rotproof, Spellshock, Deep Breaths, Afterglow, Under Pressure |
+|  | Rest | Napping, Insomnia, Standing Still, Recovery |
 |  | Stomach | Eating, Licking |
 | **Artisan** | Forge | Smithing, Gunsmithing |
 |  | Kitchen | Cooking, Fermentation, Preserving |

@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.resist;
 import com.cybersicilian.exile.rules.resist.Resist;
 import com.cybersicilian.exile.rules.resist.Resists;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.Affinities;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.CloakItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
@@ -18,6 +20,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -87,12 +90,15 @@ public final class Resistances {
         return out;
     }
 
-    /** The share of a harm that lands on a creature as it is dressed. */
-    public static double lands(LivingEntity e, Resist r) { return Resists.lands(worn(e).get(r)); }
+    /** The share of a harm that lands on a creature as it is dressed, and as a player's affinity has it. */
+    public static double lands(LivingEntity e, Resist r) {
+        double lands = Resists.lands(worn(e).get(r));
+        return NicheActs.real(e) ? lands * Affinities.share((ServerPlayer) e, r) : lands;
+    }
 
     /** What resists this damage, if anything does. */
     @Nullable
-    private static Resist against(DamageSource source) {
+    public static Resist against(DamageSource source) {
         for (Map.Entry<Resist, TagKey<DamageType>> d : DAMAGE.entrySet()) if (source.is(d.getValue())) return d.getKey();
         return null;
     }
