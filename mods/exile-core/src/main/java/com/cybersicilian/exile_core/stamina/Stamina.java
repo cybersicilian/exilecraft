@@ -47,6 +47,11 @@ public final class Stamina {
     /** The feat that sprints past empty (feats.json) and what each second of it costs a leg, in health. */
     public static final String OVERREACH = "overreach";
     public static final float OVERREACH_STRAIN_PER_SECOND = 0.5F;
+    /**
+     * Agility's Pace Setter (Runner, 30; #98): a plain sprint, the steady jog, spends nothing. ParCool's fast run and
+     * every other move still spend through {@link #spend}.
+     */
+    public static final String PACE_SETTER = "agility.pace_setter";
     private static final float SYNC_STEP = 1.0F;
 
     public static final GameRules.Key<GameRules.BooleanValue> RULE = GameRules.register("exileStamina",
@@ -243,7 +248,7 @@ public final class Stamina {
                 if (meter.value == 0.0F && player.isSprinting() && overreaches(player)) {
                     meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
                     if (player.tickCount % 20 == 0) strain(player);
-                } else {
+                } else if (player.isSwimming() || !ExileSkills.has(player, PACE_SETTER)) {
                     spend(player, (player.isSwimming() ? SWIM_PER_SECOND : SPRINT_PER_SECOND) / TICKS_PER_SECOND);
                 }
             } else if (!FlawVerbs.tight(player)
