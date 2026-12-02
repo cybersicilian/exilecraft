@@ -25,13 +25,15 @@ import net.neoforged.neoforge.common.Tags;
  * stands. Per column, from the plan (Channel.Columns) and the ground as it is:
  * <ul>
  *   <li>a lake fills its basin's low ground with still water up to its top;</li>
- *   <li>a stream runs at its planned top, or level with the ground where the ground is lower, as running water
+ *   <li>a stream runs at its planned top (on low levees where the ground is a block or two lower; where it is lower
+ *   still, level with it, so the stream falls in), as running water
  *   (StreamWaterBlock) turned the way the plan runs; with no more than
  *   tunnel_cover blocks over that, the ground is cut open above it, deeper than that it runs in a tunnel with
  *   headroom; under standing water it only deepens the bed;</li>
  *   <li>water is never left against open air or another fluid off the plan: such a neighbour is sealed with the
  *   local ground (a low levee down to the ground under it), so nothing spills when the chunk wakes. Where a stream
- *   steps down to a lower reach, the upper water is set to flow, so the step falls.</li>
+ *   steps down to a lower reach, the upper water spills over the lower as a sloping sheet or falls as a curtain
+ *   ({@link Spill}).</li>
  * </ul>
  * A column holding anything not natural ground (a structure) is left alone. Then {@link Banks} slopes the land beside
  * open streams down to them.
@@ -39,6 +41,8 @@ import net.neoforged.neoforge.common.Tags;
 final class Carve {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
     private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+    /** How far over its ground a stream stands at its planned top, on levees; ground lower than that it falls into. */
+    private static final int FILL = 2;
 
     private Carve() {
     }
@@ -120,8 +124,20 @@ final class Carve {
         }
         seal(level, cols, work, m);
         lay(level, work, m);
-        fall(level, cols, work, m);
         freeze(level, work, m);
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        LongOpenHashSet spilt = new LongOpenHashSet();
+        Spill.place(level, chunk, cols, Spill.of(cols),
+                p -> work.surface.contains(p) && level.getFluidState(at.set(p)).is(FluidTags.WATER), spilt::add, m);
+        for (long p : spilt) { // a spill's sides get banks like the water under it, so it never runs off
+            for (Direction d : SIDES) {
+                long n = BlockPos.offset(p, d);
+                if (!planned(cols, BlockPos.getX(n), BlockPos.getZ(n)) && open(level.getBlockState(m.set(n)))) {
+                    levee(level, m, at);
+                }
+            }
+        }
+        fall(level, cols, work, m);
         return columns + Banks.slope(level, chunk, cols, config);
     }
 
@@ -131,8 +147,8 @@ final class Carve {
         int top = g.top();
         boolean wet = g.wet();
         int lakeTop = lake != DrainagePlan.DRY && top < lake ? lake : Integer.MIN_VALUE;
-        int waterTop = lvl == DrainagePlan.DRY ? Integer.MIN_VALUE : Math.min(lvl, top);
-        int bed = lvl == DrainagePlan.DRY ? top + 1 : Math.max(floorY, waterTop - depth + 1);
+        int waterTop = lvl == DrainagePlan.DRY ? Integer.MIN_VALUE : top >= lvl - FILL ? lvl : top;
+        int bed = lvl == DrainagePlan.DRY ? top + 1 : Math.max(floorY, Math.min(top + 1, waterTop - depth + 1));
         boolean buried = lvl != DrainagePlan.DRY && !wet && lakeTop == Integer.MIN_VALUE && top - waterTop > config.tunnelCover();
         int ceiling = buried ? waterTop + config.headroom() : Math.max(top + 2, lakeTop);
         for (int y = bed; y <= ceiling; y++) {
@@ -231,15 +247,19 @@ final class Carve {
                 if (work.holds(n) || d != Direction.DOWN && planned(cols, BlockPos.getX(n), BlockPos.getZ(n))) {
                     continue;
                 }
-                if (!open(level.getBlockState(m.set(n)))) {
-                    continue;
-                }
-                BlockState bank = bank(level, m, at);
-                level.setBlock(m, bank, 2);
-                for (int y = m.getY() - 1, i = 0; i < 8 && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
-                    level.setBlock(at, bank, 2);
+                if (open(level.getBlockState(m.set(n)))) {
+                    levee(level, m, at);
                 }
             }
+        }
+    }
+
+    /** Fills an open block beside water with the local ground, and the open blocks under it down to the ground. */
+    private static void levee(WorldGenLevel level, BlockPos.MutableBlockPos m, BlockPos.MutableBlockPos at) {
+        BlockState bank = bank(level, m, at);
+        level.setBlock(m, bank, 2);
+        for (int y = m.getY() - 1, i = 0; i < 8 && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
+            level.setBlock(at, bank, 2);
         }
     }
 
@@ -277,12 +297,15 @@ final class Carve {
         }
     }
 
-    /** Water that stands over a lower reach of the same stream is set to flow, so the step falls when it wakes. */
+    /**
+     * Water still standing against open air of its own stream once the spills are laid (where the ground falls away
+     * under the plan's level) is set to flow, so it falls when the chunk wakes.
+     */
     private static void fall(WorldGenLevel level, Channel.Columns cols, Work work, BlockPos.MutableBlockPos m) {
         for (long p : work.surface) {
             for (Direction d : SIDES) {
                 long n = BlockPos.offset(p, d);
-                if (work.open.contains(n) || planned(cols, BlockPos.getX(n), BlockPos.getZ(n))
+                if ((work.open.contains(n) || planned(cols, BlockPos.getX(n), BlockPos.getZ(n)))
                         && level.getBlockState(m.set(n)).isAir()) {
                     level.scheduleTick(m.set(p), Fluids.WATER, 2);
                     break;
