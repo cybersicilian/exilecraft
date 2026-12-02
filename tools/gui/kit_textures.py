@@ -9,8 +9,8 @@ slot icons (armour, shield, smithing, every Curios slot type) are re-inked as ma
 brass and outline colours are Exile Core's Bezel constants (hud/client/Bezel.java), so the inventory and the HUD
 plate are one material; the parchment grain is the same function as storage/client/StorageClient.grain.
 
-Also writes Exile Core's own inventory in the same style: the six-row panel with the accessory column's pieces, and
-the blocked-slot sprite (ui/client/BlockedSlot.java), and engraves the pack's own slot icons from tools/gui/icons/.
+Also writes Exile Core's own inventory in the same style: the six-row panel with the accessory column's pieces and
+the vanity strip's, and the blocked-slot sprite (ui/client/BlockedSlot.java), and engraves the pack's own slot icons from tools/gui/icons/.
 
 Usage: python3 tools/gui/kit_textures.py [client.jar [mod jars, in MODS order]]
 (defaults: the jars NeoForge's Gradle cache keeps). Writes under mods/exile-core/src/main/resources/assets/, which
@@ -297,7 +297,8 @@ def recolour(jar, rules):
 
 # The pack's inventory (inventory/InventoryLayout.java): vanilla's top with your own grid made 3x3, then eight slot
 # rows (the worn pack's four, a head line for the sort control, your own three, the hotbar) instead of four, so 254
-# tall; the accessory column's pieces to its right at u 176, with a gutter left of each well for its eye.
+# tall; the accessory column's pieces to its right at u 176, with a gutter left of each well for its eye, and below
+# them at v 32 the vanity strip's (the vanity places and their dyes, right of the panel).
 INVENTORY = "assets/exile_core/textures/gui/container/inventory.png"
 BLOCKED = "assets/exile_core/textures/gui/sprites/inventory/blocked.png"
 ROW, GAP, BOTTOM = (83, 101), (137, 141), (159, 166)   # vanilla's slot row, its gap above the hotbar, its bottom edge
@@ -349,6 +350,30 @@ def column_pieces(src, slots=3):
     return col.crop((0, 0, w, 7)), col.crop((0, 7 + 18, w, 7 + 36)), col.crop((0, h - 7, w, h))
 
 
+STRIP_W = 50   # the vanity strip's pieces: TUCK under the panel, then VanityLayout.STRIP_WIDTH (47) past its edge
+
+
+def strip_pieces(src, slots=3):
+    """The vanity strip right of the panel (vanity/VanityLayout.strip, drawn by VanityClient.strip): parchment two
+    slots wide and vanilla's right edge, its left edge far enough out to be cut off (it tucks under the panel), so
+    only the top, right and bottom carry the brass band. The wells are the vanity frames, drawn over it. Returns top
+    cap, one slot row's band, bottom cap, each STRIP_W wide."""
+    h, w = 7 + 18 * slots + 7, STRIP_W
+    strip = Image.new("RGBA", (8 + w, h))
+    fill = src.crop((25 + 8, ROW[0] + 8, 25 + 9, ROW[0] + 9))   # panel grey, from inside a gap
+    strip.paste(fill.resize((8 + w - 7 - 7, h)), (7, 0))
+    for y in range(h):   # vanilla's left edge, before the crop, and its right edge
+        edge = min(max(y, 7), 20)
+        strip.paste(src.crop((0, edge, 7, edge + 1)), (0, y))
+        strip.paste(src.crop((169, edge, 176, edge + 1)), (8 + w - 7, y))
+    for y0, y1, at in ((0, 7, 0), (BOTTOM[0], BOTTOM[1], h - 7)):   # the caps, stretched across, with their corners
+        strip.paste(src.crop((0, y0, 7, y1)), (0, at))
+        strip.paste(src.crop((7, y0, 8, y1)).resize((8 + w - 14, y1 - y0)), (7, at))
+        strip.paste(src.crop((169, y0, 176, y1)), (8 + w - 7, at))
+    strip = kit(strip, True).crop((8, 0, 8 + w, h))
+    return strip.crop((0, 0, w, 7)), strip.crop((0, 7 + 18, w, 7 + 36)), strip.crop((0, h - 7, w, h))
+
+
 def blocked(panel):
     """A blocked-out slot: the well's rim kept, filled level with the parchment and hatched."""
     well = panel.crop((7, ROW[0], 25, ROW[1])).copy()
@@ -370,6 +395,10 @@ def inventory(client):
     out.paste(top, (176, 0))
     out.paste(band, (176, 7))
     out.paste(bottom, (176, 25))
+    top, band, bottom = strip_pieces(src)   # the vanity strip's, below them at v 32 (VanityClient.STRIP_V)
+    out.paste(top, (176, 32))
+    out.paste(band, (176, 39))
+    out.paste(bottom, (176, 57))
     write(INVENTORY, out)
     write(BLOCKED, blocked(panel))
     return 2

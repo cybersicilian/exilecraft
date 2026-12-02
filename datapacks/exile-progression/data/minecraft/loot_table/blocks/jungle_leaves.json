@@ -1,5 +1,5 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool. Oritech's own override tested for minecraft:shears, which gear cuts.",
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work), in place of Oritech's override, which tested for minecraft:shears (gear cuts them). No banana pool of its own (Ian, 2026-12-01, by card: \"Alex's Mobs' banana\"; #1403): Alex's Mobs' loot modifier alexsmobs:banana_drop already adds alexsmobs:banana to this table (1 in 200, sooner with Fortune, never with Silk Touch or shears), so Oritech's pool would have been a second roll for the same fruit.",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -123,61 +123,6 @@
             }
           ],
           "name": "minecraft:stick",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": 1.0
-    },
-    {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:inverted",
-          "term": {
-            "condition": "minecraft:any_of",
-            "terms": [
-              {
-                "ability": "shears_dig",
-                "condition": "neoforge:can_item_perform_ability"
-              },
-              {
-                "condition": "minecraft:match_tool",
-                "predicate": {
-                  "predicates": {
-                    "minecraft:enchantments": [
-                      {
-                        "enchantments": "minecraft:silk_touch",
-                        "levels": {
-                          "min": 1
-                        }
-                      }
-                    ]
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "entries": [
-        {
-          "conditions": [
-            {
-              "condition": "minecraft:survives_explosion"
-            },
-            {
-              "chances": [
-                0.005,
-                0.0055555557,
-                0.00625,
-                0.008333334,
-                0.025
-              ],
-              "condition": "minecraft:table_bonus",
-              "enchantment": "minecraft:fortune"
-            }
-          ],
-          "name": "oritech:banana",
           "type": "minecraft:item"
         }
       ],

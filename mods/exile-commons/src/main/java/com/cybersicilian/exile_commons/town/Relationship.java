@@ -39,6 +39,25 @@ public final class Relationship {
      */
     public static volatile java.util.function.ToDoubleFunction<java.util.UUID> warmth = player -> 0;
 
+    /** What a person feels toward a player before anything has happened between them. */
+    @FunctionalInterface
+    public interface FirstImpression {
+        int of(Townsperson person, java.util.UUID player);
+    }
+
+    /**
+     * Prejudice (docs/characters.md § Prejudice): a stranger's first impression of a player, from the character's
+     * species and the person's {@link #people}. Set by {@link com.cybersicilian.exile_commons.ExileCommons}; 0 (no
+     * prejudice) until then. Feelings start here and fade back here.
+     */
+    public static volatile FirstImpression firstImpression = (person, player) -> 0;
+
+    /**
+     * Which people a townsperson counts as for prejudice: a species' {@code regard} key. Townsfolk by default; Exile
+     * Legends names an envoy's faction, so a faction's envoy judges a player as its own people do.
+     */
+    public static volatile java.util.function.Function<Townsperson, String> people = person -> "townsfolk";
+
     private Relationship() {
     }
 

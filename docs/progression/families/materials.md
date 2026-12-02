@@ -225,7 +225,7 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 **Create Metallurgy** (all of it):
 
 - The foundry, ladle and casting → the Tinkers smeltery and foundry, with the Create mixer as the Create tier.
-- Steel → Alloyed. Coke → TFMG. Dusts and tungsten → ChemLib. Slag → TFMG. Refractory → TFMG fireclay and bricks.
+- Steel → Alloyed. Coke → TFMG. Dusts and tungsten → ChemLib. Slag → IE's (1 Dec, below; it was TFMG's). Refractory → TFMG fireclay and bricks.
   Graphite → Pantographs.
 - Light bulbs → the light bulb addon.
 - Wolframite → tungsten as Act 9 hangar loot.
@@ -286,9 +286,11 @@ history.
    - Where: Core recipes or Create mixing with ChemLib fluids.
    - Done when: ChemLib's sulfuric acid, hydrogen and ethylene buckets each have one recipe.
 4. **Slag from the Reduce step (#86).**
-   - What: the cut blast furnace was TFMG slag's only source. The Core ore Reduce step should give `tfmg:slag`.
-   - Done when: slag, slag blocks and slag bricks are obtainable.
-   - Their rows are `hook` until then.
+   - What: slag is `immersiveengineering:slag` (`#c:slag`), which IE's blast furnace gives today (Act 4). TFMG's
+     slag, slag block and slag bricks had no source since TFMG's blast furnace was cut, and are merged or cut for
+     IE's (1 Dec, "Loose ends" below). If the Core ore Reduce step gives slag, it gives `#c:slag`.
+   - Done when: the Reduce step (if built) gives `#c:slag`. Slag, slag bricks, slag glass and slag gravel are
+     already obtainable from the blast furnace.
 5. **Vulcanized rubber (#54).**
    - What: `tfmg:rubber_sheet` (the `c:ingots/rubber` item) is made from latex and sulfur. Its oil recipe is removed.
    - Done when: the sheet has one non-oil recipe. Create belts (create-core) and tires (vehicles) depend on it.
@@ -505,8 +507,9 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
   Chemist's Chart (#34) shows them by formula, and hook 2 now keys on the canonical material.
 - Dusts with no source are hidden too, for example calcium, cobalt and lead dust. Tinkers melting recipes for them
   stay, but they can never run.
-- Cadmium, chromium and osmium count as made only through Tinkers' casting into tags, and nothing in the pack makes
-  their molten metals. They stay hidden.
+- Cadmium and chromium count as made only through Tinkers' casting into tags, and nothing in the pack makes
+  their molten metals. They stay hidden. Osmium was hidden the same way until Ian gave it ingots (2026-12-01, #1494):
+  washing crushed raw platinum now gives a 1 in 4 osmium nugget, and its ingot, nugget and block are kept at Act 8.
 - Gunpowder needed `c:dusts/sulfur`. `tfmg:crushing/sulfur` now gives 1 `chemlib:sulfur_dust`, plus 50% for a second.
 
 **Merges (9 new):**
@@ -539,7 +542,8 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
 - **Diamond & Factory chain:** every step is a different Create machine (filling, blasting, sandpaper, crushing,
   superheated mixing). The chain is the mod's verb.
 - **Fireproof brick:** follows vanilla's clay-ball-to-brick-to-bricks pattern.
-- **Slag:** the Reduce step's byproduct (hook 4), and its reuse in concrete is a verb.
+- **Slag:** IE's blast furnace's byproduct (hook 4), and its reuse in concrete is a verb (TFMG's concrete mixture
+  takes `#c:slag`).
 
 **Who survives (confirming the coordinator's list):**
 - Alloyed steel, Create's copper nugget and Tinkers' netherite nugget. The netherite nugget follows AU priority:
@@ -606,3 +610,29 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
 - The AU configs were written by hand against the 1.4.2 defaults. No game run has confirmed them. The AU log, with
   `log_invalid_tags`, should be checked on the first launch.
 - NeoForge tag `remove` (biosteel) is supported on 1.21.1 but was not tested in game.
+
+## Loose ends of the tightening pass (2026-12-01, #1403)
+
+The look-alike review of this family's lists (`consolidate.py`), checked against Almost Unified's own log of the
+1 Dec boot (`pack-run/client-test/logs/almostunified/almostunified.log`), which says what AU hides and unifies.
+
+- **One slag, IE's.** `tfmg:slag` and `tfmg:slag_bricks` merge into `immersiveengineering:slag` and `slag_brick`;
+  `tfmg:slag_block` is cut (never made). TFMG's concrete mixture from slag takes `#c:slag`.
+- **One cinder block, Alex's Caves'.** `tfmg:cinder_block` merges into `alexscaves:cinder_block` (the same block, with
+  a slab, stairs and wall; any concrete makes its cinder bricks). The cinderflour block stays.
+- **Four canonical forms were hidden as "no source" and are made today**: ChemLib's aluminium, lead and silver dust
+  (Oritech's IE-compat grinder, pulverizer and refinery recipes make IE's grit, and AU folds it into ChemLib's) and
+  its platinum plate (Create Propulsion's press). They are `keep` again. `chem_sources.py` did not see them because
+  the recipes came live with IE.
+- **One aluminium wire, TFMG's item.** AU's priority picks `tfmg:aluminum_wire` over IE's, so IE's three wire recipes
+  give it and IE's HV wire coil takes it; its row is `keep` (Act 9). The rest of TFMG's electric content stays cut.
+- **Steel and electrum have no dust.** Every steel or electrum dust is a merge row and nothing took one but the smelt
+  back, so the recipes that ground ingots into dust, IE's dust mix and the smelts back are removed.
+- **`c:` tags.** TFMG's cut lithium ore and raw lithium leave `c:ores/lithium` and `c:raw_materials/lithium`: AU
+  preferred them over CelesTech's spodumene, hid the spodumene, turned its ore's drop into `tfmg:raw_lithium` and
+  removed the pack's own `exile_ores:spodumene` feature from world generation. The waxed bronze block leaves
+  `c:storage_blocks/bronze`: AU read it as a second bronze block, hid it and made its recipe and its drop a plain
+  bronze block (the cost: a waxed block is scraped before it unpacks to ingots).
+- **Left for `pack/config/almostunified`** (not this pass's to edit): `c:silicon` needs a priority override to `ae2`
+  (AU picks `tfmg:silicon_ingot` today and hides AE2's silicon, the opposite of the table above); the `alloyed`
+  override on `c:dusts/steel` names a mod with no steel dust and can go.

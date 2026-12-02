@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/implant",
+  "display": {
+    "icon": {
+      "id": "celestech:implante_sellado_hermetico_1"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.hermetic_seal"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.hermetic_seal.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "celestech:implante_sellado_hermetico_1|celestech:implante_sellado_hermetico_2|celestech:implante_sellado_hermetico_3",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

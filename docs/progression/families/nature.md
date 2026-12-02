@@ -49,7 +49,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
   Terralith's too) get the tropical wet and dry cycle.
 - **Config:** `pack/config/dynamictrees-common.toml`: `replaceVanillaSaplings = true` (one tree system). Nothing else
   needed changing: seasonal growth, seed and fruit factors are on by default, Complicated Bees' item switches all stay
-  on, and Serene Seasons' defaults (slow growth out of season, Overworld only, 8-day sub-seasons) fit the design.
+  on, and Serene Seasons' defaults (slow growth out of season, Overworld only) and the pack's 14-day sub-seasons, which are the calendar's months (docs/calendar.md), fit the design.
 - **Core data:** `foods/complicated_bees.json` (honey bread, honey porkchop, ambrosia), `skill_xp/complicated_bees.json`
   (Farming for wild nests), `machine_xp/complicated_bees.json` (apiary, sorter, mellarium parts).
 
@@ -481,3 +481,33 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
    but its niche is the cold band, so most anchors there would be forced.
 6. **Autumnity's snail.** Default applied: cut (Spawn owns the snail since the Spawn pass, #657). The other way: keep it as a second,
    larger species (*Cepaea nemoralis*, the grove snail) for its sticky goo; its shell blocks would still be cut.
+
+## Pillars pass (2026-12-01, #1403)
+
+- **Dragon scale: merged into Tinkers'** (rule 1). Both mods drop a scale from the Ender Dragon: Tinkers' when an
+  explosion hurts it, Mystical Agradditions' eight on its death (`MobDropsHandler`, `dragonScalesAmount`). The second
+  fed one recipe, the dragon egg crux (four scales), which now takes `tconstruct:dragon_scale`
+  (`ingredient_swaps/pillars_arms.json` in Exile Core). The drop itself is code: it stops with
+  `dragonScalesAmount = 0` in `mysticalagradditions-common.toml`, which the pack does not ship yet.
+- **Same name, different thing:** the growth accelerators. AE2's speeds the budding quartz beside it; Mystical
+  Agriculture's one kept accelerator grows the plant above it. Both read "Growth Accelerator" at Act 7, since Exile
+  Core's lang shortened the second's name.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **One silk.** `butterflies:silk` is the pack's silk and Critters and Companions' spider silk is merged into it
+  (fauna's row), so the earlier default, a shared `c:silk` tag, is superseded: no recipe read the tag.
+- **Not merges:** the bee nests (Complicated Bees' holds a species), the drones, the microscopes and calendars (Deco
+  Craft's are props), the two watering cans (Meadow's wooden can wears out and is refilled at Act 0; Mystical
+  Agriculture's is the Act 7 can of bronze and star grit), Dynamic Trees' mangrove seed beside vanilla's propagule (every vanilla
+  sapling has a seed; only this pair shares a name), and the island mango's leaves beside the grafted mango's (two
+  varieties of one family, on one wood, with one fruit).
+- **Left for Ian:** three sunflowers (vanilla's, Blooming Nature's and Spawn's crop); facts in the pass's report.
+  Answered by card on 1 Dec ("Vanilla's, Spawn's as a crop"): vanilla's grows in sunflower plains, Blooming Nature's
+  merges into it (letsdo.md) and Spawn's is a planted seed crop (fauna.md).
+- **Plants behind two other cards (1 Dec, #1403).** The banana plant's rows here are unchanged: it grows where it
+  grew, and its ripe clusters give the pack's one banana, Alex's Mobs' (food.md). The Dynamic Trees lemon's fruit
+  block (`exile_core:lemon_fruit`) drops the pack's one lemon, Fruits Delight's, and Fruits Delight's lemon bush is cut
+  (food.md); the tree still grows from `exile_core:lemon_seed`. `dt_woods/culturaldelights.json` still names
+  `culturaldelights:lemon` as the lemon fruit's item: change it before `dt_species.py` is run again, or the run writes
+  the old drop back.

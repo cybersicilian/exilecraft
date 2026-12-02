@@ -323,3 +323,8 @@ Script: `tools/progression/generators/create-core/wave3b.py` (idempotent; run af
   - `build.py` and `check_datapacks.py` are clean; `check_merges.py` shows no create-core problems.
   - `check_holes.py` reports 2 false positives. `#c:slime` is a fluid tag (Tinkers' `c:fluid/slime`), and
     `tconstruct:earth_slime` is a fluid; the checker reads both as items.
+- **Loose ends (2026-12-01, #1403).** `createcasing:industrial_iron_sheet` merges into `tfmg:cast_iron_sheet`
+  (`#c:plates/industrial_iron` is substituted into `#c:plates/cast_iron`; Almost Unified's log hides it), and its press
+  recipe from Create's industrial iron block is removed: the block is stonecut two from one iron ingot, so the press
+  made cast iron sheet with no casting. Create Deco still unpacks that block into nine industrial iron (cast iron)
+  ingots; that recipe is the decor family's.

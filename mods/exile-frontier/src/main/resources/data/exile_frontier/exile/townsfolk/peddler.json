@@ -3,10 +3,10 @@
   "order": 10,
   "arrival": {
     "items": [
-      "exile_commons:copper_coin",
-      "exile_commons:silver_coin",
-      "exile_commons:gold_coin",
-      "exile_commons:diamond_chip"
+      "exile_commons:garnet_bead",
+      "exile_commons:topaz_bead",
+      "exile_commons:sapphire_bead",
+      "exile_commons:diamond_bead"
     ],
     "kind": "holding"
   },

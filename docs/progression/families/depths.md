@@ -232,3 +232,29 @@ Tremorzilla atomica.
 - The Magnetron drops its heart of iron.
 - The Gum Worm comes to a gobthumper.
 - The boot test runs clean with the new recipe and loot JSON.
+
+## 2026-12-01: weave pass (#1403)
+
+- **The submarine is built in place, not crafted.** `EnigmaticEngineBlockEntity.attemptAssembly` turns an enigmatic
+  engine cased in `#alexscaves:submarine_assembly_blocks` (copper blocks) and depth glass into a submarine, and
+  abyssal ruins hold wrecks to repair with copper. Nothing makes or drops the `alexscaves:submarine` item (a broken
+  submarine drops copper ingots), so the item row is `hide` and the engine's row carries the verb.
+- `deeperdarker:dampens_vibrations` is a tooltip's lang key, not an item (`hide`).
+- Structures marked as scenery on purpose: the Candy Cavity's soda bottle (a soda source) and the Ice Maze's spiral.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+Nothing merged. What the 17 shared names are:
+
+- **Pearl.** Alex's Caves' pearl (mussels, the abyssal ruins, Deep One barter, the altar; Act 4) and Critters and
+  Companions' river pearl (otters open clams; Act 0) share `#exile_core:nacre` and `#c:raw_materials/pearl`. One is a
+  trade good and the other an abyssal commodity, and the otter's drop is code, so they stay two; a rename is proposed.
+- **Sulfur.** Alex's Caves' sulfur block grows sulfur buds on its faces (`SulfurBlock`, a random tick) and breaks to
+  dust; TFMG's is a deposit to crush. Different jobs under one name.
+- **Limestone.** Three stones: Create's (the masonry family and a chemistry input), Alex's Caves' (Primordial
+  terrain, 10 blocks, about 830 states) and Meadow's (23 blocks). The recorded call keeps the cave's palette.
+- **Candy cane.** The Candy Cavity's is a block that generates there and that the Candicorn's and Licowitch's code names; Create
+  Confectionery's is the crafted sweet at Act 3. Merging would hand the cavity's ingredient out two acts early.
+- **Metal barrel** is a storage container (its own block entity and chest menu) and the waste drum's shell; Chipped's is a look of the vanilla barrel.
+  The cinder block, the ice cream blocks, caramel (a drop against a fluid) and the fiddlehead are different things.
+- `deeperdarker:linked` is a lang key, not an item.

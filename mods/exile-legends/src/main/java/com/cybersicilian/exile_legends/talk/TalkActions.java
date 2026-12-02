@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.family.FamilyData;
 import com.cybersicilian.exile_legends.family.FamilyRules;
@@ -56,7 +57,7 @@ public final class TalkActions {
 
     static TalkRules.Facts facts(Ctx c) {
         FamilyTree tree = FamilyData.get(c.server()).tree;
-        UUID me = c.player().getUUID();
+        UUID me = Characters.id(c.player());
         boolean taken = tree.married(c.folk().id) || c.folk().ties.values().stream().anyMatch(t -> t.kind() == Tie.Kind.COUPLE);
         return new TalkRules.Facts(c.person().isChild(c.town().day), me.equals(tree.spouse(c.folk().id).orElse(null)),
                 tree.married(me), taken, c.person().relationship(me));
@@ -66,7 +67,7 @@ public final class TalkActions {
     public static boolean open(ServerPlayer player, Entity target) {
         Optional<Ctx> c = ctx(player, target);
         if (c.isEmpty()) return false;
-        if (c.get().folk().refuses(player.getUUID(), c.get().day())) {
+        if (c.get().folk().refuses(Characters.id(player), c.get().day())) {
             Cue.no(player, target);
             return true;
         }
@@ -90,7 +91,7 @@ public final class TalkActions {
             case "news" -> news(c);
             case "court" -> court(c);
             case "family" -> family(c);
-            case "start_family" -> c.say("start_family." + FamilyRules.startFamily(player.getUUID(), c.folk(), c.town(),
+            case "start_family" -> c.say("start_family." + FamilyRules.startFamily(Characters.id(player), c.folk(), c.town(),
                     DailyTick.goods, FamilyData.get(c.server()).tree, c.day()).orElse("yes"));
             case "part_ways" -> partWays(c);
             default -> { }
@@ -137,14 +138,14 @@ public final class TalkActions {
     }
 
     private static void court(Ctx c) {
-        UUID me = c.player().getUUID();
+        UUID me = Characters.id(c.player());
         Optional<Memory> last = c.folk().memory("courted", me);
         if (last.isPresent() && last.get().day() == c.day()) {
             c.say("court.enough");
             return;
         }
         c.person().feel(me, Relationship.Event.COURTED);
-        c.folk().remember(new Memory("courted", 2, c.day(), 3, me, c.player().getGameProfile().getName()), c.day());
+        c.folk().remember(new Memory("courted", 2, c.day(), 3, me, Characters.name(c.player())), c.day());
         c.say("court.yes");
         c.player().serverLevel().sendParticles(ParticleTypes.HEART, c.target().getX(), c.target().getEyeY() + 0.4,
                 c.target().getZ(), 2, 0.3, 0.2, 0.3, 0);
@@ -171,7 +172,7 @@ public final class TalkActions {
 
     /** Said once, they ask if you mean it; said again within half a minute, you part. */
     private static void partWays(Ctx c) {
-        UUID me = c.player().getUUID();
+        UUID me = Characters.id(c.player());
         long now = c.player().serverLevel().getGameTime();
         Long asked = PARTING.remove(me);
         if (asked == null || now - asked > CONFIRM_TICKS) {
@@ -181,7 +182,7 @@ public final class TalkActions {
         }
         FamilyData.get(c.server()).tree.part(me, c.folk().id);
         c.person().feel(me, Relationship.Event.PARTED);
-        c.folk().remember(new Memory("heartbreak", -15, c.day(), 20, me, c.player().getGameProfile().getName()), c.day());
+        c.folk().remember(new Memory("heartbreak", -15, c.day(), 20, me, Characters.name(c.player())), c.day());
         c.say("part_ways.done");
     }
 }

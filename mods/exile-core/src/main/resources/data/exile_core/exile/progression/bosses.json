@@ -158,6 +158,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:egress_stone",
+      "act": 3,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:forge_brick_slab",
       "act": 5,
       "change": "keep"
@@ -281,6 +286,11 @@
       "id": "exile_frontier:gearwork_heart",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "exile_frontier:glyph_tile",
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:housing_ledger",
@@ -408,6 +418,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:sinking_sand",
+      "act": 3,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:slag_regent_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -433,6 +448,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:trial_plate",
+      "act": 3,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:tuned_core",
       "act": 1,
       "change": "keep"
@@ -441,6 +461,16 @@
       "id": "exile_frontier:walker_core",
       "act": 9,
       "change": "hook"
+    },
+    {
+      "id": "exile_frontier:ziggurat_seal",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:ziggurat_ward",
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "immersive_portals:nether_portal_block",
@@ -2768,8 +2798,8 @@
     },
     {
       "id": "streamsreflowing:stream",
-      "act": 0,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     }
   ]
 }

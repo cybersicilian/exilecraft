@@ -115,8 +115,11 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
    - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
      enchantment-to-modifier map and gems to sockets are in (README seam table). Vanilla melee spawn gear (zombies,
      piglins, wither skeletons, vindicators, vexes) becomes Tinkers builds through Tinkers' mob equipment
-     (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). Open: bows, tridents and crossbows (the mobs' AI checks the
-     vanilla item), armor, trial-chamber tables, the Eterna/Quanta mapping.
+     (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). 2026-12-01: spawn armour too (zombies, skeletons and
+     piglins wear the Tinkers piece, with the same tier table as loot, `vanilla_armor.json`). Bows, tridents and
+     crossbows stay vanilla in mobs' hands (their AI checks the vanilla item), but they never drop
+     (`#exile_frontier:cut_from_drops/vanilla`) and can't be pickpocketed (Exile Core `progress/CutItems`). Open:
+     trial-chamber tables, the Eterna/Quanta mapping.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
@@ -169,7 +172,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
    - Status: done (#932). `SkillEffects` adds `UltimineRange.bonus(level)` to the attribute; unit test `UltimineRangeTest`.
 10. **ParCool actions from Agility**
-    - What: learn actions by Agility level: 1 breakfall, dodge, hang on, climb up, crawl; 20 wall run, horizontal wall
+    - What: learn actions by Agility level: 1 breakfall, hang on, climb up, crawl; 20 wall run, horizontal wall
       run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at 10; then
       `enable_skill_tree_ui = false` in `parcool-server.toml`. Why: ParCool is the base of Agility. Where: Core skills.
       Done when: ParCool's own points are gone.
@@ -351,3 +354,68 @@ Requests (wave 3):
     `create:potion` and potion id `tconstruct:_levitation` read as items.
   - The other 4 are the lines explained in Wave 3.
 - Integration (wave 3b): the entity-melting overrides that poured create:potion are removed, so Tinkers' originals (tag c:potion with Tinkers' potion data) are back. The override kept Tinkers' 'nbt' field on a Create fluid, which would have given empty or broken potions. Revisit when the potion merge is tested in game. Remove them from wave3b.py.
+
+## Pillars pass (2026-12-01, #1403)
+
+Look-alikes and dead ends in the Move and Fight pillars, read from the jars. Nothing was booted.
+
+- **Grappling hooks: two, both kept, and a call for Ian.** ParCool's hook (this family) and Critters and Companions'
+  (fauna) are the same job at root, a hooked line to swing and haul on. Neither is spare: Core gates ParCool's
+  `grapple` action at Agility 60 and pays 10 Agility XP for it (`ParCoolGate`, `act_xp/parcool.json`, hook 10), and
+  scales the Critters hook's reach by Agility from level 1 (`GrappleReachMixin`, #824). ParCool's does more (steer,
+  haul in, pay out, wrap corners, let go with a boost); the Critters hook throws, holds and pulls. Both rows now carry
+  their verb. Merging either way needs a Core change and takes away something a player would notice, so it was not
+  applied.
+- **Dragon scale: Mystical Agradditions' merged into Tinkers'** (nature's row). Tinkers' drops when an explosion
+  hurts the dragon (`drop_dragon_Scales`, on by default); the other dropped eight on its death and fed one recipe, the
+  dragon egg crux, which now takes Tinkers' scale by ingredient swap.
+- **Found: the wing membrane's dragon-scale copy cannot be crafted.** `tconstruct:tools/building/elytra_copying`
+  (Exile Tinkers' override, #936) is an item part recipe on the material `tconstruct:dragon_scale`, and the only
+  recipe that makes a dragon scale count as that material, `tconstruct:tools/materials/dragon_scale`, is removed in
+  `recipe_rules/progression/tconstruct.json`. `ItemPartRecipe.matches` needs that material recipe. Not fixed here.
+- **Infused dragon's breath: one thing in two states, kept** (checked again). Apothic's bottle and Create: Enchantment
+  Industry's fluid convert at 250 mB a bottle; the bottle's row has its verb.
+- **Soup and stew fluids: kept, and they do not meet.** Tinkers' casts take `#c:beetroot_soup`, `#c:mushroom_stew`
+  and `#c:rabbit_stew`, which hold only Tinkers' fluids; Delightful Creators' soups are in no `c:` tag, and its spout
+  recipes name its own fluid. The two also disagree on a bowl: 250 mB at the casting table, 333 mB at the spout and in
+  Core's beverages table. Tinkers' rabbit stew fluid has no source at all. Sharing the tags is the fix, but only with
+  the bowl made one size, or draining a bowl (333) and casting it (250) makes food from nothing.
+- **Same name, different thing:** the excavator (Tinkers' tool digs three by three; IE's is the multiblock that
+  works a mineral vein) and ichor (Tinkers' ichor slime; Species' youth-potion base).
+- **Clear item frame:** not a dead end, a placed frame that turns invisible while it holds an item; its row says so.
+- `immersiveengineering:molten_uranium` is not a thing: only a stray line in IE's own lang file. IE registers no such
+  fluid, block or item, so it needs no row. Tinkers' molten uranium is the pack's.
+
+## Loose ends: one soup, and the wing membrane copy (2026-12-01, #1623, #1624)
+
+Read from the jars and the index. Nothing was booted.
+
+- **Soup and stew fluids are one soup now, at one bowl, 333 mB.** The data pack adds Delightful Creators' fluids to
+  `#c:beetroot_soup`, `#c:mushroom_stew` and `#c:rabbit_stew` (Tinkers' jar already puts its own there), and its three
+  spout recipes take the tag instead of their own fluid id. Every place a bowl becomes fluid or fluid a bowl is 333:
+  the spout (Delightful Creators' `filling`), the item drain (Exile Core's `beverage/emptying`, which pours Delightful
+  Creators' fluid and already was 333), Tinkers' bowl casts (were 250) and Mantle's bowl on a tank, both ways
+  (`mantle/fluid_transfer/*_fill` and `*_empty`, were 250; the first read missed these six). Tinkers' sip of soup
+  (`tinkering/fluid_effects`, slurping and spilling) is 67 mB, a fifth of a bowl as its 50 was of 250, so a drained
+  bowl never feeds more as a drink than it did as a bowl.
+- **Which fluid a tag makes.** Where Tinkers writes a fluid by tag (melting beetroot and mushrooms, a bowl emptied
+  into a tank) Mantle picks by `tagPreferences` (`mantle-server.toml`, default order, `tconstruct` listed and
+  `delightfulcreators` not), so those stay Tinkers' fluid; the mixer and the item drain make Delightful Creators'.
+  Either fills a bowl anywhere. Tinkers' rabbit stew had a source after all, a bowl emptied into a tank; nothing melts
+  into it, and the mixer's rabbit stew now casts the same.
+- **Left as they were:** Tinkers' melting yields (50 mB a beetroot, 125 mB a mushroom), so a bowl from the melter
+  takes seven beetroots or three mushrooms where it took five and two; Moonlight's soft-fluid soups (a jar's bowl; its
+  only NeoForge twin is Inspirations', which the pack does not have); and Mantle's tank tooltip, which still counts a
+  bowl as 250 mB and a sip as 50 (a client asset, `assets/mantle/mantle/fluid_tooltips/soup.json`).
+- **The wing membrane is copied at the grand assembly table.** `tconstruct:tools/building/elytra_copying` (Exile
+  Tinkers' override) is now a ring-6 `exile_core:shaped` recipe, the pack's grid for an Act 8 piece: 32 dragon scales
+  round one wing membrane give two, Tinkers' own price. The part-builder recipe
+  could not be made for two reasons: `ItemPartRecipe.matches` needs a `tconstruct:material` recipe for the item in the
+  slot and the only one is removed with the material, and the part builder's pattern slot takes only
+  `#tconstruct:patterns`, where the elytra sits (`patterns/reusable`) and the membrane does not. Keeping the material
+  recipe was not the fix: dragon scale is craftable with maille and arrow head stats, and the part builder's maille,
+  arrow head and repair kit recipes are live, so two scales would have made dragonborn maille again (the ledger cuts
+  the material for the modifier).
+- **Five beetroots or two mushrooms still melt to a bowl.** With the bowl at 333 mB, Tinkers' melting yields are 67 mB a
+  beetroot and 167 mB a mushroom (they were 50 and 125 for a 250 mB bowl); `smeltery/melting/slime/{beetroot_soup,
+  mushroom_stew}` in the data pack.

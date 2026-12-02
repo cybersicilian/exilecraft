@@ -401,7 +401,7 @@
     "cut minecraft:iron_sword",
     "cut minecraft:netherite_sword",
     "irons_spellbooks:cinder_essence -> minecraft:blaze_powder",
-    "minecraft:diamond -> exile_commons:silver_coin"
+    "minecraft:diamond -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/battleground/piglin_camp": [
@@ -447,8 +447,8 @@
     "cut minecraft:iron_helmet",
     "cut minecraft:iron_leggings",
     "cut minecraft:iron_sword",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools",
     "pool emptied"
    ]
@@ -458,8 +458,8 @@
    [
     "cut irons_spellbooks:arcane_ingot",
     "cut irons_spellbooks:blank_rune",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools",
     "scroll quality capped 0.9"
    ]
@@ -469,8 +469,8 @@
    [
     "cut irons_spellbooks:blank_rune",
     "cut irons_spellbooks:rotten_spell_book",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools",
     "pool emptied",
     "scroll quality capped 0.9"
@@ -479,8 +479,8 @@
   "irons_spellbooks:chests/catacombs/pot": [
    5,
    [
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin"
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead"
    ]
   ],
   "irons_spellbooks:chests/catacombs/wall_loot": [
@@ -494,8 +494,8 @@
     "cut minecraft:iron_boots",
     "cut minecraft:iron_leggings",
     "cut minecraft:iron_sword",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools",
     "pool emptied"
    ]
@@ -512,8 +512,8 @@
    [
     "cut irons_spellbooks:blank_rune",
     "cut irons_spellbooks:mithril_scrap",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools",
     "scroll quality capped 0.9"
    ]
@@ -523,8 +523,8 @@
    [
     "cut irons_spellbooks:blank_rune",
     "cut irons_spellbooks:keeper_flamberge",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "pool emptied"
    ]
   ],
@@ -551,8 +551,8 @@
    2,
    [
     "cut minecraft:experience_bottle",
-    "minecraft:diamond -> exile_commons:silver_coin",
-    "minecraft:emerald -> exile_commons:silver_coin",
+    "minecraft:diamond -> exile_commons:topaz_bead",
+    "minecraft:emerald -> exile_commons:topaz_bead",
     "scroll quality capped 0.55"
    ]
   ],
@@ -568,7 +568,7 @@
    2,
    [
     "cut irons_spellbooks:blank_rune",
-    "minecraft:emerald -> exile_commons:silver_coin",
+    "minecraft:emerald -> exile_commons:topaz_bead",
     "open scroll split into 5 schools",
     "scroll quality capped 0.55"
    ]
@@ -588,8 +588,8 @@
     "cut minecraft:iron_leggings",
     "cut minecraft:iron_sword",
     "irons_spellbooks:magic_items/decent_ink -> irons_spellbooks:magic_items/poor_ink",
-    "minecraft:diamond -> exile_commons:silver_coin",
-    "minecraft:emerald -> exile_commons:silver_coin",
+    "minecraft:diamond -> exile_commons:topaz_bead",
+    "minecraft:emerald -> exile_commons:topaz_bead",
     "open scroll split into 5 schools",
     "pool emptied",
     "scroll quality capped 0.55"
@@ -600,8 +600,8 @@
    [
     "cut irons_spellbooks:blank_rune",
     "cut irons_spellbooks:ice_venom_vial",
-    "minecraft:diamond -> exile_commons:silver_coin",
-    "minecraft:emerald -> exile_commons:silver_coin",
+    "minecraft:diamond -> exile_commons:topaz_bead",
+    "minecraft:emerald -> exile_commons:topaz_bead",
     "pool emptied"
    ]
   ],
@@ -610,15 +610,15 @@
    [
     "cut irons_spellbooks:blank_rune",
     "irons_spellbooks:magic_items/decent_ink -> irons_spellbooks:magic_items/poor_ink",
-    "minecraft:diamond -> exile_commons:silver_coin",
-    "minecraft:emerald -> exile_commons:silver_coin",
+    "minecraft:diamond -> exile_commons:topaz_bead",
+    "minecraft:emerald -> exile_commons:topaz_bead",
     "pool emptied"
    ]
   ],
   "irons_spellbooks:chests/ice_spider_den/pot": [
    2,
    [
-    "minecraft:emerald -> exile_commons:silver_coin"
+    "minecraft:emerald -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/ice_spider_den/spawner_reward": [
@@ -650,13 +650,13 @@
   "irons_spellbooks:chests/mangrove_hut/hidden_potion_storage": [
    2,
    [
-    "minecraft:emerald -> exile_commons:silver_coin"
+    "minecraft:emerald -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/mangrove_hut/potion_ingredient_storage": [
    2,
    [
-    "minecraft:emerald -> exile_commons:silver_coin"
+    "minecraft:emerald -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/mountain_tower/ice_barrel": [
@@ -676,7 +676,7 @@
    1,
    [
     "holy scroll -> evocation",
-    "minecraft:emerald -> exile_commons:copper_coin",
+    "minecraft:emerald -> exile_commons:garnet_bead",
     "scroll quality capped 0.3"
    ]
   ],
@@ -690,13 +690,13 @@
   "irons_spellbooks:chests/pyromancer_tower/fire_ale_trove": [
    4,
    [
-    "minecraft:emerald -> exile_commons:silver_coin"
+    "minecraft:emerald -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/pyromancer_tower/pot": [
    4,
    [
-    "minecraft:emerald -> exile_commons:silver_coin"
+    "minecraft:emerald -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/pyromancer_tower/pyromancer_basic_storage": [
@@ -708,8 +708,8 @@
   "irons_spellbooks:chests/sewer_loot": [
    2,
    [
-    "minecraft:diamond -> exile_commons:silver_coin",
-    "minecraft:emerald -> exile_commons:silver_coin"
+    "minecraft:diamond -> exile_commons:topaz_bead",
+    "minecraft:emerald -> exile_commons:topaz_bead"
    ]
   ],
   "irons_spellbooks:chests/trial_chambers/additional_ominous_vault_loot": [
@@ -913,16 +913,16 @@
    5,
    [
     "cut irons_spellbooks:blank_rune",
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools"
    ]
   ],
   "irons_spellbooks:spawners/catacombs/regular_zombie_spawner": [
    5,
    [
-    "minecraft:diamond -> exile_commons:gold_coin",
-    "minecraft:emerald -> exile_commons:gold_coin",
+    "minecraft:diamond -> exile_commons:sapphire_bead",
+    "minecraft:emerald -> exile_commons:sapphire_bead",
     "open scroll split into 7 schools"
    ]
   ]

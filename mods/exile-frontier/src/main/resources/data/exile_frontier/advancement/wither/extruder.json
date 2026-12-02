@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_mechanical_extruder"
+    }
+  ],
+  "parent": "exile_frontier:wither/root",
+  "display": {
+    "icon": {
+      "id": "create_mechanical_extruder:mechanical_extruder"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.extruder"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.extruder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "create_mechanical_extruder:mechanical_extruder|create_mechanical_extruder:mechanical_brass_extruder",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/heart_of_the_deep"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -79,22 +79,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:snowball",
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:coal",
           "weight": 7
         },
@@ -115,19 +99,13 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 5
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 500
+          },
+          "weight": 5
         },
         {
           "type": "minecraft:tag",
@@ -389,22 +367,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:snowball",
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:coal",
           "weight": 7
         },
@@ -425,19 +387,13 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 5
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 500
+          },
+          "weight": 5
         },
         {
           "type": "minecraft:item",
@@ -700,22 +656,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:snowball",
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:coal",
           "weight": 7
         },
@@ -736,19 +676,13 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 5
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 500
+          },
+          "weight": 5
         },
         {
           "type": "minecraft:item",
@@ -1012,22 +946,6 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:snowball",
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:coal",
           "weight": 7
         },
@@ -1048,19 +966,13 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 5
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 500
+          },
+          "weight": 5
         },
         {
           "type": "minecraft:item",

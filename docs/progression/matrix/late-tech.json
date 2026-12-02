@@ -20,7 +20,9 @@
             {"from": "oritech:power", "via": "power", "what": "FE through Oritech cables"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "create:processing", "via": "part", "what": "Create's crushed ore enters the fragment forge and pulverizer mid-chain, worth the raw ore (weave, #759)", "items": ["create:crushed_raw_iron", "oritech:iron_clump"]}
+            {"from": "create:processing", "via": "part", "what": "Create's crushed ore enters the fragment forge and pulverizer mid-chain, worth the raw ore (weave, #759)", "items": ["create:crushed_raw_iron", "oritech:iron_clump"]},
+            {"from": "tfmg:industry", "via": "part", "what": "fireproof bricks line the powered furnace and the foundry (weave)", "items": ["tfmg:fireproof_bricks", "oritech:foundry_block"]},
+            {"from": "pantographsandwires:graphite", "via": "material", "what": "graphite electrodes in the foundry"}
           ]},
         "power": {"name": "FE generators, cables and storage", "pillar": "power", "act": 7,
           "role": "The one FE network from Act 7: energy cables, batteries and the flux gate, fed by the basic and lava generators and later big solar and the bio generator; the grid AE2 and CelesTech run on.",
@@ -89,7 +91,9 @@
             {"from": "chemlib:elements", "via": "fluid", "what": "ChemLib hydrogen and oxygen (CelesTech's merged into them)"},
             {"from": "oritech:power", "via": "power", "what": "FE"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"},
-            {"from": "rocketnautics:titanium_ore", "via": "part", "what": "raw titanium crushes to ilmenite dust (weave)", "items": ["rocketnautics:raw_titanium", "celestech:ilmenite_dust"]}
+            {"from": "rocketnautics:titanium_ore", "via": "part", "what": "raw titanium crushes to ilmenite dust (weave)", "items": ["rocketnautics:raw_titanium", "celestech:ilmenite_dust"]},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel ingots and plates in the machine bodies, tanks and pipes"},
+            {"from": "tfmg:industry", "via": "part", "what": "fireproof bricks line the plasma arc furnace (weave)", "items": ["tfmg:fireproof_bricks", "celestech:plasma_arc_furnace"]}
           ]},
         "stellar": {"name": "The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry", "pillar": "power", "act": 9,
           "role": "Star matter: the star radar finds stars, the Stellar Cannon breaks them (and is to fire the four keys, hook 7), and nebula condensers, star generators and the stellar foundry and forge turn the matter into power and stellar alloys.",
@@ -107,7 +111,8 @@
             {"from": "oritech:atomic", "via": "part", "what": "overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1)"},
             {"from": "oritech:reactor", "via": "part", "what": "uranium pellets in tier I"},
             {"from": "celestech:stellar", "via": "part", "what": "star matter in tiers II-III (Acts 9-10)", "optional": true},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"},
+            {"from": "alloyed:alloys", "via": "material", "what": "a steel frame in every implant"}
           ]},
         "drones": {"name": "Combat drones", "pillar": "fight", "act": 9,
           "role": "Summoned combat drones launched from a drone hangar: Summoning's Act 9 tool.",
@@ -143,7 +148,9 @@
             {"from": "simulated:vehicles", "via": "hook", "what": "a rocket is an assembled Sable vehicle"},
             {"from": "create:fluids", "via": "fluid", "what": "fuel and oxidizer in Create tanks"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the mechanical crafter"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the mechanical crafter"},
+            {"from": "chemlib:elements", "via": "material", "what": "titanium plates in nozzles and the stabilizer, nickel in its magnets, aluminium in the sputnik"},
+            {"from": "ae2:network", "via": "material", "what": "silicon in the sputnik"}
           ]},
         "space": {"name": "Orbit and the Moon", "pillar": "explore", "act": 9,
           "role": "The destinations: orbit, reached by flying up, and the Moon's seven biomes, whose regolith and lunar rock are a building-stone set.",
@@ -157,6 +164,19 @@
           "takes": [
             {"from": "rocketnautics:alloy", "via": "part", "what": "titanium alloy plate"},
             {"from": "celestech:implants", "via": "hook", "what": "the hermetic-seal implant is the one way to breathe in vacuum (fork)"}
+          ]}
+      }
+    },
+    "cyberspace": {
+      "name": "Cyberspace",
+      "subsystems": {
+        "virtual_machine": {"name": "The Virtual Machine and its pocket world", "pillar": "explore", "act": 7,
+          "role": "A private pocket world: the Virtual Machine multiblock, entered from its terminal or from anywhere with the mobile terminal, opens a 4096-block dimension of your own with flight; platform blocks floor it.",
+          "leaf": "A place of your own: nothing is made from it.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46 (Act 7 at the earliest, Ian 2026-11-29)"},
+            {"from": "exile_core:stations", "via": "gate", "what": "every part at the engineering bench"},
+            {"from": "minecraft:terrain", "via": "material", "what": "coal, string, iron, copper, redstone and an emerald: its recipes still take only vanilla materials (recipe review pending, DESIGN-CALLS 1201 call 7: pack carbon, #c:plates/plastic, no emerald)"}
           ]}
       }
     }

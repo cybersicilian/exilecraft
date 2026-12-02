@@ -60,7 +60,7 @@ for _w in ("twilight_oak", "canopy", "dark", "time", "transformation", "mining",
 DROP.add("twilightforest:tannin")  # folded into treated leather
 
 def coin(act):
-    return "exile_commons:silver_coin" if act <= 4 else "exile_commons:gold_coin"
+    return "exile_commons:topaz_bead" if act <= 4 else "exile_commons:sapphire_bead"
 
 def fix_entries(entries, act, path, log):
     out = []

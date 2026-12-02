@@ -95,18 +95,33 @@
       "notes": "The Power pillar carries signals as well as energy (redstone, Create signals, wiring)."
     },
     "7": {
-      "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines for the Create floor.",
+      "verb": "Throw power as light: the Enderic Laser turns FE into a beam that mirrors bend across a base to laser-only machines, the third grid, beside diesel engines for the Create floor.",
       "materials": [
         "energite",
         "copper"
       ],
       "gate": "The Wither (Act 7): nickel; Engineering 46",
       "by": [
-        "oritech:power",
+        "oritech:machines",
         "createdieselgenerators:engines"
       ],
       "status": "built",
-      "notes": "Energite for the power cores per C6(a); copper in the cables."
+      "notes": "Oritech's generators, batteries and cables were cut on 1 Dec (the alternator and the modular accumulator do those jobs from Act 3); the laser grid is design-calls-laser-power.md (#1104). Energite and copper keep their roles in the cells and cables that remain.",
+      "also": [
+        {
+          "verb": "Lase through a gem: every emitter takes a ruby rod as its gain medium, and sapphire glass lets a beam into a sealed room unburnt.",
+          "materials": [
+            "ruby",
+            "sapphire"
+          ],
+          "gate": "Act 7: a ruby rod ground on the lapidary wheel",
+          "by": [
+            "oritech:machines"
+          ],
+          "status": "designed",
+          "issue": "#1516"
+        }
+      ]
     },
     "8": {
       "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
@@ -138,13 +153,16 @@
     },
     "9": {
       "verb": "Draw power from stars: the star radar finds a star, the Stellar Cannon breaks it, and star generators and nebula condensers turn star matter into power.",
-      "materials": [],
+      "materials": [
+        "starlight crystal",
+        "pulsing crystal"
+      ],
       "gate": "Second Starfall (Act 9); Engineering 65",
       "by": [
         "celestech:stellar"
       ],
       "status": "built",
-      "notes": "Helium and iridium (CelesTech) still have no role row of their own (C9)."
+      "notes": "Starlight crystals are stardust's richest source for the condenser and a pulsing crystal seeds the Cepheid variable's nebula core; both are space finds, never made. Helium and iridium (CelesTech) still have no role row of their own (C9)."
     },
     "10": {
       "verb": "Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input.",

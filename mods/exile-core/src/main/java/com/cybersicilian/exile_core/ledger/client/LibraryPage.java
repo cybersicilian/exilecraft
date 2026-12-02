@@ -18,7 +18,7 @@ final class LibraryPage {
               int lx, int rx, int top, int bottom, Hot hot, Consumer<String> read) {
         line(g, font, Component.translatable("exile_core.ledger.tab.library"), lx, top, INK);
         if (books.isEmpty()) {
-            for (var line : font.split(Component.translatable("exile_core.ledger.library.empty"), PAGE_W - 6)) {
+            for (var line : font.split(Component.translatable("exile_core.ledger.library.empty"), pageW() - 6)) {
                 g.drawString(font, line, lx, top += 10, FADED, false);
             }
             return;
@@ -28,9 +28,9 @@ final class LibraryPage {
         offset = Math.max(0, Math.min(offset, Math.max(0, books.size() - rows)));
         for (int i = offset; i < Math.min(books.size(), offset + rows); i++) {
             var b = books.get(i);
-            String title = font.plainSubstrByWidth((b == open ? "> " : "  ") + b.title(), PAGE_W - 6);
+            String title = font.plainSubstrByWidth((b == open ? "> " : "  ") + b.title(), pageW() - 6);
             line(g, font, Component.literal(title), lx, y, b == open ? GOLD : INK);
-            hot.add(lx, y - 1, PAGE_W - 6, 10, () -> selected = b.id(), List.of(Component.literal(b.title())));
+            hot.add(lx, y - 1, pageW() - 6, 10, () -> selected = b.id(), List.of(Component.literal(b.title())));
             y += 11;
         }
         if (offset > 0) {
@@ -42,19 +42,20 @@ final class LibraryPage {
             hot.add(lx + 50, bottom - 10, 40, 10, () -> offset += rows, null);
         }
         y = top;
-        for (var text : font.split(Component.literal(open.title()), PAGE_W - 6)) {
+        for (var text : font.split(Component.literal(open.title()), pageW() - 6)) {
             g.drawString(font, text, rx, y, INK, false); y += 10;
         }
         y += 6;
         line(g, font, Component.translatable("exile_core.ledger.library.by", open.author()), rx, y, FADED);
         y += 14;
-        Component location = Component.translatable("exile_core.ledger.library.found", open.dimension(), open.x(), open.y(), open.z());
-        for (var text : font.split(location, PAGE_W - 6)) {
+        Component location = Component.translatable("exile_core.ledger.library.found", open.dimension(),
+                com.cybersicilian.exile_core.geo.GeoText.clientPlace(open.dimension(), open.x(), open.y(), open.z()));
+        for (var text : font.split(location, pageW() - 6)) {
             g.drawString(font, text, rx, y, FADED, false); y += 10;
         }
         y += 8;
         line(g, font, Component.translatable("exile_core.ledger.library.read"), rx, y, GOLD);
-        hot.add(rx, y - 1, PAGE_W - 6, 10, () -> read.accept(open.id()), null);
+        hot.add(rx, y - 1, pageW() - 6, 10, () -> read.accept(open.id()), null);
     }
 
     private static void line(GuiGraphics g, Font font, Component text, int x, int y, int colour) {

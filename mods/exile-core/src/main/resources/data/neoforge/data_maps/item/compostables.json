@@ -15,6 +15,48 @@
     },
     "#dynamictrees:seeds": {
       "chance": 0.3
+    },
+    "exile_core:gravebell": {
+      "chance": 0.65
+    },
+    "exile_core:gravebell_bloom": {
+      "chance": 0.65
+    },
+    "exile_core:cinderbloom": {
+      "chance": 0.65
+    },
+    "exile_core:cinderbloom_bloom": {
+      "chance": 0.65
+    },
+    "exile_core:frostspine": {
+      "chance": 0.65
+    },
+    "exile_core:frostspine_bloom": {
+      "chance": 0.65
+    },
+    "exile_core:sunwort": {
+      "chance": 0.65
+    },
+    "exile_core:sunwort_bloom": {
+      "chance": 0.65
+    },
+    "exile_core:flickerroot": {
+      "chance": 0.65
+    },
+    "exile_core:flickerroot_bloom": {
+      "chance": 0.65
+    },
+    "exile_core:nightlace": {
+      "chance": 0.65
+    },
+    "exile_core:nightlace_bloom": {
+      "chance": 0.65
+    },
+    "exile_core:rainleaf": {
+      "chance": 0.65
+    },
+    "exile_core:rainleaf_bloom": {
+      "chance": 0.65
     }
   }
 }

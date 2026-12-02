@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fruitsdelight:block/persimmon_leaves",
-    "log": "minecraft:block/spruce_log"
+    "log": "bloomingnature:block/ebony_log_side"
   }
 }

@@ -110,9 +110,9 @@ r("*_shimmering_mushroom", "Shimmering mushrooms (16)", "block", 0, "caves; a mu
 r("potted_*", "Potted Botania flowers", "block", 3, "the flower in a flower pot", "keep", mech="none", notes="Follows its flower; cut flowers' pots never form")
 r("potted_*_mystical_flower", "Potted mystical flowers", "block", 0, "a mystical flower in a pot", "keep", mech="none")
 r("potted_*_shimmering_mushroom", "Potted shimmering mushrooms", "block", 0, "a shimmering mushroom in a pot", "keep", mech="none")
-r("*_glimmering_flower", "Glimmering flowers (16)", "block", 4, "glowstone (Act 4) on a mystical flower", "keep")
-r("potted_*_glimmering_flower", "Potted glimmering flowers", "block", 4, "a glimmering flower in a pot", "keep", mech="none")
-r("*_floating_flower", "Floating flowers (16)", "block", 4, "glimmering flower, dirt, pasture seeds", "keep", skill="construction")
+r("*_glimmering_flower", "Glimmering flowers (16)", "block", 1, "a luminant (glow ink, Act 1) on a mystical flower", "keep")
+r("potted_*_glimmering_flower", "Potted glimmering flowers", "block", 1, "a glimmering flower in a pot", "keep", mech="none")
+r("*_floating_flower", "Floating flowers (16)", "block", 3, "glimmering flower, dirt, pasture seeds (Act 3)", "keep", skill="construction")
 r("floral_fertilizer", "Floral Fertilizer", "item", 0, "bone meal and dyes", "keep", skill="farming")
 r("living_root", "Living Root", "item", 3, "-", "hide", notes="Garden of Glass drop; no recipe or loot outside it")
 r("living_roots", "Living Roots", "block", 3, "-", "hide", notes="Garden of Glass block")
@@ -121,7 +121,7 @@ r("pebble", "Pebble", "item", 0, "-", "hide", notes="Garden of Glass item; no re
 # ============================================================ stone and wood sets
 r("*livingrock*", "Livingrock and its building set", "block", 3, "Pure Daisy on stone", "keep", skill="construction")
 r("*livingwood*", "Livingwood and its building set", "block", 3, "Pure Daisy on a log", "keep", skill="construction")
-r("glimmering_*livingwood*", "Glimmering livingwood", "block", 4, "livingwood and glowstone (Act 4)", "keep", skill="construction")
+r("glimmering_*livingwood*", "Glimmering livingwood", "block", 3, "livingwood (Act 3) and a luminant", "keep", skill="construction")
 r("*dreamwood*", "Dreamwood and its building set", "block", 6, "livingwood logs on the apparatus with a terrasteel nugget", "keep", skill="construction")
 r("*shimmerwood*", "Shimmerwood planks set", "block", 6, "dreamwood planks and bifrost", "keep", skill="construction")
 r("*shimmerrock*", "Shimmerrock set", "block", 6, "livingrock and bifrost", "keep", skill="construction")
@@ -179,8 +179,10 @@ r("mana_pump", "Mana Pump", "block", 4, "livingrock, manasteel", "keep", notes="
 r("*mana_spreader", "Mana spreaders (and wool-covered ones)", "block", 3, "livingwood, copper, petal, Resonium (Act 3)", "recipe",
   station="exile:arcana_bench", skill="arcana", notes="The one wireless Resonance carrier")
 r("*pulse_mana_spreader", "Pulse Mana Spreader", "block", 3, "a mana spreader and redstone", "keep", skill="arcana")
-r("*elven_mana_spreader", "Elven Mana Spreader", "block", 6, "dreamwood and elementium", "keep", skill="arcana")
-r("*gaia_mana_spreader", "Gaia Mana Spreader", "block", 8, "an elven spreader, dragonstone, gaia spirit", "keep", skill="arcana")
+r("*elven_mana_spreader", "Elven Mana Spreader", "block", 6, "dreamwood and elementium", "keep", skill="arcana",
+  notes="verb: the mana spreader's Act 6 grade: more mana a burst, faster and farther; Ian, 2026-12-01, by card: spreader tiers stay")
+r("*gaia_mana_spreader", "Gaia Mana Spreader", "block", 8, "an elven spreader, dragonstone, gaia spirit", "keep", skill="arcana",
+  notes="verb: the mana spreader's Act 8 grade, past the Gaia Guardian; Ian, 2026-12-01, by card: spreader tiers stay")
 r("spreader_turntable", "Spreader Turntable", "block", 3, "livingwood and a sticky piston", "keep")
 r("mana_detector", "Mana Detector", "block", 3, "livingrock, redstone, target", "keep")
 r("mana_void", "Mana Void", "block", 4, "livingrock and obsidian (Act 4)", "keep")
@@ -219,7 +221,9 @@ r("cocoon_of_caprice", "Cocoon of Caprice", "block", "-", "", "cut", rep="Breedi
 r("teru_teru_bozu", "Teru Teru Bozu", "block", 3, "manaweave cloth, sunflower", "keep", notes="Clears rain; Serene Seasons still sets the season")
 r("cacophonium_block", "Cacophonium Block", "block", 3, "a cacophonium on a note block", "keep")
 r("eye_of_the_ancients", "Eye of the Ancients", "block", 4, "manasteel, livingrock, ender eye", "keep", notes="Counts animals nearby: a husbandry readout")
-r("tiny_potato", "Tiny Potato", "block", 3, "a potato in a mana pool", "keep", station=POOL)
+r("tiny_potato", "Tiny Potato", "block", 1, "a potato and a stoneling's heart of diamond (Act 1), or a potato in a mana pool (Act 3)", "keep",
+  station="exile:workbench", notes="The pack's one tiny potato (#1403, rule 1): Quark's is merged into it, and Quark's heart recipe "
+  "(quark:oddities/crafting/tiny_potato_heart) makes this one, so it is first reached at Act 1")
 r("gaia_head", "Gaia Head", "block", 8, "Gaia Guardian drop", "keep")
 r("gaiahead", "Gaia head (legacy id)", "block", 8, "-", "hide", notes="Name-only legacy id in the lang file")
 r("gaia_wall_head", "Gaia Head (wall)", "block", 8, "Gaia Guardian drop", "keep", mech="none")
@@ -333,7 +337,8 @@ r("petal_pouch", "Petal Pouch", "item", 3, "a flower pouch and mana powder", "ke
 r("pasture_seeds", "Pasture Seeds", "item", 3, "grass in a pool", "keep", station=POOL, skill="farming")
 r("*_pasture_seeds", "Grass seed variants", "item", 3, "pasture seeds and a catalyst item", "keep", skill="farming")
 r("boreal_seeds", "Boreal Seeds", "item", 3, "a dead bush in a pool", "keep", station=POOL)
-r("infestation_spores", "Infestation Spores", "item", 3, "a mushroom in a pool", "keep", station=POOL)
+r("infestation_spores", "Infestation Spores", "item", 3, "a mushroom in a pool", "keep", station=POOL,
+  notes="verb: sown: turns the dirt or grass it is used on, and the patch around it, to mycelium (GrassSeedsItem)")
 r("mana_in_a_bottle*", "Mana in a Bottle", "item", 3, "a glass bottle in a pool", "keep", station=POOL, notes="A random-effect drink")
 r("biscuit_of_totality", "Biscuit of Totality", "item", 3, "a cookie in a pool", "keep", station=POOL)
 r("phantom_ink", "Phantom Ink", "item", 3, "a mana pearl and dye", "keep", notes="verb: applied: hides a block's face (code)")
@@ -364,8 +369,8 @@ for k, nm, why in [("bore", "Bore", "Create drills mine"), ("weight", "Weight", 
                    ("celebratory", "Celebratory", "fireworks")]:
     cut(f"{k}_lens", f"Lens: {nm}", "item", why, notes="A lens that makes the carrier a tool (magic-roots.md: one job per verb)")
 r("storm_lens", "Lens: Storm", "item", 8, "-", "hide", notes="No recipe; used by the manastorm")
-r("composite_lens", "Composite lens (two glued lenses)", "item", 6, "two lenses and a lens clip", "keep", mech="none")
-r("lens_clip", "Lens Clip", "item", 6, "dreamwood", "keep", notes="Glues two lenses")
+r("composite_lens", "Composite lens (two glued lenses)", "item", 6, "two lenses and a slime ball or honey bottle (#botania:lens_glue)", "keep", mech="none")
+cut("lens_clip", "Lens Clip", "item", TGEAR, notes="Only ever fitted to the cut Mana Blaster (ManaBlasterClipRecipe); lenses are glued with slime or honey, not this (#1403)")
 r("livingwood_twig", "Livingwood Twig", "item", 3, "livingwood", "keep")
 r("dreamwood_twig", "Dreamwood Twig", "item", 6, "dreamwood", "keep")
 r("flugel_tiara", "Flügel Tiara", "item", 9, "gaia spirits, prometheum (Act 9), feathers, pure ender essence", "recipe", skill="agility",
@@ -468,7 +473,8 @@ for k in ["dasboot", "dammitreddit", "elucidator", "totalbiscuit"]:
 r("mob:botania:gaia_guardian", "Gaia Guardian", "boss", 8, "the Gaia ritual (gaia pylons with platinum, a beacon)", "gate", skill="channeling",
   notes="Normal and hard (Gaia II, a gaia ingot). Spawned mobs drop no equipment (config data)")
 r("mob:botania:pixie", "Pixie", "mob", 8, "the Gaia Guardian's fight", "keep", mech="none", notes="Its fairy-ring source is cut")
-r("mob:botania:pink_wither", "Pink Wither", "mob", 8, "The Pinkinator on a Wither", "keep", mech="none")
+r("mob:botania:pink_wither", "Pink Wither", "mob", 8, "The Pinkinator on a Wither", "keep", mech="none",
+  notes="verb: made, not met: the Pinkinator (hard Gaia drop) turns a summoned Wither into this harmless pink one, a keepsake that drops nothing")
 for e in ["mana_burst", "thrown_item", "manastorm_epicenter", "mana_pool_minecart", "ender_essence_flask", "diluted_ender_essence_cloud",
           "pure_ender_essence_cloud", "gaia_trap"]:
     r(f"mob:botania:{e}", f"{e} (entity)", "mob", 3 if e in ("mana_burst", "thrown_item", "mana_pool_minecart") else 8, "its item", "keep", mech="none")

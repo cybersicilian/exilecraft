@@ -1,0 +1,16 @@
+{
+  "type": "bakery:blank_cake_interaction",
+  "experience": 0.5,
+  "ingredient": {
+    "item": "fruitsdelight:sweetberry_jam"
+  },
+  "priority": 10,
+  "result": {
+    "consume_one": true,
+    "give_item": "minecraft:glass_bottle",
+    "particles": true,
+    "set_block": "bakery:sweetberry_cupcake_block",
+    "sound": "minecraft:slime_block_place"
+  },
+  "stage": "CUPCAKE"
+}

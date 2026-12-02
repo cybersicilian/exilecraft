@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alchemy_more  # noqa: E402  the second wave of brews and the extra bases
+import alchemy_hexalia  # noqa: E402  Hexalia's herbs and its brews' effects (wave 1201-c)
 import alchemy_place  # noqa: E402  3D placement and the route checks
 
 OUT = sys.argv[1]  # mods/exile-core/src/main/resources
@@ -287,6 +288,8 @@ eff("festival_oil", C, 1, ["dyes", "sugar"], "Festival oil", "Hits burst into co
 
 WAVE1 = set(E)  # the first roster: its nodes stay where players learned them; only later waves are nudged
 alchemy_more.add(eff, ING)
+SETTLED = set(E)  # every node placed before the Hexalia wave keeps its spot; that wave settles around them
+alchemy_hexalia.add(eff, ING, set(E))
 BASES = alchemy_more.BASES
 
 # ---------------------------------------------------------------- positions (in 3D; alchemy_place.py)
@@ -400,7 +403,7 @@ def curdles_for(m):
 
 
 pos, chosen = {}, {}
-order = sorted(E, key=lambda i: (E[i]["act"], list(E).index(i)))
+order = sorted(E, key=lambda i: (i not in SETTLED, E[i]["act"], list(E).index(i)))
 groups = {"inner": [i for i in order if map_of(i) in ("water", "tincture", "resonant")],
           "oil": [i for i in order if map_of(i) == "oil"], **{b: [i for i in order if map_of(i) == b] for b in BASES}}
 for ids in groups.values():

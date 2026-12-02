@@ -23,11 +23,23 @@
         "match": "exile_core:flask",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

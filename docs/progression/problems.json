@@ -108,7 +108,8 @@
       "roads": [
         {"lens": "fight", "how": "Bows and guns for the crystals, melee on the perch.", "verb": "shoot the crystals, fight the perch", "by": ["minecraft:bosses", "tconstruct:tools"], "status": "built"},
         {"lens": "magic", "how": "Spells from range.", "verb": "cast from range", "by": ["irons_spellbooks:spells"], "status": "built"},
-        {"lens": "tech", "how": "The harpoon-and-winch rework, and artillery on the islands.", "verb": "winch it down and shell it", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#562"}
+        {"lens": "tech", "how": "The harpoon-and-winch rework, and artillery on the islands.", "verb": "winch it down and shell it", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#562"},
+        {"lens": "summon", "how": "A Goety host stands on the perch and takes its dives while you work the crystals.", "verb": "hold the perch with servants", "by": ["goety:necromancy"], "status": "built"}
       ]
     },
     {
@@ -119,7 +120,8 @@
       "roads": [
         {"lens": "build", "how": "Lead lining and leaded concrete between you and the fuel ports.", "verb": "shield the space", "by": ["oritech:reactor", "immersiveengineering:steelworks"], "status": "wired", "issue": "#938"},
         {"lens": "alchemy", "how": "Iodine draught purges the dose you carry.", "verb": "purge the dose", "by": ["exile_core:alchemy"], "status": "built"},
-        {"lens": "knowledge", "how": "A Geiger counter shows where the dose is, so you work where it isn't.", "verb": "map the dose and avoid it", "by": ["exile_core:body"], "status": "designed", "issue": "#1033"}
+        {"lens": "knowledge", "how": "A Geiger counter shows where the dose is, so you work where it isn't.", "verb": "map the dose and avoid it", "by": ["exile_core:body"], "status": "designed", "issue": "#1033"},
+        {"lens": "gear", "how": "Lead-lined armour: one piece lined with lead at the worktable lands the dose at a tenth.", "verb": "wear lead", "by": ["exile_tinkers:modifiers"], "status": "built"}
       ]
     },
     {
@@ -130,7 +132,8 @@
       "roads": [
         {"lens": "tech", "how": "The hermetic seal implant.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "wired", "issue": "#942"},
         {"lens": "gear", "how": "A vacuum suit.", "verb": "wear a suit", "by": ["rocketnautics:vacuum_gear"], "status": "wired", "issue": "#942"},
-        {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "verb": "seal a room", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"}
+        {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "verb": "seal a room", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"},
+        {"lens": "alchemy", "how": "A held-breath draught: minutes of air from a bottle, for a dash across open vacuum.", "verb": "drink a held breath", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#942"}
       ]
     },
     {
@@ -153,7 +156,8 @@
       "roads": [
         {"lens": "fight", "how": "Work the lever by hand under fire.", "verb": "work the lever under fire", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#563"},
         {"lens": "summon", "how": "CelesTech's combat drones.", "verb": "send drones", "by": ["celestech:drones"], "status": "designed", "issue": "#563"},
-        {"lens": "tech", "how": "A deployer plugs the card; a tunnel or a flier gets under the guns.", "verb": "plug it by machine or get under the guns", "by": ["create:contraptions"], "status": "designed", "issue": "#1130"}
+        {"lens": "tech", "how": "A deployer plugs the card; a tunnel or a flier gets under the guns.", "verb": "plug it by machine or get under the guns", "by": ["create:contraptions"], "status": "designed", "issue": "#1130"},
+        {"lens": "build", "how": "Dig in: a stone bunker inside the guns' minimum range, and stone laid in the bore's path.", "verb": "dig in and wall it", "by": ["superbwarfare:fortifications", "minecraft:building"], "status": "designed", "issue": "#563"}
       ]
     },
     {
@@ -205,6 +209,41 @@
       "notes": "Pressure sickness (slows, drains stamina) is its own sickness, cured by sleeping in a sealed room. Core cannot see the rings, so depth is the gate: a Wake-ring deep ocean floor reaches only the first band (design-calls-sweep-1130.md)."
     },
     {
+      "id": "thin-air",
+      "act": 2,
+      "problem": "Climb the great summits above the clouds, where past y 600 the air thins and pressure sickness builds the higher you go.",
+      "test": "standing in the Welkin at or above y 600, one band more every 100 blocks, outside a built enclosed room: Core's AREA exposure trigger, exile_wilderness exile/exposure/thin_air.json; worn air (#exile_core:air_supplies) stops it",
+      "roads": [
+        {"lens": "tech", "how": "Create's diving helmet on a backtank charged at a compressor breathes for you, spending one air a second.", "verb": "wear a backtank", "by": ["create:kinetics"], "status": "wired", "issue": "#1672"},
+        {"lens": "gear", "how": "A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air up here, 2 mB a second.", "verb": "carry a tank of oxygen", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "wired", "issue": "#1672"},
+        {"lens": "alchemy", "how": "The clearbreath draught counts as worn air above the clouds.", "verb": "drink before the climb", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#1672"},
+        {"lens": "build", "how": "A built, enclosed room keeps it off: a hut on the climb is a rest stop, and its bed cures the sickness.", "verb": "build a refuge", "by": ["exile_core:home"], "status": "wired", "issue": "#1672"}
+      ],
+      "notes": "Pressure sickness, the Deep's turned upward (#1608): a soft gate that slows and drains stamina, never kills, and airs out below 600. Wrought bodies never take it."
+    },
+    {
+      "id": "muffling",
+      "act": 6,
+      "problem": "Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.",
+      "test": "time spent near sculk (the exposure table's muffling dose)",
+      "roads": [
+        {"lens": "gear", "how": "Amethyst-tuned ear-cups restore hearing while worn.", "verb": "wear tuned ear-cups", "by": ["exile_core:body"], "status": "designed", "issue": "#1079"},
+        {"lens": "build", "how": "Clear or wall off the sculk around a camp, so the dose falls while you rest.", "verb": "clear a quiet camp", "by": ["minecraft:building"], "status": "designed", "issue": "#1079"}
+      ]
+    },
+    {
+      "id": "smog",
+      "act": 7,
+      "problem": "Eat safely beside your own industry: mercury and arsenic from polluted chunks build up in fish, critters and crops.",
+      "test": "the toxin load of what you eat (pollution by compound in the chunk it came from)",
+      "roads": [
+        {"lens": "tech", "how": "Air scrubbers by the roasters and stacks take the mercury and arsenic out of the air.", "verb": "scrub the stack", "status": "wired", "issue": "#981"},
+        {"lens": "husbandry", "how": "Grow, graze and fish in clean chunks, away from the works.", "verb": "farm and fish upwind", "by": ["exile_core:food"], "status": "designed", "issue": "#981"},
+        {"lens": "alchemy", "how": "Activated charcoal clears the toxin load you carry.", "verb": "take charcoal", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#981"},
+        {"lens": "knowledge", "how": "Tainted food shows a tell, and an assay puts a number on it.", "verb": "assay before you eat", "by": ["exile_core:body"], "status": "designed", "issue": "#981"}
+      ]
+    },
+    {
       "id": "dissonance-front",
       "act": 8,
       "problem": "Hold back the Dissonance, the sour ground that spreads by contact and spreads faster once the Seal breaks.",
@@ -215,6 +254,19 @@
         {"lens": "husbandry", "how": "Plant chime lilies along the edge; ground they root in holds.", "verb": "plant a hedge that holds", "status": "designed", "issue": "#13"},
         {"lens": "alchemy", "how": "Splash a tuned solution on the front to clean a patch at once.", "verb": "splash it clean", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#13"}
       ]
+    },
+    {
+      "id": "second-starfall",
+      "act": 9,
+      "problem": "Hold your town through the Second Starfall's invasions: waves from every side, with breachers.",
+      "test": "the invasion's points before its second dawn, and what its breachers can break",
+      "roads": [
+        {"lens": "build", "how": "Walls and gates of blocks breachers cannot break, on every side.", "verb": "wall it in stone", "by": ["exile_legends:raids", "minecraft:building"], "status": "wired", "issue": "#557"},
+        {"lens": "tech", "how": "Turrets and fire control: beam turrets, cannon mounts and emplacements shoot invaders first.", "verb": "man the guns", "by": ["creategbd:turrets", "createbigcannons:artillery", "superbwarfare:emplacements"], "status": "wired", "issue": "#557"},
+        {"lens": "people", "how": "Townsfolk and recruits ordered from the Command Post hold the line.", "verb": "arm the town", "by": ["exile_legends:folk", "exile_commons:towns"], "status": "wired", "issue": "#557"},
+        {"lens": "summon", "how": "A Goety host or a clay warband fights at the gate.", "verb": "field a host", "by": ["goety:necromancy", "clay:warband"], "status": "wired", "issue": "#557"}
+      ],
+      "notes": "The systems exist and the Hollowed Muster uses them at Act 1; the Act 9 roster that tests them is owed (#557)."
     }
   ]
 }

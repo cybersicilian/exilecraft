@@ -53,6 +53,8 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     @Nullable
     private UUID travelerId;
     private double goalX, goalZ;
+    /** The road walked (this session only: walkers loaded from disk are refused); null walks the straight line. */
+    @Nullable private com.cybersicilian.exile_commons.town.Route route;
     private double lastX, lastZ;
 
     public TravelerEntity(EntityType<? extends TravelerEntity> type, Level level) {
@@ -92,6 +94,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         entityData.set(LOOK, Optional.of(merchant != null ? merchant.id : t.id));
         goalX = t.toX;
         goalZ = t.toZ;
+        route = t.route;
         if (merchant != null) {
             setCustomName(Component.translatable("entity.exile_legends.merchant.named", merchant.name));
             setCustomNameVisible(false);
@@ -210,8 +213,12 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         }
     }
 
-    /** A point {@code ahead} blocks further along the way to the goal (or the goal itself if nearer). */
+    /** A point {@code ahead} blocks further along the road to the goal (or the goal itself if nearer). */
     private double[] step(double ahead) {
+        if (route != null && route.length() > 0) {
+            double f = route.fractionAt(getX(), getZ());
+            if (f < 0.999) return route.at(f + ahead / route.length());
+        }
         double dx = goalX - getX(), dz = goalZ - getZ();
         double d = Math.hypot(dx, dz);
         if (d <= ahead) return new double[] {goalX, goalZ};
@@ -249,7 +256,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
         goalZ = tag.getDouble("GoalZ");
     }
 
-    /** Walks toward the destination in short legs along the line. */
+    /** Walks toward the destination in short legs along the road. */
     private final class WalkRoadGoal extends Goal {
         WalkRoadGoal() {
             setFlags(EnumSet.of(Flag.MOVE));

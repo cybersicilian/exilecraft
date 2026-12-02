@@ -110,18 +110,12 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4.0,
-                "max": 12.0
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 4,
+            "max": 12
+          }
         }
       ]
     },
@@ -137,6 +131,20 @@
               "components": {
                 "minecraft:custom_data": {
                   "book": "exile_core:bell_measure"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:lore_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "book": "exile_core:reckoning_of_the_year"
                 }
               }
             }

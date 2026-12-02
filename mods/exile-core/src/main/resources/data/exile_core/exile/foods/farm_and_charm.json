@@ -201,16 +201,6 @@
     "tier": "cooked",
     "group": "cooked"
   },
-  "farm_and_charm:onion_soup": {
-    "calories": 430,
-    "carbs": 16,
-    "protein": 3,
-    "fat": 1,
-    "vitamins": 12,
-    "tier": "complex",
-    "group": "cooked",
-    "table_effect": "warm_belly"
-  },
   "farm_and_charm:pasta_with_onion_sauce": {
     "calories": 200,
     "carbs": 10,

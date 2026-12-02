@@ -2,8 +2,11 @@
 """The pack's effective recipe world, shared by the progression checkers (check_holes.py, check_weave.py).
 
 load(idxdir) reads every jar's content index (index_jars.py), our mods' items and tags, the data pack's tags and
-recipes (disabled ones removed, replaced ones swapped in) and the ledger, and returns a World:
-  items, tags, recipes, touched (recipes the data pack adds or replaces), disabled, mods (loaded mod ids),
+recipes (disabled ones removed, replaced ones swapped in, then re-pointed as Exile Core does at load: cut parts swapped
+and ingredient roles applied, ingredient_rewrite.py) and the ledger, and returns a World:
+  items, tags, recipes (as the game plays them), touched (recipes the data pack adds or replaces), disabled, mods
+  (loaded mod ids), original (rewritten recipes as their files have them), rewrites (ingredient_rewrite.Entry list),
+  roles,
   resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
   enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
 """
@@ -11,6 +14,7 @@ import glob, json, os, re
 from collections import defaultdict
 from types import SimpleNamespace
 import build
+import ingredient_rewrite
 import recipe_rules
 
 ROOT = build.ROOT
@@ -32,6 +36,34 @@ def our_resources():
                   for p in glob.glob(os.path.join(ROOT, "mods", depth, "src", kind, "resources")))
 
 
+def _entry(x):
+    """A tag entry as an id or #tag: the bare string or its "id", with minecraft's namespace when it names none
+    (Chipped writes "andesite")."""
+    v = x if isinstance(x, str) else x.get("id", "")
+    if v and ":" not in v:
+        v = ("#minecraft:" + v[1:]) if v.startswith("#") else "minecraft:" + v
+    return v
+
+
+def unified_tags(resolve):
+    """The item tags Almost Unified unifies (pack/config/almostunified): its tag patterns over its materials, and the
+    tags it substitutes into them. An item in one is rewritten to the preferred member in every recipe, so a `merge`
+    row there needs no swap and no removal."""
+    base = os.path.join(ROOT, "pack/config/almostunified")
+    try:
+        au = json.load(open(os.path.join(base, "unification/materials.json"), encoding="utf-8"))
+        mats = json.load(open(os.path.join(base, "placeholders.json"), encoding="utf-8")).get("material", [])
+        subs = json.load(open(os.path.join(base, "tags.json"), encoding="utf-8")).get("tag_substitutions", {})
+    except (OSError, ValueError):
+        return set()
+    names = {t.replace("{material}", m) for t in au.get("tags", []) for m in mats} | {s for ss in subs.values() for s in ss}
+    out = set()
+    for t in names:
+        ns, path = t.split(":", 1)
+        out |= resolve(f"{ns}:item/{path}")
+    return out - set(au.get("ignored_items", []))
+
+
 def load(idxdir):
     items, tags, recipes = set(), defaultdict(set), {}
     def walk(d):
@@ -42,7 +74,7 @@ def load(idxdir):
             if p[0] in ("item", "block") and len(p) == 3:
                 items.add(p[1] + ":" + p[2])
         for t, v in d.get("tags", {}).items():
-            tags[t] |= set(x if isinstance(x, str) else x.get("id", "") for x in v)
+            tags[t] |= set(_entry(x) for x in v)
         for r, j in d.get("recipes", {}).items():
             recipes[r] = j
         for sub in d.get("jarjar", {}).values():
@@ -78,11 +110,28 @@ def load(idxdir):
             for ns in ("exile_core", "exile_frontier", "exile_commons", "exile_tinkers", "exile_wilderness"):
                 if ns.replace("_", "-") in java:
                     items.add(ns + ":" + name)
-    tagroots = [DP] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))
+    # the generated exile-tags pack is loaded in game like the data pack; then our mods
+    tagroots = [DP, os.path.join(ROOT, "datapacks/exile-tags/data")] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))
+    removed = defaultdict(set)   # a tag file's `remove` entries, applied after every `values` is in
     for base in tagroots:
         for p in glob.glob(os.path.join(base, "*/tags/item/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/items/**/*.json"), recursive=True):
             rel = os.path.relpath(p, base).split(os.sep)
             t = rel[0] + ":item/" + "/".join(rel[3:])[:-5]
+            try:
+                j = json.load(open(p))
+            except Exception:
+                continue
+            vals = set(_entry(x) for x in j.get("values", []))
+            removed[t] |= set(_entry(x) for x in j.get("remove", []))
+            if j.get("replace"):
+                tags[t] = vals
+            else:
+                tags[t] |= vals
+        # our fluid tags too: a recipe that asks for #c:molten_adamant is no hole when our data pack or Exile Tinkers
+        # fills the tag (only the jars' fluid tags were read, so every pour into our own molten metals read as empty)
+        for p in glob.glob(os.path.join(base, "*/tags/fluid/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/fluids/**/*.json"), recursive=True):
+            rel = os.path.relpath(p, base).split(os.sep)
+            t = rel[0] + ":fluid/" + "/".join(rel[3:])[:-5]
             try:
                 j = json.load(open(p))
             except Exception:
@@ -92,6 +141,8 @@ def load(idxdir):
                 tags[t] = vals
             else:
                 tags[t] |= vals
+    for t, gone in removed.items():
+        tags[t] -= gone
     # data pack recipes
     touched, disabled = {}, set()
     for p in glob.glob(os.path.join(DP, "*/recipe/**/*.json"), recursive=True):
@@ -108,7 +159,8 @@ def load(idxdir):
             recipes[r] = j
             touched[r] = j
     rules = recipe_rules.load()
-    disabled |= rules.remove.exact     # removed by a rule, whether or not the index knows the recipe
+    # removed by a rule, whether or not the index knows the recipe; a keep wins, as it does in Core's RecipeRules
+    disabled |= {r for r in rules.remove.exact if not rules.keep.matches(r)}
     for r in rules.drop(recipes):
         disabled.add(r)
         touched.pop(r, None)
@@ -126,6 +178,14 @@ def load(idxdir):
             elif v in items:
                 out.add(v)
         return out
+
+    # Core's load-time rewrite: cut parts swapped, ingredient roles applied (ingredient_rewrite.py, #1675). `original`
+    # keeps each rewritten recipe as its file has it; `rewrites` lists every slot matched (check_roles.py reads it).
+    rewriter = ingredient_rewrite.Rewriter(items, lambda t: resolve(tag_key(t)), OUT_KEYS, IN_KEYS)
+    original, rewrites = rewriter.all(recipes)
+    for r in original:
+        if r in touched:
+            touched[r] = recipes[r]
 
     # cut items from the ledger
     rows, _ = build.read_rows()
@@ -147,6 +207,8 @@ def load(idxdir):
             for m in d.get("mods", []):
                 if m.get("id"):
                     mods.add(m["id"])
+            if not d.get("mods"):  # a source folder of ours (no mods.toml): its registered namespaces are its mods
+                mods.update(i.split(":")[0] for i in d.get("items", []) + d.get("blocks", []) if ":" in i)
             for sub in d.get("jarjar", {}).values():
                 mw(sub)
         mw(d)
@@ -187,18 +249,21 @@ def load(idxdir):
         conds = j.get("neoforge:conditions") or j.get("conditions") or []
         return not (isinstance(conds, list) and False in [cond_ok(c) for c in conds])
 
+    merged = {i: r for i, r in last.items() if r["change"] == "merge"}
     return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
-                           resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
-                           possible=possible)
+                           original=original, rewrites=rewrites, roles=rewriter.roles, resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
+                           possible=possible, merged=merged, unified=unified_tags(resolve))
 
 
 # Input and output keys across the pack's recipe types: vanilla, Create and most mods use the first; Ars' apparatus
 # (pedestalItems, reagent), Botania (input, catalysts), Neo Vitae (input, baseinput, addedinput), smithing (base,
 # addition, template), casting (cast) and CelesTech, whose keys are Spanish (entradas, salidas).
-OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
+OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs",
+            "salida", "resultado")  # CelesTech: the fabricator's and the foundry and shipyard's result
 IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
            "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material",
-           "activation_item")  # a Goety ritual takes its activation item
+           "activation_item",  # a Goety ritual takes its activation item
+           "offerings", "center")  # Hexalia's ritual table: what is offered round the centre item
 
 
 def tag_key(tag):
@@ -224,11 +289,20 @@ def recipe_io(j, world):
             for k, v in o.items():
                 if k in ("neoforge:conditions", "conditions", "type"):
                     continue
+                if k in ("item", "id") and isinstance(v, str):
+                    continue  # read above: walking into it again counted {"result": {"id": x}} twice
                 rec(v, k if k in OUT_KEYS + IN_KEYS else key)
         elif isinstance(o, list):
             for v in o:
                 rec(v, key)
         elif isinstance(o, str) and key in ("result", "output") and ID.fullmatch(o):
             outs.append(o)
+        elif isinstance(o, str) and key == "inputs":
+            # Superb Warfare's vehicle assembling lists its inputs as strings: "5 minecraft:iron_ingot", "#minecraft:boats"
+            name = re.sub(r"^\d+\s+", "", o)
+            if name.startswith("#") and ID.fullmatch(name[1:]):
+                ins.append((name, world.resolve(tag_key(name[1:]))))
+            elif ID.fullmatch(name):
+                ins.append((name, {name}))
     rec(j)
     return outs, ins

@@ -1,0 +1,16 @@
+{
+  "_comment": "Who draws names from which culture (docs/naming.md). A population weighs cultures (cultures/<id>.json); 'mixed' is the chance a person's family name comes from a second culture drawn the same way. Files from every namespace merge: a population by the same id replaces this one, deny lists add up. 'deny' turns away any generated word holding one of these pieces (it is redrawn); 'min_length' and 'max_length' bound a coined word's letters.",
+  "populations": {
+    "townsfolk": {"cultures": {"settler": 72, "starwatch": 14, "artificer": 14}, "mixed": 0.22},
+    "merchants": {"cultures": {"settler": 55, "starwatch": 20, "artificer": 25}, "mixed": 0.3},
+    "survivors": {"cultures": {"settler": 90, "starwatch": 5, "artificer": 5}, "mixed": 0.1},
+    "order": {"cultures": {"artificer": 80, "starwatch": 20}, "mixed": 0.1},
+    "raiders": {"cultures": {"hollowed": 1}}
+  },
+  "min_length": 2,
+  "max_length": 14,
+  "deny": ["fuck", "shit", "cunt", "nigg", "nigr", "fag", "rape", "cock", "dick", "piss", "twat", "slut", "whore",
+    "kike", "spic", "chink", "bitch", "nazi", "porn", "penis", "vagin", "tits", "dyke", "retard", "wank", "jizz",
+    "anus", "bastard", "damn", "crap", "turd", "poop", "pube", "boob", "kkk", "isis", "hitler", "jihad", "gook",
+    "coon", "wop", "tranny", "homo", "queer", "smeg", "bollock", "arse", "sperm", "semen", "orgasm", "dildo", "fart"]
+}

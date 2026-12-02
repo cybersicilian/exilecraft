@@ -1,15 +1,41 @@
 {
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 254.6 attempts on the ball at spacing 44: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
   "structures": [
-    { "structure": "minecraft:village_plains", "weight": 1 },
-    { "structure": "minecraft:village_desert", "weight": 1 },
-    { "structure": "minecraft:village_savanna", "weight": 1 },
-    { "structure": "minecraft:village_snowy", "weight": 1 },
-    { "structure": "minecraft:village_taiga", "weight": 1 }
+    {
+      "structure": "minecraft:village_plains",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:village_desert",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:village_savanna",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:village_snowy",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:village_taiga",
+      "weight": 1
+    }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "exile_wilderness:globe_spread",
     "salt": 10387312,
     "spacing": 44,
-    "separation": 14
+    "separation": 14,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "datapacks/exile-world/data/minecraft/worldgen/structure_set/villages.json",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 10387312,
+      "spacing": 44,
+      "separation": 14
+    }
   }
 }

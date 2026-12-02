@@ -19,7 +19,9 @@
     {
       "item": "minecraft:sugar"
     },
-    []
+    {
+      "item": "expandeddelight:cheese_wheel"
+    }
   ],
   "result": {
     "amount": 1000,

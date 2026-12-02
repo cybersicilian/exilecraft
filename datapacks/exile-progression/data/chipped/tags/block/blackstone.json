@@ -66,6 +66,46 @@
     "chipped:vertical_cut_blackstone",
     "chipped:vertical_disordered_blackstone_bricks",
     {
+      "id": "mcwpaths:blackstone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_windmill_weave",
+      "required": false
+    },
+    {
       "id": "stoneworks:blackstone_pavers",
       "required": false
     },

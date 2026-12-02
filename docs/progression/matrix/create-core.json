@@ -16,7 +16,8 @@
             {"from": "petrolsparts:gearing", "via": "host", "what": "bevel, coaxial and differential gearing joins the same network"},
             {"from": "create_connected:kinetics", "via": "host", "what": "clutches, brakes, bridges and the kinetic battery join the same network"},
             {"from": "createcasing", "via": "host", "what": "encased variants are Create's kinetic blocks in another casing"},
-            {"from": "exile_commons:keeping", "via": "hook", "what": "a factory runs while its builder is away only in kept chunks"}
+            {"from": "exile_commons:keeping", "via": "hook", "what": "a factory runs while its builder is away only in kept chunks"},
+            {"from": "createdeco:metal_decor", "via": "material", "what": "an andesite sheet turns a re-cased drive back into Create's own (Create Encased's recipes); dyed placards wash back to the plain one"}
           ]},
         "processing": {"name": "Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0)", "pillar": "make", "act": 1,
           "role": "Machine processing by rotation: press, crush, mill, mix, wash and assemble ore and stock into the sheets, brass, electron tubes and precision mechanisms the rest of the tech spine is built from.",
@@ -36,7 +37,11 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "create_mechanical_extruder:extruder", "via": "material", "what": "extruded crimsite, asurine, ochrum and veridium go to crushing", "optional": true},
-            {"from": "dndesires:stirling_engine", "via": "power", "what": "rotation from fuel at Act 1, before steam"}
+            {"from": "dndesires:stirling_engine", "via": "power", "what": "rotation from fuel at Act 1, before steam"},
+            {"from": "deeperdarker:otherside", "via": "material", "what": "the Otherside's sculk stone and gloomslate ores crush like any ore", "optional": true},
+            {"from": "oritech:machines", "via": "material", "what": "nickel, platinum and uranium ores crush on the wheels (Acts 7-8)", "optional": true},
+            {"from": "ae2:certus", "via": "material", "what": "certus quartz in refined radiance (Act 7); the same hand-off is in the weave", "optional": true},
+            {"from": "exile_wilderness:ores", "via": "material", "what": "cassiterite ore crushes on the wheels to crushed raw tin, like its Act 1 siblings (rule 3)"}
           ]},
         "burner": {"name": "Blaze burner: Heated on coal, Superheated on a blaze cake", "pillar": "power", "act": 1,
           "role": "The heat under basins and boilers: a crafted coal burner gives Heated from Act 1 (brass, alloys), and a blaze cake from Nether material gives Superheated at Act 4.",
@@ -45,7 +50,8 @@
             {"from": "createbiomass", "via": "material", "what": "bio-pellets as burner fuel"},
             {"from": "createarscompact:sorcerer_burner", "via": "power", "optional": true, "what": "from Act 7 Source heats a sorcerer burner (Create Ars Nouveau)"},
             {"from": "minecraft:nether", "via": "gate", "what": "Superheated waits for blaze cakes from Nether cinder flour (Act 4)"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
+            {"from": "ars_nouveau:source", "via": "power", "what": "Source heats a burner slot through the sorcerer burner, whose source engine is assembled on Create parts with fire essence (Act 7)", "optional": true}
           ]},
         "fluids": {"name": "Fluids: pipes, pumps, tanks, valves, spout, item drain, hose pulley", "pillar": "store", "act": 1,
           "role": "Moves and holds liquids by rotation and fills or drains items: the pack's one fluid carrier (Ender IO's fluid conduits are cut for it).",
@@ -61,7 +67,6 @@
             {"from": "create:burner", "via": "power", "what": "heat under the boiler"},
             {"from": "create:fluids", "via": "fluid", "what": "water pumped into the tanks"},
             {"from": "create:processing", "via": "part", "what": "the precision mechanism in the engine"},
-            {"from": "create_new_age", "via": "host", "what": "the boiler counts a solar heating plate beneath it (Act 7)"},
             {"from": "createdieselgenerators:burner", "via": "host", "what": "the boiler counts Diesel's liquid-fuel burner beneath it (Act 3)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 10"}
           ]},
@@ -69,19 +74,20 @@
           "role": "Blocks that move: bearings, pistons, pulleys and carts carry built structures, and drills, saws, harvesters and ploughs work the world as they pass; the base of doors, lifts and trains.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 5"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 5"},
+            {"from": "simulated:vehicles", "via": "part", "what": "a symmetric sail turns back into a Create sail", "optional": true}
           ]},
         "logistics": {"name": "Item logistics: belts, chutes, funnels, tunnels, depots, mechanical arm, ejectors, filters", "pillar": "store", "act": 0,
           "role": "Moves items inside a base by rotation and sorts them with filters: the pack's one item carrier (Ender IO's item conduits and Petrol's tubes are cut for it).",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "belts run on rotation"},
             {"from": "minecraft:farming", "via": "material", "what": "dried kelp in belts until raw rubber exists"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"},
+            {"from": "chemlib:elements", "via": "material", "what": "lead in the weighted ejector"}
           ]},
         "vaults": {"name": "Item vaults", "pillar": "store", "act": 3,
           "role": "Bulk storage that grows by placing more blocks, opened by bronze at Act 3: the storage step after stockpiles and before AE2.",
           "takes": [
-            {"from": "alloyed", "via": "material", "what": "bronze ingots in every vault"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
           ]},
         "packages": {"name": "Package logistics: packagers, frogports, postboxes, stock links and tickers, factory gauges", "pillar": "store", "act": 4,
@@ -89,15 +95,15 @@
           "takes": [
             {"from": "create:logistics", "via": "carry", "what": "packages ride belts and chain conveyors"},
             {"from": "create_mobile_packages", "via": "carry", "what": "robo bees fly packages within 256 blocks"},
-            {"from": "tfmg:industry", "via": "material", "what": "a steel ingot in every packager"},
+            {"from": "alloyed:alloys", "via": "material", "what": "a steel ingot in every packager"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]},
         "trains": {"name": "Trains: track, stations, signals, bogeys, controls, schedules", "pillar": "move", "act": 5,
           "role": "Long-haul freight and travel on laid track at Act 5: cobalt train casing and a cobalt nugget per track make the line a real Nether trip.",
           "takes": [
             {"from": "create:contraptions", "via": "host", "what": "a train is an assembled contraption of carriages"},
-            {"from": "create:processing", "via": "part", "what": "brass casing under the cobalt train casing"},
-            {"from": "tconstruct:smeltery", "via": "material", "what": "cobalt ingots and nuggets"},
+            {"from": "create:processing", "via": "part", "what": "brass casing under the steel railway casing"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the track and the railway casing (C10f)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
           ]},
         "schematics": {"name": "Schematics: schematic table, schematicannon, wand of symmetry", "pillar": "build", "act": 0,
@@ -114,7 +120,10 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "stone, copper and iron"},
             {"from": "exile_core:stations", "via": "gate", "what": "masonry table and carpentry bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 1 to 5"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction 1 to 5"},
+            {"from": "createframed:framed_glass_and_cardboard", "via": "part", "what": "dyed cardboard and stained framed glass wash back to Create's plain ones", "optional": true},
+            {"from": "dndecor:palette", "via": "part", "what": "dyed cogwheels, flywheels and display boards wash back to Create's; its plating, ornate glass and containers cut back to Create's blocks"},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "asurine, crimsite, ochrum, veridium and limestone grown from stone and metal grist (Act 7)", "optional": true}
           ]},
         "signals": {"name": "Readouts and signals: gauges, display links and boards, nixie tubes, observers, redstone links", "pillar": "power", "act": 1,
           "role": "Shows what a factory is doing (speed, stress, stock, text on boards) and sends signals between machines; redstone links wait for glowstone at Act 4.",
@@ -129,7 +138,8 @@
           "role": "Milled flour and mixed chocolate, honey and tea: Create's foods, with calories and spoilage from Core's table.",
           "takes": [
             {"from": "minecraft:farming", "via": "material", "what": "wheat, cocoa, honey, tea leaves"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage in foods/create.json"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage in foods/create.json"},
+            {"from": "create_confectionery:decor", "via": "part", "what": "chocolate bricks melt back into chocolate", "optional": true}
           ]}
       }
     },
@@ -140,7 +150,8 @@
           "role": "Fine control of a rotation line Create lacks: shear pins and overstress clutches that break or slip under load, brakes, six-way and parallel gearboxes, bridges across a gap, and a battery that stores rotation (Act 2).",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts, cogs and casing"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 22"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 22"},
+            {"from": "chemlib:elements", "via": "material", "what": "lead in the kinetic battery"}
           ]},
         "storage": {"name": "Fluid vessel, inventory bridge, item silo", "pillar": "store", "act": 0,
           "role": "Shapes of storage Create lacks: a horizontal fluid vessel, an inventory bridge that joins two containers, and the item silo, converted from an item vault at Act 3.",
@@ -175,7 +186,8 @@
           "role": "Gearing that turns, splits and sums rotation (bevel corners, the differential, planetary sets, hydraulic transmission at Act 2), so a line bends without a gearbox per turn.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts", "items": ["create:shaft", "petrolsparts:shaft_half"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"},
+            {"from": "gnkinetics:gears", "via": "part", "what": "shaftless cogwheels cut into coaxial gears and the differential"}
           ]}
       }
     },
@@ -187,7 +199,9 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create gearboxes, shafts and cogs", "items": ["create:gearbox", "createcasing:andesite_configurable_gearbox"]},
             {"from": "minecraft:wood", "via": "material", "what": "planks for wood casings"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 30"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 30"},
+            {"from": "chemlib:elements", "via": "material", "what": "zinc plates (#c:plates/zinc) case the zinc drives"},
+            {"from": "createdeco:metal_decor", "via": "material", "what": "andesite sheets (#c:plates/andesite_alloy) case the andesite drives"}
           ]}
       }
     },
@@ -239,6 +253,16 @@
           "takes": [
             {"from": "create:fluids", "via": "part", "what": "a fluid tank in the sprinkler", "items": ["create:fluid_tank", "create_things_and_misc:sprinkler"]},
             {"from": "minecraft:farming", "via": "material", "what": "bone meal"}
+          ]},
+        "radar": {"name": "The radar", "pillar": "explore", "act": 4,
+          "role": "The pack's one radar (Ian, 2026-11-30): used, it lights every living thing within 25 blocks for a moment and points at the three nearest biter nests, charting them on MineTorio's map; it absorbed the worn radar and MineTorio's.",
+          "leaf": "A view: it shows what is near; nothing is made from it.",
+          "takes": [
+            {"from": "create:processing", "via": "part", "what": "a display board and an electron tube"},
+            {"from": "createaddition:rolling", "via": "material", "what": "copper wire (#c:wires/copper)"},
+            {"from": "minecraft:nether", "via": "material", "what": "nether quartz's pulse (Act 4)"},
+            {"from": "minetorio:biters", "via": "hook", "what": "it finds their nests (Exile Core NestRadar)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]}
       }
     },
@@ -249,7 +273,8 @@
           "role": "New bulk fan processes in front of Create's fan: freezing over powder snow and sanding (Act 1), ending through dragon's breath (Act 8); also the 16 dye fluids and the fluid hatch.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "powder snow and sand as fan catalysts"},
-            {"from": "minecraft:end", "via": "drop", "what": "dragon's breath for ending (Act 8)"}
+            {"from": "minecraft:end", "via": "drop", "what": "dragon's breath for ending (Act 8)"},
+            {"from": "create:fluids", "via": "part", "what": "an item drain in the fluid hatch; copper sheet in the fragile tank"}
           ]}
       }
     },

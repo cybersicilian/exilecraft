@@ -80,6 +80,7 @@
     "FishingHookAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
+    "RetiredBrewingStandMixin",
     "RetiredHopperMixin",
     "TwilightPortalLitMixin",
     "RecipeManagerRulesMixin",
@@ -94,7 +95,20 @@
     "CheeseFormTakeMixin",
     "CookingPotHandUseMixin",
     "CreateStoreBlocksMixin",
-    "ToolboxBlocksMixin"
+    "ToolboxBlocksMixin",
+    "world.ChunkMapUpdateMixin",
+    "world.ChunkStorageScanMixin",
+    "world.ServerLevelUpdateMixin",
+    "world.EntitySectionsAccess",
+    "world.EntityStorageAccess",
+    "paint.ChunkBlockChangePaintMixin",
+    "paint.PistonPaintMixin",
+    "paint.FallingBlockPaintMixin",
+    "sky.LevelSkyMixin",
+    "sky.ServerLevelSkyMixin",
+    "sky.ServerPlayerSkyMixin",
+    "sky.BlockEntityTickSkyMixin",
+    "sky.PhantomSpawnerSkyMixin"
   ],
   "client": [
     "AdvancementToastAccessor",
@@ -109,8 +123,19 @@
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
     "vanity.CreativeVanityMixin",
+    "vanity.ArmorLayerDyeMixin",
+    "vanity.InventoryScreenDyeMixin",
+    "vanity.CompositeRenderTypeAccessor",
+    "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
-    "perf.QuietAmbientBiomeMixin"
+    "perf.QuietAmbientBiomeMixin",
+    "paint.ModelBlockRendererPaintMixin",
+    "paint.SectionCompilerPaintMixin",
+    "paint.BlockFaceCullPaintMixin",
+    "paint.BlockEntityRenderDispatcherPaintMixin",
+    "paint.FallingBlockRendererPaintMixin",
+    "sky.LevelRendererSkyMixin",
+    "sky.FogRendererSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

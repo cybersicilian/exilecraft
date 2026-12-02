@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_bayberry_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_blue_archwood_branch",
       "required": false
     },
@@ -50,6 +54,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_durian_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_ebony_branch",
       "required": false
     },
@@ -66,11 +74,11 @@
       "required": false
     },
     {
-      "id": "exile_core:stripped_fir_branch",
+      "id": "exile_core:stripped_fig_branch",
       "required": false
     },
     {
-      "id": "exile_core:stripped_goety_pine_branch",
+      "id": "exile_core:stripped_fir_branch",
       "required": false
     },
     {
@@ -90,7 +98,23 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_hawthorn_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_larch_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_lychee_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_mango_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_mangosteen_branch",
       "required": false
     },
     {
@@ -111,6 +135,14 @@
     },
     {
       "id": "exile_core:stripped_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_peach_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_pear_branch",
       "required": false
     },
     {

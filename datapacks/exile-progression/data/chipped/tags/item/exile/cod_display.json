@@ -2,6 +2,10 @@
   "replace": true,
   "values": [
     {
+      "id": "crabbersdelight:cod_barrel",
+      "required": false
+    },
+    {
       "id": "dustydecorations:cod_barrel",
       "required": false
     },

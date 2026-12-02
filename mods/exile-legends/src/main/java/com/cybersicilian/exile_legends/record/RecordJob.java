@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_legends.record;
 
+import com.cybersicilian.exile.rules.names.Peoples;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -19,7 +22,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * Writes the Founding Record once per world: on the first server start, as soon as Frontier has built the Foundry,
  * the simulation runs on a background thread (it takes milliseconds), then its result is applied on the main thread:
- * the cast and books go into {@link RecordData}, the events into the Chronicle as "Before the Wake" entries.
+ * the cast and books go into {@link RecordData}, the events into the Chronicle dated in years 1 to 60 of the Fall, and
+ * then the Wake itself (docs/calendar.md).
  *
  * <p>Every prehistory entry is placed at the Foundry (where the order's archive was kept); its {@code site} arg names
  * the Record slot it happened at, which {@link RecordData#siteAt} resolves once that slot binds to a real place.
@@ -58,10 +62,10 @@ public final class RecordJob {
         waitingForFoundry = false;
         running = true;
         long seed = server.overworld().getSeed();
-        NameParts names = RecordResources.NAMES.parts();
+        Peoples peoples = PeopleNames.peoples();
         Map<String, String> templates = ChronicleTemplates.INSTANCE.templates();
         CompletableFuture.supplyAsync(() -> {
-            FoundingRecord.Result r = FoundingRecord.generate(seed, names);
+            FoundingRecord.Result r = FoundingRecord.generate(seed, peoples);
             return new Done(r, LoreBooks.write(r, templates));
         }, Util.backgroundExecutor()).whenCompleteAsync((done, error) -> {
             running = false;
@@ -86,6 +90,9 @@ public final class RecordJob {
             for (int id : e.figures()) people.add(done.record().figure(id).uuid(done.record().seed()));
             ChronicleData.recordOn(server, e.day(), e.kind(), overworld, foundry, e.args(), people, e.major());
         }
+        // The Chronicle's first line of the players' years: the pods opened on the day this world began.
+        ChronicleData.recordOn(server, WorldCalendar.wakeDay(server), "the_wake", overworld,
+                server.overworld().getSharedSpawnPos(), Map.of(), List.of(), true);
         ExileLegends.LOG.info("The Founding Record is written: {} figures, {} events, {} books",
                 done.record().figures().size(), done.record().events().size(), done.books().size());
         RecordSites.drainPending(server);

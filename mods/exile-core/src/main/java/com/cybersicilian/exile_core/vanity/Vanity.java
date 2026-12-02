@@ -5,10 +5,14 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
+import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -39,11 +43,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Vanity: four places mirroring the armour column, right of the inventory's player preview, and a cape place below the
- * crafting grid (beside the offhand, which moves there). What is in them is drawn instead of the armour, but it gives
- * nothing. Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and pattern.
- * Items tagged {@code exile_core:vanity_only} are cosmetics the gear rule keeps out of the armour slots: equipping one
- * puts it in its vanity place instead.
+ * Vanity: four places mirroring the armour column and a cape place, in every inventory menu (vanilla's, Exile's, a worn
+ * backpack's), each view placing them by its {@link VanityLayout}. What is in them is drawn instead of the armour, but
+ * it gives nothing. Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and
+ * pattern. Items tagged {@code exile_core:vanity_only} are cosmetics the gear rule keeps out of the armour slots:
+ * equipping one puts it in its vanity place instead. Each place has a dye slot too ({@link Dyes}): what it holds
+ * colours that row.
  */
 public final class Vanity {
     private Vanity() {}
@@ -65,8 +70,8 @@ public final class Vanity {
     public static final TagKey<Item> CAPES = TagKey.create(Registries.ITEM, id("capes"));
     public static final ResourceLocation EMPTY_CAPE_SLOT = id("item/empty_slot_cape");
 
-    /** Inventory-menu layout: the vanity column right of the preview, then the cape and the moved offhand. */
-    public static final int COLUMN_X = 77, CAPE_X = 134, OFFHAND_X = 152, BOTTOM_Y = 62;
+    /** Vanilla's inventory screen: the offhand moves below the crafting grid, right of the cape ({@link VanityLayout#VANILLA}). */
+    public static final int OFFHAND_X = 152, BOTTOM_Y = 62;
     /** Menu index of vanilla's offhand slot. */
     public static final int OFFHAND_INDEX = 45;
 
@@ -76,6 +81,7 @@ public final class Vanity {
         ATTACHMENTS.register(modBus);
         ITEM_REG.register(modBus);
         SERIALIZERS.register(modBus);
+        Dyes.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
             for (DyeColor c : DyeColor.values()) e.accept(CloakItem.of(c));
@@ -91,14 +97,54 @@ public final class Vanity {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.client.VanityClient.init(modBus);
     }
 
-    /** The menu slots for {@code owner}'s vanity places, in place order (called from the inventory menu's constructor). */
-    public static List<Slot> slots(Player owner) {
-        VanityContainer c = new VanityContainer(owner);
+    /**
+     * The menu slots for {@code owner}'s vanity places, then their row dyes, each in place order, where {@code at} puts
+     * them (called from an inventory menu's constructor, which adds them after its own so none of its indices move).
+     * While {@code shut} says so they take nothing.
+     */
+    public static List<Slot> slots(Player owner, VanityLayout at, BooleanSupplier shut) {
+        VanityContainer c = new VanityContainer(owner, shut);
         List<Slot> out = new ArrayList<>();
-        for (Place p : Place.values()) {
-            out.add(p == Place.CAPE ? new VanitySlot(c, p, CAPE_X, BOTTOM_Y) : new VanitySlot(c, p, COLUMN_X, 8 + p.ordinal() * 18));
-        }
+        for (Place p : Place.values()) out.add(new VanitySlot(c, p, at.x(p, false), at.y(p)));
+        for (Place p : Place.values()) out.add(new DyeSlot(c, p, at.x(p, true), at.y(p)));
         return out;
+    }
+
+    public static List<Slot> slots(Player owner, VanityLayout at) { return slots(owner, at, () -> false); }
+
+    /** How a menu puts a stack back in its bag (your rows and hotbar, and a worn pack's rows where it has them). */
+    @FunctionalInterface
+    public interface Bag {
+        /** True when anything moved. */
+        boolean take(ItemStack stack);
+    }
+
+    /**
+     * Shift-click in any inventory menu with the vanity slots ({@code vanity}, from {@link #slots}): out of a vanity or
+     * dye slot goes to the bag; from the bag ({@code inBag}), a cosmetic (vanity-only, or a cape) goes to its free
+     * place and a dye to the first empty dye slot, one per click. Null when neither applies: the menu moves the stack its
+     * own way.
+     */
+    @Nullable
+    public static ItemStack quickMove(Slot slot, boolean inBag, List<Slot> vanity, Bag bag) {
+        if (!slot.hasItem()) return null;
+        ItemStack stack = slot.getItem();
+        if (slot.container instanceof VanityContainer) {
+            ItemStack before = stack.copy();
+            if (!bag.take(stack)) return ItemStack.EMPTY;
+            slot.setByPlayer(ItemStack.EMPTY, before);
+            return before;
+        }
+        boolean look = stack.is(VANITY_ONLY) || stack.is(CAPES);
+        if (!inBag || !look && !Dyes.fits(stack)) return null;
+        for (Slot v : vanity) {
+            if ((look ? v instanceof VanitySlot : v instanceof DyeSlot) && !v.hasItem() && v.mayPlace(stack)) {
+                v.setByPlayer(stack.split(1), ItemStack.EMPTY);
+                slot.setChanged();
+                return ItemStack.EMPTY;   // one per click: an empty return ends the menu's shift-click loop
+            }
+        }
+        return null;
     }
 
     /** Whether {@code stack} may sit in place {@code p}: a cape on the back, anything wearable over its armour slot. */

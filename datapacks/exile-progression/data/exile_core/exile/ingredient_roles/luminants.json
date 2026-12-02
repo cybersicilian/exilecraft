@@ -1,0 +1,25 @@
+{
+  "role": "#exile_core:luminants",
+  "stands_for": [
+    "minecraft:glowstone_dust",
+    "#c:dusts/glowstone"
+  ],
+  "recipes": [
+    "mcwlights:*",
+    "mcwholidays:*_string_lights",
+    "quark:building/crafting/lamps/*",
+    "alpinewhispers:*",
+    "dustydecorations:fairy_lights",
+    "dustydecorations:stellar_wallpaper",
+    "bits_n_bobs:crafting/lightbulb",
+    "light_bulb_addon_create_crafts_and__addions:*",
+    "framedblocks:framed_glowing_cube",
+    "storagedrawers:illumination_upgrade",
+    "botania:*glimmering*",
+    "createbigcannons:tracer_tip",
+    "ae2:decorative/quartz_vibrant_glass",
+    "ae2:tools/paintballs_lumen_*",
+    "goety:end_lamp",
+    "goety:focus/glow_light_focus"
+  ]
+}

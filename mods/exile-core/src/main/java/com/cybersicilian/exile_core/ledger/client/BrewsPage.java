@@ -57,9 +57,9 @@ final class BrewsPage {
             ribbon(g, lx + 2, y, r.bookmarked());
             hot.add(lx, y - 1, 8, 10, () -> send.accept(Ledger.Action.BREW_BOOKMARK, r.key()),
                     List.of(tr(r.bookmarked() ? "unbookmark" : "bookmark"), tr("bookmark_tip")));
-            String name = font.plainSubstrByWidth(name(r).getString(), PAGE_W - 18);
+            String name = font.plainSubstrByWidth(name(r).getString(), pageW() - 18);
             ink(g, font, Component.literal(name), lx + 10, y, r == open ? GOLD : INK);
-            hot.add(lx + 10, y - 1, PAGE_W - 16, 10, () -> selected = r.key(), null);
+            hot.add(lx + 10, y - 1, pageW() - 16, 10, () -> selected = r.key(), null);
         }
         int rowsPer = per;
         if (offset > 0) {
@@ -98,16 +98,16 @@ final class BrewsPage {
     }
 
     private static int making(GuiGraphics g, Font font, Component name, int n, int x, int y) {
-        String line = font.plainSubstrByWidth("· " + name.getString(), PAGE_W - 30);
+        String line = font.plainSubstrByWidth("· " + name.getString(), pageW() - 30);
         ink(g, font, Component.literal(line), x, y, INK);
         String count = "×" + n;
-        g.drawString(font, count, x + PAGE_W - 6 - font.width(count), y, FADED, false);
+        g.drawString(font, count, x + pageW() - 6 - font.width(count), y, FADED, false);
         return y + 10;
     }
 
     private static int action(GuiGraphics g, Font font, Hot hot, Component label, Component tip, int x, int y, Runnable click) {
         ink(g, font, label, x, y, GOLD);
-        hot.add(x, y - 1, PAGE_W - 6, 10, click, List.of(tip));
+        hot.add(x, y - 1, pageW() - 6, 10, click, List.of(tip));
         return y + 11;
     }
 
@@ -141,7 +141,7 @@ final class BrewsPage {
     private static void ink(GuiGraphics g, Font font, Component c, int x, int y, int colour) { g.drawString(font, c, x, y, colour, false); }
 
     private static int wrap(GuiGraphics g, Font font, Component c, int x, int y, int colour) {
-        for (FormattedCharSequence line : font.split(c, PAGE_W - 6)) {
+        for (FormattedCharSequence line : font.split(c, pageW() - 6)) {
             g.drawString(font, line, x, y, colour, false);
             y += 10;
         }

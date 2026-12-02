@@ -384,42 +384,6 @@
     "group": "never",
     "table_effect": "green_thumb"
   },
-  "vinery:apple_cider": {
-    "calories": 200,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "vinery:apple_wine": {
-    "calories": 200,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "vinery:mead": {
-    "calories": 250,
-    "carbs": 14,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "vinery:apple_juice": {
-    "calories": 120,
-    "carbs": 7,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "cooked",
-    "group": "fruit"
-  },
   "vinery:cherry": {
     "calories": 50,
     "carbs": 3,

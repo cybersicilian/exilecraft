@@ -1,0 +1,306 @@
+package com.cybersicilian.exile_wilderness.world.drainage;
+
+import com.cybersicilian.exile_wilderness.geo.Seeded;
+import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
+import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
+import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
+import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.Tags;
+
+/**
+ * Cuts one chunk's share of the plan into the land, last of all its features, so it sees the land as it finally
+ * stands. Per column, from the plan (Channel.Columns) and the ground as it is:
+ * <ul>
+ *   <li>a lake fills its basin's low ground with still water up to its top;</li>
+ *   <li>a stream runs at its planned top, or level with the ground where the ground is lower, as running water
+ *   (StreamWaterBlock) turned the way the plan runs; with no more than
+ *   tunnel_cover blocks over that, the ground is cut open above it, deeper than that it runs in a tunnel with
+ *   headroom; under standing water it only deepens the bed;</li>
+ *   <li>water is never left against open air or another fluid off the plan: such a neighbour is sealed with the
+ *   local ground (a low levee down to the ground under it), so nothing spills when the chunk wakes. Where a stream
+ *   steps down to a lower reach, the upper water is set to flow, so the step falls.</li>
+ * </ul>
+ * A column holding anything not natural ground (a structure) is left alone. Then {@link Banks} slopes the land beside
+ * open streams down to them.
+ */
+final class Carve {
+    private static final BlockState WATER = Blocks.WATER.defaultBlockState();
+    private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+
+    private Carve() {
+    }
+
+    /** The ground a column stands on: its top solid block, and whether water or ice stands over it. */
+    record Ground(int top, boolean wet) {
+        static Ground read(WorldGenLevel level, int x, int z, BlockPos.MutableBlockPos m) {
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+            int floor = level.getMinBuildHeight();
+            boolean wet = false;
+            while (y > floor) {
+                BlockState s = level.getBlockState(m.set(x, y, z));
+                boolean water = s.getFluidState().is(FluidTags.WATER) || s.is(BlockTags.ICE);
+                if (!water && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !s.canBeReplaced()) {
+                    break;
+                }
+                wet |= water;
+                y--;
+            }
+            return new Ground(y, wet);
+        }
+    }
+
+    /** What one chunk will change, gathered before anything is set so the seals know the whole of it. */
+    private static final class Work {
+        final LongOpenHashSet water = new LongOpenHashSet();
+        final LongOpenHashSet open = new LongOpenHashSet();
+        final LongOpenHashSet buried = new LongOpenHashSet();
+        final LongOpenHashSet surface = new LongOpenHashSet();
+        final LongOpenHashSet beds = new LongOpenHashSet();
+        /** The stream's heading at each of its water blocks; water not here (a lake, a pond's fill) is still. */
+        final Long2ByteOpenHashMap headings = new Long2ByteOpenHashMap();
+
+        boolean holds(long p) {
+            return water.contains(p) || open.contains(p) || buried.contains(p);
+        }
+    }
+
+    static int chunk(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, DrainageConfig config) {
+        int floorY = level.getMinBuildHeight() + 6;
+        Work work = new Work();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        int columns = 0;
+        for (int dz = 0; dz < 16; dz++) {
+            for (int dx = 0; dx < 16; dx++) {
+                int x = chunk.getMinBlockX() + dx;
+                int z = chunk.getMinBlockZ() + dz;
+                int k = cols.index(x, z);
+                if (cols.level[k] == DrainagePlan.DRY && cols.lake[k] == DrainagePlan.DRY) {
+                    continue;
+                }
+                if (column(level, x, z, cols.level[k], Math.max(1, cols.depth[k]), cols.lake[k], cols.flow[k], config,
+                        floorY, work, m)) {
+                    columns++;
+                }
+            }
+        }
+        if (columns == 0) {
+            return Banks.slope(level, chunk, cols, config); // a stream just past the chunk may still slope its banks
+        }
+        letForeignWaterIn(level, cols, work, m);
+        for (long p : work.water) {
+            BlockState s = level.getBlockState(m.set(p));
+            if (!s.is(BlockTags.LOGS)) {
+                byte heading = work.headings.getOrDefault(p, (byte) -1);
+                level.setBlock(m, heading < 0 ? WATER
+                        : WildBlocks.STREAM_WATER.get().defaultBlockState().setValue(StreamWaterBlock.FLOW, (int) heading), 2);
+            }
+        }
+        for (long p : work.open) {
+            if (level.getBlockState(m.set(p)).getFluidState().isEmpty()) {
+                level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+        for (long p : work.buried) {
+            if (level.getBlockState(m.set(p)).getFluidState().isEmpty()) {
+                level.setBlock(m, Blocks.CAVE_AIR.defaultBlockState(), 2);
+            }
+        }
+        seal(level, cols, work, m);
+        lay(level, work, m);
+        fall(level, cols, work, m);
+        freeze(level, work, m);
+        return columns + Banks.slope(level, chunk, cols, config);
+    }
+
+    private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, byte heading,
+                                  DrainageConfig config, int floorY, Work work, BlockPos.MutableBlockPos m) {
+        Ground g = Ground.read(level, x, z, m);
+        int top = g.top();
+        boolean wet = g.wet();
+        int lakeTop = lake != DrainagePlan.DRY && top < lake ? lake : Integer.MIN_VALUE;
+        int waterTop = lvl == DrainagePlan.DRY ? Integer.MIN_VALUE : Math.min(lvl, top);
+        int bed = lvl == DrainagePlan.DRY ? top + 1 : Math.max(floorY, waterTop - depth + 1);
+        boolean buried = lvl != DrainagePlan.DRY && !wet && lakeTop == Integer.MIN_VALUE && top - waterTop > config.tunnelCover();
+        int ceiling = buried ? waterTop + config.headroom() : Math.max(top + 2, lakeTop);
+        for (int y = bed; y <= ceiling; y++) {
+            if (!natural(level.getBlockState(m.set(x, y, z)))) {
+                return false; // a structure: leave it be
+            }
+        }
+        if (lakeTop != Integer.MIN_VALUE) {
+            for (int y = top + 1; y <= lakeTop; y++) {
+                work.water.add(BlockPos.asLong(x, y, z));
+            }
+            wet = true;
+        }
+        if (lvl == DrainagePlan.DRY) {
+            return lakeTop != Integer.MIN_VALUE;
+        }
+        if (wet) {
+            for (int y = bed; y <= top; y++) { // under standing water: deepen the bed into it
+                work.water.add(BlockPos.asLong(x, y, z));
+            }
+            return true;
+        }
+        for (int y = bed; y <= waterTop; y++) {
+            long p = BlockPos.asLong(x, y, z);
+            work.water.add(p);
+            if (heading >= 0) {
+                work.headings.put(p, heading);
+            }
+        }
+        if (buried) {
+            for (int y = waterTop + 1; y <= ceiling; y++) {
+                work.buried.add(BlockPos.asLong(x, y, z));
+            }
+            return true;
+        }
+        for (int y = waterTop + 1; y <= top + 2; y++) {
+            BlockState s = level.getBlockState(m.set(x, y, z));
+            if (y <= top || s.canBeReplaced() && s.getFluidState().isEmpty()) {
+                work.open.add(BlockPos.asLong(x, y, z));
+            }
+        }
+        work.surface.add(BlockPos.asLong(x, waterTop, z));
+        work.beds.add(BlockPos.asLong(x, bed - 1, z));
+        return true;
+    }
+
+    /** Ground the carving may change: the land itself, plants, snow, ice and water, never what something built. */
+    static boolean natural(BlockState s) {
+        return s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty()
+                || s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
+                || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT)
+                || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW);
+    }
+
+    /** True for a column the plan carves: it is the stream's own, so it is never sealed against. */
+    private static boolean planned(Channel.Columns cols, int x, int z) {
+        int k = cols.index(x, z);
+        return k >= 0 && (cols.level[k] != DrainagePlan.DRY || cols.lake[k] != DrainagePlan.DRY);
+    }
+
+    /** Opened air beside water the plan didn't put there (a pond, a cave pool) takes water, rather than drain it. */
+    private static void letForeignWaterIn(WorldGenLevel level, Channel.Columns cols, Work work, BlockPos.MutableBlockPos m) {
+        for (LongOpenHashSet set : new LongOpenHashSet[] {work.open, work.buried}) {
+            for (long p : set.toLongArray()) {
+                for (Direction d : Direction.values()) {
+                    if (d == Direction.DOWN) {
+                        continue;
+                    }
+                    long n = BlockPos.offset(p, d);
+                    if (work.holds(n) || d != Direction.UP && planned(cols, BlockPos.getX(n), BlockPos.getZ(n))) {
+                        continue;
+                    }
+                    if (level.getFluidState(m.set(n)).is(FluidTags.WATER)) {
+                        set.remove(p);
+                        work.water.add(p);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private static boolean open(BlockState s) {
+        if (s.getFluidState().is(FluidTags.WATER)) {
+            return false;
+        }
+        return s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty();
+    }
+
+    /** Seals the water's sides and floor against open ground and other fluids, with a levee down to the ground. */
+    private static void seal(WorldGenLevel level, Channel.Columns cols, Work work, BlockPos.MutableBlockPos m) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (long p : work.water) {
+            for (Direction d : new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN}) {
+                long n = BlockPos.offset(p, d);
+                if (work.holds(n) || d != Direction.DOWN && planned(cols, BlockPos.getX(n), BlockPos.getZ(n))) {
+                    continue;
+                }
+                if (!open(level.getBlockState(m.set(n)))) {
+                    continue;
+                }
+                BlockState bank = bank(level, m, at);
+                level.setBlock(m, bank, 2);
+                for (int y = m.getY() - 1, i = 0; i < 8 && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
+                    level.setBlock(at, bank, 2);
+                }
+            }
+        }
+    }
+
+    /** The ground a seal at pos is made of: the first natural solid block below it, grass as dirt, else stone. */
+    private static BlockState bank(WorldGenLevel level, BlockPos pos, BlockPos.MutableBlockPos at) {
+        for (int y = pos.getY() - 1; y > pos.getY() - 16; y--) {
+            BlockState s = level.getBlockState(at.set(pos.getX(), y, pos.getZ()));
+            if (s.is(BlockTags.DIRT)) {
+                return Blocks.DIRT.defaultBlockState();
+            }
+            if (!open(s) && !s.getFluidState().is(FluidTags.WATER) && natural(s) && !s.is(BlockTags.LEAVES)
+                    && !s.is(BlockTags.LOGS) && !s.is(BlockTags.ICE)) {
+                return s;
+            }
+        }
+        return pos.getY() < 0 ? Blocks.DEEPSLATE.defaultBlockState() : Blocks.STONE.defaultBlockState();
+    }
+
+    /** A stream's open bed is gravel, sand where the ground is sand, with clay in patches. */
+    private static void lay(WorldGenLevel level, Work work, BlockPos.MutableBlockPos m) {
+        for (long p : work.beds) {
+            BlockState s = level.getBlockState(m.set(p));
+            if (open(s) || s.getFluidState().is(FluidTags.WATER) || !natural(s)) {
+                continue;
+            }
+            BlockState bed;
+            if (s.is(BlockTags.SAND)) {
+                bed = s;
+            } else if (Seeded.unit(Seeded.hash(0, m.getX() >> 2, m.getZ() >> 2, 0xC1A7)) < 0.2) {
+                bed = Blocks.CLAY.defaultBlockState();
+            } else {
+                bed = Blocks.GRAVEL.defaultBlockState();
+            }
+            level.setBlock(m, bed, 2);
+        }
+    }
+
+    /** Water that stands over a lower reach of the same stream is set to flow, so the step falls when it wakes. */
+    private static void fall(WorldGenLevel level, Channel.Columns cols, Work work, BlockPos.MutableBlockPos m) {
+        for (long p : work.surface) {
+            for (Direction d : SIDES) {
+                long n = BlockPos.offset(p, d);
+                if (work.open.contains(n) || planned(cols, BlockPos.getX(n), BlockPos.getZ(n))
+                        && level.getBlockState(m.set(n)).isAir()) {
+                    level.scheduleTick(m.set(p), Fluids.WATER, 2);
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Open water near the surface freezes where the biome freezes its water. */
+    private static void freeze(WorldGenLevel level, Work work, BlockPos.MutableBlockPos m) {
+        for (long p : work.surface) {
+            m.set(p);
+            if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, m.getX(), m.getZ()) > m.getY() + 2) {
+                continue;
+            }
+            if (level.getBiome(m).value().shouldFreeze(level, m, false)) {
+                level.setBlock(m, Blocks.ICE.defaultBlockState(), 2);
+            }
+        }
+    }
+}

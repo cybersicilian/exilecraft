@@ -117,7 +117,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 6. **CelesTech plumbing, gases and chips** (CelesTech fork).
    What: confirm its gases are fluid stacks Create pipes move, then stop its recipes asking for its own pipes and tanks
    and cut the pipes, gas pipes and tanks I-V. Make its code-made helium, argon and nitrogen ChemLib's, and have its
-   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Merge stat chips II-III. Why: one pipe
+   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Chip levels II-III stay as tiers (Ian, 2026-12-01). Why: one pipe
    system (Create) and one set of gases (ChemLib's; frameworks). Where: CelesTech's fluid handlers, gas machines and
    recipe parser. Done when CelesTech needs no pipe of its own and makes no gas of its own. The liquid gases,
    nebula gas, enriched gas and deuterium stay CelesTech's.
@@ -179,11 +179,12 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 - **gear**: Tinkers modifiers to carry on Oritech's drill head and jetpack module, and a magnetic-anchor boots modifier;
   no vacuum-breathing helmet modifier (the hermetic seal implant is the one way); Tinkers rows for adamant, duratium and
   titanium alloy if they are to be gear.
-- **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (adds `oritech:banana`); mining-tier tags so
+- **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (done; since Ian's card of 1 Dec the pack's
+  table has no banana pool: Alex's Mobs' loot modifier sheds the pack's one banana, `alexsmobs:banana`, #1403); mining-tier tags so
   ilmenite and spodumene (tagged `needs_iron_tool`) and platinum need the Act 8 tier.
 - **create-power**: CelesTech's kinetic transducers are cut for Crafts and Additions; check Diesel Generators against
   Oritech's fuel generator (done: Oritech's is cut); decide design call 8 with me.
-- **food**: calories for `oritech:banana`; Creating Space's space food is cut, so Act 9 rations are the food family's.
+- **food**: `oritech:banana` is merged into Alex's Mobs' banana (Ian's card, 1 Dec), which has the food row; Creating Space's space food is cut, so Act 9 rations are the food family's.
 - **vehicles**: Cosmonautics rides on Aeronautics and Sable: keep them reaching Act 9; the vehicles table's
   "9 | CelesTech rockets" becomes Cosmonautics rockets.
 - **docs**: `docs/wiring.md` gains CelesTech and Cosmonautics rows (machine_xp and skill_xp now exist); the design's
@@ -290,7 +291,7 @@ hook** (acid), with 34 more recipes removed and 6 more rewritten.
 - **Chains kept**:
   - The neural visor is wearable tier I.
   - The unfired crucible is fired in a furnace, which is a verb.
-  - The ion thruster is the assembler's own product.
+  - (Merged 2026-12-01, #1403 pillars pass: the ion thruster became Create Propulsion's, below.)
   - The silicon wafer: the atomic forge has three slots, and folding it would need seven.
   - The small iron clump is the grinder's byproduct, packed nine to one like nuggets.
 - **Requests**:
@@ -325,3 +326,60 @@ hook** (acid), with 34 more recipes removed and 6 more rewritten.
   frameworks' table, which names ChemLib's acid, so the coordinator should confirm.
 - **check_merges**: nothing from late-tech. create-power's three Diesel rows name `oritech:still_oil` and
   `still_diesel`, which are fluid ids. The item ids are `oritech:still_oil_bucket` and `still_diesel_bucket`.
+
+## Collapse pass (2026-12-01, #1385, #1403)
+
+Rule 1 and rule 2 over the rows the `oritech:*` and `celestech:*` catch-alls had let in. Read from CelesTech's jar
+(0.1.10: `mejoras/TipoMejora`, `AlmacenMejoras`, `astro/TipoAstro`, the machines' block entities, `data/celestech/implantes`,
+its wiki pages) and the Oritech fork's source. Nothing was booted.
+
+- **Upgrade chips.** A board takes one chip of a type, so a level is a number on the same slot.
+  - Speed, efficiency, yield and capacity I-III are `hook` rows naming #1399 (Ian: Oritech's addons are the one upgrade
+    system); they stay playable until CelesTech's boards read an Oritech addon, then go with their recipes.
+  - Cadence, fleet, hold, rapid repair, recycling, slow burn and stability keep all three levels, at Acts 8, 9 and
+    10 (Ian, 2026-12-01, by card: chip levels stay as tiers, each its act's grade). The pass had cut II and III.
+  - Throughput I-III, reach and solar tracker fit only cut machines (energy bank, water pump, solar panel): cut.
+    Auto-loading fits no board (the mod switches the type off): hidden.
+  - The one-level chips each have their verb recorded (cooling, network, telemetry, insulation, weather shield, fast
+    crane, auto-aim, auto-scanner, both analysis chips, minor body tracking, targeted prospecting, assisted return).
+    Cooling matters only above a 2x work rate, which only a Speed Chip III reaches: it goes with #1399's mapping.
+- **Tiers that are verbs, kept.** A containment cell holds stars up to its tier (I-V, three or four kinds each). A big
+  machine's casing tier decides which fabricator recipes and stars it takes, and is raised in place from its TIER tab.
+  An implant table fabricates only the implant families of its tier or lower (13, 13, 9, 7 and 3 families, the
+  last three counting the cut implanted pocket). On the
+  small two-block machines a tier is speed and buffer only.
+- **Machines.** The resonant pulverizer is cut for Create's crushing wheels: its four live recipes (ilmenite and
+  lithium dust) were Create crushing recipes already. The magnetic rolling mill (star-alloy plates), plasma arc
+  furnace (titanium under argon) and gas centrifuge (argon, helium, nitrogen, deuterium; code-made) keep, each with
+  the recipes only it runs. Oritech's powered furnace keeps as the wired furnace of power-tiers step 3 (#1347).
+- **Frame machines.** Oritech's destroyer, placer and fertilizer are cut for Create's drill and harvester, the deployer
+  and Create: Biomass's fertilizer; the machine frame and crop filter served only them. The quarry, silk-touch and
+  hunter addons stay for the Enderic Laser. The pump keeps: water it pumps is endless (the Act 7 unlock of rule 5,
+  with Create's hose pulley set finite), and it drains an oil spring source by source.
+- **Machine cores 1-3** keep as the audit left them; each step lets addons chain one layer further (two, three, four).
+
+Found, not fixed here: 31 implant families' level I rows sit at Act 8 (pacing move `implants-tier-1`) while the table
+tier they need (II-V, `params._tier`) takes Act 9 materials; and `world.py` does not read CelesTech's `salida` and
+`resultado` result keys, so the fabricator's and foundry's products are invisible to `check_holes.py`.
+
+## Pillars pass (2026-12-01, #1403)
+
+Look-alikes in the Move pillar, read from the jars and the Oritech fork's source. Nothing was booted.
+
+- **Ion thruster: merged into Create Propulsion's** (rule 1). `oritech:ion_thruster` is a plain item
+  (`ItemContent.ION_THRUSTER = new Item(...)`) with one live recipe left, the accelerator's linear motor
+  (`oritech:crafting/particlemotor`, two thrusters): its flight and speed augments and both jetpack recipes were
+  already removed. The motor now takes `createpropulsion:ion_thruster`, the ship engine that is "thrust from
+  electricity" (`ingredient_swaps/pillars_arms.json` in Exile Core), and the assembler recipe is off
+  (`recipe_rules/pillars_arms.json`). The motor stays Act 8 by its duratium and superconductor.
+- **Vector Thruster: one name, two engines, both kept.** Cosmonautics' is a steerable liquid rocket engine (redstone
+  on its sides tilts the nozzle; rocket thruster plus redstone); Create Propulsion's is the ion thruster that yaws and
+  pitches on FE. `rocketnautics:vector_thruster` has its own row with that verb. A rename is the coordinator's.
+- **Loose ends (2026-12-01, #1403).** One banana: `oritech:banana` merges into `fishofthieves:banana` (the default
+  DESIGN-CALLS left for this family), and jungle leaves shake down that one. Oritech's steel and electrum dust have no
+  job (nothing took them but the smelt back), so the grinder and pulverizer recipes that made them from ingots are
+  removed. Same name, different thing, left for a rename: CelesTech's and Oritech's "Foundry", Cyberspace's "Wrench".
+- **The banana, by Ian's card (2026-12-01, #1403): "Alex's Mobs' banana".** `oritech:banana` now merges into
+  `alexsmobs:banana` (Fish of Thieves' does too), superseding the default above. Nothing gives Oritech's any more:
+  its one source was the pool it added to `minecraft:blocks/jungle_leaves`, and the pack's table leaves that pool out,
+  because Alex's Mobs' own loot modifier already sheds its banana from the same table. No recipe took it by id.

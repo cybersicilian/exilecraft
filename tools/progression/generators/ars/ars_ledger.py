@@ -83,7 +83,7 @@ cut("mechanic:shady_wizard", "Shady wizard villager", "mechanic", "Exile Commons
 cut("mechanic:budding_conversion", "Amethyst golem turns amethyst blocks into budding amethyst", "mechanic",
     "amethyst geodes (finite)", "An endless amethyst source before Act 7")
 cut("mechanic:summons", "Ars summons (wolves, steed, skeletons, vexes, decoy, animated blocks)", "mechanic", SUMMON)
-r("mechanic:spell_entities", "Spell projectiles, orbits, lingers and walls", "mechanic", 3, "the spell that makes them", "keep", mech="none",
+r("mechanic:ars_nouveau:spell_entities", "Spell projectiles, orbits, lingers and walls", "mechanic", 3, "the spell that makes them", "keep", mech="none",
   notes="Technical entities: spell_proj, arcing/homing/follow_proj, orbit, linger, spike, bubble, spell_arrow, flying_item, an_lightning, enchanted_* blocks, scryer_camera, ritual, fangs")
 r("mechanic:chimera_griefing", "Wilden Chimera dive bomb", "mechanic", 5, "the Chimera", "config", mech="config",
   notes="destructiveDiveBomb = false")
@@ -138,11 +138,13 @@ r("source_jar", "Source Jar", "block", 3, "Glass, archwood slabs and a source ge
 hide("creative_source_jar", "Creative Source Jar", "block", 0, "Creative only")
 r("bucket_of_source", "Bucket of Source", "item", 3, "A Source jar", "keep", mech="core-hook",
   rep="Liquid Resonance (Resonance Bridge adapter 2, #382)", notes="Source as a fluid; becomes Liquid Resonance; " + LANDED)
+# an essence that stands in for another material (ingredient roles, docs/progression/design-calls-ingredient-roles.md)
+ROLE_NOTES = {"fire_essence": "; a fire reagent (#exile_core:fire_reagents): the magic road to what blaze powder heats (#1666)"}
 for name, (inp, cat, mana, out, _) in POOL.items():
     if name.endswith("_essence"):
         act = 3
         r(out, name.replace("_", " ").title(), "item", act, f"A source gem infused over {cat} ({mana:,} mana)", "recipe", POOLST,
-          "arcana", "datapack", notes="Was the imbuement chamber with three pedestal items (design call 1)")
+          "arcana", "datapack", notes="Was the imbuement chamber with three pedestal items (design call 1)" + ROLE_NOTES.get(name, ""))
 cut("imbuement_chamber", "Imbuement Chamber", "block", POOLST, "Its recipes are mana pool infusions now (magic-roots Shape)")
 for s in ("agronomic", "alchemical", "mycelial", "vitalic", "volcanic"):
     cut(f"{s}_sourcelink", f"{s.title()} Sourcelink", "block", GARDEN if s != "vitalic" else "neovitae blood altar",
@@ -154,7 +156,7 @@ cut("summoning_crystal", "Summoning Crystal", "item", POOLST, "No recipe (old So
 cut("ritual", "Ritual block (legacy)", "block", BRAZ, "Block only; the brazier is the ritual block")
 
 # ====================================================================== the apparatus (Act 4) and its parts
-arc("enchanting_apparatus", "Enchanting Apparatus", 4, "Sourcestone, gold and a steel ingot", "recipe", "exile:arcana_bench", kind="block",
+arc("enchanting_apparatus", "Enchanting Apparatus", 4, "Sourcestone, gold and a manasteel ingot", "recipe", "exile:arcana_bench", kind="block",
     notes="THE assembly station (magic-roots Shape): Botania's and Neo Vitae's multi-item recipes move onto it. Was a diamond (Act 6)")
 arc("arcane_core", "Arcane Core", 4, "Sourcestone, gold, a source gem", kind="block", notes="The apparatus' base")
 arc("arcane_pedestal", "Arcane Pedestal", 3, "Sourcestone, gold nuggets, a source gem", kind="block")
@@ -209,7 +211,9 @@ for t, note in (("ritual_animal_summon", "Animals from nothing"), ("ritual_conju
                 ("ritual_fertility", "Breeds animals; drains Source (bridge)"), ("ritual_containment", "Puts a mob in a jar; drains Source (bridge)")):
     arc(t, t.replace("ritual_", "Ritual: "), 7, "Tablet with certus quartz (Act 7): an infinite ritual", "recipe", BRAZ,
         notes=note + ". Nothing infinite before Act 7")
-arc("ritual_warping", "Ritual: warping", 8, "A warp scroll (Act 8)", station=BRAZ)
+arc("ritual_warping", "Ritual: warping", 8, "A warp scroll (Act 8)", station=BRAZ,
+    notes="verb: performed at a brazier fed an inscribed warp scroll: sends every creature standing near to the scroll's place; "
+          "the scroll alone carries only its reader (#1385)")
 # Cut under the old rule 1, back as roads beside the Create machine (#1137); the cut rows below are what they were
 RITUAL_ROADS = {
     "ritual_burrowing": ("Tablet at the brazier; a Tinkers pick head replaces the cut iron pickaxe in its recipe",

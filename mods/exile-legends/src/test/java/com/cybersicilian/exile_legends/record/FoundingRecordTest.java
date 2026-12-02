@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.record;
 
+import com.cybersicilian.exile.rules.names.Peoples;
+import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -15,6 +17,8 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
 class FoundingRecordTest {
+    /** Exile Core's shipped peoples (docs/naming.md). */
+    static final Peoples PEOPLES = Peoples.load(Path.of("../exile-core/src/main/resources/data/exile_core/exile/naming"));
     private static final Map<String, String> TEMPLATES = new HashMap<>();
 
     static {
@@ -40,20 +44,20 @@ class FoundingRecordTest {
     @Test
     void sameSeedSameRecord() {
         for (long seed : new long[] {0L, 2027L, -91234567890L, Long.MAX_VALUE}) {
-            assertEquals(fingerprint(FoundingRecord.generate(seed, NameParts.DEFAULTS)),
-                    fingerprint(FoundingRecord.generate(seed, NameParts.DEFAULTS)));
+            assertEquals(fingerprint(FoundingRecord.generate(seed, PEOPLES)),
+                    fingerprint(FoundingRecord.generate(seed, PEOPLES)));
             assertEquals(
-                    LoreBooks.write(FoundingRecord.generate(seed, NameParts.DEFAULTS), TEMPLATES).stream().map(LoreBooks.Book::toJson).toList(),
-                    LoreBooks.write(FoundingRecord.generate(seed, NameParts.DEFAULTS), TEMPLATES).stream().map(LoreBooks.Book::toJson).toList());
+                    LoreBooks.write(FoundingRecord.generate(seed, PEOPLES), TEMPLATES).stream().map(LoreBooks.Book::toJson).toList(),
+                    LoreBooks.write(FoundingRecord.generate(seed, PEOPLES), TEMPLATES).stream().map(LoreBooks.Book::toJson).toList());
         }
-        assertNotEquals(fingerprint(FoundingRecord.generate(1, NameParts.DEFAULTS)),
-                fingerprint(FoundingRecord.generate(2, NameParts.DEFAULTS)));
+        assertNotEquals(fingerprint(FoundingRecord.generate(1, PEOPLES)),
+                fingerprint(FoundingRecord.generate(2, PEOPLES)));
     }
 
     @Test
     void aFewDozenFiguresAndTheSpineOfTheStory() {
         for (long seed = 0; seed < 200; seed++) {
-            FoundingRecord.Result r = FoundingRecord.generate(seed, NameParts.DEFAULTS);
+            FoundingRecord.Result r = FoundingRecord.generate(seed, PEOPLES);
             int n = r.figures().size();
             assertTrue(n >= 18 && n <= 70, "seed " + seed + " has " + n + " figures");
             Set<String> kinds = r.events().stream().map(FoundingRecord.Event::kind).collect(Collectors.toSet());
@@ -71,17 +75,19 @@ class FoundingRecordTest {
 
     @Test
     void everyDayIsBeforeTheWakeAndInOrder() {
-        FoundingRecord.Result r = FoundingRecord.generate(2027, NameParts.DEFAULTS);
+        FoundingRecord.Result r = FoundingRecord.generate(2027, PEOPLES);
         long last = Long.MIN_VALUE;
         for (FoundingRecord.Event e : r.events()) {
             assertTrue(e.day() < 0);
             assertTrue(e.day() >= last);
             last = e.day();
             assertTrue(e.yearBefore() >= 1 && e.yearBefore() <= FoundingRecord.YEARS);
-            assertTrue(ChronicleText.when(e.day()).contains("before the Wake"));
+            assertTrue(ChronicleText.when(e.day()).contains(" of the Fall"));
             for (int id : e.figures()) assertTrue(id >= 0 && id < r.figures().size());
         }
-        assertEquals("60 years before the Wake", ChronicleText.when(r.events().get(0).day()));
+        assertEquals("On the 7th of Reaping, year 1 of the Fall", ChronicleText.when(r.events().get(0).day()));
+        assertEquals("record_ring_fell", r.events().get(1).kind());
+        assertEquals(r.events().get(0).day(), r.events().get(1).day());
     }
 
     @Test
@@ -89,7 +95,7 @@ class FoundingRecordTest {
         EnumSet<FoundingRecord.RelationKind> seen = EnumSet.noneOf(FoundingRecord.RelationKind.class);
         EnumSet<FoundingRecord.Role> roles = EnumSet.noneOf(FoundingRecord.Role.class);
         for (long seed = 0; seed < 20; seed++) {
-            FoundingRecord.Result r = FoundingRecord.generate(seed, NameParts.DEFAULTS);
+            FoundingRecord.Result r = FoundingRecord.generate(seed, PEOPLES);
             for (FoundingRecord.Relation rel : r.relations()) {
                 assertNotEquals(rel.a(), rel.b());
                 seen.add(rel.kind());
@@ -109,19 +115,21 @@ class FoundingRecordTest {
     }
 
     @Test
-    void namesComeFromTheParts() {
-        NameParts one = new NameParts(List.of("Ab"), List.of("c"), List.of("De"), List.of("f"), List.of("Gh"), List.of("i"));
-        FoundingRecord.Result r = FoundingRecord.generate(5, one);
-        assertTrue(r.figures().stream().allMatch(f -> f.given.equals("Abc") && f.family.equals("Def")));
-        assertTrue(r.sites().stream().allMatch(s -> s.name().contains("Ghi") || s.kind() == FoundingRecord.SiteKind.FOUNDRY));
-        // Empty lists fall back to the defaults instead of failing.
-        NameParts empty = new NameParts(List.of(), List.of(), List.of(), List.of(), List.of(), List.of());
-        assertTrue(FoundingRecord.generate(5, empty).figures().size() > 10);
+    void everyFigureAndSiteHasItsOwnName() {
+        for (long seed = 0; seed < 20; seed++) {
+            FoundingRecord.Result r = FoundingRecord.generate(seed, PEOPLES);
+            Set<String> names = r.figures().stream().map(FoundingRecord.Figure::name).collect(Collectors.toSet());
+            assertEquals(r.figures().size(), names.size(), "seed " + seed + ": a name twice");
+            assertTrue(r.figures().stream().allMatch(f -> !f.given.isBlank() && !f.family.isBlank()));
+            assertTrue(r.sites().stream().noneMatch(x -> x.name().contains("Nameless")));
+        }
+        // Nothing loaded still makes a Record, of the Nameless.
+        assertTrue(FoundingRecord.generate(5, Peoples.EMPTY).figures().size() > 10);
     }
 
     @Test
     void booksAreWellFormed() {
-        FoundingRecord.Result r = FoundingRecord.generate(2027, NameParts.DEFAULTS);
+        FoundingRecord.Result r = FoundingRecord.generate(2027, PEOPLES);
         List<LoreBooks.Book> books = LoreBooks.write(r, TEMPLATES);
         assertTrue(books.size() >= 3);
         assertTrue(books.stream().anyMatch(b -> b.kind().equals("journal")));

@@ -3,6 +3,6 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "leaves": "fishofthieves:block/mango_leaves",
-    "log": "minecraft:block/oak_log"
+    "log": "exile_wilderness:block/mango_log"
   }
 }

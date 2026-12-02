@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "exile_frontier:ziggurat_seal",
+    "exile_frontier:egress_stone",
+    "exile_frontier:ziggurat_ward",
+    "exile_frontier:glyph_tile",
+    "exile_frontier:sinking_sand",
+    "exile_frontier:trial_plate"
+  ]
+}

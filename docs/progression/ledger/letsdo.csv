@@ -44,7 +44,7 @@ alpinewhispers,alpinewhispers:cooked_reindeer,Cooked Reindeer,item,0,"Act 0 carp
 alpinewhispers,alpinewhispers:cooked_reindeer_dish,Cooked Reindeer Dish,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:fireplace_cornice,Fireplace Cornice,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 alpinewhispers,alpinewhispers:frozen_dirt,Frozen Dirt,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:garland,Garland,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+alpinewhispers,alpinewhispers:garland,Garland,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:hoarfrost_grass,Hoarfrost Grass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:homespun_carpet,Homespun Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:homespun_wool,Homespun Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -67,19 +67,19 @@ alpinewhispers,alpinewhispers:reindeer,Reindeer,item,0,"Act 0 carpentry bench, C
 alpinewhispers,alpinewhispers:reindeer_spawn_egg,Reindeer Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 alpinewhispers,alpinewhispers:snow_gentian,Snow Gentian,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:snow_globe,Snow Globe,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:star_topper,Star Topper,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+alpinewhispers,alpinewhispers:star_topper,Star Topper,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:stripped_arolla_pine_log,Stripped Arolla Pine Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:stripped_arolla_pine_wood,Stripped Arolla Pine Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:tall_hoarfrost_grass,Tall Hoarfrost Grass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-alpinewhispers,alpinewhispers:tree_baubles,Tree Baubles,block,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
+alpinewhispers,alpinewhispers:tree_baubles,Tree Baubles,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 alpinewhispers,alpinewhispers:wall_wreath,Wall Wreath,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:winter_hat,Winter Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 alpinewhispers,alpinewhispers:winter_magic_music_disc,Music Disc,item,4,"Act 4 carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,paced: material-acts
 bakery,bakery:apple_cupcake,Apple Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:apple_cupcake_block,Apple Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:apple_jam,Apple Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:apple_pie,Apple Pie,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:apple_pie_slice,Slice of Apple Pie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:apple_jam,Apple Jam,block,1,Merged into fruitsdelight:apple_jam,,,,merge,datapack,fruitsdelight:apple_jam,"Rule 1 (#1590): the same jam twice. Fruits Delight's bottle is the pack's (a food row; the pot, Create's mixer and spout make it). Bakery's pot recipe is gone; pudding takes either mod's jam, the apple cupcake is topped from the bottle, and bread with apple jam is Fruits Delight's jam bread"
+bakery,bakery:apple_pie,Apple Pie,block,1,Merged into farmersdelight:apple_pie,,,,merge,datapack,farmersdelight:apple_pie,"Rule 1 (#1590): the same pie twice. Farmer's Delight's is the pack's (food rows, Delightful Creators assembles it). Bakery's stove bake and its slicing are gone; nothing else took it"
+bakery,bakery:apple_pie_slice,Slice of Apple Pie,item,1,Merged into farmersdelight:apple_pie_slice,,,,merge,datapack,farmersdelight:apple_pie_slice,Rule 1 (#1590): the slice of the merged pie; Farmer's Delight's slice has the food row
 bakery,bakery:baguette,Baguette,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:baguette_block,Baguette,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:baked_sweet_dough,Baked Sweet Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -107,8 +107,8 @@ bakery,bakery:cake_stand,Cake Stand,block,1,"Act 1 kitchen, Cooking 5",exile:kit
 bakery,bakery:cake_tower,Cake Tower,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_box,Chocolate Box,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_bread,Chocolate Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:chocolate_cake,Chocolate Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:chocolate_cake_slice,Slice of Chocolate Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_cake,Chocolate Cake,block,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: bakery; paced: material-acts
+bakery,bakery:chocolate_cake_slice,Slice of Chocolate Cake,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: bakery; paced: material-acts
 bakery,bakery:chocolate_cookie_block,Chocolate Glazed Cookies,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_gateau,Chocolate Gateau,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_gateau_slice,Slice of Chocolate Gateau,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -124,10 +124,10 @@ bakery,bakery:crusty_bread,Crusty Bread,item,1,"Act 1 kitchen, Cooking 5",exile:
 bakery,bakery:crusty_bread_block,Crusty Bread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:cupcake_display,Cupcake Display,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 bakery,bakery:donut,Donut,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:dough,Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:dough,Dough,item,0,Merged into create:dough,,,,merge,none,create:dough,"Rule 1 (#1384): two mods' dough. No recipe makes or takes it (Bakery's bakes ask for #bakery:dough, which is the pack's dough), so there is nothing to move"
 bakery,bakery:drawer,Drawer,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:faucet,Faucet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:glowberry_jam,Glowberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:glowberry_jam,Glowberry Jam,block,1,Merged into fruitsdelight:glowberry_jam,,,,merge,datapack,fruitsdelight:glowberry_jam,"Rule 1 (#1590): the same jam twice; Fruits Delight's bottle is the pack's. Bakery's pot recipe is gone; pudding takes either mod's jam, and bread with it is Fruits Delight's jam bread (no other recipe took it)"
 bakery,bakery:glowberry_pie_slice,Slice of Glowberry Tart,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:glowberry_tart,Glowberry Tart,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:grilled_bacon_sandwich,Grilled Bacon Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -149,7 +149,7 @@ bakery,bakery:pudding_slice,Slice of Pudding,item,1,"Act 1 kitchen, Cooking 5",e
 bakery,bakery:rolling_pin,Rolling Pin,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:sandwich,Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:shelf,Shelf,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:small_cooking_pot,Jam Pot,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+bakery,bakery:small_cooking_pot,Jam Pot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One cooking pot (rule 1, #1384): its five bakery:jam_cooking recipes are Farmer's Delight cooking recipes served by the jar (data/bakery/recipe/exile/jam_cooking); the cook's grade stands in for its perfect jam; recipe off"
 bakery,bakery:sponge_sheet,Sponge Sheet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:strawberry_cake,Strawberry Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:strawberry_cake_slice,Slice of Strawberry Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -166,7 +166,7 @@ bakery,bakery:sweetberry_cookie_block,Sweetberry Glazed Cookies,block,1,"Act 1 k
 bakery,bakery:sweetberry_cupcake,Sweetberry Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:sweetberry_cupcake_block,Sweetberry Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:sweetberry_glazed_cookie,Sweetberry Glazed Cookie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:sweetberry_jam,Sweetberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_jam,Sweetberry Jam,block,1,Merged into fruitsdelight:sweetberry_jam,,,,merge,datapack,fruitsdelight:sweetberry_jam,"Rule 1 (#1590): the same jam twice; Fruits Delight's bottle is the pack's. Bakery's pot recipe is gone; pudding takes either mod's jam, the sweetberry cake, cookie and cupcake are topped from the bottle, and bread with it is Fruits Delight's jam bread"
 bakery,bakery:toast,Toast,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:toast_block,Toast,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:tray,Tray,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -678,7 +678,7 @@ bloomingnature,bloomingnature:slate_slab,Slate Slab,block,0,"Act 0 carpentry ben
 bloomingnature,bloomingnature:slate_stairs,Slate Stairs,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:slate_wall,Slate Wall,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:small_cactus,Small Cactus,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:stove,Stove,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:stove,Stove,item,0,Not registered: an item model with nothing behind it,,,,hide,none,,"Not a second stove (#1384): the jar ships models/item/stove.json but registers no stove (no block, item, name or recipe, and no class names it), so there is nothing to offer"
 bloomingnature,bloomingnature:stripped_aspen_log,Stripped Aspen Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:stripped_aspen_wood,Stripped Aspen Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:stripped_baobab_log,Stripped Baobab Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -699,7 +699,7 @@ bloomingnature,bloomingnature:stripped_swamp_cypress_log,Stripped Swamp Cypress 
 bloomingnature,bloomingnature:stripped_swamp_cypress_wood,Stripped Swamp Cypress Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:stripped_swamp_oak_log,Stripped Swamp Oak Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:stripped_swamp_oak_wood,Stripped Swamp Oak Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:sunflower,Sunflower,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:sunflower,Sunflower,block,0,Merged into minecraft:sunflower,,,,merge,datapack,minecraft:sunflower,"Rule 1 (Ian, 2026-12-01, by card: ""Vanilla's, Spawn's as a crop""; #1403): the same flower twice, with no recipe of its own, while vanilla's carries the pack's sunflower recipes. Sunflower plains grow vanilla's patch again: Blooming Nature no longer removes minecraft:patch_sunflower and its own patch is out of the biome (data/bloomingnature/neoforge/biome_modifier/removals_sunflower_plains.json), its patch feature places vanilla's, and one standing in a world breaks into vanilla's. The block and its states stay registered (a merge does not unload them)"
 bloomingnature,bloomingnature:sungrass,Sungrass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:swamp_cypress_boat,Swamp Cypress Boat,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:swamp_cypress_button,Swamp Cypress Button,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -809,7 +809,7 @@ brewery,brewery:dried_corn,Dried Corn,block,0,"Act 0 fields, Farming 1; drying a
 brewery,brewery:dried_oat,Dried Oat,block,1,"Act 1 fields, Farming 5; drying at the silo",,farming,5,keep,none,,Keg ingredients; paced: material-acts
 brewery,brewery:dried_wheat,Dried Wheat,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
 brewery,brewery:dumplings,Dumplings,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:fried_chicken,Fried Chicken,block,3,"Act 3 carpentry bench, Construction 15",exile:carpentry_bench,construction,15,keep,none,,paced: material-acts
+brewery,brewery:fried_chicken,Fried Chicken,block,3,Merged into rusticdelight:fried_chicken,,,,merge,datapack,rusticdelight:fried_chicken,"Rule 1 (#1590): the same plate twice. Rustic Delight's is the pack's (a food row; fried in oil and batter). Brewery's pot recipe is gone; nothing took it, and the Booze that dropped it is cut"
 brewery,brewery:gingerbread,Gingerbread,block,3,"Act 3 carpentry bench, Construction 15",exile:carpentry_bench,construction,15,keep,none,,paced: material-acts
 brewery,brewery:half_chicken,Half Chicken,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:hops,Hops,item,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
@@ -821,7 +821,7 @@ brewery,brewery:patterned_carpet,Patterned Carpet,item,0,"Act 0 carpentry bench,
 brewery,brewery:patterned_carpet_block,Patterned Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:patterned_wool,Patterned Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:pork_knuckle,Pork Knuckle,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
-brewery,brewery:potato_salad,Potato Salad,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+brewery,brewery:potato_salad,Potato Salad,block,0,Merged into rusticdelight:potato_salad,,,,merge,datapack,rusticdelight:potato_salad,Rule 1 (#1590): the same plate twice. Rustic Delight's is the pack's (a food row). Brewery's mixing bowl recipe is gone; nothing took it
 brewery,brewery:pretzel,Pretzel,item,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 brewery,brewery:sausage,Sausage,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:sideboard,Sideboard,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -844,7 +844,7 @@ camping,camping:enderpack,Enderpack,block,-,Cut,,,,cut,datapack,sophisticatedbac
 camping,camping:goodybag,Goodybag,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 camping,camping:grill,Grill,block,-,Cut,,,,cut,datapack,barbequesdelight:grill,One grill
 camping,camping:large_backpack,Hiking Backpack,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
-camping,camping:marshmallow,Marshmallow,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+camping,camping:marshmallow,Marshmallow,item,0,Merged into create_confectionery:marshmallow,,,,merge,datapack,create_confectionery:marshmallow,"Rule 1 (#1590): the same staple twice. Create Confectionery's is the pack's (a food row, six recipes take it). Camping's hand recipe (sugar and an egg) now makes it, and Camping's stick and campfire roast take it"
 camping,camping:marshmallow_on_a_stick,Marshmallow on a Stick,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 camping,camping:marshmallow_on_a_stick_charred,Marshmallow On A Stick Charred,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 camping,camping:marshmallow_on_a_stick_melted,Marshmallow On A Stick Melted,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -892,10 +892,10 @@ camping,camping:walking_stick,Walking Stick,item,-,Cut,,,,cut,datapack,Tinkers t
 camping,camping:wanderer_backpack,Wanderer Backpack,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 camping,camping:wanderer_bag,Wanderer Bag,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 candlelight,candlelight:bamboo_kitchen_sink,Bamboo Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-candlelight,candlelight:bamboo_stove,Bamboo Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
+candlelight,candlelight:bamboo_stove,Bamboo Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:basalt_counter,Basalt Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
 candlelight,candlelight:basalt_kitchen_sink,Basalt Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
-candlelight,candlelight:basalt_stove,Basalt Stove,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
+candlelight,candlelight:basalt_stove,Basalt Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:beef_tartare,Beef Tartare,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:beef_wellington,Beef Wellington,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:beef_wellington_1,Beef Wellington 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
@@ -921,29 +921,29 @@ candlelight,candlelight:chicken_teriyaki,Chicken Teriyaki,item,3,"Act 3 kitchen,
 candlelight,candlelight:chicken_with_vegetables,Chicken with Vegetables,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chicken_with_vegetables_1,Chicken With Vegetables 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chicken_with_vegetables_2,Chicken With Vegetables 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
-candlelight,candlelight:chocolate_box,Chocolate Box,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
+candlelight,candlelight:chocolate_box,Chocolate Box,block,1,Merged into bakery:chocolate_box,,,,merge,datapack,bakery:chocolate_box,"Rule 1 (#1590): the same box of chocolates twice, both a placed box with six fill stages. Bakery's is the pack's (Bakery makes the truffles that fill it). Its board recipe is gone; nothing took it"
 candlelight,candlelight:chocolate_mousse,Mousse au Chocolat,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:cloche,Cloche,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_counter,Cobblestone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_kitchen_sink,Cobblestone Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:cobblestone_stove,Cobblestone Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:cobblestone_stove,Cobblestone Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:cooking_hat,Cooking Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
-candlelight,candlelight:cooking_pan,Cooking Pan,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:cooking_pot,Cooking Pot,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:cooking_pan,Cooking Pan,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One pan (rule 1, #1384): it ran Farm & Charm's roaster recipes (its block entity extends the roaster), and all 17 have cooked in Farmer's Delight's pot since 29 Nov (data/farm_and_charm/recipe/exile/roaster); the pack's pan is farmersdelight:skillet; recipe off"
+candlelight,candlelight:cooking_pot,Cooking Pot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One cooking pot (rule 1, #1384): it ran Farm & Charm's pot recipes (its block entity extends Farm & Charm's pot), and all 25 have cooked in Farmer's Delight's pot since 29 Nov (data/farm_and_charm/recipe/exile/pot_cooking); recipe off"
 candlelight,candlelight:deepslate_counter,Deepslate Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:deepslate_kitchen_sink,Deepslate Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:deepslate_stove,Deepslate Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:deepslate_stove,Deepslate Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:dinner_bell,Dinner Bell,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:drawer,Drawer,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:dress,Dress,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:end_counter,End Counter,block,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,paced: material-acts
 candlelight,candlelight:end_kitchen_sink,End Sink,block,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,paced: material-acts
-candlelight,candlelight:end_stove,End Stove,block,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,paced: material-acts
+candlelight,candlelight:end_stove,End Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:fillet_steak,Fillet Steak,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fillet_steak_1,Fillet Steak 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fillet_steak_2,Fillet Steak 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:floorboard,Floorboard,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:flower_crown,Flower Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:flower_crown,Rose Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,"verb: worn as a hat: the second piece of Candlelight's Evening Dress set (with candlelight:dress), whose bonus makes Table Set dishes fill more and count as one more table setting (ArmorSetRegistry, 2.1.16 jar); made from four roses, so not Immersive Weathering's azalea crown, which calls bees (#1403)"
 candlelight,candlelight:formal_shirt,Formal Shirt,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:fresh_garden_salad,Fresh Garden Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fresh_garden_salad_block,Fresh Garden Salad,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -951,7 +951,7 @@ candlelight,candlelight:glass,Drinking Glass,block,0,"Act 0 kitchen, Cooking 1",
 candlelight,candlelight:gold_ring,Gold Ring,item,6,"Act 6 kitchen, Cooking 38",exile:kitchen,cooking,38,keep,none,,paced: material-acts
 candlelight,candlelight:granite_counter,Granite Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:granite_kitchen_sink,Granite Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:granite_stove,Granite Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:granite_stove,Granite Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:harvest_plate,Harvest Plate,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:heart,Wooden Heart,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:jewelry_box,Jewelry Box,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -968,7 +968,7 @@ candlelight,candlelight:love_letter_open,Open Love Envelope,item,0,"Act 0 kitche
 candlelight,candlelight:mozzarella,Mozzarella,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:mud_counter,Mud Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:mud_kitchen_sink,Mud Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:mud_stove,Mud Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:mud_stove,Mud Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:mushroom_soup,Mushroom Soup,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:mushroom_soup_1,Mushroom Soup 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:napkin,Napkin,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: material-acts
@@ -991,10 +991,10 @@ candlelight,candlelight:potroast,Pot Roast,item,3,"Act 3 kitchen, Cooking 15",ex
 candlelight,candlelight:potted_rose,Potted Rose,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:quartz_counter,Quartz Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
 candlelight,candlelight:quartz_kitchen_sink,Quartz Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
-candlelight,candlelight:quartz_stove,Quartz Stove,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
+candlelight,candlelight:quartz_stove,Quartz Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:red_nether_bricks_counter,Red Nether Bricks Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
 candlelight,candlelight:red_nether_bricks_kitchen_sink,Red Nether Bricks Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
-candlelight,candlelight:red_nether_bricks_stove,Red Nether Bricks Stove,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
+candlelight,candlelight:red_nether_bricks_stove,Red Nether Bricks Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:roastbeef_with_glazed_carrots,Roast Beef with Carrots,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:roastbeef_with_glazed_carrots_1,Roastbeef With Glazed Carrots 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:roastbeef_with_glazed_carrots_2,Roastbeef With Glazed Carrots 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
@@ -1008,14 +1008,14 @@ candlelight,candlelight:salmon_on_white_wine_1,Salmon On White Wine 1,item,3,"Ac
 candlelight,candlelight:salmon_on_white_wine_2,Salmon On White Wine 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:sandstone_counter,Sandstone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:sandstone_kitchen_sink,Sandstone Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:sandstone_stove,Sandstone Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:sandstone_stove,Sandstone Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:shirt,Shirt,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:side_table,Side Table,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:sideboard,Sideboard,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:sofa,Sofa,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:stone_bricks_counter,Stone Bricks Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:stone_bricks_kitchen_sink,Stone Bricks Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:stone_bricks_stove,Stone Bricks Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:stone_bricks_stove,Stone Bricks Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:table,Table,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:table_set,Table Set,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:table_sign,Table Sign,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -1064,7 +1064,7 @@ farm_and_charm,farm_and_charm:carrot_bag,Bag of Carrots,block,0,Merged into farm
 farm_and_charm,farm_and_charm:cat_food,Cat Food,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:cat_food_bag,Cat Food Bag,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:cattlegrid,Cattle Grid,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
-farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"verb: keep hens fed. Ian, 2026-12-01: husbandry, not a mob farm in a box (rule 5). Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:chicken_feed,Chicken Feed,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:chicken_fence,Chicken Fence,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:chicken_nest,Chicken Nest,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
@@ -1120,7 +1120,7 @@ farm_and_charm,farm_and_charm:minced_beef,Minced Beef,item,0,Merged into farmers
 farm_and_charm,farm_and_charm:mincer,Mincer,block,1,"Act 1 kitchen: iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,Verb: mincing meat and grinding grain; husbandry set (#21)
 farm_and_charm,farm_and_charm:netherite_cleaver,Netherite Cleaver,item,-,Cut,,,,cut,datapack,tconstruct:cleaver,Rule 6: tools and weapons are Tinkers
 farm_and_charm,farm_and_charm:nettle_tea,Nettle Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-farm_and_charm,farm_and_charm:nettle_tea_cup,Nettle Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:nettle_tea_cup,Nettle Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:oat,Oat,item,1,"Act 1 fields, Farming 5",,farming,5,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack; paced: material-acts"
 farm_and_charm,farm_and_charm:oat_bag,Oat Bag,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:oat_ball,Oat Bale,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1132,7 +1132,7 @@ farm_and_charm,farm_and_charm:oatmeal_with_strawberries,Oatmeal with Strawberrie
 farm_and_charm,farm_and_charm:onion,Onion,item,0,Merged into farmersdelight:onion,,,,merge,datapack,farmersdelight:onion,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:onion_bag,Bag of Onions,block,0,Merged into farmersdelight:onion_crate,,,,merge,datapack,farmersdelight:onion_crate,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:onion_crop,Onion Crop,block,0,Merged crop,,,,hide,datapack,Farmer's Delight's crop,"Its seed merged into Farmer's Delight's, so the block is never planted"
-farm_and_charm,farm_and_charm:onion_soup,Onion Soup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:onion_soup,Onion Soup,item,1,Merged into farmersdelight:onion_soup,,,,merge,datapack,farmersdelight:onion_soup,Rule 1 (#1590): the same soup twice in the same pot (bread and two onions; Farmer's Delight's adds milk). Its pot recipe and food row are gone. Its row gave warm_belly; Farmer's Delight's gives no table effect
 farm_and_charm,farm_and_charm:packed_dirt,Packed Dirt,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:pasta_with_onion_sauce,Pasta with Onion Sauce,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:pet_bowl,Pet Bowl,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
@@ -1145,7 +1145,7 @@ farm_and_charm,farm_and_charm:potato_with_roast_meat_block,Potato with Roast Mea
 farm_and_charm,farm_and_charm:raw_pasta,Raw Pasta,item,0,Merged into farmersdelight:raw_pasta,,,,merge,datapack,farmersdelight:raw_pasta,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:recipe_unlocker,Recipe Unlocker,item,0,Not offered,,,,hide,datapack,,Recipe book helper; EMI and the Ledger show recipes
 farm_and_charm,farm_and_charm:ribwort_tea,Ribwort Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-farm_and_charm,farm_and_charm:ribwort_tea_cup,Ribwort Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:ribwort_tea_cup,Ribwort Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:roasted_chicken,Roasted Chicken,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:roasted_corn,Roasted Corn,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:roasted_corn_block,Roasted Corn,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1168,7 +1168,7 @@ farm_and_charm,farm_and_charm:strawberry_bag,Bag of Strawberries,block,0,"Act 0 
 farm_and_charm,farm_and_charm:strawberry_crop,Strawberry Crop,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:strawberry_seeds,Strawberry Seeds,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:strawberry_tea,Strawberry Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-farm_and_charm,farm_and_charm:strawberry_tea_cup,Strawberry Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
+farm_and_charm,farm_and_charm:strawberry_tea_cup,Strawberry Tea Cup,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"verb: a cup poured from the placed tea jug by using it, then drunk; paced: second-kitchen"
 farm_and_charm,farm_and_charm:stuffed_chicken,Stuffed Chicken,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:stuffed_chicken_block,Stuffed Chicken,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:stuffed_rabbit,Stuffed Rabbit,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1184,7 +1184,7 @@ farm_and_charm,farm_and_charm:tomato_seeds,Tomato Seeds,item,0,Merged into farme
 farm_and_charm,farm_and_charm:tool_rack,Toolrack,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 farm_and_charm,farm_and_charm:trampled_packed_dirt,Trampled Packed Dirt,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:trampled_stable_floor,Trampled Stable Floor,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
-farm_and_charm,farm_and_charm:water_sprinkler,Water Sprinkler,block,3,"Act 3: brass and a water supply, Farming 15",,farming,15,gate,none,,Irrigation (#475) arrives by act; the sprinkler is its powered tier
+farm_and_charm,farm_and_charm:water_sprinkler,Water Sprinkler,block,3,"Act 3: brass and a water supply, Farming 15",,farming,15,gate,none,,"verb: waters a wider field from a water supply: the powered sprinkler, irrigation's Act 3 tier (#475); Ian, 2026-12-01, by card: both sprinklers stay; Irrigation (#475) arrives by act; the sprinkler is its powered tier"
 farm_and_charm,farm_and_charm:water_trough,Water Trough,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:wheat_pile,Wheat Pile,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:wild_barley,Wild Barley,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
@@ -1278,16 +1278,6 @@ furniture,furniture:cypress_grandfather_clock,Cypress Grandfather Clock,block,2,
 furniture,furniture:cypress_mirror,Cypress Mirror,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:cypress_shutter,Cypress Shutter,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 furniture,furniture:cypress_wardrobe,Cypress Wardrobe,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-furniture,furniture:dark_cherry_bench,Dark Cherry Bench,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_cabinet,Dark Cherry Cabinet,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_clock,Dark Cherry Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_desk,Dark Cherry Desk,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_desk_chair,Dark Cherry Desk Chair,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_dresser,Dark Cherry Dresser,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_grandfather_clock,Dark Cherry Grandfather Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_mirror,Dark Cherry Mirror,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_shutter,Dark Cherry Shutter,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-furniture,furniture:dark_cherry_wardrobe,Dark Cherry Wardrobe,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:dark_oak_clock,Dark Oak Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:dark_oak_grandfather_clock,Dark Oak Grandfather Clock,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 furniture,furniture:dark_oak_mirror,Dark Oak Mirror,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
@@ -1553,15 +1543,6 @@ hearth_and_timber,hearth_and_timber:cypress_shingle_stairs,Cypress Shingle Stair
 hearth_and_timber,hearth_and_timber:cypress_shingles,Cypress Shingles,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:cypress_support,Cypress Support,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 hearth_and_timber,hearth_and_timber:cypress_window_casing,Cypress Window Casing,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-hearth_and_timber,hearth_and_timber:dark_cherry_beam,Dark Cherry Beam,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_board,Dark Cherry Board,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_pillar,Dark Cherry Pillar,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_railing,Dark Cherry Railing,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_shingle_slab,Dark Cherry Shingle Slab,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_shingle_stairs,Dark Cherry Shingle Stairs,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_shingles,Dark Cherry Shingles,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_support,Dark Cherry Support,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
-hearth_and_timber,hearth_and_timber:dark_cherry_window_casing,Dark Cherry Window Casing,block,2,"Act 2 carpentry bench, Construction 10",exile:carpentry_bench,construction,10,keep,none,,paced: material-acts
 hearth_and_timber,hearth_and_timber:dark_oak_beam,Dark Oak Beam,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 hearth_and_timber,hearth_and_timber:dark_oak_board,Dark Oak Board,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 hearth_and_timber,hearth_and_timber:dark_oak_pillar,Dark Oak Pillar,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
@@ -1753,7 +1734,7 @@ herbalbrews,herbalbrews:coffee,Coffee,item,3,"Act 3 kitchen, Cooking 15",exile:k
 herbalbrews,herbalbrews:coffee_beans,Coffee Beans,item,0,Merged into createcafe:coffee_beans,,,,merge,datapack,createcafe:coffee_beans,Recipes off; recipes that took it take the pack's item
 herbalbrews,herbalbrews:coffee_block,Coffee,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:coffee_plant,Coffee Beans,block,-,Cut,,,,cut,datapack,createcafe:coffee_seeds,One coffee: Create Cafe's crop
-herbalbrews,herbalbrews:copper_tea_kettle,Copper Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The two kettles are the same job: copper kept for its look"
+herbalbrews,herbalbrews:copper_tea_kettle,Copper Tea Kettle,block,1,"A look of the Tea Kettle: made from it at a Chipped bench (tinkering table), Construction 5",chipped:tinkering_table,construction,5,recipe,datapack,,"verb: a look of herbalbrews:tea_kettle, the one kettle: the same block and kettle_brewing recipes; Chipped group herbalbrews:kettle_looks; its own recipe is off (rule 1, #1384)"
 herbalbrews,herbalbrews:dried_black_tea,Dried Black Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:dried_green_tea,Dried Green Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:dried_green_tea_leaf_block,Dried Green Tea Leaf Block,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1798,7 +1779,7 @@ herbalbrews,herbalbrews:rooibos_tea,Rooibos Tea,item,1,"Act 1 kitchen, Cooking 5
 herbalbrews,herbalbrews:rooibos_tea_block,Rooibos Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:stove,Stove,block,1,Hidden: Farmer's Delight's stove heats the kettles,,,,hide,datapack,farmersdelight:stove,"One stove (#716): HerbalBrews' kettles read #farmersdelight:heat_sources (HerbalBrews itself puts its stove there), so any pack heat source heats them. In-game look: #632"
 herbalbrews,herbalbrews:tea_blossom,Tea Blossom,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-herbalbrews,herbalbrews:tea_kettle,Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The two kettles are the same job: copper kept for its look"
+herbalbrews,herbalbrews:tea_kettle,Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The one kettle: the copper kettle is its look, made from it at a Chipped bench (#1384)"
 herbalbrews,herbalbrews:tea_leaf_crate,Bag of Tea Leaves,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:tea_plant,Tea Blossom,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:top_hat,Top Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
@@ -1966,7 +1947,7 @@ meadow,meadow:bed,Bed,item,0,"Act 0 carpentry bench, Construction 1",exile:carpe
 meadow,meadow:big_flower_pot,Big Flower Pot,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:buffalo_cheese_slice,Buffalo Cheese Slice,item,0,Merged into expandeddelight:cheese_slice,,,,merge,datapack,expandeddelight:cheese_slice,Recipes off; recipes that took it take the pack's item
 meadow,meadow:buffalo_cheese_wheel,Buffalo Cheese Wheel,block,0,Merged into expandeddelight:cheese_wheel,,,,merge,datapack,expandeddelight:cheese_wheel,Recipes off; recipes that took it take the pack's item
-meadow,meadow:camera,Camera,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
+meadow,meadow:camera,Camera,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,recipe,datapack,,"Its own recipe: a planks box, a glass-pane lens and a luminant flash on a stick tripod (the cut redstone lamp swaps to a glowstone block, Act 4); it prints the photos (#1693)"
 meadow,meadow:chambray_bed,Chambray Wool Bed,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:chambray_carpet,Chambray Wool Carpet,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:chambray_wool,Chambray Wool,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -1974,7 +1955,7 @@ meadow,meadow:cheese_form,Cheese Press,block,-,Cut,,,,cut,datapack,expandeddelig
 meadow,meadow:cheese_roll,Cheese Roll,item,3,"Act 3 kitchen: cask cheese, Cooking 15",exile:kitchen,cooking,15,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it); paced: material-acts
 meadow,meadow:cheese_sandwich,Cheese Sandwich,item,0,Merged into expandeddelight:cheese_sandwich,,,,merge,datapack,expandeddelight:cheese_sandwich,Recipes off; recipes that took it take the pack's item
 meadow,meadow:cheese_slice,Cheese Slice,item,0,Merged into expandeddelight:cheese_slice,,,,merge,datapack,expandeddelight:cheese_slice,Recipes off; recipes that took it take the pack's item
-meadow,meadow:cheese_stick,Cheese Stick,item,1,"Act 1 kitchen: cask cheese, Cooking 5",exile:kitchen,cooking,5,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it)
+meadow,meadow:cheese_stick,Cheese Stick,item,2,"Act 2 kitchen: bread dipped in a fondue pot of cask cheese, Cooking 10",exile:kitchen,cooking,10,keep,none,,"Dishes made with the cask's cheese (Meadow's cheeses merged into it); the cask opens at Act 2, so this does too (#1590)"
 meadow,meadow:cheese_tart,Cheese Tart,block,3,"Act 3 kitchen: cask cheese, Cooking 15",exile:kitchen,cooking,15,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it); paced: material-acts
 meadow,meadow:cheese_tart_slice,Cheese Tart Slice,item,3,"Act 3 kitchen: cask cheese, Cooking 15",exile:kitchen,cooking,15,keep,none,,Dishes made with the cask's cheese (Meadow's cheeses merged into it); paced: material-acts
 meadow,meadow:cheese_wheel,Cheese Wheel,block,0,Merged into expandeddelight:cheese_wheel,,,,merge,datapack,expandeddelight:cheese_wheel,Recipes off; recipes that took it take the pack's item
@@ -2037,7 +2018,7 @@ meadow,meadow:mossy_limestone_bricks,Mossy Limestone Bricks,block,0,"Act 0 carpe
 meadow,meadow:oil_lantern,Oil Lantern,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 meadow,meadow:ornate_glass_window,Ornate Glass Window,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
 meadow,meadow:ornate_glass_window_pane,Ornate Glass Window Pane,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,paced: material-acts
-meadow,meadow:photo,Photo,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+meadow,meadow:photo,Photo,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"verb: a picture the Meadow camera prints on paper. Placed, it hangs as a photo frame"
 meadow,meadow:photo_frame,Photo Frame,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:pine_beam,Pine Beam,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:pine_bench,Pine Bench,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -2154,8 +2135,6 @@ meadow,meadow:yellow_pine_sapling,Yellow Pine Sapling,block,0,"Act 0 carpentry b
 smoker,smoker:smoking_station,Smoking Station,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: smoking with a chosen wood, which flavours the food's effect"
 wildernature,wildernature:beaver_dam,Beaver Dam,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:beaver_spawn_egg,Beaver Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
-wildernature,wildernature:bison_horn,Bison Horn,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:bison_meat,Bison Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:bison_spawn_egg,Bison Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:bison_trophy,Bison Trophy,block,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:blunderbuss,Blunderbuss,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
@@ -2170,9 +2149,7 @@ wildernature,wildernature:cassowary_meat,Cassowary Meat,item,0,"Act 0 fields, Ex
 wildernature,wildernature:cassowary_spawn_egg,Cassowary Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:cod_catcher_banner,Cod-Catcher Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:cod_catcher_wall_banner,Cod-Catcher Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
-wildernature,wildernature:cooked_bison_meat,Cooked Bison Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:cooked_cassowary_meat,Cooked Cassowary Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:cooked_venison,Cooked Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:deer_spawn_egg,Deer Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:deer_trophy,Deer Trophy,block,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:diamond_ammunition,Diamond Ammunition,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
@@ -2181,7 +2158,7 @@ wildernature,wildernature:elephant_spawn_egg,Elephant Spawn Egg,item,0,Creative 
 wildernature,wildernature:elite_bounty,Elite Bounty,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:field_guide,Field Guide,item,0,Not offered,,,,hide,datapack,,Rule 4: the Ledger's bestiary is the guide
 wildernature,wildernature:field_notes,Field Notes,item,0,Not offered,,,,hide,datapack,,Rule 4: the Ledger's bestiary is the guide
-wildernature,wildernature:fish_oil,Fish Oil,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:fish_oil,Fish Oil,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,"verb: fuel: burns as long as coal (1600 ticks, set in WilderNature's code). Every gutted fish gives one with the Clean Gut perk (#exile_core:fishing/gut_yield)"
 wildernature,wildernature:flint_ammunition,Flint Ammunition,item,-,Cut,,,,cut,datapack,the guns family (docs/guns-and-brewing.md),Rule 6
 wildernature,wildernature:fox_trapper_banner,Fox-Trapper Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:fox_trapper_wall_banner,Fox-Trapper Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
@@ -2200,7 +2177,7 @@ wildernature,wildernature:pathfinders_call,Pathfinder's Call,item,-,Cut,,,,cut,d
 wildernature,wildernature:provision_request,Provision Request,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:raccoon_spawn_egg,Raccoon Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:red_mushroom_colony,Red Mushroom Colony,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:rotten_log,Rotten Log,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:rotten_log,Termite-Eaten Log,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:scorpion_spawn_egg,Scorpion Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:squirrel_spawn_egg,Squirrel Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:stylin_purple_hat,Stylin' Purple Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
@@ -2210,12 +2187,10 @@ wildernature,wildernature:termite_mound,Termite Mound,block,0,"Act 0 fields, Exp
 wildernature,wildernature:termite_mound_storage,Termite Mound,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:termite_spawn_egg,Termite Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:thick_leather,Thick Leather,item,0,Merged into minecraft:leather,,,,merge,datapack,minecraft:leather,Recipes off; recipes that took it take the pack's item
-wildernature,wildernature:tooting_bison_horn,Tooting Bison Horn,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:tracking_order,Tracking Order,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:truffle,Truffle,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:truffle_bag,Truffle Bag,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:venison,Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
+wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,"verb: fuel: a small furnace fuel (125 ticks, set in WilderNature's code) that termites gather into their mound"
 wok_and_bowl,wok_and_bowl:bamboo_steamer,Bamboo Steamer,item,-,Cut,,,,cut,datapack,kaleidoscope_cookery:steamer,"One steamer: its dumplings, buns and rice steam in Kaleidoscope's"
 wok_and_bowl,wok_and_bowl:beef_stir_fry,Beef Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:broth,Broth,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2224,7 +2199,7 @@ wok_and_bowl,wok_and_bowl:chopped_pork,Chopped Pork,item,2,"Act 2 kitchen, Cooki
 wok_and_bowl,wok_and_bowl:cured_meat,Cured Meat,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:cut_cod,Cut Cod,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:cut_salmon,Cut Salmon,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
-wok_and_bowl,wok_and_bowl:egg_fried_rice,Egg Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:egg_fried_rice,Egg Fried Rice,item,2,Merged into kaleidoscope_cookery:egg_fried_rice,,,,merge,datapack,kaleidoscope_cookery:egg_fried_rice,Rule 1 (#1590): the same dish twice in the same pot (Kaleidoscope's cooks both): egg and rice. Kaleidoscope's has the table effect and sits in village chests. Its recipe and food row are gone; nothing took it
 wok_and_bowl,wok_and_bowl:fermented_sauce,Fermented Sauce,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:fish_bones,Fish Bones,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:fish_stir_fry,Fish Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2247,7 +2222,7 @@ wok_and_bowl,wok_and_bowl:raw_sweet_bun,Raw Sweet Bun,item,2,"Act 2 kitchen, Coo
 wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rice,Rice,item,0,Merged into farmersdelight:rice,,,,merge,datapack,farmersdelight:rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_bag,Rice Bag,block,0,Merged into farmersdelight:rice_bag,,,,merge,datapack,farmersdelight:rice_bag,Recipes off; recipes that took it take the pack's item
-wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,Merged into culturaldelights:rice_ball,,,,merge,datapack,culturaldelights:rice_ball,Rule 1 (#1590): the same plate twice (rice wrapped in kelp); Cultural Delights' adds the salmon and berry filling. Its board recipe and food row are gone; nothing took it
 wok_and_bowl,wok_and_bowl:rice_bundle,Rice Bundle,block,0,Merged into farmersdelight:rice_bale,,,,merge,datapack,farmersdelight:rice_bale,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_crop,Rice,block,0,Merged crop,,,,hide,datapack,Farmer's Delight's crop,"Its seed merged into Farmer's Delight's, so the block is never planted"
 wok_and_bowl,wok_and_bowl:rice_paddy,Rice Paddy,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -2280,24 +2255,24 @@ alpinewhispers,mob:alpinewhispers:reindeer,Reindeer,mob,0,Act 0 wilds,,,,keep,no
 bloomingnature,mob:bloomingnature:wandering_gardener,Wandering Gardener,mob,-,Cut,,,,cut,core-hook,Exile Commons merchants (they replace wandering traders),"No config for it: #exile_core:never_spawns (Exile Core NeverSpawns, #716)"
 camping,mob:camping:mosquito_swarm,Mosquito Swarm,mob,0,Act 0 wilds,,,,keep,none,,Systema: Culex pipiens examen
 wildernature,mob:wildernature:beaver,Beaver,mob,0,Act 0 wilds,,,,keep,none,,Systema: Castor fiber
-wildernature,mob:wildernature:bison,Bison,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,alexsmobs:bison,
+wildernature,mob:wildernature:bison,Bison,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,alexsmobs:bison,bisonSpawnWeight = 0 in pack/config/wildernature-common.toml
 wildernature,mob:wildernature:boar,Boar,mob,0,Act 0 wilds,,,,keep,none,,Systema: Sus scrofa silvestris
 wildernature,mob:wildernature:cassowary,Cassowary,mob,0,Act 0 wilds,,,,keep,none,,Systema: Casuarius casuarius
-wildernature,mob:wildernature:deer,Deer,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:deer,
+wildernature,mob:wildernature:deer,Deer,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:deer,deerSpawnWeight = 0 in pack/config/wildernature-common.toml
 wildernature,mob:wildernature:dog,Dog,mob,0,Act 0 wilds,,,,keep,none,,Systema: Canis familiaris
-wildernature,mob:wildernature:elephant,Elephant,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:elephant,
-wildernature,mob:wildernature:giraffe,Giraffe,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:giraffe,
-wildernature,mob:wildernature:hedgehog,Hedgehog,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:hedgehog,
-wildernature,mob:wildernature:hippo,Hippo,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:hippo,
-wildernature,mob:wildernature:lion,Lion,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:lion,
-wildernature,mob:wildernature:lioness,Lioness,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,naturalist:lion,
+wildernature,mob:wildernature:elephant,Elephant,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,alexsmobs:elephant,"elephantSpawnWeight = 0 in pack/config/wildernature-common.toml. Was replaced_by naturalist:elephant, whose own spawn is removed: Alex's elephant is the pack's (#1403)"
+wildernature,mob:wildernature:giraffe,Giraffe,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:giraffe,giraffeSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:hedgehog,Hedgehog,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:hedgehog,hedgehogSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:hippo,Hippo,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:hippo,hippoSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:lion,Lion,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:lion,lionSpawnWeight = 0 in pack/config/wildernature-common.toml
+wildernature,mob:wildernature:lioness,Lioness,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,naturalist:lion,"Spawns only with the lion, whose weight is 0"
 wildernature,mob:wildernature:minisheep,Minisheep,mob,0,Act 0 wilds,,,,keep,none,,Systema: Ovis aries nana
-wildernature,mob:wildernature:raccoon,Raccoon,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,alexsmobs:raccoon,
-wildernature,mob:wildernature:scorpion,Scorpion,mob,0,Act 0 wilds,,,,keep,none,,Systema: Buthus occitanus
+wildernature,mob:wildernature:raccoon,Raccoon,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,alexsmobs:raccoon,raccoonSpawnWeight = 0 in pack/config/wildernature-common.toml. Its one drop was the cut loot bag
+wildernature,mob:wildernature:scorpion,Scorpion,mob,0,Act 0 wilds,,,,loot,datapack,,"verb: tamed: fed until it trusts a player, then a pet that stings with neurotoxin; Systema: Buthus occitanus. Drops the scorpion poison gland at Naturalist's scorpions' odds (loot: wildernature/loot_table/entities/scorpion.json, #1403)"
 wildernature,mob:wildernature:squirrel,Squirrel,mob,0,Act 0 wilds,,,,keep,none,,Systema: Sciurus vulgaris
 wildernature,mob:wildernature:swift_fox,Swift Fox,mob,0,Act 0 wilds,,,,keep,none,,Systema: Vulpes velox
-wildernature,mob:wildernature:termite,Termite,mob,0,Act 0 wilds,,,,keep,none,,Systema: Macrotermes bellicosus
-wildernature,mob:wildernature:turkey,Turkey,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,hybrid_birds:turkey,
+wildernature,mob:wildernature:termite,Termite,mob,0,Act 0 wilds,,,,keep,none,,verb: works a termite mound: carries woodmeal from infested rotten logs into the mound's store; Systema: Macrotermes bellicosus
+wildernature,mob:wildernature:turkey,Turkey,mob,-,"Cut: never spawns (one animal, one mod)",,,,cut,config,hybrid_birds:turkey,turkeySpawnWeight = 0 and wildernature/neoforge/biome_modifier/one_turkey.json (#657)
 lilis_lucky_lures,mob:lilis_lucky_lures:ocean_fish_pool,Ocean Fish Pool,mob,-,Cut,,,,cut,core-hook,Tide's catch tables,"No config for it (a ticking spawner): #exile_core:never_spawns (Exile Core NeverSpawns, #584)"
 lilis_lucky_lures,mob:lilis_lucky_lures:river_fish_pool,River Fish Pool,mob,-,Cut,,,,cut,core-hook,Tide's catch tables,"No config for it (a ticking spawner): #exile_core:never_spawns (Exile Core NeverSpawns, #584)"
 lilis_lucky_lures,mob:lilis_lucky_lures:floating_books,Floating Books,mob,-,Cut,,,,cut,core-hook,Tide's catch tables,"No config for it (a ticking spawner): #exile_core:never_spawns (Exile Core NeverSpawns, #584)"
@@ -2328,3 +2303,16 @@ wildernature,wildernature:bison_meat,Bison Meat,item,0,Nothing gives it,,,,hide,
 wildernature,wildernature:cooked_bison_meat,Cooked Bison Meat,item,0,Nothing gives it,,,,hide,datapack,,"WilderNature's bison no longer spawn (Alex's Mobs' bison replaces it) and no loot drops this: no source, hidden (content pass 2026-11-30)"
 wildernature,wildernature:bison_horn,Bison Horn,item,0,Nothing gives it,,,,hide,datapack,,"WilderNature's bison no longer spawn (Alex's Mobs' bison replaces it) and no loot drops this: no source, hidden (content pass 2026-11-30)"
 wildernature,wildernature:tooting_bison_horn,Tooting Bison Horn,item,0,Nothing gives it,,,,hide,datapack,,"WilderNature's bison no longer spawn (Alex's Mobs' bison replaces it) and no loot drops this: no source, hidden (content pass 2026-11-30)"
+bloomingnature,structure:bloomingnature:cottage,Cottage,structure,1,"Forests, 128 chunks apart",,,,keep,none,,verb: loot: a larch-and-travertine cottage with village shepherd and butcher chests
+bloomingnature,structure:bloomingnature:little_house,Little house,structure,0,Forests,,,,keep,none,,verb: scenery: a tiny fir hut with a door and no chest
+bloomingnature,structure:bloomingnature:tree_stump,Tree stump house,structure,0,Taiga,,,,keep,none,,"verb: shelter: a giant hollow fir stump furnished as a home, among its flowers (its chest has no loot table)"
+brewery,structure:brewery:brewfest_tent,Brewfest tent,structure,1,"Plains, 88 chunks apart",,,,keep,none,,"verb: village: a festival tent with brewer villagers, benches and beds, its cabinets stocked with beer and barley seed"
+meadow,structure:meadow:chalet,Chalet,structure,1,Biomes in #meadow:has_structure/chalet,,,,keep,none,,"verb: home: an alpine chalet furnished with Meadow's furniture, firewood and cheese on the shelf (no loot table); It places meadow:cookpot and meadow:cheese_form, which the ledger cuts, and merged cheese wheels: needs a processor that swaps them (#1403 open item)"
+meadow,structure:meadow:chapel,Chapel,structure,1,Biomes in #meadow:has_structure/chapel,,,,keep,none,,verb: lore: a limestone mountain chapel (no loot table: a little cheese is set in the piece)
+brewery,brewery:rope,Rope (hop trellis state name),item,0,"Lang key only, no item",,,,hide,none,,"lang key only: the hop crop's rope state, never an item"
+crabbersdelight,crabbersdelight:palm_cabinet,Palm Cabinet,block,0,Merged into beachparty:palm_cabinet,,,,merge,datapack,beachparty:palm_cabinet,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_trapdoor,Palm Trapdoor,block,0,Merged into beachparty:palm_trapdoor,,,,merge,datapack,beachparty:palm_trapdoor,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_trapdoor_bottom,Palm Trapdoor,item,0,Merged into beachparty:palm_trapdoor,,,,merge,datapack,beachparty:palm_trapdoor,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_wall_sign,Palm Wall Sign,block,0,Merged into beachparty:palm_wall_sign,,,,merge,datapack,beachparty:palm_wall_sign,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_wall_hanging_sign,Palm Wall Hanging Sign,block,0,Merged into beachparty:palm_wall_hanging_sign,,,,merge,datapack,beachparty:palm_wall_hanging_sign,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"
+crabbersdelight,crabbersdelight:palm_sapling,Palm Sapling,block,0,Merged into beachparty:palm_sprout,,,,merge,datapack,beachparty:palm_sprout,"Palms are Beachparty's: the last six pieces of Crabber's palm set follow the other fifteen, so the set is whole (weave pass, #1403)"

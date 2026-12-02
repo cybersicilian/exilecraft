@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:stone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_paver_slab",
+      "required": false
+    }
+  ]
+}

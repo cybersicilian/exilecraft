@@ -41,16 +41,26 @@ public final class ExileWilderness {
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         WildOres.bootstrap();
+        com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
+        com.cybersicilian.exile_wilderness.world.drainage.Drainage.register(modBus); // streams, lakes and their way to the sea
+        com.cybersicilian.exile_wilderness.world.landform.LandformSite.register(modBus); // named landform sites (#1038)
         WildBiomeSources.SOURCES.register(modBus);
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
+        com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
+        // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
+        com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
+        com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
+        // The Welkin draws the overworld's sun, moon and stars, so its sun is local too (docs/sky.md).
+        com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
@@ -58,19 +68,47 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.decor.DecorPalettes::onAddReloadListeners);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
+        // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onServerStarted);
+        // Places shown as latitude, longitude and altitude: the globe's frames, after the borders' rules are read.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
+                com.cybersicilian.exile_wilderness.world.globe.GlobeFrames::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.EdgeWind::onPlayerTick);
+        // The Boundary Seas past the land's circle, and sailing over the square's edge to the opposite one (2026-12-01).
+        com.cybersicilian.exile_wilderness.world.sea.SeaContinents.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.sea.SeaWrap::onPlayerTick);
+        // The globe's layers (docs/globe.md, #1574, #1575): down through a floor, up through a roof, through the Core.
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onBreak);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onServerTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.globe.LayerCrossing.onServerStopped());
+        com.cybersicilian.exile_wilderness.world.globe.SphereFields.register(modBus); // fields on the ball (#1614, #1618)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.SphereBench::register); // flat against ball (#1637)
+        // The Welkin, the cloud layer over the overworld (docs/welkin.md): great mountains run on above the clouds.
+        com.cybersicilian.exile_wilderness.world.sky.SkyLayer.register(modBus);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onLogout);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::register);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.worldmap.WorldMapCommand::register);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::onServerStarted);
         modBus.addListener(Places::enqueueImc);
         modBus.addListener(Discoveries::onImc);
         modBus.addListener(PlaceSync::register);
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer::register); // the atlas's region entries (#1452)
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns::onImc);
         PlaceMaps.TYPES.register(modBus);
         Atlases.register(modBus);
         NeoForge.EVENT_BUS.addListener(PlaceMaps::onPlayerTick);
@@ -84,6 +122,7 @@ public final class ExileWilderness {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(WildBlocks::addSignBlocks);
+        event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);

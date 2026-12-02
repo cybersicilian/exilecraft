@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dustydecorations:light_gray_cushion",
+      "required": false
+    }
+  ]
+}

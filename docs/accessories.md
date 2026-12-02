@@ -67,13 +67,13 @@ combination and listing its parts in the tooltip. Combinations chain: a part can
 ```json
 {"type": "exile_core:accessory_combo", "combo": "exile_core:combo/skyhopper_boots",
  "parts": ["artifacts:bunny_hoppers", "artifacts:cloud_in_a_bottle"],
- "cost": [{"item": "exile_commons:silver_coin"}, {"tag": "c:ingots/electrum"}]}
+ "cost": [{"item": "exile_commons:topaz_bead"}, {"tag": "c:ingots/electrum"}]}
 ```
 
-The cost is a coin of the act and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
+The cost is the combining fee, one silver coin at every act (coins are not tied to the act, Ian 2026-12-01), and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
 bronze, Act 4 Scorchsteel, Act 5 cobalt). The name goes in Exile Core's lang as `combo.exile_core.combo.<name>`.
 Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (27 so far: 14 are Terra Curio's, #1298). Acts 6 and
-8 cost a gold coin and an echo shard, and a diamond chip and platinum.
+8 take an echo shard and platinum.
 
 How the parts keep working: each part of a worn combined accessory is worn as a mirror in a hidden Curios slot
 (`fused`: no screen shows it, only mirrors fit it, and it is destroyed on death, never dropped). Every mod that looks

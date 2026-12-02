@@ -118,7 +118,6 @@ dependencies {
         localRuntime 'maven.modrinth:yungs-api:2prKITKh'
         localRuntime 'maven.modrinth:yungs-better-dungeons:D6aZn0Em'
         localRuntime 'maven.modrinth:yungs-better-mineshafts:Go3nbneL'
-        localRuntime 'maven.modrinth:yungs-better-strongholds:8U0dIfSM'
         localRuntime 'maven.modrinth:yungs-better-desert-temples:GQ9iNWkI'
         localRuntime 'maven.modrinth:yungs-better-jungle-temples:P00i2hJn'
         localRuntime 'maven.modrinth:yungs-better-ocean-monuments:yFjEcj2g'
@@ -128,11 +127,21 @@ dependencies {
         localRuntime 'maven.modrinth:abridged:5Tdb8ziQ'
         // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
         localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
+        // Wilderness requires Exile Core (its name engine names landmark founders, #1541): from this composite,
+        // unless -PlensMods brings Core's own built jar (two copies would clash).
+        if (!(project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
+            localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
+        }
     }
     // More of our mods, opt in from their last builds: -PlensMods=exile-core[,exile-frontier] (run their `jar` first).
     // Tours that judge a mod's look in the world (tours/doors.json needs exile-core) name it here.
     (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
+    }
+    // A built jar carries none of its mod's dependencies, so Core's required playerAnimator (the pack's pin) comes
+    // here; the composite Core above brings it itself, and a -PlensPack install has it in its mods/.
+    if (!lensPack && (project.findProperty('lensMods') ?: '').toString().split(',')*.trim().contains('exile-core')) {
+        localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA'
     }
     // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from this composite) and
     // Immersive Portals with its Cloth Config, for tours of the Foundry and the Descent drop (tours/descent.json).

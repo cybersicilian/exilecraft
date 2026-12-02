@@ -1,6 +1,0 @@
-{
-  "only_if_loaded": "goety",
-  "primitive_leaves": "goety:pine_leaves",
-  "cell_kit": "dynamictrees:conifer",
-  "smother": 3
-}

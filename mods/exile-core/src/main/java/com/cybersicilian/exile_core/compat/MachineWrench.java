@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -10,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -144,15 +146,16 @@ public final class MachineWrench {
         return true;
     }
 
-    /** Overclock: marks (or, if it is already marked, clears) the kinetic block at {@code pos} as {@code p}'s one. */
+    /** Overclock: marks (or, if marked, clears) the kinetic block at {@code pos} as {@code p}'s character's one. */
     public static boolean toggleOverclock(ServerPlayer p, ServerLevel level, BlockPos pos) {
         if (!ExileSkills.has(p, OVERCLOCK) || !(level.getBlockEntity(pos) instanceof KineticBlockEntity)) return false;
         CreateBreaks here = CreateBreaks.get(level);
-        boolean clear = here.overclock(p.getUUID()).filter(pos::equals).isPresent();
-        for (ServerLevel l : level.getServer().getAllLevels()) {   // one mark per player, in any dimension
-            CreateBreaks.get(l).setOverclock(p.getUUID(), null).ifPresent(old -> refreshStress(l, old));
+        UUID who = Characters.id(p);
+        boolean clear = here.overclock(who).filter(pos::equals).isPresent();
+        for (ServerLevel l : level.getServer().getAllLevels()) {   // one mark per character, in any dimension
+            CreateBreaks.get(l).setOverclock(who, null).ifPresent(old -> refreshStress(l, old));
         }
-        if (!clear) here.setOverclock(p.getUUID(), pos);
+        if (!clear) here.setOverclock(who, pos);
         refreshStress(level, pos);
         Vec3 at = Vec3.atCenterOf(pos);   // a governor let go (a hiss of sparks), or set back (a sigh of smoke)
         if (clear) Cue.burst(level, at, SoundEvents.PISTON_CONTRACT, 0.6f, 0.7f, ParticleTypes.SMOKE, 6);

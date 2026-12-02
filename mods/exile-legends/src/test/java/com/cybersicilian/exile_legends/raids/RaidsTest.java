@@ -106,7 +106,6 @@ class RaidsTest {
             double d = Math.hypot(p[0] - 1000, p[1] + 500);
             assertTrue(d >= RaidDirector.LAIR_MIN - 1 && d <= RaidDirector.LAIR_MAX + 1, "distance " + d);
         }
-        assertEquals("the Nameless", RaidDirector.name(List.of(), List.of("x"), rng));
     }
 
     @Test

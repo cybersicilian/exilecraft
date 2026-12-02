@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_planks"
+    "exile_wilderness:redwood_planks",
+    "exile_wilderness:pear_planks",
+    "exile_wilderness:peach_planks",
+    "exile_wilderness:hawthorn_planks",
+    "exile_wilderness:lychee_planks",
+    "exile_wilderness:mango_planks",
+    "exile_wilderness:mangosteen_planks",
+    "exile_wilderness:durian_planks",
+    "exile_wilderness:bayberry_planks",
+    "exile_wilderness:fig_planks"
   ]
 }

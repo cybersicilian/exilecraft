@@ -67,7 +67,7 @@
     {
       "id": "shops",
       "to": 2,
-      "why": "A player's own shop opens with silver coinage (Act 2), next to the bank terminal and salepoint already there.",
+      "why": "A player's own shop opens at Act 2, once town trade has grown past the stall, next to the bank terminal and salepoint already there.",
       "rows": [
         {"family": "create-core", "item": "^numismatics:(vendor|andesite_depositor|\\*id_card)$", "from": [1]}
       ],
@@ -299,7 +299,8 @@
       "why": "Rows the ledger placed before their own materials (a clock needs redstone and a clock, an End counter End stone): the game already holds them back, so the ledger now says so and the curve counts them where they open. Only families whose rows are crafted and nothing else; world, loot and boss items are left to review (#1093).",
       "rows": [
         {"family": "letsdo"}, {"family": "food"}, {"family": "decor"}, {"family": "create-core"},
-        {"family": "create-power"}, {"family": "gear", "mod": "^exile_core$"}
+        {"family": "create-power"}, {"family": "gear", "mod": "^exile_core$"},
+        {"family": "automata"}, {"family": "pastimes"}
       ]
     },
     {
@@ -324,6 +325,31 @@
       "why": "The blaze balloon and the brass sticky launcher burn blaze heat and take brass, both Act 4; at Act 1 they sat before their materials (rules audit 2026-12-01).",
       "rows": [
         {"family": "create-core", "from": [1, 2, 3], "item": "^create_things_and_misc:(blaze_ballon.*|brass_sticky_launcher)$"}
+      ]
+    },
+    {
+      "id": "settling-structures",
+      "to": 2,
+      "ring": "settling",
+      "why": "Act 1 held 104 structures and Act 2 only 26, and Act 2 is a valley in things to find (#1389). The houses, settlements and supply caches gated 'from settling, levels 5-12' are the Settling ring's far side: they open with Act 2, beside the remnant villages, so the ring is found in two stages.",
+      "rows": [
+        {"family": "bosses", "from": [1], "kind": "^structure$", "gate": "from settling, levels 5-12", "set": {"gate": "from settling (its far side), levels 10-15"}}
+      ]
+    },
+    {
+      "id": "goety-second-lords",
+      "to": 6,
+      "why": "Act 5 is a boss crowd (25 boss rows) and Act 6 a valley (#1389). Goety's Skull Lord and Malghast are its second pair of lords, past the first servants and the dark altar: they open with the Echo Age, so Act 5 keeps Goety's entry bosses and Act 6 gains two fights.",
+      "rows": [
+        {"family": "goety", "from": [5], "item": "^mob:goety:(skull_lord|malghast)$"}
+      ]
+    },
+    {
+      "id": "sculptor",
+      "to": 6,
+      "why": "Tongbi the Sculptor's trial on the Hardlands peaks is a climb and a test, not a brawl, and Act 5's boss list is the longest (#1389): the Monastery and its master open at Act 6, the valley act.",
+      "rows": [
+        {"family": "bosses", "from": [5], "item": "^(mob:mowziesmobs:sculptor|structure:mowziesmobs:monastery)$"}
       ]
     }
   ]

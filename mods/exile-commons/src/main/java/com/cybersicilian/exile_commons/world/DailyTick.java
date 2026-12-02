@@ -13,6 +13,7 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiPredicate;
@@ -67,6 +68,7 @@ public final class DailyTick {
                 }
             });
         }
+        if (server.getTickCount() % 1200 == 600) RoadWorks.tend(server, data); // roads pave as their chunks load
         long day = server.overworld().getDayTime() / 24000L;
         if (data.lastDay() < 0) {
             data.setLastDay(day);
@@ -103,6 +105,7 @@ public final class DailyTick {
             ensureTownClaim(server, data, town, day);
         }
         data.stepLinks();
+        RoadWorks.tend(server, data);
         upkeep(server, data);
         economyDay(server, data, day);
         data.setDirty();
@@ -124,7 +127,7 @@ public final class DailyTick {
 
     /** Notes what a player holds, so their purse counts toward the money supply while they're offline too. */
     static void see(SettlementData data, ServerPlayer p, long day) {
-        data.economy().see(p.getUUID(), com.cybersicilian.exile_core.purse.Purse.balance(p),
+        data.economy().see(Characters.id(p), com.cybersicilian.exile_core.purse.Purse.balance(p),
                 com.cybersicilian.exile_core.skills.ExileSkills.progress(p).characterLevel(), day);
     }
 
@@ -281,7 +284,7 @@ public final class DailyTick {
                 data.town(c.town).ifPresent(t -> t.settlement.market.addTreasury(o.paid() - o.sunk()));
             }
             if (c.outpost && o.status() != ChunkKeeping.Status.KEPT) {
-                ServerPlayer payer = server.getPlayerList().getPlayer(c.payer);
+                ServerPlayer payer = Characters.awake(server, c.payer);
                 if (payer != null) {
                     com.cybersicilian.exile_core.cue.Words.letter(payer, "Outpost upkeep", "The keeper",
                             Component.translatable("message.exile_commons.outpost." + o.status().name().toLowerCase(),
@@ -291,7 +294,7 @@ public final class DailyTick {
         }
     }
 
-    private static java.util.Optional<ServerLevel> level(MinecraftServer server, String dimension) {
+    static java.util.Optional<ServerLevel> level(MinecraftServer server, String dimension) {
         if (dimension == null) {
             return java.util.Optional.of(server.overworld());
         }

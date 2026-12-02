@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 12.0 attempts on the ball at spacing 200: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtaverns"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "nova_structures:illager_hideout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 3094032,
+    "spacing": 200,
+    "separation": 12,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:dungeons-and-taverns-v4.4.4.jar",
+    "placement": {
+      "spacing": 200,
+      "separation": 12,
+      "salt": 3094032,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

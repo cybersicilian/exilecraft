@@ -2,8 +2,11 @@ package com.cybersicilian.exile_core.world.weather;
 
 import com.cybersicilian.exile.rules.weather.Storm;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -16,7 +19,9 @@ import net.minecraft.world.phys.Vec3;
  * pans, pit kilns, room climate, wildfire, floods, whiteouts, forecasts). The pack's weather engine is Weather, Storms
  * &amp; Tornadoes, whose storms are local: vanilla's {@code level.isRaining()} says nothing about this spot, so ask
  * here instead. Without the engine (dev runs, tests) the vanilla source answers from vanilla's world-wide weather.
- * The engine's compat installs its own {@link Source}, as {@code compat/curios} installs the ammo store.
+ * The engine's compat installs its own {@link Source}, as {@code compat/curios} installs the ammo store. A level with
+ * weather of its own (the Welkin's thunderheads over the cloud sea, #1608) installs a source for that level alone,
+ * which answers there in place of the engine.
  */
 public final class Sky {
     /** One weather engine's answers. Everything here is server-side and cheap enough to ask every second. */
@@ -38,14 +43,24 @@ public final class Sky {
     }
 
     private static Source source = VanillaSky.INSTANCE;
+    private static final Map<ResourceKey<Level>, Source> LEVELS = new ConcurrentHashMap<>();
 
     private Sky() {}
 
     /** Called once by the weather engine's compat when it is loaded. */
     public static void install(Source s) { source = s; }
 
+    /** A level's own weather (the Welkin's, #1608): it answers for that level in place of the engine. */
+    public static void install(ResourceKey<Level> level, Source s) { LEVELS.put(level, s); }
+
     /** The source in use now (for tests and for compat that wraps it). */
     public static Source source() { return source; }
+
+    /** The source that answers for {@code level}: its own if it has one, else the engine's. */
+    public static Source source(Level level) {
+        Source own = LEVELS.get(level.dimension());
+        return own != null ? own : source;
+    }
 
     /**
      * The weather is local: an engine (not vanilla's world-wide rain) decides where it rains, so vanilla's own rain
@@ -53,6 +68,9 @@ public final class Sky {
      * condition). False with vanilla weather, so nothing changes without an engine.
      */
     public static boolean local() { return !(source instanceof VanillaSky); }
+
+    /** {@link #local()} for one level: a level with weather of its own is local whatever the engine. */
+    public static boolean local(Level level) { return LEVELS.containsKey(level.dimension()) || local(); }
 
     /** Set while a vanilla check is being answered here, so an engine that asks vanilla back gets vanilla's answer. */
     private static final ThreadLocal<Boolean> ANSWERING = ThreadLocal.withInitial(() -> false);
@@ -63,13 +81,13 @@ public final class Sky {
      * re-entrant call.
      */
     public static Boolean vanillaRainingAt(Level level, BlockPos pos) {
-        if (!local() || level.isClientSide() || ANSWERING.get()) return null;
+        if (!local(level) || level.isClientSide() || ANSWERING.get()) return null;
         ANSWERING.set(true);
         try {
             // Every entity asks this each tick (Entity.isInRain), so the cheap storm test goes first and the zoomed
             // biome lookup runs once, last, only under a storm: getPrecipitationAt is NONE where hasPrecipitation is
             // false, so the one biome test covers precipitating()'s too.
-            return source.precipitating(level, pos) && level.canSeeSky(pos)
+            return source(level).precipitating(level, pos) && level.canSeeSky(pos)
                     && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() <= pos.getY()
                     && level.getBiome(pos).value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN;
         } finally {
@@ -82,7 +100,7 @@ public final class Sky {
      * thunder against the storm over the spot. Null when vanilla should answer (as {@link #vanillaRainingAt}).
      */
     public static Boolean weatherCheck(Optional<Boolean> raining, Optional<Boolean> thundering, Level level, BlockPos pos) {
-        if (!local() || level.isClientSide() || ANSWERING.get()) return null;
+        if (!local(level) || level.isClientSide() || ANSWERING.get()) return null;
         ANSWERING.set(true);
         try {
             if (raining.isPresent() && raining.get() != precipitating(level, pos)) return false;
@@ -98,7 +116,7 @@ public final class Sky {
      * rain is on (vanilla has handled it). Snow cover is the engine's buildup, not added here (#510).
      */
     public static void catchPrecipitation(ServerLevel level, BlockPos column) {
-        if (!local() || level.isRaining()) return;
+        if (!local(level) || level.isRaining()) return;
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column), below = top.below();
         if (!precipitating(level, top)) return;
         Biome.Precipitation p = level.getBiome(top).value().getPrecipitationAt(below);
@@ -113,12 +131,12 @@ public final class Sky {
      * else vanilla's flag.
      */
     public static boolean rainingNear(Level level, BlockPos pos) {
-        return local() ? source.precipitating(level, pos) : level.isRaining();
+        return local(level) ? source(level).precipitating(level, pos) : level.isRaining();
     }
 
     /** As {@link #rainingNear}, for {@code level.isThundering()}. */
     public static boolean thunderingNear(Level level, BlockPos pos) {
-        return local() ? thunderingAt(level, pos) : level.isThundering();
+        return local(level) ? thunderingAt(level, pos) : level.isThundering();
     }
 
     /**
@@ -127,7 +145,7 @@ public final class Sky {
      * one (eight hashed cell distances), so clear skies cost no biome lookup at all.
      */
     public static boolean precipitating(Level level, BlockPos pos) {
-        return source.precipitating(level, pos) && level.getBiome(pos).value().hasPrecipitation();
+        return source(level).precipitating(level, pos) && level.getBiome(pos).value().hasPrecipitation();
     }
 
     /** Rain or snow is falling on this very block: it is precipitating and nothing is overhead. */
@@ -136,10 +154,10 @@ public final class Sky {
     }
 
     /** The wind's push at {@code pos}. */
-    public static Vec3 wind(Level level, BlockPos pos) { return source.wind(level, pos); }
+    public static Vec3 wind(Level level, BlockPos pos) { return source(level).wind(level, pos); }
 
     /** Weather systems within {@code radius} blocks of {@code pos}. */
-    public static List<Storm> storms(Level level, BlockPos pos, double radius) { return source.storms(level, pos, radius); }
+    public static List<Storm> storms(Level level, BlockPos pos, double radius) { return source(level).storms(level, pos, radius); }
 
     /** A thunderstorm (or worse: hail, a funnel) is over {@code pos} now. */
     public static boolean thunderingAt(Level level, BlockPos pos) {
@@ -150,10 +168,10 @@ public final class Sky {
     }
 
     /** Brings a thunderstorm over {@code pos}. */
-    public static void summonThunder(ServerLevel level, BlockPos pos) { source.summonThunder(level, pos); }
+    public static void summonThunder(ServerLevel level, BlockPos pos) { source(level).summonThunder(level, pos); }
 
     /** Clears the storms over {@code pos}. */
-    public static void clearStorms(ServerLevel level, BlockPos pos) { source.clearStorms(level, pos); }
+    public static void clearStorms(ServerLevel level, BlockPos pos) { source(level).clearStorms(level, pos); }
 
     /** The thickest whiteout (sand or snow storm) over {@code pos}, or null. */
     public static Storm whiteoutAt(Level level, BlockPos pos) {

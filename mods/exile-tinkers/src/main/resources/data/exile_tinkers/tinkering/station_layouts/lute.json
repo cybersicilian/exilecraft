@@ -1,0 +1,27 @@
+{
+  "icon": {
+    "item": "exile_tinkers:lute"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:large_plate"
+      },
+      "icon": "tconstruct:large_plate",
+      "translation_key": "item.tconstruct.large_plate",
+      "x": 44,
+      "y": 29
+    },
+    {
+      "filter": {
+        "item": "tconstruct:bowstring"
+      },
+      "icon": "tconstruct:bowstring",
+      "translation_key": "item.tconstruct.bowstring",
+      "x": 21,
+      "y": 52
+    }
+  ],
+  "sortIndex": 48,
+  "translation_key": "item.exile_tinkers.lute"
+}

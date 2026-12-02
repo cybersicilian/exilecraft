@@ -123,11 +123,6 @@
           "weight": 60
         },
         {
-          "name": "minecraft:flint_and_steel",
-          "type": "minecraft:item",
-          "weight": 100
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:ingots/steel",
           "expand": true,
@@ -191,19 +186,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 30,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 6
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 900,
+          "weight": 30
         },
         {
           "name": "minecraft:chiseled_quartz_block",
@@ -315,19 +300,13 @@
           "type": "minecraft:item"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 250,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 5
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 500
+          },
+          "weight": 250
         }
       ],
       "rolls": 6

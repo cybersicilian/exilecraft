@@ -36,6 +36,7 @@ public final class FrontierClient {
     public static void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         com.cybersicilian.exile_frontier.wake.ReckoningBoardBlock.openScreen =
                 board -> net.minecraft.client.Minecraft.getInstance().setScreen(new ReckoningBoardScreen(board));
+        com.cybersicilian.exile_core.sky.client.ClientSky.hold(SandsTwilight.HOLD);
     }
 
     @SubscribeEvent
@@ -43,6 +44,11 @@ public final class FrontierClient {
         event.registerLayerDefinition(TollingRingModel.LAYER, TollingRingModel::createBodyLayer);
         event.registerLayerDefinition(TollingBellModel.LAYER, TollingBellModel::createBodyLayer);
         event.registerLayerDefinition(FoundryKeeperModel.LAYER, FoundryKeeperModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void registerParticles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.GLINT.get(), GlintParticle.Provider::new);
     }
 
     @SubscribeEvent

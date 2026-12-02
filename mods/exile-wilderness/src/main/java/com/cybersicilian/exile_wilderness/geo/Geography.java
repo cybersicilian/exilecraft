@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.geo;
 
 import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
+import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,10 +28,11 @@ public final class Geography {
     /**
      * Tuning, from geography/overworld.json: region_size (blocks between region sites), region_grid (probes per
      * side), water_step (grid of the river and lake trace), river_cap and lake_cap (most samples a trace takes; a
-     * still-water run past lake_cap is open sea), and landmark_titles (landmark kind -> title patterns).
+     * still-water run past lake_cap is open sea), landmark_titles (landmark kind -> title patterns), sea_shape (how a
+     * sea region's shape is read: SeaShape) and landmass (how land is traced and sized: Landmass.Config).
      */
     public record Config(int regionSize, int regionGrid, int waterStep, int riverCap, int lakeCap,
-                         Map<String, List<String>> landmarkTitles) {
+                         Map<String, List<String>> landmarkTitles, SeaShape seaShape, Landmass.Config land) {
         public static Config parse(JsonObject o) {
             Map<String, List<String>> titles = new LinkedHashMap<>();
             if (o.has("landmark_titles")) {
@@ -40,7 +43,8 @@ public final class Geography {
                 }
             }
             return new Config(intOr(o, "region_size", 960), intOr(o, "region_grid", 9), intOr(o, "water_step", 8),
-                    intOr(o, "river_cap", 20000), intOr(o, "lake_cap", 2500), Map.copyOf(titles));
+                    intOr(o, "river_cap", 20000), intOr(o, "lake_cap", 2500), Map.copyOf(titles),
+                    SeaShape.parse(o.getAsJsonObject("sea_shape")), Landmass.Config.parse(o.getAsJsonObject("landmass")));
         }
 
         private static int intOr(JsonObject o, String k, int d) {
@@ -56,17 +60,34 @@ public final class Geography {
     private final Voices voices;
     private final Config config;
     private final Executor executor;
+    private final PlannedWater planned;
     private final WaterIndex water;
+    private final LandIndex land;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
+    private final Set<Long> pendingKeys = ConcurrentHashMap.newKeySet();
+    private final Map<Long, CompletableFuture<List<String>>> namesCache = new ConcurrentHashMap<>();
+    private static final int NAMES_CACHE = 512;
 
     public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor) {
+        this(seed, cells, terrain, voices, config, executor, () -> null);
+    }
+
+    /** @param planned the drainage plan's streams and lakes, or null while there is none (geo/drainage/Watercourses) */
+    public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor,
+                     Supplier<Watercourses> planned) {
         this.seed = seed;
-        this.regions = new Regions(seed, cells, config.regionSize(), config.regionGrid());
+        this.regions = new Regions(seed, cells, terrain, config.regionSize(), config.regionGrid());
         this.terrain = terrain;
         this.voices = voices;
         this.config = config;
         this.executor = executor;
-        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor);
+        this.planned = new PlannedWater(seed, cells, voices, planned);
+        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor, this.planned);
+        this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor);
+    }
+
+    public Config config() {
+        return config;
     }
 
     public Regions regions() {
@@ -77,6 +98,11 @@ public final class Geography {
         return voices;
     }
 
+    /** What the names are read from: ground and height by column. */
+    public Terrain terrain() {
+        return terrain;
+    }
+
     public Region region(Region.Key key) {
         return regionFuture(key, Runnable::run).join();
     }
@@ -85,9 +111,35 @@ public final class Geography {
         return region(regions.keyAt(x, z));
     }
 
+    /**
+     * The region key here if it is known, else empty while it is worked out on the executor: for callers on the
+     * server thread (a player walking, a map inking), since the first key in new country reads a lot of terrain.
+     */
+    public Optional<Region.Key> keyNow(int x, int z) {
+        Region.Key k = regions.known(x, z);
+        if (k != null) {
+            return Optional.of(k);
+        }
+        long cell = regions.cells().cellAt(x, z);
+        if (pendingKeys.add(cell)) {
+            executor.execute(() -> {
+                try {
+                    regions.keyAt(x, z);
+                } finally {
+                    pendingKeys.remove(cell);
+                }
+            });
+        }
+        return Optional.ofNullable(regions.known(x, z)); // a direct executor has it already
+    }
+
     /** The region here if it is known, else empty while it is worked out. */
     public Optional<Region> regionNow(int x, int z) {
-        CompletableFuture<Region> f = regionFuture(regions.keyAt(x, z), executor);
+        Optional<Region.Key> key = keyNow(x, z);
+        if (key.isEmpty()) {
+            return Optional.empty();
+        }
+        CompletableFuture<Region> f = regionFuture(key.get(), executor);
         try {
             return Optional.ofNullable(f.getNow(null));
         } catch (RuntimeException failed) {
@@ -107,13 +159,23 @@ public final class Geography {
         }
         ex.execute(() -> {
             try {
-                made.complete(regions.build(key, terrain, voices));
+                made.complete(regions.build(key, terrain, voices, config.seaShape()));
             } catch (Throwable t) {
                 regionCache.remove(key, made);
                 made.completeExceptionally(t);
             }
         });
         return made;
+    }
+
+    /** The drainage plan whose streams and lakes this geography names, or empty while there is none. */
+    public Optional<Watercourses> watercourses() {
+        return Optional.ofNullable(planned.current());
+    }
+
+    /** A course or lake of a plan, named as the place index names it: the body waterAt finds on its water. */
+    public WaterBody planned(Watercourses plan, Watercourses.Ref ref) {
+        return planned.named(plan, ref);
     }
 
     /** The river or lake whose water is at (x, z), or null (open sea, or dry land). */
@@ -129,6 +191,21 @@ public final class Geography {
     /** The nearest river or lake of that kind within radius blocks, or null. */
     public WaterBody nearest(int x, int z, WaterBody.Kind kind, int radius) {
         return water.near(x, z, kind, radius);
+    }
+
+    /** The piece of land (an island, a land) at (x, z), or null on the sea: traced here if need be. */
+    public Landmass landAt(int x, int z) {
+        return land.at(x, z, true);
+    }
+
+    /** As landAt, but never waits: empty while a trace is under way, and on the sea. */
+    public Optional<Landmass> landNow(int x, int z) {
+        return Optional.ofNullable(land.at(x, z, false));
+    }
+
+    /** Every piece of land with a coarse sample within radius of (cx, cz), nearest first: for maps and tours. */
+    public List<Landmass> landWithin(int cx, int cz, int radius) {
+        return land.within(cx, cz, radius);
     }
 
     /** The ground here, as the terrain reads it. */
@@ -147,6 +224,9 @@ public final class Geography {
         long h = Seeded.hash(seed, x >> 4, z >> 4, 0x5E77);
         Set<String> out = new LinkedHashSet<>();
         WaterBody river = nearest(x, z, WaterBody.Kind.RIVER, 96);
+        if (river == null) {
+            river = nearest(x, z, WaterBody.Kind.STREAM, 64); // a village on a brook takes its name as one on a river
+        }
         if (river != null) {
             addForms(out, voices.get(river.voice()), "settlement_river", river.stem(), h);
         }
@@ -156,7 +236,7 @@ public final class Geography {
         }
         Voice voice = voices.get(region.voice());
         String form = switch (region.kind()) {
-            case COAST, SEA -> "settlement_coast";
+            case COAST, SEA, BAY, STRAIT, DEEPS -> "settlement_coast";
             case RANGE, FELLS -> "settlement_high";
             case WOOD -> "settlement_wood";
             case MARSH -> "settlement_marsh";
@@ -168,6 +248,56 @@ public final class Geography {
         addForms(out, voice, form, regionFirst ? own : region.stem(), Seeded.mix(h, 6));
         addForms(out, voice, "settlement", own, Seeded.mix(h, 7));
         return List.copyOf(out);
+    }
+
+    /**
+     * As settlementNames, but never waits: empty while the names are worked out on the executor (the region and
+     * the water round a new place take terrain reads). For callers on the server thread, such as a town founded
+     * on a tick, which fall back to a name of their own.
+     */
+    public List<String> settlementNamesNow(int x, int z) {
+        long key = Seeded.pack(x, z);
+        CompletableFuture<List<String>> f = namesCache.get(key);
+        if (f == null) {
+            if (namesCache.size() > NAMES_CACHE) {
+                namesCache.clear();
+            }
+            CompletableFuture<List<String>> made = new CompletableFuture<>();
+            f = namesCache.putIfAbsent(key, made);
+            if (f == null) {
+                f = made;
+                executor.execute(() -> {
+                    try {
+                        made.complete(settlementNames(x, z));
+                    } catch (Throwable t) {
+                        namesCache.remove(key, made);
+                        made.completeExceptionally(t);
+                    }
+                });
+            }
+        }
+        try {
+            return f.getNow(List.of());
+        } catch (RuntimeException failed) {
+            return List.of(); // dropped from the cache; the next call tries again
+        }
+    }
+
+    /**
+     * A landform site's name (a tor, a crater lake, a warm spring: the microbiome kind is the form's key), in the voice
+     * of the region it lies in: "Hazelwynd Tor" on the region's stem a third of the time, else a stem of its own
+     * ("Bramley Tarn"). A pure function of the seed and the site's chunk. Null when no voice has a form for the kind,
+     * so a kind is named by giving it forms in voices.json.
+     */
+    public String siteName(String kind, int x, int z, Region region) {
+        Voice voice = voices.get(region.voice());
+        Voice v = voice.hasForm(kind) ? voice : voices.fallback();
+        if (!v.hasForm(kind)) {
+            return null;
+        }
+        long h = Seeded.hash(seed, x >> 4, z >> 4, 0x517E);
+        String stem = Seeded.unit(Seeded.mix(h, 3)) < 0.34 ? region.stem() : voice.word("stem", Seeded.mix(h, 4));
+        return Voice.capitalise(v.form(kind, stem, h));
     }
 
     private void addForms(Set<String> out, Voice voice, String form, String stem, long h) {
@@ -184,8 +314,8 @@ public final class Geography {
 
     /**
      * A landmark's title from its site, or null when its kind has no sited titles. Patterns take {region} (its name),
-     * {on} (the region kind's preposition), {peak}, {river} (a river within 64 blocks), {stem} and {name} (the
-     * landmark's own culture name); a pattern whose places aren't there is skipped.
+     * {on} (the region kind's preposition), {peak}, {river} (a river within 64 blocks), {land} (the island or land it
+     * stands on), {stem} and {name} (the landmark's own culture name); a pattern whose places aren't there is skipped.
      */
     public String landmarkTitle(String kind, int x, int z, String ownName, long h) {
         return landmarkTitle(kind, x, z, Map.of("name", ownName == null ? "" : ownName), h);
@@ -214,8 +344,17 @@ public final class Geography {
         if (region.peak() != null) {
             tokens.put("peak", region.peak().name());
         }
+        if (patterns.stream().anyMatch(p -> p.contains("{land}"))) { // traced only when a pattern asks
+            Landmass l = landAt(x, z);
+            if (l != null) {
+                tokens.put("land", l.name());
+            }
+        }
         if (patterns.stream().anyMatch(p -> p.contains("{river}"))) {
             WaterBody river = nearest(x, z, WaterBody.Kind.RIVER, 64);
+            if (river == null) {
+                river = nearest(x, z, WaterBody.Kind.STREAM, 48);
+            }
             if (river != null) {
                 tokens.put("river", river.name());
             }

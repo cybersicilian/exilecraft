@@ -61,7 +61,7 @@ public final class ExileFood {
     public static final Supplier<AttachmentType<FoodState>> STATE =
             ATTACHMENTS.register("food", () -> AttachmentType.serializable(FoodState::new).copyOnDeath().build());
 
-    /** On a {@link Vessels} block entity: the player who last used it, credited when a batch finishes. */
+    /** On a {@link Vessels} block entity: the character who last used it (its id), credited when a batch finishes. */
     public static final Supplier<AttachmentType<java.util.UUID>> VESSEL_COOK = ATTACHMENTS.register("vessel_cook",
             () -> AttachmentType.builder(() -> net.minecraft.Util.NIL_UUID).serialize(net.minecraft.core.UUIDUtil.CODEC).build());
 

@@ -437,7 +437,7 @@
     "room": "study",
     "act": 0
   },
-  "quark:tiny_potato": {
+  "botania:tiny_potato": {
     "category": "trophy",
     "value": 2,
     "room": "any",

@@ -1,0 +1,18 @@
+{
+  "type": "oritech:centrifuge_fluid",
+  "time": 150,
+  "fluidInput": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "exile_core:alum"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:aluminum_hydroxide_dust",
+      "count": 1
+    }
+  ]
+}

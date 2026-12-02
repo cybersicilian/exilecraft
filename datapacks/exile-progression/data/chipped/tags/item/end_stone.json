@@ -67,15 +67,15 @@
       "required": false
     },
     {
+      "id": "immersive_weathering:cracked_end_stone_bricks",
+      "required": false
+    },
+    {
       "id": "stoneworks:chiseled_end_stone",
       "required": false
     },
     {
       "id": "stoneworks:cobbled_end_stone",
-      "required": false
-    },
-    {
-      "id": "stoneworks:cracked_end_stone_bricks",
       "required": false
     },
     {

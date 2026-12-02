@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "hits=0": {
+      "model": "exile_frontier:block/ziggurat_ward"
+    },
+    "hits=1": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    },
+    "hits=2": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    },
+    "hits=3": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    },
+    "hits=4": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    },
+    "hits=5": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    },
+    "hits=6": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    },
+    "hits=7": {
+      "model": "exile_frontier:block/ziggurat_ward_cracked"
+    }
+  }
+}

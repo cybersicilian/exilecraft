@@ -3,8 +3,11 @@ package com.cybersicilian.exile_wilderness.world.places;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
 import com.cybersicilian.exile_wilderness.geo.Voices;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
+import com.cybersicilian.exile_wilderness.world.sky.Welkin;
+import com.cybersicilian.exile_wilderness.world.sky.WelkinGenerator;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.fml.InterModComms;
 import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * The overworld's named geography, in the game: reads the voices and the tuning (data/exile_wilderness/geography/)
@@ -107,7 +111,8 @@ public final class Places {
         synchronized (BY_SOURCE) {
             return BY_SOURCE.computeIfAbsent(rings, r -> new Geography(r.seed(), r.layout(),
                     new LevelTerrain(generator, random,
-                            LevelHeightAccessor.create(heights.getMinBuildHeight(), heights.getHeight())), voices, config, WORK));
+                            LevelHeightAccessor.create(heights.getMinBuildHeight(), heights.getHeight())), voices, config, WORK,
+                    Drainage::watercourses));
         }
     }
 
@@ -121,8 +126,31 @@ public final class Places {
     }
 
     /**
+     * The geography under a place: the level's own, or for a level that lies 1:1 over the overworld's map and has
+     * none of its own (the Welkin above the clouds), the overworld's. A summit over the clouds is the top of a
+     * mountain the overworld names. Null when there is none.
+     */
+    public static Geography under(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
+        Geography own = of(generator, random, heights);
+        return own != null || !(generator instanceof WelkinGenerator) ? own : overworld();
+    }
+
+    /** As {@link #under(ChunkGenerator, RandomState, LevelHeightAccessor)}, for a live level. */
+    public static Geography under(ServerLevel level) {
+        Geography own = of(level);
+        return own != null || level.dimension() != Welkin.LEVEL ? own : of(level.getServer().overworld());
+    }
+
+    private static Geography overworld() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server == null ? null : of(server.overworld());
+    }
+
+    /**
      * A settlement's names at a position, best first: from the village it stands in (named at the village's start,
-     * so every caller inside it agrees) or else from the position. Empty when the level has no geography.
+     * so every caller inside it agrees) or else from the position. Called on the server thread (Exile Commons names
+     * a town on a tick), so it never waits: empty when the level has no geography or while the names are still being
+     * worked out (a player entering the village starts that work), and the caller picks a name of its own.
      */
     public static List<String> settlementNames(ServerLevel level, BlockPos near) {
         Geography g = of(level);
@@ -130,7 +158,7 @@ public final class Places {
             return List.of();
         }
         BlockPos at = villageAnchor(level, near);
-        return g.settlementNames(at.getX(), at.getZ());
+        return g.settlementNamesNow(at.getX(), at.getZ());
     }
 
     /** The centre of the village whose pieces hold this position, or the position itself. */

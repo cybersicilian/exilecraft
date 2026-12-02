@@ -14,9 +14,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 
 /**
- * Rivers and lakes, traced on demand and indexed by 256-block tile. A river is a connected run of river columns; a
- * lake is a run of still water that closes under the lake cap (a bigger run is open sea, kept unnamed so the trace
- * isn't repeated). Each body's id is the smallest key of its run, so its name doesn't depend on where it was found.
+ * Streams, rivers and lakes. The drainage plan's own (PlannedWater) are asked first; then rivers and lakes are traced
+ * on demand and indexed by 256-block tile. A traced river is a connected run of river columns; a traced lake is a run
+ * of still water that closes under the lake cap (a bigger run is open sea, kept unnamed so the trace isn't repeated).
+ * Each traced body's id is the smallest key of its run, so its name doesn't depend on where it was found.
  */
 final class WaterIndex {
     private static final int TILE = 32;
@@ -27,21 +28,28 @@ final class WaterIndex {
     private final Voices voices;
     private final Geography.Config config;
     private final Executor executor;
+    private final PlannedWater planned;
     private final Map<Long, WaterBody> byId = new ConcurrentHashMap<>();
     private final Map<Long, List<WaterBody>> byTile = new ConcurrentHashMap<>();
     private final Set<Long> pending = ConcurrentHashMap.newKeySet();
 
-    WaterIndex(long seed, Cells cells, Terrain terrain, Voices voices, Geography.Config config, Executor executor) {
+    WaterIndex(long seed, Cells cells, Terrain terrain, Voices voices, Geography.Config config, Executor executor,
+               PlannedWater planned) {
         this.seed = seed;
         this.cells = cells;
         this.terrain = terrain;
         this.voices = voices;
         this.config = config;
         this.executor = executor;
+        this.planned = planned;
     }
 
-    /** The named body of water at (x, z): the column's own ground decides river or still water. */
+    /** The named body of water at (x, z): the plan's, else the column's own ground decides river or still water. */
     WaterBody at(int x, int z, boolean wait) {
+        WaterBody plan = planned.at(x, z);
+        if (plan != null) {
+            return plan;
+        }
         Ground here = terrain.ground(x, z);
         if (!here.water()) {
             return null;
@@ -62,8 +70,21 @@ final class WaterIndex {
         return null;
     }
 
-    /** The nearest body of the kind within radius, scanning outward in rings of grid points. */
+    /** The nearest body of the kind within radius: the plan's or a traced one, whichever is nearer. */
     WaterBody near(int x, int z, WaterBody.Kind kind, int radius) {
+        WaterBody plan = planned.near(x, z, kind, radius);
+        if (kind == WaterBody.Kind.STREAM) {
+            return plan; // only the plan has streams
+        }
+        WaterBody traced = traced(x, z, kind, radius);
+        if (plan == null || traced == null) {
+            return plan == null ? traced : plan;
+        }
+        return plan.distance(x, z) <= traced.distance(x, z) ? plan : traced;
+    }
+
+    /** The nearest traced body of the kind within radius, scanning outward in rings of grid points. */
+    private WaterBody traced(int x, int z, WaterBody.Kind kind, int radius) {
         Ground want = kind == WaterBody.Kind.RIVER ? Ground.RIVER : Ground.OCEAN;
         int step = config.waterStep() * 2;
         for (int r = 0; r <= radius; r += step) {
@@ -89,6 +110,9 @@ final class WaterIndex {
 
     List<WaterBody> within(int cx, int cz, int radius) {
         Map<Long, WaterBody> found = new LinkedHashMap<>();
+        for (WaterBody b : planned.within(cx, cz, radius)) {
+            found.put(b.id(), b);
+        }
         int step = 32;
         for (int x = cx - radius; x <= cx + radius; x += step) {
             for (int z = cz - radius; z <= cz + radius; z += step) {
@@ -144,7 +168,7 @@ final class WaterIndex {
         String name = kind == WaterBody.Kind.SEA ? "" : voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
         long mid = run.keys()[run.keys().length / 2];
         WaterBody made = new WaterBody(kind, run.id(), voice.id(), stem, name, step, run.keys(), run.closed(),
-                Seeded.unpackX(mid) * step, Seeded.unpackZ(mid) * step);
+                Seeded.unpackX(mid) * step, Seeded.unpackZ(mid) * step, run.keys().length * step / 2);
         WaterBody had = byId.putIfAbsent(run.id(), made);
         if (had != null) {
             return had;

@@ -58,7 +58,8 @@ public final class StorageRegistry {
      * condition (as the stumps' do). The pack's third-party woods follow in {@link PackWoodCrates} (generated, #1025).
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
-            "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood");
+            "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood",
+            "pear", "peach", "hawthorn", "lychee", "mango", "mangosteen", "durian", "bayberry", "fig");  // Exile Wilderness's fruit woods (#1458): tools/wood/gen_woods.py WOODS
     private static final List<String> NETHER_WOODS = List.of("crimson", "warped");
 
     // --- stockpiles ---

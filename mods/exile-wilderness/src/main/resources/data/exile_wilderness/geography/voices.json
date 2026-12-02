@@ -1,5 +1,5 @@
 {
-  "_comment": "Naming voices for the overworld's geography (geo/Voices, docs/worldgen.md 'Named geography'). words: recipes of slots; a slot is a list of parts taken with its chance (default 1). forms: patterns per feature with %s for the stem; a part glued to %s ('%sford') joins with the seam tidied. A voice without a form borrows the fallback voice's. Region forms are keyed by region kind: sea, coast, range, fells, snowfield, waste, marsh, vale, wood, downs. Landmarks (LandmarkNames) draw their place names from the 'place' recipe (the stem when a voice has none) and people from the 'person' form, whose {recipe} tokens are words of that recipe. Settlement forms: settlement_river (a ford or bridge on a named river, taking the river's stem), settlement_lake, settlement_coast, settlement_high, settlement_wood, settlement_marsh, settlement. Names are our own: plain English landform words and the cultures' syllables, never another game's.",
+  "_comment": "Naming voices for the overworld's geography (geo/Voices, docs/worldgen.md 'Named geography'). words: recipes of slots; a slot is a list of parts taken with its chance (default 1). forms: patterns per feature with %s for the stem; a part glued to %s ('%sford') joins with the seam tidied. A voice without a form borrows the fallback voice's. Region forms are keyed by region kind: sea, bay, strait, deeps (a sea region's shape, geo/SeaShape), coast, range, fells, snowfield, waste, marsh, vale, wood, downs. Land (geo/Landmass) is named by its size class: skerry, islet, isle, island, land (overworld.json landmass.sizes). Landmarks (LandmarkNames) draw their place names from the 'place' recipe (the stem when a voice has none); their people (founders, keepers) are named by Exile Core's name engine (docs/naming.md), not from here. Settlement forms: settlement_river (a ford or bridge on a named river, taking the river's stem), settlement_lake, settlement_coast, settlement_high, settlement_wood, settlement_marsh, settlement. Names are our own: plain English landform words and the cultures' syllables, never another game's.",
   "fallback": "settler",
   "voices": {
     "settler": {
@@ -11,13 +11,18 @@
         "place": [
           {"parts": ["Ash", "Cold", "Brack", "Fen", "Holl", "Stone", "Thorn", "Wether", "Grey", "Mill", "Rook", "Elder"]},
           {"parts": ["ford", "holm", "wick", "stead", "mere", "by", "ridge", "fall", "hollow", "watch", "cote", "ley"]}
-        ],
-        "given": [
-          {"parts": ["Ada", "Bram", "Cole", "Edda", "Hale", "Ivo", "Maud", "Odo", "Rhea", "Tam", "Wren", "Yara"]}
         ]
       },
       "forms": {
-        "sea": ["the %s Sea", "the %s Deeps", "%s Water"],
+        "sea": ["the %s Sea", "%s Water", "the %s Reach", "the %s Flow", "the %s Roads"],
+        "bay": ["%s Bay", "the %s Firth", "%s Bight", "the %s Wash", "Loch %s"],
+        "strait": ["the %s Sound", "the %s Narrows", "the Kyle of %s", "%s Race", "the %s Gut"],
+        "deeps": ["the %s Deeps", "the %s Main", "the %s Swell"],
+        "skerry": ["%s Skerry", "the %s Rock", "%s Stack"],
+        "islet": ["%s Holm", "%s Eyot", "the %s Calf"],
+        "isle": ["%s Isle", "the Isle of %s", "%s Inch"],
+        "island": ["%s Island", "the Isle of %s", "%sholm"],
+        "land": ["%sland", "the %s Mainland", "the Land of %s"],
         "coast": ["the %s Strand", "%s Shore", "the %s Sands", "%s Ness"],
         "range": ["the %s Edges", "the %s Crags", "the %s Mountains", "%s Raise"],
         "fells": ["the %s Fells", "%s Fell", "the %s Heights", "%s Moor"],
@@ -27,7 +32,8 @@
         "vale": ["%sdale", "the Vale of %s", "%s Vale", "%s Bottom"],
         "wood": ["the %swood", "%s Forest", "the %s Holt", "%shurst"],
         "downs": ["the %s Downs", "%s Lea", "%s Fields", "the %s Wold"],
-        "river": ["the %sbourne", "the %s Water", "the %sbrook", "River %s", "the %s Beck"],
+        "river": ["the %sbourne", "the %s Water", "River %s"],
+        "stream": ["the %sbrook", "%s Beck", "the %s Burn", "%s Brook", "the %s Rill"],
         "lake": ["%smere", "%s Tarn", "Lake %s", "%s Water"],
         "peak": ["%s Pike", "%s Knott", "%s Top", "%s Beacon", "Mount %s"],
         "settlement_river": ["%sford", "%sbridge", "%s Cross"],
@@ -37,7 +43,17 @@
         "settlement_wood": ["%sley", "%shurst", "%sden"],
         "settlement_marsh": ["%sholm", "%sey", "%s Fen"],
         "settlement": ["%sby", "%sham", "%sthorpe", "%sstead", "%swick", "%ston"],
-        "person": ["{given} {place}"]
+        "cinder_cone": ["%s Cinder", "the %s Cone", "%s Knoll"],
+        "crater_lake": ["%s Tarn", "the %s Eye", "%s Crater"],
+        "kettle_pond": ["%s Kettle", "%s Pond", "%s Pool"],
+        "dry_basin": ["%s Pan", "the %s Flat", "%s Hollow"],
+        "warm_spring": ["%s Bath", "the %s Wells", "%s Warmwell"],
+        "spring_head": ["%s Spring", "%s Well", "%s Head"],
+        "sinkhole": ["%s Pot", "%s Swallow", "%s Gill"],
+        "tor": ["%s Tor", "the %s Tor", "%s Crag"],
+        "erratic": ["the %s Stone", "%s Rock", "the %s Boulder"],
+        "salt_lick": ["%s Lick", "the %s Salts", "%s Saltings"],
+        "fumarole_field": ["the %s Reeks", "%s Smoke", "the %s Steams"]
       }
     },
     "starwatch": {
@@ -46,15 +62,18 @@
           {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama"]},
           {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou"], "chance": 0.45},
           {"parts": ["wen", "is", "ion", "eth", "ara", "ys", "ael", "iel", "or", "une"]}
-        ],
-        "given": [
-          {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama"]},
-          {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou"], "chance": 0.3},
-          {"parts": ["a", "e", "wen", "is", "iel"]}
         ]
       },
       "forms": {
-        "sea": ["the Sea of %s", "the %s Deep"],
+        "sea": ["the Sea of %s", "the %s Reach", "the Waters of %s", "the %s Expanse"],
+        "bay": ["the Bay of %s", "the Gulf of %s", "the %s Cove"],
+        "strait": ["the Strait of %s", "the %s Passage", "the Narrows of %s"],
+        "deeps": ["the %s Deep", "the Deeps of %s", "the Wide %s"],
+        "skerry": ["the %s Rock", "the Tooth of %s"],
+        "islet": ["the %s Islet", "the Pearl of %s", "the Little %s"],
+        "isle": ["the Isle of %s", "%s Isle"],
+        "island": ["%s", "the Isle of %s"],
+        "land": ["%s", "the Land of %s", "the Shores of %s"],
         "coast": ["the %s Shore", "the Strand of %s"],
         "range": ["the %s Spires", "the Heights of %s", "the %s Range"],
         "fells": ["the %s Uplands", "the High %s", "%s Rise"],
@@ -65,9 +84,14 @@
         "wood": ["the %s Wood", "the Groves of %s"],
         "downs": ["the %s Plain", "the Fields of %s"],
         "river": ["the %s", "the River %s"],
+        "stream": ["the %s Rill", "the Brook of %s"],
         "lake": ["Lake %s", "the Mirror of %s"],
         "peak": ["Mount %s", "%s Spire", "the Watch of %s"],
-        "person": ["{given} {place}"]
+        "cinder_cone": ["the Ember of %s", "%s Cone"],
+        "crater_lake": ["the Eye of %s", "Lake %s"],
+        "warm_spring": ["the Baths of %s", "%s Spring"],
+        "tor": ["the Stones of %s", "%s Tor"],
+        "fumarole_field": ["the Breath of %s", "the %s Vents"]
       }
     },
     "artificer": {
@@ -76,15 +100,18 @@
           {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith"]},
           {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.55},
           {"parts": ["ium", "ara", "ex", "ant", "ion", "us", "ith", "orum", "ae", "ent"]}
-        ],
-        "given": [
-          {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith"]},
-          {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.3},
-          {"parts": ["a", "o", "us", "en", "ix"]}
         ]
       },
       "forms": {
-        "sea": ["the %s Sea", "Mare %s"],
+        "sea": ["Mare %s", "the %s Sea", "Aequor %s", "Pontus %s"],
+        "bay": ["Sinus %s", "the %s Gulf", "the %s Embayment"],
+        "strait": ["Fretum %s", "the %s Strait", "the %s Channel"],
+        "deeps": ["Oceanus %s", "the %s Abyss"],
+        "skerry": ["Scopulus %s", "the %s Stack"],
+        "islet": ["the %s Islet", "%s Rock", "Insula %s Minor"],
+        "isle": ["Insula %s", "the %s Isle"],
+        "island": ["Insula %s", "%s Island"],
+        "land": ["Terra %s", "the %s Mainland"],
         "coast": ["the %s Littoral", "%s Shore"],
         "range": ["the %s Massif", "the %s Range"],
         "fells": ["the %s Plateau", "%s Heights"],
@@ -95,30 +122,24 @@
         "wood": ["the %s Forest", "%s Wood"],
         "downs": ["the %s Plain", "the %s Steppe"],
         "river": ["the %s", "the %s Channel"],
+        "stream": ["the %s Runnel", "the %s Rivulet"],
         "lake": ["Lake %s", "the %s Basin"],
         "peak": ["Mount %s", "%s Point", "the %s Summit"],
-        "person": ["{given} {place}"]
+        "cinder_cone": ["the %s Cone", "%s Vent"],
+        "crater_lake": ["the %s Caldera", "Lake %s"],
+        "dry_basin": ["the %s Playa", "the %s Pan"],
+        "sinkhole": ["the %s Shaft", "%s Sink"],
+        "fumarole_field": ["the %s Vents", "the %s Fumaroles"]
       }
     },
     "hollowed": {
-      "_comment": "The raiders who serve the Hollow Star. Names its own holds (landmarks); no ring's land is named in this voice, so its features borrow the Settler forms.",
+      "_comment": "The raiders who serve the Hollow Star. Names its own holds (landmarks; its people are named by Exile Core); no ring's land is named in this voice, so its features borrow the Settler forms.",
       "words": {
         "stem": [
           {"parts": ["Gh", "Vrak", "Mor", "Skarr", "Ul", "Dread", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul"]},
           {"parts": ["a", "o", "u", "ag", "ok", "ur"], "chance": 0.5},
           {"parts": ["gath", "mok", "rak", "doth", "kul", "gorr", "nath", "zir", "vek", "thar"]}
-        ],
-        "given": [
-          {"parts": ["Gh", "Vrak", "Mor", "Skarr", "Ul", "Dread", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul"]},
-          {"parts": ["a", "o", "u", "ag", "ok", "ur"], "chance": 0.3},
-          {"parts": ["a", "ok", "us", "eth"]}
-        ],
-        "epithet": [
-          {"parts": ["Unlit", "Starless", "Hollowed", "Ninth", "Mute", "Ashen", "Sworn"]}
         ]
-      },
-      "forms": {
-        "person": ["{given} the {epithet}"]
       }
     }
   }

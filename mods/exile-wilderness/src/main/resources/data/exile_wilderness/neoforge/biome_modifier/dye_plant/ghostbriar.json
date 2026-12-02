@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:dye_plant/ghostbriar",
+  "features": "exile_wilderness:dye_plant/ghostbriar",
+  "step": "vegetal_decoration"
+}

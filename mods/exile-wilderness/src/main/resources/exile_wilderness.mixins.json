@@ -4,13 +4,18 @@
   "package": "com.cybersicilian.exile_wilderness.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "VoidEdgeNoiseMixin",
-    "VoidEdgeGeneratorMixin",
     "MapInkMixin",
     "RingStructureMixin",
     "RingStructureCheckMixin",
+    "DryLandMixin",
     "SporeCowMixin",
-    "SporeCowShearMixin"
+    "SporeCowShearMixin",
+    "LogStrapTemplateMixin",
+    "DiscBorderMixin",
+    "LandmarkLocateMixin",
+    "SeaHolderMixin",
+    "StreamFlowMixin",
+    "RandomStateAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -136,7 +136,7 @@
    ],
    "key": {
     "a": "#c:ingots/platinum",
-    "M": "oritech:duratium_ingot",
+    "M": "#c:ingots/duratium",
     "b": "#c:glass_blocks/cheap",
     "c": "#c:dusts/fluix"
    },

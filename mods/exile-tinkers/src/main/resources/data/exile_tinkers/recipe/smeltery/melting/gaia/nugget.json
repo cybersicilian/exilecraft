@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/gaia"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/gaia"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_gaia"
+  },
+  "temperature": 1300,
+  "time": 25
+}

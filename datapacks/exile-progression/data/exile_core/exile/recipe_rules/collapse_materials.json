@@ -1,0 +1,6 @@
+{
+  "_comment": "Phase 2 of the tightening pass (#1403), materials lane: rule 11 moves from #1386 (docs/progression/material-roles.md). Lead is stationary storage and lithium is carried or worn (C13), so the vehicles' battery pack takes lithium at the assembling table; its second recipe packed four Act 3 hand batteries into the Act 5 pack with no cell metal at all. Hand-kept.",
+  "remove": [
+    "superbwarfare:small_battery_pack_from_battery"
+  ]
+}

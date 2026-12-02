@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "decocraft:turkey",
-      "required": false
-    },
-    {
       "id": "displaydelight:nether_salad",
       "required": false
     },

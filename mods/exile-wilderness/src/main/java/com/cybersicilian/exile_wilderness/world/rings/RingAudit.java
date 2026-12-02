@@ -3,7 +3,12 @@ package com.cybersicilian.exile_wilderness.world.rings;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.rings.ClimateMatch.Niche;
 import com.mojang.brigadier.context.CommandContext;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -23,6 +28,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * breaks (snow where it rained, or the reverse).</li>
  * <li><b>frozen beside hot</b>: neighbouring columns, one snowy and one hot (base temperature 1.0 or more), on the
  * climate map and on the ringed map. The rings should add none.</li>
+ * <li><b>gating biomes</b>: how many of the rings' guaranteed biomes the grid met, which it missed, and how many
+ * anchor cells were sited for them and forced. On the sphere the outer rings hold fewer cells (#1615); every gating
+ * biome should still be met.</li>
  * </ul>
  */
 public final class RingAudit {
@@ -83,9 +91,41 @@ public final class RingAudit {
             }
         }
         return String.format("%d land columns, %d swapped (%.1f%%); mean stand-in distance %.2f; unfit %d (%.1f%% of swaps), "
-                        + "snow breaks %d; frozen beside hot: climate map %d, rings %d",
+                        + "snow breaks %d; frozen beside hot: climate map %d, rings %d; %s",
                 land, swapped, 100.0 * swapped / Math.max(1, land), dist / Math.max(1, swapped), unfit,
-                100.0 * unfit / Math.max(1, swapped), snow, frozenBesideHot(nat, niches), frozenBesideHot(ring, niches));
+                100.0 * unfit / Math.max(1, swapped), snow, frozenBesideHot(nat, niches), frozenBesideHot(ring, niches),
+                gating(rings.layout(), ring));
+    }
+
+    /**
+     * Whether every gating biome made it onto the map (#1615: the cells are laid on the sphere, so the outer rings
+     * hold fewer): how many the grid met, which it missed, and the anchor cells sited for them and forced.
+     */
+    static String gating(RingLayout layout, Holder<Biome>[][] ring) {
+        Set<Holder<Biome>> seen = new HashSet<>();
+        for (Holder<Biome>[] row : ring) {
+            seen.addAll(Arrays.asList(row));
+        }
+        Set<Holder<Biome>> anchored = new HashSet<>();
+        layout.anchors.values().forEach(a -> anchored.add(a.biome()));
+        List<String> missing = new ArrayList<>();
+        List<String> unanchored = new ArrayList<>();
+        int gates = 0;
+        for (RingLayout.Ring r : layout.rings) {
+            for (Holder<Biome> b : r.guaranteed()) {
+                gates++;
+                if (!seen.contains(b)) {
+                    missing.add(RingBiomeSource.keyName(b));
+                }
+                if (!anchored.contains(b)) {
+                    unanchored.add(RingBiomeSource.keyName(b));
+                }
+            }
+        }
+        return String.format("gating biomes on the grid %d of %d%s; anchor cells %d (%d forced)%s",
+                gates - missing.size(), gates, missing.isEmpty() ? "" : " (missing " + String.join(", ", missing) + ")",
+                layout.anchors.size(), layout.forced.size(),
+                unanchored.isEmpty() ? "" : ", none for " + String.join(", ", unanchored));
     }
 
     private static int frozenBesideHot(Holder<Biome>[][] g, Map<Holder<Biome>, Niche> niches) {

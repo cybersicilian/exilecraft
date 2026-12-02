@@ -14,7 +14,7 @@
     "f": "#c:ingots/copper",
     "m": "minecraft:crafting_table",
     "L": "#c:plates/plastic",
-    "c": "oritech:adamant_ingot",
+    "c": "#c:ingots/adamant",
     "s": "oritech:motor",
     "C": "oritech:magnetic_coil",
     "b": "exile_core:blast_furnace"
@@ -176,25 +176,6 @@
    "why": "A column of modules with bronze against the acids (bronze's role: never corrodes) and pipes (5x3)."
   },
   {
-   "item": "oritech:bio_generator_block",
-   "id": "oritech:crafting/biogen",
-   "pattern": [
-    "ffffff",
-    "WScbSW",
-    "s FF s"
-   ],
-   "key": {
-    "f": "#c:ingots/steel",
-    "W": "#c:plates/bronze",
-    "S": "createaddition:copper_spool",
-    "c": "oritech:flux_gate",
-    "b": "oritech:basic_generator_block",
-    "s": "oritech:magnetic_coil",
-    "F": "create:fluid_tank"
-   },
-   "why": "Bronze digester vats (bronze's role: fermenters) and tanks feed the generator (6x3, Act 8)."
-  },
-  {
    "item": "oritech:big_solar_panel_block",
    "id": "oritech:crafting/solar",
    "pattern": [
@@ -222,7 +203,7 @@
    "key": {
     "f": "oritech:flux_gate",
     "U": "oritech:superconductor",
-    "s": "oritech:duratium_ingot",
+    "s": "#c:ingots/duratium",
     "m": "#c:plates/plastic",
     "P": "#c:ingots/platinum",
     "c": "oritech:enderic_compound",
@@ -242,7 +223,7 @@
     " G "
    ],
    "key": {
-    "f": "oritech:duratium_ingot",
+    "f": "#c:ingots/duratium",
     "s": "oritech:overcharged_crystal",
     "m": "oritech:motor",
     "c": "oritech:heisenberg_compensator",
@@ -296,7 +277,7 @@
     "s bb s"
    ],
    "key": {
-    "f": "oritech:duratium_ingot",
+    "f": "#c:ingots/duratium",
     "E": "oritech:magnetic_coil",
     "C": "create:andesite_funnel",
     "P": "oritech:processing_unit",
@@ -321,24 +302,6 @@
     "A": "oritech:advanced_computing_engine"
    },
    "why": "Lead shielding (lead's role) round the reactor's computing engine (6x3, Act 8)."
-  },
-  {
-   "item": "oritech:large_storage_block",
-   "id": "oritech:crafting/bigstorage",
-   "pattern": [
-    "f ss f",
-    "mEccEm",
-    " bbbb "
-   ],
-   "key": {
-    "f": "oritech:magnetic_coil",
-    "s": "oritech:flux_gate",
-    "m": "#c:ingots/steel",
-    "E": "#c:ingots/energite",
-    "c": "oritech:dubios_container",
-    "b": "oritech:advanced_battery"
-   },
-   "why": "A battery bank with energite power bus (energite's role: power parts) (6x3, Act 8)."
   },
   {
    "item": "oritech:laser_mirror",

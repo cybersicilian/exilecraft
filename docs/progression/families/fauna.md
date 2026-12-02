@@ -271,3 +271,81 @@ core for Reflecting).
 Design calls (defaults applied): the trough stays though Quark's was cut as a free farm; limpets keep plain shells
 (#644); tamed wolves still turn into bewereagers at full moon (`tamedWolvesTransform`, the mod's default); the Wicked Mask
 stays as a disguise; Spectralibur stays as the chamber's prize until its modifier exists.
+
+## Purpose audit, 1 Dec 2026 (#1403)
+
+Every flagged fauna item and mob has a call (`check_purpose.py`; the uses below were read in the mods' jars).
+
+- **Verbs written:** Alex's fish oil (tames the bald eagle), ancient dart (a tamed capuchin throws it), mungal spores
+  (a Mungus sheds them and breeds on them), the potted flutter (its bucket), Spawn's dodo translator and bottle of
+  flies; the leaf insect, ant, hamster, iguana, marine iguana, seal, snail, sunfish and treeper (jarred or caged,
+  tamed, bred, ridden or bucketed: each row says which); the octopolis.
+- **Hidden:** `alexsmobs:halo` (a render prop), `alexsmobs:insulated_with_fur` (a tooltip's lang key) and
+  `alexsmobs:warped_mixture`: Alex's Mobs 2.3.0 ships no recipe for it. The Warped Mosco is still reached, because a
+  crimson mosquito that feeds on a Mungus turns into one.
+- **Cut:** the komodo spit bottle and the poisonous essence. Both exist only for brews Alex's Mobs registers on the
+  brewing stand, which the pack cuts for the alchemy bench. The bottle's recipe is off in
+  `recipe_rules/weave_living.json`.
+- **Loot:** the barracuda dropped nothing and has no other job, so it gives fish meal as bone meal
+  (`spawn/loot_table/entities/barracuda.json`). Naturalist's clam (a duplicate that never spawns) gave the hidden
+  `naturalist:clam_meat`; its table now gives `spawn:clam` (`naturalist/loot_table/entities/clam.json`).
+
+## Pillars pass (2026-12-01, #1403)
+
+- **Grappling hook:** kept, with its verb (thrown, it sticks, holds you on its line and pulls you in on a second
+  use). ParCool's hook (gear) is the same job with a fuller swing behind Agility 60; Core is wired to both, so which
+  stays is a call for Ian (gear's notes have the facts).
+- **Same name, different thing:** Species' ichor is the youth potion's base, bottled from the Mammutilation; Tinkers'
+  ichor is a slime.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+`consolidate.py`'s list for fauna: 46 shared names or tags and one dead end. Same thing twice, now one:
+
+- **Catfish and blobfish.** Naturalist's two mobs lost their spawns to Alex's on 29 Nov (#426), but their raw catfish,
+  cooked catfish, blobfish and two buckets stayed `keep` with no source. They are `merge` rows onto Alex's. The cooked
+  catfish recipes are off; the cooked blobfish stays and is cooked from Alex's blobfish (overrides in
+  `data/naturalist/recipe`, since a cooking recipe's ingredient cannot be re-pointed by a swap, #1624); the two mobs'
+  tables give Alex's fish if one comes from a spawn egg.
+- **Silk.** Critters and Companions' silk is Bok's Butterflies' (nature's row; the earlier call shared a `c:silk` tag
+  no recipe read). The jumping spider and the silk cocoon drop it, the grappling hook and silk lead take it, and the
+  1-to-2 string recipe is off. Lost: the hook's anvil repair with silk, which names the old id in code.
+- **Clam chowder.** Spawn's is Crabber's Delight's. Spawn's pot recipe stays and gives Crabber's chowder from a cooked
+  clam, onion, potato and milk, so the pack's clam animal still makes it; its two grid recipes are off.
+- **Fish bones.** Alex's are Tide's fish bone (as Crabber's became on 29 Nov): the skelewag drops it, the pupfish
+  locator takes it, the bone meal recipe is off.
+- **Bronze.** Mobs of Mythology's ingot and block are `merge` rows onto Alloyed's (Almost Unified already unified
+  them; the rows said `keep`). The automaton's table and the two block tables name Alloyed's outright, the cut bronze
+  block (uncraftable once its only input was unified) merges into Alloyed's cut bronze, and the gear's recipe takes
+  `#c:ingots/bronze`. `bronze_block_cut` is a stray item model, not an item: `hide`.
+- **Bananas feed the apes.** `#alexsmobs:bananas` held only Alex's banana; Fish of Thieves' and Oritech's are in it.
+
+Not merged, with the reason: Alex's banana (the leaf drop and the gorilla's foraging name it in code); the river
+pearl beside Alex's Caves' pearl (Act 0 trade good against Act 4 abyssal goods; the otter's drop is code); the two
+sombreros (Core's vanity tag is built on Alex's, Simple Hats' comes from its bags in code); the maracas (each plays
+with its own mob); Spawn's sunflower, a crop that turns with the sun, beside vanilla's and Blooming Nature's.
+The dead end, the automaton gear, already had its verb (`AutomatonEntity` names it with taming and healing).
+The shared names that are different things, and the choices left for Ian, are in the pass's report.
+
+## Sunflower and banana, 1 Dec 2026 (#1403, Ian's cards)
+
+Two of those choices came back by card; they supersede the banana and sunflower lines above.
+
+- **Spawn's sunflower is the seed crop** ("Vanilla's, Spawn's as a crop"). Spawn replaced vanilla's sunflower patch
+  with its own in every biome that lists it: the biome modifier `spawn:replace_sunflowers` (type
+  `spawn:replace_feature`), on while its config `vanilla_changes.sunflower_replacement` is true, the default; the pack
+  ships no `spawn-server.toml`. The data pack switches the modifier off at its own id
+  (`data/spawn/neoforge/biome_modifier/replace_sunflowers.json`, `neoforge:none`), so sunflower plains grow vanilla's
+  sunflower (Blooming Nature's side is in letsdo.md) and nothing places Spawn's. It stays, with rows of its own:
+  `spawn:sunflower` (verb: grow; it turns with the sun and sets seeds each morning, picked by hand) and
+  `spawn:sunflower_seeds` (verb: plant). The first seeds come from Spawn's own recipe, two vanilla sunflowers for
+  three seeds; after that the crop feeds itself. It still shares vanilla's name "Sunflower": the rename is the
+  coordinator's (the report proposes one).
+- **The banana is Alex's** ("Alex's Mobs' banana"). `alexsmobs:banana` has its own row and the pack's food row;
+  Fish of Thieves' and Oritech's merge into it (food.md, late-tech.md). Gorillas and capuchins take it natively
+  (`#alexsmobs:bananas`, which the jar fills from `#c:crops/banana` and `#c:fruits/banana`); the pack's addition to
+  that tag stays only so a banana of a merged id already held still feeds and slices. Alex's loot modifier
+  `alexsmobs:banana_drop` already sheds a banana from `minecraft:blocks/jungle_leaves` (one in 200 by its default
+  config, never with Silk Touch or shears), so the pack's jungle leaves table lost its own banana pool (vanilla.md).
+  The pack's jungle canopy is Dynamic Trees leaves with their own loot table, and `#alexsmobs:drops_bananas` holds only
+  `minecraft:jungle_leaves`, so the leaf drop and the gorilla's foraging rarely fire: the banana plant is the source.

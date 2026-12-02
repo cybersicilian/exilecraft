@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "exile_frontier:wither/silicon",
+  "display": {
+    "icon": {
+      "id": "ae2:logic_processor"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.processor"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.processor.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "ae2:logic_processor|ae2:calculation_processor|ae2:engineering_processor",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

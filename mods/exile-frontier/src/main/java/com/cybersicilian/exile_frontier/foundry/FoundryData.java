@@ -8,8 +8,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import org.jetbrains.annotations.Nullable;
 
 /** Foundry construction and progression flags, saved in the original Frontier data file. */
 public final class FoundryData extends SavedData {
@@ -20,8 +25,10 @@ public final class FoundryData extends SavedData {
     private boolean foundryBuilt;
     private long keeperPos;
     private long descentPos;
-    private long netherLanding;
-    /** Whether the Descent's floor is open (a see-through drop into the Nether) rather than the gate. */
+    private long landing;
+    /** The layer the landing was built in ({@link Below}); saves from before the Undergarden landing had the Nether. */
+    private ResourceKey<Level> landingDimension = Level.NETHER;
+    /** Whether the Descent's floor is open (a see-through drop into the layer below) rather than the gate. */
     private boolean descentOpen;
     /** Keeper's Seal blocks still standing, broken when the Keeper falls. */
     private final java.util.List<Long> seals = new java.util.ArrayList<>();
@@ -86,13 +93,25 @@ public final class FoundryData extends SavedData {
         return BlockPos.of(descentPos);
     }
 
-    /** Where the Descent lets you out in the Nether, or null before the landing is built. */
-    public BlockPos netherLanding() {
-        return netherLanding == 0L ? null : BlockPos.of(netherLanding);
+    /** Where the Descent lets you out, or null before any landing is built. Its layer is {@link #landingDimension}. */
+    @Nullable
+    public BlockPos landing() {
+        return landing == 0L ? null : BlockPos.of(landing);
     }
 
-    public void recordNetherLanding(BlockPos landing) {
-        netherLanding = landing.asLong();
+    public ResourceKey<Level> landingDimension() {
+        return landingDimension;
+    }
+
+    /** The landing if it was built in this layer, else null: a landing left in another layer is stale. */
+    @Nullable
+    public BlockPos landingIn(ResourceKey<Level> dimension) {
+        return dimension == landingDimension ? landing() : null;
+    }
+
+    public void recordLanding(ResourceKey<Level> dimension, BlockPos at) {
+        landingDimension = dimension;
+        landing = at.asLong();
         setDirty();
     }
 
@@ -115,7 +134,8 @@ public final class FoundryData extends SavedData {
         tag.putBoolean("FoundryBuilt", foundryBuilt);
         tag.putLong("KeeperPos", keeperPos);
         tag.putLong("DescentPos", descentPos);
-        tag.putLong("NetherLanding", netherLanding);
+        tag.putLong("Landing", landing);
+        tag.putString("LandingDimension", landingDimension.location().toString());
         tag.putBoolean("DescentOpen", descentOpen);
         tag.putLongArray("Seals", seals.stream().mapToLong(Long::longValue).toArray());
         tag.putInt("FoundryTop", foundryTop);
@@ -132,7 +152,14 @@ public final class FoundryData extends SavedData {
         data.foundryBuilt = tag.getBoolean("FoundryBuilt");
         data.keeperPos = tag.getLong("KeeperPos");
         data.descentPos = tag.getLong("DescentPos");
-        data.netherLanding = tag.getLong("NetherLanding");
+        // Saves from before #1573 named it NetherLanding and had no dimension: those landings are in the Nether.
+        data.landing = tag.contains("Landing", Tag.TAG_LONG) ? tag.getLong("Landing") : tag.getLong("NetherLanding");
+        if (tag.contains("LandingDimension", Tag.TAG_STRING)) {
+            ResourceLocation id = ResourceLocation.tryParse(tag.getString("LandingDimension"));
+            if (id != null) {
+                data.landingDimension = ResourceKey.create(Registries.DIMENSION, id);
+            }
+        }
         data.descentOpen = tag.getBoolean("DescentOpen");
         for (long seal : tag.getLongArray("Seals")) {
             data.seals.add(seal);

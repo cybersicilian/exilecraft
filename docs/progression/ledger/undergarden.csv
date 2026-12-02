@@ -151,12 +151,12 @@ undergarden,mob:undergarden:brute,Brute,mob,4,forests and fields; level band 28-
 undergarden,mob:undergarden:dweller,Dweller,mob,4,forests and smog spires; level band 28-36,,,,loot,datapack,,rideable; steered with an underbean on a stick; bestiary page in Exile Core
 undergarden,mob:undergarden:greater_dweller,Greater Dweller,mob,4,the depths; level band 28-36,,,,loot,datapack,,rideable; bestiary page in Exile Core
 undergarden,mob:undergarden:gloomper,Gloomper,mob,4,forests and bogs; level band 28-36,,,,loot,datapack,,food; bestiary page in Exile Core
-undergarden,mob:undergarden:gwib,Gwib,mob,4,the ancient and icy seas; level band 28-36,,,,loot,datapack,,hostile in water; bestiary page in Exile Core
+undergarden,mob:undergarden:gwib,Gwib,mob,4,the ancient and icy seas; level band 28-36,,,,loot,datapack,,"hostile in water; drops raw gwibling, 1 to 3, cooked if it dies burning (it dropped nothing: undergarden:entities/gwib, #1403); bestiary page in Exile Core"
 undergarden,mob:undergarden:gwibling,Gwibling,mob,4,the ancient and icy seas; level band 28-36,,,,loot,datapack,,food; bucketable; bestiary page in Exile Core
 undergarden,mob:undergarden:mog,Mog,mob,4,forests and fields; level band 28-36,,,,loot,datapack,,mogmoss; bestiary page in Exile Core
 undergarden,mob:undergarden:smog_mog,S'Mog,mob,4,smog spires and the barren abyss; level band 28-36,,,,loot,datapack,,blue mogmoss; bestiary page in Exile Core
 undergarden,mob:undergarden:muncher,Muncher,mob,4,everywhere; level band 28-36,,,,loot,datapack,,bestiary page in Exile Core
-undergarden,mob:undergarden:nargoyle,Nargoyle,mob,4,everywhere; level band 28-36,,,,loot,datapack,,bestiary page in Exile Core
+undergarden,mob:undergarden:nargoyle,Nargoyle,mob,4,everywhere; level band 28-36,,,,loot,datapack,,"drops leather, 0 to 2, as the dweller and gloomper do (it dropped nothing: undergarden:entities/nargoyle, #1403); bestiary page in Exile Core"
 undergarden,mob:undergarden:scintling,Scintling,mob,4,"forests, bogs and seas; level band 28-36",,,,loot,datapack,,leaves goo; bestiary page in Exile Core
 undergarden,mob:undergarden:sploogie,Sploogie,mob,4,everywhere; level band 28-36,,,,loot,datapack,,bestiary page in Exile Core
 undergarden,mob:undergarden:stoneborn,Stoneborn,mob,4,forests and fields; level band 28-36,,,,loot,datapack,,"trades in regalium (#617, the mechanic row below); bestiary page in Exile Core"

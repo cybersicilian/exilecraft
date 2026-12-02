@@ -1,0 +1,33 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 308.0 attempts on the ball at spacing 40: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terramity"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "terramity:mudhut",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 37601474,
+    "spacing": 40,
+    "separation": 12,
+    "spread_type": "triangular",
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "mods/terramity/src/main/resources/data/terramity/worldgen/structure_set/mudhut.json",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spread_type": "triangular",
+      "salt": 37601474,
+      "spacing": 40,
+      "separation": 12
+    }
+  }
+}

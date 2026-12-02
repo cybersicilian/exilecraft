@@ -1,0 +1,139 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:pillager_outpost",
+    {
+      "id": "minecraft:pillager_outpost_dark_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:pillager_outpost_forest",
+      "required": false
+    },
+    {
+      "id": "minecraft:pillager_outpost_mangrove",
+      "required": false
+    },
+    {
+      "id": "minecraft:pillager_outpost_swamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:woodland_mansion",
+      "required": false
+    },
+    "minecraft:bastion_remnant",
+    {
+      "id": "nova_structures:illager_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_hideout",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_manor",
+      "required": false
+    },
+    {
+      "id": "nova_structures:deepslate_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_outstation",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_donjon",
+      "required": false
+    },
+    {
+      "id": "nova_structures:skeleton_camp_crimson",
+      "required": false
+    },
+    {
+      "id": "nova_structures:skeleton_camp_soul",
+      "required": false
+    },
+    {
+      "id": "nova_structures:skeleton_camp_warped",
+      "required": false
+    },
+    {
+      "id": "nova_structures:skeleton_camp_waste",
+      "required": false
+    },
+    {
+      "id": "nova_structures:stray_fort",
+      "required": false
+    },
+    {
+      "id": "aquamirae:pirate_outpost",
+      "required": false
+    },
+    {
+      "id": "aquamirae:pirate_shelter",
+      "required": false
+    },
+    {
+      "id": "aquamirae:pirate_ship",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/base_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/claw_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/farm_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/offshore_platform_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/pillager_old_camp",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/pillager_weapons",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/ship_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/street_vendor_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/water_reservoir_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/well_pillager_medium",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/well_pillager_small",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/abandoned_castle_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/pillager_mansion",
+      "required": false
+    }
+  ]
+}

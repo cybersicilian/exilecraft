@@ -88,7 +88,7 @@
     "seed_crop": {
       "parent": "sprinkler",
       "after": [
-        "exile_frontier:wither/root"
+        "exile_frontier:ender_dragon/root"
       ],
       "frame": "goal",
       "icon": "mysticalagriculture:iron_essence",

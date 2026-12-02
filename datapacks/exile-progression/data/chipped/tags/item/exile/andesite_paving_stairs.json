@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:andesite_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_paver_stairs",
+      "required": false
+    }
+  ]
+}

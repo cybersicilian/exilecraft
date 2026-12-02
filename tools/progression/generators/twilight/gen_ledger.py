@@ -101,7 +101,12 @@ for w in ("twilight_oak", "canopy", "dark", "time", "transformation", "mining", 
           notes="Wave 3: TF wood chests merged into the vanilla chest (Quark's variant chests are cut the same way). Recipes off; the block drops the vanilla chest. FramedBlocks' framed chest gives a chest a look")
 R(T + "darkwood_sapling", 5, "keep", kind="block", notes="Dark forest")
 R(T + "hardened_dark_leaves", 5, "keep", kind="block", notes="Dark forest canopy roof")
-R(T + "dark_oak_banister", 0, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak")
+# Ian, 2026-12-01, by card: the vanilla-wood banisters are looks of Macaw's railing at a Chipped bench (the groups
+# chipped:exile/<wood>_railing, with Dusty Decorations' banisters); bamboo has no railing and stays crafted.
+for _wood in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "crimson", "warped", "cherry", "vangrove"):
+    R(T + _wood + "_banister", 0, "recipe", gate="A look of the railing: made from it at a Chipped bench", kind="block",
+      station="chipped:carpenters_table", skill="construction",
+      notes="verb: a look of Macaw's railing for its wood (Ian, 2026-12-01, by card); its slab-and-stick recipe is off")
 R(T + "dark_oak_drying_rack", 0, "keep", gate="Logs and string at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak")
 R(T + "canopy_bookshelf", 4, "keep", kind="block", station="exile:carpentry_bench", skill="construction", notes="Only canopy has bookshelves and windows in TF")
 R(T + "rainbow_oak_*", 4, "keep", kind="block", notes="Rainbow oak leaves and sapling (no own wood)")
@@ -167,6 +172,13 @@ for g in ("raspberry*", "blueberry*", "blackberry*", "maloberry*", "duskberry*",
         continue
     R(T + g, 4, "keep", kind="item", skill="farming", nm="TF wild plants and berries",
       notes="Foraged in TF; foods in exile/foods/twilightforest.json; bushes harvest by right click (RightClickHarvest)")
+# One blueberry (#1403, rule 1, as the island mango of #1314): the Twilight bush stays and gives Fruits Delight's fruit
+R(T + "blueberry", 4, "merge", gate="None: the Twilight blueberry bush gives Fruits Delight's blueberry", kind="item", skill="farming",
+  rep="fruitsdelight:blueberry",
+  notes="Rule 1 (#1403): the same fruit twice. The bush's berry table gives Fruits Delight's (twilightforest/loot_table/blocks/blueberry_bush_berries.json); "
+        "no recipe named this id, only tags. Its food row in exile/foods/twilightforest.json is dead")
+R(T + "blueberry_bush", 4, "keep", kind="block", skill="farming",
+  notes="Foraged in TF; harvested by right click (RightClickHarvest) for Fruits Delight's blueberry: one blueberry (#1403)")
 for g in ("raw_venison", "cooked_venison", "shika_senbei", "stale_bread"):
     R(T + g, 4, "keep", kind="item", station="exile:kitchen", skill="cooking", nm="TF meats and meals")
 R(T + "boarkchop", 4, "hide", kind="item", station="exile:kitchen", skill="cooking", nm="TF meats and meals", mech="none",
@@ -238,12 +250,12 @@ R(T + "magic_map_focus", 4, "hook", kind="item", station="exile:survey_desk", sk
 R(T + "maze_map", 5, "hook", kind="item", rep=HOOKMAP, notes="Shows the Labyrinth; becomes a Ledger map layer")
 R(T + "filled_maze_map", 5, "hook", kind="item", rep=HOOKMAP)
 R(T + "maze_map_focus", 5, "hook", kind="item", rep=HOOKMAP, notes="Minotaur drop")
-R(T + "ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50)", notes="Maze map plus diamond, gold and iron blocks")
-R(T + "filled_ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50)")
+R(T + "ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50; #961)", notes="Maze map plus diamond, gold and iron blocks")
+R(T + "filled_ore_map", 5, "hook", kind="item", rep="Ledger map with the Resonance theodolite (Exploration 50; #961)")
 R(T + "ore_meter*", 4, "hook", kind="item", rep="Resonance theodolite (Exploration 50, Exile Core #19)", notes="Counts ores around you; the survey tools take the job. Hollow hill loot")
 for t in ("travellers_belt", "travellers_boots", "travellers_gloves", "travellers_goggles", "travellers_vest", "travellers_wings"):
     R(T + t, 5, "hook", gate="Tanned leather at the loom", kind="item", station="exile:loom", skill="tailoring", level=30,
-      rep="magic accessories (magic.md), draughts and Tailoring perks",
+      rep="magic accessories (magic.md), draughts and Tailoring perks (#961)",
       notes="Curios accessories with TF modifiers (double jump, glide, step-up, water walk, night vision...). Overlap draughts, Tailoring perks and magic accessories: design call. XP-bottle auto-repair modifiers removed")
 
 # ------------------------------------------------------------ gear (rule 6)
@@ -322,7 +334,7 @@ R("mechanic:twilightforest:legacy_ores", 4, "worldgen", kind="mechanic", gate="W
 R("mechanic:twilightforest:hollow_hill_ores", 4, "worldgen", kind="mechanic",
   notes="Ore stalactites in hollow hills kept (finite structure treasure, ores of Acts 0-4); diamond and emerald stalactites removed from large hills", nm="Hollow hill stalactites")
 R("mechanic:twilightforest:oreberries", "-", "cut", kind="mechanic", rep="datapacks/exile-ores", notes="Oreberry placed features removed by biome modifier remove_tf_ores", nm="Oreberry bushes")
-R("mechanic:twilightforest:traveller_modifiers", 5, "hook", kind="mechanic", rep="magic accessories (magic.md)", notes="travellers_gear_modifier recipes kept except auto_repair (XP bottle, rule 8)", nm="Traveller's gear modifiers")
+R("mechanic:twilightforest:traveller_modifiers", 5, "hook", kind="mechanic", rep="magic accessories (magic.md; #961)", notes="travellers_gear_modifier recipes kept except auto_repair (XP bottle, rule 8)", nm="Traveller's gear modifiers")
 R("mechanic:twilightforest:tree_felling", 4, "keep", kind="mechanic", gate="Any axe",
   notes="Recorded exception (nature, wave 2): no Dynamic Trees addon exists for TF on 1.21.1, so TF trees fell block by block. TF wood is still finite: saplings come from loot and leaves, the dimension does not regrow", nm="TF trees are not dynamic")
 for vw in ("acacia_log", "birch_log", "cherry_log", "crimson_stem", "dark_oak_log", "jungle_log", "mangrove_log", "oak_log", "spruce_log", "warped_stem"):
@@ -349,6 +361,9 @@ VERB = {"naga_courtyard": LAIR.format("Naga's courtyard"), "hollow_tree": TREE, 
         "rising_zombie": "rolls the zombie's table (rotten flesh, the kitchen's dog food, #1237)",
         "adherent": "drops ink sacs (#1237): alchemy's ink and Create's milling"}
 LOOT_MOBS = {"adherent"}
+# No biome, structure or spawner places them in TF 4.8 (the index's worldgen names neither), and the roving cube has no
+# egg: unfinished mobs with no drop and no job, so they are hidden, not kept (#1403)
+UNSPAWNED = {"harbinger_cube", "roving_cube"}
 
 
 def verbed(key, notes):
@@ -379,7 +394,7 @@ def has_page(m):
 for act, ms in MOBS.items():
     for m in ms:
         page = "Bestiary page (#362)." if has_page(m) else "No natural spawn in TF 4.8, so no bestiary page."
-        R("mob:twilightforest:" + m, act, "loot" if m in LOOT_MOBS else "keep", kind="mob",
+        R("mob:twilightforest:" + m, act, "hide" if m in UNSPAWNED else "loot" if m in LOOT_MOBS else "keep", kind="mob",
           notes=verbed(m, f"Level band {BAND[act]}. {page} {SPECIAL.get(m, '')}".strip()))
 BOSSES = [("naga", 4, 26, "Naga scale, trophy. Opens the Lich tower (progress_naga)"),
           ("lich", 4, 30, "Exanimate essence, ender pearls, trophy (scepters and gold gear removed). Opens swamp, dark forest, snowy forest"),

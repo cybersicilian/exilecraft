@@ -42,7 +42,7 @@ hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
 
 [[files]]
 file = "config/aether-server.toml"
-hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
+hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
 file = "config/alexscaves-general.toml"
@@ -62,11 +62,15 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "383465e948384c0dcb16aa22d824e1ee6c756d968a49414cdee8923a588e2053"
+hash = "0740a05c04270bbadc11db583eed444599913deabfaf8be56c3dc8e160c95204"
 
 [[files]]
 file = "config/alpinewhispers-common.toml"
 hash = "8f7531452044224889b8e1569a1b3d235717d9524c7727cc5a662c24a515dc04"
+
+[[files]]
+file = "config/amc.json"
+hash = "c15a1b29adb4f42e56506a174bda880ff8b86b9262d6dcfc5eeb720bd5443d8d"
 
 [[files]]
 file = "config/amcdelight.json"
@@ -83,6 +87,10 @@ hash = "5108926f12383eda9a1bfb05af62e0413e5531712be22187f92daf1d7e7816ba"
 [[files]]
 file = "config/apothic_spawners.cfg"
 hash = "89c7d8a0931ba344eefb4f464d2910bcf79e8a13cdc1323cb96d649b28076687"
+
+[[files]]
+file = "config/appleskin-client.toml"
+hash = "74460eed2dc33a2eebad8f8ac2ffbe6996bdcffe356348a4f60cc59ef8eaef6d"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
@@ -161,18 +169,6 @@ file = "config/bettermineshafts-neoforge-1_21.toml"
 hash = "21bee08f322e5aa071899dca391d318c554adced8350a63dc3792627664cfa8e"
 
 [[files]]
-file = "config/betterstrongholds/neoforge-1_21/armorstands.json"
-hash = "b932d429062bc1c75cb8f3c4b7894ff999ff3c1ca3d10224acb683cbadbd9d25"
-
-[[files]]
-file = "config/betterstrongholds/neoforge-1_21/itemframes.json"
-hash = "60f7eef07380cecb9070769f46487d17584a368e4c5a332070a9c9d194ccbfc0"
-
-[[files]]
-file = "config/betterstrongholds/neoforge-1_21/ores.json"
-hash = "81cd1f1313f5649b8a80172f23cdc79f5b082773d8a959200b3bd1590882013d"
-
-[[files]]
 file = "config/bits_n_bobs-common.toml"
 hash = "eb923879b71551e0e8b4e79dbb34ef6671e03b1523d30854a92d0632911a20bd"
 
@@ -203,6 +199,10 @@ hash = "ea532eb9f54e6df0192a7e3399f37445e3200d7dcc231e6f01c0f62190b38e87"
 [[files]]
 file = "config/copycats-common.toml"
 hash = "cf6db785660e4af9d1e02845b8d627ad91ad3f1fe80d597cc03aefe6664d0932"
+
+[[files]]
+file = "config/cosycritters.json"
+hash = "ead9b38716d6d7683d9c5025e7b4ee374200b7ef43cdecfd49624ae464249203"
 
 [[files]]
 file = "config/crabbersdelight-common.toml"
@@ -305,6 +305,10 @@ file = "config/drippyloadingscreen/options.txt"
 hash = "473320dd51cd0337c49cd73a56c709b58113630ebcac74f78709050649c3bf86"
 
 [[files]]
+file = "config/dropthemeat-common.toml"
+hash = "e4e680ebdf5ea38575f64ce32f655f8132dba9a5d9fbfba13e7ef6d1c6e93473"
+
+[[files]]
 file = "config/dynamictrees-common.toml"
 hash = "6cb62d9431d9a5ed243713da1d31481bbdeeec5e2aae652519432b8b1688c775"
 
@@ -330,11 +334,11 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "1d0bcbb0f735b3c0efba7b1ce6e1ed8f47f2c1dd589252b4079e4a74eba5f5d6"
+hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "80a97c804d4cb30b7163b05f51784294237815c1954311fe896839ca77310a5c"
+hash = "ab42f46dc00d5379908d3fd906f32126db96d9b0f9b62dfa9ae99d1b28a12976"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -490,7 +494,11 @@ hash = "c66ce679d342b4a67ed7fda7d6b305033e5557f373b74533a7bbec0294250333"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
-hash = "f9e40cbddcf666512db0f05911ac87510a9ea5fd1637de578b6c2e4d7e9e4191"
+hash = "b484c5784941cfa832d59ef5b4cc923bd29a20e07e04587c334cb7f05eb5286e"
+
+[[files]]
+file = "config/mysticalagradditions-common.toml"
+hash = "d619efe93793a78fb6012554a80536b590f9f06ad8cd733c4532dab44a45b263"
 
 [[files]]
 file = "config/mysticalagriculture-common.toml"
@@ -553,6 +561,10 @@ file = "config/rightclickharvest.json5"
 hash = "3b24a0a102084fb06c33f2bf8e231d4b2438c36c95161102dd5092f62ed4ec5d"
 
 [[files]]
+file = "config/rocketnautics-client.toml"
+hash = "e16d9a8fa95d99da45f1e6dc644a8da523dc3dd39a65940639c6f8db7ac6a8c7"
+
+[[files]]
 file = "config/rusticdelight-common.toml"
 hash = "665d686c1db45d75f9929547ca3578bbdf72244c6d0abfdc0fa7b8f2c9681b95"
 
@@ -566,7 +578,7 @@ hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "6e786a4e33f1355eeb0b64d06d564b982b3f053e0f5e22652a91c69f8a5155b5"
+hash = "f6901033e11175fdf6e72700893e0f8816c681f4862a6cc00593bae722454226"
 
 [[files]]
 file = "config/serilum/healingcampfire.json"
@@ -631,6 +643,10 @@ hash = "4d0db7298ac27d5a2bf39bacab395ba781f90b9e11bec9e6eccb218ed70c728c"
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
+
+[[files]]
+file = "config/via_romana.json"
+hash = "aa1f630c8b968d95dd256aaa164c837b4b6252dad68c0053e28f245ba63149a0"
 
 [[files]]
 file = "config/vinery-common.toml"
@@ -1060,6 +1076,11 @@ hash = "8ff227007d3ea2f499193f04410000892bcc35b87572ae74d3f19494c6572368"
 metafile = true
 
 [[files]]
+file = "mods/cosy-critters.pw.toml"
+hash = "b3035edda00323cd2439177ee1e8df738a9ceae12428a4fc7233293269323672"
+metafile = true
+
+[[files]]
 file = "mods/crabbers-delight.pw.toml"
 hash = "6561e381b08dab5643dfc7bff8f2b60df1f2e2e4078c83fa0ead4978266ec37a"
 metafile = true
@@ -1295,11 +1316,6 @@ hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
 metafile = true
 
 [[files]]
-file = "mods/create-transcontinental.pw.toml"
-hash = "607ae25240feec6fe72c583f11d23879a24573dada59c31cb8202f8fc678c9b6"
-metafile = true
-
-[[files]]
 file = "mods/create-ultimate-factory.pw.toml"
 hash = "34d808989e71221b8e01a44bc8031f20af1c94981acb0cba4669e0e58be69629"
 metafile = true
@@ -1417,6 +1433,11 @@ metafile = true
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
 hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
+metafile = true
+
+[[files]]
+file = "mods/dropthemeat.pw.toml"
+hash = "bde20c7452b5a848cc0f589c7115783cf96af1018c0a5f490b12f53490620abe"
 metafile = true
 
 [[files]]
@@ -1742,6 +1763,11 @@ metafile = true
 [[files]]
 file = "mods/healing-campfire.pw.toml"
 hash = "40d864c1d08edc2cc41ad9e58803c22e23f20309932b4ac0726e0a99348cbe9d"
+metafile = true
+
+[[files]]
+file = "mods/hexalia.pw.toml"
+hash = "3bc8e83b932b51c32a0023741ab96b6c99c6c004f93094a1388bf5e872a1d10d"
 metafile = true
 
 [[files]]
@@ -2530,11 +2556,6 @@ hash = "1d277d4c4d8f3abc49176d3b029584b70d92dcb9b89cf2cf6094e674fe9885c8"
 metafile = true
 
 [[files]]
-file = "mods/streams-reflowing.pw.toml"
-hash = "2d411b12c4877129c1b17963fb7b106c0311d87719b4dff8e5639e947f0454f5"
-metafile = true
-
-[[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "aa89e067824ca42d818a81a6d02ce5296ce662d834c35dd2ff0d81189d3bc3f9"
 metafile = true
@@ -2635,8 +2656,18 @@ hash = "05f280748ecd74aea874048cc874bf2b6867b3040c35ba3498fb1182025c3115"
 metafile = true
 
 [[files]]
+file = "mods/underground-bunkers.pw.toml"
+hash = "cc5cc5b5929b6f0dce6262c5bb9ab2e451289505bcabf1b5eb997fc4fb55b8f3"
+metafile = true
+
+[[files]]
 file = "mods/variants-and-ventures.pw.toml"
 hash = "43617b75841f752c123f45701c7f3d6f99275815f13e821c4fe14dd62ce8154e"
+metafile = true
+
+[[files]]
+file = "mods/via-romana.pw.toml"
+hash = "84ee5161f2e8c3a50c976ee94f900025de6f0b7bcb88999462f44ff2f9bb5d79"
 metafile = true
 
 [[files]]
@@ -2705,11 +2736,6 @@ hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
 metafile = true
 
 [[files]]
-file = "mods/yungs-better-strongholds.pw.toml"
-hash = "03084966c05070b5c4b17cd89234f3c0d813940a2d76b405a6699deac10a0ab8"
-metafile = true
-
-[[files]]
 file = "mods/yungs-better-witch-huts.pw.toml"
 hash = "9854b699d5a067c46ac99b1dedeeb529bff3fc18dd079e29b438c4cbf9725f68"
 metafile = true
@@ -2726,4 +2752,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "e4a0cb1ad3481c842798bebb6cca64b0a14a54d7dc85d31c48f2887352b0f2ff"
+hash = "1e65aa84742844cd2ce17618a1fbf2f0584e215d07f1c1d95ee694324163fefa"

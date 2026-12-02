@@ -14,9 +14,11 @@ assets/exile_core/systema.json, the client's copy of every name for the Latin li
 
   python3 tools/bestiary/gen_systema.py              write the JSON
   python3 tools/bestiary/gen_systema.py --check      exit 1 if the JSON is stale
-  python3 tools/bestiary/gen_systema.py --coverage pack-run/server/mods [more dirs or jars]
-                                                     list mobs (entities with a spawn egg) in those jars
-                                                     that have no name
+  python3 tools/bestiary/gen_systema.py --coverage pack-run/server/mods [more dirs or jars] [--log latest.log]
+                                                     list creatures in those jars that have no name: every
+                                                     entity with a spawn egg, plus (with --log, a pack boot's
+                                                     log) every non-MISC entity type the game registered,
+                                                     which catches creatures that have no spawn egg
 """
 import csv
 import json
@@ -31,11 +33,26 @@ ROOT = HERE.parents[1]
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/taxonomy"
 TOOLTIPS = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/systema.json"
 NAME = re.compile(r"[A-Z][a-z]+ [a-z]+(-[a-z]+)?( [a-z]+(-[a-z]+)?)?")
-# Entities with a spawn egg that are not creatures, so the coverage check skips them.
+# Entities with a spawn egg, or a creature's mob category, that are not creatures: the coverage check skips them.
+# Ian (2026-12-01): every creature gets a name, not every entity.
 NOT_MOBS = {
     "create_addon:sit": "a seat",
     "create_addon:potato_entity": "a seat",
+    "naturalist:lizard_tail": "a lizard's shed tail",
+    "superbwarfare:target": "a shooting target",
+    "superbwarfare:dps_generator": "a damage-test dummy",
+    "superbwarfare:steel_coil": "a rolling steel coil",
+    "goety:quick_growing_vine": "a spell-grown vine wall",
+    "goety:quick_growing_kelp": "a spell-grown kelp wall",
+    "goety:obsidian_monolith": "a summoned obsidian pillar",
+    "goety:glacial_wall": "a summoned ice wall",
+    "goety:totemic_wall": "a summoned totem wall",
+    "goety:totemic_bomb": "a summoned totem that explodes",
+    "goety:spider_egg": "a Brood Mother's egg on a fuse",
+    "goety:extra_servant": "a datapack shell that wears another mob",
 }
+# Exile Core's bestiary logs every non-MISC entity type without a page in one line at each reload.
+LIVING_LINE = re.compile(r"Bestiary: \d+ living entity types have no page:(.*)")
 
 
 def load():
@@ -90,7 +107,7 @@ def render(genera, species, flora=None):
 
 
 def mobs_in(paths):
-    """Entity ids that have a spawn egg in the jars' en_us lang files: the pack's definition of a mob."""
+    """Entity ids that have a spawn egg in the jars' en_us lang files, or a bestiary page in the jars."""
     found = set()
     jars = [j for p in map(Path, paths) for j in ([p] if p.suffix == ".jar" else sorted(p.glob("*.jar")))]
     for jar in jars:
@@ -99,6 +116,13 @@ def mobs_in(paths):
         except zipfile.BadZipFile:
             continue
         for n in z.namelist():
+            page = re.fullmatch(r"data/([^/]+)/exile/bestiary/(.+)\.json", n)
+            if page:
+                try:
+                    found.add(json.loads(z.read(n)).get("entity") or f"{page.group(1)}:{page.group(2)}")
+                except (ValueError, AttributeError):
+                    found.add(f"{page.group(1)}:{page.group(2)}")
+                continue
             if not re.fullmatch(r"assets/[^/]+/lang/en_us\.json", n):
                 continue
             try:
@@ -115,6 +139,19 @@ def mobs_in(paths):
     return found, {j.name for j in jars}
 
 
+def living_in(logs):
+    """Non-MISC entity types (the game's creatures) that a boot logged as having no bestiary page.
+
+    Creatures with a page are left out of that line; mobs_in reads the pages from the jars instead."""
+    found = set()
+    for log in logs:
+        for line in Path(log).read_text(errors="ignore").splitlines():
+            m = LIVING_LINE.search(line)
+            if m:
+                found |= set(m.group(1).split())
+    return found
+
+
 def main(argv):
     genera, species, problems = load()
     flora, flora_problems = load_flora(genera)
@@ -123,10 +160,14 @@ def main(argv):
         print("problem:", p)
     files = render(genera, species, flora)
     if "--coverage" in argv:
-        mobs, _ = mobs_in(argv[argv.index("--coverage") + 1:])
+        args = argv[argv.index("--coverage") + 1:]
+        logs = [args[i + 1] for i, a in enumerate(args) if a == "--log"]
+        mobs, _ = mobs_in([a for i, a in enumerate(args) if a != "--log" and (i == 0 or args[i - 1] != "--log")])
+        living = living_in(logs)
         named = {f"{ns}:{p}" for ns, names in species.items() for p in names}
-        unnamed = sorted(mobs - named - NOT_MOBS.keys())
-        print(f"{len(mobs)} mobs with spawn eggs in the scanned jars; {len(unnamed)} without a name")
+        unnamed = sorted((mobs | living) - named - NOT_MOBS.keys())
+        print(f"{len(mobs)} mobs with spawn eggs in the scanned jars, {len(living - mobs)} more creatures from the logs;"
+              f" {len(unnamed)} without a name")
         for e in unnamed:
             print("  unnamed:", e)
         return 1 if unnamed or problems else 0

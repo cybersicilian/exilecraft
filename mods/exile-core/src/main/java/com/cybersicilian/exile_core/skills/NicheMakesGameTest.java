@@ -6,11 +6,13 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.UUID;
 import java.util.Set;
 import com.cybersicilian.exile_core.event.NicheMods;
+import com.cybersicilian.exile_core.event.TrainBuilders;
 import static com.cybersicilian.exile_core.skills.SkillsGameTest.gains;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -166,7 +168,7 @@ public final class NicheMakesGameTest {
     @GameTest(template = "empty")
     public static void runningAProgramYouWroteTrainsProgramming(GameTestHelper helper) {
         gains(helper, "nm_prog", skill("programming"), 1, p -> {
-            ProgramAuthors.written(p.getServer(), 9001, "/hello.lua", p.getUUID());
+            ProgramAuthors.written(p.getServer(), 9001, "/hello.lua", Characters.id(p));
             ProgramAuthors.ran(p.getServer(), 9001, "hello.lua");
         });
     }
@@ -177,7 +179,7 @@ public final class NicheMakesGameTest {
         ServerPlayer p = MockPlayers.join(helper, "nm_prog2");
         Skill programming = skill("programming");
         var server = p.getServer();
-        ProgramAuthors.written(server, 9002, "lib/turtle_dig", p.getUUID());
+        ProgramAuthors.written(server, 9002, "lib/turtle_dig", Characters.id(p));
         ProgramAuthors.carried(server, 9002, "lib/turtle_dig", "dig", true);
         ProgramAuthors.ran(server, 9003, "dig");
         ProgramAuthors.ran(server, 9002, "unwritten.lua");
@@ -216,13 +218,14 @@ public final class NicheMakesGameTest {
     /** Create's ScheduleRuntime and Train, as far as {@link NicheMods#trainStopped} reads them (public fields by name). */
     public static final class Runtime { public Train train = new Train(); }
 
-    public static final class Train { public UUID owner; }
+    public static final class Train { public UUID id = UUID.randomUUID(); public UUID owner; }
 
     @GameTest(template = "empty")
     public static void aScheduledStopTrainsLogistics(GameTestHelper helper) {
         gains(helper, "nm_train", skill("logistics"), 1, p -> {
             Runtime run = new Runtime();
             run.train.owner = p.getUUID();
+            TrainBuilders.built(p.getServer(), run.train.id, run.train.owner);
             NicheMods.trainStopped(run);
         });
     }

@@ -22,6 +22,6 @@
         "features": ["conifer_topper", {"name": "mound", "properties": {"mound_cutoff_radius": 999}}, "clear_volume", "podzol"]}}
   },
   "pods": {
-    "latex_tap": {"minimum_radius": 3, "extra": {"can_bone_meal": false}, "ages": [null, null, {"texture": "exile_wilderness:block/rubber_log_weeping", "uv": [10, 8, 13, 14], "size": [3, 6]}]}
+    "latex_tap": {"name": "Rubber Tap Point", "minimum_radius": 3, "extra": {"can_bone_meal": false}, "ages": [null, null, {"texture": "exile_wilderness:block/rubber_log_weeping", "uv": [10, 8, 13, 14], "size": [3, 6]}]}
   }
 }

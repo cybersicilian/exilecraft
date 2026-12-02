@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.W;
+import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
@@ -56,7 +56,7 @@ final class HomePage {
         LedgerView.Home h = c.view().home();
         int rowTop = c.top() + 20;
         int hover = -1;
-        if (c.mouseX() >= c.rx() && c.mouseX() < c.rx() + W && c.mouseY() >= rowTop) {
+        if (c.mouseX() >= c.rx() && c.mouseX() < c.rx() + w() && c.mouseY() >= rowTop) {
             int i = (c.mouseY() - rowTop) / ROW_H;
             if (i >= 0 && i < h.rooms().size()) hover = i;
         }
@@ -71,7 +71,7 @@ final class HomePage {
     /** An empty plot: a dashed outline, a bed and a door sketched in, and one line in the margin. */
     private static void empty(LedgerCtx c, LedgerView.Home h, int x, int y) {
         GuiGraphics g = c.g();
-        int bx = x + 24, by = y + 18, bw = W - 48, bh = 70;
+        int bx = x + 24, by = y + 18, bw = w() - 48, bh = 70;
         for (int i = 0; i < bw; i += 4) { g.fill(bx + i, by, bx + i + 2, by + 1, FADED); g.fill(bx + i, by + bh, bx + i + 2, by + bh + 1, FADED); }
         for (int i = 0; i < bh; i += 4) { g.fill(bx, by + i, bx + 1, by + i + 2, FADED); g.fill(bx + bw, by + i, bx + bw + 1, by + i + 2, FADED); }
         g.renderItem(new ItemStack(Items.RED_BED), bx + 8, by + 8);
@@ -83,8 +83,8 @@ final class HomePage {
     /** The plan of the house; returns the room under the mouse (from the plan or the list). */
     private static int plan(LedgerCtx c, LedgerView.Home h, int x, int y, int areaH, int hover) {
         GuiGraphics g = c.g();
-        int cell = Math.max(1, Math.min(8, Math.min(W / h.width(), areaH / h.depth())));
-        int ox = x + (W - cell * h.width()) / 2, oy = y + (areaH - cell * h.depth()) / 2;
+        int cell = Math.max(1, Math.min(8, Math.min(w() / h.width(), areaH / h.depth())));
+        int ox = x + (w() - cell * h.width()) / 2, oy = y + (areaH - cell * h.depth()) / 2;
         Map<Integer, Integer> owner = new HashMap<>();
         for (int i = 0; i < h.rooms().size(); i++) for (int p : h.rooms().get(i).plan()) owner.putIfAbsent(p, i);
         if (c.mouseX() >= ox && c.mouseY() >= oy && c.mouseX() < ox + cell * h.width() && c.mouseY() < oy + cell * h.depth()) {
@@ -147,28 +147,28 @@ final class HomePage {
             }
             MutableComponent name = roomName(r.type()).copy();
             if (pending) name = name.append("…").withStyle(ChatFormatting.ITALIC);
-            g.drawString(c.font(), c.font().substrByWidth(name, W - 44 - (nx - x)).getString(), nx, y,
+            g.drawString(c.font(), c.font().substrByWidth(name, w() - 44 - (nx - x)).getString(), nx, y,
                     i == hover ? RED_INK : pending ? FADED : INK, false);
-            if (r.bed()) g.fill(x + W - 40, y + 2, x + W - 36, y + 6, 0xFFA83030);
+            if (r.bed()) g.fill(x + w() - 40, y + 2, x + w() - 36, y + 6, 0xFFA83030);
             for (int k = 0; k < 5; k++) {   // hearth marks, 0 to 5
-                int px = x + W - 32 + k * 6;
+                int px = x + w() - 32 + k * 6;
                 g.fill(px, y + 1, px + 5, y + 6, k < r.tier() ? GOLD : PAPER_EDGE);
                 if (k < r.tier()) g.fill(px + 1, y + 1, px + 4, y + 2, 0xFFE8C860);
             }
-            if (!r.problems().isEmpty()) g.fill(x + W - 46, y + 3, x + W - 44, y + 5, RED_INK);
+            if (!r.problems().isEmpty()) g.fill(x + w() - 46, y + 3, x + w() - 44, y + 5, RED_INK);
             final int index = i;
-            c.hot().add(x, y - 1, W, ROW_H, pending ? null : () -> {
+            c.hot().add(x, y - 1, w(), ROW_H, pending ? null : () -> {
                 c.send().accept(Ledger.Action.CONTEST_ROOM, Integer.toString(index));
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1f));
             }, roomTip(r));
             y += ROW_H;
         }
         y = c.bottom() - 12;
-        g.fill(x, y, x + W, y + 1, INK);
+        g.fill(x, y, x + w(), y + 1, INK);
         y += 3;
         c.text(tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
-        c.right(h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + W, y, h.rested() ? RESONANT : INK);
-        c.hot().add(x, y - 1, W, 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
+        c.right(h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + w(), y, h.rested() ? RESONANT : INK);
+        c.hot().add(x, y - 1, w(), 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
     }
 
     /** The climate where you stood when the book opened (#807): the bee meter's reading, from the one climate source. */
@@ -181,7 +181,7 @@ final class HomePage {
             tip.add(tr("here_bees", Component.translatable(here.beeTemperature()), Component.translatable(here.beeHumidity()))
                     .copy().withStyle(ChatFormatting.GOLD));
         }
-        c.hot().add(x, y - 1, W, 10, null, tip);
+        c.hot().add(x, y - 1, w(), 10, null, tip);
     }
 
     private static List<Component> roomTip(LedgerView.HomeRoom r) {

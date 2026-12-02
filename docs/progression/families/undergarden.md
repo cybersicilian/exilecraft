@@ -92,3 +92,10 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
   our resource pack.
 - In play: the cloggrum bucket (merge it into the vanilla bucket if that can carry virulent mix), the Forgotten's
   tool check, and the Stoneborn.
+
+## 2026-12-01: weave pass (#1403)
+
+The Gwib and the Nargoyle dropped nothing (their jar tables are empty), so neither had a job. Each now has a table
+in `datapacks/exile-progression/data/undergarden/loot_table/entities/`: the Gwib drops raw gwibling, 1 to 3, cooked
+when it dies burning (the gwibling's own fish, more of it); the Nargoyle drops leather, 0 to 2, as the dweller and
+gloomper do. Not booted.

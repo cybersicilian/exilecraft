@@ -2,8 +2,8 @@ package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Landmass;
 import com.cybersicilian.exile_wilderness.geo.Region;
-import com.cybersicilian.exile_wilderness.geo.RegionKind;
 import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
@@ -34,8 +34,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Names on maps: an overworld map in your hand is lettered with the geography it covers (regions, seas, peaks, rivers
- * and lakes) and the villages and landmarks you have found on it. A name goes on only once the map has been drawn
+ * Names on maps: an overworld map in your hand is lettered with the geography it covers (regions, seas, islands and
+ * lands, peaks, rivers and lakes) and the villages and landmarks you have found on it. A name goes on only once the map has been drawn
  * where it stands, so a map is lettered as it fills in. The labels are map decorations (drawn by
  * {@code client.MapLabels}); vanilla doesn't save those, so they are put back whenever the map is held again.
  */
@@ -44,7 +44,11 @@ public final class PlaceMaps {
 
     /** What a label names; each has its own decoration type, so the client letters it in its own style. */
     public enum Label {
-        REGION("label"), SEA("label"), WATER("label"), PEAK("peak"), VILLAGE("village"), LANDMARK("landmark");
+        REGION("label"), SEA("label"), WATER("label"), PEAK("peak"), VILLAGE("village"), LANDMARK("landmark"),
+        /** An island or land: lettered across it when it is big enough to read at the map's scale. */
+        LAND("label"),
+        /** A named landform you have found (a tor, a crater lake): small, the name alone. */
+        SITE("label");
 
         /** The decoration's icon in textures/map/decorations ("label" is blank: the name alone). */
         public final String icon;
@@ -148,7 +152,7 @@ public final class PlaceMaps {
         }
     }
 
-    /** The regions, seas, peaks, rivers and lakes a map covers. A river is lettered where it runs nearest the middle. */
+    /** The regions, seas, islands and lands, peaks, rivers and lakes a map covers. A river is lettered where it runs nearest the middle. */
     static List<Placed> geography(Geography g, int cx, int cz, int size) {
         int half = size / 2;
         int radius = (int) (half * 1.42);
@@ -157,7 +161,7 @@ public final class PlaceMaps {
         for (Region r : g.regionsWithin(cx, cz, radius)) {
             if (inside(cx, cz, half, r.x(), r.z()) && regions++ < MAX_EACH) {
                 out.add(new Placed(ExileWilderness.MODID + ":region/" + r.key().id(),
-                        r.kind() == RegionKind.SEA ? Label.SEA : Label.REGION, r.title(), r.x(), r.z()));
+                        r.kind().water() ? Label.SEA : Label.REGION, r.title(), r.x(), r.z()));
             }
             Region.Peak p = r.peak();
             if (p != null && inside(cx, cz, half, p.x(), p.z())) {
@@ -167,7 +171,15 @@ public final class PlaceMaps {
         if (regions == 0) { // a map smaller than a region: name the one it's in, in its middle
             Region r = g.regionAt(cx, cz);
             out.add(new Placed(ExileWilderness.MODID + ":region/" + r.key().id(),
-                    r.kind() == RegionKind.SEA ? Label.SEA : Label.REGION, r.title(), cx, cz));
+                    r.kind().water() ? Label.SEA : Label.REGION, r.title(), cx, cz));
+        }
+        // Land big enough to read: a hundredth of the map's area or more, its middle on the map.
+        double mapKm2 = (double) size * size / 1e6;
+        int lands = 0;
+        for (Landmass l : g.landWithin(cx, cz, radius)) {
+            if (l.km2() >= mapKm2 / 100 && inside(cx, cz, half, l.x(), l.z()) && lands++ < MAX_EACH) {
+                out.add(new Placed(ExileWilderness.MODID + ":land/" + l.key(), Label.LAND, l.title(), l.x(), l.z()));
+            }
         }
         int waters = 0;
         for (WaterBody w : g.waterWithin(cx, cz, radius)) {
@@ -191,20 +203,32 @@ public final class PlaceMaps {
         return out;
     }
 
-    /** The villages and landmarks this player has found on the map. */
+    /** The villages, landmarks and named landforms this player has found on the map. */
     private static List<Placed> found(ServerPlayer player, int cx, int cz, int size) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<Placed> out = new ArrayList<>();
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
-            int x = e.getInt("x");
-            int z = e.getInt("z");
-            if (inside(cx, cz, size / 2, x, z)) {
-                Label l = "village".equals(e.getString("kind")) ? Label.VILLAGE : Label.LANDMARK;
-                out.add(new Placed(ExileWilderness.MODID + ":found/" + key, l, e.getString("name"), x, z));
+            Label l = "village".equals(e.getString("kind")) ? Label.VILLAGE : Label.LANDMARK;
+            add(out, key, l, e, cx, cz, size);
+        }
+        // Regions, rivers, lakes and peaks are lettered from the geography itself; landforms only once found.
+        CompoundTag land = player.getPersistentData().getCompound(PlaceDiscovery.KEY);
+        for (String key : land.getAllKeys()) {
+            CompoundTag e = land.getCompound(key);
+            if (e.getString("kind").startsWith("site/")) {
+                add(out, key, Label.SITE, e, cx, cz, size);
             }
         }
         return out;
+    }
+
+    private static void add(List<Placed> out, String key, Label label, CompoundTag e, int cx, int cz, int size) {
+        int x = e.getInt("x");
+        int z = e.getInt("z");
+        if (inside(cx, cz, size / 2, x, z)) {
+            out.add(new Placed(ExileWilderness.MODID + ":found/" + key, label, e.getString("name"), x, z));
+        }
     }
 
     static boolean inside(int cx, int cz, int half, int x, int z) {

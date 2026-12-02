@@ -1,0 +1,32 @@
+{
+  "role": "#exile_core:writing_surfaces",
+  "stands_for": [
+    "minecraft:paper",
+    "#c:paper"
+  ],
+  "recipes": [
+    "butterflies:butterfly_scroll_*",
+    "*map*",
+    "*:*book*",
+    "*scroll*",
+    "*schematic*",
+    "*blueprint*",
+    "create:crafting/kinetics/schedule",
+    "create:crafting/appliances/clipboard",
+    "exile_commons:*",
+    "exile_command:command_post",
+    "exile_legends:notice_board",
+    "supplementaries:notice_board",
+    "numismatics:crafting/*",
+    "modulargolems:target_filter_*",
+    "modulargolems:craft_config_card",
+    "exile_core:survey/star_chart",
+    "exile_core:sketching_kit",
+    "minetorio:*_tool",
+    "minetorio:deconstruction_planner",
+    "candlelight:note_paper",
+    "candlelight:letter_open",
+    "sereneseasons:calendar",
+    "tide:lunar_calendar"
+  ]
+}

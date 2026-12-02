@@ -132,9 +132,9 @@
     "apply": { "species": "exile_core:date_palm", "density": "noise() * 0.3", "chance": 0.5 }
   },
   {
-    "_comment": "Goety added its pine and windswept trees to hills and mountains (#goety:has_pine_tree and has_windswept_tree: #minecraft:is_hill and #c:is_mountain); spliced in at about a quarter of the trees there.",
+    "_comment": "Goety added its pine and windswept trees to hills and mountains (#goety:has_pine_tree and has_windswept_tree: #minecraft:is_hill and #c:is_mountain); spliced in at about a quarter of the trees there. Goety's pine is merged into Meadow's (#1403), so its share grows Meadow's pine.",
     "select": { "OR": [ { "tag": "#minecraft:is_hill" }, { "tag": "#c:is_mountain" } ] },
-    "apply": { "species": { "method": "splice_before", "random": { "exile_core:goety_pine": 1, "exile_core:windswept": 1, "...": 6 } } }
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:meadow_pine": 1, "exile_core:windswept": 1, "...": 6 } } }
   },
   {
     "_comment": "Autumnity's maple forest and pumpkin fields grow Exile Core's Dynamic Trees maples (#1023) in its four leaf colours; its static maples are removed by data/exile_core/neoforge/biome_modifier/remove_static_trees/autumnity.json.",

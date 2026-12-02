@@ -1,0 +1,11 @@
+{
+  "name": "Shedskin",
+  "program": "status",
+  "colours": [
+    "3a7bff",
+    "f4f4f4",
+    "ff4a00"
+  ],
+  "act": 3,
+  "reads": "warmth"
+}

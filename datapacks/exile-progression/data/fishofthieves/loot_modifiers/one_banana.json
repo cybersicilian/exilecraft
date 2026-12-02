@@ -1,0 +1,24 @@
+{
+  "_comment": "One banana (Ian, 2026-12-01, by card: \"Alex's Mobs' banana\"; #1403). Fish of Thieves adds a supply pool to minecraft:chests/shipwreck_supply and minecraft:chests/jungle_temple in code (FOTLootManager, on LootTableLoadEvent), and both pools hold fishofthieves:banana, which merges into alexsmobs:banana. No table file can reach those pools, so what they roll is swapped here, count kept (Mantle's replace_item, as exile_tinkers:raw_hide does for leather).",
+  "type": "mantle:replace_item",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/shipwreck_supply"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/jungle_temple"
+        }
+      ]
+    }
+  ],
+  "original": {
+    "item": "fishofthieves:banana"
+  },
+  "replacement": "alexsmobs:banana",
+  "functions": []
+}

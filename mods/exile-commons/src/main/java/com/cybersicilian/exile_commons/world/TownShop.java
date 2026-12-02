@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_commons.commission.Commission;
@@ -231,7 +232,7 @@ public final class TownShop {
             ShopLots.apply(s.market, lot);
         }
         s.person(person).ifPresent(p -> {
-            if (customer != null) p.feel(customer.getUUID(), Relationship.Event.TRADE);
+            if (customer != null) p.feel(Characters.id(customer), Relationship.Event.TRADE);
             SALES.forEach(l -> l.sold(level, town.get(), p, customer));
         });
         if (customer instanceof net.minecraft.server.level.ServerPlayer sp) {

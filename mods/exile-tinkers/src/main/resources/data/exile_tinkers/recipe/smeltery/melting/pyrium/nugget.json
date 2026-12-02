@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/pyrium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/pyrium"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_pyrium"
+  },
+  "temperature": 1100,
+  "time": 23
+}

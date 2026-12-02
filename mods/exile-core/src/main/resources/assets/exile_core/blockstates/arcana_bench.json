@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_core:block/arcana_bench"
+    },
+    "facing=east": {
+      "model": "exile_core:block/arcana_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_core:block/arcana_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_core:block/arcana_bench",
+      "y": 270
+    }
+  }
+}

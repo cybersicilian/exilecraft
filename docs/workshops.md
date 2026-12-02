@@ -62,8 +62,14 @@ applied when the worker holds that node. `yield_stat` is a skill bonus: the chan
 | apothecary | none: the alchemist cauldron is the hub | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
 | carpenter | none: Chipped's carpenter's table is the hub | `bench` (the carpenter's table), `grid` (the crafting stumps and the workbench), `storage` | Construction |
 | textile | none: the vanilla loom is the hub | `loom`, `vat` (Amendments' dye cauldron), `bench` (Chipped's loom table, Let's Do's sewing kit), `storage` | Tailoring |
+| arcana | none: the Arcana bench (a grid station) is the hub | `bench`, `grid` (the Arcana bench), `desk` (Iron's inscription table and scroll forge, Ars' scribe's table), `lectern`, `light` (candles), `storage`; bookshelves are counters | Arcana |
 
-The Arcana study and the smithy fit the same rule when they come.
+The smithy fits the same rule when it comes.
+
+**Rooms around grid stations** (`crafting/StationRooms`): a workshop file with `grid_hub` serves the grid stations
+tagged `workshop/<domain>/grid`. A station standing in a room that has the hub kind, or that is the hub, reads every
+shelf of the room from its recipe rack. The carpenter's shop (hub: Chipped's carpenter's table) and the Arcana study
+(#1185; hub: the Arcana bench itself, which owns magic's grid recipes, `exile/stations/arcana_bench.json`) use it.
 
 **The apothecary** (#1184, `alchemy/Apothecary`) is a room with no table and no workshop recipes. Its cauldron, rack
 and bench stay hands-on stations, worked as before; the room only joins them by the same tags and flood fill

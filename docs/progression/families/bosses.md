@@ -65,7 +65,7 @@ Data pack `datapacks/exile-progression/data/<ns>/`:
   betterjungletemples 3, betterfortresses 7, betterstrongholds 9, yungsextras 2, create_ltab 14, lootr 1). One rule set for
   all of them: every vanilla, Cataclysm and Mowzie's tool, weapon, armor piece, horse armor, fishing rod, trim and
   netherite template becomes the table's act material (a `c:` tag entry, so Almost Unified picks the item); emeralds become
-  the act's coin; experience bottles and spawn eggs go; enchanted books become books and enchant functions are stripped;
+  coins at 100 copper an emerald (`coin_worth.py`); experience bottles and spawn eggs go; enchanted books become books and enchant functions are stripped;
   any item above the table's act becomes that act's material. Bosses get hand-written tables (the core, coins, disc).
   Black steel drops become steel, ancient metal becomes bronze. Incendium's armour-stand tables are empty.
   Act per table: Cataclysm prison and pyramid 5, acropolis 6, amethyst nest 2; Incendium 4 (villages, pipeline, kitchens)
@@ -227,12 +227,12 @@ Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, 
   the cores. Pools for magic to paste into `irons_spellbooks/loot_table/entities/`:
   - `dead_king.json`, add:
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:necrotic_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
-    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:sapphire_bead","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
     keep arcane essence. The core and the Tinkers trophy part wait on hook 1.
   - `fire_boss.json`, add:
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:blazing_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"irons_spellbooks:pyrium_ingot","functions":[{"function":"minecraft:set_count","count":{"min":2,"max":4}}]}]}`,
-    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:sapphire_bead","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
     keep `betrayer_signet`. No interim core: magic merged cinder essence into blaze powder in wave 3, and blaze powder is
     an Act 4 commodity, not a trophy, so Tyros's core waits on hook 1 (boss cores) like the Dead King's.
 - **Holes:** `check_holes.py --family bosses` reports zero.
@@ -345,7 +345,7 @@ with act N-1 gear: its locator eye needs act N-1's material. All generated files
 
 **Data pack.**
 - *Loot.* Every mob table is rewritten by hand except the Fractured Apostle's (book and paper). Each drop has its own
-  player-kill pool, plus the act's coin (copper 0-1, silver 2-4, gold 5-7, diamond chips 8+). Crafting drops whose only
+  player-kill pool, plus a money pool by worth (it grows with the boss's act; the coins follow the amount, never the act). Crafting drops whose only
   use was cut gear become the act's material, given as `#c:` tags.
 - *Chests.* All 8 chest tables are rewritten by the bosses rule set: gear, templates and horse armour become the act's
   material, emeralds become coins, experience bottles go, and discs move to their bosses. Enchanted golden apples stay
@@ -467,7 +467,7 @@ exile-progression, exile-world); between jars, mod order decides, which is not f
 | 19 `loot_table/chests/...`, `archaelogy/...` | D&T new paths | none | D&T: act fixes requested (below) |
 
 **Loot.** 325 of the 390 tables change (D&T 204, Trek 89, Moog's 29, Explorify 3); the rest were clean. Rules: vanilla
-gear to Tinkers casts (387), emeralds to coins at the act's coin (145), XP bottles to copper coins (33), enchanted books to
+gear to Tinkers casts (387), emeralds to coins at 100 copper an emerald (145), XP bottles to copper coins (33), enchanted books to
 books (127), brewed potions dropped (200), out-of-act materials swapped down the vanilla chain (353) or dropped when the
 ledger puts them above the act (205), hidden or cut items dropped (87, arrows among them). Casts follow the ledger: sand
 casts from Act 1, gold casts from Act 2 (82 gold casts became sand; Act 0 tables lose the slot). Mob equipment tables are
@@ -516,3 +516,30 @@ the structure's own vaults); exploration maps stay. No new coin pools.
   lands.
 - Trek's many snowy and icy pieces resolve to Wake through broad biome tags (Terralith shrublands); kept at Act 0
   (default) rather than floored to Hardlands. The Lens survey decides.
+
+## 2026-12-01: weave pass, the purpose audit's structures (#1403)
+
+The purpose audit (`tools/progression/check_purpose.py`) listed 177 structures of this family with no job. All are
+settled in `ledger/bosses.csv`:
+
+- **Scenery on purpose** (`verb:` on the row): Moog's log piles, lantern posts, boulders, statues and follies (35),
+  Explorify's two guide posts, six common Trek scraps, three D&T remnants, Create LTAB's cave rig and jungle well
+  (salvage sites: their Create parts are Act 0 to 1), four of Moog's End landmarks, and Additional Structures as a
+  whole on its glob row (124 of its 198 hold no chest; the hook #589 stays). `docs/worldgen.md` "Storytelling through
+  the world" wants this set dressing.
+- **Additional Structures duplicates cut** (rule 1, one structure per job, as the 29 Nov pass cut the same kinds
+  from Moog's, Trek, Explorify and D&T): its wells (to our Old Well), camps (Cold Camp), the two small pyramids (the
+  Reliquary) and its static palms, dead trees and cacti (Dynamic Trees). Each set is at frequency 0 in
+  `datapacks/exile-progression/data/additionalstructures/worldgen/structure_set/` (`wells`, `camps`, `pyramids`,
+  `trees`). Not booted.
+- **Never generated** (`hide`): `additionalstructures:tomb_4` and `trek:nether/common/nether_pillar` are in no
+  structure set.
+- **Mowzie's Elokosa**: the jar registers `elokosa_howler` and `elokosa_follower_howler`; the ledger's
+  `mob:mowziesmobs:elokosa` named neither, so the follower had no level band. The row is now the follower's. Both
+  roll `mowziesmobs:entities/elokosa` (the moon paws).
+
+Open, for an issue each: fixed chest contents that the loot rules can't reach (Goety's Royal Tribute holds a
+`minecraft:diamond_hoe`; Moog's lamp chest holds bread and charcoal), Moog's End Manuscript Shrine and Astral
+Hideaway with empty chests and bare lecterns, and the same-kind pairs still standing (Additional Structures' villager
+statues, rocks, fossils, log scraps and Nether pillars beside Moog's and Trek's; its `meteor` beside Frontier's
+craters): #589's tour decides those.

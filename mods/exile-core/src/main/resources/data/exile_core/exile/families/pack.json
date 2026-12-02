@@ -422,7 +422,144 @@
           }
         },
         "mango": {
-          "members": {}
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:mango_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_mango_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:mango_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_mango_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:mango_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:mango_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:mango_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:mango_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:mango_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:mango_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:mango_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:mango_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:mango_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:mango_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:mango_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:mango_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:mango_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:mango_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:mango_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/mango_drying_rack"
+            }
+          }
         },
         "aether_skyroot": {
           "required": [
@@ -2791,103 +2928,6 @@
             }
           }
         },
-        "goety_pine": {
-          "required": [
-            "log",
-            "stripped_log",
-            "wood",
-            "stripped_wood",
-            "planks",
-            "stairs",
-            "slab",
-            "fence",
-            "gate",
-            "door",
-            "trapdoor",
-            "sign",
-            "hanging_sign",
-            "button",
-            "pressure_plate",
-            "boat",
-            "chest_boat",
-            "leaves",
-            "sapling",
-            "crafting_stump",
-            "crate",
-            "drying_rack"
-          ],
-          "members": {
-            "log": {
-              "item": "goety:pine_log"
-            },
-            "stripped_log": {
-              "item": "goety:stripped_pine_log"
-            },
-            "wood": {
-              "item": "goety:pine_wood"
-            },
-            "stripped_wood": {
-              "item": "goety:stripped_pine_wood"
-            },
-            "planks": {
-              "item": "goety:pine_planks"
-            },
-            "stairs": {
-              "item": "goety:pine_stairs"
-            },
-            "slab": {
-              "item": "goety:pine_slab"
-            },
-            "fence": {
-              "item": "goety:pine_fence"
-            },
-            "gate": {
-              "item": "goety:pine_fence_gate"
-            },
-            "door": {
-              "item": "goety:pine_door"
-            },
-            "trapdoor": {
-              "item": "goety:pine_trapdoor"
-            },
-            "sign": {
-              "item": "goety:pine_sign"
-            },
-            "hanging_sign": {
-              "item": "goety:pine_hanging_sign"
-            },
-            "button": {
-              "item": "goety:pine_button"
-            },
-            "pressure_plate": {
-              "item": "goety:pine_pressure_plate"
-            },
-            "boat": {
-              "item": "goety:pine_boat"
-            },
-            "chest_boat": {
-              "item": "goety:pine_chest_boat"
-            },
-            "leaves": {
-              "item": "goety:pine_leaves"
-            },
-            "sapling": {
-              "item": "goety:pine_sapling"
-            },
-            "crafting_stump": {
-              "item": "exile_core:goety_pine_crafting_stump",
-              "tags": [
-                "exile_core:crafting_stumps"
-              ]
-            },
-            "crate": {
-              "item": "exile_core:goety_pine_crate"
-            },
-            "drying_rack": {
-              "item": "everycomp:tf/goety/pine_drying_rack"
-            }
-          }
-        },
         "goety_rotten": {
           "required": [
             "log",
@@ -3808,6 +3848,1126 @@
             },
             "drying_rack": {
               "item": "everycomp:tf/tconstruct/skyroot_drying_rack"
+            }
+          }
+        },
+        "pear": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:pear_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_pear_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:pear_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_pear_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:pear_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:pear_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:pear_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:pear_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:pear_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:pear_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:pear_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:pear_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:pear_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:pear_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:pear_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:pear_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:pear_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:pear_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:pear_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/pear_drying_rack"
+            }
+          }
+        },
+        "peach": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:peach_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_peach_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:peach_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_peach_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:peach_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:peach_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:peach_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:peach_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:peach_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:peach_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:peach_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:peach_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:peach_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:peach_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:peach_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:peach_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:peach_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:peach_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:peach_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/peach_drying_rack"
+            }
+          }
+        },
+        "hawthorn": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:hawthorn_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_hawthorn_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:hawthorn_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_hawthorn_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:hawthorn_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:hawthorn_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:hawthorn_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:hawthorn_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:hawthorn_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:hawthorn_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:hawthorn_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:hawthorn_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:hawthorn_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:hawthorn_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:hawthorn_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:hawthorn_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:hawthorn_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:hawthorn_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:hawthorn_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/hawthorn_drying_rack"
+            }
+          }
+        },
+        "lychee": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:lychee_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_lychee_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:lychee_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_lychee_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:lychee_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:lychee_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:lychee_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:lychee_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:lychee_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:lychee_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:lychee_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:lychee_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:lychee_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:lychee_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:lychee_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:lychee_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:lychee_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:lychee_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:lychee_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/lychee_drying_rack"
+            }
+          }
+        },
+        "mangosteen": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:mangosteen_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_mangosteen_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:mangosteen_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_mangosteen_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:mangosteen_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:mangosteen_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:mangosteen_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:mangosteen_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:mangosteen_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:mangosteen_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:mangosteen_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:mangosteen_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:mangosteen_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:mangosteen_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:mangosteen_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:mangosteen_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:mangosteen_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:mangosteen_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:mangosteen_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/mangosteen_drying_rack"
+            }
+          }
+        },
+        "durian": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:durian_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_durian_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:durian_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_durian_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:durian_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:durian_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:durian_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:durian_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:durian_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:durian_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:durian_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:durian_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:durian_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:durian_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:durian_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:durian_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:durian_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:durian_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:durian_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/durian_drying_rack"
+            }
+          }
+        },
+        "bayberry": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:bayberry_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_bayberry_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:bayberry_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_bayberry_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:bayberry_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:bayberry_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:bayberry_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:bayberry_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:bayberry_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:bayberry_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:bayberry_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:bayberry_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:bayberry_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:bayberry_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:bayberry_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:bayberry_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:bayberry_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:bayberry_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:bayberry_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/bayberry_drying_rack"
+            }
+          }
+        },
+        "fig": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "exile_wilderness:fig_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_log": {
+              "item": "exile_wilderness:stripped_fig_log",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "wood": {
+              "item": "exile_wilderness:fig_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "stripped_wood": {
+              "item": "exile_wilderness:stripped_fig_wood",
+              "tags": [
+                "minecraft:logs_that_burn"
+              ]
+            },
+            "planks": {
+              "item": "exile_wilderness:fig_planks",
+              "tags": [
+                "minecraft:planks"
+              ]
+            },
+            "stairs": {
+              "item": "exile_wilderness:fig_stairs",
+              "tags": [
+                "minecraft:wooden_stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_wilderness:fig_slab",
+              "tags": [
+                "minecraft:wooden_slabs"
+              ]
+            },
+            "fence": {
+              "item": "exile_wilderness:fig_fence",
+              "tags": [
+                "minecraft:wooden_fences"
+              ]
+            },
+            "gate": {
+              "item": "exile_wilderness:fig_fence_gate",
+              "tags": [
+                "minecraft:fence_gates"
+              ]
+            },
+            "door": {
+              "item": "exile_wilderness:fig_door",
+              "tags": [
+                "minecraft:wooden_doors"
+              ]
+            },
+            "trapdoor": {
+              "item": "exile_wilderness:fig_trapdoor",
+              "tags": [
+                "minecraft:wooden_trapdoors"
+              ]
+            },
+            "sign": {
+              "item": "exile_wilderness:fig_sign",
+              "tags": [
+                "minecraft:signs"
+              ]
+            },
+            "hanging_sign": {
+              "item": "exile_wilderness:fig_hanging_sign",
+              "tags": [
+                "minecraft:hanging_signs"
+              ]
+            },
+            "button": {
+              "item": "exile_wilderness:fig_button",
+              "tags": [
+                "minecraft:wooden_buttons"
+              ]
+            },
+            "pressure_plate": {
+              "item": "exile_wilderness:fig_pressure_plate",
+              "tags": [
+                "minecraft:wooden_pressure_plates"
+              ]
+            },
+            "boat": {
+              "item": "exile_wilderness:fig_boat",
+              "tags": [
+                "minecraft:boats"
+              ]
+            },
+            "chest_boat": {
+              "item": "exile_wilderness:fig_chest_boat",
+              "tags": [
+                "minecraft:chest_boats"
+              ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:fig_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:fig_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/fig_drying_rack"
             }
           }
         }

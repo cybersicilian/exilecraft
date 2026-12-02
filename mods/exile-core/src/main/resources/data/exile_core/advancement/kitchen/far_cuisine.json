@@ -30,7 +30,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "eat",
-        "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle|garnished:chorus_cookie|garnished:chorus_bowl",
+        "match": "farmersdelight:nether_salad|garnished:crimson_tusk|garnished:wrapped_crimson_tangle|garnished:wrapped_warped_tangle",
         "count": 1
       }
     },
@@ -38,7 +38,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:foundry_keeper/root"
+          "exile_frontier:slag_regent/root"
         ],
         "any": false
       }

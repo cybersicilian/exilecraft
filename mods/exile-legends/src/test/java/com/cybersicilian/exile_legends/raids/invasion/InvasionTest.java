@@ -244,11 +244,11 @@ class InvasionTest {
         assertEquals(3, count.apply(14, "minecraft:ravager"));
         for (int w = 5; w < 15; w++) assertTrue(d.wavePoints(w) >= d.wavePoints(w - 1), "each wave past the file's is no smaller");
         assertTrue(d.wavePoints(14) > 2 * d.wavePoints(4));
-        assertEquals(java.util.List.of(new InvasionDefinition.Drop("exile_commons:silver_coin", 1)), d.dropsFor(0));
+        assertEquals(java.util.List.of(new InvasionDefinition.Drop("exile_commons:topaz_bead", 1)), d.dropsFor(0));
         assertEquals(2, d.dropsFor(5).size(), "four more silver from the sixth wave");
         assertEquals(3, d.dropsFor(14).size(), "and gold from the eleventh");
-        assertTrue(d.dropsFor(10).contains(new InvasionDefinition.Drop("exile_commons:gold_coin", 1)));
-        assertFalse(d.dropsFor(9).contains(new InvasionDefinition.Drop("exile_commons:gold_coin", 1)));
+        assertTrue(d.dropsFor(10).contains(new InvasionDefinition.Drop("exile_commons:sapphire_bead", 1)));
+        assertFalse(d.dropsFor(9).contains(new InvasionDefinition.Drop("exile_commons:sapphire_bead", 1)));
     }
 
     /** A toll is a sound level at a town (#1171): the loudest from each place in the last five seconds, added up. */

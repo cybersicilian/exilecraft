@@ -180,6 +180,32 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
 - **vanilla**: tuff done. The tuff pillar went to Create's, not kept (see above).
 - **create-core**: pillars, framed glass and speedometer done as asked.
 
+## Consistency pass (#1403, phase 2, 2026-12-01)
+
+- **Two cut families had come back for some woods.** The wooden posts (#1360) and the leaf carpets were cut by a glob
+  near the top of `ledger.py`, and each wood's own glob lower down (`crimson*`, `warped*`, `azalea_*`, `*_blossom_*`,
+  `ancient_*`) won over it, so the ledger offered posts for five woods and leaf carpets for Quark's own leaves (18
+  ids). The three cut rows now sit below the wood sets. Both modules were already off, so nothing changes in play;
+  the ids are hidden from EMI at the next regeneration.
+- **Coverage** is in the hedge and vertical planks rows: hedges, bookshelves, ladders, hollow logs and vertical slabs
+  are whole for the 11 vanilla woods and Quark's three, and Every Compat copies them onto 42 to 50 modded woods
+  (hedges onto 98 modded leaves). Vertical planks are Chipped's for vanilla woods and Quark's elsewhere.
+- **For the twilight family:** Every Compat still makes Twilight's three hollow-log forms for 43 modded woods (129
+  blocks, about 1,000 states) though Twilight's own are hidden for Quark's hollow log; blacklisting those entry sets
+  would save the states and leave one hollow log per wood. Twilight's banisters stand beside Macaw's railings for
+  every wood (rule 1).
+  - What switches it off (#1591; read from Every Compat 2.11.62's `TwilightForestModule`, not applied, not booted):
+    four entries in `pack/config/everycomp-hazardous.toml`, `[entryset]` `blacklist`:
+    `"twilightforest:hollow_log_horizontal"`, `"twilightforest:hollow_log_vertical"`,
+    `"twilightforest:hollow_log_climbable"` and the item's set, `"twilightforest:hollow_log"`. All four together: the
+    item is built from the three blocks with no null check, and the climbable block from the vertical one.
+  - Why `unload.py` does not write them itself: an entry set is out when every vanilla-wood original is cut or hidden
+    for a replacement, and Twilight's own mangrove hollow logs are `merge` rows (into Quark's), which it does not
+    count. Seven of the eight originals are out. It also reads blocks only, so the item's set is by hand either way.
+- **Permafrost twice (#1591).** Quark's Permafrost is a stone (`#c:stones`, a brick set, a stone tool material);
+  Immersive Weathering's Permafrost is a soil (`#minecraft:dirt`, with a grassy form). Same name, different thing: no
+  merge. A rename is proposed to the coordinator; nothing was renamed.
+
 ## Requests to other families
 
 - **materials**: (wave 2) lye from ash is done here (`supplementaries:lye_from_ash`); `create:limestone` in `#c:stones` and the
@@ -222,3 +248,16 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
    storage ladder's crate exists. Default applied: (a).
 3. **Supplementaries' clock and wind vane** sit in its redstone section. Options: cut with the rest, or keep as decor.
    Default applied: keep as decor (they show time and wind; their redstone output is harmless until wiring).
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **One tiny potato, Botania's (rule 1).** Quark's is the same pet block, and Quark says so itself: its
+  `TinyPotatoModule` names `botania` as anti-overlap (read from the 4.1-489 jar; the pack leaves anti-overlap on), so
+  beside Botania the module is off and neither of its recipes loaded. The ledger had it as an Act 1 trophy all the
+  same, and the stoneling's heart of diamond as its ingredient. `quark:tiny_potato` is now a `merge` row;
+  `data/quark/recipe/oddities/crafting/tiny_potato_heart.json` makes Botania's from a potato and the heart (no Zeta
+  flag, which is what kept it off), so the heart has its job; a placed Quark potato drops Botania's. Owed by Exile
+  Core's furniture table: `furniture/quark.json`'s trophy entry should name `botania:tiny_potato`.
+- **Supplementaries' gold trapdoor and Amendments' candle on a skull** are the pack's one of each: Goety's gold
+  trapdoor and Hexalia's two candle skulls merge into them (goety.md, magic.md). Amendments' skull pile and Goety's
+  are different things.

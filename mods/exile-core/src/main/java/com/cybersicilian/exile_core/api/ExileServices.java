@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.api;
 
 import com.cybersicilian.exile.rules.JudgeService;
+import com.cybersicilian.exile.rules.world.SurfaceMetric;
+import java.util.function.Function;
 
 /**
  * The live shared services every Exile mod uses, one instance each: the judge and stockpile access. Other mods call
@@ -14,6 +16,9 @@ public final class ExileServices {
     private static volatile MultiblockAccess multiblocks = MultiblockAccess.NONE;
     private static volatile PollutionAccess pollution = PollutionAccess.NONE;
     private static volatile CropTraits cropTraits = CropTraits.NONE;
+    private static volatile Sight sight = Sight.PLAIN;
+    private static volatile CrimeAccess crimes = CrimeAccess.NONE;
+    private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
 
     private ExileServices() {}
 
@@ -56,6 +61,36 @@ public final class ExileServices {
     /** Exile Genomics calls this once at construction; null turns it back to {@link CropTraits#NONE}. */
     public static void installCropTraits(CropTraits t) {
         cropTraits = t == null ? CropTraits.NONE : t;
+    }
+
+    /** Who notices whom (docs/realms.md § R10); {@link Sight#PLAIN} until stealth installs the real one. */
+    public static Sight sight() { return sight; }
+
+    /** Set once by the stealth system; null turns it back to {@link Sight#PLAIN}. */
+    public static void installSight(Sight s) {
+        sight = s == null ? Sight.PLAIN : s;
+    }
+
+    /** The law (docs/realms.md § R10); {@link CrimeAccess#NONE} until Exile Commons installs it. */
+    public static CrimeAccess crimes() { return crimes; }
+
+    /** Set once by the law (Exile Commons); null turns it back to {@link CrimeAccess#NONE}. */
+    public static void installCrimes(CrimeAccess c) {
+        crimes = c == null ? CrimeAccess.NONE : c;
+    }
+
+    /**
+     * The ground a dimension's map stands for (#1617), by its id ({@code minecraft:overworld}): the overworld's sphere
+     * once Exile Wilderness installs it, {@link SurfaceMetric#FLAT} elsewhere.
+     * Roads and town links measure their lengths with it.
+     */
+    public static SurfaceMetric surface(String dimension) {
+        return surfaces.apply(dimension);
+    }
+
+    /** Exile Wilderness calls this once at construction; null turns every dimension back to flat. */
+    public static void installSurfaces(Function<String, SurfaceMetric> s) {
+        surfaces = s == null ? d -> SurfaceMetric.FLAT : s;
     }
 
     /** Sets the judge; null or {@link JudgeService#NONE} turns it off. Exile Core's JevSetup calls it on server start and stop (#62). */

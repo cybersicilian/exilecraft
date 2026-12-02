@@ -1,0 +1,51 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 614.5 attempts on the ball at spacing 28: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "terralith:mage_tower",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:mage_complex",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:mage_tower_summer",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:mage_tower_autumn",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:mage_tower_winter",
+      "weight": 1
+    },
+    {
+      "structure": "terralith:mage_tower_spring",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 2358902,
+    "spacing": 28,
+    "separation": 16,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Terralith_1.21.1_v2.6.2_Neoforge.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 2358902,
+      "spacing": 28,
+      "separation": 16
+    }
+  }
+}

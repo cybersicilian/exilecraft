@@ -67,7 +67,6 @@ public final class RoadPlanner {
         return switch (kind == null ? "" : kind) {
             case "road" -> 400;
             case "river" -> 600;
-            case "rail" -> 1200;
             case "train" -> 3000;
             default -> 240; // trail
         };

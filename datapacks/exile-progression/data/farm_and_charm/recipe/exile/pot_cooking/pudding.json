@@ -12,7 +12,15 @@
       "tag": "bakery:eggs"
     },
     {
-      "tag": "bakery:jam"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "tag": "bakery:jam"
+        },
+        {
+          "tag": "fruitsdelight:jam"
+        }
+      ]
     },
     {
       "tag": "bakery:milk"

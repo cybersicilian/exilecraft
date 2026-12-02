@@ -78,7 +78,9 @@ final class MapLabels {
             Label.WATER, new Style(0xFF1E4A80, PARCHMENT, 0.4f, true, false),
             Label.PEAK, new Style(0xFF3A2A1C, PARCHMENT, 0.4f, false, true),
             Label.VILLAGE, new Style(0xFF2E4A1E, PARCHMENT, 0.4f, false, true),
-            Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true)));
+            Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true),
+            Label.SITE, new Style(0xFF4A3A26, PARCHMENT, 0.35f, true, false),
+            Label.LAND, new Style(0xFF2A2014, PARCHMENT, 0.6f, false, false)));
 
     static void register(RegisterMapDecorationRenderersEvent event) {
         STYLES.forEach((label, style) -> event.register(PlaceMaps.TYPE.get(label).get(), style));
@@ -99,10 +101,10 @@ final class MapLabels {
         return label(d) != null;
     }
 
-    /** Regions and seas: the names an atlas letters even zoomed far out. */
+    /** Regions, seas and lands: the names an atlas letters even zoomed far out. */
     static boolean large(MapDecoration d) {
         Label l = label(d);
-        return l == Label.REGION || l == Label.SEA;
+        return l == Label.REGION || l == Label.SEA || l == Label.LAND;
     }
 
     /**

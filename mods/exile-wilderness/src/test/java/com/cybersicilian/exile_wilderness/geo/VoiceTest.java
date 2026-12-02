@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test;
 
 class VoiceTest {
     private static final List<String> FEATURES = List.of("river", "lake", "peak", "settlement_river", "settlement_lake",
-            "settlement_coast", "settlement_high", "settlement_wood", "settlement_marsh", "settlement");
+            "settlement_coast", "settlement_high", "settlement_wood", "settlement_marsh", "settlement",
+            "skerry", "islet", "isle", "island", "land");
 
     @Test
     void seamsAreTidied() {
@@ -85,22 +86,17 @@ class VoiceTest {
     }
 
     @Test
-    void landmarksAndPeopleComeFromTheSameTables() {
+    void landmarksAreNamedFromTheLandsTables() {
+        // Their people are named by Exile Core's engine (world/landmark/LandmarkNamesTest); voices only name places.
         Voices voices = GeoFixtures.voices();
         for (String culture : List.of("settler", "starwatch", "artificer", "hollowed")) {
             Voice v = voices.get(culture);
             assertEquals(culture, v.id(), "every landmark culture has its own voice");
+            assertFalse(v.hasForm("person"), culture + " still carries a person form");
             for (long h = 0; h < 100; h++) {
                 String place = v.word("place", h);
-                String person = v.compose("person", h);
                 check(place);
-                check(person);
                 assertTrue(Character.isUpperCase(place.charAt(0)), place);
-                assertTrue(person.contains(" "), person);
-                assertFalse(person.contains("{"), person);
-                if (culture.equals("hollowed")) {
-                    assertTrue(person.contains(" the "), person);
-                }
             }
         }
         // A Settler landmark's place is a compound of the old tables (Ashford, Wethermere), not a bare stem.

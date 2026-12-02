@@ -24,6 +24,10 @@ lightning. The only test it has left for whoever calls it is whether they can st
 - **Call.** A Storm Lens used on a lightning rod at y ≥ 140 in a thunderstorm, as built (`StormLensItem`). New: the
   rod must stand on a summit. At least 60% of the columns within 12 blocks of the rod must have ground no more than 6
   blocks below it. Otherwise the lens fizzles with `Cue.no` and the lore line "The peak is too narrow to hold it."
+- **Where to call it.** Any summit that passes the test. The Welkin's storm-watches stand only on such summits, each
+  with its rod already up (`docs/welkin.md`, "Summits"), so a player who finds one has found a place to call it.
+  The weather engine makes no storms above the clouds; the Welkin's own thunderheads build readiest over summits
+  (`docs/welkin.md`, "Storms over the cloud sea", #1608), so a caller waits a few minutes for one.
 - **Arrival (100 ticks, boss can't be hurt).** A visual-only bolt hits the rod. The Orrery sinks out of the clouds
   from rod+30 to its hover height. Three more visual-only bolts drive three **storm pins** into the summit, 7 blocks
   from the rod, 120° apart, at a random starting bearing. Its outer ring spins up with a rising roar. Then the boss bar

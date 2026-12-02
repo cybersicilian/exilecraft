@@ -5,7 +5,10 @@
     "culturaldelights:eggplant",
     "culturaldelights:white_eggplant",
     "culturaldelights:avocado",
-    "culturaldelights:lemon",
+    {
+      "id": "fruitsdelight:lemon",
+      "required": false
+    },
     "culturaldelights:bean_pod",
     "culturaldelights:beans"
   ]

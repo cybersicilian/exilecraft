@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "goety:magic_emerald",
+      "required": false
+    }
+  ]
+}

@@ -152,3 +152,18 @@ easter-egg items.
 Unverified (needs a dev instance): the apparatus accepts these recipes in its 1.21.1 format as written; Loonium mobs
 don't drop their equipment; the Extrapolated Bucket's job (the jar gives no description; kept at Act 6); Botania beta
 tick cost (upstream #5080).
+
+## 2026-12-01: weave pass (#1403)
+
+- **Lens Clip cut.** Its one use is `ManaBlasterClipRecipe`, which fits it to the cut Mana Blaster; composite lenses
+  are glued with `#botania:lens_glue` (a slime ball or a honey bottle), not the clip, so the composite lens row's gate
+  now says so. Its recipe is removed in `recipe_rules/weave_worlds.json`.
+- Verbs recorded for the purpose audit: infestation spores (sown: turn dirt and grass to mycelium) and the Pink
+  Wither (made with the Pinkinator, not met).
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **The tiny potato is the pack's one** (Quark's merged into it, quark.md). It is first reached at Act 1 now: Quark's
+  heart recipe makes it from a potato and a stoneling's heart of diamond, and the mana pool still does at Act 3.
+- **Dry grass** is a grass block here and a wild grass plant in Blooming Nature: one name, two things (a rename
+  went to the pass coordinator).

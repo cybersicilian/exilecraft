@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " pp",
+    " pp",
+    "s  "
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:diamond"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "monsterexpansion:diamond_mace",
+    "count": 1
+  }
+}

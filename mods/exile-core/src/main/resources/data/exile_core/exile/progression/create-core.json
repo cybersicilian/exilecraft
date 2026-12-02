@@ -8010,10 +8010,10 @@
     },
     {
       "id": "create_things_and_misc:brass_speaker",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "engineering",
-      "level": 30,
+      "level": 38,
       "station": "exile:engineering_bench"
     },
     {
@@ -11508,10 +11508,7 @@
     {
       "id": "createcasing:industrial_iron_sheet",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:mechanical_press"
+      "change": "merge"
     },
     {
       "id": "createcasing:industrial_iron_slicer",
@@ -14305,33 +14302,23 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:copper_coin",
+      "id": "exile_commons:diamond_bead",
       "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:copper_coin_pile",
+      "id": "exile_commons:diamond_bead_pile",
       "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:diamond_chip",
-      "act": 8,
+      "id": "exile_commons:garnet_bead",
+      "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:diamond_chip_pile",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_commons:gold_coin",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_commons:gold_coin_pile",
-      "act": 5,
+      "id": "exile_commons:garnet_bead_pile",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -14345,13 +14332,23 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:silver_coin",
-      "act": 2,
+      "id": "exile_commons:sapphire_bead",
+      "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:silver_coin_pile",
-      "act": 2,
+      "id": "exile_commons:sapphire_bead_pile",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:topaz_bead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:topaz_bead_pile",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -15382,18 +15379,18 @@
     },
     {
       "id": "petrolsparts:andesite_encased_assemblage",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:andesite_encased_bevel_cogwheel",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -15430,10 +15427,10 @@
     },
     {
       "id": "petrolsparts:assemblage",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -15531,18 +15528,18 @@
     },
     {
       "id": "petrolsparts:brass_encased_assemblage",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
       "id": "petrolsparts:brass_encased_bevel_cogwheel",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "hide",
       "skill": "engineering",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {

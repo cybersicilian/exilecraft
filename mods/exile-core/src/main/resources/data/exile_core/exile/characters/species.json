@@ -1,0 +1,142 @@
+{
+  "_doc": "Playable species (docs/characters.md). Each has one verb and one price, carried out by its effects: attribute modifiers, sickness and damage scales, and named verbs with code of their own (exile_core.character.CharacterVerbs). The first species is the sheet's default and what characters from before species are. A faction's race names its kin (an Exile Legends faction id): that faction's members take the character for one of their own. regard gives first impressions by people (townsfolk, or a faction id for that faction's envoys), -100 to 100, before anything has happened between them (docs/characters.md, Prejudice).",
+  "species": [
+    {
+      "id": "human", "name": "Human", "culture": "settler",
+      "text": "Settler stock, the most of any people in the pods.",
+      "verb": "Many hands", "verb_text": "One more trait point: a boon with no flaw to pay for it.",
+      "price": "", "price_text": "",
+      "effects": {"trait_points": 1}
+    },
+    {
+      "id": "smallfolk", "name": "Smallfolk", "culture": "settler",
+      "text": "Half a settler's height. The order sent them down the old workings.",
+      "verb": "Small", "verb_text": "Half height: walk upright through a one-block gap.",
+      "price": "Short reach", "price_text": "Blocks reach a block less far, and blows half a block.",
+      "effects": {"attributes": [
+        {"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_value"},
+        {"attribute": "minecraft:player.block_interaction_range", "amount": -1, "operation": "add_value"},
+        {"attribute": "minecraft:player.entity_interaction_range", "amount": -0.5, "operation": "add_value"}]}
+    },
+    {
+      "id": "wrought", "name": "Wrought", "culture": "artificer",
+      "text": "A body of brass and rivets the order built to carry a mind.",
+      "verb": "Riveted", "verb_text": "No lungs to foul and no flesh to fester: lung, pressure and wound sickness never take you.",
+      "price": "Heavy in water", "price_text": "You swim at a crawl and can hardly rise.",
+      "effects": {
+        "sickness": {"lung_sickness": 0, "pressure_sickness": 0, "infection": 0},
+        "attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.6, "operation": "add_multiplied_total"}]}
+    },
+    {
+      "id": "mosskin", "name": "Mosskin", "culture": "settler",
+      "text": "Grown, not born, in the Wake Grove's light.",
+      "verb": "Sun-fed", "verb_text": "Daylight under open sky slowly fills your calories.",
+      "price": "Kindling", "price_text": "Fire burns you half again as hard.",
+      "regard": {"exile_legends:umvuthana": 10},
+      "effects": {"verbs": ["sun_fed"], "damage": {"#minecraft:is_fire": 1.5}}
+    },
+    {
+      "id": "tidekin", "name": "Tidekin", "culture": "settler",
+      "text": "From the drowned coasts of the Boundary Seas.",
+      "verb": "Gills", "verb_text": "Breathe under water, and swim half again as fast.",
+      "price": "Dries out", "price_text": "Ten minutes out of water and rain leave you slow and weak until you are wet again.",
+      "regard": {"exile_legends:deep_ones": 10},
+      "effects": {"verbs": ["dries_out"], "attributes": [
+        {"attribute": "minecraft:generic.oxygen_bonus", "amount": 100, "operation": "add_value"},
+        {"attribute": "neoforge:swim_speed", "amount": 0.5, "operation": "add_multiplied_base"}]}
+    },
+    {
+      "id": "starborn", "name": "Starborn", "culture": "starwatch",
+      "text": "Starwatch blood, with the Starfall's Resonance in it.",
+      "verb": "Light-bodied", "verb_text": "You fall slower, land softer and jump a little higher.",
+      "price": "The Star's pull", "price_text": "Resonance sickness sets in twice as fast.",
+      "effects": {
+        "sickness": {"resonance_sickness": 2},
+        "attributes": [
+          {"attribute": "minecraft:generic.gravity", "amount": -0.25, "operation": "add_multiplied_base"},
+          {"attribute": "minecraft:generic.safe_fall_distance", "amount": 4, "operation": "add_value"}]}
+    },
+    {
+      "id": "duskfolk", "name": "Duskfolk", "culture": "settler",
+      "text": "Born under the Undergarden's roof, in the dark between the layers.",
+      "verb": "Darksight", "verb_text": "With no sky overhead, underground or indoors, you see in the dark.",
+      "price": "Sun-sapped", "price_text": "Open daylight leaves you weak.",
+      "regard": {"exile_legends:kobolds": 10},
+      "effects": {"verbs": ["darksight", "sun_blind"]}
+    },
+    {
+      "id": "cinderborn", "name": "Cinderborn", "culture": "settler",
+      "text": "Nether-touched: ember in the blood and ash in the hair.",
+      "verb": "Fireproof", "verb_text": "Flame, embers and magma never burn you. Lava still does.",
+      "price": "Doused", "price_text": "Water and rain leave you weak and slow while you are wet.",
+      "effects": {"verbs": ["doused"], "damage": {"minecraft:on_fire": 0, "minecraft:in_fire": 0,
+        "minecraft:hot_floor": 0, "minecraft:campfire": 0}}
+    },
+    {
+      "id": "graven", "name": "Graven", "culture": "artificer",
+      "text": "Hewn folk of the deep stone, slow to move and slower to fall over.",
+      "verb": "Stone-footed", "verb_text": "Nothing knocks you back, and you step up a block without jumping.",
+      "price": "Earthbound", "price_text": "You can hardly jump.",
+      "regard": {"exile_legends:kobolds": 10},
+      "effects": {"attributes": [
+        {"attribute": "minecraft:generic.knockback_resistance", "amount": 1, "operation": "add_value"},
+        {"attribute": "minecraft:generic.step_height", "amount": 0.5, "operation": "add_value"},
+        {"attribute": "minecraft:generic.jump_strength", "amount": -0.6, "operation": "add_multiplied_total"}]}
+    },
+    {
+      "id": "shardborn", "name": "Shardborn", "culture": "starwatch",
+      "text": "Grown round a splinter of the Star; it hums in the chest.",
+      "verb": "Attuned", "verb_text": "Resonance never sickens you.",
+      "price": "Brittle", "price_text": "Falls hurt twice as hard.",
+      "effects": {"sickness": {"resonance_sickness": 0}, "damage": {"#minecraft:is_fall": 2}}
+    },
+    {
+      "id": "deep_one", "name": "Deep One", "culture": "settler", "kin": "exile_legends:deep_ones",
+      "text": "Born of the Deep Ones under the sea, and come up into the light.",
+      "verb": "Kin of the Deep", "verb_text": "The Deep Ones take you for one of their own: they leave you be unless struck, their envoys warm to you, and your gifts count double. You dig under water as fast as on land.",
+      "price": "Fish-eyed", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
+      "effects": {"attributes": [{"attribute": "minecraft:player.submerged_mining_speed", "amount": 0.8, "operation": "add_value"}]}
+    },
+    {
+      "id": "kobold", "name": "Kobold", "culture": "settler", "kin": "exile_legends:kobolds",
+      "text": "A runaway of the Kobold Warrens, with an eye for ore and shiny things.",
+      "verb": "Kin of the Warrens", "verb_text": "Kobolds take you for one of their own: they leave you be unless struck, their delvers warm to you, and your gifts count double. You dig a third faster.",
+      "price": "Sneak-thief's name", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
+      "effects": {"attributes": [{"attribute": "minecraft:player.block_break_speed", "amount": 0.33, "operation": "add_multiplied_base"}]}
+    },
+    {
+      "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
+      "text": "Masked, of the sun-grove tribes, who serve Umvuthi.",
+      "verb": "Kin of the Grove", "verb_text": "The Umvuthana take you for one of their own: they leave you be unless struck, their healers warm to you, and your gifts count double. Your spear-arm reaches a block further.",
+      "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
+      "regard": {"townsfolk": -30},
+      "effects": {"attributes": [{"attribute": "minecraft:player.entity_interaction_range", "amount": 1, "operation": "add_value"}]}
+    },
+    {
+      "id": "piglin", "name": "Piglin", "culture": "settler", "kin": "exile_legends:cinder_host",
+      "text": "Out of the Cinder Host's ranks: a captive who walked free, or a deserter.",
+      "verb": "Kin of the Cinder Host", "verb_text": "The Host's brutes, blazes and wildfires take you for one of their own and leave you be unless struck. Your blows knock foes further back.",
+      "price": "Cinder-marked", "price_text": "The Host burns towns: townsfolk start wary of you, and slow to warm.",
+      "regard": {"townsfolk": -50},
+      "effects": {"attributes": [{"attribute": "minecraft:generic.attack_knockback", "amount": 1, "operation": "add_value"}]}
+    },
+    {
+      "id": "endling", "name": "Endling", "culture": "starwatch", "kin": "exile_legends:gleaning",
+      "text": "Gaunt, long-armed, of the Gleaning that steals what it touches.",
+      "verb": "Kin of the Gleaning", "verb_text": "Endermen and the Gleaning's scarabs and spirits take you for one of their own and leave you be unless struck, even when you meet their eyes. Your long arms reach blocks a block and a half further.",
+      "price": "Gleaner's shadow", "price_text": "The Gleaning robs towns: townsfolk start wary of you, and slow to warm.",
+      "regard": {"townsfolk": -50},
+      "effects": {"attributes": [{"attribute": "minecraft:player.block_interaction_range", "amount": 1.5, "operation": "add_value"}]}
+    },
+    {
+      "id": "illager", "name": "Illager", "culture": "hollowed", "kin": "exile_legends:hollowed",
+      "text": "Hollowed-born, who left the raiders' camps.",
+      "verb": "Kin of the Hollowed", "verb_text": "Pillagers, vindicators and evokers take you for one of their own and leave you be unless struck, even mid-raid. You move twice as fast sneaking.",
+      "price": "Raider's face", "price_text": "The Hollowed raid towns: townsfolk start hostile, and won't serve you until you win them over.",
+      "regard": {"townsfolk": -60},
+      "effects": {"attributes": [{"attribute": "minecraft:player.sneaking_speed", "amount": 0.3, "operation": "add_value"}]}
+    }
+  ]
+}

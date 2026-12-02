@@ -75,7 +75,7 @@ r(ISS, "mechanic:wandering_trader_trades", "Wandering trader scroll and ink trad
 r(ISS, "mechanic:spell_griefing", "Spells break terrain", "mechanic", "-", "removed", "cut", mech="config",
   rep="Grounding band accessory (Magic tab)", notes="spellGriefing = false")
 r(ISS, "mechanic:ice_spider_patrols", "Ice spider patrols in snowfall", "mechanic", 2, "snowy biomes (Act 2 ring)", "keep", mech="none")
-r(ISS, "mechanic:spell_entities", "Spell projectiles and summons (summoned_* entities)", "mechanic", 1, "the spell that makes them", "keep", mech="none",
+r(ISS, "mechanic:irons_spellbooks:spell_entities", "Spell projectiles and summons (summoned_* entities)", "mechanic", 1, "the spell that makes them", "keep", mech="none",
   notes="Summoned vex/zombie/skeleton/polar bear/steed are spells, not constructs; Summoning XP for constructs only")
 r(ISS, "config:irons_spellbooks_spell_config", "Per-spell config", "config", 1, "-", "hook", mech="config",
   rep="Per-spell school/min_rarity/enabled data under data/irons_spellbooks/irons_spellbooks_spell_config once the spell id list is dumped",
@@ -134,8 +134,8 @@ r(ISS, i("common_ink"), "Common Ink", "item", 1, "Chemist's bench (leaching tub)
   "bottled; the Create mixer repeats it with water; Arcana 5", "recipe", station="exile_core:chemists_bench", skill="arcana",
   mech="datapack", notes="Iron-gall ink, no black dye (#1124). Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed")
 for p, a, n, mat, heat in [("uncommon_ink", 2, "Uncommon Ink", "common ink + silver", "heated"),
-                           ("rare_ink", 3, "Rare Ink", "uncommon ink + lapis", "heated"),
-                           ("epic_ink", 6, "Epic Ink", "rare ink + cobalt", "superheated"),
+                           ("rare_ink", 3, "Rare Ink", "uncommon ink + lapis or ultramarine (exile_core:pigments/ultramarine, #1527)", "heated"),
+                           ("epic_ink", 6, "Epic Ink", "rare ink + a blood vial", "superheated"),
                            ("legendary_ink", 7, "Legendary Ink", "epic ink + certus quartz", "superheated")]:
     r(ISS, i(p), n, "item", a, f"Create mixer ({heat}): {mat}; Arcana {LV[a]}", "recipe", station="create:mechanical_mixer", skill="arcana",
       mech="datapack", notes="Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed"
@@ -264,6 +264,11 @@ for p, n, a in [("chronicle", "The Chronicle", 2), ("ruined_book", "Ruined Book"
     r(ISS, i(p), n, "item", a, "loot (chronicle: gold + electrum)", "hook" if p != "chronicle" else "recipe",
       mech="core-hook" if p != "chronicle" else "datapack", rep="Ledger lore pages (#45)" if p != "chronicle" else "",
       notes="Lore book: logged in the Ledger")
+# Exile Core's own lore book rides in this family's file (the row was added to the CSV by hand, #45)
+r("exile_core", "exile_core:lore_book", "Lore Book", "item", 0,
+  "Structure loot (survey posts, cold camps, elder redwood cellars and the rest)", "keep", mech="none",
+  notes="verb: tells and teaches: data-pack journals, letters, field notes and treatises (exile/books); read once, kept "
+        "in the Ledger's library; a treatise raises its skill (#45)")
 for p, n, a in [("dead_king_phylactery", "Dead King Phylactery", 5), ("dead_king_phylactery_shard", "Phylactery Shard", 5),
                 ("bone_key", "Bone Key", 5), ("decrepit_key", "Decrepit Key", 5), ("cinderous_soulcaller", "Cinderous Soulcaller", 5)]:
     r(ISS, i(p), n, "item", a, "Act 5 boss loot or summon", "keep", mech="none", notes="Boss summons and vault keys")
@@ -312,8 +317,8 @@ for p in ["alchemical_trade_route", "ancient_battleground_map", "antiquated_comp
 # ======================================================================= spawn eggs and mobs
 r(ISS, i("*_spawn_egg"), "Iron's spawn eggs", "item", 0, "creative", "hide", mech="datapack", notes="creative only")
 MOBS = [
-    ("dead_king", "The Dead King", "boss", 5, "Catacombs throne room (overworld hills, forests, taiga, plains; spacing 72); re-summoned with the phylactery", "blood"),
-    ("fire_boss", "Echo of Tyros, First Flamebearer", "boss", 5, "Citadel in the Nether (bastion biomes), called with the Cinderous Soulcaller", "fire"),
+    # The Dead King and the Echo of Tyros are bosses: their one row each is in bosses.csv (level band, drops, the rung),
+    # with this family's loot note folded in (two families' rows for one id disagreed on its change, #1403).
     ("citadel_keeper", "Ancient Knight", "mob", 5, "Citadel (Nether)", "fire"),
     ("cursed_armor_stand", "Cursed Armor Stand", "mob", 5, "Citadel", "fire"),
     ("necromancer", "Necromancer", "mob", 5, "Catacombs only (natural overworld spawns switched off)", "blood"),
@@ -389,7 +394,9 @@ for p, n in [("super_experience_block", "Block of Super Experience"), ("super_ex
     cut(CEI, c(p), n, "item", "create_enchantment_industry:enchanting_template (no over-cap levels)",
         "super enchanting is a number tier (rule 2); enchantmentMaxLevelExtension = 0")
 r(CEI, c("enchanting_template"), "Enchanting Template", "item", 4, "spout: brass sheet + 250 mB Liquid Resonance", "recipe",
-  station="create:spout", skill="arcana", mech="datapack", notes="was pressed from an experience block (cut)")
+  station="create:spout", skill="arcana", mech="datapack",
+  notes="verb: the blank the Blaze Enchanter writes enchantments onto; the Blaze Forger applies it to an item, merges two or strips "
+        "one back to a blank (machine use, no recipe takes it: CEI's ponder and advancement text, 2.4.2 jar); was pressed from an experience block (cut)")
 r(CEI, c("blaze_enchanter"), "Blaze Enchanter", "block", 4, "a blaze burner (Act 4), enchanting table; Engineering 22", "hook",
   station="exile:workbench", skill="engineering", mech="core-hook",
   rep="Apothic enchantments become Tinkers modifiers through the bridge (Exile Tinkers, #81)", notes="The automated way to enchant; by hand is the Apothic table")
@@ -419,7 +426,10 @@ for p, n, a in [("crystal_essence", "Crystal Essence", 5), ("crystal_essence_buc
 r(CEI, c("infuser"), "Infuser", "block", 8, "brass, spout, nixie tubes", "keep", skill="engineering", mech="none",
   notes="Infused dragon's breath (End) and bookshelf assembly")
 for p, n in [("infused_dragon_breath", "Infused Dragon's Breath"), ("infused_dragon_breath_bucket", "Infused Dragon's Breath Bucket")]:
-    r(CEI, c(p), n, "fluid", 8, "dragon's breath", "keep", mech="none", notes="bulk salvaging fan catalyst")
+    r(CEI, c(p), n, "fluid", 8, "dragon's breath", "keep", mech="none",
+      notes="bulk salvaging fan catalyst. The fluid form of Apothic's bottled infused breath (apothic_enchanting:infused_breath, gear), "
+            "not a second one: a spout bottles 250 mB and an item drain empties a bottle, and the Infuser makes 750 mB from 250 mB of "
+            "dragon's breath at the shelf stats the table's three-from-one asks (#1403)")
 r(CEI, c("ender_woven_bag"), "Ender Woven Bag", "block", 8, "ender lead, precision mechanism", "keep", mech="none", notes="carries up to 6 mobs")
 r(CEI, "mechanic:deployer_xp", "Deployer and crushing-wheel XP", "mechanic", "-", "", "cut", mech="config",
   rep="Liquid Resonance from machines", notes="deployerKillDropXp/MineDropXp/CollectXp/MendItem and crushingWheelKillDropXp false")
@@ -436,5 +446,23 @@ for p, n in (("pamphlet", "Pamphlet"), ("test_completion", "Test Completion")):
     r("patchouli", f"patchouli:{p}", n, "item", 0, "Dev or test item a jar ships; never offered", "hide", mech="datapack",
       notes="Purpose audit group 4 (#1135): no source, no use")
 
+def _guests(own):
+    """Rows other tools upsert into magic.csv under mods this generator does not write (Hexalia's wave script,
+    _waves/fit_wave_1201_c_hexalia.py, #1497): kept after its own rows, byte for byte, so the generator stays the
+    source of its mods' rows without dropping theirs (#1403)."""
+    import csv, os
+    if not os.path.exists(OUT):
+        return ""
+    keep = []
+    for line in open(OUT, newline="", encoding="utf-8").read().splitlines(keepends=True)[1:]:
+        try:
+            mod = next(csv.reader([line.rstrip("\r\n")]))[0]
+        except (csv.Error, StopIteration, IndexError):
+            continue
+        if mod not in own:
+            keep.append(line)
+    return "".join(keep)
+
+
 if __name__ == "__main__":
-    _sys.exit(emit(OUT, render(COLS, rows), f"magic_ledger.py ({len(rows)} rows)"))
+    _sys.exit(emit(OUT, render(COLS, rows) + _guests({r["mod"] for r in rows}), f"magic_ledger.py ({len(rows)} rows)"))

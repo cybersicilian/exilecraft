@@ -1,0 +1,30 @@
+{
+  "_comment": "One sunflower (Ian, 2026-12-01; #1403): bloomingnature:sunflower merges into minecraft:sunflower. One already standing in a world breaks into vanilla's.",
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "bloomingnature:sunflower",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ],
+          "name": "minecraft:sunflower"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

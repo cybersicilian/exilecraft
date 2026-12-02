@@ -1,0 +1,32 @@
+{
+  "parent": "exile_frontier:warden/deep_dark",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.echo_shards"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.echo_shards.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:echo_shard",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

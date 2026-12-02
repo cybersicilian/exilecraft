@@ -558,6 +558,42 @@
       "xp": 12
     },
     {
+      "id": "arachnid_draught",
+      "kind": "draught",
+      "x": -2.84,
+      "y": -3.94,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "daybloom_draught",
+      "kind": "draught",
+      "x": -4.74,
+      "y": 3.24,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "gravebloom_draught",
+      "kind": "draught",
+      "x": -5.35,
+      "y": -0.99,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
+      "id": "slimewalker_draught",
+      "kind": "draught",
+      "x": -5.34,
+      "y": 0.26,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
       "id": "life_flask_3",
       "kind": "flask",
       "x": 3.42,
@@ -880,6 +916,42 @@
       "z": 2.0,
       "radius": 1.5,
       "xp": 18
+    },
+    {
+      "id": "hollow_silence_draught",
+      "kind": "draught",
+      "x": -5.24,
+      "y": 1.68,
+      "z": -4.5,
+      "radius": 1.5,
+      "xp": 18
+    },
+    {
+      "id": "briarward",
+      "kind": "flask",
+      "x": 1.52,
+      "y": -4.26,
+      "z": -4.5,
+      "radius": 1.5,
+      "xp": 15
+    },
+    {
+      "id": "bracing_draught",
+      "kind": "draught",
+      "x": 3.56,
+      "y": -4.15,
+      "z": -5.0,
+      "radius": 1.5,
+      "xp": 15
+    },
+    {
+      "id": "reaper",
+      "kind": "flask",
+      "x": 2.81,
+      "y": -4.31,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 15
     },
     {
       "id": "life_flask_4",

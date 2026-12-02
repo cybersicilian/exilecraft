@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "naturalist:red_starfish"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "naturalist:red_starfish"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:red_dye",
+      "count": 2
+    }
+  ]
+}

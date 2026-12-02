@@ -20,14 +20,10 @@ q='quark'
 # ---------- Quark: broad decor families first (later rows override) ----------
 R(q,'quark:*_slab','Slabs (wood slab model ids)','block',0,'Planks at the carpentry bench',CB,'construction',notes='Lang ids of vanilla slabs Quark retextures')
 R(q,'quark:*_vertical_slab','Vertical slabs','block',0,'Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table',MT,'construction',notes='Vertical Slabs module; act raised below for Nether, End and metal materials')
-R(q,'quark:vertical_*_planks','Vertical planks','block',0,'Planks at the carpentry bench',CB,'construction')
+R(q,'quark:vertical_*_planks','Vertical planks','block',0,'Planks at the carpentry bench',CB,'construction',notes="Coverage (#1403): one vertical planks per wood across the pack: Chipped's for the 11 vanilla woods (Quark's merge into them, below), Quark's own for ancient, azalea and blossom, and Every Compat's copies of Quark's for 50 modded woods")
 R(q,'quark:*_bookshelf','Variant bookshelves','block',0,'Planks and books at the carpentry bench',CB,'construction',notes='Room furniture (furniture/quark.json, shelf, study). Not in #c:bookshelves or #minecraft:enchantment_power_provider yet: requested')
 R(q,'quark:*_ladder','Variant ladders','block',0,'Sticks of the wood at the carpentry bench',CB,'construction')
-R(q,'quark:*_post','Wooden posts','block',0,'Logs at the carpentry bench',CB,'construction')
-R(q,'quark:stripped_*_post','Stripped posts','block',0,'Stripped logs at the carpentry bench',CB,'construction')
-R(q,'quark:*_hedge','Hedges','block',0,'Leaves and a log at the workbench',WB,'construction')
-R(q,'quark:*_leaf_carpet','Leaf carpets','block','-','Cut',change='cut',mech='config',rep='immersive_weathering:*_leaf_pile',
-  notes="Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off")
+R(q,'quark:*_hedge','Hedges','block',0,'Leaves and a log at the workbench',WB,'construction',notes="Coverage (#1403): the pack's one hedge (Macaw's are hidden for every leaf): Quark's 16 for vanilla's and its own leaves, and Every Compat makes one for each modded leaf it detects (98 on 1 Dec). Bookshelves, ladders, hollow logs and vertical slabs are likewise whole for the 11 vanilla woods plus Quark's three, with Every Compat's copies for 42 to 50 modded woods")
 R(q,'quark:hollow_*','Hollow logs','block',0,'Logs at the carpentry bench',CB,'construction',notes='Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family')
 R(q,'quark:*_furnace','Variant furnaces','block',0,'Same gate as the vanilla furnace (vanilla family)',MT,'construction',notes='Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace')
 R(q,'quark:*_stool','Stools','block',0,'Wool and a wooden slab at the carpentry bench',CB,'construction',notes='Seat furniture; Handcrafted has no stools')
@@ -49,7 +45,6 @@ R(q,'quark:*_furnace','Variant furnaces','block',0,'Same gate as the vanilla fur
 R(q,'quark:polished_*','Polished stones','block',0,'The stone at the masonry table',MT,'construction')
 R(q,'quark:chiseled_*','Chiseled bricks','block',0,'The bricks at the masonry table',MT,'construction')
 R(q,'quark:*_pillar','Pillars','block',0,'The stone at the masonry table',MT,'construction')
-R(q,'quark:carved_mud_bricks','Carved mud bricks','block',0,'Mud bricks at the masonry table',MT,'construction')
 R(q,'quark:mud_*','Mud lattice and pillar','block',0,'Mud bricks at the masonry table',MT,'construction')
 R(q,'quark:sturdy_stone','Sturdy stone','block',0,'Cobblestone at the masonry table',MT,'construction',notes='Blast-resistant cobble')
 R(q,'quark:midori_*','Midori blocks','block',0,'Moss paste at the masonry table',MT,'construction')
@@ -123,6 +118,13 @@ R(q,'quark:stripped_blossom_*','Stripped blossom','block',0,'Blossom logs',CB,'l
 R(q,'quark:*_blossom_*','Blossom leaves, saplings, hedges and carpets','block',0,'Blossom trees by biome',WB,'logging')
 R(q,'quark:ancient_*','Ancient (ashen) wood family','block',1,'Ancient saplings from sniffers (dtquark seeds); the carpentry bench',CB,'logging',notes='Wood family. Ancient fruit no longer gives vanilla XP')
 R(q,'quark:stripped_ancient_*','Stripped ancient','block',1,'Ancient logs',CB,'logging')
+# family cuts sit below the wood sets: a wood's own glob (crimson*, azalea_*, *_blossom_*, ancient_*) placed after them made
+# its post and leaf carpet live again, so a cut family came back for five woods (#1403: a family is whole or gone)
+R(q,'quark:*_post','Wooden posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',
+  notes="Ian, 1 Dec (#1360): 4,374 block states each, 122,472 for the set. Wooden Posts module off and never registered (Exile Compat QUARK_POSTS_OUT); Hearth and Timber's beams are the wooden post")
+R(q,'quark:stripped_*_post','Stripped posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',notes='With the wooden posts (#1360)')
+R(q,'quark:*_leaf_carpet','Leaf carpets','block','-','Cut',change='cut',mech='config',rep='immersive_weathering:*_leaf_pile',
+  notes="Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off")
 R(q,'quark:ancient_fruit','Ancient fruit','item',1,'Ancient trees',change='config',mech='config',notes='Ancient Fruit Gives Exp false (no vanilla XP). Food row in foods/quark.json')
 # glimmering weald, world bits
 R(q,'quark:glow_shroom*','Glow shrooms','block',1,'The Glimmering Weald (deep caves)',notes='dtquark makes them dynamic. Cave biome kept: world generation to judge it in the rings')
@@ -140,8 +142,8 @@ R(q,'quark:torch_arrow','Torch arrow','item',0,'An arrow and a torch',WB,'archer
 R(q,'quark:slime_in_a_bucket*','Slime in a bucket','item',0,'Catch a small slime',notes='Shows slime chunks: a small world touch')
 R(q,'quark:shiny_slime_in_a_bucket*','Shiny slime in a bucket','item',0,'Catch a shiny slime')
 R(q,'quark:music_disc_*','Ambient music discs','item',0,'Spiders and creepers drop them (Ambient Discs); End city loot (Endermosh)',notes='Decor and loot only')
-R(q,'quark:tiny_potato','Tiny potato','block',1,'A potato and a heart of diamond',WB,notes='Decor (trophy). The diamond-and-emerald recipe only loads with stonelings off')
-R(q,'quark:diamond_heart','Heart of diamond','item',1,'Dropped by stonelings',notes='Crafts the tiny potato (the pickarang recipe is off)')
+R(q,'quark:tiny_potato','Tiny potato','block',1,'Merged into botania:tiny_potato',change='merge',mech='datapack',rep='botania:tiny_potato',notes="#1403, rule 1: one tiny potato, Botania's. The same pet block twice: Quark's module names botania as its anti-overlap (TinyPotatoModule, read from the 4.1-489 jar) and stands down beside it, so its recipes never loaded in this pack. The heart recipe now makes Botania's, and a placed one drops it")
+R(q,'quark:diamond_heart','Heart of diamond','item',1,'Dropped by stonelings',notes="Crafts the tiny potato with a potato (recipe:quark:oddities/crafting/tiny_potato_heart, which makes Botania's since #1403; the pickarang recipe is off)")
 R(q,'quark:monster_box','Monster box','block',1,'Found in deep caves (y -50 to 0); spawns a wave and drops loot',change='loot',mech='datapack',notes='Loot: no diamonds, golden apples, gear, horse armor, raw gold or enchanted books')
 R(q,'quark:soul_bead','Soul bead','item',4,'Dropped by wraiths (soul sand valley)',notes='No recipe in 4.1; Exile Core alchemy ingredient: key to the Soulsight draught (hostile creatures glow through walls; gravewater map; #972)')
 R(q,'quark:crab_leg','Crab leg','item',0,'Crabs on beaches',notes='Food row in foods/quark.json (raw_fish group); food family to add it to the dish table')
@@ -199,7 +201,7 @@ R(q,'quark:carrot_crate','Quark carrot crate','block','-','Cut: one crate per cr
 R(q,'quark:beetroot_crate','Quark beetroot crate','block','-','Cut: one crate per crop',change='cut',mech='config',rep='farmersdelight:beetroot_crate')
 R(q,'quark:iron_ladder','Quark iron ladder','block','-','Cut: one iron ladder',change='cut',mech='config',rep='twilightforest:iron_ladder',notes='Twilight\'s is made in the overworld from iron bars and nuggets (Act 1)')
 R(q,'recipe:quark:tweaks/crafting/utility/misc/dispenser_bow','Dispenser from a bow','recipe','-','Removed: uses a vanilla bow',change='cut',mech='datapack',rep='the vanilla dispenser recipe')
-R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diamond or emerald','recipe','-','Removed: emeralds and Act 6 diamonds',change='cut',mech='datapack',rep='quark:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays)')
+R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diamond or emerald','recipe','-','Removed: emeralds and Act 6 diamonds',change='cut',mech='datapack',rep='botania:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays and makes it)')
 # mobs
 R(q,'mob:quark:crab','Crab','mob',0,'Beaches',notes='Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)')
 R(q,'mob:quark:shiba','Shiba','mob',0,'Mountains; tamed with bones',notes='Pet: fetches items')
@@ -284,7 +286,6 @@ R(s,'supplementaries:planter*','Planters','block',0,'Dirt, bricks and bone meal'
 R(s,'supplementaries:flower_box','Flower box','block',0,'Dirt and wooden slabs',CB,'construction')
 R(s,'supplementaries:fire_pit','Fire pit','block',0,'Copper and coal',FG,'smithing',notes='A Fire-heat source (Act 0)')
 R(s,'supplementaries:urn','Urn','block',0,'Found in caves; crafted from terracotta',change='loot',mech='datapack',notes='Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)')
-R(s,'supplementaries:candle_holder*','Candle holders','block',1,'Iron and a candle at the forge',FG,'smithing')
 R(s,'supplementaries:candelabra','Candelabra','block',2,'Gold and candles',FG,'smithing',change='hide',
   notes='No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)')
 R(s,'supplementaries:*sconce*','Sconces','block',0,'An iron nugget and a torch at the forge',FG,'smithing')
@@ -344,6 +345,7 @@ R(s,'supplementaries:flute','Flute','item',0,'Bamboo',CB,notes='Calls pets home'
 R(s,'supplementaries:bubble_*','Bubble blower','item',1,'Iron and soap',WB,notes='Temporary bubble blocks: a building aid')
 R(s,'supplementaries:soap','Soap (the one soap)','item',1,'Lye (Act 1), fat and water at the alchemy bench',AB,'alchemy',change='recipe',mech='datapack',notes='Recipe: water, two lye (#c:dusts/potassium_hydroxide) and pork fat (#c:foods/raw_pork). One way: lye makes soap, nothing makes lye from soap. Cleans dyed blocks, maps and dirty glass; hygiene (#16, #21)')
 R(s,'supplementaries:soap_*','Soap block and soapy water','block',1,'Soap',AB,'alchemy')
+R(s,'supplementaries:soap_water','Soapy water (unused name)','item',1,'Lang key only, no item',change='hide',notes='lang key only: Supplementaries 4.1.4 registers no soap water item, block or fluid (purpose audit, #1403)')
 R(s,'recipe:supplementaries:lye_from_ash','Lye from wood ash','recipe',1,'Four wood ash and water at the alchemy bench',AB,'alchemy',change='recipe',mech='datapack',notes='Materials request: leaching ash gives lye (chemlib:potassium_hydroxide_dust x2). One way: soap never goes back to lye, lye never back to ash')
 R(s,'recipe:supplementaries:speaker_block','Speaker block recipe','recipe','-','Removed: emerald; the block is cut',change='cut',mech='datapack',rep='wiring (#22)')
 R(s,'recipe:supplementaries:blast_armor_trim_*','Blast trim recipes','recipe','-','Removed with the cut trim template',change='cut',mech='datapack',rep='tconstruct armor')
@@ -386,7 +388,7 @@ for it,nm,rep in [('redstone_illuminator','Redstone illuminator','wiring (#22); 
 R(s,'mob:supplementaries:plunderer','Plunderer','mob','-','Cut with the cannon and galleons',change='cut',mech='config',rep='Exile Frontier raiders (pollution-drawn)')
 R(s,'mob:supplementaries:red_merchant','Red merchant','mob','-','Cut: emerald trader selling bombs',change='cut',mech='config',rep='Exile Commons traders and shop counters (#26)')
 R(s,'structure:supplementaries:galleon','Galleon','structure','-','Cut with the cannon',change='cut',mech='config',rep='bosses family structures')
-R(s,'structure:supplementaries:road_sign','Road signs','structure',0,'Not generated (config)',change='worldgen',mech='config',rep='Exile Commons roads and links (#29)',notes='Players still craft way signs')
+R(s,'structure:supplementaries:road_sign','Road signs','structure','-','Cut: not generated (config)',change='cut',mech='config',rep='Via Romana signposts on charted roads (#1462)',notes='road_signs enabled = false in supplementaries-common.toml. Players still craft way signs')
 R(s,'mechanic:supplementaries_cave_urns','Urns in caves','mechanic',0,'Caves',change='loot',mech='datapack',notes='Placement kept; loot rewritten')
 R(s,'loot:supplementaries:loot/urn_loot/*','Urn loot','loot',0,'Cave urns',change='loot',mech='datapack',notes='Uncommon, rare and epic rewritten: copper coins for emeralds, no gear, diamonds, lapis, raw gold or bombs')
 R(s,'mechanic:supplementaries_wild_flax','Wild flax','mechanic',0,'Worldgen patches',notes='Kept: a fibre plant, not an ore')
@@ -402,7 +404,7 @@ R(a,'amendments:*','Amendments blocks (wall lanterns, ceiling banners, hanging p
 R(a,'amendments:skull_candle_soul*','Soul skull candles','block',4,'Soul candles (Nether)')
 R(a,'amendments:tool_hook','Tool hook','block',1,'A tripwire hook on a wall',notes='Tools hang on the wall: a workshop display surface')
 R(a,'amendments:dragon_charge','Dragon charge','item','-','Cut',change='cut',mech='config',rep='irons_spellbooks (ranged spells)')
-R(a,'amendments:dye_bottle','Dye bottle','item',0,'Dyed cauldron water',notes='Dyeing in the cauldron stays')
+R(a,'amendments:dye_bottle','Dye bottle','item',0,'Dyed cauldron water',notes='verb: a bottle of mixed dye scooped from a dyed cauldron. Crafted with a dyeable item it colours it (the amendments:dye_bottle special recipe); Dyeing in the cauldron stays')
 R(a,'mechanic:amendments_potion_mixing','Cauldron potion mixing','mechanic','-','Off',change='cut',mech='config',rep='Exile Core alchemy cauldron maps (#63); the brewing stand meanwhile')
 R(a,'mechanic:amendments_throwable_fire_charges','Throwable fire charges','mechanic','-','Off',change='cut',mech='config',rep='Tinkers and Iron\'s Spells')
 R(a,'mechanic:amendments_lectern_screen','Lectern screen','mechanic',0,'A lectern',notes='Kept: the lectern shows a book to the room (the Ledger\'s lectern surface)')
@@ -426,6 +428,8 @@ for c in ('white','orange','magenta','light_blue','yellow','lime','pink','gray',
 R(q,'mechanic:quark_double_door_opening','Double door opening','mechanic','-','Off',change='cut',mech='config',rep='Double Doors (double-doors)',
   notes="Rule 1: Double Doors opens pairs of doors, gates and trapdoors, Macaw's included")
 R(s,'supplementaries:bunting','Buntings','block',0,'Flax or wool at the loom',LM,'tailoring',notes='verb: placed: hung on ropes (code)')
+R(q,'quark:*_furnace','Variant furnaces','block','-','Cut: see replaced_by',change='cut',mech='datapack',rep='exile_core:kiln_hatch',
+  notes='Rule 3: the vanilla furnace is cut for the kiln hatch (#410) and #exile_core:retired_furnaces keeps these cold, so a crafted one never lit; their recipes go too (content pass 2026-11-30)')
 
 if __name__ == '__main__':
-    sys.exit(emit(OUT, render(COLS, rows), f'quark/ledger.py ({len(rows)} rows)'))
+    sys.exit(emit(OUT, render(COLS, rows, '\n'), f'quark/ledger.py ({len(rows)} rows)'))

@@ -287,7 +287,7 @@
     "room": "study",
     "act": 0
   },
-  "dustydecorations:life_preserver": {
+  "crabbersdelight:life_preserver": {
     "category": "decor",
     "value": 1,
     "room": "any",

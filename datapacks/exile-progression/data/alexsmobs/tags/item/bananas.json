@@ -1,0 +1,14 @@
+{
+  "_comment": "Fauna (#1403): one banana, alexsmobs:banana (Ian, 2026-12-01, by card). Capuchins and gorillas read #alexsmobs:bananas, which the jar fills from #c:crops/banana and #c:fruits/banana (Alex's own), so they take the pack's banana natively. The two merged ids stay listed only so a banana of theirs already held in a world still feeds a monkey and slices; nothing gives one any more.",
+  "replace": false,
+  "values": [
+    {
+      "id": "fishofthieves:banana",
+      "required": false
+    },
+    {
+      "id": "oritech:banana",
+      "required": false
+    }
+  ]
+}

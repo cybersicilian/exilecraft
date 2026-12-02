@@ -69,6 +69,12 @@ public enum CompatPatch {
      */
     MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
+     * One dodge (Ian, 2026-12-01; #1474): Monster Expansion's roll is the pack's dodge. A full Adrenaline meter makes a
+     * roll a burst, Dodging's bonuses widen and cheapen it, and a hit it evades trains Dodging
+     * ({@code monsterexpansion.OneDodge}). No mixin: it listens to the port's {@code PlayerRollEvent}.
+     */
+    ONE_DODGE(Set.of(), Set.of(), Mods.MONSTER_EXPANSION, Mods.EXILE_CORE),
+    /**
      * Gears n' Kinetics swaps Dreams &amp; Desires' cog cranks and gear motor for its own from inside {@code getBlock},
      * {@code getItem}, {@code defaultBlockState}, {@code getDefaultInstance} and both {@code setBlock}s: a callback object
      * and a map lookup on every block and item lookup in the game, a fifth of all allocation in a singleplayer world
@@ -169,7 +175,14 @@ public enum CompatPatch {
      * Mystical Agriculture's cut crops are taken out of its crop map before it registers their blocks, essences and
      * seeds ({@code unload.CutCropsPlugin}, #1231). No mixin: MA calls the plugin.
      */
-    MYSTICAL_CUT_CROPS(Set.of(), Set.of(), Mods.MYSTICAL_AGRICULTURE);
+    MYSTICAL_CUT_CROPS(Set.of(), Set.of(), Mods.MYSTICAL_AGRICULTURE),
+    /**
+     * Places shown as latitude, longitude and altitude on the globe (docs/globe.md § Coordinates; Exile Core's
+     * {@code geo.GeoText}): BetterF3's coordinate lines ({@code betterf3.CoordsModuleMixin}) and the Gravestone
+     * obituary's death location ({@code gravestone.ObituaryLocationMixin}).
+     */
+    BETTERF3_LAT_LONG_ALT("CoordsModuleMixin", null, Mods.BETTERF3, Mods.EXILE_CORE),
+    GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -216,6 +229,7 @@ public enum CompatPatch {
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
         public static final String MANIFOLD = "manifold";
+        public static final String MONSTER_EXPANSION = "monsterexpansion";
         public static final String GNKINETICS = "gnkinetics";
         public static final String IRIS = "iris";
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
@@ -233,6 +247,8 @@ public enum CompatPatch {
         public static final String TERRA_CURIO = "terra_curio";
         public static final String PARCOOL_X_SABLE = "parcoolxsable";
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
+        public static final String BETTERF3 = "betterf3";
+        public static final String GRAVESTONE = "gravestone";
 
         private Mods() {
         }

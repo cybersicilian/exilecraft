@@ -1,0 +1,138 @@
+{
+  "_comment": "Structures that may start on water although their biome lists also name land (DryLand, docs/worldmap.md): ships, sea islands, bridges, swamp huts on stilts, ice structures over frozen sea. A structure whose every biome is water (ocean, river, shore, marsh) needs no entry; Exile's landmarks and sky islands site themselves.",
+  "replace": false,
+  "values": [
+    {
+      "id": "abridged:bridge",
+      "required": false
+    },
+    {
+      "id": "minecraft:monument",
+      "required": false
+    },
+    {
+      "id": "aquamirae:surface/arch",
+      "required": false
+    },
+    {
+      "id": "aquamirae:surface/spiral",
+      "required": false
+    },
+    {
+      "id": "aquamirae:shipwreck",
+      "required": false
+    },
+    {
+      "id": "aquamirae:pirate_outpost",
+      "required": false
+    },
+    {
+      "id": "aquamirae:pirate_shelter",
+      "required": false
+    },
+    {
+      "id": "aquamirae:pirate_ship",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/very_rare/coves",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/villager_island",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/tower_island",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/mushroom_island",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/cottage_island",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/sleepy_island",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/ship_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/offshore_platform_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/cold_red_trade",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/small_red_trade",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/dark_oak_trade",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/underwater_sword",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/claw_spike",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/frozen_tree",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:impaled_icebreaker",
+      "required": false
+    },
+    {
+      "id": "nova_structures:trident_trial_monument",
+      "required": false
+    },
+    {
+      "id": "nova_structures:conduit_ruin",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_island",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_island",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ocean_skyslime_island",
+      "required": false
+    },
+    {
+      "id": "tconstruct:clay_island",
+      "required": false
+    },
+    {
+      "id": "terralith:witch_hut",
+      "required": false
+    },
+    {
+      "id": "nova_structures:witch_villa",
+      "required": false
+    },
+    {
+      "id": "create_ltab:mangrove_structures",
+      "required": false
+    },
+    {
+      "id": "minecraft:swamp_hut",
+      "required": false
+    }
+  ]
+}

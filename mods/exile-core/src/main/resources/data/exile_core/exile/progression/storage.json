@@ -3176,7 +3176,7 @@
     {
       "id": "extendedae:ex_interface",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "extendedae:ex_interface_part",
@@ -3210,7 +3210,7 @@
     {
       "id": "extendedae:ex_pattern_provider",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "extendedae:ex_pattern_provider_part",
@@ -5174,10 +5174,10 @@
     },
     {
       "id": "storagedrawers:illumination_upgrade",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 15,
       "station": "exile:carpentry_bench"
     },
     {

@@ -1,0 +1,39 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 361.0 attempts on the ball at spacing 32: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "explorify"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "explorify:guide_post_cold",
+      "weight": 1
+    },
+    {
+      "structure": "explorify:guide_post_warm",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 31205983,
+    "spacing": 32,
+    "separation": 10,
+    "spread_type": "linear",
+    "frequency": 0.75,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Explorify v1.6.6.mod.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spread_type": "linear",
+      "salt": 31205983,
+      "spacing": 32,
+      "separation": 10,
+      "frequency": 0.75
+    }
+  }
+}

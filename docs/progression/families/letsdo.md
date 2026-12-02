@@ -111,9 +111,126 @@ The tomato, onion and rice crop blocks are hidden, because nothing plants them a
 The table rows are defaults (rule 10). A family audit may tune any row by hand, and the generator never overwrites a
 row another table already has.
 
+## Purpose audit, 1 Dec 2026 (#1403)
+
+- **WilderNature's ten duplicate animals are `cut` rows** (bison, deer, elephant, giraffe, hedgehog, hippo, lion,
+  lioness, raccoon, turkey). They were `worldgen` rows, which the purpose audit reads as live mobs; their spawn weights
+  are 0 in `pack/config/wildernature-common.toml`, and they have no bestiary page. The elephant's `replaced_by` is
+  Alex's elephant now: Naturalist's own elephant never spawns.
+- **The scorpion** is tamed (fed until it trusts a player) and drops the scorpion poison gland at Naturalist's
+  scorpions' odds (`wildernature/loot_table/entities/scorpion.json`), so every scorpion feeds the same reagent. **The
+  termite** works a mound: it carries woodmeal, a small furnace fuel, into the mound's store.
+- **Fish oil** is a furnace fuel (1600 ticks, set in WilderNature's code) and the Clean Gut perk's yield. Alex's Mobs
+  has its own fish oil, which tames the bald eagle; both are kept with their own verbs (a merge is a design call).
+- **Tea cups** are poured from the placed tea jug. **Meadow's photo** comes from its camera block and hangs as a photo
+  frame (a second camera beside Exposure's: a design call).
+- **Structures** with a row now: Blooming Nature's cottage, little house and tree stump, Brewery's brewfest tent,
+  Meadow's chalet and chapel. The chalet places `meadow:cookpot`, `meadow:cheese_form` and Meadow's cheese wheels,
+  which the ledger cuts or merges: it needs a structure processor that swaps them (open).
+
 ## Open
 
 - **Lili's pottery kiln against Exile Core's kiln** (#583): the kiln is kept for glazing until that call.
 - **The HerbalBrews stove hook:** hide the stove once the kettle reads Farmer's Delight heat.
 - **The wandering gardener spawn hook.**
 - **A boot and an EMI look:** deferred to #632.
+
+## One kitchen, 1 Dec 2026 (#1384)
+
+The second pass of #1403 (rule 1). What each second-kitchen block does was read from its jar, not its name.
+
+- **Candlelight's cooking pot and pan are cut** for Farmer's Delight's pot. Their block entities extend Farm & Charm's
+  pot and roaster, so they ran the 25 pot and 17 roaster recipes that moved on 29 Nov and had nothing left to cook.
+- **Bakery's Jam Pot is cut.** Its five jams (`bakery:jam_cooking`) cook in Farmer's Delight's pot and are served by
+  the `bakery:jar` (`data/bakery/recipe/exile/jam_cooking`). Its "perfect jam" is gone; the cook's grade does that job.
+- **The eleven Candlelight stoves are looks of Farm & Charm's stove**: the same block entity, so each
+  bakes the stove's recipes, and Candlelight already puts them in `#farmersdelight:heat_sources`. Their own recipes are
+  off, and a Chipped bench turns the stove into any of them (`candlelight:stove_looks`, a tag and a
+  `chipped:workbench` recipe under Candlelight's namespace). Every look is Act 1, as its base is.
+- **Blooming Nature's stove is hidden**: the jar ships an item model and registers nothing behind it.
+- **The copper tea kettle is a look of the tea kettle** (the same block class and recipes; `herbalbrews:kettle_looks`).
+- **`bakery:dough` merges into Create's dough.** Nothing made or took it.
+
+Stations, before and after: three pots to one, two pans to one (the roaster's dishes are pot dishes; the skillet is the
+pan), twelve stoves to one with eleven looks (Cultural Delights' six-slot oven stays beside it: Ian, by card), two
+kettles to one with a look. Written by the lane's scripts
+(`convert.py`, `ledger.py`), which are not in the repository; the rule file is
+`exile_core/exile/recipe_rules/collapse_kitchen.json`. Nothing was booted.
+
+Open: the looks' Chipped group is not in the decor family's `looks.json`; the Jam Pot and the copper kettle have no
+furniture change. The duplicate dishes are settled below.
+
+## Duplicate dishes and staples, 1 Dec 2026 (#1590)
+
+`consolidate.py` listed 240 names shared by two ids for this family. Most are furniture the decor ledger already
+holds as looks, or one name on two different things. These were the same dish or staple twice (rule 1); each has a
+`merge` row, and nothing is booted.
+
+| Merged | Into | What moved |
+| --- | --- | --- |
+| Bakery's apple, glowberry and sweetberry jam | Fruits Delight's jams | Bakery's three pot recipes are deleted. Pudding takes either mod's jam. The apple cupcake and the sweetberry cake, cookie and cupcake are topped from the bottle and hand the bottle back (`data/bakery/recipe/blank_cake_interaction`). Strawberry jam and chocolate spread have no twin and stay in the jar. `#bakery:jam` is not widened: bread with a Fruits Delight jam is already Fruits Delight's jam bread, and both recipes would match |
+| Bakery's apple pie and slice | Farmer's Delight's | The stove bake and its slicing are off (`recipe_rules/loose_kitchen.json`) |
+| Farm & Charm's onion soup | Farmer's Delight's | Its pot recipe and food row are gone. Its row gave warm_belly; Farmer's Delight's gives no table effect |
+| Brewery's fried chicken and potato salad | Rustic Delight's | Both recipes are off; neither had a food row |
+| Wok and Bowl's egg fried rice | Kaleidoscope's | Both cooked in Kaleidoscope's pot; recipe and food row gone |
+| Wok and Bowl's rice ball | Cultural Delights' | Board recipe and food row gone |
+| Camping's marshmallow | Create Confectionery's | Camping's hand recipe (sugar and an egg) makes the pack's marshmallow, so it is Act 0; Camping's stick and campfire roast take it (`data/camping/recipe`) |
+| Candlelight's chocolate box | Bakery's | Board recipe gone |
+
+Not merges, each checked in data or the jar:
+
+- **Dumplings.** Brewery's are potato dumplings (mashed potato and cabbage, a plate block); Farmer's Delight's are
+  filled dumplings (dough, cabbage, onion, meat). Two plates with one name.
+- **Strawberry tea, lavender tea, coffee.** Create Cafe's are fluids (the milk tea a cup is filled with); Farm &
+  Charm's and Herbal Brews' are the drinks and their placed blocks.
+- **Cooked cod and cooked salmon.** Farm & Charm's are plated meals (fish with cabbage, butter and a vegetable, a food
+  row with taut_line); vanilla's are the plain fish.
+- **Dog food.** Farm & Charm's pet bowl takes its own dog and cat food by item (`PetBowlBlock`); Farmer's Delight's is
+  the bowl fed to a wolf by hand.
+- **Quiche, bag of strawberries.** `bakery:quiche` and `bakery:strawberry_crate` are names left in Bakery's lang
+  file; the jar registers neither.
+- **Tray, canvas, jar, sausage, toast, pretzel, pudding, fish oil.** One name on two different things: a baker's
+  tray and a skewer tray, cloth and a painter's canvas, a jam jar and a storage jar, a plate and a Simple Hats hat or
+  a DecoCraft prop, a fuel and an eagle's treat.
+- **Salad.** Candlelight's is cabbage, tomato and cheese in the mixing bowl; Garnished's is leaves, nuts and berries
+  in the pot.
+
+Also here: **Meadow's cheese stick is Act 2** (bread dipped in a fondue pot of cask cheese; the cask opens at Act 2).
+
+Left: Camping's marshmallow on a stick roasts in the hand at a campfire while Create Confectionery's two-marshmallow
+skewer caramelizes on one; the furniture row of the merged potato salad (`exile/furniture/brewery.json`); the wood and
+stone look-alikes (Alpine Whispers', Beachparty's and Meadow's cabinets beside Furniture's, Lili's bricks, Meadow's
+limestone, Hearth and Timber's shingles), which are sets and merge whole or not at all.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **Flower crowns.** Candlelight's is the second piece of its Evening Dress set (with the dress; the set makes Table
+  Set dishes fill more), made here from four roses. Immersive Weathering's azalea crown makes bees follow the wearer.
+  Simple Hats' is a hat-bag cosmetic. Three things with one name; both of ours have their verb on the row.
+- **Meadow's pine is the pack's one pine (Ian, 1 Dec 2026, #1621).** Goety's pine set is merged into it (goety.md):
+  placed Goety pine blocks and the Wind Shrine chest give Meadow's pieces, Goety's jade crystal lamps take Meadow's
+  pine fence and beam, and hills and mountains grow the `meadow_pine` species where Goety's pine grew. Meadow's
+  Dynamic Trees ids keep `meadow_` in them.
+- **Wilder Nature's rotten log** is a log termites have eaten (moisture and infestation states), not a wood; it
+  shares a name with Goety's and Spawn's rotten woods, which stay two sets.
+- **Blooming Nature's dry grass** is a plant that generates on beaches and in the oasis; Botania's is a grass block.
+
+## One sunflower, 1 Dec 2026 (#1403, Ian's card)
+
+Ian, by card: "Vanilla's, Spawn's as a crop". `bloomingnature:sunflower` is a `merge` row into `minecraft:sunflower`:
+it had no recipe, and vanilla's carries the pack's sunflower recipes. How Blooming Nature changed sunflower plains, and
+what the data pack does about it (`datapacks/exile-progression/data/bloomingnature/`):
+
+- Its biome modifier `removals_sunflower_plains` removed three vanilla features from the biome: two grass patches and
+  `minecraft:patch_sunflower`. Our override of that file keeps the grass removals, no longer removes vanilla's
+  sunflower patch, and removes Blooming Nature's own sunflower patch
+  (`bloomingnature:flowers/sunflower_plains_sunflower_patch_placed`) instead. Its patch is a copy of vanilla's (one
+  chunk in three, 96 tries), so leaving both would double the flowers. Removals run after additions, so its
+  `additions_sunflower_plains` list is untouched and its golden rod, forsythia, freesia and genisteae still grow there.
+- Its configured feature `flowers/sunflower_plains_sunflower_patch` places `minecraft:sunflower` now, so nothing can
+  place the merged block.
+- `loot_table/blocks/sunflower.json`: one already standing in a world breaks into vanilla's.
+
+Spawn's swap of the same vanilla patch is switched off beside it (fauna.md). Blooming Nature's wild sunflower (aspen
+forest, its own yellow dye recipe) is a different flower and stays. The block and its block entity stay registered: a
+merge does not unload them. Not booted: read from the two jars' data and NeoForge's modifier phases.

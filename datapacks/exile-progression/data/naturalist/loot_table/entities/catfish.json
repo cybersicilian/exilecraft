@@ -1,0 +1,33 @@
+{
+  "_comment": "Fauna (#1403): Naturalist's catfish is the duplicate animal (no spawn since #426; Alex's Mobs' is the pack's), and its raw catfish is merged into Alex's. A catfish from a spawn egg gives the pack's fish.",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "flags": {
+                      "is_on_fire": true
+                    }
+                  }
+                }
+              ],
+              "function": "minecraft:furnace_smelt"
+            }
+          ],
+          "name": "alexsmobs:raw_catfish",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "naturalist:entities/catfish",
+  "type": "minecraft:entity"
+}

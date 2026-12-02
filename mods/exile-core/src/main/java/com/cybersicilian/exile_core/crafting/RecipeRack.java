@@ -267,7 +267,7 @@ public final class RecipeRack {
     /**
      * The player's own inventory, then every container within the station's reach (grown by the storage ladder,
      * {@code NearbyReach}) and, at a stump or workbench in a carpenter's shop, every shelf of the shop
-     * ({@link CarpenterShop}, #1187), each once (a double chest once), then the
+     * ({@link StationRooms}: the carpenter's shop, #1187; the Arcana study, #1185), each once (a double chest once), then the
      * packs of pack animals within it, then the stockpiles there, top layer first (#270): the same storage
      * {@code NearbyStorage} reads, so there is one craft-from-nearby rule.
      */
@@ -283,7 +283,7 @@ public final class RecipeRack {
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
             if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());
         }
-        places.addAll(CarpenterShop.shelves(level, pos));   // a shop's shelves, however far along the room (#1187)
+        places.addAll(StationRooms.shelves(level, pos));   // a shop's or study's shelves, however far along the room (#1187, #1185)
         Set<BlockPos> skip = new HashSet<>();
         for (BlockPos at : places) {
             if (skip.contains(at)) continue;

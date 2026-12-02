@@ -1,0 +1,43 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 273.0 attempts on the ball at spacing 38: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "explorify"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "explorify:farmstead",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 70128199,
+    "spacing": 38,
+    "separation": 28,
+    "spread_type": "linear",
+    "frequency": 0.8,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 8
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Explorify v1.6.6.mod.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spread_type": "linear",
+      "salt": 70128199,
+      "spacing": 38,
+      "separation": 28,
+      "frequency": 0.8,
+      "exclusion_zone": {
+        "other_set": "minecraft:villages",
+        "chunk_count": 8
+      }
+    }
+  }
+}

@@ -2,6 +2,14 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:dusts/aluminum_hydroxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/aluminum_oxide",
+      "required": false
+    },
+    {
       "id": "#c:dusts/arsenic",
       "required": false
     },
@@ -11,6 +19,10 @@
     },
     {
       "id": "#c:dusts/calcium_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/chromium_oxide",
       "required": false
     },
     {

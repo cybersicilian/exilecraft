@@ -67,15 +67,6 @@
     "group": "raw_fish",
     "poison": 0.1
   },
-  "wok_and_bowl:egg_fried_rice": {
-    "calories": 390,
-    "carbs": 8,
-    "protein": 7,
-    "fat": 8,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "cooked"
-  },
   "wok_and_bowl:fermented_sauce": {
     "calories": 100,
     "carbs": 2,
@@ -160,15 +151,6 @@
     "vitamins": 3,
     "tier": "raw",
     "group": "bread"
-  },
-  "wok_and_bowl:rice_ball": {
-    "calories": 170,
-    "carbs": 9,
-    "protein": 1,
-    "fat": 0,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
   },
   "wok_and_bowl:savory_bun": {
     "calories": 400,

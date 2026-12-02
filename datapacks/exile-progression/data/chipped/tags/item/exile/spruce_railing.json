@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:spruce_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:spruce_banister",
+      "required": false
     }
   ]
 }

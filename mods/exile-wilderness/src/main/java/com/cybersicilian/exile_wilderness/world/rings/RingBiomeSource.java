@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
+import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.mojang.serialization.MapCodec;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import net.minecraft.core.Holder;
@@ -23,15 +27,20 @@ import net.minecraft.world.level.biome.Climate;
  * <li>Oceans, rivers, beaches and cave biomes always pass through, so coasts and caves follow the terrain.</li>
  * <li>A land or mountain biome that belongs to a later ring is swapped for an allowed biome of the same kind that
  * fits its climate and ground (ClimateMatch, from niches sampled off the climate map), so the climate map's own
- * pattern stays and only its names change; close fits vary per Voronoi cell. A biome nothing allowed fits keeps its
+ * pattern stays and only its names change; close fits vary per ecoregion. A biome nothing allowed fits keeps its
  * place unless it gates content: climate wins over the act's palette, never over progression.</li>
+ * <li>An allowed biome shares its climate slot (ring data {@code slot_sharing}; docs/biome-expansion.md): the
+ * ring's biomes of its kind that fit its niche take turns with it, one per ecoregion (a clump of cells), so a ring
+ * shows all of its palette in patches as large as before, and a named region reads as one kind of country. A biome in
+ * {@code #exile_wilderness:own_slot} (sub-biomes, showpieces with one site each) keeps its slot and takes no
+ * other's.</li>
  * <li>Anchor cells guarantee each ring's gating biomes at least twice. They are sited in the cells whose natural
  * ground suits the biome, and take only the columns it fits; a biome no cell suits is forced onto the nearest
  * cell, and even then never brings snow to rain or rain to snow.</li>
  * <li>A retired biome (the ring data's {@code retired}, mushroom fields since the Foxfire Hollows took their place
  * underground) is swapped for a stand-in in every ring, past the last one too.</li>
- * <li>Beyond the last ring nothing is limited, and beyond the world border chunks generate empty when the ring
- * data sets void_beyond_border (VoidEdge, the mixin package).</li>
+ * <li>Beyond the last ring nothing is limited, and past the land's circle every column is the Boundary Seas when
+ * the ring data sets boundary_sea (BoundarySea; SeaWiring lowers the terrain there to open sea).</li>
  * </ul>
  *
  * Terrain shape is untouched: biomes don't shape terrain in 1.21, so a mountain stays a mountain whatever it is
@@ -49,7 +58,11 @@ public final class RingBiomeSource extends BiomeSource {
 
     private static final TagKey<Biome> C_CAVE = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_cave"));
     private static final TagKey<Biome> C_UNDERGROUND = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_underground"));
+    /** Biomes seeded by their own rules, which cross every ring (data/exile_wilderness/tags/worldgen/biome/rings_pass.json). */
+    private static final TagKey<Biome> RINGS_PASS = TagKey.create(Registries.BIOME, ExileWilderness.id("rings_pass"));
     private static final TagKey<Biome> C_MOUNTAIN = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_mountain"));
+    /** Biomes that keep their own climate slot and never take another's (data/exile_wilderness/tags/worldgen/biome/own_slot.json). */
+    private static final TagKey<Biome> OWN_SLOT = TagKey.create(Registries.BIOME, ExileWilderness.id("own_slot"));
 
     final BiomeSource delegate;
     final long seed;
@@ -58,10 +71,18 @@ public final class RingBiomeSource extends BiomeSource {
     private final Map<Holder<Biome>, ClimateMatch.Niche> ownNiches = new ConcurrentHashMap<>();
     /** (ring, biome id hash) -> its stand-ins; cleared with each new layout. */
     private final Map<Long, List<Holder<Biome>>> standIns = new ConcurrentHashMap<>();
+    /** (ring, biome id hash) -> the biomes sharing its slot, itself first; cleared with each new layout or niches. */
+    private final Map<Long, List<Holder<Biome>>> shares = new ConcurrentHashMap<>();
+    /** The climate map's possible biomes: only these may be returned, so feature order stays valid. */
+    private volatile Set<Holder<Biome>> possible;
 
-    public RingBiomeSource(BiomeSource delegate, long seed) {
+    /** The Boundary Seas' biome, or null; in the possible biomes from the start, so feature order covers it. */
+    private final Holder<Biome> seaBiome;
+
+    public RingBiomeSource(BiomeSource delegate, long seed, Holder<Biome> seaBiome) {
         this.delegate = delegate;
         this.seed = seed;
+        this.seaBiome = seaBiome;
     }
 
     public BiomeSource delegate() {
@@ -79,6 +100,7 @@ public final class RingBiomeSource extends BiomeSource {
 
     void setLayout(RingLayout layout) {
         standIns.clear();
+        shares.clear();
         this.layout = layout;
     }
 
@@ -87,7 +109,24 @@ public final class RingBiomeSource extends BiomeSource {
 
     void setNiches(Map<Holder<Biome>, ClimateMatch.Niche> niches) {
         standIns.clear();
+        shares.clear();
+        likeNiches.clear();
         this.niches = Map.copyOf(niches);
+    }
+
+    /**
+     * Biomes whose ground is read off another's sampled niche (ring data {@code slot_sharing.like}): a biome the
+     * climate map rarely or never places (a TerraBlender slot crowded out under Terralith, or a palette-only biome)
+     * still shares only the slots whose ground suits it, as its reference's does.
+     */
+    private volatile Map<Holder<Biome>, Holder<Biome>> like = Map.of();
+    private final Map<Holder<Biome>, ClimateMatch.Niche> likeNiches = new ConcurrentHashMap<>();
+
+    void setLike(Map<Holder<Biome>, Holder<Biome>> like) {
+        standIns.clear();
+        shares.clear();
+        likeNiches.clear();
+        this.like = Map.copyOf(like);
     }
 
     /** Sampled niches; a biome the sample never met is missing (use RingNiches.own). */
@@ -95,16 +134,15 @@ public final class RingBiomeSource extends BiomeSource {
         return niches;
     }
 
-    /** Radius past which chunks generate empty (VoidEdge), or 0 for none; set by RingInstaller from the ring data. */
-    private volatile int voidRadius;
+    /** The Boundary Seas past the land's circle, or NONE; set by RingInstaller from the ring data. */
+    private volatile BoundarySea sea = BoundarySea.NONE;
 
-    void setVoidRadius(int radius) {
-        this.voidRadius = radius;
+    void setSea(BoundarySea sea) {
+        this.sea = sea;
     }
 
-    /** True for a chunk wholly beyond the world border when the ring data asks for a void there. Read by the mixins. */
-    public boolean isVoidChunk(int chunkX, int chunkZ) {
-        return VoidEdge.outside(voidRadius, chunkX, chunkZ);
+    public BoundarySea sea() {
+        return sea;
     }
 
     @Override
@@ -114,12 +152,17 @@ public final class RingBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        // Only ever returns biomes the climate map can, so feature and structure caches stay valid.
-        return delegate.possibleBiomes().stream();
+        // Only ever returns biomes the climate map can, so feature and structure caches stay valid; the Boundary Seas'
+        // biome too, which carries deep ocean's features in deep ocean's order.
+        Stream<Holder<Biome>> own = delegate.possibleBiomes().stream();
+        return seaBiome == null ? own : Stream.concat(own, Stream.of(seaBiome)).distinct();
     }
 
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        if (seaBiome != null && sea.sea((qx << 2) + 2, (qz << 2) + 2)) {
+            return seaBiome;
+        }
         Holder<Biome> b = delegate.getNoiseBiome(qx, qy, qz, sampler);
         RingLayout l = layout;
         if (l == null) {
@@ -136,15 +179,52 @@ public final class RingBiomeSource extends BiomeSource {
         }
         int ring = l.ringOf(cell);
         boolean retired = l.retired.contains(b);
-        if (l.rings.isEmpty() || !retired && (ring >= l.rings.size() || allowedIn(l, ring, b))) {
+        if (l.rings.isEmpty() || !retired && ring >= l.rings.size()) {
             return b;
+        }
+        if (!retired && allowedIn(l, ring, b)) {
+            List<Holder<Biome>> pool = shares(l, ring, b, kind);
+            return pool.size() < 2 ? b : pool.get(l.ecoPick(cell, pool.size(), 29 + keyHash(b)));
         }
         ring = Math.min(ring, l.rings.size() - 1);
         List<Holder<Biome>> options = standIns(l, ring, b, kind);
         if (options.isEmpty()) {
             return b;
         }
-        return options.get(l.pick(cell, options.size(), 17 + keyHash(b)));
+        return options.get(l.ecoPick(cell, options.size(), 17 + keyHash(b)));
+    }
+
+    /**
+     * The biomes that share an allowed biome's climate slot in a ring: itself first, then the ring's other biomes of its
+     * kind within the sharing reach of its niche, nearest first, up to the sharing's most. Only itself when it keeps
+     * its own slot, when sharing is off, or when nothing else fits.
+     */
+    private List<Holder<Biome>> shares(RingLayout l, int ring, Holder<Biome> b, Kind kind) {
+        RingLayout.Sharing s = l.sharing;
+        if (s.most() < 2 || b.is(OWN_SLOT)) {
+            return List.of(b);
+        }
+        return shares.computeIfAbsent(((long) ring << 32) | (keyHash(b) & 0xFFFFFFFFL), k -> {
+            // Every biome the ring allows that the climate map can return: listed ones, and unlisted ones from
+            // unlisted_from outward.
+            List<Holder<Biome>> candidates = possible().stream()
+                    .filter(c -> !c.equals(b) && kindOf(c) == kind && !c.is(OWN_SLOT) && allowedIn(l, ring, c))
+                    .sorted(Comparator.comparing(RingBiomeSource::keyName))
+                    .toList();
+            List<Holder<Biome>> pool = new ArrayList<>();
+            pool.add(b);
+            pool.addAll(ClimateMatch.within(nicheOf(b), candidates, this::nicheOf, s.reach(), s.most() - 1));
+            return List.copyOf(pool);
+        });
+    }
+
+    private Set<Holder<Biome>> possible() {
+        Set<Holder<Biome>> p = possible;
+        if (p == null) {
+            p = Set.copyOf(delegate.possibleBiomes());
+            possible = p;
+        }
+        return p;
     }
 
     /**
@@ -191,10 +271,21 @@ public final class RingBiomeSource extends BiomeSource {
         });
     }
 
-    /** The niche sampled from the climate map, or the biome's own climate when the sample never met it. */
+    /**
+     * The niche sampled from the climate map; else, for a biome set {@code like} another, its own climate on that one's
+     * sampled ground; else the biome's own climate alone.
+     */
     ClimateMatch.Niche nicheOf(Holder<Biome> b) {
         ClimateMatch.Niche n = niches.get(b);
-        return n != null ? n : ownNiches.computeIfAbsent(b, RingNiches::own);
+        if (n != null) {
+            return n;
+        }
+        Holder<Biome> ref = like.get(b);
+        ClimateMatch.Niche refNiche = ref == null ? null : niches.get(ref);
+        if (refNiche != null) {
+            return likeNiches.computeIfAbsent(b, k -> RingNiches.withMap(k, refNiche.map()));
+        }
+        return ownNiches.computeIfAbsent(b, RingNiches::own);
     }
 
     /**
@@ -250,7 +341,7 @@ public final class RingBiomeSource extends BiomeSource {
 
     static Kind classify(Holder<Biome> b) {
         if (b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_DEEP_OCEAN) || b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_BEACH)
-                || b.is(C_CAVE) || b.is(C_UNDERGROUND)) {
+                || b.is(C_CAVE) || b.is(C_UNDERGROUND) || b.is(RINGS_PASS)) {
             return Kind.PASS;
         }
         if (b.is(BiomeTags.IS_MOUNTAIN) || b.is(C_MOUNTAIN)) {

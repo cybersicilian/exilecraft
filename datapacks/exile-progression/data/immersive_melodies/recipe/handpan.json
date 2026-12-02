@@ -3,17 +3,14 @@
   "category": "misc",
   "pattern": [
     "PPP",
-    "SBS"
+    "BBB"
   ],
   "key": {
     "P": {
       "tag": "c:plates/brass"
     },
-    "S": {
-      "tag": "c:ingots/steel"
-    },
     "B": {
-      "tag": "c:storage_blocks/brass"
+      "tag": "c:ingots/brass"
     }
   },
   "result": {

@@ -77,7 +77,7 @@ public final class FrontierRegistries {
             () -> EntityType.Builder.<OrreryPlanetEntity>of(OrreryPlanetEntity::new, MobCategory.MONSTER)
                     .sized(0.9F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":orrery_planet"));
 
-    // Blocks: the Descent (Foundry floor, down to the Nether) and the Ascent (Nether landing, back up).
+    // Blocks: the Descent (Foundry floor, down to the Undergarden) and the Ascent (the landing below, back up).
     private static BlockBehaviour.Properties gateProperties() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
                 .sound(SoundType.NETHERITE_BLOCK).lightLevel(s -> 7).noLootTable();
@@ -274,7 +274,7 @@ public final class FrontierRegistries {
             new Item.Properties().fireResistant());
 
     // The Slag Regent: its summon item, its boss core and its metal.
-    /** Keeper's Crucible metal rekindled with magma cream. Used near the Nether landing, it calls the Slag Regent. */
+    /** Keeper's Crucible metal rekindled with magma cream. Used in the Nether under the Foundry, it calls the Slag Regent. */
     public static final DeferredItem<Item> KINDLED_CRUCIBLE = ITEMS.registerItem("kindled_crucible",
             KindledCrucibleItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant());
     /**

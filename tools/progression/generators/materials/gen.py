@@ -126,6 +126,7 @@ ELEMENTS = OrderedDict([
     ("tungsten", (9, "W, drill carbide (second-wave hangars)")),
     ("iridium", (9, "Ir, CelesTech plates")),
     ("platinum", (8, "Pt, sperrylite in the End")),
+    ("osmium", (8, "Os, washed out of crushed sperrylite with the platinum (Ian, 2026-12-01, #1494)")),
     ("gold", (2, "Au")),
     ("mercury", (2, "Hg, roasting cinnabar (toxic)")),
     ("lead", (2, "Pb, galena")),

@@ -14,6 +14,7 @@ import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -126,7 +127,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         c.putInt("level", level);
         c.putDouble("xp", p.characterXp());
         c.putDouble("from", CharacterLevel.xpForLevel(level));
-        c.putDouble("to", CharacterLevel.xpForLevel(level + 1));
+        c.putDouble("to", CharacterLevel.isMax(level) ? CharacterLevel.xpForLevel(level) : CharacterLevel.xpForLevel(level + 1));
         c.putInt("drafts", p.draftsPending());
         int[] attrs = new int[Attribute.values().length];
         for (Attribute a : Attribute.values()) attrs[a.ordinal()] = p.attribute(a);
@@ -270,7 +271,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         // Notes: lines other systems wrote (a worker who quit, #694), then the first-steps hints this player has met,
         // newest first, as translation keys (they were never shown on screen; the book is where they are written down)
         ListTag notes = new ListTag();
-        for (String key : LedgerNotes.of(player.server, player.getUUID())) notes.add(net.minecraft.nbt.StringTag.valueOf(key));
+        for (String key : LedgerNotes.of(player.server, Characters.id(player))) notes.add(net.minecraft.nbt.StringTag.valueOf(key));
         List<String> seen = new ArrayList<>(player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN).ids());
         for (int i = seen.size() - 1; i >= 0; i--) {
             com.cybersicilian.exile.rules.hints.Hint h = com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId(seen.get(i));
@@ -309,7 +310,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     static CompoundTag writeHome(ServerPlayer player, PlayerData data) {
         CompoundTag h = new CompoundTag();
         com.cybersicilian.exile_core.house.HouseData.House house =
-                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(player.getUUID());
+                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(Characters.id(player));
         h.putBoolean("present", house != null);
         h.putDouble("score", data.homeScore());
         h.putDouble("mult", data.homeMultiplier());

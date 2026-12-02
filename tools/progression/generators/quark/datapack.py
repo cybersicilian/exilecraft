@@ -16,7 +16,7 @@ S=json.load(open(_IDX + '/supplementaries-1.21.1-4.1.4-neoforge.json'))
 def w(rel, obj):
     p=os.path.join(DP, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(obj, open(p,'w'), indent=2); open(p,'a').write('\n'); print('wrote', rel)
-COIN='exile_commons:copper_coin'
+COIN='exile_commons:garnet_bead'
 # --- recipes ---
 w('supplementaries/recipe/soap.json', {
   "neoforge:conditions": [{"type": "supplementaries:flag", "flag": "soap"}],

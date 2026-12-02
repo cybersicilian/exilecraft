@@ -294,3 +294,16 @@ Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider
   (a third of them; Exile Wilderness `SettlerWayside`), and every new town: placing an Exile Commons charter sets the
   town's statue down beside it to raise in the square.
 
+## Pillars pass (2026-12-01, #1403)
+
+Look-alikes and dead ends in the Move pillar, read from the jars. Nothing was booted.
+
+- **Ion thruster:** Oritech's part of the same name merged into Create Propulsion's (late-tech's row and notes); the
+  accelerator's linear motor takes two ship thrusters.
+- **Vector Thruster: one name, two engines, both kept.** Create Propulsion's is the ion thruster that yaws and
+  pitches on FE; Cosmonautics' is a steerable liquid rocket engine. Create Propulsion's Liquid Vector Thruster is
+  the third, on piped fuel.
+- **Dead ends that are tools, each with its verb now:** the quick-firing mechanism (used on a sliding breech) and
+  the wire coil (strings overhead wire between two connection points). The ram rod and vector core had theirs.
+- **Same name, different thing:** the wheel (Astikor's cart wheel goes into every cart; Superb Warfare's goes into
+  its track).

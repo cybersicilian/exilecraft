@@ -5,7 +5,8 @@
 
 The woods are gen_drying_racks.pack_woods(): every pack planks whose mod also registers its log or stem. Skipped: woods
 with a crate already (StorageRegistry.WOODS: vanilla's and redwood) and woods whose planks the ledger cuts, merges or
-hides. A wood whose name two mods share gets the mod in its id (`aether_skyroot_crate`) and in its name.
+hides. A wood whose name two mods share gets the mod in its id (`aether_skyroot_crate`) and in its name, and keeps
+that id if its namesake is later merged away (issued_ids).
 
 Textures: the crate is our own design (a framed box of boards with a hand-hole; a lid of boards under a batten), drawn
 by pixel_style's vanilla rules in a 7-shade ramp taken from that wood's own planks texture in its jar. Not a recolour of
@@ -15,8 +16,8 @@ Writes, under mods/exile-core/src/main/resources: textures/block/crate/<id>_{sid
 item models, loot table, recipe (two planks over a plank and cordage, behind neoforge:item_exists on the planks), the
 block tag exile_core:pack_wood_crates (which the storage tags include), lang names in en_us.json; and the Java list
 storage/PackWoodCrates.java that StorageRegistry registers from. Ledger rows: --ledger prints them (act = the planks').
-Redwood's crate (OWN: a core wood whose planks are in our source, not a jar) gets its textures and model here too; its
-recipe and loot stay hand-written.
+Exile Wilderness's woods (OWN: core woods whose planks are in our source, not a jar) get their textures and model here
+too; the redwood's recipe, loot and name stay hand-written, and the fruit woods' are the redwood's with the name swapped.
 """
 from __future__ import annotations
 
@@ -51,7 +52,20 @@ PROGRESSION = os.path.join(D, "exile/progression")
 TAG = "pack_wood_crates"
 GONE = {"cut", "merge", "hide"}
 # Core woods whose planks are ours, not in a pack jar: their crates are drawn here too, from the planks in source (#1253).
-OWN = {"redwood": os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/assets/exile_wilderness/textures/block/redwood_planks.png")}
+sys.path.insert(0, os.path.join(ROOT, "tools/wood"))
+from gen_woods import WOODS as WILD  # noqa: E402  (Exile Wilderness's woods: the redwood and the fruit woods, #1458)
+OWN = {w: os.path.join(ROOT, f"mods/exile-wilderness/src/main/resources/assets/exile_wilderness/textures/block/{w}_planks.png")
+       for w in WILD}
+
+
+def own_files(wood: str) -> dict[str, str]:
+    """An Exile Wilderness wood's crate files and name, the redwood's (hand-written) with the name swapped."""
+    out = {}
+    for rel in ("assets/exile_core/blockstates/{w}_crate.json", "assets/exile_core/models/item/{w}_crate.json",
+                "data/exile_core/loot_table/blocks/{w}_crate.json", "data/exile_core/recipe/{w}_crate.json"):
+        text = open(os.path.join(RES, rel.format(w="redwood"))).read()
+        out[rel.format(w=wood)] = text.replace("redwood", wood)
+    return out
 
 # --- the design: 16x16 stamps; a character names a shade of the wood's ramp (0 darkest .. 6 lightest) ---
 KEY = {  # char -> (shade, noisy)
@@ -175,14 +189,25 @@ def core_woods() -> list[str]:
     return re.findall(r'"([a-z_]+)"', m.group(1))
 
 
+def issued_ids() -> set[str]:
+    """The crate ids PackWoodCrates.java already registers (empty before the first run)."""
+    if not os.path.exists(JAVA):
+        return set()
+    m = re.search(r"List\.of\((.*?)\);", open(JAVA).read(), re.S)
+    return set(re.findall(r'"([a-z0-9_]+)"', m.group(1))) if m else set()
+
+
 def crates(index: str, acts: dict) -> list[dict]:
     have = set(core_woods())
     woods = [(ns, w) for ns, w in pack_woods(index) if not (ns == "exile_wilderness" and w in have)]  # redwood
     woods = [(ns, w) for ns, w in woods if acts.get(f"{ns}:{w}_planks", (0, "keep"))[1] not in GONE]
     names = [w for _, w in woods] + sorted(have)
+    issued = issued_ids()
     out = []
     for ns, w in woods:
-        shared = names.count(w) > 1
+        # a wood keeps the id it was registered with: when its namesake is merged away (Goety's pine into Meadow's,
+        # #1626) it does not lose its prefix, and a registered id never changes under a world
+        shared = names.count(w) > 1 or f"{ns}_{w}" in issued
         out.append({"ns": ns, "wood": w, "id": f"{ns}_{w}" if shared else w, "shared": shared,
                     "planks": f"{ns}:{w}_planks", "act": acts.get(f"{ns}:{w}_planks", (0, "keep"))[0]})
     return out
@@ -281,6 +306,10 @@ def main() -> int:
     missing = []
     for wood, planks in OWN.items():
         draw_crate(wood, Image.open(planks))
+        if wood != "redwood":
+            for rel, text in own_files(wood).items():
+                os.makedirs(os.path.dirname(os.path.join(RES, rel)), exist_ok=True)
+                open(os.path.join(RES, rel), "w").write(text)
     for c in cs:
         img = planks_texture(assets, c["planks"])
         if img is None:
@@ -294,7 +323,8 @@ def main() -> int:
     write_json(os.path.join(D, "tags/block", TAG + ".json"),
                {"replace": False, "values": [f"exile_core:{c['id']}_crate" for c in cs]})
     write_java(cs)
-    write_lang({f"block.exile_core.{c['id']}_crate": names[c["id"]] for c in cs})
+    write_lang({f"block.exile_core.{w}_crate": f"{n} Crate" for w, n in WILD.items() if w != "redwood"}
+               | {f"block.exile_core.{c['id']}_crate": names[c["id"]] for c in cs})
     print(f"{len(cs)} pack wood crates written")
     return 0
 

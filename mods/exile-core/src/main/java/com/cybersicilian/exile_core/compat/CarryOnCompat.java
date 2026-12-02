@@ -17,6 +17,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import tschipp.carryon.common.carry.CarryOnData;
+import com.cybersicilian.exile_core.crime.Stores;
+import net.minecraft.server.level.ServerLevel;
 import tschipp.carryon.common.carry.CarryOnDataManager;
 import tschipp.carryon.common.carry.PickupHandler;
 
@@ -28,6 +30,7 @@ import tschipp.carryon.common.carry.PickupHandler;
  * <ul>
  *   <li><b>Lift</b>: weighs the block ({@link Carrying#weigh}); too heavy cancels Carry On's break event, so nothing is
  *       lifted, the click does nothing else, and a knock signals the refusal.</li>
+ *   <li><b>Strongbox</b> (Plundering 70, #1501): a hostile camp's store lifts however heavy, and the lift is plunder.</li>
  *   <li><b>Carry</b>: an allowed lift writes where it started and its class into Carry On's own carry data, which is
  *       saved and synced with the player. Nothing runs per tick.</li>
  *   <li><b>Set-down</b>: at least {@link CarryWeight#MIN_MOVE} blocks from the lift pays Construction XP by class,
@@ -61,8 +64,10 @@ final class CarryOnCompat {
     private static void onLift(BlockEvent.BreakEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !Carrying.moving(p) || p.isCreative()) return;
         CarryWeight w = Carrying.weigh(p.level(), e.getPos(), e.getState());
-        if (w.liftableAt(ExileSkills.level(p, Skill.CONSTRUCTION))) {
+        boolean strongbox = p.level() instanceof ServerLevel sl && Stores.liftsWhole(p, sl, e.getPos());
+        if (strongbox || w.liftableAt(ExileSkills.level(p, Skill.CONSTRUCTION))) {
             lifted = w;
+            if (strongbox) Stores.liftedWhole(p, (ServerLevel) p.level(), e.getPos());
             return;
         }
         e.setCanceled(true);

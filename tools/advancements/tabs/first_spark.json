@@ -8,6 +8,7 @@
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
   "nodes": {
     "splinter_core": {
+      "pillar": "fight",
       "frame": "goal",
       "exists": [
         "exile_frontier:splinter_core"
@@ -23,6 +24,7 @@
       ]
     },
     "spark": {
+      "pillar": "power",
       "after": [
         "splinter_core"
       ],
@@ -46,8 +48,8 @@
       ]
     },
     "wiring": {
+      "pillar": "power",
       "parent": "spark",
-      "required": false,
       "icon": "exile_core:red_wire",
       "title": "Coloured wires",
       "description": "One wire carries one current. Sheathed and coloured, several could run side by side without crossing, each to its own machine.",
@@ -60,6 +62,7 @@
       ]
     },
     "diesel": {
+      "pillar": "power",
       "parent": "spark",
       "required": false,
       "icon": "createdieselgenerators:burner",
@@ -78,6 +81,7 @@
       ]
     },
     "bronze": {
+      "pillar": "fight",
       "parent": "spark",
       "frame": "goal",
       "required": true,
@@ -92,6 +96,7 @@
       ]
     },
     "facade": {
+      "pillar": "build",
       "parent": "spark",
       "required": true,
       "icon": "exile_core:conduit_facade",
@@ -105,6 +110,7 @@
       ]
     },
     "computer": {
+      "pillar": "make",
       "parent": "spark",
       "required": true,
       "icon": "computercraft:computer_normal",
@@ -124,6 +130,7 @@
       ]
     },
     "drawers": {
+      "pillar": "store",
       "after": [
         "splinter_core"
       ],
@@ -139,6 +146,7 @@
       ]
     },
     "drawer_controller": {
+      "pillar": "store",
       "parent": "drawers",
       "frame": "goal",
       "icon": "storagedrawers:controller",
@@ -153,8 +161,8 @@
       ]
     },
     "overhead": {
+      "pillar": "power",
       "parent": "wiring",
-      "required": false,
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Between buildings",
       "description": "Wire inside a wall is one thing. Strung high on treated posts it carries the spark across the yard to the next roof.",
@@ -172,6 +180,7 @@
       ]
     },
     "wheels": {
+      "pillar": "move",
       "parent": "spark",
       "required": true,
       "icon": "simulated:steering_wheel",
@@ -191,6 +200,7 @@
       ]
     },
     "cannon": {
+      "pillar": "fight",
       "parent": "bronze",
       "required": false,
       "icon": "createbigcannons:solid_shot",
@@ -209,6 +219,7 @@
       ]
     },
     "magnet": {
+      "pillar": "make",
       "parent": "wheels",
       "required": false,
       "icon": "alexscaves:scarlet_magnet",
@@ -222,6 +233,7 @@
       ]
     },
     "frozen_sea": {
+      "pillar": "explore",
       "parent": "wheels",
       "required": false,
       "hidden": true,
@@ -236,6 +248,7 @@
       ]
     },
     "cumulonimbus": {
+      "pillar": "fight",
       "frame": "goal",
       "required": false,
       "icon": "minecraft:wind_charge",
@@ -249,6 +262,7 @@
       ]
     },
     "brood_mother": {
+      "pillar": "fight",
       "required": false,
       "hidden": true,
       "icon": "minecraft:cobweb",
@@ -262,6 +276,7 @@
       ]
     },
     "machine_kitchen": {
+      "pillar": "survive",
       "after": [
         "splinter_core"
       ],
@@ -283,6 +298,7 @@
       ]
     },
     "mellarium": {
+      "pillar": "settle",
       "parent": "machine_kitchen",
       "required": false,
       "icon": "complicated_bees:comb",
@@ -297,6 +313,7 @@
       ]
     },
     "novice": {
+      "pillar": "magic",
       "after": [
         "splinter_core"
       ],
@@ -312,9 +329,23 @@
         }
       ]
     },
-    "vault": {
-      "parent": "drawers",
+    "resonance": {
+      "pillar": "magic",
+      "parent": "novice",
       "required": false,
+      "icon": "exile_core:resonance_cell",
+      "title": "Stored resonance",
+      "description": "A flask wound with electrum holds a charge of my own mana, the way a jar holds water. A golem runs on one until it's dry.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:resonance_cell"
+        }
+      ]
+    },
+    "vault": {
+      "pillar": "store",
+      "parent": "drawers",
       "icon": "create:item_vault",
       "title": "Room for everything",
       "description": "Drawers are for the things I reach for. For the rest, a big iron vault that a funnel can fill.",
@@ -327,6 +358,7 @@
       ]
     },
     "jungle_temple": {
+      "pillar": "explore",
       "required": false,
       "hidden": true,
       "icon": "minecraft:mossy_cobblestone",
@@ -353,6 +385,7 @@
       ]
     },
     "magnetic": {
+      "pillar": "explore",
       "parent": "magnet",
       "required": false,
       "hidden": true,
@@ -367,6 +400,7 @@
       ]
     },
     "monument": {
+      "pillar": "fight",
       "after": [
         "splinter_core"
       ],
@@ -383,17 +417,22 @@
       ]
     },
     "mossback": {
+      "pillar": "fight",
       "after": [
+        "splinter_core",
         "spark",
-        "drawers",
-        "drawer_controller",
-        "monument",
+        "wiring",
         "bronze",
         "facade",
         "computer",
+        "drawers",
+        "drawer_controller",
+        "overhead",
         "wheels",
         "machine_kitchen",
-        "novice"
+        "novice",
+        "vault",
+        "monument"
       ],
       "frame": "challenge",
       "exists": [

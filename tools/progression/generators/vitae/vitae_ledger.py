@@ -19,7 +19,7 @@ NV, MD = "neovitae", "modonomicon"
 ALTAR, POOL, APP = "neovitae:ara_vitae", "botania:mana_pool", "ars_nouveau:enchanting_apparatus"
 BRIDGE = "Resonance Bridge body bar: Iron's mana pool pays the drain (#382)"
 APPR = "Ars' enchanting apparatus (the one assembly station, magic-roots.md Shape)"
-BRAZIER = "Ars' ritual brazier and tablets (the one ritual system)"
+BRAZIER = "Ars' ritual brazier and tablets (the one ritual system, #1528)"
 TINK = "Tinkers tools and armour + modifiers (gear family)"
 CREATE_LOG = "Create logistics (funnels, chutes, packagers) and AE2 at Act 7"
 rows = []
@@ -220,7 +220,7 @@ for s, nm, kind, act, gate in [
         ("tenebrae_scribe_tool", "Inscription Tool: Tenebrae", "item", 7, "coal block on a tier 4 altar"),
         ("ritual_diviner", "Ritual Diviner", "item", 6, "the four elemental tools"),
         ("activation_crystal_weak", "Weak Activation Crystal", "item", 6, "lava crystal on a tier 3 altar"),
-        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, diamond, Sands of Vitae"),
+        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, fire essence, Sands of Vitae"),
         ("inverted_master_ritual_stone", "Inverted Master Ritual Stone", "block", 7, "Demon Realm structure")]:
     r(n(s), nm, kind, act, gate, "hook", station=ALTAR if "scribe" in s or "crystal_weak" in s else "exile:arcana_bench",
       skill="arcana", mech="core-hook", rep=BRAZIER, notes="Stand-in for the two Demon Realm rituals only")
@@ -257,7 +257,9 @@ for e, nm, act in [("daemonium_animaris", "Daemonium Animaris", 7), ("daemonium_
                    ("daemonium_rancoris", "Daemonium Rancoris", 7), ("daemonium_voraxis", "Daemonium Voraxis", 7),
                    ("slime_vitae", "Slime of Vitae", 7)]:
     r(f"mob:{NV}:{e}", nm, "mob", act, "Demon Realm", "loot", skill="blades",
-      notes="Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept")
+      notes="Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept" if e != "slime_vitae" else
+      "The jar ships it no loot table, so it dropped nothing: it now drops slime balls at its smallest size, as the "
+      "vanilla slime it extends does (neovitae:entities/slime_vitae, #1403)")
 r(f"mob:{NV}:foreman", "The Foreman (empowered Daemonium Doloris)", "boss", 8, "Mine Entrance Key (Act 8)", "loot",
   notes="Treasure: nether star and standard key; upgrade tome, hellforged ingot and parts removed")
 for e, nm, rep in [("necromancy_summon", "Undead servants (all four)", "Iron's summons"), ("blood_light", "Blood Light", "Ars Light glyph"),
@@ -326,7 +328,7 @@ r(n("blood_battery"), "Blood Battery", "block", 0, "no recipe (creative)", "hide
 r(n("test_energy_block"), "Test energy block", "block", 0, "debug", "hide", mech="none")
 
 # ============================================================ decor, book
-r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone, platinum)", "keep",
+r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone; obsidian takes bloodstone too, #1083)", "keep",
   station="exile:masonry_table", notes="Decor now that the incense altar is cut")
 r(n("guide_book"), "Scriptura Vitae (guide book)", "item", 0, "book + redstone", "keep", station="exile:workbench", mech="none",
   notes="Guide books stay until the Ledger (#45); its ritual, Spiritus and flask chapters describe cut content (hook below)")

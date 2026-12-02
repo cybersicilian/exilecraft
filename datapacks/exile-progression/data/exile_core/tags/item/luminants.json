@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:glowstone_dust",
+    {
+      "id": "chemlib:phosphorus_dust",
+      "required": false
+    },
+    "minecraft:glow_ink_sac"
+  ]
+}

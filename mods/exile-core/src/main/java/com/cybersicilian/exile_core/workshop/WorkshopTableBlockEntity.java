@@ -4,9 +4,11 @@ import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.work.Step;
@@ -46,6 +48,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
  * <i>out</i> crate touching the table names what to make.
  */
+@KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; it "
+        + "has no settings.")
 public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station {
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
     private static final int ANY_RING = 6;
@@ -143,7 +147,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         double smoke = r.smoke() * Workshop.smokeFactor(w, r.needs(), d.boosts())
                 * (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player.get(), id)) ? 0.5 : 1);
         if (smoke > 0) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke);
-        Batch b = new Batch(r.id(), d.id(), worldPosition, who.body().getUUID(), (int) Math.ceil(seconds * 20));
+        Batch b = new Batch(r.id(), d.id(), worldPosition, Characters.idOf(who.body()), (int) Math.ceil(seconds * 20));
         if (target != null) target.begin(b, taken.isEmpty() ? r.result() : taken.get(0));
         else held = b;
         setChanged();

@@ -88,7 +88,7 @@ public final class ShopLots {
 
     /** Units in a lot of goods at this unit price. */
     static int units(long unitPrice, int maxStack) {
-        long per = unitPrice >= Coins.SILVER ? LARGE_LOT : SMALL_LOT;
+        long per = unitPrice >= Coins.TOPAZ ? LARGE_LOT : SMALL_LOT;
         long n = (per + unitPrice - 1) / Math.max(1, unitPrice);
         return (int) Math.max(1, Math.min(Math.max(1, maxStack), n));
     }

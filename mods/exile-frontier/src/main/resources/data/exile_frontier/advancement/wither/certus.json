@@ -29,13 +29,6 @@
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "ae2:fluix_crystal",
-        "count": 1
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -49,9 +42,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

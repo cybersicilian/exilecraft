@@ -16,7 +16,9 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Ae
 
 ## What changes
 
-- **Portal.** Glowstone frame and water, as the Aether has it. The gate is on travel: Exile Core's new **dimension
+- **Portal.** Glowstone frame and water, as the Aether has it, and it lights **only in the Welkin**, above the clouds
+  (Ian, 2026-12-01: "you have to build your portal up there"; `[Modpack] portal_return_dimension_ID` in
+  `aether-server.toml`, `docs/welkin.md`, #1610). The Aether's portal goes between the Aether and the Welkin. The gate is on travel: Exile Core's new **dimension
   locks** (`world/DimensionLocks.java`, data `exile/dimension_locks/aether.json`) refuse any player without the
   advancement, showing the Gimbal as a "want" Cue. Why not a frame block: the Aether builds return portals of
   hard-coded glowstone but checks frames against `aether:aether_portal_blocks`, so a swapped tag strands players.
@@ -84,3 +86,13 @@ aether 1-4).
 
 None open: Ian settled the act, gate, bosses, roles, the boss reworks and the Keeper split on 2026-11-29. Defaults applied without a call: reward-chest
 counts, mana costs, food numbers, Mining XP, and diamonds in Act 7 tables also becoming coins (no extra diamond source).
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **Candy cane.** The Aether's candy cane had no source: nothing makes or drops it but a kill with the Candy Cane
+  Sword (`CandyCaneSwordItem`), which is cut, and the present gives gingerbread men. It is a `merge` row onto Create
+  Confectionery's candy cane, and Macaw's red candy cane block takes that (ingredient swap).
+- **Not merges:** carved stone, crystal leaves, golden oak leaves and the present share a name with a Chipped look, a
+  crabapple tree's leaves and Supplementaries' gift box. Tinkers' Skyroot is a different tree with the Aether's
+  wood's name (17 blocks, about 430 states, on the sky slime islands); a rename for Tinkers' set is proposed, as
+  Goety's Rotten became Blighted.

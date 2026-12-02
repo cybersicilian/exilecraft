@@ -1,0 +1,79 @@
+{
+  "skill": "arson",
+  "area": "odd",
+  "discovered": "New skill: Arson. In fairness, it was very flammable.",
+  "trained_by": "setting fire to what someone else owns or a hostile built: flint and steel, a fire charge, a flaming arrow or a firebomb on a flammable block in an owned room or a hostile camp. Your own builds don't count; that's just a fire. An owned room reports ARSON (a new kind, below); a hostile camp is no crime. Nothing here changes fire spread, which is vanilla's random tick and fires no event.",
+  "stations": "None",
+  "root": {
+    "name": "Arson",
+    "text": "Free: names Arson as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "arson.fire_damage",
+      "at99": 0.5,
+      "text": "less fire damage to you"
+    },
+    {
+      "stat": "arson.firebomb_radius",
+      "at99": 0.3,
+      "text": "firebomb radius"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames, time to walk off; it's judged at the flame, so a witness who arrives after can't name you"
+    },
+    {
+      "level": 45,
+      "text": "Firebomb: a bottle of the still's ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks"
+    },
+    {
+      "level": 70,
+      "text": "Smoke Them Out: anything inside a room you set alight runs for the nearest door"
+    },
+    {
+      "level": 99,
+      "text": "Pyromaniac: standing by a fire you set heals you slowly (half a heart every two seconds)"
+    }
+  ],
+  "branches": [
+    {
+      "id": "firebug",
+      "name": "Firebug",
+      "nodes": [
+        {
+          "id": "strike_anywhere",
+          "name": "Strike Anywhere",
+          "text": "flint in one hand and any tool in the other strikes a spark",
+          "level": 15
+        },
+        {
+          "id": "fuse_trail",
+          "name": "Fuse Trail",
+          "text": "pour ethanol in a line; light one end and the flame runs along it",
+          "level": 30
+        },
+        {
+          "id": "backdraft",
+          "name": "Backdraft",
+          "text": "open a door on a burning room and a gout of flame hits whatever stands before it, never a player",
+          "level": 50
+        },
+        {
+          "id": "not_me",
+          "name": "Not Me",
+          "text": "only the room you lit counts against you, not what it spreads to",
+          "level": 70
+        },
+        {
+          "id": "burn_it_down",
+          "name": "Burn It Down",
+          "text": "a hostile camp you set alight breaks: its fighters flee and its banner drops",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

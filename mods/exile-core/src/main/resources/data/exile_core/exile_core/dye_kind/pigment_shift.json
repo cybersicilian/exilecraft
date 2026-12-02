@@ -1,0 +1,8 @@
+{
+  "name": "Pigment Shift",
+  "program": "invert",
+  "colours": [
+    "ff7ad9"
+  ],
+  "act": 2
+}

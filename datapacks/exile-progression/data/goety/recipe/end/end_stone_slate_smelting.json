@@ -1,0 +1,12 @@
+{
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "stoneworks:cobbled_end_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:end_stone_slate"
+  },
+  "type": "minecraft:smelting"
+}

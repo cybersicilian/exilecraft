@@ -1,0 +1,11 @@
+{
+  "type": "exile_wilderness:core",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "exile_wilderness:core",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "exile_wilderness:core"
+    }
+  }
+}

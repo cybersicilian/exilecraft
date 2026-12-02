@@ -524,9 +524,9 @@ for p, a, why, st in [("*andesite*", 0, "andesite alloy (Act 0)", "exile:masonry
 coins = sorted(i for i in IDS[m] if "_coin" in i)
 for i in coins:
     pass
-row(m, "createdeco:*_coin", "-", "Cut: the pack has four coins", "cut", replaced_by="exile_commons:copper_coin",
+row(m, "createdeco:*_coin", "-", "Cut: the pack has four coins", "cut", replaced_by="exile_commons:garnet_bead",
     kind="item", notes="Rule 8 / redundancy audit (Money): coins are Exile Commons' copper, silver, gold and platinum")
-row(m, "createdeco:*_coinstack", "-", "Cut with the coins", "cut", replaced_by="exile_commons:copper_coin", kind="block")
+row(m, "createdeco:*_coinstack", "-", "Cut with the coins", "cut", replaced_by="exile_commons:garnet_bead", kind="block")
 row(m, "createdeco:netherite_nugget", 5, "Netherite (Act 5)", "keep", kind="item",
     notes="Request materials: one netherite nugget item (#c:nuggets/netherite)")
 row(m, "createdeco:zinc_sheet", 1, "Zinc pressed in a Create press (Act 1)", "keep", "create:mechanical_press",

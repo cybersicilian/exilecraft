@@ -22,7 +22,8 @@ import sereneseasons.season.SeasonHooks;
 
 /**
  * Serene Seasons' season, for the weather rules: summer dries land for wildfire twice as fast, winter half as fast;
- * and room climate's outdoor temperature (#436). Loaded only when Serene Seasons is.
+ * room climate's outdoor temperature (#436); and the calendar, whose months are its sub-seasons (docs/calendar.md).
+ * Loaded only when Serene Seasons is.
  */
 public final class Seasons {
     private Seasons() {}
@@ -31,6 +32,8 @@ public final class Seasons {
     public static void init() {
         Wildfires.installSeasons(Seasons::at);
         RoomClimates.installOutdoor(Seasons::celsius);
+        com.cybersicilian.exile_core.calendar.WorldCalendar.installSource(Seasons::dayOfYear);
+        com.cybersicilian.exile_core.sky.LocalSky.installDayOfYear(Seasons::yearClock);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
     }
 
@@ -65,6 +68,22 @@ public final class Seasons {
      */
     static double celsius(Level level, BlockPos pos) {
         return RoomClimate.celsiusOfBiome(SeasonHooks.getBiomeTemperature(level, level.getBiome(pos), pos));
+    }
+
+    /** The season clock's day of the year: its sub-seasons are the calendar's months, so this is the calendar's day. */
+    static int dayOfYear(Level level) {
+        var state = SeasonHelper.getSeasonState(level);
+        return state.getSeasonCycleTicks() / Math.max(1, state.getDayDuration());
+    }
+
+    /**
+     * The season clock's day of the year with the fraction of the day, for the sun's place in the sky (docs/sky.md):
+     * the overworld's clock on the server; on the client its own, which it runs on smoothly between syncs.
+     */
+    static double yearClock(Level level) {
+        Level clock = level instanceof net.minecraft.server.level.ServerLevel sl ? sl.getServer().overworld() : level;
+        var state = SeasonHelper.getSeasonState(clock);
+        return state.getSeasonCycleTicks() / (double) Math.max(1, state.getDayDuration());
     }
 
     static Wildfire.Season at(Level level) {

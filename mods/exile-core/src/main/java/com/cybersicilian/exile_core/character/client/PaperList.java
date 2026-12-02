@@ -1,0 +1,91 @@
+package com.cybersicilian.exile_core.character.client;
+
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
+import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
+
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+
+/**
+ * One column of the creation sheet: a ruled list under a heading, written in the Ledger's ink. Rows are picked by
+ * click; picked rows are shaded and marked, rows that can't be picked now are faded. Scrolls when it runs long.
+ */
+final class PaperList {
+    static final int ROW = 11, HEAD = 14;
+
+    record Row(String id, Component label) {}
+
+    private final Component title;
+    private final List<Row> rows;
+    private final Predicate<String> picked;
+    private final Predicate<String> open;
+    private final Consumer<String> click;
+    private int x, y, w, h, scroll;
+    /** The row under the mouse at the last render, or null. */
+    String hovered;
+
+    PaperList(Component title, List<Row> rows, Predicate<String> picked, Predicate<String> open, Consumer<String> click) {
+        this.title = title;
+        this.rows = rows;
+        this.picked = picked;
+        this.open = open;
+        this.click = click;
+    }
+
+    void place(int x, int y, int w, int h) {
+        this.x = x;
+        this.y = y;
+        this.w = w;
+        this.h = h;
+        scroll = Math.max(0, Math.min(scroll, maxScroll()));
+    }
+
+    private int visible() { return Math.max(1, (h - HEAD) / ROW); }
+
+    private int maxScroll() { return Math.max(0, rows.size() - visible()); }
+
+    void render(GuiGraphics g, Font font, int mx, int my) {
+        g.drawString(font, title, x, y, INK, false);
+        g.fill(x, y + HEAD - 4, x + w, y + HEAD - 3, PAPER_EDGE);
+        hovered = null;
+        int top = y + HEAD;
+        for (int i = 0; i < visible() && i + scroll < rows.size(); i++) {
+            Row r = rows.get(i + scroll);
+            int ry = top + i * ROW;
+            boolean on = picked.test(r.id()), can = on || open.test(r.id());
+            boolean over = mx >= x && mx < x + w && my >= ry && my < ry + ROW;
+            if (over) hovered = r.id();
+            if (on || over) g.fill(x, ry, x + w, ry + ROW, PAPER_SHADE);
+            if (on) g.fill(x, ry, x + 2, ry + ROW, GOLD);
+            String label = font.plainSubstrByWidth(r.label().getString(), w - 8);
+            g.drawString(font, label, x + 5, ry + 2, can ? INK : FADED, false);
+        }
+        if (maxScroll() > 0) {   // a thin rule shows where in the list the page is
+            int barH = Math.max(6, (h - HEAD) * visible() / rows.size());
+            int barY = top + (h - HEAD - barH) * scroll / maxScroll();
+            g.fill(x + w - 2, barY, x + w, barY + barH, PAPER_EDGE);
+        }
+    }
+
+    boolean mouseClicked(double mx, double my) {
+        if (mx < x || mx >= x + w || my < y + HEAD || my >= y + h) return false;
+        int i = (int) ((my - y - HEAD) / ROW) + scroll;
+        if (i < 0 || i >= rows.size()) return false;
+        String id = rows.get(i).id();
+        if (picked.test(id) || open.test(id)) click.accept(id);
+        return true;
+    }
+
+    boolean mouseScrolled(double mx, double my, double dy) {
+        if (mx < x || mx >= x + w || my < y || my >= y + h) return false;
+        scroll = Math.max(0, Math.min(maxScroll(), scroll - (int) Math.signum(dy)));
+        return true;
+    }
+}

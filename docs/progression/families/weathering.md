@@ -95,6 +95,20 @@ ticks, which Core's warmth already reads.
 - Nature: Weather2's cut sand layer names `immersive_weathering:sand_layer_block` (done).
 - Food and bark: Farmer's Delight `tree_bark` and the Exile Tinkers bark strip are two bark items (#652).
 
+## Twins settled (#1403, phase 2, 2026-12-01)
+
+IW's blocks are the pack's one of each where another mod had the same block:
+
+- **Snowy cobblestone and snowy stone bricks** (with slabs, stairs and walls): Dusty Decorations' eight merge into
+  IW's. Dusty's recipes now make IW's, one block and one snowball each, and placed ones drop IW's.
+- **Cracked end stone bricks, cracked prismarine bricks and the prismarine brick wall**: Stoneworks' are hidden for
+  IW's, which sit in Chipped's end stone and prismarine groups in their place. The woven growth from the hidden
+  `stoneworks:prismarine_bricks` is removed, and Stoneworks' mossy prismarine brick wall grows on IW's wall too.
+- Chipped's smooth stone bricks gave way to Dusty Decorations', so the woven crack into
+  `chipped:cracked_smooth_stone_bricks` now starts from Dusty's block as well.
+
+`gen_weave.py` was not rerun: the three growth files were edited by hand.
+
 ## Gotchas
 
 - An unknown block id in a growth file makes IW skip the whole file (logged). The generator only uses ids from the
@@ -121,3 +135,17 @@ ticks, which Core's warmth already reads.
 6. Frost on the windows of heated rooms (optional).
 7. Hide IW's runtime bark and leaf ids from EMI once the index sees them.
 8. One bark item: Farmer's Delight tree bark or the bark strip.
+
+## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
+
+- **The flower crown calls bees** (`FollowFlowerCrownGoal`, a tempt goal on bees): its row has the verb. It shares a
+  name with Candlelight's dress-set crown and Simple Hats' cosmetic; a rename went to the pass coordinator.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+Nothing merged; all eight shared names are different things. Frost is a block layer (Garnished's is a sugar
+ingredient); the icicle grows under eaves and falls (Macaw's are ornaments); mortar mends cracked bricks (Superb
+Warfare's is a gun); permafrost is a frozen soil that falls like gravel (Quark's is a stone family); the stone brick
+is one brick (MineTorio's is a paving block); the stone wall is a wall of plain stone (MineTorio's is the wall biters
+chew); the sand layer is named "Sand Pile" like Beachparty's sandcastle mound. Renames are proposed in the pass's
+report.

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.house.HouseData;
@@ -118,7 +119,7 @@ public final class NicheActs {
 
     private static ResourceLocation act(String name) { return id(name); }
 
-    static boolean real(Entity e) { return e instanceof ServerPlayer p && !(p instanceof FakePlayer); }
+    public static boolean real(Entity e) { return e instanceof ServerPlayer p && !(p instanceof FakePlayer); }
 
     private static ResourceLocation type(Entity e) { return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()); }
 
@@ -153,7 +154,7 @@ public final class NicheActs {
     }
 
     /** The owner of the home whose bounds hold {@code pos}, if any. */
-    static Optional<UUID> homeOwnerAt(Level level, BlockPos pos) {
+    public static Optional<UUID> homeOwnerAt(Level level, BlockPos pos) {
         if (level.getServer() == null) return Optional.empty();
         return HouseData.get(level.getServer()).ownerAt(level.dimension().location().toString(), pos);
     }
@@ -319,10 +320,10 @@ public final class NicheActs {
      */
     private static void guest(ServerPlayer guest, BlockPos at) {
         Optional<UUID> owner = homeOwnerAt(guest.level(), at);
-        if (owner.isEmpty() || owner.get().equals(guest.getUUID())) return;
+        if (owner.isEmpty() || Characters.account(guest.server, owner.get()).equals(guest.getUUID())) return;   // not your own sleepers' homes
         if (!rationed(guest, "guest:" + owner.get(), GUEST_GAP)) return;
         pay(guest, FREELOAD, null, 0);
-        credit(guest.server.getPlayerList().getPlayer(owner.get()), HOST, null, 0);
+        credit(Characters.awake(guest.server, owner.get()), HOST, null, 0);
     }
 
     /** Gardening: flowers, saplings and hedges planted in your own home's bounds. */
@@ -335,7 +336,7 @@ public final class NicheActs {
     }
 
     private static boolean ownHome(Entity player, BlockPos pos) {
-        return homeOwnerAt(player.level(), pos).map(player.getUUID()::equals).orElse(false);
+        return player instanceof Player p && homeOwnerAt(player.level(), pos).map(o -> Characters.is(p, o)).orElse(false);
     }
 
     /** Napping: sleeping through a night. */
@@ -412,6 +413,14 @@ public final class NicheActs {
         if (p.position().distanceTo(e.getRayTraceResult().getLocation()) <= DODGE_RANGE && rationed(p, "dodge", DODGE_GAP)) {
             pay(p, DODGE, type(e.getProjectile()), 0);
         }
+    }
+
+    /**
+     * Dodging: a hit your dodge evaded (the roll's invulnerability cancelled it). Called by the dodge roll's glue in
+     * Exile Compat (#1474); rationed like a near miss.
+     */
+    public static void dodged(ServerPlayer p, ResourceLocation subject) {
+        if (rationed(p, "dodge", DODGE_GAP)) pay(p, DODGE, subject, 0);
     }
 
     /** Snowball Fights: your snowball hitting another player. */

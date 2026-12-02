@@ -120,6 +120,11 @@ dependencies {
     // EMI 1.1.24 (project fRiHVvU7, version 5sIPA1To; MIT), the file pack/mods/emi.pw.toml pins: only compiled against,
     // for the shared tag stacks (emi.SharedTagStacks, mixin/emi, #1358).
     compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // BetterF3 11.0.3 (project 8shC1gFX, version maXNB1dn; MIT) and GraveStone Mod 1.0.40 (project RYtXKJPr, version
+    // rMGJpjaM), the files pack/mods pins: only compiled against, to show their coordinates as latitude, longitude and
+    // altitude (mixin/betterf3, mixin/gravestone; docs/globe.md § Coordinates).
+    compileOnly 'maven.modrinth:8shC1gFX:maXNB1dn'
+    compileOnly 'maven.modrinth:RYtXKJPr:rMGJpjaM'
     // Create: Advanced Electricity 1.0.10 (CurseForge project 1743391, file 9482843: the file
     // pack/mods/create-advanced-electricity-addon.pw.toml pins), only compiled against: its camera's lazy texture
     // sampling (electricity.CameraTextures, mixin/electricity, #1265).
@@ -136,6 +141,9 @@ dependencies {
     // Manifold (mods/manifold, MIT; resolved from the root composite): only compiled against, for the pollution bridge
     // (manifold.ManifoldAir). In the dev run only with -PwithManifold (runs ManifoldAirGameTest).
     compileOnly "io.github.stainlessstasis:manifold:${manifold_version}"
+    // Monster Expansion (mods/monster-expansion, our private port of Saksolm's ARR mod; resolved from the root composite):
+    // only compiled against, for its PlayerRollEvent (monsterexpansion.OneDodge, #1474).
+    compileOnly "net.saksolm.monsterexpansion:monster-expansion:0.7.6-fg.1"
     if (project.hasProperty('withManifold')) {
         localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
         localRuntime "io.github.stainlessstasis:manifold:${manifold_version}"

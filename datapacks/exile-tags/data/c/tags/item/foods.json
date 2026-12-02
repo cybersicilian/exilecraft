@@ -790,10 +790,6 @@
       "required": false
     },
     {
-      "id": "brewinandchewin:unripe_flaxen_cheese_wheel",
-      "required": false
-    },
-    {
       "id": "brewinandchewin:unripe_scarlet_cheese_wheel",
       "required": false
     },
@@ -1039,6 +1035,10 @@
     },
     {
       "id": "createcafe:apple_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:avocado_milk_tea",
       "required": false
     },
     {
@@ -1823,10 +1823,6 @@
     },
     {
       "id": "farmers_spell:lasagnowledge",
-      "required": false
-    },
-    {
-      "id": "farmers_spell:mithril_cheese",
       "required": false
     },
     {
@@ -3986,10 +3982,6 @@
       "required": false
     },
     {
-      "id": "rusticdelight:fried_fish",
-      "required": false
-    },
-    {
       "id": "rusticdelight:fried_mushrooms",
       "required": false
     },
@@ -4183,10 +4175,6 @@
     },
     {
       "id": "seeddelight:acorn_tofu",
-      "required": false
-    },
-    {
-      "id": "seeddelight:cherry",
       "required": false
     },
     {

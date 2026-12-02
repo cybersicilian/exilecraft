@@ -41,6 +41,7 @@ public class LandformFeature extends Feature<LandformConfig> {
         if (s.c.thaw()) {
             thaw(s);
         }
+        s.c.site().ifPresent(kind -> LandformSite.record(s.level, kind, s.x, s.y0, s.z, s.r));
         return true;
     }
 

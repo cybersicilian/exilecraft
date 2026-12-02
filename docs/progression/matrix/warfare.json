@@ -18,14 +18,18 @@
           "takes": [
             {"from": "create:processing", "via": "part", "what": "precision mechanisms"},
             {"from": "superbwarfare:fortifications", "via": "gate", "what": "the Act 3 defences come first"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering at the assembling table"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering at the assembling table"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in shells, armour plate and cannon parts"},
+            {"from": "chemlib:elements", "via": "material", "what": "lead in shell heads; tungsten in cemented carbide and the tungsten rod (Act 9)"}
           ]},
         "vehicles": {"name": "Every vehicle", "pillar": "move", "act": 9,
           "role": "Armed sorties: land vehicles, boats and light aircraft at Act 9; tanks, attack aircraft and self-propelled guns at Act 10.",
           "leaf": "The war engines' tier: nothing later takes from it.",
           "takes": [
             {"from": "superbwarfare:emplacements", "via": "part", "what": "the assembling table and its modules"},
-            {"from": "createaddition:power", "via": "part", "what": "electric motors"}
+            {"from": "createaddition:power", "via": "part", "what": "electric motors"},
+            {"from": "oritech:machines", "via": "part", "what": "Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers)"},
+            {"from": "createbigcannons:munitions", "via": "part", "what": "Big Cannons' shot, shells, powder charges and impact fuzes make its large shells; an autocannon cartridge makes a small shell"}
           ]}
       }
     }

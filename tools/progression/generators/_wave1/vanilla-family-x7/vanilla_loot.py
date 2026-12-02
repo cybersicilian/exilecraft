@@ -128,7 +128,7 @@ SUB = {
 }
 def coin_item(coin):
     """The item for a coin kind: the top coin is the diamond chip (Ian, 2026-11-29), the rest are coins."""
-    return "exile_commons:diamond_chip" if coin == "diamond" else f"exile_commons:{coin}_coin"
+    return "exile_commons:diamond_bead" if coin == "diamond" else f"exile_commons:{coin}_coin"
 
 
 COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold", 8: "diamond"}
@@ -212,7 +212,7 @@ def fix_entry(e, act):
         return dict(e, name=coin_item(coin), functions=scale_count(clean_funcs(fs), factor))
     if name == "minecraft:experience_bottle":
         STATS["xp"] += 1
-        return dict(e, name="exile_commons:copper_coin", functions=scale_count(clean_funcs(fs), 3))
+        return dict(e, name="exile_commons:garnet_bead", functions=scale_count(clean_funcs(fs), 3))
     if name == "minecraft:enchanted_book" or (name == "minecraft:book" and any(f.get("function") in ENCHANT_FUNCS for f in fs)):
         STATS["book"] += 1
         e = dict(e, name="minecraft:book", functions=clean_funcs(fs))

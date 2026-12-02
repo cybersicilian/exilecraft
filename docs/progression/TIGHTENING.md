@@ -5,34 +5,57 @@ through and patch it all together." This is that plan. The ledger (`ledger/*.csv
 rules in [README.md](README.md) § "Rules every family follows" are the bar; this file only orders the work and says
 what proves each phase done. Umbrella issue: [#1403](https://github.com/cybersicilian/exilecraft/issues/1403).
 
-## What is in (measured 2026-12-01 on main, content index of 30 Nov 23:39)
+## What is in (measured 2026-12-01 at a fresh index of the pack: before the first pass, after it, after the second)
 
-| Measure | Count | Source |
-| --- | --- | --- |
-| Ledger rows | 22,915 in 38 families | `ledger/*.csv` |
-| Live rows (not cut, merged or hidden) | 14,285 | same |
-| Cut / hidden / merged | 5,442 / 2,346 / 842 | same |
-| `hook` rows (wait on our code) | 546, of which 287 name no issue | same |
-| Mods in the matrix | 239, 478 subsystems, 1,445 links; 10 mods unplaced | `check_matrix.py` |
-| Undeclared seams (recipes join two subsystems, no link says so) | 158 | `check_matrix.py` |
-| Ladder cells (10 pillars x 11 acts) | 110: 81 built, 8 wired, 21 designed | `check_ladder.py` |
-| Holes (recipes using cut or missing items, empty tags) | about 250 findings | `check_holes.py` |
-| Content with no purpose | 157 items, 173 block leads, 27 mobs, 186 scenery structures | `check_purpose.py` |
-| Kitchen warnings | 206 | `check_foods.py --warnings` |
-| Open issues | 430; 101 marked "needs a boot" | GitHub |
+| Measure | Before | After the first pass | After the second | Source |
+| --- | --- | --- | --- | --- |
+| Ledger rows | 22,915 in 38 families | 23,588 in 39 | 23,688 in 40 (main added mods meanwhile) | `ledger/*.csv` |
+| Live rows (not cut, merged or hidden) | 14,285 | 14,749 | 14,854 | same |
+| Cut / hidden / merged | 5,442 / 2,346 / 842 | 5,589 / 2,375 / 875 | 5,615 / 2,329 / 890 | same |
+| `hook` rows naming no issue | 287 of 546 | 0 of 549 | 0 of 558 | same |
+| Ids with disagreeing rows in two family files | 19 | 0 | 0 (`build.py` fails on one) | same |
+| Exact rows a later glob reversed | not measured | not measured | 85 found, 0 left (`build.py` fails on one) | same |
+| Mods in the matrix | 239, 10 seen unplaced, 35 more hidden | 262, 0 unplaced | 262; Monster Expansion arrived unplaced (#1469) | `check_matrix.py` |
+| Undeclared seams | 158 | 0 | 3, all Monster Expansion's | `check_matrix.py` |
+| Weave islands | 1 (Create: New Age, which had left the pack) | 0 | 0 | `check_weave.py` |
+| Ladder cells (10 pillars x 11 acts) | 110: 81 built, 8 wired, 21 designed | unchanged | 80 built, 8 wired, 22 designed (Store 6 is open, #1589); every role material in a cell | `check_ladder.py` |
+| Holes | about 250 findings | 0 | 0 (`regen.sh --check` fails on one) | `check_holes.py` |
+| Content with no purpose | 198 items, 73 mobs, 408 structures | 5 items, 0 mobs, 0 structures | 5 items (tree seeds with no row), 0 mobs, 5 structures (Monster Expansion's, #1469) | `check_purpose.py` |
+| Flora species under two systems | 24 of 204 | 0 of 199 | 0 | `check_foods.py --species` |
+| Kitchen warnings | 206 | 210 | 208 | `check_foods.py --warnings` |
+| Problems in the many-roads register | 17 | 20 | 20 | `check_problems.py` |
+| Required nodes on an act tab, Acts 2-9 | 4 to 12 | unchanged | 15 or 16 each (Act 8 has 14), every built pillar on every tab | `tools/advancements/gen.py` |
 
-Biggest families by live rows: Let's Do 2,051, food 1,819, decor 1,732, create-core 735, vanilla 803, nature 780,
-gear 631, fauna 541, bosses 550, late-tech 513. Kitchen and decor alone are about half the live pack.
+Half of the first column was instrument error: see [design-calls-tightening-1201.md](design-calls-tightening-1201.md),
+"Instruments that were lying". Biggest families by live rows: Let's Do, food, decor, nature, vanilla, create-core,
+gear, bosses, fauna, late-tech.
 
-Rows per act after the pacing overlay (`pacing.py`):
+Rows per act after the pacing overlay (`pacing.py report`):
 
 | Act | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rows | 1300 | 1229 | 1046 | 1038 | 842 | 702 | 310 | 403 | 496 | 333 | 137 |
-| Rows per skill level | 325 | 246 | 209 | 148 | 105 | 88 | 39 | 45 | 50 | 33 | 5 (valley) |
+| Rows | 1346 | 1278 | 1066 | 1066 | 877 | 752 | 325 | 422 | 543 | 347 | 136 |
+| Rows per skill level | 336 | 256 | 213 | 152 | 110 | 94 | 41 | 47 | 54 | 35 | 5 (valley) |
 
-The shape: the front half is crowded and mostly made of other mods' content; the back half (Acts 6-10) is thin, and
-most of its unbuilt ladder cells are ours to make (the Reaches, the Moon, the war-engine metals, the exotics).
+The shape has not changed: the front half is crowded and mostly made of other mods' content; the back half (Acts
+6-10) is thin, and most of its unbuilt ladder cells are ours to make. That is phase 4, and no audit can do it.
+
+## Where the phases stand (2026-12-01, after two passes)
+
+- **0. Trust the instruments: done.** Tool bugs fixed, generated files current. A new hole, a merged item still made
+  or taken, a row in two families, a row a later glob reverses, an act tab missing a built pillar, a Chipped bench
+  input in two recipes or a stale packwiz hash now fails a check. Every mod is placed in the matrix.
+- **1. Close the holes: done**, except five tree seeds with no row and the hook rows collected in #1528 (each to be
+  confirmed built or filed).
+- **2. Collapse what repeats: done for every pillar and every family.** One kitchen (#1384) and its duplicate
+  dishes (#1590), decor sets and the Chipped bench (#1591), late-tech (#1385), materials (#1386), then the look-alikes
+  of every family in two rounds. A merge row now has to be true in the game: `check_holes.py` fails on a merged item
+  that a live recipe still makes or takes. Ian answered the calls of the second and third passes by card. Left: the
+  pairs that are his to choose and the items on #1640.
+- **3. Stitch the seams: done.** Matrix, weave, and every act tab from 2 to 9 moves every built pillar (#1376, #1407);
+  Act 8's fifteenth node and Act 10 wait on ids (#1408). Roads: #1390 (the Dark Realm and built roads remain).
+- **4. Fill the back half: not started.** New content for Acts 6-10 (#1380, #1389); Store has no verb at Act 6 (#1589).
+- **5. Prove it in game: Ian's.** Nothing in either pass was booted; he runs the tests himself.
 
 ## What "patched together" means
 

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/nether",
+  "display": {
+    "icon": {
+      "id": "create:blaze_cake"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.blazing"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.blazing.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "create:blaze_cake",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

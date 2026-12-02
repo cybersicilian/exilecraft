@@ -1,0 +1,14 @@
+{
+  "type": "exile_wilderness:welkin",
+  "generator": {
+    "type": "exile_wilderness:welkin",
+    "settings": "exile_wilderness:welkin",
+    "biome_source": {
+      "type": "exile_wilderness:painted",
+      "biome": "exile_wilderness:welkin",
+      "paints": [
+        "exile_wilderness:sky_isle"
+      ]
+    }
+  }
+}

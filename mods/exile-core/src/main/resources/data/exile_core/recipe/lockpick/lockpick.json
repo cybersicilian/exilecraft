@@ -1,0 +1,11 @@
+{
+  "_comment": "Lockpicking (#1431): a hook pick and a tension wrench bent from iron, on a wooden handle. Pack materials by tag (rule 7).",
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    { "tag": "c:nuggets/iron" },
+    { "tag": "c:nuggets/iron" },
+    { "tag": "c:rods/wooden" }
+  ],
+  "result": { "id": "exile_core:lockpick", "count": 1 }
+}

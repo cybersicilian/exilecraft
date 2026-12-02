@@ -2,13 +2,13 @@
   "tab": "commons",
   "mod": "exile_commons",
   "title": "The Commons",
-  "description": "Other people, other houses. Coin, trade and a name in the Chronicle.",
-  "icon": "exile_commons:copper_coin",
+  "description": "Other people, other houses. Money, trade and a name in the Chronicle.",
+  "icon": "exile_commons:garnet_bead",
   "background": "exile_core:textures/gui/advancements/backgrounds/commons.png",
   "opens": [
     {
       "kind": "have",
-      "match": "exile_commons:copper_coin|exile_commons:charter"
+      "match": "exile_commons:garnet_bead|exile_commons:charter"
     }
   ],
   "nodes": {
@@ -33,13 +33,13 @@
         "exile_frontier:tolling_ring/root"
       ],
       "hidden": true,
-      "icon": "exile_commons:copper_coin",
-      "title": "Coin",
-      "description": "Smoke over the hill, and people. They take copper for what they make, and they'll take mine.",
+      "icon": "exile_commons:garnet_bead",
+      "title": "Beads",
+      "description": "Smoke over the hill, and people. They take garnets for what they make, and they'll take mine.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_commons:copper_coin"
+          "match": "exile_commons:garnet_bead"
         },
         {
           "kind": "hint",

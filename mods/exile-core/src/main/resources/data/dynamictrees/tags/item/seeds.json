@@ -110,10 +110,6 @@
       "required": false
     },
     {
-      "id": "exile_core:goety_pine_seed",
-      "required": false
-    },
-    {
       "id": "exile_core:golden_larch_seed",
       "required": false
     },
@@ -303,6 +299,42 @@
     },
     {
       "id": "exile_core:wigglewood_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_bayberry_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_durian_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_fig_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_hawthorn_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_lychee_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_mango_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_mangosteen_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_peach_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wild_pear_seed",
       "required": false
     },
     {

@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.globe.GlobeDensity;
+import com.cybersicilian.exile_wilderness.world.globe.GlobeMap;
+import com.cybersicilian.exile_wilderness.world.globe.Globes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -16,28 +19,39 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 /**
- * Where a landmark type stands: a few guaranteed copies inside its ring (between inner_radius and outer_radius,
- * spread round the ring, each nudged toward a preferred biome), then, past guaranteed_within (the world border,
- * 10,000 blocks), sparse copies on widening
- * circles. Copies of one type are never closer than min_spacing, and that spacing grows by spacing_growth on each
- * outer circle, so the far world thins out instead of repeating.
+ * Where a landmark type stands: a few guaranteed copies inside its ring (between inner_radius and outer_radius, each
+ * nudged up to steer_radius blocks toward a preferred biome, searched at steer_y), then, past guaranteed_within (the
+ * dimension's border), sparse copies on widening circles. Copies of one type are never closer than min_spacing, and
+ * that spacing grows by spacing_growth on each outer circle, so the far world thins out instead of repeating.
+ *
+ * <p>spread "ring" (the default) stands the guaranteed copies round one circle halfway across the annulus; "even"
+ * spreads them over the whole annulus by area (a golden-angle sunflower), which suits structures that may stand
+ * anywhere in a wide span, such as other mods' sets fitted to a finite world (tools/worldgen/structure_spread.py).
+ *
+ * <p>{@code "globe": "minecraft:overworld"} lays the spread on that dimension's sphere (#1617, docs/globe.md § Generated
+ * on the sphere): "even" shares out the ground of the ball, not of the map, and the outer circles hold as many slots
+ * as fit round them on the ball, so copies stand min_spacing apart by great circle. A set without it is flat.
  *
  * <p>Every position is a pure function of the world seed and the salt, so it is the same on every run and needs no
- * saved state. Vanilla's /locate doesn't know this placement; /exile_wilderness landmarks lists the positions.
+ * saved state. /locate, explorer maps and eyes of ender find these through LandmarkLocate (a mixin on vanilla's
+ * search, which only knows rings and random spread); /exile_wilderness landmarks lists the positions.
  */
 public final class LandmarkPlacement extends StructurePlacement {
     /** This placement's own fields, as one map codec: vanilla's placement codec already takes five, and DFU's
-     * products can't add seven more in one step. */
+     * products can't add ten more in one step. */
     record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
-                  Optional<HolderSet<Biome>> preferred) {
+                  Optional<HolderSet<Biome>> preferred, String spread, int steerRadius, int steerY,
+                  Optional<ResourceKey<Level>> globe) {
         static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
                 Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
@@ -45,13 +59,19 @@ public final class LandmarkPlacement extends StructurePlacement {
                 Codec.INT.optionalFieldOf("guaranteed_within", 10000).forGetter(Params::guaranteedWithin),
                 Codec.INT.optionalFieldOf("min_spacing", 3500).forGetter(Params::minSpacing),
                 Codec.FLOAT.optionalFieldOf("spacing_growth", 0.2f).forGetter(Params::spacingGrowth),
-                RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("preferred_biomes").forGetter(Params::preferred)
+                RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("preferred_biomes").forGetter(Params::preferred),
+                Codec.STRING.optionalFieldOf("spread", "ring").forGetter(Params::spread),
+                Codec.INT.optionalFieldOf("steer_radius", 160).forGetter(Params::steerRadius),
+                Codec.INT.optionalFieldOf("steer_y", 64).forGetter(Params::steerY),
+                Level.RESOURCE_KEY_CODEC.optionalFieldOf("globe").forGetter(Params::globe)
         ).apply(i, Params::new));
     }
 
     public static final MapCodec<LandmarkPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> placementCodec(i)
             .and(Params.CODEC.forGetter(p -> p.params))
             .apply(i, LandmarkPlacement::new));
+
+    private static final double GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
     private final Params params;
     private final int innerRadius;
@@ -61,6 +81,7 @@ public final class LandmarkPlacement extends StructurePlacement {
     private final int minSpacing;
     private final float spacingGrowth;
     private final Optional<HolderSet<Biome>> preferred;
+    private final boolean even;
     private final Map<ChunkGeneratorStructureState, List<ChunkPos>> inner = new WeakHashMap<>();
     private final Map<Long, ChunkPos> outerSlots = new ConcurrentHashMap<>();
 
@@ -76,6 +97,7 @@ public final class LandmarkPlacement extends StructurePlacement {
         this.minSpacing = params.minSpacing();
         this.spacingGrowth = params.spacingGrowth();
         this.preferred = params.preferred();
+        this.even = "even".equals(params.spread());
     }
 
     @Override
@@ -130,9 +152,21 @@ public final class LandmarkPlacement extends StructurePlacement {
                 List<ChunkPos> out = new ArrayList<>();
                 long seed = s.getLevelSeed();
                 double turn = unit(seed, -7, 0);
+                double sphere = sphere();
                 for (int i = 0; i < count; i++) {
-                    double a = 2 * Math.PI * (i + turn + 0.25 * (unit(seed, -7, i + 1) - 0.5)) / count;
-                    double rr = innerRadius + (outerRadius - innerRadius) * (0.25 + 0.5 * unit(seed, -8, i));
+                    double a;
+                    double rr;
+                    if (even) {
+                        // Equal areas: copy i stands at the radius that encloses (i + 1/2)/count of the annulus
+                        // (of its ground, on a globe), turned by the golden angle, so no two crowd and no stretch is
+                        // left bare.
+                        double share = (i + 0.5 + 0.3 * (unit(seed, -8, i) - 0.5)) / count;
+                        rr = GlobeDensity.equalAreaRadius(innerRadius, outerRadius, share, sphere);
+                        a = 2 * Math.PI * turn + i * GOLDEN_ANGLE + 0.2 * (unit(seed, -7, i + 1) - 0.5);
+                    } else {
+                        a = 2 * Math.PI * (i + turn + 0.25 * (unit(seed, -7, i + 1) - 0.5)) / count;
+                        rr = innerRadius + (outerRadius - innerRadius) * (0.25 + 0.5 * unit(seed, -8, i));
+                    }
                     out.add(steer(s, (int) (rr * Math.cos(a)), (int) (rr * Math.sin(a)), seed ^ i));
                 }
                 return out;
@@ -152,18 +186,23 @@ public final class LandmarkPlacement extends StructurePlacement {
         });
     }
 
-    /** Moves a point up to 160 blocks toward a preferred biome, when one is near. */
+    /** Moves a point up to steer_radius blocks toward a preferred biome (searched at steer_y), when one is near. */
     private ChunkPos steer(ChunkGeneratorStructureState state, int x, int z, long seed) {
         if (preferred.isPresent()) {
             HolderSet<Biome> set = preferred.get();
             Pair<BlockPos, Holder<Biome>> found = state.randomState() == null ? null
-                    : state.biomeSource.findBiomeHorizontal(x, 64, z, 160, 16, set::contains,
+                    : state.biomeSource.findBiomeHorizontal(x, params.steerY(), z, params.steerRadius(), 16, set::contains,
                     RandomSource.create(seed ^ salt()), true, state.randomState().sampler());
             if (found != null) {
                 return new ChunkPos(found.getFirst());
             }
         }
         return new ChunkPos(x >> 4, z >> 4);
+    }
+
+    /** The guaranteed copies' chunks (the copies inside guaranteed_within), for LandmarkLocate. */
+    public List<ChunkPos> guaranteed(ChunkGeneratorStructureState state) {
+        return innerPositions(state);
     }
 
     private double spacing(int k) {
@@ -178,8 +217,17 @@ public final class LandmarkPlacement extends StructurePlacement {
         return r;
     }
 
+    /** How many copies fit round outer circle k, spacing(k) x 1.3 apart along it (on the ball, on a globe). */
     private int slots(int k) {
-        return Math.max(1, (int) Math.floor(2 * Math.PI * circleRadius(k) / (spacing(k) * 1.3)));
+        double r = circleRadius(k);
+        double sphere = sphere();
+        double round = sphere > 0 && r < Math.PI * sphere ? r * GlobeMap.areaScale(r, sphere) : r;
+        return Math.max(1, (int) Math.floor(2 * Math.PI * round / (spacing(k) * 1.3)));
+    }
+
+    /** The radius of the sphere this spread is laid on, 0 for flat (no globe, or its sphere not loaded). */
+    private double sphere() {
+        return params.globe().map(Globes::radius).orElse(0.0);
     }
 
     private double unit(long seed, int a, int b) {

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Find content that is in the pack but has no purpose: items, blocks, mobs and structures with no job.
 
-    python3 tools/progression/check_purpose.py [--index DIR] [--out FILE] [--json FILE]
+    python3 tools/progression/check_purpose.py [--index DIR] [--run PACK_RUN] [--out FILE] [--json FILE] [--flags FILE]
+
+With --out it also writes purpose_flags.json beside this file (or --flags FILE): each flagged item's why and ledger
+change. scrub_purposeless_loot.py and structure_loot.py read it, so loot never rolls an item with no purpose.
 
 An item is live when the ledger doesn't cut, hide or merge it and a mod names it as an item (an `item.` lang entry, so
 model-only variants such as `minecraft:clock_07` don't count). Blocks (and `block.` names) are left out of the item
@@ -26,7 +29,10 @@ hide or cut, per docs/progression/README.md "Rules every family follows".
 A ledger row whose notes start with `verb:` names a verified job the data can't show (a hat from a hat bag, a chip the
 implant table reads); the audit counts it as verified and skips it. purpose_passes.py adds blocks (recipe types with
 nothing left, and their machines), mobs (no useful drop and no job in the world; a bestiary page alone is not one) and structures (hollow loot, scenery, or built in
-code). The passes read the jars in $PACK_RUN (data json and structure NBT) and take a couple of minutes.
+code). The passes read the jars in --run (default $PACK_RUN; data json and structure NBT) and take a couple of minutes.
+The index lists a structure piece's id, not what is in it, so without the jars every structure would read as built in
+code and every use a jar's data shows would be missed: the audit stops instead (#1403). A git worktree has no pack-run
+of its own, so there the main checkout's is read.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -84,11 +90,32 @@ FOOD = re.compile(
 LIVE = lambda row: row is None or row.get("change") not in ("cut", "hide", "merge")
 
 
+RUN = [PACK_RUN]  # the installed pack whose jars are read; main() sets it from --run
+INDEXED = set()   # the jar names the --index lists; empty means every jar in the pack-run is read
+
+
+def default_run():
+    """$PACK_RUN, else pack-run at the root; a git worktree has no pack-run of its own, so the main checkout's."""
+    dotgit = os.path.join(REPO, ".git")
+    if not os.environ.get("PACK_RUN") and not os.path.isdir(PACK_RUN) and os.path.isfile(dotgit):
+        main = open(dotgit).read().split("gitdir:", 1)[-1].strip().split("/.git/", 1)[0]  # <main>/.git/worktrees/<name>
+        return os.path.join(main, "pack-run")
+    return PACK_RUN
+
+
+def indexed(idxdir):
+    """The jar names the content index lists (index.tsv's first column); empty without one."""
+    tsv = os.path.join(idxdir, "index.tsv")
+    return {line.split("\t", 1)[0] for line in open(tsv).read().splitlines()[1:] if line} if os.path.isfile(tsv) else set()
+
+
 def pack_jars():
-    """The installed jars, one per file name (client first, then server)."""
+    """The installed jars the index lists, one per file name (client first, then server). A pack-run keeps jars of
+    mods that left the pack (#1250); their data would give a live id a use it no longer has."""
     seen = {}
-    for jar in sorted(glob.glob(os.path.join(PACK_RUN, "client/mods/*.jar"))) + sorted(glob.glob(os.path.join(PACK_RUN, "server/mods/*.jar"))):
-        seen.setdefault(os.path.basename(jar), jar)
+    for jar in sorted(glob.glob(os.path.join(RUN[0], "client/mods/*.jar"))) + sorted(glob.glob(os.path.join(RUN[0], "server/mods/*.jar"))):
+        if not INDEXED or os.path.basename(jar) in INDEXED:
+            seen.setdefault(os.path.basename(jar), jar)
     return list(seen.values())
 
 
@@ -116,6 +143,20 @@ def scan_jsons():
 NBT = re.compile(r"^data/([a-z0-9_.-]+)/structures?/(.+)\.nbt$")
 
 
+def nbt_ids(b):
+    """The namespaced strings in a structure's NBT. A string sits behind its two-byte length, and a length of 45, 46,
+    48-57, 95 or 97-122 is itself a character an id may hold ('.', '2', 'a'), so the match starts one byte early: that
+    byte is dropped. Left in, a jigsaw's 46-character pool read as '.minecraft:illager_mansion/...' and the manor
+    behind it was never followed (#1403)."""
+    out = set()
+    for m in re.finditer(rb"[a-z0-9_.-]+:[a-z0-9_/.-]+", b):
+        s = m.group()
+        if s[0] == len(s) - 1 and b[m.start() - 1:m.start()] == b"\x00":
+            s = s[1:]
+        out.add(s.decode())
+    return out
+
+
 def structure_pieces():
     """Structure piece id (ns:path) -> the namespaced strings inside it: loot tables, jigsaw pools, spawner mobs."""
     out = {}
@@ -127,7 +168,7 @@ def structure_pieces():
             b = gzip.decompress(b)
         except (OSError, EOFError):
             pass
-        out[m.group(1) + ":" + m.group(2)] = set(x.decode() for x in re.findall(rb"[a-z0-9_.-]+:[a-z0-9_/.-]+", b))
+        out[m.group(1) + ":" + m.group(2)] = nbt_ids(b)
     return out
 
 
@@ -159,9 +200,9 @@ def our_data(kind):
 
 def index_extras(idxdir):
     """Item names (lang `item.`), blocks (index blocks and lang `block.`), loot tables (id -> json, our data's
-    overrides applied), worldgen {"structure", "template_pool"} (id -> json, ours applied), and every recipe as the
-    jars ship it."""
-    named, blocks, tables, raw = set(), set(), {}, {}
+    overrides applied), worldgen {"structure", "template_pool"} (id -> json, ours applied), every recipe as the
+    jars ship it, and the structure pieces the index lists (`structures_nbt`: ids only)."""
+    named, blocks, tables, raw, listed = set(), set(), {}, {}, set()
     wg = {"structure": {}, "template_pool": {}}
     langs = []  # (kind, id) from every jar's lang, kept once mod ids are known
     mod_ids = {"minecraft"}
@@ -180,6 +221,7 @@ def index_extras(idxdir):
             if kind in wg and isinstance(v, dict):
                 wg[kind][k[len("worldgen/"):].replace(f":{kind}/", ":", 1)] = v
         raw.update(d.get("recipes", {}))
+        listed.update(d.get("structures_nbt", []))
         for sub in d.get("jarjar", {}).values():
             walk(sub)
     for f in glob.glob(os.path.join(idxdir, "*.json")):
@@ -193,12 +235,17 @@ def index_extras(idxdir):
     tables.update(our_data("loot_table"))
     for kind, d in wg.items():
         d.update((k, v) for k, v in our_data("worldgen/" + kind) if isinstance(v, dict))
-    return named, blocks, tables, wg, raw
+    return named, blocks, tables, wg, raw, listed
 
 
 def audit(idxdir):
+    INDEXED.update(indexed(idxdir))
+    if not pack_jars():
+        sys.exit(f"check_purpose: no mod jars the index lists under {RUN[0]}/client/mods or server/mods. The structure, "
+                 "mob and data passes read the jars: pass --run PACK_RUN (or set $PACK_RUN).")
+    print(f"reading {len(pack_jars())} jars from {RUN[0]}", file=sys.stderr)
     w = world.load(idxdir)
-    named, blocks, tables, wg, raw = index_extras(idxdir)
+    named, blocks, tables, wg, raw, listed = index_extras(idxdir)
     structs = wg["structure"]
     loot = defaultdict(set)
     for table, lt in tables.items():
@@ -255,8 +302,10 @@ def audit(idxdir):
         flags[i] = dict(id=i, why=why, family=row.get("_family", "") or w.nsfam.get(i.split(":")[0], ""),
                         act=row.get("act", ""), change=row.get("change", "(no row)"), notes=row.get("notes", ""),
                         lost=sorted(lost.get(i, ()))[:3], loot=tables_of[:4], made=sorted(made.get(i, ()))[:2])
+    pieces = structure_pieces()
     ctx = passes.Ctx(w=w, rows=build.read_rows()[0], blocks=blocks, tables=tables, raw=raw, items=set(live),
-                     flags=flags, refs=refs, structures=structs, pools=wg["template_pool"], pieces=structure_pieces())
+                     flags=flags, refs=refs, structures=structs, pools=wg["template_pool"], pieces=pieces,
+                     unread=listed - set(pieces))
     return dict(items=flags, verified=verified, blocks=passes.blocks(ctx), mobs=passes.mobs(ctx),
                 structures=passes.structures(ctx))
 
@@ -270,7 +319,8 @@ OTHER = {("blocks", "machine"): "Machines whose every recipe is removed",
          ("mobs", "hollow-drops"): "Mobs that drop only flagged items (no other job)",
          ("mobs", "no-job"): "Mobs that drop nothing (no other job)",
          ("structures", "hollow-loot"): "Structures whose chest loot is all cut or flagged",
-         ("structures", "unseen"): "Structures built in code, with no job the data shows (check each; mark `verb:`)",
+         ("structures", "unseen"): "Structures the audit can't see inside (built in code, or pieces it could not "
+                                   "read), with no job the data shows (check each; mark `verb:`)",
          ("structures", "scenery"): "Structures with no loot, spawner, map, data or ledger job (scenery), by mod"}
 NOTE = lambda r: (r or {}).get("notes", "").replace("|", "/").replace("\n", " ")[:120]
 
@@ -328,6 +378,7 @@ def report(res):
 
 def main(argv):
     idxdir = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
+    RUN[0] = argv[argv.index("--run") + 1] if "--run" in argv else default_run()
     res = audit(idxdir)
     text = report(res)
     if "--json" in argv:
@@ -336,6 +387,11 @@ def main(argv):
         json.dump(dict(items=res["items"], verified=res["verified"], blocks=strip(res["blocks"]),
                        mobs=strip(res["mobs"]), structures=strip(res["structures"])),
                   open(argv[argv.index("--json") + 1], "w"), indent=1)
+    if "--out" in argv or "--flags" in argv:
+        flags = argv[argv.index("--flags") + 1] if "--flags" in argv else os.path.join(os.path.dirname(__file__), "purpose_flags.json")
+        with open(flags, "w") as f:
+            json.dump({i: {"why": v["why"], "change": v["change"]} for i, v in sorted(res["items"].items())}, f, indent=1)
+            f.write("\n")
     if "--out" in argv:
         open(argv[argv.index("--out") + 1], "w").write(text)
     else:

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
@@ -22,11 +23,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * A coin. Coins live in the player's purse (Exile Core's {@code Purse}); one in the hand is one you took out to use.
- * Use it on a block to set down a coin pile (or add to a pile of the same metal; sneak: as many as fit), use it on a
+ * A money bead: a cut gem sealed in glass, the pack's money (Ian, 2026-12-01; the code calls money "coins").
+ * Beads live in the player's purse (Exile Core's {@code Purse}); one in the hand is one you took out to use.
+ * Use it on a block to set down a bead pile (or add to a pile of the same gem; sneak: as many as fit), use it on a
  * Town Ledger to deposit the stack into your account there (which pays your Outpost Deeds' upkeep), or sneak-use it
- * in the air to put the stack back in the purse. A full stack of 100 turns into one coin of the next kind on its own.
- * No recipe, press or die makes a coin (README rule: coins can't be made, #1359).
+ * in the air to put the stack back in the purse. A full stack of 100 turns into one bead of the next kind on its own.
+ * No recipe, press or die makes a bead, and no mined gem is money (README rule: coins can't be made, #1359).
  */
 public class CoinItem extends Item {
     public final Coins.Kind kind;
@@ -82,7 +84,7 @@ public class CoinItem extends Item {
             if (!level.isClientSide) {
                 level.setBlock(pos, at.setValue(CoinPileBlock.COINS, have + add), Block.UPDATE_ALL);
                 stack.shrink(add);
-                level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 1.6F);
+                level.playSound(null, pos, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS, 0.6F, 1.6F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -97,7 +99,7 @@ public class CoinItem extends Item {
         if (!level.isClientSide) {
             level.setBlock(place, state.setValue(CoinPileBlock.COINS, add), Block.UPDATE_ALL);
             stack.shrink(add);
-            level.playSound(null, place, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 1.6F);
+            level.playSound(null, place, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS, 0.6F, 1.6F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -110,9 +112,9 @@ public class CoinItem extends Item {
             return;
         }
         long value = kind.value * stack.getCount();
-        data.deposit(town.get(), player.getUUID(), value);
+        data.deposit(town.get(), Characters.id(player), value);
         stack.setCount(0);
-        // into the town chest: a clink of coin (the balance is the town ledger's to show)
-        server.playSound(null, pos, net.minecraft.sounds.SoundEvents.CHAIN_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);
+        // into the town chest: a clink of glass (the balance is the town ledger's to show)
+        server.playSound(null, pos, net.minecraft.sounds.SoundEvents.SMALL_AMETHYST_BUD_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);
     }
 }

@@ -1,0 +1,18 @@
+{
+  "output": "exile_tinkers:briar_sickle",
+  "act": 1,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:small_blade",
+    "tconstruct:tool_handle",
+    "tconstruct:tool_binding"
+  ],
+  "fittings": [
+    {
+      "item": "hexalia:earth_node"
+    },
+    {
+      "item": "hexalia:rabbage"
+    }
+  ]
+}

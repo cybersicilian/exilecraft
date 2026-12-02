@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
@@ -181,7 +182,8 @@ public final class FolkHooks implements TownEvents.Listener {
             target.setCustomName(Component.literal(f.name));
             target.setCustomNameVisible(false);
         }
-        if (f.refuses(player.getUUID(), day)) {
+        UUID me = Characters.id(player);   // townsfolk know the character, not the account
+        if (f.refuses(me, day)) {
             Cue.no(player, target);
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
@@ -190,8 +192,8 @@ public final class FolkHooks implements TownEvents.Listener {
         ItemStack stack = player.getMainHandItem();
         if (!stack.isEmpty() && likes(f, stack)) {
             Component what = stack.getHoverName();
-            if (FolkRules.gift(f, player.getUUID(), what.getString(), day)) {
-                p.feel(player.getUUID(), Relationship.Event.LIKED_GIFT);
+            if (FolkRules.gift(f, me, what.getString(), day)) {
+                p.feel(me, Relationship.Event.LIKED_GIFT);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 Cue.say(target, Component.translatable("exile_legends.folk.gift_thanks", what));
                 player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, target.getX(),

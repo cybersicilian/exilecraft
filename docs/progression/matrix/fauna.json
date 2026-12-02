@@ -7,6 +7,7 @@
         "creatures": {"name": "Wild animals and monsters", "pillar": "explore", "act": 0,
           "role": "The wild's variety, 86 animals and monsters across every biome: the source of scutes, shells, horns and tentacles that Tinkers takes as modifier inputs, wild meats, and critters for jars, plus the straddleboard's lava surfing.",
           "takes": [
+            {"from": "tconstruct:tools", "via": "part", "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build"},
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
             {"from": "minecraft:nether", "via": "place", "what": "Nether and End species in their dimensions"}
           ]},
@@ -24,7 +25,10 @@
         "animals": {"name": "Naturalist animals", "pillar": "explore", "act": 0,
           "role": "Grounded wildlife, 38 animals: hides and fur for Tailoring, fat and tendon for alchemy, wild meat for the kitchen, and critters for jars and cages.",
           "takes": [
-            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "amcdelight:dishes", "via": "part", "what": "blubber and game cuts render to fat on the cutting board"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "Alex's blobfish cooks into the cooked blobfish (Naturalist's own fish merged into Alex's)"},
+            {"from": "accdelight:dishes", "via": "part", "what": "gloom cut and vesper strips render to fat", "optional": true}
           ]}
       }
     },
@@ -113,7 +117,8 @@
           "role": "27 animals from ants, snails and hamsters to tuna, sea cows and the volcano's firekeeper: fish and clam meals, mucus and shell for alchemy, critters for jars and cages; the seal, anglerfish, clam, ant and snail are Spawn's alone.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
-            {"from": "spawn:islands", "via": "place", "what": "island, tide-pool and seagrass-meadow natives"}
+            {"from": "spawn:islands", "via": "place", "what": "island, tide-pool and seagrass-meadow natives"},
+            {"from": "farmersdelight:kitchen", "via": "material", "what": "cooked rice, milk and vegetables in its fish rolls and chowder"}
           ]},
         "islands": {"name": "Islands, tide pools, seagrass meadows and the volcano", "pillar": "explore", "act": 2,
           "role": "The sea's places: cold, sandy, tropical, dodo and volcanic islands, tide pools, ant mounds and the octopolis, with reefstone, date wood and heliostone to build with.",
@@ -196,13 +201,25 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
           ]}
       }
+    },
+    "mobs_of_mythology": {
+      "name": "Mobs of Mythology",
+      "subsystems": {
+        "mobs": {"name": "Eight mythic mobs", "pillar": "fight", "act": 0,
+          "role": "Mythic creatures by act: the Sporeling (Act 0), the Chupacabra and Kobold (1), the Kobold Warrior and Pegasus (2), and the Drake, the Basilisk and the Automaton of its mountain ruins (3). Chupacabra meat is food, a drake egg hatches a tameable drake, a gear tames an automaton, and the heads are trophies.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "its biomes and the Automaton's mountain ruins"}
+          ]}
+      }
     }
   },
   "excluded": {
+    "cosycritters": "Client only: ambient particles (birds, moths, tiny spiders), no items, mobs or recipes. Its tells are in the ledger's mechanic rows (docs/progression/design-calls-mod-wave-1201-b.md).",
     "codxlib": "Library for Alex's Mobs.",
     "resourcefulconfig": "Config library.",
     "hapi": "Library for Hybrid Birds.",
     "yet_another_config_lib_v3": "Config library.",
-    "moremobvariants": "Set aside (#631): its common code loads a client class, so the server cannot start. Coats and small traits on vanilla mobs by biome when it returns."
+    "moremobvariants": "Set aside (#631): its common code loads a client class, so the server cannot start. Coats and small traits on vanilla mobs by biome when it returns.",
+    "teallib": "Library for Spawn (Teal Lib); its one item, a test mannequin, is hidden."
   }
 }

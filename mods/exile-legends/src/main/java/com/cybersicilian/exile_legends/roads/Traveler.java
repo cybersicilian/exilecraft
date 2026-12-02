@@ -9,7 +9,8 @@ import java.util.stream.Collectors;
 
 /**
  * Someone on the road between two places (Living world tab, idea 5). Out of sight a traveler is only this record:
- * it leaves on a day, walks a straight line at its road's pace, and arrives when the days are spent. When a player
+ * it leaves on a day, walks its road's {@link #route} (the town link's charted road, or a straight line when there is
+ * none) at its road's pace, and arrives when the days are spent. When a player
  * is near its interpolated position the world glue puts a walker there and, while it is in sight, the walker's own
  * steps move the record ({@link #syncTo}). No Minecraft types.
  */
@@ -49,6 +50,11 @@ public final class Traveler {
     @javax.annotation.Nullable public UUID merchant;
     /** Seconds each player has walked alongside, for escorts and guides. */
     public final Map<UUID, Integer> company = new HashMap<>();
+    /**
+     * The road walked, from the start to the destination; null walks the straight line. Not saved: the world glue
+     * takes it from the town link again ({@link RoadLinks#route}).
+     */
+    @javax.annotation.Nullable public com.cybersicilian.exile_commons.town.Route route;
 
     public Traveler(UUID id, Role role, UUID from, UUID to, String fromName, String toName, String dimension,
                     double fromX, double fromZ, double toX, double toZ, double departDay, double travelDays) {
@@ -85,19 +91,20 @@ public final class Traveler {
     }
 
     public double x(double now) {
-        return fromX + (toX - fromX) * progress(now);
+        return route != null ? route.at(progress(now))[0] : fromX + (toX - fromX) * progress(now);
     }
 
     public double z(double now) {
-        return fromZ + (toZ - fromZ) * progress(now);
+        return route != null ? route.at(progress(now))[1] : fromZ + (toZ - fromZ) * progress(now);
     }
 
     public boolean due(double now) {
         return status == Status.ON_ROAD && progress(now) >= 1.0;
     }
 
-    /** Share of the way at a point, projected onto the line between the ends. */
+    /** Share of the way at a point, projected onto the road (or the line between the ends). */
     public double fractionAt(double x, double z) {
+        if (route != null) return route.fractionAt(x, z);
         double dx = toX - fromX, dz = toZ - fromZ;
         double len2 = dx * dx + dz * dz;
         if (len2 <= 0) return 1;

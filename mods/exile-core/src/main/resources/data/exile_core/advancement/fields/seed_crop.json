@@ -33,7 +33,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/root"
+          "exile_frontier:ender_dragon/root"
         ],
         "any": false
       }

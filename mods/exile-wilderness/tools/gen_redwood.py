@@ -426,6 +426,7 @@ w(f"assets/{NS}/lang/en_us.json", {
     f"landmark.{NS}.observatory": "Starfall Observatory",
     f"landmark.{NS}.hedge_hut": "Hedge House",
     f"landmark.{NS}.failed_gate": "Failed Gate",
+    f"landmark.{NS}.sealed_gate": "Sealed Gate",
     f"landmark.{NS}.hollowed_watch": "Hollowed Watch",
     f"landmark.{NS}.reliquary": "Reliquary",
     f"landmark.{NS}.trapper_lodge": "Trapper's Lodge",

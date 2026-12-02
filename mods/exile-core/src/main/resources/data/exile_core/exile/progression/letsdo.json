@@ -360,10 +360,10 @@
     },
     {
       "id": "alpinewhispers:garland",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -541,10 +541,10 @@
     },
     {
       "id": "alpinewhispers:star_topper",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -573,10 +573,10 @@
     },
     {
       "id": "alpinewhispers:tree_baubles",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -619,26 +619,17 @@
     {
       "id": "bakery:apple_jam",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:apple_pie",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:apple_pie_slice",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:baguette",
@@ -852,18 +843,18 @@
     },
     {
       "id": "bakery:chocolate_cake",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_cake_slice",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -988,11 +979,8 @@
     },
     {
       "id": "bakery:dough",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "bakery:drawer",
@@ -1013,10 +1001,7 @@
     {
       "id": "bakery:glowberry_jam",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:glowberry_pie_slice",
@@ -1185,11 +1170,8 @@
     },
     {
       "id": "bakery:small_cooking_pot",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bakery:sponge_sheet",
@@ -1322,10 +1304,7 @@
     {
       "id": "bakery:sweetberry_jam",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:toast",
@@ -5358,10 +5337,7 @@
     {
       "id": "bloomingnature:stove",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "bloomingnature:stripped_aspen_log",
@@ -5526,10 +5502,7 @@
     {
       "id": "bloomingnature:sunflower",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "bloomingnature:sungrass",
@@ -6321,10 +6294,7 @@
     {
       "id": "brewery:fried_chicken",
       "act": 3,
-      "change": "keep",
-      "skill": "construction",
-      "level": 15,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "brewery:gingerbread",
@@ -6413,10 +6383,7 @@
     {
       "id": "brewery:potato_salad",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "brewery:pretzel",
@@ -6425,6 +6392,11 @@
       "skill": "construction",
       "level": 5,
       "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "brewery:rope",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "brewery:sausage",
@@ -6578,10 +6550,7 @@
     {
       "id": "camping:marshmallow",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "camping:marshmallow_on_a_stick",
@@ -6941,10 +6910,10 @@
     {
       "id": "candlelight:bamboo_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:basalt_counter",
@@ -6964,11 +6933,11 @@
     },
     {
       "id": "candlelight:basalt_stove",
-      "act": 4,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 22,
-      "station": "exile:kitchen"
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:beef_tartare",
@@ -7158,10 +7127,7 @@
     {
       "id": "candlelight:chocolate_box",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "candlelight:chocolate_mousse",
@@ -7198,10 +7164,10 @@
     {
       "id": "candlelight:cobblestone_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:cooking_hat",
@@ -7210,19 +7176,13 @@
     },
     {
       "id": "candlelight:cooking_pan",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:cooking_pot",
-      "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "candlelight:deepslate_counter",
@@ -7243,10 +7203,10 @@
     {
       "id": "candlelight:deepslate_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:dinner_bell",
@@ -7290,11 +7250,11 @@
     },
     {
       "id": "candlelight:end_stove",
-      "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 55,
-      "station": "exile:kitchen"
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:fillet_steak",
@@ -7395,10 +7355,10 @@
     {
       "id": "candlelight:granite_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:harvest_plate",
@@ -7531,10 +7491,10 @@
     {
       "id": "candlelight:mud_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:mushroom_soup",
@@ -7714,11 +7674,11 @@
     },
     {
       "id": "candlelight:quartz_stove",
-      "act": 4,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 22,
-      "station": "exile:kitchen"
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:red_nether_bricks_counter",
@@ -7738,11 +7698,11 @@
     },
     {
       "id": "candlelight:red_nether_bricks_stove",
-      "act": 4,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 22,
-      "station": "exile:kitchen"
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:roastbeef_with_glazed_carrots",
@@ -7851,10 +7811,10 @@
     {
       "id": "candlelight:sandstone_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:shirt",
@@ -7907,10 +7867,10 @@
     {
       "id": "candlelight:stone_bricks_stove",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:mason_table"
     },
     {
       "id": "candlelight:table",
@@ -8024,6 +7984,11 @@
       "change": "merge"
     },
     {
+      "id": "crabbersdelight:palm_cabinet",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "crabbersdelight:palm_chest_boat",
       "act": 0,
       "change": "merge"
@@ -8069,6 +8034,11 @@
       "change": "merge"
     },
     {
+      "id": "crabbersdelight:palm_sapling",
+      "act": 0,
+      "change": "merge"
+    },
+    {
       "id": "crabbersdelight:palm_sign",
       "act": 0,
       "change": "merge"
@@ -8080,6 +8050,26 @@
     },
     {
       "id": "crabbersdelight:palm_stairs",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_trapdoor",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_trapdoor_bottom",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_wall_hanging_sign",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "crabbersdelight:palm_wall_sign",
       "act": 0,
       "change": "merge"
     },
@@ -8684,10 +8674,7 @@
     {
       "id": "farm_and_charm:onion_soup",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "farm_and_charm:packed_dirt",
@@ -13508,10 +13495,10 @@
     {
       "id": "herbalbrews:copper_tea_kettle",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
+      "change": "recipe",
+      "skill": "construction",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "chipped:tinkering_table"
     },
     {
       "id": "herbalbrews:dried_black_tea",
@@ -15089,7 +15076,7 @@
     {
       "id": "meadow:camera",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
       "station": "exile:carpentry_bench"
@@ -15143,10 +15130,10 @@
     },
     {
       "id": "meadow:cheese_stick",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -16909,10 +16896,7 @@
     {
       "id": "wok_and_bowl:egg_fried_rice",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:fermented_sauce",
@@ -17087,10 +17071,7 @@
     {
       "id": "wok_and_bowl:rice_ball",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:rice_bundle",

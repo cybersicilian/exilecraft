@@ -13,6 +13,10 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
  * from a chunk and test each candidate's placement rules, its biome at sea level and (for our landmark kinds) its
  * radius band. Vanilla's findNearestMapStructure also tries each start, which generates terrain and blocked a fresh
  * Tectonic world for a minute or more; this reads only noise. A start can still fail on the ground (too steep or wet).
+ *
+ * <p>A set thinned on the ball ({@code exile_wilderness:globe_spread}, #1617) keeps or drops each candidate in
+ * {@code isStructureChunk}, so the walk skips the dropped ones like any other refusal. "Nearest" stays the map
+ * distance: it answers how far to walk, and a walker crosses map blocks.
  */
 public final class SpreadFinder {
     private SpreadFinder() {

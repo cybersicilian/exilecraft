@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "exile_tinkers:divine_helmet",
-    "exile_tinkers:fur_helmet"
+    "exile_tinkers:fur_helmet",
+    "exile_tinkers:bloomwrap_hat",
+    "exile_tinkers:silkweave_hood",
+    "exile_tinkers:moonweave_hood"
   ]
 }

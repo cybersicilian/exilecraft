@@ -1,8 +1,9 @@
 {
-  "_comment": "Pack weave (docs/progression/families/weathering.md): stoneworks:prismarine_brick_wall weathers into stoneworks:mossy_prismarine_brick_wall.",
+  "_comment": "Pack weave (docs/progression/families/weathering.md): immersive_weathering:prismarine_brick_wall (the one prismarine brick wall, #1403) weathers into stoneworks:mossy_prismarine_brick_wall.",
   "growth_chance": 0.02,
   "target_self": true,
   "owners": [
+    "immersive_weathering:prismarine_brick_wall",
     "stoneworks:prismarine_brick_wall"
   ],
   "replacing_target": {

@@ -219,24 +219,37 @@ def resonance_panel(lit: int, seed: int = 391) -> Canvas:
     return c
 
 
+# Where the board's ten Resonance studs sit, act 1 at the top and on clockwise round a ring of radius 6: each the
+# top-left pixel of a 2 x 2 socket. ReckoningBoardRenderer.SOCKETS lights the same pixels; keep the two equal.
+RECKONING_SOCKETS = [(7, 1), (11, 2), (13, 5), (13, 9), (11, 12), (7, 13), (3, 12), (1, 9), (1, 5), (3, 2)]
+
+
 def reckoning_board(seed: int = 395) -> Canvas:
-    """The Wake Hall's Reckoning Board: the Resonance panel's brass plate with ten tube sockets, one per act, acts
-    1-5 along the top row and 6-10 along the bottom, a lit collar band between the rows. Every tube is drawn unlit
-    (smoked glass, one glint); ReckoningBoardRenderer lights them over the texture as acts are reckoned, so its
-    pixel layout must match: tube k of a row in column 2 + 3k, rows 2-5 (top) and 10-13 (bottom)."""
-    c = trim(seed)
-    c.set(rows(7, 8), streaks(seed, 0, [2, 3, 4], [2, 9, 2], run=(2, 3)))
-    c.set(rows(7), 4)  # the collar between the rows catches the light
-    c.set(rows(8), 2)
-    for k in range(5):
-        x = 2 + 3 * k
-        for top in (2, 10):
-            socket = box(x - 1, top - 1, x, top + 4)  # a brass column stands between each pair of sockets
-            c.set(socket, 1, "blackened_iron")
-            c.set(box(x - 1, top - 1, x, top - 1) | box(x - 1, top - 1, x - 1, top + 4), 0, "blackened_iron")
-            c.set(box(x + 1, top - 1, x + 1, top + 4), 4, "brass")  # its lit edge, against the socket's shadow
-            c.set(box(x, top, x, top + 3), clumps(seed + 7 * k + top, [1, 2], [3, 1], grain=1), "blackened_iron")
-            c.idx[top, x] = 4  # the glint at the tube's top
+    """The Wake Hall's Reckoning Board: a polished deepslate tablet set into the barrow's wall and carved as a dial,
+    a ring round a verdigris copper boss (the Archon's mark, the pods' copper), with ten Resonance studs round its
+    edge, one per act, act 1 at the top and on clockwise. Every stud is drawn unlit (smoked glass, one glint, a lit
+    lip below and right); ReckoningBoardRenderer lights them over the texture as acts are reckoned, at
+    RECKONING_SOCKETS. It replaced a brass plate of tube sockets Ian called ugly (#1522)."""
+    c = Canvas("deepslate", 3)
+    c.set(np.ones((N, N), bool), clumps(seed, [2, 3, 4], [3, 5, 2]))  # polished stone, soft clumps as vanilla's
+    c.set(rows(0) | cols(0), 5)  # the tablet's lit top and left edges
+    c.set(rows(15) | cols(15), 1)  # its shadowed bottom and right
+    d = np.hypot(XX - 7.5, YY - 7.5)
+    groove = (d >= 3.5) & (d < 4.5)
+    c.set(groove, 1)  # the carved ring
+    c.set(np.roll(groove, 1, axis=0) & ~groove & (d > 4.0), 4)  # its outer lip, below, catches the light
+    corners = box(6, 6, 6, 6) | box(9, 6, 9, 6) | box(6, 9, 6, 9) | box(9, 9, 9, 9)
+    boss = box(6, 6, 9, 9) & ~corners
+    c.set(boss, 3, "verdigris")
+    c.set(boss & (box(6, 6, 9, 6) | box(6, 6, 6, 9)), 4, "verdigris")  # lit from the top-left
+    c.set(boss & (box(6, 9, 9, 9) | box(9, 6, 9, 9)), 1, "verdigris")
+    c.set(box(7, 7, 8, 8), 2, "verdigris")  # its dished middle
+    c.idx[7, 7] = 4
+    for k, (x, y) in enumerate(RECKONING_SOCKETS):
+        c.set(box(x, y, x + 1, y + 1), clumps(seed + 7 * k, [1, 2], [3, 1], grain=1), "blackened_iron")
+        c.idx[y, x] = 4  # the glint
+        if x + 2 < N - 1 and y + 2 < N - 1:
+            c.set(box(x + 1, y + 2, x + 2, y + 2) | box(x + 2, y + 1, x + 2, y + 2), 5)  # the socket's lit lip
     return c
 
 
@@ -303,7 +316,7 @@ DESIGNS: dict[str, tuple[str, Design, str]] = {
     "resonance_panel_standard": (FRONTIER, lambda: resonance_panel(1), "block/redstone_lamp"),
     "resonance_panel_dissonant": (FRONTIER, lambda: resonance_panel(2), "block/redstone_lamp_on"),
     "resonance_panel_hollow": (FRONTIER, lambda: resonance_panel(3), "block/redstone_lamp_on"),
-    "reckoning_board": (FRONTIER, reckoning_board, "block/redstone_lamp"),
+    "reckoning_board": (FRONTIER, reckoning_board, "block/polished_deepslate"),
     "reckoning_glow": (FRONTIER, reckoning_glow, "block/sea_lantern"),
     "steel_anvil": (TINKERS, anvil_body, "block/anvil"),
     "steel_anvil_top": (TINKERS, anvil_top, "block/anvil_top"),

@@ -30,6 +30,7 @@
     "exile_core:storehouse_rack",
     "exile_core:brew_shelf",
     "exile_core:workbench",
+    "exile_core:arcana_bench",
     "exile_core:work_crate",
     "exile_core:chemists_bench",
     "exile_core:leaching_tub"

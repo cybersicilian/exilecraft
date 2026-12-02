@@ -366,7 +366,7 @@ R("nether_star", "Nether Star", "item", 7, "The Wither (Act 7)", notes="The firs
 R("dragon_egg", "Dragon Egg", "block", 8, "The Ender Dragon (Act 8): a trophy")
 R("dragon_breath", "Dragon's Breath", "item", 8, "Bottled from the dragon", "", "alchemy")
 R("ender_pearl", "Ender Pearl", "item", 1, "Endermen")
-R("ender_eye", "Eye of Ender", "item", 4, "A pearl and blaze powder (Act 4); finds strongholds; the End portal waits for Act 8 (hook)", ALCH, "alchemy")
+R("ender_eye", "Eye of Ender", "item", 4, "A pearl and blaze powder (Act 4); flies toward the nearest Sealed Gate; the End portal waits for Act 8 (hook)", ALCH, "alchemy")
 R("blaze_rod", "Blaze Rod", "item", 4, "Blazes (Nether fortresses)")
 R("blaze_powder", "Blaze Powder", "item", 4, "Blaze rods; Blazing heat", "", "alchemy")
 R("ghast_tear", "Ghast Tear", "item", 4, "Ghasts")
@@ -412,7 +412,7 @@ for i, a in (("skeleton_skull", 0), ("skeleton_wall_skull", 0), ("zombie_head", 
 for g in ("sculk", "sculk_vein", "sculk_catalyst", "sculk_shrieker"):
     R(g, title(g), "block", 6, "The Deep Dark (Act 6)", "", "mining")
 R("reinforced_deepslate", "Reinforced Deepslate", "block", 6, "Ancient city frames; unbreakable", change="hide", notes="Creative only")
-R("end_portal_frame", "End Portal Frame", "block", 8, "Strongholds; eyes light it only from Act 8 (hook)", change="hook", mech="core-hook",
+R("end_portal_frame", "End Portal Frame", "block", 8, "The Sealed Gates (Hardlands); eyes light it only from Act 8 (hook)", change="hook", mech="core-hook",
   rep="Frontier: the End opens after the Wither (Act 8)")
 for t in ("end_portal", "end_gateway"):
     R(t, title(t), "block", 8, "technical block")

@@ -1,0 +1,79 @@
+{
+  "skill": "smuggling",
+  "area": "odd",
+  "discovered": "New skill: Smuggling. Nothing to declare.",
+  "trained_by": "selling a good a holding bans, at its market or to its fence, after carrying it in past its guards (the sale, with a ban check at the till). A guard who searches you and finds it reports SMUGGLING.",
+  "stations": "None",
+  "root": {
+    "name": "Smuggling",
+    "text": "Free: names Smuggling as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "smuggling.chance_guard_searches",
+      "at99": 0.3,
+      "text": "less chance a guard searches you"
+    },
+    {
+      "stat": "smuggling.price_contraband",
+      "at99": 0.3,
+      "text": "price for contraband"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Contraband: the atlas shows what each holding bans and what it pays for it"
+    },
+    {
+      "level": 45,
+      "text": "Hidden Compartment: one slot of your pack, cart or boat that a guard's search never finds"
+    },
+    {
+      "level": 70,
+      "text": "Night Market: a town's fence opens an after-dark stall for you with the banned goods it wants this week"
+    },
+    {
+      "level": 99,
+      "text": "Smuggler's Road: a route you've run ten times with contraband is yours, and its guards never search you there"
+    }
+  ],
+  "branches": [
+    {
+      "id": "runner",
+      "name": "Runner",
+      "nodes": [
+        {
+          "id": "nothing_to_see",
+          "name": "Nothing to See",
+          "text": "a guard's search of you is quick and looks less hard",
+          "level": 15
+        },
+        {
+          "id": "rum_run",
+          "name": "Rum Run",
+          "text": "by boat at night, no port guard stops you",
+          "level": 30
+        },
+        {
+          "id": "mule",
+          "name": "Mule",
+          "text": "a pack animal's load is never searched",
+          "level": 50
+        },
+        {
+          "id": "dead_drop",
+          "name": "Dead Drop",
+          "text": "leave contraband at a marked spot and the fence's runner pays you by morning",
+          "level": 70
+        },
+        {
+          "id": "smuggler_s_cove",
+          "name": "Smuggler's Cove",
+          "text": "a cellar or sea cave you build counts as a market for contraband",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

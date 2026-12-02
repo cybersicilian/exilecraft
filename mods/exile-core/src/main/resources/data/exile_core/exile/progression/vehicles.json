@@ -3297,10 +3297,10 @@
     },
     {
       "id": "createbigcannons:tracer_tip",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 15,
       "station": "create:mechanical_mixer"
     },
     {
@@ -4095,6 +4095,11 @@
     },
     {
       "id": "createpropulsion:symmetric_wing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:tab_icon",
       "act": 0,
       "change": "hide"
     },
@@ -13183,6 +13188,19 @@
       "skill": "engineering",
       "level": 15,
       "station": "exile:workbench"
+    },
+    {
+      "id": "via_romana:charting_map",
+      "act": 1,
+      "change": "recipe",
+      "skill": "exploration",
+      "level": 5,
+      "station": "exile:survey_desk"
+    },
+    {
+      "id": "via_romana:warp_block",
+      "act": 0,
+      "change": "keep"
     }
   ]
 }

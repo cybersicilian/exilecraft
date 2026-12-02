@@ -1,0 +1,29 @@
+{
+  "_comment": "Slime ball as glue: leads, stickers and super glue, tape, sealant, bobbers, book binding, the plunger, mastic resin. Slime ball as bounce (slime block, bounce glyph, bouncy cube), as Tinkers' slime and as a magic reagent stays slime only. docs/progression/design-calls-ingredient-roles.md",
+  "role": "#exile_core:binders",
+  "stands_for": [
+    "minecraft:slime_ball",
+    "#c:slime_balls",
+    "#c:slimeballs"
+  ],
+  "recipes": [
+    "minecraft:lead",
+    "tconstruct:common/slime/lead",
+    "crittersandcompanions:silk_lead",
+    "create:crafting/kinetics/sticker",
+    "create:crafting/kinetics/super_glue",
+    "create:crafting/kinetics/sticky_mechanical_piston",
+    "create:crafting/logistics/package_frogport",
+    "exile_core:mechanical/create/crafting/logistics/package_frogport",
+    "chiselsandbits:sealant",
+    "chalk:chalk_box",
+    "extendedae:tape",
+    "tconstruct:tables/book_substitute",
+    "tide:bobbers/*",
+    "garnished:compacting/mastic_resin/*",
+    "simulated:mechanical_crafting/plunger_launcher"
+  ],
+  "except": [
+    "garnished:compacting/mastic_resin/blocks/*"
+  ]
+}

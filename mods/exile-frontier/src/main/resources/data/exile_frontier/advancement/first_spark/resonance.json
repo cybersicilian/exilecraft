@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/novice",
+  "display": {
+    "icon": {
+      "id": "exile_core:resonance_cell"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.resonance"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.resonance.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:resonance_cell",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

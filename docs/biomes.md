@@ -1,5 +1,9 @@
 # Biomes: variety in every ring (#334)
 
+**Expansion (2026-12-01, #1648):** [biome-expansion.md](biome-expansion.md) measures what a player actually sees and
+plans the rest: slot sharing by ecoregion (built), less sea, the ten biomes below still to build, about 40 more of our
+own, altitude bands, cave biomes, sub-biomes and a second wave of microbiomes.
+
 Draft for Ian, 2026-11-29. Ian wants "quite a bit of biome variety". It comes from two places:
 
 1. **Every Terralith biome is now in a ring** (`rings/overworld.json`). 39 of Terralith's 95 were unlisted, so they
@@ -12,8 +16,8 @@ Draft for Ian, 2026-11-29. Ian wants "quite a bit of biome variety". It comes fr
 
 Biomes O' Plenty and Oh The Biomes We've Gone were read as a catalogue of *kinds* of place (wetlands, moors, salt
 country, karst, hot springs, petrified forests), not as content: no name, block, texture or layout comes from either
-mod, and none repeats a Terralith biome. Exile Frontier's own (Verdigris Wilds now; the Dissonance and the Starfall
-craters planned) and the redwood grove are not repeated here.
+mod, and none repeats a Terralith biome. Exile Frontier's own (Verdigris Wilds and the Scintillant Sands now; the Dissonance and
+the Starfall craters planned) and the redwood grove are not repeated here.
 
 ## Terralith biomes moved inward
 
@@ -156,6 +160,19 @@ climate's nearest land biome. The hollows carry `c:is_mushroom`, so mushroom con
 mushroom creepers) follows them underground. Data: `mods/exile-wilderness/tools/gen_hollows.py`; art:
 `tools/textures/designs_hollows.py` (families `foxfire_hollows`, `spore_cow`).
 
+## The Scintillant Sands: the ziggurat's desert (built 2026-12-01)
+
+Ian (2026-12-01): a desert with a mystical dune interior, crystals and glitter, in eternal twilight, with a haunted
+27-floor ziggurat at its centre. Exile Frontier's biome `exile_frontier:scintillant_sands`, in the Frontier ring
+(Acts 3 to 4), guaranteed twice there. Full design: `docs/ziggurat.md`.
+
+| Piece | What it does | Plugs into |
+| --- | --- | --- |
+| **Scintillant sand** | Violet sand heaped into dunes, glittering; tagged as sand | Glass and anything sand does |
+| **Glimmer crystals** (light 8) | Found lights on the dunes in the twilight | Lighting; the gem work may adopt them |
+| **Eternal twilight** | The client draws the sky and light at dusk inside the biome; the server's day goes on | The ziggurat's mood |
+| **The ziggurat** | A 27-floor run of combat, parkour and glyph trials, one per patch at its heart | Loot bands 1 to 9, Exile levels 20 to 100 |
+
 ## Microbiomes: small places inside the biomes
 
 Draft for Ian, 2026-11-29 ("we'll of course need microbiomes like volcanoes, calderas, basins"). A microbiome is a
@@ -192,6 +209,14 @@ the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring
 chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole is the one new block. Shapes stay
 within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
 "microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
+
+**Names** (#1038, 2026-12-01). Every microbiome but the deadfalls is a named place. Its configured feature carries
+`site` (its kind), and as it generates it records itself on the chunk at its centre (`LandformSite`, a chunk attachment
+that survives into the finished chunk and the save). Walking onto one finds it like a river or a peak: the arrival
+bell, a record in `exile_wilderness:places` (`site/<kind>`), Exploration XP (kind `site`, a fortieth of a region), the
+location tag, the Ledger's Places and your maps. Its name is drawn from the seed in its region's voice, a third of the
+time on the region's stem: "Hazelwynd Tor", "Bramley Tarn", "the Harrow Reeks" (forms per kind in `voices.json`; a
+kind without forms stays unnamed). Only chunks generated after this landed carry sites.
 
 **Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
 erratic's boulders set a rockhounding specimen of their own stone (#315) in a notch on top now and then, granite a

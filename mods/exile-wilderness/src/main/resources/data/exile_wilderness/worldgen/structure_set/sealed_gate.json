@@ -1,0 +1,19 @@
+{
+  "_comment": "The Sealed Gates replace strongholds (Ian, 2026-12-01: 'Ditch strongholds'): three in the Hardlands, where the stronghold's rebuild was always meant to stand (docs/worldgen.md). Eyes of ender find them through LandmarkLocate.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:sealed_gate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405821,
+    "inner_radius": 5400,
+    "outer_radius": 7800,
+    "count": 3,
+    "guaranteed_within": 10000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2
+  }
+}

@@ -59,48 +59,6 @@
           "weight": 10
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 32,
-                "min": 12
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:infested_stone",
-          "type": "item",
-          "weight": 4
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 32,
-                "min": 12
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:infested_cobblestone",
-          "type": "item",
-          "weight": 4
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 32,
-                "min": 12
-              },
-              "function": "set_count"
-            }
-          ],
-          "name": "minecraft:infested_stone_bricks",
-          "type": "item",
-          "weight": 4
-        },
-        {
           "name": "minecraft:zombie_head",
           "type": "item",
           "weight": 10

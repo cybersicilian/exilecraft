@@ -66,6 +66,46 @@
     "chipped:vertical_disordered_andesite_bricks",
     "chipped:weathered_andesite",
     {
+      "id": "mcwpaths:andesite_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_windmill_weave",
+      "required": false
+    },
+    {
       "id": "stoneworks:andesite_pavers",
       "required": false
     },

@@ -537,10 +537,7 @@
     {
       "id": "createaddition:chocolate_cake",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "createaddition:connector",
@@ -2246,18 +2243,12 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:hazard_concrete",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:high_voltage_battery",
-      "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:industrial_lamp",
@@ -2685,11 +2676,8 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:transformer",
-      "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:transformer_box",
@@ -2721,19 +2709,13 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:utility_pole",
-      "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:utility_pole_top",
-      "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:valve_actuator",

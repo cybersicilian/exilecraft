@@ -1,0 +1,327 @@
+package com.cybersicilian.exile_frontier.foundry;
+
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
+
+/**
+ * The Archive, the first hall under the Wake Hall: a vaulted crypt of the order's books. A nave runs north to the
+ * cell block, where the Archivist is chained to his ledgers between two cells whose prisoners never left; arcades
+ * of round arches on columns open on low aisles packed with shelf stacks, each bay a carrel (a reading desk, a
+ * chest, a heap where the shelves came down, a reader who died at their books). Light is candles and two lamps on
+ * chains, in pools, with dark between; the stone is cracked and damp and the corners full of webs.
+ *
+ * <p>The footprint is the old one (23 by 23, 8 high, two-thick walls) and the Archivist still stands at
+ * (0, f + 1, -9), so the Keeper's summons and its GameTests are unchanged.
+ */
+final class FoundryArchive {
+    static final int R = 11;       // interior half-width
+    static final int H = 8;        // interior height
+    private static final int ARCADE = 7;   // the arcades stand at x = ±7; the aisles run outside them
+    private static final int CELLS = -7;   // the cell block's bars; the cells run north of it to the wall
+    private static final int[] COLUMNS = {-10, -6, -2, 2, 6, 10};
+
+    private final FoundryBuilder b;
+    private final int f;
+    private final Block bricks;
+
+    private FoundryArchive(FoundryBuilder b, int f) {
+        this.b = b;
+        this.f = f;
+        this.bricks = FoundryPalette.shape("foundry_brick_stairs");
+    }
+
+    static FoundryBuilder.Hall build(FoundryBuilder b, int f) {
+        FoundryArchive a = new FoundryArchive(b, f);
+        a.shell();
+        for (int sx : new int[]{-1, 1}) {
+            a.arcade(sx);
+            a.aisle(sx);
+        }
+        a.nave();
+        a.cells();
+        a.decay();
+        FoundryBuilder.Hall hall = new FoundryBuilder.Hall(-R, f + 1, -R, R, f + H, R);
+        b.addHall(hall);
+        return hall;
+    }
+
+    private void shell() {
+        for (int x = -R - 2; x <= R + 2; x++) {
+            for (int z = -R - 2; z <= R + 2; z++) {
+                int edge = Math.max(Math.abs(x), Math.abs(z));
+                b.mix(x, f - 1, z, FoundryPalette.RUBBLE);
+                if (edge > R) {
+                    b.mix(x, f, z, FoundryPalette.CRYPT_WALL);
+                } else if (Math.abs(x) <= 1 && Math.abs(z) >= 4 && z > CELLS) {
+                    // A dressed walk down the nave, from the cells to the stair and on to the south wall.
+                    b.set(x, f, z, x == 0 ? FrontierRegistries.CUT_FOUNDRY_STONE.get()
+                            : FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+                } else if (z <= CELLS) {
+                    b.set(x, f, z, b.chance(x, f, z, 3) ? FrontierRegistries.CRACKED_FOUNDRY_TILES.get()
+                            : FrontierRegistries.COBBLED_FOUNDRY_STONE.get());
+                } else {
+                    b.mix(x, f, z, FoundryPalette.CRYPT_FLOOR);
+                }
+                for (int y = f + 1; y <= f + H; y++) {
+                    if (edge > R) {
+                        b.mix(x, y, z, FoundryPalette.CRYPT_WALL);
+                    } else {
+                        b.set(x, y, z, Blocks.AIR);
+                    }
+                }
+                if (Math.abs(x) < ARCADE && edge <= R) {
+                    b.set(x, f + H + 1, z, FrontierRegistries.FOUNDRY_SHINGLES.get());
+                } else {
+                    b.mix(x, f + H + 1, z, FoundryPalette.CRYPT_WALL);
+                }
+                b.mix(x, f + H + 2, z, FoundryPalette.CRYPT_WALL);
+            }
+        }
+    }
+
+    /** Columns with round arches between them; solid along the cell block and above the arches. */
+    private void arcade(int sx) {
+        int x = sx * ARCADE;
+        for (int z = -R; z <= R; z++) {
+            if (z <= CELLS || Math.abs(z) == R) {
+                for (int y = f + 1; y <= f + H; y++) {
+                    b.mix(x, y, z, FoundryPalette.CRYPT_WALL);
+                }
+            } else if (isColumn(z)) {
+                b.set(x, f + 1, z, FrontierRegistries.CHISELED_FOUNDRY_STONE.get());
+                for (int y = f + 2; y <= f + 4; y++) {
+                    b.set(x, y, z, FrontierRegistries.FOUNDRY_PILLAR.get().defaultBlockState()
+                            .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+                }
+                b.set(x, f + 5, z, FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+            }
+            for (int y = f + 7; y <= f + H; y++) {
+                b.mix(x, y, z, FoundryPalette.CRYPT_WALL);
+            }
+        }
+        for (int c : COLUMNS) {
+            if (c + 4 <= R && c + 1 > CELLS) {
+                FoundryDecor.arch(b, x, c, Direction.SOUTH, f + 5, bricks, FrontierRegistries.CUT_FOUNDRY_STONE.get());
+            }
+        }
+        for (int c : COLUMNS) {
+            if (c > CELLS && c < R) {
+                b.set(x, f + 6, c, FrontierRegistries.CUT_FOUNDRY_STONE.get());
+            }
+        }
+    }
+
+    private static boolean isColumn(int z) {
+        for (int c : COLUMNS) {
+            if (c == z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * A low aisle behind the arcade: a vaulted ceiling, shelf stacks running out from the wall in line with the
+     * columns, and a carrel in each bay between them.
+     */
+    private void aisle(int sx) {
+        Direction outward = sx > 0 ? Direction.EAST : Direction.WEST;
+        for (int z = -R; z <= R; z++) {
+            for (int a = ARCADE + 1; a <= R; a++) {
+                int x = sx * a;
+                b.mix(x, f + 7, z, FoundryPalette.CRYPT_WALL);
+                b.mix(x, f + 8, z, FoundryPalette.CRYPT_WALL);
+                if (a == ARCADE + 1) {
+                    b.set(x, f + 6, z, FoundryBuilder.stair(bricks, outward.getOpposite(), true));
+                } else if (a == R) {
+                    b.set(x, f + 6, z, FoundryBuilder.stair(bricks, outward, true));
+                }
+            }
+            if (!isColumn(z)) {
+                shelf(sx * R, z); // the back wall of every bay is shelves
+            }
+        }
+        for (int c : COLUMNS) {
+            shelf(sx * R, c);
+            shelf(sx * (R - 1), c);
+            if (b.chance(sx, f + 4, c, 2)) {
+                FoundryDecor.candleCluster(b, sx * (R - 1), f + 4, c);
+            }
+        }
+        for (int i = 0; i + 1 < COLUMNS.length; i++) {
+            carrel(sx, COLUMNS[i] + 2, Math.floorMod(i + (sx > 0 ? 2 : 0), 5));
+        }
+    }
+
+    private void shelf(int x, int z) {
+        for (int y = f + 1; y <= f + 3; y++) {
+            b.set(x, y, z, b.chance(x, y, z, 3) ? Blocks.CHISELED_BOOKSHELF : Blocks.BOOKSHELF);
+        }
+    }
+
+    /** What is in one bay, its middle at z: a chest, a reading desk, fallen shelves, a dead reader, or nothing. */
+    private void carrel(int sx, int z, int kind) {
+        int x = sx * (R - 1);
+        Direction in = sx > 0 ? Direction.WEST : Direction.EAST;
+        switch (kind) {
+            case 0 -> {
+                b.chest(x, f + 1, z, FoundryBuilder.UPPER_LOOT);
+                FoundryDecor.candleCluster(b, sx * R, f + 4, z);
+            }
+            case 1 -> {
+                b.set(x, f + 1, z, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, in));
+                FoundryDecor.candleCluster(b, x, f + 1, z - 1);
+            }
+            case 2 -> { // the shelves came down
+                for (int dz = -1; dz <= 1; dz++) {
+                    b.set(sx * R, f + 3, z + dz, Blocks.AIR);
+                    b.set(sx * R, f + 2, z + dz, FrontierRegistries.COBBLED_FOUNDRY_STONE.get());
+                    if (dz != 1) {
+                        b.set(x, f + 1, z + dz, FrontierRegistries.COBBLED_FOUNDRY_STONE.get());
+                    }
+                }
+                b.set(x, f + 2, z, Blocks.BOOKSHELF);
+                b.set(x - sx, f + 1, z + 1, Blocks.COBWEB);
+            }
+            case 3 -> { // a reader who never got up
+                b.set(x - sx, f + 1, z, FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS, in, false)); // a stool
+                FoundryDecor.bones(b, x, f + 1, z, Direction.Axis.Z);
+                FoundryDecor.skull(b, x, f + 2, z);
+                b.set(x, f + 1, z + 1, Blocks.CANDLE.defaultBlockState());
+            }
+            default -> {
+                if (b.chance(x, f + 5, z, 2)) {
+                    b.set(x - sx, f + 5, z, Blocks.COBWEB);
+                }
+            }
+        }
+    }
+
+    /** The nave's cornice and ribs, two lamps on long chains, and the reading tables at the south end. */
+    private void nave() {
+        Block cut = FrontierRegistries.CUT_FOUNDRY_STONE.get();
+        for (int z = CELLS + 1; z <= R; z++) {
+            b.set(-ARCADE + 1, f + H, z, FoundryBuilder.stair(bricks, Direction.WEST, true));
+            b.set(ARCADE - 1, f + H, z, FoundryBuilder.stair(bricks, Direction.EAST, true));
+        }
+        for (int x = -ARCADE + 2; x <= ARCADE - 2; x++) {
+            b.set(x, f + H, CELLS + 1, FoundryBuilder.stair(bricks, Direction.NORTH, true));
+            b.set(x, f + H, R, FoundryBuilder.stair(bricks, Direction.SOUTH, true));
+            for (int z : new int[]{-2, 2, 6, 10}) { // ribs in line with the columns
+                if (Math.abs(x) > FoundryBuilder.SHAFT + 1 || Math.abs(z) > FoundryBuilder.SHAFT + 1) {
+                    b.set(x, f + H, z, cut);
+                }
+            }
+        }
+        FoundryDecor.chainDown(b, 0, f + H + 1, -4, 3, Blocks.LANTERN);
+        FoundryDecor.chainDown(b, 0, f + H, 6, 2, Blocks.LANTERN);
+        // Two reading tables, desk-high, with stools and candles.
+        for (int sx : new int[]{-1, 1}) {
+            int x = sx * 4;
+            for (int z = 6; z <= 9; z++) {
+                b.set(x, f + 1, z, Blocks.DARK_OAK_FENCE);
+                b.set(x, f + 2, z, Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
+                if (z == 6 || z == 9) {
+                    b.set(x + sx, f + 1, z, FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS,
+                            sx > 0 ? Direction.EAST : Direction.WEST, false));
+                }
+            }
+            FoundryDecor.candleCluster(b, x, f + 3, 7);
+            b.set(x, f + 3, 8, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING,
+                    sx > 0 ? Direction.EAST : Direction.WEST));
+        }
+    }
+
+    /**
+     * The cell block across the north end: the Archivist's cell in the middle, chained to his ledgers behind
+     * bars with a broken door, and a cell either side whose prisoners never left.
+     */
+    private void cells() {
+        Block lintel = FrontierRegistries.CUT_FOUNDRY_STONE.get();
+        for (int x = -ARCADE + 1; x <= ARCADE - 1; x++) {
+            for (int z = -R; z <= CELLS; z++) {
+                for (int y = f + 4; y <= f + H; y++) {
+                    if (z == CELLS && y == f + 4) {
+                        b.set(x, y, z, lintel);
+                    } else {
+                        b.mix(x, y, z, FoundryPalette.CRYPT_WALL);
+                    }
+                }
+            }
+            boolean divider = Math.abs(x) == 3;
+            for (int y = f + 1; y <= f + 3; y++) {
+                if (divider) {
+                    for (int z = -R; z < CELLS; z++) {
+                        b.set(x, y, z, FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+                    }
+                    b.set(x, y, CELLS, FrontierRegistries.FOUNDRY_PILLAR.get().defaultBlockState()
+                            .setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+                } else {
+                    b.set(x, y, CELLS, Blocks.IRON_BARS);
+                }
+            }
+        }
+        // The Archivist's cell: his lectern and ledgers, the door bent out of its frame, a chain to his ankle.
+        b.set(0, f + 1, CELLS, Blocks.AIR);
+        b.set(0, f + 2, CELLS, Blocks.AIR);
+        b.set(0, f + 3, CELLS, Blocks.CHAIN);
+        b.set(0, f + 1, -10, Blocks.LECTERN);
+        for (int x = -2; x <= 2; x++) {
+            shelf(x, -R);
+        }
+        b.set(-1, f + 1, -10, Blocks.CHISELED_BOOKSHELF);
+        b.set(1, f + 1, -10, Blocks.CHISELED_BOOKSHELF);
+        b.set(-1, f + 2, -10, FoundryBuilder.candles(3));
+        b.set(1, f + 2, -10, FoundryBuilder.candles(2));
+        b.set(-2, f + 3, -9, Blocks.COBWEB);
+        // The cells either side.
+        for (int sx : new int[]{-1, 1}) {
+            int x = sx * 5;
+            FoundryDecor.remains(b, x, f + 1, -10);
+            b.set(x + sx, f + 3, -R, Blocks.CHAIN);
+            b.set(x + sx, f + 2, -R, Blocks.CHAIN);
+            b.set(x - sx, f + 3, -R, Blocks.CHAIN);
+            b.set(x + sx, f + 1, CELLS - 1, sx > 0 ? Blocks.CAULDRON : Blocks.COBWEB);
+            b.set(x - sx, f + 3, CELLS - 1, Blocks.COBWEB);
+        }
+        b.set(5, f + 1, CELLS, Blocks.AIR); // a bar long since worked loose
+    }
+
+    /** Webs in the arches and corners, rubble at the columns' feet, moss come down from the surface. */
+    private void decay() {
+        for (int sx : new int[]{-1, 1}) {
+            for (int c : COLUMNS) {
+                int x = sx * ARCADE;
+                if (c + 4 <= R && c + 1 > CELLS && b.chance(x, f + 5, c, 3)) {
+                    b.set(x, f + 5, c + 2, Blocks.COBWEB);
+                }
+                if (c > CELLS && c < R && b.chance(x, f + 1, c, 3)) {
+                    b.set(x - sx, f + 1, c, FrontierRegistries.COBBLED_FOUNDRY_STONE.get());
+                    if (b.chance(x, f + 2, c, 2)) {
+                        FoundryDecor.candleCluster(b, x - sx, f + 2, c);
+                    }
+                }
+            }
+            b.set(sx * (ARCADE - 1), f + H - 1, R, Blocks.COBWEB);
+            b.set(sx * (ARCADE - 1), f + H - 1, CELLS + 1, Blocks.COBWEB);
+            b.set(sx * (ARCADE + 2), f + 5, R, Blocks.COBWEB);
+            b.set(sx * (ARCADE + 2), f + 5, -R, Blocks.COBWEB);
+        }
+        FoundryDecor.skull(b, -2, f + 1, 10);
+        for (int x = -R + 1; x <= R - 1; x++) {
+            for (int z = CELLS + 1; z <= R; z++) {
+                if (Math.abs(x) > 1 && b.chance(x, f, z, 19)
+                        && b.level().getBlockState(new BlockPos(x, f + 1, z)).isAir()) {
+                    b.set(x, f + 1, z, Blocks.MOSS_CARPET);
+                }
+            }
+        }
+    }
+}

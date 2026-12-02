@@ -4,10 +4,10 @@
     {
       "id": "twilightforest:acacia_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:acacia_drying_rack",
@@ -409,10 +409,10 @@
     {
       "id": "twilightforest:birch_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:birch_drying_rack",
@@ -483,7 +483,7 @@
     {
       "id": "twilightforest:blueberry",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "farming",
       "level": 22
     },
@@ -912,10 +912,10 @@
     {
       "id": "twilightforest:cherry_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:cherry_drying_rack",
@@ -1087,10 +1087,10 @@
     {
       "id": "twilightforest:crimson_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:crimson_drying_rack",
@@ -1232,10 +1232,10 @@
     {
       "id": "twilightforest:dark_oak_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:dark_oak_drying_rack",
@@ -2804,10 +2804,10 @@
     {
       "id": "twilightforest:jungle_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:jungle_drying_rack",
@@ -3988,10 +3988,10 @@
     {
       "id": "twilightforest:oak_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:oak_drying_rack",
@@ -4896,10 +4896,10 @@
     {
       "id": "twilightforest:spruce_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:spruce_drying_rack",
@@ -6166,10 +6166,10 @@
     {
       "id": "twilightforest:vangrove_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:vangrove_drying_rack",
@@ -6213,10 +6213,10 @@
     {
       "id": "twilightforest:warped_banister",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "twilightforest:warped_drying_rack",

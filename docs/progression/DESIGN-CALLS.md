@@ -918,7 +918,6 @@ applied by config; the boot check is deferred to #632.
    and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
    replaces those).
 
-
 ## invasions and base defence
 
 From the content-rules pass over `docs/invasions-and-defense.md` (2026-11-29). Each piece settled; defaults applied in
@@ -1057,7 +1056,8 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
 2. **Grafting is the way to a fruit tree.** A fruit tree drops its rootstock's seed, never its own (a grafted tree
    doesn't come true from seed). The tree's own seed is grafted at the workbench: the scion (the tree's leaves, taken
-   with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak, birch, spruce or jungle)
+   with shears or Silk Touch), the Dynamic Trees seed of its rootstock (its own wood's wild stock or its kin's wood, item 8; was oak, birch,
+   spruce or jungle)
    and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
    Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
 3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
@@ -1083,6 +1083,17 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
 7. **Create Cafe's teas come back** for durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple. Their
    fruit tags (`c:fruits/<fruit>`, `c:foods/<fruit>`) now hold Fruits Delight's fruit. Its blueberries join
    `c:foods/blueberry` beside Twilight Forest's and Create Stats'.
+8. **Ian, 1 Dec 2026: fruit trees synergize with other trunks; no vanilla trunks; and "make a new wood for each of
+   them where necessary" (#1458).** A fruit tree grows on its rootstock's wood and is grafted on its rootstock's seed.
+   Where the pack has the fruit's own genus, that wood is the stock: orange on lemon, persimmon on ebony. Kiwi, a vine
+   with no timber, stays on maple. Every other fruit has its own Exile Wilderness wood, a whole family like the
+   redwood's (log to chest boat, crate, crafting stump, Every Compat's sets): pear, peach, hawthorn (the hawberry),
+   lychee, mango, mangosteen, durian, bayberry and fig. Each wood's Dynamic Trees family grows a wild stock ("Wild
+   Pear": the fruit's leaves, no fruit) from its own seed; the fruit tree drops that seed, so a wild fruit tree gives
+   both the scion and the stock, and an orchard is also a woodlot. Fish of Thieves' island mango grows on mango wood.
+   The Twilight Forest's red and brown canopy mushrooms grow on the mushgloom's stem, not vanilla's. All the fruit trees
+   take the orchard shape (Dynamic Trees' apple oak codes). Woods: `tools/wood/gen_woods.py` (WoodSet in Exile
+   Wilderness); trees: `dt_woods/fruit_woods.json`; grafts: `fit_fruits_delight.py`'s TREES and the graft recipes.
 8. **Orchardist branch** (`perk-trees-30.md`): Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft. Windbreak
    is cut (no storm strips fruit), and so is Heritage Tree (grafting already grows true).
 9. **Picking trains Farming; grafting is a Farming craft** (#696). Fruit picked from leaves and ripe bushes pays Farming
@@ -2110,7 +2121,6 @@ Defaults applied 2026-11-29 (rule 2, verbs not numbers):
 5. **Sure foot** (and the Sure-Footed feat, same verb) waits: ice friction runs on the client, which doesn't know the
    diner's table effects or feats yet.
 
-
 ## gear lane, wave 2 (#765, #766, #779, #761)
 
 Defaults applied, Ian to confirm.
@@ -2126,7 +2136,6 @@ Defaults applied, Ian to confirm.
    launcher's auto-loader a Create fluid tank for the cut copper backtank.
 4. **Foundry and forge shingles (#761).** Logical completion over making shingles optional: both stones get drawn
    shingles in their Chipped groups, no stairs or slabs of their own (andesite's Stoneworks shingles have none either).
-
 
 ## alchemy props (#762)
 
@@ -2154,7 +2163,6 @@ the block to bring back, and its model is in the zip.
   `#exile_core:crops/frost_hardy`, so a crop the season allows is never stopped by frost too. Serene Seasons'
   greenhouse glass keeps its own out-of-season job.
 - Humidity stays irrigation's (#475): dry bands cost water and don't stop growth.
-
 
 ## late-game holes wave (#451)
 
@@ -2274,7 +2282,6 @@ cut or moved rows in the ledger; check_holes adds no hole.
     through `#dndesires:asphalts`. Plain `dndesires:asphalt` is cut for Diesel's block (#861): washing a coloured D&D
     asphalt gives Diesel's block, and the dye-blowing sets take it.
 15. **Drying racks.** Already done: Petrolpark's rack is off; Twilight's stays.
-
 
 ## museum prestige (#756)
 
@@ -2421,7 +2428,6 @@ Defaults applied, Ian to confirm.
 4. **CGS's gunpowder (#850).** Its charcoal dust, its gunpowder-from-dust and its magma-block sulfur crushing are off
    with the dust and sulfur they make; gunpowder stays chemistry's (`tfmg:mixing/gunpowder`, docs/guns-and-brewing.md).
 
-
 ## Mod verdicts, wave 3 mods-a
 
 The accepted late-game rows of #451, wired in by `tools/progression/generators/_waves/fit_wave3_mods_a.py` (retired 30 Nov,
@@ -2501,7 +2507,6 @@ The accepted late-game rows of #451, wired in by `tools/progression/generators/_
    zanite. Cloggrum stays a building metal (undergarden call 2). The Forgotten's pickaxe and broad axe have
    forgotten-metal heads. Options: froststeel as an ice cutter (ice drops whole), or Chill kept and Freezing hidden.
 
-
 ## Core, wave 3 core-b (29-30 Nov 2026)
 
 - **Monster levels (#671):** bands live in `exile_core/exile/mob_levels/*.json`; the most specific wins (the creature, then its structure, then the biome, then the dimension), and the level is rolled evenly in the band. The ledger's "level band A-B" mob rows become per-creature bands (`ledger.json`, generated by `build.py`); places are hand-written (`aether.json`: the Aether 36-45, bronze dungeon 36-45, silver 45-55, gold 55-65). Creatures placed by world generation take their level the first time one is asked for, since their spawn runs off the server thread. The Overworld has no place bands yet: its creatures with no ledger band still count as your level; ring bands are a follow-up.
@@ -2531,7 +2536,6 @@ Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content
    source that stops in winter isn't one, and per-material seasons add numbers, not verbs. Applied: (a).
 4. **Cast iron.** It now has its own crop; the pig iron crop stays hidden (nature design call 1 settled).
 5. **Rubber.** `c:rubbers` holds the rubber sheet, so MA's rubber crop opens (Act 7). Applied.
-
 
 ## alchemy wave 2 verbs (#718, wave 3 magic lane, 30 Nov 2026)
 
@@ -2593,7 +2597,6 @@ Ian: "Can we extend genetics to crops so I can be monsanto?", then "Let's start 
   seed, so a hybrid can't be kept by replanting) and Create's harvesters all agree.
 - **Resource crops carry no genes.** Mystical Agriculture and Agradditions are excluded in the crop kind's data, so
   genes never multiply ore essence (finite world).
-
 
 ## Mod verdicts, wave 3 mods-b
 
@@ -3261,7 +3264,6 @@ solving that problem for players, and ideally facilitate emergent and creative g
    among them), and Acts 0 to 3 restore nothing that is only a second recipe. The Wixie (Act 4, brewing off) and Ars
    Additions' locate ritual (Act 5) came back in #1155 ([design-calls-sweep-1130.md](design-calls-sweep-1130.md)).
 
-
 ## Content with no purpose (purpose audit, 30 Nov 2026)
 
 `tools/progression/check_purpose.py` lists kept items nothing uses; the map is [purpose-map.md](purpose-map.md). Ian's calls:
@@ -3765,7 +3767,6 @@ this". Defaults, built:
    crafting"). The build gun no longer turns raw materials into a building: each building has a bench recipe in its
    act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
    lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
-
 
 ## The overworld's wild woods are Dynamic Trees (#812, #581; 30 Nov 2026)
 
@@ -4537,6 +4538,115 @@ Mining, Engineering, Construction). Calls made with defaults:
    plants.** One verb, one node, one tab.
 4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
 
+## Settings in the back of the Ledger (#1417; 2026-12-01)
+
+Ian: "full skeumorphize the settings page in game as well - maybe make it an extension of the Journal?" Calls made with
+defaults:
+
+1. **The back of the book, not more bookmarks.** One Settings bookmark turns the Ledger over. The back has its own
+   bookmarks (Sound, Sight, Keys, Chat, Comfort) and one back to the Ledger, so the front's fore-edge stays short.
+2. **The game's own options, drawn in ink.** Each page writes the game's `OptionInstance`s through their vanilla
+   buttons, which stay unseen. Nothing is re-implemented, so mods that change an option's behaviour still work.
+3. **Cross-references for what a page can't hold:** Sodium's full video settings, shaders, language, skins, mods and
+   the vanilla options screen (difficulty, online, resource packs, telemetry, credits). Each comes back to the book.
+4. **The pause menu's Options opens the book and keeps the game paused.** The title screen keeps vanilla's options,
+   because there is no world and no Ledger there yet.
+
+## Stealth: who notices whom (#1429; 2026-12-01)
+
+Exile Core installs the real `Sight` (`stealth/WorldSight`, maths in exile-rules `stealth/Notice`). Calls made with defaults:
+
+1. **Armour noise is worn armour value**, not a Tinkers material weight: Neo Tinkers has no weight stat, and armour value
+   already stands in for heft where Agility charges stamina for armour. Heavy plate clanks; a sprint in full plate is heard
+   behind you, a crouch in it is not.
+2. **Notice is the stronger of sight and hearing.** Sight needs light (block light, or the sky's by time of day, weather
+   and the moon's phase), the target inside a 60-degree clear view (a dim periphery to about 100 degrees, nothing behind),
+   and an open line (three lines to feet, middle and eyes; stone stops one, leaves and plants thin it, glass doesn't).
+   Darkness never hides someone within 1.5 blocks in front. Standing still makes no sound.
+3. **Watchers are hostiles, villagers and anything that talks** (Commons townsfolk). Animals don't tell on you.
+4. **The Rogue's Stealth meter moved to Throwing** with the Rogue branch (`throwing.stealth`): 10 s unseen fills it, being
+   seen drains it in 4 s, a hit empties it and holds it empty 5 s. The perk also muffles a crouch's footsteps further.
+5. **Feedback is felt, not read:** the meter is shadow closing in round the edge of the view; the moment a watcher plainly
+   sees a hider (crouched, or with the perk), only they hear their own heart jump. No gauge, no text.
+6. **Stealth Strike and Vanish** have their API (`Stealth.full/spend/vanish`; a Vanish makes Sight report the player unseen
+   for 3 s) but no throw code yet: #1446.
+
+## Loot with no purpose goes; log straps for rails on logs (#1451; 2026-12-01)
+
+Ian, 1 Dec: "loot that doesn't have a purpose or progression should go away", and where structures use a rail as a
+strap on logs, a strap block takes its place so rails turn up only where the player wants them.
+
+- **Loot with no purpose.** The purpose audit (`tools/progression/check_purpose.py`) already decides which live items
+  have no job (no recipe takes them, no use tag, no system reads them, no `verb:` ledger note). It now writes that list
+  to `tools/progression/purpose_flags.json`, and loot stops rolling those items: `scrub_purposeless_loot.py` (a
+  regen.sh post-pass beside `scrub_gear_loot.py`) removes their entries from every effective chest, archaeology, mob and
+  gameplay table, and `gen_loot`'s shared rules (so `structure_loot.py` and the boss generators) drop them on rebuild.
+  The entry is removed, not emptied, so the pool's other entries take its share; an emptied pool goes. Kept on
+  purpose: an item whose ledger row is an explicit `keep` (someone settled it: give the row a `verb:` note), block
+  tables (a block breaking is not loot) and mob-equipment tables. A flagged item that should drop gets its use or a
+  `verb:` note, and the next audit run puts it back.
+- **Found-loot filler goes too.** The audit flagged nothing still in loot (its five loot-only items are explicit
+  keeps), so the junk players actually meet is filler: things the world hands out anywhere. `tools/progression/loot_filler.json`
+  lists them with a reason each (cobblestone, cobbled deepslate, stone, dirt, sand, red sand, gravel, netherrack, snow
+  block, snowball, ice, dead bush, poppy, dandelion, vine, cobweb, stick, rotten flesh, poisonous potato), and they
+  leave container tables only (chests, barrels, archaeology, pots, supply crates): 280 tables, four of them our own
+  mods' (fixed at the source). Mob drops keep them. Books from stripped enchanted books, name tags, saddles, music discs
+  and seeds stay: each has a use a player wants from a chest. Add an id to the list to cut more ([#1451](https://github.com/cybersicilian/exilecraft/issues/1451)).
+- **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
+  sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
+  (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
+  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
+  Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
+  loot tables are left alone: they are mining loot with a use.
+
+## Monster Expansion: the hunt family (#1469-#1474; 2026-12-01)
+
+Ian asked to add Monster Expansion "and add its systems seamlessly in". It is Forge 1.20.1 only, All Rights Reserved
+and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK.md`.
+
+1. **A private port (Ian's call).** The options were to build our own hitzone system, to ask the author, a private
+   decompile port, or listing it only. Ian chose the port. It is for this pack only and is never published, like the
+   other ARR forks (gotchas). Mod id and registry ids stay upstream's.
+2. **Acts by monster (default).** Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8 (the End). Each anchor is
+   held to its ring, and each band follows the act table. They are side hunts beside the boss ladder: none drops an
+   act-opening core.
+3. **One dodge (Ian, 2026-12-01: "I also want a single dodge").** Monster Expansion's roll is the pack's one dodge,
+   on one key. Adrenaline keeps its meter but loses its own dash: a full meter makes the next roll a longer,
+   invulnerable burst. Rolling trains Dodging (#1474).
+4. **Gear becomes prefabs; the Foundry goes with them.** Every monster weapon and armor set has a verb, so none is cut.
+   They stay live (hook) until #1470. Vanilla-tier maces and spears are cut now.
+5. **Damage types for Tinkers** (`weapon_data/exilecraft_tinkers.json`). The mattock and kama count as SLASHING,
+   since their heads are axe and blade; picks and the war pick count as PIERCING.
+6. **Pet gear is not rule 6.** Kobeko armor, including the iron, gold, diamond and netherite sets, stays as pet
+   gear, gated by its metal's act.
+7. **Kill money by worth, rising with danger** (#1500: no coin belongs to an act), only for player kills, as the bosses
+   pay: `exile_commons:coins` worth 300-600 copper (Skrythe), 400-800 (Ignathos), 600-1,000 (Rakoth), 1,500-3,000
+   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance).
+8. **Each monster spawns once per anchor; bounties are the only repeat (Ian, 2026-12-01: "Bounties only").** An anchor spawns its monster when its chunk generates, and the
+   monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
+   ring fit, so there are several of each species across the world. Anchors never respawn. Repeat hunts come only from bounties:
+   upstream's slay quests already spawn a fresh target, and #1472 turns them into bounties.
+## Via Romana is the road system; towns lay no rails (#1462; 2026-12-01)
+
+Ian: "ditch the rail track paths, and use [Via Romana] as the general road system, and for the emergent road system
+as well that traders follow." Calls made with defaults:
+
+1. **Rails out, trains stay.** The town link kind `RAIL` (towns laying minecart track at Act 3) is cut. Create trains
+   between cities with stations (`TRAIN`, Act 5) stay: they are a different system, and players build their own
+   railways with Create. Old saves read a rail link as a road. Rails no longer count as road blocks for Via Romana.
+2. **One road system for players and towns.** Players chart roads they built with Via Romana's charting map and
+   fast-travel only between signposts a charted road joins. A town's finished road is charted onto the same network
+   with a signpost at each town, so town roads are fast-travel roads too. A road a player charts between two towns
+   becomes those towns' road at once: building the road for them is one way to link two towns (many roads).
+3. **Roads are laid where you can see them.** Builders pave the link's route three blocks wide with Macaw's
+   cobblestone paving (stone, which they already pay for), only over soil, sand and gravel, in loaded chunks; gaps
+   fill when their chunks load. Routes are straight lines between town centres for now (#1463).
+4. **Traders walk the road.** Peddlers, merchants and refugees follow the link's route, out of sight and as walkers,
+   instead of the straight line.
+5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
+   stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+
 ## Starfire's second road: the firework star (#1415; 2026-12-01)
 
 The resonant map's starfire node (x -16.33, y -10.94, z 5.0, in Pyrrhium's far region) could only be brewed with the
@@ -4554,3 +4664,674 @@ fire charge (Pyrrhium reagent), against #1219's rule that two different reagents
    element reagents make the trip in one Act 7 item, the element salts drift a unit or two.
 3. **Kept out of the depth palette.** It is not offered to `gen_alchemy.py`'s auto-assigned depths (its heading would
    drag a brew sideways), so no node moved; `REAGENT_ACT` lists it at Act 1 for the route check only.
+
+## Logic cards, not Hex Casting (#1477; 2026-12-01)
+
+Ian asked how Hex Casting would fit the spell system. Its one verb nothing in the pack has is spells that decide:
+branch, repeat, sense the world. Everything else repeats an owner: Ars' spell book composes, its glyphs already cover
+Hex's blink, impulse, break, place, water and lightning, Resonance is the one mana (Hex runs on amethyst "media"), and
+Flay Mind is villager-mind grinding. It is also only an alpha (`0.12.0-devel-pre`) on 1.21.1. Offered three roads
+(logic cards in our decks, a trimmed late-game Hex, pass); Ian: "Logic cards in decks".
+
+1. **Hex Casting is not adopted.** Don't propose it again for composition; a later addon or port is a new call.
+2. **Three logic cards**: Branch (Act 6), Seek (Act 6), Repeat (Act 7), each with one yes-or-no test written at the
+   Arcana bench. Spec in `spellcraft.md` § 2a. No variables or numbers: that depth stays CC: Tweaked's.
+3. **Defaults taken:** tests are a short fixed list (Foe, Ally, Player, Undead, Arthropod, Wounded, Stained, Block
+   tag), invertible; only cards that play are paid for; Repeat caps at 5 and pays each time; each logic card is +1
+   circle. A deck you wrote that branches or repeats trains Programming as well as Channeling (skills may be
+   asymmetric). A sentry with logic cards is the "spell circle"; no new block.
+## Lockpicking (#1431; 2026-12-01)
+
+Ian asked for lockpicking in its own session (realms § R10, epic #1418). Calls made with defaults:
+
+1. **Locks are chunk records, not block variants.** A lock on any door, trapdoor, fence gate or container is a record
+   on its chunk (`exile_core:locks` attachment), keyed by the door's lower half, so every wood and every modded
+   container takes one alike (consistency is mandatory). No lock is drawn on the block yet.
+2. **Three locks, one verb each, from metals whose role fits** (material-roles.md): iron, a warded lock (three pins,
+   never oversets); brass, a tumbler lock, its precision mechanism (five tight pins that can overset); steel, a
+   tempered lock with spool pins that give a false set and wear picks twice as fast. Recipes by `#c:` tag: a shackle of
+   the metal's nuggets over its ingot. The lockpick is two iron nuggets on a wooden rod and lasts 24 pin drops.
+3. **The pick is a pin-tumbler cross-section, played on the server.** One pin binds at a time; a lift that doesn't bind
+   springs back, the binding pin rises a notch and clicks home; running out of tension (the wrench bends) or an
+   overset drops every pin and wears the pick. The same lock always has the same pins (its seed), so practice pays.
+   No progress bar: the wrench's bend and the sounds are the readout.
+4. **A player's lock is never picked.** Only the owner and their scoreboard team get in, and only they can break it
+   (they get the lock back). Townsfolk locks (no player owner) shut from dusk (13000) to dawn (23000) and can be picked;
+   breaking a shut one reports `BREAK_IN`.
+5. **Lockpicking is a niche skill** (none of the 76 fit: Trapfinding is traps, Pickpocketing is pockets). Bonuses:
+   Steady Hand (+60% tension at 99) and Light Touch (-80% oversets). Unlocks: Bent Wire 20 (a broken pick leaves a
+   nugget), Spool Sense 45 (a false set grinds), Careful Hands 70 (half wear), Locksmith 99 (a picked lock stays open
+   until dawn). Nodes: Quiet Pick, Deft Wrench, Second Wind, Feather Touch, Slip Through. XP per opened lock, more for
+   brass and steel (`exile/act_xp/lockpicking.json`).
+6. **Crimes.** An opened owned lock reports `LOCKPICK` with `Sight` witnesses within 24 blocks; stepping through a picked
+   door (to its far side, or where the law says the owner's room is) reports `TRESPASS` once.
+7. **Breaking buildings is a crime** (Ian, 2026-12-01: "Breaking a building with a locked door you don't have access
+   to is a crime (breaking a building in general is a crime in a town, etc.)"). Breaking a wall, floor, roof or
+   furnishing of a building whose locked door keeps you out reports `BREAK_IN` against the lock's owner (the house
+   `HouseScan` finds behind the door, scanned once while whole); breaking any other block the law says someone else
+   owns (`CrimeAccess.ownerOf`, so a town's buildings once the law answers for them) reports `VANDALISM`. One report
+   per breaker, victim and kind per minute (break-in) or ten seconds (vandalism), so a wall is one crime. A player's
+   own locked door still can't be broken by a stranger, but their walls can: that is the break-in, and the law decides.
+8. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
+   `CrimeAccess.ownerOf` (the law's answer) or `Locks.fitTownLock` (the law fits them); noted on #1427.
+## Pickpocketing (#1430; 2026-12-01)
+
+Calls made with defaults while building the mechanic (Core `pickpocket/`, `PickpocketRules`):
+
+1. **Bystanders roll too.** Everyone `Sight.witnesses` lists rolls the same catch odds as the mark; a catch by a
+   bystander alone lets the lift through but is reported. Players never count as witnesses (co-op).
+2. **Every noticed lift is reported**, hostiles' included; the law (#1427) decides which victims count. A plant takes
+   nothing, so it is never reported, only grudged when the mark catches it.
+3. **Grudges come from the mark only**, scaled by `grudge_caught`; Innocent Face waives the grudge and the report once
+   a day.
+4. **Pockets are finite**: four, filled from `<ns>:pickpocket/<entity>` loot tables and topped up a day after the last
+   fill. Townsfolk carry a few copper coins among their things (coins enter from loot, rule 7); a boss's single
+   Master Thief pocket is one roll of its own drops and never refills.
+5. **Bump** lifts from any side at half the time; **Shadow** is ten seconds following a townsperson at 4-16 blocks,
+   then a minute unseen by them; **Reverse Pickpocket** plants `#exile_core:pickpocket/bombs` (TNT) lit, riding the foe.
+## Town trade with empty treasuries: the tab (#1422; 2026-12-01)
+
+Every town starts with no coins (`SettlementData.found`), and coins only reach a town from players. Priced trade on
+links (`economy.trade.TownTrade`) would then leave towns no player has spent in unable to feed each other, which the
+old free surplus transfer (`Transport.trade`, removed) used to do. Coins can't be made (rule 8), so a founding purse
+would need a coin source that doesn't exist yet.
+
+1. **Food and staples go on the tab.** When the buyer can't pay a unit's price in coin and the good is food or a
+   staple (`TownTrade.onCredit`), it still moves at the same price; the debt is written on the link
+   (`Transport.Link.owed`, saved with the links) instead of coins moving. Other goods are for coin only.
+2. **The debtor pays first.** Before each day's trade, the town that owes pays what its treasury can toward the tab,
+   coin from its treasury to the creditor's. No coins are made, and a seller only ever spares stock above its own
+   target, so the tab never starves the town that extends it.
+3. **No ceiling yet.** A town that stays short runs up its tab for as long as it lacks coins. The realms layer
+   (docs/realms.md R2 law, claims) may later read a large tab as a grievance or a claim; that is its call, not trade's.
+4. **Emeralds are never a good.** The gems commodity lists gem subtags one by one (diamond, amethyst, lapis, quartz,
+   ruby, sapphire) and leaves out `c:gems/emerald`; emerald ore is no source of the gems staple; and
+   `EconomyData.commodityFor` refuses emeralds whatever tag a pack adds them to.
+5. **Regional staples are rules only for now.** `RegionalStaples` (cheap staples from land, goods a town can't make)
+   is not yet called in game; wiring it in (land sampling, daily gather, `canMake` on production) is #1459.
+
+## No infinite railway; town roads meander (#1463; 2026-12-01)
+
+Ian: "Let's get rid of the infinite railway too, and let's also have roads meander around the terrain." Calls made
+with defaults:
+
+1. **Create: Transcontinental is cut** (reverses "Ship and rail mods (30 Nov 2026)" call 1). World generation no
+   longer lays Create track between nodes across the world. Roads are the world's travel network (Via Romana, #1462);
+   players lay their own railways with Create at Act 5. Its ledger row is a cut, its loot table and loot base are
+   gone, and it moves to the matrix's excluded list. Worlds generated with it keep the track already placed.
+2. **Town roads are planned on the terrain** (`town/RoutePlanner`): A* over 8-block cells, where a climb costs the
+   square of its rise (roads take valleys and go round hills) and a water cell costs about 50 blocks of road (roads
+   skirt lakes and cross rivers where they are narrow). The planner reads the terrain generator's base heights off the
+   server thread, so planning loads no chunks; player builds aren't seen, and paving skips what it can't pave.
+3. **They meander on flat land too**: the planned line swings sideways in long bends (about 160 blocks per bend, at
+   most 18 blocks or 5% of the road's length), fading to nothing at each town. A bend shrinks where it would reach
+   water or climb more than 3 blocks off the planned line.
+4. **Plank bridges where a road must cross water**: spruce planks at the water's surface, three wide. Via Romana
+   counts planks as road, so the road stays charted across. Macaw's Bridges stays a player's choice.
+
+## Coins are one money, not an act's tier (#1500; 2026-12-01)
+
+Ian, 1 Dec: "coins should not be directly tied to the act." Copper, silver, gold and the diamond chip were each "the
+act's coin" (copper 0-1, silver 2-4, gold 5-7, diamond chips 8+): a Coin column in the act table, loot that paid the
+act's coin, combination fees in the act's coin, ledger rows that put silver at Act 2 and gold at 5. The purse already
+held one amount and converted the coins on its own, so the tie said which coin, not how much. Applied (README rule
+"Coins are one money, not an act's tier"):
+
+1. **Loot pays a worth.** `exile_commons:coins` (Exile Commons' `CoinLoot`) is a loot entry with a `value` in copper
+   that pays the fewest coins, the way mob drops already split their copper. `tools/progression/coin_worth.py` turned
+   all 9,063 coin item entries in 1,096 tables into it at the same amount (a boss's "40-60 silver" is now
+   4,000-6,000 copper, so a few copper come with the silver). `fixup_datapack.py` and `structure_loot.py` run it and
+   `regen.sh --check` checks it, so no generator brings an act coin back. Coin piles' own block tables stay item drops.
+2. **Amounts may still grow with danger.** A deeper ring's chest and a later boss pay more.
+3. **An emerald in loot is 100 copper everywhere** (Ian, same day: "100 copper everywhere"), what a merchant pays for
+   one (`exile/merchant_coins/vanilla.json`; a block is 900). It had paid its act's coin (one copper at Act 0, one gold
+   at Act 5) or a family's own rate (ten copper, a gold coin). About 1,100 coin entries in about 290 tables that
+   started as an emerald were repriced (found by lining each table up with the mod's original in the content index,
+   and structure tables checked against a `structure_loot.py` rebuild, which merges ring groups that now pay the same,
+   and its saved bases repriced too); 9 raw emeralds
+   still left in loot (Terralith's barracks and fortified treasure, Furniture's trash bag, the Foundry vault, Terramity's
+   catacombs) and six tables with no override (Terralith's igloo and mage extras, Beach Party's seashells, Lili's
+   Lucky Lures' net, Wildernature's squirrel gifts, Deeper Darker's ancient vase) now pay coins. `coin_worth.py`
+   turns any emerald in a loot table into coins at this rate (not a block's own drops: an ore drops its emerald), and
+   the shared loot rules (`gen_loot.py`, `vanilla_loot.py`) use it. Apothic Enchanting's Boon of the Earth drops stay
+   as mined emeralds.
+4. **One combining fee.** Every accessory combination costs a silver coin plus its tier part (brass, electrum, bronze,
+   Scorchsteel, echo shard, platinum); the part carries the act. Before: a copper coin at Act 1 up to a diamond chip
+   at Act 8.
+5. **No coin opens at an act.** The four coins and their piles are Act 0 in the ledger, the act tables (README,
+   encyclopedia, progression map) lose their Coin column, `Coins.topCoinForAct` is gone (nothing called it), and the
+   shop's pacing reason no longer leans on "silver coinage". Dated calls above that name an act's coin are history.
+
+## The Arcana bench is the study's table (#1185, #1499; 2026-12-01)
+
+Ian, offered three shapes for the Arcana bench (the station 91 ledger rows name, with no block behind it): "Study
+table". Calls made with defaults:
+
+1. **A 3x3 grid station that is the study's hub.** Its recipes are real crafting grids (Botania's spreader and pool,
+   Apothic's tomes, Ars' books and charms, Neo Vitae's, Iron's rings and tables), so the bench is a grid station
+   (`StationKind.ARCANA_BENCH`, not general: it never takes oversized recipes) rather than a workshop table with batch
+   appliances. It owns them by recipe id in `exile/stations/arcana_bench.json`, which
+   `tools/progression/station_recipes.py exile:arcana_bench` fills from the ledger's `station` column: 71 grid recipes
+   for 63 rows. The other 28 rows are made by altars, rituals, the apparatus or a casting basin and keep those.
+2. **Act 1, on the stump:** a book, a candle, three planks and two logs. Iron's inscription table and scroll forge
+   (Act 1) are its earliest recipes. It trains Arcana per ingredient (1.0, as the engineering bench).
+3. **The study is a room, the carpenter's shop's way.** Candles, the lectern, bookshelves, the writing desks (Iron's
+   inscription table and scroll forge, Ars' scribe's table) and shared chests join by the tags `workshop/arcana/*`;
+   the room's help is that the bench's rack reads every shelf in it. The rule is now general (`crafting/StationRooms`,
+   a workshop file's `grid_hub`): the carpenter's shop uses it too. Nothing in the room is required.
+4. **Later phases:** the bench's worktop writes logic-card tests and edits decks (#1499), then unravelling (#1028);
+   the study's candlelight and moon conditions (#1185) wait on recipes that want them.
+
+## No spawn guides; the Wake Hall's library keeps them (2026-12-01)
+
+Ian, 1 Dec: "Get rid of ALL guidebooks I spawn with please. In the cryochamber; there should be an antechamber called
+the "library" that has book piles with all the books (at least 4 copies of each)", then "let's make sure all books are
+placeable_books". Calls made with defaults:
+
+1. **Nothing is handed out on spawn.** Exile Core's Survivalist's Guide starter kit is gone (the kit mechanism stays,
+   with no kits) and Alex's Mobs' Animal Dictionary is off (`pack/config/amc.json`, `giveBookOnStartup: false`).
+2. **The library is the Wake Hall's antechamber**, in front of the south door: the crypt's skull portal is its inner
+   door, and the backs of the two south pods stand in its north end. Bookcases on three walls, two shelves, 44 pile
+   spots; each shelved book is one upright Supplementaries pile of four copies, so "at least four" is exactly four.
+   Order: the Survivalist's Guide, the Bug Collector's Bible, then the mods' guides (Tinkers' five and encyclopedia,
+   Alex's, Wilder Nature, the fish guides, Lexica Botania, Ars' notebook, Neo Vitae, IE, AE2, MineTorio, Alex's Caves,
+   Aether, ParCool, then ten Patchouli books). The list is data (`exile/library/*.json`), written by
+   `tools/guides/gen_library.py`; the spare shelf space is the players'. New worlds only: an old hall isn't rebuilt,
+   since the library would carve through whatever stands in front of its door.
+3. **Every book is placeable** (59 Supplementaries book types: guides, records, tomes, grimoires, Iron's spell books),
+   each with a fixed cover colour and no enchanting power. The pack's own and the mods' books set down only on a
+   sneak-use, so a plain use still opens them (`compat/books/SneakPlacedBooks`, the way Supplementaries treats vanilla's
+   written books). **Ars Nouveau's spell books are left out**: they cast on every use, sneaking too, so a sneak-cast at
+   the floor would drop the book instead.
+4. Rule 4's "guide books are hidden" still holds for recipes, loot and EMI; the library is where they turn up.
+
+## Money is four gem beads (#1523; 2026-12-01)
+
+Ian: "Let's have four currency tiers, each represented by gems rather than metal coins (thinking like Stormlight
+archive)." Calls made with defaults:
+
+1. **The four gems and their worths.** Garnet (1), topaz (100 garnets), sapphire (100 topaz), diamond (100
+   sapphires): `exile_commons:garnet_bead`, `topaz_bead`, `sapphire_bead`, `diamond_bead`. They take the copper,
+   silver and gold coins' and the diamond chip's places at the same worths, so no price, wage, fee or loot amount
+   changes. Diamond stays on top (Ian picked the diamond chip, 2026-11-29); the rest climb from a common gem to a
+   precious one, and each reads by colour (wine red, amber, blue, the pack's calm diamond). Emerald stays out (rule 8).
+   The Stormlight Archive's own words (spheres, chips, marks, broams) and its gem order are not used.
+2. **A gem sealed in a glass bead**, not a bare stone: the money is its own item, so a garnet mined or cut for a
+   socket (the gem roster, #683-#685) is never money, as copper ore was never a coin (rule: coins can't be made). Art
+   in `tools/textures/coins.py`: a cut gem in a pale glass shell with a glint; piles are heaped beads. New palette
+   ramps `garnet`, `topaz`, `sapphire` (`tools/textures/palette.json`), from the gem roster's colours.
+3. **Bead piles glow** (the Stormlight nod): light 2 for one bead up to 6 for a full pile of eight
+   (`CoinPileBlock.light`), below a torch. Piles and placing sound like small amethyst, not chain. Other way, if Ian
+   wants it plainer: no light.
+4. **Old saves keep their money.** Registry aliases turn `copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`
+   and `platinum_coin` (and their piles) into the beads of the same worth.
+5. **The code keeps the old words.** Money is still "coins" in code and data (`Coins`, `CoinItem`, `CoinPileBlock`,
+   the `exile_commons:coins` loot entry, `#exile_core:coins/<garnet|topaz|sapphire|diamond>`), and amounts are still
+   counted in the smallest piece under the name `copper` (fields, data, the loot entry's value), so no data schema
+   or other branch breaks. Player text says beads: the Bead Cannon and Bead Turret, the purse's short text "1s 20t 5g"
+   (sapphire, topaz, garnet; "d" diamond), Numismatics' denominations read Garnet, Ten Garnets, Topaz, Ten Topaz,
+   Sapphire, Ten Sapphires.
+6. Dated calls above that price things in copper, silver or gold coins or diamond chips mean the bead of the same
+   worth: copper is garnet, silver topaz, gold sapphire, the diamond chip the diamond bead.
+
+## Place names show up, and the land's small places are named (#1038; 2026-12-01)
+
+Ian: "Geographical locations should also have names; not just buildings, etc., and they aren't showing up either."
+The regions, seas, rivers, lakes and peaks were already named and recorded (#485), but nothing a player sees showed
+them unless they carried a vanilla compass. Calls:
+
+1. **The compass bar always shows, no compass needed; the place name shows briefly on arriving.** The bar and its location tag showed only
+   while you carried something tagged `exile_wilderness:shows_compass_bar`, which took only `#minecraft:compasses`, so
+   the pack's own Act 1 compass (`exile_core:brass_compass`) showed nothing. **Ian, 2026-12-01, asked whether a new
+   place's name should show briefly on arrival without a compass: first "Keep compass-only", then "it should show
+   briefly, and we should have that compass top bar"; asked whether the bar should show all the time, even without a
+   compass: "Yes, always show it"; on a compass keeping the name up: "nah, we don't need the compass at all".** So
+   the bar (which way you face, pips for places you've found, the Foundry) is always up, and the location tag under
+   it shows for about four seconds on arriving somewhere, then fades, each name at most once a minute. Carrying a
+   compass changes nothing on the HUD; the gating item tag (`exile_wilderness:shows_compass_bar`) is deleted. Words
+   on the HUD stay only on the compass bar (2026-11-29); no title card (#247).
+2. **The Ledger's Places lists the land beside the buildings.** It read only the landmark record (landmarks, villages);
+   it now reads `exile_wilderness:places` too, one log newest first, each place's kind ("Fells", "River", "Tor") and,
+   in its tooltip, the region it lies in. A new region or river notes the Ledger like a new landmark. Kept one log
+   rather than a second page: fewer clicks, and the log is when you found things.
+3. **Landforms are named places** (#1038). Every microbiome but the deadfalls (a fallen log is not a place) records its
+   site on its chunk as it generates and is found by walking onto it, like a peak: the bell, the record, the tag, the
+   Ledger, the map. Names in the region's voice, a third on the region's stem ("Hazelwynd Tor") so the land reads as
+   one place, else their own ("Bramley Tarn"). Settler forms for all eleven kinds; Starwatch and Artificer have their
+   own for the few where their voice differs (the Eye of X, the X Caldera) and borrow the rest.
+4. **A site is worth a fortieth of a region** in Exploration XP (weight 0.1 against 4; about 20 per km² estimated
+   from rarities), so the many small places add up to about an eighth of the budget without crowding out the rest.
+5. Only chunks generated from now on carry sites; nothing is back-filled into existing worlds.
+
+## Names from many generators (#1540; 2026-12-01)
+
+Ian: "Names should use a combination of racial, syllabic, phonetic, and other generators to ensure a massive
+diversity of names." One engine names every person (docs/naming.md). Defaults applied:
+
+1. **The races are the four cultures already in the lore** (Settler, Starwatch, Artificer, Hollowed), each naming in
+   the syllables the land is named in. No new peoples were invented.
+2. **Townsfolk are mostly Settlers; some families keep old-order names.** Population `townsfolk`: Settler 72,
+   Starwatch 14, Artificer 14, and 22% draw their family name from a second culture. Merchants travel and mix more
+   (Settler 55, Starwatch 20, Artificer 25, 30%). Hollowed names stay with the raiders. Ring-weighted heritage waits on
+   #1542.
+3. **Every culture's given names mix all four kinds** (curated list, syllables, phonemes, a Markov chain trained on the
+   list). Family names add derived ones (patronyms, a place as a surname, trades for Settlers). The old fixed lists
+   (traits.json `names`, raids/names.json, legends/names/record.json) moved into the cultures' corpora; nothing was
+   dropped.
+4. **The Founding Record speaks in its factions' tongues:** the order's people take Artificer (some Starwatch) names
+   and its posts, towers and workshops Artificer place names; survivors and their villages are Settler.
+5. **Coined words pass spelling rules and a deny list** (slurs and crude words) and are redrawn when they fail.
+
+## The Scintillant Sands and the ziggurat (2026-12-01)
+
+Ian, 1 Dec: a DCSS-like ziggurat in a twilight crystal desert, the **Scintillant Sands**; 27 floors, each smaller,
+harder and richer; leave when a floor is cleared (never to return, and the ruin can be demolished) or climb on; a
+death inside deletes everything carried and the ziggurat with it. Then: "it doesn't have to just be combat
+challenges. It can be parkour, puzzles, etc." Calls made with defaults (full design: `docs/ziggurat.md`):
+
+1. **The Sands are a Frontier-ring biome (Acts 3 to 4)**, guaranteed twice in the ring and taking some desert slots;
+   floor 1 is a fair Act 3 fight and the apex runs past Act 10 (Exile level 20 to 100). One line of
+   `rings/overworld.json` moves it.
+2. **One ziggurat per Sands patch, built in place from code** at the patch's deepest point when it is first entered,
+   not as a worldgen structure, so it sits at the true centre and works in old worlds.
+3. **Settle each piece (rule 1, one verb each).** Scintillant sand *glitters*: a look of sand, tagged as sand, not a
+   new material. Glimmer crystal *lights* the twilight (light 8, drops itself; no shard, so no material role to
+   collide with). The ziggurat's own blocks (seal, Egress Stone, ward, glyph tile, sinking sand, trial plate) are
+   structure-only: no loot, hidden from EMI, dragon- and wither-proof. The masonry is vanilla sandstone, so a spent
+   ruin demolishes into nothing of worth.
+4. **Three trials, from the seed**: combat (monsters and wards), parkour (stepping stones over sinking sand to a
+   plate) and glyphs (a Lights Out panel in the north wall). Floor 1 and the champion floors (9, 18, 27) always
+   fight; floors 2 to 4 show one of each; from 10 a floor stacks two, from 19 three; parkour only to floor 21, where
+   the rooms still fit a course. A floor clears when all its trials are done.
+5. **A parkour fall is a floor down, not a death**, since death costs everything: the player lands about six blocks
+   below and climbs back. Harder is wider gaps (1 to 3 blocks) and raised stones from floor 5.
+6. **Multiplayer**: the gate's ten seconds make the party; the Egress takes the whole party out; escaping another way
+   forsakes it (abandoned just the same); one death collapses it for everyone, the others put out alive.
+7. **Loot**: nine band tables (one a terrace) and an apex table of coins, crystals and the Frontier's metals; legendary
+   prefabs are a follow-up (see HANDOFF.md).
+
+## Crime skills: the five's unlocks and perks (#1501; 2026-12-01)
+
+Calls made with defaults while building Looting, Plundering, Grave Robbing, Arson and Bounty Hunting's unlocks, perks
+and bonuses (Core `crime/`; docs/progression/skills-niche-6.md carries the new wording):
+
+1. **One set of pockets.** A body's search rolls Pickpocketing's pockets table for its kind (`<ns>:pickpocket/<path>`),
+   else its own drops once more, and Turn Out Their Pockets (20) takes what its pockets still hold, so a foe you
+   lifted from first has less to find. Rule 1: one mod per job; a separate `pockets/` table set is dropped.
+2. **A search is held** for a second and a half (the client's repeated use, no tick), so `looting.search_time` and
+   Quick Hands have something to cut. Strip the Fallen (45) is a second search of the same body, not an "instead",
+   and never yields a cut item (`c:hidden_from_recipe_viewers`).
+3. **Keys and Notes carries a map**, not a key: no camp keys exist, and a vanilla explorer map to the nearest
+   `#exile_core:niche/hostile_camps` is the rumour made diegetic.
+4. **Ammo Belt tops up** the quiver or pouch slot already holding that ammunition; an empty slot never fills itself
+   (the ammo slots' own rule).
+5. **No sack yet.** Grab and Go tips a camp's store into your pack when you open it with a foe near; Divide the
+   Spoils splits plunder with groupmates within 16 blocks at the take, not "back at your seat". The Plunder Sack
+   (45) and its slow bonus wait on a tailored sack (#1552).
+6. **Plunder's bonus is more plunder in a store** (`plundering.plunder_store`, the chest-finds roll in a camp), not
+   coin value at market: marking plunder to price it would stop it stacking. Weigh the Hoard is a rap (left click)
+   that shows a dial of the store's worth, its loot rolled as opening would.
+7. **Strongbox is any camp store.** No strongbox block exists: at Plundering 70 a camp's container lifts whole
+   however heavy (Carry On), and the lift is the take.
+8. **A robbed grave wakes its dead** one time in three, less the bonus: the mechanic the wake bonus, Hush Now and
+   Restless Help all read. Hush Now keeps them down; Restless Help at night raises them on your side for a minute
+   (they glow; when the glow ends they crumble), Hush Now or not. Quiet Spade cancels vibrations in a crypt; Let
+   Them Lie stops a crypt's spawners while you're within 16 blocks.
+9. **Slow Burn is sneak-lit** and judged at the flame: a smouldering wisp (an area-effect cloud of smoke) burns out
+   in half a minute and sets the block alight, and the arson is reported then with whoever sees you then.
+10. **Strike Anywhere takes any tool** (`c:tools`) with flint in the off hand; "metal" isn't a tag the pack keeps.
+11. **Backdraft and Burn It Down never touch a player** (co-op). Pyromaniac checks every two seconds only for a
+    player with fires set in the last five minutes.
+12. **A named foe** is a hostile with a custom name (Legends' raid leaders). No Escape pins one for a minute after
+    your hit, and Legends keeps a pinned leader from fleeing at dawn or when its band breaks.
+13. **Gated, not cut:** the law-bound pieces stay on #1501 (Bounty Hunting's posters, Bring Them In, Manacles,
+    Retainer and bounty coin; Fill It In; Not Me); new items on #1552 (Firebomb and its radius, Fuse Trail, Plunder
+    Sack and its slow); Legends systems on #1553 (First Pick, Trophy, Dread Name, Heirloom, Barrow King,
+    Description, Stakeout, Trail).
+
+## Water drains to the Boundary Seas; Streams Reflowing replaced (#1578; 2026-12-01)
+
+Ian, 1 Dec: "all bodies of water to ultimately connect and flow out into the boundary sea, though streams are allowed
+to go underground", then "rework streams reflowing into this system". Calls made with defaults (design:
+`docs/worldgen.md` § Water):
+
+1. **One plan for the overworld's water, in Exile Wilderness.** Streams Reflowing planned streams per 768-block
+   watershed, so its lakes and dead ends never had to reach the sea; it left the pack and its two ledger rows are cuts
+   (`bosses.csv`). Its jobs (streams downhill, lakes at their own heights, a current to the sea, springs off) are the
+   drainage plan's (`nature.csv`, `mechanic:drainage`). One verb: *drain*.
+2. **Our own code, not a port.** Streams' jar is all rights reserved and forbids decompiling; it was written from its
+   public description and textbook hydrology (priority-flood, flow accumulation). If its author sends the source, it
+   may be read for ideas; the code stays ours.
+3. **Every water reaches the sea, by construction.** Each cell drains to the sea over its lowest pass; a basin either
+   holds a lake that spills over its brim or, when that would be deeper than 12 blocks or wider than 600 cells, a
+   shallower lake that drains under its rim. Shut-in sea-level water keeps sea level and drains under the land. A
+   stream more than 5 blocks under the ground runs in a tunnel with 2 blocks of air.
+4. **Streams by catchment**: 160 cells (32-block cells) of rain make a stream, less rain in dry climates; widths from
+   about 3 to 15 blocks. Tunable in `data/exile_wilderness/drainage/overworld.json` after the boot check (#1579).
+5. **Currents carry what floats** (items, mobs, empty boats, swimmers), not fish, and not yet a boat a player rides
+   (#1581). Lakes are still.
+6. **Fluids stay finite.** Streams are plain water and vanilla's springs stay off (moved from Streams' data pack).
+7. **Open:** microbiome pools join the plan (#1580); named streams, spring heads and river fish (#485, #1039,
+   #1582); generated outputs to regenerate (#1583).
+
+## The Welkin: mountains through the clouds, below the Aether (#1610; 2026-12-01)
+
+Ian, 1 Dec: "I would like mountains of a certain size to peak through a cloud layer, so we can have them go much,
+much taller than the world would typically allow - able to fly up there, and to get to the aether; you have to build
+your portal up there", then "(so the "cloud layer" would be a separate dimension below the aether)". Calls made with
+defaults (design: `docs/welkin.md`):
+
+1. **A dimension of its own, the Welkin** (`exile_wilderness:welkin`, "Above the Clouds"), stacked over the overworld
+   and under the Aether as the globe stacks the Undergarden, Nether and Core below (`docs/globe.md`). 1:1 x, y, z, so
+   F3 shows true altitude; y 272 to 1,295.
+2. **The same terrain, carried on.** The Welkin adopts the overworld's wired noise router and climate sampler, so a
+   slope at y 275 is one slope in both and you walk up through the cloud. Tectonic's fade at the top of the world
+   (290 to 310) is turned off; the deck hides the overworld's top.
+3. **Only mountains of a certain size.** `exile_wilderness:uplift` lifts ground above 240 by
+   780 × clamp((h - 240) / 128, 0, 1) ^ 1.6: 256 stays in the deck, 270 stands above it at about 345, the tallest
+   ground reaches about 1,150. Valleys, lowland and the crags' detail are untouched. Numbers in
+   `data/exile_wilderness/sky/welkin.json`, tuned after the boot survey (#1606).
+4. **The cloud deck hides the seam.** Banks from 256 over chunks that reach them (not a global ceiling, so the sun
+   stays out over the lowlands), a whiteout from 240 to 264, a cloud sea at 296 seen from above. Cross up at 280,
+   down below 272; 8 blocks of hysteresis.
+5. **Crossing keeps everything**: speed, heading, fall distance and riders. A player who crosses mid-build gets a
+   packed-snow 3x3 pad copied from what they stood on, so towers go on. Snow is the deck's own block; it duplicates
+   nothing of value.
+6. **Aether portals light only in the Welkin** (Aether's own `portal_return_dimension_ID`, no code). The Gale
+   Orrery's lock still holds. Falling out of the Aether lands in the Welkin's sky.
+7. **Many roads, one test: altitude.** Climb, fly, or build to 280; no key, no unlock (README rule 13, soft gates).
+8. **Bare for now, lean later.** One snow biome, no spawns, structures or ores (#1608). Airships and contraptions do
+   not cross yet (#1607); the loading screen on crossing goes with Exile Portals' work (#1609, #1572).
+
+## Streams run and have names (#1582, #1579; 2026-12-01)
+
+Ian, 1 Dec, during the drainage boot check: "I need the streams to look like from the stream mod; and I want streams
+and rivers to have names as well". Calls made with defaults (`docs/worldgen.md` § Water):
+
+1. **Streams are running water.** One new block, `exile_wilderness:stream_water` ("Running Water"): plain water that
+   keeps one of sixteen headings, so the flowing texture points downstream and vanilla's own push carries what floats
+   (a dropped stick ran 41 blocks down a brook in 12 seconds on the boot). The look is Streams Reflowing's, judged
+   from its gallery; no code of its was read. A source a bucket takes, plain water where it spreads: fluids stay
+   finite. One verb: *carry*.
+2. **Terraced banks.** The land beside an open stream steps down to it a block at a time, out to 5 blocks, so streams
+   sit about a block below their banks in a small valley, never a slot.
+3. **The plan reads the real ground.** The smooth density strayed 16 blocks on average from the pack's ground; the
+   plan now reads the full density (plan cache version 2). Denser streams: 12 cells of rain make one (was 160).
+4. **Every course and lake has a name.** A course runs from its source to where it ends; the bigger branch keeps it at
+   a fork. Courses that gather 200 cells of rain are rivers, the rest streams (new `stream` forms in voices.json:
+   the Ashbrook, Ash Beck, the Ash Burn); lakes as before. The place index asks the plan first, so toasts, map labels,
+   the gazetteer and village names (a brook when no river is near) all use them. Settler river forms lose "brook" and
+   "Beck" to streams.
+5. **Discovery XP counts streams** at weight 0.25 (`stream`, 4.0 per km²); rivers and lakes' densities rise for the
+   plan's (1.9 and 2.9 per km²), counted on seed 2027's real-ground plan: 1,273 courses, 65 of them rivers, and 739
+   lakes. A planned body is only announced where there is water at hand, since some planned lakes in jagged peaks
+   carve dry (#1620).
+6. **Currents only for river biomes** now; the plan's streams carry by their water. A boat ridden on a river-biome
+   river is still not pushed (#1581).
+7. **Wider streams.** Ian, after the look boot: "streams should be wider too". Half-widths 1.6 at the head (was 0.8),
+   1.4 more per square root of 160 cells carried (was 0.9), 8 at most (was 7): about 4 blocks at a headwater, 6 at 160
+   cells, 16 at the widest, deep 2 to 4, so a boat has room on a brook (not yet seen afloat on one: the boot dropped
+   it on the bank, and `nearest` now aims mid-channel).
+   Width is laid at carving, so it is set before any world starts.
+
+## Places shown as latitude, longitude and altitude (2026-12-01)
+
+Ian, 1 Dec: "I want you to convert coordinates as far as display goes to latitude, longitude, altitude". Calls made
+with defaults (design: `docs/globe.md` § Coordinates):
+
+1. **Display only.** Blocks stay the game's coordinates: commands, `/tp`, operator command output, saved data and the
+   F3 chunk lines keep x, y and z. Everything that shows a player where a place is reads latitude, longitude and
+   altitude.
+2. **Latitude is linear in map distance** (the map is azimuthal-equidistant): 90° N at the Foundry, the equator at
+   5,009, 90° S at the rim; about 55.7 blocks a degree.
+3. **The prime meridian runs due south (+z) of the Foundry, east positive.** On it the map's compass and the globe's
+   agree (north toward the Foundry, east toward +x), and the Rising is drawn there. 180° runs due north (−z).
+4. **Altitude is metres above the layer's sea level.** The Welkin reads from the overworld's (it shares the
+   overworld's heights; `"heights": "overworld"` in `rings/dimensions.json`). Each lower layer reads from its own.
+5. **Which dimensions:** every listed disc in `rings/dimensions.json` that follows the overworld's centre, at its
+   scale. Dimensions centred on their own origin, unlisted ones and a world without the sphere keep x, y and z.
+6. **Where:** vanilla's F3 and BetterF3 (the XYZ line becomes `Lat Long Alt` to 0.0001°, the Block line the block's
+   centre to 0.001° and whole metres), the Gravestone obituary, the Ledger's places and library finds (0.01°), and both
+   web maps, which keep the blocks beside it in grey because they are used to find places to teleport to.
+7. **Directions keep the map's compass** (Ian, 1 Dec, #1630: "Keep map compass"). F3's Facing and the Ledger's "a way
+   NE" call −z north, where the sun and the vanilla compass agree; only on the prime meridian is that the globe's north
+   too. No true bearing on the globe. The in-game look is #1629.
+
+## Lore and places, made together (#1632, #1633, #1634; 2026-12-01)
+
+Ian, 1 Dec: "When doing lore generation, locations should emerge from the lore and lore from the locations. It should
+be proper dwarf fortress lore generation." Calls made with defaults (contract: `docs/lore-generation.md`):
+
+1. **One rule for every lore generator**: the deep history, the Founding Record, landmarks and the wayside, lore
+   books, memorial stones, artifacts, rumours and the Archive.
+2. **Lore from places.** The history runs on lands that carry features read from the world plan at seed time
+   (rivers and fords, passes, peaks, coasts, ore bodies, caves, marshes, craters, other structures' potential
+   starts). Seats, wars, floods, plagues and lairs follow them (#1632).
+3. **Places from lore.** Every event with a place writes a site to one ledger, and structures generate from it:
+   ruins in their builders' style, decayed by their years, furnished by how they fell; battlefields, tombs, mines,
+   lairs, vaults and camps (#1633). The landmark roster becomes site kinds, founded where their feature is; the ring
+   still sets era and act. `RecordSites`' after-the-fact binding is replaced.
+4. **Text says only what happened.** Templates choose the words; names, years, counts and places come from the
+   ledger or the geography. `LandmarkLore`'s random "winters" and invented founders go (#1634).
+5. **The Starfall stays the authored spine.** The generator fills in who, where and when around it.
+6. **Bosses with lairs are historical figures.** Their dens and razed towns are sites; fight and placement rules are
+   unchanged.
+7. **Method, not content.** Realms rule 5 holds: our peoples and our Starfall, nothing that reads as Dwarf Fortress.
+
+## Floating islands: minor in the overworld, major in the Welkin (#1635; 2026-12-01)
+
+Ian, 1 Dec: "Floating islands should come in Minor and Major varieties. Minor ones are accessible in the main surface
+dimension, major ones are in the welkin", then "I'm thinking Terraria style floating islands as "major" with skylakes
+etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
+
+1. **One mechanism, two kinds.** A structure type, `exile_wilderness:sky_island`, whose JSON is the kind (size, height,
+   palette, lake, aerie, islets, biome). Minor and major differ only in data; a third kind is a JSON file.
+2. **Minor: a clod of the land below.** The overworld's sky over dry land, radius 5 to 12, level 150 to 226: 24 clear of
+   the ground and never into the cloud deck's fog. Its blocks follow the ground under it (grass, sand in deserts and on
+   beaches, red sand and terracotta in badlands) and the biome's own plants, trees and ores dress it. Nothing else on
+   it: its one verb is *reach* (climb, build, glide), the early taste of the sky. Worldgen rule 2 ("no floating junk")
+   now names it as the one floating thing in the overworld.
+3. **Minor islands stay dry.** Every overworld water joins the drainage plan, so no lakes or waterfalls on them.
+4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 330 to 620 with the
+   underside above 304, up to three islets round each. Every major island has **an aerie** (Terraria's every island has
+   its house), the old artificer order's lookout in the bible's ruin palette, and 2 in 5 a pond. **Sky lakes** are their
+   own kind (3 islands to 2 lakes): a lake about half the island across on a clay bed, no aerie. Every lake spills over
+   the rim and falls through the cloud sea.
+5. **The Sky Isle, painted.** Major islands carry their own biome, temperate and rainless under the Welkin's sky, so
+   birch, oak, meadow flowers and grass grow and lakes don't freeze; the Welkin paints it over each island's box
+   (`PaintedBiomeSource`). No spawns yet: a creature for the islands belongs to #1608.
+6. **The sky chest is mobility and the way up.** One of the Lucky Horseshoe, Cloud in a Bottle, Bunny Hoppers or
+   Helium Flamingo (Terraria's sky-chest job, items the ledger keeps), and 3 to 8 glowstone: a start on an Aether
+   portal's frame without the Nether's (rule 13, many roads); 10 to 30 coins, as the elder redwoods' chambers. Our own
+   tables are hand-written for where they stand (the structure-loot pass skips `exile_*:*`).
+7. **The other floating things stay as they are.** Tinkers' sky slime islands (slime's source), Terralith's Outlands
+   skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
+   islands (ledger `replaced_by`); Trek's floating farm stays cut.
+8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).
+
+## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
+
+Ian, 1 Dec: "I'd like players to have multiple character slots, please (we will also need a proper character creation
+process - species / background / traits)". Calls made with defaults (design: `docs/characters.md`):
+
+1. **Characters are sleepers in their pods.** The slots are diegetic: an account keeps up to `exileSleepers` (default
+   3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
+   (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
+   in and a server needs no new login flow.
+2. **Per character: the whole body, its claims and its standing** (Ian, by card: "Claims and standing per
+   character"). Inventory, ender chest, effects, every attachment, advancements, spawn point, Frontier's pod and
+   Iteration; homes, fitted locks, outpost deeds and upkeep, hired hands, town coin accounts, every townsperson's
+   feelings, refusals, grudges, Legends' kin, marriages, merchants' goodwill, escorts and callings, and the law's
+   crime records; names in the chronicle and townsfolk's memories are the character's. **Per account:**
+   statistics, scoreboard teams (an account's other sleepers never pass its locks) and attachments marked
+   `keepWithAccount` (hints seen). XP credit for built machines still goes by account (#1676).
+3. **Switch only at the Wake Hall's pods** (Ian, by card). Using a pod that isn't mid-wake opens the register;
+   refused more than 4.5 blocks from a pod, dead, asleep, in combat (ten seconds) or falling. A kept sleeper steps out
+   of its own pod as in a recall (no new Iteration); a new one wakes with the first wake's scene. A world without the
+   Wake Hall keeps the pause-menu button and switches anywhere.
+4. **Ten species, each one verb and one price** (Ian, by card: all six kept, "More species"). Human (one more trait
+   point), Smallfolk (half height / short reach), Wrought (no lung, pressure or wound sickness / heavy in water),
+   Mosskin (sun-fed / fire ×1.5), Tidekin (gills / dries out), Starborn (light-bodied / Resonance ×2), and four added
+   with defaults: Duskfolk, first called Delver (darksight with no sky overhead / weak in open daylight), Cinderborn (flame and magma never
+   burn / weak and slow while wet), Graven (no knockback, steps up a block / can hardly jump), Shardborn (Resonance
+   never sickens / falls ×2). No new art; they differ by what they do (#1647).
+5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
+   Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
+   draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.
+6. **Players from before characters keep their self.** A save with a background, a character level above 1 or a
+   minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
+   account UUID, so nothing keyed by UUID moves.
+7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+8. **The factions' races are species, and prejudice is a first impression** (Ian, 1 Dec: "each factions races
+   represented as options and how those affect prejudices and relationships"). Six added, one per faction that is a
+   people: Deep One, Kobold, Umvuthana (open factions), Piglin (Cinder Host), Endling (Gleaning), Illager (Hollowed).
+   Each one's verb is kinship with its faction plus one small body trait (underwater digging, dig speed, reach,
+   knockback, block reach, sneak speed); its price is townsfolk's first impression (Ian, by card: "Stronger
+   (doubled)": −20, −20, −30, −50, −50, −60; an Illager starts below wary, so shops refuse them until gifts, courting,
+   relief or escorts win a person over). Kinship: the faction's members, raiders included,
+   leave the character be until struck (30 s grudge after striking any of them), its envoy starts friendly (+25), and
+   gifts to an open kin faction count double. Prejudice is where a feeling starts and where the daily drift returns
+   it, so deeds still win a town over. Options: (a) a standing penalty applied once; (b) separate prejudice meters;
+   (c) a first impression the drift returns to. Applied: (c), one number on the relationship scale we have, and no new
+   state. Kin are spared even in raids (Ian, by card). **Not playable** (Ian, by card): the Hush and the Biters (not
+   peoples). Older species got small likings: Tidekin, Mosskin,
+   Duskfolk and Graven +10 with the Deep Ones', Umvuthana's and kobolds' envoys.
+
+## The Welkin's summits and life (#1608, #1672; 2026-12-01)
+
+Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults
+(design: `docs/welkin.md`, "Summits"), held to the lore contract (sites come from the geography, text states only
+what the geography holds):
+
+1. **Every great peak is named, and its top is a landmark.** One per summit above the cloud sea, titled with the
+   peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
+   recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
+   stand on summits.
+2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+   writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
+3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
+   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   unchanged.
+4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
+   Sky Isles: their mountain spawns carried up, no new mobs or materials.
+5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
+   from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.
+
+## The site ledger: what the history leaves (#1633; 2026-12-01)
+
+Places from lore, rules half (contract: `docs/lore-generation.md` § "What the history leaves in the world"). Calls
+made with defaults:
+
+1. **Sites are state, made by events.** `RealmState.sites`, folded from `SiteMade` and `SiteFell` like every other
+   change; every event with a place names its site, by default the settlement on its land.
+2. **One battlefield per crossing.** A second war at a ford returns to the first one's field, so its stone gathers the
+   dead of every battle there.
+3. **One tower per crossing, raised by holding it.** A pass or ford held against a siege gets its defenders' tower; a
+   later holder garrisons the same tower rather than building another.
+4. **A crypt per house per land.** Title-holders are buried in their house's crypt where they died, in a cave on that
+   land when it has one; rivals never share a crypt.
+5. **Orders live at their house.** The Starwatch's house is placed at genesis on the best peak no seat took, and its
+   members are born and die there (plague there reaches them).
+6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
+   history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.
+
+## Thin air and storms over the cloud sea (#1608; 2026-12-01)
+
+Ian, 1 Dec: "Yes, do #1608." Calls made with defaults (design: `docs/welkin.md`, "Thin air" and "Storms over the cloud
+sea"):
+
+1. **Thin air is the Deep turned upward, a soft gate.** Pressure sickness, banded by altitude: from y 600 in the Welkin,
+   one more band every hundred blocks (21 minutes to sickness at 600, 3.5 on the tallest summits). It slows and drains
+   stamina, never kills, airs out below 600, and a sealed-room bed cures it. No new sickness, no new item: one more
+   `area` exposure source on the system we have.
+2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; a
+   Tinkers tank of oxygen, which holds only breath in the Deep but is what thin air lacks, 2 mB a second; any sealed
+   helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
+   answers thin air and leaves the Deep to its own roads), a built enclosed room, or simply coming down. Wrought bodies
+   are immune and Pressure-shy ones twice as quick, as for the Deep (their texts now say so). Options: a new
+   "altitude sickness"; an oxygen-mask item. Applied: reuse pressure sickness and gear the pack has.
+3. **The Welkin has weather of its own: dry thunderheads.** WS&T runs only in the overworld, so nothing thundered
+   above the clouds and the storm-watch could never call the Gale Orrery. `Sky` now takes a source per level; the
+   Welkin's builds thunder cells near players, readiest over summits, drifting with the overworld's wind. No rain up
+   here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
+   rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
+   overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
+4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
+   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
+
+## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
+
+Ian, 1 Dec: "Continue to deepen system", after the site ledger (#1633). Calls made with defaults (contract:
+`docs/lore-generation.md` § "What the history leaves in the world"):
+
+1. **Names are who and when, not strings.** The ledger records the people that named a place and the season; the
+   spelling is drawn from the Peoples data by the world seed. Seats, hamlets, order houses and shrines are named;
+   battlefields, towers, crypts, roads and camps are named for their place in the text.
+2. **Only force renames.** A town taken in a siege by another people gets their name; an inheritance or a cession
+   keeps the old one.
+3. **Roads follow trade.** A tie of 45 or more (kin realms, allies) between towns on neighbouring lands wears a road
+   over the crossing between them; a bridge where the crossing is one; no road over a sea lane. Roads don't fall yet.
+4. **Vaults hold the heirless hoards.** A house that dies out with no heir seals its heirlooms where it last lived or
+   buried its dead. Heirlooms of houses with neither are still lost nowhere.
+5. **Shrines keep founding relics**, at the feature the people want most on the founded land.
+6. **Camps only for houses driven from a town they built.** About 160 of 208 houses go landless in a 300-year
+   history (cadet and reeve families), so a camp for each would bury the map; 15 camps on seed 1.
+7. **Lairs wait for beasts** in the history (#1682, since built: "Beasts and their lairs" below).
+
+## Beasts and their lairs (#1682; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1682", after the site ledger deepened (#1678). Calls made with defaults (contract:
+`docs/lore-generation.md` § "Bosses and beasts are figures"):
+
+1. **Beasts are figures, not houses.** A beast has no realm, no heirs and no claims; it has a lair, a name, the
+   houses it wronged and, once killed, its slayer. Its kinds are a config roster like the peoples, so the pack's
+   bosses become data (#1694), not code.
+2. **The land decides where.** A kind wakes only at a den its kind takes (caves, craters, volcanic ground, marshes,
+   floodplains, ruins). A den hosts one lair ever: a cleared lair is not re-taken, so its bones stay a place. A
+   Starfall that strikes a crater wakes what dens there.
+3. **Few at once.** One beast awake per 12 lands; the rest of the map is the realms' story.
+4. **Raids wound and sometimes ruin.** A tenth of a raided town dies; only a hamlet left too few to stand is ravaged,
+   and a chartered town never is. A raid may kill one untitled member of the house that held the town (titles still
+   change hands only by succession).
+5. **Only the wronged hunt.** Heroes come from houses a beast has raided, untitled adults, the boldest first; the
+   contest is valour against might, and a hero who fails dies in the den. The slayer earns the kind's epithet and,
+   if the house is rich, a blade.
+6. **No raids on players here.** Players' towns and towns near players are skipped until a raid can be fought
+   on-screen (#1694).
+7. **Named by the first to suffer it.** The people of the land it woke on, else the first people it raided, name
+   it; the ledger keeps the people, and the spelling comes from the Peoples data by the world seed.
+
+## The director's questlines in places (#1680; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1680". Calls made with defaults (contract: `docs/exile-ai.md` § "Places in the story"):
+
+1. **Pin, don't duplicate.** A lead the director already finds is pinned to the site its fact happened at, rather
+   than adding a finder per site kind. Its arc's reversal goes there, so battlefields, tombs and vaults appear wherever
+   the history put a story.
+2. **Only storied places.** Ruins, battlefields, tombs, watchtowers, vaults, shrines, camps and lairs count. Standing
+   towns, mines, order houses, roads and bridges do not, since a town is where every land's news already happens.
+3. **A ruin is a board job, not a quest of its own.** The nearest town with a living lord took its survivors and asks
+   for relief or a remitted tithe, and the sacker is the target. Rebuilding a ruin stays with Realms 3 (#1421).
+4. **Bounty is a new archetype.** A beast that still raids is the wronged house's bounty, ended by slaying it, by
+   relief for its prey, or by a petition. It is the only new archetype; everything else reuses the shapes.
+5. **Ruins stay rare for now.** Histories raze almost no town because towns outgrow hamlets (#1700). The sack and
+   raze rules were left as they are (they would delete live towns), and the fix is a realm call on #1700.
+
+## The sky over the globe (2026-12-01)
+
+Ian, 1 Dec: "properly model day and night and celestial bodies based on where you are on the sphere", calibrated to
+vanilla's day. His cards: **Foundry pole, start at equinox** and **local sun drives the game**. Calls made with
+defaults (design: `docs/sky.md`):
+
+1. **The world clock is the prime meridian's sun.** Vanilla's day and darkness answer for the place being ticked;
+   anything asked outside a tick gets the prime meridian's, so systems keep working until they move over (#1689).
+2. **Sleep wakes as vanilla's does**: at the last sleeper's own morning, with the sun 12.4° up (vanilla's at 24,000),
+   or at its highest if it climbs no higher; at most a day; a polar night sleeps one day round.
+3. **The moon is no longer opposite the sun**: each phase is 45° of elongation, its lit limb toward the real sun. The
+   moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
+4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
+   the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
+5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+   the first Bellmorn rings a month before the first anniversary.
+6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
+   as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.

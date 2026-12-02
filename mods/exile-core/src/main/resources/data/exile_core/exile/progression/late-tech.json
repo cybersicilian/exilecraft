@@ -48,7 +48,7 @@
     {
       "id": "celestech:auto_loading_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 55,
       "station": "exile:engineering_bench"
@@ -112,24 +112,23 @@
     {
       "id": "celestech:cadence_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:cadence_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
     {
       "id": "celestech:capacity_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:capacity_chip_2",
@@ -401,10 +400,9 @@
     {
       "id": "celestech:efficiency_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:efficiency_chip_2",
@@ -463,14 +461,14 @@
     {
       "id": "celestech:fleet_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:fleet_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
@@ -484,28 +482,28 @@
     {
       "id": "celestech:fluid_tank_2",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:fluid_tank_3",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:fluid_tank_4",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:fluid_tank_5",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
@@ -549,28 +547,28 @@
     {
       "id": "celestech:gas_tank_2",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:gas_tank_3",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:gas_tank_4",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "celestech:gas_tank_5",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
@@ -611,14 +609,14 @@
     {
       "id": "celestech:hold_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:hold_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
@@ -1781,10 +1779,7 @@
     {
       "id": "celestech:invar_ingot",
       "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "celestech:iridium_alloy",
@@ -2366,24 +2361,21 @@
     {
       "id": "celestech:rapid_repair_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:rapid_repair_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
     {
       "id": "celestech:reach_chip_1",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:recycling_chip_1",
@@ -2396,24 +2388,21 @@
     {
       "id": "celestech:recycling_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:recycling_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
     {
       "id": "celestech:resonant_pulverizer",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:grand_assembly_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:rocket_part",
@@ -2472,14 +2461,14 @@
     {
       "id": "celestech:slow_burn_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:slow_burn_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
@@ -2528,19 +2517,15 @@
     },
     {
       "id": "celestech:solar_tracker_chip",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:speed_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:speed_chip_2",
@@ -2579,14 +2564,14 @@
     {
       "id": "celestech:stability_chip_2",
       "act": 9,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
     {
       "id": "celestech:stability_chip_3",
       "act": 10,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 75
     },
@@ -2682,7 +2667,7 @@
     {
       "id": "celestech:stellar_hydrogen",
       "act": 9,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 65
     },
@@ -2837,25 +2822,18 @@
     },
     {
       "id": "celestech:throughput_chip_1",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:throughput_chip_2",
-      "act": 9,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 65
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:throughput_chip_3",
-      "act": 10,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 75
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:titanium_ingot",
@@ -2904,10 +2882,9 @@
     {
       "id": "celestech:yield_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:yield_chip_2",
@@ -3314,9 +3291,7 @@
     {
       "id": "oritech:banana",
       "act": 0,
-      "change": "keep",
-      "skill": "farming",
-      "level": 1
+      "change": "merge"
     },
     {
       "id": "oritech:banana_block",
@@ -3328,11 +3303,8 @@
     },
     {
       "id": "oritech:basic_battery",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:basic_generator_block",
@@ -3506,7 +3478,7 @@
     {
       "id": "oritech:coal_dust",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "oritech:cooler_block",
@@ -3559,11 +3531,8 @@
     },
     {
       "id": "oritech:crop_filter_addon",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:deep_drill_block",
@@ -3596,11 +3565,8 @@
     },
     {
       "id": "oritech:destroyer_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:diamond_paint",
@@ -3759,11 +3725,8 @@
     },
     {
       "id": "oritech:fertilizer_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:fine_wire",
@@ -3935,7 +3898,7 @@
     {
       "id": "oritech:ion_thruster",
       "act": 8,
-      "change": "gate",
+      "change": "merge",
       "skill": "engineering",
       "level": 55
     },
@@ -4122,26 +4085,26 @@
     {
       "id": "oritech:machine_core_4",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "oritech:machine_core_5",
       "act": 8,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "oritech:machine_core_6",
       "act": 8,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 55
     },
     {
       "id": "oritech:machine_core_7",
       "act": 9,
-      "change": "merge",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
@@ -4176,11 +4139,8 @@
     },
     {
       "id": "oritech:machine_frame_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:machine_hunter_addon",
@@ -4431,11 +4391,8 @@
     },
     {
       "id": "oritech:placer_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:plastic_block",
@@ -4490,7 +4447,7 @@
     {
       "id": "oritech:plutonium_dust",
       "act": 8,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "oritech:plutonium_pellet",
@@ -4590,7 +4547,7 @@
     {
       "id": "oritech:quartz_dust",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "oritech:raw_biopolymer",
@@ -5558,7 +5515,7 @@
     {
       "id": "rocketnautics:fluid_hose",
       "act": 9,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 65,
       "station": "create:mechanical_crafter"
@@ -5582,7 +5539,7 @@
     {
       "id": "rocketnautics:hose_anchor",
       "act": 9,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 65,
       "station": "create:mechanical_crafter"

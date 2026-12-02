@@ -13,7 +13,9 @@
           "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
-            {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"}
+            {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the Grand Assembly Table and the vent cap (Act 7); a bronze arc on the sextant (Act 3)", "optional": true}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
           "root": "The body runs from the first minute.",
@@ -36,7 +38,16 @@
             {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"},
             {"from": "spawn:creatures", "via": "drop", "what": "fish, clams, dodo and their dishes (foods/spawn.json)"},
             {"from": "species:creatures", "via": "drop", "what": "wraptor eggs and birtday cake (foods/species.json)"},
-            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"}
+            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"},
+            {"from": "fishofthieves:fish", "via": "drop", "what": "raw fish (#c:foods/raw_fish) and their cooked forms; food rows are a follow-up"},
+            {"from": "fishofthieves:island", "via": "material", "what": "banana, coconut and pomegranate (#c:fruits/sweet)"},
+            {"from": "farm_and_charm:kitchen", "via": "part", "what": "yeast in every keg ferment; wild nettle in nettle beer"},
+            {"from": "brewery:pub", "via": "part", "what": "hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids", "optional": true},
+            {"from": "culturaldelights:drinks", "via": "part", "what": "agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids", "optional": true},
+            {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"},
+            {"from": "fruitsdelight:orchard", "via": "material", "what": "its fruit in the food table; a sheared leaf is the scion that grafts each species' seed (exile_core:<fruit>_seed)"},
+            {"from": "dustydecorations:props", "via": "material", "what": "its bratwurst links, raw, smoked and in a hot dog (the pack's one sausage link)"},
+            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "chupacabra meat"}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -49,6 +60,14 @@
             {"from": "minecraft:terrain", "via": "material", "what": "clay"},
             {"from": "exile_core:fire", "via": "power", "what": "kiln heat"}
           ]},
+        "dyes": {"name": "Wearable dyes, dye slots and paint", "pillar": "build", "act": 0,
+          "role": "A look, never a stat: a dye in a dye slot colours what the player wears in that row, and a paint pot colours a block. Mordanted, blended and effect dyes come from plants, minerals and rare creature parts (#1532).",
+          "leaf": "A look: nothing takes from it.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "the sixteen plain dyes and the plants behind them"},
+            {"from": "aquamirae:ice_maze", "via": "drop", "what": "esca, jellyfish jelly and luminescent bubbles make effect dyes"},
+            {"from": "crittersandcompanions:animals", "via": "drop", "what": "dragonfly wing and sea bunny slime make effect dyes"}
+          ]},
         "alchemy": {"name": "Alchemy: cauldron, flasks, draughts", "pillar": "magic", "act": 1,
           "role": "The pack's one potion system: ingredients mapped on a cauldron, finishes and flasks; replaces vanilla brewing.",
           "takes": [
@@ -57,7 +76,8 @@
             {"from": "naturalist:animals", "via": "drop", "what": "fat, the scorpion's poison gland and game meat in the roster"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "elastic tendon, kangaroo meat, moose ribs and the purpose-audit drops (cockroach, dropbear claw, gazelle horn and more) in the roster"},
             {"from": "quark:critters", "via": "drop", "what": "crab shell (the Sidestep draught: faster strafing) and the wraith's soul bead (the Soulsight draught: hostile creatures glow through walls)"},
-            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
+            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"},
+            {"from": "hexalia:herbcraft", "via": "material", "what": "its wild herbs are alchemy ingredients, each with its own path on the map; Hexalia's draughts and five new brews are keyed by them (alchemy_hexalia.py)"}
           ]},
         "racks": {"name": "Racks and the brew shelf", "pillar": "store", "act": 0,
           "role": "Storage you can see: weapons, armour and brews kept where they show (the brew shelf, bottles set down on a surface), read by nearby storage.",
@@ -67,17 +87,24 @@
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
           "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
           "takes": [
-            {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"}
+            {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"},
+            {"from": "bloomingnature:biomes", "via": "part", "what": "a crate from each Blooming Nature wood's planks (#1025)", "items": ["bloomingnature:aspen_planks", "exile_core:aspen_crate"]},
+            {"from": "tconstruct:slime_islands", "via": "part", "what": "a crate from each slime-island wood's planks", "items": ["tconstruct:greenheart_planks", "exile_core:greenheart_crate"]},
+            {"from": "garnished:nuts", "via": "part", "what": "nut and sepia wood crates", "items": ["garnished:nut_planks", "exile_core:nut_crate"]},
+            {"from": "exile_wilderness:redwoods", "via": "part", "what": "redwood planks in its crate; withies weave a basket", "items": ["exile_wilderness:redwood_planks", "exile_core:redwood_crate"]},
+            {"from": "alexscaves:caves", "via": "part", "what": "pewen and thornwood crates", "items": ["alexscaves:pewen_planks", "exile_core:pewen_crate"], "optional": true},
+            {"from": "botania:stones", "via": "part", "what": "livingwood and dreamwood crates", "items": ["botania:livingwood_planks", "exile_core:livingwood_crate"], "optional": true},
+            {"from": "goety:decor", "via": "part", "what": "a crate from each Goety wood's planks (Acts 5-8)", "items": ["goety:chorus_planks", "exile_core:chorus_crate"], "optional": true}
           ]},
         "factories": {"name": "Factory buildings", "pillar": "build", "act": 9,
           "role": "A building bigger on the inside (after Factorissimo): a 7 by 7 shell's doorway opens onto a 32 by 12 by 32 room in the factory dimension, ports in the shell pass items, fluids and power, and the room's storage counts as stored at the controller (docs/factory-buildings.md).",
+          "leaf": "A place: what the machines inside make leaves through the ports into the systems outside; nothing is made from the building itself.",
           "takes": [
             {"from": "oritech:atomic", "via": "material", "what": "Prometheum in the factory controller, by its non-locality role"},
             {"from": "exile_core:stockpiles", "via": "host", "what": "the room's stockpiles and containers count as stored at the controller"},
             {"from": "create:logistics", "via": "carry", "what": "belts, funnels and pipes reach through the shell's ports"}
-          ],
-          "leaf": "A place: what the machines inside make leaves through the ports into the systems outside; nothing is made from the building itself."},
-        "ledger":{"name": "The Ledger", "pillar": "survive", "act": 0,
+          ]},
+        "ledger": {"name": "The Ledger", "pillar": "survive", "act": 0,
           "root": "Every player wakes with one.",
           "role": "The one guide book: hints, the bestiary and recipes in one place; every mod's guide or quest book is hidden in its favour.",
           "leaf": "A reader, not a resource: it shows the other systems."},
@@ -172,7 +199,19 @@
             {"from": "exile_core:stations", "via": "hook", "what": "the stations they work, through the Workable contract"},
             {"from": "exile_commons:towns", "via": "hook", "what": "the townspeople who take the job"},
             {"from": "exile_commons:market", "via": "hook", "what": "the daily coin wage"},
-            {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"}
+            {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"},
+            {"from": "exile_command:command_post", "via": "hook", "what": "station workers are hired from the post"}
+          ]},
+        "taxonomy": {"name": "The Systema: a scientific name for every creature and plant", "pillar": "explore", "act": 0,
+          "role": "One table of names for the living world (docs/bestiary.md): every creature in the pack has a genus and species, with its class, order and family behind them, so kin across mods share a genus, and each plant has its flora species. Other systems read it by name alone: bestiary pages, the butchery cut, the species check on food.",
+          "root": "A table of names: it needs only the creatures and plants to exist."},
+        "chemistry": {"name": "The Chemist's lab: bench, leaching tub, roasting hearth and retort", "pillar": "make", "act": 0,
+          "role": "Hand chemistry from Act 0 at one skeuomorphic station (#1120, chemistry-early.md): each tool around the bench does one verb (the leaching tub soaks ash, bark and pyrite, the hearth roasts ore and lime, the retort distils from Act 1), and the salts and ink it makes feed scribing and ritual magic. It trains Chemistry.",
+          "takes": [
+            {"from": "exile_core:fire", "via": "power", "what": "a lit fire under the hearth and the retort"},
+            {"from": "chemlib:elements", "via": "material", "what": "what it isolates are ChemLib's elements and compounds (sulfur, quicklime, the salts)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Chemistry"},
+            {"from": "exile_core:stations", "via": "gate", "what": "its pieces are made on the crafting stump"}
           ]}
       }
     },
@@ -184,7 +223,8 @@
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
-            {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"}
+            {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"},
+            {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"}
           ]},
         "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
           "role": "Copper, silver and gold coins and diamond chips with prices from supply and need; coins only come from loot, drops, trade and bounties.",
@@ -257,7 +297,9 @@
             {"from": "species:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "species:paleontology", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "species:hostiles", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
-            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "mobs_of_mythology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "exile_core:taxonomy", "via": "hook", "what": "a page's scientific name, kin and weaknesses come from the Systema"}
           ]},
         "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
           "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
@@ -339,13 +381,41 @@
         "modifiers": {"name": "Pack tool types and modifiers", "pillar": "fight", "act": 0,
           "role": "Where other mods' gear ideas go: their tools and armour become Tinkers modifiers and materials (the gear rule).",
           "takes": [
-            {"from": "tconstruct:tools", "via": "hook", "what": "the modifier system"}
+            {"from": "tconstruct:tools", "via": "hook", "what": "the modifier system"},
+            {"from": "undergarden:metals", "via": "material", "what": "froststeel (Shatter) and utherium (Rotbane) are Exile Tinkers materials (#616)", "optional": true},
+            {"from": "undergarden:catacombs", "via": "drop", "what": "the Forgotten Guardian's forgotten ingot is forgotten metal (Homeground), #616"},
+            {"from": "create:processing", "via": "material", "what": "brass in the bandolier and opening shot modifiers; brass and iron sheets in the steampunk and heavy looks", "optional": true},
+            {"from": "deeperdarker:otherside", "via": "part", "what": "sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log", "optional": true},
+            {"from": "alexscaves:creatures", "via": "part", "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347", "optional": true},
+            {"from": "chemlib:elements", "via": "material", "what": "lead in the Lead Lined modifier"}
           ]},
         "act0_tools": {"name": "Act 0 tools", "pillar": "fight", "act": 0,
           "role": "Flint, stone and copper tools by hand before the smeltery.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "flint, stone"},
+            {"from": "twilightforest:woods", "via": "material", "what": "any log stripped on a cutting board gives bark strips, the pack's one bark", "optional": true},
+            {"from": "culturaldelights:woods", "via": "material", "what": "avocado and lemon logs give bark strips", "optional": true},
+            {"from": "spawn:creatures", "via": "material", "what": "date and rotten logs give bark strips"},
             {"from": "exile_core:pottery", "via": "part", "what": "copper cast in moulds"}
+          ]},
+        "assembly": {"name": "The assembly bench: tools, prefabs and looks", "pillar": "fight", "act": 0,
+          "role": "Where gear is put together in the world: parts are laid out on a bench and assembled on a plan. A prefab is another mod's gear rebuilt as a real Tinkers item on a fixed plan of parts and fittings, born with its set's gimmick, with fewer slots, modifiable and graded like any Tinkers piece (rule 6, #1007); a look template redraws armour with another set's model.",
+          "leaf": "Gear: it ends in the player's hands.",
+          "takes": [
+            {"from": "tconstruct:tools", "via": "part", "what": "Tinkers parts: blades, handles, plating and maille"},
+            {"from": "hexalia:herbcraft", "via": "part", "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)"},
+            {"from": "butterflies:bugs", "via": "part", "what": "silk moth silk in the Hexalia prefabs"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"}
+          ]},
+        "molten": {"name": "Molten pack metals and the filled ingot mold", "pillar": "make", "act": 1,
+          "role": "A molten fluid for every pack metal Tinkers has none for (#1494: bellbronze, scorchsteel, cinderite, manasteel, terrasteel, elementium, froststeel, lithium, titanium and the rest), at Tinkers' units, so each melts and casts in the smeltery like Tinkers' own; and the one filled ingot mold, which holds whichever metal a spout poured into it.",
+          "takes": [
+            {"from": "tconstruct:smeltery", "via": "gate", "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)"},
+            {"from": "molten_metals:pour", "via": "part", "what": "the iron ingot mold: filled by a spout it becomes the filled mold"},
+            {"from": "exile_frontier:bosses", "via": "material", "what": "bellbronze, scorchsteel and cinderite, the boss metals"},
+            {"from": "chemlib:elements", "via": "material", "what": "lithium and titanium"},
+            {"from": "botania:materials", "via": "material", "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)", "optional": true},
+            {"from": "rocketnautics:alloy", "via": "material", "what": "titanium alloy (Act 9)", "optional": true}
           ]}
       }
     },
@@ -356,6 +426,11 @@
           "role": "A grove biome of giant trees: a wood set with every wood block, and hollow elders to explore.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map"}
+          ]},
+        "ores": {"name": "Cassiterite, echo ore and enderite ore", "pillar": "explore", "act": 1,
+          "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "stone, deepslate and the outer End's end stone"}
           ]}
       }
     },
@@ -384,6 +459,44 @@
           "gap": "#757",
           "takes": [
             {"from": "exile_core:fire", "via": "hook", "what": "fire burns it back"}
+          ]}
+      }
+    },
+    "exile_command": {
+      "name": "Exile Command",
+      "subsystems": {
+        "command_post": {"name": "The Command Post", "pillar": "settle", "act": 1,
+          "role": "Commands a town from above: a post standing at least 12 blocks over the ground in a town's Command Post room gives a bird's-eye view of what it can see, from which townspeople and other commandable mobs are selected, ordered and given roles, in a raid and out of it.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "host", "what": "it works only in a town's Command Post room and orders only on the town's ground; townspeople are its first units"},
+            {"from": "clay:warband", "via": "host", "what": "clay soldiers take its orders (#exile_command:commandable)"},
+            {"from": "minecraft:wood", "via": "material", "what": "planks, paper and a map on the crafting stump"}
+          ]}
+      }
+    },
+    "exile_genomics": {
+      "name": "Exile Genomics",
+      "subsystems": {
+        "crop_genetics": {"name": "Crop genetics and the Breeder's Loupe", "pillar": "settle", "act": 0,
+          "role": "One genome for crops: every seed carries yield, growth and hardiness genes, gene-less seed is a landrace of the place it is planted, crops side by side cross, true-bred lines breed true and a cross of two has hybrid vigor that saved seed loses. The Breeder's Loupe (Act 1) reads the genes.",
+          "leaf": "A rule on crops: what it changes is the crop's own harvest.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "host", "what": "any seed crop carries the genome; potatoes, carrots and onions are clones"},
+            {"from": "exile_core:climate", "via": "hook", "what": "landraces come from the climate of the place, and the hardiness traits answer Core's frost and dry fields"},
+            {"from": "rightclickharvest:harvest", "via": "hook", "what": "one harvest loot modifier, so breaking, right-click harvest and Create's harvesters agree"},
+            {"from": "complicated_bees:bees", "via": "host", "what": "the loupe reads a bee's genome the same way (#804)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 30 for carried alleles and vigor, 60 for true-bred"}
+          ]}
+      }
+    },
+    "exile_ramps": {
+      "name": "Exile Ramps",
+      "subsystems": {
+        "ramps": {"name": "Ramps", "pillar": "build", "act": 0,
+          "role": "A smooth four-block slope that mounts, carts and walkers ride up without jumping, with hip and valley corners; two matching stairs of any kind make one ramp of their material, so every stairs block has its ramp.",
+          "leaf": "A block to build with.",
+          "takes": [
+            {"from": "minecraft:building", "via": "material", "what": "two matching stairs (#minecraft:stairs), vanilla or modded"}
           ]}
       }
     }

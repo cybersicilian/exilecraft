@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import net.minecraft.core.BlockPos;
@@ -48,12 +49,12 @@ public final class TownLedgerBlock extends Block {
     private static void withdraw(ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos) {
         SettlementData data = SettlementData.get(level.getServer());
         data.townAt(level, pos).ifPresentOrElse(town -> {
-            long have = data.balance(town, player.getUUID());
+            long have = data.balance(town, Characters.id(player));
             if (have <= 0) {
                 Cue.no(player, pos);
                 return;
             }
-            town.accounts.remove(player.getUUID());
+            town.accounts.remove(Characters.id(player));
             data.setDirty();
             com.cybersicilian.exile_core.purse.Purse.add(player, have);
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.CHAIN_STEP, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.4f);

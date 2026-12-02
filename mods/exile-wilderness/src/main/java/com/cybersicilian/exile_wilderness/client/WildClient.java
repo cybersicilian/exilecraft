@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.client;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import com.cybersicilian.exile_wilderness.block.WoodSet;
 import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import net.minecraft.client.renderer.Sheets;
 import net.neoforged.api.distmarker.Dist;
@@ -25,11 +26,14 @@ public final class WildClient {
     private WildClient() {
     }
 
-    /** The sign atlas needs to know the redwood wood type before it builds its materials. */
+    /** The sign atlas needs to know every wood type before it builds its materials. */
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> Sheets.addWoodType(WildBlocks.REDWOOD_TYPE));
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PlaceSync.clear());
+        event.enqueueWork(() -> WoodSet.all().forEach(w -> Sheets.addWoodType(w.type)));
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            PlaceSync.clear();
+            com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport.clear();
+        });
     }
 
     /** The compass bar and location tag at the top of the screen; the atlas's minimap at the bottom right. */

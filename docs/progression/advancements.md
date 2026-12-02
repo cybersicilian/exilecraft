@@ -11,14 +11,14 @@ entire progression system." His calls (question cards, same day):
   (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. No new gate reads an
   advancement: soft gates stay skill-based (README rule 12).
 - **A bespoke toast**, top right, with thematic sounds (not vanilla's toast).
-- **Better Advancements** draws the tree (key L; the Ledger's bookmark opens it too).
+- **Better Advancements** draws the tree (key L; the Ledger's Tree entry opens it too).
 
 What went: the Leads quest book (the Ledger's Leads spread, its pinned-lead ribbon, `exile_core/leads`, the rules
 library's `leads` package, `tools/leads`), and every advancement of vanilla and the other mods.
 
 ## What the player sees
 
-- **The tree** (L, or the Ledger's bookmark): one tab per act reached, one per trade begun. A tab appears when its root
+- **The tree** (L, or the Ledger's Tree entry): one tab per act reached, one per trade begun. A tab appears when its root
   is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects).
 - **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
@@ -91,6 +91,8 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `notes` | Hint ids written into the Ledger's Notes when earned. |
 | `flags` | Old Lead flags other systems ask for (`Progress.knows(player, "fire")`). New readers name the advancement. |
 | `exists` | Items that must be registered for the node to load (`neoforge:item_exists`): a node for content not built yet, such as an unbuilt boss's kill keyed on its core. Until then it is dropped, and a dropped `required` or `after` node counts as met, so it never blocks the act chain. Its children must carry the same `exists`; hang other nodes from it by `after`. |
+| `pillar` | Act tabs: required on every node, one of the ten pillars. Source only (never written to the generated files); the coverage check reads it. A trade node may carry one. |
+| `gaps` (tab) | `{"<pillar>" or "required": "why"}`: why an act tab has no node for a pillar whose ladder cell is built or wired that act, or fewer than 15 required nodes. An entry that no longer holds, or has no reason, fails the check. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
 | `icon` | Required on every node; the item the tree and toast draw. |
 
@@ -130,12 +132,16 @@ condition, so a missing mod drops the node instead of failing the load.
   `data/<ns>/exile/tabs/<tab>.json`: root, act, required nodes, notes, flags), `Acts` (the act from the act tabs'
   roots; `Acts.of`, `Acts.listen`), `Progress` (`has`, `knows`, `next` for the Wayfinder), `ActCard` and the client's
   `ExileToast`, `ActCardClient`, `ActFogClient`.
-- The Ledger keeps its other spreads; its bookmark where the Leads were opens the tree.
+- The Ledger keeps its other spreads; its Tree entry opens the tree.
 - The Wayfinder's Help (`exile_commons` `Guide`) names the next unearned node of the player's current act and sketches
   its icon. Town refusals are spoken by the refusing resident and by the Wayfinder; they no longer sit in the Ledger.
 - Op commands: vanilla's `/advancement grant|revoke`.
 
 ## Checks
+
+Coverage (`gen.py`, on write and `--check`, #1410): every act tab has a node in each pillar its act's ladder cell
+(`docs/progression/ladder/*.json`) marks built or wired, and 15 required nodes, or says why in its `gaps`. Marking a
+ladder cell built or wired therefore asks its act's tab for a node.
 
 `python3 tools/advancements/gen.py --check` (stale output, unknown parents or `after`, missing icons, lang), and
 `python3 tools/advancements/check_ids.py` (every item, mob and dimension a criterion names has a live ledger row or is

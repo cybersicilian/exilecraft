@@ -5,37 +5,16 @@
     "molten_metals": {
       "name": "Create: Molten Metals (NeoForge port)",
       "subsystems": {
-        "pour": {
-          "name": "Create's melt and pour",
-          "pillar": "make",
-          "act": 1,
-          "role": "Every metal the pack melts (30) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt.",
+        "pour": {"name": "Create's melt and pour", "pillar": "make", "act": 1,
+          "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 12 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
+          "leaf": "make: ingots; its molten fluids feed Tinkers' casting and Big Cannons' casts",
           "takes": [
-            {
-              "from": "tconstruct:smeltery",
-              "via": "fluid",
-              "what": "the one molten fluid per metal (#c:molten_*), and its units"
-            },
-            {
-              "from": "create:processing",
-              "via": "gate",
-              "what": "the heated mixer, the spout, the fan's splashing and the item drain"
-            },
-            {
-              "from": "createbigcannons:artillery",
-              "via": "fluid",
-              "what": "molten cast iron and nethersteel, which Tinkers has no fluid for",
-              "optional": true
-            },
-            {
-              "from": "oritech:machines",
-              "via": "fluid",
-              "what": "molten adamant, energite and duratium (Act 7-8)",
-              "optional": true
-            }
-          ],
-          "leaf": "make: ingots; its molten fluids feed Tinkers' casting and Big Cannons' casts"
-        }
+            {"from": "tconstruct:smeltery", "via": "fluid", "what": "the one molten fluid per metal (#c:molten_*), and its units"},
+            {"from": "create:processing", "via": "gate", "what": "the heated mixer, the spout, the fan's splashing and the item drain"},
+            {"from": "createbigcannons:artillery", "via": "fluid", "what": "molten cast iron and nethersteel, which Tinkers has no fluid for", "optional": true},
+            {"from": "oritech:machines", "via": "fluid", "what": "molten adamant, energite and duratium (Act 7-8)", "optional": true},
+            {"from": "exile_tinkers:molten", "via": "fluid", "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes"}
+          ]}
       }
     },
     "chemlib": {
@@ -46,7 +25,10 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "sand milled for cassiterite (the interim tin), ores smelted to the canonical ingots"},
             {"from": "create:processing", "via": "gate", "what": "the millstone and mixer recipes that make tin oxide, salt (from water) and lye (from ash)"},
-            {"from": "exile_frontier:biomes", "via": "place", "what": "verdigris (copper carbonate dust) crushed from the Verdigris Wilds' patina boulders"}
+            {"from": "exile_frontier:biomes", "via": "place", "what": "verdigris (copper carbonate dust) crushed from the Verdigris Wilds' patina boulders"},
+            {"from": "expandeddelight:salt", "via": "part", "what": "rock salt cut into sodium chloride on the cutting board"},
+            {"from": "supplementaries:soap", "via": "material", "what": "wood ash (#c:dusts/ash) leaches to lye", "optional": true},
+            {"from": "exile_wilderness:ores", "via": "drop", "what": "cassiterite breaks into ChemLib's tin oxide dust, smelted to tin"}
           ]}
       }
     },
@@ -75,7 +57,8 @@
           "leaf": "Pure decor.",
           "takes": [
             {"from": "chemlib:elements", "via": "material", "what": "lead, nickel and aluminium ingots and plates"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction at the masonry table"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction at the masonry table"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the steel frame, truss and heavy plated door (Act 4)", "optional": true}
           ]}
       }
     },
@@ -83,13 +66,16 @@
       "name": "Alloyed",
       "subsystems": {
         "alloys": {"name": "Bronze and steel", "pillar": "make", "act": 3,
-          "role": "The pack's two mixed alloys: bronze (3 copper + 1 tin, heated mixer) for parts that face water and weather, and steel (iron + coke, superheated, Blazing) for parts under load, with their casings and decor sets.",
+          "role": "The pack's two mixed alloys: bronze (3 copper + 1 tin, heated mixer) for parts that face water and weather, and steel (iron reduced with coke in the blast furnace, or alloyed in the Tinkers foundry, Act 4) for parts under load, with their casings and decor sets.",
           "takes": [
             {"from": "chemlib:elements", "via": "part", "what": "tin for bronze", "items": ["chemlib:tin_ingot", "alloyed:bronze_ingot"]},
             {"from": "tfmg:industry", "via": "material", "what": "coke (#c:coal_coke) for steel"},
             {"from": "exile_core:fire", "via": "power", "what": "Hot heat for bronze, Blazing for steel, under the mixer"},
             {"from": "create:processing", "via": "gate", "what": "the heated and superheated mechanical mixer is the station"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"},
+            {"from": "immersiveengineering:steelworks", "via": "gate", "what": "the blast furnace is steel's station from Act 4 (the superheated-mixer recipe is cut, #797, #998)"},
+            {"from": "tconstruct:foundry", "via": "part", "what": "molten steel alloyed in the foundry is cast into ingots and nuggets on the casting table", "optional": true},
+            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "Automatons drop bronze (c:ingots/bronze, folded into the pack's bronze)"}
           ]}
       }
     },

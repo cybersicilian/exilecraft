@@ -55,7 +55,7 @@ public final class ArrivalGameTest {
         long day = Math.max(0, data.lastDay()) + 1;
         String wayfinder = dawn(server, data, town, day++);
         player.getInventory().add(new ItemStack(BuiltInRegistries.ITEM.get(
-                ResourceLocation.parse("exile_commons:copper_coin"))));
+                ResourceLocation.parse("exile_commons:garnet_bead"))));
         String peddler = dawn(server, data, town, day++);
         player.getInventory().clearContent();
         player.getInventory().add(new ItemStack(Items.POTION));
