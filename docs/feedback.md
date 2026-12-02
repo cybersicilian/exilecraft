@@ -139,7 +139,7 @@ designs". A list to pick from stands on its block instead of opening a screen.
 - **Progression is advancements** (`docs/progression/advancements.md`, since 2026-11-30 in place of the Leads): one tab
   per act and per trade, opened with L or the Ledger's Tree entry, and the pack's own parchment toast, never tracker
   text.
-- **The Ledger** (J, `ledger/client/LedgerBook`) is an open journal filling the screen, in eight chapters (Diary, Self,
+- **The Ledger** (J, or the book on the inventory; `ledger/client/LedgerBook`) is an open journal filling the screen, in eight chapters (Diary, Self,
   Home, Skills, World, Nature, Craft, Settings): a cloth tab each, the chapter's pages on slips along the top, and every
   page one click away by hovering a tab. A new page joins a chapter (`LedgerScreen.Spread`); it is not a ninth tab. Its
   art is `tools/gui/ledger_sprites.py`, and the Body page's plate, one per species, `tools/gui/body_plates.py` (its

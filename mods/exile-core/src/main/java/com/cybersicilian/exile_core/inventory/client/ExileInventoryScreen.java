@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.PackRows;
+import com.cybersicilian.exile_core.ledger.client.LedgerButton;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
@@ -28,7 +29,7 @@ import net.minecraft.world.inventory.Slot;
  * carry, the worn pack's rows above your own three; the accessory column on the left. What you don't have yet stays in place, blocked out
  * ({@link BlockedSlot}), and says how it opens when you point at it. The inventory's controls ({@link InventoryControls}):
  * sort at the head of your rows, return the grid under the arrow, and the work on the result (the arrow fills, the result waits faded); each accessory's eye stands in the column's gutter.
- * Right of the panel, the vanity strip ({@link VanityClient#strip}): each look beside its armour row with its dye, the cape's pair below.
+ * The Ledger's button ({@link LedgerButton}) stands over the result. Right of the panel, the vanity strip ({@link VanityClient#strip}): each look beside its armour row with its dye, the cape's pair below.
  */
 public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInventoryMenu> {
     private static final ResourceLocation TEXTURE =
@@ -56,6 +57,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         int extra = columns() == 0 ? 0 : COLUMN_INSET - columnX((columns() - 1) * COLUMN_SLOTS);
         leftPos = (width - imageWidth - extra - VanityLayout.STRIP_WIDTH) / 2 + extra;   // the column, panel and strip, centred together
         addRenderableWidget(InventoryControls.sort(leftPos + LEFT, topPos + HEAD_Y));
+        addRenderableWidget(new LedgerButton(leftPos + LEDGER_X, topPos + LEDGER_Y));
         addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
                 topPos + CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, menu, menu));
     }
