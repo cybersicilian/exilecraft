@@ -45,11 +45,16 @@ public final class Channel {
         public final int[] owner;
         /**
          * Beside a stream, the highest its valley's side may stand here (the top block's y), from the nearest water
-         * and how the reach bends there; {@link DrainagePlan#DRY} where no stream is near.
+         * and how the reach bends there; {@link DrainagePlan#DRY} where no stream in the box lies within
+         * {@link Reach#BANK}, so a box must reach that far past the columns that need it.
          */
         public final int[] bank;
         /** How far beyond the water's edge the bank here was set from, in whole blocks (0 where there is none). */
         public final byte[] off;
+        /** For each stream column, the reach and sample whose centre is nearest it, and that distance squared. */
+        private final Reach[] src;
+        private final int[] sample;
+        private final float[] near;
 
         public Columns(int x0, int z0, int w, int h) {
             this.x0 = x0;
@@ -63,11 +68,87 @@ public final class Channel {
             owner = new int[w * h];
             bank = new int[w * h];
             off = new byte[w * h];
+            src = new Reach[w * h];
+            sample = new int[w * h];
+            near = new float[w * h];
             java.util.Arrays.fill(level, DrainagePlan.DRY);
             java.util.Arrays.fill(bank, DrainagePlan.DRY);
             java.util.Arrays.fill(flow, (byte) -1);
             java.util.Arrays.fill(owner, -1);
             java.util.Arrays.fill(lake, DrainagePlan.DRY);
+        }
+
+        /** Keeps reach r's sample i as stream column k's nearest, if it is nearer than the one kept. */
+        void nearest(int k, Reach r, int i, float d2) {
+            if (src[k] == null || d2 < near[k]) {
+                src[k] = r;
+                sample[k] = i;
+                near[k] = d2;
+            }
+        }
+
+        /**
+         * Shapes the valley's sides once every reach is stamped: each stream column's nearest sample is handed out
+         * across the box (two raster passes, each column taking whichever of its neighbours' samples lies nearest it),
+         * and every dry column within {@link Reach#BANK} of the water takes its bank from that sample. A valley side
+         * wanders in steepness from place to place (0.85 to 1.45 a block on a straight run), so it reads as earth
+         * rather than stairs.
+         */
+        void shapeBanks() {
+            int n = w * h;
+            boolean any = false;
+            for (int k = 0; k < n && !any; k++) {
+                any = src[k] != null;
+            }
+            if (!any) {
+                return;
+            }
+            Reach[] r = src.clone();
+            int[] s = sample.clone();
+            double[] e = new double[n];
+            for (int k = 0; k < n; k++) {
+                e[k] = r[k] != null ? -1 : Double.MAX_VALUE;
+            }
+            int[] fx = {-1, -1, 0, 1};
+            int[] fz = {0, -1, -1, -1};
+            for (int pass = 0; pass < 2; pass++) {
+                int sign = pass == 0 ? 1 : -1;
+                for (int q = 0; q < n; q++) {
+                    int k = pass == 0 ? q : n - 1 - q;
+                    if (e[k] < 0) {
+                        continue; // a stream column keeps its own
+                    }
+                    int x = k % w;
+                    int z = k / w;
+                    for (int d = 0; d < 4; d++) {
+                        int nx = x + sign * fx[d];
+                        int nz = z + sign * fz[d];
+                        if (nx < 0 || nz < 0 || nx >= w || nz >= h) {
+                            continue;
+                        }
+                        int nk = nz * w + nx;
+                        if (r[nk] == null || r[nk] == r[k] && s[nk] == s[k]) {
+                            continue;
+                        }
+                        double b = r[nk].beyond(s[nk], x0 + x + 0.5, z0 + z + 0.5);
+                        if (b < e[k]) {
+                            e[k] = b;
+                            r[k] = r[nk];
+                            s[k] = s[nk];
+                        }
+                    }
+                }
+            }
+            for (int k = 0; k < n; k++) {
+                if (level[k] != DrainagePlan.DRY || r[k] == null || e[k] > Reach.BANK) {
+                    continue;
+                }
+                double px = x0 + k % w + 0.5;
+                double pz = z0 + k / w + 0.5;
+                double lean = 0.85 + 0.6 * Seeded.noise(0xBA4C, px / 7.0, pz / 7.0, 0x51);
+                bank[k] = r[k].bank(s[k], px, pz, Math.max(0, e[k]), lean);
+                off[k] = (byte) Math.ceil(Math.max(0, e[k]));
+            }
         }
 
         public int index(int x, int z) {
@@ -156,9 +237,9 @@ public final class Channel {
     /** Fills a box's columns with the plan's streams and lakes. */
     public Columns paint(int x0, int z0, int w, int h) {
         Columns out = new Columns(x0, z0, w, h);
-        // The farthest, along either axis, a cell's reaches stray from its centre, their valley sides included.
+        // The farthest, along either axis, a cell's reaches stray from its centre.
         double reach = grid.cell() * (1 + config.jitter()) + Reach.MAX_MARGIN + Reach.MEANDER
-                + config.maxHalf() * Reach.WIDEST + Reach.BANK + 2;
+                + config.maxHalf() * Reach.WIDEST + 2;
         int i0 = grid.cellOf((int) Math.floor(x0 - reach));
         int i1 = grid.cellOf((int) Math.ceil(x0 + w + reach));
         int j0 = grid.cellOf((int) Math.floor(z0 - reach));
@@ -176,6 +257,7 @@ public final class Channel {
                 }
             }
         }
+        out.shapeBanks();
         return out;
     }
 

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
+import com.cybersicilian.exile_wilderness.geo.drainage.Reach;
 import com.cybersicilian.exile_wilderness.geo.drainage.SpillPlan;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -30,9 +31,9 @@ public final class DrainageFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         ChunkPos chunk = new ChunkPos(ctx.origin());
-        // Past the chunk on each side, so the seals know where the neighbours' water will be and a spill or a shore
-        // over the edge is worked out the same on both sides (the valley sides come with each reach, however far).
-        int r = SpillPlan.REACH;
+        // Past the chunk on each side, so the seals know where the neighbours' water will be, a spill or a shore over
+        // the edge is worked out the same on both sides, and the valley's sides see water just over the edge.
+        int r = Math.max(SpillPlan.REACH, Reach.BANK + 1);
         Channel.Columns cols = planned.channel().paint(chunk.getMinBlockX() - r, chunk.getMinBlockZ() - r, 16 + 2 * r, 16 + 2 * r);
         return cols.any() && Carve.chunk(ctx.level(), chunk, cols, planned.config()) > 0;
     }

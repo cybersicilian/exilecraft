@@ -83,6 +83,7 @@ class ReachTest {
     private static Channel.Columns paint(Reach r) {
         Channel.Columns cols = new Channel.Columns(-40, -60, 200, 120);
         r.stamp(cols);
+        cols.shapeBanks();
         return cols;
     }
 

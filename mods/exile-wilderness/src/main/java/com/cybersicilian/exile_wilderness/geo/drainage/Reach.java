@@ -97,7 +97,7 @@ public final class Reach {
             tz[i] = (float) tangent[1][i];
             this.bend[i] = (float) bend[i];
             heading[i] = tx[i] == 0 && tz[i] == 0 ? -1 : Channel.heading(tx[i], tz[i]);
-            int r = (int) Math.ceil(Math.max(halves[i], 0.6)) + BANK + 1;
+            int r = (int) Math.ceil(Math.max(halves[i], 0.6)) + 1;
             x0 = Math.min(x0, (int) Math.floor(xs[i]) - r);
             z0 = Math.min(z0, (int) Math.floor(zs[i]) - r);
             x1 = Math.max(x1, (int) Math.floor(xs[i]) + r);
@@ -210,13 +210,13 @@ public final class Reach {
     }
 
     /**
-     * One sample's disc: the bed U-shaped, deepest in the middle and one block at the edge; beyond the edge, out to
-     * {@link #BANK}, the highest the valley's side may stand.
+     * One sample's disc: the bed U-shaped, deepest in the middle and one block at the edge. Each column keeps the
+     * sample whose centre is nearest it, from which its banks are shaped ({@link Channel.Columns#shapeBanks}).
      */
     private void stampAt(int i, Channel.Columns out) {
         double hw = half[i];
         double r2 = Math.max(hw * hw, 0.3);
-        int r = (int) Math.ceil(Math.max(hw, 0.6)) + BANK;
+        int r = (int) Math.ceil(Math.max(hw, 0.6));
         int cx = (int) Math.floor(x[i]);
         int cz = (int) Math.floor(z[i]);
         int lx = Math.max(-r, out.x0 - cx);
@@ -228,19 +228,11 @@ public final class Reach {
                 double ex = cx + dx + 0.5 - x[i];
                 double ez = cz + dz + 0.5 - z[i];
                 double e2 = ex * ex + ez * ez;
-                int k = out.index(cx + dx, cz + dz);
                 if (e2 > r2) {
-                    double e = Math.sqrt(e2) - hw;
-                    if (e <= BANK) {
-                        int b = level[i] + rise(i, ex, ez, e, cx + dx, cz + dz);
-                        int o = (int) Math.ceil(e);
-                        if (b < out.bank[k] || b == out.bank[k] && o < out.off[k]) {
-                            out.bank[k] = b;
-                            out.off[k] = (byte) o;
-                        }
-                    }
                     continue;
                 }
+                int k = out.index(cx + dx, cz + dz);
+                out.nearest(k, this, i, (float) e2);
                 if (level[i] <= out.level[k]) {
                     out.level[k] = level[i];
                     if (heading[i] >= 0) {
@@ -258,15 +250,27 @@ public final class Reach {
 
     /**
      * How high over the water the valley's side may stand e blocks beyond the water's edge, at offset {ex, ez} from
-     * sample i: about a block a block where the reach runs straight (the lean wandering from place to place, so the
-     * sides read as earth rather than stairs); through a bend, steeper on the outside and, on the inside, level with
-     * the water across the floodplain before rising gently.
+     * sample i: the column's lean ({@link Channel.Columns#lean}) a block where the reach runs straight; through a bend,
+     * steeper on the outside and, on the inside, level with the water across the floodplain before rising gently.
      */
-    private int rise(int i, double ex, double ez, double e, int x, int z) {
-        double lean = 0.85 + 0.6 * Seeded.noise(0xBA4C, x / 7.0, z / 7.0, 0x51);
+    /**
+     * How far a point lies beyond sample i's water's edge, in blocks (negative inside it).
+     */
+    double beyond(int i, double px, double pz) {
+        double dx = px - x[i];
+        double dz = pz - z[i];
+        return Math.sqrt(dx * dx + dz * dz) - half[i];
+    }
+
+    /** The highest the valley's side may stand at a point e blocks beyond sample i's water, with that lean. */
+    int bank(int i, double px, double pz, double e, double lean) {
+        return level[i] + rise(i, px - x[i], pz - z[i], e, lean);
+    }
+
+    private int rise(int i, double ex, double ez, double e, double lean) {
         // How squarely the column lies to the bend's inside (1), outside (-1), or ahead or behind the sample (0): a
         // column off the end of a sample is the next sample's to shape.
-        double b = bend[i] * (tx[i] * ez - tz[i] * ex) / Math.max(1e-9, Math.hypot(ex, ez));
+        double b = bend[i] * (tx[i] * ez - tz[i] * ex) / Math.max(1e-9, Math.sqrt(ex * ex + ez * ez));
         if (b > 0) { // the inside of the bend: the turn is toward this side
             double plain = b * PLAIN * (1 + Math.max(1, half[i]));
             return (int) Math.round(Math.max(0, e - plain) * lean * (1 - 0.3 * b));
