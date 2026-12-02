@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:18 MST, by local-agent-mode-eng-journal: Four lanes built #1775 to #1786: #1786 and #1780 closed; #1776 to #1779 and #1782 to #1785 on main with looks and some checks owed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:26 MST, by claude-code: #145 closed: trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; scrub_gear_loot.py rebuilds their swords and armour as Tinkers builds (bows stay for the AI). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -274,9 +274,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 14:26 MST** · claude-code · `h-42c1cd` — #145 closed: trial-chamber and Dungeons and Taverns mob-equipment tables are no longer emptied; scrub_gear_loot.py rebuilds their swords and armour as Tinkers builds (bows stay for the AI). **Next:** #1531 in-game check now also covers trial-chamber and D&T mobs wearing Tinkers gear; #1836 Apothic Eterna/Quanta on Tinkers tools. **Issues:** opened #1836; closed #145.
 - **2026-12-02 14:18 MST** · local-agent-mode-eng-journal · `h-398dd0` — Four lanes built #1775 to #1786: #1786 and #1780 closed; #1776 to #1779 and #1782 to #1785 on main with looks and some checks owed. **Next:** #1775 spike unrun (lane-rock), #1781 needs a client look and art, looks for #1776 and #1782 to #1785 wait for the game slot, regen.sh for 12 nature.csv rows. **Issues:** opened #1786; closed #1780, #1786.
 - **2026-12-02 14:18 MST** · local-agent-mode-eng-journal · `h-f31bdc` — Zombies hunt townsfolk (Ian: "Yes, they hunt"): types in #exile_commons:hunts_townsfolk (zombie, husk, drowned, zombie townsfolk) target townsfolk as vanilla's target villagers (Commons world/Risen). **Next:** #1815: watch a town through a night (that the watch holds and a town is not emptied), and the look, a rising, a fall and a cure.
-- **2026-12-02 14:17 MST** · local-agent-mode-eng-journal · `h-d1854e` — 9edf063c: character level 999 is reached exactly when every skill and superskill is at 99 (character XP computed from skill levels, curve scaled to the skill count); a superskill's XP is the average of its skills', so it maxes when they all do, and it has no… **Next:** Ian's number for stat picks (#1824: 1,996 picks, 1,019 perks, 29 feats, 948 left for stats), then perks added or stats made smaller; area levels for the dimensions and the map viewer, and a client lo… **Issues:** opened #1824, #1825.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
