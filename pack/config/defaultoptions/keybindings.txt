@@ -144,7 +144,7 @@ key_key.twilightforest.swap_hotbar:key.keyboard.unknown:NONE
 key_key.twilightforest.zoom:key.keyboard.unknown:NONE
 key_key.use:key.mouse.right:NONE
 key_keybinds.give_up:key.keyboard.g:CONTROL
-key_keybinds.show_wounds:key.keyboard.h:NONE
+key_keybinds.show_wounds:key.keyboard.unknown:NONE
 key_keyinfo.copycats.fill_copycat:key.keyboard.left.alt:NONE
 key_mod.chiselsandbits.keys.key.measuring-tape.reset:key.keyboard.r:CONTROL
 key_mod.chiselsandbits.keys.key.modded-tool.open:key.keyboard.r:NONE

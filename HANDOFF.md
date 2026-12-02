@@ -99,7 +99,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
-**Waiting on Ian:** verdicts on the Acts 5-10 plot ([#533](https://github.com/cybersicilian/exilecraft/issues/533)) and the perk-tree draft ([#547](https://github.com/cybersicilian/exilecraft/issues/547)).
+**Waiting on Ian:** verdicts on the Acts 5-10 plot ([#533](https://github.com/cybersicilian/exilecraft/issues/533)) and the perk-tree draft ([#547](https://github.com/cybersicilian/exilecraft/issues/547)); the sickness cures ([#80](https://github.com/cybersicilian/exilecraft/issues/80) item 2, board card c-ac62c3). The rest of #80 is on main: First Aid's config, its wounds key unbound, sprint blocking inside vanilla's check (`client/SprintGate`), hit location left to First Aid (DESIGN-CALLS § Body follow-ups, #80); its medicines go to Core draughts in [#1796](https://github.com/cybersicilian/exilecraft/issues/1796).
 
 ## Triage
 
@@ -166,7 +166,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
 - [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap's prefix, which dropped Tinkers' modifiable and the armor tags: fixed (cc00be37); left is one Tinkers GameTest run.
-- [#1503](https://github.com/cybersicilian/exilecraft/issues/1503) The Ledger as a journal: left are the GUI scales 2 to 4 in the full pack and limbs with First Aid. [#1759](https://github.com/cybersicilian/exilecraft/issues/1759) the HUD's body figure per species. [#1412](https://github.com/cybersicilian/exilecraft/issues/1412) Meals and Chart to one line a row.
+- [#1503](https://github.com/cybersicilian/exilecraft/issues/1503) The Ledger as a journal: left are the GUI scales 2 to 4 in the full pack and limbs with First Aid. [#1759](https://github.com/cybersicilian/exilecraft/issues/1759) the HUD's body figure per species. [#1796](https://github.com/cybersicilian/exilecraft/issues/1796) First Aid's painkillers, morphine and injectors become Core draughts. [#1412](https://github.com/cybersicilian/exilecraft/issues/1412) Meals and Chart to one line a row.
 - [#1758](https://github.com/cybersicilian/exilecraft/issues/1758) The Ledger as recipe viewer: first client look, full pack and joined server. [#1771](https://github.com/cybersicilian/exilecraft/issues/1771) dim slots that miss the search. [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) heap with one index. [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) biome icons seen.
 - [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights, lighter pain and medicine effects (First Aid at 30%, bc755d6c), and Bravery: first client look, strengths, GameTests.

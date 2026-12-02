@@ -5790,3 +5790,23 @@ what the pack's content index proves; hidden items never count. Defaults taken, 
 Open, by issue: metal decor and forms #1826, Tinkers materials #1827, grain #1828, dairy #1829, fruit forms #1830,
 the holy and blood schools #1831, decor leftovers #1832, meat, fish and brew inventory #1833, stumps and crates for
 nine pack woods #1468, Create's palette stones #88, cut gems #683, other gem forms #1517.
+## Body follow-ups, #80 (2026-12-02)
+
+1. **Hit location stays First Aid's.** First Aid New 1.3.6 already places a melee hit at the point on your box nearest the
+   attacker's eyes and an arrow where it lands (`PlayerSizeHelper`): the height picks head, torso or legs, the side
+   picks the arm or leg. That is Core's `HitLocator` rule (`body/` in exile-rules), worked from the real hit point
+   instead of a roll. Falls land on the feet and spill to the legs (Core's legs are First Aid's leg plus foot), and Core
+   sends starving to the torso itself (`SicknessSources.onStarving`). Applied: no Core distribution registered; `HitLocator`
+   places Core's own hurts. Option: a compat mixin on `EventHandler.getForcedDamageDistribution` if play shows the two
+   disagree.
+2. **First Aid's wounds screen is unbound** (`keybinds.show_wounds`, H, in `pack/tools/keybinds/keybinds.py`): the HUD
+   figure and the Ledger's Body page show the wounds, and Core's bandage and splint treat from the hand (no menus). Its
+   give-up key (Ctrl+G, while downed) stays. Its painkillers, morphine and injectors stay as Core hooks until Core's
+   draughts treat pain (gear ledger rows, #1796).
+3. **Bandage and splint are made at the stump, not the loom.** Both are Act 0 (ledger, #165), before a loom exists, and
+   their art is drawn. The loom-and-tailoring recipes #80 proposed are dropped.
+4. **Sprinting is blocked inside vanilla's own check** (`client/SprintGate`, `mixin/SprintGateMixin` on
+   `LocalPlayer.hasEnoughFoodToStartSprinting`): a broken leg and an empty stamina well stop a sprint the way hunger
+   does, so the flag no longer flips every tick and the player never gets a tick of sprint speed. Riding is exempt, as
+   for hunger.
+5. **Blurred vision stays a vignette.** A blur shader is polish with no rule asking for it. Option: a post shader later.

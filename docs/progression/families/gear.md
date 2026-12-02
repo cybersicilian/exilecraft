@@ -183,7 +183,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
     - What: painkillers, morphine and the injectors become Core draughts once `ExileBody.treat` reads flasks; client
       `overlayMode = OFF` in `firstaid-client.toml` (key unverified). Why: one body system (#80). Where: Core. Done
       when: First Aid's medicines are hidden and Core's draughts heal parts.
-    - Status (audit 2026-11-29, #119): open; Core has the body system (`body/`) but no draught treatment of parts.
+    - Status (audit 2026-11-29, #119): open; Core has the body system (`body/`) but no draught treatment of parts. Tracked in #1796 (2026-12-02); `overlayMode = OFF` ships in `pack/config/firstaid-client.toml`.
 12. **Foundry stone breaker for Tinkers area tools**
     - What: Tinkers AOE tools (sledge, excavator) respect the foundry-stone breaker rule; Ultimine is excluded by tag
       already. Why: #65. Where: Core or Exile Tinkers break event. Done when: a sledge can't 3x3 foundry stone.
