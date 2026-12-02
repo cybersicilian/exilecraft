@@ -1,0 +1,45 @@
+{
+  "_comment": "Biomes that keep their own climate slot and never take another's (RingBiomeSource slot sharing, docs/biome-expansion.md): sub-biomes that are small by nature (edges, glades, clearings, oases) and showpieces with one site per patch (the Scintillant Sands' ziggurat, the Verdigris Wilds). Everything else a ring allows may share a slot whose niche it fits.",
+  "values": [
+    {
+      "id": "exile_frontier:scintillant_sands",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:verdigris_wilds",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:forest_edge",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:flower_glade",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:golden_glade",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:red_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:shield_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
+      "required": false
+    }
+  ]
+}

@@ -33,7 +33,7 @@ monsterexpansion,monsterexpansion:skrythe_wing_membrane,Skrythe Wing Membrane,it
 monsterexpansion,monsterexpansion:skrythe_frill,Skrythe Frill,item,2,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
 monsterexpansion,monsterexpansion:ignathos_talon,Ignathos Talon,item,3,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
 monsterexpansion,monsterexpansion:ignathos_hide,Ignathos Hide,item,3,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
-monsterexpansion,monsterexpansion:ignathos_feather,Ignathos Feather,item,3,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
+monsterexpansion,monsterexpansion:ignathos_feather,Ignathos Feather,item,3,Carve or break it from its monster,,,,keep,none,,"prefab material (#1470); in #c:feathers, so it also fletches and quills (#1631)"
 monsterexpansion,monsterexpansion:ignathos_beak,Ignathos Beak,item,3,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
 monsterexpansion,monsterexpansion:rakoth_underplate,Rakoth Underplate,item,4,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
 monsterexpansion,monsterexpansion:rakoth_carapace,Rakoth Carapace,item,4,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)

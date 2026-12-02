@@ -69,8 +69,9 @@ above the clouds. Change the numbers in the data file, not the code.
 - **One biome, "Above the Clouds"** (`exile_wilderness:welkin`): cold, never rains, deep blue sky. Surfaces are
   packed snow, with bare stone where it is steep; vanilla's freeze step lays snow and ice. The snow line is the cloud
   line.
-- **Major floating islands** (below); no ores of its own and no spawns yet. What lives up there is a later, lean
-  pass (#1608).
+- **Major floating islands**, **summits** (both below) and **life**: goats, snow leopards and bald eagles on the
+  peaks, pegasi and eagles on the Sky Isles, all mobs the pack already has (their mountain spawns, carried up). No
+  ores of its own. Thin air and storms over the cloud sea are still open (#1608).
 - **Border.** 1:1 with the overworld, as the Aether: a disc of 10,019, the sphere map's south pole
   (`rings/dimensions.json`). The Boundary Seas' wrap is the overworld's alone.
 - **Cost.** The Welkin's generator (`exile_wilderness:welkin`, a noise generator) skips every chunk whose lifted
@@ -118,6 +119,30 @@ fluid tick starts the waterfall once the chunk is live. Everything the start cho
 the Sky Isle once a chunk's biomes are filled (`PaintedBiomeSource`, the Welkin's biome source now), so its own
 decoration dresses the island and its lake doesn't freeze.
 
+## Summits
+
+Every great peak above the clouds has a name, and its top carries a landmark with that name (#1608). The name comes
+from the overworld's geography under it (the Welkin is 1:1 with the overworld's map): the region's named peak when the
+peak's own climb ends on this summit, else a peak name of its own in the region's voice ("Greywether Pike", "Mount
+Aelor"). Walking onto the top records it like any landmark: the arrival bell, the map and the Ledger.
+
+- **Summit cairn** (most peaks). Verb: *summit*. Dry stone heaped on the top block, a pole with a white flag, a sign
+  with the peak's name and height, and a barrel holding the **Summit Register**, a writable book: a party takes it,
+  signs it and puts it back for the next climbers. No other loot: the summit is the prize.
+- **Storm-watch** (broad summits). Verb: *call*. The Artificers read the sky from here: a plinth with a copper post
+  and a lightning rod, three pin footings 7 blocks out at 120 degrees and a fallen arc of one of its rings. It stands
+  only on a summit that passes the Gale Orrery's test (most columns within 12 blocks no more than 3 below the top), so
+  its rod is a ready place to hold up a Storm Lens in a thunderstorm (`docs/bosses/08-gale-orrery.md`). Tried first on
+  three summits in four; a narrow summit, or the fourth, gets a cairn.
+
+**Where they stand.** One per summit, with no placement grid: every Welkin chunk asks whether it owns a summit of the
+land's broad shape (the lifted offset, `SkyWiring.ground`, crags left out), and only the chunk the summit stands in
+answers (`SummitSearch`). A summit counts when its real top block is at 320 or higher (above the cloud sea) and nothing
+on the broad shape within 96 blocks stands higher, so a knob on a ridge is no peak. The landmark goes on the highest
+real block within 12 of it. Data: `worldgen/structure/summit_cairn.json` and `storm_watch.json` (`"summit"`:
+`min_height`, `prominence`, `min_breadth`), `worldgen/structure_set/welkin_summits.json` (every chunk a candidate; the
+check is cheap, one height read, where the broad ground is low).
+
 ## The Aether's portal
 
 The Aether's own code lights a portal only in its *return dimension* or in the Aether itself. The pack sets the return
@@ -157,7 +182,9 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - #1606: look at the deck, the crossing and the Aether portal in a client (Sodium and Iris), run the survey, tune.
 - #1609: cross without the loading screen (with #1572).
 - #1607: airships and contraptions across the deck.
-- #1608: what lives above the clouds (lean): named peaks, a creature or two, thin air.
+- #1608: what lives above the clouds: named peaks and life are in; thin air and storms over the cloud sea are left.
+- #1672: summits and Welkin life in a client: where cairns and storm-watches stand, their names and signs, the
+  register, the spawns, and what the per-chunk summit check costs.
 - #1635: look at minor and major floating islands in a client and tune their spacing and sizes.
 
 ## Where the code is
@@ -168,6 +195,13 @@ registered density functions while a level's noise is built, shared with the Bou
 `client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`, `WelkinEffects`). Data: `data/exile_wilderness/` `dimension`,
 `dimension_type`, `worldgen/noise_settings` and `worldgen/biome` `welkin.json`, `sky/welkin.json`,
 `tags/entity_type/below_the_clouds.json`. Unit test: `LiftTest`.
+
+Summits: `world/landmark/` (`SummitSearch`, `SummitSite`, `SummitBuilders`, `SignLines`; `LandmarkStructure`'s
+`summit` field), `world/places/Places.under` (the overworld's geography under the Welkin). Data:
+`worldgen/structure/summit_cairn.json`, `storm_watch.json`, `worldgen/structure_set/welkin_summits.json`,
+`loot_table/chests/summit_register.json`, `geography/overworld.json` (`landmark_titles`, `{summit}`); spawns in
+`worldgen/biome/welkin.json` (goats) and `neoforge/biome_modifier/welkin_*.json`, `sky_isle_pegasus.json`. Unit test:
+`SummitSearchTest`.
 
 Floating islands: `world/island/` (`SkyIslandStructure`, `SkyIslandPiece`, `IslandSpec`, `IslandPlan`,
 `IslandShape`, `Aerie`, `PaintedBiomeSource`, `SkyIslands`). Data: `worldgen/structure` and `worldgen/structure_set`

@@ -151,4 +151,35 @@ class RingCellsTest {
             }
         }
     }
+
+    /**
+     * Ecoregions (slot sharing, docs/biome-expansion.md) are clumps of whole cells: every cell picks alike
+     * within one, a typical one holds several cells, and neighbouring ones pick differently often enough to vary.
+     */
+    @Test
+    void ecoregionsClumpWholeCells() {
+        for (long seed : SEEDS) {
+            RingCells cells = new RingCells(seed, 320, 96, 3189, List.of("a", "b", "c", "d", "e"), OUTERS, 640);
+            java.util.Map<Long, List<Long>> members = new java.util.HashMap<>();
+            for (int k = 0; k <= OUTERS.length; k++) {
+                for (long c : cells.cellsInRing(k)) {
+                    members.computeIfAbsent(cells.ecoregionOf(c), e -> new ArrayList<>()).add(c);
+                }
+            }
+            int multi = 0;
+            Set<Integer> picks = new HashSet<>();
+            for (List<Long> m : members.values()) {
+                int pick = cells.ecoPick(m.get(0), 6, 29);
+                picks.add(pick);
+                for (long c : m) {
+                    assertEquals(pick, cells.ecoPick(c, 6, 29), "seed " + seed + ": one ecoregion, one pick");
+                }
+                multi += m.size() > 1 ? 1 : 0;
+            }
+            int total = members.values().stream().mapToInt(List::size).sum();
+            assertTrue(total > 2.5 * members.size(), "seed " + seed + ": " + total + " cells in " + members.size() + " ecoregions");
+            assertTrue(multi > members.size() / 2, "seed " + seed + ": most ecoregions hold several cells");
+            assertEquals(6, picks.size(), "seed " + seed + ": every option is picked somewhere");
+        }
+    }
 }

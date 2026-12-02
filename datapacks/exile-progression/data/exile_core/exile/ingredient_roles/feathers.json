@@ -1,0 +1,6 @@
+{
+  "role": "#c:feathers",
+  "stands_for": ["minecraft:feather"],
+  "recipes": ["*"],
+  "except": ["supplementaries:feather_block"]
+}

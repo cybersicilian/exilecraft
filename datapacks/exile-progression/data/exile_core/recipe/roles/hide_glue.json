@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "exile_core:hoof"
+    },
+    {
+      "item": "exile_core:hoof"
+    },
+    {
+      "tag": "c:bones"
+    }
+  ],
+  "cookingtime": 600,
+  "experience": 0.0,
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "exile_core:hide_glue",
+    "count": 3
+  }
+}

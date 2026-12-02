@@ -63,6 +63,7 @@ public final class SeaWiring {
         // Generated on the sphere (docs/globe.md, #1614): every noise is read on the ball; the coast stays on the map.
         com.cybersicilian.exile_wilderness.world.globe.SphereFields.putOverworld(state, fresh, sea,
                 noise.generatorSettings().value());
+        com.cybersicilian.exile_wilderness.world.globe.SphereBench.remember(fresh, sea.sphere(), sea.radius());
         com.cybersicilian.exile_wilderness.world.sky.SkyWiring.logged();
         ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, over the south"
                 + " pole at {} (a sphere of radius {}).", target.location(), sea.radius() - sea.shore(), sea.radius(),

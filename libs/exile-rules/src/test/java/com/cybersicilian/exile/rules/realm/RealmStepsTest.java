@@ -132,7 +132,7 @@ class RealmStepsTest {
         cs.put(SETTLER, new Culture(s.id(), SuccessionLaw.PARTITION, s.fairTithe(), s.levyShare(), s.baseline(), 0,
                 s.conquest(), s.sacks(), s.claimMemory(), s.grudgeDecay(), s.maxWarTurns(), s.fertility(),
                 s.maxChildren(), s.landed(), s.marriesWith(), s.alwaysHostile(), s.prefers(), s.rulerTraitWeights(),
-                s.names(), s.materials()));
+                s.names(), s.materials(), s.settlesBy()));
         Hand h = new Hand(new TurnConfig(base.version(), 1, cs, base.tuning()), 3);
         Person[] f = family(h, h.house(SETTLER));
         Holding duchy = h.duchy(f[0]);

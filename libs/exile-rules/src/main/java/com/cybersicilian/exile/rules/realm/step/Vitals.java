@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-/** Step 1: deaths (age, plague, the Starfall), births, novices for landless orders, and folding the long dead. */
+/** Step 1: deaths (age, plague, flood, the Starfall), births, novices for landless orders, and folding the long dead. */
 final class Vitals {
     private Vitals() {
     }
@@ -49,13 +49,18 @@ final class Vitals {
             double q = Power.deathChance(p.age(x.turn));
             LandId home = home(ix, p.house());
             int plague = 0;
-            for (Shock sh : ix.w.shocks()) if (sh.kind() == Shock.Kind.PLAGUE && sh.covers(home)) plague += sh.severity();
-            double total = q + plague / 1000.0;
+            int flood = 0;
+            for (Shock sh : ix.w.shocks()) {
+                if (!sh.covers(home)) continue;
+                if (sh.kind() == Shock.Kind.PLAGUE) plague += sh.severity();
+                if (sh.kind() == Shock.Kind.FLOOD) flood += sh.severity();
+            }
+            double total = q + (plague + flood) / 1000.0;
             double r = x.roll(p.id().v(), 1);
             if (r < total) {
                 dying.add(p.id().v());
                 boolean holds = !ix.heldBy(p.id()).isEmpty();
-                Death d = r < q ? Death.AGE : Death.PLAGUE;
+                Death d = r < q ? Death.AGE : r < q + plague / 1000.0 ? Death.PLAGUE : Death.FLOOD;
                 x.emit(new PersonDied(x.head(holds ? 40 : 10, home, p.id().v(), p.house().v()), p.id(), d));
             }
         }

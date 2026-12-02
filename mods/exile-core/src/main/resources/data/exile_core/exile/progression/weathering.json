@@ -1253,7 +1253,7 @@
     {
       "id": "immersive_weathering:tallow",
       "act": 0,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "immersive_weathering:tconstruct/bloodshroom_bark",

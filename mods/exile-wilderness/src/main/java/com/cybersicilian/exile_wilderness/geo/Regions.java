@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.RegionSites.Site;
 import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -114,7 +115,11 @@ public final class Regions {
      * could claim it, which takes a while on a real world: off the main thread, use Geography.keyNow.
      */
     public Region.Key keyAt(int x, int z) {
-        long cell = cells.cellAt(x, z);
+        return keyOf(cells.cellAt(x, z));
+    }
+
+    /** The region a cell ends in, once slivers have folded (cached by cell). */
+    private Region.Key keyOf(long cell) {
         long ck = spread(cell);
         Region.Key k = keys.get(ck);
         if (k == null) {
@@ -221,6 +226,53 @@ public final class Regions {
             settled.putIfAbsent(key, s);
         }
         return s;
+    }
+
+    private static final int[] DI4 = {1, -1, 0, 0};
+    private static final int[] DJ4 = {0, 0, 1, -1};
+
+    /**
+     * The region graph at one region (RegionOutline): its lattice points, flooded from a point of its home run over
+     * every cell that ends in it (so slivers folded into it count), and each lattice step from them into a neighbour.
+     * Reads the terrain only as keyAt does. Empty for the Boundary Seas (they ring the world) and for a region whose
+     * home run was folded into a neighbour.
+     */
+    public RegionOutline outline(Region.Key key) {
+        int pitch = claims.pitch();
+        if (key.equals(BOUNDARY_SEAS)) {
+            return RegionOutline.empty(key, pitch);
+        }
+        RegionClaims.Run run = null;
+        for (long p : claims.points(settledSite(key.sx(), key.sz()), key.ring())) {
+            long cell = cells.cellAt(claims.block(Seeded.unpackX(p)), claims.block(Seeded.unpackZ(p)));
+            if (keyOf(cell).equals(key)) {
+                run = claims.flood(cell, c -> keyOf(c).equals(key));
+                if (!run.points().isEmpty()) {
+                    break;
+                }
+            }
+        }
+        if (run == null || run.points().isEmpty()) {
+            return RegionOutline.empty(key, pitch);
+        }
+        List<RegionOutline.Point> points = new ArrayList<>();
+        Map<Region.Key, List<RegionOutline.Step>> borders = new HashMap<>();
+        for (long p : run.points()) {
+            int i = Seeded.unpackX(p);
+            int j = Seeded.unpackZ(p);
+            int x = claims.block(i);
+            int z = claims.block(j);
+            points.add(new RegionOutline.Point(x, z));
+            for (int d = 0; d < DI4.length; d++) {
+                int ox = claims.block(i + DI4[d]);
+                int oz = claims.block(j + DJ4[d]);
+                Region.Key other = keyOf(cells.cellAt(ox, oz));
+                if (!other.equals(key)) {
+                    borders.computeIfAbsent(other, k -> new ArrayList<>()).add(new RegionOutline.Step(x, z, ox, oz));
+                }
+            }
+        }
+        return new RegionOutline(key, pitch, points, borders);
     }
 
     /** The site of a region's slot in blocks: {x, z}. */

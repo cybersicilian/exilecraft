@@ -6567,6 +6567,23 @@
       "change": "merge"
     },
     {
+      "id": "exile_core:congealed_blood",
+      "act": 5,
+      "change": "keep",
+      "station": "neovitae:ara_vitae"
+    },
+    {
+      "id": "exile_core:hide_glue",
+      "act": 1,
+      "change": "keep",
+      "station": "farmersdelight:cooking_pot"
+    },
+    {
+      "id": "exile_core:hoof",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ultramarine",
       "act": 7,
       "change": "recipe",

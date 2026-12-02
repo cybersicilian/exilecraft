@@ -1,5 +1,9 @@
 # Biomes: variety in every ring (#334)
 
+**Expansion (2026-12-01, #1648):** [biome-expansion.md](biome-expansion.md) measures what a player actually sees and
+plans the rest: slot sharing by ecoregion (built), less sea, the ten biomes below still to build, about 40 more of our
+own, altitude bands, cave biomes, sub-biomes and a second wave of microbiomes.
+
 Draft for Ian, 2026-11-29. Ian wants "quite a bit of biome variety". It comes from two places:
 
 1. **Every Terralith biome is now in a ring** (`rings/overworld.json`). 39 of Terralith's 95 were unlisted, so they

@@ -50,7 +50,7 @@ public sealed interface RealmEvent {
     /** This event as a cause of later ones. */
     default Cause cause() { return new Cause(id(), turn()); }
 
-    enum Death { AGE, PLAGUE, STARFALL, WAR }
+    enum Death { AGE, PLAGUE, STARFALL, WAR, FLOOD }
 
     enum Outcome { HELD, SACKED, TAKEN, RAZED }
 
