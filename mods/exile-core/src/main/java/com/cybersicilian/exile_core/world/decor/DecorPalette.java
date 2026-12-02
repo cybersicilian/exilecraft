@@ -16,7 +16,7 @@ import java.util.function.Predicate;
  * are used only when no other entry's block is installed, so a dev run without the decor mods still builds.
  *
  * <p>Plain Java (Gson only), so the tests run without Minecraft. Which blocks the pack keeps is checked offline by
- * {@code tools/decor/check_decor_palettes.py} against the decor ledger, not at run time (#602).
+ * {@code tools/decor/check_decor_palettes.py} against the progression ledger, not at run time (#602).
  *
  * <pre>{"vars": {"wood": "spruce"},
  *  "roles": {"chair": ["handcrafted:{wood}_chair", {"block": "candlelight:{wood}_chair", "weight": 2},

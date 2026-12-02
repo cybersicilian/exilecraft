@@ -42,6 +42,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
   python3 tools/progression/site_loot.py --index "$IDX" --check || status=1   # our own places' loot (tools/progression/site_loot/)
+  python3 -I tools/decor/check_decor_palettes.py || status=1   # no palette places a cut block (#1748)
   python3 tools/progression/coin_worth.py --check || status=1   # coins by worth, never by act
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
   python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --check || status=1
