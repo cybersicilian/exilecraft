@@ -42,8 +42,12 @@ sheet as the game draws them; `--check` confirms the files on disk are current. 
 outfits `folk_designs.py`, headgear `folk_gear.py`.
 
 To draw a new person this way, implement `Wearer` (look seed, outfit role, and if they need it a species, a person id, a
-body, a back item) on any `Mob` and register `FolkRenderer` for its type. A `species` other than human is cast in that
+body, a back item) on any `Mob` and register `FolkRenderer::of` for its type. A `species` other than human is cast in that
 species' tones, ears, horns and tails.
+
+Zombie villagers are zombie townsfolk (#1815): `ZombieFolkRenderer` draws `minecraft:zombie_villager` as the townsperson it
+was, in its trade's clothes and village's accent, with the skin and arms of the dead. It keeps its id, and a cure gives
+a townsperson.
 
 ## Villages are towns
 
