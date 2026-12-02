@@ -1146,7 +1146,7 @@
   "exile_core.ledger.factor.walls_full": "No bare earth or rock",
   "exile_core.ledger.factor.litter": "Litter −%s",
   "exile_core.ledger.factor.litter_at": "Comes off aesthetics first, then quality",
-  "exile_core.ledger.home_none": "Sleep in a bed in a walled room with a door, and the house around it becomes your home.",
+  "exile_core.ledger.home_none": "Place a bed in a walled room with a door and sleep in it, and the house around it becomes your home. Townsfolk's beds, and houses that came with a bed, don't count. A room rented at an inn does.",
   "exile_core.ledger.home_draughty": "Your bed's room isn't enclosed. Close it with walls, a roof and a door.",
   "exile_core.ledger.lack.not_enclosed": "Not enclosed",
   "exile_core.ledger.lack.too_small": "Too small",
