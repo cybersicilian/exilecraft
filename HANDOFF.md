@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:02 MST, by local-agent-mode-eng-journal: Every species but the Human has its own build, most with born parts and some with bare slots (c92f957c; tools/skins/forms.py, Build/Form in exile-rules, SpeciesBody and two mixins), and every species (its own head, draw… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:10 MST, by me: Audited #101 pinned RightClickHarvest jar; reopened the issue because seed-funded replanting, event ordering and soil parity are not established. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Right-click harvest integration is incomplete** ([#101](https://github.com/cybersicilian/exilecraft/issues/101), reopened). The pinned jar's event order, seedless replanting and possible repeated-harvest XP suppression need fixes and in-game tests; soil N-P-K and its harvest integration remain in [#979](https://github.com/cybersicilian/exilecraft/issues/979) and [#924](https://github.com/cybersicilian/exilecraft/issues/924). The jar audit is in `pack/BOOT-TEST.md`.
 
 2026-12-02: **F3 is an instrument roll in survival; the compass bar and map follow technology** (Ian; 28718c50, [#1789](https://github.com/cybersicilian/exilecraft/issues/1789); DESIGN-CALLS § Instruments). Unit tested, not seen in a client.
 
@@ -260,7 +262,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 13:10 MST** · me · `h-56215f` — Audited #101 pinned RightClickHarvest jar; reopened the issue because seed-funded replanting, event ordering and soil parity are not established. **Next:** Fix and test #101 repeated and denied harvests, Green Thumb and zero-seed drops; soil parity depends on #979 and #924; verify in a dev world.
+- **2026-12-02 13:05 MST** · me · `h-22afbb` — Saltcrust Flats gains salt crust, rock salt loot, salt lick and Frontier guarantee (#1710); generated assets checked. **Next:** Build and verify the flats and drops in game under #1659; build queue state directory was sandbox-blocked.
 - **2026-12-02 13:02 MST** · local-agent-mode-eng-journal · `h-87f2b8` — Every species but the Human has its own build, most with born parts and some with bare slots (c92f957c; tools/skins/forms.py, Build/Form in exile-rules, SpeciesBody and two mixins), and every species (its own head, drawn live), background, boon and flaw has a… **Next:** Ian looks at the species in a client (#1802); then cloaks, held items and Coilkin's legs (#1802). **Issues:** opened #1802.
+- **2026-12-02 13:02 MST** · local-agent-mode-eng-journal · `h-86bdb5` — F3 in survival is a leather instrument roll (compass, watch, depth, sextant, theodolite, star chart, GPS) with ChatGPT art; the text F3 is creative and spectator only; the compass bar needs a compass and a GPS writes coordinates; maps draw by survey layer (28… **Next:** #1789: look at it in a client after the playtest build and reset (the roll, the bar with and without compass and GPS, an outline-only atlas, BetterF3 in survival). **Issues:** opened #1789, #1790.
+- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-8431ca` — Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. **Next:** Ian looks in a client (foliage, birch, Dynamic Trees, Tide, flocks); #1781 needs a client look and art. **Issues:** closed #1780, #1786.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
