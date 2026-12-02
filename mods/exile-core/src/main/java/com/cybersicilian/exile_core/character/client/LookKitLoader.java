@@ -8,7 +8,10 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -44,23 +47,35 @@ public final class LookKitLoader extends SimplePreparableReloadListener<LookKit>
         current = kit;
         LookBaker.clear();
         SleeperSkins.clear();
-        ExileCore.LOGGER.info("Loaded the look kit: {} skin tones, {} hair styles, {} outfits", kit.tones().size(),
-                kit.hair().size(), kit.outfits().size());
+        ExileCore.LOGGER.info("Loaded the look kit: {} skin tones, {} slots, {} parts", kit.tones().size(),
+                kit.slots().size(), kit.parts().size());
     }
 
     static LookKit parse(JsonObject json) {
+        Map<String, List<LookKit.Swatch>> palettes = new LinkedHashMap<>();
+        if (json.has("palettes")) json.getAsJsonObject("palettes").keySet().forEach(id -> palettes.put(id,
+                list(json.getAsJsonObject("palettes"), id, o -> new LookKit.Swatch(str(o, "id"), str(o, "name"),
+                        colour(o, "colour"), colour(o, "tint"), flag(o, "common")))));
         return new LookKit(
-                list(json, "tones", o -> new LookKit.Tone(str(o, "id"), str(o, "name"), colour(o), strings(o, "species"),
-                        strings(o, "eyes"), str(o, "body"))),
-                list(json, "eyes", o -> new LookKit.Swatch(str(o, "id"), str(o, "name"), colour(o))),
-                list(json, "hair", LookKitLoader::part),
-                list(json, "hair_colours", o -> new LookKit.Swatch(str(o, "id"), str(o, "name"), colour(o))),
-                list(json, "outfits", LookKitLoader::part));
+                list(json, "tones", o -> new LookKit.Tone(str(o, "id"), str(o, "name"), colour(o, "swatch"),
+                        colour(o, "light"), strings(o, "species"), strings(o, "eyes"), str(o, "body"))),
+                palettes,
+                list(json, "slots", o -> new LookKit.Slot(str(o, "id"), str(o, "name"), str(o, "palette"), str(o, "follows"),
+                        flag(o, "required"), o.get("slender").getAsInt(), o.get("broad").getAsInt(), o.get("z").getAsInt(),
+                        str(o, "view"))),
+                list(json, "parts", o -> new LookKit.Part(str(o, "id"), str(o, "name"), str(o, "slot"), strings(o, "species"),
+                        list(o, "layers", LookKitLoader::layer), o.has("shape") ? shape(o.getAsJsonObject("shape")) : null)),
+                str(json, "iris"));
     }
 
-    private static LookKit.Part part(JsonObject o) {
+    private static LookKit.Shape shape(JsonObject o) {
+        return new LookKit.Shape(str(o, "id"), list(o, "layers", LookKitLoader::layer));
+    }
+
+    private static LookKit.PartLayer layer(JsonObject o) {
         String texture = str(o, "texture");
-        return new LookKit.Part(str(o, "id"), str(o, "name"), texture, o.has("slim") ? str(o, "slim") : texture);
+        return new LookKit.PartLayer(texture, o.has("slim") ? str(o, "slim") : texture,
+                LookKit.Tint.valueOf(str(o, "tint").toUpperCase(Locale.ROOT)));
     }
 
     private static <T> List<T> list(JsonObject json, String key, Function<JsonObject, T> read) {
@@ -77,9 +92,8 @@ public final class LookKitLoader extends SimplePreparableReloadListener<LookKit>
 
     private static String str(JsonObject o, String key) { return o.has(key) ? o.get(key).getAsString() : ""; }
 
-    /** {@code swatch} on a tone, {@code colour} on a swatch: {@code #rrggbb}. */
-    private static int colour(JsonObject o) {
-        String hex = o.has("colour") ? str(o, "colour") : str(o, "swatch");
-        return hex.isEmpty() ? 0x808080 : Integer.parseInt(hex.replace("#", ""), 16);
-    }
+    private static boolean flag(JsonObject o, String key) { return o.has(key) && o.get(key).getAsBoolean(); }
+
+    /** A colour, {@code #rrggbb}. */
+    private static int colour(JsonObject o, String key) { return Integer.parseInt(str(o, key).substring(1), 16); }
 }

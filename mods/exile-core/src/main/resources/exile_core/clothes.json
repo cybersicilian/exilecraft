@@ -1,0 +1,347 @@
+{
+  "_comment": "Exile Core's clothes, in the order they are offered (tools/skins/clothes.py; vanity/Clothes.java).",
+  "clothes": [
+    {
+      "id": "cap",
+      "place": "head",
+      "natural": "#8a7a64",
+      "cloth": true,
+      "trim": false,
+      "covers": true
+    },
+    {
+      "id": "wide_brim",
+      "place": "head",
+      "natural": "#8a6440",
+      "cloth": true,
+      "trim": true,
+      "covers": true
+    },
+    {
+      "id": "tricorn",
+      "place": "head",
+      "natural": "#4a4244",
+      "cloth": true,
+      "trim": true,
+      "covers": true
+    },
+    {
+      "id": "tall_hat",
+      "place": "head",
+      "natural": "#3e3c42",
+      "cloth": true,
+      "trim": true,
+      "covers": true
+    },
+    {
+      "id": "beret",
+      "place": "head",
+      "natural": "#5a3440",
+      "cloth": true,
+      "trim": false,
+      "covers": true
+    },
+    {
+      "id": "kerchief",
+      "place": "head",
+      "natural": "#a84a3c",
+      "cloth": true,
+      "trim": true,
+      "covers": true
+    },
+    {
+      "id": "headscarf",
+      "place": "head",
+      "natural": "#d8c8a4",
+      "cloth": true,
+      "trim": false,
+      "covers": true
+    },
+    {
+      "id": "hood",
+      "place": "head",
+      "natural": "#6a6a52",
+      "cloth": true,
+      "trim": false,
+      "covers": true
+    },
+    {
+      "id": "skullcap",
+      "place": "head",
+      "natural": "#5c4668",
+      "cloth": true,
+      "trim": true,
+      "covers": true
+    },
+    {
+      "id": "wool_hat",
+      "place": "head",
+      "natural": "#7a8a94",
+      "cloth": true,
+      "trim": true,
+      "covers": true
+    },
+    {
+      "id": "headband",
+      "place": "head",
+      "natural": "#b85a3a",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "circlet",
+      "place": "head",
+      "cloth": false,
+      "trim": true
+    },
+    {
+      "id": "spectacles",
+      "place": "head",
+      "cloth": false,
+      "trim": true
+    },
+    {
+      "id": "eyepatch",
+      "place": "head",
+      "cloth": false,
+      "trim": true
+    },
+    {
+      "id": "face_scarf",
+      "place": "head",
+      "natural": "#b0a284",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "shirt",
+      "place": "chest",
+      "natural": "#e4dbc4",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "smock",
+      "place": "chest",
+      "natural": "#c4b490",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "tunic",
+      "place": "chest",
+      "natural": "#7a8a5a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "blouse",
+      "place": "chest",
+      "natural": "#f0e8d8",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "jerkin",
+      "place": "chest",
+      "natural": "#a06c3c",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "waistcoat",
+      "place": "chest",
+      "natural": "#6c5268",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "doublet",
+      "place": "chest",
+      "natural": "#98403a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "jacket",
+      "place": "chest",
+      "natural": "#6a5844",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "long_coat",
+      "place": "chest",
+      "natural": "#5a5450",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "robe",
+      "place": "chest",
+      "natural": "#74624c",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "apron",
+      "place": "chest",
+      "natural": "#d8ccae",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "poncho",
+      "place": "chest",
+      "natural": "#a8603e",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "shawl",
+      "place": "chest",
+      "natural": "#8a5a6a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "scarf",
+      "place": "chest",
+      "natural": "#b04a3c",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "bandolier",
+      "place": "chest",
+      "cloth": false,
+      "trim": true
+    },
+    {
+      "id": "tabard",
+      "place": "chest",
+      "natural": "#5a6a90",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "fur_mantle",
+      "place": "chest",
+      "natural": "#8c7458",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "trousers",
+      "place": "legs",
+      "natural": "#8a6c4a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "work_trousers",
+      "place": "legs",
+      "natural": "#6a7486",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "striped_trousers",
+      "place": "legs",
+      "natural": "#7a5a5a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "breeches",
+      "place": "legs",
+      "natural": "#6a5a44",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "baggy_trousers",
+      "place": "legs",
+      "natural": "#b09a70",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "kilt",
+      "place": "legs",
+      "natural": "#6a8a5a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "long_skirt",
+      "place": "legs",
+      "natural": "#7a6a8a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "short_skirt",
+      "place": "legs",
+      "natural": "#9a5a4a",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "leg_wraps",
+      "place": "legs",
+      "natural": "#c8b894",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "shoes",
+      "place": "feet",
+      "natural": "#7a5234",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "boots",
+      "place": "feet",
+      "natural": "#8a5c38",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "tall_boots",
+      "place": "feet",
+      "natural": "#5c4030",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "sandals",
+      "place": "feet",
+      "natural": "#a0723e",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "foot_wraps",
+      "place": "feet",
+      "natural": "#c8b894",
+      "cloth": true,
+      "trim": false
+    },
+    {
+      "id": "fur_boots",
+      "place": "feet",
+      "natural": "#86643e",
+      "cloth": true,
+      "trim": true
+    },
+    {
+      "id": "clogs",
+      "place": "feet",
+      "natural": "#c09a60",
+      "cloth": true,
+      "trim": false
+    }
+  ]
+}

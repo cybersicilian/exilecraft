@@ -3,7 +3,9 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
@@ -95,31 +97,53 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         t.putBoolean("slender", a.slender());
         t.putString("tone", a.tone());
         t.putString("eyes", a.eyes());
-        t.putString("hair", a.hair());
-        t.putString("hair_colour", a.hairColour());
-        t.putString("outfit", a.outfit());
+        CompoundTag picks = new CompoundTag();
+        a.picks().forEach((slot, pick) -> {
+            CompoundTag p = new CompoundTag();
+            p.putString("part", pick.part());
+            p.putString("colour", pick.colour());
+            picks.put(slot, p);
+        });
+        t.put("picks", picks);
         return t;
     }
 
     private static Appearance lookOf(CompoundTag t) {
-        Appearance a = new Appearance(false, t.getBoolean("slender"), t.getString("tone"), t.getString("eyes"),
-                t.getString("hair"), t.getString("hair_colour"), t.getString("outfit"));
+        boolean slender = t.getBoolean("slender");
+        String tone = t.getString("tone"), eyes = t.getString("eyes");
+        Appearance a;
+        if (t.contains("picks", Tag.TAG_COMPOUND)) {
+            CompoundTag saved = t.getCompound("picks");
+            Map<String, Appearance.Pick> picks = new HashMap<>();
+            for (String slot : saved.getAllKeys()) {
+                CompoundTag p = saved.getCompound(slot);
+                picks.put(slot, new Appearance.Pick(p.getString("part"), p.getString("colour")));
+            }
+            a = new Appearance(false, slender, tone, eyes, picks);
+        } else {
+            a = Appearance.beforeSlots(slender, tone, eyes, t.getString("hair"), t.getString("hair_colour"), t.getString("outfit"));
+        }
         return a.wellFormed() ? a : Appearance.OWN;
     }
 
-    /** A look on the wire: the own-skin flag, then a built look's body and parts. */
+    /** A look on the wire: the own-skin flag, then a built look's body and what fills its slots. */
     static void writeLook(FriendlyByteBuf buf, Appearance a) {
         buf.writeBoolean(a.own());
         if (a.own()) return;
         buf.writeBoolean(a.slender());
-        for (String id : new String[] {a.tone(), a.eyes(), a.hair(), a.hairColour(), a.outfit()}) buf.writeUtf(id, Appearance.MAX_ID);
+        buf.writeUtf(a.tone(), Appearance.MAX_ID).writeUtf(a.eyes(), Appearance.MAX_ID);
+        buf.writeMap(a.picks(), (b, slot) -> b.writeUtf(slot, Appearance.MAX_ID),
+                (b, pick) -> b.writeUtf(pick.part(), Appearance.MAX_ID).writeUtf(pick.colour(), Appearance.MAX_ID));
     }
 
     static Appearance readLook(FriendlyByteBuf buf) {
         if (buf.readBoolean()) return Appearance.OWN;
         boolean slender = buf.readBoolean();
-        Appearance a = new Appearance(false, slender, buf.readUtf(Appearance.MAX_ID), buf.readUtf(Appearance.MAX_ID),
-                buf.readUtf(Appearance.MAX_ID), buf.readUtf(Appearance.MAX_ID), buf.readUtf(Appearance.MAX_ID));
+        String tone = buf.readUtf(Appearance.MAX_ID), eyes = buf.readUtf(Appearance.MAX_ID);
+        Map<String, Appearance.Pick> picks = buf.readMap(FriendlyByteBuf.limitValue(HashMap::new, Appearance.MAX_PICKS),
+                b -> b.readUtf(Appearance.MAX_ID),
+                b -> new Appearance.Pick(b.readUtf(Appearance.MAX_ID), b.readUtf(Appearance.MAX_ID)));
+        Appearance a = new Appearance(false, slender, tone, eyes, picks);
         return a.wellFormed() ? a : Appearance.OWN;
     }
 

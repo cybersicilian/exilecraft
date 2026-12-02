@@ -1,5 +1,5 @@
 """Writes the townsfolk skin layers, the looks tables the game reads, Frontier's specialist skins, the sleepers' look kit
-(Exile Core's exile_appearance: species palettes and the parts a player builds a look from) and a review sheet.
+(sleepers.py: species palettes and the parts a player builds a look from), their clothes (clothes.py) and a review sheet.
 
     python3 tools/skins/build.py                  # write everything
     python3 tools/skins/build.py --sheet out.png  # also a contact sheet of sample townsfolk
@@ -11,7 +11,6 @@ twice: `<name>.png` for wide arms and `<name>_slim.png` for slim.
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import sys
 from pathlib import Path
@@ -19,41 +18,14 @@ from pathlib import Path
 from PIL import Image
 
 import folk_designs as D
-from garments import (HAIR_COLOURS, HAIR_STYLES, IRISES, RAMPS, SKIN_TONES, SLEEPER_HAIR_COLOURS, SPECIES_EYES,
-                      SPECIES_IRISES, SPECIES_TONES, body, hair, hair_tint)
+from bake import COMMONS, CORE, FRONTIER, LEGENDS, ROOT, SEED, SEXES, body_image, hair_image, png
+from clothes import clothes
+from garments import HAIR_COLOURS, HAIR_STYLES, IRISES, RAMPS, SKIN_TONES, hair_tint
 from skin_kit import Layer, build, sheet, stack, tint
+from sleepers import sleeper_kit
 
-ROOT = Path(__file__).resolve().parents[2]
-COMMONS = ROOT / "mods/exile-commons/src/main/resources/assets/exile_commons"
-LEGENDS = ROOT / "mods/exile-legends/src/main/resources/assets/exile_legends"
-CORE = ROOT / "mods/exile-core/src/main/resources/assets/exile_core"
-FRONTIER = ROOT / "mods/exile-frontier/src/main/resources/assets/exile_frontier/textures/entity/resident"
-SEED = 2027
-SEXES = ("female", "male")
-
-
-def lip_ramp(skin: list[str]) -> list[str]:
-    """The skin's own shades pulled toward a muted rose."""
-    out = []
-    for h in skin:
-        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
-        out.append(f"{min(255, round(r * 0.92 + 18)):02x}{round(g * 0.72):02x}{round(b * 0.74):02x}")
-    return out
-
-
-def body_image(tone: str, eyes: str, female: bool) -> Image.Image:
-    if tone in SKIN_TONES:
-        skin, seed = SKIN_TONES[tone], SEED + list(SKIN_TONES).index(tone)
-    else:
-        skin, seed = SPECIES_TONES[tone][1], SEED + 50 + list(SPECIES_TONES).index(tone)
-    iris = IRISES.get(eyes) or SPECIES_IRISES[eyes]
-    ramps = dict(RAMPS, skin=skin, iris=iris, lip=lip_ramp(skin))
-    with build("slim" if female else "wide"):
-        return body(seed, female).render(ramps)
-
-
-def hair_image(style: str) -> Image.Image:
-    return hair(style, SEED + 100 + list(HAIR_STYLES).index(style)).render(RAMPS)
+# folders of Exile Core's assets that hold only what this writes: anything else in them is removed
+OWNED = ("textures/entity/sleeper", "textures/entity/clothes", "textures/item/clothes", "models/item/clothes")
 
 
 def outfit_image(name: str, slim: bool = False) -> Image.Image:
@@ -67,12 +39,6 @@ def accent_image(name: str) -> Image.Image:
     L = Layer()
     D.ACCENT_DESIGNS[name](L, SEED + 700 + sorted(D.ACCENT_DESIGNS).index(name) * 13)
     return L.render(RAMPS)
-
-
-def png(img: Image.Image) -> bytes:
-    buf = io.BytesIO()
-    img.save(buf, "PNG", optimize=True)
-    return buf.getvalue()
 
 
 def weights(pair: tuple[int, int]) -> dict[str, int]:
@@ -121,38 +87,7 @@ def outputs() -> dict[Path, bytes]:
     for name, (skin, _) in specialists().items():
         out[FRONTIER / f"{name}.png"] = png(skin)
     out.update(sleeper_kit())
-    return out
-
-
-def nice(ident: str) -> str:
-    return ident.replace("_", " ").capitalize()
-
-
-def sleeper_kit() -> dict[Path, bytes]:
-    """Species bodies and the look kit sleepers build a look from (docs/characters.md, The Look page). Common tones
-    reuse the townsfolk bodies; species tones are drawn here, into Exile Core."""
-    out: dict[Path, bytes] = {}
-    folk = "exile_commons:textures/entity/folk"
-    tones = [{"id": t, "name": nice(t), "swatch": "#" + ramp[3], "species": [], "eyes": list(IRISES),
-              "body": f"{folk}/body/{t}_{{eyes}}_{{sex}}.png"} for t, ramp in SKIN_TONES.items()]
-    for t, (species, ramp) in SPECIES_TONES.items():
-        eyes = SPECIES_EYES[species]
-        for e in eyes:
-            for sex in SEXES:
-                out[CORE / f"textures/entity/sleeper/body/{t}_{e}_{sex}.png"] = png(body_image(t, e, sex == "female"))
-        tones.append({"id": t, "name": nice(t), "swatch": "#" + ramp[3], "species": [species], "eyes": eyes,
-                      "body": f"exile_core:textures/entity/sleeper/body/{t}_{{eyes}}_{{sex}}.png"})
-    irises = {**IRISES, **SPECIES_IRISES}
-    kit = {
-        "tones": tones,
-        "eyes": [{"id": e, "name": nice(e), "colour": "#" + ramp[1]} for e, ramp in irises.items()],
-        "hair": [{"id": h, "name": nice(h), "texture": f"{folk}/hair/{h}.png"} for h in HAIR_STYLES],
-        "hair_colours": [{"id": c, "name": nice(c), "colour": "#" + hair_tint(c)}
-                         for c in [*HAIR_COLOURS, *SLEEPER_HAIR_COLOURS]],
-        "outfits": [{"id": n, "name": nice(n.removeprefix("commoner_")), "texture": f"{folk}/outfit/{n}.png",
-                     "slim": f"{folk}/outfit/{n}_slim.png"} for n, _ in D.TOWNSFOLK[""]],
-    }
-    out[CORE / "exile_appearance/sleepers.json"] = (json.dumps(kit, indent=2) + "\n").encode()
+    out.update(clothes())
     return out
 
 
@@ -196,10 +131,14 @@ def main() -> int:
     a = ap.parse_args()
     files = outputs()
     stale = [p for p, b in files.items() if not p.exists() or p.read_bytes() != b]
+    stray = [p for d in OWNED for p in (CORE / d).rglob("*.*") if p not in files]
     if a.check:
-        for p in stale:
-            print("stale:", p.relative_to(ROOT))
-        return 1 if stale else 0
+        for word, paths in (("stale", stale), ("stray", stray)):
+            for p in paths:
+                print(f"{word}: {p.relative_to(ROOT)}")
+        return 1 if stale or stray else 0
+    for p in stray:
+        p.unlink()
     for p in stale:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(files[p])

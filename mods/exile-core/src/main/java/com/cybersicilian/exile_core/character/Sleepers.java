@@ -171,7 +171,7 @@ public final class Sleepers {
         CharacterNet.sendRegister(p);
     }
 
-    /** Writes the sheet onto a newborn body: who it is, how it looks, its background's head start and kit, and its boons. */
+    /** Writes the sheet onto a newborn body: who it is, how it looks and dresses, its background's head start and kit, and its boons. */
     private static void fill(ServerPlayer p, Sheet sheet, UUID id) {
         CharacterData d = p.getData(Characters.DATA);
         d.id = id;
@@ -184,6 +184,7 @@ public final class Sleepers {
         d.livesSpent = 0;
         d.turnings = 0;
         d.look = sheet.look();
+        Wardrobe.dress(p, sheet.clothes());
         Progress progress = ExileXp.of(p).progress();
         for (String boon : sheet.boons()) progress.takeBoon(boon);   // first, so drawn boons are others
         Background bg = SkillTable.backgrounds().get(sheet.background());

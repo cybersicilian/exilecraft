@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Bakes a layered look ({@link Layers}) into one player-model texture: the body, then each layer painted over it texel
@@ -30,13 +31,18 @@ public final class LookBaker {
     private static final long KEEP_TICKS = 1200;
     private static final int SWEEP_EVERY = 200;
     private static final String PREFIX = "look/";
+    /** A player-model texture's side. */
+    private static final int SIZE = 64;
 
     private static final class Baked {
         final ResourceLocation id;
+        /** What was baked, or null when the fallback stood in. */
+        final @Nullable NativeImage image;
         long lastUsed;
 
-        Baked(ResourceLocation id, long lastUsed) {
+        Baked(ResourceLocation id, @Nullable NativeImage image, long lastUsed) {
             this.id = id;
+            this.image = image;
             this.lastUsed = lastUsed;
         }
     }
@@ -55,27 +61,40 @@ public final class LookBaker {
         NeoForge.EVENT_BUS.addListener(LookBaker::onTick);
     }
 
-    /** The baked texture of {@code look}, over {@code fallback} when it has no readable base; render thread only. */
-    public static ResourceLocation texture(Layers look, ResourceLocation fallback) {
+    /**
+     * The baked texture of {@code look}, over {@code fallback} when it has no readable base; with no fallback it is
+     * painted on nothing (a garment, a shape). Render thread only.
+     */
+    public static ResourceLocation texture(Layers look, @Nullable ResourceLocation fallback) {
+        return baked(look, fallback).id;
+    }
+
+    /** The baked image itself, for a mesh cut to it. */
+    public static Optional<NativeImage> image(Layers look, @Nullable ResourceLocation fallback) {
+        return Optional.ofNullable(baked(look, fallback).image);
+    }
+
+    private static Baked baked(Layers look, @Nullable ResourceLocation fallback) {
         Baked baked = BAKED.get(look);
         if (baked == null) {
             baked = bake(look, fallback);
             BAKED.put(look, baked);
         }
         baked.lastUsed = ticks;
-        return baked.id;
+        return baked;
     }
 
-    private static Baked bake(Layers look, ResourceLocation fallback) {
+    private static Baked bake(Layers look, @Nullable ResourceLocation fallback) {
         Optional<NativeImage> base = (look.base().isEmpty() ? Optional.<NativeImage>empty() : part(look.base()))
-                .or(() -> part(fallback.toString()));
-        if (base.isEmpty()) return new Baked(fallback, ticks); // nothing to paint on: the renderer's fallback
-        NativeImage canvas = new NativeImage(base.get().getWidth(), base.get().getHeight(), true);
-        canvas.copyFrom(base.get());
+                .or(() -> fallback == null ? Optional.empty() : part(fallback.toString()));
+        if (base.isEmpty() && fallback != null) return new Baked(fallback, null, ticks); // nothing to paint on: the renderer's fallback
+        NativeImage canvas = base.map(b -> new NativeImage(b.getWidth(), b.getHeight(), true))
+                .orElseGet(() -> new NativeImage(SIZE, SIZE, true));
+        base.ifPresent(canvas::copyFrom);
         for (Layers.Layer layer : look.over()) part(layer.texture()).ifPresent(image -> paint(canvas, image, layer.tint()));
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, PREFIX + serial++);
         Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(canvas));
-        return new Baked(id, ticks);
+        return new Baked(id, canvas, ticks);
     }
 
     /** Paints every texel of {@code layer} that the cutout test keeps over {@code canvas}, multiplied by {@code rgb}. */

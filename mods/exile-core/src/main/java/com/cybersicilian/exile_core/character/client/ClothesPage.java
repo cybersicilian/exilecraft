@@ -1,0 +1,101 @@
+package com.cybersicilian.exile_core.character.client;
+
+import com.cybersicilian.exile.rules.character.Garment;
+import com.cybersicilian.exile_core.character.Wardrobe;
+import com.cybersicilian.exile_core.character.client.ChoiceRows.Choice;
+import com.cybersicilian.exile_core.character.client.ChoiceRows.Colour;
+import com.cybersicilian.exile_core.character.client.ChoiceRows.Picture;
+import com.cybersicilian.exile_core.vanity.CloakItem;
+import com.cybersicilian.exile_core.vanity.ClothesItem;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.client.CloakLayer;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BannerPattern;
+
+/**
+ * The Clothes page of the creation sheet (docs/characters.md): what the sleeper wakes wearing in its vanity places, a
+ * place at a time, with its colour and, for a cloak, its design. The background fills it in first.
+ */
+final class ClothesPage {
+    private static final int CELL = 22, DESIGN_W = 18, DESIGN_H = 30;
+    private final Draft draft;
+    final ChoiceRows rows = new ChoiceRows();
+    private Place open = Place.HEAD;
+
+    ClothesPage(Draft draft) { this.draft = draft; }
+
+    void render(GuiGraphics g, Font font, int mx, int my) {
+        rows.begin(g, font, mx, my);
+        rows.words(List.of(new Choice(tr("roll"), false, draft::rollClothes)));
+        List<Choice> tabs = new ArrayList<>();
+        for (Place p : Place.values()) tabs.add(new Choice(tr(Wardrobe.id(p)), p == open, () -> {
+            open = p;
+            rows.top();
+        }));
+        rows.words(tabs);
+        rows.gap(2);
+        Garment now = draft.garment(open);
+        ItemStack worn = draft.worn().getOrDefault(open, ItemStack.EMPTY);
+        rows.label(tr(Wardrobe.id(open)), worn.isEmpty() ? tr("none") : worn.getHoverName());
+        items(now, worn);
+        if (Wardrobe.dyeable(worn.getItem())) colours(now, worn);
+        if (worn.getItem() instanceof CloakItem) designs(now, worn);
+        rows.end();
+    }
+
+    private void items(Garment now, ItemStack worn) {
+        List<Picture> cells = new ArrayList<>();
+        cells.add(new Picture(pick(tr("none"), worn.isEmpty(), Garment.NONE), (g, x, y, w, h) -> {}));
+        for (Item item : Wardrobe.choices(open)) {
+            Garment g0 = now.withItem(BuiltInRegistries.ITEM.getKey(item).toString());
+            ItemStack shown = Wardrobe.stack(open, g0, Draft.registries()).orElse(ItemStack.EMPTY);
+            cells.add(new Picture(pick(shown.getHoverName(), worn.is(item), g0),
+                    (g, x, y, w, h) -> g.renderItem(shown, x + (w - 16) / 2, y + (h - 16) / 2)));
+        }
+        rows.pictures(CELL, CELL, cells);
+    }
+
+    private void colours(Garment now, ItemStack worn) {
+        List<Colour> colours = new ArrayList<>();
+        if (worn.getItem() instanceof ClothesItem c) colours.add(new Colour(pick(tr("undyed"), now.colour().isEmpty(),
+                now.withColour("")), c.piece().natural()));
+        for (DyeColor d : DyeColor.values()) {
+            boolean on = d.getName().equals(now.colour()) || now.colour().isEmpty() && worn.getItem() instanceof CloakItem && d == CloakItem.color(worn);
+            colours.add(new Colour(pick(Component.translatable("color.minecraft." + d.getName()), on, now.withColour(d.getName())),
+                    d.getTextureDiffuseColor() & 0xFFFFFF));
+        }
+        rows.label(tr("colour"), colours.stream().filter(c -> c.choice().on()).map(c -> c.choice().name()).findFirst().orElse(Component.empty()));
+        rows.colours(colours);
+    }
+
+    private void designs(Garment now, ItemStack worn) {
+        List<Picture> cells = new ArrayList<>();
+        cells.add(design(now, "", tr("plain")));
+        DyeColor ink = Wardrobe.contrast(CloakItem.color(worn));
+        for (Holder<BannerPattern> d : Wardrobe.designs(Draft.registries())) {
+            cells.add(design(now, d.getRegisteredName(), Component.translatable(d.value().translationKey() + "." + ink.getName())));
+        }
+        rows.label(tr("design"), cells.stream().filter(c -> c.choice().on()).map(c -> c.choice().name()).findFirst().orElse(Component.empty()));
+        rows.pictures(DESIGN_W, DESIGN_H, cells);
+    }
+
+    private Picture design(Garment now, String id, Component name) {
+        Garment g0 = now.withDesign(id);
+        ItemStack shown = Wardrobe.stack(open, g0, Draft.registries()).orElse(ItemStack.EMPTY);
+        return new Picture(pick(name, now.design().equals(id), g0),
+                (g, x, y, w, h) -> CloakLayer.spread(g, x + w / 2, y + 2, h - 4, shown));
+    }
+
+    private Choice pick(Component name, boolean on, Garment g) { return new Choice(name, on, () -> draft.garment(open, g)); }
+
+    private static Component tr(String key) { return Component.translatable("exile_core.creation.clothes." + key); }
+}

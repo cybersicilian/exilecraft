@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
+import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile.rules.character.Species;
@@ -12,7 +13,9 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -45,10 +48,10 @@ public final class CharacterNet {
 
     /**
      * A background as the sheet shows it, under its group's heading; {@code kit} is what it hands over, in words, and
-     * {@code boon} its feat (empty: drawn).
+     * {@code boon} its feat (empty: drawn); {@code clothes} what its people wear, which the sheet starts on.
      */
     public record BackgroundLine(String id, String name, String group, String headStart, String kit, String flaw, String flawText,
-                                 String boon, String boonText) {}
+                                 String boon, String boonText, Map<String, Garment> clothes) {}
 
     public record Line(String id, String name, String text) {}
 
@@ -64,8 +67,8 @@ public final class CharacterNet {
                 list(o, s.recommended, FriendlyByteBuf::writeUtf);
                 list(o, s.spared, FriendlyByteBuf::writeUtf);
             });
-            list(b, v.backgrounds, (o, g) -> strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText,
-                    g.boon, g.boonText));
+            list(b, v.backgrounds, (o, g) -> clothes(strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText,
+                    g.boon, g.boonText), g.clothes));
             list(b, v.feats, (o, l) -> strings(o, l.id, l.name, l.text));
             list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text));
             b.writeVarInt(v.maxBoons);
@@ -73,7 +76,7 @@ public final class CharacterNet {
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
                         list(i, CharacterNet::s), list(i, CharacterNet::s))),
-                list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i))),
+                list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), clothes(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 b.readVarInt(), b.readVarInt()));
@@ -136,8 +139,9 @@ public final class CharacterNet {
             list(b, c.sheet.boons(), FriendlyByteBuf::writeUtf);
             list(b, c.sheet.flaws(), FriendlyByteBuf::writeUtf);
             CharacterData.writeLook(b, c.sheet.look());
+            clothes(b, c.sheet.clothes());
         }, b -> new Create(new Sheet(s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s),
-                CharacterData.readLook(b))));
+                CharacterData.readLook(b), clothes(b))));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -192,7 +196,8 @@ public final class CharacterNet {
                 s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s), s.recommended(), spared(s)));
         List<BackgroundLine> backgrounds = new ArrayList<>();
         for (Background b : SkillTable.backgrounds().values()) backgrounds.add(new BackgroundLine(b.id(), b.name(),
-                b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText(), b.boon(), boonText(b)));
+                b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText(), b.boon(), boonText(b),
+                CharacterTable.clothes(b.id())));
         List<Line> feats = new ArrayList<>();
         for (Feats.Feat f : SkillTable.feats().values()) feats.add(new Line(f.id(), f.name(), f.text()));
         List<Line> flaws = new ArrayList<>();
@@ -249,6 +254,15 @@ public final class CharacterNet {
     private static FriendlyByteBuf strings(FriendlyByteBuf b, String... values) {
         for (String v : values) b.writeUtf(v == null ? "" : v);
         return b;
+    }
+
+    private static void clothes(FriendlyByteBuf b, Map<String, Garment> clothes) {
+        b.writeMap(clothes, FriendlyByteBuf::writeUtf, (o, g) -> strings(o, g.item(), g.colour(), g.design()));
+    }
+
+    private static Map<String, Garment> clothes(FriendlyByteBuf b) {
+        return b.readMap(FriendlyByteBuf.limitValue(HashMap::new, Garment.PLACES.size()), CharacterNet::s,
+                i -> new Garment(s(i), s(i), s(i)));
     }
 
     private static <T> void list(FriendlyByteBuf b, List<T> items, BiConsumer<FriendlyByteBuf, T> write) {

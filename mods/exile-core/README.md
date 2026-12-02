@@ -211,7 +211,11 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
   then craft it with one `#exile_core:cordage` (special recipe `exile_core:cloak`). `CloakLayer` draws the banner flag
   at cape size with vanilla's cape motion; a worn cloak hides the account cape. Cloaks are `#exile_core:capes`, the
   only thing the cape slot takes.
-- `#exile_core:vanity_only` (written by the fauna generator): cosmetic hats and hoods from the mob mods. Put on as
+- Clothes ([docs/characters.md](../../docs/characters.md) § The Clothes page): 48 items for the other four places
+  (`Clothes`, read from `exile_core/clothes.json` in the jar; `ClothesItem`, using one wears it; `DyeClothesRecipe`).
+  `ClothesLayer` draws them as three-dimensional meshes (`look/client/WornMesh`), each row in its dye. Written by
+  `tools/skins/clothes.py`.
+- `#exile_core:vanity_only` (written by the fauna generator): the clothes, and cosmetic hats and hoods from the mob mods. Put on as
   armour, one moves to its vanity place, or back to the bag if that place is full.
 - `VanityGameTest`: the menu has the ten slots after vanilla's with the offhand moved; survival's inventory has them
   last and shift-clicks a dye into the first empty dye slot, a cloak onto the back, never a helmet into a vanity

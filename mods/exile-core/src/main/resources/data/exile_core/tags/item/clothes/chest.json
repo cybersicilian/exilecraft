@@ -1,0 +1,21 @@
+{
+  "values": [
+    "exile_core:clothes/shirt",
+    "exile_core:clothes/smock",
+    "exile_core:clothes/tunic",
+    "exile_core:clothes/blouse",
+    "exile_core:clothes/jerkin",
+    "exile_core:clothes/waistcoat",
+    "exile_core:clothes/doublet",
+    "exile_core:clothes/jacket",
+    "exile_core:clothes/long_coat",
+    "exile_core:clothes/robe",
+    "exile_core:clothes/apron",
+    "exile_core:clothes/poncho",
+    "exile_core:clothes/shawl",
+    "exile_core:clothes/scarf",
+    "exile_core:clothes/bandolier",
+    "exile_core:clothes/tabard",
+    "exile_core:clothes/fur_mantle"
+  ]
+}

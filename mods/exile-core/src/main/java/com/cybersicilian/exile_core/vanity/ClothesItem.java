@@ -1,0 +1,62 @@
+package com.cybersicilian.exile_core.vanity;
+
+import com.cybersicilian.exile_core.cue.Cue;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Equipable;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+/**
+ * A garment for a vanity place ({@link Clothes}). Using one wears it there, changing places with what was worn. Its
+ * cloth is the colour of the dye it was dyed with ({@code base_color}, as a cloak's is), or its own.
+ */
+public final class ClothesItem extends Item implements Equipable {
+    private final Clothes.Piece piece;
+
+    public ClothesItem(Clothes.Piece piece, Properties props) {
+        super(props);
+        this.piece = piece;
+    }
+
+    public Clothes.Piece piece() { return piece; }
+
+    @Nullable
+    public static DyeColor dye(ItemStack s) { return s.get(DataComponents.BASE_COLOR); }
+
+    /** The colour a stack's cloth is (0xRRGGBB). */
+    public int colour(ItemStack s) {
+        DyeColor c = dye(s);
+        return c == null ? piece.natural() : c.getTextureDiffuseColor() & 0xFFFFFF;
+    }
+
+    @Override
+    public EquipmentSlot getEquipmentSlot() { return piece.place().over; }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (!(player instanceof ServerPlayer p)) return InteractionResultHolder.sidedSuccess(held, true);
+        ItemStack before = Vanity.wear(p, piece.place(), held.copyWithCount(1));
+        Cue.done(p.serverLevel(), p.blockPosition());
+        return InteractionResultHolder.consume(before);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+        DyeColor c = dye(stack);
+        if (c != null) lines.add(Component.translatable("color.minecraft." + c.getName()).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("exile_core.vanity.clothes_hint").withStyle(ChatFormatting.DARK_GRAY));
+    }
+}

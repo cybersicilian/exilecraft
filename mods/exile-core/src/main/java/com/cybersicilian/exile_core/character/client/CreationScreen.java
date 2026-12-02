@@ -24,7 +24,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The sleeper's file (docs/characters.md, The creation sheet), laid out as a party-RPG character creator: page tabs
- * across the top (Species, Background, Traits, Look), the page's choices on the left, the sleeper itself in the middle
+ * across the top (Species, Background, Traits, Look, Clothes), the page's choices on the left, the sleeper itself in the middle
  * on its pod's plinth (drag to turn; the hovered choice written out under it), and its character sheet on the right,
  * with the name. Everything starts filled in, so Wake works from any page; Next walks the pages in order, and Roll all
  * draws a whole sleeper at random.
@@ -34,7 +34,7 @@ final class CreationScreen extends Screen {
     private static final int MARGIN = 20, GUTTER = 10, TAB_H = 16;
 
     private enum Page {
-        SPECIES("species"), BACKGROUND("background"), TRAITS("traits"), LOOK("look");
+        SPECIES("species"), BACKGROUND("background"), TRAITS("traits"), LOOK("look"), CLOTHES("clothes");
         final String key;
 
         Page(String key) { this.key = key; }
@@ -46,6 +46,7 @@ final class CreationScreen extends Screen {
     private final Figure figure = new Figure();
     private final SheetPanel sheet;
     private final LookPage look;
+    private final ClothesPage clothes;
     private Page page = Page.SPECIES;
     private final List<PaperList> lists = new ArrayList<>();
     private EditBox name;
@@ -61,6 +62,7 @@ final class CreationScreen extends Screen {
         draft = new Draft(view);
         sheet = new SheetPanel(draft);
         look = new LookPage(draft);
+        clothes = new ClothesPage(draft);
     }
 
     @Override
@@ -121,7 +123,7 @@ final class CreationScreen extends Screen {
         lists.get(1).place(leftX, top, leftW, h);
         lists.get(2).place(leftX, top, leftW, half);
         lists.get(3).place(leftX, top + half + 6, leftW, h - half - 6);
-        look.place(leftX, top, leftW, h);
+        for (ChoiceRows c : List.of(look.rows, clothes.rows)) c.place(leftX, top, leftW, h);
         turnTo(page);
     }
 
@@ -145,7 +147,7 @@ final class CreationScreen extends Screen {
 
     private void turnTo(Page p) {
         page = p;
-        if (next != null) next.visible = p != Page.LOOK;
+        if (next != null) next.visible = p != next(p);
     }
 
     /** The lists shown on the current page. */
@@ -154,7 +156,16 @@ final class CreationScreen extends Screen {
             case SPECIES -> List.of(lists.get(0));
             case BACKGROUND -> List.of(lists.get(1));
             case TRAITS -> List.of(lists.get(2), lists.get(3));
-            case LOOK -> List.of();
+            case LOOK, CLOTHES -> List.of();
+        };
+    }
+
+    /** The picture choices shown on the current page, or null. */
+    private ChoiceRows choices() {
+        return switch (page) {
+            case LOOK -> look.rows;
+            case CLOTHES -> clothes.rows;
+            default -> null;
         };
     }
 
@@ -183,15 +194,13 @@ final class CreationScreen extends Screen {
             c.render(g, font, mx, my);
             if (c.hovered != null) focus = kind(c) + ":" + c.hovered;
         }
-        if (page == Page.LOOK) {
-            look.render(g, font, mx, my);
-            look.hover(mx, my);
-        }
+        if (page == Page.LOOK) look.render(g, font, mx, my);
+        if (page == Page.CLOTHES) clothes.render(g, font, mx, my);
 
         int footH = 52, feetY = bottom - footH - 16, cx = (midX0 + midX1) / 2;
         int tall = Math.min(feetY - top - 8, (midX1 - midX0) * 3 / 2);
         float scale = draft.species == null ? 1f : draft.species.scale();
-        figure.render(g, Figure.skin(draft), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
+        figure.render(g, draft.look, draft.worn(), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
         String hint = Component.translatable("exile_core.creation.turn").getString();
         g.drawString(font, hint, cx - font.width(hint) / 2, feetY + 5, FADED, false);
         g.fill(midX0, bottom - footH, midX1, bottom - footH + 1, PAPER_EDGE);
@@ -246,8 +255,8 @@ final class CreationScreen extends Screen {
     private void details(GuiGraphics g, int x, int y, int w) {
         List<Component> lines = new ArrayList<>();
         String f = focus;
-        if (page == Page.LOOK) {
-            if (look.hovered != null) lines.add(look.hovered.copy().withStyle(s -> s.withColor(GOLD)));
+        if (choices() != null) {
+            if (choices().hovered != null) lines.add(choices().hovered.copy().withStyle(s -> s.withColor(GOLD)));
         } else if (f == null) {
             if (page == Page.SPECIES && draft.species != null) lines.add(heading(draft.species.name(), draft.species.text()));
             if (page == Page.TRAITS) lines.add(Component.translatable("exile_core.creation.traits_text").withStyle(s -> s.withColor(FADED)));
@@ -304,7 +313,7 @@ final class CreationScreen extends Screen {
             return true;
         }
         for (PaperList c : shown()) if (c.mouseClicked(mx, my)) return true;
-        if (page == Page.LOOK && look.mouseClicked(mx, my)) return true;
+        if (choices() != null && choices().mouseClicked(mx, my)) return true;
         if (super.mouseClicked(mx, my, button)) return true;
         turning = mx >= midX0 && mx < midX1 && my >= top && my < bottom;
         return turning;
@@ -328,6 +337,7 @@ final class CreationScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         for (PaperList c : shown()) if (c.mouseScrolled(mx, my, dy)) return true;
+        if (choices() != null && choices().mouseScrolled(mx, my, dy)) return true;
         if (sheet.mouseScrolled(mx, my, dy)) return true;
         return super.mouseScrolled(mx, my, dx, dy);
     }

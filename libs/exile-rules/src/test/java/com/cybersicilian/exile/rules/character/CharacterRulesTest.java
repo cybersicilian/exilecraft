@@ -67,6 +67,20 @@ class CharacterRulesTest {
     }
 
     @Test
+    void clothesAreCheckedForShape() {
+        Sheet plain = sheet("human", List.of(), List.of());
+        assertEquals(Optional.empty(), Creation.problem(clothed(plain, "head", new Garment("exile_core:clothes/cap", "red", "")), catalog()));
+        assertEquals(Optional.empty(), Creation.problem(clothed(plain, "cape", new Garment("exile_core:cloak", "", "minecraft:cross")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "hand", new Garment("exile_core:clothes/cap", "", "")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("a cap", "", "")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("exile_core:cap", "Red!", "")), catalog()));
+    }
+
+    private static Sheet clothed(Sheet s, String place, Garment g) {
+        return new Sheet(s.name(), s.species(), s.background(), s.boons(), s.flaws(), s.look(), Map.of(place, g));
+    }
+
+    @Test
     void capsAndUnknowns() {
         assertEquals(Optional.of("boons"), Creation.problem(sheet("human", List.of("diver", "night_eyes", "sure_footed"), List.of()), catalog()));
         assertEquals(Optional.of("boon"), Creation.problem(sheet("human", List.of("diver", "diver"), List.of("glass_bones")), catalog()));

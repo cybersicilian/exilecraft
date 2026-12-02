@@ -46,8 +46,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * Vanity: four places mirroring the armour column and a cape place, in every inventory menu (vanilla's, Exile's, a worn
  * backpack's), each view placing them by its {@link VanityLayout}. What is in them is drawn instead of the armour, but
  * it gives nothing. Cloaks are banners worn on the back: a banner and string make one, carrying the banner's colour and
- * pattern. Items tagged {@code exile_core:vanity_only} are cosmetics the gear rule keeps out of the armour slots:
- * equipping one puts it in its vanity place instead. Each place has a dye slot too ({@link Dyes}): what it holds
+ * pattern; clothes ({@link Clothes}) are worn in the other four. Items tagged {@code exile_core:vanity_only} are
+ * cosmetics the gear rule keeps out of the armour slots: equipping one puts it in its vanity place instead. Each place has a dye slot too ({@link Dyes}): what it holds
  * colours that row.
  */
 public final class Vanity {
@@ -82,6 +82,7 @@ public final class Vanity {
         ITEM_REG.register(modBus);
         SERIALIZERS.register(modBus);
         Dyes.init(modBus);
+        Clothes.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
             for (DyeColor c : DyeColor.values()) e.accept(CloakItem.of(c));
@@ -165,6 +166,16 @@ public final class Vanity {
     /** The cloak on {@code player}'s back, or empty. */
     public static ItemStack cape(Player player) { return player.getData(ITEMS.get()).get(Place.CAPE); }
 
+    /** Puts {@code stack} in a vanity place, as everyone sees it; returns what was there. */
+    public static ItemStack wear(ServerPlayer player, Place p, ItemStack stack) {
+        VanityItems items = player.getData(ITEMS.get());
+        ItemStack before = items.get(p);
+        items.set(p.ordinal(), stack);
+        broadcast(player);
+        player.inventoryMenu.broadcastChanges();
+        return before;
+    }
+
     /** Sends {@code player}'s vanity to everyone tracking them (the owner has it through the menu). */
     static void broadcast(ServerPlayer player) {
         PacketDistributor.sendToPlayersTrackingEntity(player, VanityPayload.of(player));
@@ -181,9 +192,7 @@ public final class Vanity {
         VanityItems items = player.getData(ITEMS.get());
         Consumer<ItemStack> toBag = s -> { if (!player.getInventory().add(s)) player.drop(s, false); };
         if (p != null && items.get(p).isEmpty()) {
-            items.set(p.ordinal(), moved);
-            broadcast(player);
-            player.inventoryMenu.broadcastChanges();
+            wear(player, p, moved);
             Cue.done(player.serverLevel(), player.blockPosition());
         } else {
             toBag.accept(moved);

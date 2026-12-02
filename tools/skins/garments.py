@@ -180,7 +180,11 @@ SLEEPER_HAIR_COLOURS: dict[str, str] = {
 
 
 def hair_tint(name: str) -> str:
-    mid = HAIR_COLOURS[name][0] if name in HAIR_COLOURS else SLEEPER_HAIR_COLOURS[name]
+    return tint_to(HAIR_COLOURS[name][0] if name in HAIR_COLOURS else SLEEPER_HAIR_COLOURS[name])
+
+
+def tint_to(mid: str) -> str:
+    """What a grey ramp is multiplied by for its mid shade to land on this colour."""
     return "".join(f"{min(255, round(int(mid[i:i + 2], 16) / 0x94 * 255)):02x}" for i in (0, 2, 4))
 
 

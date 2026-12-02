@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.vanity.client;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.cybersicilian.exile_core.vanity.CloakItem;
+import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityContainer;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
@@ -28,7 +29,8 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Client side of vanity: the slot frames in every inventory view ({@link InventoryViews}: vanilla's, Exile's, a worn
  * backpack's) for the vanity places and row dyes, their empty-slot tooltips, the strip they stand in right of Exile's
- * and the backpack's panels, the preview narrowed for the dye column on vanilla's screen, the cloak layer and its tint.
+ * and the backpack's panels, the preview narrowed for the dye column on vanilla's screen, the cloak
+ * and clothes layers and their tints.
  */
 public final class VanityClient {
     private VanityClient() {}
@@ -44,11 +46,16 @@ public final class VanityClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.AddLayers e) -> {
             for (PlayerSkin.Model model : e.getSkins()) {
-                if (e.getSkin(model) instanceof PlayerRenderer r) r.addLayer(new CloakLayer(r, e.getEntityModels()));
+                if (e.getSkin(model) instanceof PlayerRenderer r) {
+                    r.addLayer(new CloakLayer(r, e.getEntityModels()));
+                    r.addLayer(new ClothesLayer(r));
+                }
             }
         });
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register(
                 (stack, tint) -> tint == 0 ? CloakItem.color(stack).getTextureDiffuseColor() : 0xFFFFFFFF, Vanity.CLOAK.get()));
+        modBus.addListener((RegisterColorHandlersEvent.Item e) -> Clothes.ALL.forEach(i -> e.register((stack, tint) ->
+                tint == 0 && i.get().piece().cloth() ? 0xFF000000 | i.get().colour(stack) : 0xFFFFFFFF, i.get())));
         NeoForge.EVENT_BUS.addListener(VanityClient::frames);
         NeoForge.EVENT_BUS.addListener(VanityClient::emptyTooltip);
     }

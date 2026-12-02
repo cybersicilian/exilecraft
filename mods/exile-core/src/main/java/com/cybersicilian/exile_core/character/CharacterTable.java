@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
+import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.skills.SkillTable;
@@ -29,7 +30,9 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * The character tables (docs/characters.md), from {@code data/<ns>/exile/characters/}: {@code species.json}
  * ({@code {"species": [...]}}), {@code flaws.json} ({@code {"flaws": [...]}}, a flaw's {@code spares} the species that
  * can't take it) and {@code feats.json}
- * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table). Exile Core's files load
+ * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table) and {@code clothes.json}
+ * ({@code {"clothes": {"<background>": {"<vanity place>": {"item", "colour", "design"}}}}}, what the sheet starts each
+ * background's character in). Exile Core's files load
  * first; a data pack's entries join ours or replace them by id. Effects are written as:
  * <pre>{"attributes": [{"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_multiplied_total"}],
  *  "sickness": {"lung_sickness": 2}, "damage": {"#minecraft:is_fire": 1.5, "minecraft:cactus": 0},
@@ -41,6 +44,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private volatile Map<String, Species> species = Map.of();
     private volatile Map<String, Flaw> flaws = Map.of();
     private volatile Map<String, Effects> feats = Map.of();
+    private volatile Map<String, Map<String, Garment>> clothes = Map.of();
 
     private CharacterTable() { super(new Gson(), "exile/characters"); }
 
@@ -50,6 +54,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
 
     /** The levers of a feat from the feats table; {@link Effects#NONE} when it has none here (its code is its own). */
     public static Effects feat(String id) { return INSTANCE.feats.getOrDefault(id, Effects.NONE); }
+
+    /** What a background's people wear in their vanity places, by place. */
+    public static Map<String, Garment> clothes(String background) { return INSTANCE.clothes.getOrDefault(background, Map.of()); }
 
     /** The first species in the table: what a sheet starts on, and what characters from before species are. */
     public static String defaultSpecies() {
@@ -66,6 +73,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         Map<String, Species> sp = new LinkedHashMap<>();
         Map<String, Flaw> fl = new LinkedHashMap<>();
         Map<String, Effects> ft = new HashMap<>();
+        Map<String, Map<String, Garment>> cl = new HashMap<>();
         files.entrySet().stream()
                 .sorted(Comparator.comparing((Map.Entry<ResourceLocation, JsonElement> e) -> !e.getKey().getNamespace().equals(ExileCore.MODID))
                         .thenComparing(e -> e.getKey().toString()))
@@ -84,6 +92,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                         }
                         if (root.has("feats")) root.getAsJsonObject("feats").entrySet()
                                 .forEach(f -> ft.put(f.getKey(), effects(f.getValue().getAsJsonObject())));
+                        if (root.has("clothes")) root.getAsJsonObject("clothes").entrySet()
+                                .forEach(b -> cl.put(b.getKey(), garments(b.getValue().getAsJsonObject())));
                     } catch (RuntimeException ex) {
                         ExileCore.LOGGER.error("Bad character table {}: {}", e.getKey(), ex.getMessage());
                     }
@@ -91,6 +101,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         species = java.util.Collections.unmodifiableMap(sp);
         flaws = java.util.Collections.unmodifiableMap(fl);
         feats = Map.copyOf(ft);
+        clothes = Map.copyOf(cl);
         ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers", sp.size(), fl.size(), ft.size());
     }
 
@@ -100,6 +111,16 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         return new Species(str(o, "id"), str(o, "name"), str(o, "text"), str(o, "verb"), str(o, "verb_text"),
                 str(o, "price"), str(o, "price_text"), str(o, "culture"), effects(o.getAsJsonObject("effects")),
                 str(o, "kin"), regard, strings(o, "recommended"));
+    }
+
+    private static Map<String, Garment> garments(JsonObject o) {
+        Map<String, Garment> out = new LinkedHashMap<>();
+        o.entrySet().forEach(e -> {
+            if (!Garment.PLACES.contains(e.getKey())) throw new IllegalArgumentException("no vanity place " + e.getKey());
+            JsonObject g = e.getValue().getAsJsonObject();
+            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design")));
+        });
+        return Map.copyOf(out);
     }
 
     /** Reads a lever set; null or empty is {@link Effects#NONE}. */

@@ -439,8 +439,8 @@ def write_vanity(idx):
     """Items the vanity rows name: the gear rule keeps them out of armour slots, in vanity slots (Exile Core)."""
     ids = sorted({i for pat, change, act, gate, rep, notes in ITEMS if gate == VANITY for i in expand(idx, pat)})
     emit(os.path.join(CORE, "exile_core/tags/item/vanity_only.json"), js({
-        "_comment": "Fauna family: cosmetics worn only in vanity slots (tools/progression/generators/fauna).",
-        "values": [{"id": i, "required": False} for i in ids]}))
+        "_comment": "Cosmetics worn only in vanity slots: Exile Core's clothes and the fauna family's (tools/progression/generators/fauna).",
+        "values": ["#exile_core:clothes"] + [{"id": i, "required": False} for i in ids]}))
     return len(ids)
 
 

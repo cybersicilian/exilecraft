@@ -52,14 +52,14 @@ every wake and every new character, for mods that keep per-character state.
 ## The creation sheet
 
 Laid out as a party-RPG character creator (Ian, 1 Dec 2026: "more baldur's gate 3 esque", #1704). Page tabs across
-the top, **Species, Background, Traits, Look**; the page's choices in a ruled list on the left; the sleeper itself in
-the middle, standing on its pod's plinth in its look and at its species' height (drag to turn it; its head follows the
+the top, **Species, Background, Traits, Look, Clothes**; the page's choices on the left (a ruled list, or pictures); the sleeper itself in
+the middle, standing on its pod's plinth in its look and clothes and at its species' height (drag to turn it; its head follows the
 pointer), with the hovered choice written out under it; and its **character sheet** on the right, filling in as you
 choose: the name with a **Roll** button (a name from the species' people, `docs/naming.md`; a slender body draws a
 woman's name, a broad one a man's), the species' verb and price, the background's head start, kit, boon and flaw, the
-boons and flaws taken and the points left. Everything starts filled in (first species, first background, a rolled
+boons and flaws taken and the points left. Everything starts filled in (first species, first background, its clothes, a rolled
 look and name), so **Wake** works from any page; **Next** walks the pages in order, and **Roll all** draws a whole
-sleeper at random (species, background, traits within the budget, look and name). A player's first character is made
+sleeper at random (species, background and its clothes, traits within the budget, look and name). A player's first character is made
 in the pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene
 plays once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human
 in their own skin.
@@ -79,7 +79,8 @@ people are, with its number, in plain words. No jokes or aphorisms, and no desig
 chosen; the text under the figure is for the choice under the pointer.
 
 Code: `client/CreationScreen` (frame, tabs, columns), `Draft` (the choices so far), `Figure` (the sleeper on the
-plinth), `SheetPanel` (the character sheet), `LookPage`, and `PaperList` (a ruled list).
+plinth, and the small ones in the Look page's cells), `SheetPanel` (the character sheet), `LookPage`, `ClothesPage`,
+`ChoiceRows` (their words, swatches and pictures) and `PaperList` (a ruled list).
 
 ### The Look page
 
@@ -88,13 +89,26 @@ built here, and a built look replaces the account skin on that character for eve
 hand, wide or slim arms; the account's cape and elytra stay). The page starts on a rolled look in the species'
 palette; **Your own** keeps the account skin.
 
-A built look is a **body** (broad, or slender with the slim arms and a softer face), a **skin tone** and **eyes** from
-the species' palette, a **hair** style (or none) and its **colour**, and **clothes** (the common folk's six). Colours
-are swatches, styles step with arrows; every change shows on the figure at once. Changing species keeps the look and
-moves only a tone (and eyes) the new species can't wear.
+A built look is a **body** (broad, or slender with the slim arms and a softer face), a **skin tone** and **eyes**, and
+one part in each of the kit's **slots** (Ian, 2 Dec 2026: "we need more character customization options"):
 
-**Species palettes** (#1647, colour half): Humans and Smallfolk wear the six common tones with brown, blue or green
-eyes. Every other species has a palette of its own, two or three tones and two eye colours: Mosskin moss, lichen and
+| Slot | Parts | Colours | Who |
+|---|---|---|---|
+| Hair | 34 and none | 27 | anyone |
+| Beard | 14 and none | the hair's, or any of them | anyone |
+| Ears, Horns, Tail, Back | 11, 12, 10, 11 and none | the skin's, or 14 inks | the species they suit |
+| Face | 23 and none (muzzles, beaks, tusks, freckles, scales) | the skin's, or 14 inks | by part |
+| Markings | 31 and none | the skin's, or 14 inks | by part |
+| Scars, Tattoos, Make-up, Face paint | 13, 12, 8, 13 and none | inks (scars have none) | anyone |
+| Odd eye | left or right | the eye colours | anyone |
+| Outfit | 32 (Exile Legends adds 3) | its own | anyone |
+
+A slot is a word at the top of the page; its parts are pictures of this sleeper wearing each, then their colours. Eyes
+are 22: a tone's own, and the common ones any tone may have. Every change shows on the figure at once. Changing
+species keeps the look and drops only what the new species can't wear.
+
+**Species palettes** (#1647): Humans and Smallfolk wear the six common tones. Every other species has a palette of its
+own, two or three tones and the eyes they are drawn with: Mosskin moss, lichen and
 fern; Wrought brass, copper and gunmetal with lamp or glass eyes; Tidekin tide, kelp and pearl; Starborn starlit,
 moonpale and dawn; Duskfolk ash, dusk and umber with pale eyes; Cinderborn cinder, ember and slag with ember eyes;
 Graven granite, sandstone and basalt; Shardborn quartz, amethyst and jade; Deep Ones abyss and brine; Kobolds rust and
@@ -103,16 +117,57 @@ sallow. The second sixteen: Grimalkins tabby, smoke and calico; Aerieborn plume,
 bogwater and treefrog; Aurochs roan, dun and pitch; Coilkin adder, coral and sand viper; Drakekin wyrm red, green and
 white; Mantlefolk octopus, cuttle and ink; Myrmids carapace, chitin and honeypot; Barrowkin wrappings and bog tan;
 Gravewoken wan and lividity; Smokeborn fog, char and blue smoke; Fellborn hellred, bruise and bile; Fenhulks fen and
-peat; Torfolk tor, heather and red clay; Scentfolk jackal and brindle; Runehands anvil and ruddy. Features beyond
-colour (ears, gills, horns, snouts, wings, tails) are still #1647.
+peat; Torfolk tor, heather and red clay; Scentfolk jackal and brindle; Runehands anvil and ruddy. A
+species' ears, horns, tails, fins, snouts and shells are parts only it (or the species like it) is offered.
 
-How it works: the look is `Appearance` (pure, `libs/exile-rules/.../character/`), kept in the character attachment
-(saved, and synced to everyone who sees the player) and carried on the sheet. The kit it is built from is
-`LookKit`, read from `assets/<ns>/exile_appearance/*.json` (tables merge); `python3 tools/skins/build.py` writes
-Exile Core's (`sleepers.json`) and the species bodies (`textures/entity/sleeper/body/`), reusing the townsfolk's
-bodies, hair and clothes from Exile Commons. A look becomes `Layers` (body, clothes, tinted hair) and is baked into one
-texture by `look/client/LookBaker`, the same baker townsfolk use; `SleeperSkinMixin` hands it to
-`AbstractClientPlayer#getSkin`. A look the kit can't draw (a resource pack without it) falls back to the own skin.
+How it works: the look is `Appearance` (pure, `libs/exile-rules/.../character/`: a body and a `Pick` per slot), kept in
+the character attachment (saved, and synced to everyone who sees the player) and carried on the sheet. A look saved
+before slots reads as `Appearance.beforeSlots`. The kit it is built from is `LookKit`, read from
+`assets/<ns>/exile_appearance/*.json` (tables merge: a mod adds parts to a slot, or a slot):
+
+- `tones`: `id, name, swatch, light` (its lightest shade), `species`, `eyes`, `body` (a texture with `{eyes}` and `{sex}` in it).
+- `palettes`: name to `{id, name, colour, tint, common}`; `iris`: the texture a common eye colour is painted with.
+- `slots`: `id, name, palette, follows` (a slot, or `tone`: whose colour a pick without one takes), `required`,
+  `slender` and `broad` (how often a roll fills it), `z` (painting order), `view` (`head`, `body`, `back`: its pictures).
+- `parts`: `id, name, slot, species` (none: any), `layers` (`texture`, `slim`, `tint`: `none`, `colour` or `tone`) and
+  `shape` (`id`, `layers`): its boxes.
+
+A look becomes `Layers` and is baked into one texture by `look/client/LookBaker`, the same baker townsfolk use;
+`SleeperSkinMixin` hands it to `AbstractClientPlayer#getSkin`. A look the kit can't draw (a resource pack without it)
+falls back to the own skin. `python3 tools/skins/build.py` draws all of it (`features.py`, `hair_art.py`,
+`body_parts.py`; `--check` in CI) and writes `sleepers.json`.
+
+### Boxes
+
+Ian, 2 Dec 2026: "better assets for this, and consider 3d layers". What stands clear of the body is boxes on the player
+model's bones, with a texture of their own, in the part's colours:
+
+- **A look's** (`character/client/FeatureLayer`): hair that hangs or stands, beards, ears, horns, muzzles, tails,
+  fins. Long ones sway. A hat or helmet hides the hair over the crown; a cloak or elytra hides what is on the back.
+- **Clothes'** (`vanity/client/ClothesLayer`): a garment's texture is a shell on the body, its overlay a layer half a
+  pixel thick with walls round every edge, and its boxes brims, collars, skirts, pouches.
+
+`assets/<ns>/exile_shapes/*.json` holds them: `"<path>": {"wide": [{bone, at, size, uv, grow, pivot, turn, sway}],
+"slim": [...]}`, in the model's pixels. `look/client/Shapes` reads it, `look/client/WornMesh` builds one mesh per shape
+and draws it in the wearer's pose. The skin's own overlays are thick in the world by 3D Skin Layers (in the pack) and
+on the creation figure by `WornMesh.overlays`. `tools/skins/preview.py` draws the same mesh for review.
+
+### The Clothes page
+
+Ian, 2 Dec 2026: "more cosmetic options please which the player starts with in their vanity slots". The page picks what
+the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/README.md` § Vanity): head (15), chest
+(17), legs (9), feet (7) and a cloak, each in its own colour or any of the 16 dyes, the cloak with any of the loom's
+designs that need no pattern item. It starts on the background's clothes (`exile/characters/clothes.json`) and follows
+the background until something is picked; **Roll clothes** draws some at random.
+
+They are looks only: items in the vanity places, drawn over armour, giving nothing. The sheet's are given once, into
+empty places (`Wardrobe.dress`). A lost one is remade: a cap, a shirt, trousers or shoes on the stump, then any other
+of its place at Chipped's workbench; a dye recolours it (`exile_core:dye_clothes`). Using one puts it on.
+
+`Garment` (pure) is an item, a colour and a design per place on the `Sheet`. What may be picked is the item tags
+`exile_core:starting_clothes/<place>` and the banner pattern tag `exile_core:starting_designs`: a pack adds to them.
+The items are read from `exile_core/clothes.json` in the jar (`vanity/Clothes`), drawn and written by
+`tools/skins/clothes.py`.
 
 **Points.** A boon is any feat from the feats table and costs one point; each flaw gives one. Humans start with one
 point. At most two boons and two flaws. A flaw must act in play (no text-only flaws) and bite the species that takes it
@@ -182,7 +237,7 @@ body trait, and its price is how townsfolk first take it.
 The Hush and the Biters have no playable race: they are not peoples. Older species have small likings of their own:
 Tidekin +10 with the Deep Ones' envoy, Mosskin +10 with the Umvuthana's, Duskfolk and Graven +10 with the kobolds'.
 
-Each species has a palette of its own on the Look page (below); features beyond colour wait on #1647.
+Each species has a palette of its own on the Look page (below); and the parts it alone can wear.
 
 ### Prejudice
 
@@ -412,8 +467,9 @@ are asked for by feat id where they act.
 
 - No boot or GameTest has run yet; the checks for the second sixteen, the kits, the ★, and the boons and flaws are listed on
   #1645.
-- Species differ by colour (their palettes), and Smallfolk and Torfolk by scale; ears, gills, horns, snouts, wings and
-  tails are #1647.
+- The Look and Clothes pages, the boxes and the clothes are built and unit tested but have not been seen in the game
+  (#1645).
+- A look can't be changed after creation, and the first-person arm shows the look but not a sleeve.
 - The register lists sleepers by name; it doesn't show their figures.
 - Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
   credit by `Characters.id`.

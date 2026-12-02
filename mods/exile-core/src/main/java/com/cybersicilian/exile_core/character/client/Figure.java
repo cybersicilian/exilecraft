@@ -1,8 +1,16 @@
 package com.cybersicilian.exile_core.character.client;
 
+import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.look.LookKit;
+import com.cybersicilian.exile_core.look.client.WornMesh;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
+import com.cybersicilian.exile_core.vanity.client.CloakLayer;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.AnimationUtils;
@@ -11,6 +19,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.DefaultPlayerSkin;
@@ -18,12 +27,14 @@ import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The sleeper as it will wake, standing on the pod's plinth in the middle of the creation sheet: the player model in
- * the built look (or the account's own skin), at its species' height, breathing, its head following the pointer.
- * Dragging turns it. Drawn as the inventory draws the player, but from the model alone, so nothing the awake body
- * wears or holds shows on a new sleeper.
+ * the built look (or the account's own skin) and the clothes picked, at its species' height, breathing, its head
+ * following the pointer. Dragging turns it. Drawn as the inventory draws the player, but from the model alone, so
+ * nothing the awake body wears or holds shows on a new sleeper. The Look page's cells are small ones ({@link #cell}).
  */
 final class Figure {
     /** Blocks from the feet to the top of the head of a Human (the player model at the player renderer's scale). */
@@ -31,14 +42,18 @@ final class Figure {
     private static PlayerModel<LivingEntity> wide, slim;
     /** Degrees the figure is turned from facing the viewer; dragging changes it. */
     float yaw = -20;
+    /** The look last drawn and its overlays as a mesh. */
+    private Appearance meshed;
+    private @Nullable WornMesh overlays;
 
-    /** The texture and arms the figure wears for a draft: its built look, else the account's own skin. */
-    record Skin(ResourceLocation texture, boolean slim) {}
+    /** A body to draw: its texture and arms, its overlays as a mesh (null for the model's flat ones), and its boxes. */
+    private record Body(ResourceLocation texture, boolean slim, @Nullable WornMesh overlays, List<LookKit.Worn> shapes) {}
 
-    static Skin skin(Draft draft) {
+    /** A look's body, with {@code overlays} if it is a built one, else the account's own skin. */
+    private static Body body(Appearance look, @Nullable WornMesh overlays) {
         PlayerSkin own = ownSkin();
-        return SleeperSkins.texture(draft.look, own.texture()).map(t -> new Skin(t, draft.look.slender()))
-                .orElseGet(() -> new Skin(own.texture(), own.model() == PlayerSkin.Model.SLIM));
+        return SleeperSkins.texture(look, own.texture()).map(t -> new Body(t, look.slender(), overlays, SleeperSkins.shapes(look)))
+                .orElseGet(() -> new Body(own.texture(), own.model() == PlayerSkin.Model.SLIM, null, List.of()));
     }
 
     /** The account's own skin, as the tab list has it (never a sleeper's built look). */
@@ -50,16 +65,55 @@ final class Figure {
     }
 
     /**
-     * Draws the figure with its feet at ({@code cx}, {@code feetY}), a Human standing {@code tall} pixels, scaled by the
-     * species' {@code scale}; {@code mx}/{@code my} is the pointer the head follows.
+     * Draws a look in its clothes with its feet at ({@code cx}, {@code feetY}), a Human standing {@code tall} pixels,
+     * scaled by the species' {@code scale}; {@code mx}/{@code my} is the pointer the head follows.
      */
-    void render(GuiGraphics g, Skin skin, int cx, int feetY, int tall, float scale, int mx, int my, float age) {
+    void render(GuiGraphics g, Appearance look, Map<Place, ItemStack> clothes, int cx, int feetY, int tall, float scale,
+                int mx, int my, float age) {
         plinth(g, cx, feetY, tall);
-        PlayerModel<LivingEntity> model = model(skin.slim());
-        float px = tall / HEIGHT * scale;
+        if (!look.equals(meshed)) {
+            meshed = look;
+            overlays = SleeperSkins.image(look, ownSkin().texture()).map(i -> WornMesh.overlays(i, look.slender())).orElse(null);
+        }
         int headY = (int) (feetY - tall * scale * 0.9f);
-        pose(model, age, Mth.clamp((mx - cx) / 60f, -0.8f, 0.8f), Mth.clamp((my - headY) / 90f, -0.5f, 0.5f));
+        draw(g, body(look, overlays), clothes, cx, feetY, tall / HEIGHT * scale, yaw, Mth.clamp((mx - cx) / 60f, -0.8f, 0.8f),
+                Mth.clamp((my - headY) / 90f, -0.5f, 0.5f), age);
+    }
 
+    /** What a cell shows of a look ({@code LookKit.Slot#view}): pixels a block is drawn at and the height at its middle. */
+    private enum View {
+        HEAD(1.35f, 1.66f, -28), BODY(0.5f, 0.93f, -24), BACK(0.56f, 0.98f, 150);
+
+        private final float zoom, middle, yaw;
+
+        View(float zoom, float middle, float yaw) {
+            this.zoom = zoom;
+            this.middle = middle;
+            this.yaw = yaw;
+        }
+
+        static View of(String id) {
+            return switch (id) {
+                case "head" -> HEAD;
+                case "back" -> BACK;
+                default -> BODY;
+            };
+        }
+    }
+
+    /** Draws the part of a look a slot is seen on in a cell at ({@code x}, {@code y}). */
+    static void cell(GuiGraphics g, Appearance look, String slotView, int x, int y, int w, int h) {
+        View v = View.of(slotView);
+        float px = h * v.zoom;
+        g.enableScissor(x, y, x + w, y + h);
+        draw(g, body(look, null), Map.of(), x + w / 2f, y + h / 2f + v.middle * px, px, v.yaw, 0, 0, 0);
+        g.disableScissor();
+    }
+
+    private static void draw(GuiGraphics g, Body b, Map<Place, ItemStack> clothes, float cx, float feetY, float px, float yaw,
+                             float headYaw, float headPitch, float age) {
+        PlayerModel<LivingEntity> model = model(b.slim());
+        pose(model, age, headYaw, headPitch);
         PoseStack pose = g.pose();
         pose.pushPose();
         pose.translate(cx, feetY, 150);
@@ -71,11 +125,27 @@ final class Figure {
         pose.scale(0.9375f, 0.9375f, 0.9375f);
         pose.translate(0, -1.501f, 0);
         Lighting.setupForEntityInInventory();
-        model.renderToBuffer(pose, g.bufferSource().getBuffer(RenderType.entityTranslucent(skin.texture())),
-                LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        worn(pose, g.bufferSource(), model, b, clothes, age);
         g.flush();
         Lighting.setupFor3DItems();
         pose.popPose();
+    }
+
+    private static void worn(PoseStack pose, MultiBufferSource buffer, PlayerModel<LivingEntity> model, Body b,
+                             Map<Place, ItemStack> clothes, float age) {
+        int light = LightTexture.FULL_BRIGHT, overlay = OverlayTexture.NO_OVERLAY;
+        if (b.overlays() != null) {
+            for (ModelPart p : new ModelPart[] {model.hat, model.jacket, model.rightSleeve, model.leftSleeve, model.rightPants,
+                    model.leftPants}) p.visible = false;
+        }
+        model.renderToBuffer(pose, buffer.getBuffer(RenderType.entityTranslucent(b.texture())), light, overlay);
+        if (b.overlays() != null) b.overlays().draw(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(b.texture())), model,
+                age, 0, false, light, overlay);
+        ItemStack cloak = clothes.getOrDefault(Place.CAPE, ItemStack.EMPTY);
+        FeatureLayer.draw(pose, buffer, model, b.shapes(), b.slim(), new FeatureLayer.Hidden(
+                ClothesLayer.coversCrown(clothes.getOrDefault(Place.HEAD, ItemStack.EMPTY)), !cloak.isEmpty()), age, 0, light, overlay);
+        clothes.values().forEach(s -> ClothesLayer.draw(pose, buffer, model, s, b.slim(), age, 0, light));
+        if (!cloak.isEmpty()) CloakLayer.still(pose, buffer, light, cloak);
     }
 
     /** The pod's floor: a dark ellipse of shadow under the feet. */

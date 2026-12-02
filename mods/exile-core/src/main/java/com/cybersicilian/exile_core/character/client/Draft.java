@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile.rules.names.Sex;
@@ -9,14 +10,26 @@ import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.BackgroundLine;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import com.cybersicilian.exile_core.character.CharacterNet.SpeciesLine;
+import com.cybersicilian.exile_core.character.Wardrobe;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BannerPattern;
 
 /**
  * The sleeper being made (docs/characters.md, The creation sheet): every choice so far, shared by the sheet's pages,
@@ -30,6 +43,10 @@ final class Draft {
     BackgroundLine background;
     final Set<String> boons = new LinkedHashSet<>(), flaws = new LinkedHashSet<>();
     Appearance look;
+    /** The clothes picked, by vanity place ({@link Garment#PLACES}); the background's until one is. */
+    private Map<String, Garment> clothes = Map.of();
+    private boolean dressed;
+    private Map<Place, ItemStack> worn;
     String name;
     /** The last rolled name: while the sheet still holds it, a new species or body rolls one to match. */
     private String lastRoll = "";
@@ -39,6 +56,7 @@ final class Draft {
         species = view.species().isEmpty() ? null : view.species().get(0);
         background = view.backgrounds().isEmpty() ? null : view.backgrounds().get(0);
         look = kit().roll(speciesId(), rng);
+        redress();
         name = rollNameFor();
     }
 
@@ -57,6 +75,7 @@ final class Draft {
         background = view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().orElse(background);
         flaws.remove(background.flaw());
         boons.remove(background.boon());
+        redress();
     }
 
     /** Whether a background suits the species picked. */
@@ -68,7 +87,52 @@ final class Draft {
         if (bodyChanged) renameIfRolled();
     }
 
-    void rollLook() { look = kit().roll(speciesId(), rng); }
+    void rollLook() { look(kit().roll(speciesId(), rng)); }
+
+    /** What is worn in a vanity place, {@link Garment#NONE} when nothing is. */
+    Garment garment(Place place) { return clothes.getOrDefault(Wardrobe.id(place), Garment.NONE); }
+
+    void garment(Place place, Garment g) {
+        Map<String, Garment> next = new HashMap<>(clothes);
+        if (g.isNone()) next.remove(Wardrobe.id(place));
+        else next.put(Wardrobe.id(place), g);
+        clothes(next);
+        dressed = true;
+    }
+
+    /** The clothes as the items they will be. */
+    Map<Place, ItemStack> worn() {
+        if (worn == null) worn = Wardrobe.stacks(clothes, registries());
+        return worn;
+    }
+
+    static RegistryAccess registries() { return Minecraft.getInstance().getConnection().registryAccess(); }
+
+    private void clothes(Map<String, Garment> next) {
+        clothes = Map.copyOf(next);
+        worn = null;
+    }
+
+    /** The background's clothes, unless others were picked. */
+    private void redress() {
+        if (!dressed && background != null) clothes(background.clothes());
+    }
+
+    /** Clothes at random, in any colour: something on most places, a cloak on some. */
+    void rollClothes() {
+        dressed = true;
+        Map<String, Garment> next = new HashMap<>();
+        for (Place place : Place.values()) {
+            List<Item> from = Wardrobe.choices(place);
+            if (from.isEmpty() || rng.nextInt(100) >= (place == Place.CAPE ? 25 : place == Place.HEAD ? 55 : 85)) continue;
+            Item item = from.get(rng.nextInt(from.size()));
+            String colour = Wardrobe.dyeable(item) && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
+            var designs = place == Place.CAPE ? Wardrobe.designs(registries()) : List.<Holder<BannerPattern>>of();
+            String design = designs.isEmpty() ? "" : designs.get(rng.nextInt(designs.size())).getRegisteredName();
+            next.put(Wardrobe.id(place), new Garment(BuiltInRegistries.ITEM.getKey(item).toString(), colour, design));
+        }
+        clothes(next);
+    }
 
     void rollName() { name = rollNameFor(); }
 
@@ -84,7 +148,7 @@ final class Draft {
         return lastRoll;
     }
 
-    /** A whole sleeper at random: species, background, traits within the budget, look and name. */
+    /** A whole sleeper at random: species, background (and its clothes), traits within the budget, look and name. */
     void rollAll() {
         if (!view.species().isEmpty()) species = view.species().get(rng.nextInt(view.species().size()));
         if (!view.backgrounds().isEmpty()) background = view.backgrounds().get(rng.nextInt(view.backgrounds().size()));
@@ -101,6 +165,8 @@ final class Draft {
         int boonCount = Math.min(Math.min(view.maxBoons(), boonPool.size()), Math.max(0, budget()));
         for (int i = 0; i < boonCount; i++) boons.add(boonPool.get(i).id());
         look = kit().roll(speciesId(), rng);
+        dressed = false;
+        redress();
         name = rollNameFor();
     }
 
@@ -136,7 +202,7 @@ final class Draft {
     }
 
     Sheet sheet() {
-        return new Sheet(name, species.id(), background.id(), List.copyOf(boons), List.copyOf(flaws), look);
+        return new Sheet(name, species.id(), background.id(), List.copyOf(boons), List.copyOf(flaws), look, clothes);
     }
 
     Optional<Line> feat(String id) { return find(view.feats(), id); }
