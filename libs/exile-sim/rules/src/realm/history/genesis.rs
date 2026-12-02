@@ -157,8 +157,8 @@ impl<'a> Draft<'a> {
         let age = 100 + self.pick(id.v, 2, 80);
         let sex = self.coin(0, id.v, 3);
         let ruler = self.person(id, -age, sex, cu, &mut names);
-        // The Java gives both the ruler's sex, and the port keeps to it until #1765 settles it in both.
-        let spouse = self.person(id, -age + 8, sex, cu, &mut names);
+        let spouse_sex = if sex == Sex::Female { Sex::Male } else { Sex::Female };
+        let spouse = self.person(id, -age + 8, spouse_sex, cu, &mut names);
         for (p, wed) in [(ruler, spouse), (spouse, ruler)] {
             self.people.entry(p).and_modify(|p| p.spouse = Some(wed));
         }

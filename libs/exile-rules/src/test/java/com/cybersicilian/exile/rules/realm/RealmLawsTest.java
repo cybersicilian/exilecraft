@@ -31,6 +31,33 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Laws the review of #1419 pinned: sides never allied, coins never made, everyone named. */
 class RealmLawsTest {
     @Test
+    void foundingCouplesAndParentageMatch() {
+        for (int seed = 0; seed < 20; seed++) {
+            List<Person> people = RealmFixture.setup(seed, 40).genesis().people();
+            Map<PersonId, Person> byId = new HashMap<>();
+            people.forEach(p -> byId.put(p.id(), p));
+            long couples = 0;
+            for (Person p : people) {
+                if (p.spouse().isPresent()) {
+                    Person spouse = byId.get(p.spouse().orElseThrow());
+                    assertNotNull(spouse);
+                    assertEquals(Optional.of(p.id()), spouse.spouse());
+                    assertNotEquals(p.sex(), spouse.sex());
+                    couples++;
+                }
+                if (p.mother().isPresent()) {
+                    Person mother = byId.get(p.mother().orElseThrow());
+                    Person father = byId.get(p.father().orElseThrow());
+                    assertEquals(Person.Sex.FEMALE, mother.sex());
+                    assertEquals(Person.Sex.MALE, father.sex());
+                    assertEquals(Optional.of(father.id()), mother.spouse());
+                }
+            }
+            assertEquals(24, couples);
+        }
+    }
+
+    @Test
     void aDefendersAllyBoundToAnAttackersAllyStaysHome() {
         Hand h = new Hand(config(1), 4);
         HouseId a = h.house(SETTLER);

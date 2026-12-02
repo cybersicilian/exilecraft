@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **#1765 founding spouse fix is in progress:** Java and Rust assign opposite sexes and a Java regression checks couples and parentage. Golden fixtures and tests still need regeneration and verification; this sandbox cannot write the required build-slot queue under `~/.cache/exile-build-slots`. An earlier attempt is recorded in handoff h-35357d.
+
 2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says.
 
 2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
