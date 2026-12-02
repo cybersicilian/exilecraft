@@ -53,7 +53,7 @@ or presses any key they were not already holding.
 mod's `Merchant` that opens the vanilla screen; villagers become Commons townspeople in the pack), by a Terraria-style shop: a grid of tiles, "For sale"
 then "Will buy" (offers that pay coins), five to a row, each tile the item with its price under it as coin icons
 with counts (Ian: icons, not letters; the two largest coins on the tile, every coin in the tooltip's price line,
-`shop/client/CoinLine`). Barter goods (the book for an enchanted book) show as small icons beside the coins. The
+`shop/client/ShopDraw.coinLine`, an `IconLine`). Barter goods (the book for an enchanted book) show as small icons beside the coins. The
 window shrinks to the shop's offers, up to five rows, and scrolls past that.
 
 - **Click** a tile to trade once; **shift-click** to trade as many times as the purse, goods, stock and room allow

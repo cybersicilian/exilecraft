@@ -41,6 +41,8 @@ How, as agents' defaults:
   skill's, the perk's, the Tinkers modifier's) before drawing one; two meanings never share one.
 - Text stays where the words are the thing: names, letters, lore, the Systema, a rule with no shorter form.
 - Every icon has a hover that names it, and colour is never its only tell.
+- **On a tooltip** the line stays written as words (searches find it) and Exile Core's `ui/client/IconLine.swap` draws
+  icons in its place; Alt names them. A figure sits on its icon or beside it; a rule no icon can say keeps its words.
 
 Where the pack falls short today: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733).
 

@@ -61,9 +61,6 @@ public final class Shop {
     }
 
     public static void init(IEventBus modBus) {
-        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
-            com.cybersicilian.exile_core.shop.client.ShopClient.initMod(modBus);
-        }
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Trade.TYPE, Trade.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) trade(p, msg.offer, msg.batch);

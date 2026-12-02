@@ -11,7 +11,8 @@
     "FurLinedFreezeMixin"
   ],
   "client": [
-    "client.ArmorLookLayerMixin"
+    "client.ArmorLookLayerMixin",
+    "client.ModifierIconManagerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

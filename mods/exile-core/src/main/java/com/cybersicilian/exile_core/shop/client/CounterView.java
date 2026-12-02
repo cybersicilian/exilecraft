@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.shop.client;
 
 import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.ShopCounter;
+import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
@@ -88,7 +89,7 @@ final class CounterView {
         Component name = Component.translatable("exile_core.shop.counter");
         g.drawString(font, name, x, y + 2, ShopDraw.TEXT, false);
         long credit = credit();
-        if (credit > 0) ShopDraw.draw(g, font, ShopDraw.coins(credit, 4), x + font.width(name) + 5, y + 2);
+        if (credit > 0) IconLine.draw(g, font, ShopDraw.coins(credit, 4), x + font.width(name) + 5, y + 2);
         boolean live = !empty();
         Button over = buttonAt(mouseX, mouseY, x, y, w);
         button(g, font, Component.translatable("exile_core.shop.sell"), sellX(x, w), y, SELL_W, live && credit > 0, over == Button.SELL);
@@ -135,7 +136,7 @@ final class CounterView {
             out.add(Either.left(Component.translatable("exile_core.shop.wont_buy").withStyle(ChatFormatting.RED)));
         } else {
             boolean market = kind == CounterTrade.MARKET;
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.sells_for"), q.copperAt(s.index),
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.sells_for"), q.copperAt(s.index),
                     market ? GOLD : GREEN)));
             if (market) out.add(Either.left(Component.translatable("exile_core.shop.market").withStyle(ChatFormatting.GOLD)));
         }
@@ -147,11 +148,11 @@ final class CounterView {
     /** For a tile's tooltip when the counter holds credit: what it covers, what the purse pays, the change. */
     static void barterLines(List<Either<FormattedText, TooltipComponent>> out, long price, long credit) {
         if (credit <= 0 || price <= 0) return;
-        out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.counter_covers"), Math.min(price, credit), GOLD)));
+        out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.counter_covers"), Math.min(price, credit), GOLD)));
         if (price > credit) {
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.purse_pays"), price - credit, 0xFFAAAAAA)));
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.purse_pays"), price - credit, 0xFFAAAAAA)));
         } else if (credit > price) {
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.change"), credit - price, GREEN)));
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.change"), credit - price, GREEN)));
         }
     }
 }

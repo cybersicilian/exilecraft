@@ -15,12 +15,6 @@ public final class ShopClient {
 
     private ShopClient() {}
 
-    /** Mod-bus registrations (client only): the coin price line in shop tooltips. */
-    public static void initMod(net.neoforged.bus.api.IEventBus modBus) {
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent e) ->
-                e.register(CoinLine.class, CoinLine.Client::new));
-    }
-
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ShopClient::open);
     }

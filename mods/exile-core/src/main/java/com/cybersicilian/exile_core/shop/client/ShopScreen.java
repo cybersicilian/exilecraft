@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.Shop;
 import com.cybersicilian.exile_core.shop.ShopCounter;
 import com.cybersicilian.exile_core.shop.ShopPrice;
+import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
 import java.util.ArrayList;
 import java.util.List;
 import com.mojang.datafixers.util.Either;
@@ -252,16 +253,16 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     }
 
     /** A tile's label: its coins (two largest units), then barter goods as small icons. */
-    private static List<ShopDraw.Piece> label(MerchantOffer o, boolean out) {
-        if (out) return List.of(ShopDraw.Piece.text("sold", 0xFFE06060));
+    private static List<Piece> label(MerchantOffer o, boolean out) {
+        if (out) return List.of(Piece.text("sold", 0xFFE06060));
         boolean buys = ShopPrice.buysFromPlayer(o);
         long coins = buys ? ShopPrice.payout(o) : ShopPrice.coins(o);
-        List<ShopDraw.Piece> ps = new ArrayList<>(coins > 0 ? ShopDraw.coins(coins, 2) : List.of());
+        List<Piece> ps = new ArrayList<>(coins > 0 ? ShopDraw.coins(coins, 2) : List.of());
         List<ShopPrice.Good> goods = ShopPrice.goods(o);
         for (int i = buys ? 1 : 0; i < goods.size(); i++) {
             ItemStack g = goods.get(i).shown();
-            ps.add(ShopDraw.Piece.icon(g));
-            if (coins == 0 && goods.size() == 1) ps.add(ShopDraw.Piece.text("×" + g.getCount(), 0xFFFFFFFF));
+            ps.add(Piece.small(g));
+            if (coins == 0 && goods.size() == 1) ps.add(Piece.text("×" + g.getCount(), 0xFFFFFFFF));
         }
         return ps;
     }
@@ -311,14 +312,14 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         Screen.getTooltipFromItem(minecraft, shown).forEach(c -> out.add(Either.left(c)));
         shown.getTooltipImage().ifPresent(img -> out.add(Either.right(img)));
         if (buys) {
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.pays", o.getCostA().getCount()),
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.pays", o.getCostA().getCount()),
                     ShopPrice.payout(o), GRAY)));
         } else if (ShopPrice.coins(o) > 0) {
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.price"), ShopPrice.coins(o), GRAY)));
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.price"), ShopPrice.coins(o), GRAY)));
             CounterView.barterLines(out, ShopPrice.coins(o), credit);
             long spend = ShopPrice.spendable(inv, purse + credit);
             if (spend < ShopPrice.coins(o)) {
-                out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.purse"), spend, RED)));
+                out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.purse"), spend, RED)));
             }
         }
         List<Component> lines = new ArrayList<>();
