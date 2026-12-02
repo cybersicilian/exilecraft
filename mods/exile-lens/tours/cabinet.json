@@ -22,7 +22,7 @@
             "@data exile_core:bestiary_studies {\"exile_herbarium:stillafolium_cavernicola\":10,\"exile_herbarium:macrocystis_pyrifera\":4,\"exile_herbarium:quercus_robur\":10,\"exile_herbarium:sarracenia_antiqua\":7,\"exile_herbarium:papaver_rhoeas\":2,\"exile_herbarium:amanita_muscaria\":10,\"exile_herbarium:picea_abies\":10,\"exile_herbarium:helianthus_annuus\":10,\"exile_herbarium:parthenocissus_quinquefolia\":1,\"exile_herbarium:triticum_aestivum\":10,\"exile_lapidary:amethyst\":10,\"exile_lapidary:calcite\":4,\"exile_lapidary:diamond\":10,\"exile_lapidary:granite\":10,\"exile_lapidary:hematite_ore\":10,\"exile_lapidary:lapis_lazuli\":7,\"exile_lapidary:nether_quartz\":2,\"exile_lapidary:prismarine\":10}",
             "item replace entity @s weapon.mainhand with exile_core:artificers_bestiary"
           ],
-          "wait_ticks": 20
+          "wait_ticks": 400
         },
         {
           "commands": [

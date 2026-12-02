@@ -95,6 +95,12 @@ def number(text):
     return float(text) if "." in text else int(text or 0)
 
 
+def sentence(name):
+    """A page's name in sentence case: Fire Opal is listed as Fire opal."""
+    first, *rest = name.split()
+    return " ".join([first] + [w.lower() for w in rest])
+
+
 def plants(kept):
     genera = {r["genus"]: [r["kingdom"], r["class"], r["order"], r["family"]] for r in rows(HERE / "genera.csv")}
     out = {}
@@ -107,7 +113,7 @@ def plants(kept):
             page["items"] += [i for i in ids if i not in page["items"]]
             continue
         genus = r["taxon"].split()[0]
-        out[r["taxon"]] = {"id": "exile_herbarium:" + slug(r["taxon"]), "of": r["taxon"], "kind": r["kind"], "name": r["name"],
+        out[r["taxon"]] = {"id": "exile_herbarium:" + slug(r["taxon"]), "of": r["taxon"], "kind": r["kind"], "name": sentence(r["name"]),
                            "latin": r["taxon"], "lineage": genera[genus] + [genus, r["taxon"]], "hardness": 0, "act": 0, "items": ids,
                            "gem": "", "found": place(r["found"])}
     return list(out.values())
@@ -118,7 +124,7 @@ def minerals(kept):
     out = []
     for r in rows(HERE / "minerals.csv"):
         g = gems.get(r["id"], {}) if r["kind"] == "gem" else {}
-        name, family = r["name"] or g["name"], r["family"] or g["family"]
+        name, family = sentence(r["name"] or g["name"]), r["family"] or g["family"]
         family = "Other" if family == "single" else family.replace("_", " ").capitalize()
         page = {"id": "exile_lapidary:" + r["id"], "of": r["id"], "kind": r["kind"], "name": name,
                 "latin": formula(r["formula"] or g["formula"]),
