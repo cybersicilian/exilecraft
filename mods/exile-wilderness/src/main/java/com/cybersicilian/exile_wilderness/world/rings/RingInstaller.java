@@ -84,6 +84,9 @@ public final class RingInstaller {
         if (generator.getBiomeSource() instanceof RingBiomeSource existing) {
             rings = existing;
         } else {
+            // Sampled once while it is still the level's own source: Alex's Caves learns the seed and dimension of a
+            // climate map by finding the level that holds it, and never places its cave biomes in one it can't find.
+            generator.getBiomeSource().getNoiseBiome(0, 0, 0, level.getChunkSource().randomState().sampler());
             rings = new RingBiomeSource(generator.getBiomeSource(), seed, server.registryAccess()
                     .registryOrThrow(Registries.BIOME).getHolder(WildBiomes.BOUNDARY_SEA).orElse(null));
             generator.biomeSource = rings;

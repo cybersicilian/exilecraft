@@ -28,3 +28,8 @@
 	wandering_traders_sell_cabin_maps = false
 	# Its enchantments belong to its gear, which is cut (rule 6).
 	enchantments_in_loot = false
+
+[generation]
+	# The chat warning at every join names any pack with Tectonic. What kept the cave biomes out was our ring biome
+	# source hiding the level from the mod; RingInstaller lets it find the level first.
+	warn_generation_incompatibility = false

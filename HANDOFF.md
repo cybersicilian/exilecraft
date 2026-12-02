@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:46 MST, by claude-code: #1709: the sulphur shelf (exile_wilderness:sulphur_shelf, Laetiporus conifericola) is built: a bracket fungus that stands on log tops and creeps along dead wood, dressing on the Fogwood deadfall, food (its item is the b… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:51 MST, by local-agent-mode-eng-journal: Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Alex's Caves can find the overworld again; its Tectonic warning and Better Clouds' GPU message are off** ([#1812](https://github.com/cybersicilian/exilecraft/issues/1812)): `RingBiomeSource` hid the level from the mod, and 0 of 36,344 generated chunks held a cave biome; `RingInstaller` samples the climate map before wrapping it. Compiled, not booted; fresh-world check, CSC's notice and voice chat's macOS message are open there.
+
+2026-12-02: **Join chat is quieter** (Ian's screenshot; left: [#1808](https://github.com/cybersicilian/exilecraft/issues/1808)): First Aid's admin command list is off (`commandTipsEnabled`), its login line is cancelled (`mixin/compat/firstaid/client/LoginTipMixin`), and Enhanced Celestials' translation settings ship (`config/enhancedcelestials2core/translations.json`). The mixin is not compiled or seen in a client; it waits for the next build.
 
 2026-12-02: **Item cards show no sentences at rest; tips and screens are shorter** (Ian; [#1807](https://github.com/cybersicilian/exilecraft/issues/1807); [feedback.md](docs/feedback.md) § The look of a screen): prose waits for Alt (`CardFold`, `Prose`), 46 tips cut, tactical and atlas key help are hovers, the reckoning note is gone. Compiled, `ProseTest` passes; not seen in a client, not in the playtest jars.
 
@@ -155,6 +159,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#1808](https://github.com/cybersicilian/exilecraft/issues/1808): CSC's whitelist notice and other mods' join messages still show in chat.
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
@@ -179,7 +184,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - Static trees (#812): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) see the 2 Dec sweep in game ([#1375](https://github.com/cybersicilian/exilecraft/issues/1375) sepia fungus with it), [#1735](https://github.com/cybersicilian/exilecraft/issues/1735) trees built into structure templates.
 - [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry); [#1714](https://github.com/cybersicilian/exilecraft/issues/1714) gen_wake.py strips polished chalk's connected textures.
 - The sky over the globe ([docs/sky.md](docs/sky.md); done, not booted): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) boot and look check, [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) our night systems off the world clock, [#1691](https://github.com/cybersicilian/exilecraft/issues/1691) star drift through the year, Lantern's tilt option, other mods' suns.
-- [#1648](https://github.com/cybersicilian/exilecraft/issues/1648) Biome expansion (`docs/biome-expansion.md`): sub-issues #1653, #1657, #1659 (ten drafted, export check left; #1713 Fogwood fog and #1709 sulphur shelf built, not seen in game), #1661, #1663, #1667 to #1671; full line in [pack-state/81](docs/handoff/pack-state/81-moved-from-handoffmd-open-work-2026-12-02-biomes-and-globe.md).
 - The natural world, eleven additions ([list](docs/progression/design-calls-biomes.md)): 1776 to 1780, 1782 to 1785 on main (1783: generation in biome and look owed), GameTests (1776 and 1785 pass) and looks owed; 1775 spike written, not run, 1781 proved on its issue only, and 1782 its biome audit: [#1775](https://github.com/cybersicilian/exilecraft/issues/1775) to [#1785](https://github.com/cybersicilian/exilecraft/issues/1785).
 - [#1803](https://github.com/cybersicilian/exilecraft/issues/1803) The wilderness GameTest server cannot start (five ring-biome features name absent mods).
 - [#1631](https://github.com/cybersicilian/exilecraft/issues/1631) Ingredient roles (done, not booted; the boot looks for `Ingredient roles re-pointed` in the log): [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) oils, [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) saltpeters, [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) recipes before their reagent's act, [#1624](https://github.com/cybersicilian/exilecraft/issues/1624) one-ingredient recipes (conductor caps, Tinkers' feather), [#1187](https://github.com/cybersicilian/exilecraft/issues/1187) the glue pot can take hide glue.
@@ -227,6 +231,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1552](https://github.com/cybersicilian/exilecraft/issues/1552) Crime skills' new items: Firebomb, Fuse Trail and Plunder Sack, and the bonus stats that ride on them.
 - [#1553](https://github.com/cybersicilian/exilecraft/issues/1553) Crime skills' Legends pieces: First Pick, Trophy, Dread Name, Heirloom, Barrow King, Description, Stakeout and Trail.
 - [#1028](https://github.com/cybersicilian/exilecraft/issues/1028) Arcana: named cards and unravelling.
+- [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
 - Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
@@ -270,10 +275,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-02 13:46 MST** · claude-code · `h-e21024` — #1709: the sulphur shelf (exile_wilderness:sulphur_shelf, Laetiporus conifericola) is built: a bracket fungus that stands on log tops and creeps along dead wood, dressing on the Fogwood deadfall, food (its item is the block) and an Alchemy reagent; art in too… **Next:** See it in a client (game slot): shelves on Fogwood deadfall, eat one, the model and icon at 1x; then close #1709.
-- **2026-12-02 13:43 MST** · codex-mcp-client · `h-333361` — Audited #91: foundry and forge Chipped groups and menu exception already exist; corrected stale redwood documentation. **Next:** Resolve older #91 wood coverage against the 2026-12-01 vanilla-only decision; verify stone conversions in a client and audit remaining custom stone families.
-- **2026-12-02 13:29 MST** · local-agent-mode-eng-journal · `h-280332` — Item cards show no sentences at rest (CardFold + Prose: prose waits for Alt, figures and icons stay), 46 exile_core and exile_tinkers tips shortened (generators too), tactical and atlas key help moved to hovers, reckoning board note removed. **Next:** See folded cards in a client; shorten exile_tinkers modifier descriptions and frontier bestiary behaviours; a length check for new tips (#1807). **Issues:** opened #1807.
-- **2026-12-02 13:27 MST** · claude-code · `h-9b0cd6` — #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/peat_fibre ramps); ledger row; Blackmoss… **Next:** See the fen ground in a booted world (best with #1659/#1653's export). **Issues:** opened #1806; closed #1708.
+- **2026-12-02 13:51 MST** · local-agent-mode-eng-journal · `h-666f47` — Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run.
+- **2026-12-02 13:50 MST** · local-agent-mode-eng-journal · `h-148e68` — b54733a2: RingInstaller samples the climate map before wrapping it, so Alex's Caves can find the overworld (0 of 36,344 generated chunks held its biomes); its Tectonic warning off; Better Clouds' GPU message key corrected. **Next:** #1812: fresh-world check that cave biomes generate, CSC notice, voice chat macOS message (Ian's call). **Issues:** opened #1812.
+- **2026-12-02 13:46 MST** · claude-code · `h-e21024` — #1709: the sulphur shelf (Laetiporus) is built: a bracket fungus on log tops that creeps along dead wood, on the Fogwood deadfall; food and an Alchemy reagent. **Next:** see it in a client, then close #1709.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

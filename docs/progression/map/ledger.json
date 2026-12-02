@@ -12131,7 +12131,7 @@
 ["gear","creategoggles:modifier_remover","Modifier Remover","item",1,"Recipe off","hide","","","",""],
 ["gear","creategoggles:goggle","Goggle (model)","item",1,"Model","hide","","","",""],
 ["gear","mechanic:creategoggles:tinkers_goggles","Goggles as a Tinkers helmet modifier","mechanic",1,"A slotless Tinkers modifier that registers Create's goggle predicate","hook","","","","Exile Tinkers goggles modifier (#6)"],
-["gear","mechanic:bettercombat:weapon_attributes","Weapon attributes for Tinkers","mechanic",0,"Sword, dagger, cleaver (claymore), broad axe and minotaur axe (double axe), hand axe and mattock (axe), sledge hammer (hammer), kama (sickle), scythe, javelin (spear), war pick and battlesign (mace), swasher (sword)","retag","","","",""],
+["gear","mechanic:bettercombat:weapon_attributes","Weapon attributes for Tinkers","mechanic",0,"Sword, dagger, cleaver (claymore), broad axe and minotaur axe (double axe), hand axe and mattock (axe), sledge hammer (hammer), kama (sickle), scythe, javelin (spear), war pick and battlesign (mace), swasher (sword), throwing axe (axe), melting pan (mace), slime staffs (wand)","retag","","","",""],
 ["gear","mechanic:bettercombat:combat","Directional swings and combos","mechanic",0,"Kept as the melee feel; Blades, Blunt and Polearms train on hits","keep","","","",""],
 ["gear","mechanic:firstaid:body","Body parts (First Aid New)","mechanic",0,"The body system (#80): only the torso is fatal, max health uncapped and unscaled, no sleep healing, Core applies the injury penalties","config","","","",""],
 ["gear","firstaid:bandage","Bandage (First Aid)","item",null,"Second bandage","cut","","","","exile_core:bandage"],

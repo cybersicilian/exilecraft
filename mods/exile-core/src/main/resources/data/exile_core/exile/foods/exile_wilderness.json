@@ -6,7 +6,7 @@
     "fat": 0,
     "vitamins": 4,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   },
   "exile_wilderness:oyster": {
     "calories": 70,
@@ -15,7 +15,7 @@
     "fat": 0,
     "vitamins": 3,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   },
   "exile_wilderness:puffball": {
     "calories": 60,
@@ -24,7 +24,7 @@
     "fat": 0,
     "vitamins": 2,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   },
   "exile_wilderness:ink_cap": {
     "calories": 50,
@@ -33,7 +33,7 @@
     "fat": 0,
     "vitamins": 2,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   },
   "exile_wilderness:death_cap": {
     "calories": 60,
@@ -42,7 +42,7 @@
     "fat": 0,
     "vitamins": 2,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   },
   "exile_wilderness:truffle": {
     "calories": 110,
@@ -51,7 +51,7 @@
     "fat": 2,
     "vitamins": 3,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   },
   "exile_wilderness:urchin_roe": {
     "calories": 90,
@@ -69,6 +69,6 @@
     "fat": 0,
     "vitamins": 3,
     "tier": "raw",
-    "group": "root"
+    "group": "fruit"
   }
 }
