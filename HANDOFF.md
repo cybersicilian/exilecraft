@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:20 MST, by local-agent-mode-eng-journal: Full buildMods green at 1bd0b7fe (plus the uncommitted bestiary and Wilderness edits) and installed into fg27-test-all at 07:18: 435 jars, our 18, the data packs, shader zip and Tide compared equal. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:49 MST, by local-agent-mode-eng-journal: The lore and world simulation go to SpacetimeDB (Ian): docs/spacetime.md (07b58ac9) replaces the planned exile-realm-sim. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,19 +65,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **The lore and world simulation go to SpacetimeDB** (Ian: "shouldn't be a separate server, it should be Spacetime!"; epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442), [spacetime.md](docs/spacetime.md)): divided with the sandbox, rules ported to Rust, on Maincloud. **Design only; nothing built.** Until [#1756](https://github.com/cybersicilian/exilecraft/issues/1756) the Java rules are the truth.
+
 2026-12-02: **Townsfolk and other people are drawn by the character kit** (Ian: "use this character customizer engine for townsfolk, etc. too (and NPCs, etc. wherever possible)"; e85f0698, [#1749](https://github.com/cybersicilian/exilecraft/issues/1749); [townsfolk-and-merchants.md](docs/townsfolk-and-merchants.md) § Looks): townsfolk, travellers, the 13 specialists and shades are cast from the sleepers' look kit (32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742): 14 look slots, 48 clothes, 3D parts; unbooted too, [#1645](https://github.com/cybersicilian/exilecraft/issues/1645)) and wear 3D hair, hats and clothes (`FolkRenderer`, `FolkLayer`; tables and art in `tools/skins/folk*.py`). Builds and unit tests pass; not booted.
-
-2026-12-02: **The Wake Hall's library reads as a library, and its bays differ** (Ian; 4d3fb3a4, [#1521](https://github.com/cybersicilian/exilecraft/issues/1521); [DESIGN-CALLS.md](docs/progression/DESIGN-CALLS.md) § The library reads as a library): stalls, nooks and a loft (`foundry/WakeStalls`), four of every guide in uneven, mixed piles (`exile-rules` `Shelving`), a fate per cryopod and corner scenes (`WakeBays`), the walled-in supply barrels freed. New worlds only. Unit tests and both GameTests pass; seen only in offline renders with vanilla stand-ins, not in a client.
-
-2026-12-02: **No decor palette places a cut block** (Ian's yes; 51072aa2, closed [#1748](https://github.com/cybersicilian/exilecraft/issues/1748)): six Wilderness palettes swapped; `check_decor_palettes.py` reads the generated ledger and runs in `regen.sh --check`. New worlds only; not seen in a client.
-
-2026-12-02: **The Sunken Foundry uses the whole pack** (Ian; 23478dfa, [#1198](https://github.com/cybersicilian/exilecraft/issues/1198)): labyrinth rooms furnished by purpose from four decor palettes (`FoundrySuite`; `DecorPalettes` is Exile Core's now), twelve loot tables by place at Acts 1, 4 and 5 from `tools/progression/site_loot.py`. New worlds only. Builds; Foundry GameTests pass, two others fail ([#1746](https://github.com/cybersicilian/exilecraft/issues/1746), [#1556](https://github.com/cybersicilian/exilecraft/issues/1556)); not seen in a client.
 
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); 07:18, from 1bd0b7fe plus the bestiary and Wilderness edits uncommitted then; full `buildMods`, 435 jars, ours compared equal; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 69 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 70 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -98,6 +94,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1629](https://github.com/cybersicilian/exilecraft/issues/1629) small: one client look at latitude, longitude and altitude on BetterF3 and vanilla F3, the Ledger and the obituary, in the overworld, a lower layer, the Welkin and the End; done with screenshots.
 - Agents (one game slot): [#1469](https://github.com/cybersicilian/exilecraft/issues/1469) small: boot Monster Expansion (mixins apply, the seven creatures spawn, a roll evades), then regen the index-backed outputs; then [#1470](https://github.com/cybersicilian/exilecraft/issues/1470) medium: its gear as Tinkers prefabs.
 - Agents (one game slot): [#1551](https://github.com/cybersicilian/exilecraft/issues/1551) small: one boot checks the disc world (the coast, the crossing over the south pole at 10,019 by boat, swimming and elytra, scaled borders, Twilight Forest 1:8, Sealed Gate eyes, `/locate`); done when its boxes are ticked.
+- Agents: [#1753](https://github.com/cybersicilian/exilecraft/issues/1753) small (no game; needs rustup): the SpacetimeDB spike; done when docs/spacetime.md § Checked, and not, has its answers. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754) large beside it: the realm rules in Rust; done when `cargo test` gives the Java's events.
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first, no game): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
@@ -169,6 +166,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
 - [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) Systema: re-run the creature audit with `--log` after the next full pack boot (six mods pinned 2026-12-01 unscanned).
 - [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) Calendar feasts do their verbs ([calendar.md](docs/calendar.md)).
+- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): #1753 spike, #1754 realm rules in Rust, #1755 module and link, #1756 story rules, #1757 unloaded factory lines; #1421 and #1423 wait for #1755.
 - [#1418](https://github.com/cybersicilian/exilecraft/issues/1418) Realms epic ([realms.md](docs/realms.md)), phases #1419-#1428; #1459 regional staples into towns; #1634, #1674, #1677, #1694, #1730 lore and places ([lore-generation.md](docs/lore-generation.md)).
 - [#1649](https://github.com/cybersicilian/exilecraft/issues/1649) Exile AI epic ([exile-ai.md](docs/exile-ai.md)): #1655 director, #1695 adapt and #1680 places (landed), #1696 player ties and epithets (landed; in play #1716), #1697 plots (landed), #1702 usurp, sway and slander plots, #1698 events and letters, #1699 road encounters, #1656 service (writer, fact check, `ExileServices.ai()`), #1658 fleshing, #1660 undertakings in play, #1662 deeds and seasonal events, #1664 the saga, #1729 variety (landed; in play #1732), #1665 DF yardstick (needs a DF legends export); from RimWorld: #1718 one pace, #1719 riches and #1720 breaks (landed), #1721 townsfolk with a past (after #1421).
 - [#1722](https://github.com/cybersicilian/exilecraft/issues/1722) Skald, the quest language ([quest-script.md](docs/quest-script.md)): [#1723](https://github.com/cybersicilian/exilecraft/issues/1723) P0, the rest in the epic.
@@ -210,6 +208,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 ## Decisions
 
+- 2026-12-02 (Ian, by card, [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)): the simulation runs in SpacetimeDB, divided with the sandbox engine ("automation, politics, etc."), rules in Rust, on Maincloud; it replaces `exile-realm-sim`. Agents' defaults (the game's clock drives it, politics first, automation last, nothing published without Ian): docs/spacetime.md § Defaults to overrule.
 - 2026-12-02 (Ian's asks under More looks above; agents' defaults in [characters.md](docs/characters.md) § Boxes, The Clothes page, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742)): clothes are vanity items in plain dyes, given once at the first wake and starting on the background's own; a lost one is remade and restyled. A slot's choices are pictures of the sleeper wearing each. Parts and clothes are our own mesh (`WornMesh`), so nothing depends on 3D Skin Layers.
 - 2026-12-02 (Ian: "There are still trees generating that aren't dynamic"; agents' defaults in DESIGN-CALLS § Every #minecraft:logs wood, 7 and 8): Exile Core's tree canceller names every decoration stage (not in lush caves); a tree in a patch or a structure pool is removed or grown by `exile_core:species`. Kept static: trees hanging from a ceiling, Alex's Caves' floor trees, shapes of stone, trees built into templates.
 - 2026-12-02 (Ian: "Slop everywhere in character creation and in the journal"; agents' defaults in [docs/feedback.md](docs/feedback.md) § Plain words): a player-facing line says what a thing does, with its number; no aphorisms, design notes or repeats. Bestiary lore stays as the last study's reward, in plain words.
@@ -227,7 +226,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:20 MST** · local-agent-mode-eng-journal · `h-f4d6d2` — Full buildMods green at 1bd0b7fe (plus the uncommitted bestiary and Wilderness edits) and installed into fg27-test-all at 07:18: 435 jars, our 18, the data packs, shader zip and Tide compared equal. **Next:** Ian plays it (#1354); reinstall after the bestiary lands.
+- **2026-12-02 07:49 MST** · local-agent-mode-eng-journal · `h-5ebd6d` — The lore and world simulation go to SpacetimeDB (Ian): docs/spacetime.md (07b58ac9) replaces the planned exile-realm-sim. **Next:** #1753 spike (needs rustup's wasm32 target), with #1754 the realm rules in Rust beside it; #1421 and #1423 wait for #1755. **Issues:** opened #1753, #1754, #1755, #1756, #1757.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
