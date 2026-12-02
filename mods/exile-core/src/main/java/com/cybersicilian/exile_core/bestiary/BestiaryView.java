@@ -35,10 +35,13 @@ public record BestiaryView(List<Page> pages, int unstudied) {
      * @param armour its armour points
      * @param drops  what it drops
      * @param traits {@link BodyTrait#id()}s, rarest first
+     * @param foods  item ids the player knows it likes
+     * @param unfed  how many more it likes
      */
     public record Page(String entity, String kind, StudyTrack track, int shown, int level, int health, int damage, int armour,
                        List<String> habitat, List<Drop> drops, List<String> weaknesses, List<String> resistances,
-                       List<String> traits, Ecology ecology, String lore, String behaviour) {
+                       List<String> traits, Ecology ecology, String lore, String behaviour,
+                       List<String> foods, int unfed) {
         public boolean shows(Field f) { return (shown >> f.ordinal() & 1) != 0; }
     }
 
@@ -85,6 +88,8 @@ public record BestiaryView(List<Page> pages, int unstudied) {
             t.putIntArray("group", new int[] {p.ecology.least(), p.ecology.most()});
             t.putString("lore", p.lore);
             t.putString("behaviour", p.behaviour);
+            t.put("foods", strings(p.foods));
+            t.putInt("unfed", p.unfed);
             list.add(t);
         }
         CompoundTag out = new CompoundTag();
@@ -103,7 +108,8 @@ public record BestiaryView(List<Page> pages, int unstudied) {
                     strings(t.getList("habitat", Tag.TAG_STRING)), drops(t.getList("drops", Tag.TAG_COMPOUND)),
                     strings(t.getList("weaknesses", Tag.TAG_STRING)), strings(t.getList("resistances", Tag.TAG_STRING)),
                     strings(t.getList("traits", Tag.TAG_STRING)), ecology(t),
-                    t.getString("lore"), t.getString("behaviour")));
+                    t.getString("lore"), t.getString("behaviour"),
+                    strings(t.getList("foods", Tag.TAG_STRING)), t.getInt("unfed")));
         }
         return new BestiaryView(pages, tag.getInt("unstudied"));
     }

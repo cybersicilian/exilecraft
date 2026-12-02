@@ -103,8 +103,11 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Sphagnum** is cut: the First Aid bandage it dressed is gone, and moss blocks make the fen's mats.
 - **Rock salt** is Expanded Delight's salt ore under the flats, and the crust's calcite grinds to Exile Core's rock
   salt; **fulgurite** is Immersive Weathering's, made where lightning strikes sand.
-- **Peat, shelf fungus, salt crust and the petrified wood family**, and the Erg's extra lightning, come next (#1659
-  follow-ups); until then mud, moss, calcite and terracotta stand in.
+- **Peat** is built (#1708): Exile Wilderness's `peat`, 2-4 blocks deep under the fen's moss, dug with a shovel, a
+  slow fuel (2400 ticks, coal 1600). Its drying rack, cold-smoking (#169) and the brushed relics wait on those
+  mechanisms (#1806). **Salt crust** is built too (#1710).
+- **Shelf fungus and the petrified wood family**, and the Erg's extra lightning, come next (#1659 follow-ups); until
+  then moss and terracotta stand in.
 - **The Fogwood's fog** is its grey fog colour and, in biomes tagged `#exile_wilderness:dense_fog`, a nearer fog: it
   starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
   `client/sky/DenseFog`, #1713). Client only.

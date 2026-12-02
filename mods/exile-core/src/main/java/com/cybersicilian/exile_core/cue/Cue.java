@@ -96,8 +96,10 @@ public final class Cue {
             r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg)));
             Words.register(r);
             Talk.register(r);
+            Marks.init(r);
         });
         CueCommand.init();
+        Marks.listen();
     }
 
     // ---- Words that belong to the world (see Words) ----------------------------------------------------------

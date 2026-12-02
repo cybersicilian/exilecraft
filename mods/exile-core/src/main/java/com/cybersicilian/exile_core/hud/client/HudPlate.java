@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.client.LedgerHud;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
+import com.cybersicilian.exile_core.ledger.client.SkillRows;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
@@ -33,7 +34,6 @@ import net.neoforged.neoforge.common.NeoForge;
  * The HUD, as a crown over the hotbar (Ian, 2026-12-02: "simpler; more aesthetic"; docs/feedback.md):
  *
  * <pre>
- *                  ▣ ───────◆─────              the skill you're training, gone when it goes quiet
  *      ϟ ━━━━                        ━━━━ ◍     secondary readings, while they matter
  *      ███████████████████  ◆  ███████████      health and mana
  *      ━━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━━      stamina and calories
@@ -43,7 +43,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall bars, stamina and calories
  * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits. Everything else
  * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
- * spent ({@link HudStrip}). Readings ease toward their values. No words or numbers: exact values are the Ledger's.
+ * spent ({@link HudStrip}). Readings ease toward their values. No words or numbers: exact values are the Ledger's. The
+ * skills you're training are the exception, at the right edge ({@link SkillRows}).
  *
  * <p>Nothing shows in creative or spectator. {@link CrownLayout} holds the places.
  */
@@ -88,7 +89,6 @@ public final class HudPlate {
 
     static final List<Entry> GAUGES = new ArrayList<>(), VITALS = new ArrayList<>();
     static final Map<ResourceLocation, Float> SHOWN = new HashMap<>();
-    static final ResourceLocation TAPE = id("tape");
     static long lastFrame;
     static Bounds leftWing;
 
@@ -236,7 +236,7 @@ public final class HudPlate {
             for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
         }
         middle(g, w / 2, CrownLayout.bigY(h) + 4, now);
-        skill(g, CrownLayout.skillX(w), CrownLayout.skillY(h), dt, now);
+        SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
         LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rows(p, now, HudSide.RIGHT).size()) + 4, now);
@@ -281,19 +281,6 @@ public final class HudPlate {
         DuskArt.diamond(g, cx, cy, 3, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT));
         int core = !waiting ? DuskArt.opaque(Dusk.SLOT_HI) : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
         DuskArt.diamond(g, cx, cy, 2, core);
-    }
-
-    /** The skill you're training: its icon and a hairline with a pointer, gone once you stop. */
-    static void skill(GuiGraphics g, int x, int y, float dt, long now) {
-        LedgerHud.Training t = LedgerHud.training(now);
-        if (t == null) return;
-        if (t.alpha() > 200) LedgerHud.skillIcon(g, t.skill(), x, y - LedgerHud.hop(t, now), CrownLayout.SKILL_ICON);   // items ignore alpha
-        int lx = x + CrownLayout.SKILL_ICON + CrownLayout.SKILL_GAP, ly = y + 4, n = Math.round(CrownLayout.SKILL_W * ease(TAPE, t.fraction(), dt));
-        g.fill(lx, ly + 1, lx + CrownLayout.SKILL_W, ly + 2, DuskArt.argb(Dusk.EDGE, t.alpha() * 170 / 255));
-        g.fill(lx, ly, lx + CrownLayout.SKILL_W, ly + 1, DuskArt.argb(Dusk.TEXT, t.alpha() * 120 / 255));
-        int gilt = DuskArt.argb(t.levelled() ? 0xFFF0C0 : Dusk.GILT_HI, t.alpha());
-        g.fill(lx, ly, lx + n, ly + 1, gilt);
-        DuskArt.diamond(g, lx + n, ly, t.levelled() ? 2 : 1, gilt);
     }
 
     /** The body, when something is wrong with it: the hurt limbs, the sickness drops, the downed countdown. */

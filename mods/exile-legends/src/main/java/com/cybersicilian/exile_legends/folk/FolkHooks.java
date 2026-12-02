@@ -390,6 +390,8 @@ public final class FolkHooks implements TownEvents.Listener {
             if (d.buried()) {
                 if (day - d.buriedDay <= 24) out.add(Component.translatable("exile_legends.census.resting", d.name)
                         .withStyle(ChatFormatting.DARK_GRAY));
+            } else if (d.risen) {
+                out.add(Component.translatable("exile_legends.census.risen", d.name).withStyle(ChatFormatting.DARK_AQUA));
             } else {
                 out.add(Component.translatable(DeadRules.restless(d, day) ? "exile_legends.census.restless"
                         : "exile_legends.census.unburied", d.name, day - d.diedDay).withStyle(ChatFormatting.DARK_AQUA));

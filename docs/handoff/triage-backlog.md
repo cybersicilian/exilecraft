@@ -1,5 +1,11 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-02, size limit)
+
+- Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
+- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) small: Tinkers' 22 other modifiers without an icon; done when the issue's table is clear.
+- Agents: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, from `RealmData.sites`; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts, raids near players.
+
 ## Found 2026-12-02 (sprite style guide)
 
 - Agents: [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) large (no game): one shared draft fitter that snaps to the ramps (the vanity clothes landed in a39af03f; 29 of their 48 icons are over 16 colours), then item icons set by set, exile-core first; done when each set is looked at on a 1x sheet and kept or redrawn.

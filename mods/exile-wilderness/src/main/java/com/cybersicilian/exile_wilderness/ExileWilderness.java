@@ -40,6 +40,7 @@ public final class ExileWilderness {
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         WakeBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).

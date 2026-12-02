@@ -70,6 +70,7 @@
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
+    "firstaid.client.LoginTipMixin",
     "firstaid.client.AdrenalineDisplayMixin",
     "firstaid.client.AdrenalineFeedbackMixin",
     "firstaid.client.AdrenalineWashMixin",

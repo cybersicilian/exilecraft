@@ -171,12 +171,12 @@ public final class TacticalScreen extends Screen {
         if (toast != null && Util.getMillis() - toastAt < 2000) g.drawCenteredString(font, toast, width / 2, 22, 0xFFFFFFFF);
         roster.render(g, font, mouseX, mouseY);
         if (!roster.contains(mouseX, mouseY)) hover(g, mouseX, mouseY);
-        List<FormattedCharSequence> help = new ArrayList<>(font.split(Component.translatable("screen.exile_command.help"), width - 16));
-        help.addAll(font.split(Component.translatable("screen.exile_command.help2"), width - 16));
-        int hy = height - 2 - help.size() * 11;
-        for (FormattedCharSequence line : help) {
-            g.drawCenteredString(font, line, width / 2, hy, 0xFFDDDDDD);
-            hy += 11;
+        int mark = width - 12, foot = height - 14;   // the keys wait on the mark's hover
+        g.drawString(font, "?", mark, foot, 0xFFDDDDDD);
+        if (mouseX >= mark - 6 && mouseY >= foot - 6) {
+            List<FormattedCharSequence> help = new ArrayList<>(font.split(Component.translatable("screen.exile_command.help"), 220));
+            help.addAll(font.split(Component.translatable("screen.exile_command.help2"), 220));
+            g.renderTooltip(font, help, mouseX, mouseY);
         }
     }
 
