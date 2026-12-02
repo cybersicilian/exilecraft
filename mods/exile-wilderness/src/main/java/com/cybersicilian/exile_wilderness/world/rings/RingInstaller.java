@@ -97,9 +97,9 @@ public final class RingInstaller {
                     : BoundarySea.NONE;
             rings.setSea(sea);
             SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
-            RingLayout layout = new RingLayout(rings.seed,
-                    intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
-                    intOr(json, "anchors_per_biome", 2), list);
+            RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
+                    RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer()),
+                    intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list);
             if (json.has("retired")) {
                 layout.retired.addAll(resolve(biomes, json.getAsJsonArray("retired"), rings));
             }
@@ -160,14 +160,15 @@ public final class RingInstaller {
     }
 
     /**
-     * What the sampled niches and anchors depend on: the seed, the ring data's text and the biomes the climate map can
-     * produce (a mod added or removed changes it). A change of any of them makes the next start sample again.
+     * What the sampled niches and anchors depend on: the seed, the ring data's text, the biomes the climate map can
+     * produce (a mod added or removed changes it) and the cell geometry (RingCells.GEOMETRY, which keys the anchor
+     * cells). A change of any of them makes the next start sample again.
      */
     private static long cacheKey(long seed, String config, RingBiomeSource rings) {
         List<String> ids = new ArrayList<>();
         rings.delegate().possibleBiomes().forEach(h -> h.unwrapKey().ifPresent(k -> ids.add(k.location().toString())));
         ids.sort(null);
-        return (seed * 31 + config.hashCode()) * 31 + ids.hashCode();
+        return ((seed * 31 + config.hashCode()) * 31 + ids.hashCode()) * 31 + RingCells.GEOMETRY;
     }
 
     /** Ids and #tags; a biome the climate map can't produce (a mod not installed, say) is skipped with a warning. */
