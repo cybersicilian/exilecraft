@@ -198,7 +198,8 @@ final class Ae2Pages {
 
     /** A facade of every block that can be one, written when it is asked for: there are as many as there are blocks. */
     static final class Facades implements RecipeBook.Source {
-        private static final Things ANCHOR = Things.of(AEParts.CABLE_ANCHOR);
+        /** Asked for, not kept: this source is made before items are registered. */
+        private static Things anchor() { return Things.of(AEParts.CABLE_ANCHOR); }
 
         @Override
         public Collection<PageKind> kinds(@Nullable Thing t, Look look) { return leaves(FACADES, t, look).isEmpty() ? List.of() : List.of(FACADES); }
@@ -206,7 +207,7 @@ final class Ae2Pages {
         @Override
         public List<Leaf> leaves(PageKind kind, @Nullable Thing t, Look look) {
             if (!kind.equals(FACADES) || !AEConfig.instance().isEnableFacadeRecipesInRecipeViewer()) return List.of();
-            boolean all = t == null || look == Look.USING && ANCHOR.takes(t);
+            boolean all = t == null || look == Look.USING && anchor().takes(t);
             Stream<ItemStack> facades = all ? FacadeCreativeTab.getDisplayItems().stream()
                     : Stream.of(look == Look.MAKING ? t.stack() : AEItems.FACADE.get().createFacadeForItem(t.stack(), false));
             return facades.filter(f -> f.getItem() instanceof FacadeItem).map(Facades::page).filter(Objects::nonNull).toList();
@@ -216,7 +217,8 @@ final class Ae2Pages {
         private static Leaf page(ItemStack facade) {
             ItemStack of = ((FacadeItem) facade.getItem()).getTextureItem(facade);
             if (of.isEmpty()) return null;
-            LaidPage p = new LaidPage(FACADES, null, 118, 60).in(ANCHOR, 22, 4).in(ANCHOR, 4, 22).in(Things.of(of), 22, 22).in(ANCHOR, 40, 22).in(ANCHOR, 22, 40);
+            Things anchor = anchor();
+            LaidPage p = new LaidPage(FACADES, null, 118, 60).in(anchor, 22, 4).in(anchor, 4, 22).in(Things.of(of), 22, 22).in(anchor, 40, 22).in(anchor, 22, 40);
             return p.plate(Plate.EMPTY_ARROW, 62, 22).out(Things.of(facade.copyWithCount(4)), 92, 21).byHand(true);
         }
 
