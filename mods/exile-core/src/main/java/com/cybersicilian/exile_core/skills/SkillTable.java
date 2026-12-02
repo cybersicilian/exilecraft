@@ -127,6 +127,7 @@ public final class SkillTable {
             });
             DEFS = java.util.Collections.unmodifiableMap(defs);
             TREE = tree(defs);
+            com.cybersicilian.exile.rules.CharacterLevel.skills(defs.size());
             for (Skill s : Skill.core()) if (!defs.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
             ExileCore.LOGGER.info("Exile Core: {} skills ({} core), {} perk nodes", defs.size(),
                     defs.keySet().stream().filter(Skill::isCore).count(), defs.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());

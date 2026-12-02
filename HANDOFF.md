@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:06 MST, by local-agent-mode-eng-journal: One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:18 MST, by local-agent-mode-eng-journal: Four lanes built #1775 to #1786: #1786 and #1780 closed; #1776 to #1779 and #1782 to #1785 on main with looks and some checks owed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -69,6 +69,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The family audit passes: every family member is filled, cut with a reason, or open on an issue** ([#90](https://github.com/cybersicilian/exilecraft/issues/90); [tools/pack-audit/README.md](tools/pack-audit/README.md); DESIGN-CALLS § Logical completion: the family audit). `family_fill.py` fills the manifest from the content index (hidden items never count); `check.py` (now whole in CI) has 0 gaps, and `--strict` lists 252 members open on 12 issues (#1826-#1833, #1468, #88, #683, #1517); `--index` proves members against the pack. Exile Core compiles; FamilyGameTest (it now skips cut, open and non-item members) not run.
 
+2026-12-02: **Level 999 is every skill and superskill at 99** (Ian; 9edf063c, [superskills.md](docs/progression/superskills.md), DESIGN-CALLS § Levels to 999): character XP is read off the skills, a superskill is the average of its skills, and each ring has recommended levels (`ring_levels`). Rules tests pass and Core and Wilderness compile; no GameTest or client. Old characters jump in level.
+
 2026-12-02: **No cloud walls round floating islands, and a smoother Welkin crossing** (Ian; 11b0f27b, [#1635](https://github.com/cybersicilian/exilecraft/issues/1635), [#1609](https://github.com/cybersicilian/exilecraft/issues/1609); [welkin.md](docs/welkin.md) § The cloud deck): built and unit tested, not seen in a client; that the banks are the boxes Ian saw is inferred from code.
 
 2026-12-02: **Rivers flow** (Ian; 56b2a9ee, [#1581](https://github.com/cybersicilian/exilecraft/issues/1581); [worldgen.md](docs/worldgen.md) § Water): new chunks lay the top two blocks of river-biome rivers as running water; built and unit tested, not seen in a world.
@@ -85,17 +87,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Alex's Caves can find the overworld again; its Tectonic warning and Better Clouds' GPU message are off** ([#1812](https://github.com/cybersicilian/exilecraft/issues/1812)): `RingBiomeSource` hid the level from the mod, and 0 of 36,344 generated chunks held a cave biome; `RingInstaller` samples the climate map before wrapping it. Compiled, not booted; fresh-world check, CSC's notice and voice chat's macOS message are open there.
 
-2026-12-02: **Join chat is quieter** (Ian's screenshot; left: [#1808](https://github.com/cybersicilian/exilecraft/issues/1808)): First Aid's admin command list is off (`commandTipsEnabled`), its login line is cancelled (`mixin/compat/firstaid/client/LoginTipMixin`), and Enhanced Celestials' translation settings ship (`config/enhancedcelestials2core/translations.json`). The mixin is not compiled or seen in a client; it waits for the next build.
-
-2026-12-02: **Item cards show no sentences at rest; tips and screens are shorter** (Ian; [#1807](https://github.com/cybersicilian/exilecraft/issues/1807); [feedback.md](docs/feedback.md) § The look of a screen): prose waits for Alt (`CardFold`, `Prose`), 46 tips cut, tactical and atlas key help are hovers, the reckoning note is gone. Compiled, `ProseTest` passes; not seen in a client, not in the playtest jars.
-
-2026-12-02: **Right-click harvest integration is incomplete** ([#101](https://github.com/cybersicilian/exilecraft/issues/101), reopened). The pinned jar's event order, seedless replanting and possible repeated-harvest XP suppression need fixes and in-game tests; soil N-P-K and its harvest integration remain in [#979](https://github.com/cybersicilian/exilecraft/issues/979) and [#924](https://github.com/cybersicilian/exilecraft/issues/924). The jar audit is in `pack/BOOT-TEST.md`.
-
 2026-12-02: Saltcrust Flats has shovelable salt crust yielding rock salt and is guaranteed in the Frontier (#1710); generated data and texture checked, build queue blocked by sandbox permissions, and in-game verification remains under #1659.
 
-2026-12-02: **A Create contraption's storage is nearby storage; Tom's Simple Storage and Contraption Terminals are cut** ([#73](https://github.com/cybersicilian/exilecraft/issues/73); `compat/ContraptionStores`, `PackAnimals.addSource`, `storage/ItemsOnlyHandler`): riding or standing by a contraption puts its chests and vaults in the nearby panel, craft from nearby, porters and towns; items-only mounts keep the chest rule. Compiled, not seen in a client.
-
-2026-12-02: **Zombie villagers are zombie townsfolk, and townsfolk a zombie kills rise as them** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id; `Risen`. Built, unit tested, not seen in a game.
+2026-12-02: **Zombie villagers are zombie townsfolk, which hunt townsfolk; the killed rise as them** (Ian; [#1815](https://github.com/cybersicilian/exilecraft/issues/1815)): `ZombieFolkRenderer`, same entity id; `Risen`. Built, unit tested, not seen in a game.
 
 2026-12-02: **The playtest server is up on a fresh world** (Done 14:01, `PLAY_WORLD=playtest-2026-12-02`, the old `playtest` folder untouched; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` starts it with `PLAY_WORLD` set (the default is the old `playtest`), `stop`, `cmd TEXT`. While it runs it holds the game slot. Jars: buildMods of 2f72b600 (13:05) and Tide of 13:37; `fg27-test-all` has the same jars (checked byte for byte, but no client has joined yet). Later commits (#1807, #1708, #1812, #1815 and others) are not in them, so a newer `exile_core`, `exile_wilderness` or `exile_legends` must go to both. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
@@ -165,6 +159,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1810](https://github.com/cybersicilian/exilecraft/issues/1810) NPC dialogue: greetings by relationship, envoy and delver lines, a client look; [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) quest and shop marks: a client look.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
+- [#1824](https://github.com/cybersicilian/exilecraft/issues/1824) Perks and stats at 999: 948 stat picks is too many; Ian's number, then about 550 perks or smaller stats.
+- [#1825](https://github.com/cybersicilian/exilecraft/issues/1825) Recommended levels: dimensions, the map viewer, a client look.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
 - [#1772](https://github.com/cybersicilian/exilecraft/issues/1772) The brass horn names a Tinkers part that is gone.
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
@@ -281,7 +277,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 14:06 MST** · local-agent-mode-eng-journal · `h-018fe0` — One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! **Next:** See the marks and the talk box in a client, as HANDOFF allows boots (#1811, #1810); greetings by relationship level, envoy and delver lines (#1810); a line on marks in docs/feedback.md. **Issues:** opened #1810, #1811.
+- **2026-12-02 14:18 MST** · local-agent-mode-eng-journal · `h-398dd0` — Four lanes built #1775 to #1786: #1786 and #1780 closed; #1776 to #1779 and #1782 to #1785 on main with looks and some checks owed. **Next:** #1775 spike unrun (lane-rock), #1781 needs a client look and art, looks for #1776 and #1782 to #1785 wait for the game slot, regen.sh for 12 nature.csv rows. **Issues:** opened #1786; closed #1780, #1786.
+- **2026-12-02 14:18 MST** · local-agent-mode-eng-journal · `h-f31bdc` — Zombies hunt townsfolk (Ian: "Yes, they hunt"): types in #exile_commons:hunts_townsfolk (zombie, husk, drowned, zombie townsfolk) target townsfolk as vanilla's target villagers (Commons world/Risen). **Next:** #1815: watch a town through a night (that the watch holds and a town is not emptied), and the look, a rising, a fall and a cure.
+- **2026-12-02 14:17 MST** · local-agent-mode-eng-journal · `h-d1854e` — 9edf063c: character level 999 is reached exactly when every skill and superskill is at 99 (character XP computed from skill levels, curve scaled to the skill count); a superskill's XP is the average of its skills', so it maxes when they all do, and it has no… **Next:** Ian's number for stat picks (#1824: 1,996 picks, 1,019 perks, 29 feats, 948 left for stats), then perks added or stats made smaller; area levels for the dimensions and the map viewer, and a client lo… **Issues:** opened #1824, #1825.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

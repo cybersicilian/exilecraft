@@ -90,7 +90,7 @@ public final class PlaceDiscovery {
             if (!r.key().equals(was.region()) && g.keyNow(wake.getX(), wake.getZ()).isPresent()) {
                 regionKey = r.key();
                 arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
-                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(r.kind().label));
+                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(withLevels(g, r)));
             }
             Region.Peak peak = r.peak();
             if (peak != null && Math.abs(pos.getX() - peak.x()) <= PEAK_REACH && Math.abs(pos.getZ() - peak.z()) <= PEAK_REACH) {
@@ -269,5 +269,11 @@ public final class PlaceDiscovery {
         LandmarkDiscovery.record(player, all, key, name, "village", at);
         LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, "village", at, Component.literal("Village")));
         ExileWilderness.LOGGER.info("Places: {} found the village {} at {}", player.getGameProfile().getName(), name, at.toShortString());
+    }
+
+    /** What a region is and the character levels it is meant for: "Fells, levels 60 to 180". */
+    private static String withLevels(Geography g, Region r) {
+        var band = Places.levels(g.regions().cells().ringName(r.key().ring()));
+        return r.kind().label + (band == null ? "" : ", " + band.text());
     }
 }
