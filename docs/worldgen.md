@@ -900,8 +900,11 @@ drawn from the seed, and every player sees the same map.
     wakes in them, so nobody finds them. They are still recorded, named and credited (`Geography.holds`). The XP is
     sized from a budget, not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
     - Each kind's density per square kilometre over the area inside the border, times its weight and its ring's
-      factor (`ring_step`: each ring out is worth half again), adds up to twice the XP of level 99 (13,034,431). So
-      everyone could reach 99 by finding everything, and nobody needs to.
+      factor (`ring_growth`: each ring out is worth three times the one inside it, #1734), adds up to twice the XP of level
+      99 (13,034,431). So everyone could reach 99 by finding everything, and nobody needs to. The rings' shares are
+      measured on the ball; the area itself is still the map's, which counts too many places (#1692).
+    - A place off the overworld's map (a Nether fortress, a Welkin summit) pays as one in the Frontier
+      (`off_map_ring`).
     - The densities of regions, rivers, lakes and peaks were measured on the places tour; villages and landmarks are
       estimates, to refine with a census.
     - Exile Core does the awarding (`compat/WildernessExploration` hands its award over IMC as `exploration_xp`), so

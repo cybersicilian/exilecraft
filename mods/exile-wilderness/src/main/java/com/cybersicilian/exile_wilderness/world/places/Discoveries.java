@@ -111,7 +111,8 @@ public final class Discoveries extends SavedData {
             int border = RingInstaller.borderRadius() > 0 ? RingInstaller.borderRadius() : 10000;
             unit = rule.unit(g.regions().cells(), border);
         }
-        int ring = player.level() == player.server.overworld() ? g.regions().cells().ringOf(g.regions().cells().cellAt(at.getX(), at.getZ())) : 0;
+        int ring = player.level() == player.server.overworld()
+                ? DiscoveryXp.ring(g.regions().cells(), at.getX(), at.getZ()) : rule.offMapRing();
         return rule.xp(unit, kind, ring, first);
     }
 }
