@@ -187,7 +187,9 @@ public enum CompatPatch {
      */
     MINETORIO_HIDDEN_TABS("HiddenTabsMixin", null, Mods.MINETORIO),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
-    MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO);
+    MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
+    /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
+    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -253,6 +255,7 @@ public enum CompatPatch {
         public static final String BETTERF3 = "betterf3";
         public static final String GRAVESTONE = "gravestone";
         public static final String MINETORIO = "minetorio";
+        public static final String DUSTY_DECORATIONS = "dustydecorations";
 
         private Mods() {
         }

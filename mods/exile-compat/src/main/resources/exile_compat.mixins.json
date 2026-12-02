@@ -36,7 +36,8 @@
     "quark.SkippedTagEntryMixin",
     "parcoolxsable.MethodLookupCacheMixin",
     "ironsspellbooks.CurioEquippedCacheMixin",
-    "minetorio.NoStartingPatchesMixin"
+    "minetorio.NoStartingPatchesMixin",
+    "dustydecorations.TextureRollMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",
