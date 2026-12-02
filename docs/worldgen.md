@@ -151,13 +151,14 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   of those), debris 1 in 48. Floating things read the water under them every 4 ticks and never collide. Caps (vanilla
   `ParticleGroup`s): 64 foam, 64 spray, 96 bubbles, 24 leaves and twigs. Particles: Minimal shows none and Decreased
   halves the odds; sounds play at any setting.
-- **Banks** (`Banks`). Beside an open stream the land steps down to it about a block at a time, a block over the
-  water beside it and about one more for each block out (the lean wanders between 0.65 and 1.35 from place to
-  place, a shelf here and a steeper cut there, so the sides read as earth, not stairs), up to `tunnel_cover` blocks,
-  so a cut through rising ground opens into a small valley rather than a slot. Never under a tree, into anything
+- **Banks** (`Banks`). Beside an open stream, ground steeper than one to two blocks a block (the lean wanders from
+  place to place) is cut down to that, up to `tunnel_cover` blocks out, so a cut through rising ground opens into a
+  small valley rather than a slot; gentler ground is left as the terrain made it (the 1 Dec look boot: a fixed block
+  a block stepped every slope into stairs along the stream). Never under a tree, into anything
   built, or where it would let a pond out.
-- **Shores** (`Shores`). Along wide reaches (five blocks and more) gravel and sand bars narrow the edges in places
-  and islands stand mid-stream, the biggest crowned with grass; at a low waterline the bank turns to gravel or
+- **Shores** (`Shores`). Along wide, slow reaches (five blocks and more, no step near) gravel and sand bars grow in
+  from a bank in places and islands stand mid-stream, the biggest crowned with grass, always with water running
+  between; at a low waterline the bank turns to gravel or
   coarse dirt in patches; bare dirt from a levee or a cut grows grass again; the banks carry short and tall grass and
   ferns, sugar cane where it's warm; lily pads float on slow wide water and seagrass grows in pools three deep.
   Never on a spill; nothing on frozen ground.

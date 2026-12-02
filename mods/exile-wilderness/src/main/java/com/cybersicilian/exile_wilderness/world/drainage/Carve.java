@@ -16,6 +16,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.Fluids;
@@ -201,12 +202,13 @@ final class Carve {
         return true;
     }
 
-    /** Ground the carving may change: the land itself, plants, snow, ice and water, never what something built. */
+    /** Ground the carving may change: the land itself, plants (flowers too), snow, ice and water, never what something built. */
     static boolean natural(BlockState s) {
         return s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty()
                 || s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
                 || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT)
-                || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW);
+                || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW)
+                || s.getBlock() instanceof BushBlock || s.is(BlockTags.FLOWERS) || s.is(Blocks.SUGAR_CANE);
     }
 
     /** True for a column the plan carves: it is the stream's own, so it is never sealed against. */

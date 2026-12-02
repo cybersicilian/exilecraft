@@ -5213,8 +5213,8 @@ with full-block steps, between stair-cut banks. Calls made with defaults (`docs/
    vanilla's spreading would give it, so nothing moves when a chunk wakes: fluids stay finite and still at rest.
 3. **Shores read as old water** (`Shores`): bars and islands on wide reaches, gravel and coarse dirt at the
    waterline, grass back over cut dirt, bankside grass, ferns and (warm) sugar cane, lily pads on slow water, seagrass
-   in pools. Vanilla plants only; no new blocks or materials. Banks lean between 0.65 and 1.35 blocks a block, not a
-   fixed stair.
+   in pools. Vanilla plants only; no new blocks or materials. Banks are cut only where ground is steeper than one to two
+   blocks a block (the lean wanders), not stepped into a fixed stair.
 4. **A denser network:** `stream_area` 8 (was 12), so most small valleys carry a stream as in the gallery. Widths
    stay as Ian set them (about 4 blocks at a head).
 5. **Alive on the client** (`client/stream`): foam and spray at falls, bubbles and froth riding the current, leaves

@@ -26,6 +26,9 @@ import net.minecraft.world.level.block.state.BlockState;
 final class Shores {
     /** Farthest the distance to a bank or to the water is worked out; the plan is painted at least this far out. */
     private static final int FAR = 8;
+    /** The noise past which a bar grows in from the bank, and an island stands mid-stream. */
+    private static final double BAR = 0.68;
+    private static final double ISLE = 0.78;
     private static final int[] DX = {1, -1, 0, 0};
     private static final int[] DZ = {0, 0, 1, -1};
 
@@ -77,9 +80,14 @@ final class Shores {
         long h = Seeded.hash(0x5A4D, x, z, 0x5E);
         BlockState grit = Seeded.unit(Seeded.mix(h, 1)) < 0.35 || level.getBlockState(m.set(x, top - 3, z)).is(BlockTags.SAND)
                 ? Blocks.SAND.defaultBlockState() : Blocks.GRAVEL.defaultBlockState();
-        if (flat && (toBank[k] == 1 && widest >= 3 && bar > 0.62 || toBank[k] >= 3 && isle > 0.72)) {
+        // A bar grows in from the bank, deeper where the noise is stronger; an island holds the middle. Bars stop
+        // two short of the middle and islands start one short of it, so water always runs between.
+        int barDepth = Math.min(Math.max(1, widest - 3), 1 + (int) ((bar - BAR) * 12));
+        boolean isBar = widest >= 3 && bar > BAR && toBank[k] <= barDepth;
+        boolean isIsle = toBank[k] >= Math.max(3, widest - 1) && isle > ISLE;
+        if (flat && (isBar || isIsle)) {
             fill(level, x, top, z, grit, m);
-            if (toBank[k] >= 4 && isle > 0.82) { // an island's crown stands clear, grassed
+            if (isIsle && toBank[k] >= 4 && isle > ISLE + 0.08) { // an island's crown stands clear, grassed
                 level.setBlock(m.set(x, top + 1, z), Blocks.GRASS_BLOCK.defaultBlockState(), 2);
                 if (Seeded.unit(Seeded.mix(h, 2)) < 0.4) {
                     level.setBlock(m.set(x, top + 2, z), Blocks.SHORT_GRASS.defaultBlockState(), 2);
