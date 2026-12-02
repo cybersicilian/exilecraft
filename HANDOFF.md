@@ -242,7 +242,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 10:59 MST** · local-agent-mode-eng-journal · `h-7cc7c6` — Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). **Next:** Install the next exile_core into fg27-test-all when Ian's client is closed; Ian sees the connecting screen on his next join.
 <!-- /composite:deltas -->
 
