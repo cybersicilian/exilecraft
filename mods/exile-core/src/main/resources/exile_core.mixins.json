@@ -118,6 +118,8 @@
     "nature.TargetingAccess",
     "nature.AvoidGoalAccess",
     "nature.HurtByGoalAccess",
+    "nature.TemptGoalAccess",
+    "nature.TemptGoalMixin",
     "nature.ZombieAccess"
   ],
   "client": [
