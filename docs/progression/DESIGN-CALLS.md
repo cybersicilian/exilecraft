@@ -5494,7 +5494,10 @@ Calls made with defaults (design: [skills-niche-8.md](skills-niche-8.md)):
 2. **Bravery is a niche skill**, found by hitting what should scare you. Its bonus takes 70% of what is left by 99; the
    unlocks take whole parts away (the jolt, the muffling, the wash, then all of it).
 3. **A great beast's roar keeps its full shake** until you are brave: it is a boss's cue.
-4. **Pain is not fear.** The red edge, the blur and the narrowed view from wounds stay as they are.
+4. **Pain is not fear.** Bravery doesn't touch the red edge, the blur or the narrowed view from wounds. They first stayed
+   as they were; later that day Ian: "let's lighten up the first aid shaders please too", so the pain blur, the red edge
+   and wash, and the medicines' colour shader show at 30% for everyone, adrenaline's share
+   (`mixin/compat/firstaid/client/PainDisplayMixin`). The narrowed view is no shader and stays.
 
 ## Variety in Exile AI: a tone and a tenor for every questline (#1729; 2026-12-02)
 
