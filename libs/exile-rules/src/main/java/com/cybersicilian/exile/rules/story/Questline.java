@@ -1,0 +1,60 @@
+package com.cybersicilian.exile.rules.story;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.TreeSet;
+
+/**
+ * A questline as the director plans it (docs/exile-ai.md § What a questline is): a pure record that names only ledger
+ * facts. {@code wraps} is the crisis an {@link Archetype#ORDER_LINE} climbs to. {@code key} is the template text key
+ * the writer replaces once it has written and checked its text (#1656); until then the templates tell it.
+ */
+public record Questline(String id, Archetype archetype, Optional<Archetype> wraps, ArcShape shape, Hook hook,
+                        ActBand band, List<Cast> cast, List<Undertaking> undertakings, List<Ending> endings,
+                        String key) {
+    public Questline {
+        cast = List.copyOf(cast);
+        undertakings = List.copyOf(undertakings);
+        endings = List.copyOf(endings);
+    }
+
+    public Optional<Ref> role(Role r) {
+        return cast.stream().filter(c -> c.role() == r).map(Cast::ref).findFirst();
+    }
+
+    /** Every ledger reference the questline makes: its cast, objectives, deeds and rewards. */
+    public List<Ref> refs() {
+        TreeSet<Ref> all = new TreeSet<>();
+        cast.forEach(c -> all.add(c.ref()));
+        undertakings.forEach(u -> {
+            u.stages().forEach(s -> s.objectives().forEach(o -> add(all, o)));
+            u.rewards().forEach(r -> add(all, r));
+        });
+        endings.forEach(e -> {
+            e.objectives().forEach(o -> add(all, o));
+            e.deeds().forEach(d -> {
+                all.add(d.subject());
+                d.object().ifPresent(all::add);
+            });
+            e.rewards().forEach(r -> add(all, r));
+        });
+        return new ArrayList<>(all);
+    }
+
+    private static void add(TreeSet<Ref> all, Objective o) {
+        all.add(o.target());
+        o.at().ifPresent(all::add);
+        o.with().ifPresent(all::add);
+    }
+
+    private static void add(TreeSet<Ref> all, Reward r) {
+        all.add(switch (r) {
+            case Reward.Standing s -> s.with();
+            case Reward.Title t -> t.of();
+            case Reward.Heirloom h -> h.artifact();
+            case Reward.Coin c -> c.paidBy();
+            case Reward.Place p -> p.land();
+        });
+    }
+}

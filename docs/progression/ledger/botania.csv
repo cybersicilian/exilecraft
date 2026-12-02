@@ -35,16 +35,16 @@ botania,botania:*_shimmering_mushroom,Shimmering mushrooms (16),block,0,caves; a
 botania,botania:potted_*,Potted Botania flowers,block,3,the flower in a flower pot,,,,keep,none,,Follows its flower; cut flowers' pots never form
 botania,botania:potted_*_mystical_flower,Potted mystical flowers,block,0,a mystical flower in a pot,,,,keep,none,,
 botania,botania:potted_*_shimmering_mushroom,Potted shimmering mushrooms,block,0,a shimmering mushroom in a pot,,,,keep,none,,
-botania,botania:*_glimmering_flower,Glimmering flowers (16),block,4,glowstone (Act 4) on a mystical flower,,,,keep,datapack,,
-botania,botania:potted_*_glimmering_flower,Potted glimmering flowers,block,4,a glimmering flower in a pot,,,,keep,none,,
-botania,botania:*_floating_flower,Floating flowers (16),block,4,"glimmering flower, dirt, pasture seeds",,construction,22,keep,datapack,,
+botania,botania:*_glimmering_flower,Glimmering flowers (16),block,1,"a luminant (glow ink, Act 1) on a mystical flower",,,,keep,datapack,,
+botania,botania:potted_*_glimmering_flower,Potted glimmering flowers,block,1,a glimmering flower in a pot,,,,keep,none,,
+botania,botania:*_floating_flower,Floating flowers (16),block,3,"glimmering flower, dirt, pasture seeds (Act 3)",,construction,15,keep,datapack,,
 botania,botania:floral_fertilizer,Floral Fertilizer,item,0,bone meal and dyes,,farming,1,keep,datapack,,
 botania,botania:living_root,Living Root,item,3,-,,,,hide,datapack,,Garden of Glass drop; no recipe or loot outside it
 botania,botania:living_roots,Living Roots,block,3,-,,,,hide,datapack,,Garden of Glass block
 botania,botania:pebble,Pebble,item,0,-,,,,hide,datapack,,Garden of Glass item; no recipe
 botania,botania:*livingrock*,Livingrock and its building set,block,3,Pure Daisy on stone,,construction,15,keep,datapack,,
 botania,botania:*livingwood*,Livingwood and its building set,block,3,Pure Daisy on a log,,construction,15,keep,datapack,,
-botania,botania:glimmering_*livingwood*,Glimmering livingwood,block,4,livingwood and glowstone (Act 4),,construction,22,keep,datapack,,
+botania,botania:glimmering_*livingwood*,Glimmering livingwood,block,3,livingwood (Act 3) and a luminant,,construction,15,keep,datapack,,
 botania,botania:*dreamwood*,Dreamwood and its building set,block,6,livingwood logs on the apparatus with a terrasteel nugget,,construction,38,keep,datapack,,
 botania,botania:*shimmerwood*,Shimmerwood planks set,block,6,dreamwood planks and bifrost,,construction,38,keep,datapack,,
 botania,botania:*shimmerrock*,Shimmerrock set,block,6,livingrock and bifrost,,construction,38,keep,datapack,,

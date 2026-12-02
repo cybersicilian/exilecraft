@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
@@ -99,7 +100,7 @@ public final class MarketStallBlock extends Block {
 
     private static double factor(SettlementData.Town town, TownspersonEntity merchant, Player player) {
         return town.settlement.person(merchant.getUUID()).map(p -> Mood.priceFactor(p.needs.mood())
-                * Relationship.priceFactor(p.relationship(player.getUUID()))).orElse(1.0) * SenseVerbs.priceFactor(player);
+                * Relationship.priceFactor(p.relationship(Characters.id(player)))).orElse(1.0) * SenseVerbs.priceFactor(player);
     }
 
     /** The merchant names the good, its price and what is left; the good shows as a ghost over the counter. */
@@ -111,7 +112,7 @@ public final class MarketStallBlock extends Block {
     }
 
     private static void traded(ServerLevel level, SettlementData.Town town, TownspersonEntity merchant, Player player) {
-        town.settlement.person(merchant.getUUID()).ifPresent(p -> p.feel(player.getUUID(), Relationship.Event.TRADE));
+        town.settlement.person(merchant.getUUID()).ifPresent(p -> p.feel(Characters.id(player), Relationship.Event.TRADE));
         SettlementData.get(level.getServer()).setDirty();
     }
 

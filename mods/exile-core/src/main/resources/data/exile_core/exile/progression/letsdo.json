@@ -360,10 +360,10 @@
     },
     {
       "id": "alpinewhispers:garland",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -541,10 +541,10 @@
     },
     {
       "id": "alpinewhispers:star_topper",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -573,10 +573,10 @@
     },
     {
       "id": "alpinewhispers:tree_baubles",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -15075,10 +15075,10 @@
     },
     {
       "id": "meadow:camera",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {

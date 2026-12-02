@@ -47,24 +47,33 @@ public final class GeoFrames {
 
     private static volatile Map<ResourceLocation, Geo.Frame> server = Map.of();
     private static volatile Map<ResourceLocation, Geo.Frame> client = Map.of();
+    /** Bumped whenever either side's frames change, so caches keyed on them know to look again. */
+    private static volatile int version;
 
     private GeoFrames() {
     }
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Sync.TYPE, Sync.CODEC,
-                (msg, ctx) -> ctx.enqueueWork(() -> client = Map.copyOf(msg.frames()))));
+                (msg, ctx) -> ctx.enqueueWork(() -> {
+                    client = Map.copyOf(msg.frames());
+                    version++;
+                })));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer sp) {
                 ToClient.send(sp, new Sync(server));
             }
         });
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> server = Map.of());
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            server = Map.of();
+            version++;
+        });
     }
 
     /** Sets the world's frames and sends them to everyone online. */
     public static void publish(MinecraftServer srv, Map<ResourceLocation, Geo.Frame> frames) {
         server = Map.copyOf(frames);
+        version++;
         Sync sync = new Sync(server);
         for (ServerPlayer player : srv.getPlayerList().getPlayers()) {
             ToClient.send(player, sync);
@@ -84,5 +93,11 @@ public final class GeoFrames {
     /** Forgets the last server's frames (on leaving it). */
     public static void clearClient() {
         client = Map.of();
+        version++;
+    }
+
+    /** Changes whenever the frames on either side do. */
+    public static int version() {
+        return version;
     }
 }

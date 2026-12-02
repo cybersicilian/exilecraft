@@ -19,7 +19,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Step 10: a ruler whose realms hold half a de jure duchy or kingdom creates or usurps it (the old holder keeps a LOST
+ * Step 11: a ruler whose realms hold half a de jure duchy or kingdom creates or usurps it (the old holder keeps a LOST
  * claim); a vassal that has long outgrown its unloved liege rises to independence a rank up; a higher title with no
  * holder or no vassals dissolves. One title change per house per season.
  */

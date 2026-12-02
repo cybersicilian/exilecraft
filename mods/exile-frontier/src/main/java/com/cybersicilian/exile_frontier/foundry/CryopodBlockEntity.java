@@ -72,7 +72,7 @@ public class CryopodBlockEntity extends BlockEntity {
     void wake(ServerPlayer player, int iteration) {
         ServerLevel level = (ServerLevel) this.level;
         this.sleeper = player.getUUID();
-        this.sleeperName = player.getGameProfile().getName();
+        this.sleeperName = com.cybersicilian.exile_core.character.Characters.name(player);
         this.iteration = iteration;
         this.cycle = 0;
         CryopodBlock.setOpen(level, worldPosition, false);

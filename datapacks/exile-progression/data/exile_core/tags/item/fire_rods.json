@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:rods/blaze",
+    {
+      "id": "exile_frontier:scorchsteel_ingot",
+      "required": false
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 package com.cybersicilian.exile.rules.realm.step;
 
+import com.cybersicilian.exile.rules.realm.calc.Grounds;
 import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
 import com.cybersicilian.exile.rules.realm.model.*;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
 import com.cybersicilian.exile.rules.realm.people.TraitTag;
@@ -194,13 +197,32 @@ final class Succession {
                     .map(held -> seatTakenBy(x, held)).flatMap(Optional::stream).findFirst()
                     .or(() -> kinHouse(ix, h))
                     .filter(k -> !gone.contains(k) && (raised.contains(k.v()) || ix.house(k).living()));
+            LandId hoard = hoard(ix, h, home);
             for (Artifact a : ix.s.artifacts()) {
                 if (!a.holder().equals(Optional.of(h.id()))) continue;
-                x.emit(new ArtifactMoved(x.head(40, home, List.of(end.cause()), a.id().v()), a.id(), seatHeir,
-                        home.equals(LandId.NONE) || seatHeir.isPresent() ? Optional.empty() : Optional.of(home),
-                        Loss.EXTINCTION));
+                boolean sealed = !hoard.equals(LandId.NONE) && seatHeir.isEmpty();
+                Head head = x.head(40, sealed ? hoard : home, List.of(end.cause()), a.id().v());
+                x.emit(new ArtifactMoved(sealed ? vault(x, h, hoard, head) : head, a.id(), seatHeir,
+                        sealed ? Optional.of(hoard) : Optional.empty(), Loss.EXTINCTION));
             }
         }
+    }
+
+    /**
+     * Where a house that dies out keeps its hoard: its home, else where it last lived or buried its dead (the last town
+     * it built or crypt it dug; the town may be another's now, or a ruin).
+     */
+    private static LandId hoard(Index ix, House h, LandId home) {
+        if (!home.equals(LandId.NONE)) return home;
+        List<Site> built = ix.sites().builtBy(h.id()).stream()
+                .filter(s -> s.settlement() || s.kind() == Site.Kind.TOMB).toList();
+        return built.isEmpty() ? LandId.NONE : built.get(built.size() - 1).land();
+    }
+
+    /** A house that dies out with no heir seals its heirlooms in a vault on its hoard's land (in a cave there if any). */
+    private static Head vault(Ctx x, House h, LandId home, Head head) {
+        return x.place(new Site.Plan(Site.Kind.VAULT, home, Optional.empty(), Grounds.cave(x.ix.geo.land(home)),
+                h.culture(), Optional.of(h.id())), head);
     }
 
     /**

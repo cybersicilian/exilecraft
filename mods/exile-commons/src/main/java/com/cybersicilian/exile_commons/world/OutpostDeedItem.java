@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
@@ -40,11 +41,11 @@ public class OutpostDeedItem extends Item {
         }
         Settlement s = found.get().settlement;
         boolean scribe = s.people.stream().anyMatch(p -> "scribe".equals(p.profession));
-        if (!ChunkKeeping.canBindDeed(s.tier, s.standing(player.getUUID()), scribe)) {
+        if (!ChunkKeeping.canBindDeed(s.tier, s.standing(Characters.id(player)), scribe)) {
             if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, ctx.getClickedPos());   // the town won't seal it for you yet
             return InteractionResult.FAIL;
         }
-        ChunkKeeping.Claim claim = new ChunkKeeping.Claim(UUID.randomUUID(), s.id, player.getUUID(), true,
+        ChunkKeeping.Claim claim = new ChunkKeeping.Claim(UUID.randomUUID(), s.id, Characters.id(player), true,
                 SectionPos.blockToSectionCoord(ctx.getClickedPos().getX()),
                 SectionPos.blockToSectionCoord(ctx.getClickedPos().getZ()),
                 s.tier.outpostKeepRadius, level.getServer().overworld().getDayTime() / 24000L);

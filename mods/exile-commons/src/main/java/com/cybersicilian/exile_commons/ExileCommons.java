@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.world.VillagerConversion;
 import com.cybersicilian.exile_commons.world.Workplaces;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_core.character.Characters;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import com.cybersicilian.exile_commons.world.CoinDrops;
 import com.cybersicilian.exile_commons.world.CommonsCommands;
@@ -61,6 +62,9 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.pickpocket.PickpocketGrudge.init();   // a caught pickpocket is grudged (#1430)
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
+        com.cybersicilian.exile_commons.town.Relationship.firstImpression = (person, player) -> Characters.regard(   // prejudice
+                net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer(), player,
+                com.cybersicilian.exile_commons.town.Relationship.people.apply(person));
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));
@@ -79,7 +83,7 @@ public final class ExileCommons {
     /** Trade's {@code trade.relationships} bonus of an online player; 0 for anyone offline. */
     private static double tradeWarmth(java.util.UUID player) {
         net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        net.minecraft.server.level.ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
+        net.minecraft.server.level.ServerPlayer p = server == null ? null : Characters.awake(server, player);
         return p == null ? 0 : com.cybersicilian.exile_core.skills.ExileSkills.bonus(p, "trade.relationships");
     }
 

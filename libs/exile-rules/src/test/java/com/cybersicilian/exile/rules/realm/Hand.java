@@ -21,6 +21,8 @@ final class Hand {
     final List<TieView> ties = new ArrayList<>();
     final List<Pact> pacts = new ArrayList<>();
     final List<Grudge> grudges = new ArrayList<>();
+    final List<War> wars = new ArrayList<>();
+    final List<Site> sites = new ArrayList<>();
     private int next = 1000;
 
     Hand(TurnConfig config, int landCount) {
@@ -90,7 +92,7 @@ final class Hand {
         Comparator<Person> byId = Comparator.comparing(Person::id);
         return new RealmState(RealmVersion.CURRENT, TURN, next, holdings.stream().sorted(Comparator.comparing(
                 Holding::id)).toList(), houses, people.stream().sorted(byId).toList(), List.of(), List.of(),
-                grudges, List.of(), pacts.stream().sorted(Pact.ORDER).toList(), List.of(), List.of(),
+                grudges, wars, pacts.stream().sorted(Pact.ORDER).toList(), List.of(), List.of(), sites, List.of(),
                 new DeJure(new TreeMap<>(), new TreeMap<>()));
     }
 

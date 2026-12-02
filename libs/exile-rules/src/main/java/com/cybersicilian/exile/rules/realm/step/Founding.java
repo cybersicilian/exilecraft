@@ -7,9 +7,12 @@ import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.model.Ids.SiteId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
+import com.cybersicilian.exile.rules.realm.world.Feature;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
@@ -19,10 +22,11 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Step 11: a full, fed realm (people at 80% of its lands' capacity, fed 900‰ or better) sends settlers to the free site
+ * Step 12: a full, fed realm (people at 80% of its lands' capacity, fed 900‰ or better) sends settlers to the free site
  * on unheld land beside it that its people want most ({@link Settling}: the features it settles by, then its preferred
- * land kinds). The founding is placed at the site's feature, so a ford town is founded at the ford. A younger child of the house holds the new barony. At most one
- * per realm per season; never for a landless people.
+ * land kinds). The founding is placed at the site's feature, so a ford town is founded at the ford, and leaves a
+ * hamlet site there (and a mine when the feature is an ore body). A younger child of the house holds the new barony.
+ * At most one per realm per season; never for a landless people.
  */
 final class Founding {
     private Founding() {
@@ -53,8 +57,16 @@ final class Founding {
                     vassal ? Optional.of(realm.id()) : Optional.empty(), Optional.of(founder.get().id()), cu.id(), 50,
                     0, vassal ? Tithe.rateFor(ix, realm, cu) : 0, 100, false, 0);
             Land.SiteSlot slot = site.get().slot();
-            x.emit(new HamletFounded(x.head(35, land.id(), founder.get().id().v(), barony.id().v()).at(slot.feature()),
-                    land.id(), slot.index(), barony));
+            SiteId sid = new SiteId(x.newId());
+            HamletFounded hf = x.emit(new HamletFounded(x.head(35, land.id(), founder.get().id().v(), barony.id().v())
+                    .at(slot.feature()).in(sid), land.id(), slot.index(), barony));
+            Optional<HouseId> house = Optional.of(h.get());
+            x.site(sid, new Site.Plan(Site.Kind.HAMLET, land.id(), Optional.of(slot.index()), slot.feature(), cu.id(),
+                    house), hf.cause(), 0);
+            if (site.get().feature().map(f -> f.is(Feature.Kind.ORE)).orElse(false)) {
+                x.site(new SiteId(x.newId()), new Site.Plan(Site.Kind.MINE, land.id(), Optional.empty(), slot.feature(),
+                        cu.id(), house), hf.cause(), 0);
+            }
         }
     }
 

@@ -2,8 +2,11 @@
 """The pack's effective recipe world, shared by the progression checkers (check_holes.py, check_weave.py).
 
 load(idxdir) reads every jar's content index (index_jars.py), our mods' items and tags, the data pack's tags and
-recipes (disabled ones removed, replaced ones swapped in) and the ledger, and returns a World:
-  items, tags, recipes, touched (recipes the data pack adds or replaces), disabled, mods (loaded mod ids),
+recipes (disabled ones removed, replaced ones swapped in, then re-pointed as Exile Core does at load: cut parts swapped
+and ingredient roles applied, ingredient_rewrite.py) and the ledger, and returns a World:
+  items, tags, recipes (as the game plays them), touched (recipes the data pack adds or replaces), disabled, mods
+  (loaded mod ids), original (rewritten recipes as their files have them), rewrites (ingredient_rewrite.Entry list),
+  roles,
   resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
   enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
 """
@@ -11,6 +14,7 @@ import glob, json, os, re
 from collections import defaultdict
 from types import SimpleNamespace
 import build
+import ingredient_rewrite
 import recipe_rules
 
 ROOT = build.ROOT
@@ -175,6 +179,14 @@ def load(idxdir):
                 out.add(v)
         return out
 
+    # Core's load-time rewrite: cut parts swapped, ingredient roles applied (ingredient_rewrite.py, #1675). `original`
+    # keeps each rewritten recipe as its file has it; `rewrites` lists every slot matched (check_roles.py reads it).
+    rewriter = ingredient_rewrite.Rewriter(items, lambda t: resolve(tag_key(t)), OUT_KEYS, IN_KEYS)
+    original, rewrites = rewriter.all(recipes)
+    for r in original:
+        if r in touched:
+            touched[r] = recipes[r]
+
     # cut items from the ledger
     rows, _ = build.read_rows()
     # later rows win for the same id, as in build.py (a precise keep row after a cut glob keeps the id)
@@ -239,7 +251,7 @@ def load(idxdir):
 
     merged = {i: r for i, r in last.items() if r["change"] == "merge"}
     return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
-                           resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
+                           original=original, rewrites=rewrites, roles=rewriter.roles, resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
                            possible=possible, merged=merged, unified=unified_tags(resolve))
 
 

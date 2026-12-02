@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.calling;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.gear.Wares;
 import com.cybersicilian.exile.rules.Skill;
@@ -117,7 +118,7 @@ public final class CallingManager {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             Map<String, Integer> levels = new HashMap<>();
             for (String s : CallingRules.CRAFT_SKILLS) Skill.byId(s).ifPresent(sk -> levels.put(s, ExileSkills.level(p, sk)));
-            CallingRules.Candidate me = new CallingRules.Candidate(p.getUUID(), null, levels);
+            CallingRules.Candidate me = new CallingRules.Candidate(Characters.id(p), null, levels);
             if (CallingRules.callPlayer(me, called, open, RNG)) {
                 callPlayer(p, data, me, day);
                 open++;
@@ -153,7 +154,7 @@ public final class CallingManager {
         String skill = me.bestCraft(CallingRules.PLAYER_MIN_LEVEL).orElse("smithing");
         List<Calling.Need> needs = CallingRules.needs(CallingTables.INSTANCE.pool(skill), RNG);
         if (needs.isEmpty()) return;
-        Calling c = new Calling(UUID.randomUUID(), p.getUUID(), true, null, p.getGameProfile().getName(), skill, day);
+        Calling c = new Calling(UUID.randomUUID(), Characters.id(p), true, null, Characters.name(p), skill, day);
         c.needs.addAll(needs);
         c.dimension = p.level().dimension().location().toString();
         data.callings.add(c);
@@ -212,7 +213,7 @@ public final class CallingManager {
         Optional<Calling> here = data.atStation(dim, pos.asLong());
         if (here.isEmpty()) {
             // A called player claims the first station of their craft they use.
-            Optional<Calling> mine = data.openFor(player.getUUID()).filter(c -> c.player && !c.hasStation);
+            Optional<Calling> mine = data.openFor(Characters.id(player)).filter(c -> c.player && !c.hasStation);
             BlockState state = level.getBlockState(pos);
             if (mine.isPresent() && state.is(stations(mine.get().skill))) {
                 mine.get().station = pos.asLong();
@@ -234,7 +235,7 @@ public final class CallingManager {
             for (int i = 0; i < c.needs.size(); i++) {
                 Calling.Need n = c.needs.get(i);
                 if (n.met() || !matches(held, n.what)) continue;
-                int took = c.deliver(i, held.getCount(), player.getUUID());
+                int took = c.deliver(i, held.getCount(), Characters.id(player));
                 held.shrink(took);
                 data.setDirty();
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.8F);
@@ -298,7 +299,7 @@ public final class CallingManager {
                 .orElse("the Wake");
         ItemStack relic = makeRelic(server, c, place);
         Relic r = relic.get(CallingInit.RELIC.get());
-        if (c.player && server.getPlayerList().getPlayer(c.maker) instanceof ServerPlayer maker) {
+        if (c.player && Characters.awake(server, c.maker) instanceof ServerPlayer maker) {
             if (!maker.getInventory().add(relic)) maker.drop(relic, false);
         } else {
             ItemEntity drop = new ItemEntity(level, station.getX() + 0.5, station.getY() + 1.1, station.getZ() + 0.5, relic);
@@ -368,7 +369,7 @@ public final class CallingManager {
         if (level == null) level = server.overworld();
         BlockPos at = c.hasStation ? BlockPos.of(c.station) : BlockPos.ZERO;
         if (c.player) {
-            ServerPlayer p = server.getPlayerList().getPlayer(c.maker);
+            ServerPlayer p = Characters.awake(server, c.maker);
             if (p != null) {
                 p.playNotifySound(SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8F, 0.6F);
                 at = p.blockPosition();

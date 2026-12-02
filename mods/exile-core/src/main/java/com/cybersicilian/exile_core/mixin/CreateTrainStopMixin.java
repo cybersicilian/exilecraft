@@ -8,9 +8,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * A Create train reaching a stop on its schedule trains its owner's Logistics ({@link NicheMods#trainStopped}, #1000).
- * Create keeps no schedule author, so the train's owner (who assembled it) stands in; its {@code train.owner} is read
- * by name. Pseudo and {@code require = 0}: skipped without Create.
+ * A Create train reaching a stop on its schedule trains its builder's Logistics ({@link NicheMods#trainStopped}, #1000).
+ * Create keeps no schedule author, so the character who assembled it stands in (#1676); its {@code train.id} and
+ * {@code train.owner} are read by name. Pseudo and {@code require = 0}: skipped without Create.
  */
 @Pseudo
 @Mixin(targets = "com.simibubi.create.content.trains.schedule.ScheduleRuntime")

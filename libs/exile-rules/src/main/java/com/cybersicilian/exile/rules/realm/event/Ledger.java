@@ -25,6 +25,8 @@ public final class Ledger {
     private final TreeMap<Pact, Pact> pacts = new TreeMap<>(Pact.ORDER);
     private final TreeMap<PendingSiege, PendingSiege> pending = new TreeMap<>(PendingSiege.ORDER);
     private final TreeMap<Integer, Artifact> artifacts = new TreeMap<>();
+    private final TreeMap<Integer, Site> sites = new TreeMap<>();
+    private final TreeMap<Integer, Beast> beasts = new TreeMap<>();
     private final DeJure deJure;
 
     private Ledger(RealmState s) {
@@ -42,6 +44,8 @@ public final class Ledger {
         s.pacts().forEach(p -> pacts.put(p, p));
         s.pending().forEach(p -> pending.put(p, p));
         s.artifacts().forEach(a -> artifacts.put(a.id().v(), a));
+        s.sites().forEach(x -> sites.put(x.id().v(), x));
+        s.beasts().forEach(b -> beasts.put(b.id().v(), b));
     }
 
     public static Ledger of(RealmState s) {
@@ -52,7 +56,8 @@ public final class Ledger {
         return new RealmState(version, turn, nextId, List.copyOf(holdings.values()), List.copyOf(houses.values()),
                 List.copyOf(people.values()), List.copyOf(lineages.values()), List.copyOf(claims.values()),
                 List.copyOf(grudges.values()), List.copyOf(wars.values()), List.copyOf(pacts.values()),
-                List.copyOf(pending.values()), List.copyOf(artifacts.values()), deJure);
+                List.copyOf(pending.values()), List.copyOf(artifacts.values()), List.copyOf(sites.values()),
+                List.copyOf(beasts.values()), deJure);
     }
 
     /** Ends the season: the turn advances and pacts past their term lapse. */
@@ -167,7 +172,7 @@ public final class Ledger {
                 bump(a.artifact().id().v());
             }
             case ArtifactMoved m -> artifacts.computeIfPresent(m.artifact().v(),
-                    (k, a) -> a.moved(m.to(), m.lostAt(), e.cause()));
+                    (k, a) -> a.moved(m.to(), m.lostAt(), m.head().site(), e.cause()));
             case EpithetEarned ep -> person(ep.person(), p -> p.withEpithet(ep.epithet()));
             case HouseEnded h -> houses.computeIfPresent(h.house().v(), (k, x) -> x.ended(turn));
             case HouseRaised r -> {
@@ -175,6 +180,21 @@ public final class Ledger {
                 people.put(r.founder().id().v(), r.founder());
                 bump(r.house().id().v());
                 bump(r.founder().id().v());
+            }
+            case SiteMade m -> {
+                sites.put(m.site().id().v(), m.site());
+                bump(m.site().id().v());
+            }
+            case SiteFell f -> sites.computeIfPresent(f.site().v(), (k, x) -> x.fallen(new Site.Fall(e.cause(), f.how())));
+            case SiteRenamed r -> sites.computeIfPresent(r.site().v(), (k, x) -> x.renamed(r.name()));
+            case BeastWoke w -> {
+                beasts.put(w.beast().id().v(), w.beast());
+                bump(w.beast().id().v());
+            }
+            case BeastRaided r -> beasts.computeIfPresent(r.beast().v(), (k, b) -> b.raided(r.wronged(), r.named()));
+            case BeastSlain sl -> {
+                beasts.computeIfPresent(sl.beast().v(), (k, b) -> b.slainBy(sl.hero(), e.cause()));
+                person(sl.hero(), p -> p.withDeed("beast"));
             }
             case Drifted d -> drift(d);
         }

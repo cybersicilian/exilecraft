@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.vermin;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.List;
@@ -154,7 +155,7 @@ public final class VerminSpawner {
         VerminData data = VerminData.get(level.getServer());
         if (data.herd(level.dimension().location().toString(), dead.getBlockX(), dead.getBlockZ()).addKill(day)) {
             ChronicleData.record(level, "herds_thinned", dead.blockPosition(),
-                    Map.of("who", killer.getGameProfile().getName()), List.of(killer.getUUID()), false);
+                    Map.of("who", Characters.name(killer)), List.of(killer.getUUID()), false);
         }
     }
 

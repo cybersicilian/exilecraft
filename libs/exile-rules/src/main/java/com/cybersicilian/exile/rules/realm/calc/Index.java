@@ -49,6 +49,7 @@ public final class Index {
     private List<Holding> tops;
     private Map<Integer, List<Holding>> realms;
     private Relations relations;
+    private Sites sites;
     private Map<Integer, Lineage> folded;
 
     public Index(RealmState s, WorldView w, Geo geo, TurnConfig c) {
@@ -77,6 +78,11 @@ public final class Index {
     public Relations rel() {
         if (relations == null) relations = new Relations(this);
         return relations;
+    }
+
+    public Sites sites() {
+        if (sites == null) sites = new Sites(s.sites());
+        return sites;
     }
 
     // Plain lookups.

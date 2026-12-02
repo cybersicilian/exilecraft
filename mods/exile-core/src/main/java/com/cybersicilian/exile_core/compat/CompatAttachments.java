@@ -29,7 +29,7 @@ public final class CompatAttachments {
     public static final Supplier<AttachmentType<EngineeringLedger>> ENGINEERING = TYPES.register("engineering_ledger",
             () -> AttachmentType.builder(EngineeringLedger::new).serialize(LEDGER_CODEC).copyOnDeath().build());
 
-    /** On a machine's block entity: the player who placed it, so its first runs pay them. */
+    /** On a machine's block entity: the character who placed it ({@code Characters.id}), so its first runs pay them. */
     public static final Supplier<AttachmentType<UUID>> MACHINE_OWNER = TYPES.register("machine_owner",
             () -> AttachmentType.builder(() -> Util.NIL_UUID).serialize(UUIDUtil.CODEC).build());
 

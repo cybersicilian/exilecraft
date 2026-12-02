@@ -11,15 +11,21 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** The character screens on the client (docs/characters.md): the pause menu's Sleepers button and the server's views. */
 public final class CharacterClient {
+    /** Whether sleepers hand over anywhere here; if not, only at their place (a Wake Hall pod), which opens the register. */
+    private static boolean anywhere = true;
+
     private CharacterClient() {}
+
+    public static void rules(CharacterNet.Rules rules) { anywhere = rules.anywhere(); }
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(CharacterClient::onPause);
     }
 
-    /** In a world, the pause menu carries the register of sleepers in its top-left corner. */
+    /** In a world where sleepers hand over anywhere, the pause menu carries their register in its top-left corner. */
     private static void onPause(ScreenEvent.Init.Post e) {
-        if (!(e.getScreen() instanceof PauseScreen pause) || !pause.showsPauseMenu() || Minecraft.getInstance().player == null) return;
+        if (!anywhere || !(e.getScreen() instanceof PauseScreen pause) || !pause.showsPauseMenu()
+                || Minecraft.getInstance().player == null) return;
         e.addListener(Button.builder(Component.translatable("exile_core.sleepers.button"),
                 b -> PacketDistributor.sendToServer(new CharacterNet.Ask(false))).bounds(6, 6, 90, 20).build());
     }

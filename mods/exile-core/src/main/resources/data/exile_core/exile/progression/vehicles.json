@@ -3297,10 +3297,10 @@
     },
     {
       "id": "createbigcannons:tracer_tip",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 15,
       "station": "create:mechanical_mixer"
     },
     {

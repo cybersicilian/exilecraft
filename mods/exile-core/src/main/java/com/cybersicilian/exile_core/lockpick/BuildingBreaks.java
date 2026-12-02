@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.lockpick.BreakIns;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import java.util.Map;
 import java.util.Optional;
@@ -52,7 +53,7 @@ final class BuildingBreaks {
         if (p.isCreative() || p.isSpectator()) return;
         Optional<UUID> lockedOwner = lockHere.filter(l -> Locks.keepsOut(level, pos, l, p)).map(LockRecord::owner)
                 .or(() -> lockedBuilding(level, pos, p));
-        Optional<UUID> lawOwner = ExileServices.crimes().ownerOf(level, pos).filter(o -> !o.equals(p.getUUID()));
+        Optional<UUID> lawOwner = ExileServices.crimes().ownerOf(level, pos).filter(o -> !Characters.is(p, o));
         Optional<CrimeKind> kind = BreakIns.kind(lockedOwner.isPresent(), lawOwner.isPresent());
         if (kind.isEmpty()) return;
         UUID victim = lockedOwner.orElseGet(lawOwner::get);

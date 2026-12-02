@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids;
 
 import com.cybersicilian.exile.rules.names.Sex;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
@@ -499,7 +500,7 @@ public final class RaidManager {
             data.setDirty();
             Entity killer = event.getSource().getEntity();
             List<UUID> people = killer instanceof Player p ? List.of(p.getUUID()) : List.of();
-            String who = killer instanceof Player p ? p.getGameProfile().getName() : "the wilds";
+            String who = killer instanceof Player p ? Characters.name(p) : "the wilds";
             if (killer instanceof Player) {
                 ItemStack trophy = new ItemStack(RaidsInit.RAIDER_TROPHY.get());
                 trophy.set(RaidsInit.TROPHY.get(), new RaiderTrophyItem.Trophy(l.name, l.townName, l.trick.id(),

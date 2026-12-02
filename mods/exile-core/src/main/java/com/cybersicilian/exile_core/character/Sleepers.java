@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.kit.StarterKits;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.io.IOException;
 import java.util.Optional;
@@ -65,6 +66,7 @@ public final class Sleepers {
             AWAITING.add(account);
             CharacterNet.openCreation(p, true);
         }
+        ToClient.send(p, new CharacterNet.Rules(Characters.anywhere(p.getServer())));
     }
 
     static void onLogout(ServerPlayer p) {
@@ -80,6 +82,7 @@ public final class Sleepers {
     /** Why the awake character can't hand over to another now (lang key suffix), or empty. */
     static Optional<String> refusal(ServerPlayer p) {
         if (awaitingCreation(p)) return Optional.of("unmade");
+        if (!Characters.atHandOverPlace(p)) return Optional.of("away");
         return SleeperSwap.refusal(p);
     }
 
@@ -110,7 +113,7 @@ public final class Sleepers {
             say(p, "full");
             return;
         }
-        Optional<String> refused = SleeperSwap.refusal(p);
+        Optional<String> refused = refusal(p);
         if (refused.isPresent()) {
             say(p, "refused." + refused.get());
             return;

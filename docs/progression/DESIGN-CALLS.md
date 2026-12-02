@@ -5158,17 +5158,23 @@ process - species / background / traits)". Calls made with defaults (design: `do
    3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
    (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
    in and a server needs no new login flow.
-2. **Per character: the whole body.** Inventory, ender chest, effects, every attachment (skills, background, feats,
-   ailments, the Ledger), advancements, spawn point, Frontier's pod and Iteration. **Per account:** world data keyed by
-   account UUID (homes, claims, town standing, statistics) and attachments marked `keepWithAccount` (hints seen).
-   Options: give claims and standing per character too. Applied: shared, since a town that trusts one of your hands
-   trusts the account that owns them; a mod that should differ switches to `Characters.id`.
-3. **Switch anywhere, out of trouble.** The pause menu's Sleepers button; refused while dead, asleep, in combat (ten
-   seconds) or falling. Options: only at a bed, or only at the Wake Hall's pods. Applied: anywhere (fewer clicks); the
-   sleeper left behind is not in the world, so there is nothing to grief.
-4. **Six species, each one verb and one price.** Human (one more trait point), Smallfolk (half height / short
-   reach), Wrought (no lung, pressure or wound sickness / heavy in water), Mosskin (sun-fed / fire ×1.5), Tidekin
-   (gills / dries out), Starborn (light-bodied / Resonance ×2). No new art; they differ by what they do (#1647).
+2. **Per character: the whole body, its claims and its standing** (Ian, by card: "Claims and standing per
+   character"). Inventory, ender chest, effects, every attachment, advancements, spawn point, Frontier's pod and
+   Iteration; homes, fitted locks, outpost deeds and upkeep, hired hands, town coin accounts, every townsperson's
+   feelings, refusals, grudges, Legends' kin, marriages, merchants' goodwill, escorts and callings, and the law's
+   crime records; names in the chronicle and townsfolk's memories are the character's. **Per account:**
+   statistics, scoreboard teams (an account's other sleepers never pass its locks) and attachments marked
+   `keepWithAccount` (hints seen). XP credit for built machines still goes by account (#1676).
+3. **Switch only at the Wake Hall's pods** (Ian, by card). Using a pod that isn't mid-wake opens the register;
+   refused more than 4.5 blocks from a pod, dead, asleep, in combat (ten seconds) or falling. A kept sleeper steps out
+   of its own pod as in a recall (no new Iteration); a new one wakes with the first wake's scene. A world without the
+   Wake Hall keeps the pause-menu button and switches anywhere.
+4. **Ten species, each one verb and one price** (Ian, by card: all six kept, "More species"). Human (one more trait
+   point), Smallfolk (half height / short reach), Wrought (no lung, pressure or wound sickness / heavy in water),
+   Mosskin (sun-fed / fire ×1.5), Tidekin (gills / dries out), Starborn (light-bodied / Resonance ×2), and four added
+   with defaults: Duskfolk, first called Delver (darksight with no sky overhead / weak in open daylight), Cinderborn (flame and magma never
+   burn / weak and slow while wet), Graven (no knockback, steps up a block / can hardly jump), Shardborn (Resonance
+   never sickens / falls ×2). No new art; they differ by what they do (#1647).
 5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
    Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
    draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.
@@ -5176,6 +5182,20 @@ process - species / background / traits)". Calls made with defaults (design: `do
    minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
    account UUID, so nothing keyed by UUID moves.
 7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+8. **The factions' races are species, and prejudice is a first impression** (Ian, 1 Dec: "each factions races
+   represented as options and how those affect prejudices and relationships"). Six added, one per faction that is a
+   people: Deep One, Kobold, Umvuthana (open factions), Piglin (Cinder Host), Endling (Gleaning), Illager (Hollowed).
+   Each one's verb is kinship with its faction plus one small body trait (underwater digging, dig speed, reach,
+   knockback, block reach, sneak speed); its price is townsfolk's first impression (Ian, by card: "Stronger
+   (doubled)": −20, −20, −30, −50, −50, −60; an Illager starts below wary, so shops refuse them until gifts, courting,
+   relief or escorts win a person over). Kinship: the faction's members, raiders included,
+   leave the character be until struck (30 s grudge after striking any of them), its envoy starts friendly (+25), and
+   gifts to an open kin faction count double. Prejudice is where a feeling starts and where the daily drift returns
+   it, so deeds still win a town over. Options: (a) a standing penalty applied once; (b) separate prejudice meters;
+   (c) a first impression the drift returns to. Applied: (c), one number on the relationship scale we have, and no new
+   state. Kin are spared even in raids (Ian, by card). **Not playable** (Ian, by card): the Hush and the Biters (not
+   peoples). Older species got small likings: Tidekin, Mosskin,
+   Duskfolk and Graven +10 with the Deep Ones', Umvuthana's and kobolds' envoys.
 
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 
@@ -5196,3 +5216,106 @@ what the geography holds):
    Sky Isles: their mountain spawns carried up, no new mobs or materials.
 5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
    from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.
+
+## The site ledger: what the history leaves (#1633; 2026-12-01)
+
+Places from lore, rules half (contract: `docs/lore-generation.md` § "What the history leaves in the world"). Calls
+made with defaults:
+
+1. **Sites are state, made by events.** `RealmState.sites`, folded from `SiteMade` and `SiteFell` like every other
+   change; every event with a place names its site, by default the settlement on its land.
+2. **One battlefield per crossing.** A second war at a ford returns to the first one's field, so its stone gathers the
+   dead of every battle there.
+3. **One tower per crossing, raised by holding it.** A pass or ford held against a siege gets its defenders' tower; a
+   later holder garrisons the same tower rather than building another.
+4. **A crypt per house per land.** Title-holders are buried in their house's crypt where they died, in a cave on that
+   land when it has one; rivals never share a crypt.
+5. **Orders live at their house.** The Starwatch's house is placed at genesis on the best peak no seat took, and its
+   members are born and die there (plague there reaches them).
+6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
+   history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.
+
+## Thin air and storms over the cloud sea (#1608; 2026-12-01)
+
+Ian, 1 Dec: "Yes, do #1608." Calls made with defaults (design: `docs/welkin.md`, "Thin air" and "Storms over the cloud
+sea"):
+
+1. **Thin air is the Deep turned upward, a soft gate.** Pressure sickness, banded by altitude: from y 600 in the Welkin,
+   one more band every hundred blocks (21 minutes to sickness at 600, 3.5 on the tallest summits). It slows and drains
+   stamina, never kills, airs out below 600, and a sealed-room bed cures it. No new sickness, no new item: one more
+   `area` exposure source on the system we have.
+2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; a
+   Tinkers tank of oxygen, which holds only breath in the Deep but is what thin air lacks, 2 mB a second; any sealed
+   helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
+   answers thin air and leaves the Deep to its own roads), a built enclosed room, or simply coming down. Wrought bodies
+   are immune and Pressure-shy ones twice as quick, as for the Deep (their texts now say so). Options: a new
+   "altitude sickness"; an oxygen-mask item. Applied: reuse pressure sickness and gear the pack has.
+3. **The Welkin has weather of its own: dry thunderheads.** WS&T runs only in the overworld, so nothing thundered
+   above the clouds and the storm-watch could never call the Gale Orrery. `Sky` now takes a source per level; the
+   Welkin's builds thunder cells near players, readiest over summits, drifting with the overworld's wind. No rain up
+   here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
+   rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
+   overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
+4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
+   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
+
+## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
+
+Ian, 1 Dec: "Continue to deepen system", after the site ledger (#1633). Calls made with defaults (contract:
+`docs/lore-generation.md` § "What the history leaves in the world"):
+
+1. **Names are who and when, not strings.** The ledger records the people that named a place and the season; the
+   spelling is drawn from the Peoples data by the world seed. Seats, hamlets, order houses and shrines are named;
+   battlefields, towers, crypts, roads and camps are named for their place in the text.
+2. **Only force renames.** A town taken in a siege by another people gets their name; an inheritance or a cession
+   keeps the old one.
+3. **Roads follow trade.** A tie of 45 or more (kin realms, allies) between towns on neighbouring lands wears a road
+   over the crossing between them; a bridge where the crossing is one; no road over a sea lane. Roads don't fall yet.
+4. **Vaults hold the heirless hoards.** A house that dies out with no heir seals its heirlooms where it last lived or
+   buried its dead. Heirlooms of houses with neither are still lost nowhere.
+5. **Shrines keep founding relics**, at the feature the people want most on the founded land.
+6. **Camps only for houses driven from a town they built.** About 160 of 208 houses go landless in a 300-year
+   history (cadet and reeve families), so a camp for each would bury the map; 15 camps on seed 1.
+7. **Lairs wait for beasts** in the history (#1682, since built: "Beasts and their lairs" below).
+
+## Beasts and their lairs (#1682; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1682", after the site ledger deepened (#1678). Calls made with defaults (contract:
+`docs/lore-generation.md` § "Bosses and beasts are figures"):
+
+1. **Beasts are figures, not houses.** A beast has no realm, no heirs and no claims; it has a lair, a name, the
+   houses it wronged and, once killed, its slayer. Its kinds are a config roster like the peoples, so the pack's
+   bosses become data (#1694), not code.
+2. **The land decides where.** A kind wakes only at a den its kind takes (caves, craters, volcanic ground, marshes,
+   floodplains, ruins). A den hosts one lair ever: a cleared lair is not re-taken, so its bones stay a place. A
+   Starfall that strikes a crater wakes what dens there.
+3. **Few at once.** One beast awake per 12 lands; the rest of the map is the realms' story.
+4. **Raids wound and sometimes ruin.** A tenth of a raided town dies; only a hamlet left too few to stand is ravaged,
+   and a chartered town never is. A raid may kill one untitled member of the house that held the town (titles still
+   change hands only by succession).
+5. **Only the wronged hunt.** Heroes come from houses a beast has raided, untitled adults, the boldest first; the
+   contest is valour against might, and a hero who fails dies in the den. The slayer earns the kind's epithet and,
+   if the house is rich, a blade.
+6. **No raids on players here.** Players' towns and towns near players are skipped until a raid can be fought
+   on-screen (#1694).
+7. **Named by the first to suffer it.** The people of the land it woke on, else the first people it raided, name
+   it; the ledger keeps the people, and the spelling comes from the Peoples data by the world seed.
+
+## The sky over the globe (2026-12-01)
+
+Ian, 1 Dec: "properly model day and night and celestial bodies based on where you are on the sphere", calibrated to
+vanilla's day. His cards: **Foundry pole, start at equinox** and **local sun drives the game**. Calls made with
+defaults (design: `docs/sky.md`):
+
+1. **The world clock is the prime meridian's sun.** Vanilla's day and darkness answer for the place being ticked;
+   anything asked outside a tick gets the prime meridian's, so systems keep working until they move over (#1689).
+2. **Sleep wakes as vanilla's does**: at the last sleeper's own morning, with the sun 12.4° up (vanilla's at 24,000),
+   or at its highest if it climbs no higher; at most a day; a polar night sleeps one day round.
+3. **The moon is no longer opposite the sun**: each phase is 45° of elongation, its lit limb toward the real sun. The
+   moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
+4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
+   the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
+5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+   the first Bellmorn rings a month before the first anniversary.
+6. **Headings keep the map's compass for now**: the sun rises in true east, so they agree only on the prime meridian.
+   Ian's call: #1690.
