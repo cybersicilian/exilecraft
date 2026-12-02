@@ -3,7 +3,6 @@ package com.cybersicilian.exile_commons.client;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_commons.look.Looks;
-import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
 import com.cybersicilian.exile_core.look.client.WornMesh;
@@ -24,7 +23,7 @@ import net.minecraft.world.entity.Mob;
  * What stands off a person's body: the boxes of their look (hair, beards, ears, horns, tails), the clothes they wear
  * over their outfit, and, near by, the overlays their skin paints (an apron, a coat, a fringe) at their thickness.
  */
-final class FolkLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel<T>> {
+final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
     private static final String HAIR = "hair";
     private final FolkRenderer<T> renderer;
 
@@ -66,8 +65,8 @@ final class FolkLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel
 
     private void draw(PoseStack pose, MultiBufferSource buffers, int light, T e, float limbSwingAmount, float age) {
         PlayerModel<T> model = getParentModel();
-        FolkRenderer.Dressed d = FolkRenderer.dressed(e);
-        boolean slim = e.slender(), hatted = d.look().crowned();
+        FolkRenderer.Dressed d = renderer.dressed(e);
+        boolean slim = renderer.wearer(e).slender(), hatted = d.look().crowned();
         float walk = Math.min(limbSwingAmount, 1);
         int overlay = LivingEntityRenderer.getOverlayCoords(e, 0);
         if (renderer.near(e)) {

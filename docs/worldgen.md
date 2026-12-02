@@ -990,6 +990,9 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
     letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
     last edge to edge.
+  - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the
+    list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
+    rings it on the plate, or points to it from the edge; clicking brings it to the middle.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with

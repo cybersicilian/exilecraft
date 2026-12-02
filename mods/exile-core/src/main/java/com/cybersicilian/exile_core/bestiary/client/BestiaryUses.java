@@ -14,16 +14,19 @@ import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
 import com.cybersicilian.exile_core.ledger.client.LedgerInk;
+import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.TamableAnimal;
@@ -41,11 +44,11 @@ import net.neoforged.neoforge.common.IShearable;
 
 /**
  * What a creature is good for and what else the Ledger holds about it, read off the creature itself, so no page needs a
- * list: what it eats to breed, whether it is tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy;
+ * list: whether it is tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy;
  * then your books about it, the skills you have trained that it feeds, and the creatures you know from the same grounds.
  */
 final class BestiaryUses {
-    private static final int STEP = 18, FOODS = 8, NEIGHBOURS = 4;
+    private static final int STEP = 18, FOODS = 4, LISTED = 12, NEIGHBOURS = 4;
 
     /** One icon of a row of uses; a click, where it leads anywhere. */
     record Mark(Icon icon, List<Component> tip, Runnable click) {
@@ -70,7 +73,8 @@ final class BestiaryUses {
             of = p.entity();
             uses = model == null ? List.of() : uses(model);
         }
-        int at = p.shows(Field.BEHAVIOUR) ? marks(g, uses, x, y, x1, hot) : x;
+        int at = marks(g, foods(p), x, y, x1, hot);
+        if (p.shows(Field.BEHAVIOUR)) at = marks(g, uses, at, y, x1, hot);
         List<Mark> also = also(p, model, links);
         if (at > x && !also.isEmpty()) {
             g.vLine(at + 1, y, y + 16, PAPER_EDGE);
@@ -91,10 +95,6 @@ final class BestiaryUses {
 
     private static List<Mark> uses(LivingEntity who) {
         List<Mark> out = new ArrayList<>();
-        if (who instanceof Animal a) {
-            List<Item> foods = BuiltInRegistries.ITEM.stream().filter(i -> i != Items.AIR && a.isFood(new ItemStack(i))).toList();
-            if (!foods.isEmpty()) out.add(new Mark(new ItemStack(foods.get(0)), breeds(foods), null));
-        }
         if (who instanceof AbstractHorse) use(out, Items.LEAD, "tame_horse");
         else if (who instanceof TamableAnimal) use(out, Items.BONE, "tame");
         if (who instanceof Saddleable) use(out, Items.SADDLE, "ride");
@@ -110,10 +110,33 @@ final class BestiaryUses {
 
     private static void use(List<Mark> out, ItemLike icon, String key) { out.add(new Mark(new ItemStack(icon), List.of(tr(key)), null)); }
 
-    private static List<Component> breeds(List<Item> foods) {
-        List<Component> tip = new ArrayList<>(List.of(tr("breed")));
-        foods.stream().limit(FOODS).forEach(i -> tip.add(i.getDescription().copy().withStyle(ChatFormatting.GRAY)));
-        if (foods.size() > FOODS) tip.add(Component.literal("+" + (foods.size() - FOODS)).withStyle(ChatFormatting.GRAY));
+    /** The foods the player has seen it like, then a question mark for those still to find. */
+    private static List<Mark> foods(Page p) {
+        List<Mark> out = new ArrayList<>();
+        List<Item> known = known(p);
+        known.stream().limit(FOODS).forEach(i -> out.add(new Mark(new ItemStack(i), foodTip(p), null)));
+        if (p.unfed() > 0) {
+            Component mark = Component.literal("?");
+            Font font = Minecraft.getInstance().font;
+            out.add(new Mark((g, x, y) -> {
+                g.renderOutline(x, y, 16, 16, PAPER_EDGE);
+                LedgerInk.text(g, font, mark, x + 5, y + 4, LedgerScreen.FADED);
+            }, foodTip(p), null));
+        }
+        return out;
+    }
+
+    private static List<Item> known(Page p) {
+        return p.foods().stream().map(id -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))).filter(i -> i != Items.AIR).toList();
+    }
+
+    /** Every food the player knows it likes, and how to find the rest. */
+    static List<Component> foodTip(Page p) {
+        List<Component> tip = new ArrayList<>(List.of(tr("eats")));
+        List<Item> known = known(p);
+        known.stream().limit(LISTED).forEach(i -> tip.add(i.getDescription().copy().withStyle(ChatFormatting.GRAY)));
+        if (known.size() > LISTED) tip.add(Component.literal("+" + (known.size() - LISTED)).withStyle(ChatFormatting.GRAY));
+        if (p.unfed() > 0) tip.add(Component.translatable("exile_core.ledger.bestiary.use.unfed", p.unfed()).withStyle(ChatFormatting.DARK_GRAY));
         return tip;
     }
 

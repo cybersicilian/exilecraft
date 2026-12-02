@@ -184,20 +184,20 @@ public class ListSearch<T> {
     /** The rows' own words changed, so the search reads them again. */
     void reread() { found.clear(); }
 
-    // ---- Input, from the Ledger --------------------------------------------------------------------------------
+    // ---- Input, from the screen it is on --------------------------------------------------------------------------------
 
     /** Whether what is typed goes to the line. */
-    void focus(boolean here) {
+    public void focus(boolean here) {
         if (box != null && box.isFocused() != here) box.setFocused(here);
     }
 
-    boolean charTyped(char ch, int modifiers) { return box != null && box.charTyped(ch, modifiers); }
+    public boolean charTyped(char ch, int modifiers) { return box != null && box.charTyped(ch, modifiers); }
 
     /**
      * Keys go to the line while it is focused, so typing a letter never turns a page or closes the Ledger; Escape empties
      * the line first, and the up and down arrows stay the Ledger's. Control and F focuses it. True when the key was taken.
      */
-    boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (box == null) return false;
         if (!box.isFocused()) {
             if (keyCode != GLFW.GLFW_KEY_F || !Screen.hasControlDown()) return false;
@@ -215,7 +215,7 @@ public class ListSearch<T> {
         return true;
     }
 
-    boolean scrolled(double mx, double my, double dy) {
+    public boolean scrolled(double mx, double my, double dy) {
         for (ListScroll s : scrolls) if (s.scrolled(mx, my, dy)) return true;
         return false;
     }

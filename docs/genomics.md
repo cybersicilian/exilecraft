@@ -20,7 +20,7 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
   - `CropHarvest`: a global loot modifier, so breaking a crop, RightClickHarvest and Create's harvesters all agree.
   - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
   - `gametest/CropGenomicsGameTest`: the hooks in a real level.
-- **Art**: `tools/textures/genomics_items.py` draws the loupe.
+- **Art**: `tools/textures/item_drafts.py` draws the loupe.
 
 ## How it plays
 
