@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Monster Expansion hunts remain open** ([#1472](https://github.com/cybersicilian/exilecraft/issues/1472)): the five existing bestiary behaviour entries now include concise upstream fighting advice. [The plan](docs/progression/monster-hunts-1472.md) records the remaining part charts, remedies, cooperative Core bounties and Ledger nodes; the upstream hunt path stays available until replaced. JSON and whitespace checks passed; no client acceptance.
+
 2026-12-02: **Export datapacks** ([#1731](https://github.com/cybersicilian/exilecraft/issues/1731)): export.sh stages all four packs in Moonlight overrides (1ac05a77). Shell syntax passed; real packwiz export stalled retrieving external files even with a writable copied cache, and imported-client verification remains outstanding. Playtest holds the game slot.
 
 2026-12-02: **Globe shows exports live; a fresh BC2027 world is waiting on Ian.** `tools/globe/preview.html?live` takes each new `worldmap.json` in place (launch entry `globe`, port 8774; run `tools/globe/preview.sh build` first). Ian asked for a new world on seed `BC2027` (level seed 1952937156), surface first; it needs the game slot the playtest server holds (world `playtest-2026-12-02b`, pregenerating, nobody joined), and auto mode denied stopping it. Until then `tools/globe/worldmap.json` is the 05:16 export of that seed (`pack-run/globe-server`), from older code.
