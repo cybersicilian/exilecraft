@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:22 MST, by local-agent-mode-eng-journal: A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:47 MST, by local-agent-mode-eng-journal: Simple Voice Chat is out of the pack (Ian; 0e2dddc4): mod file, index, roster, its five key bindings, boot-test.sh's BOOT_VOICE_PORT, and the docs that planned around it. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -207,7 +207,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - The progression audits read jars from `pack-run`, which a worktree lacks: `check_purpose.py` falls back to the main checkout's, the others take `--run` (#1545). A row for an id another family already has fails `build.py`: edit the row where it lives.
 - Exile Compat leaves every cut block and item of a kept mod unregistered (`pack/config/exile_compat/unload.json`, #1106, #1231). A start-up crash on a missing block, item or `DeferredHolder` ("Trying to access unbound value") from a third-party mod most likely means that mod's own code reaches an id the ledger cut: take its namespace out of `enabled` (or un-cut the id in the ledger) and rerun `python3 tools/progression/unload.py --write`, which keeps `enabled` as you left it. Regenerate after every ledger change that cuts or restores ids.
 - A client "not responding" on Singleplayer or a world load is usually a slow data reload, not a deadlock: thread-dump it (`jstack <pid>` from the game's bundled runtime) and look at the busy `Worker-ResourceReload` thread. A mod calling `ResourceManager.listResources` once per registry entry is quadratic in this pack; route it through Exile Compat's `listing/ListingCache` (#1072).
-- Mod-specific gotchas (`build.py --write` reverting others' work, the Boundary Seas wiring, Stockpile sorting, mock GameTest players, Apotheosis loot categories, perk ids, campfire burn stages, kiln hatches, trims, Curios slots, WS&T rain, surface lakes, `KeepsState`, Simple Voice Chat on boot tests): [docs/handoff/gotchas.md](docs/handoff/gotchas.md); more general ones (builds, cloud reach, progression order, ARR forks) are there too.
+- Mod-specific gotchas (`build.py --write` reverting others' work, the Boundary Seas wiring, Stockpile sorting, mock GameTest players, Apotheosis loot categories, perk ids, campfire burn stages, kiln hatches, trims, Curios slots, WS&T rain, surface lakes, `KeepsState`): [docs/handoff/gotchas.md](docs/handoff/gotchas.md); more general ones (builds, cloud reach, progression order, ARR forks) are there too.
 - Mixins on methods NeoForge overloads must name the full descriptor, or a required injection crashes every client (#519; [gotchas](docs/handoff/gotchas.md)).
 - Another session's fast-forward of the shared checkout can lose your uncommitted edits there; check `git reflog` if work vanishes ([gotchas](docs/handoff/gotchas.md)).
 - `build.py --index DIR` rewrites every family's generated files, so a partial index empties the rest; `regen.sh` with `REGEN_ALLOW_MISSING` plus carrying the missing families back is the workaround until #697 ([gotchas](docs/handoff/gotchas.md)).
@@ -220,6 +220,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 ## Decisions
 
+- 2026-12-02 (Ian: "let's ditch simple voice chat"): Simple Voice Chat is out of the pack, with its five key bindings and `boot-test.sh`'s `BOOT_VOICE_PORT`. Nothing replaces it. Steam 'n' Rails names it only as an optional dependency; the Warden-hears-you idea (docs/inspiration) goes with it.
 - 2026-12-02 (agents' default, [#1730](https://github.com/cybersicilian/exilecraft/issues/1730); DESIGN-CALLS § Ruins in the history, 6 and 7): a history with few ruins is accepted, not fixed. Ruins come only from the Hollowed winning against strangers' villages and hamlets, so a quiet frontier leaves few. Tests hold the ruin count over featured seeds 1 to 16 (2 to 10 a world), not per seed.
 - 2026-12-02 (Ian, by card: dusk panels, the crown, four touches; agents' defaults in [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § Dusk, the crown and cards): textures are inked at load, not redrawn one by one; the HUD faces and the parchment kit are gone; the Ledger stays paper.
 - 2026-12-02 (Ian: "There should be "superskills" that nest smaller skills together logically"; agents' defaults in DESIGN-CALLS § Superskills, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761)): superskill, group, skill; trained only through their skills.
@@ -237,6 +238,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 11:47 MST** · local-agent-mode-eng-journal · `h-203355` — Simple Voice Chat is out of the pack (Ian; 0e2dddc4): mod file, index, roster, its five key bindings, boot-test.sh's BOOT_VOICE_PORT, and the docs that planned around it. **Next:** The playtest server and installed clients still have the jar until their next sync from pack/pack.toml (the "Journal button in inventory" session, h-7b4be3, is doing that).
+- **2026-12-02 11:47 MST** · claude-code · `h-2dfe21` — Asked: Background (from the session that started this one): Ian asked (2026-12-01) that names use a combination of racial, syllabic, phonetic and other generators for massive diversity.
+- **2026-12-02 11:46 MST** · claude-code · `h-0361dd` — Asked: https://modrinth.com/mod/fastsuite https://modrinth.com/mod/fastserverpings https://modrinth.com/mod/goety-awaken (+6 follow-up requests) Ended with: Pushed: `origin/main` is now at `9e4e05bd`.
+- **2026-12-02 11:46 MST** · claude-code · `h-782cc6` — Asked: Gemstones - we need to flesh out this system substantially.
+- **2026-12-02 11:46 MST** · claude-code · `h-2c864f` — Asked: https://modrinth.com/mod/monster-expansion Let's add this, and add its systems seamlessly in, as well as the mobs and content, etc.
 - **2026-12-02 11:22 MST** · local-agent-mode-eng-journal · `h-1affb5` — A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). **Next:** #1769: put the next exile_core in fg27-test-all when Ian's client is closed; Ian looks at the button on each inventory.
 - **2026-12-02 11:21 MST** · claude-code · `h-f40443` — #1724: I checked that every History and Linguistics unlock, perk and bonus acts in the code. **Next:** #1724: run the GameTests with ./gradlew :exile-core:runGameTestServer :exile-legends:runGameTestServer once Ian allows test boots again, and see the Ledger's History and Tongues pages on the playtest…
 - **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.

@@ -208,7 +208,14 @@ dependencies {
     // their models as ModernFix bakes them on demand (client/motion/SwingModelsOnDemand, #1047). Same as pack/mods/modernfix.pw.toml.
     compileOnly 'maven.modrinth:nmDcB62a:bxqTIGhS'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
+    // GlitchCore 2.1.0.2 (project s3dmwKy5, version S2TfWrZR; as pack/mods/glitchcore.pw.toml) is what its config classes extend.
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    compileOnly 'maven.modrinth:s3dmwKy5:S2TfWrZR'
+    // In the dev run only with -PwithSereneSeasons (runs LocalSeasonsGameTest, #1786).
+    if (project.hasProperty('withSereneSeasons')) {
+        localRuntime 'maven.modrinth:e0bNACJD:pHEgQQUE'
+        localRuntime 'maven.modrinth:s3dmwKy5:S2TfWrZR'
+    }
     // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT) and Cucumber 8.0.16 (Rw1NrDzF, 8421rqFF; MIT):
     // the pack's own resource crops (compat/mysticalagriculture). MA finds the plugin by its annotation, so nothing
     // loads it when MA is absent. Same versions as pack/mods/mystical-agriculture.pw.toml and cucumber.pw.toml.
