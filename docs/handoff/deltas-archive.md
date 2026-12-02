@@ -30,3 +30,6 @@ Earlier history notes:
 - 2026-11-28: design bible written; #16 and #17 opened; journal backfill in docs/journal.
 - 2026-11-28: Exile Commons first slice merged (PR #33): builds and 25 tests green on the Mac; issues #24-#29 opened.
 Initial project scaffolding.
+
+- **2026-12-02 11:09 MST** · me · `h-0e1b61` — Foundry breaker drops now use the registered material predicate; generator emits the shared loot condition (#65). **Next:** #65 remains open: guard Tinkers secondary mining and verify actual tools, Create contraption drills and loot in game; Gradle wrapper lock denied by sandbox.
+- **2026-12-02 11:08 MST** · local-agent-mode-eng-journal · `h-9ebfc6` — Ian quit the client and jd_resource_nodes.jar moved out of fg27-test-all/mods to .jar-backups at 11:07; mods/.exile-ours is seeded (#1354). **Next:** #1354: Ian relaunches and joins localhost:25565; no join has been seen yet.

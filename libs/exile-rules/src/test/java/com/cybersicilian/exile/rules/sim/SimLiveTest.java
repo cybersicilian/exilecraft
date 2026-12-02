@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * The link against a running module, which must do as the Java rules do. Opt-in, through
- * {@code libs/exile-sim/module/local.sh ../../../gradlew :exile-rules:test --tests '*SimLiveTest'}.
+ * the command in {@code libs/exile-sim/module/README.md}.
  */
 @EnabledIfEnvironmentVariable(named = "EXILE_SIM_URL", matches = ".+")
 class SimLiveTest {
