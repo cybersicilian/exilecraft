@@ -17,12 +17,14 @@ as `worldmap.json`. Republish to the same URL.
 
 ```sh
 cp <world>/exile_worldmap/overworld.json tools/globe/worldmap.json   # any export, version 1 or 2 (gitignored)
-tools/globe/preview.sh                                               # then open http://localhost:8765/preview.html
+tools/globe/preview.sh                                               # then open http://localhost:8765/preview.html (PORT=8774 for another)
 node tools/globe/stats.mjs 20261201                                  # the reference simulation's stats, no browser
 ```
 
 `globe.html` has no `<head>`, because the artifact host wraps it; `preview.sh` adds the same skeleton. The page
-fetches `worldmap.json` beside it, and "Open export…" loads any other export. three.js r160 comes from jsDelivr
+fetches `worldmap.json` beside it, and "Open export…" loads any other export. `preview.html?live` watches
+`worldmap.json` and takes each new one in place, so a world sharpens as coarse passes (`worldmap quick 128`, then
+finer) and the full export are copied in. three.js r160 comes from jsDelivr
 through the import map; there are no other dependencies.
 
 ## The page
