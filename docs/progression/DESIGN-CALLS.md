@@ -5326,6 +5326,29 @@ Ian, 1 Dec: "Yes, start #1680". Calls made with defaults (contract: `docs/exile-
 5. **Ruins stay rare for now.** Histories raze almost no town because towns outgrow hamlets (#1700). The sack and
    raze rules were left as they are (they would delete live towns), and the fix is a realm call on #1700.
 
+## RimWorld in Exile AI: one pace, riches, breaks, pasts (#1718-#1721; 2026-12-01)
+
+Ian, 1 Dec: "another major inspiration for narrative and story telling here is Rimworld btw". His cards: **one
+storyteller for every world**; threats grow with **wealth too, eased by losses**; the storyteller times **all people's
+doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Calls made with defaults (contract:
+`docs/exile-ai.md` § "RimWorld's part"):
+
+1. **Wealth is what the town holds.** Its treasury, and its stock above its own four-day target. A player's pack,
+   chests and bank never count, and a full larder is not riches. On a log curve, at most full smoke's weight.
+2. **The storyteller only holds.** Pressure, chances and plots decide what wants to come; the pace says "not yet",
+   and only before a herald or a sign. Weather, plague, Starfalls and beasts are read, never timed.
+3. **Tension is per town, in seen days.** Everyone in a town shares it, a party on the road carries its own, and days
+   nobody is near don't count.
+4. **A rest of five days, ten after two blows; then the odds climb a tenth a day to half again.** Tuned in #1718.
+5. **Hurt heals in 14 seen days, 7 with relief met**, so bringing relief is also what brings the town's nerve back.
+6. **No break kills or breaks a block.** A fist fight wounds, drinking stops at half the stock, and nobody leaves
+   without a word: walking out replaces Commons' silent move for folk Legends knows.
+7. **A past is two real facts or none.** Nobody's history is invented, and a player's own past stays their background.
+8. **No new art mechanic.** Memorials, the Calling's relics, storied gear and artifact engravings already show what
+   happened; songs wait on the history's works (#1665).
+9. **Raid leaders with kin in town wait on exile facts (#1665).** Until the ledger holds exiles, a leader is nobody's
+   brother.
+
 ## The sky over the globe (2026-12-01)
 
 Ian, 1 Dec: "properly model day and night and celestial bodies based on where you are on the sphere", calibrated to
