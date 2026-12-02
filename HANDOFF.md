@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 09:31 MST, by local-agent-mode-eng-journal: Superskills: twelve skills that hold the other 130 in named groups (superskill, group, skill). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 09:35 MST, by local-agent-mode-eng-journal: Ian's world hung at "Making the world" because a build rewrote a jar the running Lens client had open, and vanilla drops a worldgen Error. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -215,7 +215,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - A mod that compiles `libs/exile-rules` in and loads exile_core at runtime clashes on its package; use `compileOnly` plus `localRuntime` exile_core, as Frontier does ([gotchas](docs/handoff/gotchas.md)).
 - A worktree or branch that seems to have vanished may be in `refs/backup/worktrees/<name>` or `refs/backup/branches/<name>` (30 Nov cleanup): `git worktree add <dir> refs/backup/worktrees/<name>` restores the snapshot, uncommitted files included.
 - The shared `pack-run/content-index` is from 29 Nov and lacks several mods: re-index into a scratch folder before trusting `build.py --index`.
-- A build no longer rewrites a jar a running game has open: the root `build.gradle` deletes the old jar first (a world hung for good at "Making the world" on 2 Dec, its Wilderness jar rewritten under it; Core's `WorldgenErrorMixin` turns such an Error into a crash report). A run's own `build/classes` and `build/resources` are still live, so a build of that module can still break it. Never run `./gradlew --stop`: it stops every session's builds of that Gradle version.
+- Never `./gradlew --stop`: it kills every session's builds. Jars rewritten under a running game: fixed, d7790d0d ([gotchas](docs/handoff/gotchas.md)).
 - `tools/game-slot/game-slot.sh` has no status mode: any call (even `status`) takes the 90 s launch lock, holding up everyone's launch. Look with `pgrep -f 'fml\.modFolders|unix_args'` instead.
 
 ## Decisions
@@ -236,7 +236,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 09:31 MST** · local-agent-mode-eng-journal · `h-ab6cc3` — Superskills: twelve skills that hold the other 130 in named groups (superskill, group, skill). **Next:** On #1761: run :exile-core:runGameTestServer and read SuperskillsGameTest; look at the Skills page in a client; check the old-save seed, the perks no GameTest covers and Create's damage types. **Issues:** opened #1761.
+- **2026-12-02 09:35 MST** · local-agent-mode-eng-journal · `h-3d23ac` — Ian's world hung at "Making the world" because a build rewrote a jar the running Lens client had open, and vanilla drops a worldgen Error. **Next:** #1703: a WorldPrep stage for the blank gap between the rings and the spawn area (Lens without Frontier).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
