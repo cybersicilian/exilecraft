@@ -27,8 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * #1680: the site ledger gives the director places. Over featured histories (lands with caves, fords, marsh and a
  * crater), leads are pinned to tombs, battlefields and vaults, and beasts that still raid are bounties; every such
  * lead builds into a questline that passes {@link Checks}, every site and beast it names resolves, and the director
- * plans with them and rejects none. Sacked villages burn and their land is settled again (#1700), so ruins within
- * memory are board jobs for the nearest town.
+ * plans with them and rejects none. Villages sacked by another people burn and are settled again (#1700), so ruins
+ * within memory are board jobs for the nearest town.
  */
 class StorySitesTest {
     private static final int YEARS = 300;

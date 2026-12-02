@@ -5332,16 +5332,17 @@ Featured 300-year histories left no ruins: towns grew past hamlets before any sa
 brought small places back. Calls made with defaults (contract: `docs/lore-generation.md` § "Built in the rules",
 Ruins):
 
-1. **Sackers burn what is too small to hold.** A people that sacks (the Hollowed) burns any village or hamlet it
-   sacks, not only a hamlet left under three. Towns and cities are sacked and stand.
+1. **Sackers burn strangers' places too small to hold.** A people that sacks (the Hollowed) burns another people's
+   village or hamlet it sacks, not only a hamlet left under three. Its own people's places, and all towns and cities,
+   are sacked and stand.
 2. **Players' places never burn off-screen.** A player's town, a town near players and a chartered town are spared,
    as beasts already spare them.
 3. **Survivors go back after a generation.** Twenty years after the fall, the realm that still holds the land
    resettles it, full or not, before reaching for new land, under the barony it kept.
 4. **No one builds on a ruin.** Settlers take another free site, so the ruin stays a place to find; a land whose
    every site holds a ruin stays empty.
-5. **The target is a handful.** Seeds 1 to 8 leave 2 to 11 ruins on 40 lands, and three of them have a ruin within
-   the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
+5. **The target is a handful.** Featured seeds 1 to 3 (40 lands, 300 years) each leave 3 to 15 ruins, and at least
+   one has a ruin within the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
 
 ## The sky over the globe (2026-12-01)
 

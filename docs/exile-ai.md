@@ -173,8 +173,7 @@ history told.
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
 - **The test.** `StoryDirectorTest` prints seed 2027: 13 questlines, none turned down, read and planned in well
-  under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 24 questlines, and eight archetypes fire across them
-  (fewer than before beasts joined the history, #1682, which changed who lives). Investigation needs a pact broken
+  under a second. Seeds 7, 11, 2027, 3 and 42 each give 13 to 24 questlines, and eight archetypes fire across them. Investigation needs a pact broken
   between two living houses and has not fired yet. The same seed gives the same questlines.
 - **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
   raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
@@ -208,8 +207,8 @@ beasts (#1682), so a questline stands somewhere the history made.
   ledger. A bounty closes when its beast dies by another hand (`Adapt`, `story.closed.beast_slain`).
 - **The test.** `StorySitesTest` runs seeds 1 to 3 of the featured fixture (40 lands with caves, fords, marsh and a
   crater, 300 years). Each lead at a tomb, battlefield, vault, lair or ruin builds, passes `Checks` and goes to its
-  place, and the director plans with places and turns none down. Sacked villages burn and their land is settled
-  again ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)), so a real history's ruin within memory
+  place, and the director plans with places and turns none down. Villages sacked by another people burn and their land
+  is settled again ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)), so a real history's ruin within memory
   gives the ruin's board job.
 
 ## Deeds: the loop back into the world

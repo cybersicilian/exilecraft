@@ -118,12 +118,12 @@ the settlement. What the history makes today:
 - **Order house** for a landless order at genesis, at the best site no seat took (the Starwatch's on a peak); the
   order's people are born and die there.
 - **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin. A
-  sacking people burns any village or hamlet it sacks, too small to be worth holding; a chartered town, a player's
-  town and a town near players never burn (#1700). A generation (20 years) after the fall, the realm that still
-  holds the land sends settlers back, full or not, before it reaches for new land. They build at another free site,
-  never on a ruin's, so the ruin stays a place to find beside the new hamlet; a land whose every site holds a ruin
-  stays empty. Featured 300-year histories on 40 lands leave 2 to 11 ruins (seeds 1 to 8), some within the last
-  30 years.
+  sacking people burns another people's village or hamlet it sacks, too small to be worth holding; its own people's,
+  a chartered town, a player's town and a town near players never burn (#1700). A generation (20 years) after the
+  fall, the realm that still holds the land sends settlers back, full or not, before it reaches for new land. They
+  build at another free site, never on a ruin's, so the ruin stays a place to find beside the new hamlet; a land
+  whose every site holds a ruin stays empty. `RealmSitesTest` holds featured 300-year histories on 40 lands (seeds 1
+  to 3) to 3 to 15 ruins each.
 - **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
 - **Names with eras** (#1678): seats, hamlets, order houses and shrines are named by their builders when made; a
   town taken by another people gets their name for it (`SiteRenamed`). The ledger keeps only who named it and when;

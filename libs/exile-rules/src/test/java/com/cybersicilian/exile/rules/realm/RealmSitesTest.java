@@ -239,8 +239,8 @@ class RealmSitesTest {
     }
 
     /**
-     * #1700: a sacking people burns the villages and hamlets it sacks, and a realm resettles its emptied land at
-     * another site. So every featured history leaves a handful of ruins across its centuries, each a settlement razed
+     * #1700: a sacking people burns other peoples' villages and hamlets it sacks, and a realm resettles its emptied
+     * land at another site. So every featured history leaves a handful of ruins across its centuries, each a settlement razed
      * by a siege or ravaged by a beast, no one ever builds on a ruin's site, and some ruined land is settled again
      * under the barony that held it.
      */

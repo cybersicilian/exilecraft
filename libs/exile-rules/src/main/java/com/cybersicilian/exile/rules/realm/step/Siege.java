@@ -33,9 +33,9 @@ import java.util.Optional;
  * D = (D_t + 0.4·(P_d + allies))·c, c the defence of the crossing the attacker comes in by (a pass 1.5, a ford, bridge
  * or sea lane 1.25, open ground 1). The siege is placed at that crossing's feature, so a war over a ford is fought at
  * the ford, on the battlefield every war there returns to; a pass or ford held gets its defenders' tower, a town
- * taken by another people gets their name for it. A sacking people burns a village or hamlet it sacks, too small to
- * be worth the holding, and it falls to a ruin (#1700); a chartered town, a player's town and one near players never
- * burns. Taking the seat ends the war.
+ * taken by another people gets their name for it. A sacking people burns another people's village or hamlet it sacks,
+ * too small to be worth the holding, and it falls to a ruin (#1700); its own people's, a chartered town, a player's
+ * town and one near players never burn. Taking the seat ends the war.
  */
 public final class Siege {
     private Siege() {
