@@ -317,6 +317,10 @@ file = "config/dynamictrees-server.toml"
 hash = "e31c2c821c4cc5ce1f16270829657bba3aa6eba652fd7db0213bebeb1cd143a7"
 
 [[files]]
+file = "config/enhancedcelestials2core/translations.json"
+hash = "ea7c963ce83be425b53929bc8d4334b7b74c30a158e96eaad339f3786c7c0125"
+
+[[files]]
 file = "config/essential-mod-partner/hide_buttons.txt"
 hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
@@ -422,7 +426,7 @@ hash = "6337667adf742191a1a8f4d8f97351eaf8fc30c710e650f46273fdac408360af"
 
 [[files]]
 file = "config/firstaid-server.toml"
-hash = "e45193e7aa94a1dbf0259cf9326c5cd7bcecaeb7f01b4705ceee7d0986cf412f"
+hash = "7040c4de8fd7a143f338247721a0a598a0fc04224c8d11ab1e769f4eb52398fe"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"

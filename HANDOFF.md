@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:27 MST, by claude-code: #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/p… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:47 MST, by local-agent-mode-eng-journal: #1782: biome_audit.py reads the Barrier Reef as sea and --check flags a shared sea biome that is a ghost (8ea98165, not pushed; tried on a made-up export only). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Join chat is quieter** (Ian's screenshot; left: [#1808](https://github.com/cybersicilian/exilecraft/issues/1808)): First Aid's admin command list is off (`commandTipsEnabled`), its login line is cancelled (`mixin/compat/firstaid/client/LoginTipMixin`), and Enhanced Celestials' translation settings ship (`config/enhancedcelestials2core/translations.json`). The mixin is not compiled or seen in a client; it waits for the next build.
 
 2026-12-02: **Item cards show no sentences at rest; tips and screens are shorter** (Ian; [#1807](https://github.com/cybersicilian/exilecraft/issues/1807); [feedback.md](docs/feedback.md) § The look of a screen): prose waits for Alt (`CardFold`, `Prose`), 46 tips cut, tactical and atlas key help are hovers, the reckoning note is gone. Compiled, `ProseTest` passes; not seen in a client, not in the playtest jars.
 
@@ -155,6 +157,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#1808](https://github.com/cybersicilian/exilecraft/issues/1808): CSC's whitelist notice and other mods' join messages still show in chat.
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
@@ -271,9 +274,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 13:47 MST** · local-agent-mode-eng-journal · `h-93a346` — #1782: biome_audit.py reads the Barrier Reef as sea and --check flags a shared sea biome that is a ghost (8ea98165, not pushed; tried on a made-up export only). **Next:** #1782, on Ian's word: a fresh world export with biome_audit.py --check (and #1659's ring biomes), the barrier-reef tour, the tide-pool critter to tank.
+- **2026-12-02 13:46 MST** · claude-code · `h-e21024` — #1709: the sulphur shelf (exile_wilderness:sulphur_shelf, Laetiporus conifericola) is built: a bracket fungus that stands on log tops and creeps along dead wood, dressing on the Fogwood deadfall, food (its item is the block) and an Alchemy reagent; art in too… **Next:** See it in a client (game slot): shelves on Fogwood deadfall, eat one, the model and icon at 1x; then close #1709.
+- **2026-12-02 13:43 MST** · codex-mcp-client · `h-333361` — Audited #91: foundry and forge Chipped groups and menu exception already exist; corrected stale redwood documentation. **Next:** Resolve older #91 wood coverage against the 2026-12-01 vanilla-only decision; verify stone conversions in a client and audit remaining custom stone families.
+- **2026-12-02 13:29 MST** · local-agent-mode-eng-journal · `h-280332` — Item cards show no sentences at rest (CardFold + Prose: prose waits for Alt, figures and icons stay), 46 exile_core and exile_tinkers tips shortened (generators too), tactical and atlas key help moved to hovers, reckoning board note removed. **Next:** See folded cards in a client; shorten exile_tinkers modifier descriptions and frontier bestiary behaviours; a length check for new tips (#1807). **Issues:** opened #1807.
 - **2026-12-02 13:27 MST** · claude-code · `h-9b0cd6` — #1708: exile_wilderness:peat (RingBlocks) lies 2-4 deep under Blackmoss Fen's moss in place of mud, shovel-dug, burns 2400 ticks via the mod's furnace_fuels data map; own texture (tools/textures/designs_rings.py, peat/peat_fibre ramps); ledger row; Blackmoss… **Next:** See the fen ground in a booted world (best with #1659/#1653's export). **Issues:** opened #1806; closed #1708.
-- **2026-12-02 13:11 MST** · claude-code · `h-73b85a` — Asked: We don't need the knockdown rules popup Ended with: The knockdown rules popup is off: First Aid's notice is now cancelled as it opens, so you'll never see it and it won't come back on later joins.
-- **2026-12-02 13:11 MST** · claude-code · `h-3ac01f` — Asked: The Jade popup is occluded by the compass, please fix Ended with: I'll find where each of the two overlays is placed.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
