@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:52 MST, by local-agent-mode-eng-journal: Traits show icons on the Ledger's Self page (Ian: "traits need icons"; d9b35b83, #1733). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:57 MST, by local-agent-mode-eng-journal: Players are shown as their character, by the name they chose (Ian; 78dcf7c4, #1799). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -256,6 +256,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 12:57 MST** · local-agent-mode-eng-journal · `h-ac3af8` — Players are shown as their character, by the name they chose (Ian; 78dcf7c4, #1799). **Next:** #1799: die as a built-look character in a client and tick each surface; then switch or write off the third-party names listed there. **Issues:** opened #1799.
 - **2026-12-02 12:52 MST** · local-agent-mode-eng-journal · `h-cc1075` — Traits show icons on the Ledger's Self page (Ian: "traits need icons"; d9b35b83, #1733). **Next:** h-87f2b8 commits its flaw and background sprites, creation.txt and its skill_icons.py lines (until then a flaw row has no icon in a build from main); then look at the Self page in a client with the c…
 <!-- /composite:deltas -->
 
