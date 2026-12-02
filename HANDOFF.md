@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **EMI is out; the Ledger is the recipe viewer** (Ian; 22a0edd1, 4beab46c, [#1758](https://github.com/cybersicilian/exilecraft/issues/1758); DESIGN-CALLS § The Ledger's recipes): Craft has Catalogue, Recipes and Plan; R, U and A work over a slot; JEI only reads the other mods' plugins, with no screen of its own. Built with tests; **not seen in a client** (Ian stopped all tours).
+
 2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says.
 
 2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
@@ -143,6 +145,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
 - [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap's prefix, which dropped Tinkers' modifiable and the armor tags: fixed (cc00be37); left is one Tinkers GameTest run.
+- [#1758](https://github.com/cybersicilian/exilecraft/issues/1758) The Ledger as recipe viewer: first client look, full pack and joined server. [#1771](https://github.com/cybersicilian/exilecraft/issues/1771) dim slots that miss the search. [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) heap with one index. [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) biome icons seen.
 - [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
@@ -226,6 +229,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 ## Decisions
 
+- 2026-12-02 (Ian: "remove EMI altogether and put it all inside of this skeumorphized journal / ledger"; agents' defaults in [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § The Ledger's recipes, [#1758](https://github.com/cybersicilian/exilecraft/issues/1758)): JEI stays as the unseen plugin reader; what a character has met is kept on the server, marks and the Plan on the client.
 - 2026-12-02 (Ian: "There should be "superskills" that nest smaller skills together logically"; agents' defaults in DESIGN-CALLS § Superskills, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761)): superskill, group, skill; trained only through their skills.
 - 2026-12-02 (Ian, by card: dusk panels, the crown, four touches; agents' defaults in [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § Dusk, the crown and cards): textures are inked at load, not redrawn one by one; the HUD faces and the parchment kit are gone; the Ledger stays paper.
 - 2026-12-02 (Ian: "I don't want the player to start with a crafting grid at all"; agents' defaults in DESIGN-CALLS § No crafting grid to start with, [#1760](https://github.com/cybersicilian/exilecraft/issues/1760)): Joinery opens the grid; bare hands still peel bark.

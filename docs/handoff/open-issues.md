@@ -166,8 +166,6 @@ Snapshot of every open issue in cybersicilian/exilecraft when the rebuild handof
 | [#246](https://github.com/cybersicilian/exilecraft/issues/246) | Playtest the diegetic cues (ghosts, glance dial, Notes, carved text) |
 | [#247](https://github.com/cybersicilian/exilecraft/issues/247) | Decide: keep or replace title cards (cryopod "Iteration N", landmark discovery) |
 | [#250](https://github.com/cybersicilian/exilecraft/issues/250) | Exile Frontier: replace the remaining vanilla placeholder textures |
-| [#252](https://github.com/cybersicilian/exilecraft/issues/252) | EMI: play every hands-on page in a dev client, host and joined |
-| [#253](https://github.com/cybersicilian/exilecraft/issues/253) | EMI: pages for the remaining in-world verbs |
 
 ## Moved from HANDOFF.md Open work (2026-11-29, size limit)
 
