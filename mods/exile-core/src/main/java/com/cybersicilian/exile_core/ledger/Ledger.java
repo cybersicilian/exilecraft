@@ -239,7 +239,7 @@ public final class Ledger {
             }
             case BACKGROUND -> {
                 Background b = SkillTable.backgrounds().get(arg);
-                ok = b != null && p.chooseBackground(b);
+                ok = b != null && com.cybersicilian.exile_core.character.BackgroundPick.take(player, b);
                 said = ok ? Component.translatable("exile_core.cmd.background_chosen", b.name())
                         : Component.translatable("exile_core.cmd.background_taken");
             }

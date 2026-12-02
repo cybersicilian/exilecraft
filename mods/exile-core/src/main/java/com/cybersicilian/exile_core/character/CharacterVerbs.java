@@ -1,51 +1,167 @@
 package com.cybersicilian.exile_core.character;
 
-import com.cybersicilian.exile.rules.character.Effects;
+import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.Progress;
+import com.cybersicilian.exile.rules.character.Flaw;
+import com.cybersicilian.exile_core.accessory.AccessoryPool;
+import com.cybersicilian.exile_core.alchemy.SenseVerbs;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.body.Needs;
+import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.net.PrivateGlow;
+import com.cybersicilian.exile_core.skills.SkillTable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
  * The verbs a lever set names that need code of their own (docs/characters.md); everything else a species or trait
- * does is an attribute, sickness or damage lever. Ticked once a second for each player.
+ * does is an attribute, sickness or damage lever. This class holds their ids and what they do once a second; what they
+ * do in a fight is {@link StrikeVerbs}, to the body itself {@link BodyVerbs}, and where armour doesn't fit
+ * {@link BareBody}. Ask with {@link Characters#has}.
  */
-final class CharacterVerbs {
+public final class CharacterVerbs {
     /** Mosskin: standing in daylight under open sky feeds you. */
     static final String SUN_FED = "sun_fed";
     /** Tidekin: ten minutes out of water and rain leave you slow and weak until you are wet again. */
     static final String DRIES_OUT = "dries_out";
-    /** Delver: out from under the sky (underground, indoors) you see in the dark. */
+    /** Duskfolk: out from under the sky (underground, indoors) you see in the dark. */
     static final String DARKSIGHT = "darksight";
-    /** Delver: open daylight saps your strength. */
+    /** Duskfolk: open daylight saps your strength. */
     static final String SUN_BLIND = "sun_blind";
     /** Cinderborn: water and rain sap your strength and slow you while you are wet. */
     static final String DOUSED = "doused";
+    /** Drakekin: where snow falls, under open sky, you are slow and weak. */
+    static final String COLD_BLOODED = "cold_blooded";
+    /** Drakekin: sneak and use an empty hand to breathe a cone of flame ({@link StrikeVerbs}). */
+    static final String BREATH = "breath";
+    /** Grimalkin: the first nine killing blows leave you at one heart ({@link BodyVerbs}). */
+    static final String NINE_LIVES = "nine_lives";
+    /** Aerieborn: glide as on an elytra, with none worn (elytra.BackFlight). */
+    public static final String WINGS = "wings";
+    /** Aurochs: whoever strikes you up close is butted back and hurt ({@link StrikeVerbs}). */
+    static final String HORNS = "horns";
+    /** Coilkin: a foe you strike up close is held fast a moment ({@link StrikeVerbs}). */
+    static final String COILS = "coils";
+    /** Mantlefolk: every accessory slot is open from the start. */
+    static final String EIGHT_ARMS = "eight_arms";
+    /** Myrmid: bare hands dig as a stone pick and shovel ({@link BodyVerbs}). */
+    static final String MANDIBLES = "mandibles";
+    /** Myrmid: nothing hastens, slows or teleports you ({@link BodyVerbs}). */
+    static final String SET_PACE = "set_pace";
+    /** Barrowkin: no bodily needs (body.Needs). */
+    static final String UNFED = "unfed";
+    /** Barrowkin: no brew can be drunk ({@link BodyVerbs}). */
+    static final String DRY = "dry";
+    /** Gravewoken: a kill mends your wounds ({@link BodyVerbs}). */
+    static final String FED_BY_DEATH = "fed_by_death";
+    /** Gravewoken: no medicine, brew or spell heals you ({@link BodyVerbs}, body.ExileBody). */
+    public static final String UNMENDABLE = "unmendable";
+    /** Smokeborn: when Resonance runs low, hearts burn into it, never past half. */
+    static final String BLOOD_FIRE = "blood_fire";
+    /** Fellborn: boons and flaws wake as the character grows. */
+    static final String TURNING_BLOOD = "turning_blood";
+    /** Fenhulk: wounds close by themselves while there are calories to burn. */
+    static final String KNITTING = "knitting";
+    /** Fenhulk: calories burn twice as fast. */
+    static final String EATS_FOR_TWO = "eats_for_two";
+    /** Scentfolk: crouched still, the living things near you show through walls. */
+    static final String KEEN_NOSE = "keen_nose";
+    /** Runehand: the screens that charge Resonance charge you none (Exile Tinkers' ResonanceCosts). */
+    public static final String RUNE_HAND = "rune_hand";
+    /** Runehand: no spell can be cast from a tome (compat/irons). */
+    public static final String TOMELESS = "tomeless";
+    /** Shardborn: magic strikes half as hard and the rest fills your Resonance ({@link StrikeVerbs}). */
+    static final String DRINKS_MAGIC = "drinks_magic";
+    /** Smallfolk: meat and fish make you sick ({@link BodyVerbs}). */
+    static final String GRAZER = "grazer";
+    /** Kobold: foes notice you from half as far ({@link StrikeVerbs}). */
+    static final String UNNOTICED = "unnoticed";
+    /** Graven: poison and withering never take you ({@link BodyVerbs}). */
+    static final String STONE_FLESH = "stone_flesh";
 
     /** A share of the calorie reserve the sun gives each second (about half of it over a sunny day's ten minutes). */
     static final double SUN_SHARE_PER_SECOND = 0.0008;
     static final int DRY_TICKS = 20 * 60 * 10;
+    /** Smokeborn: below this share of the bar hearts burn, a heart every two seconds for an eighth of the bar. */
+    static final double FIRE_BELOW = 0.25, FIRE_GIVES = 0.125;
+    static final float FIRE_COST = 2f;
+    /** Fenhulk: half a heart closes this often. */
+    static final int KNIT_TICKS = 80;
+    static final double BURNS = 2;
+    /** Fellborn: the character levels a boon wakes at, and whether a flaw wakes with it. */
+    static final int[] TURN_AT = {10, 25, 45};
+    static final boolean[] TURN_FLAW = {true, false, true};
+    static final double NOSE_RANGE = 16;
+
+    /** Where each crouching Scentfolk stood a second ago, and whether they are scenting now. */
+    private static final Map<UUID, Vec3> STOOD = new ConcurrentHashMap<>();
+    private static final Map<UUID, Boolean> SCENTING = new ConcurrentHashMap<>();
 
     private CharacterVerbs() {}
 
+    static void init(IEventBus modBus) {
+        Needs.exempt(p -> Characters.has(p, UNFED));
+        NeoForge.EVENT_BUS.register(new StrikeVerbs());
+        NeoForge.EVENT_BUS.register(new BodyVerbs());
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            STOOD.remove(e.getEntity().getUUID());
+            SCENTING.remove(e.getEntity().getUUID());
+        });
+        StrikeVerbs.init(modBus);
+    }
+
     static void tick(ServerPlayer p) {
         if (!Characters.created(p)) return;
-        Effects fx = Characters.effects(p);
-        if (fx.has(SUN_FED)) sunFeed(p);
-        if (fx.has(DRIES_OUT)) dryOut(p);
-        if (fx.has(DARKSIGHT)) darksight(p);
-        if (fx.has(SUN_BLIND) && underOpenDay(p)) sap(p, false);
-        if (fx.has(DOUSED) && p.isInWaterRainOrBubble()) sap(p, true);
+        if (has(p, SUN_FED)) sunFeed(p);
+        if (has(p, DRIES_OUT)) dryOut(p);
+        if (has(p, DARKSIGHT)) darksight(p);
+        if (has(p, SUN_BLIND) && underOpenDay(p)) sap(p, false);
+        if (has(p, DOUSED) && p.isInWaterRainOrBubble()) sap(p, true);
+        if (has(p, COLD_BLOODED) && inSnowCountry(p)) {
+            sap(p, true);
+            ExileHints.fire(p, "exile_core:character", "cold_blooded");
+        }
+        if (has(p, BLOOD_FIRE) && p.tickCount % 40 == 0) bloodFire(p);
+        if (has(p, TURNING_BLOOD)) turn(p);
+        if (has(p, KNITTING) && p.tickCount % KNIT_TICKS == 0) knit(p);
+        ExileXp.of(p).calories().setBurn(has(p, EATS_FOR_TWO) ? BURNS : 1);
+        if (has(p, KEEN_NOSE)) scent(p);
+        AccessoryPool.open(p, has(p, EIGHT_ARMS));
+        BareBody.tick(p);
     }
+
+    private static boolean has(ServerPlayer p, String verb) { return Characters.has(p, verb); }
 
     private static boolean underOpenDay(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         return level.isDay() && !level.isRainingAt(p.blockPosition()) && level.canSeeSky(p.blockPosition().above());
+    }
+
+    private static boolean inSnowCountry(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        return level.canSeeSky(p.blockPosition().above())
+                && level.getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition());
     }
 
     /** Night vision while no sky is overhead; long enough not to flicker, ambient so a drunk potion is never taken. */
@@ -87,4 +203,60 @@ final class CharacterVerbs {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, true, false, true));
         p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false, true));
     }
+
+    /** Below a quarter of the bar a heart burns into it, never past half of what the body holds. */
+    private static void bloodFire(ServerPlayer p) {
+        int cap = ResonancePool.capacity(p);
+        if (cap <= 0 || ResonancePool.amount(p) >= cap * FIRE_BELOW || p.isCreative() || p.isSpectator()) return;
+        if (p.getHealth() - FIRE_COST < p.getMaxHealth() / 2) return;
+        if (!p.hurt(p.damageSources().source(DamageTypes.MAGIC), FIRE_COST)) return;
+        ResonancePool.add(p, Math.max(1, (int) (cap * FIRE_GIVES)));
+        Cue.motes(p.serverLevel(), p.position().add(0, 1.2, 0), ParticleTypes.SOUL_FIRE_FLAME, 8, 0.3);
+        ExileHints.fire(p, "exile_core:character", "blood_fire");
+    }
+
+    /** At each turning a boon the character doesn't hold wakes in it, and at the first and the last a flaw too. */
+    private static void turn(ServerPlayer p) {
+        CharacterData d = p.getData(Characters.DATA);
+        Progress progress = ExileXp.of(p).progress();
+        if (d.turnings >= TURN_AT.length || progress.characterLevel() < TURN_AT[d.turnings]) return;
+        boolean flawToo = TURN_FLAW[d.turnings++];
+        List<String> boons = new ArrayList<>();
+        for (Feats.Feat f : SkillTable.feats().values()) if (!progress.hasFeat(f.id())) boons.add(f.id());
+        if (!boons.isEmpty()) progress.takeBoon(boons.get(p.getRandom().nextInt(boons.size())));
+        if (flawToo) {
+            List<String> flaws = new ArrayList<>();
+            String own = SkillTable.backgrounds().containsKey(progress.background())
+                    ? SkillTable.backgrounds().get(progress.background()).flaw() : "";
+            for (Flaw f : CharacterTable.flaws().values()) {
+                if (f.pickable() && !d.flaws.contains(f.id()) && !f.id().equals(own)) flaws.add(f.id());
+            }
+            if (!flaws.isEmpty()) d.flaws.add(flaws.get(p.getRandom().nextInt(flaws.size())));
+        }
+        Cue.burst(p.serverLevel(), p.position().add(0, 1.2, 0), SoundEvents.ZOMBIE_VILLAGER_CONVERTED, 0.6f, 0.7f,
+                ParticleTypes.CRIMSON_SPORE, 40);
+        ExileHints.fire(p, "exile_core:character", "turning");
+        Characters.reapply(p);
+    }
+
+    private static void knit(ServerPlayer p) {
+        PlayerData data = ExileXp.of(p);
+        if (p.isAlive() && (data.needsOff() || !data.calories().empty())) ExileBody.knit(p, 1f);
+    }
+
+    /** Still at a crouch for a second, the nose sorts out every living thing near; moving loses them again. */
+    private static void scent(ServerPlayer p) {
+        Vec3 was = p.isCrouching() ? STOOD.put(p.getUUID(), p.position()) : STOOD.remove(p.getUUID());
+        boolean still = p.isCrouching() && was != null && was.distanceToSqr(p.position()) < 0.01;
+        if (still && !SenseVerbs.soulsighted(p)) {
+            PrivateGlow.show(p, p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NOSE_RANGE),
+                    l -> l != p && l.isAlive() && !(l instanceof ArmorStand) && l.distanceTo(p) <= NOSE_RANGE));
+            SCENTING.put(p.getUUID(), true);
+        } else if (SCENTING.remove(p.getUUID()) != null && !SenseVerbs.soulsighted(p)) {
+            PrivateGlow.clear(p);
+        }
+    }
+
+    /** Whether the player's outlines are its own nose's, so nothing else puts them out. */
+    public static boolean scenting(ServerPlayer p) { return SCENTING.containsKey(p.getUUID()); }
 }

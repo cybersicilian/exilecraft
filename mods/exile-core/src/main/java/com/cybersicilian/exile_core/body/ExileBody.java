@@ -31,6 +31,7 @@ public final class ExileBody {
 
     static BodyBackend backend = BodyBackend.NONE;
     private static ToIntFunction<Player> vitality = p -> 0;
+    private static boolean knitting;
 
     private ExileBody() {}
 
@@ -135,7 +136,7 @@ public final class ExileBody {
      */
     public static float treat(ServerPlayer target, Treatment treatment, BodyPart part, double flaskHeal) {
         BodyHealth body = backend.read(target);
-        if (body == null) return 0;
+        if (body == null || unmendable(target)) return 0;
         BodyData d = data(target);
         double healed = Treatments.apply(treatment, part, body, d.wounds, flaskHeal, cfg());
         if (healed <= 0) return 0;
@@ -189,7 +190,9 @@ public final class ExileBody {
     public static double mend(ServerPlayer player) {
         BodyHealth body = backend.read(player);
         double restored = 0;
-        if (body == null) {
+        if (unmendable(player)) {
+            // a body no care mends (a Gravewoken's) is still cured below
+        } else if (body == null) {
             restored = Math.max(0, player.getMaxHealth() - player.getHealth());
             player.heal((float) restored);
         } else {
@@ -201,6 +204,59 @@ public final class ExileBody {
         }
         cure(player, Sickness.Cure.TOWN_HEALER);
         return restored;
+    }
+
+    /** Whether no care mends this body, only its own nature ({@link #knit}). */
+    private static boolean unmendable(ServerPlayer p) {
+        return com.cybersicilian.exile_core.character.Characters.has(p, com.cybersicilian.exile_core.character.CharacterVerbs.UNMENDABLE);
+    }
+
+    /** True while {@link #knit} heals, so what refuses other heals lets this one by. Server thread only. */
+    public static boolean knitting() { return knitting; }
+
+    /** Closes wounds by the body's own nature: the most hurt parts first (or the hearts). Returns the health restored. */
+    public static double knit(ServerPlayer player, float amount) {
+        BodyHealth body = backend.read(player);
+        knitting = true;
+        try {
+            if (body == null) {
+                float before = player.getHealth();
+                player.heal(amount);
+                return player.getHealth() - before;
+            }
+            float left = amount;
+            while (left > 0) {
+                BodyPart worst = null;
+                for (BodyPart p : BodyPart.values()) {
+                    if (body.max(p) - body.health(p) > 0 && (worst == null || body.fraction(p) < body.fraction(worst))) worst = p;
+                }
+                if (worst == null) break;
+                float done = backend.heal(player, worst, left);
+                if (done <= 0) break;
+                left -= done;
+                body = backend.read(player);
+            }
+            data(player).previous = null; // a heal is not a hit; re-read next second
+            return amount - left;
+        } finally {
+            knitting = false;
+        }
+    }
+
+    /** Keeps a body that should have died standing: its vital parts (or its hearts) left with at least {@code health}. */
+    public static void keepAlive(ServerPlayer player, float health) {
+        player.setHealth(health);
+        BodyHealth body = backend.read(player);
+        if (body == null) return;
+        knitting = true;
+        try {
+            for (BodyPart p : new BodyPart[] {BodyPart.HEAD, BodyPart.TORSO}) {
+                if (body.health(p) < health) backend.heal(player, p, (float) (health - body.health(p)));
+            }
+        } finally {
+            knitting = false;
+        }
+        data(player).previous = null;
     }
 
     public static Component name(Sickness s) { return Component.translatable("exile_core.body.sickness." + s.id()); }

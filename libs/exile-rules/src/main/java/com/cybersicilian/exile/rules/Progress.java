@@ -232,10 +232,13 @@ public final class Progress {
     public String background() { return background; }
 
     /** Picks the background once: its two skills start at level 5 (no character XP for the head start). */
-    public boolean chooseBackground(Background b) {
+    public boolean chooseBackground(Background b) { return chooseBackground(b, b.headStart()); }
+
+    /** Picks the background once, with the skills drawn for it ({@link Background#draw}). */
+    public boolean chooseBackground(Background b, List<Skill> headStart) {
         if (background != null) return false;
         background = b.id();
-        for (Skill s : b.headStart()) {
+        for (Skill s : headStart) {
             long start = XpCurve.xpForLevel(SkillRules.HEAD_START_LEVEL);
             if (xp(s) < start) xp.put(s, start);
         }

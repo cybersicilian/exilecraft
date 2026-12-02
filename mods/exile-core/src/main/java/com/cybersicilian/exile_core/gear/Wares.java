@@ -17,6 +17,9 @@ public final class Wares {
     @FunctionalInterface
     public interface Maker {
         Optional<ItemStack> make(Item item, int count);
+
+        /** As {@link #make(Item, int)}, of {@code prefer} materials (ids, first choice first) where they fit. */
+        default Optional<ItemStack> make(Item item, int count, List<String> prefer) { return make(item, count); }
     }
 
     private static final List<Maker> MAKERS = new CopyOnWriteArrayList<>();
@@ -28,9 +31,12 @@ public final class Wares {
     }
 
     /** The item as made: the first maker that knows it, else a plain stack. */
-    public static ItemStack make(Item item, int count) {
+    public static ItemStack make(Item item, int count) { return make(item, count, List.of()); }
+
+    /** The item as made, of {@code prefer} materials where its maker can use them. */
+    public static ItemStack make(Item item, int count, List<String> prefer) {
         for (Maker m : MAKERS) {
-            Optional<ItemStack> made = m.make(item, count);
+            Optional<ItemStack> made = m.make(item, count, prefer);
             if (made.isPresent()) return made.get();
         }
         return new ItemStack(item, count);

@@ -41,7 +41,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     public record Self(int level, double xp, double from, double to, int drafts, int[] attributes, int limbBonus,
                             int stamina, int carry, int mana,
-                            String background, String trait, String flaw, boolean flawOff, boolean canBuyFlaw) {}
+                            String background, String trait, String flaw, boolean flawOff, boolean canBuyFlaw, String ownFlaws) {}
 
     public record Bonus(String text, String value) {}
 
@@ -139,11 +139,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Background bg = p.background() == null ? null : SkillTable.backgrounds().get(p.background());
         if (bg != null) {
             c.putString("bg", bg.name());
-            c.putString("trait", bg.traitText());
+            c.putString("trait", bg.kitText());
             c.putString("flaw", bg.flawText());
         }
         c.putBoolean("flaw_off", p.flawBoughtOff());
         c.putBoolean("can_buy_flaw", bg != null && p.canBuyOffFlaw());
+        c.putString("own_flaws", String.join(", ", Characters.flawNames(player)));
         t.put("character", c);
 
         ListTag offer = new ListTag();
@@ -229,8 +230,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 CompoundTag bt = new CompoundTag();
                 bt.putString("id", b.id());
                 bt.putString("name", b.name());
-                bt.putString("head", b.headStart().get(0).id() + "," + b.headStart().get(1).id());
-                bt.putString("trait", b.traitText());
+                bt.putString("head", String.join(",", b.headStart().stream().map(Skill::id).toList()));
+                bt.putString("trait", b.kitText());
                 bt.putString("flaw", b.flawText());
                 bgs.add(bt);
             }
@@ -384,7 +385,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Self ch = new Self(c.getInt("level"), c.getDouble("xp"), c.getDouble("from"), c.getDouble("to"),
                 c.getInt("drafts"), attrs, c.getInt("limb"), c.getInt("stamina"), c.getInt("carry"), c.getInt("mana"),
                 c.contains("bg") ? c.getString("bg") : null, c.getString("trait"), c.getString("flaw"),
-                c.getBoolean("flaw_off"), c.getBoolean("can_buy_flaw"));
+                c.getBoolean("flaw_off"), c.getBoolean("can_buy_flaw"), c.getString("own_flaws"));
 
         List<SkillPage> skills = new ArrayList<>();
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);

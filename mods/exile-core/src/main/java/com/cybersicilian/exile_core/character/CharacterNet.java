@@ -35,11 +35,15 @@ public final class CharacterNet {
 
     // ---- server to client ------------------------------------------------------------------------------------------
 
-    /** A species as the sheet shows it; {@code scale} is its body's height against a Human's (Smallfolk 0.5). */
+    /**
+     * A species as the sheet shows it; {@code scale} is its body's height against a Human's (Smallfolk 0.5) and
+     * {@code recommended} the ids of the backgrounds that suit it.
+     */
     public record SpeciesLine(String id, String name, String text, String verb, String verbText, String price,
-                              String priceText, String culture, int points, float scale) {}
+                              String priceText, String culture, int points, float scale, List<String> recommended) {}
 
-    public record BackgroundLine(String id, String name, String headStart, String traitText, String flaw, String flawText) {}
+    /** A background as the sheet shows it, under its group's heading; {@code kit} is what it hands over, in words. */
+    public record BackgroundLine(String id, String name, String group, String headStart, String kit, String flaw, String flawText) {}
 
     public record Line(String id, String name, String text) {}
 
@@ -49,16 +53,20 @@ public final class CharacterNet {
         public static final Type<CreationView> TYPE = payloadType("creation_view");
         public static final StreamCodec<FriendlyByteBuf, CreationView> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.first);
-            list(b, v.species, (o, s) -> strings(o, s.id, s.name, s.text, s.verb, s.verbText, s.price, s.priceText, s.culture)
-                    .writeVarInt(s.points).writeFloat(s.scale));
-            list(b, v.backgrounds, (o, g) -> strings(o, g.id, g.name, g.headStart, g.traitText, g.flaw, g.flawText));
+            list(b, v.species, (o, s) -> {
+                strings(o, s.id, s.name, s.text, s.verb, s.verbText, s.price, s.priceText, s.culture)
+                        .writeVarInt(s.points).writeFloat(s.scale);
+                list(o, s.recommended, FriendlyByteBuf::writeUtf);
+            });
+            list(b, v.backgrounds, (o, g) -> strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText));
             list(b, v.feats, (o, l) -> strings(o, l.id, l.name, l.text));
             list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text));
             b.writeVarInt(v.maxBoons);
             b.writeVarInt(v.maxFlaws);
         }, b -> new CreationView(b.readBoolean(),
-                list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat())),
-                list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i))),
+                list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
+                        list(i, CharacterNet::s))),
+                list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 b.readVarInt(), b.readVarInt()));
@@ -174,10 +182,10 @@ public final class CharacterNet {
     static void openCreation(ServerPlayer p, boolean first) {
         List<SpeciesLine> species = new ArrayList<>();
         for (Species s : CharacterTable.species().values()) species.add(new SpeciesLine(s.id(), s.name(), s.text(), s.verb(),
-                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s)));
+                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s), s.recommended()));
         List<BackgroundLine> backgrounds = new ArrayList<>();
         for (Background b : SkillTable.backgrounds().values()) backgrounds.add(new BackgroundLine(b.id(), b.name(),
-                headStart(b), b.traitText(), b.flaw(), b.flawText()));
+                b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText()));
         List<Line> feats = new ArrayList<>();
         for (Feats.Feat f : SkillTable.feats().values()) feats.add(new Line(f.id(), f.name(), f.text()));
         List<Line> flaws = new ArrayList<>();
@@ -194,7 +202,8 @@ public final class CharacterNet {
         return (float) Math.max(0.1, scale);
     }
 
-    private static String headStart(Background b) {
+    /** The skills a background starts, in words; empty when it draws them. */
+    public static String headStart(Background b) {
         return String.join(", ", b.headStart().stream().map(s -> SkillTable.name(s.id()).getString()).toList());
     }
 

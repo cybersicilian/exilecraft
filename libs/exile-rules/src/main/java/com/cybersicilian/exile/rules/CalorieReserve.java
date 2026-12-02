@@ -4,6 +4,7 @@ package com.cybersicilian.exile.rules;
 public final class CalorieReserve {
     private final int max;
     private double calories;
+    private double burn = 1;
 
     public CalorieReserve(int max, double calories) {
         this.max = max;
@@ -16,17 +17,21 @@ public final class CalorieReserve {
 
     public boolean empty() { return calories <= 0; }
 
+    /** How fast this body burns, against a Human's 1: every cost is scaled by it. Set anew while play goes on, never saved. */
+    public void setBurn(double burn) { this.burn = Math.max(0, burn); }
+
     /** Spends {@code cost} calories if there are enough; returns whether the work happened. */
     public boolean trySpend(double cost) {
-        if (cost <= 0) return true;
-        if (calories < cost) return false;
-        calories -= cost;
+        double due = cost * burn;
+        if (due <= 0) return true;
+        if (calories < due) return false;
+        calories -= due;
         return true;
     }
 
     /** Spends what it can (movement drains even when low); returns what was actually spent. */
     public double drain(double cost) {
-        double spent = Math.min(calories, Math.max(0, cost));
+        double spent = Math.min(calories, Math.max(0, cost * burn));
         calories -= spent;
         return spent;
     }

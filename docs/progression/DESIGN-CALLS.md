@@ -5205,6 +5205,23 @@ process - species / background / traits)". Calls made with defaults (design: `do
 10. **DCSS is the source for races and backgrounds** (Ian, 1 Dec: "DCSS is a major source of inspiration for races
    and backgrounds btw"). New and reworked species and backgrounds start from Crawl's roster and mechanics, under
    original names and the pack's levers (#1707).
+11. **The DCSS pass** (#1707; Ian, 1 Dec, by card: **all sixteen new species, all four reworks, all twelve new
+   backgrounds**). Species: Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Barrowkin,
+   Gravewoken, Smokeborn, Fellborn, Fenhulk, Torfolk, Scentfolk, Runehand. Reworks (were numbers or a doubled verb):
+   Smallfolk's price is now *grazer* and it runs; Graven is stone-fleshed; Shardborn drinks magic; the Kobold goes
+   unnoticed instead of digging faster. Applied with defaults:
+   - **Kits replace traits.** The fifteen older backgrounds' traits were text no code read; each now has a kit of
+     things it can use in Act 0, and the new twelve carry only flaws that act. Their missing flaws stay on #1644.
+   - **Groups as Crawl's**, named for the pack: warriors, zealots, spellblades (Crawl's warrior-mages), mages,
+     adventurers, and tradesfolk for our crafts.
+   - **The Runehand's verb covers the screens that charge Resonance.** Tinkers' benches charge none, so "forging costs
+     no Resonance" would have been empty. Its price is the spellbook only; scrolls, cards and imbued gear still cast.
+   - **Armour that doesn't fit.** Where a species' price is a piece of armour, its slot refuses it and a worn piece comes
+     off into the pack; a horn, wing or tail is the reason the player reads.
+   - **Nine lives are spent for good**, counted on the character; a command kill or the void takes no life.
+   - **Not taken from Crawl** (defaults, README rules): aptitude tables and stat gains (verbs, not numbers), gods and
+     piety (the zealots are a chorister and an ember acolyte), and species whose whole difference is a stat.
+   - **Features beyond colour** (wings, horns, tails) stay on #1647; the new species wear palettes.
 
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 

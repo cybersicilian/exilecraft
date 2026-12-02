@@ -539,6 +539,565 @@
         "brown"
       ],
       "body": "exile_core:textures/entity/sleeper/body/sallow_{eyes}_{sex}.png"
+    },
+    {
+      "id": "tabby",
+      "name": "Tabby",
+      "swatch": "#9c6e3c",
+      "species": [
+        "grimalkin"
+      ],
+      "eyes": [
+        "gold",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/tabby_{eyes}_{sex}.png"
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "swatch": "#686e76",
+      "species": [
+        "grimalkin"
+      ],
+      "eyes": [
+        "gold",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/smoke_{eyes}_{sex}.png"
+    },
+    {
+      "id": "calico",
+      "name": "Calico",
+      "swatch": "#d4b698",
+      "species": [
+        "grimalkin"
+      ],
+      "eyes": [
+        "gold",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/calico_{eyes}_{sex}.png"
+    },
+    {
+      "id": "plume",
+      "name": "Plume",
+      "swatch": "#5a6480",
+      "species": [
+        "aerieborn"
+      ],
+      "eyes": [
+        "gold",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/plume_{eyes}_{sex}.png"
+    },
+    {
+      "id": "down",
+      "name": "Down",
+      "swatch": "#d0c8b6",
+      "species": [
+        "aerieborn"
+      ],
+      "eyes": [
+        "gold",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/down_{eyes}_{sex}.png"
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "swatch": "#a46c3c",
+      "species": [
+        "aerieborn"
+      ],
+      "eyes": [
+        "gold",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/kestrel_{eyes}_{sex}.png"
+    },
+    {
+      "id": "reed",
+      "name": "Reed",
+      "swatch": "#78883a",
+      "species": [
+        "marshling"
+      ],
+      "eyes": [
+        "amber",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/reed_{eyes}_{sex}.png"
+    },
+    {
+      "id": "bogwater",
+      "name": "Bogwater",
+      "swatch": "#446e52",
+      "species": [
+        "marshling"
+      ],
+      "eyes": [
+        "amber",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/bogwater_{eyes}_{sex}.png"
+    },
+    {
+      "id": "treefrog",
+      "name": "Treefrog",
+      "swatch": "#409c46",
+      "species": [
+        "marshling"
+      ],
+      "eyes": [
+        "amber",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/treefrog_{eyes}_{sex}.png"
+    },
+    {
+      "id": "roan",
+      "name": "Roan",
+      "swatch": "#864e38",
+      "species": [
+        "aurochs"
+      ],
+      "eyes": [
+        "brown",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/roan_{eyes}_{sex}.png"
+    },
+    {
+      "id": "dun",
+      "name": "Dun",
+      "swatch": "#a48e6c",
+      "species": [
+        "aurochs"
+      ],
+      "eyes": [
+        "brown",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/dun_{eyes}_{sex}.png"
+    },
+    {
+      "id": "pitch",
+      "name": "Pitch",
+      "swatch": "#3e3838",
+      "species": [
+        "aurochs"
+      ],
+      "eyes": [
+        "brown",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/pitch_{eyes}_{sex}.png"
+    },
+    {
+      "id": "adder",
+      "name": "Adder",
+      "swatch": "#546a3e",
+      "species": [
+        "coilkin"
+      ],
+      "eyes": [
+        "amber",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/adder_{eyes}_{sex}.png"
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "swatch": "#b04e40",
+      "species": [
+        "coilkin"
+      ],
+      "eyes": [
+        "amber",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/coral_{eyes}_{sex}.png"
+    },
+    {
+      "id": "sand_viper",
+      "name": "Sand viper",
+      "swatch": "#ac925c",
+      "species": [
+        "coilkin"
+      ],
+      "eyes": [
+        "amber",
+        "green"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/sand_viper_{eyes}_{sex}.png"
+    },
+    {
+      "id": "wyrm_red",
+      "name": "Wyrm red",
+      "swatch": "#9c342a",
+      "species": [
+        "drakekin"
+      ],
+      "eyes": [
+        "ember",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/wyrm_red_{eyes}_{sex}.png"
+    },
+    {
+      "id": "wyrm_green",
+      "name": "Wyrm green",
+      "swatch": "#367a56",
+      "species": [
+        "drakekin"
+      ],
+      "eyes": [
+        "ember",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/wyrm_green_{eyes}_{sex}.png"
+    },
+    {
+      "id": "wyrm_white",
+      "name": "Wyrm white",
+      "swatch": "#b6bec2",
+      "species": [
+        "drakekin"
+      ],
+      "eyes": [
+        "ember",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/wyrm_white_{eyes}_{sex}.png"
+    },
+    {
+      "id": "octopus",
+      "name": "Octopus",
+      "swatch": "#a65664",
+      "species": [
+        "mantlefolk"
+      ],
+      "eyes": [
+        "sea",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/octopus_{eyes}_{sex}.png"
+    },
+    {
+      "id": "cuttle",
+      "name": "Cuttle",
+      "swatch": "#928678",
+      "species": [
+        "mantlefolk"
+      ],
+      "eyes": [
+        "sea",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/cuttle_{eyes}_{sex}.png"
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "swatch": "#38425a",
+      "species": [
+        "mantlefolk"
+      ],
+      "eyes": [
+        "sea",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/ink_{eyes}_{sex}.png"
+    },
+    {
+      "id": "carapace",
+      "name": "Carapace",
+      "swatch": "#66422a",
+      "species": [
+        "myrmid"
+      ],
+      "eyes": [
+        "violet",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/carapace_{eyes}_{sex}.png"
+    },
+    {
+      "id": "chitin",
+      "name": "Chitin",
+      "swatch": "#323a44",
+      "species": [
+        "myrmid"
+      ],
+      "eyes": [
+        "violet",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/chitin_{eyes}_{sex}.png"
+    },
+    {
+      "id": "honeypot",
+      "name": "Honeypot",
+      "swatch": "#c28a32",
+      "species": [
+        "myrmid"
+      ],
+      "eyes": [
+        "violet",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/honeypot_{eyes}_{sex}.png"
+    },
+    {
+      "id": "wrappings",
+      "name": "Wrappings",
+      "swatch": "#b4aa8e",
+      "species": [
+        "barrowkin"
+      ],
+      "eyes": [
+        "lamp",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/wrappings_{eyes}_{sex}.png"
+    },
+    {
+      "id": "bog_tan",
+      "name": "Bog tan",
+      "swatch": "#664c32",
+      "species": [
+        "barrowkin"
+      ],
+      "eyes": [
+        "lamp",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/bog_tan_{eyes}_{sex}.png"
+    },
+    {
+      "id": "wan",
+      "name": "Wan",
+      "swatch": "#8c9898",
+      "species": [
+        "gravewoken"
+      ],
+      "eyes": [
+        "glass",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/wan_{eyes}_{sex}.png"
+    },
+    {
+      "id": "lividity",
+      "name": "Lividity",
+      "swatch": "#7c7288",
+      "species": [
+        "gravewoken"
+      ],
+      "eyes": [
+        "glass",
+        "pale"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/lividity_{eyes}_{sex}.png"
+    },
+    {
+      "id": "fog",
+      "name": "Fog",
+      "swatch": "#9ca0a6",
+      "species": [
+        "smokeborn"
+      ],
+      "eyes": [
+        "ember",
+        "lamp"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/fog_{eyes}_{sex}.png"
+    },
+    {
+      "id": "char",
+      "name": "Char",
+      "swatch": "#48404a",
+      "species": [
+        "smokeborn"
+      ],
+      "eyes": [
+        "ember",
+        "lamp"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/char_{eyes}_{sex}.png"
+    },
+    {
+      "id": "blue_smoke",
+      "name": "Blue smoke",
+      "swatch": "#506490",
+      "species": [
+        "smokeborn"
+      ],
+      "eyes": [
+        "ember",
+        "lamp"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/blue_smoke_{eyes}_{sex}.png"
+    },
+    {
+      "id": "hellred",
+      "name": "Hellred",
+      "swatch": "#8c2e38",
+      "species": [
+        "fellborn"
+      ],
+      "eyes": [
+        "red",
+        "void"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/hellred_{eyes}_{sex}.png"
+    },
+    {
+      "id": "bruise",
+      "name": "Bruise",
+      "swatch": "#5a446a",
+      "species": [
+        "fellborn"
+      ],
+      "eyes": [
+        "red",
+        "void"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/bruise_{eyes}_{sex}.png"
+    },
+    {
+      "id": "bile",
+      "name": "Bile",
+      "swatch": "#76782e",
+      "species": [
+        "fellborn"
+      ],
+      "eyes": [
+        "red",
+        "void"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/bile_{eyes}_{sex}.png"
+    },
+    {
+      "id": "fen",
+      "name": "Fen",
+      "swatch": "#547440",
+      "species": [
+        "fenhulk"
+      ],
+      "eyes": [
+        "amber",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/fen_{eyes}_{sex}.png"
+    },
+    {
+      "id": "peat",
+      "name": "Peat",
+      "swatch": "#544a36",
+      "species": [
+        "fenhulk"
+      ],
+      "eyes": [
+        "amber",
+        "red"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/peat_{eyes}_{sex}.png"
+    },
+    {
+      "id": "tor",
+      "name": "Tor",
+      "swatch": "#7c8894",
+      "species": [
+        "torfolk"
+      ],
+      "eyes": [
+        "grey",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/tor_{eyes}_{sex}.png"
+    },
+    {
+      "id": "heather",
+      "name": "Heather",
+      "swatch": "#926a80",
+      "species": [
+        "torfolk"
+      ],
+      "eyes": [
+        "grey",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/heather_{eyes}_{sex}.png"
+    },
+    {
+      "id": "redclay",
+      "name": "Redclay",
+      "swatch": "#96523a",
+      "species": [
+        "torfolk"
+      ],
+      "eyes": [
+        "grey",
+        "gold"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/redclay_{eyes}_{sex}.png"
+    },
+    {
+      "id": "jackal",
+      "name": "Jackal",
+      "swatch": "#987c4c",
+      "species": [
+        "scentfolk"
+      ],
+      "eyes": [
+        "amber",
+        "brown"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/jackal_{eyes}_{sex}.png"
+    },
+    {
+      "id": "brindle",
+      "name": "Brindle",
+      "swatch": "#70563c",
+      "species": [
+        "scentfolk"
+      ],
+      "eyes": [
+        "amber",
+        "brown"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/brindle_{eyes}_{sex}.png"
+    },
+    {
+      "id": "anvil",
+      "name": "Anvil",
+      "swatch": "#766c68",
+      "species": [
+        "runehand"
+      ],
+      "eyes": [
+        "blue",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/anvil_{eyes}_{sex}.png"
+    },
+    {
+      "id": "ruddy",
+      "name": "Ruddy",
+      "swatch": "#bc765e",
+      "species": [
+        "runehand"
+      ],
+      "eyes": [
+        "blue",
+        "grey"
+      ],
+      "body": "exile_core:textures/entity/sleeper/body/ruddy_{eyes}_{sex}.png"
     }
   ],
   "eyes": [

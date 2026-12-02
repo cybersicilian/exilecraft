@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
+import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +54,12 @@ final class SheetPanel {
         }
     }
 
+    /** A background's head start: its two skills, or that they are drawn. */
+    static Component headStart(CharacterNet.BackgroundLine b) {
+        return b.headStart().isEmpty() ? Component.translatable("exile_core.creation.head_start_drawn")
+                : Component.translatable("exile_core.creation.head_start", b.headStart());
+    }
+
     private List<Row> rows(Font font) {
         List<Row> out = new ArrayList<>();
         if (draft.species != null) {
@@ -68,8 +75,8 @@ final class SheetPanel {
             var b = draft.background;
             caption(out, font, "background");
             add(out, font, Component.literal(b.name()), GOLD);
-            add(out, font, Component.translatable("exile_core.creation.head_start", b.headStart()), INK);
-            add(out, font, Component.translatable("exile_core.creation.trait", b.traitText()), INK);
+            add(out, font, headStart(b), INK);
+            add(out, font, Component.translatable("exile_core.creation.kit", b.kit()), INK);
             add(out, font, Component.translatable("exile_core.creation.flaw", b.flawText()), RED_INK);
             out.add(new Row(null, 0));
         }
