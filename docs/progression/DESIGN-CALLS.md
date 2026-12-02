@@ -5053,3 +5053,31 @@ defaults (design: `docs/welkin.md`):
 7. **Many roads, one test: altitude.** Climb, fly, or build to 280; no key, no unlock (README rule 13, soft gates).
 8. **Bare for now, lean later.** One snow biome, no spawns, structures or ores (#1608). Airships and contraptions do
    not cross yet (#1607); the loading screen on crossing goes with Exile Portals' work (#1609, #1572).
+
+## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
+
+Ian, 1 Dec: "I'd like players to have multiple character slots, please (we will also need a proper character creation
+process - species / background / traits)". Calls made with defaults (design: `docs/characters.md`):
+
+1. **Characters are sleepers in their pods.** The slots are diegetic: an account keeps up to `exileSleepers` (default
+   3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
+   (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
+   in and a server needs no new login flow.
+2. **Per character: the whole body.** Inventory, ender chest, effects, every attachment (skills, background, feats,
+   ailments, the Ledger), advancements, spawn point, Frontier's pod and Iteration. **Per account:** world data keyed by
+   account UUID (homes, claims, town standing, statistics) and attachments marked `keepWithAccount` (hints seen).
+   Options: give claims and standing per character too. Applied: shared, since a town that trusts one of your hands
+   trusts the account that owns them; a mod that should differ switches to `Characters.id`.
+3. **Switch anywhere, out of trouble.** The pause menu's Sleepers button; refused while dead, asleep, in combat (ten
+   seconds) or falling. Options: only at a bed, or only at the Wake Hall's pods. Applied: anywhere (fewer clicks); the
+   sleeper left behind is not in the world, so there is nothing to grief.
+4. **Six species, each one verb and one price.** Human (one more trait point), Smallfolk (half height / short
+   reach), Wrought (no lung, pressure or wound sickness / heavy in water), Mosskin (sun-fed / fire ×1.5), Tidekin
+   (gills / dries out), Starborn (light-bodied / Resonance ×2). No new art; they differ by what they do (#1647).
+5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
+   Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
+   draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.
+6. **Players from before characters keep their self.** A save with a background, a character level above 1 or a
+   minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
+   account UUID, so nothing keyed by UUID moves.
+7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.

@@ -1,0 +1,119 @@
+# Characters: sleepers and the creation sheet
+
+Ian, 1 Dec 2026 (#1643): "I'd like players to have multiple character slots, please (we will also need a proper character
+creation process: species / background / traits)."
+
+An account keeps up to `exileSleepers` characters (default 3), the **sleepers**. One is awake and played; the others
+lie asleep in their pods where they lay down. Each is made once, on the **creation sheet**: a name, a species, a
+background, and traits bought with points (boons paid for with flaws).
+
+Code: `mods/exile-core/src/main/java/com/cybersicilian/exile_core/character/` (server and wire),
+`.../character/client/` (the two screens), and the pure rules in
+`libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/character/` (tested by `CharacterRulesTest`).
+Data: `mods/exile-core/src/main/resources/data/exile_core/exile/characters/`.
+
+## What is per character, what is the account's
+
+| Kept per character (swapped with the body) | Kept by the account (shared by every sleeper) |
+|---|---|
+| Everything on the player entity: inventory, armour, ender chest, effects, health, food, XP, position, spawn point, recipe book | Data other mods key by account UUID in the world: homes, claims, town standing, statistics |
+| Every attachment (Exile skills, background, feats, body ailments, the Ledger, Jade/Curios data on the entity) | Attachments registered with `Characters.keepWithAccount` (today: `exile_core:hints_seen`) |
+| Advancements (each sleeper's own file) | The account name in the tab list and server logs |
+| Exile Frontier's cryo pod and Iteration count, Exile Legends' chronicle line (keyed by `Characters.id`) | |
+
+The first character's id is the account UUID, so everything keyed by UUID before characters existed stays with it.
+
+## The register (switching)
+
+The pause menu's **Sleepers** button opens the register: a table of the account's sleepers (name, species,
+background, level, where they sleep, last awake) with **Wake** and **Retire** on each row and **New sleeper** under
+it. Waking is one click; retiring asks twice (the body and its advancements are deleted for good).
+
+A sleeper can hand over anywhere, but not when dead, asleep in a bed, in combat (hurt or hurting in the last ten
+seconds) or falling. The Wake button says why when it can't.
+
+How a swap works (`SleeperSwap`): the awake body is written to `<world>/exile_sleepers/<account>/<id>.dat` and its
+advancements stashed beside it; then the body is emptied (inventory, effects, every attachment, attributes, tags,
+recipes), filled from the target's file, and respawned the way the End's return respawns a player, so every mod
+copies and resyncs its data through the clone and respawn events it already handles. The woken sleeper lands where it
+lay down. Disk work comes first, so a failed write leaves the awake body untouched. `SleeperWokeEvent` fires after
+every wake and every new character, for mods that keep per-character state.
+
+## The creation sheet
+
+One sheet, four ruled columns: **Species, Background, Boons, Flaws**, a name with a **Roll** button (a name from the
+species' people, `docs/naming.md`), and the hovered entry's text at the foot. Everything starts filled in (first
+species, first background, a rolled name), so **Wake** is one click away. A player's first character is made in the
+pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene plays
+once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human.
+
+**Points.** A boon is any feat from the feats table and costs one point; each flaw gives one. Humans start with one
+point. At most two boons and two flaws. A flaw must act in play (no text-only flaws), and a background's own flaw
+can't be picked again. Boons are kept apart from feats bought with skill points, so they never use up the feat draft.
+
+### Species
+
+Each has one verb and one price (README rule 1: one job; rule 2: verbs, not numbers).
+
+| Species | Verb | Price | People |
+|---|---|---|---|
+| Human | Many hands: one more trait point | none | settler |
+| Smallfolk | Small: half height, upright through one-block gaps | Short reach (blocks −1, blows −0.5) | settler |
+| Wrought | Riveted: never takes lung, pressure or wound sickness | Heavy in water (swim speed −60%) | artificer |
+| Mosskin | Sun-fed: daylight under open sky slowly fills calories | Kindling: fire hurts ×1.5 | settler |
+| Tidekin | Gills: breathe under water, swim +50% | Dries out: after ten minutes dry, slow and weak until wet | settler |
+| Starborn | Light-bodied: falls slower, lands softer | The Star's pull: Resonance sickness ×2 | starwatch |
+
+No species art yet: they differ by what they do (see Limits).
+
+### Backgrounds, boons and flaws
+
+Backgrounds are the existing table (`exile/backgrounds`, `docs/progression/skills-30.md`): a head start in skills, a trait and a
+flaw. Boons are the feats table. Flaws are `exile/characters/flaws.json`: seven that act (burn-scarred, weak lungs,
+thin-blooded, glass bones, thin-skinned, sickly, pressure-shy) and seven text-only ones that backgrounds name and that
+can't be picked until they act (#1644).
+
+## Levers (data format)
+
+Species, flaws and feats carry the same `effects` object, combined per character (`Characters.effects`):
+
+```json
+{
+  "attributes": [{"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_value"}],
+  "sickness": {"lung_sickness": 0, "resonance_sickness": 2},
+  "damage": {"#minecraft:is_fire": 1.5, "minecraft:cactus": 0},
+  "verbs": ["sun_fed"],
+  "trait_points": 1
+}
+```
+
+- **attributes**: transient modifiers, id `exile_core:character/<n>`, reapplied when the set changes.
+- **sickness**: a scale on exposure to an Exile Body sickness (`Sickness` ids); 0 means never.
+- **damage**: a scale by damage type id or `#tag`; 0 cancels it.
+- **verbs**: named behaviours with code of their own (`CharacterVerbs`: `sun_fed`, `dries_out`).
+- **trait_points**: extra points on the creation sheet.
+
+Feats with a lever-only verb get it from `exile/characters/feats.json` (`iron_stomach`, `thick_skin`); feats with code
+of their own keep it.
+
+## API for other mods
+
+- `Characters.id(player)`: key anything kept per character by this, not `getUUID()`.
+- `Characters.keepWithAccount(attachmentId)`: an attachment that stays with the account across swaps.
+- `SleeperWokeEvent`: after a wake or a new character (`fresh`).
+- `Characters.sicknessScale(player, sickness)`, `Characters.effects(player)`: the character's levers.
+- `Sleepers.awaitingCreation(player)`: the body waits for its first sheet; hold first-login scenes until it's done.
+
+## Settings
+
+- `/gamerule exileSleepers <n>`: sleepers per account (default 3). Lowering it never deletes a sleeper; it only stops
+  new ones.
+
+## Limits
+
+- No boot or GameTest has run yet (#1645).
+- Species have no look of their own beyond Smallfolk's scale (#1647).
+- The register lists where a sleeper lies in block coordinates; latitude and longitude come with the globe's
+  coordinates (#1646).
+- Mods that key world data by account UUID (claims, homes) share it across sleepers by design; a mod that should keep
+  it per character needs `Characters.id`.

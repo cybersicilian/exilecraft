@@ -6,6 +6,8 @@ import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.world.DropFreeBuild;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.Sleepers;
 import java.util.Comparator;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -84,7 +86,7 @@ public final class FoundryWorld {
             buildFoundry(server, town);
             CryoData cryo = CryoData.get(server);
             for (ServerPlayer player : overworld.players()) {
-                if (!player.isSpectator() && cryo.iteration(player.getUUID()) == 0) {
+                if (!player.isSpectator() && cryo.iteration(Characters.id(player)) == 0 && !Sleepers.awaitingCreation(player)) {
                     CryoWake.wake(player); // logged in before there was a pod to wake in
                 }
             }

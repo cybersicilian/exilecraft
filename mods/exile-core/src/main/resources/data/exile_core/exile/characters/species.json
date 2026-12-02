@@ -1,0 +1,58 @@
+{
+  "_doc": "Playable species (docs/characters.md). Each has one verb and one price, carried out by its effects: attribute modifiers, sickness and damage scales, and named verbs with code of their own (exile_core.character.CharacterVerbs). The first species is the sheet's default and what characters from before species are.",
+  "species": [
+    {
+      "id": "human", "name": "Human", "culture": "settler",
+      "text": "Settler stock, the most of any people in the pods.",
+      "verb": "Many hands", "verb_text": "One more trait point: a boon with no flaw to pay for it.",
+      "price": "", "price_text": "",
+      "effects": {"trait_points": 1}
+    },
+    {
+      "id": "smallfolk", "name": "Smallfolk", "culture": "settler",
+      "text": "Half a settler's height. The order sent them down the old workings.",
+      "verb": "Small", "verb_text": "Half height: walk upright through a one-block gap.",
+      "price": "Short reach", "price_text": "Blocks reach a block less far, and blows half a block.",
+      "effects": {"attributes": [
+        {"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_value"},
+        {"attribute": "minecraft:player.block_interaction_range", "amount": -1, "operation": "add_value"},
+        {"attribute": "minecraft:player.entity_interaction_range", "amount": -0.5, "operation": "add_value"}]}
+    },
+    {
+      "id": "wrought", "name": "Wrought", "culture": "artificer",
+      "text": "A body of brass and rivets the order built to carry a mind.",
+      "verb": "Riveted", "verb_text": "No lungs to foul and no flesh to fester: lung, pressure and wound sickness never take you.",
+      "price": "Heavy in water", "price_text": "You swim at a crawl and can hardly rise.",
+      "effects": {
+        "sickness": {"lung_sickness": 0, "pressure_sickness": 0, "infection": 0},
+        "attributes": [{"attribute": "neoforge:swim_speed", "amount": -0.6, "operation": "add_multiplied_total"}]}
+    },
+    {
+      "id": "mosskin", "name": "Mosskin", "culture": "settler",
+      "text": "Grown, not born, in the Wake Grove's light.",
+      "verb": "Sun-fed", "verb_text": "Daylight under open sky slowly fills your calories.",
+      "price": "Kindling", "price_text": "Fire burns you half again as hard.",
+      "effects": {"verbs": ["sun_fed"], "damage": {"#minecraft:is_fire": 1.5}}
+    },
+    {
+      "id": "tidekin", "name": "Tidekin", "culture": "settler",
+      "text": "From the drowned coasts of the Boundary Seas.",
+      "verb": "Gills", "verb_text": "Breathe under water, and swim half again as fast.",
+      "price": "Dries out", "price_text": "Ten minutes out of water and rain leave you slow and weak until you are wet again.",
+      "effects": {"verbs": ["dries_out"], "attributes": [
+        {"attribute": "minecraft:generic.oxygen_bonus", "amount": 100, "operation": "add_value"},
+        {"attribute": "neoforge:swim_speed", "amount": 0.5, "operation": "add_multiplied_base"}]}
+    },
+    {
+      "id": "starborn", "name": "Starborn", "culture": "starwatch",
+      "text": "Starwatch blood, with the Starfall's Resonance in it.",
+      "verb": "Light-bodied", "verb_text": "You fall slower, land softer and jump a little higher.",
+      "price": "The Star's pull", "price_text": "Resonance sickness sets in twice as fast.",
+      "effects": {
+        "sickness": {"resonance_sickness": 2},
+        "attributes": [
+          {"attribute": "minecraft:generic.gravity", "amount": -0.25, "operation": "add_multiplied_base"},
+          {"attribute": "minecraft:generic.safe_fall_distance", "amount": 4, "operation": "add_value"}]}
+    }
+  ]
+}
