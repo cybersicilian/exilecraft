@@ -93,8 +93,8 @@ until 3,000 points spread evenly on the ball give that share, so the coasts stay
 when the final terrain has no ground at the water's top (sea level less one) nor 12 blocks above it; the old
 preliminary-surface test read about 20 points wetter than the exported surface (80% against 58% on seed
 7345393490440590965), counting low coasts as sea. Without `sea_share` the ball keeps the share the flat map gives
-the seed, by scaling the continents' broadest noise. Round the Foundry, `boundary_sea.home` holds the land inland
-across the whole Wake (docs/worldgen.md § The home land). The log line "Generated on the sphere: ... lifted by"
+the seed, by scaling the continents' broadest noise. Round the Foundry, `boundary_sea.home` makes the Wake mostly land,
+its deepest seas left as sea (docs/worldgen.md § The home land). The log line "Generated on the sphere: ... lifted by"
 gives each world's numbers.
 
 **Measuring.** `/exile_wilderness sphere bench [r] [chunks]` (op 2) times noise fill and biomes for the same fresh
