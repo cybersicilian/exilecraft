@@ -1,5 +1,10 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, Exile AI pass)
+
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, characters pass)
 
 - Agents (one game slot): [#1604](https://github.com/cybersicilian/exilecraft/issues/1604) small: in a world, `/exile_wilderness places` on an island names the land with a small land timing; landing on an islet or bigger rings the bell and records `land/<size>`; a held map letters islands and bays and straits as seas; done with screenshots or log lines.

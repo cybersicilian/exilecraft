@@ -24,6 +24,7 @@ our peoples, our Starfall, nothing that reads as Dwarf Fortress).
    facts from the ledger and the geography. Templates choose the words; they never invent a fact. No name, number,
    date or place appears in lore text unless the ledger or the geography holds it (today's `LandmarkLore` rolls
    "winters" from a random number: that is what this rule ends).
+   Text written by Exile AI's writer is held to the same rule and checked claim by claim ([exile-ai.md](exile-ai.md)).
 5. **Interleaved, not stapled on.** Sites are state inside the simulation, not output after it. A ruin can be
    resettled, a mine runs out and its town shrinks, a lair draws heroes who die there and leave their gear, a
    battlefield's name becomes a grudge's name. Each turn reads the sites the earlier turns made.
