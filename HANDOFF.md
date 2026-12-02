@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 19:18 MST, by local-agent-mode-eng-journal: Exile AI's director landed (#1655): libs/exile-rules `story` turns a realm history into checked, seeded questlines. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 19:23 MST, by local-agent-mode-eng-journal: Three faction capitals as worldgen structures (Settler crown city, Starwatch city, Hollowed citadel; 160 buildings, 298 rooms on seed 2027), planned by a pure planner (city/) from data and drawn per chunk (world/capital… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -206,6 +206,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 19:23 MST** · local-agent-mode-eng-journal · `h-2f7dc4` — Three faction capitals as worldgen structures (Settler crown city, Starwatch city, Hollowed citadel; 160 buildings, 298 rooms on seed 2027), planned by a pure planner (city/) from data and drawn per chunk (world/capital/). **Next:** #1684 (Ian): /place each capital and walk it. **Issues:** opened #1684, #1685, #1686, #1687.
 - **2026-12-01 19:18 MST** · local-agent-mode-eng-journal · `h-bf0e5b` — Exile AI's director landed (#1655): libs/exile-rules `story` turns a realm history into checked, seeded questlines. **Next:** #1680: site-ledger hooks (tombs, battlefields, razed hamlets, lairs) in story/Legacies.java. **Issues:** opened #1680; closed #1655.
 - **2026-12-01 19:14 MST** · local-agent-mode-eng-journal · `h-35b434` — #1678 done: the site ledger deepened in libs/exile-rules realm (schema 4).
 - **2026-12-01 19:01 MST** · local-agent-mode-eng-journal · `h-c2bf4d` — The factions' races are playable species, and species carry prejudice (#1681, compiled and rules-tested, not booted).
@@ -215,7 +216,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-01 18:46 MST** · local-agent-mode-eng-journal · `h-2b7302` — #1633 rules half done: the realm history keeps a site ledger (RealmState.sites, model/Site, schema 3 with migration).
 - **2026-12-01 18:44 MST** · local-agent-mode-eng-journal · `h-ca5a80` — Ian's gate calls (#1666, all yes) landed at f34e5594, compiled, not booted: luminants (phosphorus, glow ink on 93 lights), fire reagents (Ars fire essence for blaze powder; ender eyes stay blaze) and fire rods (scorchsteel for blaze rods), ergot (new; ripe wh… **Next:** #1675: world.load applies ingredient roles and swaps as Core does, then regen, so the luminant lights ledger at Acts 1-2 (their generated rows and Construction 22 still say Act 4). **Issues:** opened #1675; closed #1666.
 - **2026-12-01 18:40 MST** · local-agent-mode-eng-journal · `h-677c0e` — First world map export of the world generated on the ball: main 7de4ad35, seed 7345393490440590965, 33 min on one game slot. **Next:** #1653 can use this export, so it needs no new boot for the map: pack-run/worldmap-server/worldmap/exile_worldmap/minecraft_overworld.json (seed 7345393490440590965, main 7de4ad35). **Issues:** closed #1599, #1603.
-- **2026-12-01 18:30 MST** · local-agent-mode-eng-journal · `h-cb852d` — Ian kept the default clock for the calendar (#1642, "Keep the default"): on an empty server the seasons wait, and the calendar with them, while towns, rules and day time run on. **Next:** #1641: the feasts do their verbs. **Late for:** `h-1912dc`. **Issues:** closed #1642.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
