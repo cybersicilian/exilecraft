@@ -4,7 +4,7 @@
   genera.csv   genus,kingdom,class,order,family     (animals, plants and fungi share one tree)
   species.csv  entity,taxon,forms   (forms: suffixes of entities that share the taxon, e.g. a butterfly's
                                      "_caterpillar _chrysalis _egg")
-  flora.csv    ids,name,taxon,found (the herbarium: every item or block of one plant, its common name and
+  flora.csv    ids,name,kind,taxon,found (the herbarium: every item or block of one plant, its common name, kind and
                                      where it grows)
 
 Writes Exile Core's data/exile_core/exile/taxonomy/genera.json, species/<namespace>.json and
