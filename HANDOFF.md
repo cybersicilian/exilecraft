@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 17:39 MST, by local-agent-mode-eng-journal: Tightening, fourth round (#1403, 5c00050c; data, lang and three small Java edits, Exile Core compiles; not booted). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 17:43 MST, by local-agent-mode-eng-journal: Characters (#1643, on main at 657a2125): an account keeps up to exileSleepers (3) characters, sleepers in their pods, swapped from the pause menu's Sleepers register (wake, retire, new). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -263,9 +263,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 17:43 MST** · local-agent-mode-eng-journal · `h-c21796` — Characters (#1643, on main at 657a2125): an account keeps up to exileSleepers (3) characters, sleepers in their pods, swapped from the pause menu's Sleepers register (wake, retire, new). **Next:** #1645 (one game slot): boot the sleepers through the issue's seven checks. **Issues:** opened #1643, #1644, #1645, #1646, #1647; closed #1643, #1646.
 - **2026-12-01 17:39 MST** · local-agent-mode-eng-journal · `h-c84219` — Tightening, fourth round (#1403, 5c00050c; data, lang and three small Java edits, Exile Core compiles; not booted). **Next:** #1640 holds what was found and not applied: the structure chest generator is out of step with its tables (do not run structure_loot.py blindly: it brings back potions and drops coin entries), cobbled… **Issues:** opened #1640; closed #1590, #1591, #1623, #1626.
 - **2026-12-01 17:36 MST** · local-agent-mode-eng-journal · `h-1912dc` — A lore-friendly calendar and a dated history. **Next:** #1641: the feasts do their verbs (bells aloud, Starfall Night shards from Act 1, Hearthwatch's Hollowed muster; Harvest Home is #1181's festival). **Issues:** opened #1641, #1642.
-- **2026-12-01 17:28 MST** · local-agent-mode-eng-journal · `h-e5da04` — Floating islands in two kinds (13ee74de): exile_wilderness:sky_island, one structure type whose JSON is the kind. **Next:** #1635 (one game slot, with #1606's boot): /locate the three structures, look at shape, aerie, waterfalls, Sky Isle biome and chunk seams; tune spacing/sizes in worldgen/structure_set and worldgen/str… **Issues:** opened #1635.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
