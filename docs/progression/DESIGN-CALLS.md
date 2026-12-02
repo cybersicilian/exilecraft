@@ -5388,10 +5388,23 @@ Ruins):
    like any other, and the first a realm goes back to on its own land. The first cut, which never built on any ruin,
    kept 15 heirlooms on `RealmHistoryTest`'s seed 1 (47 with no #1700 rules; the test wants 20 to 80) and left featured
    seeds 1 to 3 no ruin under 30 years old.
-5. **The target is a handful.** Featured seeds 1 to 3 (40 lands, 300 years) each leave 3 to 15 ruins, and at least
-   one has a ruin within the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
-   Histories are chaotic: over featured seeds 1 to 16, the probe's version of these rules left 3 to 15 ruins on 10
-   seeds, fewer than 3 on the other 6 and never more than 9, and 6 seeds had one within 30 years.
+5. **The target is a handful, on average.** A history leaves a handful of ruins and some world has one within the
+   last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
+6. **Few ruins is a reading of the history, not a fault (#1730; 2026-12-02).** Ruins come only from the sacking
+   people's (the Hollowed's) won sieges against strangers' villages and hamlets; beasts ravage only a hamlet left
+   under three, which no featured history did. Over featured seeds 1 to 16 (40 lands, 300 years) the ruins left were
+   `6 3 10 0 3 1 3 5 12 0 10 1 1 11 6 3` (75, 4.7 a world), 6 worlds with one within 30 years. The Hollowed lived to
+   the end or nearly on every seed; the low worlds are where their wars won little from strangers' small places. On
+   seeds 4 and 10 they fought few wars against other peoples (10 and 4 wars; one razing, then none). On seeds 12 and 13
+   their neighbours were towns and cities by the time they won (44 and 30 town or city sacks, one and two razings). On
+   seed 6 two of the three hamlets they razed were built over once forgotten. Accepted, not fixed: a quiet frontier
+   leaves few ruins, and a sacking people's border is where the ruins are. Raising the count would mean burning towns
+   or making beasts ravage more, both of which would also flood the busy worlds (seed 3 had 34 beast raids on villages).
+7. **Tests hold the count over sixteen worlds, not per seed.** Histories are chaotic: moving the memory cutoff by one
+   season took seed 1 from 7 ruins to 18. `RealmSitesTest.sixteenHistoriesLeaveAHandfulOfRuinsEach` wants 2 to 10 a
+   world over featured seeds 1 to 16, a ruin within memory in at least one, and some realm resettling its ruined land;
+   seeds 1 to 3 still check every ruin's cause and that no one builds on a fresh one. `StorySitesTest` looks for a
+   ruin board job past seed 3, up to 16, until it finds one.
 
 ## RimWorld in Exile AI: one pace, riches, breaks, pasts (#1718-#1721; 2026-12-01)
 
