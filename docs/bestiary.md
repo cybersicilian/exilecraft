@@ -39,8 +39,10 @@ Three tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` w
   dry field naturalist. `of` is a scientific name (every page of that taxon) or an entity id (one page). Say what the
   creature is, what is strange about it and what scholars make of it. Never say what it drops, yields or is used for:
   the page's icons do that. No game words (mob, spawn, block, level), no "you", no real places or people.
-- **`tools/bestiary/anatomy.csv`** (`of`, `part`, `term`, `note`): comic notes that sound like science, pointed at the
-  sketch. `part` is one of `head`, `eye`, `mouth`, `neck`, `arm`, `wing`, `back`, `belly`, `leg`, `foot`, `tail`; `of`
+- **`tools/bestiary/anatomy.csv`** (`of`, `part`, `term`, `note`): anatomical highlights pointed at the sketch, each with
+  a dry comic remark. `term` is the body part's plain name ("Horns", "Forked tongue", "Dorsal fin"), the same on every
+  creature that has it; Latin only where it is the working word (elytra, telson) or the joke needs it. `part` is one of
+  `head`, `eye`, `mouth`, `neck`, `arm`, `wing`, `back`, `belly`, `leg`, `foot`, `tail`; `of`
   is an entity id, a scientific name or any rank of the lineage (a joke a whole family shares). The closest rank's note
   wins for each part, up to four on a page.
 
