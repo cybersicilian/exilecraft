@@ -86,12 +86,12 @@ body trait, and its price is how townsfolk first take it.
 
 | Species | Kin of | Verb: kinship and | Price: townsfolk start at |
 |---|---|---|---|
-| Deep One | Deep Ones (open) | digs under water as fast as on land | −10, uneasy |
-| Kobold | Kobolds (open) | digs a third faster | −10, uneasy |
-| Umvuthana | Umvuthana (open) | reaches a block further | −15, uneasy |
-| Piglin | Cinder Host (locked) | blows knock back further | −25, wary |
-| Endling | Gleaning (locked) | reaches blocks 1.5 further | −25, wary |
-| Illager | Hollowed (locked) | sneaks twice as fast | −30, wary |
+| Deep One | Deep Ones (open) | digs under water as fast as on land | −20, uneasy |
+| Kobold | Kobolds (open) | digs a third faster | −20, uneasy |
+| Umvuthana | Umvuthana (open) | reaches a block further | −30, wary |
+| Piglin | Cinder Host (locked) | blows knock back further | −50, wary |
+| Endling | Gleaning (locked) | reaches blocks 1.5 further | −50, wary |
+| Illager | Hollowed (locked) | sneaks twice as fast | −60, hostile |
 
 The Hush and the Biters have no playable race: they are not peoples. Older species have small likings of their own:
 Tidekin +10 with the Deep Ones' envoy, Mosskin +10 with the Umvuthana's, Duskfolk and Graven +10 with the kobolds'.
@@ -105,7 +105,8 @@ A species' `regard` is how a people takes a stranger of that species before anyt
 faction's id (`Relationship.people`, set by Exile Legends), and a species' kin faction is +25 (friendly) unless it
 says otherwise. A feeling starts at the first impression, every deed moves it from there as before, and the daily
 drift fades it back to the first impression instead of to neutral: a Piglin can win a town over, but strangers there
-still start wary. A town's standing for a character (`Settlement.standing`) averages these feelings, so a town of
+still start wary. An Illager starts below wary, so shops refuse them until a gift, courting, relief or an escort lifts
+that person past −50 (Ian, 1 Dec 2026, by card: prejudice doubled from the first draft). A town's standing for a character (`Settlement.standing`) averages these feelings, so a town of
 strangers starts where the species' prejudice puts it.
 
 Kinship (`species.kin`, an Exile Legends faction id) does more than regard:
