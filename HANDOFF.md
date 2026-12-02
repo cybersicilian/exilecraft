@@ -65,7 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Act 0 starts with no crafting grid** (Ian; 099e56eb, [#1760](https://github.com/cybersicilian/exilecraft/issues/1760); [act0-first-hour.md](docs/act0-first-hour.md)): your own grid is shut until Construction's Joinery opens it 2x2 (Fine Work 3x3). Knap a blade, use it on the top of a log, and the log is its crafting stump; broken, it drops the stump. The crafting mat is cut; Landfall runs An edge, Somewhere to work, Hafted. Compiled and unit-tested; GameTests and a client look not run.
+2026-12-02: **Act 0 starts with no crafting grid** (Ian; 099e56eb, [#1760](https://github.com/cybersicilian/exilecraft/issues/1760); [act0-first-hour.md](docs/act0-first-hour.md)): your own grid is shut until Construction's Joinery opens it 2x2 (Fine Work 3x3). Knap a blade, use it on the top of a log, and the log is its crafting stump; broken, it drops the stump. The crafting mat is cut; Landfall runs An edge, Somewhere to work, Hafted. `StumpCutGameTest` passes (the run's other 22 failures: [#1762](https://github.com/cybersicilian/exilecraft/issues/1762), [#1149](https://github.com/cybersicilian/exilecraft/issues/1149)); `StumpWoodsGameTest` and a client look not run.
 
 2026-12-02: **The Bestiary is an illustrated natural history, and every Ledger list searches and filters** (Ian; 5c1557ef, 79c3867b, [#242](https://github.com/cybersicilian/exilecraft/issues/242), [#1412](https://github.com/cybersicilian/exilecraft/issues/1412); [bestiary.md](docs/bestiary.md)): sketch plates with comic anatomy notes, diagrams, lineage, drops as items, uses and see-also, bars to each unlock; 545 scholarly accounts and 1,709 notes (`tools/bestiary/accounts.csv`, `anatomy.csv`) that never name a drop; `ListSearch` on seven lists (the menus outside the Ledger are [#1752](https://github.com/cybersicilian/exilecraft/issues/1752)). Builds and unit tests pass; not seen in a client (`:exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core`).
 
@@ -88,7 +88,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree: +8.4% and +9.6% a chunk at 9,000 and 2,500, or +18.4% and +35.7%. Rerun on a quiet machine, or Ian accepts about +9% (reads are +8.8%).
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot; their blocks and mechanics are in Open work.
 - Agents (one game slot): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: shoot the bestiary tour and fix what is off; done when the page, its notes and the search are seen in a client.
-- Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) small: the two stump GameTest classes, then a fresh player; done when each check there is seen.
+- Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) small: `StumpWoodsGameTest`, then a fresh player; done when each check there is seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
 - Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
@@ -132,7 +132,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
-- [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: the stump GameTests, first client look.
+- [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: `StumpWoodsGameTest`, first client look.
+- [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap registers without its prefix, which drops Tinkers' modifiable and the armor tags (one line in `Prefabs.java`).
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
