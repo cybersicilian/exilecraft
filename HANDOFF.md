@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:18 MST, by local-agent-mode-eng-journal: Four lanes built #1775 to #1786: #1786 and #1780 closed; #1776 to #1779 and #1782 to #1785 on main with looks and some checks owed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 15:02 MST, by claude-code: #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -254,9 +254,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 14:18 MST** · local-agent-mode-eng-journal · `h-398dd0` — Four lanes built #1775 to #1786: #1786 and #1780 closed; #1776 to #1779 and #1782 to #1785 on main with looks and some checks owed. **Next:** #1775 spike unrun (lane-rock), #1781 needs a client look and art, looks for #1776 and #1782 to #1785 wait for the game slot, regen.sh for 12 nature.csv rows. **Issues:** opened #1786; closed #1780, #1786.
-- **2026-12-02 14:18 MST** · local-agent-mode-eng-journal · `h-f31bdc` — Zombies hunt townsfolk (Ian: "Yes, they hunt"): types in #exile_commons:hunts_townsfolk (zombie, husk, drowned, zombie townsfolk) target townsfolk as vanilla's target villagers (Commons world/Risen). **Next:** #1815: watch a town through a night (that the watch holds and a town is not emptied), and the look, a rising, a fall and a cure.
-- **2026-12-02 14:17 MST** · local-agent-mode-eng-journal · `h-d1854e` — 9edf063c: character level 999 is reached exactly when every skill and superskill is at 99 (character XP computed from skill levels, curve scaled to the skill count); a superskill's XP is the average of its skills', so it maxes when they all do, and it has no… **Next:** Ian's number for stat picks (#1824: 1,996 picks, 1,019 perks, 29 feats, 948 left for stats), then perks added or stats made smaller; area levels for the dimensions and the map viewer, and a client lo… **Issues:** opened #1824, #1825.
+- **2026-12-02 15:02 MST** · claude-code · `h-a5bd84` — #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk blocks pay calories but no XP per log; G… **Next:** #71: run `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`, judge the great and elder trees in the shots, grow a 7x7 sapling square, and fel… **Issues:** opened #1805.
+- **2026-12-02 14:28 MST** · claude-code · `h-26c9b6` — Asked: rebuild everything so I can test it Ended with: Everything is rebuilt and installed in your "Exilecraft · everything (test)" profile, so you can play it now.
+- **2026-12-02 14:28 MST** · claude-code · `h-32e46d` — Asked: Loot in the sunken foundry and decorations should leverage the full extent (+1 follow-up request) Ended with: [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) is fixed and closed.
+- **2026-12-02 14:28 MST** · claude-code · `h-32243f` — Asked: [image] buffs and shit look shit (+1 follow-up request) Ended with: I've told [Test rebuild](#local_e4acd766-e9ea-4c21-ab6e-3e2df2d939f9) that my build and install are done, so it can start its own.
+- **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
