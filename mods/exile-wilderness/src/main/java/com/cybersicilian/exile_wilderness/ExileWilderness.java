@@ -46,6 +46,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
+        com.cybersicilian.exile_wilderness.block.reef.ReefBlocks.bootstrap(); // the barrier reef (#1782)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
