@@ -12,7 +12,7 @@ underground, the layers below and the sites. Each lower layer gets a step that g
 the crust (Undergarden 8, Nether 4, Core 2 at the default 16); the underground's grid is twice the step.
 `/exile_wilderness worldmap quick [step] [radius]` maps only the surface, its sites and its names, with no underground
 and no layers below: those take most of a full export's time, so quick is the one to run when checking the land share
-or where sites start (#1673, #1683). `/exile_wilderness worldmap probe`
+or where sites start (#1673, #1683). Its page is the 2D map alone (no globe, no slices). `/exile_wilderness worldmap probe`
 checks the height probe (`world/places/TerrainHeight`) against the generator. Code: `world/worldmap/` (Java) and the
 viewer beside it in resources (`viewer.html` and its modules, inlined into one page on write).
 

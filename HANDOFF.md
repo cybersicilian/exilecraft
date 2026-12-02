@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **World map quick mode** ([worldmap.md](docs/worldmap.md); 28b742eb; compiled, not yet run to the end in a game). `/exile_wilderness worldmap quick [step] [radius]` maps the surface, sites and names only. Its first export is for [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) (land share, the Wake) and [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) (sites in water): level `worldmap-65`, seed 7345393490440590965, in `pack-run/worldmap-server`. A first boot with 73b2d21d logged "lifted by 0.454 for 35.0% (sea_share 35.0%)" and was stopped before the server was up, because the Mac's lid was shut and it kept sleeping. That server's `max-tick-time` is -1 for this run; put it back to 60000 after.
+
 2026-12-01: **Histories leave ruins** ([lore-generation.md](docs/lore-generation.md) Ruins; [#1700](https://github.com/cybersicilian/exilecraft/issues/1700) closed; unit-tested, no game). Sackers burn other peoples' villages; the realm goes back a generation later, to its forgotten ruin first. Some seeds leave too few ([#1730](https://github.com/cybersicilian/exilecraft/issues/1730)).
 
 2026-12-01: **The DCSS pass** ([characters.md](docs/characters.md) § Species, § Backgrounds; [#1707](https://github.com/cybersicilian/exilecraft/issues/1707) closed; compiled and unit-tested, not booted). Ian's picks: 32 species (verbs in `character/*Verbs`, `BareBody`), 27 backgrounds with kits in six groups (`BackgroundPick`), ★ on those that suit a species. In-game checks: [#1645](https://github.com/cybersicilian/exilecraft/issues/1645).
