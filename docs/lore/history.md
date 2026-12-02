@@ -15,7 +15,7 @@ Four layers on one line of days, oldest first. Only the first is the same in eve
 | Layer | Years | Written by | In game |
 | --- | --- | --- | --- |
 | **Canon anchors** | Fixed dates below | The Founding Record's canon events and `legends/chronicle/calendar.json` | Yes: the Starfall, the Ring's fall, the Wake |
-| **The Houses** (deep history) | 240 to 1 before the Fall | The realms' world turn, run at world creation from founding houses (realms R7, `libs/exile-rules` `realm/history`) | Rules built and tested; not yet run in a world ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)) |
+| **The Houses** (deep history) | 240 to 1 before the Fall | The realms' world turn, run at world creation from founding houses (realms R7, `libs/exile-rules` `realm/history`), writing its places to the site ledger ([../lore-generation.md](../lore-generation.md)) | Rules built and tested; not yet run in a world ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)) |
 | **The Sixty Years** | Years 1 to 60 of the Fall | The Founding Record (Legends `record/`): a few dozen figures of the order and the survivors, bound to real ruins | Yes, written into the Chronicle on a world's first start |
 | **After the Wake** | Year 61 on | Every Legends system, and the calendar's Bellmorn lines | Yes |
 
@@ -33,14 +33,16 @@ Settler houses found baronies on the land's regions; duchies and kingdoms rise, 
 its towers as a landless order. This era is generated per world by the realms' own rules (four world turns a year),
 so its kings, wars and ruins differ in every world. Its lines read "In the autumn, 212 years before the Fall, ...".
 
-Fixed in every world: the order of artificers works through all of it, raising survey posts, workshops and tuning
-towers with bells.
+Fixed in every world: **the Wandering Light** crosses the sky for generations. The Starwatch raise observatories to
+chart it (their logs, `LandmarkLore`, date them 40 to 200 winters before the Starfall), and the Artificers pay for the
+watching, wanting to tune its Resonance. The order works through the whole era, raising survey posts, workshops and
+tuning towers with bells.
 
 ### The Fall: year 1
 
 | Date | What happened | Who knows it | Chronicle |
 | --- | --- | --- | --- |
-| **7th of Reaping, year 1** (Starfall Night) | **The Starfall.** The stars came down, and their Resonance sank into the ground. The order's masters watched it burn from the Foundry roof | Everyone: it is what the years count from | `record_starfall` |
+| **7th of Reaping, year 1** (Starfall Night) | **The Starfall.** The Wandering Light fell into the Foundry and the stars came down with it; their Resonance sank into the ground. The order's masters watched it burn from the Foundry roof | Everyone: it is what the years count from | `record_starfall` |
 | The same night | **The Tolling Ring** came down with the stars and went on ringing where it lay, "for a service no one remembers" | Everyone near it | `record_ring_fell` |
 | The same night | **One star did not fall**: the Hollow Star. It has been drawing Resonance back out of the world ever since | The Starwatch; everyone else only sees a star | Never: the sky and the Starwatch show it |
 | Autumn and winter, year 1 | The order's survey: posts raised facing the crater line, bells hung on towers and tuned to the Foundry's note | The order, and the villages that grew from it | The Founding Record |

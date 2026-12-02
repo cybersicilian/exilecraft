@@ -63,13 +63,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-01: **Floating islands, minor and major** ([#1635](https://github.com/cybersicilian/exilecraft/issues/1635); [docs/welkin.md](docs/welkin.md) § Floating islands). One structure type, `exile_wilderness:sky_island`, data per kind: `minor_sky_island` in the overworld's sky, a clod of the land below; `major_sky_island` (aerie, sky chest) and `sky_lake` in the Welkin, painted with the Sky Isle biome. Compiled and unit-tested, not booted: #1635.
-
-2026-12-01: **Lore and places are made together**, DF-style (Ian; design only): [docs/lore-generation.md](docs/lore-generation.md), [#1632](https://github.com/cybersicilian/exilecraft/issues/1632)-[#1634](https://github.com/cybersicilian/exilecraft/issues/1634).
+2026-12-01: **A calendar and a dated history** ([docs/calendar.md](docs/calendar.md), [docs/lore/history.md](docs/lore/history.md)): years of the Fall (the Wake is year 61), twelve 14-day months that are Serene Seasons' sub-seasons, four feasts; the Calendar's tooltip, Chronicle dates, the Founding Record, Bellmorn and the Wake use it. Tested, not booted; #1641, #1642.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Moved to [pack-state/39](docs/handoff/pack-state/39-moved-from-handoffmd-current-state-2026-12-01-seventeenth-pass.md):** places shown as latitude, longitude and altitude (#1629).
+**Moved to [pack-state/40](docs/handoff/pack-state/40-moved-from-handoffmd-current-state-2026-12-01-eighteenth-pass.md):** floating islands (#1635); lore and places together (#1632-#1634). **[pack-state/39](docs/handoff/pack-state/39-moved-from-handoffmd-current-state-2026-12-01-seventeenth-pass.md):** latitude, longitude and altitude (#1629).
 
 **Moved to [pack-state/38](docs/handoff/pack-state/38-moved-from-handoffmd-current-state-2026-12-01-sixteenth-pass.md):** streams run, wider and named; the web world map, waiting for the sphere ([#1599](https://github.com/cybersicilian/exilecraft/issues/1599)). **[pack-state/37](docs/handoff/pack-state/37-moved-from-handoffmd-current-state-2026-12-01-fifteenth-pass.md):** Generate the overworld on the sphere (#1612); content tightened, three passes (#1403).
 
@@ -92,6 +90,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1606](https://github.com/cybersicilian/exilecraft/issues/1606) and [#1635](https://github.com/cybersicilian/exilecraft/issues/1635) small: boot a new world, `/locate` the floating islands, look at the cloud deck from both sides under Sodium and Iris, cross up and down a piercing mountain, light an Aether portal in the Welkin, run `/exile_wilderness welkin survey 8000` and `WelkinGameTest`; done with screenshots and the survey numbers in docs/welkin.md.
 - Agents (one game slot): [#1604](https://github.com/cybersicilian/exilecraft/issues/1604) small: in a world, `/exile_wilderness places` on an island names the land with a small land timing; landing on an islet or bigger rings the bell and records `land/<size>`; a held map letters islands and bays and straits as seas; done with screenshots or log lines.
 - Agents (one game slot): [#1563](https://github.com/cybersicilian/exilecraft/issues/1563) small: on a pregenerated dedicated server add a test world update listing an ore; done when unvisited land regenerates and visited land gains the ore.
+- Agents: [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) small: the calendar's feasts do their verbs; done when each shows on its date.
 - Human (Ian): [#1611](https://github.com/cybersicilian/exilecraft/issues/1611) small: crossings with shaders on: an Iris mixin that keeps the globe's pipelines (VRAM), or accept a ~2-4 s freeze.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
 - Agents: [#1601](https://github.com/cybersicilian/exilecraft/issues/1601) medium: Exile Lantern lights window geometry by the far world's rules; done as the issue says.
@@ -103,6 +102,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1531](https://github.com/cybersicilian/exilecraft/issues/1531) small: one boot checks that cut vanilla stays out (Tinkers armour on mobs, no bow or trident drops, no lifted bow, inert church brewing stand with its cue, temple piston breaks into nothing); done when the issue's seven checks hold.
 - Agents (one game slot): [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) small: town roads pave, chart and carry travelers on Via Romana in game; done when the issue's four checks are seen.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
+- Human (Ian): [#1642](https://github.com/cybersicilian/exilecraft/issues/1642) small: empty server: towns run while seasons wait (default), all waits, or seasons run.
 - Human (Ian): [#1522](https://github.com/cybersicilian/exilecraft/issues/1522) small: look at the redrawn Specimen Glass (verdigris reliquary on a deepslate plinth) and Reckoning Board (deepslate dial, ten studs) in a client.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play the "everything (test)" profile; agents fix what he reports first (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) small: playtest look at the Twilight Forest with Dynamic Trees (structures, dark forest canopy).
@@ -144,6 +144,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) Tighten the content in phases ([TIGHTENING.md](docs/progression/TIGHTENING.md)).
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
 - [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) Systema: re-run the creature audit with `--log` after the next full pack boot (six mods pinned 2026-12-01 unscanned).
+- [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) Calendar feasts do their verbs ([calendar.md](docs/calendar.md)); [#1642](https://github.com/cybersicilian/exilecraft/issues/1642) Ian's empty-server clock call.
 - [#1418](https://github.com/cybersicilian/exilecraft/issues/1418) Realms epic ([realms.md](docs/realms.md)), phases #1419-#1428; #1459 regional staples into towns; #1632-#1634 lore and places ([lore-generation.md](docs/lore-generation.md)).
 - [#1427](https://github.com/cybersicilian/exilecraft/issues/1427) Realms 9, crime and law: reads the lockpick and pickpocket reports; five crime skills wait on it.
 - [#1446](https://github.com/cybersicilian/exilecraft/issues/1446) Rogue: Stealth Strike and Vanish on thrown blades.
