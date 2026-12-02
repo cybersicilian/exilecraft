@@ -1,0 +1,5 @@
+# Moved from HANDOFF.md Current state, 1 Dec 2026 (sixteenth pass)
+
+Kept whole; HANDOFF.md was over its 60 KB limit.
+
+2026-12-01: **The web world map is on main, waiting for the sphere** ([#1599](https://github.com/cybersicilian/exilecraft/issues/1599); `docs/worldmap.md`). Ian: "the web view is ok, but the map you generated isn't". The viewer is kept: 2D map, layered globe with cutaway, slices, PNG and WebM, and layers for regions, settlements, landmarks, structures, lands and waters. Kingdoms wait for Realms 2 (#1420). The test world and its exports are deleted. The exporter (`/exile_wilderness worldmap`) now follows the sphere's geometry. It cuts at the south pole rather than the square. Every layer's disc is its pole distance; the crust's had been the shore. Named areas count ball area. The viewer has a graticule, gives latitude and bearing in the readout, and the cut faces a compass bearing. Next: export a fresh world once it generates on the ball (#1614-#1618), then check #1599 and #1603 on that map. A run takes about 20 minutes and one game slot. Fresh worlds generate at about 10 chunks a second (#1317); Moonrise crashes on AzureLib's mixin.

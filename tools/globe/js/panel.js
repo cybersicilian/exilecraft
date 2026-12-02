@@ -1,6 +1,6 @@
 // The panel: controls, the readout for whatever is under the cursor, the column down through the layers, the ore
 // column, the flat map, the export's numbers and its lists. Everything shown is read from the export.
-import { POLE, SPHERE_R, areaScale } from './sphere.js';
+import { POLE, SPHERE_R, areaScale, geoText } from './sphere.js';
 import { renderOreTable } from './ores.js';
 import { wash, css, RIVER, RUBRIC, PARCH, CULTURE_COLOR } from './realpaint.js';
 import { SHELLS, BANDS, column } from './layers.js';
@@ -17,11 +17,8 @@ const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 /** Bearing from the Foundry, clockwise from north (-z). */
 const bearing = (x, z) => ((Math.atan2(x, -z) * 180) / Math.PI + 360) % 360;
 const bearingText = (x, z) => `${Math.round(bearing(x, z))}° ${COMPASS[Math.round(bearing(x, z) / 45) % 8]}`;
-/** Latitude on the sphere: 90° N at the Foundry, the equator 5,009 out, 90° S at the rim. */
-const latText = (r) => {
-  const lat = 90 - (r / POLE) * 180;
-  return `${Math.abs(lat).toFixed(0)}° ${lat >= 0 ? 'N' : 'S'}`;
-};
+/** A place as the game shows it, latitude and longitude, with the map's blocks beside it (for /tp). */
+const place = (x, z, pole) => `${geoText(x, z, pole)} <span class="muted">${xz(x, z)}</span>`;
 const biomeText = (world, b) => (b ? `${swatch(world.palette[world.biomes.indexOf(b)])}${esc(b.name)} <span class="muted">${esc(b.id)}</span>` : '—');
 
 /** A row of toggle buttons; calls onChange(value). */
@@ -62,7 +59,7 @@ export function renderReadout(table, info, world) {
     const s = layerSample(world, sh.id, info.x, info.z);
     table.innerHTML = rows([
       ['Layer', `${sh.name}, the ${sh.part} (1:${sh.scale}) · Acts ${sh.acts}`],
-      ['Position', xz(info.x, info.z)],
+      ['Position', place(info.x, info.z, sh.disc)],
       ['From its centre', `${fmt(Math.hypot(info.x, info.z))} of ${fmt(sh.disc)} blocks · ${bearingText(info.x, info.z)}`],
       ['Biome', s ? biomeText(world, s.biome) : '<span class="muted">not in this export</span>'],
       s && ['Floor', s.y === -32768 ? 'rock all the way down' : `Y ${s.y}`],
@@ -74,10 +71,10 @@ export function renderReadout(table, info, world) {
   if (!s) return;
   const sea = world.seaLevel;
   table.innerHTML = rows([
-    ['Position', xz(s.x, s.z)],
-    ['From the Foundry', `${fmt(s.r)} blocks · ${bearingText(s.x, s.z)} · latitude ${latText(s.r)}`],
+    ['Position', place(s.x, s.z, POLE)],
+    ['From the Foundry', `${fmt(s.r)} blocks · ${bearingText(s.x, s.z)}`],
     ['Ring', s.ring ? `${swatch(wash(s.ring.color, 0.3))}${s.ring.name} · Acts ${s.ring.acts}` : s.beyond ? 'The Boundary Seas' : '—'],
-    ['Surface', `Y ${s.y}${s.y < sea ? ` · ${sea - s.y} under sea level` : ''}`],
+    ['Surface', `${fmt(s.y - sea)} m <span class="muted">Y ${s.y}</span>`],
     ['Biome', biomeText(world, s.biome)],
     s.biome && ['Climate', `<span class="mono">T ${s.biome.temperature.toFixed(2)} · downfall ${s.biome.downfall.toFixed(2)}</span> · ${esc(s.biome.ground)}`],
     ['Region', s.region ? `${esc(s.region.title)} <span class="muted">· ${esc(s.region.kind)} · ${esc(s.region.voice)}</span>` : '—'],

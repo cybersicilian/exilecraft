@@ -266,11 +266,24 @@ function graticule(pole) {
 // The south pole's distance from the Foundry, or 0 for a flat map (no Boundary Seas).
 WM.pole = () => (M.d.sea && (M.d.sea.pole || M.d.sea.half)) || 0;
 const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-// Latitude and bearing on the sphere, worded as tools/globe words them; bearing 0 is north (−z), 90 east (+x).
-const onBall = WM.onBall = (x, z) => {
+// A place as the game shows it (docs/globe.md § Coordinates; tools/globe's sphere.js latLong): latitude, 90° N at the
+// Foundry to 90° S at the rim; longitude east positive from the meridian due south (+z); altitude above sea level.
+const hemi = (v, pos, neg, plain) => {
+  const u = Math.round(Math.abs(v) * 100), t = `${(u / 100).toFixed(2)}°`;
+  return u === 0 || (plain && u === 18000) ? t : `${t} ${v > 0 ? pos : neg}`;
+};
+WM.latLong = (x, z, pole) => {
+  let r = Math.hypot(x, z), lon = r < 1e-9 ? 0 : Math.atan2(x, z) * 180 / Math.PI;
+  if (r > pole) { r = Math.max(0, 2 * pole - r); lon += lon > 0 ? -180 : 180; }
+  if (lon <= -180) lon += 360;
+  return { lat: 90 - 180 * r / pole, lon };
+};
+// Latitude, longitude and altitude, then the bearing from the Foundry: 0 is north on the map (−z), 90 east (+x).
+const onBall = WM.onBall = (x, z, y) => {
   const pole = WM.pole(); if (!pole) return "";
-  const lat = 90 - Math.hypot(x, z) / pole * 180, b = (Math.atan2(x, -z) * 180 / Math.PI + 360) % 360;
-  return `<span>latitude ${Math.abs(lat).toFixed(0)}° ${lat >= 0 ? "N" : "S"} · bearing ${Math.round(b)}° ${COMPASS[Math.round(b / 45) % 8]}</span>`;
+  const { lat, lon } = WM.latLong(x, z, pole), b = (Math.atan2(x, -z) * 180 / Math.PI + 360) % 360;
+  const alt = y == null ? "" : ` · ${signed(y - M.sea)} m`;
+  return `<span>${hemi(lat, "N", "S")}, ${hemi(lon, "E", "W", true)}${alt} · bearing ${Math.round(b)}° ${COMPASS[Math.round(b / 45) % 8]}</span>`;
 };
 
 // ---------------------------------------------------------------- lettering, the way a survey sheet letters it
@@ -337,7 +350,7 @@ const readout = WM.readout = (p) => {
   const b = M.biome[p.k], xy = `<span class="xy">x ${signed(p.x)} · z ${signed(p.z)}${b === M.VOID ? "" : " · y " + M.height[p.k]}</span>`;
   if (b === M.VOID) { el.innerHTML = xy + `<span>${M.d.sea ? "Past here the sea wraps round to the far side" : "The void past the edge of the world"}</span>`; return; }
   const B = M.bio[b], R = M.region[p.k] !== M.VOID ? M.reg[M.region[p.k]] : null, q = M.rin[M.ring[p.k]];
-  el.innerHTML = xy + onBall(p.x, p.z) + `<span><i class="sw" style="background:${rgb(B[S.mode === "natural" ? "nat" : "dis"])}"></i>${esc(B.name)}</span>`
+  el.innerHTML = onBall(p.x, p.z, M.height[p.k]) + xy + `<span><i class="sw" style="background:${rgb(B[S.mode === "natural" ? "nat" : "dis"])}"></i>${esc(B.name)}</span>`
     + (R ? `<span><b>${esc(R.title)}</b> · ${esc(R.kind)}</span>` : "") + (q ? `<span>${cap(q.name)}</span>` : "")
     + (M.d.sea && p.x * p.x + p.z * p.z > M.d.sea.radius ** 2 ? "<span>The Boundary Seas</span>" : "")
     + WM.emit("readout", p).join("");

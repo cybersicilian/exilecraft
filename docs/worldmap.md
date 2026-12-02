@@ -17,8 +17,9 @@ viewer beside it in resources (`viewer.html` and its modules, inlined into one p
 
 - **Map (2D).** The overworld disc, the sphere's azimuthal-equidistant map round the Foundry (`docs/globe.md`), cut at
   the south pole (the rim): biome colours (natural or distinct), relief, region borders and names, rings, peaks, the
-  Boundary Seas, and the graticule (a parallel every 15° of latitude, a meridian every 30°). The readout gives latitude
-  and compass bearing from the Foundry beside x and z, worded as `tools/globe` words them. Layers: regions, rings, named lands and waters, settlements, landmarks, structures,
+  Boundary Seas, and the graticule (a parallel every 15° of latitude, a meridian every 30°). The readout gives latitude,
+  longitude and altitude as the game shows them (`docs/globe.md` § Coordinates), the compass bearing from the
+  Foundry, and x, z and y in grey. Layers: regions, rings, named lands and waters, settlements, landmarks, structures,
   and duchies and kingdoms once holdings exist.
 - **Globe (3D).** `docs/globe.md`: each layer's disc read as an azimuthal-equidistant sphere map, the Foundry at the
   north pole, the rim the south pole, in GlobeMap's frame (`toSphere`, +Y toward the Foundry). Each layer's disc is its
