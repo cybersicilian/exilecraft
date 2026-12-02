@@ -238,11 +238,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 11:49 MST** · claude-code · `h-f0107f` — Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41a` is still on `main`.
 - **2026-12-02 11:49 MST** · claude-code · `h-97f000` — Asked: When doing lore generation, locations should emerge from the lore and lore from the locations.
 - **2026-12-02 11:49 MST** · claude-code · `h-b79f75` — Asked: can we optimize details about the world since we know it is a finite scope?
 - **2026-12-02 11:49 MST** · claude-code · `h-8feb2b` — Asked: character creation should be more baldur's gate 3 esque Ended with: I've been checking the DCSS session's report against the repo, and that check is now done: the species and backgrounds pass is on `main` and pushed.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 11:49 MST** · claude-code · `h-6e951c` — Asked: Background (from the session that started this one): Exilecraft is a NeoForge 1.21.1 modpack (repo cybersicilian/exilecraft).
 <!-- /composite:deltas -->
 
