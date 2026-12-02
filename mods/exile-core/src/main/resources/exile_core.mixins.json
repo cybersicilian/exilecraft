@@ -124,6 +124,7 @@
     "SwingStartMixin",
     "KillCamCameraMixin",
     "CinematicScreenMixin",
+    "EffectsInTrayMixin",
     "vanity.ArmorLayerVanityMixin",
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",

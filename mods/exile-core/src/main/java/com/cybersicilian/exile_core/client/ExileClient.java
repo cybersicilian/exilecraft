@@ -40,6 +40,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.bestiary.client.TaxonTooltips.init(modBus);
         com.cybersicilian.exile_core.ui.client.SketchFrame.init(modBus);
         com.cybersicilian.exile_core.ui.client.IconLine.init(modBus);
+        com.cybersicilian.exile_core.ui.client.BuffTray.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);

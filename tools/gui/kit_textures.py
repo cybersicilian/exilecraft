@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recolour vanilla's container screens and widgets, and Curios', Sophisticated's, Create's, Iron's and Tinkers' screens and slot icons into the UI kit (design bible, The UI kit: "dark
+"""Recolour vanilla's container screens and widgets, and Curios', Sophisticated's, Create's, Iron's, Tinkers' and L2 Tabs' screens and slot icons into the UI kit (design bible, The UI kit: "dark
 parchment with brass trim and rivets; the same slot, button, tab and scrollbar art everywhere").
 
 Vanilla and Curios draw their panels in pure greys, so one ramp maps any grey to the kit: the panel becomes aged
@@ -87,6 +87,11 @@ MODS = [
     ("Iron's Spells", "modules-2/files-2.1/curse.maven/irons-spells-n-spellbooks-855414/*/*/irons-*.jar", IRONS),
     ("Tinkers' Construct", "modules-2/files-2.1/curse.maven/neotinkers-1809650/*/*/neotinkers-*.jar", TINKERS),
 ]
+
+# L2 Library carries L2 Tabs (the tabs over vanilla's inventory) nested, and no build of ours depends on it, so it
+# comes from a synced pack client or server.
+L2_LIBRARY, L2_TABS = "pack-run/*/mods/l2library-*.jar", [
+    (f"assets/l2tabs/textures/gui/sprites/{side}/", "sprite") for side in ("up", "bottom", "left", "right")]
 
 # Atlases whose panels touch their buttons: only these rectangles (x0, y0, x1, y1) get the brass band.
 PANEL_RECTS = {"assets/curios/textures/gui/curios/inventory.png": [(0, 0, 32, 256), (92, 0, 124, 256)]}
@@ -416,6 +421,16 @@ def own_icons():
     return len(list(OWN_ICONS.glob("*.png")))
 
 
+def l2_tabs():
+    found = sorted(ROOT.glob(L2_LIBRARY))
+    if not found:
+        print("No l2library jar under pack-run; L2 Tabs' sprites were skipped")
+        return 0
+    with zipfile.ZipFile(found[-1]) as z:
+        nested = next(n for n in z.namelist() if "/l2tabs-" in n)
+        return recolour(io.BytesIO(z.read(nested)), L2_TABS)
+
+
 def main(client=CLIENT_JAR, *jars):
     count = recolour(client, VANILLA) + inventory(client) + own_icons()
     rules = {"Curios": CURIOS, "Sophisticated Core": SOPHISTICATED}
@@ -426,6 +441,7 @@ def main(client=CLIENT_JAR, *jars):
             count += recolour(jar, own or rules[name])
         else:
             print(f"{name} jar not found (run a Gradle build first); its screens were skipped")
+    count += l2_tabs()
     print(f"wrote {count} textures under {OUT.relative_to(ROOT)}/assets")
 
 

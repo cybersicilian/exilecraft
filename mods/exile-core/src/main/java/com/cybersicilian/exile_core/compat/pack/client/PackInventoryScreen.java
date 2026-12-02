@@ -269,6 +269,9 @@ public final class PackInventoryScreen extends BackpackScreen {
         return new Rect2i(leftPos + frameLeft(), topPos + railTop(), -frameLeft(), railBody(Math.min(perColumn(), pack().column().size())) + 6);
     }
 
+    /** Where the inventory starts on the left: the accessory rail, or the panel with none. */
+    public int left() { return railColumns() == 0 ? leftPos : leftPos + frameLeft(); }
+
     /** The band, the accessory rail and the vanity strip count as inside the screen. */
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {

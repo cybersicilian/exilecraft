@@ -147,6 +147,12 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         return new Rect2i(x, topPos, leftPos - x, CAP * 2 + Math.min(COLUMN_SLOTS, menu.column().size()) * SLOT);
     }
 
+    /** Where the inventory starts on the left: the accessory column, or the panel with none. */
+    public int left() {
+        Rect2i column = column();
+        return column == null ? leftPos : column.getX();
+    }
+
     /** The vanity strip right of the panel, in screen pixels. */
     public Rect2i strip() {
         return VanityClient.stripArea(leftPos + WIDTH, topPos + VANITY.top(), VANITY_ROWS);

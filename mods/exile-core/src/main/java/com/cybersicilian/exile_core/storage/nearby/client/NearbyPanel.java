@@ -94,6 +94,11 @@ public final class NearbyPanel {
 
     static int height(AbstractContainerScreen<?> s) { return s.getGuiTop() + s.getYSize() - InventoryViews.top(s) - 4; }
 
+    /** Where the inventory ends on the right: past the sheet when there is one, else past the view. */
+    public static int right(AbstractContainerScreen<?> s) {
+        return InventoryViews.of(s) != null && fits(s) ? left(s) + W : InventoryViews.right(s);
+    }
+
     static boolean fits(AbstractContainerScreen<?> s) { return left(s) + W <= s.width; }
 
     // ---- Events ----------------------------------------------------------------------------------------------

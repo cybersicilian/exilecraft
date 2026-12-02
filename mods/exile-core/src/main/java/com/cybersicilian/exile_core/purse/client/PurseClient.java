@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.purse.client;
 
 import com.cybersicilian.exile.rules.Coins;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,7 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The purse beside every container window (the inventory, chests, trade windows): a leather strip hanging off the
- * window's left edge with the four coins and how many of each the purse holds. Click a coin to take one out onto the
+ * window's left edge (past an inventory's accessory column) with the four coins and how many of each the purse holds. Click a coin to take one out onto the
  * cursor (shift: ten); click the purse with coins on the cursor to put them back.
  */
 public final class PurseClient {
@@ -35,10 +36,16 @@ public final class PurseClient {
     }
 
     static boolean shows(Screen s) {
-        return s instanceof AbstractContainerScreen<?> && !(s instanceof CreativeModeInventoryScreen);
+        return s instanceof AbstractContainerScreen<?> && !(s instanceof CreativeModeInventoryScreen)
+                && Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isSpectator();
     }
 
-    static int left(AbstractContainerScreen<?> s) { return s.getGuiLeft() - W - 2; }
+    static int left(AbstractContainerScreen<?> s) { return InventoryViews.left(s) - W - 2; }
+
+    /** Where the window and its purse start on the left, in screen pixels. */
+    public static int edge(AbstractContainerScreen<?> s) {
+        return shows(s) && left(s) >= 0 ? left(s) : InventoryViews.left(s);
+    }
 
     static int top(AbstractContainerScreen<?> s) { return s.getGuiTop() + 4; }
 

@@ -23,7 +23,8 @@ public final class InventoryClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterMenuScreensEvent e) -> e.register(ExileInventory.MENU.get(), ExileInventoryScreen::new));
         // the vanity strip right of the panel; the eyes stand in the column's gutter
-        InventoryViews.register(s -> s instanceof ExileInventoryScreen, VanityLayout.STRIP_WIDTH, 1, 0);
+        InventoryViews.register(s -> s instanceof ExileInventoryScreen, VanityLayout.STRIP_WIDTH, 1, 0,
+                s -> ((ExileInventoryScreen) s).left());
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Opening e) -> {
             if (e.getNewScreen() instanceof InventoryScreen && openInstead()) e.setCanceled(true);
         });

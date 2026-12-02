@@ -197,7 +197,9 @@ public enum CompatPatch {
      * MineTorio's tab row beside the inventory has no Hand crafting, Power suit or Research tab (Ian, 2026-12-02;
      * {@code minetorio.HiddenTabsMixin}).
      */
-    MINETORIO_HIDDEN_TABS("HiddenTabsMixin", null, Mods.MINETORIO);
+    MINETORIO_HIDDEN_TABS("HiddenTabsMixin", null, Mods.MINETORIO),
+    /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
+    MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO);
 
     private final Set<String> mixins;
     private final Set<String> replaces;

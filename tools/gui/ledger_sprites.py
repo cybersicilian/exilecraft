@@ -147,7 +147,7 @@ SPRITES = {
     "ledger/cover": (cover, nine(10, 64, 64)), "ledger/page_left": (lambda: page(False), nine(8, 48, 48)),
     "ledger/page_right": (lambda: page(True), nine(8, 48, 48)),
     **{f"ledger/{k}": ((lambda m=m, sh=sh: star(m, sh)), None) for k, (m, sh) in STAR.items()},
-    "nearby/sheet": (sheet, nine(4, 24, 24)), "nearby/slot": (lambda: slot(False), None),
+    "nearby/sheet": (sheet, nine(4, 24, 24)), "nearby/slot": (lambda: slot(False), nine(1, 17, 17)),
     "nearby/slot_hover": (lambda: slot(True), None), "nearby/button": (lambda: button(False), nine(3, 24, 13)),
     "nearby/button_hover": (lambda: button(True), nine(3, 24, 13)),
 }
