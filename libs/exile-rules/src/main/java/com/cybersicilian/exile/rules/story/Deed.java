@@ -16,7 +16,8 @@ public record Deed(Kind kind, Ref subject, Optional<Ref> object) {
         BETRAYER_EXPOSED, PROOF_BURIED,
         CLAIM_PRESSED, CLAIM_BACKED, CLAIM_RENOUNCED, CLAIM_PROVEN,
         SIDE_TAKEN, PEACE_CARRIED, PACT_OFFERED,
-        BARGAIN_KEPT, BARGAIN_REFUSED
+        BARGAIN_KEPT, BARGAIN_REFUSED,
+        BEAST_SLAIN
     }
 
     public static Deed of(Kind kind, Ref subject) {

@@ -5301,6 +5301,22 @@ Ian, 1 Dec: "Yes, start #1682", after the site ledger deepened (#1678). Calls ma
 7. **Named by the first to suffer it.** The people of the land it woke on, else the first people it raided, name
    it; the ledger keeps the people, and the spelling comes from the Peoples data by the world seed.
 
+## The director's questlines in places (#1680; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1680". Calls made with defaults (contract: `docs/exile-ai.md` § "Places in the story"):
+
+1. **Pin, don't duplicate.** A lead the director already finds is pinned to the site its fact happened at, rather
+   than adding a finder per site kind. Its arc's reversal goes there, so battlefields, tombs and vaults appear wherever
+   the history put a story.
+2. **Only storied places.** Ruins, battlefields, tombs, watchtowers, vaults, shrines, camps and lairs count. Standing
+   towns, mines, order houses, roads and bridges do not, since a town is where every land's news already happens.
+3. **A ruin is a board job, not a quest of its own.** The nearest town with a living lord took its survivors and asks
+   for relief or a remitted tithe, and the sacker is the target. Rebuilding a ruin stays with Realms 3 (#1421).
+4. **Bounty is a new archetype.** A beast that still raids is the wronged house's bounty, ended by slaying it, by
+   relief for its prey, or by a petition. It is the only new archetype; everything else reuses the shapes.
+5. **Ruins stay rare for now.** Histories raze almost no town because towns outgrow hamlets (#1700). The sack and
+   raze rules were left as they are (they would delete live towns), and the fix is a realm call on #1700.
+
 ## The sky over the globe (2026-12-01)
 
 Ian, 1 Dec: "properly model day and night and celestial bodies based on where you are on the sphere", calibrated to

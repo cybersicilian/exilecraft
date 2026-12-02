@@ -179,7 +179,37 @@ history told.
   raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
   wrongs and none between living houses. So the director also reads what outlives houses: towns in need, heirlooms,
   new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
-  Ruins, tombs, battlefields and lairs become hooks once the director reads the site ledger (#1633, #1680).
+  Tombs, battlefields, vaults, ruins and lairs are now hooks too (§ Places in the story).
+
+### Places in the story
+
+**Built (#1680, `story` `SiteLeads`).** The director reads the site ledger (lore-generation § sites, #1633) and the
+beasts (#1682), so a questline stands somewhere the history made.
+
+- **Leads pinned to places.** A lead whose fact happened at a storied site gets a `SITE` role: the field a parent fell
+  on, the ruin or field an heirloom was lost in. A recovery with no such site goes to the tomb of the heirloom's
+  maker. Storied sites are ruins (fallen seats and hamlets), battlefields, tombs, watchtowers, vaults, shrines, camps
+  and lairs. Standing towns, mines, order houses, roads and bridges are not, since every land's news happens in a
+  town. A pinned lead weighs 5 more.
+- **The reversal goes there.** Vengeance and Exile and Return reach the site. Betrayal, Inheritance, Curse and
+  Investigation read there, and a recovery reads the site on the way to its prize. Any other questline whose
+  objectives miss the site reaches it in its complication.
+- **Ruins are board jobs.** A town razed or ravaged within memory (30 years) is a Board lead for the nearest town
+  with a living lord (fewest hops, then lowest id), which took its survivors. The job is to reach the ruin, then
+  either see relief to the town or petition the lord's liege to remit its tithe. The sacker's ruler, when of another
+  house, is the target.
+- **Bounties** (a new archetype). A living beast that raided a house whose ruler lives is that house's bounty. It is
+  for the town the beast fell on, or the house's seat when that town is gone, and the kin it killed are the fallen.
+  The endings are to slay it in its lair (deed `BEAST_SLAIN`, a Champion's title and coin), to see relief to the town
+  (Reeve), or to petition for the tithe to be remitted. Its shapes are Vengeance and Restoration.
+- **Refs and checks.** The refs are `Ref.SiteRef` and `Ref.BeastRef`, in the roles `SITE` and `BEAST`. Reach and Read
+  take a site as a place; Slay and Find take a living beast. Every site and beast a questline names must be in the
+  ledger, and a bounty closes when its beast dies (`Adapt`, `story.closed.beast_slain`).
+- **The test.** `StorySitesTest` runs seeds 1 to 3 of the featured fixture (40 lands with caves, fords, marsh and a
+  crater, 300 years). It finds 54 tomb, 42 battlefield, 23 vault and 3 lair leads. Each builds, passes `Checks` and
+  goes to its place, and the director plans with places and turns none down. Those histories raze no town, because
+  towns outgrow hamlets before a sack can raze them ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)).
+  So the ruin's board job is tested on a ruin made by hand.
 
 ## Deeds: the loop back into the world
 
