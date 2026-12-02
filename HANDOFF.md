@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:49 MST, by local-agent-mode-eng-journal: The lore and world simulation go to SpacetimeDB (Ian): docs/spacetime.md (07b58ac9) replaces the planned exile-realm-sim. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:52 MST, by local-agent-mode-eng-journal: The Bestiary is an illustrated natural history (sketch plates with comic anatomy notes, diagrams, lineage, drops as items, uses and see-also, bars to each unlock), with 545 scholarly accounts and 1,709 notes that never… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,15 +65,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **The lore and world simulation go to SpacetimeDB** (Ian: "shouldn't be a separate server, it should be Spacetime!"; epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442), [spacetime.md](docs/spacetime.md)): divided with the sandbox, rules ported to Rust, on Maincloud. **Design only; nothing built.** Until [#1756](https://github.com/cybersicilian/exilecraft/issues/1756) the Java rules are the truth.
+2026-12-02: **The Bestiary is an illustrated natural history, and every Ledger list searches and filters** (Ian; 5c1557ef, 79c3867b, [#242](https://github.com/cybersicilian/exilecraft/issues/242), [#1412](https://github.com/cybersicilian/exilecraft/issues/1412); [bestiary.md](docs/bestiary.md)): sketch plates with comic anatomy notes, diagrams, lineage, drops as items, uses and see-also, bars to each unlock; 545 scholarly accounts and 1,709 notes (`tools/bestiary/accounts.csv`, `anatomy.csv`) that never name a drop; `ListSearch` on seven lists (the menus outside the Ledger are [#1752](https://github.com/cybersicilian/exilecraft/issues/1752)). Builds and unit tests pass; not seen in a client (`:exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core`).
 
-2026-12-02: **Townsfolk and other people are drawn by the character kit** (Ian: "use this character customizer engine for townsfolk, etc. too (and NPCs, etc. wherever possible)"; e85f0698, [#1749](https://github.com/cybersicilian/exilecraft/issues/1749); [townsfolk-and-merchants.md](docs/townsfolk-and-merchants.md) § Looks): townsfolk, travellers, the 13 specialists and shades are cast from the sleepers' look kit (32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742): 14 look slots, 48 clothes, 3D parts; unbooted too, [#1645](https://github.com/cybersicilian/exilecraft/issues/1645)) and wear 3D hair, hats and clothes (`FolkRenderer`, `FolkLayer`; tables and art in `tools/skins/folk*.py`). Builds and unit tests pass; not booted.
+2026-12-02: **The lore and world simulation go to SpacetimeDB** (Ian: "shouldn't be a separate server, it should be Spacetime!"; epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442), [spacetime.md](docs/spacetime.md)): divided with the sandbox, rules ported to Rust, on Maincloud. **Design only; nothing built.** Until [#1756](https://github.com/cybersicilian/exilecraft/issues/1756) the Java rules are the truth.
 
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); 07:18, from 1bd0b7fe plus the bestiary and Wilderness edits uncommitted then; full `buildMods`, 435 jars, ours compared equal; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 70 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 71 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -85,6 +85,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: test more heights up the column in `SeaShare.share`, then boot and export; done when an export reads 63 to 67% land by ball area, the Wake mostly land, the Foundry on land. Lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown.
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree: +8.4% and +9.6% a chunk at 9,000 and 2,500, or +18.4% and +35.7%. Rerun on a quiet machine, or Ian accepts about +9% (reads are +8.8%).
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot; their blocks and mechanics are in Open work.
+- Agents (one game slot): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: shoot the bestiary tour and fix what is off; done when the page, its notes and the search are seen in a client.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
 - Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
@@ -109,7 +110,6 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
 - Blocked: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, after [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) runs the history at world creation; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts at their lairs, raids near players on-screen.
 - Blocked: [#1685](https://github.com/cybersicilian/exilecraft/issues/1685) medium: each capital at its faction's seat in the site ledger, after #1421.
-- Blocked: [#478](https://github.com/cybersicilian/exilecraft/issues/478) medium: the gun turret waits for `claude/gunsmithing` to merge.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -226,7 +226,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:49 MST** · local-agent-mode-eng-journal · `h-5ebd6d` — The lore and world simulation go to SpacetimeDB (Ian): docs/spacetime.md (07b58ac9) replaces the planned exile-realm-sim. **Next:** #1753 spike (needs rustup's wasm32 target), with #1754 the realm rules in Rust beside it; #1421 and #1423 wait for #1755. **Issues:** opened #1753, #1754, #1755, #1756, #1757.
+- **2026-12-02 07:52 MST** · local-agent-mode-eng-journal · `h-f0a50f` — The Bestiary is an illustrated natural history (sketch plates with comic anatomy notes, diagrams, lineage, drops as items, uses and see-also, bars to each unlock), with 545 scholarly accounts and 1,709 notes that never name a drop. **Next:** Shoot the bestiary tour in a client and fix what is off (#242). **Issues:** opened #1752.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

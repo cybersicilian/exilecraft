@@ -1,5 +1,5 @@
 {
-  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): eight creatures studied from once to fully, then each one's page. Clicks assume a 1280x720 Retina window at GUI scale 3. ./gradlew :exile-lens:runClient -PlensTour=bestiary",
+  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): eight creatures studied from once to fully, then each one's page, the creature filter, and an unlock's tip. Clicks assume a 1280x720 Retina window at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
   "hud": true,
   "render_distance": 4,
   "wait_ticks": 20,
@@ -189,96 +189,108 @@
       ]
     },
     {
-      "name": "row0",
+      "name": "bee",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -181 -227 -181"
+            "@drag -335 -125 -335 -125"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row1",
+      "name": "cow",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -164 -227 -164"
+            "@drag -335 -108 -335 -108"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row2",
+      "name": "creeper",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -147 -227 -147"
+            "@drag -335 -91 -335 -91"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row3",
+      "name": "enderman",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -129 -227 -129"
+            "@drag -335 -73 -335 -73"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row4",
+      "name": "ghast",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -112 -227 -112"
+            "@drag -335 -56 -335 -56"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row5",
+      "name": "spider",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -95 -227 -95"
+            "@drag -335 -39 -335 -39"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row6",
+      "name": "villager",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -77 -227 -77"
+            "@drag -335 -21 -335 -21"
           ],
           "wait_ticks": 20
         }
       ]
     },
     {
-      "name": "row7",
+      "name": "zombie",
       "settle": false,
       "phases": [
         {
           "commands": [
-            "@drag -227 -60 -227 -60"
+            "@drag -335 -4 -335 -4"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "filter",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -380 -143 -380 -143"
           ],
           "wait_ticks": 20
         }
@@ -290,7 +302,7 @@
       "phases": [
         {
           "commands": [
-            "@cursor 100 -178"
+            "@cursor 106 -155"
           ],
           "wait_ticks": 10
         }
