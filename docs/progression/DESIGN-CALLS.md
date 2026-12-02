@@ -5713,3 +5713,17 @@ viewer" and the EMI calls of 29 Nov (8 above under processing; "EMI Discovery" a
    ledger cuts its forge.
 7. **The biome pictures are ours**: EMI Ores drew the game's own biomes, which the Bestiary used; `tools/biome-icons` now
    draws all of them and Core registers the folder.
+
+## Giant trees pay per tree (#71, 2026-12-02)
+
+Carries out Ian's call of 29 Nov ("great and elder redwoods ... pay their own per-tree Logging when felled").
+
+1. **Felled means the foot is cut through.** A great or elder redwood is felled when a player breaks the last log of its
+   trunk's lowest layer. The rest of the trunk stays standing as wood to chop, as with any tree that has no physics.
+2. **One payout, by size:** Logging XP worth a quarter of width times height in ordinary logs (an oak log's table award),
+   at most 512 logs. That comes to about 119 logs for a great tree (5 wide, about 95 tall) and 245 for an elder (7 wide,
+   about 140 tall). The Dynamic Trees cap is 128 branches.
+3. **Redwood trunk blocks pay calories, not XP, one by one** (`skill_xp/exile_wilderness.json`). That covers the logs of
+   the grove's deadfalls too.
+4. **General mechanism:** `exile_core.event.GiantTrees.grown(level, base, footRadius, width, height)` records any giant
+   tree a mod grows, from world generation or a sapling. Default call; tune the rate in playtest.

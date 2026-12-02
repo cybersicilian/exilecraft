@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world;
 
+import com.cybersicilian.exile_core.event.GiantTrees;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import java.util.ArrayList;
@@ -31,6 +32,9 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * in leaf clusters; a narrow crown tops the spire. An elder (width 7, hollow) is the living-wood landmark: a doorway
  * between two roots, a spiral stair up the hollow to a chamber with knot-hole windows, a root cellar below, and a
  * column of heartwood above the chamber.
+ *
+ * <p>Great and elder trees (width 5 and 7) are recorded with Exile Core's {@link GiantTrees}: felling one pays Logging
+ * once, by its size, when a player breaks the last log of its foot; their logs pay no XP one by one (#71).
  *
  * <p>Everything stays within 16 blocks of the trunk's centre horizontally, so world generation never writes outside
  * the 3x3 chunks it is allowed to touch.
@@ -160,6 +164,10 @@ public final class RedwoodShape {
             crown();
             if (hollow) {
                 hollowInside();
+            }
+            if (width >= 5) {
+                // Great and elder redwoods pay Logging once, when their foot is cut through (Exile Core, #71).
+                GiantTrees.grown(level, base, Mth.ceil(radiusAt(0)), width, height);
             }
         }
 
