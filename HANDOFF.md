@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Bestiary ledger alignment** ([#1766](https://github.com/cybersicilian/exilecraft/issues/1766)): regenerated three Alex’s Caves boss acts and the mooshroom habitat; bestiary `--check` passes. The remaining encounter, level, habitat, weakness and kind audit is unfinished; resume handoff h-496098.
+
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 56c0bdbe); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).
@@ -253,11 +255,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 15:21 MST** · local-agent-mode-eng-journal · `h-8256a3` — Sprites redrawn to the style guide with ChatGPT (#1794): 2,379 skill/perk/modifier icons from 600 drafts (icon_drafts.py), 10 Tinkers tools (2,708 files), 86 larger sprites, 135 layered, animated and effect sprites. **Next:** See them in a client (skill tree, Tinkers tools with an overlay, tinted vessels, strips); brew_bottles.py's placed bottles still follow the old vessels.
 - **2026-12-02 15:12 MST** · local-agent-mode-eng-journal · `h-f998b2` — 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). **Next:** #1837: verbs for the 70 wave 9 perks. **Issues:** opened #1837.
 - **2026-12-02 15:10 MST** · local-agent-mode-eng-journal · `h-753082` — Country rock (#1775, b23b8c4d) and rock landforms (#1783, 5b0ddce9) on main, GameTests pass; looks, seam and pack boot owed. **Next:** Ian: country-rock and microbiomes tours, pack boot, seam; say when the shade-moss tour may run.
 - **2026-12-02 15:09 MST** · local-agent-mode-eng-journal · `h-bf671d` — Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-02b, Done 15:03), fg27-test-all installed… **Next:** Repackage when the work landed after 21e27cfd (icon batches #1794, country rock #1775, redwoods #71) should reach players; country rock is a world update. **Issues:** closed #1834.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 15:02 MST** · claude-code · `h-a5bd84` — #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk blocks pay calories but no XP per log; G… **Next:** #71: run `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`, judge the great and elder trees in the shots, grow a 7x7 sapling square, and fel… **Issues:** opened #1805.
 - **2026-12-02 14:28 MST** · claude-code · `h-26c9b6` — Asked: rebuild everything so I can test it Ended with: Everything is rebuilt and installed in your "Exilecraft · everything (test)" profile, so you can play it now.
 - **2026-12-02 14:28 MST** · claude-code · `h-32e46d` — Asked: Loot in the sunken foundry and decorations should leverage the full extent (+1 follow-up request) Ended with: [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) is fixed and closed.
