@@ -35,11 +35,11 @@ a ruin where a town used to be, and rumours in a tavern. This plan adds that, in
 
 ## Rules this layer follows
 
-1. **Ledger, not entities.** Realms, wars and trade are rows in saved data. Entities show up only near players
+1. **Ledger, not entities.** Realms, wars and trade are rows in the simulation's ledger ([spacetime.md](spacetime.md)). Entities show up only near players
    (as roads/ already does). Nothing loads a chunk.
 2. **Two clocks.** Towns keep Commons' daily step. Realms get a **world turn**, once a season (42 in-game days: three
    14-day months of the calendar, [calendar.md](calendar.md)), which settles growth, feuds, wars and founding. The rules are pure code in `libs/exile-rules`
-   (`realm` package, no Minecraft types, JUnit-tested). That makes them reusable as a general polity simulation
+   (`realm` package, no Minecraft types, JUnit-tested; moving to Rust, [spacetime.md](spacetime.md)). That makes them reusable as a general polity simulation
    and fast enough to run off the main thread.
 3. **Broken, never gone, for player work.** NPC towns can burn, fall and become ruins. A town players built or
    chartered can be sacked (stock, people, standing) but is never deleted. This rule holds from the Living world tab.
@@ -175,24 +175,18 @@ The turn writes Chronicle entries and rumours (R6) and changes the world through
 use. Budget: under 50 ms a season for about 12 realms plus factions, run off-thread, and results applied on the
 server thread. `/legends realm turn` forces a turn for tests.
 
-**Where the simulation runs** (Ian, 2026-12-01: "we can maybe offload this simulation to a different server
-perhaps that feeds back into the main server if we need to"). The world turn and the deep history are one pure
-function: **snapshot in, events out.** A snapshot holds the holdings tree, houses and people, town ledgers in
-aggregate, ties, claims, wars and the seed. Events are typed changes: a holding changes hands, an heir succeeds, a
-war is declared, a siege is settled, a hamlet is founded, an artifact moves, plus the Chronicle entries. Both are
-versioned, serialisable records in `libs/exile-rules` `realm`. So the same code runs in either of two places:
+**Where the simulation runs.** In SpacetimeDB (Ian, 2026-12-02: "the lore and simulation server shouldn't be a
+separate server, it should be Spacetime!"; by card: divided with the sandbox engine, ported to Rust, on Maincloud). It
+replaces the optional Java process this section first planned (`exile-realm-sim`, Ian's 2026-12-01 idea of a simulation
+server, never built). The division, the link, the cost and the phases are in [spacetime.md](spacetime.md), epic
+[#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
-1. **In the game server, off the main thread** (the default). It submits the snapshot to a worker thread and applies
-   the events on the server thread when they come back. This covers the expected size (about 12 realms, a few
-   seconds of history at world creation).
-2. **On a simulation server** (`exile-realm-sim`, a plain Java process with no Minecraft). The game server posts the
-   snapshot (HTTP on localhost or the LAN, or a cloud host) and takes the events back, the same records and the
-   same code. It is chosen in `exile_legends-realms.toml` (`simulator = "local" | "remote"`, address, timeout). If the
-   remote doesn't answer in time, the turn runs locally, so the game never waits on it. Deep history (many
-   centuries, or a bigger map) and long catch-up after a server was off are what it is for.
-
-The game server stays the authority. The simulator only proposes events, and the server applies and saves them, so
-a lost or restarted simulator costs nothing but time. Determinism (same snapshot and seed, same events) is a test.
+What this section fixed still holds. The world turn and the deep history are one pure function, **snapshot in, events
+out**: a snapshot holds the holdings tree, houses and people, town ledgers in aggregate, ties, claims, wars and the seed;
+events are typed changes plus the Chronicle entries; both are versioned records. Determinism (same snapshot and seed,
+same events) is a test, and now also the port's: the Rust must give the Java's events. What changes is the authority:
+the simulation owns the off-screen ledger, the game owns the loaded world and reports deeds. The game still never waits
+on it.
 
 ### R5. War and peace (M): *take a side*
 
@@ -436,7 +430,7 @@ JUnit before anything touches the world.
    [#1431](https://github.com/cybersicilian/exilecraft/issues/1431).
 10. **The Archive** (R6). [#1428](https://github.com/cybersicilian/exilecraft/issues/1428)
 11. **The player house** (R8): rising to barony, duchy and crown; the council, the map table and court days. [#1441](https://github.com/cybersicilian/exilecraft/issues/1441)
-12. **The simulation server** (R4), only when a measured world turn or history run outgrows the in-process budget. [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)
+12. **The simulation on SpacetimeDB** (R4, [spacetime.md](spacetime.md)), before 3 and 5, which build on it. [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)
 
 ## Calls for Ian
 
@@ -452,5 +446,5 @@ All settled 2026-12-01. This table is the record of them.
 | Trade | Trade commodities (R3) |
 | Artifacts | Randomly generated, **AI-drawn parts assembled** at runtime, with sensible stats and flavour (R9) |
 | Player cities | Players found and rule cities, free or sworn (R8) |
-| Where the sim runs | In the game server by default; can be moved to a separate simulation server that feeds back, if the budget needs it (R4) |
+| Where the sim runs | SpacetimeDB on Maincloud, divided with the sandbox engine, rules in Rust (2026-12-02; before it, in the game server with a separate simulation server if the budget needed it) (R4, [spacetime.md](spacetime.md)) |
 | Crime | Crime systems; stealth, pickpocketing and lockpicking each in its own session against one shared contract (R10) |

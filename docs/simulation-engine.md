@@ -4,6 +4,9 @@ One simulation runs every factory in the pack (Ian, 2026-11-30: "I do want all t
 engine ideally"). Machines, belts, nodes, power, pollution and research are state in one engine. A block in the
 world is a view of that state, not its owner, so a factory keeps working while nobody is near it.
 
+**Coming** (Ian, 2026-12-02): whole lines nobody is near move to SpacetimeDB at their measured rates; live lines and
+the measured clock stay here ([spacetime.md](spacetime.md), phase 5, [#1757](https://github.com/cybersicilian/exilecraft/issues/1757)).
+
 The engine is **Manifold**, the engine half of Satiscraftory (StainlessStasis; the engine is MIT, Satiscraftory
 GPLv3), ported from Minecraft 26.1.2 to NeoForge 1.21.1 and widened from Satiscraftory's own blocks to the whole pack.
 

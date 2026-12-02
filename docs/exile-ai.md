@@ -40,7 +40,7 @@ world plan ─▶ history (realm rules, DF-style) ─▶ site ledger, frozen
 
 ## Rules
 
-1. **Rules own facts; AI proposes.** This is the split the simulation server already has (realms R4). Exile AI
+1. **Rules own facts; AI proposes.** This is the split the simulation has ([spacetime.md](spacetime.md)). Exile AI
    returns typed proposals (a questline, a figure's want, a narrative event), and pure rules accept them into the
    **story ledger** or drop them. Nothing the writer says becomes true because it was written.
 2. **Text says only what happened** (lore-generation rule 4), for AI text too. Every claim in written text cites a
