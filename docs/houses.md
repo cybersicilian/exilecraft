@@ -63,14 +63,22 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   dark; door: no door; ladder: low ceiling; planks: cramped; bricks: too big). Under it the rooms in a table: kind,
   lacks, quality, aesthetics and up to five hearth marks (`HomeScore.tier`), over what the counted rooms come to and the
   home multiplier. Pointing at the quality or aesthetics heading shades the plan by it.
-  On the right, the room pointed at (or clicked on the plan). Quality: every kind of furnishing as an item, its count,
-  what it adds and what one more would. Aesthetics: the Realtor's grade, what they praised (ticked) and faulted (struck
+  Floors (`RoomFloors`, `Storeys` in exile-rules): the greatest floors three blocks apart are storeys, one sheet each. Any
+  other floor is a part level of the storey it goes with, paler above and darker below, edged and marked with how far
+  (+1, −½). A room joined by an open stair, or a hall two storeys high, is on every sheet it reaches, struck across where
+  it is open to below. Stairs have treads and a point the way up, ladders rungs, trapdoors a crossed square. A ladder
+  doesn't close a room off, and a trapdoor with a way through is a door, so lofts and cellars are part of the house. A
+  room's floor area counts all its floors.
+  On the right, the room pointed at (or clicked on the plan): a cutaway of it in pencil (`house/RoomCutaway`,
+  `RoomSketch`, through the Bestiary's `SketchFrame`), its own blocks as last scanned, without the ceiling, the near walls
+  or the storeys the plan doesn't show; a click turns it a quarter. Paintings and other hung things aren't in it.
+  Quality: every kind of furnishing as an item, its count, what it adds and what one more would. Aesthetics: the Realtor's grade, what they praised (ticked) and faulted (struck
   through), "Changed since" when the room isn't as they saw it, and the decoration as items. Both have an empty place for
   each common kind the room is without. At the foot, what size and light multiply quality by, how much of the walls is
   worked and what litter takes off. A room nobody has assessed shows a dash; a stale figure is red. Words are on hover. The seal by the name
   (blue when the judge named the room) disputes its kind: one more judge call, said as a dispute so no cached answer is
   reused (#79), once per change.
-  Mockups (`python3 tools/gui/home_mock.py`): [a bedroom](media/gui/home-bedroom-mock.png),
+  Mockups, from before the sketch and the part levels (`python3 tools/gui/home_mock.py`): [a bedroom](media/gui/home-bedroom-mock.png),
   [shaded by aesthetics](media/gui/home-aesthetics-mock.png), [a first shelter](media/gui/home-shelter-mock.png),
   [tooltips](media/gui/home-tooltips-mock.png).
 - **Furniture tooltips** (`FurnitureTooltip`): an item that would score in a room shows the quality or aesthetics icon

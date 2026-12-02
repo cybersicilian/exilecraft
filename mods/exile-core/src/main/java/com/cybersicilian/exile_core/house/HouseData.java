@@ -35,14 +35,16 @@ public final class HouseData extends SavedData {
      * @param bounds   inclusive {minX, minY, minZ, maxX, maxY, maxZ}
      * @param plan     floor columns relative to the house's min x/z, packed x << 16 | z
      * @param reading  its quality and looks, piece by piece, and what stands where
+     * @param levels   its floors at every height
+     * @param cutaway  its blocks, for the sketch
      */
     public record Room(BlockPos start, String type, String source, double score, List<String> problems, boolean bed,
-                       int[] bounds, int[] plan, RoomReading reading) {
+                       int[] bounds, int[] plan, RoomReading reading, RoomLevels levels, RoomCutaway cutaway) {
         /** The same room while the judge weighs what it is. */
-        Room pending() { return new Room(start, type, "pending", score, problems, bed, bounds, plan, reading); }
+        Room pending() { return new Room(start, type, "pending", score, problems, bed, bounds, plan, reading, levels, cutaway); }
 
         /** The same room with its score and reading as assessed. */
-        Room read(double score, RoomReading reading) { return new Room(start, type, source, score, problems, bed, bounds, plan, reading); }
+        Room read(double score, RoomReading reading) { return new Room(start, type, source, score, problems, bed, bounds, plan, reading, levels, cutaway); }
 
         /** Whether a Realtor has yet to see it as it is now; only a room that counts is worth seeing. */
         public boolean unseen() { return problems.isEmpty() && (!reading.assessed() || reading.changed()); }
@@ -65,6 +67,8 @@ public final class HouseData extends SavedData {
             t.putIntArray("bounds", bounds);
             t.putIntArray("plan", plan);
             t.put("reading", reading.save());
+            t.put("levels", levels.save());
+            t.put("cutaway", cutaway.save());
             return t;
         }
 
@@ -74,7 +78,8 @@ public final class HouseData extends SavedData {
             for (int i = 0; i < p.size(); i++) problems.add(p.getString(i));
             return new Room(BlockPos.of(t.getLong("start")), t.getString("type"), t.getString("source"),
                     t.getDouble("score"), List.copyOf(problems), t.getBoolean("bed"), t.getIntArray("bounds"),
-                    t.getIntArray("plan"), RoomReading.load(t.getCompound("reading")));
+                    t.getIntArray("plan"), RoomReading.load(t.getCompound("reading")),
+                    RoomLevels.load(t.getCompound("levels")), RoomCutaway.load(t.getCompound("cutaway")));
         }
     }
 

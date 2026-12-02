@@ -30,8 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * One room on the Home page's right: its kind and hearth marks, what it lacks, then its quality and its aesthetics,
- * each on its half of the page. Quality has every kind of furnishing as an item, its count, what it adds and in gold
+ * One room on the Home page's right: its kind and hearth marks, what it lacks, a cutaway sketch of it
+ * ({@link RoomSketch}), then its quality and its aesthetics. Quality has every kind of furnishing as an item, its count, what it adds and in gold
  * what one more would. Aesthetics has the Realtor's grade with what they praised and, struck through, what they
  * faulted, then the decoration they saw. A kind any room has use for and this one is without is an empty place. At the
  * foot, the room's size, light, worked walls and litter.
@@ -76,13 +76,16 @@ final class HomeRoomPage {
             c.text(tr("lack." + p), x + 12, y, RED_INK);
             y += 11;
         }
+        int foot = c.bottom() - 18, sketch = foot - 10 - y - 23 - rows(parts(read, false), USES) * CELL_H - 41 - rows(parts(read, true), LOOKS) * (SLOT + 4);
+        boolean sketched = RoomSketch.draw(c, c.view().home(), index, x, y, w(), sketch);
+        if (sketched) y += sketch;
         y = section(c, "quality", HomePage.figure(read.quality()), read.quality() / FULL_QUALITY, QUALITY_INK, x, y + 3);
         y = pieces(c, parts(read, false), USES, CELL_H, x, y);
-        y = Math.max(y + 7, (c.top() + c.bottom()) / 2 + 4);
+        y = sketched ? y + 4 : Math.max(y + 7, (c.top() + c.bottom()) / 2 + 4);
         y = section(c, "aesthetics", read.assessed() ? HomePage.figure(read.aesthetics()) : "–", read.aesthetics() / FULL_LOOKS, LOOKS_INK, x, y);
         verdict(c, read, x + 20, y - 2);
         y = pieces(c, parts(read, true), LOOKS, SLOT + 4, x, y + 17);
-        factors(c, read, x, Math.max(y + 4, c.bottom() - 18));
+        factors(c, read, x, Math.max(y + 4, foot));
     }
 
     private static MutableComponent title(HouseData.Room r) {
@@ -162,6 +165,13 @@ final class HomeRoomPage {
         else HomePage.tick(c.g(), x + 10, y + 10);
         c.hot().add(x, y, 16, 16, null, List.of(tr((fault ? "fault." : "praise.") + id)));
         return true;
+    }
+
+    /** How many rows {@link #pieces} takes. */
+    private static int rows(List<RoomReading.Part> parts, Map<String, Item> kinds) {
+        int n = parts.size(), columns = Math.max(1, w() / CELL);
+        for (String kind : kinds.keySet()) if (parts.stream().noneMatch(p -> p.category().equals(kind))) n++;
+        return Math.max(1, (n + columns - 1) / columns);
     }
 
     /** The pieces that make a reading up, and an empty place for each kind wanting. */

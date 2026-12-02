@@ -2,8 +2,10 @@ package com.cybersicilian.exile.rules;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -26,6 +28,16 @@ public final class RoomScan {
     }
 
     public record Placed(Pos pos, FurnitureSpec spec) {}
+
+    /** Every floor in the room, one over another: a column counts once for each place in it to stand, and at least once. */
+    private static int floorArea(Set<Pos> interior) {
+        Map<Long, Integer> standing = new HashMap<>();
+        for (Pos p : interior) {
+            boolean floor = !interior.contains(p.offset(0, -1, 0)) && interior.contains(p.offset(0, 1, 0));
+            standing.merge(((long) p.x() << 32) ^ (p.z() & 0xffffffffL), floor ? 1 : 0, Integer::sum);
+        }
+        return standing.values().stream().mapToInt(n -> Math.max(1, n)).sum();
+    }
 
     private static final int[][] DIRS = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
 
@@ -72,9 +84,7 @@ public final class RoomScan {
                 }
             }
         }
-        Set<Long> floor = new HashSet<>();
-        for (Pos p : seen) floor.add(((long) p.x() << 32) ^ (p.z() & 0xffffffffL));
         return new Room(true, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture,
-                floor.size(), scoredWalls.size(), unworked);
+                floorArea(seen), scoredWalls.size(), unworked);
     }
 }

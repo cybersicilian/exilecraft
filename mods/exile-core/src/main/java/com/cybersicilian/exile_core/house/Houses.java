@@ -111,7 +111,8 @@ public final class Houses {
     }
 
     public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) {
-        HouseScan.House house = HouseScan.scan(new LevelBlockGrid(level), new Pos(start.getX(), start.getY(), start.getZ()),
+        LevelBlockGrid grid = new LevelBlockGrid(level);
+        HouseScan.House house = HouseScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
                 RoomScan.DEFAULT_MAX_VOLUME);
         if (!house.valid()) return Scanned.NONE;
         int[] b = house.bounds();
@@ -138,7 +139,8 @@ public final class Houses {
             double score = problems.isEmpty() ? counted.total() : 0;
             Pos s = room.interior().iterator().next();
             rooms.add(new HouseData.Room(new BlockPos(s.x(), s.y(), s.z()), typed.type(), typed.source(), score,
-                    problems, bed, rb, HouseScan.plan(room, b[0], b[2]), RoomReading.of(level, room, counted, b[0], b[2])));
+                    problems, bed, rb, HouseScan.plan(room, b[0], b[2]), RoomReading.of(level, room, counted, b[0], b[2]),
+                    RoomLevels.of(grid, room, b[0], b[2]), RoomCutaway.of(level, room, rb)));
             summaries.add(summary);
             scores.add(counted);
             scored.add(new HomeScore.HouseRoom(typed.type(), score, bed));

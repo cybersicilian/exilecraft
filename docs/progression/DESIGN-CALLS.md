@@ -5620,6 +5620,12 @@ counted, aesthetics is the Realtor's verdict. Calls made with defaults:
 9. **The judge is bounded by blocks**: at most three grades over the counted one, because pictures come from a client.
 10. **Adding decoration doesn't raise an assessment by itself** (the Realtor must look again); taking it away lowers it at
     once, so a room can't be dressed for the visit and stripped after.
+11. **Storeys and part levels** (Ian: "make sure the Room UI supports multi floor and part level floors"): floors three
+    blocks apart are storeys when they are large enough (four cells), the rest are part levels marked on their storey's sheet.
+12. **Ladders and trapdoors join a house.** A ladder used to wall a room off and a trapdoor was a wall, so a loft or a
+    cellar reached by one was no part of the home. Floor area counts every floor, so a loft makes its room larger.
+13. **The cutaway is the room itself** (Ian: "3D cutaway sketches of each room too perhaps?"): its blocks at the last scan,
+    in the Bestiary's pencil, with no new art; homes scanned before get theirs at their next scan.
 
 ## No crafting grid to start with (Ian, 2 Dec 2026)
 

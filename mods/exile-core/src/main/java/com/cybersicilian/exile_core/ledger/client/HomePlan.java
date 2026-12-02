@@ -4,15 +4,18 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
+import com.cybersicilian.exile.rules.RoomFloors;
 import com.cybersicilian.exile_core.house.HouseData;
 import com.cybersicilian.exile_core.house.RoomReading;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.IntConsumer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
@@ -20,7 +23,8 @@ import net.minecraft.network.chat.Component;
  * The plan on the Home page: one storey of the house from above, north up. Walls in solid ink with their doors and
  * windows, each room in its kind's wash (or shaded by how it scores), every piece of furniture as its symbol
  * ({@code tools/textures/room_icons.py}), and what a room lacks struck through at its middle. Storeys are slabs at the
- * left edge.
+ * left edge. A floor over or under its storey's own is paler or darker, edged, and marked with how far; stairs have
+ * treads and a point the way up, ladders rungs, and a hall's upper half is crossed where it is open to below.
  */
 final class HomePlan {
     /** What the rooms are coloured by. */
@@ -47,8 +51,6 @@ final class HomePlan {
     private static final int WALL = 0xFF54402C, GLASS = 0xFF9CC4CC, DOOR = 0xFF9C7748, RULE = 0x143A2A1A;
     private static final int QUALITY_INK = 0xFFC0803A, AESTHETICS_INK = 0xFF5C88B8;
     private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-    /** Rooms whose floors lie this close are on one storey. */
-    private static final int STOREY = 3;
     private static final int TABS = 12, MAX_CELL = 24;
 
     private HomePlan() {}
@@ -57,55 +59,134 @@ final class HomePlan {
 
     private static int pack(int x, int z) { return (x << 16) | (z & 0xffff); }
 
-    /** Each room's storey, 0 the lowest. */
-    private static int[] storeys(List<LedgerView.HomeRoom> rooms) {
-        int[] floors = rooms.stream().mapToInt(r -> r.room().bounds()[1]).toArray(), out = new int[floors.length];
-        int[] sorted = java.util.Arrays.stream(floors).sorted().distinct().toArray();
-        Map<Integer, Integer> storeyOf = new HashMap<>();
-        int storey = -1, base = 0;
-        for (int f : sorted) {
-            if (storey < 0 || f >= base + STOREY) { storey++; base = f; }
-            storeyOf.put(f, storey);
-        }
-        for (int i = 0; i < out.length; i++) out[i] = storeyOf.get(floors[i]);
-        return out;
+    /** The storey shown, kept as the selected room is; the room's own when it has no floor on the one shown. */
+    private static int shown = -1;
+    private static int followed = -1;
+
+    static int shown(HomeLevels levels, int selected) {
+        if (shown < 0 || shown > levels.top() || selected != followed && !levels.on(selected, shown)) shown = levels.home(selected);
+        followed = selected;
+        return shown;
     }
 
     static void draw(LedgerCtx c, LedgerView.Home h, int x, int y, int areaH, int selected, Shade shade, IntConsumer select) {
-        int[] storeys = storeys(h.rooms());
-        int shown = storeys[selected], top = java.util.Arrays.stream(storeys).max().orElse(0);
-        int areaX = x, areaW = w();
-        if (top > 0) {
-            tabs(c, h, storeys, shown, top, x, y, areaH, select);
+        HomeLevels levels = HomeLevels.of(h);
+        int storey = shown(levels, selected), areaX = x, areaW = w();
+        if (levels.top() > 0) {
+            tabs(c, h, levels, storey, selected, x, y, areaH, select);
             areaX += TABS;
             areaW -= TABS;
         }
         // the walls stand one cell outside the rooms' bounds
         int cells = Math.max(1, Math.min(MAX_CELL, Math.min(areaW / (h.width() + 2), areaH / (h.depth() + 2))));
-        new HomePlan.Sheet(c, h, storeys, shown, cells, areaX + (areaW - cells * (h.width() + 2)) / 2 + cells,
+        new HomePlan.Sheet(c, h, levels, storey, cells, areaX + (areaW - cells * (h.width() + 2)) / 2 + cells,
                 y + (areaH - cells * (h.depth() + 2)) / 2 + cells).draw(selected, shade, select);
     }
 
     /** One storey, its cells {@code cell} wide from the house's corner at (ox, oy). */
-    private record Sheet(LedgerCtx c, LedgerView.Home h, int[] storeys, int shown, int cell, int ox, int oy) {
+    private record Sheet(LedgerCtx c, LedgerView.Home h, HomeLevels levels, int shown, int cell, int ox, int oy) {
         void draw(int selected, Shade shade, IntConsumer select) {
             GuiGraphics g = c.g();
-            Map<Integer, Integer> owner = new HashMap<>();
-            for (int i = 0; i < storeys.length; i++) {
-                if (storeys[i] == shown) for (int p : room(i).plan()) owner.putIfAbsent(p, i);
-            }
+            HomeLevels.Sheet sheet = levels.sheet(shown);
+            Map<Integer, Integer> owner = new HashMap<>(sheet.open());
+            sheet.floors().forEach((p, f) -> owner.put(p, f.room()));
             walls(g, owner.keySet());
             for (Map.Entry<Integer, Integer> e : owner.entrySet()) {
                 int px = px(e.getKey()), py = py(e.getKey());
-                g.fill(px, py, px + cell, py + cell, colour(e.getValue(), shade));
-                if (cell >= 8) { g.fill(px + cell - 1, py, px + cell, py + cell, RULE); g.fill(px, py + cell - 1, px + cell - 1, py + cell, RULE); }
+                HomeLevels.Cell f = sheet.floors().get(e.getKey());
+                g.fill(px, py, px + cell, py + cell, f == null ? PAPER : raised(colour(e.getValue(), shade), off(f)));
+                if (cell >= 8 && f != null) { g.fill(px + cell - 1, py, px + cell, py + cell, RULE); g.fill(px, py + cell - 1, px + cell - 1, py + cell, RULE); }
             }
-            for (int i = 0; i < storeys.length; i++) if (storeys[i] == shown) openings(g, owner.keySet(), room(i).reading());
-            for (int i = 0; i < storeys.length; i++) if (storeys[i] == shown) pieces(g, room(i).reading());
+            for (int p : sheet.open().keySet()) open(g, p);
+            steps(g, sheet);
+            for (int i = 0; i < h.rooms().size(); i++) openings(g, owner.keySet(), room(i).reading());
+            for (int i = 0; i < h.rooms().size(); i++) pieces(g, room(i).reading());
+            marks(g, sheet);
             int hover = hovered(owner, select);
             outline(g, owner, selected, RED_INK);
             if (hover >= 0 && hover != selected) outline(g, owner, hover, FADED);
-            for (int i = 0; i < storeys.length; i++) if (storeys[i] == shown) lacks(g, room(i));
+            for (int i = 0; i < h.rooms().size(); i++) if (levels.home(i) == shown) lacks(g, room(i));
+        }
+
+        // ---- Levels ----
+
+        /** How far over or under the storey's own floor, in half blocks. */
+        private int off(HomeLevels.Cell f) { return f.kind().stairs() ? 0 : f.height() - levels.storeys.mains()[shown]; }
+
+        private static int raised(int colour, int off) {
+            return off > 0 ? mix(colour, 0xFFFFFFFF, Math.min(0.5f, 0.12f * off)) : mix(colour, WALL, Math.min(0.4f, -0.1f * off));
+        }
+
+        /** Open to the storey below: a stroke across each cell. */
+        private void open(GuiGraphics g, int p) {
+            for (int k = 0; k < cell; k += 2) g.fill(px(p) + k, py(p) + cell - 1 - k, px(p) + k + 1, py(p) + cell - k, FADED);
+        }
+
+        /** The edge of every change of level, then the treads of the stairs and the rungs of the ladders. */
+        private void steps(GuiGraphics g, HomeLevels.Sheet sheet) {
+            for (Map.Entry<Integer, HomeLevels.Cell> e : sheet.floors().entrySet()) {
+                int p = e.getKey(), px = px(p), py = py(p);
+                HomeLevels.Cell f = e.getValue(), east = sheet.floors().get(pack((p >> 16) + 1, (short) p)), south = sheet.floors().get(pack(p >> 16, (short) p + 1));
+                if (edge(f, east)) g.fill(px + cell - 1, py, px + cell, py + cell, INK);
+                if (edge(f, south)) g.fill(px, py + cell - 1, px + cell, py + cell, INK);
+                if (f.kind().stairs()) treads(g, f.kind(), px, py);
+            }
+            for (int p : sheet.ladders()) {
+                int px = px(p), py = py(p), m = Math.max(1, cell / 4);
+                g.fill(px + m, py + 1, px + m + 1, py + cell - 1, INK);
+                g.fill(px + cell - m - 1, py + 1, px + cell - m, py + cell - 1, INK);
+                for (int k = 2; k < cell - 1; k += 3) g.fill(px + m, py + k, px + cell - m, py + k + 1, INK);
+            }
+        }
+
+        private static boolean edge(HomeLevels.Cell a, HomeLevels.Cell b) {
+            return b != null && a.height() != b.height() && !a.kind().stairs() && !b.kind().stairs();
+        }
+
+        /** Three treads across the way they rise, and a point at the top. */
+        private void treads(GuiGraphics g, RoomFloors.Kind way, int px, int py) {
+            boolean ew = way == RoomFloors.Kind.EAST || way == RoomFloors.Kind.WEST;
+            for (int k = 0; k < 3; k++) {
+                int at = (2 * k + 1) * cell / 6;
+                if (ew) g.fill(px + at, py + 1, px + at + 1, py + cell - 1, FADED);
+                else g.fill(px + 1, py + at, px + cell - 1, py + at + 1, FADED);
+            }
+            if (cell < 8) return;
+            int mid = cell / 2;
+            for (int k = 0; k < 3; k++) {
+                switch (way) {
+                    case EAST -> g.fill(px + cell - 2 - k, py + mid - k, px + cell - 1 - k, py + mid + k + 1, INK);
+                    case WEST -> g.fill(px + 1 + k, py + mid - k, px + 2 + k, py + mid + k + 1, INK);
+                    case SOUTH -> g.fill(px + mid - k, py + cell - 2 - k, px + mid + k + 1, py + cell - 1 - k, INK);
+                    default -> g.fill(px + mid - k, py + 1 + k, px + mid + k + 1, py + 2 + k, INK);
+                }
+            }
+        }
+
+        /** Each part level's height at its middle, as a surveyor marks it: +1, −½. */
+        private void marks(GuiGraphics g, HomeLevels.Sheet sheet) {
+            if (cell < 8) return;
+            Set<Integer> seen = new HashSet<>();
+            for (Map.Entry<Integer, HomeLevels.Cell> e : sheet.floors().entrySet()) {
+                int off = off(e.getValue());
+                if (off == 0 || !seen.add(e.getKey())) continue;
+                List<Integer> part = new ArrayList<>(List.of(e.getKey()));
+                long sx = 0, sz = 0;
+                for (int k = 0; k < part.size(); k++) {
+                    int p = part.get(k);
+                    sx += p >> 16;
+                    sz += (short) p;
+                    for (int[] d : SIDES) {
+                        int n = pack((p >> 16) + d[0], (short) p + d[1]);
+                        HomeLevels.Cell f = sheet.floors().get(n);
+                        if (f != null && f.room() == e.getValue().room() && off(f) == off && seen.add(n)) part.add(n);
+                    }
+                }
+                String mark = level(off);
+                int mx = ox + (int) (sx * cell / part.size()) + cell / 2, mz = oy + (int) (sz * cell / part.size()) + cell / 2, half = c.font().width(mark) / 2;
+                g.fill(mx - half - 1, mz - 5, mx + half + 2, mz + 5, PAPER);
+                g.drawString(c.font(), mark, mx - half, mz - 4, INK, false);
+            }
         }
 
         private HouseData.Room room(int i) { return h.rooms().get(i).room(); }
@@ -140,13 +221,26 @@ final class HomePlan {
 
         /** A window is glass along its wall; a door a gap in the wall with its leaf across it, brass at the front. */
         private void openings(GuiGraphics g, Set<Integer> inside, RoomReading r) {
-            for (int p : r.windows()) along(g, inside, p, GLASS);
+            for (int k = 0; k < r.windows().length; k++) if (here(r.windowY(), k)) along(g, inside, r.windows()[k], GLASS);
             Set<Integer> front = new HashSet<>();
             for (int p : h.frontDoors()) front.add(p);
-            for (int p : r.doors()) {
+            for (int k = 0; k < r.doors().length; k++) {
+                if (!here(r.doorY(), k)) continue;
+                int p = r.doors()[k];
+                if (inside.contains(p)) { hatch(g, px(p), py(p)); continue; }
                 g.fill(px(p), py(p), px(p) + cell, py(p) + cell, PAPER);
                 along(g, inside, p, front.contains(p) ? BRASS : DOOR);
             }
+        }
+
+        /** Whether the thing at {@code y[k]} stands on the storey shown. */
+        private boolean here(int[] y, int k) { return k < y.length ? levels.at(y[k]) == shown : shown == 0; }
+
+        /** A trapdoor in the floor: a square in the cell, crossed. */
+        private void hatch(GuiGraphics g, int px, int py) {
+            g.fill(px + 1, py + 1, px + cell - 1, py + cell - 1, DOOR);
+            g.fill(px + 2, py + 2, px + cell - 2, py + cell - 2, PAPER);
+            for (int k = 2; k < cell - 2; k++) { g.fill(px + k, py + k, px + k + 1, py + k + 1, DOOR); g.fill(px + k, py + cell - 1 - k, px + k + 1, py + cell - k, DOOR); }
         }
 
         /** A strip a third of a block thick down the middle of a wall, the way the wall runs. */
@@ -160,9 +254,9 @@ final class HomePlan {
         /** Rugs first, then what stands on them, one to a cell. */
         private void pieces(GuiGraphics g, RoomReading r) {
             Set<Integer> taken = new HashSet<>();
-            for (int i = 0; i < r.pieces().length && i < r.kinds().size(); i++) if (r.kinds().get(i).equals("rug")) piece(g, r.pieces()[i], "rug");
+            for (int i = 0; i < r.pieces().length && i < r.kinds().size(); i++) if (here(r.pieceY(), i) && r.kinds().get(i).equals("rug")) piece(g, r.pieces()[i], "rug");
             for (int i = 0; i < r.pieces().length && i < r.kinds().size(); i++) {
-                if (!r.kinds().get(i).equals("rug") && taken.add(r.pieces()[i])) piece(g, r.pieces()[i], r.kinds().get(i));
+                if (here(r.pieceY(), i) && !r.kinds().get(i).equals("rug") && taken.add(r.pieces()[i])) piece(g, r.pieces()[i], r.kinds().get(i));
             }
         }
 
@@ -183,8 +277,14 @@ final class HomePlan {
             int cx = Math.floorDiv(c.mouseX() - ox, cell), cz = Math.floorDiv(c.mouseY() - oy, cell);
             Integer i = owner.get(pack(cx, cz));
             if (i == null) return -1;
-            c.hot().add(c.mouseX(), c.mouseY(), 1, 1, () -> select.accept(i), List.of(HomePage.roomName(room(i).type())));
+            c.hot().add(c.mouseX(), c.mouseY(), 1, 1, () -> select.accept(i), tip(i, levels.sheet(shown).floors().get(pack(cx, cz))));
             return i;
+        }
+
+        private List<Component> tip(int i, HomeLevels.Cell f) {
+            Component name = HomePage.roomName(room(i).type());
+            int off = f == null ? 0 : off(f);
+            return off == 0 ? List.of(name) : List.of(name, tr(off > 0 ? "floor_raised" : "floor_sunk", level(Math.abs(off)).substring(1)).copy().withStyle(ChatFormatting.GRAY));
         }
 
         private void outline(GuiGraphics g, Map<Integer, Integer> owner, int i, int colour) {
@@ -213,18 +313,28 @@ final class HomePlan {
         }
     }
 
-    /** The storeys as slabs, the lowest at the foot; clicking one shows its best room. */
-    private static void tabs(LedgerCtx c, LedgerView.Home h, int[] storeys, int shown, int top, int x, int y, int areaH, IntConsumer select) {
-        int step = 7, foot = y + areaH / 2 + (top + 1) * step / 2;
+    /** Half blocks as a level: +1, +1½, −½. */
+    static String level(int half) {
+        int whole = Math.abs(half) / 2;
+        return (half < 0 ? "−" : "+") + (whole > 0 ? whole : "") + (half % 2 != 0 ? "½" : "");
+    }
+
+    /** The storeys as slabs, the lowest at the foot; clicking one shows it, and its best room when the one shown isn't on it. */
+    private static void tabs(LedgerCtx c, LedgerView.Home h, HomeLevels levels, int storey, int selected, int x, int y, int areaH, IntConsumer select) {
+        int top = levels.top(), step = 7, foot = y + areaH / 2 + (top + 1) * step / 2;
         for (int s = 0; s <= top; s++) {
-            int sy = foot - (s + 1) * step, best = -1;
-            for (int i = 0; i < storeys.length; i++) {
-                if (storeys[i] == s && (best < 0 || h.rooms().get(i).room().score() > h.rooms().get(best).room().score())) best = i;
+            int sy = foot - (s + 1) * step, best = levels.on(selected, s) ? selected : -1;
+            for (int i = 0; i < h.rooms().size() && best != selected; i++) {
+                if (levels.on(i, s) && (best < 0 || h.rooms().get(i).room().score() > h.rooms().get(best).room().score())) best = i;
             }
             c.g().fill(x, sy, x + 8, sy + 5, INK);
-            c.g().fill(x + 1, sy + 1, x + 7, sy + 4, s == shown ? BRASS : PAPER_SHADE);
-            final int go = best;
-            c.hot().add(x, sy - 1, TABS - 2, step, () -> select.accept(go), List.<Component>of(tr("storey", s + 1, top + 1)));
+            c.g().fill(x + 1, sy + 1, x + 7, sy + 4, s == storey ? BRASS : PAPER_SHADE);
+            final int go = best < 0 ? selected : best, to = s;
+            c.hot().add(x, sy - 1, TABS - 2, step, () -> {
+                select.accept(go);
+                shown = to;
+                followed = go;
+            }, List.<Component>of(tr("storey", s + 1, top + 1)));
         }
     }
 

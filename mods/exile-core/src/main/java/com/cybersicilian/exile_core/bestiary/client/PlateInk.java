@@ -14,16 +14,16 @@ import org.joml.Vector2f;
  * Inks a page's figures as pencil sketches, all at once ({@link SketchFrame} reads the whole page's drawing back once, so
  * ten sketches cost what one does), and finds where a figure's points fall.
  */
-final class PlateInk {
+public final class PlateInk {
     private PlateInk() {}
 
     /** The page's own units, as the screen has them: the Ledger draws scaled up, but a scissor box is in screen space. */
-    record Page(float k, float tx, float ty) {
-        float x(float x) { return tx + x * k; }
+    public record Page(float k, float tx, float ty) {
+        public float x(float x) { return tx + x * k; }
 
-        float y(float y) { return ty + y * k; }
+        public float y(float y) { return ty + y * k; }
 
-        void scissor(GuiGraphics g, int x, int y, int w, int h) {
+        public void scissor(GuiGraphics g, int x, int y, int w, int h) {
             g.enableScissor(Math.round(x(x)), Math.round(y(y)), Math.round(x(x + w)), Math.round(y(y + h)));
         }
     }
@@ -43,7 +43,7 @@ final class PlateInk {
     }
 
     /** Inks what {@code draw} draws, inside the page box {@code x, y, w, h}; it draws unscaled, at the page's scaled size. */
-    static void draw(GuiGraphics g, int x, int y, int w, int h, BiConsumer<GuiGraphics, Page> draw) {
+    public static void draw(GuiGraphics g, int x, int y, int w, int h, BiConsumer<GuiGraphics, Page> draw) {
         Matrix4f m = g.pose().last().pose();
         Page at = new Page(m.m00(), m.m30(), m.m31());
         g.pose().pushPose();
