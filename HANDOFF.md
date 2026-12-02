@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Everyone who keeps a shop has Shop in their talk, and only they speak of prices** (Ian: "NPCs with a shop should have a shop option in their dialogue; and if they don't have a shop, they shouldn't mention their prices"): `TownShop.keeps` (sold out or not) decides the talk box's Shop button, the sneak-talk's "Let's see your shop." and the price sentence of Happiness; `TownShop.serve` opens it, or they say they've nothing to trade. Built, unit tests pass; `TownShopGameTest.aShopkeeperKeepsTheirShopWhileItIsSoldOut` not run, not booted. A worker's prices don't follow their mood as they say ([#1801](https://github.com/cybersicilian/exilecraft/issues/1801)).
+
 2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
 
 2026-12-02: **Townsfolk's and pre-placed beds don't make a home, and inns let rooms** (Ian; 9e5646bf, [#1793](https://github.com/cybersicilian/exilecraft/issues/1793); [houses.md](docs/houses.md)): the place is judged, not the bed (`OthersBeds`, `BedRights`), so breaking and re-placing it changes nothing. Anyone of the town inside an inn lets its nearest free room for a week (`Lettings`, `Leases`). Compiles, unit tests pass, not seen in a game ([#1804](https://github.com/cybersicilian/exilecraft/issues/1804)).
