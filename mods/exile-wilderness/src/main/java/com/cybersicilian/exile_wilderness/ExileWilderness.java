@@ -56,9 +56,12 @@ public final class ExileWilderness {
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
+        com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
+        // The Welkin draws the overworld's sun, moon and stars, so its sun is local too (docs/sky.md).
+        com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
@@ -66,6 +69,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.decor.DecorPalettes::onAddReloadListeners);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
@@ -91,10 +95,12 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.globe.LayerCrossing.onServerStopped());
         com.cybersicilian.exile_wilderness.world.globe.SphereFields.register(modBus); // fields on the ball (#1614, #1618)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.SphereBench::register); // flat against ball (#1637)
         // The Welkin, the cloud layer over the overworld (docs/welkin.md): great mountains run on above the clouds.
         com.cybersicilian.exile_wilderness.world.sky.SkyLayer.register(modBus);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(Places::onServerStarted); // towns' names, kept out of new draws
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onLogout);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::register);

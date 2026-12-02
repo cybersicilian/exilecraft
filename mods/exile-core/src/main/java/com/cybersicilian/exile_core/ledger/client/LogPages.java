@@ -71,7 +71,12 @@ final class LogPages {
     private static Component where(LedgerPlaces.Place p) {
         var player = Minecraft.getInstance().player;
         if (player == null || player.level().dimension() != Level.OVERWORLD) return tr("place_far");
-        double dx = p.x() - player.getX(), dz = p.z() - player.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+        return way(p.x() - player.getX(), p.z() - player.getZ());
+    }
+
+    /** Which way and how far something lies, or "here". */
+    static Component way(double dx, double dz) {
+        double d = Math.sqrt(dx * dx + dz * dz);
         if (d < 32) return tr("place_here");
         int octant = Math.floorMod(Math.round((float) (Math.toDegrees(Math.atan2(dx, -dz)) / 45.0)), 8);
         return tr("place_way", num(Math.round(d / 10.0) * 10.0), tr("dir." + COMPASS[octant]));

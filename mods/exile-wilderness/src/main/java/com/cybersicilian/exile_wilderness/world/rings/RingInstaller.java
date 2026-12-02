@@ -11,6 +11,7 @@ import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -96,10 +97,11 @@ public final class RingInstaller {
             sea = json.has("boundary_sea") ? BoundarySea.parse(json.getAsJsonObject("boundary_sea"), borderRadius)
                     : BoundarySea.NONE;
             rings.setSea(sea);
+            rings.setLike(likes(biomes, json, rings));
             SeaWiring.install(level, sea); // before the niches are sampled: they see the coast too
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
                     RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer()),
-                    intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list);
+                    intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list, sharing(json));
             if (json.has("retired")) {
                 layout.retired.addAll(resolve(biomes, json.getAsJsonArray("retired"), rings));
             }
@@ -117,7 +119,7 @@ public final class RingInstaller {
             }
             int sampleRadius = Math.max(borderRadius, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
             rings.setNiches(RingNiches.sample(rings.delegate(), level.getChunkSource().randomState().sampler(),
-                    sampleRadius, 384, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
+                    sampleRadius, 384, sea.on() ? sea.sphere() : 0, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
             ExileWilderness.LOGGER.info("Overworld rings: {} biome niches sampled in {} ms.", rings.niches().size(),
                     (System.nanoTime() - t0) / 1_000_000);
             t0 = System.nanoTime();
@@ -222,6 +224,42 @@ public final class RingInstaller {
         border.setSize(sea.on() ? sea.borderSize() : borderRadius * 2.0);
         ExileWilderness.LOGGER.info("Overworld rings: world border set to {} blocks each way round the Foundry.",
                 (int) (border.getSize() / 2));
+    }
+
+    /** The ring data's {@code slot_sharing} (docs/biome-expansion.md), or none when it is absent. */
+    private static RingLayout.Sharing sharing(JsonObject json) {
+        if (!json.has("slot_sharing")) {
+            return RingLayout.Sharing.OFF;
+        }
+        JsonObject s = json.getAsJsonObject("slot_sharing");
+        return new RingLayout.Sharing(intOr(s, "ecoregion_size", 640),
+                s.has("reach") ? s.get("reach").getAsDouble() : ClimateMatch.FITS, intOr(s, "most", 6));
+    }
+
+    /** The ring data's {@code slot_sharing.like}: biome id -> the biome id whose sampled ground it takes. */
+    private static Map<Holder<Biome>, Holder<Biome>> likes(Registry<Biome> biomes, JsonObject json, RingBiomeSource source) {
+        Map<Holder<Biome>, Holder<Biome>> out = new HashMap<>();
+        if (!json.has("slot_sharing") || !json.getAsJsonObject("slot_sharing").has("like")) {
+            return out;
+        }
+        for (Map.Entry<String, JsonElement> e : json.getAsJsonObject("slot_sharing").getAsJsonObject("like").entrySet()) {
+            JsonArray pair = new JsonArray();
+            pair.add(e.getKey());
+            pair.add(e.getValue().getAsString());
+            List<Holder<Biome>> h = resolve(biomes, pair, source);
+            if (h.size() == 2) {
+                out.put(h.get(0), h.get(1));
+            }
+        }
+        // A palette-only biome has no ground of its own on the climate map: without a like row it would share slots
+        // by its climate alone, wherever that falls.
+        biomes.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(b -> {
+            if (!out.containsKey(b)) {
+                ExileWilderness.LOGGER.warn("Overworld rings: palette-only biome {} has no slot_sharing.like row, so it "
+                        + "shares slots by its climate alone.", RingBiomeSource.keyName(b));
+            }
+        }));
+        return out;
     }
 
     private static int intOr(JsonObject o, String key, int def) {

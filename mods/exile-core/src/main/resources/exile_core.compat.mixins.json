@@ -22,6 +22,7 @@
     "ae2.ChargerFirstRunMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
+    "celestech.CieloLocalSkyMixin",
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
@@ -51,6 +52,7 @@
     "create.WaterWheelFirstWorkMixin",
     "create.SteamEngineFirstWorkMixin",
     "create.SchematicannonFirstWorkMixin",
+    "create.TrainBuilderMixin",
     "create.ContraptionPaintMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
@@ -73,7 +75,10 @@
     "sodium.TintingConsumerSodiumMixin",
     "create.ContraptionRenderPaintMixin",
     "create.VirtualRenderWorldPaintMixin",
-    "create.WrappedGetterPaintMixin"
+    "create.WrappedGetterPaintMixin",
+    "celestech.client.PlanetasMoonMixin",
+    "iris.CelestialUniformsSkyMixin",
+    "iris.ShadowMatricesSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

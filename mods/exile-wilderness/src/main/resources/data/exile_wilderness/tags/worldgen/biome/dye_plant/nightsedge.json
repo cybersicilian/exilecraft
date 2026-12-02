@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:blackmoss_fen",
+      "required": false
+    },
+    {
       "id": "minecraft:swamp",
       "required": false
     }

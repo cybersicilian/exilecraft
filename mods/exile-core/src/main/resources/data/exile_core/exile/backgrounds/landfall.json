@@ -1,184 +1,221 @@
 {
+  "_doc": "Backgrounds (docs/characters.md): two skills at level 5 (none listed: drawn at random), a kit handed over at creation, and one flaw. Kept by hand. A kit is item stacks, components and all (kit.StarterKits); an item with no components comes as its maker makes it, of \"materials\" where they fit. Listed in the sheet's order, by group.",
   "backgrounds": [
     {
-      "id": "smith_s_apprentice",
-      "name": "Smith's apprentice",
-      "head_start": [
-        "smithing",
-        "mining"
-      ],
-      "trait": "a_wider_quench_window",
-      "trait_text": "A wider quench window",
-      "flaw": "burn_scarred",
-      "flaw_text": "15% more fire damage"
+      "id": "sellsword", "name": "Sellsword", "group": "warrior", "head_start": ["warrior", "sentinel"],
+      "kit_text": "a flint sword and two bandages",
+      "kit": [
+        {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "exile_core:bandage", "count": 2}],
+      "flaw": "notorious", "flaw_text": "townsfolk start one step cooler"
     },
     {
-      "id": "field_engineer",
-      "name": "Field engineer",
-      "head_start": [
-        "engineering",
-        "construction"
-      ],
-      "trait": "starts_with_a_create_wrench",
-      "trait_text": "Starts with a Create wrench",
-      "flaw": "nearsighted",
-      "flaw_text": "the map shows less until you make spectacles"
+      "id": "woodsman", "name": "Woodsman", "group": "warrior", "head_start": ["logging", "archery"],
+      "kit_text": "a flint hand axe and cordage",
+      "kit": [
+        {"id": "tconstruct:hand_axe", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "exile_tinkers:cordage", "count": 6}],
+      "flaw": "heavy_footed", "flaw_text": "mobs and sculk hear you from farther"
     },
     {
-      "id": "hedge_chemist",
-      "name": "Hedge chemist",
-      "head_start": [
-        "alchemy",
-        "foraging"
-      ],
-      "trait": "flasks_hold_one_more_charge",
-      "trait_text": "Flasks hold one more charge",
-      "flaw": "weak_lungs",
-      "flaw_text": "lung sickness sets in twice as fast"
+      "id": "gunhand", "name": "Gunhand", "group": "warrior", "head_start": ["gunnery", "gunsmithing"],
+      "kit_text": "a gun lock and a horn of powder",
+      "kit": [
+        {"id": "exile_tinkers:gun_lock", "count": 1},
+        {"id": "minecraft:gunpowder", "count": 8}],
+      "flaw": "powder_deaf", "flaw_text": "you hear mobs' footsteps from half as far"
     },
     {
-      "id": "cartographer",
-      "name": "Cartographer",
-      "head_start": [
-        "exploration",
-        "agility"
-      ],
-      "trait": "starts_with_a_charcoal_map_and_a",
-      "trait_text": "Starts with a charcoal map and a compass",
-      "flaw": "restless",
-      "flaw_text": "the same bed three nights running rests you less"
+      "id": "pit_fighter", "name": "Pit fighter", "group": "warrior", "head_start": ["warrior", "throwing"],
+      "kit_text": "two throwing knives and a battered helm",
+      "kit": [
+        {"id": "exile_tinkers:throwing_knife", "count": 2, "materials": ["tconstruct:flint"]},
+        {"id": "tconstruct:travelers_helmet", "count": 1}],
+      "flaw": "glass_bones", "flaw_text": "falls hurt half again as much"
     },
     {
-      "id": "homesteader",
-      "name": "Homesteader",
-      "head_start": [
-        "farming",
-        "cooking"
-      ],
-      "trait": "reads_soil_from_day_one",
-      "trait_text": "Reads soil from day one",
-      "flaw": "picky_eater",
-      "flaw_text": "three disliked foods instead of one"
+      "id": "footpad", "name": "Footpad", "group": "warrior", "head_start": ["lockpicking", "throwing"],
+      "kit_text": "four lockpicks and a throwing knife",
+      "kit": [
+        {"id": "exile_core:lockpick", "count": 4},
+        {"id": "exile_tinkers:throwing_knife", "count": 1, "materials": ["tconstruct:flint"]}],
+      "flaw": "thin_skinned", "flaw_text": "cold bites half again as deep"
     },
     {
-      "id": "sellsword",
-      "name": "Sellsword",
-      "head_start": [
-        "warrior",
-        "sentinel"
-      ],
-      "trait": "a_better_first_sword_head",
-      "trait_text": "A better first sword head",
-      "flaw": "notorious",
-      "flaw_text": "townsfolk start one step cooler"
+      "id": "cloistered", "name": "Cloistered", "group": "warrior", "head_start": ["agility", "dodging"],
+      "kit_text": "bandages and herb tea, and no weapon",
+      "kit": [
+        {"id": "exile_core:bandage", "count": 4},
+        {"id": "exile_core:herb_tea", "count": 3}],
+      "flaw": "pressure_shy", "flaw_text": "the Deep's pressure and the Welkin's thin air sicken you twice as fast"
     },
     {
-      "id": "fisher",
-      "name": "Fisher",
-      "head_start": [
-        "fishing",
-        "throwing"
-      ],
-      "trait": "reads_the_weather_a_day_ahead",
-      "trait_text": "Reads the weather a day ahead",
-      "flaw": "landsick",
-      "flaw_text": "10% less stamina underground"
+      "id": "chorister", "name": "Chorister", "group": "zealot", "head_start": ["performance", "warding"],
+      "kit_text": "a flute",
+      "kit": [
+        {"id": "immersive_melodies:flute", "count": 1}],
+      "flaw": "soft_hands", "flaw_text": "tools wear 15% faster"
     },
     {
-      "id": "woodsman",
-      "name": "Woodsman",
-      "head_start": [
-        "logging",
-        "archery"
-      ],
-      "trait": "chooses_where_trees_fall_from_le",
-      "trait_text": "Chooses where trees fall from level 1",
-      "flaw": "heavy_footed",
-      "flaw_text": "mobs and sculk hear you from farther"
+      "id": "ember_acolyte", "name": "Ember acolyte", "group": "zealot", "head_start": ["warrior", "firemaking"],
+      "kit_text": "a bow drill, torches and charcoal",
+      "kit": [
+        {"id": "exile_core:bow_drill", "count": 1},
+        {"id": "minecraft:torch", "count": 12},
+        {"id": "minecraft:charcoal", "count": 8}],
+      "flaw": "weak_lungs", "flaw_text": "lung sickness sets in twice as fast"
     },
     {
-      "id": "hedge_mage",
-      "name": "Hedge mage",
-      "head_start": [
-        "channeling",
-        "arcana"
-      ],
-      "trait": "starts_with_three_lightning_scro",
-      "trait_text": "Starts with three lightning scrolls",
-      "flaw": "thin_blooded",
-      "flaw_text": "Resonance sickness sets in sooner"
+      "id": "garrison_artificer", "name": "Garrison artificer", "group": "spellblade", "head_start": ["summoning", "siegecraft"],
+      "kit_text": "four clay soldiers",
+      "kit": [
+        {"id": "clay:soldier/clay", "count": 4}],
+      "flaw": "stiff", "flaw_text": "10% less stamina"
     },
     {
-      "id": "drifter",
-      "name": "Drifter",
-      "head_start": [
-        "tailoring",
-        "trade"
-      ],
-      "trait": "starts_with_a_bedroll_and_a_patc",
-      "trait_text": "Starts with a bedroll and a patched pack",
-      "flaw": "rootless",
-      "flaw_text": "a home's multiplier builds up slower"
+      "id": "spellsword", "name": "Spellsword", "group": "spellblade", "head_start": ["warrior", "channeling"],
+      "kit_text": "a flint sword and two scrolls of magic missile",
+      "kit": [
+        {"id": "tconstruct:sword", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:magic_missile", "index": 0, "level": 1, "locked": true}]}}}],
+      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in sooner"
     },
     {
-      "id": "gunhand",
-      "name": "Gunhand",
-      "head_start": [
-        "gunnery",
-        "gunsmithing"
-      ],
-      "trait": "starts_with_a_flintlock_and_a_po",
-      "trait_text": "Starts with a flintlock and a pouch of rounds",
-      "flaw": "powder_deaf",
-      "flaw_text": "you hear mobs' footsteps from half as far"
+      "id": "hexshot", "name": "Hexshot", "group": "spellblade", "head_start": ["archery", "arcana"],
+      "kit_text": "a sling and two scrolls of firebolt",
+      "kit": [
+        {"id": "exile_tinkers:sling", "count": 1},
+        {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:firebolt", "index": 0, "level": 1, "locked": true}]}}}],
+      "flaw": "burn_scarred", "flaw_text": "15% more fire damage"
     },
     {
-      "id": "chorister",
-      "name": "Chorister",
-      "head_start": [
-        "performance",
-        "warding"
-      ],
-      "trait": "inspiration_starts_each_fight_ha",
-      "trait_text": "Inspiration starts each fight half full",
-      "flaw": "soft_hands",
-      "flaw_text": "tools wear 15% faster"
+      "id": "hedge_mage", "name": "Hedge mage", "group": "mage", "head_start": ["channeling", "arcana"],
+      "kit_text": "three lightning scrolls",
+      "kit": [
+        {"id": "irons_spellbooks:scroll", "count": 3, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:lightning_bolt", "index": 0, "level": 1, "locked": true}]}}}],
+      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in sooner"
     },
     {
-      "id": "garrison_artificer",
-      "name": "Garrison artificer",
-      "head_start": [
-        "summoning",
-        "siegecraft"
-      ],
-      "trait": "starts_with_a_wound_construct_co",
-      "trait_text": "Starts with a wound construct core",
-      "flaw": "stiff",
-      "flaw_text": "10% less stamina"
+      "id": "hedge_chemist", "name": "Hedge chemist", "group": "mage", "head_start": ["alchemy", "foraging"],
+      "kit_text": "a mortar and pestle, and dried herbs",
+      "kit": [
+        {"id": "exile_core:mortar_and_pestle", "count": 1},
+        {"id": "exile_core:dried_herbs", "count": 6}],
+      "flaw": "weak_lungs", "flaw_text": "lung sickness sets in twice as fast"
     },
     {
-      "id": "jeweller",
-      "name": "Jeweller",
-      "head_start": [
-        "gemcutting",
-        "enchanting"
-      ],
-      "trait": "sees_gem_grades_from_day_one",
-      "trait_text": "Sees gem grades from day one",
-      "flaw": "delicate",
-      "flaw_text": "15% more fall damage"
+      "id": "sexton", "name": "Sexton", "group": "mage", "head_start": ["grave_robbing", "summoning"],
+      "kit_text": "a flint mattock, bones and a scroll that raises them",
+      "kit": [
+        {"id": "tconstruct:mattock", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "minecraft:bone", "count": 8},
+        {"id": "irons_spellbooks:scroll", "count": 1, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:raise_dead", "index": 0, "level": 1, "locked": true}]}}}],
+      "flaw": "sickly", "flaw_text": "untreated wounds fester twice as fast"
     },
     {
-      "id": "stockman",
-      "name": "Stockman",
-      "head_start": [
-        "husbandry",
-        "hunting"
-      ],
-      "trait": "starts_with_a_herding_dog",
-      "trait_text": "Starts with a herding dog",
-      "flaw": "smells_of_the_byre",
-      "flaw_text": "game spooks from farther"
+      "id": "stormcaller", "name": "Stormcaller", "group": "mage", "head_start": ["storm_chasing", "channeling"],
+      "kit_text": "two scrolls of lightning and a copper rod",
+      "kit": [
+        {"id": "irons_spellbooks:scroll", "count": 2, "components": {"irons_spellbooks:spell_container": {"maxSpells": 1, "spellWheel": false, "mustEquip": false, "improved": false, "data": [{"id": "irons_spellbooks:electrocute", "index": 0, "level": 1, "locked": true}]}}},
+        {"id": "minecraft:lightning_rod", "count": 1}],
+      "flaw": "burn_scarred", "flaw_text": "15% more fire damage"
+    },
+    {
+      "id": "cartographer", "name": "Cartographer", "group": "adventurer", "head_start": ["exploration", "agility"],
+      "kit_text": "a sketching kit and a compass",
+      "kit": [
+        {"id": "exile_core:sketching_kit", "count": 1},
+        {"id": "minecraft:compass", "count": 1}],
+      "flaw": "restless", "flaw_text": "the same bed three nights running rests you less"
+    },
+    {
+      "id": "drifter", "name": "Drifter", "group": "adventurer", "head_start": ["tailoring", "trade"],
+      "kit_text": "a bedroll and a patched cloak",
+      "kit": [
+        {"id": "camping:sleeping_bag_brown", "count": 1},
+        {"id": "exile_core:cloak", "count": 1}],
+      "flaw": "rootless", "flaw_text": "a home's multiplier builds up slower"
+    },
+    {
+      "id": "fisher", "name": "Fisher", "group": "adventurer", "head_start": ["fishing", "throwing"],
+      "kit_text": "a fishing rod and cordage",
+      "kit": [
+        {"id": "tconstruct:fishing_rod", "count": 1},
+        {"id": "exile_tinkers:cordage", "count": 4}],
+      "flaw": "landsick", "flaw_text": "10% less stamina underground"
+    },
+    {
+      "id": "stockman", "name": "Stockman", "group": "adventurer", "head_start": ["husbandry", "hunting"],
+      "kit_text": "two leads and a sheaf of wheat",
+      "kit": [
+        {"id": "minecraft:lead", "count": 2},
+        {"id": "minecraft:wheat", "count": 12}],
+      "flaw": "smells_of_the_byre", "flaw_text": "game spooks from farther"
+    },
+    {
+      "id": "potholer", "name": "Potholer", "group": "adventurer", "head_start": ["spelunking", "mining"],
+      "kit_text": "a flint pick, torches and cordage",
+      "kit": [
+        {"id": "tconstruct:pickaxe", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "minecraft:torch", "count": 16},
+        {"id": "exile_tinkers:cordage", "count": 4}],
+      "flaw": "weak_lungs", "flaw_text": "lung sickness sets in twice as fast"
+    },
+    {
+      "id": "relic_hunter", "name": "Relic hunter", "group": "adventurer", "head_start": ["salvage", "exploration"],
+      "kit_text": "a brush and a spyglass",
+      "kit": [
+        {"id": "minecraft:brush", "count": 1},
+        {"id": "minecraft:spyglass", "count": 1}],
+      "flaw": "thin_blooded", "flaw_text": "Resonance sickness sets in sooner"
+    },
+    {
+      "id": "skin_changer", "name": "Skin-changer", "group": "adventurer", "head_start": ["disguise", "hunting"],
+      "kit_text": "a husk's head and raw hides",
+      "kit": [
+        {"id": "tconstruct:husk_head", "count": 1},
+        {"id": "exile_core:raw_hide", "count": 4}],
+      "flaw": "thin_skinned", "flaw_text": "cold bites half again as deep"
+    },
+    {
+      "id": "unremembered", "name": "Unremembered", "group": "adventurer", "head_start": [],
+      "kit_text": "another life's, drawn at random",
+      "flaw": "sickly", "flaw_text": "untreated wounds fester twice as fast"
+    },
+    {
+      "id": "smith_s_apprentice", "name": "Smith's apprentice", "group": "trade", "head_start": ["smithing", "mining"],
+      "kit_text": "raw copper, charcoal and a pick-head mould",
+      "kit": [
+        {"id": "minecraft:raw_copper", "count": 6},
+        {"id": "minecraft:charcoal", "count": 16},
+        {"id": "exile_core:unfired_pick_head_mould", "count": 1}],
+      "flaw": "burn_scarred", "flaw_text": "15% more fire damage"
+    },
+    {
+      "id": "field_engineer", "name": "Field engineer", "group": "trade", "head_start": ["engineering", "construction"],
+      "kit_text": "a wrench, two cogwheels and andesite alloy",
+      "kit": [
+        {"id": "create:wrench", "count": 1},
+        {"id": "create:cogwheel", "count": 2},
+        {"id": "create:andesite_alloy", "count": 4}],
+      "flaw": "nearsighted", "flaw_text": "the map shows less until you make spectacles"
+    },
+    {
+      "id": "homesteader", "name": "Homesteader", "group": "trade", "head_start": ["farming", "cooking"],
+      "kit_text": "a flint kama, wheat seeds and bone meal",
+      "kit": [
+        {"id": "tconstruct:kama", "count": 1, "materials": ["tconstruct:flint"]},
+        {"id": "minecraft:wheat_seeds", "count": 8},
+        {"id": "minecraft:bone_meal", "count": 4}],
+      "flaw": "picky_eater", "flaw_text": "three disliked foods instead of one"
+    },
+    {
+      "id": "jeweller", "name": "Jeweller", "group": "trade", "head_start": ["gemcutting", "enchanting"],
+      "kit_text": "a carving chisel and three amethysts",
+      "kit": [
+        {"id": "exile_legends:carving_chisel", "count": 1},
+        {"id": "minecraft:amethyst_shard", "count": 3}],
+      "flaw": "delicate", "flaw_text": "15% more fall damage"
     }
   ]
 }

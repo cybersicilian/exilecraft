@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.cue.client;
 
 import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_core.tongue.client.TongueText;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -62,9 +63,10 @@ public final class SpeechRenderer {
         Entity who = mc.level == null ? null : mc.level.getEntity(s.speaker());
         if (who == null) return;
         Font font = mc.font;
-        List<FormattedCharSequence> rows = font.split(s.line(), WRAP);
+        Component line = TongueText.of(s.line(), s.heard());
+        List<FormattedCharSequence> rows = font.split(line, WRAP);
         if (rows.size() > MAX_ROWS) rows = new ArrayList<>(rows.subList(0, MAX_ROWS));
-        int chars = s.line().getString().length();
+        int chars = line.getString().length();
         LIVE.put(s.speaker(), new Bubble(rows, System.currentTimeMillis(), Mth.clamp(1600L + chars * 55L, 2200L, 7000L), top(who, 1f)));
     }
 
@@ -74,7 +76,8 @@ public final class SpeechRenderer {
         List<Component> pages = new ArrayList<>();
         MutableComponent page = null;
         int used = 0;
-        for (Component line : r.lines()) {
+        for (int n = 0; n < r.lines().size(); n++) {
+            Component line = n < r.from() ? r.lines().get(n) : TongueText.of(r.lines().get(n), r.heard());
             int rows = Math.max(1, mc.font.split(line, PAGE_WIDTH).size());
             if (page != null && used + rows > PAGE_ROWS) {
                 pages.add(page);

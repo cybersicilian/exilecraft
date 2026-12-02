@@ -363,7 +363,7 @@ function placeLandmarks(world, geo, g) {
     copies.forEach((c, i) => {
       const region = geo.regions[geo.regionOf[c.k]];
       const place = geo.namer.place(type.culture, Math.round(c.x), Math.round(c.z));
-      const title = region && i % 2 ? `The ${type.name} in ${region.name}` : `${place} ${type.name}`;
+      const title = region && i % 2 ? `${type.name} in ${region.name}` : `${place} ${type.name}`;
       out.push({ type: type.id, kind: type.name, name: title, culture: type.culture, x: c.x, z: c.z, y: world.top[c.k], ring: rk, fits: c.score >= 1 });
     });
   });

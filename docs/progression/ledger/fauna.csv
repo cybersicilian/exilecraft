@@ -108,7 +108,7 @@ endermanoverhaul,endermanoverhaul:corrupted_pearl,Corrupted Pearl,item,8,End end
 alexsmobs,mob:alexsmobs:alligator_snapping_turtle,Alligator Snapping Turtle,mob,1,Found in swamp; level band 10,,,,keep,none,,"verb: sheared for spiked scutes (Alex's Mobs code), which give Tinkers armour and shields Thorns (fauna/thorns_spiked_scute, #1237); Scientific name Macrochelys temminckii"
 alexsmobs,mob:alexsmobs:anaconda,Anaconda,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Eunectes murinus
 alexsmobs,mob:alexsmobs:anteater,Anteater,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Myrmecophaga tridactyla
-alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Haliaeetus leucocephalus
+alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain and above the clouds (the Welkin's peaks and Sky Isles); level band 20,,,,keep,none,,Scientific name Haliaeetus leucocephalus
 alexsmobs,mob:alexsmobs:banana_slug,Banana Slug,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Ariolimax columbianus
 alexsmobs,mob:alexsmobs:bison,Bison,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Bison bison
 alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Psychrolutes marcidus
@@ -175,7 +175,7 @@ alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 10,,,
 alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Ossipiscis gladius
 alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 60,,,,keep,none,,Scientific name Stridulator ululans
 alexsmobs,mob:alexsmobs:skunk,Skunk,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Mephitis mephitis
-alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Panthera uncia
+alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain and on the Welkin's peaks; level band 20,,,,keep,none,,Scientific name Panthera uncia
 alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valley; level band 50,,,,keep,none,,Scientific name Gyps animarum
 alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 80,,,,loot,datapack,,verb: drops phantom membrane (#1237): alchemy's reagent for slow fall and the levity curse; Scientific name Spectrimanta pellucida
 alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
@@ -324,7 +324,7 @@ naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from g
 naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
 naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack
 naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
-naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry)"
+naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry); renders to tallow, a wax (#1631)"
 naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
 naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,"Fangs: Tinkers Sharpness, 4 points a tooth beside quartz (the design's serrated fangs)"
 naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpions,,,,keep,none,,Melts to 500 mB of Tinkers venom (venombone: poison); alchemy: toxic
@@ -470,6 +470,8 @@ spawn,spawn:music_disc_*,,item,1,Found or earned as the mod describes,,,,keep,no
 spawn,spawn:octoduct,Octoduct,block,3,Sand and a Create deployer,,,,keep,none,,Holds and releases octopuses
 spawn,spawn:captured_octopus,Captured Octopus,item,2,An octopus caught in a container,,,,keep,none,,Locks a chest
 spawn,spawn:ant_farm,Ant Farm,block,1,"Glass, coarse dirt and an ant pupa",,,,keep,none,,A home for ants
+spawn,spawn:sunflower,Sunflower,block,0,"Grown from sunflower seeds planted on dirt, grass or farmland; not found wild",,farming,1,keep,none,,"verb: grow: planted from seeds, it turns with the sun and sets seeds each morning, picked by hand without breaking it. The pack's seed crop (Ian, 2026-12-01, by card: ""Vanilla's, Spawn's as a crop""; #1403): Spawn's swap of vanilla's sunflower patch is off (data/spawn/neoforge/biome_modifier/replace_sunflowers.json), so sunflower plains grow minecraft:sunflower and this one is planted. It shares vanilla's name; a name of its own is the coordinator's to write"
+spawn,spawn:sunflower_seeds,Sunflower Seeds,item,0,"Two sunflowers at the grid give three; then picked each morning from a grown Spawn sunflower",,farming,1,keep,none,,"verb: plant: grows Spawn's sunflower; roasted, cooked into Seed Delight's dishes, and fed to hamsters and ants. The pack's one sunflower seed (Seed Delight's and Cultural Delights' merge into it). Since #1403 the first seeds come from vanilla's sunflowers (spawn:sunflower_seeds_from_vanilla_sunflower), no longer from wild Spawn sunflowers"
 species,species:*,,item,1,"Dropped by its mob, found in its structure, or made from those drops",,,,keep,none,,Catch-all; rows below override
 species,species:*_egg,,item,1,Paleontology dig sites (badlands): ancient eggs,,,,keep,none,,Hatch prehistoric mobs
 species,species:crankbow,Crankbow,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:crossbow,Ask gear: werefang as an input to Tinkers' Quick Charge
@@ -500,7 +502,7 @@ species,species:smoke_bomb,Smoke Bomb,item,1,Wicked wax and gunpowder,,,,keep,no
 species,species:wicked_swapper,Wicked Swapper,item,1,Wicked wax and an ender pearl,,,,keep,none,,Thrown: swaps places
 species,species:monster_meal,Monster Meal,item,1,Wicked wax and rotten flesh,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (120 kcal); a random Wicked effect
 species,species:ghoul_tongue,Ghoul Tongue,item,3,Dropped by ghouls,,,,keep,none,,"Food row in foods/species.json (90 kcal, never eat); Alchemy request"
-species,species:wicked_wax,Wicked Wax,item,1,Dropped by the wicked,,,,keep,none,,
+species,species:wicked_wax,Wicked Wax,item,1,Dropped by the wicked,,,,keep,none,,In #c:wax: the fight road to wax (#1631)
 species,species:wicked_dope,Wicked Dope,item,1,Wicked wax around a bone,exile:alchemy_bench,alchemy,5,keep,none,,A tonic: raises the levels of your Wicked effects
 species,species:wicked_treat,Wicked Treat,item,1,Werefangs and wicked wax,,,,keep,none,,Fed to a mob
 species,species:*_head,,item,2,"Its mob, as a rare head",,,,keep,none,,Trophy
@@ -718,7 +720,7 @@ mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in te
 mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,keep,none,,Scientific name Drakon minor
 mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,keep,none,,Scientific name Koboldus palustris
 mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,keep,none,,Scientific name Koboldus palustris bellator
-mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain and on the Welkin's Sky Isles; level band 20,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
 mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Amanita ambulans
 species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
@@ -738,7 +740,7 @@ alexsmobs,alexsmobs:bone_serpent_tooth,Bone Serpent Tooth,item,5,Bone serpent,,,
 alexsmobs,alexsmobs:leafcutter_ant_pupa,Leafcutter Ant Pupa,item,3,Leafcutter ant queen; anteaters,,,,keep,none,,"verb: founds a leafcutter colony; used on dirt it places an anthill over a chamber with a queen in it (Alex's Mobs' code, read in ItemLeafcutterPupa.useOn) (#1133)"
 friendsandfoes,friendsandfoes:crab_claw,Crab Claw,item,0,Crab,,,,keep,none,,"Role: the reach road. Core alchemy's Crab claw: a one-ingredient path toward the Lunge flask and Mason's draught (reach), beside deer sinew and bone ash. Its reach potion was vanilla brewing, cut (#1133)"
 friendsandfoes,friendsandfoes:barnacle_tooth,Barnacle Tooth,item,0,Barnacle,,,,keep,none,,Role: the sea road. Core alchemy's Barnacle tooth: a path toward the Kelp and Diver's draughts. Its trident was cut (#1133)
-friendsandfoes,friendsandfoes:penguin_feather,Penguin Feather,item,0,Penguin,,,,keep,none,,Role: the cold road. Core alchemy's Penguin feather: a three-leg path toward the Hearthblood draught and Rime oil (#1133)
+friendsandfoes,friendsandfoes:penguin_feather,Penguin Feather,item,0,Penguin,,,,keep,none,,"Role: the cold road. Core alchemy's Penguin feather: a three-leg path toward the Hearthblood draught and Rime oil (#1133); in #c:feathers, so it fletches and quills like any feather (#1631)"
 endermanoverhaul,endermanoverhaul:enderman_tooth,Enderman Tooth,item,1,Endermen,,,,keep,none,,Role: blink. Core alchemy's Enderman tooth: keys the Blink draught (step eight blocks the way you look; AlchemyInstants). Its corrupted blade and shield were cut (#1133)
 enderzoology,enderzoology:withering_dust,Withering Dust,item,1,"Wither cat, wither witch",,,,keep,none,,"Role: wither, thrown. Core alchemy's Withering dust: keys the Wither curse on gravewater (#1133)"
 crabbersdelight,crabbersdelight:arid_flesh,Arid Flesh,item,0,Not an item in Crabber's Delight 1.3.1,,,,hide,none,,"Not a registered item in Crabber's Delight 1.3.1: a texture and lang key only (purpose audit, #1135)"
@@ -769,3 +771,4 @@ naturalist,naturalist:blobfish_bucket,Bucket of Blobfish,item,0,"None: Naturalis
 naturalist,naturalist:catfish_bucket,Bucket of Catfish,item,0,"None: Naturalist's catfish has no spawn (one animal, one mod, #426)",,,,merge,datapack,alexsmobs:small_catfish_bucket,"Rule 1 (#1403): the duplicate animal's bucket. A bucket only fills on the live mob, and Naturalist's catfish has no spawn; Alex's small, medium and large catfish buckets are the ones a player can hold"
 spawn,spawn:clam_chowder,Clam Chowder,item,2,None: Spawn's cooked clam makes Crabber's Delight's chowder in the cooking pot,,,,merge,datapack,crabbersdelight:clam_chowder,"Rule 1 (#1403): the same soup twice. Spawn's pot recipe now gives Crabber's chowder from a cooked clam, onion, potato and milk (spawn/recipe/cooking/clam_chowder.json), so the pack's clam animal still makes it; its two grid recipes are off. Its food row in foods/spawn.json is dead"
 alexsmobs,alexsmobs:fish_bones,Fish Bones,item,0,None: skelewags drop the pack's fish bone,,,,merge,datapack,tide:fish_bone,"Rule 1 (#1403): a third fish skeleton item (Crabber's was cut for Tide's on 29 Nov). The skelewag drops Tide's (alexsmobs/loot_table/entities/skelewag.json), the pupfish locator takes it (ingredient_swaps/loose_wild.json) and its bone meal recipe is off. The seal's gift table still names this id; Alex's seal has no spawn"
+alexsmobs,alexsmobs:banana,Banana,item,0,"Cut from a ripe banana cluster on banana plants (tropical islands and sparse jungle); vanilla jungle leaves shed one in 200",,farming,1,keep,none,,"verb: eat and feed: the pack's one banana (Ian, 2026-12-01, by card: ""Alex's Mobs' banana""; #1403). It tames and breeds gorillas and tames capuchins (by #alexsmobs:bananas, which Alex's jar fills with it), gorillas forage it from leaves in code, it slices on the board for banana bread, and Create Cafe's banana tea takes it by tag. fishofthieves:banana and oritech:banana merge into it: the banana plant's ripe clusters give it (data/fishofthieves/loot_table/blocks/ripe_banana_cluster*.json) and the leaf drop is Alex's own loot modifier (alexsmobs:banana_drop on minecraft:blocks/jungle_leaves; the pack's jungle canopy is Dynamic Trees leaves, which have their own table). Food row in exile/foods/alexsmobs.json"

@@ -3,6 +3,8 @@ package com.cybersicilian.exile.rules.names;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 import java.util.regex.Matcher;
@@ -29,6 +31,23 @@ public record Culture(String id, String title, Map<String, NameGen> parts, Map<S
     /** True when the culture can draw the part, for anyone or for one sex. */
     public boolean has(String part) {
         return parts.containsKey(part) || parts.containsKey(part + Sex.FEMALE.suffix) || parts.containsKey(part + Sex.MALE.suffix);
+    }
+
+    /** The sounds this people speaks in: the first phonetic generator among its parts, without name endings. */
+    public Optional<Phonetic> sounds() {
+        return parts.entrySet().stream().sorted(Map.Entry.comparingByKey()).map(e -> phonetic(e.getValue()))
+                .filter(Objects::nonNull).findFirst().map(Phonetic::speech);
+    }
+
+    private static Phonetic phonetic(NameGen g) {
+        if (g instanceof Phonetic p) return p;
+        if (g instanceof NameGen.Mix m) {
+            for (NameGen one : m.of().items()) {
+                Phonetic p = phonetic(one);
+                if (p != null) return p;
+            }
+        }
+        return null;
     }
 
     /** The generator for a part: the sex's own first ({@code given_female}), then the shared one. */

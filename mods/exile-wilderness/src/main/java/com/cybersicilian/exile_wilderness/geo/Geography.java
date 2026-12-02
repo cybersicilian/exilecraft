@@ -19,9 +19,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The named geography of one world: regions, rivers and lakes, and the names of the places that stand in them. All of
- * it comes from the seed (through the cell layout and the terrain), so nothing is saved: the caches here only spare
- * the work of reading the terrain twice. The sync calls (worldgen, commands) compute in the caller's thread; the
+ * The named geography of one world: regions, rivers and lakes, and the names of the places that stand in them. Every
+ * draw comes from the seed (through the cell layout and the terrain); the names are claimed in the world's NameBook,
+ * so no two places share one, and that register is all that is saved (the game keeps it with the world). The caches
+ * here only spare the work of reading the terrain twice. The sync calls (worldgen, commands) compute in the caller's thread; the
  * "now" calls (a player walking) start the work on the executor and answer once it is done.
  */
 public final class Geography {
@@ -60,8 +61,10 @@ public final class Geography {
     private final Voices voices;
     private final Config config;
     private final Executor executor;
+    private final PlannedWater planned;
     private final WaterIndex water;
     private final LandIndex land;
+    private final NameBook names;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
     private final Set<Long> pendingKeys = ConcurrentHashMap.newKeySet();
     private final Map<Long, CompletableFuture<List<String>>> namesCache = new ConcurrentHashMap<>();
@@ -74,15 +77,27 @@ public final class Geography {
     /** @param planned the drainage plan's streams and lakes, or null while there is none (geo/drainage/Watercourses) */
     public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor,
                      Supplier<Watercourses> planned) {
+        this(seed, cells, terrain, voices, config, executor, planned, new NameBook());
+    }
+
+    /** @param names the world's register of place names, shared by every geography of the world */
+    public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor,
+                     Supplier<Watercourses> planned, NameBook names) {
         this.seed = seed;
+        this.names = names;
         this.regions = new Regions(seed, cells, terrain, config.regionSize(), config.regionGrid());
         this.terrain = terrain;
         this.voices = voices;
         this.config = config;
         this.executor = executor;
-        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor,
-                new PlannedWater(seed, cells, voices, planned));
-        this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor);
+        this.planned = new PlannedWater(seed, cells, voices, planned, names);
+        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor, this.planned, names);
+        this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor, names);
+    }
+
+    /** The register every name here is claimed in. */
+    public NameBook names() {
+        return names;
     }
 
     public Config config() {
@@ -158,13 +173,23 @@ public final class Geography {
         }
         ex.execute(() -> {
             try {
-                made.complete(regions.build(key, terrain, voices, config.seaShape()));
+                made.complete(regions.build(key, terrain, voices, config.seaShape(), names));
             } catch (Throwable t) {
                 regionCache.remove(key, made);
                 made.completeExceptionally(t);
             }
         });
         return made;
+    }
+
+    /** The drainage plan whose streams and lakes this geography names, or empty while there is none. */
+    public Optional<Watercourses> watercourses() {
+        return Optional.ofNullable(planned.current());
+    }
+
+    /** A course or lake of a plan, named as the place index names it: the body waterAt finds on its water. */
+    public WaterBody planned(Watercourses plan, Watercourses.Ref ref) {
+        return planned.named(plan, ref);
     }
 
     /** The river or lake whose water is at (x, z), or null (open sea, or dry land). */
@@ -206,7 +231,7 @@ public final class Geography {
      * A settlement's name from where it stands: on a river, the river's stem with a crossing form (a village on the
      * Ashbourne is Ashford or Ashbridge); by a lake, the lake's; otherwise a form for its region's ground (a combe in
      * the fells, a hythe on the coast), half the time on the region's own stem. Ordered candidates, best first, so a
-     * caller with names already taken can step down the list.
+     * caller with names already taken can step down the list; a name another place holds in the register is left out.
      */
     public List<String> settlementNames(int x, int z) {
         Region region = regionAt(x, z);
@@ -236,7 +261,13 @@ public final class Geography {
         addForms(out, voice, form, regionFirst ? region.stem() : own, h);
         addForms(out, voice, form, regionFirst ? own : region.stem(), Seeded.mix(h, 6));
         addForms(out, voice, "settlement", own, Seeded.mix(h, 7));
-        return List.copyOf(out);
+        String owner = townOwner(x, z);
+        return out.stream().filter(n -> names.free(n, owner)).toList();
+    }
+
+    /** The register's owner key for a town founded at (x, z): its chunk. */
+    public static String townOwner(int x, int z) {
+        return "town:" + (x >> 4) + "," + (z >> 4);
     }
 
     /**
@@ -275,8 +306,8 @@ public final class Geography {
     /**
      * A landform site's name (a tor, a crater lake, a warm spring: the microbiome kind is the form's key), in the voice
      * of the region it lies in: "Hazelwynd Tor" on the region's stem a third of the time, else a stem of its own
-     * ("Bramley Tarn"). A pure function of the seed and the site's chunk. Null when no voice has a form for the kind,
-     * so a kind is named by giving it forms in voices.json.
+     * ("Bramley Tarn"), drawn from the seed and the site's chunk and claimed in the register (a taken name takes the
+     * next draw). Null when no voice has a form for the kind, so a kind is named by giving it forms in voices.json.
      */
     public String siteName(String kind, int x, int z, Region region) {
         Voice voice = voices.get(region.voice());
@@ -285,8 +316,11 @@ public final class Geography {
             return null;
         }
         long h = Seeded.hash(seed, x >> 4, z >> 4, 0x517E);
-        String stem = Seeded.unit(Seeded.mix(h, 3)) < 0.34 ? region.stem() : voice.word("stem", Seeded.mix(h, 4));
-        return Voice.capitalise(v.form(kind, stem, h));
+        String first = Seeded.unit(Seeded.mix(h, 3)) < 0.34 ? region.stem() : voice.word("stem", Seeded.mix(h, 4));
+        return names.claim("site:" + kind + ":" + (x >> 4) + "," + (z >> 4), roll -> {
+            String s = roll == 0 ? first : voice.word("stem", Seeded.mix(h, 400 + roll));
+            return new NameBook.Named(s, Voice.capitalise(v.form(kind, s, roll == 0 ? h : Seeded.mix(h, 500 + roll))));
+        }).name();
     }
 
     private void addForms(Set<String> out, Voice voice, String form, String stem, long h) {
@@ -357,8 +391,13 @@ public final class Geography {
         if (usable.isEmpty()) {
             return null;
         }
-        String p = usable.get(Seeded.index(h, usable.size()));
-        return Voice.capitalise(TOKEN.matcher(p).replaceAll(m -> Matcher.quoteReplacement(tokens.get(m.group(1)))));
+        // Claimed, so two landmarks of a kind on one fell take different patterns (or, past those, a numeral). A
+        // landmark's h is fixed by its seed, so it is part of the owner.
+        return names.claim("landmark:" + kind + ":" + x + "," + z + ":" + Long.toHexString(h), roll -> {
+            String p = usable.get(Seeded.index(roll == 0 ? h : Seeded.mix(h, 600 + roll), usable.size()));
+            return new NameBook.Named("", Voice.capitalise(TOKEN.matcher(p)
+                    .replaceAll(m -> Matcher.quoteReplacement(tokens.get(m.group(1))))));
+        }).name();
     }
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */

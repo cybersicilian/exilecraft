@@ -113,4 +113,23 @@ class AreaTest {
         assertEquals(0, Area.breathDrain(2, 0, 0), "out of the Deep");
         assertEquals(0, Area.breathDrain(0, 5, 0), "a source that only doses");
     }
+
+    /** #1608, thin air: from y 600, one more band every hundred blocks higher; anything lower is clear. */
+    private static final Area THIN_AIR = new Area(600, Integer.MAX_VALUE, 0, 15, 0, false, 0, Integer.MIN_VALUE, 100, false);
+
+    @Test
+    void eachHundredBlocksHigherIsOneMoreBandOfThinAir() {
+        assertEquals(0, THIN_AIR.bands(at(599, 15, 0, true, false, Area.NO_ROOF)), "below the line");
+        assertEquals(1, THIN_AIR.bands(at(600, 15, 0, true, false, Area.NO_ROOF)), "the first band is inclusive");
+        assertEquals(1, THIN_AIR.bands(at(699, 15, 0, true, false, Area.NO_ROOF)));
+        assertEquals(2, THIN_AIR.bands(at(700, 15, 0, true, false, Area.NO_ROOF)));
+        assertEquals(6, THIN_AIR.bands(at(1150, 15, 0, true, false, Area.NO_ROOF)), "the tallest summits");
+        assertEquals(4, THIN_AIR.bands(at(900, 15, 0, false, false, 1)), "no roof keeps thin air off");
+    }
+
+    @Test
+    void aPlainHeightBandStillDosesOnce() {
+        Area band = new Area(600, Integer.MAX_VALUE, 0, 15, 0, false, 0);
+        assertEquals(1, band.bands(at(1100, 15, 0, true, false, Area.NO_ROOF)), "no band: one dose however high");
+    }
 }

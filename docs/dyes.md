@@ -107,9 +107,10 @@ diegetic: in multiplayer you read a friend's health or warmth from their cloak a
 Terraria's strange plants: eighteen rare flowers, one per biome, each one block (and its potted form), found in small
 patches far apart, each the key to one or two effect dyes. They are lean: no crop, no growth stages, no seeds. Picked,
 they are the dyestuff. They live in `exile_wilderness:dye_plant/<id>` biome tags. A plant whose pack biome is still
-only designed (Fogwood, Blackmoss Fen, Heathmoor, Saltcrust Flats, Stormglass Erg, Sinkwater Karst, Banded Scarps,
-Smokewater Hollows, Stonewood Barrens) grows in stand-in biomes of the same climate until its biome is built, then the
-tag moves (rule 9: no hole).
+only designed grows in stand-in biomes of the same climate until its biome is built, then the tag moves (rule 9: no
+hole). The nine that waited (Fogwood, Blackmoss Fen, Heathmoor, Saltcrust Flats, Stormglass Erg, Sinkwater Karst,
+Banded Scarps, Smokewater Hollows, Stonewood Barrens) moved on 2026-12-01 (#1659); they keep their stand-ins as
+second homes, as the Wake's plants keep theirs, since a palette-only biome shows only where its ground is shared.
 
 | Ring | Plants |
 | --- | --- |

@@ -1,8 +1,18 @@
 package com.cybersicilian.exile_legends.raids;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile.rules.story.Blow;
+import com.cybersicilian.exile.rules.story.Pacing;
+import com.cybersicilian.exile.rules.story.Tension;
+import com.cybersicilian.exile_legends.chronicle.ChronicleText;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,17 +59,106 @@ class RaidsTest {
     }
 
     @Test
-    void oneRaidAtATimeAndTownsCoolDown() {
+    void oneRaidAtATimeAndTownsRest() {
         ThreatPressure.TownThreat t = town(3, 35);
+        Pacing pace = Pacing.defaults();
         Random rng = new Random(5);
-        assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), Map.of(), 10, true, rng));
-        Map<UUID, Long> last = new HashMap<>(Map.of(t.id(), 8L));
+        Tension rested = seen(pace, pace.fresh(), 5);
+        assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), pace, id -> rested, true, rng));
+        Tension flooded = pace.blow(rested, Blow.DISASTER, "flood");
         for (int i = 0; i < 50; i++) {
-            assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), last, 10, false, rng));
+            assertEquals(Optional.empty(), RaidDirector.choose(List.of(t), pace, id -> flooded, false, rng),
+                    "a town rests after anything loud, not only after a raid");
         }
+        Tension after = seen(pace, flooded, 5);
         boolean hit = false;
-        for (int i = 0; i < 50 && !hit; i++) hit = RaidDirector.choose(List.of(t), last, 20, false, rng).isPresent();
+        for (int i = 0; i < 50 && !hit; i++) hit = RaidDirector.choose(List.of(t), pace, id -> after, false, rng).isPresent();
         assertTrue(hit);
+    }
+
+    @Test
+    void aLongQuietRaisesTheChanceToItsCap() {
+        ThreatPressure.TownThreat t = town(1, 10); // just over the threshold
+        Pacing pace = Pacing.defaults();
+        Tension rested = seen(pace, pace.fresh(), 5), quiet = seen(pace, rested, 30);
+        assertTrue(raids(t, pace, quiet) > raids(t, pace, rested) * 1.3, "a long quiet ends by itself");
+        ThreatPressure.TownThreat city = town(3, 60);
+        assertEquals(RaidDirector.MAX_CHANCE, RaidDirector.chance(RaidDirector.pressure(city)), 1e-9);
+        assertEquals(raids(city, pace, rested), raids(city, pace, quiet), "never past the cap");
+    }
+
+    private static int raids(ThreatPressure.TownThreat t, Pacing pace, Tension tension) {
+        Random rng = new Random(7);
+        int n = 0;
+        for (int i = 0; i < 20_000; i++) if (RaidDirector.choose(List.of(t), pace, id -> tension, false, rng).isPresent()) n++;
+        return n;
+    }
+
+    private static Tension seen(Pacing pace, Tension t, int days) {
+        for (int i = 0; i < days; i++) t = pace.seen(t, t.lastDay() == Tension.NO_DAY ? 0 : t.lastDay() + 1);
+        return t;
+    }
+
+    private static ThreatPressure.TownThreat holding(double riches) {
+        return new ThreatPressure.TownThreat(UUID.randomUUID(), "T", 1, 10, 50, 0, 0, riches);
+    }
+
+    @Test
+    void richesDrawRaidersUpToFullSmokesWeight() {
+        ThreatPressure.TownThreat spends = holding(0), hoards = holding(20_000);
+        assertEquals(0, ThreatPressure.WEALTH.pressure(spends), 1e-9, "at target with an empty treasury: nothing");
+        double spent = RaidDirector.pressure(spends), hoarded = RaidDirector.pressure(hoards);
+        assertTrue(RaidDirector.chance(hoarded) > RaidDirector.chance(spent), "a hoard draws a likelier raid");
+        assertTrue(RaidDirector.bandSize(hoarded) > RaidDirector.bandSize(spent), "and a bigger band");
+        assertEquals(ThreatPressure.WEALTH_CAP, ThreatPressure.WEALTH.pressure(holding(ThreatPressure.RICHES_AT_CAP)), 1e-9);
+        assertEquals(ThreatPressure.WEALTH_CAP, ThreatPressure.WEALTH.pressure(holding(50_000_000)), 1e-9);
+        assertEquals(21, ThreatPressure.WEALTH.pressure(holding(10_000)), 0.5, "a sapphire is about half of it");
+    }
+
+    @Test
+    void aSackedTownsPressureHalvesAndHeals() {
+        Pacing pace = Pacing.defaults();
+        ThreatPressure.TownThreat t = town(2, 20);
+        double whole = RaidDirector.pressure(t);
+        Tension rested = seen(pace, pace.fresh(), 5), sacked = pace.hurt(rested, 1);
+        assertEquals(whole / 2, RaidDirector.pressure(t, pace, sacked), 1e-9);
+        assertTrue(RaidDirector.bandSize(RaidDirector.pressure(t, pace, sacked)) < RaidDirector.bandSize(whole));
+        assertTrue(raids(t, pace, sacked) < raids(t, pace, rested), "a likelier night of peace");
+        assertEquals(0, raids(town(1, 10), pace, sacked), "eased below the threshold: nobody comes to a sacked village");
+        assertTrue(RaidDirector.pressure(t, pace, seen(pace, sacked, 13)) < whole);
+        assertEquals(whole, RaidDirector.pressure(t, pace, seen(pace, sacked, 14)), 1e-9);
+        Tension relieved = pace.relieved(sacked);
+        assertTrue(RaidDirector.pressure(t, pace, seen(pace, relieved, 6)) < whole);
+        assertEquals(whole, RaidDirector.pressure(t, pace, seen(pace, relieved, 7)), 1e-9, "helping is the way back");
+    }
+
+    @Test
+    void theRaidsLineSaysWhatDrewIt() throws IOException {
+        List<ThreatPressure> all = List.of(ThreatPressure.SIZE, ThreatPressure.WEALTH, ThreatPressure.POLLUTION,
+                ThreatPressure.EVOLUTION);
+        assertEquals(Optional.of(RaidCause.SIZE), RaidDirector.cause(town(1, 10), all));
+        assertEquals(Optional.of(RaidCause.RICHES), RaidDirector.cause(holding(60_000), all));
+        assertEquals(Optional.of(RaidCause.SMOKE), RaidDirector.cause(
+                new ThreatPressure.TownThreat(UUID.randomUUID(), "T", 0, 4, 50, 1), all));
+        assertEquals(Optional.of(RaidCause.OLD_SMOKE), RaidDirector.cause(
+                new ThreatPressure.TownThreat(UUID.randomUUID(), "T", 0, 4, 50, 0, 1), all));
+        assertEquals(Optional.empty(), RaidDirector.cause(new ThreatPressure.TownThreat(UUID.randomUUID(), "T", 0, 0, 50), all));
+
+        Map<String, String> templates = new HashMap<>();
+        try (Reader in = new InputStreamReader(RaidsTest.class.getResourceAsStream(
+                "/data/exile_legends/legends/chronicle/raids.json"), StandardCharsets.UTF_8)) {
+            JsonParser.parseReader(in).getAsJsonObject().entrySet()
+                    .forEach(e -> templates.put(e.getKey(), e.getValue().getAsString()));
+        }
+        RaidLeader l = new RaidLeader(UUID.randomUUID(), "Varn Ashgrip", UUID.randomUUID(), "Copper Ridge");
+        for (boolean returning : new boolean[] {false, true}) {
+            for (Optional<RaidCause> cause : List.of(Optional.<RaidCause>empty(), Optional.of(RaidCause.RICHES))) {
+                RaidLine line = RaidLine.begun(l, "Copper Ridge", 5, returning, cause);
+                String text = ChronicleText.fill(templates.get(line.kind()), line.args());
+                assertFalse(text.contains("{"), text);
+                assertEquals(cause.isPresent(), text.contains("drawn by its riches"), text);
+            }
+        }
     }
 
     @Test

@@ -18,8 +18,8 @@ import net.minecraft.world.level.levelgen.RandomState;
  * generates), its noise is wired again from its settings with every reference to the continentalness function
  * wrapped in {@link SeaContinents}, and the level's RandomState takes the new router and climate sampler. Done in code
  * rather than a data pack override so Tectonic's built-in pack can't win the load order. Only this level's wiring is
- * touched: the Nether, the End and other worlds keep theirs. The wrap is done in SeaHolderMixin, on the one thread and
- * for the one call this sets it for.
+ * touched: the Nether, the End and other worlds keep theirs. The wrap is done in SeaHolderMixin and
+ * SeaCoordinateMixin, on the one thread and for the one call this sets it for.
  */
 public final class SeaWiring {
     private record Wiring(BoundarySea sea, ResourceKey<DensityFunction> target) {
@@ -63,6 +63,7 @@ public final class SeaWiring {
         // Generated on the sphere (docs/globe.md, #1614): every noise is read on the ball; the coast stays on the map.
         com.cybersicilian.exile_wilderness.world.globe.SphereFields.putOverworld(state, fresh, sea,
                 noise.generatorSettings().value());
+        com.cybersicilian.exile_wilderness.world.globe.SphereBench.remember(fresh, sea.sphere(), sea.radius());
         com.cybersicilian.exile_wilderness.world.sky.SkyWiring.logged();
         ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, over the south"
                 + " pole at {} (a sphere of radius {}).", target.location(), sea.radius() - sea.shore(), sea.radius(),
@@ -70,7 +71,7 @@ public final class SeaWiring {
     }
 
     /**
-     * For SeaHolderMixin: while install is wiring, a reference to the continentalness function comes back wrapped,
+     * For the two mixins: while install is wiring, a reference to the continentalness function comes back wrapped,
      * mapped as HolderHolder.mapAll would map it; otherwise null and the reference maps as usual.
      */
     @Nullable

@@ -5,6 +5,8 @@ import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.character.BackgroundPick;
+import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -113,8 +115,7 @@ public final class SkillCommands {
 
     static int listBackgrounds(CommandContext<CommandSourceStack> c) {
         for (Background b : SkillTable.backgrounds().values()) {
-            say(c, "exile_core.cmd.background", b.id(), b.name(), b.headStart().get(0).id(), b.headStart().get(1).id(),
-                    b.traitText(), b.flawText());
+            say(c, "exile_core.cmd.background", b.id(), b.name(), CharacterNet.headStart(b), b.kitText(), b.flawText());
         }
         return 1;
     }
@@ -122,7 +123,7 @@ public final class SkillCommands {
     static int chooseBackground(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Background b = SkillTable.backgrounds().get(StringArgumentType.getString(c, "id"));
-        if (b == null || !ExileXp.of(p).progress().chooseBackground(b)) {
+        if (b == null || !BackgroundPick.take(p, b)) {
             say(c, "exile_core.cmd.background_taken");
             return 0;
         }

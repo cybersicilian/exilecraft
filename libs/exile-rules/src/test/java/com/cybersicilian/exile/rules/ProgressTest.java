@@ -122,8 +122,8 @@ class ProgressTest {
     @Test
     void backgroundsFirstsRingsAndBonus() {
         Progress p = new Progress();
-        Background smith = new Background("smiths_apprentice", "Smith's apprentice", List.of(Skill.SMITHING, Skill.MINING),
-                "wide_quench", "", "burn_scarred", "");
+        Background smith = new Background("smiths_apprentice", "Smith's apprentice", Background.Group.TRADE,
+                List.of(Skill.SMITHING, Skill.MINING), "", "burn_scarred", "");
         assertTrue(p.chooseBackground(smith));
         assertFalse(p.chooseBackground(smith));
         assertEquals(5, p.level(Skill.SMITHING));

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:stormglass_erg",
+  "spawners": [
+    {
+      "type": "alexsmobs:roadrunner",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 6
+    },
+    {
+      "type": "alexsmobs:emu",
+      "maxCount": 4,
+      "minCount": 2,
+      "weight": 6
+    }
+  ]
+}

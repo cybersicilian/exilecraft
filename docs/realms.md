@@ -106,6 +106,7 @@ Nothing is scripted. Every political event is a rule acting on people and ledger
 | Alliance | Marriage, a shared enemy, high ties | They join each other's wars; their trade tolls fall |
 | Famine, plague, prosperity | Commons stock and mood across a barony | Opinion moves, migrants flow, a rich barony rises in rank |
 | Elevation | A barony outgrows its duke, or a duchy outgrows the crown | A new duchy or kingdom is made, with banners redrawn |
+| Plot | A ruler who leans to it (crafty, cruel, ambitious; rarely the just) has a motive: a hot grudge, a claim on another's title (murder for it takes cruelty or craft as well; a claim alone makes a usurper, #1702), an heirloom their forebear made in another's hall | Over one to three years it ripens and strikes (a murder, a theft) unless found first. Found, the wronged house swears a grudge. Struck unseen, it stays a secret while the plotter lives and may still come out. On a player's house it signs at least a season first, and play stages the strike ([#1697](https://github.com/cybersicilian/exilecraft/issues/1697), step `PLOTS`, schema 6) |
 
 A ruler's traits bias each choice: greedy rulers tithe hard, ambitious ones press claims, pious ones honour old
 treaties. The outcome is still the rules' outcome on the ledgers, so the same seed and the same play give the same
@@ -218,6 +219,8 @@ The Chronicle becomes the pack's quest system, without quest books (README rule 
 - **The Archive.** A new room type (study plus shelves of Chronicle volumes) in a town of tier town or higher. In
   it, a lectern opens the Chronicle as a legends browser by **figure, site, realm, artifact and war**, which the
   Chronicle doesn't have yet. Skeuomorphic: you read bound volumes, never a menu tree.
+- **Questlines.** Exile AI ([exile-ai.md](exile-ai.md), #1649) builds questlines, figure arcs and each season's
+  narrative events on the Chronicle, rumours and the site ledger, and players' deeds in them feed the next world turn.
 
 ### R7. Deep history: a few centuries (L): *(at worldgen)*
 

@@ -6,6 +6,8 @@ import com.cybersicilian.exile_core.alchemy.RememberedBrews;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
+import com.cybersicilian.exile_core.ledger.HistoryPage;
+import com.cybersicilian.exile_core.ledger.TonguesPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
@@ -35,7 +37,7 @@ import org.lwjgl.glfw.GLFW;
  * screen pixels so the ink stays sharp, and each column is as wide as the screen allows up to {@link #MAX_COL}; pages
  * read that width from {@link #pageW()}. Everything a page draws is clipped to the panel. Tooltips are drawn afterwards
  * at the screen's own size. Each page lives in its own class ({@link SelfPage}, {@link SkillPages}, {@link MealsPage},
- * {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread}, {@link LibraryPage},
+ * {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread}, {@link HistorySpread}, {@link TonguesSpread}, {@link LibraryPage},
  * {@link BestiaryPage}, {@link SettingsPages}).
  */
 public final class LedgerScreen extends Screen {
@@ -60,6 +62,7 @@ public final class LedgerScreen extends Screen {
         SELF(0xFF8A2A22, 0), DRAFT(0xFF5A3A7A, 0), BODY(0xFF2A4A6A, 0), MEALS(0xFFB07A2A, 0), HOME(0xFF7A4A2A, 0), TREE(0xFF3A5A52, 0),
         SETTLE(0xFF3E6A2A, 1), MAKE(0xFF9A6A2A, 1), FIGHT(0xFF6A2A3A, 1), ODD(0xFF5A5A2A, 1),
         PLACES(0xFF4A5A3A, 2), NOTES(0xFF5A4A3A, 2), BESTIARY(0xFF2A6A5A, 2), FISHING(0xFF2A5A7A, 2), LIBRARY(0xFF704F42, 2),
+        HISTORY(0xFF6A4A2A, 2), TONGUES(0xFF3A4A6A, 2),
         BREWS(0xFF6A3A5A, 3), CHART(0xFF4A6A7A, 3),
         SOUND(0xFF5A4A6A, 4), SIGHT(0xFF3A5A6A, 4), KEYS(0xFF6A5A3A, 4), CHAT(0xFF4A6A4A, 4), COMFORT(0xFF6A4A4A, 4);
 
@@ -105,6 +108,7 @@ public final class LedgerScreen extends Screen {
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ChartSpread chartSpread = new ChartSpread();
+    private final HistorySpread historySpread = new HistorySpread();
     private final SettingsPages settings = new SettingsPages();
     /** The screen the Ledger came from (the pause menu, for Options), back to it on close; null when opened in play. */
     private Screen parent;
@@ -228,6 +232,8 @@ public final class LedgerScreen extends Screen {
             case FISHING -> LogPages.fishing(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
+            case HISTORY -> historySpread.draw(c);
+            case TONGUES -> TonguesSpread.draw(c);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lx, rx, top, bottom, this::hot, id -> send(Ledger.Action.READ_BOOK, id));
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lx, rx, top, bottom, this::hot);
             case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
@@ -265,6 +271,8 @@ public final class LedgerScreen extends Screen {
             case BESTIARY -> !view.bestiary().pages().isEmpty();
             case FISHING -> !FishingPage.latest.caught().isEmpty();
             case LIBRARY -> !view.library().isEmpty();
+            case HISTORY -> !HistoryPage.latest.rows().isEmpty();
+            case TONGUES -> !TonguesPage.latest.rows().isEmpty();
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
             default -> true;

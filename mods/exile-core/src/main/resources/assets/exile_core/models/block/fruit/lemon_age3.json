@@ -1,6 +1,6 @@
 {
   "parent": "exile_core:block/fruit/hanging_age3",
   "textures": {
-    "fruit": "culturaldelights:item/lemon"
+    "fruit": "fruitsdelight:item/lemon"
   }
 }

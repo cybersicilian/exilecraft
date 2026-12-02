@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:acacia_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:acacia_banister",
+      "required": false
     }
   ]
 }

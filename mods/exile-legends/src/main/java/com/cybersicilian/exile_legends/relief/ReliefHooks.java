@@ -1,17 +1,21 @@
 package com.cybersicilian.exile_legends.relief;
 
+import com.cybersicilian.exile.rules.story.Blow;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.world.weather.WeatherEvents;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.pace.PaceHooks;
+import com.cybersicilian.exile_legends.pace.TownPace;
 import com.cybersicilian.exile_legends.reeve.Ask;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
 import com.cybersicilian.exile_legends.reeve.ReeveHooks;
@@ -77,6 +81,9 @@ public final class ReliefHooks implements TownEvents.Listener {
         hit.lost().forEach((c, n) -> s.market.addStock(c, -n));
         s.safety = Math.max(0, s.safety - hit.safetyHit());
         SettlementData.get(server).setDirty();
+        TownPace pace = TownPace.get(server); // counted, never held (#1718)
+        pace.blow(s.id, Blow.DISASTER, d.word);
+        pace.hurt(s.id, PaceHooks.DISASTER);
         FolkData folk = FolkData.get(server);
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("disaster", -3, day, 6, null, d.word), day);
         folk.setDirty();
@@ -125,6 +132,7 @@ public final class ReliefHooks implements TownEvents.Listener {
         }
         FolkData folk = FolkData.get(server);
         if (met) {
+            if (ReeveData.get(server).relief(s.id).isEmpty()) TownPace.get(server).relieved(s.id);
             for (UUID who : relievers) {
                 for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("relief", 6, day, 10, who, ask.relief), day);
                 for (SettlementData.Town n : neighbours(server, town)) {
@@ -136,6 +144,7 @@ public final class ReliefHooks implements TownEvents.Listener {
         } else if (ReliefRules.abandoned(ask.delivered, ask.amount)) {
             for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("relief_unmet", -4, day, 8, null, ask.relief), day);
             s.community = Math.max(0, s.community - ReliefRules.COMMUNITY_HIT);
+            TownPace.get(server).hurt(s.id, PaceHooks.RELIEF_LAPSED);
             TownTies ties = TownTies.get(server); // the road neighbours let it down
             for (SettlementData.Town n : neighbours(server, town)) ties.lower(s.id, n.settlement.id, ReliefRules.LAPSE_STANDING);
             Towns.chronicle(server, town, "relief_lapsed", Map.of("town", s.name, "disaster", ask.relief, "what", what),
@@ -191,8 +200,8 @@ public final class ReliefHooks implements TownEvents.Listener {
     static String names(MinecraftServer server, List<UUID> people) {
         List<String> out = new ArrayList<>();
         for (UUID u : people) {
-            ServerPlayer online = server.getPlayerList().getPlayer(u);
-            String name = online != null ? online.getGameProfile().getName()
+            ServerPlayer online = Characters.awake(server, u);
+            String name = online != null ? Characters.name(online)
                     : server.getProfileCache() == null ? null
                     : server.getProfileCache().get(u).map(GameProfile::getName).orElse(null);
             out.add(name == null ? "a traveller" : name);

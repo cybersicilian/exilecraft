@@ -27,6 +27,7 @@ public final class ExileLegends {
         com.cybersicilian.exile_commons.world.ServiceObjectives.register(
                 (player, objective) -> com.cybersicilian.exile_legends.reeve.ReeveData.get(player.server).objectiveDone(objective));
         com.cybersicilian.exile_legends.hooks.HooksInit.init(modBus);
+        com.cybersicilian.exile_core.api.ExileServices.installChronicle(com.cybersicilian.exile_legends.world.ChronicleRecord.INSTANCE);   // the History skill reads it
         com.cybersicilian.exile_legends.book.ChronicleBookInit.init(modBus);
         com.cybersicilian.exile_legends.memorial.MemorialInit.init(modBus);
         com.cybersicilian.exile_legends.storied.StoriedInit.init(modBus);

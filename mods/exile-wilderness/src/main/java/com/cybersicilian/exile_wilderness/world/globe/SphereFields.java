@@ -4,6 +4,7 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.mixin.RandomStateAccessor;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
+import com.cybersicilian.exile_wilderness.world.sea.SeaContinents;
 import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import java.util.Set;
@@ -71,12 +72,13 @@ public final class SphereFields {
 
     /**
      * The overworld (SeaWiring's pass, on its freshly wired state): its noise on the sphere of the Boundary Seas'
-     * radius, with the share of sea inside the shore band that the flat map gave this seed (SeaShare).
+     * radius, with the share of sea inside the shore band that the ring data asks for, or else that the flat map gave
+     * this seed (SeaShare).
      */
     public static void putOverworld(RandomState into, RandomState from, BoundarySea sea, NoiseGeneratorSettings settings) {
         double radius = sea.sphere();
         put(into, from, radius, "the overworld", settings,
-                SeaShare.keep(from.router(), radius, sea.radius() - sea.shore(), settings.seaLevel()));
+                SeaShare.keep(from.router(), radius, sea.radius() - sea.shore(), settings.seaLevel(), sea.seaShare()));
     }
 
     /**
@@ -145,8 +147,18 @@ public final class SphereFields {
         return reads[0] && !reads[1];
     }
 
-    /** A moved noise scaled by a factor: SeaShare's hold on the continents. */
-    record Tuning(ResourceKey<NormalNoise.NoiseParameters> noise, double factor) {
+    /**
+     * SeaShare's hold on the continents: a moved noise scaled by a factor (none when {@code noise} is null), and the
+     * Boundary Seas' eased continentalness lifted by {@code lift} (SeaContinents.withLift).
+     */
+    record Tuning(@Nullable ResourceKey<NormalNoise.NoiseParameters> noise, double factor, double lift) {
+        static Tuning scaled(ResourceKey<NormalNoise.NoiseParameters> noise, double factor) {
+            return new Tuning(noise, factor, 0);
+        }
+
+        static Tuning lifted(double lift) {
+            return new Tuning(null, 1, lift);
+        }
     }
 
     /** Moves every noise read onto the ball (see the class comment); everything else maps to itself. */
@@ -181,6 +193,7 @@ public final class SphereFields {
                     moved.add("old_blended_noise");
                     yield new SphereBlended(b, radius);
                 }
+                case SeaContinents c when tuning != null && tuning.lift() != 0 -> c.withLift(tuning.lift());
                 default -> unmoved(f);
             };
         }
@@ -189,7 +202,7 @@ public final class SphereFields {
                                        DensityFunction shiftY, DensityFunction shiftZ) {
             DensityFunction sphere = new SphereNoise(note(noise), xzScale, yScale, shiftX, third(shiftX, shiftY),
                     shiftZ, radius);
-            return tuning != null && noise.noiseData().is(tuning.noise())
+            return tuning != null && tuning.noise() != null && noise.noiseData().is(tuning.noise())
                     ? DensityFunctions.mul(sphere, DensityFunctions.constant(tuning.factor())) : sphere;
         }
 

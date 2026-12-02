@@ -1,5 +1,44 @@
 # Triage backlog
 
+## Added 2026-12-01 (History and Linguistics)
+
+- Agents (one game slot): [#1724](https://github.com/cybersicilian/exilecraft/issues/1724) small: client look at the Ledger's History and Tongues pages, a bubble and a lore book in a tongue, and `HistoryGameTest` and `LinguisticsGameTest`; done when its checks are ticked.
+
+## Moved from HANDOFF.md Triage (2026-12-01, RimWorld pass)
+
+- Agents: [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) small: one saltpeter (Core's into chemlib's); then [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) small: one cooking-oil tag, one fish oil with a job; [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) medium: recipes ledgered before their reagent's act, plus a check.
+
+## Moved from HANDOFF.md Triage (2026-12-01, sky pass)
+
+- Agents (one game slot): [#1565](https://github.com/cybersicilian/exilecraft/issues/1565) small: client look at dyed armour (plain, mordants, blend, glow, flow, ember, stars, a status dye, Tinkers, the cloak, the Iris fallback), the vanity and dye strip, and Sodium's cost; done with screenshots.
+- Agents (one game slot): [#1595](https://github.com/cybersicilian/exilecraft/issues/1595) small: paint in a client (pot, roller, sprayer, soap, Glow at night, Ghost with a wrench, a chest, a shaft, a moving contraption); done with screenshots.
+- Agents: [#1585](https://github.com/cybersicilian/exilecraft/issues/1585) medium: the rare dye plants as alchemy ingredients, one verb each; done when each feeds a brew or is recorded dye-only.
+- Agents (one game slot): [#1579](https://github.com/cybersicilian/exilecraft/issues/1579) small: running water under Sodium and Iris in the pack profile, a tunnel coming out as a spring (`nearest tunnel above`) and a boat afloat on a brook (`drainage-look`); done with screenshots.
+
+## Moved from HANDOFF.md Triage (2026-12-01, capitals pass)
+
+- Agents: [#1644](https://github.com/cybersicilian/exilecraft/issues/1644) medium: give the seven text-only flaws one verb each (or cut them) so the sheet can offer them; done when flaws.json has no inert entry.
+- Agents: [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) medium: the tightening pass's leftovers; done per line.
+
+## Moved from HANDOFF.md Triage (2026-12-01, Exile AI pass)
+
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
+
+## Moved from HANDOFF.md Triage (2026-12-01, characters pass)
+
+- Agents (one game slot): [#1604](https://github.com/cybersicilian/exilecraft/issues/1604) small: in a world, `/exile_wilderness places` on an island names the land with a small land timing; landing on an islet or bigger rings the bell and records `land/<size>`; a held map letters islands and bays and straits as seas; done with screenshots or log lines.
+- Agents (one game slot): [#1563](https://github.com/cybersicilian/exilecraft/issues/1563) small: on a pregenerated dedicated server add a test world update listing an ore; done when unvisited land regenerates and visited land gains the ore.
+- Agents (one game slot): [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) small: boot look at the nine fruit woods (signs, boats, Every Compat sets, fruit trees on their own trunks, grafting on a wild stock seed), then regenerate the index-backed progression outputs from an index that holds the new Exile Wilderness jar.
+- Agents (one game slot): [#1531](https://github.com/cybersicilian/exilecraft/issues/1531) small: one boot checks that cut vanilla stays out (Tinkers armour on mobs, no bow or trident drops, no lifted bow, inert church brewing stand with its cue, temple piston breaks into nothing); done when the issue's seven checks hold.
+- Agents (one game slot): [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) small: town roads pave, chart and carry travelers on Via Romana in game; done when the issue's four checks are seen.
+- Agents: [#1601](https://github.com/cybersicilian/exilecraft/issues/1601) medium: Exile Lantern lights window geometry by the far world's rules; done as the issue says.
+- Agents: [#1613](https://github.com/cybersicilian/exilecraft/issues/1613) small (no game): sphere primitives in `GlobeMap` (`toSphere`, `arc`, `areaScale`, `stepLen`) with GlobeMapTest cases; then [#1614](https://github.com/cybersicilian/exilecraft/issues/1614) medium (one game slot): spike a density function that samples Tectonic's fields at the sphere point and report its cost; done as each issue says.
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
+- Agents (one game slot): [#1584](https://github.com/cybersicilian/exilecraft/issues/1584) small: Exile Lens survey finds all eighteen rare dye plants in their biomes and cochineal off the prickly pear; done with screenshots or log lines.
+- Agents (one game slot, Undergarden installed): [#1574](https://github.com/cybersicilian/exilecraft/issues/1574) small: run `GlobeGameTest` (exile-wilderness) and Frontier's `FoundryGameTest`, `DescentDropGameTest`, `FoundryClearingGameTest`, `PortalLockoutGameTest` for #1573-#1575, then walk Descent → Undergarden → its floor → Nether → its floor → Core → the far side; done when they pass and each crossing lands in its lantern hollow.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile Portals spike pass)
 
 - Agents (rides on any full boot): [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) small: Systema audit with `--log`; done when it prints 0 without a name.

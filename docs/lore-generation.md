@@ -24,6 +24,7 @@ our peoples, our Starfall, nothing that reads as Dwarf Fortress).
    facts from the ledger and the geography. Templates choose the words; they never invent a fact. No name, number,
    date or place appears in lore text unless the ledger or the geography holds it (today's `LandmarkLore` rolls
    "winters" from a random number: that is what this rule ends).
+   Text written by Exile AI's writer is held to the same rule and checked claim by claim ([exile-ai.md](exile-ai.md)).
 5. **Interleaved, not stapled on.** Sites are state inside the simulation, not output after it. A ruin can be
    resettled, a mine runs out and its town shrinks, a lair draws heroes who die there and leave their gear, a
    battlefield's name becomes a grudge's name. Each turn reads the sites the earlier turns made.
@@ -52,6 +53,37 @@ with a position and a kind, read from the world plan at seed time, before any ch
 A Land's neighbours gain a **link kind** (open ground, ford, bridge site, pass, sea lane), so wars, trade, settlers
 and beasts travel along the land as it lies.
 
+**Built in the rules (#1632, `libs/exile-rules` `realm`):**
+
+- `world/Feature` and `Land`'s `links` (each a `Crossing` and the feature it is at) and `features`; a free site
+  names the feature it sits on. A land built the old way has open links and no features, and its history is
+  unchanged to the event.
+- `Culture.settlesBy`: the features a people seats and founds by, most wanted first, as data. The fixture's: Settlers
+  ford, confluence, harbour, river; Hollowed cave, crater, marsh; Artificers ore, pass, harbour; Gleaning floodplain,
+  marsh, river.
+- `calc/Settling`: a site's appeal (a wanted feature, then a preferred land kind). `Genesis.seats` seats each
+  people's houses by it inside their homeland, spaced apart; Founding (step 11) founds hamlets by it.
+- `calc/Crossings`: a war comes into a land by the crossing nearest the attacker's lands. A pass lends the defender
+  1.5 times its defence, a ford, bridge or sea lane 1.25; the siege, and anyone who falls in it, is placed there.
+  War goals weigh the crossing too.
+- `history/Shocks`: plagues start in a marsh or floodplain land and reach its neighbours; floodplains flood about
+  once a decade (people drown, a tenth of the town and a quarter of its stores go); the Starfall strikes the
+  crater lands.
+- Every event `Head` can name the feature of its land it happened at, which the site ledger (#1633) builds on.
+- `RealmPlacesTest` runs 300 years over a featured fixture map: 55 of 72 seats on a feature their people want,
+  hamlets on fords, harbours and ore, about half of all sieges at a pass, ford, bridge or harbour, floods only on
+  floodplains, and the same seed giving the same history.
+
+**Built in Exile Wilderness (#1632, `geo/RegionFeatures`, pure, no chunks):** each region's features and how it
+meets each neighbour, from the regions grown on the ball, named peaks and waters and the drainage plan. A new region
+graph (`Regions.outline`) gives every region's borders. Peaks, planned and biome rivers (named), fords (a river 8
+blocks wide or less), confluences, floodplains, coasts, harbours (sheltered shore) and marsh are read; borders are
+passes (high ground, the pass at the lowest point), fords or bridges (a river along or across the border), sea or
+open, agreed from both sides. `featureAt` tells which feature a site sits on, for building a Land's free sites
+(#1420). Ore, caves, craters, volcanic ground and other mods' structure starts have no seed-time source yet (#1674).
+On seed 2027, the 36 regions within 2,500 blocks of the Foundry read in 2.7 s on a loaded machine, most of it
+building the regions.
+
 ## What the history leaves in the world
 
 Each site kind is built by a builder we already have or a small one in the same style. The site's builder culture
@@ -68,6 +100,50 @@ sets the style, its years since falling set the decay, and how it fell sets what
 | Vault, shrine | A house hides treasure; a people keeps a holy place | Sealed rooms in the builder's style | Artifacts placed by `ArtifactMoved` |
 | Camp | War, exile, a wanderer's death | A cold camp (the wayside's survivor camps) | Whose it was and where they were going |
 | Road, bridge | Links between towns that traded | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
+
+**Built in the rules (#1633, `libs/exile-rules` `realm`):** the site ledger is `RealmState.sites` (`model/Site`:
+id, kind, land (and the land a road runs to), free-site slot, feature, builder people, builder house, the event that
+made it, how and when it fell, and the names it has borne). Sites are made by events and folded like every other
+change (`SiteMade`, `SiteFell`), and every event with a
+place names its site (`Head.site`): by default the settlement on its land, else an order's house, else the ruin of
+the settlement. What the history makes today:
+
+- **Seat** at genesis, at the slot its people like best; **hamlet** at each founding (`HamletFounded` names it); a
+  **mine** beside either when its slot is an ore body.
+- **Battlefield** at the crossing feature a siege came in by: every later siege there returns to it; the defenders'
+  people raise its cairn. A siege over open ground happens at the town.
+- **Watchtower** over a pass or ford held against a siege, once per crossing; later holders keep it.
+- **Tomb**: a title-holder's death buries them in their house's crypt on the land they died in, in a cave there if
+  it has one; each house digs its own.
+- **Order house** for a landless order at genesis, at the best site no seat took (the Starwatch's on a peak); the
+  order's people are born and die there.
+- **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin. A
+  sacking people burns another people's village or hamlet it sacks, too small to be worth holding; its own people's,
+  a chartered town, a player's town and a town near players never burn (#1700). A generation (20 years) after the
+  fall, the realm that still holds the land sends settlers back, full or not, before it reaches for new land. They
+  build on no ruin within living memory (30 years, the director's) and on none a beast dens in, so a fresh ruin stays
+  a place to find; a forgotten one is a site like any other, and the realm's own is the first it goes back to.
+  `RealmSitesTest` holds featured 300-year histories on 40 lands (seeds 1 to 3) to 3 to 15 ruins each.
+- **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
+- **Names with eras** (#1678): seats, hamlets, order houses and shrines are named by their builders when made; a
+  town taken by another people gets their name for it (`SiteRenamed`). The ledger keeps only who named it and when;
+  `calc.SiteNames` spells each name from the Peoples data (#1540) by the world seed, so a world always spells its
+  places the same way. Other sites are named for their place in the text (the field at the ford).
+- **Roads and bridges** (#1678): two settlements on neighbouring lands whose towns trade (a tie of 45, kin realms or
+  allies) are joined by a road over the crossing between them, a bridge where that crossing is one; a sea lane makes
+  none. These are the old roads Via Romana (#1462) joins.
+- **Vaults** (#1678): a house that dies out with no heir seals its heirlooms on the land it last lived on or buried
+  its dead in, in a cave there if it has one.
+- **Shrines** (#1678): a founding relic is kept at its people's shrine, at the feature they want most on the land it
+  was made for.
+- **Camps** (#1678): a house driven from every land, which built a town, camps beside the last town it built; its
+  members are born and die there, and the camp is struck (`Site.How.ABANDONED`) when it holds land again or dies out.
+
+- **Lairs** (#1682): a beast's waking makes its lair at the den it took (a cave, a crater, a ruin; built by no
+  people, `Beast.WILD`), and the lair is cleared (`Site.How.CLEARED`) when the beast is slain. A hamlet a beast left
+  too few to stand is ravaged to a ruin (`Site.How.RAVAGED`). See "Bosses and beasts are figures".
+
+Nothing in game builds from the ledger until the history runs at world creation (#1421); the structures are #1677.
 
 The landmark roster (`docs/worldgen.md` § Landmarks) becomes a list of site kinds the history makes. A landmark is no
 longer placed at random by ring and handed a founder: the history founds it where its feature is, and the ring
@@ -87,6 +163,27 @@ A boss or miniboss with a lair is a historical figure (README "Epic, fair bosses
 the geography offers one (a cave, a crater, a caldera, a drowned ruin), and its deeds are sites: the towns it
 razed are ruins near its lair, the heroes who went after it lie in tombs or in its den. Rumours of it lead a player
 there. Its fight and placement rules don't change; only its past becomes real.
+
+**Built in the rules (#1682, `libs/exile-rules` `realm`):** beasts are figures in `RealmState.beasts` (schema 5,
+`model/Beast`: kind, land, lair, the season it woke, the people who named it, the houses it wronged, and who slew it).
+Their kinds are a roster in the config, as the peoples are (`people/BeastKind`: the features it dens at and whether
+it takes a ruin, its might, how far it raids, how often it wakes and raids, its slayer's epithet). Step `BEASTS`
+runs after the wars each season:
+
+- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site holds and no lair ever did,
+  or a ruin on a land no town stands on; a Starfall that strikes a crater wakes a beast that dens there at once. At
+  most one beast is awake per 12 lands. The people whose land it wakes on name it (`calc.BeastNames` spells a given
+  name from the Peoples data); a beast in empty country is named by the first people it raids.
+- **Raids.** A beast falls on the nearest town in its reach: a tenth of the town dies, a hamlet left too few to stand
+  is ravaged to a ruin, a member of the house that held it may be killed (`Death.BEAST`), and that house is wronged.
+  Players' towns and towns near players are never raided here (#1694).
+- **The hunt.** Each season a wronged house may send its boldest untitled adult to the lair. The hero wins at
+  valour / (valour + might) (valour: 60, more for pride, ambition, sieges taken and beasts slain), is named for the
+  kill and may have a blade made for it; or dies in the den. A beast no hero kills lives on into the present, at its
+  lair.
+
+On seed 1 of the 40-land fixture, 300 years give 9 beasts, 129 raids, 9 slain and 18 people killed by beasts. The
+pack's own roster, live beasts at their lairs and on-screen raids are #1694.
 
 ## At world creation
 
@@ -110,7 +207,7 @@ the outer rings hold fewer.
 - **Same seed, same sites.** A test runs the history twice and compares the ledgers.
 - **Every place is in the story.** A test over a seeded history: every event with a place names a site, every site
   has at least one event, and every site's position lies on the feature its kind needs (a mine on ore, a ford town on
-  a ford).
+  a ford). `RealmSitesTest` in `libs/exile-rules`.
 - **Every fact is in the ledger.** Lore renderers are tested against the ledger: every name, year, count and place
   in the text resolves to a ledger or geography entry.
 - **In game:** fly to a ledger ruin (`/exile_wilderness goto`), and its structure, its book and the Chronicle tell
@@ -121,6 +218,13 @@ the outer rings hold fewer.
 - [#1632](https://github.com/cybersicilian/exilecraft/issues/1632) Lore from places: lands carry features and the history reads them.
 - [#1633](https://github.com/cybersicilian/exilecraft/issues/1633) Places from lore: the site ledger, and structures generated from it.
 - [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened.
+- [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
+- [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421).
+- [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).
+- [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs (done).
+- [#1680](https://github.com/cybersicilian/exilecraft/issues/1680) The director's questlines at tombs, battlefields, vaults, ruins and lairs (done; exile-ai § Places in the story).
+- [#1700](https://github.com/cybersicilian/exilecraft/issues/1700) Ruins in the history: sacked villages burn and their land is settled again (done).
+- [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players.
 
 They feed Realms 3 ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)), which runs the history at
 world creation, and the Archive's site pages ([#1428](https://github.com/cybersicilian/exilecraft/issues/1428)).

@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.ClaimGained;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.GrudgeSworn;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiteMade;
 import com.cybersicilian.exile.rules.realm.history.Lineage;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.Grudge;
@@ -19,8 +20,10 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Ids.SiteId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.TownView;
@@ -47,6 +50,10 @@ public final class Ctx {
     private final Purses purses;
     private final List<RealmEvent> out = new ArrayList<>();
     private final Map<Integer, List<Name>> named = new HashMap<>();
+    /** Sites this step made, which the frozen index has not seen. */
+    private final List<Site> made = new ArrayList<>();
+    /** Sites {@link #place} reserved, keyed by the head that will make them. */
+    private final Map<Long, Due> due = new HashMap<>();
     private long next;
 
     /**
@@ -82,10 +89,12 @@ public final class Ctx {
         return (int) next++;
     }
 
+    /** A head at {@code where}, naming the settlement there (docs/lore-generation.md rule 3); steps that know a
+     * closer place (the battlefield, the crypt) re-place it with {@link Head#at(Site)}. Nowhere names no site. */
     public Head head(int salience, LandId where, List<Cause> causes, long... figures) {
         List<Long> f = new ArrayList<>(figures.length);
         for (long x : figures) f.add(x);
-        return new Head(next++, turn, causes, where, f, salience);
+        return new Head(next++, turn, causes, where, f, salience, Optional.empty(), dwelling(where).map(Site::id));
     }
 
     public Head head(int salience, LandId where, long... figures) {
@@ -100,7 +109,58 @@ public final class Ctx {
     public <E extends RealmEvent> E emit(E e) {
         out.add(e);
         purses.record(e);
+        Due d = due.remove(e.id());
+        if (d != null) site(d.id(), d.plan(), e.cause(), 0);
         return e;
+    }
+
+    /** Where the land's events happen ({@link Site#dwelling()}), counting sites made earlier this step. */
+    public Optional<Site> dwelling(LandId land) {
+        if (land.equals(LandId.NONE)) return Optional.empty();
+        for (int i = made.size() - 1; i >= 0; i--) if (made.get(i).land().equals(land) && made.get(i).dwelling() == 0) return Optional.of(made.get(i));
+        return ix.sites().dwelling(land);
+    }
+
+    /** The site a plan names, counting ones made earlier this step. */
+    public Optional<Site> find(Site.Plan p) {
+        for (Site s : made) if (p.is(s)) return Optional.of(s);
+        return ix.sites().find(p);
+    }
+
+    /**
+     * Makes the site {@code id} names (from {@link #newId()}, so an event can name it before it exists) with its
+     * SiteMade, caused by the event that made it: quiet ({@code salience} 0) when that event is told, louder when the
+     * site is the deed itself.
+     */
+    public Site site(SiteId id, Site.Plan p, Cause cause, int salience, long... figures) {
+        Site s = p.make(id, cause);
+        emit(new SiteMade(head(salience, p.land(), List.of(cause), figures).at(s), s));
+        made.add(s);
+        return s;
+    }
+
+    /** Makes a site that is the deed itself (a road laid, a camp pitched): its SiteMade is the event that made it. */
+    public Site deed(Site.Plan p, int salience, long... figures) {
+        Head h = head(salience, p.land(), List.of(), figures);
+        Site s = p.make(new SiteId(newId()), new Cause(h.id(), turn));
+        emit(new SiteMade(h.at(s), s));
+        made.add(s);
+        return s;
+    }
+
+    /**
+     * Places a head at the site the plan names: the one there, or a new one whose id is reserved now and which is made
+     * when the event carrying this head is emitted (caused by it, so a site's first event is the one that made it).
+     */
+    public Head place(Site.Plan p, Head h) {
+        Optional<Site> there = find(p);
+        if (there.isPresent()) return h.at(there.get());
+        SiteId id = new SiteId(newId());
+        due.put(h.id(), new Due(id, p));
+        return h.at(p.feature()).in(id);
+    }
+
+    private record Due(SiteId id, Site.Plan plan) {
     }
 
     public List<RealmEvent> events() {

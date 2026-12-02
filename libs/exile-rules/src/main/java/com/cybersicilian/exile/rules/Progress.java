@@ -33,6 +33,8 @@ public final class Progress {
     private final EnumMap<Attribute, Integer> attributes = new EnumMap<>(Attribute.class);
     private final Set<String> perks = new LinkedHashSet<>();
     private final Set<String> feats = new LinkedHashSet<>();
+    /** Feats taken at character creation (boons, docs/characters.md): they count as held but not as draft picks. */
+    private final Set<String> boons = new LinkedHashSet<>();
     private final Set<String> firsts = new HashSet<>();
     private final Set<String> seen = new LinkedHashSet<>();
     private final List<String> offer = new ArrayList<>();
@@ -117,7 +119,7 @@ public final class Progress {
             for (Perks.Node n : c.nodes()) if (Perks.eligible(n, lvl, perks)) out.add(new Draft.Card(Draft.Kind.PERK, n.id()));
         }
         if (Feats.open(characterLevel(), feats.size())) {
-            for (String f : featIds) if (!feats.contains(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
+            for (String f : featIds) if (!hasFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
         }
         return out;
     }
@@ -156,7 +158,13 @@ public final class Progress {
 
     public int attribute(Attribute a) { return attributes.getOrDefault(a, 0); }
 
-    public boolean hasFeat(String id) { return feats.contains(id); }
+    public boolean hasFeat(String id) { return feats.contains(id) || boons.contains(id); }
+
+    /** The feats taken at creation; {@link #hasFeat} counts them, the draft's feat allowance doesn't. */
+    public Set<String> boons() { return Collections.unmodifiableSet(boons); }
+
+    /** Takes a feat as a creation boon; false when it is already held. */
+    public boolean takeBoon(String id) { return !hasFeat(id) && boons.add(id); }
 
     public Set<String> feats() { return Collections.unmodifiableSet(feats); }
 
@@ -224,10 +232,13 @@ public final class Progress {
     public String background() { return background; }
 
     /** Picks the background once: its two skills start at level 5 (no character XP for the head start). */
-    public boolean chooseBackground(Background b) {
+    public boolean chooseBackground(Background b) { return chooseBackground(b, b.headStart()); }
+
+    /** Picks the background once, with the skills drawn for it ({@link Background#draw}). */
+    public boolean chooseBackground(Background b, List<Skill> headStart) {
         if (background != null) return false;
         background = b.id();
-        for (Skill s : b.headStart()) {
+        for (Skill s : headStart) {
             long start = XpCurve.xpForLevel(SkillRules.HEAD_START_LEVEL);
             if (xp(s) < start) xp.put(s, start);
         }
@@ -271,6 +282,7 @@ public final class Progress {
     /** Restores a taken perk node (older saves stored ranks; any rank above zero counts as taken). Roots are dropped. */
     public void restorePerk(String id) { if (!Perks.isRootId(id)) perks.add(id); }
     public void restoreFeat(String id) { feats.add(id); }
+    public void restoreBoon(String id) { boons.add(id); }
     public void restoreFirst(String key) { firsts.add(key); }
     public void restoreCharacterXp(double v) { characterXp = Math.max(0, v); }
     public void restoreBackground(String id, boolean flawOff) { background = id; flawBoughtOff = flawOff; }

@@ -1,0 +1,45 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:sinkwater_karst",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:grass_block"
+          }
+        },
+        "depth": 1
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:dirt"
+          }
+        },
+        "depth": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 2,
+          "max_inclusive": 3
+        }
+      }
+    ],
+    "strata": {
+      "depth": 30,
+      "dip": 2,
+      "bands": [
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "create:limestone"
+            }
+          },
+          "thickness": 1
+        }
+      ]
+    }
+  }
+}

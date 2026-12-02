@@ -43,6 +43,11 @@ public final class ProgressNbt {
         ListTag feats = new ListTag();
         for (String f : p.feats()) feats.add(StringTag.valueOf(f));
         t.put("feats", feats);
+        if (!p.boons().isEmpty()) {
+            ListTag boons = new ListTag();
+            for (String b : p.boons()) boons.add(StringTag.valueOf(b));
+            t.put("boons", boons);
+        }
         ListTag firsts = new ListTag();
         for (String f : p.firsts()) firsts.add(StringTag.valueOf(f));
         t.put("firsts", firsts);
@@ -82,6 +87,8 @@ public final class ProgressNbt {
         }
         ListTag feats = t.getList("feats", Tag.TAG_STRING);
         for (int i = 0; i < feats.size(); i++) p.restoreFeat(feats.getString(i));
+        ListTag boons = t.getList("boons", Tag.TAG_STRING);
+        for (int i = 0; i < boons.size(); i++) p.restoreBoon(boons.getString(i));
         ListTag firsts = t.getList("firsts", Tag.TAG_STRING);
         for (int i = 0; i < firsts.size(); i++) p.restoreFirst(firsts.getString(i));
         p.restoreBackground(t.contains("background") ? t.getString("background") : null, t.getBoolean("flaw_off"));

@@ -72,6 +72,18 @@
     {
       "id": "terralith:skylands_winter",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:fogwood",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cold_grassland",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:larch_forest",
+      "required": false
     }
   ]
 }

@@ -26,6 +26,7 @@ final class WaterIndex {
     private final Cells cells;
     private final Terrain terrain;
     private final Voices voices;
+    private final NameBook names;
     private final Geography.Config config;
     private final Executor executor;
     private final PlannedWater planned;
@@ -34,11 +35,12 @@ final class WaterIndex {
     private final Set<Long> pending = ConcurrentHashMap.newKeySet();
 
     WaterIndex(long seed, Cells cells, Terrain terrain, Voices voices, Geography.Config config, Executor executor,
-               PlannedWater planned) {
+               PlannedWater planned, NameBook names) {
         this.seed = seed;
         this.cells = cells;
         this.terrain = terrain;
         this.voices = voices;
+        this.names = names;
         this.config = config;
         this.executor = executor;
         this.planned = planned;
@@ -164,8 +166,11 @@ final class WaterIndex {
         int iz = Seeded.unpackZ(run.id()) * step;
         long h = Seeded.hash(seed, ix, iz, 0x3A7E + kind.ordinal());
         Voice voice = voices.forRing(cells.ringName(cells.ringOf(cells.cellAt(ix, iz))), h);
-        String stem = voice.word("stem", Seeded.mix(h, 1));
-        String name = kind == WaterBody.Kind.SEA ? "" : voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
+        // Open sea is never named; a river or lake claims its name in the world's register.
+        NameBook.Named named = kind == WaterBody.Kind.SEA ? new NameBook.Named(voice.word("stem", Seeded.mix(h, 1)), "")
+                : names.claim("water:" + run.id() + ":" + kind.id, voices.draws(voice, kind.id, h));
+        String stem = named.stem();
+        String name = named.name();
         long mid = run.keys()[run.keys().length / 2];
         WaterBody made = new WaterBody(kind, run.id(), voice.id(), stem, name, step, run.keys(), run.closed(),
                 Seeded.unpackX(mid) * step, Seeded.unpackZ(mid) * step, run.keys().length * step / 2);

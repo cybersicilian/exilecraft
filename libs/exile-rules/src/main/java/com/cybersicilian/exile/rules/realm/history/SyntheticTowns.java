@@ -28,11 +28,15 @@ import java.util.TreeMap;
 
 /**
  * A stand-in for Commons and Legends between history turns: it applies the turn's town-facing events (tithes, loot,
- * tribute, the siege dead, razings, new hamlets), grows towns toward their land's capacity, rolls famines and plagues,
- * and drifts town ties (kin realms warm, enemies cool). Pure and seeded, like the turn itself.
+ * tribute, the dead of sieges and beasts' raids, razings, new hamlets, last season's floods), grows towns toward their land's capacity, rolls
+ * famines, takes the next season's plagues and floods from {@link Shocks}, and drifts town ties (kin realms warm,
+ * enemies cool). Pure and seeded, like the turn itself.
  */
 public final class SyntheticTowns {
     private static final int STEP = 31;
+    /** Share of a flooded town's people drowned or gone, and of its stores washed away, percent. */
+    private static final int FLOOD_DEAD = 10;
+    private static final int FLOOD_LOSS = 25;
 
     private SyntheticTowns() {
     }
@@ -54,6 +58,10 @@ public final class SyntheticTowns {
                 }
                 case PeaceMade p -> p.tributeFrom().ifPresent(f -> move(money, f, p.tributeTo(), p.tributeCopper()));
                 case HamletFounded f -> founded.add(f.land());
+                case BeastRaided b -> {
+                    dead.merge(b.town().v(), b.dead(), Integer::sum);
+                    if (b.razed()) razed.add(b.town().v());
+                }
                 default -> { }
             }
         }
@@ -66,16 +74,26 @@ public final class SyntheticTowns {
             Land land = geo.land(t.land());
             long[] m = money.getOrDefault(t.id().v(), new long[1]);
             int pop = Math.max(1, t.population() - dead.getOrDefault(t.id().v(), 0));
+            long treasury = t.treasuryCopper();
+            if (flooded(w, t.land())) {
+                pop = Math.max(1, pop - pop * FLOOD_DEAD / 100);
+                treasury -= treasury * FLOOD_LOSS / 100;
+            }
             int room = land.capacity() - landPop.getOrDefault(land.id().v(), 0);
             double roll = Dice.roll(seed, turn, STEP, t.id().v(), 1);
             if (room > 0 && roll < 0.35) pop += 1 + (pop > 12 && roll < 0.1 ? 1 : 0);
             else if (room < 0 || roll > 0.985) pop = Math.max(1, pop - 1);
-            towns.add(town(t.id(), t.land(), pop, t.treasuryCopper() + m[0] + t.incomeCopper() / 2,
+            towns.add(town(t.id(), t.land(), pop, treasury + m[0] + t.incomeCopper() / 2,
                     famine(seed, turn, land.id()), t.player(), t.nearPlayers()));
         }
         for (LandId l : founded) towns.add(town(new TownId(nextTown++), l, 4, 0, 950, false, false));
         return w.withTowns(towns, ties(w, r.next(), towns, c, geo, seed, turn))
-                .withShocks(plague(seed, turn));
+                .withShocks(Shocks.season(seed, turn, w.lands()));
+    }
+
+    /** A flood ran through this land last season (Shocks). */
+    private static boolean flooded(WorldView w, LandId land) {
+        return w.shocks().stream().anyMatch(s -> s.kind() == Shock.Kind.FLOOD && s.covers(land));
     }
 
     private static void move(Map<Integer, long[]> money, TownId from, Optional<TownId> to, long copper) {
@@ -96,11 +114,6 @@ public final class SyntheticTowns {
     private static int famine(long seed, int turn, LandId land) {
         double roll = Dice.roll(seed, turn / 4, STEP, land.v(), 2);
         return roll < 0.03 ? 450 : 950;
-    }
-
-    private static List<Shock> plague(long seed, int turn) {
-        return Dice.roll(seed, turn, STEP, 0, 3) < 0.004 ? List.of(new Shock(Shock.Kind.PLAGUE, List.of(), 25))
-                : List.of();
     }
 
     /** Ties between towns on the same or neighbouring land drift toward kinship, enmity or a mild default. */

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.look;
 
+import com.cybersicilian.exile.rules.look.Layers;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -42,6 +43,14 @@ public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairCol
     /** One person's look. {@code outfit} is already the texture for their build, or empty; so is {@code accent}. */
     public record Look(boolean female, Optional<String> body, Optional<String> hair, int hairColour,
                        Optional<String> outfit, Optional<String> accent) {
+        /** The look as layers to bake (Exile Core's LookBaker): the body, then the outfit, tinted hair and accent. */
+        public Layers layers() {
+            List<Layers.Layer> over = new ArrayList<>();
+            outfit.ifPresent(t -> over.add(new Layers.Layer(t, Layers.NO_TINT)));
+            hair.ifPresent(t -> over.add(new Layers.Layer(t, hairColour)));
+            accent.ifPresent(t -> over.add(new Layers.Layer(t, Layers.NO_TINT)));
+            return new Layers(body.orElse(""), over);
+        }
     }
 
     /** A person's sex, from their id alone, so every mod that draws or names them agrees. */

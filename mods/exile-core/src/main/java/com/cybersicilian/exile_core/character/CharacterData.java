@@ -1,0 +1,152 @@
+package com.cybersicilian.exile_core.character;
+
+import com.cybersicilian.exile.rules.Naming;
+import com.cybersicilian.exile.rules.character.Appearance;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.fml.LogicalSide;
+import net.neoforged.neoforge.attachment.AttachmentSyncHandler;
+import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.LogicalSidedProvider;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Who this body is (docs/characters.md): the character's id, name, species and the flaws taken as traits. It is a
+ * player attachment, so it is saved in the character's snapshot with everything else on the body and swaps with it;
+ * the background and the boons live in the character's Progress. Name, species, look and verbs are synced to every
+ * client that sees the player: the nameplate, the built look drawn in place of the account skin (SleeperSkins), and the
+ * verbs both sides act on (a glide, digging bare-handed, a slot armour doesn't fit).
+ */
+public final class CharacterData implements INBTSerializable<CompoundTag> {
+    /** The character's id; null until the account's roster gives one (the first character's is the account's UUID). */
+    @Nullable UUID id;
+    String name = "";
+    String species = "";
+    final List<String> flaws = new ArrayList<>();
+    /** Made: creation finished (or the character predates creation). Until then the body waits in the pod. */
+    boolean created;
+    /** How the character looks: the account's own skin (players from before characters) or a built look. */
+    Appearance look = Appearance.OWN;
+    /** Ticks since a Tidekin was last wet ({@link CharacterVerbs}); saved so a relog doesn't dry them for free. */
+    int dryTicks;
+    /** Deaths a Grimalkin's nine lives have taken back ({@link BodyVerbs}); saved. */
+    int livesSpent;
+    /** How often a Fellborn's blood has turned ({@link CharacterVerbs}); saved. */
+    int turnings;
+    /** The named verbs the character carries now, from {@link Characters#effects}; synced, never saved. */
+    Set<String> verbs = Set.of();
+
+    public @Nullable UUID id() { return id; }
+
+    public String name() { return name; }
+
+    public String species() { return species; }
+
+    public List<String> flaws() { return List.copyOf(flaws); }
+
+    public boolean created() { return created; }
+
+    public Appearance look() { return look; }
+
+    @Override
+    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+        CompoundTag t = new CompoundTag();
+        if (id != null) t.putUUID("id", id);
+        t.putString("name", name);
+        t.putString("species", species);
+        ListTag fl = new ListTag();
+        for (String f : flaws) fl.add(StringTag.valueOf(f));
+        t.put("flaws", fl);
+        t.putBoolean("created", created);
+        if (dryTicks > 0) t.putInt("dry", dryTicks);
+        if (livesSpent > 0) t.putInt("lives_spent", livesSpent);
+        if (turnings > 0) t.putInt("turnings", turnings);
+        if (!look.own()) t.put("look", lookTag(look));
+        return t;
+    }
+
+    @Override
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag t) {
+        id = t.hasUUID("id") ? t.getUUID("id") : null;
+        name = Naming.clean(t.getString("name")).orElse("");
+        species = t.getString("species");
+        flaws.clear();
+        for (Tag f : t.getList("flaws", Tag.TAG_STRING)) flaws.add(f.getAsString());
+        created = t.getBoolean("created");
+        dryTicks = t.getInt("dry");
+        livesSpent = t.getInt("lives_spent");
+        turnings = t.getInt("turnings");
+        look = t.contains("look", Tag.TAG_COMPOUND) ? lookOf(t.getCompound("look")) : Appearance.OWN;
+    }
+
+    private static CompoundTag lookTag(Appearance a) {
+        CompoundTag t = new CompoundTag();
+        t.putBoolean("slender", a.slender());
+        t.putString("tone", a.tone());
+        t.putString("eyes", a.eyes());
+        t.putString("hair", a.hair());
+        t.putString("hair_colour", a.hairColour());
+        t.putString("outfit", a.outfit());
+        return t;
+    }
+
+    private static Appearance lookOf(CompoundTag t) {
+        Appearance a = new Appearance(false, t.getBoolean("slender"), t.getString("tone"), t.getString("eyes"),
+                t.getString("hair"), t.getString("hair_colour"), t.getString("outfit"));
+        return a.wellFormed() ? a : Appearance.OWN;
+    }
+
+    /** A look on the wire: the own-skin flag, then a built look's body and parts. */
+    static void writeLook(FriendlyByteBuf buf, Appearance a) {
+        buf.writeBoolean(a.own());
+        if (a.own()) return;
+        buf.writeBoolean(a.slender());
+        for (String id : new String[] {a.tone(), a.eyes(), a.hair(), a.hairColour(), a.outfit()}) buf.writeUtf(id, Appearance.MAX_ID);
+    }
+
+    static Appearance readLook(FriendlyByteBuf buf) {
+        if (buf.readBoolean()) return Appearance.OWN;
+        boolean slender = buf.readBoolean();
+        Appearance a = new Appearance(false, slender, buf.readUtf(Appearance.MAX_ID), buf.readUtf(Appearance.MAX_ID),
+                buf.readUtf(Appearance.MAX_ID), buf.readUtf(Appearance.MAX_ID), buf.readUtf(Appearance.MAX_ID));
+        return a.wellFormed() ? a : Appearance.OWN;
+    }
+
+    /** Sends name, species, look and verbs to the player and those who see them; a client refreshes the nameplate once it lands. */
+    static final class Sync implements AttachmentSyncHandler<CharacterData> {
+        @Override
+        public void write(RegistryFriendlyByteBuf buf, CharacterData d, boolean initialSync) {
+            buf.writeUtf(d.name, Naming.MAX_LENGTH * 4);
+            buf.writeUtf(d.species, 64);
+            buf.writeBoolean(d.created);
+            writeLook(buf, d.look);
+            buf.writeCollection(d.verbs, FriendlyByteBuf::writeUtf);
+        }
+
+        @Override
+        public CharacterData read(IAttachmentHolder holder, RegistryFriendlyByteBuf buf, @Nullable CharacterData previous) {
+            CharacterData d = previous != null ? previous : new CharacterData();
+            d.name = buf.readUtf(Naming.MAX_LENGTH * 4);
+            d.species = buf.readUtf(64);
+            d.created = buf.readBoolean();
+            d.look = readLook(buf);
+            d.verbs = Set.copyOf(buf.readList(FriendlyByteBuf::readUtf));
+            if (holder instanceof Player p) {
+                // The display name is cached on the player; recompute it after this value is in place.
+                LogicalSidedProvider.WORKQUEUE.get(LogicalSide.CLIENT).execute(p::refreshDisplayName);
+            }
+            return d;
+        }
+    }
+}

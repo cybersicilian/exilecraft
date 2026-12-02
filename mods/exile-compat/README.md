@@ -66,4 +66,4 @@ twins plus 75 lit-state blocks and 23 jack o'lantern swaps; Ian, 2026-11-29: "ex
 `./gradlew :exile-compat:build` from the repository root; the jar lands in `mods/exile-compat/dist/exile_compat.jar`.
 Sable's API (Sable Companion) is nested inside Sable's jar, so the build extracts it to compile against
 (`extractSableCompanion`); Create's nested Flywheel and Ponder are extracted the same way (`extractCreateLibraries`), and
-Exile Core and Exile Commons come from the root composite build, so build from the root: `./gradlew :exile-compat:build`.
+Exile Core and Exile Commons are projects in the root build: `./gradlew :exile-compat:build`.

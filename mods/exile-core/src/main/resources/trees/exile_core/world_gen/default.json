@@ -88,6 +88,36 @@
     "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
   },
   {
+    "_comment": "The ring biomes (#1659, gen_ring_biomes.py): the Blackmoss Fen's stunted spruce and birch over open bog (fen_spruce and fen_birch were sparse vanilla trees).",
+    "select": { "names": [ "exile_wilderness:blackmoss_fen" ] },
+    "apply": { "species": { "random": { "spruce": 2, "birch": 1 } }, "density": "noise() * 0.15", "chance": 0.12 }
+  },
+  {
+    "_comment": "Heathmoor is open upland: a wind-bent spruce now and then (heathmoor_spruce at rarity 40).",
+    "select": { "names": [ "exile_wilderness:heathmoor" ] },
+    "apply": { "species": "spruce", "density": 0, "chance": 0.02 }
+  },
+  {
+    "_comment": "Fogwood: mossy spruce and fir in near-constant fog (its base, the taiga's trees, plus firs).",
+    "select": { "names": [ "exile_wilderness:fogwood" ] },
+    "apply": { "species": { "random": { "spruce": 4, "exile_core:fir": 1 } }, "density": "noise() * 0.7", "chance": 0.9 }
+  },
+  {
+    "_comment": "Sinkwater Karst: limestone jungle (its base, the jungle's trees, with ebony as the jungle has it).",
+    "select": { "names": [ "exile_wilderness:sinkwater_karst" ] },
+    "apply": { "species": { "random": { "jungle": 4, "jungle_undergrowth": 3, "exile_core:ebony": 1 } }, "density": "noise() * 0.6", "chance": 0.8 }
+  },
+  {
+    "_comment": "Smokewater Hollows: snowy basins, a spruce here and there on the rims.",
+    "select": { "names": [ "exile_wilderness:smokewater_hollows" ] },
+    "apply": { "species": "spruce", "density": 0, "chance": 0.04 }
+  },
+  {
+    "_comment": "Treeless ring biomes (#1659): the Scarps, Saltcrust Flats, Stormglass Erg, Tusk Steppe and Stonewood Barrens grow no trees.",
+    "select": { "names": [ "exile_wilderness:banded_scarps", "exile_wilderness:saltcrust_flats", "exile_wilderness:stormglass_erg", "exile_wilderness:tusk_steppe", "exile_wilderness:stonewood_barrens" ] },
+    "apply": { "density": 0, "chance": 0 }
+  },
+  {
     "_comment": "The redwood grove's young and mature redwoods (#1374; Ian's split by size, #71), at the grove's old mix of two young to one mature (redwood_young placed 2 a chunk, redwood_mature 1). Its great and elder redwoods stay Exile Wilderness' own features in the biome.",
     "select": { "names": [ "exile_wilderness:redwood_grove" ] },
     "apply": { "species": { "random": { "exile_core:redwood": 2, "exile_core:mature_redwood": 1 } }, "density": "noise() * 0.6", "chance": 0.9 }

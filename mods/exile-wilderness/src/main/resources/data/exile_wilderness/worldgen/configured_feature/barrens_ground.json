@@ -1,0 +1,102 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:stonewood_barrens",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:noise_provider",
+          "seed": 1662,
+          "noise": {
+            "firstOctave": 0,
+            "amplitudes": [
+              1.0
+            ]
+          },
+          "scale": 0.035,
+          "states": [
+            {
+              "Name": "minecraft:coarse_dirt"
+            },
+            {
+              "Name": "minecraft:red_sand"
+            },
+            {
+              "Name": "minecraft:coarse_dirt"
+            }
+          ]
+        },
+        "depth": 1
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:red_sandstone"
+          }
+        },
+        "depth": 2
+      }
+    ],
+    "strata": {
+      "depth": 40,
+      "dip": 3,
+      "bands": [
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:orange_terracotta"
+            }
+          },
+          "thickness": 3
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:white_terracotta"
+            }
+          },
+          "thickness": 1
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:terracotta"
+            }
+          },
+          "thickness": 2
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:red_terracotta"
+            }
+          },
+          "thickness": 2
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:light_gray_terracotta"
+            }
+          },
+          "thickness": 1
+        },
+        {
+          "state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:yellow_terracotta"
+            }
+          },
+          "thickness": 1
+        }
+      ]
+    }
+  }
+}

@@ -5148,3 +5148,284 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
    islands (ledger `replaced_by`); Trek's floating farm stays cut.
 8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).
+
+## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
+
+Ian, 1 Dec: "I'd like players to have multiple character slots, please (we will also need a proper character creation
+process - species / background / traits)". Calls made with defaults (design: `docs/characters.md`):
+
+1. **Characters are sleepers in their pods.** The slots are diegetic: an account keeps up to `exileSleepers` (default
+   3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
+   (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
+   in and a server needs no new login flow.
+2. **Per character: the whole body, its claims and its standing** (Ian, by card: "Claims and standing per
+   character"). Inventory, ender chest, effects, every attachment, advancements, spawn point, Frontier's pod and
+   Iteration; homes, fitted locks, outpost deeds and upkeep, hired hands, town coin accounts, every townsperson's
+   feelings, refusals, grudges, Legends' kin, marriages, merchants' goodwill, escorts and callings, and the law's
+   crime records; names in the chronicle and townsfolk's memories are the character's. **Per account:**
+   statistics, scoreboard teams (an account's other sleepers never pass its locks) and attachments marked
+   `keepWithAccount` (hints seen). XP credit for built machines still goes by account (#1676).
+3. **Switch only at the Wake Hall's pods** (Ian, by card). Using a pod that isn't mid-wake opens the register;
+   refused more than 4.5 blocks from a pod, dead, asleep, in combat (ten seconds) or falling. A kept sleeper steps out
+   of its own pod as in a recall (no new Iteration); a new one wakes with the first wake's scene. A world without the
+   Wake Hall keeps the pause-menu button and switches anywhere.
+4. **Ten species, each one verb and one price** (Ian, by card: all six kept, "More species"). Human (one more trait
+   point), Smallfolk (half height / short reach), Wrought (no lung, pressure or wound sickness / heavy in water),
+   Mosskin (sun-fed / fire ×1.5), Tidekin (gills / dries out), Starborn (light-bodied / Resonance ×2), and four added
+   with defaults: Duskfolk, first called Delver (darksight with no sky overhead / weak in open daylight), Cinderborn (flame and magma never
+   burn / weak and slow while wet), Graven (no knockback, steps up a block / can hardly jump), Shardborn (Resonance
+   never sickens / falls ×2). No new art; they differ by what they do (#1647).
+5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
+   Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
+   draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.
+6. **Players from before characters keep their self.** A save with a background, a character level above 1 or a
+   minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
+   account UUID, so nothing keyed by UUID moves.
+7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+8. **The factions' races are species, and prejudice is a first impression** (Ian, 1 Dec: "each factions races
+   represented as options and how those affect prejudices and relationships"). Six added, one per faction that is a
+   people: Deep One, Kobold, Umvuthana (open factions), Piglin (Cinder Host), Endling (Gleaning), Illager (Hollowed).
+   Each one's verb is kinship with its faction plus one small body trait (underwater digging, dig speed, reach,
+   knockback, block reach, sneak speed); its price is townsfolk's first impression (Ian, by card: "Stronger
+   (doubled)": −20, −20, −30, −50, −50, −60; an Illager starts below wary, so shops refuse them until gifts, courting,
+   relief or escorts win a person over). Kinship: the faction's members, raiders included,
+   leave the character be until struck (30 s grudge after striking any of them), its envoy starts friendly (+25), and
+   gifts to an open kin faction count double. Prejudice is where a feeling starts and where the daily drift returns
+   it, so deeds still win a town over. Options: (a) a standing penalty applied once; (b) separate prejudice meters;
+   (c) a first impression the drift returns to. Applied: (c), one number on the relationship scale we have, and no new
+   state. Kin are spared even in raids (Ian, by card). **Not playable** (Ian, by card): the Hush and the Biters (not
+   peoples). Older species got small likings: Tidekin, Mosskin,
+   Duskfolk and Graven +10 with the Deep Ones', Umvuthana's and kobolds' envoys.
+9. **Creation is laid out as a party-RPG creator** (Ian, 1 Dec: "character creation should be more baldur's gate 3
+   esque", #1704): page tabs (Species, Background, Traits, Look), the choices on the left, the sleeper on its plinth
+   in the middle (drag to turn), a character sheet on the right; Wake from any page, Next, Roll all. **A built look
+   replaces the account skin on that character** (Ian, by card: "Built look, own skin optional"; options: own skin by
+   default, or a preview only). Species get colour palettes now (#1647's colour half). Not taken (defaults, README
+   rules 1-2 and lean): ability scores, a class step, premade origins.
+10. **DCSS is the source for races and backgrounds** (Ian, 1 Dec: "DCSS is a major source of inspiration for races
+   and backgrounds btw"). New and reworked species and backgrounds start from Crawl's roster and mechanics, under
+   original names and the pack's levers (#1707).
+11. **The DCSS pass** (#1707; Ian, 1 Dec, by card: **all sixteen new species, all four reworks, all twelve new
+   backgrounds**). Species: Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Barrowkin,
+   Gravewoken, Smokeborn, Fellborn, Fenhulk, Torfolk, Scentfolk, Runehand. Reworks (were numbers or a doubled verb):
+   Smallfolk's price is now *grazer* and it runs; Graven is stone-fleshed; Shardborn drinks magic; the Kobold goes
+   unnoticed instead of digging faster. Applied with defaults:
+   - **Kits replace traits.** The fifteen older backgrounds' traits were text no code read; each now has a kit of
+     things it can use in Act 0, and the new twelve carry only flaws that act. Their missing flaws stay on #1644.
+   - **Groups as Crawl's**, named for the pack: warriors, zealots, spellblades (Crawl's warrior-mages), mages,
+     adventurers, and tradesfolk for our crafts.
+   - **The Runehand's verb covers the screens that charge Resonance.** Tinkers' benches charge none, so "forging costs
+     no Resonance" would have been empty. Its price is the spellbook only; scrolls, cards and imbued gear still cast.
+   - **Armour that doesn't fit.** Where a species' price is a piece of armour, its slot refuses it and a worn piece comes
+     off into the pack; a horn, wing or tail is the reason the player reads.
+   - **Nine lives are spent for good**, counted on the character; a command kill or the void takes no life.
+   - **Not taken from Crawl** (defaults, README rules): aptitude tables and stat gains (verbs, not numbers), gods and
+     piety (the zealots are a chorister and an ember acolyte), and species whose whole difference is a stat.
+   - **Features beyond colour** (wings, horns, tails) stay on #1647; the new species wear palettes.
+
+## The Welkin's summits and life (#1608, #1672; 2026-12-01)
+
+Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults
+(design: `docs/welkin.md`, "Summits"), held to the lore contract (sites come from the geography, text states only
+what the geography holds):
+
+1. **Every great peak is named, and its top is a landmark.** One per summit above the cloud sea, titled with the
+   peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
+   recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
+   stand on summits.
+2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+   writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
+3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
+   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   unchanged.
+4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
+   Sky Isles: their mountain spawns carried up, no new mobs or materials.
+5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
+   from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.
+
+## The site ledger: what the history leaves (#1633; 2026-12-01)
+
+Places from lore, rules half (contract: `docs/lore-generation.md` § "What the history leaves in the world"). Calls
+made with defaults:
+
+1. **Sites are state, made by events.** `RealmState.sites`, folded from `SiteMade` and `SiteFell` like every other
+   change; every event with a place names its site, by default the settlement on its land.
+2. **One battlefield per crossing.** A second war at a ford returns to the first one's field, so its stone gathers the
+   dead of every battle there.
+3. **One tower per crossing, raised by holding it.** A pass or ford held against a siege gets its defenders' tower; a
+   later holder garrisons the same tower rather than building another.
+4. **A crypt per house per land.** Title-holders are buried in their house's crypt where they died, in a cave on that
+   land when it has one; rivals never share a crypt.
+5. **Orders live at their house.** The Starwatch's house is placed at genesis on the best peak no seat took, and its
+   members are born and die there (plague there reaches them).
+6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
+   history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.
+
+## Thin air and storms over the cloud sea (#1608; 2026-12-01)
+
+Ian, 1 Dec: "Yes, do #1608." Calls made with defaults (design: `docs/welkin.md`, "Thin air" and "Storms over the cloud
+sea"):
+
+1. **Thin air is the Deep turned upward, a soft gate.** Pressure sickness, banded by altitude: from y 600 in the Welkin,
+   one more band every hundred blocks (21 minutes to sickness at 600, 3.5 on the tallest summits). It slows and drains
+   stamina, never kills, airs out below 600, and a sealed-room bed cures it. No new sickness, no new item: one more
+   `area` exposure source on the system we have.
+2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; a
+   Tinkers tank of oxygen, which holds only breath in the Deep but is what thin air lacks, 2 mB a second; any sealed
+   helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
+   answers thin air and leaves the Deep to its own roads), a built enclosed room, or simply coming down. Wrought bodies
+   are immune and Pressure-shy ones twice as quick, as for the Deep (their texts now say so). Options: a new
+   "altitude sickness"; an oxygen-mask item. Applied: reuse pressure sickness and gear the pack has.
+3. **The Welkin has weather of its own: dry thunderheads.** WS&T runs only in the overworld, so nothing thundered
+   above the clouds and the storm-watch could never call the Gale Orrery. `Sky` now takes a source per level; the
+   Welkin's builds thunder cells near players, readiest over summits, drifting with the overworld's wind. No rain up
+   here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
+   rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
+   overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
+4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
+   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
+
+## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
+
+Ian, 1 Dec: "Continue to deepen system", after the site ledger (#1633). Calls made with defaults (contract:
+`docs/lore-generation.md` § "What the history leaves in the world"):
+
+1. **Names are who and when, not strings.** The ledger records the people that named a place and the season; the
+   spelling is drawn from the Peoples data by the world seed. Seats, hamlets, order houses and shrines are named;
+   battlefields, towers, crypts, roads and camps are named for their place in the text.
+2. **Only force renames.** A town taken in a siege by another people gets their name; an inheritance or a cession
+   keeps the old one.
+3. **Roads follow trade.** A tie of 45 or more (kin realms, allies) between towns on neighbouring lands wears a road
+   over the crossing between them; a bridge where the crossing is one; no road over a sea lane. Roads don't fall yet.
+4. **Vaults hold the heirless hoards.** A house that dies out with no heir seals its heirlooms where it last lived or
+   buried its dead. Heirlooms of houses with neither are still lost nowhere.
+5. **Shrines keep founding relics**, at the feature the people want most on the founded land.
+6. **Camps only for houses driven from a town they built.** About 160 of 208 houses go landless in a 300-year
+   history (cadet and reeve families), so a camp for each would bury the map; 15 camps on seed 1.
+7. **Lairs wait for beasts** in the history (#1682, since built: "Beasts and their lairs" below).
+
+## Beasts and their lairs (#1682; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1682", after the site ledger deepened (#1678). Calls made with defaults (contract:
+`docs/lore-generation.md` § "Bosses and beasts are figures"):
+
+1. **Beasts are figures, not houses.** A beast has no realm, no heirs and no claims; it has a lair, a name, the
+   houses it wronged and, once killed, its slayer. Its kinds are a config roster like the peoples, so the pack's
+   bosses become data (#1694), not code.
+2. **The land decides where.** A kind wakes only at a den its kind takes (caves, craters, volcanic ground, marshes,
+   floodplains, ruins). A den hosts one lair ever: a cleared lair is not re-taken, so its bones stay a place. A
+   Starfall that strikes a crater wakes what dens there.
+3. **Few at once.** One beast awake per 12 lands; the rest of the map is the realms' story.
+4. **Raids wound and sometimes ruin.** A tenth of a raided town dies; only a hamlet left too few to stand is ravaged,
+   and a chartered town never is. A raid may kill one untitled member of the house that held the town (titles still
+   change hands only by succession).
+5. **Only the wronged hunt.** Heroes come from houses a beast has raided, untitled adults, the boldest first; the
+   contest is valour against might, and a hero who fails dies in the den. The slayer earns the kind's epithet and,
+   if the house is rich, a blade.
+6. **No raids on players here.** Players' towns and towns near players are skipped until a raid can be fought
+   on-screen (#1694).
+7. **Named by the first to suffer it.** The people of the land it woke on, else the first people it raided, name
+   it; the ledger keeps the people, and the spelling comes from the Peoples data by the world seed.
+
+## The director's questlines in places (#1680; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1680". Calls made with defaults (contract: `docs/exile-ai.md` § "Places in the story"):
+
+1. **Pin, don't duplicate.** A lead the director already finds is pinned to the site its fact happened at, rather
+   than adding a finder per site kind. Its arc's reversal goes there, so battlefields, tombs and vaults appear wherever
+   the history put a story.
+2. **Only storied places.** Ruins, battlefields, tombs, watchtowers, vaults, shrines, camps and lairs count. Standing
+   towns, mines, order houses, roads and bridges do not, since a town is where every land's news already happens.
+3. **A ruin is a board job, not a quest of its own.** The nearest town with a living lord took its survivors and asks
+   for relief or a remitted tithe, and the sacker is the target. Rebuilding a ruin stays with Realms 3 (#1421).
+4. **Bounty is a new archetype.** A beast that still raids is the wronged house's bounty, ended by slaying it, by
+   relief for its prey, or by a petition. It is the only new archetype; everything else reuses the shapes.
+5. **Ruins stay rare for now.** Histories raze almost no town because towns outgrow hamlets (#1700). The sack and
+   raze rules were left as they are (they would delete live towns), and the fix is a realm call on #1700.
+
+## Ruins in the history (#1700; 2026-12-01)
+
+Featured 300-year histories left no ruins: towns grew past hamlets before any sack could raze one, and nothing ever
+brought small places back. Calls made with defaults (contract: `docs/lore-generation.md` § "Built in the rules",
+Ruins):
+
+1. **Sackers burn strangers' places too small to hold.** A people that sacks (the Hollowed) burns another people's
+   village or hamlet it sacks, not only a hamlet left under three. Its own people's places, and all towns and cities,
+   are sacked and stand.
+2. **Players' places never burn off-screen.** A player's town, a town near players and a chartered town are spared,
+   as beasts already spare them.
+3. **Survivors go back after a generation.** Twenty years after the fall, the realm that still holds the land
+   resettles it, full or not, before reaching for new land, under the barony it kept.
+4. **No one builds on a ruin within memory.** For 30 years (the director's memory) settlers take another free site,
+   so a fresh ruin stays a place to find, and they never build where a living beast dens. A forgotten ruin is a site
+   like any other, and the first a realm goes back to on its own land. The first cut, which never built on any ruin,
+   kept 15 heirlooms on `RealmHistoryTest`'s seed 1 (47 with no #1700 rules; the test wants 20 to 80) and left featured
+   seeds 1 to 3 no ruin under 30 years old.
+5. **The target is a handful.** Featured seeds 1 to 3 (40 lands, 300 years) each leave 3 to 15 ruins, and at least
+   one has a ruin within the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
+   Histories are chaotic: over featured seeds 1 to 16, the probe's version of these rules left 3 to 15 ruins on 10
+   seeds, fewer than 3 on the other 6 and never more than 9, and 6 seeds had one within 30 years.
+
+## RimWorld in Exile AI: one pace, riches, breaks, pasts (#1718-#1721; 2026-12-01)
+
+Ian, 1 Dec: "another major inspiration for narrative and story telling here is Rimworld btw". His cards: **one
+storyteller for every world**; threats grow with **wealth too, eased by losses**; the storyteller times **all people's
+doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Calls made with defaults (contract:
+`docs/exile-ai.md` § "RimWorld's part"):
+
+1. **Wealth is what the town holds.** Its treasury, and its stock above its own four-day target. A player's pack,
+   chests and bank never count, and a full larder is not riches. On a log curve, at most full smoke's weight.
+2. **The storyteller only holds.** Pressure, chances and plots decide what wants to come; the pace says "not yet",
+   and only before a herald or a sign. Weather, plague, Starfalls and beasts are read, never timed.
+3. **Tension is per town, in seen days.** Everyone in a town shares it, a party on the road carries its own, and days
+   nobody is near don't count.
+4. **A rest of five days, ten after two blows; then the odds climb a tenth a day to half again.** Tuned in #1718.
+5. **Hurt heals in 14 seen days, 7 with relief met**, so bringing relief is also what brings the town's nerve back.
+6. **No break kills or breaks a block.** A fist fight wounds, drinking stops at half the stock, and nobody leaves
+   without a word: walking out replaces Commons' silent move for folk Legends knows.
+7. **A past is two real facts or none.** Nobody's history is invented, and a player's own past stays their background.
+8. **No new art mechanic.** Memorials, the Calling's relics, storied gear and artifact engravings already show what
+   happened; songs wait on the history's works (#1665).
+9. **Raid leaders with kin in town wait on exile facts (#1665).** Until the ledger holds exiles, a leader is nobody's
+   brother.
+10. **A town just met rests first (#1718).** Its first five seen days bring no raid or herald, so a new base has a
+    breath, and old worlds get it once when they update.
+11. **One trouble counts once (#1718).** A herald, its night and its end are one blow, and the rest starts at the end.
+    A toll the players ring is their own choice: counted, never held.
+12. **Ten sapphires of riches weigh as full smoke (#1719).** Ten topaz draw about 6 of the 40, a sapphire about 21,
+    so two sapphires hoarded bring a band on a hamlet of four. A raid names its biggest draw only.
+
+## The sky over the globe (2026-12-01)
+
+Ian, 1 Dec: "properly model day and night and celestial bodies based on where you are on the sphere", calibrated to
+vanilla's day. His cards: **Foundry pole, start at equinox** and **local sun drives the game**. Calls made with
+defaults (design: `docs/sky.md`):
+
+1. **The world clock is the prime meridian's sun.** Vanilla's day and darkness answer for the place being ticked;
+   anything asked outside a tick gets the prime meridian's, so systems keep working until they move over (#1689).
+2. **Sleep wakes as vanilla's does**: at the last sleeper's own morning, with the sun 12.4° up (vanilla's at 24,000),
+   or at its highest if it climbs no higher; at most a day; a polar night sleeps one day round.
+3. **The moon is no longer opposite the sun**: each phase is 45° of elongation, its lit limb toward the real sun. The
+   moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
+4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
+   the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
+5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+   the first Bellmorn rings a month before the first anniversary.
+6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
+   as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.
+
+## History and Linguistics (#1724; 2026-12-01)
+
+Ian asked for both skills. Calls made with defaults (designs: `docs/history-skill.md`, `docs/languages.md`):
+
+1. **The timeline reads Legends' Chronicle**, not the realm history, which doesn't run in game yet (#1726 puts it on the
+   same page once #1421 lands).
+2. **Standing somewhere gives a glimpse, not the story.** A source tells it whole, and the level turns the ground into a
+   source. The Chronicle book teaches a few lines a day rather than everything at once.
+3. **Towns speak the common tongue.** Only the faction peoples speak their own, so trade, quests and the order's captives
+   (the Archivist, the Mechanist) stay readable. Options: (a) as applied; (b) townsfolk of Starwatch or artificer
+   heritage speak theirs among themselves. Recommend (a) until realms have cultures of their own.
+4. **A tongue is learned by living with it**, with no Linguistics at all; the skill only shortens the road.
+5. **Three lore books are in other tongues**: A Reckoning of the Year (Vigil), Workshop Stoppage and A Measure of Bells
+   (the Order's Cant). Books that point to a place stay in the common tongue.
+6. **The lines people mutter are true** (gifts they want, plans, fears), so understanding them pays.

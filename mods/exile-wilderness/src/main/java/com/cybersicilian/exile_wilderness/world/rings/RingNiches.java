@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
+import com.cybersicilian.exile_wilderness.world.globe.GlobeMap;
 import com.cybersicilian.exile_wilderness.world.rings.ClimateMatch.Niche;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,19 +28,26 @@ final class RingNiches {
 
     /**
      * Niches of every biome seen on a square grid of {@code spacing} blocks out to {@code radius} round (0, 0). Rows
-     * are sampled in parallel: the climate map is safe to read from many threads, as chunk generation does.
+     * are sampled in parallel: the climate map is safe to read from many threads, as chunk generation does. With a
+     * sphere (radius above nought) each column weighs the ball area it stands for ({@link #weight}, #1639), so the
+     * rim's crowded columns count no more than the ball they cover; past the pole, none.
      */
     static Map<Holder<Biome>, Niche> sample(BiomeSource source, Climate.Sampler sampler, int radius, int spacing,
-                                            Predicate<Holder<Biome>> counted) {
+                                            double sphereRadius, Predicate<Holder<Biome>> counted) {
         int n = radius * 2 / spacing + 1;
         Map<Holder<Biome>, double[]> sums = IntStream.range(0, n).parallel().mapToObj(i -> {
             Map<Holder<Biome>, double[]> row = new HashMap<>();
             int x = -radius + i * spacing;
             for (int z = -radius; z <= radius; z += spacing) {
+                double w = weight(x, z, sphereRadius);
+                if (w <= 0) {
+                    continue;
+                }
                 for (int y : HEIGHTS) {
                     Holder<Biome> b = source.getNoiseBiome(x >> 2, y >> 2, z >> 2, sampler);
                     if (counted.test(b)) {
-                        add(row.computeIfAbsent(b, k -> new double[ClimateMatch.DIMS + 1]), sampler.sample(x >> 2, y >> 2, z >> 2));
+                        add(row.computeIfAbsent(b, k -> new double[ClimateMatch.DIMS + 1]),
+                                sampler.sample(x >> 2, y >> 2, z >> 2), w);
                     }
                 }
             }
@@ -75,13 +83,22 @@ final class RingNiches {
         }));
     }
 
-    private static void add(double[] s, Climate.TargetPoint p) {
-        s[ClimateMatch.TEMPERATURE] += Climate.unquantizeCoord(p.temperature());
-        s[ClimateMatch.HUMIDITY] += Climate.unquantizeCoord(p.humidity());
-        s[ClimateMatch.CONTINENTALNESS] += Climate.unquantizeCoord(p.continentalness());
-        s[ClimateMatch.EROSION] += Climate.unquantizeCoord(p.erosion());
-        s[ClimateMatch.WEIRDNESS] += Climate.unquantizeCoord(p.weirdness());
-        s[ClimateMatch.DIMS] += 1;
+    /**
+     * How much ball a map column stands for, against one at the centre: k = sin(r/R)/(r/R) (GlobeMap.areaScale), so
+     * a grid even on the map gives shares by ball area; nought past the pole, where the map folds back over it. 1 on a
+     * flat map (no sphere).
+     */
+    static double weight(double x, double z, double sphereRadius) {
+        return sphereRadius > 0 ? GlobeMap.areaScale(Math.hypot(x, z), sphereRadius) : 1;
+    }
+
+    private static void add(double[] s, Climate.TargetPoint p, double w) {
+        s[ClimateMatch.TEMPERATURE] += w * Climate.unquantizeCoord(p.temperature());
+        s[ClimateMatch.HUMIDITY] += w * Climate.unquantizeCoord(p.humidity());
+        s[ClimateMatch.CONTINENTALNESS] += w * Climate.unquantizeCoord(p.continentalness());
+        s[ClimateMatch.EROSION] += w * Climate.unquantizeCoord(p.erosion());
+        s[ClimateMatch.WEIRDNESS] += w * Climate.unquantizeCoord(p.weirdness());
+        s[ClimateMatch.DIMS] += w;
     }
 
     private static Map<Holder<Biome>, double[]> merge(Map<Holder<Biome>, double[]> a, Map<Holder<Biome>, double[]> b) {

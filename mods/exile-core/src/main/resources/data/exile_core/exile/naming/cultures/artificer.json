@@ -15,7 +15,14 @@
     "houses": ["Aurifex", "Ferrant", "Brassard", "Velarius", "Cassarion", "Torquatus", "Desmorum", "Quellarion",
       "Itharian", "Varanius", "Corvinus", "Helvarion", "Ostrevan", "Braxian", "Fabricant", "Lucanor", "Calderan",
       "Orichal", "Vessaline", "Ambrosian", "Castellan", "Machinor", "Quillon", "Rotarius", "Tessarin", "Gearhart",
-      "Ductilian", "Anvarro", "Cuprian", "Stannard"]
+      "Ductilian", "Anvarro", "Cuprian", "Stannard"],
+    "lands": ["Aurex", "Ferrovel", "Cupranth", "Stannica", "Vitrea", "Argentis", "Plumbara", "Calcorum", "Lapidant",
+      "Petrova", "Fabrica", "Tectorum", "Fulgara", "Luminex", "Castrovel", "Orbisant", "Axion", "Prismara", "Corvant",
+      "Desmora", "Quelex", "Varrant", "Brassan", "Cassiter", "Cinnabrex", "Galenora", "Malachis", "Pyrrhex",
+      "Corundel", "Feldara", "Gypsarum", "Obsidia", "Spathica", "Basaltan", "Ostrevant", "Torvex", "Velantis",
+      "Rhenara", "Ithacor", "Braxant", "Aurelix", "Ferrant", "Vitrosa", "Calcedon", "Lapidor", "Fulgent", "Tectonar",
+      "Orbex", "Axiom", "Petrant", "Corvinex", "Desmarch", "Quellis", "Varenne", "Cuprex", "Argentane", "Plumbis",
+      "Stannex", "Galvant", "Siderum"]
   },
   "parts": {
     "given_female": {"kind": "mix", "of": [
@@ -56,10 +63,18 @@
         {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.55},
         {"parts": ["ius", "ian", "ane", "ex", "arius", "or", "ent", "ant", "ix", "orum", "ard", "ell", "ion", "us"]}]},
       {"weight": 1, "kind": "markov", "corpus": "houses", "order": 2, "min": 5, "max": 11}]},
-    "place": {"kind": "syllabic", "slots": [
-      {"parts": ["Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith"]},
-      {"parts": ["a", "e", "i", "o", "an", "er", "is", "ul", "or"], "chance": 0.55},
-      {"parts": ["ium", "ara", "ex", "ant", "ion", "us", "ith", "orum", "ae", "ent"]}]}
+    "land": {"kind": "mix", "of": [
+      {"weight": 8, "kind": "syllabic", "slots": [
+        {"parts": ["Aur", "Vitr", "Calc", "Lapid", "Petr", "Fabr", "Tect", "Fulg", "Lumin", "Castr", "Orb", "Ax",
+          "Prism", "Cor", "Desm", "Quel", "Var", "Ith", "Brax", "Ostr", "Tor", "Vel", "Cass", "Rhen", "Malach",
+          "Galen", "Obsid", "Octav", "Quint", "Tarqu", "Sever", "Vald", "Corb", "Marn", "Hadr", "Morv", "Dorn", "Vand",
+          "Sarc", "Crest", "Meridi", "Albr", "Cyg", "Halc", "Pell", "Ruthen", "Serrat", "Vesc", "Ordin"]},
+        {"parts": ["an", "er", "is", "ul", "or", "ar"], "chance": 0.2},
+        {"parts": ["ex", "ant", "ara", "ica", "ova", "ix", "ane", "ent", "is", "on", "ia", "ard", "el", "ance", "or",
+          "era", "orin", "ault", "oria", "ine", "esk", "ando"]}]},
+      {"weight": 2, "kind": "markov", "corpus": "lands", "order": 3, "min": 5, "max": 9},
+      {"weight": 1, "kind": "list", "corpus": "lands"}]},
+    "place": {"kind": "derived", "from": "land", "forms": ["%s"]}
   },
   "forms": {
     "person": {"{given} {family}": 10, "{given} {given} {family}": 3}

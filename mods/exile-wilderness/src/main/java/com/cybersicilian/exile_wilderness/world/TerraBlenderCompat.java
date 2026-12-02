@@ -24,6 +24,9 @@ import terrablender.api.VanillaParameterOverlayBuilder;
  * <p>The Foxfire Hollows are a cave biome of their own, overlaid on the vanilla points: deep (from about y 0 down) under
  * mild, fairly wet inland ground, apart from the lush caves' wettest slot and the dripstone caves' far-inland one.
  * Caves pass through the ring layer, so the hollows can lie under any ring; depth and deepslate are their gate.
+ *
+ * <p>Every biome in {@code #exile_wilderness:palette_only} is added at a climate point nothing reaches (PaletteOnly): a
+ * possible biome that the climate map never returns, placed only by the ring layer's slot sharing (#1654).
  */
 public final class TerraBlenderCompat {
     private TerraBlenderCompat() {
@@ -50,7 +53,13 @@ public final class TerraBlenderCompat {
                     .depth(Climate.Parameter.span(0.55F, 1.0F))
                     .build().forEach(point -> overlay.add(point, WildBiomes.FOXFIRE_HOLLOWS));
             overlay.build().forEach(pair -> mapper.accept(pair.mapSecond(key -> SWAPS.getOrDefault(key, key))));
+            registry.getTag(WildBiomes.PALETTE_ONLY).ifPresent(tag -> tag.forEach(biome -> biome.unwrapKey()
+                    .ifPresent(key -> mapper.accept(Pair.of(PALETTE_POINT, key)))));
         }
+
+        /** Past every reachable climate on all six axes, with an offset no real slot pays (PaletteOnly). */
+        private static final Climate.ParameterPoint PALETTE_POINT = Climate.parameters(PaletteOnly.FAR,
+                PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.FAR, PaletteOnly.OFFSET);
 
         /** Our surface biomes in vanilla ones' slots. */
         private static final Map<ResourceKey<Biome>, ResourceKey<Biome>> SWAPS = Map.of(

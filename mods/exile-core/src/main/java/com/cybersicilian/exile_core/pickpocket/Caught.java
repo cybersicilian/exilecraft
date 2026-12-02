@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.pickpocket.PickpocketRules;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.Sight;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
@@ -60,7 +61,7 @@ record Caught(boolean byMark, List<UUID> witnesses) {
             return;
         }
         if (!plant) ExileServices.crimes().report(level, v.blockPosition(),
-                Crime.of(CrimeKind.PICKPOCKET, p.getUUID(), v.getUUID(), value), witnesses);
+                Crime.of(CrimeKind.PICKPOCKET, Characters.id(p), Characters.idOf(v), value), witnesses);
         if (!byMark) return;
         Cue.say(v, Component.translatableWithFallback("exile_core.pickpocket.caught", "Thief!"));
         double weight = grudgeWeight(ExileSkills.bonus(p, PickpocketRules.SKILL + ".grudge_caught"));

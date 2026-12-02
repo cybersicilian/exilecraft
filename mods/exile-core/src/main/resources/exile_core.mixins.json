@@ -103,10 +103,16 @@
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",
     "paint.PistonPaintMixin",
-    "paint.FallingBlockPaintMixin"
+    "paint.FallingBlockPaintMixin",
+    "sky.LevelSkyMixin",
+    "sky.ServerLevelSkyMixin",
+    "sky.ServerPlayerSkyMixin",
+    "sky.BlockEntityTickSkyMixin",
+    "sky.PhantomSpawnerSkyMixin"
   ],
   "client": [
     "AdvancementToastAccessor",
+    "character.SleeperSkinMixin",
     "ExileToastMixin",
     "ActionBarMixin",
     "GrimeTintMixin",
@@ -128,7 +134,9 @@
     "paint.SectionCompilerPaintMixin",
     "paint.BlockFaceCullPaintMixin",
     "paint.BlockEntityRenderDispatcherPaintMixin",
-    "paint.FallingBlockRendererPaintMixin"
+    "paint.FallingBlockRendererPaintMixin",
+    "sky.LevelRendererSkyMixin",
+    "sky.FogRendererSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

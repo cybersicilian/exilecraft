@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.Collection;
@@ -124,7 +125,7 @@ public final class NicheMods {
 
     /** A caravan arrived with these players as its escorts (the road's company, {@code Traveler.escorts()}). */
     public static void caravanArrived(MinecraftServer server, Collection<UUID> escorts) {
-        for (UUID id : escorts) NicheActs.credit(server.getPlayerList().getPlayer(id), CARAVAN, null, 0);
+        for (UUID id : escorts) NicheActs.credit(Characters.awake(server, id), CARAVAN, null, 0);   // escorts are characters
     }
 
     // ---- Musicianship (Immersive Melodies) ------------------------------------------------------------------------
@@ -139,11 +140,16 @@ public final class NicheMods {
 
     // ---- Logistics (Create trains) --------------------------------------------------------------------------------
 
-    /** A scheduled train reached a stop ({@code ScheduleRuntime.destinationReached}): its owner trains. */
+    /**
+     * A scheduled train reached a stop ({@code ScheduleRuntime.destinationReached}): the character who built it trains,
+     * if awake ({@link TrainBuilders}); a sleeper's train runs for nobody's credit.
+     */
     public static void trainStopped(Object scheduleRuntime) {
-        if (!(field(field(scheduleRuntime, "train"), "owner") instanceof UUID owner)) return;
+        Object train = field(scheduleRuntime, "train");
+        if (!(field(train, "owner") instanceof UUID owner)) return;
         MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(owner);
+        UUID id = field(train, "id") instanceof UUID u ? u : null;
+        ServerPlayer p = server == null ? null : Characters.awake(server, TrainBuilders.builder(server, id, owner));
         if (p != null && NicheActs.rationed(p, "train", TRAIN_GAP)) NicheActs.credit(p, TRAIN_STOP, null, 0);
     }
 

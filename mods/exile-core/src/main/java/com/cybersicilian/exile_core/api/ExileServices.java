@@ -18,6 +18,7 @@ public final class ExileServices {
     private static volatile CropTraits cropTraits = CropTraits.NONE;
     private static volatile Sight sight = Sight.PLAIN;
     private static volatile CrimeAccess crimes = CrimeAccess.NONE;
+    private static volatile ChronicleAccess chronicle = ChronicleAccess.NONE;
     private static volatile Function<String, SurfaceMetric> surfaces = d -> SurfaceMetric.FLAT;
 
     private ExileServices() {}
@@ -77,6 +78,14 @@ public final class ExileServices {
     /** Set once by the law (Exile Commons); null turns it back to {@link CrimeAccess#NONE}. */
     public static void installCrimes(CrimeAccess c) {
         crimes = c == null ? CrimeAccess.NONE : c;
+    }
+
+    /** What the world has recorded (docs/history-skill.md); {@link ChronicleAccess#NONE} until Exile Legends installs it. */
+    public static ChronicleAccess chronicle() { return chronicle; }
+
+    /** Exile Legends calls this once at construction; null turns it back to {@link ChronicleAccess#NONE}. */
+    public static void installChronicle(ChronicleAccess c) {
+        chronicle = c == null ? ChronicleAccess.NONE : c;
     }
 
     /**

@@ -1,5 +1,5 @@
 {
-  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells claimed by sites grown over the terrain (geo/Regions: claims cross open ground cheaply and stop at water and steep rises); region_size is the mean site spacing, sites standing from half to one and a half of it apart; never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {land} (the island or land it stands on), {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
+  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells claimed by sites grown over the terrain (geo/Regions: claims cross open ground cheaply and stop at water and steep rises); region_size is the mean site spacing, sites standing from half to one and a half of it apart; never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {land} (the island or land it stands on), {stem}, {name} (its own culture name), {summit} (a summit landmark's own peak); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
   "region_size": 960,
   "region_grid": 9,
   "water_step": 8,
@@ -56,32 +56,39 @@
     }
   },
   "landmark_titles": {
+    "summit_cairn": [
+      "{summit}"
+    ],
+    "storm_watch": [
+      "Storm-Watch on {summit}",
+      "{summit} Storm-Watch"
+    ],
     "observatory": [
-      "The Observatory {on} {region}",
+      "Observatory {on} {region}",
       "{peak} Observatory",
-      "The Starwatch on {peak}",
+      "Starwatch on {peak}",
       "{name} Observatory {on} {region}",
-      "The Observatory on {land}"
+      "Observatory on {land}"
     ],
     "hedge_hut": [
-      "The Hedge House on {river}",
-      "The Hedgewife's Hut {on} {region}",
+      "Hedge House on {river}",
+      "Hedgewife's Hut {on} {region}",
       "{stem} Stilt House"
     ],
     "failed_gate": [
-      "The Failed Gate {on} {region}",
-      "The Broken Gate of {name}",
+      "Failed Gate {on} {region}",
+      "Broken Gate of {name}",
       "{name} Gate under {peak}"
     ],
     "hollowed_watch": [
-      "The Hollowed Watch {on} {region}",
+      "Hollowed Watch {on} {region}",
       "{name} Watch over {river}",
       "{name} Watch on {peak}"
     ],
     "reliquary": [
-      "The Sand Reliquary {on} {region}",
+      "Sand Reliquary {on} {region}",
       "Reliquary of {name}",
-      "The Reliquary under {peak}"
+      "Reliquary under {peak}"
     ],
     "adopted": [
       "{own}",
@@ -89,9 +96,9 @@
       "{own} {on} {region}"
     ],
     "trapper_lodge": [
-      "The Trapper's Lodge {on} {region}",
+      "Trapper's Lodge {on} {region}",
       "{stem} Lodge",
-      "The Fur Post on {river}"
+      "Fur Post on {river}"
     ]
   },
   "discovery_xp": {

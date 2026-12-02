@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.realm.step;
 
+import com.cybersicilian.exile.rules.realm.calc.Crossings;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.calc.Power;
 import com.cybersicilian.exile.rules.realm.calc.Relations;
@@ -120,13 +121,19 @@ public final class Wars {
         return best;
     }
 
+    /** The neighbour's border barony that is weakest as the attacker would meet it, across its crossing. */
     private static Optional<Holding> weakestBorder(Index ix, Holding realm, Holding other) {
         List<LandId> mine = ix.lands(realm);
         Holding best = null;
+        long bestPower = Long.MAX_VALUE;
         for (LandId l : ix.lands(other)) {
             if (mine.stream().noneMatch(m -> ix.geo.adjacent(m, l))) continue;
             Holding b = ix.barony(l).orElseThrow();
-            if (best == null || ix.power(b) < ix.power(best)) best = b;
+            long p = ix.power(b) * Crossings.defence(Crossings.into(ix.geo, l, mine)) / 1000;
+            if (best == null || p < bestPower) {
+                best = b;
+                bestPower = p;
+            }
         }
         return Optional.ofNullable(best);
     }

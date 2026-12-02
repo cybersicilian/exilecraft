@@ -228,7 +228,7 @@ superbwarfare,superbwarfare:mortar_bipod,Mortar Bipod,item,4,steel,superbwarfare
 superbwarfare,superbwarfare:mortar_deployer,Mortar,item,4,"barrel, bipod, base plate",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,indirect fire over the wall
 superbwarfare,superbwarfare:mortar_shell,Mortar Shell,item,4,"steel, explosives, a fuse",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: the mortar's round (sbw/vehicles/mortar.json), also dropped by a drone"
 superbwarfare,superbwarfare:mortar_shell_smoke,Mortar Smoke Shell,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
-superbwarfare,superbwarfare:mortar_shell_wp,Mortar White Phosphorus Shell,item,4,blaze powder (Act 4),superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
+superbwarfare,superbwarfare:mortar_shell_wp,Mortar White Phosphorus Shell,item,4,"steel, white phosphorus (#c:dusts/phosphorus)",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,"Blaze powder swapped for phosphorus: a WP round burns its element (#1631)"
 superbwarfare,superbwarfare:mosin_nagant,Mosin Nagant,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:mosin_nagant_blueprint,Mosin Nagant Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:motor,Motor,item,3,one item: createaddition:electric_motor,,,,merge,datapack,createaddition:electric_motor,one item per material (Almost Unified)
@@ -369,7 +369,7 @@ superbwarfare,superbwarfare:virtual_material_pack,Virtual Material Pack,item,-,c
 superbwarfare,superbwarfare:volt_overload,Volt Overload,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:vorpal_weapon,Vorpal Weapon,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:wheel,Wheel,item,4,wool and iron,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,the Type-63's carriage; vehicles
-superbwarfare,superbwarfare:wp_head,White Phosphorus Warhead,item,4,blaze powder,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
+superbwarfare,superbwarfare:wp_head,White Phosphorus Warhead,item,4,"steel, white phosphorus (#c:dusts/phosphorus)",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,"Blaze powder swapped for phosphorus: a WP round burns its element (#1631)"
 superbwarfare,recipe:superbwarfare:a_10a,A-10 Thunderbolt II,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:ac_130h,AC-130H,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:ah_6,AH-6 Little Bird,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped

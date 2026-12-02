@@ -80,6 +80,11 @@ uniform float nightVision;
 uniform float blindness;
 uniform float darknessFactor;
 uniform float sunAngle;
+// The globe's sky (Exile Core, docs/sky.md): its frame's axes and the celestial pole in world axes; zero off the globe.
+uniform vec3 exileSkyX;
+uniform vec3 exileSkyY;
+uniform vec3 exileSkyZ;
+uniform vec3 exileNorthPole;
 uniform float screenBrightness;
 
 uniform int worldTime;

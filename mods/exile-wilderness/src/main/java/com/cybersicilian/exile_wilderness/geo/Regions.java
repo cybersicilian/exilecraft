@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.RegionSites.Site;
 import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,7 +30,7 @@ public final class Regions {
      * cross into it. Its key sits off the site lattice.
      */
     public static final Region.Key BOUNDARY_SEAS = new Region.Key(Integer.MIN_VALUE, Integer.MIN_VALUE, -1);
-    static final String BOUNDARY_SEAS_NAME = "the Boundary Seas";
+    static final String BOUNDARY_SEAS_NAME = "Boundary Seas";
 
     /** Ground for callers with no terrain: open and level everywhere, so growth is plain weighted distance. */
     private static final Terrain LEVEL = new Terrain() {
@@ -66,6 +67,8 @@ public final class Regions {
     private final Map<Long, Site> owners = new ConcurrentHashMap<>();
     private final Map<Long, Region.Key> claimedKeys = new ConcurrentHashMap<>();
     private final RegionClaims claims;
+    /** The register a build claims names in when no world's is given. */
+    private final NameBook ownNames = new NameBook();
     private final RegionSlivers slivers;
 
     /** As below, on level open ground: sites still stand unevenly, but claims ignore the terrain. */
@@ -114,7 +117,11 @@ public final class Regions {
      * could claim it, which takes a while on a real world: off the main thread, use Geography.keyNow.
      */
     public Region.Key keyAt(int x, int z) {
-        long cell = cells.cellAt(x, z);
+        return keyOf(cells.cellAt(x, z));
+    }
+
+    /** The region a cell ends in, once slivers have folded (cached by cell). */
+    private Region.Key keyOf(long cell) {
         long ck = spread(cell);
         Region.Key k = keys.get(ck);
         if (k == null) {
@@ -223,6 +230,53 @@ public final class Regions {
         return s;
     }
 
+    private static final int[] DI4 = {1, -1, 0, 0};
+    private static final int[] DJ4 = {0, 0, 1, -1};
+
+    /**
+     * The region graph at one region (RegionOutline): its lattice points, flooded from a point of its home run over
+     * every cell that ends in it (so slivers folded into it count), and each lattice step from them into a neighbour.
+     * Reads the terrain only as keyAt does. Empty for the Boundary Seas (they ring the world) and for a region whose
+     * home run was folded into a neighbour.
+     */
+    public RegionOutline outline(Region.Key key) {
+        int pitch = claims.pitch();
+        if (key.equals(BOUNDARY_SEAS)) {
+            return RegionOutline.empty(key, pitch);
+        }
+        RegionClaims.Run run = null;
+        for (long p : claims.points(settledSite(key.sx(), key.sz()), key.ring())) {
+            long cell = cells.cellAt(claims.block(Seeded.unpackX(p)), claims.block(Seeded.unpackZ(p)));
+            if (keyOf(cell).equals(key)) {
+                run = claims.flood(cell, c -> keyOf(c).equals(key));
+                if (!run.points().isEmpty()) {
+                    break;
+                }
+            }
+        }
+        if (run == null || run.points().isEmpty()) {
+            return RegionOutline.empty(key, pitch);
+        }
+        List<RegionOutline.Point> points = new ArrayList<>();
+        Map<Region.Key, List<RegionOutline.Step>> borders = new HashMap<>();
+        for (long p : run.points()) {
+            int i = Seeded.unpackX(p);
+            int j = Seeded.unpackZ(p);
+            int x = claims.block(i);
+            int z = claims.block(j);
+            points.add(new RegionOutline.Point(x, z));
+            for (int d = 0; d < DI4.length; d++) {
+                int ox = claims.block(i + DI4[d]);
+                int oz = claims.block(j + DJ4[d]);
+                Region.Key other = keyOf(cells.cellAt(ox, oz));
+                if (!other.equals(key)) {
+                    borders.computeIfAbsent(other, k -> new ArrayList<>()).add(new RegionOutline.Step(x, z, ox, oz));
+                }
+            }
+        }
+        return new RegionOutline(key, pitch, points, borders);
+    }
+
     /** The site of a region's slot in blocks: {x, z}. */
     public double[] site(int sx, int sz) {
         Site s = settledSite(sx, sz);
@@ -273,12 +327,19 @@ public final class Regions {
         return build(key, terrain, voices, SeaShape.DEFAULT);
     }
 
+    /** As below, the names claimed in this Regions' own register (a test, a tool with no world). */
+    public Region build(Region.Key key, Terrain terrain, Voices voices, SeaShape shape) {
+        return build(key, terrain, voices, shape, ownNames);
+    }
+
     /**
      * Builds a region: its kind from its terrain (a sea's from its shape too: bay, strait, deeps), its name in its
-     * ring's voice, and its highest point if high.
+     * ring's voice, and its highest point if high. Its name and its peak's are claimed in the world's register, so
+     * no other place has them: a region whose first name is taken takes its next draw.
      */
-    public Region build(Region.Key key, Terrain terrain, Voices voices, SeaShape shape) {
+    public Region build(Region.Key key, Terrain terrain, Voices voices, SeaShape shape, NameBook names) {
         if (key.equals(BOUNDARY_SEAS)) {
+            names.reserve("region:boundary_seas", BOUNDARY_SEAS_NAME);
             int[][] probes = cells.boundaryProbes();
             int[] at = probes.length == 0 ? new int[] {0, 0} : probes[0];
             Voice voice = voices.forRing(cells.ringName(cells.ringCount()), seed);
@@ -288,7 +349,7 @@ public final class Regions {
         RegionKind kind = RegionKind.classify(samples, terrain.seaLevel());
         long h = nameHash(key);
         Voice voice = voices.forRing(cells.ringName(key.ring()), h);
-        String stem = stem(key, voices);
+        String first = stem(key, voices);
         long sx = 0;
         long sz = 0;
         int n = 0;
@@ -320,12 +381,18 @@ public final class Regions {
         if (kind == RegionKind.SEA) {
             kind = shape.classify(terrain, cx, cz, size);
         }
-        String name = voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
+        RegionKind as = kind;
+        // The kind is in the owner, so a region the terrain now reads differently is named afresh.
+        NameBook.Named named = names.claim("region:" + key.id() + ":" + as.id, roll -> {
+            String s = roll == 0 ? first : voice.word("stem", Seeded.mix(h, 1000 + roll));
+            return new NameBook.Named(s, voices.name(voice, as.id, s, roll == 0 ? Seeded.mix(h, 2) : Seeded.mix(h, 2000 + roll)));
+        });
+        String stem = named.stem();
         Region.Peak peak = null;
         if (top != null && (kind.high() || top.height() >= terrain.seaLevel() + 70)) {
-            peak = climb(key, terrain, top, voices, voice, stem, Seeded.mix(h, 3));
+            peak = climb(key, terrain, top, voices, voice, stem, Seeded.mix(h, 3), names);
         }
-        return new Region(key, kind, voice.id(), stem, name, cx, cz, peak);
+        return new Region(key, kind, voice.id(), stem, named.name(), cx, cz, peak);
     }
 
     private long nameHash(Region.Key key) {
@@ -374,7 +441,8 @@ public final class Regions {
     }
 
     /** Walks uphill from the highest probe in shrinking steps, staying in the region, and names the top. */
-    private Region.Peak climb(Region.Key key, Terrain terrain, Sample from, Voices voices, Voice voice, String stem, long h) {
+    private Region.Peak climb(Region.Key key, Terrain terrain, Sample from, Voices voices, Voice voice, String stem, long h,
+                              NameBook names) {
         int x = from.x();
         int z = from.z();
         int y = from.height();
@@ -402,6 +470,11 @@ public final class Regions {
         }
         // Half the peaks share their region's stem (Greywether Pike on the Greywether Fells), half have their own.
         String own = Seeded.unit(h) < 0.5 ? stem : voice.word("stem", Seeded.mix(h, 9));
-        return new Region.Peak(Voice.capitalise(voices.name(voice, "peak", own, Seeded.mix(h, 10))), x, y, z);
+        NameBook.Named named = names.claim("peak:" + key.id(), roll -> {
+            String s = roll == 0 ? own : voice.word("stem", Seeded.mix(h, 900 + roll));
+            return new NameBook.Named(s, Voice.capitalise(voices.name(voice, "peak", s,
+                    roll == 0 ? Seeded.mix(h, 10) : Seeded.mix(h, 1900 + roll))));
+        });
+        return new Region.Peak(named.name(), x, y, z);
     }
 }

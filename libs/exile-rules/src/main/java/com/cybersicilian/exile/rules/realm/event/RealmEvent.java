@@ -5,17 +5,24 @@ import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
+import com.cybersicilian.exile.rules.realm.model.Beast;
+import com.cybersicilian.exile.rules.realm.model.Plot;
 import com.cybersicilian.exile.rules.realm.model.Ids.ArtifactId;
+import com.cybersicilian.exile.rules.realm.model.Ids.BeastId;
+import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
 import com.cybersicilian.exile.rules.realm.model.Ids.GrudgeId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Ids.PlotId;
+import com.cybersicilian.exile.rules.realm.model.Ids.SiteId;
 import com.cybersicilian.exile.rules.realm.model.Ids.TownId;
 import com.cybersicilian.exile.rules.realm.model.Ids.WarId;
 import com.cybersicilian.exile.rules.realm.model.Pact;
 import com.cybersicilian.exile.rules.realm.model.PendingSiege;
 import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.model.War;
 
 import java.util.List;
@@ -50,7 +57,7 @@ public sealed interface RealmEvent {
     /** This event as a cause of later ones. */
     default Cause cause() { return new Cause(id(), turn()); }
 
-    enum Death { AGE, PLAGUE, STARFALL, WAR }
+    enum Death { AGE, PLAGUE, STARFALL, WAR, FLOOD, BEAST, MURDER }
 
     enum Outcome { HELD, SACKED, TAKEN, RAZED }
 
@@ -63,8 +70,9 @@ public sealed interface RealmEvent {
     /** What an heirloom was commissioned to mark. */
     enum Occasion { CORONATION, VICTORY, WEDDING, FOUNDING }
 
-    /** How an heirloom left its house: a peace term, a sack, its house's end, or a mishap (fire, flood, a wreck). */
-    enum Loss { SURRENDERED, PLUNDERED, EXTINCTION, MISHAP }
+    /** How an heirloom left its house: a peace term, a sack, its house's end, a mishap (fire, flood, a wreck), or a
+     * thief's plot. */
+    enum Loss { SURRENDERED, PLUNDERED, EXTINCTION, MISHAP, STOLEN }
 
     record HoldingDrift(HoldingId id, int opinion, int lowSeasons, int outgrowSeasons) {}
 
@@ -148,6 +156,42 @@ public sealed interface RealmEvent {
     record HouseEnded(Head head, HouseId house) implements RealmEvent {}
 
     record HouseRaised(Head head, House house, Person founder) implements RealmEvent {}
+
+    /** A place the history leaves: a hamlet's site, its mine, a battlefield, a crypt, a tower. Quiet when the event
+     * that caused it is told (a founding, a death), told when the site is the deed itself (a tower raised). */
+    record SiteMade(Head head, Site site) implements RealmEvent {}
+
+    record SiteFell(Head head, SiteId site, Site.How how) implements RealmEvent {}
+
+    /** A people gives a site its own name (a town taken by another people). */
+    record SiteRenamed(Head head, SiteId site, Site.Name name) implements RealmEvent {}
+
+    /** A beast wakes at its lair (the head names it; the lair is made by this event). */
+    record BeastWoke(Head head, Beast beast) implements RealmEvent {}
+
+    /** A beast falls on a town: {@code dead} of its people, the town razed when it was a hamlet left too few to stand,
+     * the house that held it {@code wronged}, and its people name the beast when it had no name. */
+    record BeastRaided(Head head, BeastId beast, TownId town, Optional<HouseId> wronged, int dead, boolean razed,
+                       Optional<CultureId> named) implements RealmEvent {}
+
+    /** A hero of a wronged house kills a beast at its lair. */
+    record BeastSlain(Head head, BeastId beast, PersonId hero) implements RealmEvent {}
+
+    /** A figure begins a plot (R1b, #1697). Secret: never told; the director and the play side read it. */
+    record PlotHatched(Head head, Plot plot) implements RealmEvent {}
+
+    /** The sign that comes before a strike on a player's house, a season ahead at least (Ian, 2026-12-01). */
+    record PlotSigned(Head head, PlotId plot, Plot.Sign sign) implements RealmEvent {}
+
+    /** A plot strikes. On a figure it is done here (a {@code PersonDied} by murder or an {@code ArtifactMoved} by
+     * theft follows, citing it); on a player's house the play side stages it. */
+    record PlotStruck(Head head, PlotId plot) implements RealmEvent {}
+
+    /** A plot comes to light, before its strike or after: the plot is over and the wronged house swears a grudge. */
+    record PlotFound(Head head, PlotId plot, Plot.Exposure how) implements RealmEvent {}
+
+    /** A plot no one will carry on: its plotter died, its victim died another way, its prize moved on. */
+    record PlotAbandoned(Head head, PlotId plot) implements RealmEvent {}
 
     record Drifted(Head head, List<HoldingDrift> holdings, List<HeatDrift> heats, List<PersonId> folded) implements RealmEvent {}
 }

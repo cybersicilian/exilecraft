@@ -101,7 +101,12 @@ for w in ("twilight_oak", "canopy", "dark", "time", "transformation", "mining", 
           notes="Wave 3: TF wood chests merged into the vanilla chest (Quark's variant chests are cut the same way). Recipes off; the block drops the vanilla chest. FramedBlocks' framed chest gives a chest a look")
 R(T + "darkwood_sapling", 5, "keep", kind="block", notes="Dark forest")
 R(T + "hardened_dark_leaves", 5, "keep", kind="block", notes="Dark forest canopy roof")
-R(T + "dark_oak_banister", 0, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak")
+# Ian, 2026-12-01, by card: the vanilla-wood banisters are looks of Macaw's railing at a Chipped bench (the groups
+# chipped:exile/<wood>_railing, with Dusty Decorations' banisters); bamboo has no railing and stays crafted.
+for _wood in ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "crimson", "warped", "cherry", "vangrove"):
+    R(T + _wood + "_banister", 0, "recipe", gate="A look of the railing: made from it at a Chipped bench", kind="block",
+      station="chipped:carpenters_table", skill="construction",
+      notes="verb: a look of Macaw's railing for its wood (Ian, 2026-12-01, by card); its slab-and-stick recipe is off")
 R(T + "dark_oak_drying_rack", 0, "keep", gate="Logs and string at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak")
 R(T + "canopy_bookshelf", 4, "keep", kind="block", station="exile:carpentry_bench", skill="construction", notes="Only canopy has bookshelves and windows in TF")
 R(T + "rainbow_oak_*", 4, "keep", kind="block", notes="Rainbow oak leaves and sapling (no own wood)")

@@ -1,0 +1,11 @@
+{
+  "_comment": "One sunflower (Ian, 2026-12-01, by card: \"Vanilla's, Spawn's as a crop\"; #1403). Blooming Nature removed vanilla's grass and sunflower patches from sunflower plains and added its own sunflower (additions_sunflower_plains). The grass removals stay; minecraft:patch_sunflower is no longer removed, and Blooming Nature's own sunflower patch (a copy of vanilla's: one chunk in three, 96 tries) is taken out here instead, or the plains would hold two patches. Removals run after additions (NeoForge's phases), so its additions list stays as the mod ships it.",
+  "type": "neoforge:remove_features",
+  "biomes": "minecraft:sunflower_plains",
+  "features": [
+    "minecraft:patch_tall_grass_2",
+    "minecraft:patch_grass_plain",
+    "bloomingnature:flowers/sunflower_plains_sunflower_patch_placed"
+  ],
+  "steps": "vegetal_decoration"
+}

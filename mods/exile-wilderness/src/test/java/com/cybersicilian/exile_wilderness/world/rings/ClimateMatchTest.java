@@ -59,4 +59,17 @@ class ClimateMatchTest {
     void noCandidatesGivesNothing() {
         assertTrue(ClimateMatch.nearest(FOREST, List.<String>of(), k -> FOREST, 3, 0.5).isEmpty());
     }
+
+    @Test
+    void slotSharersAreTheFittingOnesNearestFirst() {
+        // Slot sharing (docs/biome-expansion.md): the swamp's slot takes the wet flats beside it, never the
+        // desert or the snow, and the cap keeps the nearest.
+        Map<String, Niche> n = Map.of("wet_flats", WET_FLATS, "forest", FOREST, "desert", DESERT, "snowy_plains", SNOWY_PLAINS);
+        List<String> sharers = ClimateMatch.within(SWAMP, List.of("desert", "forest", "snowy_plains", "wet_flats"), n::get,
+                ClimateMatch.FITS, 5);
+        assertEquals("wet_flats", sharers.get(0));
+        assertFalse(sharers.contains("desert"));
+        assertFalse(sharers.contains("snowy_plains"));
+        assertEquals(List.of("wet_flats"), ClimateMatch.within(SWAMP, n.keySet(), n::get, ClimateMatch.FITS, 1));
+    }
 }

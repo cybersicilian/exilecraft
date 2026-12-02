@@ -29,6 +29,7 @@ public final class ExileClient {
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init(modBus);
         com.cybersicilian.exile_core.client.perf.PerfClient.init();
+        com.cybersicilian.exile_core.sky.client.ClientSky.init();   // the sky over the camera (docs/sky.md)
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
         com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();

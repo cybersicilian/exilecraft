@@ -1,6 +1,16 @@
 {
-  "_comment": "Tightening pass, fourth round (#1403), the coordinator's own removals. Create Deco's unpack of Create's industrial iron block gave nine industrial iron ingots, which Almost Unified folds into cast iron, while Create's stonecutter makes two of those blocks from one iron ingot: one iron ingot became eighteen cast iron.",
+  "_comment": "Tightening pass, fourth round (#1403), the coordinator's own removals. Create Deco's unpack of Create's industrial iron block gave nine industrial iron ingots, which Almost Unified folds into cast iron, while Create's stonecutter makes two of those blocks from one iron ingot: one iron ingot became eighteen cast iron. Twilight Forest's ten vanilla-wood banisters are looks of Macaw's railing at a Chipped bench, like Dusty Decorations' (Ian, 2026-12-01, by card), so their slab-and-stick recipes go; bamboo has no railing to be a look of and stays crafted, as do the eight Twilight-wood banisters.",
   "remove": [
-    "createdeco:industrial_iron_ingot_from_industrial_iron_block"
+    "createdeco:industrial_iron_ingot_from_industrial_iron_block",
+    "twilightforest:wood/oak_banister",
+    "twilightforest:wood/spruce_banister",
+    "twilightforest:wood/birch_banister",
+    "twilightforest:wood/jungle_banister",
+    "twilightforest:wood/acacia_banister",
+    "twilightforest:wood/dark_oak_banister",
+    "twilightforest:wood/crimson_banister",
+    "twilightforest:wood/warped_banister",
+    "twilightforest:wood/cherry_banister",
+    "twilightforest:wood/vangrove_banister"
   ]
 }

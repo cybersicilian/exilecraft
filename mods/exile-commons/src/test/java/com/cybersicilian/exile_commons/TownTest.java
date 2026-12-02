@@ -45,6 +45,19 @@ class TownTest {
     }
 
     @Test
+    void richesAreWhatATownHoldsAboveItsNeeds() {
+        Settlement s = village(10);
+        s.market.addTreasury(-s.market.treasury());
+        GOODS.all().forEach(c -> s.market.setStock(c.id(), s.target(c)));
+        assertEquals(0, s.riches(GOODS), 1e-9, "at target with an empty treasury");
+        s.market.setStock("grain", 0);
+        assertEquals(0, s.riches(GOODS), 1e-9, "a want takes nothing off another good's hoard");
+        s.market.addTreasury(300);
+        s.market.addStock("tools", 5);
+        assertEquals(300 + 5 * GOODS.require("tools").baseValue(), s.riches(GOODS), 1e-9);
+    }
+
+    @Test
     void aTownsGroundIsAColumnNotASphere() {
         int r = TownGround.RADIUS;
         assertTrue(TownGround.inColumn(0, 0, r - 1, 0));

@@ -143,8 +143,8 @@ class DraftTest {
     @Test
     void theFlawCostsAWholeOffer() {
         Progress p = atLevel(2);
-        Background smith = new Background("smiths_apprentice", "Smith's apprentice", List.of(Skill.SMITHING, Skill.MINING),
-                "wide_quench", "", "burn_scarred", "");
+        Background smith = new Background("smiths_apprentice", "Smith's apprentice", Background.Group.TRADE,
+                List.of(Skill.SMITHING, Skill.MINING), "", "burn_scarred", "");
         assertFalse(p.canBuyOffFlaw(), "no background");
         p.chooseBackground(smith);
         assertTrue(p.discovered(Skill.SMITHING), "a head start counts as found");

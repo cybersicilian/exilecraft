@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
@@ -111,7 +112,7 @@ public class CoinItem extends Item {
             return;
         }
         long value = kind.value * stack.getCount();
-        data.deposit(town.get(), player.getUUID(), value);
+        data.deposit(town.get(), Characters.id(player), value);
         stack.setCount(0);
         // into the town chest: a clink of glass (the balance is the town ledger's to show)
         server.playSound(null, pos, net.minecraft.sounds.SoundEvents.SMALL_AMETHYST_BUD_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);

@@ -8,7 +8,8 @@ const CHIP = { settlement: "settlements", town: "settlements", landmark: "landma
 const NONE = 65534;
 S.mod = store.get("mod", "");
 S.place = null;
-let places = [], H = null;
+let places = [], ranked = [], H = null;
+const RANK = { town: 0, settlement: 1, landmark: 2, structure: 3 }; // who keeps a crowded spot
 
 // ---------------------------------------------------------------- places: the sites as the generator places them, and the towns
 WM.on("load", async (M) => {
@@ -24,6 +25,7 @@ WM.on("load", async (M) => {
   }
   places.forEach((p, i) => { p.i = i; p.r = Math.hypot(p.x, p.z); });
   M.places = places;
+  ranked = places.slice().sort((a, b) => RANK[a.layer] - RANK[b.layer] || a.i - b.i);
   for (const chip of new Set(Object.values(CHIP))) $("#l-" + chip).hidden = !places.some((p) => CHIP[p.layer] === chip);
   const mods = [...new Set(places.filter((p) => p.layer === "structure").map((p) => p.mod))].sort(), sel = $("#l-mod");
   sel.hidden = mods.length < 2;
@@ -46,15 +48,23 @@ function symbol(ctx, layer, x, y, r) {
   if (layer === "town") { ctx.fillStyle = css("--map-halo"); ctx.beginPath(); ctx.arc(x, y, r * .55, 0, Math.PI * 2); ctx.fill(); }
 }
 let spots = [];
-WM.on("labels:under", (L) => { // the symbols, under the region names
+// The symbols, under the region names. A crowd thins out: one symbol to each spot of the screen, the highest rank first
+// (towns, settlements, landmarks, structures), so a whole world's tens of thousands of sites don't bury the land, and
+// zooming in brings the rest back. The spots are fixed to the map, not the screen, so panning doesn't reshuffle them.
+WM.on("labels:under", (L) => {
   spots = [];
   if (!places.length) return;
-  const bpp = WM.M.step / S.s, r = bpp > 40 ? 2.2 : bpp > 12 ? 3 : 4, ctx = L.ctx;
-  for (let n = places.length - 1; n >= 0; n--) { // towns last, on top
-    const p = places[n]; if (!visible(p)) continue;
-    const [x, y] = WM.screen(WM.toGrid(p.x), WM.toGrid(p.z)); if (!L.inView(x, y)) continue;
+  const bpp = WM.M.step / S.s, r = bpp > 40 ? 2.2 : bpp > 12 ? 3 : 4, ctx = L.ctx, cell = 22, taken = new Set(), kept = [];
+  for (const p of ranked) {
+    if (!visible(p)) continue;
+    const gx = WM.toGrid(p.x), gy = WM.toGrid(p.z), [x, y] = WM.screen(gx, gy); if (!L.inView(x, y)) continue;
+    const spot = Math.floor(gx * S.s / cell) * 1e6 + Math.floor(gy * S.s / cell); if (taken.has(spot)) continue;
+    taken.add(spot); kept.push([p, x, y]);
+  }
+  for (let n = kept.length - 1; n >= 0; n--) { // towns last, on top
+    const [p, x, y] = kept[n];
     ctx.lineWidth = 1.5; ctx.strokeStyle = L.halo; ctx.fillStyle = colour(p.layer); symbol(ctx, p.layer, x, y, r);
-    spots.push([p, x, y]);
+    spots.push(kept[n]);
   }
 });
 WM.on("labels", (L) => { // their names, and the place chosen in the ledger

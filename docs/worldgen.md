@@ -496,7 +496,9 @@ about 10,000 blocks radius, and set a world border"). `mods/exile-wilderness` wr
 source at server start (`world/rings/`), and the layout is data: `data/exile_wilderness/rings/overworld.json`.
 
 - **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
-  pick every column as before. The ring layer only filters, so terrain shape never changes.
+  pick every column as before. The ring layer only filters, so terrain shape never changes. A biome in
+  `#exile_wilderness:palette_only` is the exception: the climate map can never return it, so the ring layer's slot
+  sharing is the only thing that places it (#1654, docs/biome-expansion.md § 3).
 - **Rings** (acts confirmed against the ledger, DESIGN-CALLS "world generation: the rings"; the Reaches take no quadrant):
 
   | Ring | Radius | Acts | Brings |
@@ -534,6 +536,13 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   border: swaps that don't fit went from 94% to 3%, snow-for-rain breaks from 545 to 8 (the last resort is now
   snow-safe too; measured again in #632's boot), and frozen-beside-hot pairs are no more than the climate map's own.
   Follow-ups (startup cost, forced Wake anchors): #638.
+- **Slots are shared by ecoregion** (Ian, 2026-12-01, #1653; [biome-expansion.md](biome-expansion.md) § 1). An allowed
+  biome no longer keeps its whole climate slot. Up to six biomes its ring allows, of its kind and within the swap fit
+  of its niche, take turns with it, one per ecoregion (a clump of whole cells about 640 blocks across). So a ring shows
+  all of its palette in patches as large as before, and a region reads as one kind of country. Swaps go by ecoregion
+  too. `#exile_wilderness:own_slot` keeps sub-biomes and one-site showpieces (the Scintillant Sands) to their own slot.
+  `slot_sharing.like` gives a biome the climate map rarely places another's sampled ground. Settings are in the ring
+  data's `slot_sharing`. `tools/worldgen/biome_audit.py` measures the result on a world-map export.
 - **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
   no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
   else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells in its ring, sited in the
@@ -559,7 +568,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   to the ocean on the other side so you can circumnavigate"; 16 chunks; `boundary_sea` in the ring data,
   `world/sea/`). The polar sea round the south pole: from the land's circle (9,763, the pole less 256) out to the
   pole at 10,019, the same width on every bearing. One biome (`exile_wilderness:boundary_sea`, "Boundary Seas": deep
-  ocean's features, darker water) and one named region ("the Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
+  ocean's features, darker water) and one named region ("Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
   the pole brings you back in on the opposite bearing, as far short of it as you went past (`SeaWrap`,
   `GlobeMap.overPole`), still heading the same way on the map, now toward the Foundry: sail due south over the pole
   and you come up due north on the far meridian, and a straight course out from the Foundry comes home from the
@@ -570,10 +579,33 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   - *The coast.* The land falls to the sea over its last 512 blocks: when the overworld loads, `SeaWiring` wires its
     noise again with Tectonic's continentalness (`tectonic:noise/raw_continents`, or vanilla's without Tectonic)
     eased toward deep ocean (`SeaContinents`, a density function type), so heights, roughness, rivers and the biome
-    climate all see the coast, and no land or Tectonic island stands past the circle. In code rather than a data
+    climate all see the coast, and no land or Tectonic island stands past the circle. Two hooks, because the game maps
+    a reference two ways: a function's argument (`SeaHolderMixin`) and a spline's coordinate (`SeaCoordinateMixin`,
+    #1636). Tectonic reads its continents through nine spline coordinates and three arguments; before the second hook,
+    neither the coast, the home land nor the lift reached the height splines. In code rather than a data
     pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
     the land's own lie; the circle itself is always sea.
+  - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land"; then "the wake doesn't have to be
+    all land - in fact, it can even have ocean, it just has to be mostly land"; #1673; designed in h-2b55ea). The same
+    wrap lifts the continentalness round the Foundry, the north pole: within 300 blocks it is at least 0.1 (mid-inland in
+    Tectonic's raw continents, whose coast is near -0.15), and the pull eases off over the next 1,500. Even deep sea is
+    land 600 out; by 900 a middling sea is land and a deep one coast; at the Wake's edge (1,200) deep sea stays sea. So
+    the Foundry stands on land, the Wake is mostly land, and its coasts are the noise's own, not a circle. Ground already higher keeps its own. Lakes and rivers
+    still cut it. `boundary_sea.home` in the ring data (`radius`, `shore`, `continentalness`); `BoundarySea.Home`.
+    The ball's noise drew the Wake mostly sea on both seeds measured (93% within 300 blocks on 7345393490440590965,
+    95% on BC2027), with the Foundry under water.
+  - *More land* (Ian, 2026-12-01: "go for 65% land"). `boundary_sea.sea_share` 0.35 holds the ball at 35% sea on
+    every seed by lifting the continents (docs/globe.md § Land and sea).
   - *Ocean structures* (shipwrecks, ruins, monuments) may stand in the Boundary Seas, as in any deep ocean.
+- **Land structures start on dry land** (Ian, 2026-12-01: "there are a number of places here that can't spawn in
+  water; so you'll need to fix that"). Many mods' structures list broad biome tags (`#c:is_overworld` and the like),
+  so their starts would stand on the open sea, a lake or a river. `DryLand` (run after
+  `Structure.findValidGenerationPoint` by `DryLandMixin`, so generation, `/locate` and the world map agree) refuses a
+  start that stands in or on water (the column's surface above its floor, the start within 8 blocks of either), unless
+  the structure belongs there: every biome it may stand in is ocean, river, shore or marsh (`LevelTerrain`); or it is
+  tagged `#exile_wilderness:starts_on_water` (ships, sea islands, bridges, swamp huts, ice structures whose biome
+  lists also name land); or it is an Exile landmark or sky island, which site themselves. Starts far below the water
+  (dungeons under the sea) or far above it (sky islands) are untouched.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's overworld border to
   a square 1,024 blocks past the pole (11,043 each way) once the server has started: a backstop for what drifts, its
   wall never seen, since players cross the pole first. A border set with `/worldborder` is left alone, save the land-sized one
@@ -641,7 +673,7 @@ share a plan but never the same ruin. Each copy picks the highest dry ground nea
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
 brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
 The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
-"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, named
+"Aelaris Observatory" or "Observatory at Serwen". Each copy also generates a founder and a last keeper, named
 by Exile Core's name engine in the same culture (`docs/naming.md`), and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
@@ -668,6 +700,12 @@ Ledger mark (#130).
 | Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
 | Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
 | Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
+| **Summit cairn** (built) | The Welkin (2) | Great peaks above the clouds | Settler | One per great peak, named for it; a flag, a sign with its height, the Summit Register a party signs (`docs/welkin.md`, "Summits") |
+| **Storm-watch** (built) | The Welkin (5) | Broad summits above the clouds | Artificer | Its rod is a place to call the Gale Orrery; pin footings and a fallen ring arc. No loot |
+
+**Summits.** A landmark structure with a `summit` field skips the ring placement and the highest-dry-ground search:
+it stands on the top block of the summit its chunk owns, and takes the peak's name for `{summit}` in its sited titles
+(`SummitSite`, `SummitSearch`). The Welkin's cairns and storm-watches use it; any kind can.
 
 **Changing (2026-12-01):** landmarks become sites the history makes (`docs/lore-generation.md`). Each is founded
 where its feature is (a peak, a ford, a coast, a crater) and the ring sets its era and act; its founder, keeper,
@@ -731,8 +769,21 @@ more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing
 Ian (2026-11-29): "In the world gen, I'd like geography to have generated names and regions, just to make it feel
 alive, and have villages, landmarks, etc., key off of terrain and the names. Rivers should have names, etc." (#485)
 
-The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
-from the seed alone, so nothing is saved and every player sees the same map.
+The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position is
+drawn from the seed, and every player sees the same map.
+
+- **One name, one place; no articles** (Ian, 2026-12-01: "many of the locations are prefixed with 'the'. I don't like
+  that. Also make sure there are no duplicate location names"). No form starts with "the": a sea is "Marl Sea", a
+  river "Ashbourne" or "Aelys", the outer water "Boundary Seas", a landmark "Observatory on Greywether Pike".
+  Every namer claims its name in the server's register, `geo/NameBook` (regions and peaks, lands, rivers and lakes
+  traced or planned, landform sites, landmark and capital titles, adopted structures, a founded town's name): a place
+  whose draw another place already holds (case and spacing aside) takes its next draw, and past 48 draws a numeral
+  ("Oak Skerry II"). Founded towns' names are kept out of new draws, and a town's offered names leave out any a place
+  holds. Owners carry the feature's kind, so a region the terrain reads differently is named afresh. The register is
+  the one thing saved: `world/places/NameLedger` keeps it with the overworld, loaded before anything is named, so a
+  place keeps its name across restarts whatever order places are found in. On the 2026-12-01 BC2027 export, before
+  this, 694 of the 970 lands and waters began with "the" and 60 names repeated (Lake Cassium three times).
+  `NameBookTest`, `UniqueNamesTest`.
 
 - **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
   and it never crosses a ring. The regions are irregular on purpose (#1420), so they can carry baronies
@@ -759,16 +810,16 @@ from the seed alone, so nothing is saved and every player sees the same map.
     `settlementNamesNow`, which answer from the cache or queue the work.
 
   Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
-  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
-  Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
+  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "Sedge Fells", "Yarrow Vale" and "Rowan Fells" in the
+  Wake; "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
   - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
     `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
     Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
-    **strait** ("the Wether Sound", "the Kyle of Ash", "the Strait of Oris", "Fretum Corant"); land on eleven or more
-    bearings opening one way is a **bay** ("Kettle Bay", "the Marl Firth", "the Gulf of Ys", "Sinus Velex"); land on
-    three or fewer is the open **deeps** ("the Crow Main", "the Deeps of Thal", "Oceanus Brax"); the rest stay a
-    **sea** ("Rush Water", "the Hollin Flow", "the Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
+    **strait** ("Wether Sound", "Kyle of Ash", "Strait of Oris", "Fretum Corant"); land on eleven or more
+    bearings opening one way is a **bay** ("Kettle Bay", "Marl Firth", "Gulf of Ys", "Sinus Velex"); land on
+    three or fewer is the open **deeps** ("Crow Main", "Deeps of Thal", "Oceanus Brax"); the rest stay a
+    **sea** ("Rush Water", "Hollin Flow", "Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
     2026-12-01 export of seed 7345393490440590965 the 210 sea regions read as 147 seas, 30 straits, 26 bays and 7
     deeps. The kinds are `RegionKind` BAY, STRAIT and DEEPS beside SEA (`kind.water()`), so discovery, maps and the
     Ledger treat them as seas.
@@ -781,20 +832,20 @@ from the seed alone, so nothing is saved and every player sees the same map.
   (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid
   misses, on an 8-block one, and takes its name from its smallest sample, so it has one name wherever you land.
   Its size class names it in its ring's voice (`landmass.sizes` in `overworld.json`, forms in `voices.json`):
-  - a **skerry** under 0.05 km2 ("Ash Skerry", "the Tooth of Lumis", "Scopulus Vex");
-  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "the Pearl of Selion", "Insula Corus Minor");
-  - an **isle** under 3 ("the Isle of Brack", "Otter Isle", "Insula Cororum");
+  - a **skerry** under 0.05 km2 ("Ash Skerry", "Tooth of Lumis", "Scopulus Vex");
+  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "Pearl of Selion", "Insula Corus Minor");
+  - an **isle** under 3 ("Isle of Brack", "Otter Isle", "Insula Cororum");
   - an **island** under 15 ("Caeris", "Seraeth", "Insula Velara");
-  - a **land** past that ("Terra Braxent", "the Cinder Mainland", "Greywetherland").
+  - a **land** past that ("Terra Braxent", "Cinder Mainland", "Greywetherland").
 
   The 2026-12-01 export had land on 30% of the disc: 3 lands (43, 21 and 15 km2), 5 islands, 15 isles, 47 islets
   and some hundreds of skerries; the biggest trace is about 10,000 samples. `Geography.landAt`, `landNow` (never
   waits) and `landWithin` answer it. Landing on an islet or bigger for the first time is a discovery (`land/isle`
   and so on, `discovery_xp` kind `land`); maps letter land that covers a hundredth of the map or more
-  (`Label.LAND`); `{land}` is a landmark-title token ("The Observatory on the Isle of Stan"); and
+  (`Label.LAND`); `{land}` is a landmark-title token ("Observatory on Isle of Stan"); and
   `/exile_wilderness places` lists the land round you.
 - **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from
-  its smallest sample, so it keeps one name ("the Crowlingbrook", "the Ysilara") from source to sea, wherever you
+  its smallest sample, so it keeps one name ("Crowlingbrook", "Ysilara") from source to sea, wherever you
   meet it. A lake is a small run of still water that closes (a run bigger than the cap is open sea, which the coast
   regions name instead). A trace is capped (20,000 samples), and `/exile_wilderness places` notes a river that runs on
   past it.
@@ -804,11 +855,11 @@ from the seed alone, so nothing is saved and every player sees the same map.
     coast, a hythe; in a wood, a ley.
   - The name is fixed at the village's start, so the discovery title and Commons' town agree: Exile Commons takes the
     namer over IMC (`settlement_names`) and falls back to `TownNames`.
-  - *Landmarks* take their title from their site when their kind has sited titles: "The Observatory on the Greywether
-    Fells", "Harrowling Knott Observatory", "The Hedge House on the Ashbourne". Founder and keeper are drawn as
+  - *Landmarks* take their title from their site when their kind has sited titles: "Observatory on Greywether
+    Fells", "Harrowling Knott Observatory", "Hedge House on Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
-    "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    "Stronghold on Sedge Fells", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
   - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
     word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy

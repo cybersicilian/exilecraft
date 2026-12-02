@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.globe;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
@@ -236,5 +237,35 @@ class SphereFieldTest {
 
     private static double sq(double v) {
         return v * v;
+    }
+
+    /** #1637: a block column's point is remembered per thread, and is always the column's own point. */
+    @Test
+    void aBlockColumnsPointIsRememberedAndAlwaysItsOwn() throws InterruptedException {
+        Random random = new Random(1637);
+        int[] xs = new int[200];
+        int[] zs = new int[200];
+        for (int i = 0; i < xs.length; i++) {
+            xs[i] = random.nextInt(22086) - 11043; // the world border round the Foundry, past the pole included
+            zs[i] = random.nextInt(22086) - 11043;
+        }
+        for (int i = 0; i < 2000; i++) {
+            int k = random.nextInt(xs.length);
+            double radius = random.nextInt(8) == 0 ? OVERWORLD / 4 : OVERWORLD; // a lower layer's ball now and then
+            double[] p = SphereField.point(xs[k], zs[k], radius);
+            assertArrayEquals(SphereField.point((double) xs[k], (double) zs[k], radius), p, 0);
+            assertSame(p, SphereField.point(xs[k], zs[k], radius), "the same column again is remembered");
+        }
+        double[] here = SphereField.point(100, 200, OVERWORLD);
+        double[][] there = new double[1][];
+        Thread other = new Thread(() -> there[0] = SphereField.point(100, 200, OVERWORLD));
+        other.start();
+        other.join();
+        assertArrayEquals(here, there[0], 0);
+        assertTrue(here != there[0], "each thread remembers its own column");
+        double[] held = SphereField.point(5, 5, OVERWORLD);
+        double[] copy = held.clone();
+        SphereField.point(6, 5, OVERWORLD);
+        assertArrayEquals(copy, held, 0, "a point still held is not overwritten by the next column");
     }
 }

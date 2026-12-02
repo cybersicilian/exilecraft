@@ -58,6 +58,112 @@ IRISES: dict[str, list[str]] = {
     "brown": ["2e1c10", "4a3020"], "blue": ["2a4a78", "3c6aa0"], "green": ["2f5a36", "467a4a"],
 }
 
+# Sleepers' species palettes (docs/characters.md, The Look page): tone -> (species, ramp). Species not listed here
+# wear the common SKIN_TONES. Each species' eyes are SPECIES_EYES; the irises beyond townsfolk's three are SPECIES_IRISES.
+SPECIES_TONES: dict[str, tuple[str, list[str]]] = {
+    "moss": ("mosskin", ["2c3a1e", "3a4c28", "4a5e32", "5a723e", "6c864a", "7e9a58"]),
+    "lichen": ("mosskin", ["3c4430", "50583e", "646e4e", "7a845e", "909a70", "a6b084"]),
+    "fern": ("mosskin", ["1e3a22", "284a2c", "345e38", "407246", "4e8654", "5e9a64"]),
+    "brass": ("wrought", ["4e3410", "6e4c18", "8e6622", "b08432", "cca448", "e4c264"]),
+    "copper": ("wrought", ["4a2214", "6a3420", "8a4a2c", "a8603a", "c27a4c", "d89466"]),
+    "gunmetal": ("wrought", ["2e3034", "44474c", "5c6066", "767a80", "90949a", "aeb2b8"]),
+    "tide": ("tidekin", ["1a3a44", "244c58", "2e5e6c", "3a7280", "488694", "589aa8"]),
+    "kelp": ("tidekin", ["1e3a30", "284c3e", "325e4c", "3e725c", "4c866c", "5c9a7e"]),
+    "pearl": ("tidekin", ["5e6a72", "76848c", "8e9ea6", "a6b6be", "bccad0", "d0dce2"]),
+    "starlit": ("starborn", ["4a4060", "5e5478", "746a90", "8a82a8", "a29abe", "bab4d4"]),
+    "moonpale": ("starborn", ["6a6e7a", "848894", "9ea2ae", "b6bac4", "cccfd8", "e0e2ea"]),
+    "dawn": ("starborn", ["7a5a5a", "946e6e", "ae8686", "c69e9c", "dab6b2", "eacac6"]),
+    "ash": ("duskfolk", ["2e2c30", "3e3c42", "504e56", "62606a", "76747e", "8a8892"]),
+    "dusk": ("duskfolk", ["2c2438", "3a304a", "4a3e5c", "5a4c6e", "6c5c80", "7e6e92"]),
+    "umber": ("duskfolk", ["2e2018", "3e2c22", "50382c", "624638", "76564a", "8a685a"]),
+    "cinder": ("cinderborn", ["1a1414", "2a1e1c", "3c2824", "4e322c", "623e34", "784a3c"]),
+    "ember": ("cinderborn", ["3a120c", "541a10", "702414", "8c3018", "a83e1e", "c24e26"]),
+    "slag": ("cinderborn", ["2a2a2a", "3a3634", "4c4442", "5e5450", "72645e", "86766e"]),
+    "granite": ("graven", ["3a3838", "4e4a4a", "625e5c", "787270", "8e8884", "a49e98"]),
+    "sandstone": ("graven", ["5e4a30", "7a603e", "96784e", "b09060", "c6a874", "d8bc88"]),
+    "basalt": ("graven", ["1c1e22", "26292e", "32363c", "3e434a", "4c525a", "5c626a"]),
+    "quartz": ("shardborn", ["7a7480", "948e9a", "aea8b4", "c6c2cc", "dad6e0", "eceaf2"]),
+    "amethyst": ("shardborn", ["3a2450", "4c3068", "603e80", "764e98", "8c60ae", "a274c4"]),
+    "jade": ("shardborn", ["1e4a3a", "28604c", "34765e", "428c72", "52a286", "64b89a"]),
+    "abyss": ("deep_one", ["142430", "1c3240", "26404e", "30505e", "3c606e", "4a7280"]),
+    "brine": ("deep_one", ["24382a", "304a36", "3e5c44", "4c6e52", "5c8062", "6e9474"]),
+    "rust": ("kobold", ["4a2010", "642c16", "7e3a1e", "984a28", "b05c34", "c47042"]),
+    "ochre": ("kobold", ["5a3e12", "76521a", "926824", "aa7c2e", "c0903a", "d2a448"]),
+    "clay": ("umvuthana", ["3c1e14", "522a1c", "683826", "7e4632", "94563e", "a8684c"]),
+    "ebony": ("umvuthana", ["1e1410", "2a1c16", "38261e", "463026", "543c30", "62483a"]),
+    "pink": ("piglin", ["7a3a3a", "944a48", "ae5e5a", "c4746e", "d68a82", "e6a098"]),
+    "bristle": ("piglin", ["5a3a26", "744c32", "8e5e40", "a6724e", "ba865e", "cc9a70"]),
+    "void": ("endling", ["0e0a12", "16101c", "201828", "2a2034", "362a42", "423450"]),
+    "warp": ("endling", ["1a1030", "241844", "302258", "3c2c6c", "4a3880", "5a4694"]),
+    "pallid": ("illager", ["4a4e52", "5e6268", "74787e", "8a8e94", "a0a4a8", "b4b8bc"]),
+    "sallow": ("illager", ["5a5446", "746c5a", "8e866e", "a69e84", "bcb49a", "d0c8ae"]),
+    # the second sixteen (#1707); append, never insert: a body's noise is seeded by its tone's place here
+    "tabby": ("grimalkin", ["4a3018", "664422", "82582e", "9c6e3c", "b4864e", "c89e66"]),
+    "smoke": ("grimalkin", ["2e3036", "40444c", "545860", "686e76", "7e848c", "949aa2"]),
+    "calico": ("grimalkin", ["8a6a50", "a68466", "c09e7e", "d4b698", "e4ccb2", "f0dec8"]),
+    "plume": ("aerieborn", ["2a2e3e", "383e54", "48506a", "5a6480", "6e7a96", "8490aa"]),
+    "down": ("aerieborn", ["8e8674", "a69e8a", "bcb4a0", "d0c8b6", "e0dacc", "eeeae0"]),
+    "kestrel": ("aerieborn", ["4e2c16", "6c4020", "8a562c", "a46c3c", "ba8450", "ce9c68"]),
+    "reed": ("marshling", ["3a4418", "4e5a22", "62702c", "78883a", "8e9e4c", "a4b464"]),
+    "bogwater": ("marshling", ["1e3426", "2a4634", "365a42", "446e52", "548264", "669678"]),
+    "treefrog": ("marshling", ["1a5020", "246a2a", "308436", "409c46", "56b25a", "72c674"]),
+    "roan": ("aurochs", ["3e1e14", "562c1e", "6e3c2a", "864e38", "9c6248", "b2785c"]),
+    "dun": ("aurochs", ["5a4a34", "746044", "8c7656", "a48e6c", "baa484", "ceba9c"]),
+    "pitch": ("aurochs", ["161414", "221e1e", "302a2a", "3e3838", "4c4646", "5c5656"]),
+    "adder": ("coilkin", ["24301a", "324224", "425630", "546a3e", "687e50", "7e9266"]),
+    "coral": ("coilkin", ["5a1a14", "782820", "963a2e", "b04e40", "c66656", "d88070"]),
+    "sand_viper": ("coilkin", ["5e4a2a", "7a6238", "947a48", "ac925c", "c2a872", "d6be8c"]),
+    "wyrm_red": ("drakekin", ["4a100c", "661a14", "82261e", "9c342a", "b44838", "c8604c"]),
+    "wyrm_green": ("drakekin", ["123a26", "1c4e34", "286444", "367a56", "48906a", "5ea680"]),
+    "wyrm_white": ("drakekin", ["6a7278", "848c92", "9ea6aa", "b6bec2", "ccd2d6", "e0e6e8"]),
+    "octopus": ("mantlefolk", ["54202c", "70303e", "8c4250", "a65664", "bc6c7a", "d08692"]),
+    "cuttle": ("mantlefolk", ["4a4038", "62564c", "7a6e62", "928678", "a89c8e", "beb4a6"]),
+    "ink": ("mantlefolk", ["141826", "1e2436", "2a3248", "38425a", "48546e", "5a6682"]),
+    "carapace": ("myrmid", ["2a140c", "3c2014", "50301e", "66422a", "7c5638", "926c4a"]),
+    "chitin": ("myrmid", ["0e1014", "181c22", "242a32", "323a44", "424c58", "54606e"]),
+    "honeypot": ("myrmid", ["6a3e0c", "8a5614", "a87020", "c28a32", "d8a44c", "e8be6c"]),
+    "wrappings": ("barrowkin", ["6a6048", "847a5e", "9c9276", "b4aa8e", "c8c0a6", "dad4be"]),
+    "bog_tan": ("barrowkin", ["2a1c10", "3c2a18", "503a24", "664c32", "7c6044", "927658"]),
+    "wan": ("gravewoken", ["4a5254", "5e686a", "748082", "8c9898", "a4b0b0", "bcc6c6"]),
+    "lividity": ("gravewoken", ["3a3442", "4e4658", "645c70", "7c7288", "948a9e", "aca4b4"]),
+    "fog": ("smokeborn", ["5a5e64", "70747a", "868a90", "9ca0a6", "b2b6bc", "c8ccd0"]),
+    "char": ("smokeborn", ["18161a", "262228", "363038", "48404a", "5c525e", "726674"]),
+    "blue_smoke": ("smokeborn", ["1e2a4a", "2c3a60", "3c4e78", "506490", "667ca6", "8094ba"]),
+    "hellred": ("fellborn", ["3a0c14", "54141e", "70202a", "8c2e38", "a64048", "bc565c"]),
+    "bruise": ("fellborn", ["241a30", "342642", "463456", "5a446a", "70567e", "866a92"]),
+    "bile": ("fellborn", ["34360e", "484a16", "5e6020", "76782e", "8e903e", "a6a854"]),
+    "fen": ("fenhulk", ["24361a", "324a24", "425e30", "547440", "688a52", "7ea068"]),
+    "peat": ("fenhulk", ["1e1a12", "2e281c", "403828", "544a36", "685e46", "7e725a"]),
+    "tor": ("torfolk", ["3e4650", "525c66", "66727e", "7c8894", "949eaa", "acb6c0"]),
+    "heather": ("torfolk", ["4a2c3e", "624054", "7a546a", "926a80", "a88296", "be9cac"]),
+    "redclay": ("torfolk", ["4a1e12", "642c1c", "7e3e2a", "96523a", "ac684c", "c08062"]),
+    "jackal": ("scentfolk", ["4a3a20", "644e2c", "7e653a", "987c4c", "b09462", "c6ac7c"]),
+    "brindle": ("scentfolk", ["2e2016", "42301f", "58422c", "70563c", "886c4e", "a08464"]),
+    "anvil": ("runehand", ["34302e", "484240", "5e5654", "766c68", "8e847e", "a69c96"]),
+    "ruddy": ("runehand", ["6a342a", "864838", "a25e4a", "bc765e", "d09076", "e0aa90"]),
+}
+
+SPECIES_IRISES: dict[str, list[str]] = {
+    "amber": ["7a4a10", "b07418"], "grey": ["4a4e52", "70767c"], "violet": ["4a2a78", "7a52b4"],
+    "ember": ["b03a10", "f08a28"], "pale": ["9aa4a8", "dce4e8"], "gold": ["8a6a10", "dcb432"],
+    "sea": ["1a5a5a", "2c9890"], "void": ["6a1a9a", "d27cf8"], "red": ["6a1010", "b02424"],
+    "lamp": ["b08a18", "fae27a"], "glass": ["5a8aa0", "b8d8e6"],
+}
+
+SPECIES_EYES: dict[str, list[str]] = {
+    "mosskin": ["amber", "green"], "wrought": ["lamp", "glass"], "tidekin": ["sea", "pale"],
+    "starborn": ["violet", "pale"], "duskfolk": ["pale", "amber"], "cinderborn": ["ember", "gold"],
+    "graven": ["amber", "grey"], "shardborn": ["violet", "sea"], "deep_one": ["sea", "gold"],
+    "kobold": ["gold", "red"], "umvuthana": ["brown", "amber"], "piglin": ["brown", "red"],
+    "endling": ["void", "violet"], "illager": ["grey", "brown"],
+    "grimalkin": ["gold", "green"], "aerieborn": ["gold", "grey"], "marshling": ["amber", "gold"],
+    "aurochs": ["brown", "red"], "coilkin": ["amber", "green"], "drakekin": ["ember", "gold"],
+    "mantlefolk": ["sea", "pale"], "myrmid": ["violet", "red"], "barrowkin": ["lamp", "pale"],
+    "gravewoken": ["glass", "pale"], "smokeborn": ["ember", "lamp"], "fellborn": ["red", "void"],
+    "fenhulk": ["amber", "red"], "torfolk": ["grey", "gold"], "scentfolk": ["amber", "brown"],
+    "runehand": ["blue", "grey"],
+}
+
 # Mid tone each hair colour should land on; the tint is mid over the grey ramp's mid (0x94).
 HAIR_COLOURS: dict[str, tuple[str, int]] = {
     "black": ("2a201c", 5), "dark_brown": ("43302a", 6), "brown": ("644430", 6), "chestnut": ("7e4a2c", 4),
@@ -66,8 +172,15 @@ HAIR_COLOURS: dict[str, tuple[str, int]] = {
 }
 
 
+# Hair colours sleepers may also pick (never townsfolk): mid tone each should land on.
+SLEEPER_HAIR_COLOURS: dict[str, str] = {
+    "moss_green": "4a6a30", "kelp": "2a6a5a", "frost": "7a8e9a", "flame": "c8401c", "violet": "6a3a8a",
+    "midnight": "2a3460",
+}
+
+
 def hair_tint(name: str) -> str:
-    mid = HAIR_COLOURS[name][0]
+    mid = HAIR_COLOURS[name][0] if name in HAIR_COLOURS else SLEEPER_HAIR_COLOURS[name]
     return "".join(f"{min(255, round(int(mid[i:i + 2], 16) / 0x94 * 255)):02x}" for i in (0, 2, 4))
 
 

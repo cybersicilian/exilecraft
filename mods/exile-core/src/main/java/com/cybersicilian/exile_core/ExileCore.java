@@ -40,6 +40,8 @@ public final class ExileCore {
         ExileAttachments.TYPES.register(modBus);
         com.cybersicilian.exile_core.world.update.WorldUpdates.init(modBus);
         com.cybersicilian.exile_core.lore.LoreBooks.init(modBus);
+        com.cybersicilian.exile_core.tongue.Hearing.init(modBus);   // Linguistics: who understands whom (docs/languages.md)
+        com.cybersicilian.exile_core.history.History.init(modBus);   // the History skill and its timeline (docs/history-skill.md)
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); e.register(com.cybersicilian.exile_core.body.continence.ContinenceGameTest.class); e.register(com.cybersicilian.exile_core.power.PowerGameTest.class); e.register(com.cybersicilian.exile_core.vanity.VanityGameTest.class); });
         Alchemy.init(modBus);
@@ -55,6 +57,7 @@ public final class ExileCore {
         JevSetup.init(modBus, container);
         com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
         com.cybersicilian.exile_core.geo.GeoFrames.init(modBus);   // places as latitude, longitude, altitude
+        com.cybersicilian.exile_core.sky.LocalSky.init();   // the sun where you stand (docs/sky.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.geo.client.GeoClient.init();
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
@@ -72,6 +75,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
+        com.cybersicilian.exile_core.character.Characters.init(modBus);   // sleepers and character creation (docs/characters.md)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init(modBus);
         com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);

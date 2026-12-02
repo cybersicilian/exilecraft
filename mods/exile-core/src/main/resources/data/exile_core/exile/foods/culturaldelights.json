@@ -62,15 +62,6 @@
     "tier": "raw",
     "group": "fruit"
   },
-  "culturaldelights:lemon": {
-    "calories": 20,
-    "carbs": 2,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 10,
-    "tier": "raw",
-    "group": "fruit"
-  },
   "culturaldelights:bean_pod": {
     "calories": 150,
     "carbs": 6,

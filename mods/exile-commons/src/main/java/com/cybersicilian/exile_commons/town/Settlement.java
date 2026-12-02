@@ -105,6 +105,15 @@ public final class Settlement {
         return Market.target(c, Math.max(1, population()), 0);
     }
 
+    /**
+     * What this town holds above its needs, in copper at base value: its treasury, and its stock over each good's
+     * {@link #target}. Only the town's own: never what a player carries, stores or banks (raids read it, #1719).
+     */
+    public double riches(CommodityRegistry goods) {
+        return market.treasury() + goods.all().stream()
+                .mapToDouble(c -> Math.max(0, market.stock(c.id()) - target(c)) * c.baseValue()).sum();
+    }
+
     /** Combined price factor for one player trading with one townsperson. */
     public double priceFactor(Townsperson seller, UUID player) {
         return Mood.priceFactor(seller.needs.mood()) * Relationship.priceFactor(seller.relationship(player));
@@ -323,12 +332,21 @@ public final class Settlement {
      * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
      * newest guards down when there are too many.
      */
-    /** Feelings fade a point a day toward neutral ({@link Relationship.Event#DAILY_DRIFT}), except where a bond keeps them. */
+    /**
+     * Feelings fade a point a day ({@link Relationship.Event#DAILY_DRIFT}) back toward the first impression (neutral,
+     * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten.
+     */
     public void drift() {
         for (Townsperson p : people) {
-            p.relationships.replaceAll((player, v) -> Relationship.bond.keeps(p.id, player) ? v
-                    : Relationship.apply(v, Relationship.Event.DAILY_DRIFT));
-            p.relationships.values().removeIf(v -> v == 0);
+            var it = p.relationships.entrySet().iterator();
+            while (it.hasNext()) {
+                var e = it.next();
+                if (Relationship.bond.keeps(p.id, e.getKey())) continue;
+                int base = Relationship.firstImpression.of(p, e.getKey());
+                int v = base + Relationship.apply(e.getValue() - base, Relationship.Event.DAILY_DRIFT);
+                if (v == base) it.remove();
+                else e.setValue(v);
+            }
         }
     }
 

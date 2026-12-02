@@ -40,6 +40,14 @@
     {
       "id": "terralith:arid_highlands",
       "required": false
+    },
+    {
+      "id": "bloomingnature:baobab_savanna",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:brushland",
+      "required": false
     }
   ]
 }

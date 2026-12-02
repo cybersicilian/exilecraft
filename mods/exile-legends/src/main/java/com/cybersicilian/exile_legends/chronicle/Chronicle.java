@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.chronicle;
 
+import com.cybersicilian.exile.rules.annals.Event;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -26,7 +27,7 @@ public final class Chronicle {
      * {@code people} are the UUIDs it concerns.
      */
     public record Entry(long id, long day, long dated, String kind, String dimension, int x, int y, int z,
-                        Map<String, String> args, List<UUID> people, boolean major) {
+                        Map<String, String> args, List<UUID> people, boolean major) implements Event {
         public Entry {
             args = Map.copyOf(args);
             people = List.copyOf(people);

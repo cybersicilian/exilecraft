@@ -179,12 +179,12 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 - **gear**: Tinkers modifiers to carry on Oritech's drill head and jetpack module, and a magnetic-anchor boots modifier;
   no vacuum-breathing helmet modifier (the hermetic seal implant is the one way); Tinkers rows for adamant, duratium and
   titanium alloy if they are to be gear.
-- **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (done; since 1 Dec its banana pool gives
-  `fishofthieves:banana`, which `oritech:banana` merges into, #1403); mining-tier tags so
+- **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (done; since Ian's card of 1 Dec the pack's
+  table has no banana pool: Alex's Mobs' loot modifier sheds the pack's one banana, `alexsmobs:banana`, #1403); mining-tier tags so
   ilmenite and spodumene (tagged `needs_iron_tool`) and platinum need the Act 8 tier.
 - **create-power**: CelesTech's kinetic transducers are cut for Crafts and Additions; check Diesel Generators against
   Oritech's fuel generator (done: Oritech's is cut); decide design call 8 with me.
-- **food**: `oritech:banana` is merged into Fish of Thieves' banana (1 Dec), so its food row is dead; Creating Space's space food is cut, so Act 9 rations are the food family's.
+- **food**: `oritech:banana` is merged into Alex's Mobs' banana (Ian's card, 1 Dec), which has the food row; Creating Space's space food is cut, so Act 9 rations are the food family's.
 - **vehicles**: Cosmonautics rides on Aeronautics and Sable: keep them reaching Act 9; the vehicles table's
   "9 | CelesTech rockets" becomes Cosmonautics rockets.
 - **docs**: `docs/wiring.md` gains CelesTech and Cosmonautics rows (machine_xp and skill_xp now exist); the design's
@@ -379,3 +379,7 @@ Look-alikes in the Move pillar, read from the jars and the Oritech fork's source
   DESIGN-CALLS left for this family), and jungle leaves shake down that one. Oritech's steel and electrum dust have no
   job (nothing took them but the smelt back), so the grinder and pulverizer recipes that made them from ingots are
   removed. Same name, different thing, left for a rename: CelesTech's and Oritech's "Foundry", Cyberspace's "Wrench".
+- **The banana, by Ian's card (2026-12-01, #1403): "Alex's Mobs' banana".** `oritech:banana` now merges into
+  `alexsmobs:banana` (Fish of Thieves' does too), superseding the default above. Nothing gives Oritech's any more:
+  its one source was the pool it added to `minecraft:blocks/jungle_leaves`, and the pack's table leaves that pool out,
+  because Alex's Mobs' own loot modifier already sheds its banana from the same table. No recipe took it by id.

@@ -1,5 +1,9 @@
 # Biomes: variety in every ring (#334)
 
+**Expansion (2026-12-01, #1648):** [biome-expansion.md](biome-expansion.md) measures what a player actually sees and
+plans the rest: slot sharing by ecoregion (built), less sea, the ten biomes below still to build, about 40 more of our
+own, altitude bands, cave biomes, sub-biomes and a second wave of microbiomes.
+
 Draft for Ian, 2026-11-29. Ian wants "quite a bit of biome variety". It comes from two places:
 
 1. **Every Terralith biome is now in a ring** (`rings/overworld.json`). 39 of Terralith's 95 were unlisted, so they
@@ -79,6 +83,28 @@ and crows.
 **Hazel Coppice.** Open woodland of cut-back hazel stools under a few tall oaks, with bluebell-blue flowers in spring
 (Serene Seasons). Palette: fresh green, hazel brown, blue. A coppice stool (new) regrows straight withies every few
 days when cut: wattle walls and hurdle fences for Act 0 pens, and baskets. Deer and hedgehogs (Naturalist), foxes.
+
+### The ten ring biomes: as built (2026-12-01, #1659)
+
+**Built** in Exile Wilderness, like the Wake's, as palette-only biomes (#1654): each has no climate slot of its own and
+appears only where the rings' slot sharing puts it, on the ground of its `like` biome (Blackmoss Fen on swamp ground,
+Heathmoor on windswept hills, Fogwood on taiga, Banded Scarps on badlands, Saltcrust Flats and the Stormglass Erg on
+desert, Sinkwater Karst on jungle, Smokewater Hollows on snowy taiga, Tusk Steppe on snowy plains, Stonewood Barrens on
+wooded badlands). `tools/gen_ring_biomes.py` writes them from one table, each starting from one vanilla biome's feature
+lists. Their ground is an `exile_wilderness:ground_cover` feature, not a surface rule: layers, horizontal strata (the
+Scarps' shale, Create limestone and Quark jasper; the Barrens' terracotta) and dunes (the Erg's, ten blocks high).
+Their landforms reuse the microbiomes' feature: fen pools, granite tors with specimens, fogwood deadfall with banana slugs
+and snails, rose brine pools, limestone sinkholes (cave fish bite in them, `tools/fishing/gen_local_waters.py`), and warm
+calcite springs that stay open all winter. Trees are Dynamic Trees'. Lens tour: `-PlensTour=ring-biomes`.
+
+As built, the blocks the designs below name are settled this way (docs/progression/design-calls-biomes.md, calls 10-15):
+
+- **Heather** is the Prismheath dye plant (a heather tuft), already built; Heathmoor gets purple allium and lilac.
+- **Sphagnum** is cut: the First Aid bandage it dressed is gone, and moss blocks make the fen's mats.
+- **Rock salt** is Expanded Delight's salt ore under the flats, and the crust's calcite grinds to Exile Core's rock
+  salt; **fulgurite** is Immersive Weathering's, made where lightning strikes sand.
+- **Peat, shelf fungus, salt crust and the petrified wood family**, and the Erg's extra lightning and the Fogwood's
+  fog distance, come next (#1659 follow-ups); until then mud, moss, calcite and terracotta stand in.
 
 ### Settling (Acts 1 to 2)
 
@@ -178,7 +204,7 @@ change. Terralith's volcanic peaks, volcanic crater and caldera stay as they are
 small cone and crater below put the same kind of place in every ring, at a walk's distance.
 
 Each is lean by the same rule as the biomes: one thing to do, through a system we already have, no new block family
-unless noted (#503). Each is named by the named-geography thread (#485) when it is found ("Ashcone", "the Kettle"), and
+unless noted (#503). Each is named by the named-geography thread (#485) when it is found ("Ashcone", "Kettle"), and
 counts as a place the Lens can tour.
 
 | Microbiome | Where (biome kind, ring) | Shape | The one thing it gives | Plugs into |
@@ -211,7 +237,7 @@ within 19 blocks of their chunk's centre, the most a feature may write. Design c
 that survives into the finished chunk and the save). Walking onto one finds it like a river or a peak: the arrival
 bell, a record in `exile_wilderness:places` (`site/<kind>`), Exploration XP (kind `site`, a fortieth of a region), the
 location tag, the Ledger's Places and your maps. Its name is drawn from the seed in its region's voice, a third of the
-time on the region's stem: "Hazelwynd Tor", "Bramley Tarn", "the Harrow Reeks" (forms per kind in `voices.json`; a
+time on the region's stem: "Hazelwynd Tor", "Bramley Tarn", "Harrow Reeks" (forms per kind in `voices.json`; a
 kind without forms stays unnamed). Only chunks generated after this landed carry sites.
 
 **Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
@@ -232,13 +258,15 @@ Grazers gather at salt licks at dawn and dusk (#787, Core's `world/SaltLicks`): 
 block on the ground within 24 blocks (the lick's calcite, or another mod's salt ore), walks there and stays about 20
 seconds. The look reads only the top block of every other column, so a hunter or herder knows where and when to wait.
 
-## How they would be built
+## How they are built
 
-- **Where:** Exile Frontier owns biomes (TerraBlender regions, `data/exile_frontier/worldgen/biome/`), as with the
-  Verdigris Wilds. Each joins its ring's list in `rings/overworld.json`, and its `guaranteed` list only if what it
-  gives is needed for progression (Chalk Downs, Blackmoss Fen and Saltcrust Flats would be).
-- **Rows owed for each:** a climate row (Exile Core), Systema habitat lines for its creatures, a fish table (#351),
-  a ledger row per new block, and a Lens tour stop.
+- **Where:** Exile Wilderness, as palette-only biomes (#1654): the biome JSON, a row in
+  `#exile_wilderness:palette_only`, a `like` row and a ring entry in `rings/overworld.json`, and its `guaranteed` list
+  only if what it gives is needed for progression. The Wake's three took TerraBlender slots before palette-only biomes
+  existed. Exile Frontier keeps the biomes tied to its own content (the Verdigris Wilds, the Scintillant Sands).
+- **Rows owed for each:** the climate the biome JSON and its `c:` tags give (Exile Core reads them), Systema habitat
+  through those tags, a fish region (`tools/fishing/frontier_waters.json`, #351), a ledger row per new block, a Lens
+  tour stop and a biome icon (`tools/biome-icons`).
 - **Art:** the new blocks above are textures for the art thread, in vanilla style; variants go in Chipped groups.
 - **Order:** a ring at a time from the Wake outward, so the first hour gets its variety first.
 

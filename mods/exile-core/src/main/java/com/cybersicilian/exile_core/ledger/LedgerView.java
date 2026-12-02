@@ -14,6 +14,7 @@ import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -40,7 +41,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     public record Self(int level, double xp, double from, double to, int drafts, int[] attributes, int limbBonus,
                             int stamina, int carry, int mana,
-                            String background, String trait, String flaw, boolean flawOff, boolean canBuyFlaw) {}
+                            String background, String trait, String flaw, boolean flawOff, boolean canBuyFlaw, String ownFlaws) {}
 
     public record Bonus(String text, String value) {}
 
@@ -138,11 +139,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Background bg = p.background() == null ? null : SkillTable.backgrounds().get(p.background());
         if (bg != null) {
             c.putString("bg", bg.name());
-            c.putString("trait", bg.traitText());
+            c.putString("trait", bg.kitText());
             c.putString("flaw", bg.flawText());
         }
         c.putBoolean("flaw_off", p.flawBoughtOff());
         c.putBoolean("can_buy_flaw", bg != null && p.canBuyOffFlaw());
+        c.putString("own_flaws", String.join(", ", Characters.flawNames(player)));
         t.put("character", c);
 
         ListTag offer = new ListTag();
@@ -228,8 +230,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 CompoundTag bt = new CompoundTag();
                 bt.putString("id", b.id());
                 bt.putString("name", b.name());
-                bt.putString("head", b.headStart().get(0).id() + "," + b.headStart().get(1).id());
-                bt.putString("trait", b.traitText());
+                bt.putString("head", String.join(",", b.headStart().stream().map(Skill::id).toList()));
+                bt.putString("trait", b.kitText());
                 bt.putString("flaw", b.flawText());
                 bgs.add(bt);
             }
@@ -270,7 +272,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         // Notes: lines other systems wrote (a worker who quit, #694), then the first-steps hints this player has met,
         // newest first, as translation keys (they were never shown on screen; the book is where they are written down)
         ListTag notes = new ListTag();
-        for (String key : LedgerNotes.of(player.server, player.getUUID())) notes.add(net.minecraft.nbt.StringTag.valueOf(key));
+        for (String key : LedgerNotes.of(player.server, Characters.id(player))) notes.add(net.minecraft.nbt.StringTag.valueOf(key));
         List<String> seen = new ArrayList<>(player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN).ids());
         for (int i = seen.size() - 1; i >= 0; i--) {
             com.cybersicilian.exile.rules.hints.Hint h = com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId(seen.get(i));
@@ -291,6 +293,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put("places", LedgerPlaces.write(player));
         t.put(FishingPage.KEY, FishingPage.write(player));
         t.put(ChartPage.KEY, ChartPage.write(player));
+        t.put(HistoryPage.KEY, HistoryPage.write(player));
+        t.put(TonguesPage.KEY, TonguesPage.write(player));
         t.put("bestiary", Bestiary.view(player).write());
         t.put("library", com.cybersicilian.exile_core.lore.LoreBooks.writeLibrary(player));
         return t;
@@ -309,7 +313,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     static CompoundTag writeHome(ServerPlayer player, PlayerData data) {
         CompoundTag h = new CompoundTag();
         com.cybersicilian.exile_core.house.HouseData.House house =
-                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(player.getUUID());
+                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(Characters.id(player));
         h.putBoolean("present", house != null);
         h.putDouble("score", data.homeScore());
         h.putDouble("mult", data.homeMultiplier());
@@ -381,7 +385,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         Self ch = new Self(c.getInt("level"), c.getDouble("xp"), c.getDouble("from"), c.getDouble("to"),
                 c.getInt("drafts"), attrs, c.getInt("limb"), c.getInt("stamina"), c.getInt("carry"), c.getInt("mana"),
                 c.contains("bg") ? c.getString("bg") : null, c.getString("trait"), c.getString("flaw"),
-                c.getBoolean("flaw_off"), c.getBoolean("can_buy_flaw"));
+                c.getBoolean("flaw_off"), c.getBoolean("can_buy_flaw"), c.getString("own_flaws"));
 
         List<SkillPage> skills = new ArrayList<>();
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);

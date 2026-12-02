@@ -360,10 +360,10 @@
     },
     {
       "id": "alpinewhispers:garland",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -541,10 +541,10 @@
     },
     {
       "id": "alpinewhispers:star_topper",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -573,10 +573,10 @@
     },
     {
       "id": "alpinewhispers:tree_baubles",
-      "act": 4,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -5502,10 +5502,7 @@
     {
       "id": "bloomingnature:sunflower",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "bloomingnature:sungrass",
@@ -15079,7 +15076,7 @@
     {
       "id": "meadow:camera",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
       "station": "exile:carpentry_bench"

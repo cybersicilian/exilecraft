@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.kit;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.IdSet;
+import com.cybersicilian.exile_core.gear.Wares;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -82,22 +83,44 @@ public final class StarterKits extends SimpleJsonResourceReloadListener {
     /** Hands this player every kit they have not received yet. */
     public void give(Player player) {
         IdSet received = player.getData(RECEIVED);
-        RegistryOps<JsonElement> ops = player.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         boolean gave = false;
         for (Map.Entry<String, List<JsonElement>> kit : new TreeMap<>(kits).entrySet()) {
             if (received.has(kit.getKey())) continue;
-            for (JsonElement json : kit.getValue()) {
-                ItemStack.CODEC.parse(ops, json)
-                        .resultOrPartial(err -> ExileCore.LOGGER.error("Starter kit {}: {}", kit.getKey(), err))
-                        .ifPresent(stack -> {
-                            if (!player.getInventory().add(stack) && !stack.isEmpty()) player.drop(stack, false);
-                        });
-            }
+            hand(player, kit.getValue(), kit.getKey());
             received.add(kit.getKey());
             gave = true;
         }
-        if (!gave) return;
-        player.setData(RECEIVED, received);
+        if (gave) player.setData(RECEIVED, received);
+    }
+
+    /**
+     * Hands over a kit's stacks now ({@code name} is for the log): what {@link #give} does for a starter kit, and how a
+     * background's kit is given. An item with no components of its own comes as its maker makes it ({@link Wares}), of
+     * {@code "materials"} where those fit: {@code {"id": "tconstruct:sword", "materials": ["tconstruct:flint"]}}.
+     */
+    public static void hand(Player player, List<JsonElement> items, String name) {
+        RegistryOps<JsonElement> ops = player.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        for (JsonElement json : items) {
+            ItemStack.CODEC.parse(ops, json)
+                    .resultOrPartial(err -> ExileCore.LOGGER.error("Starter kit {}: {}", name, err))
+                    .ifPresent(stack -> made(stack, json).forEach(s -> {
+                        if (!player.getInventory().add(s) && !s.isEmpty()) player.drop(s, false);
+                    }));
+        }
         if (player instanceof ServerPlayer sp) InventoryLock.evict(sp);
+    }
+
+    /** The stack as made: itself when its components say what it is, else from its maker, in as many stacks as it takes. */
+    private static List<ItemStack> made(ItemStack stack, JsonElement json) {
+        if (!stack.getComponentsPatch().isEmpty()) return List.of(stack);
+        List<String> prefer = new ArrayList<>();
+        if (json.getAsJsonObject().has("materials")) json.getAsJsonObject().getAsJsonArray("materials").forEach(m -> prefer.add(m.getAsString()));
+        List<ItemStack> out = new ArrayList<>();
+        for (int left = stack.getCount(); left > 0; left -= out.getLast().getCount()) {
+            ItemStack one = Wares.make(stack.getItem(), left, prefer);
+            if (one.isEmpty()) break;
+            out.add(one);
+        }
+        return out;
     }
 }

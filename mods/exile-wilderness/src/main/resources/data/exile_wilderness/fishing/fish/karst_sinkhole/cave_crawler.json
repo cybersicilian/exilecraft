@@ -1,0 +1,43 @@
+{
+  "fish": "tide:cave_crawler",
+  "bucket": "tide:cave_crawler_bucket",
+  "strength": 0.75,
+  "speed": 0.8,
+  "behavior": "linear",
+  "size": {
+    "record_high_cm": 100.0,
+    "typical_high_cm": 60.0,
+    "typical_low_cm": 45.0
+  },
+  "display_data": {
+    "entity": "tide:cave_crawler",
+    "z": 0.02
+  },
+  "parent": "tide:cave_crawler",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 20
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/karst_sinkhole",
+      "radius": 8
+    }
+  ],
+  "selection_weight": 15
+}

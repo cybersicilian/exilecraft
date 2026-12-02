@@ -38,6 +38,7 @@ final class Annals {
     private final Map<Integer, LandId> siegedAt = new HashMap<>();
     private final Map<Integer, String> heirlooms = new HashMap<>();
     private final Map<Integer, HouseId> keepers = new HashMap<>();
+    private final Map<Integer, String> beasts = new HashMap<>();
     private final int yearZero;
 
     Annals(RealmState genesis, List<Land> landList, TurnConfig c, int yearZero) {
@@ -124,6 +125,9 @@ final class Annals {
                 case PLAGUE -> " died of plague";
                 case STARFALL -> " was killed by the Starfall";
                 case WAR -> " fell in battle";
+                case FLOOD -> " drowned when the river rose";
+                case BEAST -> " was killed by a beast";
+                case MURDER -> " was murdered";
             };
             case Married m -> who(m.a()) + " wed " + who(m.b());
             case HeirSucceeded h -> who(h.heir()) + " succeeded to " + holding(h.holding())
@@ -173,6 +177,12 @@ final class Annals {
                     + styled(g.grudge().against());
             case GrudgeSettled g -> "an old grudge was settled";
             case PactMade p -> styled(p.pact().a()) + " and " + styled(p.pact().b()) + " allied";
+            case BeastWoke w -> "a " + beasts.get(w.beast().id().v()) + " woke at " + land(e.where());
+            case BeastRaided r -> "the " + beasts.get(r.beast().v()) + (r.razed() ? " laid waste to " : " fell on ")
+                    + "a town in " + land(e.where()) + ", and " + r.dead() + " died";
+            case PlotFound f -> "a plot came to light (" + f.how().name().toLowerCase().replace('_', ' ') + ")";
+            case BeastSlain sl -> who(sl.hero()) + " slew the " + beasts.get(sl.beast().v()) + " in its lair at "
+                    + land(e.where());
             default -> e.key().value();
         };
         return text.isEmpty() ? Optional.empty() : Optional.of(date(e.turn()) + " | " + text);
@@ -251,6 +261,7 @@ final class Annals {
             case EXTINCTION -> (from == null ? "its house" : styled(from)) + " ended" + m.to()
                     .map(h -> ", and " + it + " passed to " + styled(h)).orElse(", and " + it + " was lost");
             case MISHAP -> it + " " + MISHAPS[Math.floorMod(m.artifact().v(), MISHAPS.length)];
+            case STOLEN -> it + " was stolen" + m.to().map(h -> " (by " + styled(h) + ", though none could prove it)").orElse("");
         };
     }
 
@@ -265,6 +276,7 @@ final class Annals {
             case Usurped u -> name(u.title());
             case Elevated el -> el.created().ifPresent(this::name);
             case WarDeclared w -> wars.put(w.war().id().v(), w.war());
+            case BeastWoke w -> beasts.put(w.beast().id().v(), w.beast().kind().replace('_', ' '));
             case EpithetEarned ep -> people.computeIfPresent(ep.person().v(), (k, p) -> p.withEpithet(ep.epithet()));
             case ArtifactMade a -> {
                 Person maker = people.get(a.artifact().maker().v());

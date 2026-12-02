@@ -1,9 +1,11 @@
 package com.cybersicilian.exile.rules.realm.step;
 
+import com.cybersicilian.exile.rules.realm.calc.Grounds;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.event.Cause;
-import com.cybersicilian.exile.rules.realm.event.RealmEvent;
+import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.ArtifactId;
@@ -11,6 +13,7 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
@@ -22,9 +25,9 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Step 12: heirlooms are commissioned and lost. A wealthy ruler (seat treasury at least {@code commissionTreasury})
+ * Step 13: heirlooms are commissioned and lost. A wealthy ruler (seat treasury at least {@code commissionTreasury})
  * may mark an occasion this season: a CROWN for a coronation (a duchy or kingdom raised, taken or inherited), a BLADE
- * or BANNER for a victory, a RING for a great wedding, a RELIC for a founding; at most {@code artifactsPerYear}, the
+ * or BANNER for a victory (a BLADE for a beast's slayer), a RING for a great wedding, a RELIC for a founding; at most {@code artifactsPerYear}, the
  * most salient first, each on a {@code commissionPermille} roll. The material is one of the maker's people's tags.
  * Heirlooms leave the world too: a sacked house may have one carried off (or lost in the burning), and once a year
  * each kept heirloom risks a mishap ({@code lossPermille}). Surrender in peace and a house's end are told elsewhere.
@@ -68,6 +71,8 @@ final class Making {
                     ix.ruler(w).ifPresent(p -> cs.add(new Candidate(f, Occasion.VICTORY, p, 50, e.cause(),
                             e.where())));
                 }
+                case BeastSlain b -> cs.add(new Candidate(Artifact.Form.BLADE, Occasion.VICTORY, ix.person(b.hero()),
+                        55, e.cause(), e.where()));
                 case Married m when Matchmaking.rank(ix, ix.person(m.a())) >= 2 -> cs.add(new Candidate(
                         Artifact.Form.RING, Occasion.WEDDING, ix.person(m.a()), 30, e.cause(), e.where()));
                 case HamletFounded f -> ix.houseOf(ix.top(ix.barony(f.land()).orElse(f.barony())))
@@ -89,11 +94,19 @@ final class Making {
             String tag = cu.materials().isEmpty() ? "#c:ingots/iron"
                     : cu.materials().get(x.pick(c.maker().id().v(), c.form().ordinal(), cu.materials().size()));
             ArtifactId id = new ArtifactId(x.newId());
-            var head = x.head(c.salience() + 10, c.where(), List.of(c.cause()), c.maker().id().v(), id.v());
-            Artifact a = new Artifact(id, c.form(), tag, c.maker().id(), Optional.of(h), Optional.empty(),
+            Head head = x.head(c.salience() + 10, c.where(), List.of(c.cause()), c.maker().id().v(), id.v());
+            if (c.form() == Artifact.Form.RELIC) head = shrine(x, cu, h, c.where(), head);
+            Artifact a = new Artifact(id, c.form(), tag, c.maker().id(), Optional.of(h), Optional.empty(), Optional.empty(),
                     List.of(new Cause(head.id(), x.turn)));
             x.emit(new ArtifactMade(head, a, c.occasion()));
         }
+    }
+
+    /** A relic is kept at its people's shrine: at the feature they want most on the land it was made for. */
+    private static Head shrine(Ctx x, Culture cu, HouseId h, LandId land, Head head) {
+        if (land.equals(LandId.NONE)) return head;
+        return Grounds.holiest(cu, List.of(x.ix.geo.land(land))).map(sp -> x.place(new Site.Plan(Site.Kind.SHRINE,
+                land, Optional.empty(), Optional.of(sp.feature()), cu.id(), Optional.of(h)), head)).orElse(head);
     }
 
     private static boolean wealthy(Ctx x, HouseId h) {
@@ -115,7 +128,7 @@ final class Making {
             if (a.isEmpty() || x.roll(s.id(), 13) * 1000 >= x.t.plunderPermille()) continue;
             moved.add(a.get().id().v());
             boolean kept = x.roll(s.id(), 14) < 0.5 && ix.house(sacker).living();
-            x.emit(new ArtifactMoved(x.head(40, e.where(), List.of(e.cause()), a.get().id().v(), sacker.v()),
+            x.emit(new ArtifactMoved(x.head(40, e.where(), List.of(e.cause()), a.get().id().v(), sacker.v()).like(e.head()),
                     a.get().id(), kept ? Optional.of(sacker) : Optional.empty(),
                     kept ? Optional.empty() : Optional.of(e.where()), Loss.PLUNDERED));
         }

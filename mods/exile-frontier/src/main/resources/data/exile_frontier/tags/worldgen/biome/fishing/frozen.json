@@ -48,6 +48,14 @@
     {
       "id": "terralith:scarlet_mountains",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:smokewater_hollows",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:tusk_steppe",
+      "required": false
     }
   ]
 }

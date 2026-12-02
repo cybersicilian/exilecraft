@@ -53,7 +53,7 @@ public final class SkillsGameTest {
         for (String old : List.of("blades", "blunt", "polearms", "defense")) {
             if (Skill.byId(old).isPresent()) { helper.fail(old + " is still a skill"); return; }
         }
-        if (SkillTable.backgrounds().size() != 15) { helper.fail("backgrounds: " + SkillTable.backgrounds().size()); return; }
+        if (SkillTable.backgrounds().size() != 27) { helper.fail("backgrounds: " + SkillTable.backgrounds().size()); return; }
         helper.succeed();
     }
 

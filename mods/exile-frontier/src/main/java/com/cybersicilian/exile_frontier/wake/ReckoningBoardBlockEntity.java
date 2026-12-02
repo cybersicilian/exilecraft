@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.wake;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * saved; the server reads the world's boss flags every couple of seconds and sends the board to the clients that
  * see it only when a rung changes, so the tubes light the moment a boss falls.
  */
+@KeepsState.Exempt("Saves nothing: it reads the world's boss flags.")
 public class ReckoningBoardBlockEntity extends BlockEntity {
     static final int REFRESH = 40;
 

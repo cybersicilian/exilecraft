@@ -3,8 +3,9 @@
 Ian (2026-12-01): "Names should use a combination of racial, syllabic, phonetic, and other generators to ensure a
 massive diversity of names."
 
-People in the pack are named by one engine, the same for townsfolk, merchants, raid chiefs and the Founding Record.
-Every name mixes four layers, so no two towns read alike and a town of fifty rarely repeats a name.
+People and places in the pack are named by one engine, the same for townsfolk, merchants, raid chiefs, the Founding
+Record, and the land and its landmarks. Every name mixes four layers, so no two towns read alike and a town of fifty
+rarely repeats a name.
 
 ## The layers
 
@@ -29,14 +30,36 @@ Every name mixes four layers, so no two towns read alike and a town of fifty rar
   - *Derived words*: patronyms (Tobinson, ap Serion), surnames from a place (Ashford), a given name as a surname.
   - *Forms*: middle names, "of {place}", double-barrelled family names, "the {epithet}".
 
-Within a culture each part (`given_female`, `given_male`, `family`, `place`, `byname`, `epithet`) is a weighted mix of
-these generators. The shipped data gives well over a million distinct townsfolk names: 10,000 draws repeat fewer than
-3%, with thousands of distinct given and family names (`PeoplesTest`).
+Within a culture each part (`given_female`, `given_male`, `family`, `land`, `place`, `byname`, `epithet`) is a weighted
+mix of these generators. The shipped data gives well over a million distinct townsfolk names: 10,000 draws repeat
+fewer than 3%, with thousands of distinct given and family names (`PeoplesTest`).
 
 Every word passes the spelling rules before use: letters only (an inner hyphen or apostrophe allowed), no letter three
 times running, no more than four consonant sounds or three vowels together, a coined word 2 to 14 letters, and no
 word holding a denied piece (a list of slurs and crude words, so a chain never coins one). A word that fails is drawn
 again.
+
+## Place names
+
+Ian (2026-12-01): "improve the namer to do more fantasy and unique names that also still feel grounded and practical."
+
+- **`land`** is the word a river, wood, range or sea is named on. Settler land is country English, with the old words
+  that read as fantasy because they are real (Witchridge, Wyrmcote, Drakeford, Barrowthorn); Starwatch liquid
+  (Thirluin, Ysolde); Artificer clipped Latin (Severane, Octavant); Hollowed hard stops (Blightgorr, Drearmire).
+- **`place`** is a settlement or landmark: the Settlers' by landform and trade (Kestrelhythe, Widowthorpe), the
+  others' a land word. Always one word, because `FamilyRules` reads the last word of "of Ashford" as a family name.
+- Most draws are compounds of hand-picked beginnings and endings (thousands of them); a fifth or so are order-3 Markov
+  words, a few come off the hand-written list. Nothing is coined sound by sound: sampled, those read as junk
+  (Yyvythcara). Beginnings end in consonants so no vowels pile up.
+- The deny list also keeps out metal names used as whole words (cuprum, ferrum) and names from well-known fiction.
+- A glued form longer than 12 letters is set apart in two words ("Witchridge Bourne"); one longer than 10 whose ending
+  has fewer than four letters leaves it off ("Silverhallow", not Silverhallowton). Both in `Voice.apply`.
+- Exile Wilderness asks the engine through `world/places/PeopleWords` ("stem" to `land`, "place" to `place`, by the
+  voice's id). `voices.json` keeps its own small tables only for tests and tools that run without Core, and the forms
+  ("%s Fen", "Mount %s") that turn a word into a feature's name. One register (`geo/NameBook`) keeps names unique.
+- A world saved with the register keeps the names it holds when this data changes. A held name then matches no draw, so
+  its stem is the new first draw's: a village on that river may take a word that isn't the river's. New worlds are
+  unaffected.
 
 ## Where it lives
 
@@ -50,8 +73,8 @@ again.
   names, villages Settler ones). A child keeps their parent's family name (`FamilyRules`). Exile Wilderness's
   `LandmarkNames` names a landmark's founder and keeper in the landmark's culture (`compose(culture, "person")`, drawn
   from the landmark's seed), and Exile Commons' `TownNames` falls back to the Settler `place` part for a town the
-  world's geography doesn't name (#1541). One naming table serves the whole pack; Wilderness's `voices.json` names
-  only the land and the landmarks themselves.
+  world's geography doesn't name (#1541). One naming table serves the whole pack; Wilderness's `voices.json` holds
+  the forms its features are named in and fallback word tables.
 
 ## Data format
 
