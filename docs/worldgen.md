@@ -521,6 +521,13 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   border: swaps that don't fit went from 94% to 3%, snow-for-rain breaks from 545 to 8 (the last resort is now
   snow-safe too; measured again in #632's boot), and frozen-beside-hot pairs are no more than the climate map's own.
   Follow-ups (startup cost, forced Wake anchors): #638.
+- **Slots are shared by ecoregion** (Ian, 2026-12-01, #1653; [biome-expansion.md](biome-expansion.md) § 1). An allowed
+  biome no longer keeps its whole climate slot. Up to six biomes its ring allows, of its kind and within the swap fit
+  of its niche, take turns with it, one per ecoregion (a clump of whole cells about 640 blocks across). So a ring shows
+  all of its palette in patches as large as before, and a region reads as one kind of country. Swaps go by ecoregion
+  too. `#exile_wilderness:own_slot` keeps sub-biomes and one-site showpieces (the Scintillant Sands) to their own slot.
+  `slot_sharing.like` gives a biome the climate map rarely places another's sampled ground. Settings are in the ring
+  data's `slot_sharing`. `tools/worldgen/biome_audit.py` measures the result on a world-map export.
 - **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
   no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
   else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells in its ring, sited in the

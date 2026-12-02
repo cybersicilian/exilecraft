@@ -60,13 +60,30 @@ public final class RingLayout extends RingCells {
     /** Below this share a cell doesn't suit a guaranteed biome. */
     static final double SUITS = 0.2;
 
+    /**
+     * Slot sharing (docs/biome-expansion.md, ring data {@code slot_sharing}): a column's climate slot is shared
+     * by up to {@code most} biomes its ring allows within {@code reach} of the slot's own biome (ClimateMatch), one of
+     * them per ecoregion of about {@code ecoregionSize} blocks. {@code most} 1 turns it off.
+     */
+    public record Sharing(int ecoregionSize, double reach, int most) {
+        public static final Sharing OFF = new Sharing(640, 0, 1);
+    }
+
+    final Sharing sharing;
+
     RingLayout(long seed, int cellSize, int warp, double sphereRadius, int unlistedFrom, int anchorsPerBiome,
             List<Ring> rings) {
+        this(seed, cellSize, warp, sphereRadius, unlistedFrom, anchorsPerBiome, rings, Sharing.OFF);
+    }
+
+    RingLayout(long seed, int cellSize, int warp, double sphereRadius, int unlistedFrom, int anchorsPerBiome,
+            List<Ring> rings, Sharing sharing) {
         super(seed, cellSize, warp, sphereRadius, rings.stream().map(Ring::name).toList(),
-                rings.stream().mapToInt(Ring::outer).toArray());
+                rings.stream().mapToInt(Ring::outer).toArray(), sharing.ecoregionSize());
         this.rings = List.copyOf(rings);
         this.unlistedFrom = unlistedFrom;
         this.anchorsPerBiome = anchorsPerBiome;
+        this.sharing = sharing;
         Set<Holder<Biome>> soFar = new HashSet<>();
         for (Ring r : rings) {
             soFar.addAll(r.land());

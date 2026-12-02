@@ -33,18 +33,34 @@ public class RingCells implements Cells {
     private final int[] ring;
     /** The Boundary Seas past the land's circle (RingInstaller sets it with the layout), or NONE. */
     private volatile BoundarySea sea = BoundarySea.NONE;
+    /**
+     * Ecoregions: coarser cells on the ball, each a clump of whole ring cells (the one holding a ring cell's centre),
+     * so a shared climate slot shows one biome over the whole clump (docs/biome-expansion.md).
+     */
+    private final SphereCells eco;
+    /** Per cell number: the key of its ecoregion. */
+    private final long[] ecoregion;
 
-    /** names and outers: each ring's, innermost first; sphereRadius: see {@link #sphereFor}. */
+    /** names and outers: each ring's, innermost first; sphereRadius: see {@link #sphereFor}. Ecoregions of two cells. */
     public RingCells(long seed, int cellSize, int warp, double sphereRadius, List<String> names, int[] outers) {
+        this(seed, cellSize, warp, sphereRadius, names, outers, 2 * cellSize);
+    }
+
+    /** As above, with ecoregions of about {@code ecoregionSize} blocks across on the ball. */
+    public RingCells(long seed, int cellSize, int warp, double sphereRadius, List<String> names, int[] outers,
+                     int ecoregionSize) {
         this.seed = seed;
         this.cellSize = cellSize;
         this.sphere = new SphereCells(seed, sphereRadius, cellSize, warp);
+        this.eco = new SphereCells(Seeded.mix(seed, 0x45434F), sphereRadius, Math.max(cellSize, ecoregionSize), warp);
         this.names = List.copyOf(names);
         this.outers = outers.clone();
         this.ring = new int[sphere.count()];
+        this.ecoregion = new long[sphere.count()];
         for (int n = 0; n < ring.length; n++) {
             long key = sphere.key(n);
             double[] c = sphere.centre(key);
+            ecoregion[n] = eco.cellAt(c[0], c[1]);
             // Each cell nudges its own distance, so ring borders follow cell edges and wander.
             double d = Math.hypot(c[0], c[1]) + (Seeded.unit(sphere.hash(key, 3)) - 0.5) * cellSize * 0.9;
             int k = 0;
@@ -140,6 +156,17 @@ public class RingCells implements Cells {
     /** A per-cell pick in [0, n). */
     int pick(long cell, int n, int salt) {
         return Seeded.index(sphere.hash(cell, salt), n);
+    }
+
+    /** The ecoregion a cell belongs to (a key of the coarser lattice), or the cell itself for a key that is no cell. */
+    public long ecoregionOf(long cell) {
+        int n = sphere.numberOf(cell);
+        return n < 0 ? cell : ecoregion[n];
+    }
+
+    /** A per-ecoregion pick in [0, n): every cell of one ecoregion picks alike for the same salt. */
+    int ecoPick(long cell, int n, int salt) {
+        return Seeded.index(eco.hash(ecoregionOf(cell), salt), n);
     }
 
     /** A per-cell draw in [0, 1). */
