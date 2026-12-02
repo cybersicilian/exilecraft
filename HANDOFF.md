@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:49 MST, by claude-code: Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:32 MST, by local-agent-mode-eng-journal: Ian's clothes icon sheet is the style guide for sprites across the pack: docs/sprite-style.md (the look, what it covers, how a ChatGPT draft is fitted to 16 px) with both reference images in docs/art/. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **The simulation's SpacetimeDB module and the game's link work against a local server** (Ian: "Yes, start #1755"; 2da37f5c, caeca86a, [#1755](https://github.com/cybersicilian/exilecraft/issues/1755); [spacetime.md](docs/spacetime.md)): `SimLiveTest` and `check.py` pass through `libs/exile-sim/module/local.sh`. Off by default; no world uses it yet, not booted, nothing on Maincloud.
+2026-12-02: **A new world's history is made at creation when the simulation is linked** (Ian: "Yes, start #1421"; b0ea3596, 8cbbe965, [#1421](https://github.com/cybersicilian/exilecraft/issues/1421); [lore-generation.md](docs/lore-generation.md)): `RealmLands` reads the map as lands, the four peoples are data (`legends/realm/peoples/`), `RealmHistory` waits for the link before the spawn is prepared, `/legends realm` shows who holds the land. `RealmLandsTest` (seed 2027): 101 lands, 475 sites, 405 Chronicle lines. Not seen in a world, not booted. The link ([#1755](https://github.com/cybersicilian/exilecraft/issues/1755), [spacetime.md](docs/spacetime.md)) is off by default, works against a local server, and nothing is on Maincloud.
 
 2026-12-02: **A playtest server runs main** (Ian: "no more boot checks, get this all composited, and then running on a server"; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, up since 10:28 on fe23617f, after one full `buildMods` (unit tests pass); its first start crashed building the Foundry (Dusty Decorations' papers, fixed in fe23617f) and the second built it; fresh world `playtest`, RogueAustralian opped, the diegetics kit loaded, e4mc's tunnel off. Leave it up: Ian asked for it. `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. `fg27-test-all` was installed from the same jars. Ian's first client launch crashed at start (`Ae2Pages.Facades` read AE2 items before they were registered, from 22a0edd1; fixed, the rebuilt exile_core is in the instance); no client has joined yet: the server refused Ian's first try at 10:49 because the instance still had `jd_resource_nodes.jar`, cut on 30 Nov (`install-instance.sh` never removed our dropped jars; it does now, by `mods/.exile-ours`; the jar moved to `.jar-backups` at 11:07; no join seen since). While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
@@ -93,7 +93,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) medium (no game): our night systems (storm nights, invasions, vermin, raids, forms, town schedules) read the sun over their place, not the world clock; done when each reads `LocalSky` or is listed in docs/sky.md as on the world clock.
-- Agents: [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) large: history at world creation through `ExileServices.sim()` (on from a local server); done as the issue says. Then [#1423](https://github.com/cybersicilian/exilecraft/issues/1423), the live season.
+- Agents (one game slot): [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) small: a new world against `libs/exile-sim/module/local.sh`; done when its Chronicle opens with the history. Then [#1423](https://github.com/cybersicilian/exilecraft/issues/1423), the live season.
 - Agents: [#1773](https://github.com/cybersicilian/exilecraft/issues/1773) small (Ian picks the rule): who may make worlds, before Maincloud; done when `check.py` proves it.
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
@@ -108,7 +108,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
-- Blocked: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, after #1421; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts, raids near players.
+- Agents: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, from `RealmData.sites`; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts, raids near players.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -237,11 +237,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:49 MST** · claude-code · `h-f0107f` — Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41a` is still on `main`.
-- **2026-12-02 11:49 MST** · claude-code · `h-97f000` — Asked: When doing lore generation, locations should emerge from the lore and lore from the locations.
-- **2026-12-02 11:49 MST** · claude-code · `h-b79f75` — Asked: can we optimize details about the world since we know it is a finite scope?
-- **2026-12-02 11:49 MST** · claude-code · `h-8feb2b` — Asked: character creation should be more baldur's gate 3 esque Ended with: I've been checking the DCSS session's report against the repo, and that check is now done: the species and backgrounds pass is on `main` and pushed.
-- **2026-12-02 11:49 MST** · claude-code · `h-6e951c` — Asked: Background (from the session that started this one): Exilecraft is a NeoForge 1.21.1 modpack (repo cybersicilian/exilecraft).
+- **2026-12-02 12:32 MST** · local-agent-mode-eng-journal · `h-89fdd3` — Ian's clothes icon sheet is the style guide for sprites across the pack: docs/sprite-style.md (the look, what it covers, how a ChatGPT draft is fitted to 16 px) with both reference images in docs/art/. **Next:** #1794: one shared fitter that snaps to palette.json's ramps (once h-4b8e92 lands the vanity clothes), then redraw item icons set by set, exile-core first. **Issues:** opened #1794.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
