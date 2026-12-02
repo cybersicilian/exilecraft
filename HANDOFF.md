@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 09:59 MST, by local-agent-mode-eng-journal: Every skill, perk node, level unlock, passive bonus and boon has its own drawn 16x16 icon: 2,070 sprites from tools/skills/skill_icons.py (shapes and tables in tools/skills/icons; --check fails on one missing, shared or… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:18 MST, by local-agent-mode-eng-journal: The dusk look: grey GUI textures inked at load in every mod, a crown HUD, rank marks, item cards that nest on Alt and compare gear, boss bar, name plate, portrait dialogue box (e7d3cc51, 13431f2a). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says.
+
 2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
 
 2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Its 11 GameTests pass; no client look yet.
@@ -97,18 +99,16 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
+- Agents: [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) small: done when two queued Lens tours each shoot their own.
 - Agents (one game slot): [#740](https://github.com/cybersicilian/exilecraft/issues/740) small: run the skills tour (`-PlensTour=skills -PlensMods=exile-core`), look at the icons and fix what is off; done when the Growth page, the skill list, a skill's page and its hovers are seen.
-- Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) medium (no game): our night systems (storm nights, invasions, vermin, raids, forms, town schedules) read the sun over their place, not the world clock; done when each reads `LocalSky` or is listed in docs/sky.md as on the world clock.
-- Agents (one game slot): [#1629](https://github.com/cybersicilian/exilecraft/issues/1629) small: one client look at latitude, longitude and altitude on BetterF3 and vanilla F3, the Ledger and the obituary, in the overworld, a lower layer, the Welkin and the End; done with screenshots.
-- Agents (one game slot): [#1469](https://github.com/cybersicilian/exilecraft/issues/1469) small: boot Monster Expansion (mixins apply, the seven creatures spawn, a roll evades), then regen the index-backed outputs; then [#1470](https://github.com/cybersicilian/exilecraft/issues/1470) medium: its gear as Tinkers prefabs.
-- Agents (one game slot): [#1551](https://github.com/cybersicilian/exilecraft/issues/1551) small: one boot checks the disc world (the coast, the crossing over the south pole at 10,019 by boat, swimming and elytra, scaled borders, Twilight Forest 1:8, Sealed Gate eyes, `/locate`); done when its boxes are ticked.
 - Agents: [#1755](https://github.com/cybersicilian/exilecraft/issues/1755) large (no game at first): the SpacetimeDB module and the game's link; done as the issue says. [#1765](https://github.com/cybersicilian/exilecraft/issues/1765) small first: founding couples share a sex.
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
+- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk); agents fix what he reports.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from 1bd0b7fe on 2 Dec; make a new world); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
@@ -149,6 +149,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
+- [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
 - [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are the creation sheet, trait and flaw lines, 22 Tinkers modifiers without an icon, and one client look at the 61 modifier and 135 trait icons, the Self page and the icon tooltips.
 - Static trees (#812): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) see the 2 Dec sweep in game ([#1375](https://github.com/cybersicilian/exilecraft/issues/1375) sepia fungus with it), [#1735](https://github.com/cybersicilian/exilecraft/issues/1735) trees built into structure templates.
 - [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry); [#1714](https://github.com/cybersicilian/exilecraft/issues/1714) gen_wake.py strips polished chalk's connected textures.
@@ -226,6 +227,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Decisions
 
 - 2026-12-02 (Ian: "There should be "superskills" that nest smaller skills together logically"; agents' defaults in DESIGN-CALLS § Superskills, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761)): superskill, group, skill; trained only through their skills.
+- 2026-12-02 (Ian, by card: dusk panels, the crown, four touches; agents' defaults in [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § Dusk, the crown and cards): textures are inked at load, not redrawn one by one; the HUD faces and the parchment kit are gone; the Ledger stays paper.
 - 2026-12-02 (Ian: "I don't want the player to start with a crafting grid at all"; agents' defaults in DESIGN-CALLS § No crafting grid to start with, [#1760](https://github.com/cybersicilian/exilecraft/issues/1760)): Joinery opens the grid; bare hands still peel bark.
 - 2026-12-02 (Ian: "Aesthetics should be assesssed by a Realtor NPC (which invokes Jev)"; agents' defaults in DESIGN-CALLS § Rooms read by quality and aesthetics, [#1751](https://github.com/cybersicilian/exilecraft/issues/1751)): looks are a verdict, quality a count; the judge is bounded by the decoration because pictures come from a client.
 - 2026-12-02 (Ian, by card, [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)): the simulation runs in SpacetimeDB on Maincloud, divided with the sandbox ("automation, politics, etc."), rules in Rust. Agents' defaults: spacetime.md § Defaults to overrule.
@@ -241,7 +243,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:13 MST** · local-agent-mode-eng-journal · `h-549da1` — The Home plan has storeys, part levels, stairs, ladders and hatches, and each room's page a pencil cutaway of its own blocks (72456a93). **Next:** On #1751: see the levels and sketch on the Home page in a client, a verdict with pictures, a showing from the talk box, Ian's verdict.
+- **2026-12-02 10:18 MST** · local-agent-mode-eng-journal · `h-3127eb` — The dusk look: grey GUI textures inked at load in every mod, a crown HUD, rank marks, item cards that nest on Alt and compare gear, boss bar, name plate, portrait dialogue box (e7d3cc51, 13431f2a). **Next:** #1769 in Ian's play (or tours once he allows them); #1768 so queued tours run their own. **Issues:** opened #1768, #1769; closed #1241.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

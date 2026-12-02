@@ -1,5 +1,12 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-02, dusk pass; Ian stopped tours)
+
+- Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
+- Agents (one game slot): [#1629](https://github.com/cybersicilian/exilecraft/issues/1629) small: one client look at latitude, longitude and altitude on BetterF3 and vanilla F3, the Ledger and the obituary, in the overworld, a lower layer, the Welkin and the End; done with screenshots.
+- Agents (one game slot): [#1469](https://github.com/cybersicilian/exilecraft/issues/1469) small: boot Monster Expansion (mixins apply, the seven creatures spawn, a roll evades), then regen the index-backed outputs; then [#1470](https://github.com/cybersicilian/exilecraft/issues/1470) medium: its gear as Tinkers prefabs.
+- Agents (one game slot): [#1551](https://github.com/cybersicilian/exilecraft/issues/1551) small: one boot checks the disc world (the coast, the crossing over the south pole at 10,019 by boat, swimming and elytra, scaled borders, Twilight Forest 1:8, Sealed Gate eyes, `/locate`); done when its boxes are ticked.
+
 ## Moved from HANDOFF.md Triage (2026-12-02, library pass)
 
 - Agents (one game slot): [#1606](https://github.com/cybersicilian/exilecraft/issues/1606), [#1635](https://github.com/cybersicilian/exilecraft/issues/1635) and [#1672](https://github.com/cybersicilian/exilecraft/issues/1672) small: boot a new world, climb a summit past y 600 in a thunderhead, `/locate` the floating islands, look at the cloud deck from both sides under Sodium and Iris, cross up and down a piercing mountain, light an Aether portal in the Welkin, run `/exile_wilderness welkin survey 8000` and `WelkinGameTest`; done with screenshots and the survey numbers in docs/welkin.md.
