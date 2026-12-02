@@ -25,9 +25,9 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Step 12: heirlooms are commissioned and lost. A wealthy ruler (seat treasury at least {@code commissionTreasury})
+ * Step 13: heirlooms are commissioned and lost. A wealthy ruler (seat treasury at least {@code commissionTreasury})
  * may mark an occasion this season: a CROWN for a coronation (a duchy or kingdom raised, taken or inherited), a BLADE
- * or BANNER for a victory, a RING for a great wedding, a RELIC for a founding; at most {@code artifactsPerYear}, the
+ * or BANNER for a victory (a BLADE for a beast's slayer), a RING for a great wedding, a RELIC for a founding; at most {@code artifactsPerYear}, the
  * most salient first, each on a {@code commissionPermille} roll. The material is one of the maker's people's tags.
  * Heirlooms leave the world too: a sacked house may have one carried off (or lost in the burning), and once a year
  * each kept heirloom risks a mishap ({@code lossPermille}). Surrender in peace and a house's end are told elsewhere.
@@ -71,6 +71,8 @@ final class Making {
                     ix.ruler(w).ifPresent(p -> cs.add(new Candidate(f, Occasion.VICTORY, p, 50, e.cause(),
                             e.where())));
                 }
+                case BeastSlain b -> cs.add(new Candidate(Artifact.Form.BLADE, Occasion.VICTORY, ix.person(b.hero()),
+                        55, e.cause(), e.where()));
                 case Married m when Matchmaking.rank(ix, ix.person(m.a())) >= 2 -> cs.add(new Candidate(
                         Artifact.Form.RING, Occasion.WEDDING, ix.person(m.a()), 30, e.cause(), e.where()));
                 case HamletFounded f -> ix.houseOf(ix.top(ix.barony(f.land()).orElse(f.barony())))

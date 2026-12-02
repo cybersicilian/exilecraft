@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Step 13: the places a season of trade and exile leaves (docs/lore-generation.md rule 2). Two settlements on
+ * Step 14: the places a season of trade and exile leaves (docs/lore-generation.md rule 2). Two settlements on
  * neighbouring lands whose towns trade (a tie of {@link #ROAD_TIE} or more) are joined by a road over the crossing
  * between them, a bridge where that crossing is one; a sea lane makes none. A house driven from every land, which
  * built a town, camps beside the last town it built; the camp is struck when it holds land again or dies out.

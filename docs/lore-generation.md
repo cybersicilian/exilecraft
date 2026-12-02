@@ -103,7 +103,8 @@ sets the style, its years since falling set the decay, and how it fell sets what
 
 **Built in the rules (#1633, `libs/exile-rules` `realm`):** the site ledger is `RealmState.sites` (`model/Site`:
 id, kind, land (and the land a road runs to), free-site slot, feature, builder people, builder house, the event that
-made it, how and when it fell, and the names it has borne). Sites are made by events and folded like every other change (`SiteMade`, `SiteFell`), and every event with a
+made it, how and when it fell, and the names it has borne). Sites are made by events and folded like every other
+change (`SiteMade`, `SiteFell`), and every event with a
 place names its site (`Head.site`): by default the settlement on its land, else an order's house, else the ruin of
 the settlement. What the history makes today:
 
@@ -132,8 +133,11 @@ the settlement. What the history makes today:
 - **Camps** (#1678): a house driven from every land, which built a town, camps beside the last town it built; its
   members are born and die there, and the camp is struck (`Site.How.ABANDONED`) when it holds land again or dies out.
 
-Not yet: lairs, which need beasts in the history (#1682), and falls other than razing and abandonment. Nothing in
-game builds from the ledger until the history runs at world creation (#1421); the structures are #1677.
+- **Lairs** (#1682): a beast's waking makes its lair at the den it took (a cave, a crater, a ruin; built by no
+  people, `Beast.WILD`), and the lair is cleared (`Site.How.CLEARED`) when the beast is slain. A hamlet a beast left
+  too few to stand is ravaged to a ruin (`Site.How.RAVAGED`). See "Bosses and beasts are figures".
+
+Nothing in game builds from the ledger until the history runs at world creation (#1421); the structures are #1677.
 
 The landmark roster (`docs/worldgen.md` § Landmarks) becomes a list of site kinds the history makes. A landmark is no
 longer placed at random by ring and handed a founder: the history founds it where its feature is, and the ring
@@ -153,6 +157,27 @@ A boss or miniboss with a lair is a historical figure (README "Epic, fair bosses
 the geography offers one (a cave, a crater, a caldera, a drowned ruin), and its deeds are sites: the towns it
 razed are ruins near its lair, the heroes who went after it lie in tombs or in its den. Rumours of it lead a player
 there. Its fight and placement rules don't change; only its past becomes real.
+
+**Built in the rules (#1682, `libs/exile-rules` `realm`):** beasts are figures in `RealmState.beasts` (schema 5,
+`model/Beast`: kind, land, lair, the season it woke, the people who named it, the houses it wronged, and who slew it).
+Their kinds are a roster in the config, as the peoples are (`people/BeastKind`: the features it dens at and whether
+it takes a ruin, its might, how far it raids, how often it wakes and raids, its slayer's epithet). Step `BEASTS`
+runs after the wars each season:
+
+- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site holds and no lair ever did,
+  or a ruin on a land no town stands on; a Starfall that strikes a crater wakes a beast that dens there at once. At
+  most one beast is awake per 12 lands. The people whose land it wakes on name it (`calc.BeastNames` spells a given
+  name from the Peoples data); a beast in empty country is named by the first people it raids.
+- **Raids.** A beast falls on the nearest town in its reach: a tenth of the town dies, a hamlet left too few to stand
+  is ravaged to a ruin, a member of the house that held it may be killed (`Death.BEAST`), and that house is wronged.
+  Players' towns and towns near players are never raided here (#1694).
+- **The hunt.** Each season a wronged house may send its boldest untitled adult to the lair. The hero wins at
+  valour / (valour + might) (valour: 60, more for pride, ambition, sieges taken and beasts slain), is named for the
+  kill and may have a blade made for it; or dies in the den. A beast no hero kills lives on into the present, at its
+  lair.
+
+On seed 1 of the 40-land fixture, 300 years give 12 beasts, about 115 raids, 11 slain and 21 people killed by beasts,
+with one beast still alive. The pack's own roster, live beasts at their lairs and on-screen raids are #1694.
 
 ## At world creation
 
@@ -190,7 +215,8 @@ the outer rings hold fewer.
 - [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
 - [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421).
 - [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).
-- [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs.
+- [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs (done).
+- [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players.
 
 They feed Realms 3 ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)), which runs the history at
 world creation, and the Archive's site pages ([#1428](https://github.com/cybersicilian/exilecraft/issues/1428)).

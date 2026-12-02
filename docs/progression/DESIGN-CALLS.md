@@ -5276,4 +5276,27 @@ Ian, 1 Dec: "Continue to deepen system", after the site ledger (#1633). Calls ma
 5. **Shrines keep founding relics**, at the feature the people want most on the founded land.
 6. **Camps only for houses driven from a town they built.** About 160 of 208 houses go landless in a 300-year
    history (cadet and reeve families), so a camp for each would bury the map; 15 camps on seed 1.
-7. **Lairs wait for beasts** in the history (#1682).
+7. **Lairs wait for beasts** in the history (#1682, since built: "Beasts and their lairs" below).
+
+## Beasts and their lairs (#1682; 2026-12-01)
+
+Ian, 1 Dec: "Yes, start #1682", after the site ledger deepened (#1678). Calls made with defaults (contract:
+`docs/lore-generation.md` § "Bosses and beasts are figures"):
+
+1. **Beasts are figures, not houses.** A beast has no realm, no heirs and no claims; it has a lair, a name, the
+   houses it wronged and, once killed, its slayer. Its kinds are a config roster like the peoples, so the pack's
+   bosses become data (#1694), not code.
+2. **The land decides where.** A kind wakes only at a den its kind takes (caves, craters, volcanic ground, marshes,
+   floodplains, ruins). A den hosts one lair ever: a cleared lair is not re-taken, so its bones stay a place. A
+   Starfall that strikes a crater wakes what dens there.
+3. **Few at once.** One beast awake per 12 lands; the rest of the map is the realms' story.
+4. **Raids wound and sometimes ruin.** A tenth of a raided town dies; only a hamlet left too few to stand is ravaged,
+   and a chartered town never is. A raid may kill one untitled member of the house that held the town (titles still
+   change hands only by succession).
+5. **Only the wronged hunt.** Heroes come from houses a beast has raided, untitled adults, the boldest first; the
+   contest is valour against might, and a hero who fails dies in the den. The slayer earns the kind's epithet and,
+   if the house is rich, a blade.
+6. **No raids on players here.** Players' towns and towns near players are skipped until a raid can be fought
+   on-screen (#1694).
+7. **Named by the first to suffer it.** The people of the land it woke on, else the first people it raided, name
+   it; the ledger keeps the people, and the spelling comes from the Peoples data by the world seed.

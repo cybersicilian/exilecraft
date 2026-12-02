@@ -16,6 +16,7 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiteRenamed;
 import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.history.SyntheticTowns;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
+import com.cybersicilian.exile.rules.realm.model.Beast;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
@@ -123,6 +124,10 @@ class RealmSitesTest {
             for (Site s : r.end().sites()) {
                 Land land = r.land(s.land());
                 Optional<Feature.Kind> fk = s.feature().map(i -> land.feature(i).kind());
+                if (s.kind() == Kind.LAIR) {
+                    assertEquals(Beast.WILD, s.builder(), "no people built a lair: " + s);
+                    continue;
+                }
                 Culture cu = r.f().config().culture(s.builder());
                 switch (s.kind()) {
                     case SEAT, HAMLET, ORDER_HOUSE -> {
@@ -183,8 +188,11 @@ class RealmSitesTest {
             Site s = sites.get(f.site().v());
             assertFalse(s.standing());
             assertEquals(f.how(), s.fell().orElseThrow().how());
-            if (f.how() == Site.How.RAZED) assertTrue(s.settlement(), "a razed town is a ruin: " + s);
-            else assertEquals(Kind.CAMP, s.kind(), "only camps are abandoned: " + s);
+            switch (f.how()) {
+                case RAZED, RAVAGED -> assertTrue(s.settlement(), "a razed or ravaged town is a ruin: " + s);
+                case ABANDONED -> assertEquals(Kind.CAMP, s.kind(), "only camps are abandoned: " + s);
+                case CLEARED -> assertEquals(Kind.LAIR, s.kind(), "only lairs are cleared: " + s);
+            }
         }
         long razed = r.all(SiegeSettled.class).stream().filter(e -> e.outcome() == RealmEvent.Outcome.RAZED).count();
         assertEquals(razed, r.all(SiteFell.class).stream().filter(f -> f.how() == Site.How.RAZED).count(),

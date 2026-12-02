@@ -51,7 +51,10 @@ public record Site(SiteId id, Kind kind, LandId land, Optional<LandId> to, Optio
         /** A people's holy place, at the feature it wants most on the lands of the house that keeps its relic. */
         SHRINE,
         /** The camp of a house driven from the town it built, beside it, until it holds land again or dies out. */
-        CAMP;
+        CAMP,
+        /** A beast's lair, at a den its kind takes (a cave, a crater) or in a ruin; no people built it
+         * ({@link Beast#WILD}), and it is cleared when the beast is slain. */
+        LAIR;
 
         /** Whether two houses' sites of this kind at one place are two sites (crypts) or one (a tower). */
         public boolean perHouse() {
@@ -73,7 +76,11 @@ public record Site(SiteId id, Kind kind, LandId land, Optional<LandId> to, Optio
         /** Sacked and burnt to the ground. */
         RAZED,
         /** Left: an exiles' camp when its house holds land again or dies out. */
-        ABANDONED
+        ABANDONED,
+        /** Ravaged by a beast: a hamlet it left too few to stand. */
+        RAVAGED,
+        /** A lair whose beast was slain. */
+        CLEARED
     }
 
     /** The event that ended a site, and how. */

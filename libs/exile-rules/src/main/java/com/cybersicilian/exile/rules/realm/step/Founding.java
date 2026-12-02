@@ -22,7 +22,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Step 11: a full, fed realm (people at 80% of its lands' capacity, fed 900‰ or better) sends settlers to the free site
+ * Step 12: a full, fed realm (people at 80% of its lands' capacity, fed 900‰ or better) sends settlers to the free site
  * on unheld land beside it that its people want most ({@link Settling}: the features it settles by, then its preferred
  * land kinds). The founding is placed at the site's feature, so a ford town is founded at the ford, and leaves a
  * hamlet site there (and a mine when the feature is an ore body). A younger child of the house holds the new barony.
