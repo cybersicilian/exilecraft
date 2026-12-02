@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 09:12 MST, by local-agent-mode-eng-journal: The realm rules run in Rust (libs/exile-sim/rules, e41fe69c, #1754): 8 golden tests hold six worlds, 64,164 events and every turn's state to the Java's; it also builds for wasm32. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 09:14 MST, by local-agent-mode-eng-journal: Bloomwrap registers under its own name again (cc00be37, #1762): its pieces were exile_tinkers:hat, robes, leggings and boots, which dropped Tinkers' modifiable tags and the vanilla armor tags. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -137,7 +137,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: a real Jev answer, the talk box in a client, Ian's verdict.
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
-- [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap registers without its prefix, which drops Tinkers' modifiable and the armor tags (one line in `Prefabs.java`).
+- [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap's prefix, which dropped Tinkers' modifiable and the armor tags: fixed (cc00be37); left is one Tinkers GameTest run.
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
@@ -232,7 +232,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 09:12 MST** · local-agent-mode-eng-journal · `h-36e65f` — The realm rules run in Rust (libs/exile-sim/rules, e41fe69c, #1754): 8 golden tests hold six worlds, 64,164 events and every turn's state to the Java's; it also builds for wasm32. **Next:** #1765 (founding couples share a sex; fix in Java and Rust, rewrite the goldens), then #1755, the SpacetimeDB module and the game's link. **Issues:** opened #1765; closed #1754.
+- **2026-12-02 09:14 MST** · local-agent-mode-eng-journal · `h-cbd109` — Bloomwrap registers under its own name again (cc00be37, #1762): its pieces were exile_tinkers:hat, robes, leggings and boots, which dropped Tinkers' modifiable tags and the vanilla armor tags. **Next:** #1762: run :exile-tinkers:runGameTestServer once exile-core compiles and the Mac is quiet; expect no "Couldn't load tag tconstruct:modifiable" and only #1149's anUnhushedKillIsHeard failing, then clo…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
