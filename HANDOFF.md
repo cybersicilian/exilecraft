@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:59 MST, by local-agent-mode-eng-journal: Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:19 MST, by claude-code: The loading panel's blank gap before the other dimensions is a stage: "Choosing where you start" (exile_core:start) wraps vanilla's setInitialSpawn via PrepareLevelsMixin (45303ca0). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -239,7 +239,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:59 MST** · local-agent-mode-eng-journal · `h-7cc7c6` — Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). **Next:** Install the next exile_core into fg27-test-all when Ian's client is closed; Ian sees the connecting screen on his next join.
+- **2026-12-02 11:19 MST** · claude-code · `h-189a9b` — The loading panel's blank gap before the other dimensions is a stage: "Choosing where you start" (exile_core:start) wraps vanilla's setInitialSpawn via PrepareLevelsMixin (45303ca0). **Next:** #1703: Ian makes a singleplayer world and looks at the panel; an agent boots once on a quiet Mac (load was 100-125 today) to say whether the 62-87 s spawn area is load or the Foundry spawn; the singl…
+- **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.
+- **2026-12-02 11:11 MST** · local-agent-mode-eng-journal · `h-fea2f1` — Ian asked what flora, fauna and minerals could still beautify the natural world, then "Write up all 11": issues #1775 to #1785 filed, the call and its defaults in docs/progression/design-calls-biomes.md. **Next:** None is started or ranked in Triage. **Issues:** opened #1775, #1776, #1777, #1778, #1779, #1780, #1781, #1782, #1783, #1784, #1785.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
