@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:25 MST, by local-agent-mode-eng-journal: Characters no longer start at Exploration 20-25 (Ian): the region (7,560 base XP) and land (5,670) that hold the world spawn are recorded and credited but train nothing (e73cb79d; Geography.holds, Discoveries.xp). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:27 MST, by local-agent-mode-eng-journal: #1733, first part: one drawn icon for each of the 61 exile_tinkers modifiers (the 13 borrowed ones replaced; tools/textures/modifier_icons.py with --check and --sheet), and the Ledger's Self page attribute table and lev… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Icons before words, first part** ([#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): all 61 exile_tinkers modifiers have their own icon (`tools/textures/modifier_icons.py`), and the Ledger's Self page and stat cards show icons and figures. No full build yet: `:exile-core` did not compile with another session's `LookKit` edits in the checkout; the three changed classes compile alone. No client look.
 
 2026-12-02: **Characters no longer start at Exploration 20 to 25** (Ian; e73cb79d; [worldgen.md](docs/worldgen.md) § Exploration XP). The region and land that hold the world spawn are recorded and credited but train nothing. Wilderness's 200 tests pass, with Core's last good classes: Core doesn't compile while the Look page edits are in the tree. Not booted or installed. The next finds are still worth up to 18 levels each: [#1734](https://github.com/cybersicilian/exilecraft/issues/1734).
 
@@ -220,9 +222,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:25 MST** · local-agent-mode-eng-journal · `h-126ecb` — Characters no longer start at Exploration 20-25 (Ian): the region (7,560 base XP) and land (5,670) that hold the world spawn are recorded and credited but train nothing (e73cb79d; Geography.holds, Discoveries.xp). **Next:** Ian's call on #1734 (how fast places train Exploration), then DiscoveryXp. **Issues:** opened #1734.
-- **2026-12-02 06:19 MST** · local-agent-mode-eng-journal · `h-660c04` — First Aid's knockdown rules popup never opens: Exile Core cancels KnockdownNoticeScreen as it opens (5b80a196; FirstAidStatus.init). **Next:** The next full build and install carries it; then #1259's client look: join a world and see no notice.
-- **2026-12-02 06:14 MST** · local-agent-mode-eng-journal · `h-ec3082` — Plain words on the creation sheet, the Ledger (skill pages, page labels, Notes) and the bestiary (070e69f9). **Next:** A full Gradle build once the Look page rework lands (it covers 070e69f9), then #1645's look at the sheet and Ledger.
+- **2026-12-02 06:27 MST** · local-agent-mode-eng-journal · `h-d8e69c` — #1733, first part: one drawn icon for each of the 61 exile_tinkers modifiers (the 13 borrowed ones replaced; tools/textures/modifier_icons.py with --check and --sheet), and the Ledger's Self page attribute table and level-up stat cards as icons and figures wi… **Next:** Rebuild :exile-core and :exile-tinkers once the Look page session (h-634b6a) lands, and one client look at the modifier icons (Tinkers station, EMI) and the Self page.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
