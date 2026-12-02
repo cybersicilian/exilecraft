@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 21:52 MST, by local-agent-mode-eng-journal: #1706 done (67205777): the build queue runs one Gradle build per checkout, and a build takes its slot before any task (onlyIf, not doFirst), because a task from the build cache writes its outputs without running an acti… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 21:55 MST, by local-agent-mode-eng-journal: #1696 landed (026137ac): player ties and epithets, pure rules in libs/exile-rules `story`. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -215,7 +215,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-01 21:52 MST** · local-agent-mode-eng-journal · `h-b88ab6` — #1706 done (67205777): the build queue runs one Gradle build per checkout, and a build takes its slot before any task (onlyIf, not doFirst), because a task from the build cache writes its outputs without running an action. **Next:** Watch for waits nearing EXILE_BUILD_SLOT_WAIT (3600 s) in the main checkout. **Issues:** closed #1706.
+- **2026-12-01 21:55 MST** · local-agent-mode-eng-journal · `h-661199` — #1696 landed (026137ac): player ties and epithets, pure rules in libs/exile-rules `story`. **Next:** #1698 (events as letters; pure part first), then #1716 (ties and epithets in play; needs #1660). **Issues:** opened #1716; closed #1696.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
