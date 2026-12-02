@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 23:03 MST, by local-agent-mode-eng-journal: Riches draw raiders and losses ease them (#1719, b1de78c2): Commons Settlement.riches (treasury plus stock over target, base value), Legends ThreatPressure.WEALTH (log curve, 40 at ten sapphires), RaidDirector reads pre… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 00:04 MST, by local-agent-mode-eng-journal: Histories leave ruins (#1700): a sacking people burns another people's village or hamlet it sacks; a generation later the realm that still holds the land goes back, to its own forgotten ruin first; no one builds on a ru… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -219,9 +219,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-01 23:03 MST** · local-agent-mode-eng-journal · `h-46b0e9` — Riches draw raiders and losses ease them (#1719, b1de78c2): Commons Settlement.riches (treasury plus stock over target, base value), Legends ThreatPressure.WEALTH (log curve, 40 at ten sapphires), RaidDirector reads pressure through Pacing.ease for both the o… **Next:** #1720 (townsfolk breaks), then #1721 (townsfolk with a past, after #1421). **Issues:** closed #1719.
-- **2026-12-01 22:58 MST** · local-agent-mode-eng-journal · `h-c1669c` — #1637 measured, left open. **Next:** #1637: bench on a quiet machine, or Ian accepts about +9% a chunk.
-- **2026-12-01 22:52 MST** · local-agent-mode-eng-journal · `h-977673` — History and Linguistics skills (d14543a8, #1724). **Next:** #1724: the client look and the two GameTests (HistoryGameTest, LinguisticsGameTest). **Issues:** opened #1724, #1725, #1726.
+- **2026-12-02 00:04 MST** · local-agent-mode-eng-journal · `h-a870d2` — Histories leave ruins (#1700): a sacking people burns another people's village or hamlet it sacks; a generation later the realm that still holds the land goes back, to its own forgotten ruin first; no one builds on a ruin within 30 years or one a living beast… **Next:** #1730: some seeds leave fewer than 3 ruins, and the seed 1-3 checks are fragile. **Issues:** opened #1730; closed #1700.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
