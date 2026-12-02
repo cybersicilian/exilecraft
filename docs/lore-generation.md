@@ -121,8 +121,8 @@ the settlement. What the history makes today:
   sacking people burns another people's village or hamlet it sacks, too small to be worth holding; its own people's,
   a chartered town, a player's town and a town near players never burn (#1700). A generation (20 years) after the
   fall, the realm that still holds the land sends settlers back, full or not, before it reaches for new land. They
-  build at another free site, never on a ruin's, so the ruin stays a place to find beside the new hamlet; a land
-  whose every site holds a ruin stays empty. `RealmSitesTest` holds featured 300-year histories on 40 lands (seeds 1
+  build on no ruin within living memory (30 years, the director's) and on none a beast dens in, so a fresh ruin stays
+  a place to find; a forgotten one is a site like any other. `RealmSitesTest` holds featured 300-year histories on 40 lands (seeds 1
   to 3) to 3 to 15 ruins each.
 - **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
 - **Names with eras** (#1678): seats, hamlets, order houses and shrines are named by their builders when made; a

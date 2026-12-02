@@ -32,6 +32,7 @@ import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.Feature;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
+import com.cybersicilian.exile.rules.story.Director;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -240,21 +241,23 @@ class RealmSitesTest {
 
     /**
      * #1700: a sacking people burns other peoples' villages and hamlets it sacks, and a realm resettles its emptied
-     * land at another site. So every featured history leaves a handful of ruins across its centuries, each a settlement razed
-     * by a siege or ravaged by a beast, no one ever builds on a ruin's site, and some ruined land is settled again
+     * land. So every featured history ends with a handful of ruins, each a settlement razed by a siege or ravaged by a
+     * beast with nothing built over it; no one builds on a ruin within memory, and some ruined land is settled again
      * under the barony that held it.
      */
     @Test
-    void ruinsFallThroughTheHistoryAndNoOneBuildsOnThem() {
+    void ruinsFallThroughTheHistoryAndNoOneBuildsOnAFreshOne() {
+        int memory = Director.Config.defaults().memoryYears() * 4;
         int resettled = 0;
         for (long seed : new long[]{1, 2, 3}) {
             Run r = run(seed);
             Map<Long, RealmEvent> byId = new HashMap<>();
             r.events().forEach(e -> byId.put(e.id(), e));
-            List<Site> ruins = r.end().sites().stream().filter(s -> s.settlement() && !s.standing()).toList();
-            assertTrue(ruins.size() >= 3 && ruins.size() <= 15,
-                    "a handful of ruins on seed " + seed + ": " + ruins.size());
-            for (Site ruin : ruins) {
+            List<Site> fallen = r.end().sites().stream().filter(s -> s.settlement() && !s.standing()).toList();
+            long ruins = fallen.stream().filter(s -> r.end().sites().stream().noneMatch(t -> t.settlement()
+                    && t.standing() && t.land().equals(s.land()) && t.slot().equals(s.slot()))).count();
+            assertTrue(ruins >= 3 && ruins <= 15, "a handful of ruins on seed " + seed + ": " + ruins);
+            for (Site ruin : fallen) {
                 Site.Fall f = ruin.fell().orElseThrow();
                 RealmEvent why = byId.get(((SiteFell) byId.get(f.by().eventId())).head().causes().get(0).eventId());
                 if (f.how() == Site.How.RAZED) {
@@ -264,16 +267,17 @@ class RealmSitesTest {
                     assertTrue(why instanceof RealmEvent.BeastRaided b && b.razed(), "ravaged by a beast: " + ruin);
                 }
             }
-            Set<String> slots = new HashSet<>();
+            Map<String, Site> last = new HashMap<>();
             for (Site s : r.end().sites()) {
-                if (s.settlement() && s.slot().isPresent()) {
-                    assertTrue(slots.add(s.land().v() + ":" + s.slot().get()), "built on a ruin: " + s);
-                }
+                if (!s.settlement() || s.slot().isEmpty()) continue;
+                Site old = last.put(s.land().v() + ":" + s.slot().get(), s);
+                assertTrue(old == null || old.fell().filter(f -> s.made().turn() - f.by().turn() > memory).isPresent(),
+                        "built on a fresh ruin or a standing town: " + s);
             }
             Set<Integer> held = new HashSet<>();
             r.f().genesis().holdings().forEach(h -> held.add(h.id().v()));
             for (HamletFounded h : r.all(HamletFounded.class)) {
-                boolean ruined = ruins.stream().anyMatch(x -> x.land().equals(h.land()) && x.fell().get().by().turn() < h.turn());
+                boolean ruined = fallen.stream().anyMatch(x -> x.land().equals(h.land()) && x.fell().get().by().turn() < h.turn());
                 if (ruined && held.contains(h.barony().id().v())) resettled++;
                 held.add(h.barony().id().v());
             }

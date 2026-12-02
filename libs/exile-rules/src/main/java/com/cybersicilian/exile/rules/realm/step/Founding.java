@@ -3,6 +3,7 @@ package com.cybersicilian.exile.rules.realm.step;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.calc.Settling;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HamletFounded;
+import com.cybersicilian.exile.rules.realm.model.Beast;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
@@ -26,14 +27,16 @@ import java.util.Set;
  * Step 12: a full, fed realm (people at 80% of its lands' capacity, fed 900‰ or better) sends settlers to the free site
  * on unheld land beside it that its people want most ({@link Settling}: the features it settles by, then its preferred
  * land kinds). A land of its own whose town was razed or ravaged is settled again a generation later, full realm or
- * not, under the barony it still holds (#1700); no one builds on a ruin's site, so the ruin stays beside the new
- * hamlet. The founding is placed at the site's feature, so a ford town is founded at the ford, and leaves a hamlet
+ * not, under the barony it still holds (#1700); no one builds on a ruin within living memory, so it stays beside the
+ * new hamlet. The founding is placed at the site's feature, so a ford town is founded at the ford, and leaves a hamlet
  * site there (and a mine when the feature is an ore body). A younger child of the house holds the new barony. At most
  * one per realm per season; never for a landless people.
  */
 final class Founding {
     /** Seasons a ruined land lies empty before its survivors go back: a generation, 20 years. */
     static final int GENERATION = 80;
+    /** Seasons a ruin is remembered, and left alone: 30 years, as long as the director's memory. */
+    static final int MEMORY = 120;
 
     private Founding() {
     }
@@ -54,7 +57,7 @@ final class Founding {
             long fed = towns.isEmpty() ? 0 : towns.stream().mapToLong(TownView::fedPermille).sum() / towns.size();
             Optional<Settling.Site> site = home(x, cu, lands, taken);
             if (site.isEmpty() && (pop * 10 < cap * 8 || fed < 900)) continue;
-            if (site.isEmpty()) site = site(ix, cu, lands, taken);
+            if (site.isEmpty()) site = site(x, cu, lands, taken);
             if (site.isEmpty()) continue;
             Land land = site.get().land();
             Optional<Holding> held = ix.barony(land.id());
@@ -82,11 +85,12 @@ final class Founding {
         }
     }
 
-    private static Optional<Settling.Site> site(Index ix, Culture cu, List<LandId> lands, Set<Integer> taken) {
+    private static Optional<Settling.Site> site(Ctx x, Culture cu, List<LandId> lands, Set<Integer> taken) {
+        Index ix = x.ix;
         return Settling.best(cu, ix.geo.lands().stream()
                 .filter(l -> !l.freeSites().isEmpty() && ix.barony(l.id()).isEmpty() && !taken.contains(l.id().v()))
                 .filter(l -> lands.stream().anyMatch(m -> ix.geo.adjacent(m, l.id())))
-                .toList(), (l, s) -> unbuilt(ix, l, s));
+                .toList(), (l, s) -> open(x, l, s));
     }
 
     /**
@@ -98,11 +102,19 @@ final class Founding {
         return Settling.best(cu, lands.stream().filter(l -> ix.towns(l).isEmpty() && !taken.contains(l.v()))
                 .filter(l -> ix.sites().on(l).stream().filter(s -> s.settlement() && s.fell().isPresent())
                         .allMatch(s -> x.turn - s.fell().get().by().turn() >= GENERATION))
-                .map(ix.geo::land).toList(), (l, s) -> unbuilt(ix, l, s));
+                .map(ix.geo::land).toList(), (l, s) -> open(x, l, s));
     }
 
-    /** No settlement ever stood on this site: settlers never build on a ruin, so it stays a place to find. */
-    private static boolean unbuilt(Index ix, Land l, Land.SiteSlot s) {
-        return ix.sites().on(l.id()).stream().noneMatch(x -> x.settlement() && x.slot().equals(Optional.of(s.index())));
+    /**
+     * Settlers build on no ruin within living memory, so a fresh one stays a place to find (#1700), and on no ruin a
+     * beast dens in; a ruin everyone has forgotten is a site like any other.
+     */
+    private static boolean open(Ctx x, Land l, Land.SiteSlot s) {
+        Index ix = x.ix;
+        Optional<Integer> slot = Optional.of(s.index());
+        return ix.sites().on(l.id()).stream().filter(k -> k.settlement() && k.slot().equals(slot))
+                .allMatch(k -> k.fell().filter(f -> x.turn - f.by().turn() > MEMORY).isPresent())
+                && ix.s.beasts().stream().filter(Beast::alive).map(b -> ix.sites().get(b.lair()))
+                .noneMatch(k -> k.land().equals(l.id()) && k.slot().equals(slot));
     }
 }
