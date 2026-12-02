@@ -292,3 +292,15 @@ the cap lifted from it carries its real name (the death cap prints white, the pu
 from cracked earth, or rooted up by a pig on a lead (`#exile_wilderness:truffle_hunters`); a wild boar eats its own.
 Code: Exile Wilderness `block/mushroom`; data, models and textures: `mods/exile-wilderness/tools/gen_mushrooms.py`.
 Morels (#1670), mushroom rings (#1671) and shelf fungus (#1709) reuse `WoodlandMushroomBlock`.
+
+## The Barrier Reef (#1782)
+
+The first palette-only sea. Oceans are passed through by the rings, so `RingBiomeSource.seaShares` pools an ocean with
+the palette-only seas whose `slot_sharing.like` row names it (here warm ocean) and gives each ecoregion one of them; the
+sea biomes of #1667 need only their data and a `like` row. `world/reef/BarrierReefFeature` shapes it: a coral crest two
+blocks under the surface, a sandy lagoon behind, the sea's own floor before it as the drop-off (`ReefProfile`,
+`ReefProfileTest`). Sea fans, sea urchins (they prick; broken open they give roe) and sea anemones stand on the crest. An
+anemone keeps a clownfish (vanilla's tropical fish in that pattern) and takes another in time. Shears or Silk Touch take
+the block itself, to dress a tank. Tide pools (`TidePoolFeature`) lie on level beaches and stony shores: an urchin or an
+anemone, and a small fish to bucket home. Tidal Flats (#1667) owns clams. Data: `mods/exile-wilderness/tools/gen_reef.py`;
+tour `mods/exile-lens/tours/barrier-reef.json`.

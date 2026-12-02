@@ -106,7 +106,7 @@ public final class TalkBox {
             g.pose().popPose();
             ix += ICON;
         }
-        g.drawString(font, key, textX + textW - font.width(key), ay, DuskArt.opaque(Dusk.MUTED), true);
+        g.drawString(font, key, textX + textW - font.width(key), ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.MUTED), true);
     }
 
     /** Head and shoulders, turned to the pointer. */
