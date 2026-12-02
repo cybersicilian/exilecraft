@@ -17,7 +17,6 @@
 
 ## Moved from HANDOFF.md Triage (2026-12-01, capitals pass)
 
-- Agents: [#1644](https://github.com/cybersicilian/exilecraft/issues/1644) medium: give the seven text-only flaws one verb each (or cut them) so the sheet can offer them; done when flaws.json has no inert entry.
 - Agents: [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) medium: the tightening pass's leftovers; done per line.
 
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile AI pass)

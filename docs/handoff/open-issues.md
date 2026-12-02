@@ -73,7 +73,7 @@ Snapshot of every open issue in cybersicilian/exilecraft when the rebuild handof
 | [#95](https://github.com/cybersicilian/exilecraft/issues/95) | Sophisticated Backpacks: worn as accessories, tiers and upgrades on the act ladder |
 | [#96](https://github.com/cybersicilian/exilecraft/issues/96) | Exile Core: CraftGrid sizes the Sophisticated Backpacks crafting upgrade (2x2, upgradable to 4x4) |
 | [#97](https://github.com/cybersicilian/exilecraft/issues/97) | Exile Core: gameplay hooks for dish table effects and flask combat verbs |
-| [#98](https://github.com/cybersicilian/exilecraft/issues/98) | Exile Core: implement perk and feat verbs (315 branch nodes, 20 feats) |
+| [#98](https://github.com/cybersicilian/exilecraft/issues/98) | Exile Core: implement perk verbs (315 branch nodes; the feats are done) |
 | [#99](https://github.com/cybersicilian/exilecraft/issues/99) | Exile Core: XP sources for Channeling, Summoning, Tailoring and Arcana inscription |
 | [#101](https://github.com/cybersicilian/exilecraft/issues/101) | RightClickHarvest: tie harvesting to Farming XP, soil fertility and Dynamic Trees |
 | [#106](https://github.com/cybersicilian/exilecraft/issues/106) | World in rings: biomes in act rings around the Foundry, out to a 10,000-block border (Voronoi) |
