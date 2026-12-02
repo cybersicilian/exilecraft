@@ -22,9 +22,8 @@ it, and day and night follow the sun over you, not one world clock.
   | Harvest Home | autumn equinox | the sun circles the horizon; the long night begins |
   | Hearthwatch, 7th of Longnight | longest night (winter solstice) | the sun circles 23.4° down |
 
-  Away from the poles the days lengthen toward summer and toward the pole; the south has its summer in Longnight.
-  Ian, 2026-12-02: seasons are meant to differ by hemisphere too. Serene Seasons' season is still one for the world
-  ([#1786](https://github.com/cybersicilian/exilecraft/issues/1786)).
+  Away from the poles the days lengthen toward summer and toward the pole; the south has its summer in Longnight, and
+  the seasons go with the sun (§ Seasons).
 - **New worlds wake on the 1st of Sowing** (Serene Seasons `starting_sub_season = 2`), a week before the equinox: at
   the Foundry the sun stands 5.5° under the horizon, so the Wake opens in twilight, too bright for monsters in the open,
   and the midnight sun rises a week later.
@@ -66,6 +65,35 @@ Ian's card: "Local sun drives the game".
 - **Client.** The camera's sky is worked out once per tick and chunk (`sky/client/ClientSky`); every colour and light
   level reads it, and the sky renderer turns the sun, moon and stars by its frame.
 
+## Seasons
+
+Ian, 2026-12-02: "It is intended that seasons do differ by hemisphere" ([#1786](https://github.com/cybersicilian/exilecraft/issues/1786)).
+
+- **North of the equator** a place has the calendar's month. **South of it** the month is half the year on: Highsun's
+  weather comes in Longnight.
+- **The tropics fade.** Within 23.44° of the equator (the tilt) the swing shrinks with the latitude, down to none on
+  the equator, where it is midsummer all year. A place there goes only part of the way from midsummer to winter and
+  back, so the two halves meet without a seam, and a step of latitude never changes the season by more than a month.
+- **Whole months.** A place's season changes only when the calendar's month does.
+- **The calendar is one for the world**: months, feasts and dates ([calendar.md](calendar.md)). So is the weather's
+  frequency (one level has one rain) and the wet and dry seasons of Serene Seasons' tropical biomes, which go by biome.
+- **Off the globe** the season is the calendar's.
+
+| Reads the season where it stands | How |
+|---|---|
+| Temperature, snow, ice, rain or snow, room climate | `SeasonHooksMixin` (Serene Seasons' `getBiomeTemperature`) |
+| Melting | `RandomUpdateHandlerMixin`: the melt loop runs all year, each chunk at its own season's rate |
+| Crops, "In its season" | `ModFertilityMixin`, `Seasons.onHarvest` |
+| Grass, leaf and birch colours | `SeasonColorHandlersMixin`, `ModClientMixin` |
+| Season sensor | `SeasonSensorBlockMixin` |
+| Dynamic Trees' growth, fruit, seeds and melting | `SereneSeasonsSeasonProviderMixin` |
+| Wildfire, pollen | `Wildfires.season(level, pos)` |
+| Tide's fish | `SeasonsCompat.getSeason(level, pos)` (mods/tide FORK.md, change 13) |
+
+**For other systems:** `LocalSeasons.at(level, pos)` in Exile Core `sky/` (either side, any thread, with or without
+Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphereDay` (before the tropics' fading) and
+`swing` (0 on the equator, 1 from the tropics to the poles). The rule is `LocalSeason` in `libs/exile-rules` `sky/`.
+
 ## What draws it
 
 - **Vanilla's renderer**: the sky frame replaces `rotY(-90) rotX(timeOfDay)`; the moon is turned to its place with its
@@ -82,6 +110,35 @@ Ian's card: "Local sun drives the game".
 - **Holds**: a place can hold the sun at one height for the camera, turning the whole sky up or down the sun's
   vertical circle (`ClientSky.hold`). The Scintillant Sands hold it 2.9° down, eternal dusk; the server's day goes on.
 
+## What draws it
+
+- **Vanilla's renderer**: the sky frame replaces `rotY(-90) rotX(timeOfDay)`; the moon is turned to its place with its
+  lit limb toward the sun (on the texture's left while waning, its right while waxing); the sunrise glow and the fog's
+  sunrise tint open under the sun wherever it rises.
+- **CelesTech**: `Cielo.giro`, the one turn every CelesTech body is placed by, answers with the same frame when asked
+  for the time of day the level gives here, so its sun, planets, catalogue stars, comets, deep sky, solar panels and
+  star sights all agree. Its detailed moon stands at the globe's moon, lit toward the sun.
+- **Enhanced Celestials** keeps retexturing and sizing the moon; only where it stands changes.
+- **Iris and Exile Lantern**: Iris's sun and moon positions and its shadow camera follow the frame (the real tilt,
+  not the pack's Sun Path Tilt); four uniforms carry the frame to shader packs (`exileSkyX`, `exileSkyY`, `exileSkyZ`,
+  `exileNorthPole`, zero off the globe). Exile Lantern wheels its stars in it and sets the **Hollow Star at the
+  celestial pole**, the star the others wheel round (default call 4 below).
+- **Holds**: a place can hold the sun at one height for the camera, turning the whole sky up or down the sun's
+  vertical circle (`ClientSky.hold`). The Scintillant Sands hold it 2.9° down, eternal dusk; the server's day goes on.
+
+## Dawn mist and rainbows (#1784)
+
+- **Dawn mist** lies in low ground (the ground 12 blocks round you against the ground 56 blocks round) from first
+  light until the sun stands about 16° up, where the biome is humid and the air cool; rain in the last twenty minutes
+  makes drier country misty too. Vanilla's fog closes round an eye in it; Exile Lantern draws it per pixel under its top,
+  so from a hill it lies in the valley (uniform `exileMist`: thickness, top). It is only ever nearer than the fog already
+  there. Better Clouds and the cloud deck draw above it.
+- **A rainbow** stands 42° round the point opposite the local sun for about four and a half minutes after rain stops over
+  you, while the sun is up and under 42°. The server tells a client when rain starts and stops (`RainSync`), because
+  storms are local.
+- Rules: `libs/exile-rules` `weather/DawnMist` and `weather/Rainbow` (`DawnMistRainbowTest`). Drawing: Exile Wilderness
+  `client/sky/DawnMistClient`, `client/sky/RainbowClient`. The mist reads sixteen heights a second, and only at dawn.
+
 ## Where the code lives
 
 - `libs/exile-rules` `sky/`: `Sky` (the planet, calibration, views, time of day, waking), `SkyCalibration` (Earth's
@@ -93,6 +150,9 @@ Ian's card: "Local sun drives the game".
 - A level's sun is local when it has sky light and a turning day, draws the overworld's sky (overworld effects, or a
   layer that shares them: the Welkin, registered by Exile Wilderness) and the globe has its frame. Anywhere else the
   sky is vanilla's.
+- `libs/exile-rules` `sky/LocalSeason` (tested in `LocalSeasonTest`), Exile Core `sky/LocalSeasons`,
+  `compat/sereneseasons/Seasons` and the mixins in `mixin/compat/sereneseasons/` and `mixin/compat/dynamictrees/`;
+  `LocalSeasonsGameTest` runs with `-PwithSereneSeasons`.
 - Exile Frontier's `client/SandsTwilight` is a hold.
 - Exile Lantern: `lib/common.glsl` (the uniforms), `lib/stars.glsl`.
 
@@ -116,4 +176,6 @@ Ian's card: "Local sun drives the game".
 4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe: "it never moves: the other stars wheel
    round it", toward the Foundry, as high as your latitude. Below the horizon south of the equator. Off the globe it
    hangs in the north as before.
-5. **The Sands hold keeps the sun's bearing**: dusk where the sun really is, so in the morning it is a held dawn.
+5. **The equator is midsummer**, the one month Serene Seasons leaves temperature and colour alone, so a tropical place
+   is the biome as it was generated.
+6. **The Sands hold keeps the sun's bearing**: dusk where the sun really is, so in the morning it is a held dawn.

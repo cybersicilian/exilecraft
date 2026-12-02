@@ -159,7 +159,7 @@ public final class NicheTicks {
 
     /** Allergies: a few sampled blocks around the player's feet, enough of them flowers, in pollen season. */
     private static boolean pollen(ServerPlayer p) {
-        var season = com.cybersicilian.exile_core.world.weather.Wildfires.season(p.level());   // NONE: no seasons mod, any time
+        var season = com.cybersicilian.exile_core.world.weather.Wildfires.season(p.level(), p.blockPosition());   // NONE: no seasons mod, any time
         if (season != com.cybersicilian.exile.rules.weather.Wildfire.Season.SPRING
                 && season != com.cybersicilian.exile.rules.weather.Wildfire.Season.NONE) return false;
         BlockPos feet = p.blockPosition();
