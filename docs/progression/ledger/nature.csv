@@ -148,11 +148,11 @@ complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a
 complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Waxed sticks and royal jelly,,farming,15,recipe,datapack,,
 complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,"Basic upgrade, silk wisps, propolis",,farming,15,recipe,datapack,,
 complicated_bees,config:complicated_bees-common,Item switches,config,0,-,,,,keep,none,,"All frames, foods and the staff stay on; nothing to change"
-sereneseasons,mechanic:seasons,"Seasons (8-day sub-seasons, a 96-day year)",mechanic,0,Always on in the Overworld,,,,keep,none,,The season input to Exile Core's climate layer (#21)
+sereneseasons,mechanic:seasons,"Seasons (14-day sub-seasons, a 168-day year: the calendar's months, docs/calendar.md)",mechanic,0,Always on in the Overworld,,,,keep,none,,The season input to Exile Core's climate layer (#21)
 sereneseasons,mechanic:crop_fertility,Seasonal crop fertility,mechanic,0,Every crop tagged with its seasons,,farming,1,retag,datapack,,"Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept)"
 sereneseasons,mechanic:tropical_biomes,Wet and dry seasons in hot biomes,mechanic,0,Hot biomes,,,,retag,datapack,,All #c:is_hot/overworld biomes (Terralith's too) use the tropical cycle
 sereneseasons,mechanic:greenhouse_glass,Greenhouses,mechanic,1,Glass over crops,,,,keep,none,,#c:glass_blocks counts; Core's room scanner will recognise greenhouses (#21)
-sereneseasons,sereneseasons:calendar,Calendar,item,0,Paper and ink,exile:workbench,construction,1,recipe,datapack,,"An in-world surface: hang it in an item frame. Was a clock (gold, redstone)"
+sereneseasons,sereneseasons:calendar,Calendar,item,0,Paper and ink,exile:workbench,construction,1,recipe,datapack,,"An in-world surface: hang it in an item frame. Was a clock (gold, redstone). Its tooltip reads the Reckoning: the date, the year of the Fall, the month's work and the next feast (docs/calendar.md)"
 sereneseasons,sereneseasons:*calendar_*,Calendar faces,item,0,Model variants of the calendar,,,,keep,none,,Not separate items
 sereneseasons,sereneseasons:season_sensor,Season sensor,block,1,"Glass, brass, a calendar",exile:workbench,engineering,5,recipe,datapack,,A wiring input (signal by season); quartz (Nether) swapped for brass
 sereneseasons,sereneseasons:ss_icon,Creative tab icon,item,0,-,,,,hide,datapack,,

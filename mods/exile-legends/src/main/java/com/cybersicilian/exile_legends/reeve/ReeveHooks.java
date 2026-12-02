@@ -91,11 +91,12 @@ public final class ReeveHooks implements TownEvents.Listener {
         return ReeveRules.words(a.amount) + " " + a.commodity.replace('_', ' ');
     }
 
-    static MutableComponent line(Ask a, long day) {
+    /** {@code shift} moves world days onto the calendar (today's calendar day minus today's world day). */
+    static MutableComponent line(Ask a, long day, long shift) {
         Component goods = Component.translatableWithFallback("commodity.exile_legends." + a.commodity,
                 a.commodity.replace('_', ' '));
-        String dueSeason = ChronicleText.season(a.due);
-        Component when = dueSeason.equals(ChronicleText.season(day))
+        String dueSeason = ChronicleText.season(a.due + shift);
+        Component when = dueSeason.equals(ChronicleText.season(day + shift))
                 ? Component.translatable("exile_legends.reeve.within", ReeveRules.words((int) Math.max(1, a.due - day)))
                 : Component.translatable("exile_legends.reeve.before", Component.translatable("exile_legends.season." + dueSeason));
         MutableComponent out = Component.translatable("exile_legends.reeve.ask", ReeveRules.words(a.remaining()), goods, when);
@@ -116,12 +117,13 @@ public final class ReeveHooks implements TownEvents.Listener {
         Settlement s = town.get().settlement;
         ReeveData data = ReeveData.get(server);
         long today = Towns.day(server);
+        long shift = com.cybersicilian.exile_core.calendar.WorldCalendar.today(server) - today;
         List<Component> page = new java.util.ArrayList<>();
         // Relief first: a struck town posts it even without a reeve.
         List<Ask> relief = data.relief(s.id);
         if (!relief.isEmpty()) {
             page.add(Component.translatable("exile_legends.relief.head", s.name));
-            for (Ask a : relief) page.add(Component.literal("- ").append(line(a, today)));
+            for (Ask a : relief) page.add(Component.literal("- ").append(line(a, today, shift)));
         }
         if (!ReeveRules.hasReeve(s)) {
             if (page.isEmpty()) Cue.no(sp, pos);
@@ -135,7 +137,7 @@ public final class ReeveHooks implements TownEvents.Listener {
             page.add(Component.translatable("exile_legends.reeve.bare", s.name, reeveName));
         } else {
             page.add(Component.translatable("exile_legends.reeve.head", s.name, reeveName));
-            for (Ask a : open) page.add(Component.literal("- ").append(line(a, today)));
+            for (Ask a : open) page.add(Component.literal("- ").append(line(a, today, shift)));
         }
         Cue.read(sp, page);
     }

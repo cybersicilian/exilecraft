@@ -144,6 +144,20 @@
               "function": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
+                  "book": "exile_core:reckoning_of_the_year"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:lore_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
                   "book": "exile_core:treatise_arcana"
                 }
               }

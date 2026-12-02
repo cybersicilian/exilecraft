@@ -44,11 +44,17 @@ class ChronicleTest {
 
     @Test
     void rendersInTheLoreVoice() {
-        Chronicle.Entry e = new Chronicle.Entry(1, 24 * 4 + 24 * 3 + 2, "boss_slain", "d", 0, 0, 0,
+        // world day 5, but the seasons waited: the calendar says the 9th of Haying in the Wake's second year
+        long dated = 168 + 3 * 14 + 8;
+        Chronicle.Entry e = new Chronicle.Entry(1, 5, dated, "boss_slain", "d", 0, 0, 0,
                 Map.of("who", "Mara", "what", "the Tolling Ring"), List.of(), true);
         String line = ChronicleText.render(e, Map.of("boss_slain", "{who} brought down {what}."));
-        assertEquals("In the second winter, Mara brought down the Tolling Ring.", line);
-        assertEquals("12 years before the Wake", ChronicleText.when(-12 * 96));
+        assertEquals("On the 9th of Haying, year 62 of the Fall, Mara brought down the Tolling Ring.", line);
+        assertEquals("summer", ChronicleText.season(dated));
+        assertEquals(62, ChronicleText.year(dated));
+        assertEquals("On the 1st of Thaw, year 49 of the Fall", ChronicleText.when(-12 * 168));
+        assertEquals("In the spring, 12 years before the Fall", ChronicleText.when(-72 * 168));
+        assertEquals("In the winter of the year before the Fall", ChronicleText.when(-60 * 168 - 1));
         assertEquals("{missing} stays", ChronicleText.fill("{missing} stays", Map.of()));
     }
 }

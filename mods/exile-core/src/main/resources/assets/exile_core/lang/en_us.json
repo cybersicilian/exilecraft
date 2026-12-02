@@ -4059,5 +4059,10 @@
   "exile_core.adv.spellcraft.tome": "A tome",
   "exile_core.adv.spellcraft.tome.desc": "Scrolls burn up when read. Bound into a book, a spell would stay with me.",
   "exile_core.adv.spellcraft.ward_ring": "A ward ring",
-  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me."
+  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me.",
+  "tooltip.exile_core.calendar.blank": "A blank page until you are out in the world",
+  "tooltip.exile_core.calendar.date": "The %s of %s",
+  "tooltip.exile_core.calendar.feast_today": "Today is %s. %s",
+  "tooltip.exile_core.calendar.feast_tomorrow": "%s is tomorrow",
+  "tooltip.exile_core.calendar.feast_next": "%s in %s days"
 }
