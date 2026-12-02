@@ -241,7 +241,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.
 <!-- /composite:deltas -->
 
