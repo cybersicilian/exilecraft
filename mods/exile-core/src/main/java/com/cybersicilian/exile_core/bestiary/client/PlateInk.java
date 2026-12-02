@@ -54,7 +54,7 @@ final class PlateInk {
     }
 
     /** A pen that only notes where each point falls, inside the box {@code x0, y0} to {@code x1, y1}. */
-    static final class Points implements VertexConsumer {
+    static class Points implements VertexConsumer {
         final List<Vector2f> at = new ArrayList<>();
         private final float x0, y0, x1, y1;
 

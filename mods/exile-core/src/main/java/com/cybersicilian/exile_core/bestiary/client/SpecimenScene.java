@@ -15,9 +15,13 @@ import java.util.regex.Pattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -33,6 +37,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.joml.Vector2f;
+import org.joml.Vector3f;
 
 /** What a page draws of a plant or a mineral: blocks as they stand in the world, or an item lying flat. */
 final class SpecimenScene {
@@ -199,7 +204,7 @@ final class SpecimenScene {
         points = List.of();
         if (blocks.isEmpty() && item.isEmpty()) return points;
         try {
-            PlateInk.Points pen = new PlateInk.Points(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
+            Shown pen = new Shown(blocks.size() > 4 ? 4 : 16);
             PoseStack at = new PoseStack();
             at.scale(1, -1, 1);
             render(at, type -> pen);
@@ -211,4 +216,39 @@ final class SpecimenScene {
     }
 
     private boolean drawn() { return !points().isEmpty(); }
+
+    /** A pen that notes each face where its texture shows, {@code grid} points a side: a cross of leaves is as wide as its leaves. */
+    private static final class Shown extends PlateInk.Points {
+        private static final int POSITION = 0, TEXTURE = 4, VERTEX = 8;
+        private final int grid;
+
+        Shown(int grid) {
+            super(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY);
+            this.grid = grid;
+        }
+
+        @Override
+        public void putBulkData(PoseStack.Pose pose, BakedQuad quad, float[] bright, float r, float g, float b, float a, int[] light, int overlay, boolean alpha) {
+            TextureAtlasSprite at = quad.getSprite();
+            SpriteContents texture = at.contents();
+            int[] v = quad.getVertices();
+            for (int i = 0; i < grid * grid; i++) {
+                float s = 0.02f + 0.96f * (i % grid) / (grid - 1), t = 0.02f + 0.96f * (i / grid) / (grid - 1);
+                int x = texel(on(v, TEXTURE, s, t), at.getU0(), at.getU1(), texture.width());
+                int y = texel(on(v, TEXTURE + 1, s, t), at.getV0(), at.getV1(), texture.height());
+                if (!texture.isTransparent(0, x, y)) {
+                    addVertex(pose.pose().transformPosition(on(v, POSITION, s, t), on(v, POSITION + 1, s, t), on(v, POSITION + 2, s, t), new Vector3f()));
+                }
+            }
+        }
+
+        private static int texel(float at, float from, float to, int size) { return Mth.clamp((int) ((at - from) / (to - from) * size), 0, size - 1); }
+
+        /** One of a face's values, part way across it and down it. */
+        private static float on(int[] v, int value, float s, float t) {
+            return Mth.lerp(t, Mth.lerp(s, corner(v, 0, value), corner(v, 3, value)), Mth.lerp(s, corner(v, 1, value), corner(v, 2, value)));
+        }
+
+        private static float corner(int[] v, int corner, int value) { return Float.intBitsToFloat(v[corner * VERTEX + value]); }
+    }
 }
