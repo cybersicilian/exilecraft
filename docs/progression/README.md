@@ -290,7 +290,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 - Storage Drawers is in as a stockpile, gated by Resonium (Act 3); compacting, conversion and void upgrades stay;
   creative and vending upgrades cut (#76). AE2 cells may hold blocks from Act 7.
 - Create Cobblestone stays (the one early infinite). Create: Power Loader only with access limited (#72). Contraption
-  Terminals stays but moves off Tom's Simple Storage onto our storage (#73).
+  Terminals and Tom's Simple Storage are cut: a contraption's chests and vaults count as nearby storage instead (#73).
 - Ars Nouveau is removed (Iron's Spells is the one magic system). Every Compat completes wood sets (#88).
 - RightClickHarvest in, Quark's Simple Harvest off, harvesting pays Farming XP and respects soil, for every crop (#101).
 - The world is laid out in act rings around the Foundry (world generation, #106, PR #105).
@@ -315,7 +315,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies, mysticalagradditions, enhancedcelestials2core, enhancedcelestials2defaultlunarevents |
 
 | `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
-| `storage` | ae2, ae2wtlib, megacells, extendedae, schematicenergistics, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot, merequester |
+| `storage` | ae2, ae2wtlib, megacells, extendedae, schematicenergistics, storagedrawers, sophisticatedbackpacks, sophisticatedcore, curios, polymorph, trashslot, merequester |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, parcoolxsable, gravestone, ftbultimine, immersive_armors, distractingtrims; and every tool, weapon and armor item in every other mod |
 | `automata` | modulargolems, clay; Summoning's constructs: Modular Golems and the Clay Soldiers port (`docs/automata.md`); Friends and Foes' tuff golem rides in its file |
 | `late-tech` | oritech, celestech, rocketnautics, cyberspace; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
