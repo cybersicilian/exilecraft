@@ -4,10 +4,10 @@ The pack's gear layer (NeoForge 1.21.1, issue #6). Every tool, weapon and armor 
 Neo Tinkers' Construct build; Apotheosis adds the loot layer (rarity, affixes, gems) on top. This mod holds the seam
 between the two, the pack's own tool types and modifiers, and the Frontier hook for Foundry stone.
 
-Build from the repo root, so the composite resolves Frontier and Core: `./gradlew :exile-tinkers:build` (copies the jar to `dist/exile_tinkers.jar`). Dev server: `./gradlew :exile-tinkers:runServer`
+Build with `./gradlew :exile-tinkers:build` (copies the jar to `dist/exile_tinkers.jar`). Dev server: `./gradlew :exile-tinkers:runServer`
 (port 25583; put `eula=true` in `run/eula.txt` first). The Gradle dependencies are the pack's pinned builds
 (`gradle.properties`: Neo Tinkers' and Neo Mantle from CurseMaven, Apotheosis, Placebo, Apothic Attributes and
-Apothic Enchanting from Modrinth) plus Exile Frontier and Exile Core from the composite build.
+Apothic Enchanting from Modrinth) plus Exile Frontier and Exile Core from the root build.
 
 ## The Apotheosis bridge (`bridge/`)
 

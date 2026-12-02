@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -79,8 +74,8 @@ configurations {
 
 dependencies {
     // Exile Core: the field rules Genomics plugs into (CropTraits), climate bands and the skills API.
-    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
-    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly project(':exile-core')
+    localRuntime project(':exile-core')
     // Complicated Bees 3.6.2, in the dev run only with -PwithBees (runs BeeLoupeGameTest, #804); -PwithBees=<jar> takes a
     // local jar. Reached by name (BeeGenes), so no compileOnly.
     if (project.hasProperty('withBees')) localRuntime(project.withBees ? files(project.withBees) : 'maven.modrinth:uhqEKIQS:mgIcHfld')

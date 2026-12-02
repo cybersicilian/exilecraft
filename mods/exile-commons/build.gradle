@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -74,9 +69,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
-    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
-    testImplementation "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly project(':exile-core')
+    localRuntime project(':exile-core')
+    testImplementation project(':exile-core')
     // Exposure 1.9.21 NeoForge (version tjX0GpFW; MIT): survey photos (#459). Soft: only compat/ExposureSurveys
     // names its classes, behind ModList.isLoaded("exposure"). Same version as pack/mods/exposure.pw.toml.
     compileOnly 'maven.modrinth:exposure:tjX0GpFW'

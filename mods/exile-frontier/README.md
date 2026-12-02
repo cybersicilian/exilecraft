@@ -31,9 +31,8 @@ Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build pla
 
 ## Build and test
 
-Java 21. Always from the repo root, because Exile Core comes from the composite build: `./gradlew :exile-frontier:build`,
+Java 21. Exile Core is a project in the root build: `./gradlew :exile-frontier:build`,
 `./gradlew :exile-frontier:runServer`, `./gradlew :exile-frontier:runClient` (Exile Core and TerraBlender are on the dev runtime classpath).
-Running Gradle from inside `mods/exile-frontier` builds outside the composite and can't find `exile_core`.
 
 GameTests (#9's playtest, headless): `./gradlew --offline :exile-frontier:runGameTestServer` runs the Tolling Ring
 (fork at night, boss bar, tolls hit the grounded and miss the airborne, four bells at half health), the Nether
