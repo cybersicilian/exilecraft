@@ -122,9 +122,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#1648](https://github.com/cybersicilian/exilecraft/issues/1648) Biome expansion (`docs/biome-expansion.md`): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) slot sharing boot and tuning, [#1654](https://github.com/cybersicilian/exilecraft/issues/1654) palette-only biomes, [#1657](https://github.com/cybersicilian/exilecraft/issues/1657) less sea and sea sharing, [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) the ten drafted, [#1661](https://github.com/cybersicilian/exilecraft/issues/1661) Wake and Settling biomes, [#1663](https://github.com/cybersicilian/exilecraft/issues/1663) Frontier to Outlands biomes, [#1667](https://github.com/cybersicilian/exilecraft/issues/1667) sea and coast biomes, [#1668](https://github.com/cybersicilian/exilecraft/issues/1668) altitude bands, [#1669](https://github.com/cybersicilian/exilecraft/issues/1669) cave biomes, [#1670](https://github.com/cybersicilian/exilecraft/issues/1670) sub-biomes, [#1671](https://github.com/cybersicilian/exilecraft/issues/1671) microbiomes wave 2.
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
+- [#1648](https://github.com/cybersicilian/exilecraft/issues/1648) Biome expansion (`docs/biome-expansion.md`): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) slot sharing boot and tuning, [#1654](https://github.com/cybersicilian/exilecraft/issues/1654) palette-only biomes, [#1657](https://github.com/cybersicilian/exilecraft/issues/1657) less sea and sea sharing, [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) the ten drafted, [#1661](https://github.com/cybersicilian/exilecraft/issues/1661) Wake and Settling biomes, [#1663](https://github.com/cybersicilian/exilecraft/issues/1663) Frontier to Outlands biomes, [#1667](https://github.com/cybersicilian/exilecraft/issues/1667) sea and coast biomes, [#1668](https://github.com/cybersicilian/exilecraft/issues/1668) altitude bands, [#1669](https://github.com/cybersicilian/exilecraft/issues/1669) cave biomes, [#1670](https://github.com/cybersicilian/exilecraft/issues/1670) sub-biomes, [#1671](https://github.com/cybersicilian/exilecraft/issues/1671) microbiomes wave 2.
 - [#1643](https://github.com/cybersicilian/exilecraft/issues/1643) Characters, sleepers and the creation sheet ([docs/characters.md](docs/characters.md); done, not booted): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) boot check, [#1644](https://github.com/cybersicilian/exilecraft/issues/1644) text-only flaws act, [#1647](https://github.com/cybersicilian/exilecraft/issues/1647) species looks.
 - Latitude, longitude and altitude ([docs/globe.md](docs/globe.md) § Coordinates; done, not booted): [#1629](https://github.com/cybersicilian/exilecraft/issues/1629) client look; directions keep the map's compass (Ian, #1630).
 - [#1610](https://github.com/cybersicilian/exilecraft/issues/1610) The Welkin, mountains through a cloud layer below the Aether ([docs/welkin.md](docs/welkin.md); done, not booted): [#1635](https://github.com/cybersicilian/exilecraft/issues/1635) floating islands' client look and tuning, [#1606](https://github.com/cybersicilian/exilecraft/issues/1606) client look, survey tuning and GameTests, [#1609](https://github.com/cybersicilian/exilecraft/issues/1609) crossing without the loading screen (with #1572), [#1607](https://github.com/cybersicilian/exilecraft/issues/1607) airships and contraptions across the deck, [#1608](https://github.com/cybersicilian/exilecraft/issues/1608) what lives above the clouds.
@@ -159,71 +159,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1499](https://github.com/cybersicilian/exilecraft/issues/1499) Arcana bench worktop: logic card tests and sigils; then #1028 named cards and unravelling.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
-- [#1358](https://github.com/cybersicilian/exilecraft/issues/1358) 8 GB: played saves under 5 GB live; #1450 G1 flags A/B.
-- [#1047](https://github.com/cybersicilian/exilecraft/issues/1047) 8 GB smoothness ([memory-budget.md](docs/memory-budget.md)): #1317, #1319, #1320, #1263, #1264, #1265.
-- [#1332](https://github.com/cybersicilian/exilecraft/issues/1332) Measure the 30 Nov FPS pass; #1333 remaining tick costs; #1100 fps per profile; #1392 MineTorio patch plans.
-- [#1101](https://github.com/cybersicilian/exilecraft/issues/1101) Exile Lantern: Iris doesn't see SHADOWS or GENERATED_DEPTH.
-- [#717](https://github.com/cybersicilian/exilecraft/issues/717) Exile Lantern: in-game look at the new worlds and block groups.
-- [#1297](https://github.com/cybersicilian/exilecraft/issues/1297) Cut-id pruning: finish the keep list, boot with pruning on; then #1231 and #1269.
-- [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) Twilight Forest with Dynamic Trees: playtest look; #1313 frond art for the four palms.
-- [#1342](https://github.com/cybersicilian/exilecraft/issues/1342) Foxfire Hollows: boot check.
-- [#1323](https://github.com/cybersicilian/exilecraft/issues/1323) Wake Hall: client look at the Specimen Glass and Reckoning Board; their redesign is #1522.
-- [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) Wake Hall library and placeable books: client look and their two GameTests.
-- [#1522](https://github.com/cybersicilian/exilecraft/issues/1522) The Wake Hall's ancient devices, redrawn for the barrow crypt: Ian's look.
-- [#1385](https://github.com/cybersicilian/exilecraft/issues/1385) Content rules audit: #1385 late-tech tiers, #1386 material roles, #1387, #1388 blocked recipes, #1389 smooth the curve, #1390, #1398; Ian's calls #1391.
-- [#1092](https://github.com/cybersicilian/exilecraft/issues/1092) Pacing: #1092 Act 6, #1093 act_audit flags, #1086 soft gates in world, #1380 Acts 7, 9, 10 content, #1381 pepper merge.
-- [#1139](https://github.com/cybersicilian/exilecraft/issues/1139) Factory simulation ([simulation-engine.md](docs/simulation-engine.md)): #1273 run list and #1225 client look close #1141, #1144, #1146, #1271, #1327, #1335; calls #1328, #1336; to build #1145, #1147, #1224, #1194, #1195.
-- [#1116](https://github.com/cybersicilian/exilecraft/issues/1116) Factory-game additions: #1116 drive shards, #1117 FE breakers, #1118 geothermal vents, #1115 pollution.
-- [#1249](https://github.com/cybersicilian/exilecraft/issues/1249) Laser grid: in-world look; #1247 Stellar Cannon beam charge; #1248 AE2 spatial test.
-- [#1343](https://github.com/cybersicilian/exilecraft/issues/1343) Power tiers ([design calls](docs/progression/design-calls-power-tiers.md)): #1343, #1344, #1345, #1346.
-- [#1252](https://github.com/cybersicilian/exilecraft/issues/1252) Energy wires and facades: client look.
-- [#1122](https://github.com/cybersicilian/exilecraft/issues/1122) Early chemistry ([chemistry-early.md](docs/progression/chemistry-early.md)): #1122 flame test, #1123, #1126, #1127.
-- [#34](https://github.com/cybersicilian/exilecraft/issues/34) Chemistry weave: #974 server-side makeup first, then #975 and readers #976-#987.
-- [#1310](https://github.com/cybersicilian/exilecraft/issues/1310) Keystone herbs: worldgen, sprites, ledger rows, the `_bloom` swap.
-- [#1097](https://github.com/cybersicilian/exilecraft/issues/1097) In-world vessels: held-ingredient renderer and stir verb.
-- [#277](https://github.com/cybersicilian/exilecraft/issues/277) Ghost icons for filtered slots, Oritech first.
-- [#1184](https://github.com/cybersicilian/exilecraft/issues/1184) Workshops ([workshops-in-the-world.md](docs/workshops-in-the-world.md)): #1184, #1186 (keep or drop), #1187, #1188, #1189, #1233.
-- [#1281](https://github.com/cybersicilian/exilecraft/issues/1281) Faction envoys; then #1283 kobold delver, #1282 recruits; #1239 standing, #1240 the Drowned Muster.
-- [sweep-1130-for-ian.md](docs/handoff/sweep-1130-for-ian.md): the 30 Nov sweep's unrun GameTests (#1169, #1150, #1153, #1130, #1166, #1291, #1172, #1295, #1165, #1171) and calls with no default (#1278, #1274, #1280).
-- [#1245](https://github.com/cybersicilian/exilecraft/issues/1245) Soundtrack and scenes ([music.md](docs/music.md)): #1245, #1255, #1256, #1257.
-- [#1170](https://github.com/cybersicilian/exilecraft/issues/1170) The Deep; #1164 the Surveyor; #13 the Dissonance (the Backlash, Sour Moon and Act 2 sour rain wait on it).
-- [#1155](https://github.com/cybersicilian/exilecraft/issues/1155) The Wixie and Ars Additions' locate ritual.
-- [#1236](https://github.com/cybersicilian/exilecraft/issues/1236) Pelts ([purpose-map.md](docs/progression/purpose-map.md)).
-- [#1107](https://github.com/cybersicilian/exilecraft/issues/1107) Forms ([forms.md](docs/progression/forms.md)): #1107, #1108, #1109, #1110.
-- [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) Biome icons in EMI Ores in a client.
-- [#1050](https://github.com/cybersicilian/exilecraft/issues/1050) Mod wave 1130 in-world checks, then a full `regen.sh`.
-- [#1055](https://github.com/cybersicilian/exilecraft/issues/1055) ParcoolXSable and Player Tilt in-world checks.
-- [#54](https://github.com/cybersicilian/exilecraft/issues/54) Exile Genomics ([genomics.md](docs/genomics.md)): #1012, #1013, #1014, #1015, #1016.
-- [#1011](https://github.com/cybersicilian/exilecraft/issues/1011) Mystical Agriculture in game; #1010 crops for materials with items later.
-- [#712](https://github.com/cybersicilian/exilecraft/issues/712) Factory buildings in game; #714 GameTests.
-- [#758](https://github.com/cybersicilian/exilecraft/issues/758) Decocraft boot check against the 8 GB budget.
-- [#723](https://github.com/cybersicilian/exilecraft/issues/723) Big grids part 2; #700 the in-game look.
-- [#747](https://github.com/cybersicilian/exilecraft/issues/747) Food table placeholder stats and tiers (chart: Office sheet `o-511f1e9817fb`).
-- [#703](https://github.com/cybersicilian/exilecraft/issues/703) Kitchen by hand; #706 larder curing.
-- [#736](https://github.com/cybersicilian/exilecraft/issues/736) Spellcraft: wands and staves; #735 tomes hold cards; #549 the Scribe.
-- [#697](https://github.com/cybersicilian/exilecraft/issues/697) Shared-tag audit follow-ups.
-- [#686](https://github.com/cybersicilian/exilecraft/issues/686) Brews in the world: client look.
-- [#683](https://github.com/cybersicilian/exilecraft/issues/683) Gemcutting: the lapidary wheel; #684 jewelry.
-- [#673](https://github.com/cybersicilian/exilecraft/issues/673) The world's pace in play.
-- [#609](https://github.com/cybersicilian/exilecraft/issues/609) Superb Warfare perks at the vise.
-- [#731](https://github.com/cybersicilian/exilecraft/issues/731) Aether reworks ([aether.md](docs/progression/families/aether.md)): #731, #732, #734, #733; #671 monster levels at spawn.
-- [#547](https://github.com/cybersicilian/exilecraft/issues/547) Combat classes and 30 skills: #547 perk trees, #543, #915, #916.
-- [#1008](https://github.com/cybersicilian/exilecraft/issues/1008) Niche skills' last XP hooks; #1001 unlocks, perks and stats.
-- [#740](https://github.com/cybersicilian/exilecraft/issues/740) Perk and feat icons (335 sprites).
-- [#628](https://github.com/cybersicilian/exilecraft/issues/628) Trims on Tinkers tools on the assembly bench.
-- [#604](https://github.com/cybersicilian/exilecraft/issues/604) Mobs of Mythology: Systema names, acts, bronze.
-- [#485](https://github.com/cybersicilian/exilecraft/issues/485) Named geography; #520 the atlas; [#1038](https://github.com/cybersicilian/exilecraft/issues/1038) named landforms (built, boot check); #1039 spring heads at river sources.
-- [#682](https://github.com/cybersicilian/exilecraft/issues/682) Family life follow-ups.
-- [#131](https://github.com/cybersicilian/exilecraft/issues/131) Settlements rework; #469 hubs grow.
-- [#533](https://github.com/cybersicilian/exilecraft/issues/533) Ian's verdicts on the Acts 5-10 plot.
-- [#759](https://github.com/cybersicilian/exilecraft/issues/759) Engineering weave: return flows in game.
-- [#447](https://github.com/cybersicilian/exilecraft/issues/447) Industrial weave.
-- [#478](https://github.com/cybersicilian/exilecraft/issues/478) Gun turret (after `claude/gunsmithing`).
-- [#475](https://github.com/cybersicilian/exilecraft/issues/475) Irrigation and water capture.
-- [#1048](https://github.com/cybersicilian/exilecraft/issues/1048) Exile Command volley and shield wall; #1049 squads with upkeep.
-- [#51](https://github.com/cybersicilian/exilecraft/issues/51) The Ledger: Housing, Library, Bestiary, in-hand form.
-- [#26](https://github.com/cybersicilian/exilecraft/issues/26) Commons: counters and Ledger integration.
-- [#581](https://github.com/cybersicilian/exilecraft/issues/581) Let's Do worldgen; #583 decor.
+- Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
 - Inspiration waves #321, #325, #329: [open-issues.md](docs/handoff/open-issues.md).
 
 ## Known issues and gotchas
