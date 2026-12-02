@@ -1,10 +1,8 @@
 {
   "variants": {
-    "powered=false": {
-      "model": "exile_core:block/arrow_turret"
-    },
-    "powered=true": {
-      "model": "exile_core:block/arrow_turret"
-    }
+    "facing=north": {"model": "exile_core:block/arrow_turret"},
+    "facing=east": {"model": "exile_core:block/arrow_turret", "y": 90},
+    "facing=south": {"model": "exile_core:block/arrow_turret", "y": 180},
+    "facing=west": {"model": "exile_core:block/arrow_turret", "y": 270}
   }
 }

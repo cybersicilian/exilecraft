@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
+import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.character.Characters;
@@ -54,7 +57,8 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
  * like a workshop table: the lid sample of an <i>out</i> crate touching it names the dish, a stroke starts it, and the
  * dish waits on the table, stamped with the grade of the worker's Cooking level, until the worker takes it.
  */
-public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station {
+public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost, Workable.Station, Moves, Shows {
+    public static final int KNIFE = 0;
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
     private int ticksLeft, ticksTotal;
@@ -67,7 +71,70 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** A townsperson's finished dish, stamped, until it is taken. */
     private ItemStack ready = ItemStack.EMPTY;
 
+    private final PartState parts = new PartState(1);
+    /** What lies on the board, as clients know it: the dish cooking or waiting. */
+    private ItemStack onBoard = ItemStack.EMPTY;
+
     public CooksTableBlockEntity(BlockPos pos, BlockState state) { super(ExileFood.COOKS_TABLE_BE.get(), pos, state); }
+
+    // ---- What it looks like -----------------------------------------------------------------------------------
+
+    @Override
+    public PartState parts() { return parts; }
+
+    /** The knife works while a dish cooks. */
+    @Override
+    public float want(int part) { return onBoard.isEmpty() || !ready.isEmpty() ? 0 : 1; }
+
+    @Override
+    public List<Shown> shown() { return List.of(new Shown(onBoard, 9.5f, 15.3f, 7.5f, 90, 0, 0, 0.45f)); }
+
+    /** The dish on the board now: a waiting one, or the one cooking. */
+    private ItemStack board() {
+        if (!ready.isEmpty()) return ready;
+        WorkshopRecipes.Recipe r = cooking == null ? null : KitchenRecipes.INSTANCE.get(cooking);
+        return r == null ? ItemStack.EMPTY : r.result();
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level != null && !level.isClientSide()) {
+            ItemStack now = board();
+            if (!ItemStack.isSameItemSameComponents(now, onBoard)) {
+                onBoard = now.copy();
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        ItemStack dish = board();
+        if (!dish.isEmpty()) tag.put("board", dish.save(registries));
+        if (!ready.isEmpty()) tag.putBoolean("waiting", true);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) { readBoard(tag, registries); }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket pkt,
+                             HolderLookup.Provider registries) {
+        readBoard(pkt.getTag(), registries);
+    }
+
+    private void readBoard(CompoundTag tag, HolderLookup.Provider registries) {
+        onBoard = tag.contains("board") ? ItemStack.parseOptional(registries, tag.getCompound("board")) : ItemStack.EMPTY;
+        ready = tag.getBoolean("waiting") ? onBoard : ItemStack.EMPTY;
+    }
 
     // ---- Interaction ---------------------------------------------------------------------------------------
 

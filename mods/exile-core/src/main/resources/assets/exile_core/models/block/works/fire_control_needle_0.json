@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "red": "exile_core:block/works/red"},
+  "elements": [
+    {"from": [3.75, 11, 8.25], "to": [4.25, 13, 8.5], "faces": {"north": {"uv": [11.75, 3, 12.25, 5], "texture": "#red"}, "south": {"uv": [3.75, 3, 4.25, 5], "texture": "#red"}, "west": {"uv": [8.25, 3, 8.5, 5], "texture": "#red"}, "east": {"uv": [7.5, 3, 7.75, 5], "texture": "#red"}, "up": {"uv": [3.75, 8.25, 4.25, 8.5], "texture": "#red"}, "down": {"uv": [3.75, 7.5, 4.25, 7.75], "texture": "#red"}}}
+  ]
+}
