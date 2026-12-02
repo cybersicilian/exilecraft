@@ -3366,8 +3366,8 @@
     },
     {
       "id": "minecraft:echo_shard",
-      "act": 6,
-      "change": "keep"
+      "act": 5,
+      "change": "recipe"
     },
     {
       "id": "minecraft:egg",
@@ -3827,7 +3827,7 @@
     {
       "id": "minecraft:ghast_tear",
       "act": 4,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "minecraft:gilded_blackstone",

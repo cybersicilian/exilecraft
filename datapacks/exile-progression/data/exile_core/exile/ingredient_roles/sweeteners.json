@@ -1,0 +1,28 @@
+{
+  "role": "#exile_core:sweeteners",
+  "stands_for": [
+    "minecraft:sugar"
+  ],
+  "recipes": [
+    "*"
+  ],
+  "except": [
+    "ars_nouveau:glyph_accelerate",
+    "goety:apparatus/focus/trembling_focus",
+    "goety:apparatus/focus/tunnel_focus",
+    "twilightforest:add_modifier_to_travellers_gear/*",
+    "tconstruct:tools/modifiers/*",
+    "modulargolems:slow",
+    "superbwarfare:high_energy_explosives",
+    "firstaid:painkillers",
+    "minecraft:fermented_spider_eye",
+    "petrolpark:shared/lidded_basin/fermented_spider_eye",
+    "supplementaries:sugar_cube",
+    "alexscaves:sugar_glass",
+    "alexscaves:rock_candy_*",
+    "alexscaves:licoroot_sprout",
+    "botania:mana_infusion/*",
+    "createdieselgenerators:*",
+    "ubesdelight:minecraft/*sugar_brown*"
+  ]
+}
