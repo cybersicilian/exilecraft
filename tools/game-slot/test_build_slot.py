@@ -38,13 +38,14 @@ class BuildSlotTest(unittest.TestCase):
         (d / 'pack/pack.toml').touch()
         return d
 
-    def acquire(self, label, checkout, owner=None, below='', **env):
+    def acquire(self, label, checkout, owner=None, below='', fold=False, **env):
         """Starts an acquire in a checkout (or a folder below it); its output collects in p.log."""
         d = self.checkout(checkout) / below
         d.mkdir(exist_ok=True)
         log = self.tmp / f'{label}.log'
         with open(log, 'w') as out:
-            p = subprocess.Popen(['bash', SCRIPT, 'acquire', label, str((owner or self.owner()).pid)], cwd=d,
+            p = subprocess.Popen(['bash', SCRIPT, 'acquire', label, str((owner or self.owner()).pid),
+                                  *(['fold'] if fold else [])], cwd=d,
                                  env=self.env(**env), stdout=out, stderr=subprocess.STDOUT)
         p.log = log
         self.addCleanup(lambda: (p.terminate(), p.wait()))
@@ -111,6 +112,24 @@ class BuildSlotTest(unittest.TestCase):
         self.assertEqual(self.got(self.acquire('b', 'B')), 'build-slot: b may build (2/2 building).\n')
         self.call('release', first.pid)
         self.got(again)
+
+    def test_a_second_waiter_in_a_checkout_folds(self):
+        first = self.owner()
+        self.got(self.acquire('a', 'A', first))
+        own = self.owner()
+        waiter = self.acquire('b', 'A', own, fold=True)  # the first to wait, though a build runs here
+        self.waits(waiter, 'for another build in its checkout', 0)
+        stacked = self.acquire('c', 'A', below='mods', fold=True)
+        self.assertEqual(stacked.wait(SOON), 1)
+        self.assertIn('not queued: a build already waits in this checkout (b)', stacked.log.read_text())
+        self.assertIn('/build.py', stacked.log.read_text())
+        self.assertEqual(len(self.names('queue')), 1)
+        tree = self.acquire('b2', 'A', own, fold=True)  # an included build of the one that waits
+        self.waits(tree, 'for another build in its checkout', 1)
+        self.got(self.acquire('d', 'B', fold=True))  # another checkout
+        self.call('release', first.pid)
+        self.got(waiter)
+        self.got(tree)
 
     def test_the_owner_of_a_slot_gets_it_again_at_once(self):
         owner = self.owner()
