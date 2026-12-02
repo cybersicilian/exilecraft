@@ -201,11 +201,11 @@ r(B,"config:complicated_bees-common","Item switches","config",0,"-","keep","none
 
 # ---------------- Serene Seasons ----------------
 S="sereneseasons"
-r(S,"mechanic:seasons","Seasons (8-day sub-seasons, a 96-day year)","mechanic",0,"Always on in the Overworld","keep","none",notes="The season input to Exile Core's climate layer (#21)")
+r(S,"mechanic:seasons","Seasons (14-day sub-seasons, a 168-day year: the calendar's months, docs/calendar.md)","mechanic",0,"Always on in the Overworld","keep","none",notes="The season input to Exile Core's climate layer (#21)")
 r(S,"mechanic:crop_fertility","Seasonal crop fertility","mechanic",0,"Every crop tagged with its seasons","retag","datapack",skill="farming",level=1,notes="Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept)")
 r(S,"mechanic:tropical_biomes","Wet and dry seasons in hot biomes","mechanic",0,"Hot biomes","retag","datapack",notes="All #c:is_hot/overworld biomes (Terralith's too) use the tropical cycle")
 r(S,"mechanic:greenhouse_glass","Greenhouses","mechanic",1,"Glass over crops","keep","none",notes="#c:glass_blocks counts; Core's room scanner will recognise greenhouses (#21)")
-r(S,"sereneseasons:calendar","Calendar","item",0,"Paper and ink","recipe","datapack",station="exile:workbench",skill="construction",level=1,notes="An in-world surface: hang it in an item frame. Was a clock (gold, redstone)")
+r(S,"sereneseasons:calendar","Calendar","item",0,"Paper and ink","recipe","datapack",station="exile:workbench",skill="construction",level=1,notes="An in-world surface: hang it in an item frame. Was a clock (gold, redstone). Its tooltip reads the Reckoning: the date, the year of the Fall, the month's work and the next feast (docs/calendar.md)")
 r(S,"sereneseasons:*calendar_*","Calendar faces","item",0,"Model variants of the calendar","keep","none",notes="Not separate items")
 r(S,"sereneseasons:season_sensor","Season sensor","block",1,"Glass, brass, a calendar","recipe","datapack",station="exile:engineering_bench",skill="engineering",level=5,notes="A wiring input (signal by season); quartz (Nether) swapped for brass")
 r(S,"sereneseasons:ss_icon","Creative tab icon","item",0,"-","hide","datapack")

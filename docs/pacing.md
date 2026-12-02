@@ -10,7 +10,7 @@ The idea is that the world runs on slower clocks than vanilla. You plant, leave,
 | Tree growth (Dynamic Trees, which plants every sapling) | 0.5 (DT default) | 0.167 | `pack/config/dynamictrees-server.toml` `treeGrowthMultiplier` |
 | Calorie burn at rest and exerting | 1 Cal/s (1,200 a day) | half (600 a day; a full reserve lasts about 5 days idle) | `pace.json` `calorie_burn`, in `FoodEvents` |
 | Food shelf life | food table days | x3 (cooked food fresh 9 days, rotten at 24) | `pace.json` `shelf_life`, in `FoodStacks.shelf` |
-| Sub-season | 8 days | 14 days (a 42-day season, a 168-day year) | `pack/config/sereneseasons/seasons.toml` |
+| Sub-season | 8 days | 14 days (a 42-day season, a 168-day year; each sub-season is a month of the calendar, [calendar.md](calendar.md)) | `pack/config/sereneseasons/seasons.toml` |
 | Seasons on an empty server | pass | wait for players | same file, `progress_season_while_offline = false` |
 
 ## Rules

@@ -18663,7 +18663,7 @@
 ["nature","complicated_bees:soothing_frame","Soothing frame","item",2,"Waxed sticks and royal jelly","recipe","farming","15","",""],
 ["nature","complicated_bees:silky_upgrade","Silky upgrade","item",2,"Basic upgrade, silk wisps, propolis","recipe","farming","15","",""],
 ["nature","config:complicated_bees-common","Item switches","config",0,"-","keep","","","",""],
-["nature","mechanic:seasons","Seasons (8-day sub-seasons, a 96-day year)","mechanic",0,"Always on in the Overworld","keep","","","",""],
+["nature","mechanic:seasons","Seasons (14-day sub-seasons, a 168-day year: the calendar's months, docs/calendar.md)","mechanic",0,"Always on in the Overworld","keep","","","",""],
 ["nature","mechanic:crop_fertility","Seasonal crop fertility","mechanic",0,"Every crop tagged with its seasons","retag","farming","1","",""],
 ["nature","mechanic:tropical_biomes","Wet and dry seasons in hot biomes","mechanic",0,"Hot biomes","retag","","","",""],
 ["nature","mechanic:greenhouse_glass","Greenhouses","mechanic",1,"Glass over crops","keep","","","",""],

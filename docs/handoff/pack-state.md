@@ -48,6 +48,7 @@
 37. [Moved from HANDOFF.md Current state, 1 Dec 2026 (fifteenth pass)](pack-state/37-moved-from-handoffmd-current-state-2026-12-01-fifteenth-pass.md)
 38. [Moved from HANDOFF.md Current state, 1 Dec 2026 (sixteenth pass)](pack-state/38-moved-from-handoffmd-current-state-2026-12-01-sixteenth-pass.md)
 39. [Moved from HANDOFF.md Current state, 1 Dec 2026 (seventeenth pass)](pack-state/39-moved-from-handoffmd-current-state-2026-12-01-seventeenth-pass.md)
+40. [Moved from HANDOFF.md Current state, 1 Dec 2026 (eighteenth pass)](pack-state/40-moved-from-handoffmd-current-state-2026-12-01-eighteenth-pass.md)
 
 
 ## Current state detail, 2026-11-29

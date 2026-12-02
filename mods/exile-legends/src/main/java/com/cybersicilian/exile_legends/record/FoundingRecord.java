@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.record;
 
+import com.cybersicilian.exile.rules.calendar.Reckoning;
+import com.cybersicilian.exile.rules.calendar.Reckonings;
 import com.cybersicilian.exile.rules.names.Peoples;
 import com.cybersicilian.exile.rules.names.Sex;
 import java.util.ArrayList;
@@ -19,12 +21,15 @@ import java.util.UUID;
  * left, survivors found villages, and the order goes down into the Foundry until the last of them seal it. No
  * Minecraft types and no wall clock: the same seed and peoples give the same Record, figure for figure.
  *
- * <p>Years count back: year 60 is the Starfall, year 1 the year before the Wake. A Chronicle day is
- * {@code -year * 96 + season * 24 + dayInSeason}, so {@code ChronicleText.when} reads "N years before the Wake".
+ * <p>Years count back: year 60 is the Starfall, year 1 the year before the Wake. Days are the calendar's
+ * (docs/calendar.md): the Starfall falls on Starfall Night of year 1 of the Fall, and year {@code y} back is year
+ * {@code 61 - y} of the Fall, so {@code ChronicleText.when} dates every line in the Reckoning.
  */
 public final class FoundingRecord {
-    public static final int YEARS = 60;
-    public static final int DAYS_PER_YEAR = 96;
+    private static final Reckoning CALENDAR = Reckonings.FALL;
+    /** Years 1 to 60 of the Fall: the Wake comes in year 61. */
+    public static final int YEARS = (int) (Reckonings.WAKE_YEAR - 1);
+    public static final int DAYS_PER_YEAR = CALENDAR.yearDays();
     /** Most people the order keeps at once; recruiting stops above it. */
     static final int ORDER_CAP = 16;
     static final int VILLAGE_CAP = 5;
@@ -191,11 +196,15 @@ public final class FoundingRecord {
                 Role.BELL_TUNER, Role.SMITH, Role.SMITH, Role.KEEPER};
         List<Figure> founders = new ArrayList<>();
         for (Role role : first) founders.add(person(role, Faction.ORDER, YEARS + 18 + rng.nextInt(30), null));
-        event(YEARS, 0, "record_starfall", List.of(), foundry, Map.of("count", String.valueOf(founders.size())), true);
+        // Canon (docs/lore/history.md): the stars came down on Starfall Night of year 1, and the great bell with them.
+        long starfall = CALENDAR.feastDay("starfall_night", 1);
+        eventOn(starfall, "record_starfall", List.of(), foundry, Map.of("count", String.valueOf(founders.size())), true);
+        eventOn(starfall, "record_ring_fell", List.of(), foundry, Map.of(), true);
         for (Figure f : founders) {
             if (f.role == Role.KEEPER || f.role == Role.BELL_TUNER || f.role == Role.SMITH) {
                 f.site = site(kindFor(f.role), null);
-                event(YEARS, 1 + rng.nextInt(3), raisedKind(f.role), List.of(f.id), f.site,
+                // after the Starfall, which is late in the summer: the autumn or winter of year 1
+                event(YEARS, 2 + rng.nextInt(2), raisedKind(f.role), List.of(f.id), f.site,
                         args("who", f.name()), false);
             } else {
                 f.site = foundry;
@@ -429,13 +438,23 @@ public final class FoundingRecord {
         return sites.size() - 1;
     }
 
+    /**
+     * An event on a random day of a season, {@code year} years before the Wake. Season 0 is spring; a season past
+     * winter runs on into the next year (a post raised the season after its keeper joined).
+     */
     private void event(int year, int season, String kind, List<Integer> who, int site, Map<String, String> args, boolean major) {
+        int seasonDays = CALENDAR.monthsPerSeason() * CALENDAR.daysPerMonth();
+        long start = CALENDAR.yearStart(Reckonings.WAKE_YEAR - year) + (long) season * seasonDays;
+        eventOn(start + rng.nextInt(seasonDays), kind, who, site, args, major);
+    }
+
+    /** An event on a calendar day. */
+    private void eventOn(long day, String kind, List<Integer> who, int site, Map<String, String> args, boolean major) {
         Map<String, String> a = new LinkedHashMap<>(args);
         if (site >= 0) {
             a.putIfAbsent("place", sites.get(site).name());
             a.put("site", sites.get(site).kind().id() + ":" + site);
         }
-        long day = -(long) year * DAYS_PER_YEAR + season * 24L + rng.nextInt(24);
         events.add(new Event(day, kind, who, site, a, major));
     }
 

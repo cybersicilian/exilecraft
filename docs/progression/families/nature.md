@@ -49,7 +49,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
   Terralith's too) get the tropical wet and dry cycle.
 - **Config:** `pack/config/dynamictrees-common.toml`: `replaceVanillaSaplings = true` (one tree system). Nothing else
   needed changing: seasonal growth, seed and fruit factors are on by default, Complicated Bees' item switches all stay
-  on, and Serene Seasons' defaults (slow growth out of season, Overworld only, 8-day sub-seasons) fit the design.
+  on, and Serene Seasons' defaults (slow growth out of season, Overworld only) and the pack's 14-day sub-seasons, which are the calendar's months (docs/calendar.md), fit the design.
 - **Core data:** `foods/complicated_bees.json` (honey bread, honey porkchop, ambrosia), `skill_xp/complicated_bees.json`
   (Farming for wild nests), `machine_xp/complicated_bees.json` (apiary, sorter, mellarium parts).
 
