@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:52 MST, by local-agent-mode-eng-journal: Tooltips in icons (#1733, 1b5c0a0c): Exile Core's ui/client/IconLine swaps a tooltip's words for icons and figures (Alt shows the words; searches still find them). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:53 MST, by local-agent-mode-eng-journal: Wake Hall: a stair to the surface wherever you can't walk out of the library's door (40a453c7). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **A stair out of the Wake Hall** (Ian; 40a453c7, [#1739](https://github.com/cybersicilian/exilecraft/issues/1739)): where you can't walk from the door to the land, `foundry/WakeStair` builds a stair to it. New worlds only. Unit tests pass, classes compile alone; GameTest not run (the Look page edits again).
 
 2026-12-02: **Tooltips in icons** (Ian; 1b5c0a0c, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): Tinkers tool modifiers, gun parts, spell components and fuel draw as icons and figures, Alt for words, through Exile Core's `ui/client/IconLine`. My classes compile alone; **the Gradle build fails in another session's uncommitted Look page edits (`Appearance`, `LookKit`)**, so not built whole, not seen.
 
@@ -156,7 +158,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
-- [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers.
+- [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's GameTest and look.
 - [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) Fruit woods: boot look and index regen; #1468 stumps and crates for seven pack woods.
 - [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) Tighten the content in phases ([TIGHTENING.md](docs/progression/TIGHTENING.md)).
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
@@ -223,7 +225,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:52 MST** · local-agent-mode-eng-journal · `h-f36df4` — Tooltips in icons (#1733, 1b5c0a0c): Exile Core's ui/client/IconLine swaps a tooltip's words for icons and figures (Alt shows the words; searches still find them). **Next:** One :exile-core and :exile-tinkers build once the Look page edits compile, and one client look at the 61 modifier icons, the Self page and the tooltips.
+- **2026-12-02 06:53 MST** · local-agent-mode-eng-journal · `h-8df791` — Wake Hall: a stair to the surface wherever you can't walk out of the library's door (40a453c7). **Next:** #1739: once :exile-core compiles, ./gradlew :exile-frontier:runGameTestServer (WakeStairGameTest), then one client look in a superflat and a pit world. **Issues:** opened #1739.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
