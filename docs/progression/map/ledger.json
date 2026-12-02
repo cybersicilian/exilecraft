@@ -18822,6 +18822,7 @@
 ["nature","biome:exile_wilderness:chalk_downs","Chalk Downs","biome",0,"Wake ring (where the climate fits, #638); TerraBlender sunflower plains slot","keep","","","",""],
 ["nature","biome:exile_wilderness:hazel_coppice","Hazel Coppice","biome",0,"Wake ring (guaranteed); TerraBlender dark forest slot","keep","","","",""],
 ["nature","biome:exile_wilderness:blackmoss_fen","Blackmoss Fen","biome",1,"Settling ring; palette-only on swamp ground (slot_sharing like)","keep","","","",""],
+["nature","exile_wilderness:peat","Peat","block",1,"Blackmoss Fen (worldgen: 2-4 deep under the moss)","keep","","","",""],
 ["nature","biome:exile_wilderness:heathmoor","Heathmoor","biome",1,"Settling ring; palette-only on windswept hills ground","keep","","","",""],
 ["nature","biome:exile_wilderness:fogwood","Fogwood","biome",1,"Settling ring; palette-only on taiga ground","keep","","","",""],
 ["nature","biome:exile_wilderness:banded_scarps","Banded Scarps","biome",3,"Frontier ring; palette-only on badlands ground","keep","","","",""],

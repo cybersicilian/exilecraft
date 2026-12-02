@@ -44,6 +44,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.ConnectCancel.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskText.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskCard.init();
+        com.cybersicilian.exile_core.ui.client.dusk.CardFold.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardInk.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardStack.init();
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();

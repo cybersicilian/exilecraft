@@ -106,8 +106,11 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Shelf fungus** is the sulphur shelf (Laetiporus, #1709): an orange bracket on the deadfall's logs, food and an
   Alchemy reagent, that creeps along dead wood, so a shelf set on a log colonises the logs beside it
   (`SulphurShelfBlock`; art `tools/textures/designs_fogwood.py`).
-- **Peat, salt crust and the petrified wood family**, and the Erg's extra lightning, come next (#1659 follow-ups);
-  until then mud, calcite and terracotta stand in.
+- **Peat** is built (#1708): Exile Wilderness's `peat`, 2-4 blocks deep under the fen's moss, dug with a shovel, a
+  slow fuel (2400 ticks, coal 1600). Its drying rack, cold-smoking (#169) and the brushed relics wait on those
+  mechanisms (#1806). **Salt crust** is built too (#1710).
+- **The petrified wood family** and the Erg's extra lightning come next (#1659 follow-ups); until then terracotta
+  stands in.
 - **The Fogwood's fog** is its grey fog colour and, in biomes tagged `#exile_wilderness:dense_fog`, a nearer fog: it
   starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
   `client/sky/DenseFog`, #1713). Client only.
