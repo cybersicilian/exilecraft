@@ -695,6 +695,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cantharellus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Cantharellales",
+    "Hydnaceae"
+  ],
   "Cantor": [
     "Sidera",
     "Astrozoa",
@@ -3359,6 +3365,12 @@
     "Scleractinia",
     "Plerogyridae"
   ],
+  "Pleurotus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Agaricales",
+    "Pleurotaceae"
+  ],
   "Plodia": [
     "Animalia",
     "Insecta",
@@ -4312,6 +4324,12 @@
     "Sylvestria",
     "Goblinoformes",
     "Trollidae"
+  ],
+  "Tuber": [
+    "Fungi",
+    "Pezizomycetes",
+    "Pezizales",
+    "Tuberaceae"
   ],
   "Tubipora": [
     "Animalia",

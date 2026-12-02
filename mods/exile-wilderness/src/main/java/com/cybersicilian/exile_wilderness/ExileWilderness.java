@@ -42,6 +42,10 @@ public final class ExileWilderness {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
+        // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).
+        com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);

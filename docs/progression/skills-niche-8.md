@@ -25,11 +25,12 @@ rules and format as [wave 1](skills-niche.md).
 | Effect | As shipped | For everyone now | Bravery 50 | Bravery 98 | Bravery 99 |
 | --- | --- | --- | --- | --- | --- |
 | First Aid: pale edge, wash, sway, muffled sound | 75% | 30% (`pack/config/firstaid-server.toml`) | 19.5% | 9.2% | none |
+| First Aid: pain blur, red edge and wash, the medicines' colour | 100% | 30% (`PainDisplayMixin`) | 30% | 30% | 30% |
 | Perception: shake on loud sounds | 100% | 50% (`Bravery.ClientState.PERCEPTION`) | 32.5% | 15.4% | none |
 | Monster Expansion: shake from a great beast's roar | 100% | 100% (a boss cue) | 65% | 30.7% | none |
 
-What adrenaline does (pain relief, its tiers) is untouched; only what it draws changes. The red pain edge, pain blur and
-the narrowed view from pain are wounds, not fear, and stay.
+What adrenaline does (pain relief, its tiers) is untouched; only what it draws changes. Pain is wounds, not fear, so
+Bravery leaves it: the red edge and blur are softer for everyone (Ian, 2 Dec 2026), and the narrowed view stays.
 
 ## Collision check
 

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
@@ -206,8 +207,10 @@ public final class Places {
     /**
      * Offers Exile Commons the settlement namer, so a town founded from a village takes the name its place gives
      * (Ashford on the Ashbourne) instead of a random one. IMC keeps the two mods free of each other at compile time.
+     * Installs the overworld's regions as the realm history's lands (#1421).
      */
     public static void enqueueImc(InterModEnqueueEvent event) {
+        ExileServices.installLands(new RealmSurveyor());
         InterModComms.sendTo("exile_commons", "settlement_names",
                 () -> (BiFunction<ServerLevel, BlockPos, List<String>>) Places::settlementNames);
     }

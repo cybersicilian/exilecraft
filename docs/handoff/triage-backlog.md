@@ -1,5 +1,9 @@
 # Triage backlog
 
+## Found 2026-12-02 (sprite style guide)
+
+- Agents: [#1794](https://github.com/cybersicilian/exilecraft/issues/1794) large (no game): one shared draft fitter that snaps to the ramps (the vanity clothes landed in a39af03f; 29 of their 48 icons are over 16 colours), then item icons set by set, exile-core first; done when each set is looked at on a 1x sheet and kept or redrawn.
+
 ## Moved from HANDOFF.md Triage (2026-12-02, dusk pass; Ian stopped tours)
 
 - Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.

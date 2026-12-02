@@ -73,6 +73,7 @@
     "firstaid.client.AdrenalineDisplayMixin",
     "firstaid.client.AdrenalineFeedbackMixin",
     "firstaid.client.AdrenalineWashMixin",
+    "firstaid.client.PainDisplayMixin",
     "perception.client.ShakeStrengthMixin",
     "monsterexpansion.client.RoarShakeMixin",
     "jumpoverfences.client.FenceHopMixin",

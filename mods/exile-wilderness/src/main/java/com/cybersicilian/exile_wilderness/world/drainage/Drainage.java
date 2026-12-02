@@ -111,6 +111,11 @@ public final class Drainage {
         return start(level).join().orElse(null);
     }
 
+    /** Waits for the overworld's plan, off the server thread. */
+    public static void await(ServerLevel level) {
+        start(level).join();
+    }
+
     /** The plan if it is ready, without waiting; null while it is worked out or when drainage is off. */
     public static Planned now() {
         CompletableFuture<Optional<Planned>> f = pending;

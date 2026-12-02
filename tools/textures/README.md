@@ -52,8 +52,8 @@ The scripts need Pillow and numpy. Output is deterministic: every design has a f
 Every texture in our mods follows these, so the pack reads as one set. `style_audit.py` measures them.
 
 - **One palette.** Draw from `palette.json`'s shared ramps (fired clay, copper, brass, iron, steel, stone, wood, rope, leather, parchment, linen, glass, salt, resonance, ember, foliage, gold, ink). Two textures of one material use the same ramp. A new material gets one ramp there.
-- **Shades:** blocks 5–7 per material; items at most about 16 colours in all (vanilla's busiest items about 20). No downscaled painting, no gradients, no dithering.
-- **Items:** a silhouette lit from the top-left (`sprite_kit.dome_shade`), rimmed in the darkest shade of the material it bounds, never pure black. Vanilla's ingots, flint and bottle are the comparison. Size 16x16 (Tinkers' large tools 32x32).
+- **Shades:** blocks 5–7 per material; items at most about 16 colours in all (vanilla's busiest items about 20). No gradients, no dithering, no smooth-resized painting; a pixel-art draft is fitted by rule ([docs/sprite-style.md](../../docs/sprite-style.md)).
+- **Items and icons** follow [docs/sprite-style.md](../../docs/sprite-style.md), Ian's reference sheet (2026-12-02): a silhouette lit from the top-left (`sprite_kit.dome_shade`), rimmed in the darkest shade of the material it bounds, never pure black. Vanilla's ingots, flint and bottle are the comparison. Size 16x16 (Tinkers' large tools 32x32).
 - **Blocks:** no outlines, every face textured (no flat fills: even smooth metal or glass has a clump or streak layer and a bevel), tiles seamlessly.
 - **Saturation:** at most about 0.75 mean; vivid colour is kept for glow (ember, Resonance) and for gems.
 - **Glow means something.** Resonance is the one blue-white (`resonance` ramp); heat is `ember`. Nothing else glows in those colours.
