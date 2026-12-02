@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:04 MST, by local-agent-mode-eng-journal: Item sprites redrawn to docs/sprite-style.md from ChatGPT sheets: 714 across Exile Core, Tide, Oritech, Monster Expansion and ten smaller mods (83da908e to 36727922). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:04 MST, by me: Rivers flow (Ian): the top two blocks of river-biome rivers are laid as running water in new chunks (11b0f27b, #1581); roads bridge running water. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Rivers flow** (Ian; 11b0f27b, [#1581](https://github.com/cybersicilian/exilecraft/issues/1581); [worldgen.md](docs/worldgen.md) § Water): new chunks lay the top two blocks of river-biome rivers as running water; built and unit tested, not seen in a world.
 
 2026-12-02: **Favourite foods are learned by offering them** ([#1817](https://github.com/cybersicilian/exilecraft/issues/1817); [bestiary.md](docs/bestiary.md)): `bestiary/Diet`; a food used on a creature, or that it comes to, is recorded and is one study. `:exile-core:build` passed; not seen in a game.
 
@@ -277,6 +279,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 14:04 MST** · me (after claude-code) · `h-8e7ced` — Rivers flow (Ian): the top two blocks of river-biome rivers are laid as running water in new chunks (11b0f27b, #1581); roads bridge running water. **Next:** #1581: see a river in fresh chunks (ridden boat, bends, sea join).
 - **2026-12-02 14:04 MST** · local-agent-mode-eng-journal · `h-60bdda` — Item sprites redrawn to docs/sprite-style.md from ChatGPT sheets: 714 across Exile Core, Tide, Oritech, Monster Expansion and ten smaller mods (83da908e to 36727922). **Next:** See the sprites in a client; then, if Ian wants them, the kinds left out (#1794).
 - **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-7b4be3` — Reset for Ian ("Let's get all current changes wried in, reset the server and client"; "Fresh world").
 <!-- /composite:deltas -->
