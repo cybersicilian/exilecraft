@@ -11,6 +11,7 @@
       "exile_frontier:peddler"
     ]
   },
+  "slim": false,
   "room": "bedroom",
   "dialogue": {
     "greet": [

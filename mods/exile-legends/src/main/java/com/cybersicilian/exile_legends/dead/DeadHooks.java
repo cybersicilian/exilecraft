@@ -54,7 +54,10 @@ public final class DeadHooks implements TownEvents.Listener {
         long day = Towns.day(server);
         String name = FolkData.get(server).name(p.id);
         DeadData data = DeadData.get(server);
-        data.dead.put(p.id, new Departed(p.id, s.id, name, day, how));
+        Departed departed = new Departed(p.id, s.id, name, day, how);
+        departed.specialist = p.specialist == null ? "" : p.specialist;
+        departed.trade = p.profession == null ? "" : p.profession;
+        data.dead.put(p.id, departed);
         data.setDirty();
         FolkData folk = FolkData.get(server);
         FolkRules.grieve(p.id, name, folk.ofTown(s.id), day);
@@ -220,7 +223,7 @@ public final class DeadHooks implements TownEvents.Listener {
             ShadeEntity shade = DeadInit.SHADE.get().create(level);
             if (shade == null) continue;
             shade.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.getRandom().nextFloat() * 360F, 0F);
-            shade.setDeparted(d.id, d.name);
+            shade.setDeparted(d);
             level.addFreshEntity(shade);
             d.shade = shade.getUUID();
             data.setDirty();

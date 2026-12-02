@@ -40,7 +40,8 @@ public final class LooksLoader extends SimplePreparableReloadListener<Looks> {
     protected void apply(Looks looks, ResourceManager manager, ProfilerFiller profiler) {
         current = looks;
         LookBaker.clear(); // baked looks may hold old layers
-        ExileCommons.LOG.info("Loaded looks: {} bodies, {} hair styles, {} outfit roles", looks.bodies().size(),
-                looks.hair().size(), looks.outfits().size());
+        FolkLayer.clear();
+        ExileCommons.LOG.info("Loaded looks: {} roles, {} village accents, {} named people", looks.roles().size(),
+                looks.accents().size(), looks.people().size());
     }
 }

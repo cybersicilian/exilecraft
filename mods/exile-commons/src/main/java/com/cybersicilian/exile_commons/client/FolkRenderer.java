@@ -1,17 +1,21 @@
 package com.cybersicilian.exile_commons.client;
 
+import com.cybersicilian.exile.rules.look.Layers;
+import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_core.character.client.LookKitLoader;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -24,10 +28,10 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Draws a {@link Wearer} on the player model: their look baked into one texture ({@link LookBaker}: the body with the
- * outfit, the hair tinted by its colour and the village accent painted over it), then anything carried on the back.
- * Female looks use the slim (Alex) arms. A finished skin replaces the look. Register it for any entity type whose class
- * is a Mob implementing Wearer.
+ * Draws a {@link Wearer} as players' own characters are drawn (docs/characters.md): their look from Exile Core's look
+ * kit baked into one texture ({@link LookBaker}), then what stands off the body ({@link FolkLayer}: hair, beards, hats,
+ * and within {@link #NEAR} blocks the overlays at their thickness), then anything carried on the back. Slender people
+ * have the slim (Alex) arms. Register it for any entity type whose class is a Mob implementing Wearer.
  *
  * <p>The look used to be three cutout layers drawn over the body on the same geometry, which relied on draw order:
  * with ImmediatelyFast's batching the translucent body was drawn last, over its own clothes and hair, and every
@@ -35,6 +39,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T, PlayerModel<T>> {
     private static final ResourceLocation FALLBACK = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
+    /** Blocks within which overlays are drawn at their thickness; further off they are the model's own flat ones. */
+    private static final double NEAR = 16;
     private final PlayerModel<T> wide;
     private final PlayerModel<T> slim;
 
@@ -42,45 +48,55 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
         super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
         wide = model;
         slim = new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+        addLayer(new FolkLayer<>(this));
         addLayer(new BackLayer<>(this, context.getItemRenderer()));
     }
+
+    /** A person dressed: what they were dressed from, and what is drawn. */
+    record Dressed(LookKit kit, Looks looks, Looks.Who who, Looks.Look look, Layers layers, List<LookKit.Worn> shapes) {}
 
     /**
      * The person's look. Asked every frame and the same until their trade or town changes, so the last answer is kept
      * per entity and checked against the inputs it was picked from.
      */
-    static Looks.Look look(Wearer e) {
+    static <E extends Mob & Wearer> Dressed dressed(E e) {
+        LookKit kit = LookKitLoader.current();
         Looks looks = LooksLoader.current();
-        UUID seed = e.lookSeed();
-        String outfit = e.outfit(), village = e.village();
-        Picked last = PICKED.get(e);
-        if (last != null && last.looks == looks && last.seed.equals(seed) && Objects.equals(last.outfit, outfit)
-                && Objects.equals(last.village, village)) {
-            return last.look;
-        }
-        Looks.Look look = looks.pick(seed, outfit, village);
-        PICKED.put(e, new Picked(looks, seed, outfit, village, look));
-        return look;
+        Looks.Who who = new Looks.Who(e.lookSeed(), e.slender(), e.isBaby(), e.species(), e.person(), e.outfit(), e.village());
+        Dressed last = DRESSED.get(e);
+        if (last != null && last.kit == kit && last.looks == looks && last.who.equals(who)) return last;
+        Looks.Look look = looks.pick(kit, who);
+        Dressed now = new Dressed(kit, looks, who, look, kit.layers(look.body()).orElseGet(() -> new Layers("", List.of())),
+                kit.shapes(look.body()));
+        DRESSED.put(e, now);
+        return now;
     }
 
-    /** One entity's last look and what it was picked from; weak keys, so unloaded people are dropped. */
-    private record Picked(Looks looks, UUID seed, String outfit, String village, Looks.Look look) {}
-
-    private static final Map<Wearer, Picked> PICKED = new WeakHashMap<>();
-
-    static boolean slim(Wearer e) {
-        return e.skin().isPresent() ? e.slimSkin() : Looks.female(e.lookSeed());
-    }
+    /** Weak keys, so unloaded people are dropped. */
+    private static final Map<Wearer, Dressed> DRESSED = new WeakHashMap<>();
 
     @Override
     public void render(T entity, float yaw, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light) {
-        model = slim(entity) ? slim : wide;
+        model = entity.slender() ? slim : wide;
+        boolean flat = !near(entity);
+        for (ModelPart p : new ModelPart[] {model.hat, model.jacket, model.rightSleeve, model.leftSleeve, model.rightPants,
+                model.leftPants}) p.visible = flat;
         super.render(entity, yaw, partialTicks, pose, buffers, light);
+    }
+
+    /** Whether someone is near enough that their overlays are drawn thick. */
+    boolean near(T entity) {
+        return entityRenderDispatcher.distanceToSqr(entity) < NEAR * NEAR;
     }
 
     @Override
     public ResourceLocation getTextureLocation(T entity) {
-        return entity.skin().orElseGet(() -> LookBaker.texture(look(entity).layers(), FALLBACK));
+        return LookBaker.texture(dressed(entity).layers(), FALLBACK);
+    }
+
+    /** How what stands off the body is drawn. */
+    protected RenderType wornType(T entity, ResourceLocation texture) {
+        return RenderType.entityCutoutNoCull(texture);
     }
 
     /** A pack, barrel or bundle carried between the shoulders. */

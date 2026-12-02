@@ -24,7 +24,6 @@ Every kind of townsperson may like or dislike neighbours and land: `"likes"` and
 {
   "name": "The Wayfinder",
   "order": 0,
-  "skin": "exile_frontier:textures/entity/resident/wayfinder.png",
   "slim": true,
   "profession": "scribe",
   "room": "study",
@@ -56,8 +55,7 @@ The id is the file path: `exile_frontier:wayfinder`.
 |---|---|---|
 | `name` | yes | Display name. A lang key also works. |
 | `order` | no | Arrival priority, default 100. At dawn the lowest `order` whose condition holds moves in; one specialist per town per dawn. Frontier: Wayfinder 0, Peddler 10, Mender 20, Archivist 30, Mechanist 40. |
-| `skin` | no | A 64×64 player-layout texture, e.g. `exile_frontier:textures/entity/resident/wayfinder.png`. Without one they wear the layered townsfolk look. |
-| `slim` | no | `true` draws the skin with slim (Alex) arms. Default `false`. |
+| `slim` | no | `true` gives them the slender body, `false` the broad one; without it, whichever their id says. Their look and clothes are `people` in `assets/<ns>/exile_looks/*.json`, by this id (docs/townsfolk-and-merchants.md, Looks); without one they look like anyone of their trade. |
 | `profession` | no | A Commons profession id. It sets what they produce and which skill they level. If it's missing, they don't work a job and only provide service. |
 | `room` | no | The room type they need, default `bedroom`. Any other value is a Commons `RoomType` id the town must have. |
 | `work_block` | no | A block that must be in that room. It must have a block entity, because Core's `RoomSummaries` only reports those (for example a lectern or a crafter, not a smithing table). |

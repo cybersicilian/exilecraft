@@ -427,6 +427,8 @@ def read_assets(roots):
             if tx.is_dir():
                 for f in tx.rglob("*.png"):
                     W.tex[f"{ns}:{f.relative_to(tx).with_suffix('').as_posix()}"] = f
+    for f in (HERE / "faces").glob("*/*.png"):  # people drawn from the look kit, laid flat (tools/skins/folk_sheet.py)
+        W.tex[f"{f.parent.name}:face/{f.stem}"] = f
 
 
 def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> None:
@@ -1540,7 +1542,7 @@ def read_resident(ns: str, f: Path):
     name = j.get("name", pretty(f.stem))
     p = W.page(f"npc:{ns}:{f.stem}", t=name, k="npc", m=ns)
     W.by_norm[norm(name)] = p["key"]
-    tex = f"{ns}:entity/resident/{f.stem}"
+    tex = f"{ns}:face/{f.stem}"
     if tex in W.tex:
         p["s"] = {"f": tex}
     arr = j.get("arrival", {})

@@ -1,8 +1,6 @@
 package com.cybersicilian.exile_commons.look;
 
-import java.util.Optional;
 import java.util.UUID;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -16,19 +14,24 @@ public interface Wearer {
     /** Outfit role: a profession id, a traveller role, or "" for common folk. */
     String outfit();
 
-    /** The vanilla village type ("desert", "snow") whose accent this person wears, or "" for none (#453). */
-    default String village() {
+    /** The species whose skin and features they have (docs/characters.md). */
+    default String species() {
+        return Looks.HUMAN;
+    }
+
+    /** A named person's id (a specialist's), whose look is their own; "" for anyone else. */
+    default String person() {
         return "";
     }
 
-    /** A finished skin that replaces the layered look (specialists). */
-    default Optional<ResourceLocation> skin() {
-        return Optional.empty();
+    /** Whether they have the slender body and arms. */
+    default boolean slender() {
+        return Looks.female(lookSeed());
     }
 
-    /** Whether a finished skin is drawn for the slim (Alex) arms. Layered looks follow {@link Looks#female}. */
-    default boolean slimSkin() {
-        return false;
+    /** The vanilla village type ("desert", "snow") whose accent this person wears, or "" for none (#453). */
+    default String village() {
+        return "";
     }
 
     /** Something carried on the back: a merchant's pack. */

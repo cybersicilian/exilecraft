@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -65,16 +66,16 @@ import net.minecraft.world.level.Level;
 public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant, com.cybersicilian.exile_core.cue.Talker {
     private static final EntityDataAccessor<String> SPECIALIST =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
-    private static final EntityDataAccessor<String> SKIN =
-            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> OUTFIT =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> VILLAGE =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
-    private static final EntityDataAccessor<Boolean> SLIM =
-            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
+    /** A body their definition gives them: {@link #SLENDER}, {@link #BROAD}, or 0 for the one their id gives. */
+    private static final EntityDataAccessor<Byte> BUILD =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> CHILD =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final byte SLENDER = 1, BROAD = 2;
     private static BiConsumer<TownspersonEntity, Player> boundInteraction = (person, player) -> {};
     /** Guards take on enemies this close to the town's centre. */
     public static final int GUARD_RANGE = 40;
@@ -107,10 +108,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(SPECIALIST, "");
-        builder.define(SKIN, "");
         builder.define(OUTFIT, "");
         builder.define(VILLAGE, "");
-        builder.define(SLIM, false);
+        builder.define(BUILD, (byte) 0);
         builder.define(CHILD, false);
     }
 
@@ -137,11 +137,14 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     private void identify(ResourceLocation id, ResidentDefinition definition) {
         entityData.set(SPECIALIST, id.toString());
-        entityData.set(SKIN, definition.skin().map(Object::toString).orElse(""));
-        entityData.set(SLIM, definition.slim());
+        build(definition);
         definition.profession().ifPresent(this::setOutfit);
         setCustomName(Component.literal(definition.name()));
         setCustomNameVisible(true);
+    }
+
+    private void build(ResidentDefinition definition) {
+        entityData.set(BUILD, definition.slim().map(slender -> slender ? SLENDER : BROAD).orElse((byte) 0));
     }
 
     public void become(ResourceLocation id, ResidentDefinition definition, BlockPos homePos) {
@@ -167,12 +170,12 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         return Optional.ofNullable(ResourceLocation.tryParse(entityData.get(SPECIALIST)));
     }
 
-    @Override public Optional<ResourceLocation> skin() {
-        String value = entityData.get(SKIN);
-        return value.isEmpty() ? Optional.empty() : Optional.ofNullable(ResourceLocation.tryParse(value));
-    }
+    @Override public String person() { return entityData.get(SPECIALIST); }
 
-    @Override public boolean slimSkin() { return entityData.get(SLIM); }
+    @Override public boolean slender() {
+        byte build = entityData.get(BUILD);
+        return build == 0 ? Looks.female(lookSeed()) : build == SLENDER;
+    }
 
     @Override public UUID lookSeed() { return getUUID(); }
 
@@ -451,11 +454,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("Resident", entityData.get(SPECIALIST));
-        tag.putString("Skin", entityData.get(SKIN));
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
         if (!village().isEmpty()) tag.putString("Village", village());
-        tag.putBoolean("Slim", slimSkin());
         if (isBaby()) tag.putBoolean("Child", true);
         if (home != null) tag.putLong("Home", home.asLong());
         if (bed != null) tag.putLong("Bed", bed.asLong());
@@ -465,11 +466,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(SPECIALIST, tag.getString("Resident"));
-        entityData.set(SKIN, tag.getString("Skin"));
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));
         entityData.set(VILLAGE, tag.getString("Village"));
-        entityData.set(SLIM, tag.getBoolean("Slim"));
+        residentId().map(ResidentDefinitions::get).ifPresent(this::build); // theirs to say, so never saved
         entityData.set(CHILD, tag.getBoolean("Child"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));
         if (tag.contains("Bed")) bed = BlockPos.of(tag.getLong("Bed"));

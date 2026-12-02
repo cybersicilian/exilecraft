@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from garments import HAIR_STYLES, IRISES, RAMPS, SKIN_TONES, SPECIES_IRISES, SPECIES_TONES, body, hair
+from garments import IRISES, RAMPS, SKIN_TONES, SPECIES_IRISES, SPECIES_TONES, body
 from skin_kit import Layer, build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +14,7 @@ COMMONS = ROOT / "mods/exile-commons/src/main/resources/assets/exile_commons"
 LEGENDS = ROOT / "mods/exile-legends/src/main/resources/assets/exile_legends"
 CORE = ROOT / "mods/exile-core/src/main/resources/assets/exile_core"
 CORE_DATA = ROOT / "mods/exile-core/src/main/resources/data"
-FRONTIER = ROOT / "mods/exile-frontier/src/main/resources/assets/exile_frontier/textures/entity/resident"
+FRONTIER = ROOT / "mods/exile-frontier/src/main/resources/assets/exile_frontier"
 SEED = 2027
 SEXES = ("female", "male")
 
@@ -40,10 +40,6 @@ def body_image(tone: str, eyes: str, female: bool) -> Image.Image:
     else:
         skin, seed = SPECIES_TONES[tone][1], SEED + 50 + list(SPECIES_TONES).index(tone)
     return draw_body(skin, IRISES.get(eyes) or SPECIES_IRISES[eyes], seed, female)
-
-
-def hair_image(style: str) -> Image.Image:
-    return hair(style, SEED + 100 + list(HAIR_STYLES).index(style)).render(RAMPS)
 
 
 def only(layer: Layer, keep) -> Layer:

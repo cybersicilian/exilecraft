@@ -39,6 +39,8 @@ public final class DeadData extends SavedData {
             t.putLong("buried", d.buriedDay);
             t.putBoolean("carved", d.carved);
             t.putBoolean("shadeRecorded", d.shadeRecorded);
+            t.putString("specialist", d.specialist);
+            t.putString("trade", d.trade);
             if (d.shade != null) t.putUUID("shade", d.shade);
             list.add(t);
         }
@@ -55,6 +57,8 @@ public final class DeadData extends SavedData {
             d.buriedDay = t.getLong("buried");
             d.carved = t.getBoolean("carved");
             d.shadeRecorded = t.getBoolean("shadeRecorded");
+            d.specialist = t.getString("specialist");
+            d.trade = t.getString("trade");
             d.shade = t.hasUUID("shade") ? t.getUUID("shade") : null;
             data.dead.put(d.id, d);
         }

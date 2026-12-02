@@ -19,6 +19,8 @@ public final class Departed {
     public UUID shade;
     /** Set once the Chronicle has noted their shade, so it is noted once. */
     public boolean shadeRecorded;
+    /** Who they were to look at: a specialist's id and a trade, each "" for none (a record saved before 2026-12-02). */
+    public String specialist = "", trade = "";
 
     public Departed(UUID id, UUID town, String name, long diedDay, String how) {
         this.id = id;

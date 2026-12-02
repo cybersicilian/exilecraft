@@ -5,30 +5,45 @@ How the people in towns and on the roads look, live and trade (2026-11-29). Code
 
 ## Looks
 
-Every townsperson and traveller is drawn by Commons' `client/FolkRenderer` on a player model: a body (skin tone, eye
-colour, sex), an outfit for their trade, hair in a tinted colour and their village's accent, plus anything carried on
-the back. The layers come from data, `assets/<ns>/exile_looks/*.json` (merged across mods), and the choice comes from
-the person's UUID, so the same person always looks the same and nothing is saved for it.
+Ian, 2 Dec 2026: "use this character customizer engine for townsfolk, etc. too (and NPCs, etc. wherever possible)".
+Townsfolk, travellers, specialists and shades are built from the same look kit as a player's character
+(docs/characters.md): its bodies, skin tones, eyes, hair, beards, markings, scars and make-up, its clothes and its boxes.
+Commons' `client/FolkRenderer` draws any of them. Everything comes from the person's UUID, so the same person always
+looks the same and nothing is saved for it.
 
-The layers are baked into one texture per look on the client (`client/LookBaker`), so each person is one draw. They
-used to be cutout layers drawn over the body on the same geometry, which depended on draw order: ImmediatelyFast's
-batching (in the pack) draws translucent types last, so the bare body was painted over the clothes and every
-townsperson, summoned or not, showed naked (fixed 2026-12-01). A baked look is released a minute after its last
-wearer was drawn.
-
+- **Cast, not rolled.** `assets/<ns>/exile_looks/*.json` (merged across mods) says how often each tone, eye, hairstyle,
+  hair colour, beard, scar and tattoo is met (`casting`, read into the pure `Casting`, `libs/exile-rules/.../look/`):
+  34 hairstyles in natural colours, a mohawk rare, beards on men, make-up on some women. `grown` lists what
+  children don't have. A slot or part the table leaves out is never met; a slot it doesn't mention is filled as a
+  player's random look fills it.
 - Half are women (`Looks.female(UUID)`): slim arms, their own faces, and a woman's given name. Names come from
   Exile Core's peoples, mostly Settler with some old-order families and mixed heritage (docs/naming.md, #1540).
-- 6 skin tones × 3 eye colours × 2 sexes, 10 hairstyles (beards only on men), 8 hair colours by weight.
-- Outfits for common folk (6), every trade (one each, two for the guard), and the three road roles. A trade with
-  no outfit of its own wears common clothes, so a summoned townsperson (no trade) is dressed too.
-- Specialists (mender, mechanist, peddler, wayfinder, archivist) keep finished skins from Frontier.
+- **Dressed by role** (`roles`): an outfit, which is a part of the kit's `outfit` slot, and things worn over it
+  (`wears`): the players' own clothes in a set colour, or a trade's headgear that is no item (a toque, a lamp helmet, a
+  kettle hat, goggles, a pith helmet; `exile_shapes/gear.json`). Each is boxes and a thick overlay. Common folk draw
+  from caps, kerchiefs, shawls, scarves, waistcoats and the like, half going without; every trade has its own outfit
+  (two for the guard) and most a hat. A trade with no outfit wears common clothes, so a summoned townsperson is
+  dressed too.
+- **Village accent** (`accents`, #453): a desert headscarf, a fur mantle in snow and taiga, a straw hat in savanna and
+  jungle, worn where the trade leaves that place bare.
+- **Specialists** (`people`, by resident id): each of Frontier's 13 has a look and clothes of their own, in
+  `exile_frontier/exile_looks/residents.json`. `slim` on their townsfolk file says which body.
+- **Shades** are the person they were, pale and see-through: the record of the dead keeps their trade and specialist.
+- Outfits only townsfolk wear (the guards', the specialists') carry `"species": ["townsfolk"]`, so the creation
+  sheet doesn't offer them to players.
 
-The art is generated, not hand-drawn: `python3 tools/skins/build.py` writes every texture and the two looks tables;
-`--sheet <png>` draws a review sheet; `--check` confirms the files on disk are current. New outfits are functions
-in `tools/skins/folk_designs.py` built from the garments in `garments.py`.
+Each look is baked into one texture (`look/client/LookBaker`), so a person is one draw for the body, then one for each
+thing that stands off it. Within 16 blocks their overlays (aprons, coats, fringes) are drawn thick; further off they are
+the model's own flat ones. What a person wears is worked out once and kept until their trade or town changes. (Looks were
+once cutout layers over the body, and ImmediatelyFast drew the bare body over the clothes: fixed 2026-12-01.)
 
-To draw a new entity this way, implement `Wearer` (look seed, outfit role, optional back item) on any `Mob` and
-register `FolkRenderer` for its type.
+The art is generated: `python3 tools/skins/build.py` writes every texture and table; `--sheet <png>` draws a review
+sheet as the game draws them; `--check` confirms the files on disk are current. The tables are `tools/skins/folk.py`,
+outfits `folk_designs.py`, headgear `folk_gear.py`.
+
+To draw a new person this way, implement `Wearer` (look seed, outfit role, and if they need it a species, a person id, a
+body, a back item) on any `Mob` and register `FolkRenderer` for its type. A `species` other than human is cast in that
+species' tones, ears, horns and tails.
 
 ## Villages are towns
 

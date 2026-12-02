@@ -88,9 +88,9 @@ public final class FolkHooks implements TownEvents.Listener {
         return f;
     }
 
-    /** The sex Commons draws them as: a specialist's own skin fixes it ({@code slim}, #454), else the look by UUID. */
+    /** The sex Commons draws them as: a specialist's definition fixes it ({@code slim}, #454), else their id. */
     static boolean drawnFemale(Townsperson p) {
-        return FolkRules.drawnFemale(p.id, specialist(p).filter(d -> d.skin().isPresent()).map(ResidentDefinition::slim));
+        return FolkRules.drawnFemale(p.id, specialist(p).flatMap(ResidentDefinition::slim));
     }
 
     private static Optional<ResidentDefinition> specialist(Townsperson p) {

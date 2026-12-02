@@ -8,8 +8,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
- * Travelers are drawn like townsfolk, by Commons' layered {@link FolkRenderer}: their outfits are this mod's
- * {@code exile_looks/travellers.json} (merchant, refugee, pilgrim), merged with Commons' bodies and hair.
+ * Travelers are drawn like townsfolk, by Commons' {@link FolkRenderer}: cast as townsfolk are, in the clothes of
+ * {@code exile_looks/travellers.json} (merchant, refugee, pilgrim).
  */
 @EventBusSubscriber(modid = ExileLegends.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class RoadsClient {

@@ -1,0 +1,493 @@
+{
+ "people": {
+  "exile_frontier:mender": {
+   "look": {
+    "tone": "light",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "braid",
+      "colour": "auburn"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "face": {
+      "part": "round"
+     },
+     "outfit": {
+      "part": "mender"
+     }
+    }
+   }
+  },
+  "exile_frontier:mechanist": {
+   "look": {
+    "tone": "olive",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "scar": {
+      "part": "burn"
+     },
+     "outfit": {
+      "part": "mechanist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:peddler": {
+   "look": {
+    "tone": "tan",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "receding",
+      "colour": "grey"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#987a54"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:wayfinder": {
+   "look": {
+    "tone": "brown",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "curly",
+      "colour": "dark_brown"
+     },
+     "face": {
+      "part": "strong_jaw"
+     },
+     "outfit": {
+      "part": "wayfinder"
+     }
+    }
+   },
+   "wears": {
+    "chest": [
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
+        "tint": "#d2a448"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
+        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:archivist": {
+   "look": {
+    "tone": "fair",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "white"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "archivist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:builder": {
+   "look": {
+    "tone": "tan",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "auburn"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "face": {
+      "part": "broad_nose"
+     },
+     "outfit": {
+      "part": "master_builder"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#d2a448"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:angler": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "shag",
+      "colour": "silver"
+     },
+     "beard": {
+      "part": "mutton_chops"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "tattoo": {
+      "part": "wrist_bands",
+      "colour": "woad"
+     },
+     "outfit": {
+      "part": "angler"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wool_hat",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat.png",
+        "tint": "#4a5a78"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:arcanist": {
+   "look": {
+    "tone": "jet",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "afro",
+      "colour": "black"
+     },
+     "makeup": {
+      "part": "eye_shadow",
+      "colour": "gold"
+     },
+     "tattoo": {
+      "part": "glyphs",
+      "colour": "sky"
+     },
+     "outfit": {
+      "part": "arcanist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/circlet",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/circlet_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:gunsmith": {
+   "look": {
+    "tone": "light",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "strawberry"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "tattoo": {
+      "part": "sleeve",
+      "colour": "soot"
+     },
+     "outfit": {
+      "part": "gunsmith"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/bandolier",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/bandolier_trim.png",
+        "slim": "exile_core:textures/entity/clothes/bandolier_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:herbalist": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "twin_braids",
+      "colour": "dark_brown"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/shawl",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_slim.png",
+        "tint": "#d2a448"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl_trim.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:hexer": {
+   "look": {
+    "tone": "porcelain",
+    "eyes": "black",
+    "picks": {
+     "hair": {
+      "part": "slicked",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "goatee"
+     },
+     "face": {
+      "part": "hollow"
+     },
+     "paint": {
+      "part": "chin_stripe",
+      "colour": "soot"
+     },
+     "outfit": {
+      "part": "hexer"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#7a5878"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:sapper": {
+   "look": {
+    "tone": "umber_brown",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "buzzed",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "handlebar"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "sapper"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/kettle",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/kettle.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
+        "tint": "#b45640"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
+        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "exile_frontier:zoologist": {
+   "look": {
+    "tone": "honey",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "ponytail",
+      "colour": "chestnut"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "face": {
+      "part": "round"
+     },
+     "outfit": {
+      "part": "zoologist"
+     }
+    }
+   },
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/pith_helmet",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/pith_helmet.png"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
