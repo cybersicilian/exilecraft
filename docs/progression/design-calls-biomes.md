@@ -76,3 +76,7 @@ landforms (#1783), dawn mist and rainbows (#1784), moss on the shaded side (#178
 Defaults applied (rule 10): country rock starts with a spike (generation cost, the seam with old land) and adds no
 stone; migrants are spawn weights and drawn flocks, never pathfinding; seasonal bloom, mist and rainbows are client
 only; flowers, butterflies, gems and big mammals are full and get no more.
+
+**Seasons differ by hemisphere** (Ian, 2026-12-02: "It is intended that seasons do differ by hemisphere"). Only the sun
+does so today; #1786 brings the temperature, snow, crops and wildfire along, and whatever reads a season (#1776, #1780,
+#1781) reads the local one. He also said to fan the eleven out.
