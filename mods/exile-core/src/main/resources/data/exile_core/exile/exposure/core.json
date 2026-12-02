@@ -7,9 +7,9 @@
       "amount": 0.0015, "protected_by": "#exile_core:respirators", "protection": 0.9
     },
     {
-      "_comment": "Mining dust: about 700 stone or ore blocks broken out of the sky at a steady pace.",
+      "_comment": "Mining dust: about 700 stone or ore blocks broken out of the sky at a steady pace. Dust masks are respirators, and Mining's Dust Mask perk counts as one (#98).",
       "sickness": "lung_sickness", "trigger": "breaking", "blocks": "#exile_core:exposure/dust", "underground": true,
-      "amount": 0.002, "protected_by": "#exile_core:respirators", "protection": 0.9
+      "amount": 0.002, "protected_by": "#exile_core:dust_masks", "protection": 0.9
     },
     {
       "_comment": "Working Arcana machines without shielding: twenty uses.",

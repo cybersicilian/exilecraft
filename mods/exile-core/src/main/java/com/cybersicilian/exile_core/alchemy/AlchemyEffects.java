@@ -85,7 +85,7 @@ public final class AlchemyEffects {
 
     /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits and shared sips. */
     public static void apply(LivingEntity target, AlchemyComponents.Brew brew, boolean thrown) {
-        AlchemyFinish.Stats stats = AlchemyFinish.stats(brew.finishList(), false);
+        AlchemyFinish.Stats stats = brew.stats();
         for (AlchemyComponents.BrewEffect e : brew.effects()) {
             String id = e.id();
             int grade = e.grade();

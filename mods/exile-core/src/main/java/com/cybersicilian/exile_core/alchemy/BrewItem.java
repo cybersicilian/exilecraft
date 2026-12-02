@@ -63,7 +63,7 @@ public class BrewItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         AlchemyComponents.Brew brew = brew(stack);
         if (brew == null) return InteractionResultHolder.pass(stack);
-        AlchemyFinish.Stats stats = AlchemyFinish.stats(brew.finishList(), false);
+        AlchemyFinish.Stats stats = brew.stats();
         switch (kind) {
             case FLASK -> {
                 if (brew.charges() <= 0) {
@@ -121,7 +121,7 @@ public class BrewItem extends Item {
         if (brew == null) return stack;
         if (!level.isClientSide()) {
             AlchemyEffects.apply(entity, brew, false);
-            if (AlchemyFinish.stats(brew.finishList(), false).shared()) AlchemyEffects.share(entity, brew);
+            if (brew.stats().shared()) AlchemyEffects.share(entity, brew);
         }
         level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (kind == BrewKind.FLASK) {
@@ -186,7 +186,7 @@ public class BrewItem extends Item {
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         AlchemyComponents.Brew brew = brew(stack);
-        double mult = brew == null ? 1 : AlchemyFinish.stats(brew.finishList(), false).drinkTimeMult();
+        double mult = brew == null ? 1 : brew.stats().drinkTimeMult();
         return (int) Math.round((kind == BrewKind.FLASK ? FLASK_DRINK_TICKS : DRAUGHT_DRINK_TICKS) * mult);
     }
 

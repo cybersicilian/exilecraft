@@ -19,7 +19,6 @@ package com.cybersicilian.exile.rules.alchemy;
  * @param potencyPerGrade   extra strength per grade above I
  * @param masterworkDuration duration multiplier of a masterwork
  * @param vialsPerBrew      vials one brew fills
- * @param deepPotVials      vials with the Deep Pot perk
  * @param recipeCardShare   share of full XP for repeating a recipe card by hand
  * @param sludgeXp          XP for a hand-steered brew that curdled into sludge
  * @param finishXp          XP for each finish added at the rack
@@ -42,7 +41,6 @@ public record AlchemyConfig(
         double potencyPerGrade,
         double masterworkDuration,
         int vialsPerBrew,
-        int deepPotVials,
         double recipeCardShare,
         double sludgeXp,
         double finishXp,
@@ -57,7 +55,7 @@ public record AlchemyConfig(
             3, 4,
             0.85, 0.45, 0.10,
             5, 0.25, 2.0,
-            3, 6,
+            3,
             0.15, 4.0, 2.0,
             16,
             0.25);
