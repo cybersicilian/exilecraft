@@ -5457,10 +5457,15 @@ defaults (design: `docs/sky.md`):
    moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
 4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
    the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
-5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+5. **New worlds wake on the 1st of Sowing**, in the Foundry's morning (call 7);
    the first Bellmorn rings a month before the first anniversary.
 6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
    as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.
+7. **More day than night at every latitude** (Ian, 2 Dec: "more "natural" at all latitudes, regardless of hyper
+   realism", "more daylight than night especially in the starting area"). Default: the sky's pole is turned off the
+   Foundry (50° there, none on the equator), the sun shows half its seasonal climb and leans 20° toward you. The Foundry
+   has the sky of 40° north, 53% to 64% day, and the sun rises in the map's east there. The still points go to the far
+   side's meridian, 51° north and south. This replaces the Foundry-pole card's months of midnight sun and night.
 
 ## History and Linguistics (#1724; 2026-12-01)
 

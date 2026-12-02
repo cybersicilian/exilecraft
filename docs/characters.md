@@ -169,6 +169,11 @@ of its place at Chipped's workbench; a dye recolours it (`exile_core:dye_clothes
 The items are read from `exile_core/clothes.json` in the jar (`vanity/Clothes`), drawn and written by
 `tools/skins/clothes.py`.
 
+Their item icons (Ian, 2 Dec 2026: "we do need better vanity items here") are ChatGPT drafts fitted to 16 pixels:
+`tools/skins/clothes_drafts/` holds the drafts and their prompts, `tools/skins/clothes_fit.py` fits them to `icons.png`
+there (cloth exactly grey, so a dye tints it; trim in colour), and `clothes.py` reads that. A new garment needs a place
+in a draft, then `clothes_fit.py`, then `build.py`.
+
 **Points.** A boon is any feat from the feats table and costs one point; each flaw gives one. Humans start with one
 point. At most two boons and two flaws. A flaw must act in play (no text-only flaws) and bite the species that takes it
 (`spares`), and a background's own boon and flaw can't be picked again. Boons are kept apart from feats bought with skill points, so they never use up the feat draft.
