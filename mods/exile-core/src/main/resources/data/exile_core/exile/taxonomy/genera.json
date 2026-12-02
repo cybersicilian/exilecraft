@@ -119,12 +119,6 @@
     "Decapoda",
     "Paguridae"
   ],
-  "Alcedo": [
-    "Animalia",
-    "Aves",
-    "Coraciiformes",
-    "Alcedinidae"
-  ],
   "Alces": [
     "Animalia",
     "Mammalia",
@@ -340,12 +334,6 @@
     "Cephalopoda",
     "Oegopsida",
     "Architeuthidae"
-  ],
-  "Ardea": [
-    "Animalia",
-    "Aves",
-    "Pelecaniformes",
-    "Ardeidae"
   ],
   "Ariolimax": [
     "Animalia",
@@ -695,6 +683,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cantharellus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Cantharellales",
+    "Hydnaceae"
+  ],
   "Cantor": [
     "Sidera",
     "Astrozoa",
@@ -875,12 +869,6 @@
     "Hexanchiformes",
     "Chlamydoselachidae"
   ],
-  "Chorthippus": [
-    "Animalia",
-    "Insecta",
-    "Orthoptera",
-    "Acrididae"
-  ],
   "Chorus": [
     "Plantae",
     "Vacuopsida",
@@ -1042,12 +1030,6 @@
     "Enderia",
     "Natantes",
     "Cosmorictidae"
-  ],
-  "Coturnix": [
-    "Animalia",
-    "Aves",
-    "Galliformes",
-    "Phasianidae"
   ],
   "Crataegus": [
     "Plantae",
@@ -1264,12 +1246,6 @@
     "Magnoliopsida",
     "Ranunculales",
     "Ranunculaceae"
-  ],
-  "Dendrocopos": [
-    "Animalia",
-    "Aves",
-    "Piciformes",
-    "Picidae"
   ],
   "Deschampsia": [
     "Plantae",
@@ -1655,12 +1631,6 @@
     "Asparagales",
     "Iridaceae"
   ],
-  "Fringilla": [
-    "Animalia",
-    "Aves",
-    "Passeriformes",
-    "Fringillidae"
-  ],
   "Fumixylon": [
     "Plantae",
     "Magnoliopsida",
@@ -1853,18 +1823,6 @@
     "Ornithischia",
     "Ceratopsidae"
   ],
-  "Grus": [
-    "Animalia",
-    "Aves",
-    "Gruiformes",
-    "Gruidae"
-  ],
-  "Gryllus": [
-    "Animalia",
-    "Insecta",
-    "Orthoptera",
-    "Gryllidae"
-  ],
   "Gulocrocus": [
     "Animalia",
     "Reptilia",
@@ -2032,12 +1990,6 @@
     "Mammalia",
     "Rodentia",
     "Caviidae"
-  ],
-  "Hyla": [
-    "Animalia",
-    "Amphibia",
-    "Anura",
-    "Hylidae"
   ],
   "Hyles": [
     "Animalia",
@@ -2459,12 +2411,6 @@
     "Lepidoptera",
     "Erebidae"
   ],
-  "Lyristes": [
-    "Animalia",
-    "Insecta",
-    "Hemiptera",
-    "Cicadidae"
-  ],
   "Lysandra": [
     "Animalia",
     "Insecta",
@@ -2584,12 +2530,6 @@
     "Magnoliopsida",
     "Malpighiales",
     "Euphorbiaceae"
-  ],
-  "Mantis": [
-    "Animalia",
-    "Insecta",
-    "Mantodea",
-    "Mantidae"
   ],
   "Matteuccia": [
     "Plantae",
@@ -3359,6 +3299,12 @@
     "Scleractinia",
     "Plerogyridae"
   ],
+  "Pleurotus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Agaricales",
+    "Pleurotaceae"
+  ],
   "Plodia": [
     "Animalia",
     "Insecta",
@@ -3700,12 +3646,6 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
-  ],
-  "Salamandra": [
-    "Animalia",
-    "Amphibia",
-    "Caudata",
-    "Salamandridae"
   ],
   "Salicornia": [
     "Plantae",
@@ -4283,18 +4223,6 @@
     "Poales",
     "Poaceae"
   ],
-  "Triturus": [
-    "Animalia",
-    "Amphibia",
-    "Caudata",
-    "Salamandridae"
-  ],
-  "Troglodytes": [
-    "Animalia",
-    "Aves",
-    "Passeriformes",
-    "Troglodytidae"
-  ],
   "Troides": [
     "Animalia",
     "Insecta",
@@ -4313,6 +4241,12 @@
     "Goblinoformes",
     "Trollidae"
   ],
+  "Tuber": [
+    "Fungi",
+    "Pezizomycetes",
+    "Pezizales",
+    "Tuberaceae"
+  ],
   "Tubipora": [
     "Animalia",
     "Anthozoa",
@@ -4330,12 +4264,6 @@
     "Sylvestria",
     "Fontiformes",
     "Fontidae"
-  ],
-  "Turdus": [
-    "Animalia",
-    "Aves",
-    "Passeriformes",
-    "Turdidae"
   ],
   "Tursiops": [
     "Animalia",
